@@ -90,6 +90,8 @@ package memo_methodology_workflow {
         ref layerViewpoints : MemoViewpoint[0..*];
         // Kinds worked in this row, including their specializations; independent of step completion criteria.
         attribute elementKinds : String[0..*];
+        // The families this layer nests apart, each its own tree (Implementation: hardware, software, UI). None: one tree.
+        attribute treeKinds : String[0..*];
         // For a discipline: the standard it is worked to, as the map writes it ("ISO 14971").
         attribute standardReference : String[0..1];
         // For a discipline: how its work links to the layers, as one line.

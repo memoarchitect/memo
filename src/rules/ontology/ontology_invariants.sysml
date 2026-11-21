@@ -584,6 +584,39 @@ package memo_rules_ontology {
         attribute predicateExpression = "isDefinition == 'true' or conformsTo(System) or conformsTo(SystemOfSystems) or upstream(composes)->exists(conformsTo(LogicalComponent))";
         constraint { true }
     }
+    constraint def SoftwareElementPlacedRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-110"; }
+        attribute tailoring = RuleTailoringKind::methodology;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "SoftwareElement";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "The software architecture is one tree per system: every software part is a part of another software element, up to a root that realizes the system. A software part declared on its own belongs to no system, so nothing reads it as part of the product. Place it under the part it belongs to. A UI element is placed in the user interface's own structure, not here.";
+        attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or conformsTo(UIElement) or upstream(composes)->exists(conformsTo(SoftwareElement)) or upstream(realizedBy)->exists(conformsTo(System) or conformsTo(SystemOfSystems))";
+        constraint { true }
+    }
+    constraint def PhysicalElementPlacedRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-111"; }
+        attribute tailoring = RuleTailoringKind::methodology;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "PhysicalElement";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "The hardware architecture is one tree per system: every physical part is a part of another physical element, up to a root that realizes the system. A physical part declared on its own belongs to no system, so nothing reads it as part of the product. Place it under the part it belongs to. A processing node or memory device is placed by deployment, in Realization, not here.";
+        attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or conformsTo(ProcessingNode) or conformsTo(MemoryDevice) or upstream(composes)->exists(conformsTo(PhysicalElement)) or upstream(realizedBy)->exists(conformsTo(System) or conformsTo(SystemOfSystems))";
+        constraint { true }
+    }
+    constraint def LogicalComponentRealizedRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-112"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "LogicalComponent";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "Each logical component is realized by something that is built: a software or physical part names it as what it realizes. A component nothing realizes is a responsibility no implementation carries.";
+        attribute predicateExpression = "isDefinition == 'true' or conformsTo(System) or conformsTo(SystemOfSystems) or downstream(realizedBy)->notEmpty()";
+        constraint { true }
+    }
     constraint def LogicalContainsLogicalRule :> MemoConsistencyRule {
         @MemoIdentity { :>> providedId = "CR-ONT-078"; }
         attribute tailoring = RuleTailoringKind::invariant;

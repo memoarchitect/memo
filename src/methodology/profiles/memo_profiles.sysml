@@ -180,7 +180,7 @@ package memo_methodology_profiles {
         ref :>> layerViewpoints = (vpFunctionalArchitecture, vpFunctionalFlow, vpStateMode, functionalViewpoint);
     }
     part layerLogical : MethodLayer {
-        attribute :>> workbench = "logical";
+        attribute :>> workbench = "architecture";
         attribute :>> elementKinds = ("DesignDecision", "ComponentFunction", "Interface", "SoftwareInterface", "InterfaceItem", "DataInterface", "DataPort", "SensorPort", "CommandPort", "ComponentExchange", "SoftwarePort", "SystemOfSystems", "System", "Subsystem", "LogicalComponent", "LogicalPort", "LogicalInterface", "LogicalExchangeItem", "LogicalExchange", "LogicalTransfer", "LogicalBehavior", "IsolationBoundary", "FaultContainmentRegion");
         @MemoIdentity { :>> providedId = "ROW-ARC-3"; :>> label = "Logical"; }
         doc /* How the system will work. */
@@ -189,6 +189,8 @@ package memo_methodology_profiles {
         ref :>> layerViewpoints = (vpLogicalArchitecture, vpInternalInterconnection, vpSequenceInteraction, vpStateMode, logicalArchitectureViewpoint);
     }
     part layerImplementation : MethodLayer {
+        attribute :>> workbench = "architecture";
+        attribute :>> treeKinds = ("PhysicalElement", "SoftwareElement");
         attribute :>> elementKinds = ("PhysicalElement", "PhysicalAssembly", "PhysicalSubassembly", "HardwareAssembly", "PhysicalComponent", "HardwareComponent", "AcousticComponent", "ThermalComponent", "ElectricalComponent", "ElectronicComponent", "PowerSupply", "Battery", "Cable", "PhysicalConnectorPart", "NetworkMedium", "FluidicComponent", "PneumaticComponent", "MechanicalPart", "Enclosure", "OpticalComponent", "Sensor", "Actuator", "SoftwareComponent", "OTSSoftwareComponent", "SoftwareElement", "SoftwareSystem", "SoftwareModule", "Algorithm", "DataModel", "ConfigurationArtifact", "DataItem", "SOUPSoftwareModule", "OTSSoftwareModule", "SBOMEntry", "SoftwareBillOfMaterials", "UserInterface", "UIElement", "OperatorInterfaceElement", "ScreenCapture", "UIState", "UIEvent", "UIAction", "InteractionFlow");
         @MemoIdentity { :>> providedId = "ROW-ARC-4"; :>> label = "Implementation"; }
         doc /* How it is built. */

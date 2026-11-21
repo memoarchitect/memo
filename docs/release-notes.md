@@ -7,7 +7,10 @@ Versioned under [semantic versioning](https://semver.org/). Before 1.0 a breakin
 - **Added.** `KindRendering` in `memo_rendering.sysml`: the colour a kind is drawn in, given once to each family root (requirements, operational, functional, logical, interfaces, software, hardware, user interface, deployment, risk, cybersecurity, human factors, verification) and inherited by every subtype. A project may declare its own to recolour a kind.
 - **Changed.** The `LayerRendering` colours now match the kind families they hold (Operational teal, Functional orange, Logical violet, Software amber, Hardware slate, Safety red, Verification green).
 - **Added.** `CR-ONT-109`: every logical component is a part of a system or of another logical component, up to the system. A component declared on its own is reported as a warning, which a methodology can tailor; the fix is to place it under the part it belongs to. Several examples declare logical components outside their system and now report it.
-- **Added.** The Logical method layer names its workbench (`workbench = "logical"`), so Architect opens it on the layer's read view.
+- **Added.** `CR-ONT-110` and `CR-ONT-111`: every software part, and every physical part, is a part of another of its family, up to a root that realizes the system (`RealizedBy`). A part declared on its own is reported as a tailorable warning. UI elements are not judged by the software rule (they belong to the user interface's structure), nor processing nodes and memory devices by the hardware rule (deployment places them).
+- **Added.** `CR-ONT-112` (assurance): each logical component below the system is realized by something built. gpca realizes its pump as a whole, so its five subsystems report it.
+- **Added.** `MethodLayer.treeKinds`: the families a layer nests apart, each its own tree. Implementation declares hardware (`PhysicalElement`) and software (`SoftwareElement`).
+- **Added.** The Logical and Implementation method layers name their workbench (`workbench = "architecture"`), so Architect opens each on the layer's read view.
 - **Added.** Each extension package states the name it is shown by in `@MemoIdentity` (`ROS 2`, `Containers`, `Messaging`, `Cloud`, `Clinical`, `Anatomy`, `AADL`). Architect's sidebar lists the extensions a model uses by these names.
 
 ## 0.24.0
