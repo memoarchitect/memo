@@ -5,6 +5,9 @@
 // `serviceContract`, `discoveryMechanism`, `storageKind`, and `retentionPolicy`
 // are here because each is unconditional on the type that owns it.
 package memo_extension_cloud {
+    // The name the extension is shown by, in the sidebar and wherever Architect lists extensions.
+    @memo_core_common::MemoIdentity { :>> label = "Cloud"; }
+
     private import ScalarValues::*;
     private import memo_core_common::MemoIdentity;
 

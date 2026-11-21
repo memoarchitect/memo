@@ -14,6 +14,9 @@
 // native MEMO item, port, and interface families; it does not invent
 // publish/subscribe relations.
 package memo_extension_ros {
+    // The name the extension is shown by, in the sidebar and wherever Architect lists extensions.
+    @memo_core_common::MemoIdentity { :>> label = "ROS 2"; }
+
     private import memo_core_stdlib_quantities::*;
     private import ScalarValues::*;
 

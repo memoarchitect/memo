@@ -7,6 +7,9 @@
 // does; a component does not have delivery semantics, the channel it publishes
 // over does.
 package memo_extension_messaging {
+    // The name the extension is shown by, in the sidebar and wherever Architect lists extensions.
+    @memo_core_common::MemoIdentity { :>> label = "Messaging"; }
+
     private import memo_core_stdlib_quantities::*;
     private import ScalarValues::*;
 

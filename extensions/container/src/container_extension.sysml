@@ -5,6 +5,9 @@
 // `imageReference` and `orchestrationPlatform` are on the types below, where
 // they are unconditional, which is what makes them checkable.
 package memo_extension_container {
+    // The name the extension is shown by, in the sidebar and wherever Architect lists extensions.
+    @memo_core_common::MemoIdentity { :>> label = "Containers"; }
+
     private import ScalarValues::*;
     private import memo_core_common::MemoIdentity;
 
