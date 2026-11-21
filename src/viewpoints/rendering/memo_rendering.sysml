@@ -31,6 +31,18 @@ package memo_viewpoints_rendering {
         attribute explorerGroup : String;
     }
 
+    // The colour every view and every application draws one kind of element in.
+    //
+    // A kind with no `KindRendering` of its own takes its supertype's, so colouring a family's
+    // root colours the family. `kindName` is the definition's declared name; a test checks each
+    // one names a declared kind. A project may declare its own to recolour a kind. A view's
+    // authored legend still decides colour on that view.
+    part def KindRendering :> MemoPart {
+        @MemoIdentity { :>> label = "Kind rendering"; }
+        attribute kindName : String;
+        attribute kindColor : String;
+    }
+
     // The display identity of one enumeration value.
     //
     // `enumValue` is the FULLY QUALIFIED value as the model stores it
@@ -56,77 +68,77 @@ package memo_viewpoints_rendering {
         @MemoIdentity { :>> providedId = "LAYER-OPERATIONAL"; :>> label = "OperationalLayerRendering"; }
         attribute :>> layerId = "operational";
         attribute :>> layerLabel = "Operational";
-        attribute :>> layerColor = "#C0392B";
+        attribute :>> layerColor = "#0F766E";
     }
 
     part layerBehavioralRendering : LayerRendering {
         @MemoIdentity { :>> providedId = "LAYER-BEHAVIORAL"; :>> label = "BehavioralLayerRendering"; }
         attribute :>> layerId = "behavioral";
         attribute :>> layerLabel = "Behavioral";
-        attribute :>> layerColor = "#E74C3C";
+        attribute :>> layerColor = "#EA580C";
     }
 
     part layerFunctionalRendering : LayerRendering {
         @MemoIdentity { :>> providedId = "LAYER-FUNCTIONAL"; :>> label = "FunctionalLayerRendering"; }
         attribute :>> layerId = "functional";
         attribute :>> layerLabel = "Functional";
-        attribute :>> layerColor = "#E67E22";
+        attribute :>> layerColor = "#EA580C";
     }
 
     part layerLogicalRendering : LayerRendering {
         @MemoIdentity { :>> providedId = "LAYER-LOGICAL"; :>> label = "LogicalLayerRendering"; }
         attribute :>> layerId = "logical";
         attribute :>> layerLabel = "Logical";
-        attribute :>> layerColor = "#7B68EE";
+        attribute :>> layerColor = "#7C3AED";
     }
 
     part layerSoftwareRendering : LayerRendering {
         @MemoIdentity { :>> providedId = "LAYER-SOFTWARE"; :>> label = "SoftwareLayerRendering"; }
         attribute :>> layerId = "software";
         attribute :>> layerLabel = "Software";
-        attribute :>> layerColor = "#F39C12";
+        attribute :>> layerColor = "#D97706";
     }
 
     part layerSoftwareExtensionRendering : LayerRendering {
         @MemoIdentity { :>> providedId = "LAYER-SOFTWARE-EXTENSION"; :>> label = "Software Extension (ROS)LayerRendering"; }
         attribute :>> layerId = "software-extension";
         attribute :>> layerLabel = "Software Extension (ROS)";
-        attribute :>> layerColor = "#D4AC0D";
+        attribute :>> layerColor = "#D97706";
     }
 
     part layerHardwareRendering : LayerRendering {
         @MemoIdentity { :>> providedId = "LAYER-HARDWARE"; :>> label = "HardwareLayerRendering"; }
         attribute :>> layerId = "hardware";
         attribute :>> layerLabel = "Hardware";
-        attribute :>> layerColor = "#95A5A6";
+        attribute :>> layerColor = "#475569";
     }
 
     part layerSafetyRendering : LayerRendering {
         @MemoIdentity { :>> providedId = "LAYER-SAFETY"; :>> label = "SafetyLayerRendering"; }
         attribute :>> layerId = "safety";
         attribute :>> layerLabel = "Safety";
-        attribute :>> layerColor = "#E74C3C";
+        attribute :>> layerColor = "#DC2626";
     }
 
     part layerSecurityRendering : LayerRendering {
         @MemoIdentity { :>> providedId = "LAYER-SECURITY"; :>> label = "SecurityLayerRendering"; }
         attribute :>> layerId = "security";
         attribute :>> layerLabel = "Security";
-        attribute :>> layerColor = "#2C3E50";
+        attribute :>> layerColor = "#1F2937";
     }
 
     part layerPrivacyRendering : LayerRendering {
         @MemoIdentity { :>> providedId = "LAYER-PRIVACY"; :>> label = "PrivacyLayerRendering"; }
         attribute :>> layerId = "privacy";
         attribute :>> layerLabel = "Privacy";
-        attribute :>> layerColor = "#8E44AD";
+        attribute :>> layerColor = "#1F2937";
     }
 
     part layerVerificationRendering : LayerRendering {
         @MemoIdentity { :>> providedId = "LAYER-VERIFICATION"; :>> label = "VerificationLayerRendering"; }
         attribute :>> layerId = "verification";
         attribute :>> layerLabel = "Verification";
-        attribute :>> layerColor = "#2ECC71";
+        attribute :>> layerColor = "#16A34A";
     }
 
     part explorerActivitiesClassification : ExplorerClassification {
@@ -483,4 +495,89 @@ package memo_viewpoints_rendering {
         attribute :>> label = "Rejected";
         attribute :>> enumColor = "#991B1B";
     }
+
+    // ── Kind colours: one hue per family, inherited by its kinds ─────────
+    // Operational
+    part kindOperationalParticipantRendering : KindRendering { :>> kindName = "OperationalParticipant"; :>> kindColor = "#0F766E"; }
+    part kindOperationalEntityRendering : KindRendering { :>> kindName = "OperationalEntity"; :>> kindColor = "#0F766E"; }
+    part kindOperationalCapabilityRendering : KindRendering { :>> kindName = "OperationalCapability"; :>> kindColor = "#0F766E"; }
+    part kindMemoUseCaseRendering : KindRendering { :>> kindName = "MemoUseCase"; :>> kindColor = "#0F766E"; }
+    part kindWorkflowRendering : KindRendering { :>> kindName = "Workflow"; :>> kindColor = "#0F766E"; }
+    part kindOperativeActionRendering : KindRendering { :>> kindName = "OperativeAction"; :>> kindColor = "#0F766E"; }
+    part kindOperativeScenarioRendering : KindRendering { :>> kindName = "OperativeScenario"; :>> kindColor = "#0F766E"; }
+    part kindUseContextRendering : KindRendering { :>> kindName = "UseContext"; :>> kindColor = "#0F766E"; }
+    part kindUseEnvironmentRendering : KindRendering { :>> kindName = "UseEnvironment"; :>> kindColor = "#0F766E"; }
+    part kindMemoActorRendering : KindRendering { :>> kindName = "MemoActor"; :>> kindColor = "#0F766E"; }
+    // Requirements
+    part kindMemoRequirementElementRendering : KindRendering { :>> kindName = "MemoRequirementElement"; :>> kindColor = "#2563EB"; }
+    part kindRequirementDriverRendering : KindRendering { :>> kindName = "RequirementDriver"; :>> kindColor = "#2563EB"; }
+    part kindProductFeatureRendering : KindRendering { :>> kindName = "ProductFeature"; :>> kindColor = "#2563EB"; }
+    part kindSystemConstantRendering : KindRendering { :>> kindName = "SystemConstant"; :>> kindColor = "#2563EB"; }
+    part kindNotificationSpecRendering : KindRendering { :>> kindName = "NotificationSpec"; :>> kindColor = "#2563EB"; }
+    // Functional
+    part kindMemoFunctionRendering : KindRendering { :>> kindName = "MemoFunction"; :>> kindColor = "#EA580C"; }
+    part kindFunctionalFlowRendering : KindRendering { :>> kindName = "FunctionalFlow"; :>> kindColor = "#EA580C"; }
+    part kindFunctionalExchangeRendering : KindRendering { :>> kindName = "FunctionalExchange"; :>> kindColor = "#EA580C"; }
+    part kindStateMachineRendering : KindRendering { :>> kindName = "StateMachine"; :>> kindColor = "#EA580C"; }
+    part kindModeConfigurationRendering : KindRendering { :>> kindName = "ModeConfiguration"; :>> kindColor = "#EA580C"; }
+    // Logical
+    part kindLogicalComponentRendering : KindRendering { :>> kindName = "LogicalComponent"; :>> kindColor = "#7C3AED"; }
+    part kindLogicalBehaviorRendering : KindRendering { :>> kindName = "LogicalBehavior"; :>> kindColor = "#7C3AED"; }
+    part kindIsolationBoundaryRendering : KindRendering { :>> kindName = "IsolationBoundary"; :>> kindColor = "#7C3AED"; }
+    part kindFaultContainmentRegionRendering : KindRendering { :>> kindName = "FaultContainmentRegion"; :>> kindColor = "#7C3AED"; }
+    part kindLogicalExchangeRendering : KindRendering { :>> kindName = "LogicalExchange"; :>> kindColor = "#7C3AED"; }
+    // Interfaces
+    part kindMemoInterfaceRendering : KindRendering { :>> kindName = "MemoInterface"; :>> kindColor = "#DB2777"; }
+    part kindMemoPortRendering : KindRendering { :>> kindName = "MemoPort"; :>> kindColor = "#DB2777"; }
+    part kindInterfaceElementRendering : KindRendering { :>> kindName = "InterfaceElement"; :>> kindColor = "#DB2777"; }
+    part kindInterfaceItemRendering : KindRendering { :>> kindName = "InterfaceItem"; :>> kindColor = "#DB2777"; }
+    part kindLogicalExchangeItemRendering : KindRendering { :>> kindName = "LogicalExchangeItem"; :>> kindColor = "#DB2777"; }
+    part kindDataItemRendering : KindRendering { :>> kindName = "DataItem"; :>> kindColor = "#DB2777"; }
+    // Software
+    part kindSoftwareElementRendering : KindRendering { :>> kindName = "SoftwareElement"; :>> kindColor = "#D97706"; }
+    part kindAlgorithmRendering : KindRendering { :>> kindName = "Algorithm"; :>> kindColor = "#D97706"; }
+    part kindDataModelRendering : KindRendering { :>> kindName = "DataModel"; :>> kindColor = "#D97706"; }
+    part kindConfigurationArtifactRendering : KindRendering { :>> kindName = "ConfigurationArtifact"; :>> kindColor = "#D97706"; }
+    part kindSBOMEntryRendering : KindRendering { :>> kindName = "SBOMEntry"; :>> kindColor = "#D97706"; }
+    part kindSoftwareBillOfMaterialsRendering : KindRendering { :>> kindName = "SoftwareBillOfMaterials"; :>> kindColor = "#D97706"; }
+    // Hardware
+    part kindPhysicalElementRendering : KindRendering { :>> kindName = "PhysicalElement"; :>> kindColor = "#475569"; }
+    part kindPhysicalFlowRendering : KindRendering { :>> kindName = "PhysicalFlow"; :>> kindColor = "#475569"; }
+    // User interface
+    part kindUserInterfaceRendering : KindRendering { :>> kindName = "UserInterface"; :>> kindColor = "#0284C7"; }
+    part kindUIStateRendering : KindRendering { :>> kindName = "UIState"; :>> kindColor = "#0284C7"; }
+    part kindUIEventRendering : KindRendering { :>> kindName = "UIEvent"; :>> kindColor = "#0284C7"; }
+    part kindInteractionFlowRendering : KindRendering { :>> kindName = "InteractionFlow"; :>> kindColor = "#0284C7"; }
+    // Deployment
+    part kindSoftwareDeploymentUnitRendering : KindRendering { :>> kindName = "SoftwareDeploymentUnit"; :>> kindColor = "#4338CA"; }
+    part kindRuntimeEnvironmentRendering : KindRendering { :>> kindName = "RuntimeEnvironment"; :>> kindColor = "#4338CA"; }
+    part kindFlowSpecificationRendering : KindRendering { :>> kindName = "FlowSpecification"; :>> kindColor = "#4338CA"; }
+    part kindEndToEndFlowRendering : KindRendering { :>> kindName = "EndToEndFlow"; :>> kindColor = "#4338CA"; }
+    // Risk
+    part kindRiskItemRendering : KindRendering { :>> kindName = "RiskItem"; :>> kindColor = "#DC2626"; }
+    part kindReasonablyForeseeableMisuseRendering : KindRendering { :>> kindName = "ReasonablyForeseeableMisuse"; :>> kindColor = "#DC2626"; }
+    part kindSafetyRelatedCharacteristicRendering : KindRendering { :>> kindName = "SafetyRelatedCharacteristic"; :>> kindColor = "#DC2626"; }
+    part kindFaultTreeNodeRendering : KindRendering { :>> kindName = "FaultTreeNode"; :>> kindColor = "#DC2626"; }
+    part kindHAZOPNodeRendering : KindRendering { :>> kindName = "HAZOPNode"; :>> kindColor = "#DC2626"; }
+    part kindRiskMatrixRendering : KindRendering { :>> kindName = "RiskMatrix"; :>> kindColor = "#DC2626"; }
+    part kindOverallResidualRiskEvaluationRendering : KindRendering { :>> kindName = "OverallResidualRiskEvaluation"; :>> kindColor = "#DC2626"; }
+    part kindDetectionMethodRendering : KindRendering { :>> kindName = "DetectionMethod"; :>> kindColor = "#DC2626"; }
+    part kindBenefitRendering : KindRendering { :>> kindName = "Benefit"; :>> kindColor = "#DC2626"; }
+    // Cybersecurity
+    part kindCybersecurityAssetRendering : KindRendering { :>> kindName = "CybersecurityAsset"; :>> kindColor = "#1F2937"; }
+    part kindAttackSurfaceRendering : KindRendering { :>> kindName = "AttackSurface"; :>> kindColor = "#1F2937"; }
+    part kindAttackTechniqueRendering : KindRendering { :>> kindName = "AttackTechnique"; :>> kindColor = "#1F2937"; }
+    part kindCyberRiskAssessmentRendering : KindRendering { :>> kindName = "CyberRiskAssessment"; :>> kindColor = "#1F2937"; }
+    part kindCybersecurityAssumptionRendering : KindRendering { :>> kindName = "CybersecurityAssumption"; :>> kindColor = "#1F2937"; }
+    part kindSecurityPropertyRendering : KindRendering { :>> kindName = "SecurityProperty"; :>> kindColor = "#1F2937"; }
+    part kindThreatActorRendering : KindRendering { :>> kindName = "ThreatActor"; :>> kindColor = "#1F2937"; }
+    part kindVulnerabilityRendering : KindRendering { :>> kindName = "Vulnerability"; :>> kindColor = "#1F2937"; }
+    // Human factors
+    part kindUseErrorRendering : KindRendering { :>> kindName = "UseError"; :>> kindColor = "#C026D3"; }
+    part kindTaskDifficultyAssessmentRendering : KindRendering { :>> kindName = "TaskDifficultyAssessment"; :>> kindColor = "#C026D3"; }
+    // Verification
+    part kindMemoVerificationCaseRendering : KindRendering { :>> kindName = "MemoVerificationCase"; :>> kindColor = "#16A34A"; }
+    part kindMemoEvidenceRendering : KindRendering { :>> kindName = "MemoEvidence"; :>> kindColor = "#16A34A"; }
+    part kindTestStepRendering : KindRendering { :>> kindName = "TestStep"; :>> kindColor = "#16A34A"; }
+    part kindClinicalEvaluationRendering : KindRendering { :>> kindName = "ClinicalEvaluation"; :>> kindColor = "#16A34A"; }
 }
