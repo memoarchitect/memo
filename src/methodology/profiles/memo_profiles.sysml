@@ -180,6 +180,7 @@ package memo_methodology_profiles {
         ref :>> layerViewpoints = (vpFunctionalArchitecture, vpFunctionalFlow, vpStateMode, functionalViewpoint);
     }
     part layerLogical : MethodLayer {
+        attribute :>> workbench = "logical";
         attribute :>> elementKinds = ("DesignDecision", "ComponentFunction", "Interface", "SoftwareInterface", "InterfaceItem", "DataInterface", "DataPort", "SensorPort", "CommandPort", "ComponentExchange", "SoftwarePort", "SystemOfSystems", "System", "Subsystem", "LogicalComponent", "LogicalPort", "LogicalInterface", "LogicalExchangeItem", "LogicalExchange", "LogicalTransfer", "LogicalBehavior", "IsolationBoundary", "FaultContainmentRegion");
         @MemoIdentity { :>> providedId = "ROW-ARC-3"; :>> label = "Logical"; }
         doc /* How the system will work. */

@@ -573,6 +573,17 @@ package memo_rules_ontology {
         attribute predicateExpression = "downstream(composes)->forAll(construct == 'port' or construct == 'package' or conformsTo(SoftwareElement))";
         constraint { true }
     }
+    constraint def LogicalComponentPlacedRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-109"; }
+        attribute tailoring = RuleTailoringKind::methodology;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "LogicalComponent";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "The logical architecture is one tree: every logical component is a part of a system or of another logical component, up to the system. A component declared on its own belongs to no system, so nothing reads it as part of the architecture. Place it under the part it belongs to.";
+        attribute predicateExpression = "isDefinition == 'true' or conformsTo(System) or conformsTo(SystemOfSystems) or upstream(composes)->exists(conformsTo(LogicalComponent))";
+        constraint { true }
+    }
     constraint def LogicalContainsLogicalRule :> MemoConsistencyRule {
         @MemoIdentity { :>> providedId = "CR-ONT-078"; }
         attribute tailoring = RuleTailoringKind::invariant;
