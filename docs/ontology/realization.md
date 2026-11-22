@@ -925,11 +925,13 @@ compilers, to confirm `memo validate` reports it:
 | an interface that states no direction | CR-MED-050 |
 | an interface or flow that leaves an `in` port or enters an `out` port | AR-EXCH-002 |
 | anything not physical inside a node or a board | CR-ONT-079 |
+| a deployment unit deployed to no node | CR-ONT-113 |
+| a software module built into no unit, itself or through the module it is part of | CR-ONT-114 |
+| a processing node or memory device that no board holds or hosts (a cloud server is exempt) | CR-ONT-115 |
 
 Nothing reports these yet, so a reviewer checks them: an interface direction that
-disagrees with its ports, a deployment unit deployed nowhere, a module built into
-no unit, software deployed to a node that cannot run it, and an end-to-end flow
-over its latency budget.
+disagrees with its ports, software deployed to a node that cannot run it, and an
+end-to-end flow over its latency budget.
 
 <details markdown="1">
 <summary><strong>The whole example</strong> (all four stages; compiles and validates beside the

@@ -204,6 +204,8 @@ package memo_methodology_profiles {
         doc /* How it is assembled and deployed. */
         attribute :>> axis = MethodAxisKind::architecture;
         attribute :>> stages = (WorkflowStageKind::realization);
+        attribute :>> workbench = "architecture";
+        attribute :>> placedBy = ("hostedBy", "deploysTo", "buildsInto");
         ref :>> layerViewpoints = (vpPhysicalArchitecture, vpNetworkDeployment, physicalViewpoint);
     }
     part disciplineRequirements : MethodLayer {

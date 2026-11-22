@@ -617,6 +617,39 @@ package memo_rules_ontology {
         attribute predicateExpression = "isDefinition == 'true' or conformsTo(System) or conformsTo(SystemOfSystems) or downstream(realizedBy)->notEmpty()";
         constraint { true }
     }
+    constraint def DeploymentUnitDeployedRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-113"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "SoftwareDeploymentUnit";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "Each software deployment unit is deployed to a processing node. A unit deployed nowhere is software the product ships without saying what it runs on.";
+        attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or downstream(deploysTo)->notEmpty()";
+        constraint { true }
+    }
+    constraint def SoftwareModuleBuiltRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-114"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "SoftwareModule";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "Each software module is built into a deployment unit, itself or through the module it is part of: building a module builds its parts. A module built into nothing is code no released unit contains.";
+        attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or downstream(buildsInto)->notEmpty() or upstream(composes)->exists(conformsTo(SoftwareModule) and downstream(buildsInto)->notEmpty())";
+        constraint { true }
+    }
+    constraint def ExecutionPlatformPlacedRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-115"; }
+        attribute tailoring = RuleTailoringKind::methodology;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "PhysicalElement";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "A processing node or memory device is part of a physical element, or hosted by one: the board it is mounted on. One that is neither is hardware the product never says it carries. A cloud server is hosted outside the product and is exempt.";
+        attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or not(conformsTo(ProcessingNode) or conformsTo(MemoryDevice)) or attributes.nodeKind == 'ProcessingNodeKind::cloudServer' or upstream(composes)->exists(conformsTo(PhysicalElement)) or downstream(hostedBy)->exists(conformsTo(PhysicalElement))";
+        constraint { true }
+    }
     constraint def LogicalContainsLogicalRule :> MemoConsistencyRule {
         @MemoIdentity { :>> providedId = "CR-ONT-078"; }
         attribute tailoring = RuleTailoringKind::invariant;

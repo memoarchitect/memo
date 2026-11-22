@@ -1,6 +1,7 @@
 // Deployment (allocation) view: SoftwareModule buildsInto SoftwareDeploymentUnit;
-// SoftwareDeploymentUnit deploysTo ProcessingNode. Software deploys only to capable
-// execution nodes (rules/crosslayer).
+// SoftwareDeploymentUnit deploysTo ProcessingNode. CR-ONT-113 and CR-ONT-114 report a
+// unit deployed nowhere and a module built into nothing; nothing checks that a node can
+// run what is deployed to it.
 //
 // `HostedBy` is NOT part of that chain. It is `processingNode : ProcessingNode
 // -> hostAssembly : PhysicalAssembly`: physical hosting of a node by the
