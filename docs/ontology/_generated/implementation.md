@@ -78,7 +78,6 @@ flowchart LR
   UseError["UseError"]:::other
   RiskControlMeasure["RiskControlMeasure"]:::other
   anyElement["any element"]:::other
-  SoftwareModule["SoftwareModule"]
   SoftwareDeploymentUnit["SoftwareDeploymentUnit"]:::other
   SoftwareComponent["SoftwareComponent"]
   MemoryDevice["MemoryDevice"]:::other
@@ -94,7 +93,7 @@ flowchart LR
   InteractionFlow -->|FlowServesUseCase| UseCase
   UseError -->|ErrorAtElement| MemoPart
   RiskControlMeasure -->|ControlImplementedBy| anyElement
-  SoftwareModule -->|BuildsInto| SoftwareDeploymentUnit
+  SoftwareElement -->|BuildsInto| SoftwareDeploymentUnit
   SoftwareComponent -->|MemoryBinding| MemoryDevice
   MemoInterface -->|ConnectionBinding| PhysicalComponent
   Vulnerability -->|AffectsSBOMEntry| SBOMEntry
@@ -118,7 +117,7 @@ flowchart LR
 
 | Relationship | Declared in | From | To | What it says |
 | --- | --- | --- | --- | --- |
-| [`BuildsInto`](../sysml-api/architecture/realization/deployment/memo_deployment.md#buildsinto) | realization | [`SoftwareModule`](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#softwaremodule) | [`SoftwareDeploymentUnit`](../sysml-api/architecture/realization/deployment/memo_deployment.md#softwaredeploymentunit) | Typed relationship from `SoftwareModule` to `SoftwareDeploymentUnit`. |
+| [`BuildsInto`](../sysml-api/architecture/realization/deployment/memo_deployment.md#buildsinto) | realization | [`SoftwareElement`](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#softwareelement) | [`SoftwareDeploymentUnit`](../sysml-api/architecture/realization/deployment/memo_deployment.md#softwaredeploymentunit) | Typed relationship from `SoftwareElement` to `SoftwareDeploymentUnit`. |
 | [`MemoryBinding`](../sysml-api/architecture/realization/deployment/memo_deployment.md#memorybinding) | realization | [`SoftwareComponent`](../sysml-api/architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) | [`MemoryDevice`](../sysml-api/architecture/realization/physical/memo_physical_architecture.md#memorydevice) | AADL `actual_memory_binding`. Which memory a software component's code and data occupy — what makes a memory budget a claim about a device rather than a string. |
 | [`ConnectionBinding`](../sysml-api/architecture/realization/deployment/memo_deployment.md#connectionbinding) | realization | [`MemoInterface`](../sysml-api/core/common/memo_common.md#memointerface) | [`PhysicalComponent`](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#physicalcomponent) | AADL `actual_connection_binding`. Which physical thing carries an interface: a network medium under a component exchange, a cable or harness under a hardware `Interface`, a connector, a tube.… |
 | [`AffectsSBOMEntry`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#affectssbomentry) | cybersecurity | [`Vulnerability`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#vulnerability) | [`SBOMEntry`](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#sbomentry) | Typed relationship from `Vulnerability` to `SBOMEntry`. |

@@ -4,6 +4,23 @@ Versioned under [semantic versioning](https://semver.org/). Before 1.0 a breakin
 
 ## Unreleased
 
+## 0.25.0
+
+Breaking.
+
+- **Breaking.** `BuildsInto`'s source end is any `SoftwareElement`, IEC 62304's software item, and is named `softwareItem` (was `module : SoftwareModule`). A runtime software component can now be built into a deployment unit. A model that redefines the end by name renames it.
+- **Added.** `RuleFixKind` and a rule's optional `fix`: the action that clears a finding, one of Place under, Allocate to…, Realize by…, Make precise, Yes / No, or Create and link. Architect offers it on the finding. A rule with no fix offers to open the element.
+- **Added.** A rule's optional `subjectCondition`: an expression that narrows the rule's subjects before its predicate is judged. A subject it leaves out is neither passed nor failed.
+- **Fixed.** `CR-MED-022` and `CR-MED-023` judged a step of a functional flow as a function of its own. A step that subsets a function is that function: it is no subject of either rule, and a function chained only through its steps' successions is in a chain. A function under a system's `FunctionalRoot` counts as allocated to that system.
+- **Fixed.** `CR-ONT-011` accepts a software component that realizes a logical component (`RealizedBy`), as well as one that realizes a module definition.
+- **Changed.** `CR-ONT-032` asks for the contact's nature and duration only when `patientContact` is true. An unanswered `patientContact` is the new `CR-ONT-116`, a warning whose fix is Yes / No.
+- **Added.** `CR-ONT-117` and `CR-ONT-118`: a software or hardware part below its root realizes a logical component. `CR-ONT-117` traces to IEC 62304 5.3.1. `CR-ONT-112` accepts a composite logical component that is realized through its parts.
+- **Added.** `CR-ONT-119`: a connection between two implementation items is an interface typed by an interface def. An untyped `connect` there is reported, with Make precise as its fix. It traces to IEC 62304 5.3.2.
+- **Added.** `CR-ONT-120`: a hazard reaches a function, logical component or implementation item through trace links. Being scoped to a system does not count. No ISO 14971 clause is cited, because none was confirmed against the standard's text.
+- **Added.** `CR-ONT-121` and `CR-ONT-122`: a system is never held by a logical component other than a system of systems, and a UI element is never held by the software tree. A variant is not held: a system variation's variants are left alone.
+- **Removed.** `CR-MED-050`: an interface's direction is stated by its ports' native direction, which the language checks.
+- **Fixed.** `CR-ONT-091` judges a step of a safety-critical function however the step is written, typed or by subsetting alone.
+- **Changed.** `CR-ONT-106` exempts a system that a system of systems uses as a constituent. Such a system is released on its own, and a pinned build lays its folder from its own commit, so its definition stays in its own package. robot-cell-family no longer reports it, and its `robot-platform` package is vendored instead of linked, so the example can be copied.
 - **Added.** `KindRendering` in `memo_rendering.sysml`: the colour a kind is drawn in, given once to each family root (requirements, operational, functional, logical, interfaces, software, hardware, user interface, deployment, risk, cybersecurity, human factors, verification) and inherited by every subtype. A project may declare its own to recolour a kind.
 - **Changed.** The `LayerRendering` colours now match the kind families they hold (Operational teal, Functional orange, Logical violet, Software amber, Hardware slate, Safety red, Verification green).
 - **Added.** `CR-ONT-109`: every logical component is a part of a system or of another logical component, up to the system. A component declared on its own is reported as a warning, which a methodology can tailor; the fix is to place it under the part it belongs to. Several examples declare logical components outside their system and now report it.

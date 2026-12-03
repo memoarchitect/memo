@@ -58,6 +58,7 @@
 | --- | --- | --- |
 | [`LayerRendering`](../sysml-api/viewpoints/rendering/memo_rendering.md#layerrendering) | `part def` | The presentation identity of one architecture layer. |
 | [`ExplorerClassification`](../sysml-api/viewpoints/rendering/memo_rendering.md#explorerclassification) | `part def` | Where a source namespace's kinds appear in the Model Explorer tree. `sourceNamespace` names the ontology namespace or kind group the classification applies to; `explorerDomain` and `explorerGroup` name its place in MEMO's V-model taxonomy. |
+| [`KindRendering`](../sysml-api/viewpoints/rendering/memo_rendering.md#kindrendering) | `part def` | The colour every view and every application draws one kind of element in. A kind with no `KindRendering` of its own takes its supertype's, so colouring a family's root colours the family.… |
 | [`EnumRendering`](../sysml-api/viewpoints/rendering/memo_rendering.md#enumrendering) | `part def` | The display identity of one enumeration value. `enumValue` is the FULLY QUALIFIED value as the model stores it ("StatusKind::tbd"), which is the only spelling that identifies a member unambiguously.… |
 
 **Stakeholders concerns**

@@ -60,7 +60,7 @@ export const OVERVIEW = {
       question: 'What is it built from?',
       folder: 'architecture/implementation',
       down: [
-        { from: 'SoftwareModule', rel: 'BuildsInto', to: ['SoftwareDeploymentUnit'] },
+        { from: 'SoftwareComponent', rel: 'BuildsInto', to: ['SoftwareDeploymentUnit'] },
         { from: 'SoftwareComponent', rel: 'MemoryBinding', to: ['MemoryDevice'] },
       ],
       assurance: [

@@ -254,6 +254,7 @@ flowchart LR
 | [`RuleTailoringKind`](../sysml-api/core/enumerations/memo_enumerations.md#ruletailoringkind) | `invariant`, `assurance`, `methodology` |
 | [`RuleDomainKind`](../sysml-api/core/enumerations/memo_enumerations.md#ruledomainkind) | `modelling`, `medicalDevice`, `organisation` |
 | [`RuleObligationKind`](../sysml-api/core/enumerations/memo_enumerations.md#ruleobligationkind) | `required`, `recommended`, `bestPractice` |
+| [`RuleFixKind`](../sysml-api/core/enumerations/memo_enumerations.md#rulefixkind) | `placeUnder`, `allocateTo`, `realizeBy`, `makePrecise`, `yesNo`, `createAndLink` |
 | [`WorkspaceMembershipKind`](../sysml-api/core/enumerations/memo_enumerations.md#workspacemembershipkind) | `sourceFollowsTarget`, `targetFollowsSource`, `neither` |
 | [`RuleDispositionKind`](../sysml-api/core/enumerations/memo_enumerations.md#ruledispositionkind) | `enabled`, `disabled`, `replaced` |
 | [`ScopeModeKind`](../sysml-api/core/enumerations/memo_enumerations.md#scopemodekind) | `allAvailable`, `explicit` |

@@ -142,7 +142,13 @@ package memo_rules_closure {
         attribute appliesTo = "SystemFunction";
         attribute severity = RuleSeverityKind::warning;
         attribute rationaleText = "Functions should be allocated to implementation elements. A function definition is a type and is not allocated; its usages are.";
-        attribute predicateExpression = "isDefinition == 'true' or allocatedTo->size() >= 1";
+        // A flow's step (`perform action stepN :> fn`) is the function it
+        // subsets, placed in a flow: it is allocated where its function is.
+        attribute subjectCondition = "not(downstream(subsets)->exists(conformsTo(MemoFunction)))";
+        // A system takes its function tree through a FunctionalRoot: that is the
+        // root function's allocation.
+        attribute predicateExpression = "isDefinition == 'true' or allocatedTo->size() >= 1 or upstream(functionalRoot)->notEmpty()";
+        attribute fix = RuleFixKind::allocateTo;
         constraint { true }
     }
 
@@ -167,7 +173,11 @@ package memo_rules_closure {
         // function is what triggers it. Without it the rule reported gpca-pump's
         // startup chain's own two steps, and ui-screen-regions' two functions
         // that a control invokes, as reached by nothing.
-        attribute predicateExpression = "isDefinition == 'true' or flow->size() >= 1 or succession->size() >= 1 or downstream(composes)->size() >= 1 or upstream(performs)->size() >= 1";
+        //
+        // A step is not a function of its own, and the successions and flows
+        // between steps are the chain of the functions they subset.
+        attribute subjectCondition = "not(downstream(subsets)->exists(conformsTo(MemoFunction)))";
+        attribute predicateExpression = "isDefinition == 'true' or flow->size() >= 1 or succession->size() >= 1 or downstream(composes)->size() >= 1 or upstream(performs)->size() >= 1 or upstream(subsets)->exists(succession->size() >= 1 or flow->size() >= 1)";
         constraint { true }
     }
 
@@ -255,20 +265,6 @@ package memo_rules_closure {
         constraint { true }
     }
     #EnforcesClause dependency from AssetThreatLinkRule to fdaCybersecurity2023::fdaCyberSection5::fdaCyberSection5A;
-
-    // ─── Interface Rules ─────────────────────────────────────────────────
-
-    constraint def LogicalInterfaceDirectionRule :> MemoConsistencyRule {
-        @MemoIdentity { :>> providedId = "CR-MED-050"; }
-        attribute tailoring = RuleTailoringKind::assurance;
-        attribute domain = RuleDomainKind::modelling;
-        attribute obligation = RuleObligationKind::recommended;
-        attribute appliesTo = "Interface";
-        attribute severity = RuleSeverityKind::error;
-        attribute rationaleText = "Interface direction required for integration analysis.";
-        attribute predicateExpression = "attributes.direction != ''";
-        constraint { true }
-    }
 
     // ─── Conditional Rules ───────────────────────────────────────────────
 

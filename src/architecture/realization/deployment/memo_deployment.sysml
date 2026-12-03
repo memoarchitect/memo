@@ -1,4 +1,4 @@
-// Deployment (allocation) view: SoftwareModule buildsInto SoftwareDeploymentUnit;
+// Deployment (allocation) view: SoftwareElement buildsInto SoftwareDeploymentUnit;
 // SoftwareDeploymentUnit deploysTo ProcessingNode. CR-ONT-113 and CR-ONT-114 report a
 // unit deployed nowhere and a module built into nothing; nothing checks that a node can
 // run what is deployed to it.
@@ -42,12 +42,14 @@ package memo_architecture_realization_deployment {
         attribute certificationEvidence : String;
     }
 
-    // A module BUILDS INTO a deployment unit: that is an allocation, and the
+    // Software BUILDS INTO a deployment unit: that is an allocation, and the
     // language has one. Rooted like MemoryBinding / ConnectionBinding below,
-    // so the whole deployment family spells allocation the same way.
+    // so the whole deployment family spells allocation the same way. What
+    // builds in is any software element (IEC 62304's software item): a
+    // module, or a runtime component built as itself into the image.
     allocation def BuildsInto :> MemoRelationship, Allocations::Allocation {
         @MemoIdentity { :>> label = "Builds into"; }
-        end module : SoftwareModule :>> source;
+        end softwareItem : SoftwareElement :>> source;
         end deploymentUnit : SoftwareDeploymentUnit :>> target;
     }
     abstract connection buildsIntoLinks : BuildsInto[*];

@@ -30,7 +30,7 @@
   <text x="42" y="434" font-size="21" font-weight="800" fill="#123b6b">Implementation</text>
   <text x="230" y="433" font-size="16" font-style="italic" fill="#2c4f7a">What is it built from?</text>
   <line x1="80" y1="461" x2="80" y2="519" stroke="#e07a1f" stroke-width="3" marker-end="url(#orange)"/>
-  <text x="100" y="484" font-size="15.5" fill="#1f2a37">SoftwareModule  <tspan font-weight="800" fill="#b25a0c">BuildsInto</tspan>  SoftwareDeploymentUnit</text>
+  <text x="100" y="484" font-size="15.5" fill="#1f2a37">SoftwareComponent  <tspan font-weight="800" fill="#b25a0c">BuildsInto</tspan>  SoftwareDeploymentUnit</text>
   <text x="100" y="507" font-size="15.5" fill="#1f2a37">SoftwareComponent  <tspan font-weight="800" fill="#b25a0c">MemoryBinding</tspan>  MemoryDevice</text>
   <rect x="20" y="523" width="820" height="62" rx="12" fill="#e8f1fc" stroke="#2f6fc4" stroke-width="1.5"/>
   <rect x="20" y="523" width="7" height="62" rx="3" fill="#2f6fc4"/>

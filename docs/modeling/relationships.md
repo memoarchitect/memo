@@ -32,7 +32,7 @@ generated from the source.
 | `allocate` (native) | Function | Component | This component is responsible for this behaviour |
 | `allocation … : RealizedBy` | Logical component | Hardware or software | This implementation realizes that logical block |
 | `#refinement dependency` (native) | Realizing element | Realized element | This element realizes that one, wherever no more specific relation is declared |
-| `allocation … : BuildsInto` / `: DeploysTo` / `: HostedBy` | Module / unit / node | Unit / node / board | The deployment chain |
+| `allocation … : BuildsInto` / `: DeploysTo` / `: HostedBy` | Software element / unit / node | Unit / node / board | The deployment chain |
 | `DerivesFrom` | Need, risk, threat, or other driver | Requirement | This requirement exists because of this driver |
 | `satisfy` (native) | Requirement | Design element | This design element satisfies the obligation |
 | `Mitigates` | Risk control | Hazard or vulnerability | This control reduces this risk item (`mitigationKind`) |

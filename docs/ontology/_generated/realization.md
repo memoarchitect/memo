@@ -26,7 +26,7 @@ Each arrow is one relationship, from its source end to its target end. A grey bo
 
 ```mermaid
 flowchart LR
-  SoftwareModule["SoftwareModule"]:::other
+  SoftwareElement["SoftwareElement"]:::other
   SoftwareDeploymentUnit["SoftwareDeploymentUnit"]
   LogicalComponent["LogicalComponent"]:::other
   MemoPart["MemoPart"]:::other
@@ -40,7 +40,7 @@ flowchart LR
   FlowSpecification["FlowSpecification"]
   PhysicalPort["PhysicalPort"]
   anyElement["any element"]:::other
-  SoftwareModule -->|BuildsInto| SoftwareDeploymentUnit
+  SoftwareElement -->|BuildsInto| SoftwareDeploymentUnit
   LogicalComponent -->|RealizedBy| MemoPart
   SoftwareDeploymentUnit -->|DeploysTo| ProcessingNode
   ProcessingNode -->|ProvidesEnvironment| RuntimeEnvironment
@@ -57,7 +57,7 @@ flowchart LR
 
 | Relationship | From | To | What it says |
 | --- | --- | --- | --- |
-| [`BuildsInto`](../sysml-api/architecture/realization/deployment/memo_deployment.md#buildsinto) | [`SoftwareModule`](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#softwaremodule) | [`SoftwareDeploymentUnit`](../sysml-api/architecture/realization/deployment/memo_deployment.md#softwaredeploymentunit) | Typed relationship from `SoftwareModule` to `SoftwareDeploymentUnit`. |
+| [`BuildsInto`](../sysml-api/architecture/realization/deployment/memo_deployment.md#buildsinto) | [`SoftwareElement`](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#softwareelement) | [`SoftwareDeploymentUnit`](../sysml-api/architecture/realization/deployment/memo_deployment.md#softwaredeploymentunit) | Typed relationship from `SoftwareElement` to `SoftwareDeploymentUnit`. |
 | [`RealizedBy`](../sysml-api/architecture/realization/deployment/memo_deployment.md#realizedby) | [`LogicalComponent`](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalcomponent) | [`MemoPart`](../sysml-api/core/common/memo_common.md#memopart) | Typed relationship from `LogicalComponent` to `MemoPart`. |
 | [`DeploysTo`](../sysml-api/architecture/realization/deployment/memo_deployment.md#deploysto) | [`SoftwareDeploymentUnit`](../sysml-api/architecture/realization/deployment/memo_deployment.md#softwaredeploymentunit) | [`ProcessingNode`](../sysml-api/architecture/realization/physical/memo_physical_architecture.md#processingnode) | Written `allocation x : DeploysTo allocate a to b;`. |
 | [`ProvidesEnvironment`](../sysml-api/architecture/realization/deployment/memo_deployment.md#providesenvironment) | [`ProcessingNode`](../sysml-api/architecture/realization/physical/memo_physical_architecture.md#processingnode) | [`RuntimeEnvironment`](../sysml-api/architecture/realization/deployment/memo_deployment.md#runtimeenvironment) | Typed relationship from `ProcessingNode` to `RuntimeEnvironment`. |

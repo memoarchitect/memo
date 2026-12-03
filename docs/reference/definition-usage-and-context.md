@@ -245,6 +245,14 @@ package logical_system {
 }
 ```
 
+A system that a system of systems uses as a constituent may instead keep its
+definition in its own package. Such a system is developed and released on its
+own, and a pinned build of a system-of-systems version lays each system's folder
+from the commit of that system's release, so the definition has to live with
+the rest of the system it defines. `robot-cell-family` does this:
+`NavigationSystem`, `ManipulatorSystem` and `PerceptionSystem` each sit in their
+own system's package, and only `RoboticCell` names them together.
+
 A usage typed by the kind itself — `part pump : System;` — is valid SysML, but
 it names a product the model never defines: no workspace starts at it and
 nothing else can be typed by it. Declare the definition and type the usage by
@@ -254,7 +262,7 @@ Three rules check this, as warnings a methodology can tailor:
 
 | Rule | Checks |
 |---|---|
-| `CR-ONT-106` | every `System` and `SystemOfSystems` definition is in the same package |
+| `CR-ONT-106` | every `System` and `SystemOfSystems` definition is in the same package, except a system a system of systems uses as a constituent |
 | `CR-ONT-107` | no usage is typed by `System` itself |
 | `CR-ONT-108` | no usage is typed by `SystemOfSystems` itself |
 

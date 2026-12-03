@@ -432,6 +432,16 @@ package memo_core_enumerations {
         enum recommended;
         enum bestPractice;
     }
+    // The one action a finding offers to clear itself, from those Architect
+    // has. A rule that names none offers to open the element.
+    enum def RuleFixKind {
+        enum placeUnder;
+        enum allocateTo;
+        enum realizeBy;
+        enum makePrecise;
+        enum yesNo;
+        enum createAndLink;
+    }
     // How a relation places elements in a workspace; see
     // memo_core_relationships_workspace_membership.
     enum def WorkspaceMembershipKind {

@@ -27,7 +27,7 @@ package memo_methodology_profiles {
     private import memo_core_common::*;
     part mdCoreLibrary : MethodologyLibrary {
         @MemoIdentity { :>> providedId = "METHLIB-001"; :>> label = "MedicalDeviceMethodologyLibrary"; }
-        attribute :>> version = "0.24.0";
+        attribute :>> version = "0.25.0";
         attribute :>> domain = "medical device modeling";
         doc /* Methodology layer for selecting, restricting, sequencing, tailoring, and lightly extending use of the medical-device ontology. */
     }
@@ -48,7 +48,7 @@ package memo_methodology_profiles {
     // second scope authority.
     part mdDefaultDefinition : MethodologyDefinition {
         @MemoIdentity { :>> providedId = "METH-MD-DEFAULT"; :>> label = "MedicalDeviceDefault"; }
-        attribute :>> version = "0.24.0";
+        attribute :>> version = "0.25.0";
         attribute :>> domain = "medical device modeling";
         doc /* MEMO default medical-device methodology. Selects every layer, discipline, standard, artifact kind, and viewpoint the resolved ontology and extension packages provide. */
         attribute :>> scopeMode = ScopeModeKind::allAvailable;
@@ -272,6 +272,8 @@ package memo_methodology_profiles {
         attribute :>> entryCriteria = "The family is chosen.";
         attribute :>> exitCriteria = "The system of systems and its constituent systems are declared.";
     }
+    // Where the systems are defined is this step's work (CR-ONT-106, 107, 108), so Context lists those rules.
+    #DoneWhen dependency from stepSosContext to memo_rules_ontology::SystemDefinitionsInOnePackageRule, memo_rules_ontology::SystemUsageHasDefinitionRule, memo_rules_ontology::SystemOfSystemsUsageHasDefinitionRule;
 
     action stepSosUsers : MethodologyWorkflowStep {
         @MemoIdentity { :>> providedId = "STEP-SOS-02"; :>> label = "Name the users and the people around them"; }
@@ -372,6 +374,7 @@ package memo_methodology_profiles {
         attribute :>> entryCriteria = "Nothing: start here.";
         attribute :>> exitCriteria = "Each place of use is described.";
     }
+    #DoneWhen dependency from stepSysUseContext to memo_rules_ontology::SystemDefinitionsInOnePackageRule, memo_rules_ontology::SystemUsageHasDefinitionRule;
 
     action stepSysOperational : MethodologyWorkflowStep {
         @MemoIdentity { :>> providedId = "STEP-SYS-03"; :>> label = "State what the system is used for"; }
@@ -529,6 +532,8 @@ package memo_methodology_profiles {
         attribute :>> entryCriteria = "Nothing: start here if the software exists.";
         attribute :>> exitCriteria = "The software is declared.";
     }
+    // A logical component realized by something built (CR-ONT-112) is the link Implementation makes, so it lists the rule.
+    #LinkedWhen dependency from stepSysSoftware to memo_rules_ontology::LogicalComponentRealizedRule;
 
     action stepSysHardware : MethodologyWorkflowStep {
         @MemoIdentity { :>> providedId = "STEP-SYS-15"; :>> label = "Realize the components in hardware"; }
@@ -541,6 +546,7 @@ package memo_methodology_profiles {
         attribute :>> entryCriteria = "Nothing: start here if the hardware exists.";
         attribute :>> exitCriteria = "The hardware assemblies are declared.";
     }
+    #LinkedWhen dependency from stepSysHardware to memo_rules_ontology::LogicalComponentRealizedRule;
 
     action stepSysUserInterface : MethodologyWorkflowStep {
         @MemoIdentity { :>> providedId = "STEP-SYS-16"; :>> label = "Lay out the user interface"; }
@@ -565,6 +571,9 @@ package memo_methodology_profiles {
         attribute :>> entryCriteria = "Software and hardware help.";
         attribute :>> exitCriteria = "Each deployment unit is placed.";
     }
+    // What deploys, builds into and hosts (CR-ONT-113, 114, 115) is this step's work, so Realization lists those rules.
+    #DoneWhen dependency from stepSysDeployment to memo_rules_ontology::DeploymentUnitDeployedRule;
+    #LinkedWhen dependency from stepSysDeployment to memo_rules_ontology::SoftwareModuleBuiltRule, memo_rules_ontology::ExecutionPlatformPlacedRule;
 
     action stepSysAssembly : MethodologyWorkflowStep {
         @MemoIdentity { :>> providedId = "STEP-SYS-18"; :>> label = "Place the processing nodes"; }

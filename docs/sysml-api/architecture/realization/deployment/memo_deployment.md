@@ -44,7 +44,7 @@
 | --- | --- | --- | --- |
 | [`SoftwareDeploymentUnit`](#softwaredeploymentunit) | `part def` | Software deployment unit definition specializing `MemoPart`. | `MemoPart` |
 | [`RuntimeEnvironment`](#runtimeenvironment) | `part def` | Runtime environment definition specializing `MemoPart`. | `MemoPart` |
-| [`BuildsInto`](#buildsinto) | `allocation def` | Typed relationship from `SoftwareModule` to `SoftwareDeploymentUnit`. | `MemoRelationship` |
+| [`BuildsInto`](#buildsinto) | `allocation def` | Typed relationship from `SoftwareElement` to `SoftwareDeploymentUnit`. | `MemoRelationship` |
 | [`RealizedBy`](#realizedby) | `allocation def` | Typed relationship from `LogicalComponent` to `MemoPart`. | `MemoRelationship` |
 | [`DeploysTo`](#deploysto) | `allocation def` | Written `allocation x : DeploysTo allocate a to b;`. | `MemoRelationship` |
 | [`ProvidesEnvironment`](#providesenvironment) | `connection def` | Typed relationship from `ProcessingNode` to `RuntimeEnvironment`. | `MemoRelationship` |
@@ -94,7 +94,7 @@ allocation def BuildsInto :> MemoRelationship, Allocations::Allocation
 
 | Property | Value |
 | --- | --- |
-| Description | Typed relationship from `SoftwareModule` to `SoftwareDeploymentUnit`. |
+| Description | Typed relationship from `SoftwareElement` to `SoftwareDeploymentUnit`. |
 | Kind | `allocation def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
@@ -256,9 +256,10 @@ allocation def FlowTraversesBinding :> MemoRelationship, Allocations::Allocation
 ??? code "architecture/realization/deployment/memo_deployment.sysml"
 
     ```sysml
-    // Deployment (allocation) view: SoftwareModule buildsInto SoftwareDeploymentUnit;
-    // SoftwareDeploymentUnit deploysTo ProcessingNode. Software deploys only to capable
-    // execution nodes (rules/crosslayer).
+    // Deployment (allocation) view: SoftwareElement buildsInto SoftwareDeploymentUnit;
+    // SoftwareDeploymentUnit deploysTo ProcessingNode. CR-ONT-113 and CR-ONT-114 report a
+    // unit deployed nowhere and a module built into nothing; nothing checks that a node can
+    // run what is deployed to it.
     //
     // `HostedBy` is NOT part of that chain. It is `processingNode : ProcessingNode
     // -> hostAssembly : PhysicalAssembly`: physical hosting of a node by the
@@ -299,12 +300,14 @@ allocation def FlowTraversesBinding :> MemoRelationship, Allocations::Allocation
             attribute certificationEvidence : String;
         }
 
-        // A module BUILDS INTO a deployment unit: that is an allocation, and the
+        // Software BUILDS INTO a deployment unit: that is an allocation, and the
         // language has one. Rooted like MemoryBinding / ConnectionBinding below,
-        // so the whole deployment family spells allocation the same way.
+        // so the whole deployment family spells allocation the same way. What
+        // builds in is any software element (IEC 62304's software item): a
+        // module, or a runtime component built as itself into the image.
         allocation def BuildsInto :> MemoRelationship, Allocations::Allocation {
             @MemoIdentity { :>> label = "Builds into"; }
-            end module : SoftwareModule :>> source;
+            end softwareItem : SoftwareElement :>> source;
             end deploymentUnit : SoftwareDeploymentUnit :>> target;
         }
         abstract connection buildsIntoLinks : BuildsInto[*];

@@ -30,6 +30,7 @@
 | private | `memo_artifacts_standards_traceability::EnforcesClause` |
 | private | `memo_artifacts_standards_iec_62366_1::*` |
 | private | `memo_artifacts_standards_iso_13485::*` |
+| private | `memo_artifacts_standards_iec_62304::*` |
 
 ## Declarations
 
@@ -50,6 +51,8 @@
 | [`RuntimeTracesToModuleRule`](#runtimetracestomodulerule) | `constraint def` | Constraint that checks runtime traces to module rule. | `MemoConsistencyRule` |
 | [`LogicalRealizedByAllocationRule`](#logicalrealizedbyallocationrule) | `constraint def` | The ontology declares one relation for a logical component and what realizes it: `RealizedBy` in memo_architecture_realization_deployment. The general `#refinement` stays for every other realization, so this rule keeps the logical case to one spelling. | `MemoConsistencyRule` |
 | [`PatientContactCharacterizedRule`](#patientcontactcharacterizedrule) | `constraint def` | Constraint that checks patient contact characterized rule. | `MemoConsistencyRule` |
+| [`PatientContactStatedRule`](#patientcontactstatedrule) | `constraint def` | `patientContact` has no default: "not stated" must never read as "no contact". The question is a finding of its own until it is answered. A warning on every layer: the method can override a rule's severity, but not per layer, so it cannot be an error in Realization alone. | `MemoConsistencyRule` |
+| [`HazardReachesSystemRule`](#hazardreachessystemrule) | `constraint def` | A hazard is analysed for a design: through the trace links (`isTrace`), in either direction, it reaches a function or a part of one of the system's trees, by a risk control implemented there, a requirement satisfied there, a failure mode of a part.… | `MemoConsistencyRule` |
 | [`SafetyCriticalFunctionVerifiedRule`](#safetycriticalfunctionverifiedrule) | `constraint def` | Constraint that checks safety critical function verified rule. | `MemoConsistencyRule` |
 | [`SafetyCriticalStepVerifiedRule`](#safetycriticalstepverifiedrule) | `constraint def` | A flow's step is its own position of a function (`action step :> fn;`), and evidence is scoped to the position: a test of the function, or of another step, does not count for it. So a step whose function is safety-critical needs a verification case of its own.… | `MemoConsistencyRule` |
 | [`CriticalTaskValidatedRule`](#criticaltaskvalidatedrule) | `constraint def` | Constraint that checks critical task validated rule. | `MemoConsistencyRule` |
@@ -70,6 +73,18 @@
 | [`ComponentFunctionAllocatedRule`](#componentfunctionallocatedrule) | `constraint def` | What makes ComponentFunction a definition of its own rather than an enum member on SystemFunction. An enum value cannot change a multiplicity, and "answerable to exactly one component" is the whole content of the concept. | `MemoConsistencyRule` |
 | [`FunctionDecomposesIntoFunctionsRule`](#functiondecomposesintofunctionsrule) | `constraint def` | Constraint that checks function decomposes into functions rule. | `MemoConsistencyRule` |
 | [`SoftwareContainsSoftwareRule`](#softwarecontainssoftwarerule) | `constraint def` | CR-ONT-075 above is this rule for functions; these are the same shape for the other families. The invariant is FAMILY homogeneity, not type homogeneity: a System containing a Subsystem containing a LogicalComponent is correct decomposition even though all three types differ, a… | `MemoConsistencyRule` |
+| [`LogicalComponentPlacedRule`](#logicalcomponentplacedrule) | `constraint def` | Constraint that checks logical component placed rule. | `MemoConsistencyRule` |
+| [`SoftwareElementPlacedRule`](#softwareelementplacedrule) | `constraint def` | Constraint that checks software element placed rule. | `MemoConsistencyRule` |
+| [`PhysicalElementPlacedRule`](#physicalelementplacedrule) | `constraint def` | Constraint that checks physical element placed rule. | `MemoConsistencyRule` |
+| [`LogicalComponentRealizedRule`](#logicalcomponentrealizedrule) | `constraint def` | Constraint that checks logical component realized rule. | `MemoConsistencyRule` |
+| [`SoftwareElementRealizesRule`](#softwareelementrealizesrule) | `constraint def` | The other direction of CR-ONT-112: what is built carries a responsibility of the logical architecture. Judged below a tree root (the root realizes the system itself), on parts only: a port is judged with its part. A UI element is the user interface's, not the software tree's. | `MemoConsistencyRule` |
+| [`PhysicalElementRealizesRule`](#physicalelementrealizesrule) | `constraint def` | Constraint that checks physical element realizes rule. | `MemoConsistencyRule` |
+| [`ImplementationConnectionTypedRule`](#implementationconnectiontypedrule) | `constraint def` | A rough connection is a Logical statement ("these two talk"); between built items it has to say how, with an interface def. The subject is the connection: an untyped one is a ConnectionUsage, named or not. Each end is an implementation part, or a port of one.… | `MemoConsistencyRule` |
+| [`SystemHeldBySystemOfSystemsRule`](#systemheldbysystemofsystemsrule) | `constraint def` | Containment read from the part held, so the finding is on what has to move. A system of systems holds systems; nothing else holds a system or a system of systems, though both are logical components and CR-ONT-078 lets a logical component hold logical components. | `MemoConsistencyRule` |
+| [`UIElementOutsideSoftwareTreeRule`](#uielementoutsidesoftwaretreerule) | `constraint def` | A user interface is a family of its own: its elements sit in a UserInterface or in each other, never in the software tree, though UIElement specializes SoftwareElement and so passes CR-ONT-077. | `MemoConsistencyRule` |
+| [`DeploymentUnitDeployedRule`](#deploymentunitdeployedrule) | `constraint def` | Constraint that checks deployment unit deployed rule. | `MemoConsistencyRule` |
+| [`SoftwareModuleBuiltRule`](#softwaremodulebuiltrule) | `constraint def` | Constraint that checks software module built rule. | `MemoConsistencyRule` |
+| [`ExecutionPlatformPlacedRule`](#executionplatformplacedrule) | `constraint def` | Constraint that checks execution platform placed rule. | `MemoConsistencyRule` |
 | [`LogicalContainsLogicalRule`](#logicalcontainslogicalrule) | `constraint def` | Constraint that checks logical contains logical rule. | `MemoConsistencyRule` |
 | [`PhysicalContainsPhysicalRule`](#physicalcontainsphysicalrule) | `constraint def` | Constraint that checks physical contains physical rule. | `MemoConsistencyRule` |
 | [`ExchangeHasFlowRule`](#exchangehasflowrule) | `constraint def` | An interface is the path between two ports; the flow over it is what moves. This rule asks that a component exchange carries one: a flow whose ends are the exchange's own two ports. The ends are compared as elements (`intersects` matches exact ids), not as names.… | `MemoConsistencyRule` |
@@ -310,6 +325,36 @@ constraint def PatientContactCharacterizedRule :> MemoConsistencyRule
 | Property | Value |
 | --- | --- |
 | Description | Constraint that checks patient contact characterized rule. |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | `MemoConsistencyRule` |
+| Owning package | `memo_rules_ontology` |
+
+
+## PatientContactStatedRule
+
+```sysml
+constraint def PatientContactStatedRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Description | `patientContact` has no default: "not stated" must never read as "no contact". The question is a finding of its own until it is answered. A warning on every layer: the method can override a rule's severity, but not per layer, so it cannot be an error in Realization alone. |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | `MemoConsistencyRule` |
+| Owning package | `memo_rules_ontology` |
+
+
+## HazardReachesSystemRule
+
+```sysml
+constraint def HazardReachesSystemRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Description | A hazard is analysed for a design: through the trace links (`isTrace`), in either direction, it reaches a function or a part of one of the system's trees, by a risk control implemented there, a requirement satisfied there, a failure mode of a part.… |
 | Kind | `constraint def` |
 | Abstract | No |
 | Specializes | `MemoConsistencyRule` |
@@ -610,6 +655,186 @@ constraint def SoftwareContainsSoftwareRule :> MemoConsistencyRule
 | Property | Value |
 | --- | --- |
 | Description | CR-ONT-075 above is this rule for functions; these are the same shape for the other families. The invariant is FAMILY homogeneity, not type homogeneity: a System containing a Subsystem containing a LogicalComponent is correct decomposition even though all three types differ, a… |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | `MemoConsistencyRule` |
+| Owning package | `memo_rules_ontology` |
+
+
+## LogicalComponentPlacedRule
+
+```sysml
+constraint def LogicalComponentPlacedRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Constraint that checks logical component placed rule. |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | `MemoConsistencyRule` |
+| Owning package | `memo_rules_ontology` |
+
+
+## SoftwareElementPlacedRule
+
+```sysml
+constraint def SoftwareElementPlacedRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Constraint that checks software element placed rule. |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | `MemoConsistencyRule` |
+| Owning package | `memo_rules_ontology` |
+
+
+## PhysicalElementPlacedRule
+
+```sysml
+constraint def PhysicalElementPlacedRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Constraint that checks physical element placed rule. |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | `MemoConsistencyRule` |
+| Owning package | `memo_rules_ontology` |
+
+
+## LogicalComponentRealizedRule
+
+```sysml
+constraint def LogicalComponentRealizedRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Constraint that checks logical component realized rule. |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | `MemoConsistencyRule` |
+| Owning package | `memo_rules_ontology` |
+
+
+## SoftwareElementRealizesRule
+
+```sysml
+constraint def SoftwareElementRealizesRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Description | The other direction of CR-ONT-112: what is built carries a responsibility of the logical architecture. Judged below a tree root (the root realizes the system itself), on parts only: a port is judged with its part. A UI element is the user interface's, not the software tree's. |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | `MemoConsistencyRule` |
+| Owning package | `memo_rules_ontology` |
+
+
+## PhysicalElementRealizesRule
+
+```sysml
+constraint def PhysicalElementRealizesRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Constraint that checks physical element realizes rule. |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | `MemoConsistencyRule` |
+| Owning package | `memo_rules_ontology` |
+
+
+## ImplementationConnectionTypedRule
+
+```sysml
+constraint def ImplementationConnectionTypedRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Description | A rough connection is a Logical statement ("these two talk"); between built items it has to say how, with an interface def. The subject is the connection: an untyped one is a ConnectionUsage, named or not. Each end is an implementation part, or a port of one.… |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | `MemoConsistencyRule` |
+| Owning package | `memo_rules_ontology` |
+
+
+## SystemHeldBySystemOfSystemsRule
+
+```sysml
+constraint def SystemHeldBySystemOfSystemsRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Containment read from the part held, so the finding is on what has to move. A system of systems holds systems; nothing else holds a system or a system of systems, though both are logical components and CR-ONT-078 lets a logical component hold logical components. |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | `MemoConsistencyRule` |
+| Owning package | `memo_rules_ontology` |
+
+
+## UIElementOutsideSoftwareTreeRule
+
+```sysml
+constraint def UIElementOutsideSoftwareTreeRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Description | A user interface is a family of its own: its elements sit in a UserInterface or in each other, never in the software tree, though UIElement specializes SoftwareElement and so passes CR-ONT-077. |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | `MemoConsistencyRule` |
+| Owning package | `memo_rules_ontology` |
+
+
+## DeploymentUnitDeployedRule
+
+```sysml
+constraint def DeploymentUnitDeployedRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Constraint that checks deployment unit deployed rule. |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | `MemoConsistencyRule` |
+| Owning package | `memo_rules_ontology` |
+
+
+## SoftwareModuleBuiltRule
+
+```sysml
+constraint def SoftwareModuleBuiltRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Constraint that checks software module built rule. |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | `MemoConsistencyRule` |
+| Owning package | `memo_rules_ontology` |
+
+
+## ExecutionPlatformPlacedRule
+
+```sysml
+constraint def ExecutionPlatformPlacedRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Constraint that checks execution platform placed rule. |
 | Kind | `constraint def` |
 | Abstract | No |
 | Specializes | `MemoConsistencyRule` |
@@ -952,6 +1177,7 @@ constraint def WorkflowRealizesUseCaseOfItsLevelRule :> MemoConsistencyRule
         private import memo_artifacts_standards_traceability::EnforcesClause;
         private import memo_artifacts_standards_iec_62366_1::*;
         private import memo_artifacts_standards_iso_13485::*;
+        private import memo_artifacts_standards_iec_62304::*;
         // ─── Structure ───────────────────────────────────────────────────────
 
         constraint def ContainmentAcyclicRule :> MemoConsistencyRule {
@@ -984,6 +1210,9 @@ constraint def WorkflowRealizesUseCaseOfItsLevelRule :> MemoConsistencyRule
         // them are defined in one package, so one file lists every product and system of systems the
         // model has. A package is declared in exactly one file, so comparing packages compares files.
         // Their usages, subsystems, components and connections stay in the packages that describe them.
+        // A System a SystemOfSystems uses as a constituent is exempt: it is released on its own, and a
+        // pinned build lays each system's folder from that system's own commit (robot-cell-family), so
+        // its definition belongs with the rest of that system.
         // The System and SystemOfSystems extents are compared separately: both kinds specialize
         // LogicalComponent, so neither extent holds the other. A usage carries no `isDefinition`, so
         // the test is `!= 'true'`, never `== 'false'`.
@@ -994,8 +1223,8 @@ constraint def WorkflowRealizesUseCaseOfItsLevelRule :> MemoConsistencyRule
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "System";
             attribute severity = RuleSeverityKind::warning;
-            attribute rationaleText = "Every System and SystemOfSystems definition of a model is declared in one package, so one file lists the products the model describes. Usages, subsystems, components and connections stay in the packages that describe them and import that package.";
-            attribute predicateExpression = "isDefinition != 'true' or (allOfKind('System')->forAll(isDefinition != 'true' or package == subject.package) and allOfKind('SystemOfSystems')->forAll(isDefinition != 'true' or package == subject.package))";
+            attribute rationaleText = "Every System and SystemOfSystems definition of a model is declared in one package, so one file lists the products the model describes. A System that a SystemOfSystems uses as a constituent is the exception: it is developed and released on its own, so its definition stays in its own package with the rest of that system. Usages, subsystems, components and connections stay in the packages that describe them and import that package.";
+            attribute predicateExpression = "isDefinition != 'true' or typedUsages->exists(owningType->exists(conformsTo(SystemOfSystems))) or (allOfKind('System')->forAll(isDefinition != 'true' or typedUsages->exists(owningType->exists(conformsTo(SystemOfSystems))) or package == subject.package) and allOfKind('SystemOfSystems')->forAll(isDefinition != 'true' or package == subject.package))";
             constraint { true }
         }
         // A usage typed by the System or SystemOfSystems kind itself states a system the model never
@@ -1166,8 +1395,9 @@ constraint def WorkflowRealizesUseCaseOfItsLevelRule :> MemoConsistencyRule
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "SoftwareComponent";
             attribute severity = RuleSeverityKind::warning;
-            attribute rationaleText = "Every runtime component must trace to a module-view definition (Realizes).";
-            attribute predicateExpression = "realizes->size() >= 1";
+            attribute rationaleText = "Every runtime software component traces to what it realizes: a module-view definition (Realizes), or a logical component it realizes (Realized by).";
+            attribute predicateExpression = "realizes->size() >= 1 or upstream(realizedBy)->exists(conformsTo(LogicalComponent))";
+            attribute fix = RuleFixKind::realizeBy;
             constraint { true }
         }
         // The ontology declares one relation for a logical component and what realizes it:
@@ -1192,11 +1422,48 @@ constraint def WorkflowRealizesUseCaseOfItsLevelRule :> MemoConsistencyRule
             attribute appliesTo = "PhysicalComponent";
             attribute severity = RuleSeverityKind::error;
             attribute rationaleText = "Patient-contact components must identify contact nature and duration (ISO 10993-1).";
-            attribute predicateExpression = "patientContact == false or (contactNature != '' and contactDuration != '')";
+            // Judged only when the answer is yes. An unstated answer is CR-ONT-116's: it is
+            // not "no contact", and not yet a missing contact detail either.
+            attribute predicateExpression = "patientContact != true or (contactNature != '' and contactDuration != '')";
+            constraint { true }
+        }
+        // `patientContact` has no default: "not stated" must never read as "no contact". The
+        // question is a finding of its own until it is answered. A warning on every layer: the
+        // method can override a rule's severity, but not per layer, so it cannot be an error in
+        // Realization alone.
+        constraint def PatientContactStatedRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-116"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::medicalDevice;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "PhysicalComponent";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "Say whether the part touches a patient. Biological evaluation starts from which parts contact the patient (ISO 10993-1), and an unstated answer is not a no.";
+            attribute predicateExpression = "isDefinition == 'true' or patientContact == true or patientContact == false";
+            attribute fix = RuleFixKind::yesNo;
             constraint { true }
         }
 
         // ─── Assurance coverage ──────────────────────────────────────────────
+
+        // A hazard is analysed for a design: through the trace links (`isTrace`), in either direction,
+        // it reaches a function or a part of one of the system's trees, by a risk control implemented
+        // there, a requirement satisfied there, a failure mode of a part. Being scoped to a system
+        // (`ScopedTo`) says which system's analysis it is in, not what in the design it concerns, so it
+        // does not count. No standard clause is recorded: ISO 14971's subclause was not confirmed
+        // against the standard's text.
+        constraint def HazardReachesSystemRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-120"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::medicalDevice;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "Hazard";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A hazard is tied, through its chain of trace links, to a function or part of the system it concerns. A chain tied to nothing in the system is analysis of no design.";
+            attribute predicateExpression = "traced()->exists(conformsTo(MemoFunction) or conformsTo(LogicalComponent) or conformsTo(SoftwareElement) or conformsTo(PhysicalElement))";
+            constraint { true }
+        }
+
 
         constraint def SafetyCriticalFunctionVerifiedRule :> MemoConsistencyRule {
             @MemoIdentity { :>> providedId = "CR-ONT-040"; }
@@ -1214,7 +1481,8 @@ constraint def WorkflowRealizesUseCaseOfItsLevelRule :> MemoConsistencyRule
         // A flow's step is its own position of a function (`action step :> fn;`), and evidence is scoped to
         // the position: a test of the function, or of another step, does not count for it. So a step whose
         // function is safety-critical needs a verification case of its own. The step reaches its function
-        // through the `subsets` edge.
+        // through the `subsets` edge. A step is written typed (`: SystemFunction :> fn`) or by subsetting alone;
+        // both are action usages, and only a step is a subject.
         constraint def SafetyCriticalStepVerifiedRule :> MemoConsistencyRule {
             @MemoIdentity { :>> providedId = "CR-ONT-091"; }
             attribute tailoring = RuleTailoringKind::assurance;
@@ -1223,7 +1491,9 @@ constraint def WorkflowRealizesUseCaseOfItsLevelRule :> MemoConsistencyRule
             attribute appliesTo = "ActionUsage";
             attribute severity = RuleSeverityKind::warning;
             attribute rationaleText = "A step of a flow whose function is safety-critical (criticality high or catastrophic) must trace to a verification case of its own; a test of the function or of another step does not cover it.";
+            attribute subjectCondition = "downstream(subsets)->exists(conformsTo(MemoFunction))";
             attribute predicateExpression = "not(downstream(subsets)->exists(criticality == 'high' or criticality == 'catastrophic')) or verifiedBy->size() >= 1";
+            attribute fix = RuleFixKind::createAndLink;
             constraint { true }
         }
         #EnforcesClause dependency from SafetyCriticalStepVerifiedRule to iso13485::iso13485Clause7::iso13485Clause7_3::iso13485Clause7_3_6;
@@ -1494,6 +1764,170 @@ constraint def WorkflowRealizesUseCaseOfItsLevelRule :> MemoConsistencyRule
             attribute severity = RuleSeverityKind::error;
             attribute rationaleText = "Software contains software. A software element containing a logical or physical one is realization, not containment — that is a refinement dependency.";
             attribute predicateExpression = "downstream(composes)->forAll(construct == 'port' or construct == 'package' or conformsTo(SoftwareElement))";
+            constraint { true }
+        }
+        constraint def LogicalComponentPlacedRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-109"; }
+            attribute tailoring = RuleTailoringKind::methodology;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "LogicalComponent";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "The logical architecture is one tree: every logical component is a part of a system or of another logical component, up to the system. A component declared on its own belongs to no system, so nothing reads it as part of the architecture. Place it under the part it belongs to.";
+            attribute predicateExpression = "isDefinition == 'true' or conformsTo(System) or conformsTo(SystemOfSystems) or upstream(composes)->exists(conformsTo(LogicalComponent))";
+            attribute fix = RuleFixKind::placeUnder;
+            constraint { true }
+        }
+        constraint def SoftwareElementPlacedRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-110"; }
+            attribute tailoring = RuleTailoringKind::methodology;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "SoftwareElement";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "The software architecture is one tree per system: every software part is a part of another software element, up to a root that realizes the system. A software part declared on its own belongs to no system, so nothing reads it as part of the product. Place it under the part it belongs to. A UI element is placed in the user interface's own structure, not here.";
+            attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or conformsTo(UIElement) or upstream(composes)->exists(conformsTo(SoftwareElement)) or upstream(realizedBy)->exists(conformsTo(System) or conformsTo(SystemOfSystems))";
+            attribute fix = RuleFixKind::placeUnder;
+            constraint { true }
+        }
+        constraint def PhysicalElementPlacedRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-111"; }
+            attribute tailoring = RuleTailoringKind::methodology;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "PhysicalElement";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "The hardware architecture is one tree per system: every physical part is a part of another physical element, up to a root that realizes the system. A physical part declared on its own belongs to no system, so nothing reads it as part of the product. Place it under the part it belongs to. A processing node or memory device is placed by deployment, in Realization, not here.";
+            attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or conformsTo(ProcessingNode) or conformsTo(MemoryDevice) or upstream(composes)->exists(conformsTo(PhysicalElement)) or upstream(realizedBy)->exists(conformsTo(System) or conformsTo(SystemOfSystems))";
+            attribute fix = RuleFixKind::placeUnder;
+            constraint { true }
+        }
+        constraint def LogicalComponentRealizedRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-112"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "LogicalComponent";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "Each logical component is realized by something that is built: a software or physical part names it as what it realizes. A component nothing realizes is a responsibility no implementation carries. A component made of components is realized through them, and each of them is judged.";
+            attribute predicateExpression = "isDefinition == 'true' or conformsTo(System) or conformsTo(SystemOfSystems) or downstream(realizedBy)->notEmpty() or downstream(composes)->exists(conformsTo(LogicalComponent))";
+            attribute fix = RuleFixKind::realizeBy;
+            constraint { true }
+        }
+        // The other direction of CR-ONT-112: what is built carries a responsibility of the logical
+        // architecture. Judged below a tree root (the root realizes the system itself), on parts
+        // only: a port is judged with its part. A UI element is the user interface's, not the
+        // software tree's.
+        constraint def SoftwareElementRealizesRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-117"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "SoftwareElement";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "Each software item below its tree's root realizes a logical component: the architecture shows which part of the design every built item carries. One that realizes nothing is built for no stated reason.";
+            attribute subjectCondition = "isDefinition != 'true' and construct == 'part' and not(conformsTo(UIElement)) and upstream(composes)->exists(conformsTo(SoftwareElement))";
+            attribute predicateExpression = "upstream(realizedBy)->exists(conformsTo(LogicalComponent))";
+            attribute fix = RuleFixKind::realizeBy;
+            constraint { true }
+        }
+        #EnforcesClause dependency from SoftwareElementRealizesRule to iec62304::iec62304Clause5::iec62304Clause5_3::iec62304Clause5_3_1;
+        constraint def PhysicalElementRealizesRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-118"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "PhysicalElement";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "Each hardware item below its tree's root realizes a logical component: the architecture shows which part of the design every built item carries. One that realizes nothing is built for no stated reason.";
+            attribute subjectCondition = "isDefinition != 'true' and construct == 'part' and upstream(composes)->exists(conformsTo(PhysicalElement))";
+            attribute predicateExpression = "upstream(realizedBy)->exists(conformsTo(LogicalComponent))";
+            attribute fix = RuleFixKind::realizeBy;
+            constraint { true }
+        }
+        // A rough connection is a Logical statement ("these two talk"); between built items it has
+        // to say how, with an interface def. The subject is the connection: an untyped one is a
+        // ConnectionUsage, named or not. Each end is an implementation part, or a port of one. A
+        // warning on every layer: the method overrides severity per rule, not per layer.
+        constraint def ImplementationConnectionTypedRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-119"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::medicalDevice;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "ConnectionUsage";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A connection between two implementation items is an interface typed by an interface def, so what passes between them is specified. An untyped connection says only that they are connected.";
+            attribute subjectCondition = "sourceEnd->exists(conformsTo(SoftwareElement) or conformsTo(PhysicalElement) or (construct == 'port' and owningType->exists(conformsTo(SoftwareElement) or conformsTo(PhysicalElement)))) and targetEnd->exists(conformsTo(SoftwareElement) or conformsTo(PhysicalElement) or (construct == 'port' and owningType->exists(conformsTo(SoftwareElement) or conformsTo(PhysicalElement))))";
+            attribute predicateExpression = "construct == 'interface'";
+            attribute fix = RuleFixKind::makePrecise;
+            constraint { true }
+        }
+        #EnforcesClause dependency from ImplementationConnectionTypedRule to iec62304::iec62304Clause5::iec62304Clause5_3::iec62304Clause5_3_2;
+        // Containment read from the part held, so the finding is on what has to move. A system of
+        // systems holds systems; nothing else holds a system or a system of systems, though both are
+        // logical components and CR-ONT-078 lets a logical component hold logical components.
+        constraint def SystemHeldBySystemOfSystemsRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-121"; }
+            attribute tailoring = RuleTailoringKind::invariant;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "LogicalComponent";
+            attribute severity = RuleSeverityKind::error;
+            attribute rationaleText = "A system or a system of systems is held only by a system of systems. A component that holds a system makes the system a part of the component, the wrong way round.";
+            attribute subjectCondition = "conformsTo(System) or conformsTo(SystemOfSystems)";
+            attribute predicateExpression = "owningType->forAll(not(conformsTo(LogicalComponent)) or conformsTo(SystemOfSystems))";
+            attribute fix = RuleFixKind::placeUnder;
+            constraint { true }
+        }
+        // A user interface is a family of its own: its elements sit in a UserInterface or in each
+        // other, never in the software tree, though UIElement specializes SoftwareElement and so
+        // passes CR-ONT-077.
+        constraint def UIElementOutsideSoftwareTreeRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-122"; }
+            attribute tailoring = RuleTailoringKind::invariant;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "UIElement";
+            attribute severity = RuleSeverityKind::error;
+            attribute rationaleText = "A user-interface element is placed in a user interface or in another user-interface element, not in the software tree.";
+            attribute predicateExpression = "owningType->forAll(conformsTo(UIElement) or not(conformsTo(SoftwareElement)))";
+            attribute fix = RuleFixKind::placeUnder;
+            constraint { true }
+        }
+        constraint def DeploymentUnitDeployedRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-113"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "SoftwareDeploymentUnit";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "Each software deployment unit is deployed to a processing node. A unit deployed nowhere is software the product ships without saying what it runs on.";
+            attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or downstream(deploysTo)->notEmpty()";
+            attribute fix = RuleFixKind::allocateTo;
+            constraint { true }
+        }
+        constraint def SoftwareModuleBuiltRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-114"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "SoftwareModule";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "Each software module is built into a deployment unit, itself or through the module it is part of: building a module builds its parts. A module built into nothing is code no released unit contains.";
+            attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or downstream(buildsInto)->notEmpty() or upstream(composes)->exists(conformsTo(SoftwareModule) and downstream(buildsInto)->notEmpty())";
+            attribute fix = RuleFixKind::allocateTo;
+            constraint { true }
+        }
+        constraint def ExecutionPlatformPlacedRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-115"; }
+            attribute tailoring = RuleTailoringKind::methodology;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "PhysicalElement";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A processing node or memory device is part of a physical element, or hosted by one: the board it is mounted on. One that is neither is hardware the product never says it carries. A cloud server is hosted outside the product and is exempt.";
+            attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or not(conformsTo(ProcessingNode) or conformsTo(MemoryDevice)) or attributes.nodeKind == 'ProcessingNodeKind::cloudServer' or upstream(composes)->exists(conformsTo(PhysicalElement)) or downstream(hostedBy)->exists(conformsTo(PhysicalElement))";
+            attribute fix = RuleFixKind::allocateTo;
             constraint { true }
         }
         constraint def LogicalContainsLogicalRule :> MemoConsistencyRule {

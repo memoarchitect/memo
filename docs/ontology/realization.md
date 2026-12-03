@@ -28,12 +28,12 @@ are collected in [Reading the notation](../tutorials/hardware/00-reading-the-not
 ## Building it up
 ### Step 1 · The deployment chain
 
-[![Step 1: SoftwareModule BuildsInto SoftwareDeploymentUnit, DeploysTo ProcessingNode, HostedBy HardwareAssembly](../assets/ontology/realization-step1.svg){ .memo-presentation-graphic }](../assets/ontology/realization-step1.svg){ title="Open full size" }
+[![Step 1: a software item (here a SoftwareModule) BuildsInto SoftwareDeploymentUnit, DeploysTo ProcessingNode, HostedBy HardwareAssembly](../assets/ontology/realization-step1.svg){ .memo-presentation-graphic }](../assets/ontology/realization-step1.svg){ title="Open full size" }
 
 A `SoftwareDeploymentUnit` is what is actually deployed, such as a firmware
 image. A `ProcessingNode` is a processor that software runs on. The chain is a
 sequence of typed native allocations, each a SysML `allocation` with a MEMO
-definition: software modules build into a unit (`BuildsInto`), the unit deploys
+definition: software items build into a unit (`BuildsInto`), the unit deploys
 to a processing node (`DeploysTo`, whose `deploymentKind` says how: native,
 containerised, cloud-hosted, embedded, or partitioned), and the node is hosted
 by the board it is mounted on (`HostedBy`, from Core). Each allocation's ends
@@ -163,7 +163,7 @@ allocation : BuildsInto allocate firmware.rtosKernel to firmwareImage;
 
 - **Notation.** `allocation : BuildsInto` declares an unnamed allocation defined by MEMO's `BuildsInto`; `allocate a to b` gives its two ends, source first.
 - **What it says.** The SpO2 module and the kernel are built into the image.
-- **Why.** A module building into an image is an allocation, and SysML has one; `BuildsInto` only fixes its end types, so a runtime task in place of a module is reported.
+- **Why.** A software item building into an image is an allocation, and SysML has one; `BuildsInto` only fixes its end types. Its source is any `SoftwareElement`, IEC 62304's software item: a module, or a runtime component that is built as one, so something that is not software in its place is reported.
 
 ```sysml
 part mcu : ProcessingNode {
@@ -871,7 +871,7 @@ attribute :>> direction = DirectionKind::output;
 
 - **Notation.** `attribute :>>` redefines an attribute the type declares and gives it a value.
 - **What it says.** Seen from its source end, the link is an output.
-- **Why.** CR-MED-050 asks every interface to state a direction, although the ports already say it. MEMO does not define from which end the value is read (gpca reads it from the device boundary, `input` meaning into the device); this example states it from the sending end. Nothing checks that it agrees with the ports.
+- **Why.** Optional, and no rule asks for it: the ports already say which way the link runs, and AR-EXCH-002 checks the link against them. MEMO does not define from which end this value is read (gpca reads it from the device boundary, `input` meaning into the device); this example states it from the sending end. Nothing checks that it agrees with the ports.
 
 ```sysml
 }
@@ -910,7 +910,7 @@ allocation : ConnectionBinding allocate spiLink to mainBoard.spiTraces;
 
 ## Where it leads
 
-- **Up to [Implementation](implementation.md):** software modules build into units (`BuildsInto`), and runtime software components bind to memory (`MemoryBinding`).
+- **Up to [Implementation](implementation.md):** software items build into units (`BuildsInto`), and runtime software components bind to memory (`MemoryBinding`).
 - **Up to [Logical](logical.md):** a component exchange is bound to the network medium that carries it (`ConnectionBinding`); see step 4 for why the example does not do it yet.
 - **Across to assurance:** an end-to-end flow is where latency, fault-propagation and security claims from the assurance disciplines are checked against the deployed structure.
 
@@ -922,7 +922,6 @@ compilers, to confirm `memo validate` reports it:
 | Mistake | Reported by |
 |---|---|
 | an allocation whose end is the wrong kind of element: a task built into an image, an image deployed to a board, an interface bound to something not physical | `memo validate`'s relation end check |
-| an interface that states no direction | CR-MED-050 |
 | an interface or flow that leaves an `in` port or enters an `out` port | AR-EXCH-002 |
 | anything not physical inside a node or a board | CR-ONT-079 |
 | a deployment unit deployed to no node | CR-ONT-113 |
@@ -1098,7 +1097,7 @@ AADL-style analysis.
 **Within the layer.** The deployment chain is a sequence of typed native
 allocations:
 
-- software modules build into a deployment unit (`allocation … : BuildsInto`);
+- software items, modules or runtime components, build into a deployment unit (`allocation … : BuildsInto`);
 - the unit deploys to a processing node (`allocation … : DeploysTo`);
 - the node is hosted by its board (`allocation … : HostedBy`, from Core).
 

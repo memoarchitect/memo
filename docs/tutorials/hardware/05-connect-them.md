@@ -112,7 +112,7 @@ attribute :>> direction = DirectionKind::inputOutput;
 
 - **Notation.** `DirectionKind::inputOutput` is an enumeration value: `::` picks the member `inputOutput` of the enumeration `DirectionKind`.
 - **What it says.** Traffic crosses the interface both ways.
-- **Why.** The ports already have directions, pin by pin; this states the interface's direction as a whole, for integration analysis, and MEMO's rule CR-MED-050 asks every interface for it. MEMO accepts only the qualified spelling, because a bare `inputOutput` could belong to another enumeration.
+- **Why.** The ports already have directions, pin by pin; this states the interface's direction as a whole, for integration analysis. It is optional: no rule asks for it, since the ports already say it. MEMO accepts only the qualified spelling, because a bare `inputOutput` could belong to another enumeration.
 
 ```sysml
 }

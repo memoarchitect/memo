@@ -1377,7 +1377,7 @@ ref :>> inventoriedElement = firmware.rtosKernel;
 
 - **Up to [Logical](logical.md):** a logical component is allocated to the implementation element that realizes it, `allocation : RealizedBy allocate <logical> to <implementation>`.
 - **Up to [Functional](functional.md) and [Operational](operational.md):** a `UIAction` `perform`s a function, an interaction flow serves a use case (`FlowServesUseCase`), and the interface supports operational tasks with a native `dependency`.
-- **Down to [Realization](realization.md):** modules build into deployment units (`BuildsInto`), runtime components bind to memory (`MemoryBinding`), and exchanges bind to a network medium (`ConnectionBinding`).
+- **Down to [Realization](realization.md):** software items build into deployment units (`BuildsInto`), runtime components bind to memory (`MemoryBinding`), and exchanges bind to a network medium (`ConnectionBinding`).
 - **Across to assurance:** a risk control is implemented by an implementation element (`ControlImplementedBy`), and a use error happens at an element (`ErrorAtElement`) ([Safety and risk](safety-risk.md), [Human factors](human-factors.md)).
 
 ## Rules that check this layer

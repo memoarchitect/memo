@@ -664,6 +664,7 @@ Element definitions declared in `src/`, excluding relationships, enumerations, a
 | --- | --- | --- | --- |
 | [`EnumRendering`](viewpoints/rendering/memo_rendering.md#enumrendering) | `part def` | The display identity of one enumeration value. `enumValue` is the FULLY QUALIFIED value as the model stores it ("StatusKind::tbd"), which is the only spelling that identifies a member unambiguously.… | [`viewpoints/rendering/memo_rendering.sysml`](viewpoints/rendering/memo_rendering.md) |
 | [`ExplorerClassification`](viewpoints/rendering/memo_rendering.md#explorerclassification) | `part def` | Where a source namespace's kinds appear in the Model Explorer tree. `sourceNamespace` names the ontology namespace or kind group the classification applies to; `explorerDomain` and `explorerGroup` name its place in MEMO's V-model taxonomy. | [`viewpoints/rendering/memo_rendering.sysml`](viewpoints/rendering/memo_rendering.md) |
+| [`KindRendering`](viewpoints/rendering/memo_rendering.md#kindrendering) | `part def` | The colour every view and every application draws one kind of element in. A kind with no `KindRendering` of its own takes its supertype's, so colouring a family's root colours the family.… | [`viewpoints/rendering/memo_rendering.sysml`](viewpoints/rendering/memo_rendering.md) |
 | [`LayerRendering`](viewpoints/rendering/memo_rendering.md#layerrendering) | `part def` | The presentation identity of one architecture layer. | [`viewpoints/rendering/memo_rendering.sysml`](viewpoints/rendering/memo_rendering.md) |
 
 
