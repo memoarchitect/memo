@@ -1,78 +1,21 @@
-# Tutorials
+# Worked examples
 
-Learning-oriented material: pages you read to acquire skill, not to look
-something up. There are two kinds here, and the difference matters.
+These pages explain models included in the repository. Choose the modeling problem you want to study. Each example identifies the elements it uses and links to its source.
 
-| | Read it when | What it does |
-| --- | --- | --- |
-| **Lessons** | You have never built a MEMO model | Takes you by the hand. You type, and something works at the end |
-| **Worked examples** | You want to see a real model of a device like yours | Explains a model that already exists, so you can read it and borrow from it |
+| Example | What to study |
+| --- | --- |
+| [Temperature alarm](temperature-alarm.md) | An alarm task connected to its detection function, risk control and verification |
+| [Manual surgical instrument](manual-surgical-instrument.md) | Mechanical decomposition and patient contact |
+| [Reusable instrument](reusable-instrument.md) | Cleaning, inspection and reprocessing |
+| [Gastric bypass variants](gastric-bypass-variants.md) | Comparing platforms, procedure estimates and trade studies |
+| [Functional, logical, physical](functional-logical-physical.md) | A logical component realized by software and mechanics |
+| [Software-only medical device](software-only-medical-device.md) | Software architecture and its execution context |
+| [Embedded infusion pump](embedded-infusion-pump.md) | Software modules, runtime components and deployment |
+| [Connected patient monitor](connected-patient-monitor.md) | Interfaces, trust boundaries and cybersecurity |
+| [IVD laboratory system](ivd-laboratory-system.md) | Material, fluid and coded-measurement flows |
+| [Surgical robot](surgical-robot.md) | Independent channels and interlocks |
+| [Multidimensional layers](multidimensional-layers.md) | Presenting the same component in different views |
+| [Standard SysML diagram samples](sysml-diagram-samples.md) | Selecting a standard SysML v2 view kind |
 
-A lesson guarantees an outcome. A worked example does not ask you to build
-anything — it shows you a finished model and explains the choices in it.
-
-## Lessons
-
-Start here if you are new.
-
-1. [Your first model: temperature alarm](../tutorials/first-model.md) — one
-   connected slice from clinical need to verification evidence, in about
-   twenty minutes. Assumes nothing.
-2. [Surgical workflow modelling](surgical-closure-workflow.md) — a
-   sleeve-gastrectomy workflow, its scenarios, and scenario-owned activities.
-
-## Worked examples
-
-Each one is a real model in this repository. Read them by the question they
-answer, not in order.
-
-**Small and focused**
-
-- [Temperature Alarm](temperature-alarm.md) — one complete safety and evidence thread.
-- [Manual Surgical Instrument](manual-surgical-instrument.md) — a deliberately simple mechanical device.
-
-**Connecting behavior to structure**
-
-- [Reusable Instrument](reusable-instrument.md) — cleaning, inspection, and reprocessing.
-- [Gastric Bypass Variants](gastric-bypass-variants.md) — one goal on three platforms: levels, variants, roll-ups and a trade study.
-- [Functional, Logical, Physical](functional-logical-physical.md) — realization as a graph, not a pipeline.
-- [Software-Only Medical Device](software-only-medical-device.md) — omits physical layers where they do not apply.
-
-**Complete systems**
-
-- [Embedded Infusion Pump](embedded-infusion-pump.md) — module, runtime, and deployment detail.
-- [Connected Patient Monitor](connected-patient-monitor.md) — interfaces, trust boundaries, cybersecurity.
-- [IVD Laboratory System](ivd-laboratory-system.md) — material, fluid, and coded-measurement flows.
-- [Surgical Robot](surgical-robot.md) — channels, independence, and interlocks.
-
-**Modelling technique**
-
-- [Multidimensional Layers](multidimensional-layers.md) — one component as one record, shown in several views.
-- [Standard SysML Diagram Samples](sysml-diagram-samples.md) — one view per standard SysML v2 view kind.
-
-## How to read any of them
-
-Where a product has behavior, read its model in this order:
-
-1. Find the `UseCase` — the goal of the work being modelled.
-2. Find the workflow or workflows that support it.
-3. Select one scenario; this is the operational path being analysed.
-4. Follow the scenario's activities into functional flows and functions.
-5. Follow functions into requirements, risks and controls, architecture, V&V,
-   and evidence.
-
-[Scenario-driven modeling](../what/index.md#scenario-driven-modeling)
-explains that order.
-
-## Partial on purpose
-
-Most of these examples populate two or three layers, not all of them. A manual
-instrument has no software architecture, while a software-only system has no
-physical architecture.
-
-Each page ends with **Where this sits in MEMO** — the layers it populates, the
-layers it deliberately skips, and the types it uses.
-
-For a device modelled all the way through, read the
-[GPCA Pump case study](../case-studies/gpca/index.md): every layer populated,
-documented as an ISO/IEC/IEEE 42010 architecture description.
+For instructions on building a model, use the [tutorials](../tutorials/index.md).
+The [GPCA case study](../case-studies/gpca/index.md) covers a larger model, its source material and review views.

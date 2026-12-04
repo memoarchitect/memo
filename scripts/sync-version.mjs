@@ -48,6 +48,8 @@ if (packageName === '@memoarchitect/ontology') {
     'src/methodology/profiles/memo_profiles.sysml',
   ]) replace(path, /^(\s+attribute :>> version = ")[^"]+(";)$/gm, `$1${version}$2`);
   replace('README.md', /@memoarchitect\/ontology@\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?/g, `@memoarchitect/ontology@${version}`);
+  replace('docs/index.md', /^\*\*Current release: [^\n]+$/m,
+    `**Current release: ${version}** · [Release notes](release-notes.md#${version.replaceAll('.', '')}) · [npm package](https://www.npmjs.com/package/@memoarchitect/ontology/v/${version})`);
 } else if (packageName === '@memoarchitect/tools') {
   replace('README.md', /memo-tools \d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?/g, `memo-tools ${version}`);
 } else if (packageName === '@memoarchitect/architect') {

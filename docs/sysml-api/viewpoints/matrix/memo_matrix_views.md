@@ -30,14 +30,14 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`MatrixOrderingKind`](#matrixorderingkind) | `enum def` | Controlled values for matrix ordering: `natural`, `kind`, `partition`, `cluster`. | — |
-| [`MatrixGroupKind`](#matrixgroupkind) | `enum def` | Controlled values for matrix group: `owningPackage`, `memoQuery`, `clusterResult`. | — |
-| [`MemoMatrixAxis`](#memomatrixaxis) | `part def` | Memo matrix axis definition specializing `ViewSelectionQuery`. | `ViewSelectionQuery` |
-| [`MemoMatrixGroup`](#memomatrixgroup) | `part def` | Memo matrix group definition specializing `MemoPart`. | `MemoPart` |
-| [`MemoTraceabilityMatrixView`](#memotraceabilitymatrixview) | `view def` | Memo traceability matrix view definition specializing `MemoDiagramView`. | `MemoDiagramView` |
-| [`MemoDependencyMatrixView`](#memodependencymatrixview) | `view def` | Memo dependency matrix view definition specializing `MemoDiagramView`. | `MemoDiagramView` |
+| Name | SysML kind |
+| --- | --- |
+| [`MatrixOrderingKind`](#matrixorderingkind) | `enum def` |
+| [`MatrixGroupKind`](#matrixgroupkind) | `enum def` |
+| [`MemoMatrixAxis`](#memomatrixaxis) | `part def` |
+| [`MemoMatrixGroup`](#memomatrixgroup) | `part def` |
+| [`MemoTraceabilityMatrixView`](#memotraceabilitymatrixview) | `view def` |
+| [`MemoDependencyMatrixView`](#memodependencymatrixview) | `view def` |
 
 ## MatrixOrderingKind
 

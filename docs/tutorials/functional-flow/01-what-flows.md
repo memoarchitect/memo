@@ -4,9 +4,7 @@
 
 ## The idea
 
-Functions pass things to each other. Before saying who passes what, define the
-things: the photodiode's signal, a verdict on its quality, and the SpO2 reading
-at the end. In SysML v2 something that flows is an **item**.
+Functions pass things to each other. Before you specify the producers and consumers, define the photodiode signal, its quality verdict and the final SpO2 reading. In SysML v2 something that flows is an **item**.
 
 These are definitions you write yourself: MEMO gives you `InterfaceItem`, and
 your items are kinds of it.
@@ -37,7 +35,6 @@ package pulse_oximeter_flow {
 
 ## Line by line
 
-Each line or small group from the code above: its notation, what it says, and why it is written that way. Symbols are collected in [Reading the notation](../hardware/00-reading-the-notation.md).
 
 ```sysml
 package pulse_oximeter_flow {

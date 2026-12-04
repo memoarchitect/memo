@@ -1,19 +1,14 @@
 # Software-Only Medical Device
 
-Use this example for SaMD running on infrastructure the manufacturer does not own.
+This example models a software medical device deployed on off-the-shelf infrastructure. The software structure includes its modules, algorithm and supplied software. Deployment records identify the software unit and execution target.
 
-- Define the software architecture without creating a physical device wrapper.
-- Model software items, algorithm, third-party software, and runtime behavior.
-- Record deployment to off-the-shelf infrastructure.
-- Omit hardware and physical layers that do not apply.
+The model does not add a manufacturer-designed hardware assembly merely to wrap the software. It still identifies the execution platform needed to describe deployment. Use the example to distinguish software design responsibility from the infrastructure on which the software runs.
 
 [Open the source model](https://github.com/memoarchitect/memo/tree/main/examples/software-only-medical-device).
 
-<!-- memo:reinforce -->
+<a id="where-this-sits-in-memo"></a>
 
-## Where this sits in MEMO
-
-Every tutorial is one slice of the same structure. This example uses these definitions, by the part of the ontology they come from:
+## Model coverage
 
 | Part of the ontology | Definitions it uses | Reference |
 | --- | --- | --- |
@@ -27,8 +22,4 @@ Every tutorial is one slice of the same structure. This example uses these defin
 
 **Native SysML relationships it uses:** `allocate`, `satisfy`, `dependency`, `#refinement`, `expose`.
 
-**Architecture layers it does not populate:** operational, functional. A MEMO project includes only the layers selected by its methodology. For a device modelled all the way through, see the [GPCA Pump case study](../case-studies/gpca/index.md).
-
-**Narrative treatment:** [Requirements and Architecture](../layers/requirements-architecture.md).
-
-**Source model:** [`examples/software-only-medical-device`](https://github.com/memoarchitect/memo/tree/main/examples/software-only-medical-device)
+**Architecture layers it does not populate:** operational, functional.

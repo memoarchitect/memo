@@ -2,31 +2,27 @@
 
 [Series overview](index.md) · Next: [One part](01-one-part.md)
 
-Every symbol used in this series, once, with what it means and why SysML v2
-writes it that way. Each lesson explains the notation again where it first
-appears; come back here when a symbol looks unfamiliar.
+This page explains the SysML notation used in the hardware series. Use it alongside a lesson when a declaration or symbol is unfamiliar.
 
 ## Two kinds of declaration
 
-SysML v2 separates a **definition** (`part def`, `port def`, `action def`, …),
-which is a type that describes a kind of thing, from a **usage** (`part`, `port`,
-`action`, …), which is one actual thing in your design described by a
-definition. The same keyword with and without `def` gives the pair.
+SysML v2 separates definitions and usages.
+A **definition**, such as `part def`, `port def` or `action def`, describes a kind of thing.
+A **usage**, such as `part`, `port` or `action`, represents a particular thing in the design and uses a definition. The same keyword with and without `def` gives the pair.
 
 MEMO is mostly a library of **definitions**: `HardwareAssembly`, `PhysicalPort`,
 `SystemFunction`, `Hazard`. Your model is mostly **usages** typed by them. That
 is why almost every line you write has the shape `keyword name : MemoDefinition`.
 
 The keyword stays SysML's own. MEMO adds no new kinds of element: a `HardwareAssembly` is a
-`part def`, and the element you write is a `part`. Every MEMO definition sits on a base for its
-kind (`MemoPart`, `MemoAction`, `MemoPort`, …) that holds attributes such as `status`, but you
-define your elements by the specific definition, not by the base, because the specific one is
-what the rules read. Evidence and states are the two exceptions: lesson 12's
+`part def`, and the element you write is a `part`. Each MEMO definition has a base for its SysML kind, such as `MemoPart`, `MemoAction` or `MemoPort`.
+The base holds shared attributes such as `status`.
+Use the specific domain definition for your element, because the rules read that definition. Evidence and states are the two exceptions: lesson 12's
 `part evSpO2AccuracyReport : MemoEvidence` uses its base directly, because the library has
 nothing more specific for it. The diagrams follow SysML: «part» over
 `oximeter : HardwareAssembly`, the kind in guillemets and the definition after the colon. The
 table of bases is in
-[How MEMO builds on SysML](../../ontology/index.md#how-memo-builds-on-sysml).
+[How MEMO builds on SysML](../../ontology/foundations/index.md#how-memo-builds-on-sysml).
 
 ## Symbols
 

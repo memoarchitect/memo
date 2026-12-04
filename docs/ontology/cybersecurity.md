@@ -1,172 +1,153 @@
 # Cybersecurity
 
-!!! question "The question this discipline answers"
-    **What could an attacker do, and what stops them?**
+<!-- layer-element-overview:start -->
+[![All elements in the cybersecurity, grouped by purpose, with their SysML kinds and parent types.](../assets/ontology/elements-cybersecurity.svg){ .memo-presentation-graphic }](../assets/ontology/elements-cybersecurity.svg)
 
-Cybersecurity asks what in the device is worth protecting, who could attack it and how, which weaknesses would let them, and what controls stand in the way. For a medical device the answer matters beyond the data: an attack that changes a therapy setting is a safety problem. MEMO therefore builds the security argument from the same kinds of element as the safety argument. A threat is a requirement driver, as a risk is; a vulnerability is a risk item, as a hazard is; a cyber mitigation is a risk control. Its heart is four elements: the **asset** worth protecting, the **threat** to it, the **vulnerability** the threat exploits, and the **mitigation** that reduces it.
+[How to read the diagrams](foundations/index.md#how-to-read-the-figures).
 
-**Namespace:** `memo::assurance::cybersecurity` · **Source:** `src/assurance/cybersecurity/`
+[Open the diagram](../assets/ontology/elements-cybersecurity.svg) · [Download the editable diagrams](../assets/ontology/layer-element-overviews.drawio)
+<!-- layer-element-overview:end -->
 
-[![Cybersecurity: asset, threat, vulnerability and mitigation at the centre, with attackers, exposure, consequences and findings around them](../assets/ontology/cybersecurity.svg){ .memo-presentation-graphic }](../assets/ontology/cybersecurity.svg){ title="Open full size" }
+<!-- element-reference:start -->
+## Element reference
 
-The colours say which part of MEMO an element belongs to: **blue** is
-architecture, **red** is assurance. A solid line is one of MEMO's own
-relationships, a dashed line is native SysML, a diamond is containment, and a
-dotted line is a reference. [How to read the figures](index.md#how-to-read-the-figures)
+### Assets, exposure and trust
 
-## Building it up
+| Element | Description |
+| --- | --- |
+| [`CybersecurityAsset`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cybersecurityasset) | Information or a capability needing protection, with ownership and confidentiality, integrity and availability needs. |
+| [`AttackSurface`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#attacksurface) | An exposed entry point, its reachability and the expected authentication. |
+| [`TrustBoundary`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#trustboundary) | A boundary across which trust assumptions or access constraints change. |
+| [`SecurityProperty`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityproperty) | A property the security design is intended to preserve. |
+| [`CybersecurityAssumption`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cybersecurityassumption) | A security premise with the context in which it is considered valid. |
 
-### Step 1 · The core
+### Threats and attack paths
 
-[![Step 1: CybersecurityAsset, Threat, Vulnerability, CyberMitigation](../assets/ontology/cybersecurity-step1.svg){ .memo-presentation-graphic }](../assets/ontology/cybersecurity-step1.svg){ title="Open full size" }
+| Element | Description |
+| --- | --- |
+| [`Threat`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#threat) | A potential adverse action or circumstance, with its source, vector and preconditions. |
+| [`Vulnerability`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#vulnerability) | An exploitable weakness, with affected elements, discovery information and disposition. |
+| [`ThreatActor`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#threatactor) | An actor's capabilities and motivation relevant to an attack. |
+| [`AttackTechnique`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#attacktechnique) | A reusable attack technique or reference to an external technique catalog. |
+| [`AttackPath`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#attackpath) | An ordered operational scenario describing how an attack can proceed. |
 
-A `CybersecurityAsset` is something worth protecting (data, a credential, a configuration, software, hardware) and states its confidentiality, integrity and availability needs. An asset is threatened (`ThreatenedBy`, in Core), and a `Threat` exploits a `Vulnerability` (`Exploits`). A threat has a category (STRIDE's six, plus privacy loss and supply chain), an attack vector, a source and preconditions. A vulnerability carries its CWE reference, CVSS v3.1 base score and vector, its CVE reference and a disposition (open, mitigated, accepted or closed). A `CyberMitigation` is a risk control, of a kind such as prevent, detect, respond, recover, hardening, authentication, authorisation, encryption, or integrity protection; it reduces a vulnerability with `Mitigates`.
+### Consequences, requirements and controls
 
-### Step 2 · Who and how
+| Element | Description |
+| --- | --- |
+| [`CyberHazard`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cyberhazard) | A hazard with security-related safety, privacy or operational consequences. |
+| [`CyberRisk`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cyberrisk) | A risk evaluation carrying security-specific estimation information such as exploitability and attack complexity. |
+| [`SecurityRequirement`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityrequirement) | A testable design obligation with a security objective. |
+| [`CyberMitigation`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cybermitigation) | A risk control specialized for a security mechanism, hardening scope and verification expectation. |
 
-[![Step 2: ThreatActor, AttackTechnique, AttackPath](../assets/ontology/cybersecurity-step2.svg){ .memo-presentation-graphic }](../assets/ontology/cybersecurity-step2.svg){ title="Open full size" }
+### Assessment and ongoing response
 
-A `ThreatActor` is who attacks: an insider, a service technician, an opportunist, a cybercriminal, a nation state or a supply-chain party, with a motivation, a capability and the way they get access (`AttributedToThreatActor`). An `AttackTechnique` names a technique in an external framework (MITRE ATT&CK for ICS, EMB3D, CAPEC) by its identifier, so MEMO points at the framework instead of copying it (`UsesAttackTechnique`). An `AttackPath` is an operative scenario that chains techniques from an entry point to an attack goal (`IncludesAttackTechnique`).
+| Element | Description |
+| --- | --- |
+| [`CyberRiskAssessment`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cyberriskassessment) | The scope and stage of an assessment relating assets, threats, weaknesses and risk evaluations. |
+| [`SecurityAssessmentCase`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityassessmentcase) | A planned assessment of a security claim, including its method and acceptance criteria. |
+| [`SecurityFinding`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityfinding) | An assessment observation with an affected weakness and status or disposition. |
+| [`SecurityAssessmentReport`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityassessmentreport) | A report of assessment scope and conclusions supported by cases and findings. |
+| [`PostmarketProcess`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#postmarketprocess) | A reusable process for monitoring and responding to post-release security findings. |
 
-### Step 3 · The asset: what it must keep, and where it is exposed
+The [SysML API](../sysml-api/index.md) also lists relationship definitions and enumeration values.
+<!-- element-reference:end -->
 
-[![Step 3: SecurityProperty, AttackSurface](../assets/ontology/cybersecurity-step3.svg){ .memo-presentation-graphic }](../assets/ontology/cybersecurity-step3.svg){ title="Open full size" }
+The cybersecurity model identifies protected assets, exposed interfaces, threats, vulnerabilities and security controls. Each assessment needs a defined system scope, configuration and operating context. For example, a vulnerability in an update package matters only if the affected version is present and the attack conditions are possible in that deployment.
 
-A `SecurityProperty` is a security objective an asset must keep (confidentiality, integrity, availability, authenticity, accountability, privacy or safety) at an impact level (`HasSecurityProperty`). An `AttackSurface` is an entry point, with its exposure and whether authentication is expected (`ExposesAsset`). A `TrustBoundary` is a boundary between zones of different trust, stating the assumption made about each side and the constraint on crossing; a `CybersecurityAssumption` is a stated assumption with an owner, a review date and whether it still holds.
+For a connected monitor, protection can concern a stored reading, an update package or availability of an alerting service. A security event can also affect patient safety. Keep the security analysis connected to that consequence without merging the two claims into one record.
 
-### Step 4 · Consequence, requirement and findings
 
-[![Step 4: CyberHazard, SecurityRequirement, SecurityFinding, SBOMEntry](../assets/ontology/cybersecurity-step4.svg){ .memo-presentation-graphic }](../assets/ontology/cybersecurity-step4.svg){ title="Open full size" }
+## Identify what is protected and exposed
 
-A threat realises a `CyberHazard`, a hazard with security, safety, privacy and operational impact (`RealizesCyberHazard`), and derives a `SecurityRequirement` (`DerivesCyberRequirement`, in Core). A `CyberRisk` stays the one identity of a risk; a `CyberRiskAssessment` records its state before controls (inherent) or after them (residual) without copying it (`AssessesCyberRisk`). A `SecurityAssessmentCase` (penetration test, SAST, DAST or SCA) produces a `SecurityAssessmentReport` holding `SecurityFinding`s; a finding identifies a vulnerability (`IdentifiesVulnerability`) and demonstrates an attack path (`DemonstratesAttackPath`). A vulnerability affects an `SBOMEntry` (`AffectsSBOMEntry`), which a `PostmarketProcess` monitors (`MonitorsSBOMEntry`).
+<a id="cybersecurityasset"></a>
 
-## Where it leads
+`CybersecurityAsset` records the protected information or capability, its owner and its confidentiality, integrity and availability needs. Its `holder` references the architecture elements that store, process or embody it. The asset is not a duplicate software component.
 
-- **Operational:** a threat is realised by an operative scenario (`RealizedByScenario`) ([Operational](operational.md)).
-- **Safety:** a security element can impact a safety risk item (`ImpactsSafety`) ([Safety and risk](safety-risk.md)).
-- **Requirements:** a threat or risk derives a security requirement ([Requirements](requirements.md)).
-- **Architecture:** a `TrustBoundary` is an interface element, and an element can cross one (`CrossesTrustBoundary`, in Core) ([Logical](logical.md)).
+<a id="attacksurface"></a>
 
-## In the running example
+<a id="trustboundary"></a>
 
-The temperature alarm has no security model, so this example comes from the
-GPCA infusion pump. An unauthorised change to the therapy configuration through
-the maintenance port is the threat. A shared default credential in service mode
-is the vulnerability that enables it, and a tampered-configuration scenario is
-how it plays out.
+`AttackSurface` records an exposed entry point, who can reach it and the authentication expected. It explains the opportunity for interaction. `TrustBoundary` records where trust assumptions change, including crossing constraints. A boundary drawn around a diagram does not identify the actual crossing interfaces or protected assets.
+
+<a id="securityproperty"></a>
+
+<a id="cybersecurityassumption"></a>
+
+`SecurityProperty` names a property the security design seeks to preserve. `CybersecurityAssumption` records a premise and its validity context. Connect both to the affected assessment. An assumption about network isolation, for example, must be revisited if the deployment changes.
+
+## Distinguish the threat from the weakness
+
+<a id="threat"></a>
+
+<a id="vulnerability"></a>
+
+For an update mechanism, distinguish substitution of an unauthorized package from the weakness that permits it. The substitution is a `Threat`; a missing origin check can be a `Vulnerability`. Record the threat's vector and preconditions, and identify the implementation affected by the weakness. Discovery information, CWE/CVE references and disposition belong to the vulnerability record. A CVSS score describes security severity, not the complete patient-safety consequence.
+
+<a id="threatactor"></a>
+
+<a id="attacktechnique"></a>
+
+<a id="attackpath"></a>
+
+`ThreatActor` describes the actor's capability and motivation. `AttackTechnique` represents a reusable technique or external framework entry. `AttackPath` is an operative scenario describing the ordered steps by which the attack can proceed. It can reuse techniques while preserving the context of this particular path.
 
 ```sysml
---8<-- "examples/gpca-pump/model/catalog/gpca_cybersecurity.sysml:threat"
+package condition_monitor_security {
+    private import memo::*;
+
+    part updateIntegrity : CybersecurityAsset;
+    part substituteUpdate : Threat;
+    item missingOriginCheck : Vulnerability;
+    requirement authenticatedUpdate : SecurityRequirement {
+        doc /* The monitor shall accept updates only from an authenticated source. */
+    }
+
+    connection : ThreatenedBy
+        connect updateIntegrity to substituteUpdate;
+    connection : Exploits
+        connect substituteUpdate to missingOriginCheck;
+    connection : DerivesCyberRequirement
+        connect substituteUpdate to authenticatedUpdate;
+}
 ```
 
-```sysml
---8<-- "examples/gpca-pump/model/catalog/gpca_cybersecurity.sysml:vulnerability"
-```
+The threat uses the weakness and drives a requirement. The architecture still needs an implementing control and evidence that the chosen mechanism meets the requirement.
 
-```sysml
---8<-- "examples/gpca-pump/model/catalog/gpca_cybersecurity.sysml:chain"
-```
+## Evaluate consequences and controls
 
-<details markdown="1">
-<summary><strong>Every element and relationship in this discipline</strong> (generated from <code>src/assurance/cybersecurity/</code>)</summary>
+<a id="cyberhazard"></a>
 
---8<-- "docs/ontology/_generated/cybersecurity.md"
+<a id="cyberrisk"></a>
 
-</details>
+`CyberHazard` describes a hazard with security-related consequences, including safety, privacy and operational impacts. `CyberRisk` adds exploitability, attack complexity and other security estimation context to the shared risk evaluation. State how the security event contributes to patient harm or loss of essential performance when those claims apply.
 
-<details markdown="1">
-<summary><strong>The detail behind the steps</strong>: every attribute and kind the discipline defines</summary>
+<a id="cybermitigation"></a>
 
-### Every element in detail
+<a id="securityrequirement"></a>
 
-**What is protected.** A `CybersecurityAsset` is something worth protecting:
-data, a credential, a configuration, software, hardware, and so on. It states
-its confidentiality, integrity and availability needs, and whether it is
-privacy- or safety-relevant.
+`SecurityRequirement` is a testable requirement with a security objective. `DerivesCyberRequirement` connects its threat or risk driver. `CyberMitigation` specializes `RiskControlMeasure` for the security mechanism, hardening scope and verification expectation. Connect the mitigation to the actual implementation and assessment evidence.
 
-**Where attacks enter.** An `AttackSurface` is an entry point, with its exposure
-and whether authentication is expected. A `TrustBoundary` is a boundary between
-zones of different trust. It states the assumption made about each side and the
-constraint on crossing.
+Do not treat a security score as a patient-safety risk estimate. [Safety and risk](safety-risk.md) provides the causal and evaluation records for that argument. `ImpactsSafety` connects relevant security facts to it.
 
-**Who attacks, and through what.** A `Threat` is a requirement driver with a
-threat category. The categories are STRIDE's six (spoofing, tampering,
-repudiation, information disclosure, denial of service, elevation of privilege),
-plus privacy loss and supply chain. A threat also records its attack vector,
-source and preconditions. A `Vulnerability` is a weakness, with its CWE
-reference and CVSS v3.1 base score and vector.
+## Record assessment work and findings
 
-**Risk and control.** A `CyberHazard` is a hazard with security, safety, privacy
-and operational impact. A `CyberRisk` is a risk with exploitability, attack
-complexity and patient-safety contribution. A `CyberMitigation` is a risk
-control, of a kind such as prevent, detect, respond, recover, hardening,
-authentication, authorisation, encryption, or integrity protection. A
-`SecurityRequirement` is a requirement with a security objective.
+<a id="cyberriskassessment"></a>
 
-**Product security and threat intelligence.** A `ThreatActor` is who attacks, a
-`MemoActor` whose `threatActorKind` says which:
-an insider, a service technician, an opportunist, a cybercriminal, a nation
-state or a supply-chain party, with a motivation, a capability and the way they
-get access. An `AttackTechnique` names a technique in an external framework
-(MITRE ATT&CK for ICS, EMB3D, CAPEC) by its identifier, so MEMO points at the
-framework instead of copying it. An `AttackPath` is an operative scenario that
-chains techniques from an entry point to an attack goal. A `SecurityProperty`
-is a security objective an asset must keep (confidentiality, integrity,
-availability, authenticity, accountability, privacy or safety) at an impact
-level. A `CybersecurityAssumption` is a stated assumption with an owner, a
-review date and whether it still holds. An `SBOMEntry` is an inventory
-record of the bill of materials (`SoftwareBillOfMaterials`) that points at the
-software element it lists, with its supplier, license expression, checksum,
-package URL and the SPDX or CycloneDX reference it came from. A
-`SecurityAssessmentCase` is a verification case (penetration test, SAST, DAST or
-SCA, stated once as its method) that produces a `SecurityAssessmentReport`
-(`ProducesEvidence`); the report holds its `SecurityFinding`s, each with its
-CVSS rating, its status and, where the method gives them, the weakness, source
-location or tested endpoint. A
-`PostmarketProcess` is a monitoring, disclosure, patching or incident-response
-process and its cadence. A vulnerability also carries its CVE reference and a
-disposition (open, mitigated, accepted or closed).
+`CyberRiskAssessment` scopes the assessment and its stage. It relates the assets, threats, weaknesses and evaluations being considered. Keep the configuration and assumptions explicit so the assessment can be repeated for another release.
 
-**Inherent and residual risk.** A `CyberRisk` stays the one identity of a risk.
-A `CyberRiskAssessment` records its state before controls (inherent) or after
-them (residual), with the probability and severity estimates, the resulting
-level, whether it is acceptable, who assessed it and who approved it, without
-copying the risk.
+<a id="securityassessmentcase"></a>
 
-## How it connects
+<a id="securityfinding"></a>
 
-- **Assets are threatened** (`ThreatenedBy`, in Core), and a threat exploits a
-  vulnerability (`Exploits`).
-- **Threats play out in scenarios.** A threat is realised by an operative
-  scenario (`RealizedByScenario`). See [Operational](operational.md).
-- **Security meets safety.** A security element can impact a safety risk item
-  (`ImpactsSafety`), and a mitigation reduces a vulnerability with `Mitigates`
-  (`mitigationKind = vulnerability`). See [Safety and risk](safety-risk.md).
-- **Threats drive requirements.** A threat or risk derives a security
-  requirement (`DerivesCyberRequirement`, in Core). See
-  [Requirements](requirements.md).
-- **What is exposed and what it must keep.** An attack surface exposes an asset
-  (`ExposesAsset`), and an asset has security properties (`HasSecurityProperty`).
-- **Who, how and what follows.** A threat is attributed to an actor
-  (`AttributedToThreatActor`), uses a technique (`UsesAttackTechnique`) and
-  realises a cyber hazard (`RealizesCyberHazard`). An attack path includes the
-  techniques it chains (`IncludesAttackTechnique`).
-- **Findings and components.** A security finding identifies a
-  vulnerability (`IdentifiesVulnerability`) and demonstrates an attack path
-  (`DemonstratesAttackPath`). A vulnerability affects an SBOM entry
-  (`AffectsSBOMEntry`), which a postmarket process monitors
-  (`MonitorsSBOMEntry`).
-- **Evidence and assumptions.** Evidence supports a mitigation's effectiveness
-  (`SupportsMitigationEffectiveness`), an assessment assesses a cyber risk
-  (`AssessesCyberRisk`), and an assumption conditions any cyber element
-  (`ConditionsCyberElement`).
-- **Trust boundaries sit on the architecture.** A `TrustBoundary` is an interface
-  element, and an element can cross one (`CrossesTrustBoundary`, in Core). See
-  [Logical](logical.md).
+<a id="securityassessmentreport"></a>
 
-</details>
+`SecurityAssessmentCase` specifies how a security claim will be assessed and its acceptance criteria. It is a plan, not the result. `SecurityFinding` records an observation, its affected weakness and its status or disposition. `SecurityAssessmentReport` records the scope and conclusion supported by the findings and cases.
 
-## Go deeper
+The software inventory belongs to [Implementation](implementation.md#record-supplied-software-and-composition). Link a vulnerability or finding to the relevant `SBOMEntry` so its component and version remain identifiable. The entry's presence does not determine whether the weakness is exploitable in this design.
 
-- The GPCA infusion pump: [risk, cybersecurity, and assurance](../layers/risk-assurance.md).
-- [The cybersecurity API](../sysml-api/index.md#assurance).
+<a id="postmarketprocess"></a>
+
+`PostmarketProcess` describes ongoing monitoring and response work. Its triggers and outputs connect post-release findings back to the affected assets and risks. Keep execution evidence separate from the reusable process definition.
+
+The [cybersecurity API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md) gives exact properties, enum values and relationship ends. [Verification and validation](verification-validation.md) explains the distinction between an assessment plan and its execution evidence.

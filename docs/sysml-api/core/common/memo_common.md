@@ -31,33 +31,33 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`MemoIdentity`](#memoidentity) | `metadata def` | The metaclass-agnostic carrier for MEMO's identity fields. A `metadata def` annotates an element of ANY metaclass — restriction is opt-in through `annotatedElement`, and this one declares none.… | — |
-| [`MemoKind`](#memokind) | `metadata def` | Marks a definition as a KIND — an extension of the ontology — rather than a model element. A project definition that specializes an ontology kind is, structurally, either a new kind (`ProjectStakeholder`) or one particular thing (`InfusionPumpSystem`); nothing in the SysML tel… | — |
-| [`MemoPart`](#memopart) | `part def` | Memo part definition. | — |
-| [`MemoResource`](#memoresource) | `part def` | A resource a body of work spends: an instrument, a person, a consumable or the platform. It carries what an hour of its capacity costs and what one use of it costs. | `MemoPart` |
-| [`RequirementDriver`](#requirementdriver) | `part def` | Requirement driver definition specializing `MemoPart`. | `MemoPart` |
-| [`VerifiableElement`](#verifiableelement) | `part def` | Verifiable element definition specializing `MemoPart`. | `MemoPart` |
-| [`InterfaceElement`](#interfaceelement) | `part def` | Interface element definition specializing `MemoPart`. | `MemoPart` |
-| [`EvidenceKind`](#evidencekind) | `enum def` | Controlled values for evidence: `testArtifact`. | — |
-| [`MemoEvidence`](#memoevidence) | `part def` | Memo evidence definition specializing `MemoPart`. | `MemoPart` |
-| [`AnalysisArtifact`](#analysisartifact) | `part def` | Analysis artifact definition specializing `MemoPart`. | `MemoPart` |
-| [`MemoAction`](#memoaction) | `action def` | Behavioral foundation: operational activities, tasks, system actions, and interaction steps specialize MemoAction. | — |
-| [`MemoConstrainedOccurrence`](#memoconstrainedoccurrence) | `occurrence def` | An occurrence whose start is guarded by a precondition and whose end by a postcondition: it starts only once the precondition holds and is done only once the postcondition does.… | — |
-| [`MemoPort`](#memoport) | `port def` | Boundary feature foundation for typed ports. | — |
-| [`MemoInterface`](#memointerface) | `interface def` | Interaction-contract foundation for interface definitions between ports. | — |
-| [`MemoItem`](#memoitem) | `item def` | Single item foundation. Standards, hazards, stored software data, and message payloads are all item-native concepts. Whether an item is exchanged is expressed by its use in a port or flow, not by a second ontology root. | — |
-| [`MemoUseCase`](#memousecase) | `use case def` | Memo use case definition. | — |
-| [`MemoConstraint`](#memoconstraint) | `constraint def` | General constraint foundation. Executable consistency rules and reusable quantitative constraints are both native constraint defs. | — |
-| [`MemoRequirementElement`](#memorequirementelement) | `requirement def` | Memo requirement element definition. | — |
-| [`MemoNeed`](#memoneed) | `requirement def` | Memo need definition specializing `MemoRequirementElement`. | `MemoRequirementElement` |
-| [`MemoRequirement`](#memorequirement) | `requirement def` | Memo requirement definition specializing `MemoRequirementElement`. | `MemoRequirementElement` |
-| [`MemoMission`](#memomission) | `requirement def` | Memo mission definition specializing `MemoRequirementElement`. | `MemoRequirementElement` |
-| [`MemoVerificationCase`](#memoverificationcase) | `verification def` | Memo verification case definition. | — |
-| [`StateKind`](#statekind) | `enum def` | Controlled values for state: `mode`. | — |
-| [`MemoState`](#memostate) | `state def` | Memo state definition. | — |
-| [`Citation`](#citation) | `part def` | Citation definition specializing `MemoPart`. | `MemoPart` |
+| Name | SysML kind |
+| --- | --- |
+| [`MemoIdentity`](#memoidentity) | `metadata def` |
+| [`MemoKind`](#memokind) | `metadata def` |
+| [`MemoPart`](#memopart) | `part def` |
+| [`MemoResource`](#memoresource) | `part def` |
+| [`RequirementDriver`](#requirementdriver) | `part def` |
+| [`VerifiableElement`](#verifiableelement) | `part def` |
+| [`InterfaceElement`](#interfaceelement) | `part def` |
+| [`EvidenceKind`](#evidencekind) | `enum def` |
+| [`MemoEvidence`](#memoevidence) | `part def` |
+| [`AnalysisArtifact`](#analysisartifact) | `part def` |
+| [`MemoAction`](#memoaction) | `action def` |
+| [`MemoConstrainedOccurrence`](#memoconstrainedoccurrence) | `occurrence def` |
+| [`MemoPort`](#memoport) | `port def` |
+| [`MemoInterface`](#memointerface) | `interface def` |
+| [`MemoItem`](#memoitem) | `item def` |
+| [`MemoUseCase`](#memousecase) | `use case def` |
+| [`MemoConstraint`](#memoconstraint) | `constraint def` |
+| [`MemoRequirementElement`](#memorequirementelement) | `requirement def` |
+| [`MemoNeed`](#memoneed) | `requirement def` |
+| [`MemoRequirement`](#memorequirement) | `requirement def` |
+| [`MemoMission`](#memomission) | `requirement def` |
+| [`MemoVerificationCase`](#memoverificationcase) | `verification def` |
+| [`StateKind`](#statekind) | `enum def` |
+| [`MemoState`](#memostate) | `state def` |
+| [`Citation`](#citation) | `part def` |
 
 ## MemoIdentity
 
@@ -172,7 +172,7 @@ enum def EvidenceKind
 
 | Property | Value |
 | --- | --- |
-| Description | Controlled values for evidence: `testArtifact`. |
+| Description | Controlled values for evidence: `testArtifact`, `evidence`, `formativeEvaluation`, `usabilityValidation`, `securityClaim`. |
 | Kind | `enum def` |
 | Abstract | No |
 | Specializes | — |
@@ -397,7 +397,7 @@ enum def StateKind
 
 | Property | Value |
 | --- | --- |
-| Description | Controlled values for state: `mode`. |
+| Description | Controlled values for state: `mode`, `logical`. |
 | Kind | `enum def` |
 | Abstract | No |
 | Specializes | — |

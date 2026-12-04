@@ -1,9 +1,6 @@
 # GPCA — Stakeholders and Concerns
 
-ISO/IEC/IEEE 42010 starts an architecture description with the people it has
-to satisfy and what each of them needs to be convinced of. Everything
-downstream — viewpoints, views, documents — exists to answer a concern held by
-someone on this page.
+The GPCA architecture description identifies the people reviewing the model and the concerns their views address. It also models the people participating in therapy. These roles serve different purposes: a reviewer uses a view to examine the design, while a clinical actor participates in the device's operational scenarios.
 
 ## Stakeholders in the model
 
@@ -13,8 +10,7 @@ different populations and it is worth keeping them apart.
 
 ### Reviewing audience
 
-These are the stakeholders the GPCA viewpoints name, each a `MemoStakeholder` definition such as `SystemArchitect`. Each one is a
-role that reads the model and signs something.
+These are the stakeholders the GPCA viewpoints name, each a `MemoStakeholder` definition such as `SystemArchitect`. Each definition identifies a reviewing role; approval responsibilities are determined by the project process.
 
 | Audience | Reads GPCA through |
 |---|---|
@@ -29,7 +25,7 @@ role that reads the model and signs something.
 
 ### Clinical actors
 
-These are modelled elements in `gpca_context.sysml`, not reviewers — they
+These are modeled elements in `gpca_context.sysml`, not reviewers — they
 appear *inside* the views:
 
 | Actor | Role in therapy |
@@ -40,12 +36,16 @@ appear *inside* the views:
 | `actorPharmacist` | Prepares and verifies the drug container |
 | `actorTechnician` | Services and configures the device |
 
-The model also names the intended use (`gpcaIntendedUse`), the use context
-(`hospitalWardContext`), and — importantly for IEC 62366 — the use errors and
-foreseeable misuse it must survive: `ueBolusByProxy`, `ueMisprogrammedRate`,
-`ueWrongDrugLoaded`, `ueAlarmDisregard`, and `bolusByProxyMisuse`.
+The model names its intended use (`gpcaIntendedUse`) and context (`hospitalWardContext`).
+For IEC 62366, it also records these use errors and foreseeable misuse:
 
-!!! note "Bolus-by-proxy is modelled twice on purpose"
+- `ueBolusByProxy`
+- `ueMisprogrammedRate`
+- `ueWrongDrugLoaded`
+- `ueAlarmDisregard`
+- `bolusByProxyMisuse`
+
+!!! note "Bolus-by-proxy is modeled twice on purpose"
     It appears as a use error *and* as a reasonably foreseeable misuse. The
     first drives usability engineering; the second drives risk analysis. They
     are different obligations under different standards, so MEMO keeps them as
@@ -53,8 +53,7 @@ foreseeable misuse it must survive: `ueBolusByProxy`, `ueMisprogrammedRate`,
 
 ## Concerns
 
-MEMO's `ConcernKind` is the vocabulary a viewpoint uses to declare what it
-frames. The concerns exercised in GPCA:
+Viewpoints reference `MemoConcern` definitions through `framedConcerns`. `ConcernKind` provides the controlled concern categories. GPCA uses the following concerns:
 
 | Concern | The question it stands for | Framed by |
 |---|---|---|
@@ -70,17 +69,14 @@ frames. The concerns exercised in GPCA:
 
 ## Reading the coverage
 
-The chain to check is: **every concern is framed by at least one viewpoint,
-and every viewpoint has a declared audience.** Two observations from the model
-as it stands:
+Check this chain: **each concern has at least one viewpoint, and every viewpoint declares its audience.**
+The current model shows two issues:
 
-- *Safety* is framed by seven of the ten viewpoints in use. That is expected
-  for an infusion pump — it is the concern the device exists to bound.
+- *Safety* is framed by seven of the ten viewpoints in use. Those viewpoints examine safety from different parts of the design.
 - *Usability* and *Clinical* are declared as concerns and have viewpoints
   defined in the ontology, but GPCA's diagram views do not currently name
   those viewpoints. Their content reaches reviewers through the document
   views instead — the Usability Engineering File is assembled from
-  `document_usability_view`. This is a real gap in the diagram-level
-  conformance chain, and it is stated here rather than smoothed over.
+  `document_usability_view`. The document views provide their current presentation; the model has no corresponding diagram view.
 
 Continue to [Viewpoints](viewpoints.md).

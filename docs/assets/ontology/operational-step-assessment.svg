@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="670" viewBox="0 0 1000 670" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif">
+<title id="title">A step, its performer, its resource and its difficulty assessment</title><desc id="desc">The clinician performs poorSignal.attach. The step uses a probe resource. AssessesDifficulty points from attachDifficulty to that action usage. The assessment references the clinician user population and the ward environment.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#50677a" /></marker></defs>
+<rect width="1000" height="670" rx="18" fill="#fff" />
+<text x="30" y="34" text-anchor="start" font-size="26" fill="#15334c" font-weight="700">MEMO elements connected to an operative action</text>
+<rect x="40" y="315" width="240" height="130" rx="12" fill="#edf4fc" stroke="#346aa0" stroke-width="2" />
+<text x="160.0" y="335" text-anchor="middle" font-size="17" fill="#15334c" data-memo-type="User">«User»</text>
+<text x="160.0" y="359" text-anchor="middle" font-size="18" fill="#15334c" font-weight="700">clinician</text>
+<text x="160.0" y="407" text-anchor="middle" font-size="15" fill="#50677a">training profile</text>
+<rect x="380" y="315" width="250" height="130" rx="12" fill="#edf4fc" stroke="#346aa0" stroke-width="2" />
+<text x="505.0" y="335" text-anchor="middle" font-size="17" fill="#15334c" data-memo-type="OperativeAction">«OperativeAction»</text>
+<text x="505.0" y="359" text-anchor="middle" font-size="18" fill="#15334c" font-weight="700">poorSignal.attach</text>
+<text x="505.0" y="407" text-anchor="middle" font-size="15" fill="#50677a">the step being assessed</text>
+<rect x="680" y="65" width="290" height="175" rx="12" fill="#edf4fc" stroke="#346aa0" stroke-width="2" />
+<text x="825.0" y="85" text-anchor="middle" font-size="17" fill="#15334c" data-memo-type="TaskDifficultyAssessment">«TaskDifficultyAssessment»</text>
+<text x="825.0" y="109" text-anchor="middle" font-size="18" fill="#15334c" font-weight="700">attachDifficulty</text>
+<text x="825.0" y="157" text-anchor="middle" font-size="15" fill="#50677a">physicalDemand, perceptualDemand</text>
+<text x="825.0" y="177" text-anchor="middle" font-size="15" fill="#50677a">assessor, assessmentMethod</text>
+<rect x="380" y="510" width="250" height="130" rx="12" fill="#edf4fc" stroke="#346aa0" stroke-width="2" />
+<text x="505.0" y="530" text-anchor="middle" font-size="17" fill="#15334c" data-memo-type="WorkflowResource">«WorkflowResource»</text>
+<text x="505.0" y="554" text-anchor="middle" font-size="18" fill="#15334c" font-weight="700">probe</text>
+<text x="505.0" y="602" text-anchor="middle" font-size="15" fill="#50677a">owned by spotCheck</text>
+<rect x="700" y="510" width="270" height="130" rx="12" fill="#edf4fc" stroke="#346aa0" stroke-width="2" />
+<text x="835.0" y="530" text-anchor="middle" font-size="17" fill="#15334c" data-memo-type="UseEnvironment">«UseEnvironment»</text>
+<text x="835.0" y="554" text-anchor="middle" font-size="18" fill="#15334c" font-weight="700">ward</text>
+<text x="835.0" y="602" text-anchor="middle" font-size="15" fill="#50677a">lighting, noise, temperature</text>
+<path d="M280 380 H380" fill="none" stroke="#50677a" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrow)" />
+<rect x="288.275" y="349" width="83.45" height="26" fill="#fff" />
+<text x="330" y="365" text-anchor="middle" font-size="17" fill="#15334c">perform</text>
+<path d="M710 240 V270 H505 V315" fill="none" stroke="#50677a" stroke-width="2.2" marker-end="url(#arrow)" />
+<rect x="496.85" y="244" width="186.3" height="26" fill="#fff" />
+<text x="590" y="260" text-anchor="middle" font-size="17" fill="#15334c">AssessesDifficulty</text>
+<path d="M680 135 H160 V315" fill="none" stroke="#50677a" stroke-width="2.2" stroke-dasharray="2 5" marker-end="url(#arrow)" />
+<rect x="325.55" y="103" width="148.9" height="26" fill="#fff" />
+<text x="400" y="119" text-anchor="middle" font-size="17" fill="#15334c">userPopulation</text>
+<path d="M825 240 V510" fill="none" stroke="#50677a" stroke-width="2.2" stroke-dasharray="2 5" marker-end="url(#arrow)" />
+<rect x="827.55" y="351" width="148.9" height="26" fill="#fff" />
+<text x="902" y="367" text-anchor="middle" font-size="17" fill="#15334c">useEnvironment</text>
+<path d="M505 445 V510" fill="none" stroke="#50677a" stroke-width="2.2" stroke-dasharray="2 5" marker-end="url(#arrow)" />
+<rect x="502.575" y="468" width="120.85000000000001" height="26" fill="#fff" />
+<text x="563" y="484" text-anchor="middle" font-size="17" fill="#15334c">instruments</text>
+<text x="30" y="662" text-anchor="start" font-size="17" fill="#50677a">Solid: named relationship. Dashed: native perform. Dotted: reference.</text>
+</svg>

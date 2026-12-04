@@ -8,11 +8,7 @@ Use this route only when your SysML v2 environment can load `.kpar` libraries.
 
 ## Why this route exists
 
-MEMO's build gate is an *external* parse. Every build stages the sources into a
-`sysand` project and produces a `.kpar`; a clean build with zero errors is what
-proves the ontology is portable content rather than configuration for one
-engine. The archives you consume here are the same artifacts that gate the
-release.
+The repository build stages its sources in a `sysand` project and produces versioned `.kpar` archives. Use an archive when the target environment supports that package format. The build check verifies the staged sources with the configured toolchain; it does not establish compatibility with every modeling environment.
 
 Two archives are produced:
 

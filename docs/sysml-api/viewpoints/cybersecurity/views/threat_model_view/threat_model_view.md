@@ -30,9 +30,9 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`MemoCybersecurityThreatModelView`](#memocybersecuritythreatmodelview) | `view def` | Memo cybersecurity threat model view definition specializing `MemoDocumentView`. | `MemoDocumentView` |
+| Name | SysML kind |
+| --- | --- |
+| [`MemoCybersecurityThreatModelView`](#memocybersecuritythreatmodelview) | `view def` |
 
 ## MemoCybersecurityThreatModelView
 

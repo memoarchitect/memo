@@ -42,9 +42,7 @@ renders as.
 | `browser` | 1 |
 | `actionflow` | 1 |
 
-That `general` and `grid` dominate is not an accident. Most regulatory review
-questions are *"show me the relationships"* or *"show me the matrix"*. The
-behavioural kinds are fewer but carry the hardest content.
+The `general` views present selected elements and relationships. The `grid` views present matrix results. The behavioral views describe action sequences and state transitions.
 
 ## Document views
 
@@ -65,40 +63,24 @@ their output is a structured document assembled from the model.
 
 ## Anatomy of a view
 
-Views are declarative. `VIEW-BHV-001`, the mode-state view, in full shape:
+The following declaration is included directly from the mode-state view source:
 
 ```sysml
-view gpcaModeStateView : MemoDiagramView {
-    attribute :>> id = "VIEW-BHV-001";
-    attribute :>> title = "GPCA Top-Level Mode State View";
-    attribute :>> viewKind = DiagramViewKind::statetransition;
-    attribute :>> diagramType = "stm";
-    attribute :>> autoPopulate = true;
-    attribute :>> documentUsage = ("SDD", "RMF");
-    part :>> selectionQuery {
-        attribute :>> includeElementKinds =
-            ("StateMachine", "ModeState", "Transition",
-             "BehaviorProperty", "TimingConstraint");
-        attribute :>> includeLayers = ("behavior");
-        attribute :>> selectionExpression = "product == 'GPCA'";
-    }
-    part :>> viewpointDefinition = logicalArchitectureViewpoint;
-}
+--8<-- "examples/gpca-pump/model/catalog/viewpoints/logical/views/logical_mode_state_view.sysml"
 ```
 
-Three things make this a 42010 view rather than a drawing:
+The declaration records the viewpoint, selection and document use:
 
 1. `viewpointDefinition` names the viewpoint it conforms to.
-2. `selectionQuery` states *how* content is selected, so the view is
-   reproducible and auditable — nobody hand-picked the boxes.
-3. `documentUsage` records which regulatory documents consume it.
+2. `selectionQuery` records the selection criteria, and native `expose` identifies the exposed content.
+3. The output, presentation and diagram-kind fields identify the intended representation.
 
 ## Depth is a view decision
 
 The mode-state view exposes four levels of nesting (OFF/ON → IDLE/THERAPY →
-PAUSED/ACTIVE → BASAL/SQUARE_BOLUS/PATIENT_BOLUS). The `depth = 2` attribute
-sets what the view offers by default; how much a reviewer actually unfolds is
-a reading decision made in the renderer, not a change to the model.
+PAUSED/ACTIVE → BASAL/SQUARE_BOLUS/PATIENT_BOLUS). `depth = 2` sets the view's default depth.
+The reviewer chooses how much to unfold in the renderer.
+That choice does not change the model.
 
 Both moves are properties of the view declaration — folding a composite state in
 place, and drilling into one so it becomes its own diagram. Neither alters the

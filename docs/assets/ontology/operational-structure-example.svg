@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="900" viewBox="0 0 1000 900" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif">
+<title id="title">Use case, workflow, scenarios and steps</title><desc id="desc">The spotCheck clinical workflow realizes checkOxygenation. It contains a nominal and a poor-signal scenario. Each scenario owns ordered action usages. Both paths reuse the same action definitions.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#50677a" /></marker></defs>
+<rect width="1000" height="900" rx="18" fill="#fff" />
+<text x="30" y="34" text-anchor="start" font-size="26" fill="#15334c" font-weight="700">From the goal to the steps</text>
+<rect x="280" y="58" width="440" height="100" rx="12" fill="#edf4fc" stroke="#346aa0" stroke-width="2" />
+<text x="500.0" y="78" text-anchor="middle" font-size="17" fill="#15334c" data-memo-type="ClinicalUseCase">«ClinicalUseCase»</text>
+<text x="500.0" y="102" text-anchor="middle" font-size="18" fill="#15334c" font-weight="700">checkOxygenation</text>
+<text x="500.0" y="150" text-anchor="middle" font-size="15" fill="#50677a">Assess the patient's oxygenation</text>
+<rect x="30" y="255" width="940" height="575" rx="16" fill="#f8fafc" stroke="#346aa0" stroke-width="2" />
+<text x="50" y="282" text-anchor="start" font-size="17" fill="#15334c" data-memo-type="ClinicalWorkflow">«ClinicalWorkflow»</text>
+<text x="50" y="310" text-anchor="start" font-size="18" fill="#15334c" font-weight="700">spotCheck</text>
+<path d="M500 255 V158" fill="none" stroke="#50677a" stroke-width="2.2" marker-end="url(#arrow)" />
+<rect x="416.75" y="195" width="166.5" height="27" fill="#fff" />
+<text x="500" y="212" text-anchor="middle" font-size="18" fill="#15334c">RealizesUseCase</text>
+<rect x="50" y="340" width="440" height="450" rx="12" fill="#fff" stroke="#91a9c0" stroke-width="2" />
+<text x="70" y="365" text-anchor="start" font-size="17" fill="#15334c" data-memo-type="OperativeScenario">«OperativeScenario»</text>
+<text x="70" y="393" text-anchor="start" font-size="18" fill="#15334c" font-weight="700">nominal</text>
+<rect x="510" y="340" width="440" height="450" rx="12" fill="#fff" stroke="#91a9c0" stroke-width="2" />
+<text x="530" y="365" text-anchor="start" font-size="17" fill="#15334c" data-memo-type="OperativeScenario">«OperativeScenario»</text>
+<text x="530" y="393" text-anchor="start" font-size="18" fill="#15334c" font-weight="700">poorSignal</text>
+<rect x="80" y="415" width="380" height="76" rx="12" fill="#edf4fc" stroke="#346aa0" stroke-width="2" />
+<text x="270.0" y="435" text-anchor="middle" font-size="17" fill="#15334c" data-memo-type="OperativeAction">«OperativeAction»</text>
+<text x="270.0" y="459" text-anchor="middle" font-size="18" fill="#15334c" font-weight="700">attach</text>
+<rect x="80" y="555" width="380" height="76" rx="12" fill="#edf4fc" stroke="#346aa0" stroke-width="2" />
+<text x="270.0" y="575" text-anchor="middle" font-size="17" fill="#15334c" data-memo-type="OperativeAction">«OperativeAction»</text>
+<text x="270.0" y="599" text-anchor="middle" font-size="18" fill="#15334c" font-weight="700">read</text>
+<rect x="80" y="695" width="380" height="76" rx="12" fill="#edf4fc" stroke="#346aa0" stroke-width="2" />
+<text x="270.0" y="715" text-anchor="middle" font-size="17" fill="#15334c" data-memo-type="OperativeAction">«OperativeAction»</text>
+<text x="270.0" y="739" text-anchor="middle" font-size="18" fill="#15334c" font-weight="700">record</text>
+<rect x="540" y="415" width="380" height="76" rx="12" fill="#edf4fc" stroke="#346aa0" stroke-width="2" />
+<text x="730.0" y="435" text-anchor="middle" font-size="17" fill="#15334c" data-memo-type="OperativeAction">«OperativeAction»</text>
+<text x="730.0" y="459" text-anchor="middle" font-size="18" fill="#15334c" font-weight="700">attach</text>
+<rect x="540" y="505" width="380" height="76" rx="12" fill="#edf4fc" stroke="#346aa0" stroke-width="2" />
+<text x="730.0" y="525" text-anchor="middle" font-size="17" fill="#15334c" data-memo-type="OperativeAction">«OperativeAction»</text>
+<text x="730.0" y="549" text-anchor="middle" font-size="18" fill="#15334c" font-weight="700">reposition</text>
+<rect x="540" y="595" width="380" height="76" rx="12" fill="#edf4fc" stroke="#346aa0" stroke-width="2" />
+<text x="730.0" y="615" text-anchor="middle" font-size="17" fill="#15334c" data-memo-type="OperativeAction">«OperativeAction»</text>
+<text x="730.0" y="639" text-anchor="middle" font-size="18" fill="#15334c" font-weight="700">read</text>
+<rect x="540" y="685" width="380" height="76" rx="12" fill="#edf4fc" stroke="#346aa0" stroke-width="2" />
+<text x="730.0" y="705" text-anchor="middle" font-size="17" fill="#15334c" data-memo-type="OperativeAction">«OperativeAction»</text>
+<text x="730.0" y="729" text-anchor="middle" font-size="18" fill="#15334c" font-weight="700">record</text>
+<path d="M270 491 V555" fill="none" stroke="#50677a" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrow)" />
+<path d="M270 631 V695" fill="none" stroke="#50677a" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrow)" />
+<path d="M730 491 V505" fill="none" stroke="#50677a" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrow)" />
+<path d="M730 581 V595" fill="none" stroke="#50677a" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrow)" />
+<path d="M730 671 V685" fill="none" stroke="#50677a" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#arrow)" />
+<text x="50" y="812" text-anchor="start" font-size="18" fill="#50677a">Nested boxes show ownership; dashed arrows show step order.</text>
+<text x="30" y="862" text-anchor="start" font-size="19" fill="#15334c">Both attach steps use AttachProbe, but each is a separate step usage.</text>
+<text x="30" y="887" text-anchor="start" font-size="17" fill="#50677a">The example action definitions specialize OperativeAction.</text>
+</svg>

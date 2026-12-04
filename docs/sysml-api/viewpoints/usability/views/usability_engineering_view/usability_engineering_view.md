@@ -30,9 +30,9 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`MemoUsabilityEngineeringView`](#memousabilityengineeringview) | `view def` | Memo usability engineering view definition specializing `MemoDocumentView`. | `MemoDocumentView` |
+| Name | SysML kind |
+| --- | --- |
+| [`MemoUsabilityEngineeringView`](#memousabilityengineeringview) | `view def` |
 
 ## MemoUsabilityEngineeringView
 

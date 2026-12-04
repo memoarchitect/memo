@@ -32,28 +32,35 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`FMEAWorksheet`](#fmeaworksheet) | `part def` | Fmeaworksheet definition specializing `AnalysisArtifact`. | `AnalysisArtifact` |
-| [`FailureMode`](#failuremode) | `item def` | Failure mode definition specializing `RiskItem`. | `RiskItem` |
-| [`FailureEffect`](#failureeffect) | `item def` | Failure effect definition specializing `RiskItem`. | `RiskItem` |
-| [`FailureCause`](#failurecause) | `item def` | Failure cause definition specializing `RiskItem`. | `RiskItem` |
-| [`DetectionMethod`](#detectionmethod) | `part def` | Detection method definition specializing `MemoPart`. | `MemoPart` |
-| [`FMEAAction`](#fmeaaction) | `part def` | Fmeaaction definition specializing `VerifiableElement`. | `VerifiableElement` |
-| [`FaultTree`](#faulttree) | `part def` | Fault tree definition specializing `AnalysisArtifact`. | `AnalysisArtifact` |
-| [`FaultTreeNode`](#faulttreenode) | `part def` | Fault tree node definition specializing `MemoPart`. | `MemoPart` |
-| [`MinimalCutSet`](#minimalcutset) | `item def` | Minimal cut set definition specializing `RiskItem`. | `RiskItem` |
-| [`HAZOPStudy`](#hazopstudy) | `part def` | Hazopstudy definition specializing `AnalysisArtifact`. | `AnalysisArtifact` |
-| [`HAZOPNode`](#hazopnode) | `part def` | Hazopnode definition specializing `MemoPart`. | `MemoPart` |
-| [`HAZOPDeviation`](#hazopdeviation) | `item def` | Hazopdeviation definition specializing `RiskItem`. | `RiskItem` |
-| [`CauseKind`](#causekind) | `enum def` | Controlled values for cause: `failureCausesEffect`, `failureCausedBy`, `contributesToHazard`, `leadsToHazard`, `originatesFrom`, `useErrorLeadsToHazard`. | — |
-| [`Causes`](#causes) | `connection def` | Typed relationship from `any element` to `any element`. | `MemoRelationship` |
-| [`DetectedBy`](#detectedby) | `connection def` | Typed relationship from `FailureMode` to `DetectionMethod`. | `MemoRelationship` |
-| [`InputToGate`](#inputtogate) | `connection def` | Typed relationship from `FaultTreeNode` to `FaultTreeNode`. | `MemoRelationship` |
-| [`ProducesEvent`](#producesevent) | `connection def` | Typed relationship from `FaultTreeNode` to `FaultTreeNode`. | `MemoRelationship` |
-| [`ContainsEvent`](#containsevent) | `connection def` | Typed relationship from `MinimalCutSet` to `FaultTreeNode`. | `MemoRelationship` |
-| [`IdentifiesHazard`](#identifieshazard) | `connection def` | Typed relationship from `HAZOPDeviation` to `Hazard`. | `MemoRelationship` |
-| [`HasFailureMode`](#hasfailuremode) | `connection def` | Typed relationship from `MemoPart` to `FailureMode`. | `MemoRelationship` |
+| Name | SysML kind |
+| --- | --- |
+| [`FMEAWorksheet`](#fmeaworksheet) | `part def` |
+| [`FailureMode`](#failuremode) | `item def` |
+| [`FailureEffect`](#failureeffect) | `item def` |
+| [`FailureCause`](#failurecause) | `item def` |
+| [`DetectionMethod`](#detectionmethod) | `part def` |
+| [`FMEAAction`](#fmeaaction) | `part def` |
+| [`FaultTree`](#faulttree) | `part def` |
+| [`FaultTreeNode`](#faulttreenode) | `part def` |
+| [`MinimalCutSet`](#minimalcutset) | `item def` |
+| [`HAZOPStudy`](#hazopstudy) | `part def` |
+| [`HAZOPNode`](#hazopnode) | `part def` |
+| [`HAZOPDeviation`](#hazopdeviation) | `item def` |
+| [`CauseKind`](#causekind) | `enum def` |
+| [`Causes`](#causes) | `connection def` |
+| [`CausesMetadata`](#causesmetadata) | `metadata def` |
+| [`DetectedBy`](#detectedby) | `connection def` |
+| [`DetectedByMetadata`](#detectedbymetadata) | `metadata def` |
+| [`InputToGate`](#inputtogate) | `connection def` |
+| [`InputToGateMetadata`](#inputtogatemetadata) | `metadata def` |
+| [`ProducesEvent`](#producesevent) | `connection def` |
+| [`ProducesEventMetadata`](#produceseventmetadata) | `metadata def` |
+| [`ContainsEvent`](#containsevent) | `connection def` |
+| [`ContainsEventMetadata`](#containseventmetadata) | `metadata def` |
+| [`IdentifiesHazard`](#identifieshazard) | `connection def` |
+| [`IdentifiesHazardMetadata`](#identifieshazardmetadata) | `metadata def` |
+| [`HasFailureMode`](#hasfailuremode) | `connection def` |
+| [`HasFailureModeMetadata`](#hasfailuremodemetadata) | `metadata def` |
 
 ## FMEAWorksheet
 
@@ -265,6 +272,21 @@ connection def Causes :> MemoRelationship
 | Owning package | `memo_assurance_safety_risk_analysis` |
 
 
+## CausesMetadata
+
+```sysml
+metadata def <causes> CausesMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Causes metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_assurance_safety_risk_analysis` |
+
+
 ## DetectedBy
 
 ```sysml
@@ -277,6 +299,21 @@ connection def DetectedBy :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_assurance_safety_risk_analysis` |
+
+
+## DetectedByMetadata
+
+```sysml
+metadata def <detectedBy> DetectedByMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Detected by metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_assurance_safety_risk_analysis` |
 
 
@@ -295,6 +332,21 @@ connection def InputToGate :> MemoRelationship
 | Owning package | `memo_assurance_safety_risk_analysis` |
 
 
+## InputToGateMetadata
+
+```sysml
+metadata def <inputToGate> InputToGateMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Input to gate metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_assurance_safety_risk_analysis` |
+
+
 ## ProducesEvent
 
 ```sysml
@@ -307,6 +359,21 @@ connection def ProducesEvent :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_assurance_safety_risk_analysis` |
+
+
+## ProducesEventMetadata
+
+```sysml
+metadata def <producesEvent> ProducesEventMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Produces event metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_assurance_safety_risk_analysis` |
 
 
@@ -325,6 +392,21 @@ connection def ContainsEvent :> MemoRelationship
 | Owning package | `memo_assurance_safety_risk_analysis` |
 
 
+## ContainsEventMetadata
+
+```sysml
+metadata def <containsEvent> ContainsEventMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Contains event metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_assurance_safety_risk_analysis` |
+
+
 ## IdentifiesHazard
 
 ```sysml
@@ -340,6 +422,21 @@ connection def IdentifiesHazard :> MemoRelationship
 | Owning package | `memo_assurance_safety_risk_analysis` |
 
 
+## IdentifiesHazardMetadata
+
+```sysml
+metadata def <identifiesHazard> IdentifiesHazardMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Identifies hazard metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_assurance_safety_risk_analysis` |
+
+
 ## HasFailureMode
 
 ```sysml
@@ -352,6 +449,21 @@ connection def HasFailureMode :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_assurance_safety_risk_analysis` |
+
+
+## HasFailureModeMetadata
+
+```sysml
+metadata def <hasFailureMode> HasFailureModeMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Has failure mode metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_assurance_safety_risk_analysis` |
 
 

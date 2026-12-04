@@ -33,7 +33,6 @@ After `interface probeLink`:
 
 ## Line by line
 
-Each line or small group from the snippet above, with its notation, what it says, and why it is written that way. The symbols are collected in [Reading the notation](00-reading-the-notation.md).
 
 ```sysml
 flow ledDriveCurrent : PhysicalTransfer
@@ -49,7 +48,8 @@ from oximeter.probeSocket.ledDrive to fingerProbe.probePlug.ledDrive {
 
 - **Notation.** `from a to b`: the source, then the target.
 - **What it says.** …from the socket's LED pins to the plug's LED pins.
-- **Why.** The source is an `out` port and the target an `in` port, which is what a flow requires; this is why lesson 3 gave the pins directions. The flow ends at the plug, not at the LEDs inside the probe: the bind from lesson 5 carries it on.
+- A flow needs an `out` source and an `in` target.
+  Lesson 3 therefore gave each pin a direction. The flow ends at the plug, not at the LEDs inside the probe: the bind from lesson 5 carries it on.
 
 ```sysml
 attribute :>> quantity = "LED drive current";
@@ -90,7 +90,7 @@ attribute :>> unit = "uA";
 
 - **Notation.** As above; `}` closes the flow.
 - **What it says.** Measured in microamps.
-- **Why.** No nominal value: every attribute is optional, and an unknown value is better left out than guessed.
+- **Why.** The example leaves the nominal value unset because it is not specified. A project must supply values required by its selected rules and analyses.
 
 ## Good to know
 

@@ -36,10 +36,10 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`ScenarioKind`](#scenariokind) | `enum def` | A scenario is a nominal path or an alternate (exception/recovery) path. Defaults to nominal. | — |
-| [`OperativeScenario`](#operativescenario) | `action def` | A scenario is a `MemoConstrainedOccurrence`: it carries the native `precondition` and `postcondition` constraints a function does, redefined with an expression (`constraint :>> precondition { level >= 0 }`).… | `MemoAction` |
+| Name | SysML kind |
+| --- | --- |
+| [`ScenarioKind`](#scenariokind) | `enum def` |
+| [`OperativeScenario`](#operativescenario) | `action def` |
 
 ## ScenarioKind
 

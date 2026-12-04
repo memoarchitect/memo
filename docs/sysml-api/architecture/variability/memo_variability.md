@@ -31,14 +31,16 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`ProductFeature`](#productfeature) | `part def` | Product feature definition specializing `MemoPart`. | `MemoPart` |
-| [`RequiresFeature`](#requiresfeature) | `connection def` | Selecting the source feature needs the target feature selected too. | `MemoRelationship` |
-| [`ExcludesFeature`](#excludesfeature) | `connection def` | The two features cannot be selected together. Symmetric: either end may be written first. | `MemoRelationship` |
-| [`RealizesFeature`](#realizesfeature) | `metadata def` | `#RealizesFeature dependency from <variant> to <feature>;` The variant exists to give the family this feature. | `MemoTypedDependency` |
-| [`SelectsFeature`](#selectsfeature) | `metadata def` | `#SelectsFeature dependency from <release> to <feature>, <feature>;` The release contains the variants that realize these features. | `MemoTypedDependency` |
-| [`ShowsView`](#showsview) | `metadata def` | `#ShowsView dependency from <feature> to <view>, <view>;` The views the feature's viewpoint lists: chosen for what the feature demonstrates, not found by a rule. | `MemoTypedDependency` |
+| Name | SysML kind |
+| --- | --- |
+| [`ProductFeature`](#productfeature) | `part def` |
+| [`RequiresFeature`](#requiresfeature) | `connection def` |
+| [`RequiresFeatureMetadata`](#requiresfeaturemetadata) | `metadata def` |
+| [`ExcludesFeature`](#excludesfeature) | `connection def` |
+| [`ExcludesFeatureMetadata`](#excludesfeaturemetadata) | `metadata def` |
+| [`RealizesFeature`](#realizesfeature) | `metadata def` |
+| [`SelectsFeature`](#selectsfeature) | `metadata def` |
+| [`ShowsView`](#showsview) | `metadata def` |
 
 ## ProductFeature
 
@@ -70,6 +72,21 @@ connection def RequiresFeature :> MemoRelationship
 | Owning package | `memo_architecture_variability` |
 
 
+## RequiresFeatureMetadata
+
+```sysml
+metadata def <requiresFeature> RequiresFeatureMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Requires feature metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_architecture_variability` |
+
+
 ## ExcludesFeature
 
 ```sysml
@@ -82,6 +99,21 @@ connection def ExcludesFeature :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_architecture_variability` |
+
+
+## ExcludesFeatureMetadata
+
+```sysml
+metadata def <excludesFeature> ExcludesFeatureMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Excludes feature metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_architecture_variability` |
 
 

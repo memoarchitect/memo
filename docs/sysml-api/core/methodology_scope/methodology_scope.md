@@ -29,9 +29,9 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`ElementKindAlias`](#elementkindalias) | `part def` | Element kind alias definition specializing `MemoPart`. | `MemoPart` |
+| Name | SysML kind |
+| --- | --- |
+| [`ElementKindAlias`](#elementkindalias) | `part def` |
 
 ## ElementKindAlias
 

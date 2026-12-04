@@ -32,22 +32,23 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`SoftwareElement`](#softwareelement) | `part def` | Software element definition specializing `MemoPart`. | `MemoPart` |
-| [`SoftwareSystem`](#softwaresystem) | `part def` | Software system definition specializing `SoftwareElement`. | `SoftwareElement` |
-| [`ModuleKind`](#modulekind) | `enum def` | Controlled values for module: `unit`, `code`, `firmware`. | — |
-| [`SoftwareModule`](#softwaremodule) | `part def` | Software module definition specializing `SoftwareElement`. | `SoftwareElement` |
-| [`Algorithm`](#algorithm) | `part def` | Algorithm definition specializing `MemoPart`. | `MemoPart` |
-| [`DataModel`](#datamodel) | `part def` | Data model definition specializing `MemoPart`. | `MemoPart` |
-| [`ConfigurationArtifact`](#configurationartifact) | `part def` | Configuration artifact definition specializing `MemoPart`. | `MemoPart` |
-| [`DataItem`](#dataitem) | `item def` | Data item definition specializing `MemoItem`. | `MemoItem` |
-| [`SOUPSoftwareModule`](#soupsoftwaremodule) | `part def` | Soupsoftware module definition specializing `SoftwareModule`. | `SoftwareModule` |
-| [`OTSSoftwareModule`](#otssoftwaremodule) | `part def` | Otssoftware module definition specializing `SOUPSoftwareModule`. | `SOUPSoftwareModule` |
-| [`SbomFormatKind`](#sbomformatkind) | `enum def` | Controlled values for sbom format: `spdx`, `cycloneDx`, `other`. | — |
-| [`SBOMEntry`](#sbomentry) | `part def` | An SBOM is a document; its entries are inventory records. An entry names one software element and says what is known about it as shipped. Vulnerabilities, anomalies and risks are separate objects that point at the entry; they are not attributes of the document. | `MemoPart` |
-| [`SoftwareBillOfMaterials`](#softwarebillofmaterials) | `part def` | Software bill of materials definition specializing `MemoPart`. | `MemoPart` |
-| [`DependsOnSoup`](#dependsonsoup) | `connection def` | Typed relationship from `MemoPart` to `SoftwareElement`. | `MemoRelationship` |
+| Name | SysML kind |
+| --- | --- |
+| [`SoftwareElement`](#softwareelement) | `part def` |
+| [`SoftwareSystem`](#softwaresystem) | `part def` |
+| [`ModuleKind`](#modulekind) | `enum def` |
+| [`SoftwareModule`](#softwaremodule) | `part def` |
+| [`Algorithm`](#algorithm) | `part def` |
+| [`DataModel`](#datamodel) | `part def` |
+| [`ConfigurationArtifact`](#configurationartifact) | `part def` |
+| [`DataItem`](#dataitem) | `item def` |
+| [`SOUPSoftwareModule`](#soupsoftwaremodule) | `part def` |
+| [`OTSSoftwareModule`](#otssoftwaremodule) | `part def` |
+| [`SbomFormatKind`](#sbomformatkind) | `enum def` |
+| [`SBOMEntry`](#sbomentry) | `part def` |
+| [`SoftwareBillOfMaterials`](#softwarebillofmaterials) | `part def` |
+| [`DependsOnSoup`](#dependsonsoup) | `connection def` |
+| [`DependsOnSoupMetadata`](#dependsonsoupmetadata) | `metadata def` |
 
 ## SoftwareElement
 
@@ -87,7 +88,7 @@ enum def ModuleKind
 
 | Property | Value |
 | --- | --- |
-| Description | Controlled values for module: `unit`, `code`, `firmware`. |
+| Description | Controlled values for module: `item`, `unit`, `package`, `library`, `code`, `firmware`. |
 | Kind | `enum def` |
 | Abstract | No |
 | Specializes | — |
@@ -256,6 +257,21 @@ connection def DependsOnSoup :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_architecture_implementation_software_structure` |
+
+
+## DependsOnSoupMetadata
+
+```sysml
+metadata def <dependsOnSoup> DependsOnSoupMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Depends on soup metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_architecture_implementation_software_structure` |
 
 

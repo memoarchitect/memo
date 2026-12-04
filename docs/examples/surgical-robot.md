@@ -1,19 +1,14 @@
 # Surgical Robot
 
-Use this example for a cyber-physical system with safety architecture.
+The model describes primary and monitoring channels, an interlock, physical actuation and a haptic operator interface. The channels have separate responsibilities and an `IndependentOf` relationship recording the basis of their independence claim.
 
-- Define primary and monitor control channels.
-- State the basis for their independence.
-- Model the interlock and mechanical-force flow.
-- Include the haptic user-interface element in the same connected model.
+Follow the monitoring dependency and force flow to see how the channel structure relates to the physical design. The independence record needs assessment of the stated differences and shared dependencies; the presence of two channels alone does not establish it.
 
 [Open the source model](https://github.com/memoarchitect/memo/tree/main/examples/surgical-robot).
 
-<!-- memo:reinforce -->
+<a id="where-this-sits-in-memo"></a>
 
-## Where this sits in MEMO
-
-Every tutorial is one slice of the same structure. This example uses these definitions, by the part of the ontology they come from:
+## Model coverage
 
 | Part of the ontology | Definitions it uses | Reference |
 | --- | --- | --- |
@@ -26,8 +21,4 @@ Every tutorial is one slice of the same structure. This example uses these defin
 
 **Native SysML relationships it uses:** `dependency`, `flow`, `expose`.
 
-**Architecture layers it does not populate:** operational, functional. A MEMO project includes only the layers selected by its methodology. For a device modelled all the way through, see the [GPCA Pump case study](../case-studies/gpca/index.md).
-
-**Narrative treatment:** [Requirements and Architecture](../layers/requirements-architecture.md).
-
-**Source model:** [`examples/surgical-robot`](https://github.com/memoarchitect/memo/tree/main/examples/surgical-robot)
+**Architecture layers it does not populate:** operational, functional.

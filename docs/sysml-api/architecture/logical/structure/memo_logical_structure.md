@@ -32,27 +32,29 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`FlowContentKind`](#flowcontentkind) | `enum def` | What a logical connection carries: information and control, but also energy, material, fluid, and mechanical force. | — |
-| [`ChannelRoleKind`](#channelrolekind) | `enum def` | Controlled values for channel role: `primary`, `secondary`, `redundant`, `diverse`, `monitor`, `watchdog`, `interlock`, `independentProtection`. | — |
-| [`ComponentRoleKind`](#componentrolekind) | `enum def` | Controlled values for component role: `channel`, `dataStore`, `controlElement`, `userInterface`, `externalSystem`, `generic`. | — |
-| [`SystemTypeKind`](#systemtypekind) | `enum def` | The discipline a logical block is realized in. Orthogonal to `componentRole`: a subsystem may be software, a system may be hardware, and a block whose realization is not yet decided stays `logical`. This does NOT relocate the element.… | — |
-| [`SystemOriginKind`](#systemoriginkind) | `enum def` | Who builds a system or system of systems: this organisation, or others. Distinct from `componentRole`, which says what a logical component DOES (an `externalSystem` is a role in a context).… | — |
-| [`SystemOfSystems`](#systemofsystems) | `part def` | Three types rather than three role values, because they differ in what they may CONTAIN — and containment legality cannot live on an attribute. The allowed children are declared as typed part features, which is how SysML v2 already states "what may be contained".… | `LogicalComponent` |
-| [`System`](#system) | `part def` | System definition specializing `LogicalComponent`. | `LogicalComponent` |
-| [`Subsystem`](#subsystem) | `part def` | Subsystem definition specializing `LogicalComponent`. | `LogicalComponent` |
-| [`LogicalComponent`](#logicalcomponent) | `part def` | Logical component definition specializing `MemoPart`. | `MemoPart` |
-| [`LogicalPort`](#logicalport) | `port def` | Boundary features and contracts. | `MemoPort` |
-| [`LogicalInterface`](#logicalinterface) | `interface def` | Typed relationship from `LogicalPort` to `any element`. | `Interface` |
-| [`LogicalExchangeItem`](#logicalexchangeitem) | `item def` | Logical exchange item definition specializing `MemoItem`. | `MemoItem` |
-| [`LogicalConnector`](#logicalconnector) | `connection def` | A typed logical connection between two components' ports. | `MemoRelationship` |
-| [`LogicalExchange`](#logicalexchange) | `flow def` | Typed relationship for logical exchange. | — |
-| [`LogicalTransfer`](#logicaltransfer) | `flow def` | The concrete exchange a model types its logical flows by; the ends stay untyped for the reason above. | `LogicalExchange` |
-| [`LogicalBehavior`](#logicalbehavior) | `part def` | States and modes of the logical solution (kept distinct from UI state and from physical device configuration). | `MemoPart` |
-| [`IsolationBoundary`](#isolationboundary) | `part def` | Isolation, fault containment, and trust boundaries. | `MemoPart` |
-| [`FaultContainmentRegion`](#faultcontainmentregion) | `part def` | Fault containment region definition specializing `MemoPart`. | `MemoPart` |
-| [`IndependentOf`](#independentof) | `connection def` | Claimed independence between channels (common-cause defense). | `MemoRelationship` |
+| Name | SysML kind |
+| --- | --- |
+| [`FlowContentKind`](#flowcontentkind) | `enum def` |
+| [`ChannelRoleKind`](#channelrolekind) | `enum def` |
+| [`ComponentRoleKind`](#componentrolekind) | `enum def` |
+| [`SystemTypeKind`](#systemtypekind) | `enum def` |
+| [`SystemOriginKind`](#systemoriginkind) | `enum def` |
+| [`SystemOfSystems`](#systemofsystems) | `part def` |
+| [`System`](#system) | `part def` |
+| [`Subsystem`](#subsystem) | `part def` |
+| [`LogicalComponent`](#logicalcomponent) | `part def` |
+| [`LogicalPort`](#logicalport) | `port def` |
+| [`LogicalInterface`](#logicalinterface) | `interface def` |
+| [`LogicalExchangeItem`](#logicalexchangeitem) | `item def` |
+| [`LogicalConnector`](#logicalconnector) | `connection def` |
+| [`LogicalConnectorMetadata`](#logicalconnectormetadata) | `metadata def` |
+| [`LogicalExchange`](#logicalexchange) | `flow def` |
+| [`LogicalTransfer`](#logicaltransfer) | `flow def` |
+| [`LogicalBehavior`](#logicalbehavior) | `part def` |
+| [`IsolationBoundary`](#isolationboundary) | `part def` |
+| [`FaultContainmentRegion`](#faultcontainmentregion) | `part def` |
+| [`IndependentOf`](#independentof) | `connection def` |
+| [`IndependentOfMetadata`](#independentofmetadata) | `metadata def` |
 
 ## FlowContentKind
 
@@ -249,6 +251,21 @@ connection def LogicalConnector :> MemoRelationship
 | Owning package | `memo_architecture_logical_structure` |
 
 
+## LogicalConnectorMetadata
+
+```sysml
+metadata def <logicalConnector> LogicalConnectorMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Logical connector metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_architecture_logical_structure` |
+
+
 ## LogicalExchange
 
 ```sysml
@@ -336,6 +353,21 @@ connection def IndependentOf :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_architecture_logical_structure` |
+
+
+## IndependentOfMetadata
+
+```sysml
+metadata def <independentOf> IndependentOfMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Independent of metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_architecture_logical_structure` |
 
 

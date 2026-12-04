@@ -86,18 +86,18 @@ function boxEdgePoint(box, toward) {
   return { x: cx + dx * scale, y: cy + dy * scale };
 }
 
-// A node is a definition («part def» over its name) or, when it has a `name`, a usage of one:
-// «part» over `name` and `: Type`, as SysML writes a usage. `as` shows the example's own type
-// where it specializes the library definition the figure checks against.
+// Definition boxes show their native SysML kind. Example usage boxes identify
+// the MEMO definition as «TypeName», followed by the usage name. This is the
+// documentation's visual key; textual SysML still uses `name : TypeName`.
 function renderNode(node, state) {
   const { x, y } = position(node);
   const area = AREAS[areaOf(node.type)];
   const faded = state === 'earlier';
   const kind = kindLabel(node.type);
   const lines = node.name
-    ? `<text x="${x + W / 2}" y="${y + 17}" text-anchor="middle" font-size="11.5" fill="${area.text}" font-style="italic">«${esc(kind.replace(/ def$/, ''))}»</text>
-  <text x="${x + W / 2}" y="${y + 37}" text-anchor="middle" font-size="${node.name.length > 20 ? 13.5 : 15.5}" font-weight="700" fill="${area.text}">${esc(node.name)}</text>
-  ${node.subsets ? '' : `<text x="${x + W / 2}" y="${y + 54}" text-anchor="middle" font-size="12.5" fill="${area.text}">: ${esc(node.as ?? node.type)}</text>`}`
+    ? `<text x="${x + W / 2}" y="${y + 22}" text-anchor="middle" font-size="11.5" fill="${area.text}">«${esc(node.type)}»</text>
+  <text x="${x + W / 2}" y="${y + 46}" text-anchor="middle" font-size="${node.name.length > 20 ? 13.5 : 15.5}" font-weight="700" fill="${area.text}">${esc(node.name)}</text>
+`
     : `<text x="${x + W / 2}" y="${y + 23}" text-anchor="middle" font-size="12" fill="${area.text}" font-style="italic">«${esc(kind)}»</text>
   <text x="${x + W / 2}" y="${y + 45}" text-anchor="middle" font-size="${(node.label ?? node.type).length > 21 ? 13.5 : (node.label ?? node.type).length > 17 ? 15 : 16}" font-weight="700" fill="${area.text}">${esc(node.label ?? node.type)}</text>`;
   return `<g opacity="${faded ? 0.62 : 1}">
@@ -412,3 +412,6 @@ for (const figure of LAYER_FIGURES) {
 for (const card of REFERENCE_CARDS) writeFileSync(join(output, `area-${card.id}.svg`), renderCard(card, AREAS[card.area]));
 for (const figure of SINGLE) writeFileSync(join(output, `${figure.id}.svg`), renderStep(figure, 0, true));
 console.log(`Generated ontology figures: overview, ${LAYER_FIGURES.length} layer(s) and ${SINGLE.length} single figure(s).`);
+
+// Keep the complete layer inventories beside the explanatory figures.
+await import('./generate-layer-element-maps.mjs');

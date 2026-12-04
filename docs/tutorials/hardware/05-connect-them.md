@@ -15,9 +15,9 @@ different keyword for each.
   between them; they are the same thing seen from outside and inside. SysML v2
   writes that as `bind`.
 
-The rule that follows: **a line never reaches into another part.** To connect to
-`fingerProbe.photodiode` from outside, go to a port on `fingerProbe` and let
-`fingerProbe` bind that port to its photodiode.
+**A connection must not reach directly inside another part.**
+From outside `fingerProbe`, connect to one of its ports.
+Inside `fingerProbe`, bind that port to `fingerProbe.photodiode`.
 
 ![The interface between the units, and the binds inside each one](../../assets/tutorials/hardware/05-hardware.svg)
 
@@ -49,7 +49,6 @@ After `part fingerProbe`, at package level:
 
 ## Line by line
 
-Each line or small group from the snippet above, with its notation, what it says, and why it is written that way. The symbols are collected in [Reading the notation](00-reading-the-notation.md).
 
 ```sysml
 bind probeSocket.ledDrive = frontEnd.ledDriveOut;
@@ -102,7 +101,7 @@ connect oximeter.probeSocket to fingerProbe.probePlug {
 @MemoIdentity { :>> providedId = "IF-1"; :>> label = "Probe interface"; }
 ```
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element whose body it is in. Inside it, `:>> providedId = "…";` gives a value (`=`) to an attribute the metadata already declares (`:>>`, "redefines"); each assignment ends with `;`.
+- [Identity notation](00-reading-the-notation.md).
 - **What it says.** This element's engineering id and the name people read.
 - **Why.** Interfaces are usually controlled items with their own id, often an interface control document number.
 
@@ -112,7 +111,9 @@ attribute :>> direction = DirectionKind::inputOutput;
 
 - **Notation.** `DirectionKind::inputOutput` is an enumeration value: `::` picks the member `inputOutput` of the enumeration `DirectionKind`.
 - **What it says.** Traffic crosses the interface both ways.
-- **Why.** The ports already have directions, pin by pin; this states the interface's direction as a whole, for integration analysis. It is optional: no rule asks for it, since the ports already say it. MEMO accepts only the qualified spelling, because a bare `inputOutput` could belong to another enumeration.
+- Each port already states its direction, pin by pin.
+  This field states the whole interface's direction for integration analysis.
+  The field is optional; port directions are checked by SysML. MEMO accepts only the qualified spelling, because a bare `inputOutput` could belong to another enumeration.
 
 ```sysml
 }
@@ -131,9 +132,9 @@ Pick the connection by the layer of the ports it joins:
 | `LogicalPort` | `interface … : LogicalInterface` |
 
 !!! warning "Order matters"
-    `connect a to b` binds by position: the first end is the source, the second
-    the target. Naming the ends does not change that, so write them in the
-    order you mean.
+    Write the source end first and the target end second.
+    `connect a to b` binds by position.
+    Naming the ends does not change their order.
 
 ## The model so far
 

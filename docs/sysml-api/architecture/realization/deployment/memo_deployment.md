@@ -40,21 +40,29 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`SoftwareDeploymentUnit`](#softwaredeploymentunit) | `part def` | Software deployment unit definition specializing `MemoPart`. | `MemoPart` |
-| [`RuntimeEnvironment`](#runtimeenvironment) | `part def` | Runtime environment definition specializing `MemoPart`. | `MemoPart` |
-| [`BuildsInto`](#buildsinto) | `allocation def` | Typed relationship from `SoftwareElement` to `SoftwareDeploymentUnit`. | `MemoRelationship` |
-| [`RealizedBy`](#realizedby) | `allocation def` | Typed relationship from `LogicalComponent` to `MemoPart`. | `MemoRelationship` |
-| [`DeploysTo`](#deploysto) | `allocation def` | Written `allocation x : DeploysTo allocate a to b;`. | `MemoRelationship` |
-| [`ProvidesEnvironment`](#providesenvironment) | `connection def` | Typed relationship from `ProcessingNode` to `RuntimeEnvironment`. | `MemoRelationship` |
-| [`MemoryBinding`](#memorybinding) | `allocation def` | AADL `actual_memory_binding`. Which memory a software component's code and data occupy — what makes a memory budget a claim about a device rather than a string. | `MemoRelationship` |
-| [`ConnectionBinding`](#connectionbinding) | `allocation def` | AADL `actual_connection_binding`. Which physical thing carries an interface: a network medium under a component exchange, a cable or harness under a hardware `Interface`, a connector, a tube.… | `MemoRelationship` |
-| [`FlowSpecKind`](#flowspeckind) | `enum def` | AADL separates a flow *specification* (declared at a component boundary as source / sink / path through ports) from a flow *implementation* (its routing through subcomponents and connectors), and traces a complete source→sink flow as an *end-to-end flow* across the assembly.… | — |
-| [`FlowSpecification`](#flowspecification) | `part def` | A flow declared at a logical component boundary (in-port → out-port). | `MemoPart` |
-| [`EndToEndFlow`](#endtoendflow) | `part def` | A complete source→sink flow traced across the layers and the software→ hardware binding it traverses. `latencyBudgetMs` and `analysisPurpose` (latency \| fault-propagation \| security) drive the AADL-style analysis. | `MemoPart` |
-| [`FlowComprisesSpec`](#flowcomprisesspec) | `connection def` | The end-to-end flow is realized by an ordered flow specification, one segment per traversed component boundary (AADL flow-spec → end-to-end). | `MemoRelationship` |
-| [`FlowTraversesBinding`](#flowtraversesbinding) | `allocation def` | Typed relationship from `EndToEndFlow` to `SoftwareDeploymentUnit`. | `MemoRelationship` |
+| Name | SysML kind |
+| --- | --- |
+| [`SoftwareDeploymentUnit`](#softwaredeploymentunit) | `part def` |
+| [`RuntimeEnvironment`](#runtimeenvironment) | `part def` |
+| [`BuildsInto`](#buildsinto) | `allocation def` |
+| [`BuildsIntoMetadata`](#buildsintometadata) | `metadata def` |
+| [`RealizedBy`](#realizedby) | `allocation def` |
+| [`RealizedByMetadata`](#realizedbymetadata) | `metadata def` |
+| [`DeploysTo`](#deploysto) | `allocation def` |
+| [`DeploysToMetadata`](#deploystometadata) | `metadata def` |
+| [`ProvidesEnvironment`](#providesenvironment) | `connection def` |
+| [`ProvidesEnvironmentMetadata`](#providesenvironmentmetadata) | `metadata def` |
+| [`MemoryBinding`](#memorybinding) | `allocation def` |
+| [`MemoryBindingMetadata`](#memorybindingmetadata) | `metadata def` |
+| [`ConnectionBinding`](#connectionbinding) | `allocation def` |
+| [`ConnectionBindingMetadata`](#connectionbindingmetadata) | `metadata def` |
+| [`FlowSpecKind`](#flowspeckind) | `enum def` |
+| [`FlowSpecification`](#flowspecification) | `part def` |
+| [`EndToEndFlow`](#endtoendflow) | `part def` |
+| [`FlowComprisesSpec`](#flowcomprisesspec) | `connection def` |
+| [`FlowComprisesSpecMetadata`](#flowcomprisesspecmetadata) | `metadata def` |
+| [`FlowTraversesBinding`](#flowtraversesbinding) | `allocation def` |
+| [`FlowTraversesBindingMetadata`](#flowtraversesbindingmetadata) | `metadata def` |
 
 ## SoftwareDeploymentUnit
 
@@ -101,6 +109,21 @@ allocation def BuildsInto :> MemoRelationship, Allocations::Allocation
 | Owning package | `memo_architecture_realization_deployment` |
 
 
+## BuildsIntoMetadata
+
+```sysml
+metadata def <buildsInto> BuildsIntoMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Builds into metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_architecture_realization_deployment` |
+
+
 ## RealizedBy
 
 ```sysml
@@ -113,6 +136,21 @@ allocation def RealizedBy :> MemoRelationship, Allocations::Allocation
 | Kind | `allocation def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_architecture_realization_deployment` |
+
+
+## RealizedByMetadata
+
+```sysml
+metadata def <realizedBy> RealizedByMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Realized by metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_architecture_realization_deployment` |
 
 
@@ -131,6 +169,21 @@ allocation def DeploysTo :> MemoRelationship, Allocations::Allocation
 | Owning package | `memo_architecture_realization_deployment` |
 
 
+## DeploysToMetadata
+
+```sysml
+metadata def <deploysTo> DeploysToMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Deploys to metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_architecture_realization_deployment` |
+
+
 ## ProvidesEnvironment
 
 ```sysml
@@ -143,6 +196,21 @@ connection def ProvidesEnvironment :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_architecture_realization_deployment` |
+
+
+## ProvidesEnvironmentMetadata
+
+```sysml
+metadata def <providesEnvironment> ProvidesEnvironmentMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Provides environment metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_architecture_realization_deployment` |
 
 
@@ -161,6 +229,21 @@ allocation def MemoryBinding :> MemoRelationship, Allocations::Allocation
 | Owning package | `memo_architecture_realization_deployment` |
 
 
+## MemoryBindingMetadata
+
+```sysml
+metadata def <memoryBinding> MemoryBindingMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Memory binding metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_architecture_realization_deployment` |
+
+
 ## ConnectionBinding
 
 ```sysml
@@ -173,6 +256,21 @@ allocation def ConnectionBinding :> MemoRelationship, Allocations::Allocation
 | Kind | `allocation def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_architecture_realization_deployment` |
+
+
+## ConnectionBindingMetadata
+
+```sysml
+metadata def <connectionBinding> ConnectionBindingMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Connection binding metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_architecture_realization_deployment` |
 
 
@@ -236,6 +334,21 @@ connection def FlowComprisesSpec :> MemoRelationship
 | Owning package | `memo_architecture_realization_deployment` |
 
 
+## FlowComprisesSpecMetadata
+
+```sysml
+metadata def <flowComprisesSpec> FlowComprisesSpecMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Flow comprises spec metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_architecture_realization_deployment` |
+
+
 ## FlowTraversesBinding
 
 ```sysml
@@ -248,6 +361,21 @@ allocation def FlowTraversesBinding :> MemoRelationship, Allocations::Allocation
 | Kind | `allocation def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_architecture_realization_deployment` |
+
+
+## FlowTraversesBindingMetadata
+
+```sysml
+metadata def <flowTraversesBinding> FlowTraversesBindingMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Flow traverses binding metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_architecture_realization_deployment` |
 
 

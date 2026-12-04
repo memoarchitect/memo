@@ -30,7 +30,6 @@ action scNominal : OperativeScenario {
 
 ## Line by line
 
-Each line or small group from the code above: its notation, what it says, and why it is written that way. Symbols are collected in [Reading the notation](../hardware/00-reading-the-notation.md).
 
 ```sysml
 action scNominal : OperativeScenario {
@@ -38,13 +37,13 @@ action scNominal : OperativeScenario {
 
 - **Notation.** An action usage, declared inside the workflow's body.
 - **What it says.** The workflow has a scenario, the nominal path.
-- **Why.** A scenario is a behaviour, so an `action`. Nested in the workflow because it is one of that workflow's paths; it is not shared between workflows.
+- **Why.** A scenario is a behavior, so an `action`. Nested in the workflow because it is one of that workflow's paths; it is not shared between workflows.
 
 ```sysml
 @MemoIdentity { :>> providedId = "SC-1"; :>> label = "Reading obtained first time"; }
 ```
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element whose body it is in; `:>> providedId = "…";` gives a value to an attribute the metadata already declares.
+- [Identity notation](../hardware/00-reading-the-notation.md).
 - **What it says.** Its engineering id and the name people read.
 
 ```sysml

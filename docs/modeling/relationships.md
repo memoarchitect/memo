@@ -1,9 +1,6 @@
 # Relationships
 
-Relationships make the model navigable and testable. The reasoning: a model
-element on its own is a note; a typed relationship is a claim a reviewer can
-challenge. Select the narrowest relationship whose meaning and endpoint
-direction match what you are asserting.
+A relationship records how two model elements are related. For example, `Mitigates` connects a risk control to an element of the risk analysis, while `ControlImplementedBy` identifies the design implementing that control. The first link identifies the intended risk reduction; the second identifies where the measure is implemented. Neither establishes that the measure is effective without an appropriate assessment.
 
 ![Relationships state engineering claims: need to use case, function to logical component, verification case to evidence.](../assets/ontology/relationship-sentences.svg)
 
@@ -15,21 +12,21 @@ declared by the ontology:
 
 ![Representative typed relationships across MEMO domains](../assets/ontology/traceability-backbone.svg)
 
-## High-value traceability links
+<a id="high-value-traceability-links"></a>
+
+## Common relationships
 
 Most links between architecture layers are **native SysML v2**. MEMO adds its own
 typed relationship only where the native form would lose meaning a
-medical-device argument needs. Each layer page of
-[the ontology](../ontology/index.md) lists every relationship that touches it,
-generated from the source.
+medical-device argument needs. The [layer and discipline pages](../ontology/index.md) explain the relationships in context. The [SysML API](../sysml-api/index.md) gives their exact declarations and endpoint types.
 
 | Write | From | To | Use it to say… |
 |---|---|---|---|
 | `actor` (native) | User | UseCase | This user pursues the goal |
 | `Motivates` | Need | UseCase | This need is why the goal exists |
-| `RealizesUseCase` | Workflow | UseCase | This organised work realises the goal |
-| `perform` (native) | Action or UI action | Function or scenario | This action carries out that behaviour |
-| `allocate` (native) | Function | Component | This component is responsible for this behaviour |
+| `RealizesUseCase` | Workflow | UseCase | This organized work realizes the goal |
+| `perform` (native) | Action or UI action | Function or scenario | This action carries out that behavior |
+| `allocate` (native) | Function | Component | This component is responsible for this behavior |
 | `allocation … : RealizedBy` | Logical component | Hardware or software | This implementation realizes that logical block |
 | `#refinement dependency` (native) | Realizing element | Realized element | This element realizes that one, wherever no more specific relation is declared |
 | `allocation … : BuildsInto` / `: DeploysTo` / `: HostedBy` | Software element / unit / node | Unit / node / board | The deployment chain |
@@ -42,15 +39,12 @@ generated from the source.
 | `ProducesEvidence` | Verification or validation case | Evidence | This activity produced this evidence |
 
 The ontology includes more specialized links for cybersecurity, FMEA, fault
-trees, lifecycle change, interaction, and document views. Each is a
-`connection def`, or an `allocation def` for the deployment chain, specializing
-`MemoRelationship` with typed ends, so the full inventory is discoverable in
-`src/core/relationships` and each domain package.
+trees, lifecycle change, interaction, and document views. These `connection def`s and deployment `allocation def`s specialize `MemoRelationship` and declare typed ends.
+Their definitions live in `src/core/relationships` and the owning domain packages.
 
-Before you reach for a new `connection def`, check that SysML v2 does not
-already supply the construct: many relationships (`flow`, `bind`, `actor`,
-`succession`, nesting) are native, and a reinvented edge suppresses the checking
-the native one performs. See
+Before you define a `connection def`, check whether SysML v2 already supplies the construct.
+`flow`, `bind`, `actor`, `succession` and nesting are native constructs.
+A replacement edge can suppress the checks that the native construct performs. See
 [Naming and native constructs](../reference/naming-and-native-constructs.md) for
 the corpus-first rule, the native-construct lookup table, and the
 `allocation … : DeploysTo allocate …` extension pattern.

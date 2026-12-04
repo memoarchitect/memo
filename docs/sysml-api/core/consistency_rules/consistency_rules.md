@@ -29,14 +29,14 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`MemoConsistencyRule`](#memoconsistencyrule) | `constraint def` | Constraint that checks memo consistency rule. | `MemoConstraint` |
-| [`ConsistencyRule`](#consistencyrule) | `part def` | Consistency rule definition specializing `MemoPart`. | `MemoPart` |
-| [`RelationshipConsistencyRule`](#relationshipconsistencyrule) | `part def` | Relationship consistency rule definition specializing `ConsistencyRule`. | `ConsistencyRule` |
-| [`AttributeConsistencyRule`](#attributeconsistencyrule) | `part def` | Attribute consistency rule definition specializing `ConsistencyRule`. | `ConsistencyRule` |
-| [`ConditionalConsistencyRule`](#conditionalconsistencyrule) | `part def` | Conditional consistency rule definition specializing `RelationshipConsistencyRule`. | `RelationshipConsistencyRule` |
-| [`CoverageConsistencyRule`](#coverageconsistencyrule) | `part def` | Coverage consistency rule definition specializing `ConsistencyRule`. | `ConsistencyRule` |
+| Name | SysML kind |
+| --- | --- |
+| [`MemoConsistencyRule`](#memoconsistencyrule) | `constraint def` |
+| [`ConsistencyRule`](#consistencyrule) | `part def` |
+| [`RelationshipConsistencyRule`](#relationshipconsistencyrule) | `part def` |
+| [`AttributeConsistencyRule`](#attributeconsistencyrule) | `part def` |
+| [`ConditionalConsistencyRule`](#conditionalconsistencyrule) | `part def` |
+| [`CoverageConsistencyRule`](#coverageconsistencyrule) | `part def` |
 
 ## MemoConsistencyRule
 

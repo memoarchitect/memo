@@ -1,111 +1,108 @@
 # Verification and validation
 
-!!! question "The question this discipline answers"
-    **How do we know it works, and that it is the right device?**
+<!-- layer-element-overview:start -->
+[![All elements in the verification and validation, grouped by purpose, with their SysML kinds and parent types.](../assets/ontology/elements-verification-validation.svg){ .memo-presentation-graphic }](../assets/ontology/elements-verification-validation.svg)
 
-Verification asks whether the design meets its specification: was the system built right? Validation asks whether the device meets its users' needs in its intended use: was the right system built? IEC 62304 and the design-control regulations keep the two apart, and so does MEMO. Both end in **evidence**, the record a reviewer or an auditor reads.
+[How to read the diagrams](foundations/index.md#how-to-read-the-figures).
 
-**Namespace:** `memo::assurance::verification_validation` · **Source:** `src/assurance/verification_validation/`
+[Open the diagram](../assets/ontology/elements-verification-validation.svg) · [Download the editable diagrams](../assets/ontology/layer-element-overviews.drawio)
+<!-- layer-element-overview:end -->
 
-[![Verification and validation: a verification case checking a requirement and a validation case checking use, both producing evidence](../assets/ontology/verification-validation.svg){ .memo-presentation-graphic }](../assets/ontology/verification-validation.svg){ title="Open full size" }
+<!-- element-reference:start -->
+## Element reference
 
-The colours say which part of MEMO an element belongs to: **blue** is
-architecture, **red** is assurance. A solid line is one of MEMO's own
-relationships, a dashed line is native SysML, a diamond is containment, and a
-dotted line is a reference. [How to read the figures](index.md#how-to-read-the-figures)
+### Assessment plans and protocol steps
 
-## Building it up
+| Element | Description |
+| --- | --- |
+| [`VerificationCase`](../sysml-api/assurance/verification_validation/memo_assurance.md#verificationcase) | A planned check of specified requirements or design properties, with method and acceptance criteria. |
+| [`ValidationCase`](../sysml-api/assurance/verification_validation/memo_assurance.md#validationcase) | A planned assessment of user needs or intended use in a stated clinical context. |
+| [`TestStep`](../sysml-api/assurance/verification_validation/memo_assurance.md#teststep) | A reusable protocol action with an expected result and referenced test item. |
 
-### Step 1 · Verification
+### Execution results
 
-[![Step 1: VerificationCase, MemoEvidence](../assets/ontology/verification-validation-step1.svg){ .memo-presentation-graphic }](../assets/ontology/verification-validation-step1.svg){ title="Open full size" }
+| Element | Description |
+| --- | --- |
+| [`TestRun`](../sysml-api/assurance/verification_validation/memo_assurance.md#testrun) | Evidence from one verification execution, including verdict, tested item, configuration and observations. |
+| [`MeasuredValue`](../sysml-api/assurance/verification_validation/memo_assurance.md#measuredvalue) | A measured quantity paired with the criterion it assesses. |
 
-A `VerificationCase` is a standard SysML v2 verification case. It names what it checks as its `subject`, natively (a function, component or requirement), records its `methodKind` (inspection, analysis, demonstration, test, simulation, formal proof, or model checking), and states its `acceptanceCriteria`. A case `perform`s an operative scenario, which is an `action def`. It produces evidence (`ProducesEvidence`). `MemoEvidence`, from Core, is the record a case produces; its `evidenceKind` says what kind of record it is: a test artifact, general evidence, a formative evaluation, a usability validation, or a security claim.
+### Clinical evaluation
 
-### Step 2 · Procedures
+| Element | Description |
+| --- | --- |
+| [`ClinicalEvaluation`](../sysml-api/assurance/verification_validation/clinical_evaluation/memo_clinical_evaluation.md#clinicalevaluation) | A record of evaluation stage, clinical data source and conclusion; its current base is MemoPart rather than MemoEvidence. |
 
-[![Step 2: TestStep](../assets/ontology/verification-validation-step2.svg){ .memo-presentation-graphic }](../assets/ontology/verification-validation-step2.svg){ title="Open full size" }
+The [SysML API](../sysml-api/index.md) also lists relationship definitions and enumeration values.
+<!-- element-reference:end -->
 
-A `TestStep` is a reusable step, with its action, expected result, and the item it refers to. A verification or validation case performs its steps in order (`PerformsStep`).
+Use the verification and validation model to specify an assessment and record its results. Define the target, method and acceptance criteria in a case. Record each execution separately so its observations and verdict remain associated with the tested item and configuration.
 
-### Step 3 · Validation
+Verification asks whether the specified obligations are met. Validation asks whether the user's goal is achieved in its intended context. Both need traceable evidence, but they can involve different targets, methods and participants.
 
-[![Step 3: ValidationCase](../assets/ontology/verification-validation-step3.svg){ .memo-presentation-graphic }](../assets/ontology/verification-validation-step3.svg){ title="Open full size" }
 
-A `ValidationCase` checks a use case or task with users in a clinical context. It records its `validationMethod` (a clinical trial, a summative usability test, a comparative study, a benchmark test, or simulated use), who took part, and the acceptance criteria. `Validates` links a use case, task or claim to the case that checks it. It is a MEMO relationship because native `verify` requires a requirement on the verified end, and because validation is not verification. A `ClinicalEvaluation` records a clinical evaluation: its stage, the source of its clinical data, and its conclusion.
+## Define the checking plan
 
-## Where it leads
+<a id="verificationcase"></a>
 
-- **[Functional](functional.md) and [Requirements](requirements.md):** a verification case names a function, component or requirement as its `subject`.
-- **[Operational](operational.md):** validation checks a use case or task.
-- **[Human factors](human-factors.md):** `TestedByUsability` links a UI element or task to its usability test, and `EvaluatesTask` links evidence to a task.
+`VerificationCase` is a native verification behavior that also carries MEMO's protocol properties. State its `methodKind` and `acceptanceCriteria`. Add the test level, environment, sample size and rationale when they apply. Identify what the case checks through its native subject or verification members.
 
-## In the running example
+<a id="teststep"></a>
 
-A verification case checks the detection function by running the alarm-latency
-scenario, against an acceptance criterion of annunciation within 2 s. A
-summative usability test with 15 ICU nurses validates the acknowledgement task.
-Each produces its evidence.
+`TestStep` is a reusable protocol action. It records the step action, expected result and referenced item. `PerformsStep` connects a case to a step and records its sequence. Keep an expected result separate from the observation produced by an execution.
+
+<a id="validationcase"></a>
+
+`ValidationCase` records the validation method, user participation, acceptance criteria and clinical context. `Validates` points from the use case, task or other claim being validated to the case. For an operational path, native `perform` can identify the scenario executed during the assessment.
+
+## Record each execution as evidence
+
+<a id="testrun"></a>
+
+`TestRun` records one verification execution. It specializes `MemoEvidence` and adds verdict, execution time, tested software version and measured values. `testedItem` identifies what was exercised. `testedConfiguration` identifies the relevant `ReleaseRecord` configuration.
+
+`ProducesEvidence` connects the case to the evidence it produced. One case can have several runs, including runs against different versions. Keep them separate so later results do not overwrite the basis of an earlier review.
 
 ```sysml
---8<-- "examples/temperature-alarm/model/catalog/temperature_alarm.sysml:verification-validation"
+package condition_monitor_verification {
+    private import memo::*;
+
+    requirement alertResponse : Requirement {
+        doc /* The indication shall start within one second. */
+    }
+    verification responseTest : VerificationCase {
+        subject verified : Base::Anything = alertResponse;
+        attribute :>> methodKind = MemoVerificationMethodKind::test;
+        attribute :>> acceptanceCriteria = "The indication starts within one second";
+    }
+    part responseRun : TestRun {
+        attribute :>> verdict = VerificationCases::VerdictKind::pass;
+        attribute :>> resultSummary = "The example execution met the response criterion";
+        ref :>> testedItem = alertResponse;
+    }
+
+    connection : ProducesEvidence
+        connect responseTest to responseRun;
+}
 ```
 
-<details markdown="1">
-<summary><strong>Every element and relationship in this discipline</strong> (generated from <code>src/assurance/verification_validation/</code>)</summary>
+The example declares a passing run to illustrate the relationship. An actual run must supply observations from the tested configuration. Later executions use separate records, including executions that fail or assess a revised version.
 
---8<-- "docs/ontology/_generated/verification-validation.md"
+## Choose the evidence record that fits
 
-</details>
+`MemoEvidence` supports general evidence with a kind, version, provenance and result summary. Choose a more specific subtype when it supplies the needed structure. A test execution uses `TestRun`; a screen image uses `ScreenCapture`; security findings and reports have their own records.
 
-<details markdown="1">
-<summary><strong>The detail behind the steps</strong>: every attribute and kind the discipline defines</summary>
+Use measured values with their quantity and unit. A number without its criterion or tested context cannot explain what was established. A report link alone also leaves the model unable to identify which claim or configuration it supports.
 
-### Every element in detail
+<a id="clinicalevaluation"></a>
 
-**Verification.** A `VerificationCase` is a standard SysML v2 verification case.
-It names what it checks as its `subject`, records its `methodKind`, and states
-its `acceptanceCriteria`. The methods are inspection, analysis, demonstration,
-test, simulation, formal proof, and model checking.
+`ClinicalEvaluation` records an evaluation stage, clinical data source and conclusion. Its current definition specializes `MemoPart`, not `MemoEvidence`. It therefore does not inherit the general evidence fields. Keep the evaluation's source and supporting records explicit rather than assuming the type supplies that provenance automatically.
 
-**Validation.** A `ValidationCase` checks a use case or task with users in a
-clinical context. It records its `validationMethod`: a clinical trial, a
-summative usability test, a comparative study, a benchmark test, or simulated
-use. It also records who took part and the acceptance criteria.
+## Review coverage and applicability separately
 
-**Procedures.** A `TestStep` is a reusable step, with its action, expected result,
-and the item it refers to. A verification or validation case performs its steps
-in order.
+A requirement can be linked to a case while the current design has no applicable passing run. A new input path, changed operating condition or revised implementation can invalidate the assumed coverage without breaking the link.
 
-**Clinical evaluation.** A `ClinicalEvaluation` records a clinical evaluation:
-its stage, the source of its clinical data, and its conclusion.
+Review the target, method, exercised scenario, acceptance criterion and configuration together. [Why MEMO](../why/index.md) explains this distinction through a design-change example. The [verification API](../sysml-api/assurance/verification_validation/memo_assurance.md) records exact case and run declarations.
 
-**Evidence** comes from Core. `MemoEvidence` is the record a case produces. Its
-`evidenceKind` says what kind of record it is: a test artifact, general
-evidence, a formative evaluation, a usability validation, or a security claim.
+<a id="evidence"></a>
 
-## How it connects
-
-- **A case checks its subject.** A verification case names a function,
-  component, or requirement as its `subject`, natively. See
-  [Functional](functional.md) and [Requirements](requirements.md).
-- **A case runs a scenario.** A case `perform`s an operative scenario, which is
-  an `action def`. See [Operational](operational.md).
-- **A case performs its steps.** `PerformsStep` links a case to its test steps,
-  in sequence.
-- **Validation checks use.** `Validates` links a use case, task, or claim to the
-  validation case that checks it. It is a MEMO relationship because native
-  `verify` requires a requirement on the verified end, and because validation is
-  not verification.
-- **A case produces evidence.** `ProducesEvidence` links a case to the evidence
-  it produced.
-- **Usability is tested.** `TestedByUsability` links a UI element or task to its
-  usability test, and `EvaluatesTask` links evidence to a task. See
-  [Human factors](human-factors.md).
-
-</details>
-
-## Go deeper
-
-- The GPCA infusion pump: [risk, cybersecurity, and assurance](../layers/risk-assurance.md).
-- [The verification and validation API](../sysml-api/index.md#assurance).
+The modules diagram's general “Evidence” concept is represented by `MemoEvidence` and its specialized records. It is not a separate importable type named `Evidence`.

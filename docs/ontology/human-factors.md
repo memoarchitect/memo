@@ -1,103 +1,74 @@
 # Human factors
 
-!!! question "The question this discipline answers"
-    **Where can use go wrong?**
+<!-- layer-element-overview:start -->
+[![All elements in the human factors, grouped by purpose, with their SysML kinds and parent types.](../assets/ontology/elements-human-factors.svg){ .memo-presentation-graphic }](../assets/ontology/elements-human-factors.svg)
 
-Human factors follows IEC 62366-1 and the FDA's human factors guidance. A user performs tasks. Some tasks are critical, and while performing one a user can commit a **use error** (`UseError`). A use error can lead to a hazard, a risk control addresses the hazard, and usability validation shows, with representative users, that the design works. Most of that chain belongs to other parts of MEMO: the user and the task are operational, the hazard and the control are safety, and the validation case is verification and validation. Human factors owns the use error, and the relationships that tie the usability argument together.
+[How to read the diagrams](foundations/index.md#how-to-read-the-figures).
 
-**Namespace:** `memo::assurance::human_factors` · **Source:** `src/assurance/human_factors/`
+[Open the diagram](../assets/ontology/elements-human-factors.svg) · [Download the editable diagrams](../assets/ontology/layer-element-overviews.drawio)
+<!-- layer-element-overview:end -->
 
-[![Human factors: an action and the use error committed in it, with where it happens, the hazard it causes and the evidence around it](../assets/ontology/human-factors.svg){ .memo-presentation-graphic }](../assets/ontology/human-factors.svg){ title="Open full size" }
+<!-- element-reference:start -->
+## Element reference
 
-The colours say which part of MEMO an element belongs to: **blue** is
-architecture, **red** is assurance. A solid line is one of MEMO's own
-relationships, a dashed line is native SysML, a diamond is containment, and a
-dotted line is a reference. [How to read the figures](index.md#how-to-read-the-figures)
+### Use errors and foreseeable misuse
 
-## Building it up
+| Element | Description |
+| --- | --- |
+| [`UseError`](../sysml-api/assurance/human_factors/memo_human_factors.md#useerror) | An action or omission producing an unintended interaction outcome, linked to the affected task and interface. |
+| [`ReasonablyForeseeableMisuse`](../sysml-api/assurance/safety_risk/memo_risk.md#reasonablyforeseeablemisuse) | Foreseeable use outside the intended purpose; declared in safety and risk and used in human-factors analysis. |
 
-### Step 1 · The core
+The [SysML API](../sysml-api/index.md) also lists relationship definitions and enumeration values.
+<!-- element-reference:end -->
 
-[![Step 1: OperativeAction, UseError](../assets/ontology/human-factors-step1.svg){ .memo-presentation-graphic }](../assets/ontology/human-factors-step1.svg){ title="Open full size" }
+Human-factors analysis explains how people use the device in a real setting and where that interaction can produce an unintended outcome. The user, task, interface and environment all affect the analysis. A task that is clear on a quiet ward can be difficult under movement, poor light or time pressure.
 
-A `UseError` records a use error in the sense of IEC 62366-1. Its `errorCategory` classifies it as a perception, cognition, action, or memory and recall error, and it records its severity and the type of its root cause. A task is where an error is committed: `CommitsUseError` links an operative action to a use error.
+The [Operational layer](operational.md) supplies the task, participant and scenario records. Human-factors analysis references those records and adds possible use errors, their safety consequences and evaluation results. This preserves the task and scenario that an assessment actually examined.
 
-### Step 2 · Where, and what follows
 
-[![Step 2: UIElement, Hazard](../assets/ontology/human-factors-step2.svg){ .memo-presentation-graphic }](../assets/ontology/human-factors-step2.svg){ title="Open full size" }
+## Locate the task and its possible use error
 
-An error happens at an element: `ErrorAtElement` links a use error to the design element it occurs at, such as a UI element (it is declared in the UI package). An error can lead to a hazard: `Causes`, with `causeKind = useErrorLeadsToHazard`.
+An `OperativeAction` performed by a `User` is a user task. Its goal, expected feedback, criticality and possible harm help explain the interaction. `TaskDifficultyAssessment` records the physical, cognitive and other demands for a stated population and environment.
 
-### Step 3 · Evidence
+<a id="useerror"></a>
 
-[![Step 3: TaskDifficultyAssessment, MemoEvidence](../assets/ontology/human-factors-step3.svg){ .memo-presentation-graphic }](../assets/ontology/human-factors-step3.svg){ title="Open full size" }
-
-A `TaskDifficultyAssessment` records how demanding a task is in its context (`AssessesDifficulty`). Usability evidence evaluates a task (`EvaluatesTask`). A UI element or task is tested for usability (`TestedByUsability`), which links it to the usability test, a validation case, not the evidence it produces; `ProducesEvidence` links the two. A task is validated by the validation case that checks it (`Validates`).
-
-## Where it leads
-
-- **Operational:** the user and the task live in [Operational](operational.md).
-- **Safety:** the hazard and the control live in [Safety and risk](safety-risk.md).
-- **Implementation:** the element where the error happens lives in [Implementation](implementation.md).
-- **Validation:** summative evaluation is a `ValidationCase` with `MemoEvidence` ([Verification and validation](verification-validation.md)).
-
-## In the running example
-
-The use error is silencing the alarm without assessing it, a memory and recall
-error with serious severity. It is committed during the acknowledgement task, and
-it leads to the hazard of an undetected deviation.
+`UseError` records an action or omission that leads to an unintended outcome. Use `CommitsUseError` from the task to that record. Then connect the possible safety consequence through the hazard chain. A use error is not a component failure, even when both can lead to the same harm.
 
 ```sysml
---8<-- "examples/temperature-alarm/model/catalog/temperature_alarm.sysml:human-factors"
+package condition_monitor_usability {
+    private import memo::*;
+
+    action acknowledgeIndication : OperativeAction {
+        attribute :>> criticality = CriticalityKind::high;
+        attribute :>> taskGoal = "Confirm recognition of the abnormal condition";
+        attribute :>> feedbackExpected = "Show that acknowledgement was received";
+    }
+    part clinician : User {
+        perform acknowledgeIndication;
+    }
+    part acknowledgeWithoutAssessment : UseError;
+
+    connection : CommitsUseError
+        connect acknowledgeIndication to acknowledgeWithoutAssessment;
+}
 ```
 
-<details markdown="1">
-<summary><strong>Every element and relationship in this discipline</strong> (generated from <code>src/assurance/human_factors/</code>)</summary>
+In this example, `CommitsUseError` identifies the task where acknowledgement without assessment could occur. The relationship locates a possible error; it does not record an observed event. An evaluation must identify the scenario, participants and interface version it examined.
 
---8<-- "docs/ontology/_generated/human-factors.md"
+## Separate misuse from intended operation
 
-</details>
+<a id="reasonablyforeseeablemisuse"></a>
 
-<details markdown="1">
-<summary><strong>The detail behind the steps</strong>: every attribute and kind the discipline defines</summary>
+`ReasonablyForeseeableMisuse` describes use outside the intended use that can reasonably be anticipated. Record the behavior and context, then connect it to the relevant hazardous situation through `Causes`.
 
-### Every element in detail
+Misuse and use error are different descriptions. A use error concerns an unintended interaction outcome. Misuse concerns foreseeable use outside the intended purpose. Analyze the resulting safety chain rather than assume that either label establishes the risk estimate.
 
-**Use errors.** A `UseError` records a use error in the sense of IEC 62366-1.
-Its `errorCategory` classifies it as a perception, cognition, action, or
-memory and recall error. It also
-records its severity and the type of its root cause.
+## Connect the control to the interface and evaluation
 
-**What it builds on.** The rest of the chain uses elements from elsewhere:
+The implementation can reduce the chance or consequence of an error through a clearer indication, guarded control or another risk control. `ControlImplementedBy` connects the control to its implementing design. `ErrorAtElement` can locate the use error at the affected interface element.
 
-- `User` and `OperativeAction` for the user and the task (see
-  [Operational](operational.md));
-- `Hazard` and `RiskControlMeasure` for the risk (see
-  [Safety and risk](safety-risk.md));
-- `ValidationCase` and `MemoEvidence` for summative evaluation (see
-  [Verification and validation](verification-validation.md));
-- `UIElement` for where the error happens (see [Implementation](implementation.md)).
+Keep the control linked to the actual `UIElement` or physical operator interface. The evaluation should identify the interface version used by its participants. If a control changes position, label or behavior, the reviewer needs to determine whether the earlier assessment still applies.
 
-## How it connects
+Use `ValidationCase` to specify the evaluation method, participant involvement, clinical context and acceptance criteria. `MemoEvidence` can record formative or usability-validation evidence with participant profile, count, method, findings and resulting design changes. Evidence is not interchangeable with the planned case.
 
-- **A task is where an error is committed.** `CommitsUseError` links an operative
-  action to a use error.
-- **An error happens at an element.** `ErrorAtElement` links a use error to the
-  design element it occurs at, such as a UI element. It is declared in the UI
-  package.
-- **An error can lead to a hazard.** `Causes`, with
-  `causeKind = useErrorLeadsToHazard`.
-- **Usability evidence evaluates a task.** `EvaluatesTask` links evidence to the
-  task it evaluates.
-- **A UI element or task is tested for usability.** `TestedByUsability` links it
-  to the usability test, which is a validation case, not the evidence it
-  produces. `ProducesEvidence` links the two.
-- **A task is validated.** `Validates` links a task to the validation case that
-  checks it.
-
-</details>
-
-## Go deeper
-
-- The GPCA infusion pump: [risk, cybersecurity, and assurance](../layers/risk-assurance.md).
-- [The human factors API](../sysml-api/index.md#assurance).
+The [human-factors API](../sysml-api/assurance/human_factors/memo_human_factors.md) records the exact declarations. [Verification and validation](verification-validation.md) explains how cases and evidence connect to the engineering claims.

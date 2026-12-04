@@ -31,16 +31,16 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`PhysicalElement`](#physicalelement) | `part def` | Physical element definition specializing `MemoPart`. | `MemoPart` |
-| [`PhysicalAssembly`](#physicalassembly) | `part def` | Physical assembly definition specializing `PhysicalElement`. | `PhysicalElement` |
-| [`PhysicalSubassembly`](#physicalsubassembly) | `part def` | Physical subassembly definition specializing `PhysicalAssembly`. | `PhysicalAssembly` |
-| [`HardwareAssembly`](#hardwareassembly) | `part def` | Hardware assembly definition specializing `PhysicalAssembly`. | `PhysicalAssembly` |
-| [`PhysicalComponent`](#physicalcomponent) | `part def` | Physical component definition specializing `PhysicalElement`. | `PhysicalElement` |
-| [`HardwareComponent`](#hardwarecomponent) | `part def` | Hardware component definition specializing `PhysicalComponent`. | `PhysicalComponent` |
-| [`AcousticComponent`](#acousticcomponent) | `part def` | Acoustic component definition specializing `PhysicalComponent`. | `PhysicalComponent` |
-| [`ThermalComponent`](#thermalcomponent) | `part def` | Thermal component definition specializing `PhysicalComponent`. | `PhysicalComponent` |
+| Name | SysML kind |
+| --- | --- |
+| [`PhysicalElement`](#physicalelement) | `part def` |
+| [`PhysicalAssembly`](#physicalassembly) | `part def` |
+| [`PhysicalSubassembly`](#physicalsubassembly) | `part def` |
+| [`HardwareAssembly`](#hardwareassembly) | `part def` |
+| [`PhysicalComponent`](#physicalcomponent) | `part def` |
+| [`HardwareComponent`](#hardwarecomponent) | `part def` |
+| [`AcousticComponent`](#acousticcomponent) | `part def` |
+| [`ThermalComponent`](#thermalcomponent) | `part def` |
 
 ## PhysicalElement
 

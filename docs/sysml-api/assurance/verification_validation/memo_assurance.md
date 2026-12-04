@@ -36,14 +36,15 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`TestStep`](#teststep) | `action def` | Verification and validation cases are SysML v2 verification cases (behaviours that check requirements), not verifiable structures — they derive from the MemoVerificationCase foundation, not MemoPart.… | `MemoAction` |
-| [`VerificationCase`](#verificationcase) | `verification def` | Verification case definition specializing `MemoVerificationCase`. | `MemoVerificationCase` |
-| [`MeasuredValue`](#measuredvalue) | `attribute def` | A measured result: the criterion it answers, and the value as a quantity with its unit. | — |
-| [`TestRun`](#testrun) | `part def` | One execution of a verification case, and what came of it. A case is the plan and a run is the record, so a run is evidence the case produces (`ProducesEvidence`), one case to many runs. The verdict is the standard library's (VerificationCases.sysml:58), not a string. | `MemoEvidence` |
-| [`PerformsStep`](#performsstep) | `connection def` | Typed relationship from `MemoVerificationCase` to `TestStep`. | `MemoRelationship` |
-| [`ValidationCase`](#validationcase) | `verification def` | Validation case definition specializing `MemoVerificationCase`. | `MemoVerificationCase` |
+| Name | SysML kind |
+| --- | --- |
+| [`TestStep`](#teststep) | `action def` |
+| [`VerificationCase`](#verificationcase) | `verification def` |
+| [`MeasuredValue`](#measuredvalue) | `attribute def` |
+| [`TestRun`](#testrun) | `part def` |
+| [`PerformsStep`](#performsstep) | `connection def` |
+| [`PerformsStepMetadata`](#performsstepmetadata) | `metadata def` |
+| [`ValidationCase`](#validationcase) | `verification def` |
 
 ## TestStep
 
@@ -117,6 +118,21 @@ connection def PerformsStep :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_assurance_verification_validation` |
+
+
+## PerformsStepMetadata
+
+```sysml
+metadata def <performsStep> PerformsStepMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Performs step metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_assurance_verification_validation` |
 
 

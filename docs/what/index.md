@@ -1,32 +1,14 @@
 # What is MEMO
 
-MEMO is the **Medical Engineering Modeling Ontology**: an importable SysML v2
-model library for describing a medical device and the assurance argument around
-it in one connected model.
+MEMO is the **Medical Engineering Modeling Ontology**, a SysML v2 model library for medical-device engineering. A project imports the library and uses its definitions to describe a device, its use, requirements, risk analyses and verification records.
 
-SysML v2 supplies the general modeling language. MEMO supplies the
-medical-device semantics: what the elements mean, which relationships are
-legal, how architecture and assurance connect, and which conditions make a
-model complete enough to review.
+MEMO specializes SysML constructs rather than introducing a separate modeling language. For example, `SystemFunction` is an action definition, `LogicalComponent` is a part definition, and `Requirement` is a requirement definition. Their properties record information relevant to those engineering concepts. Typed relationships define which kinds of elements can be connected and what the connection means.
 
-A device project imports MEMO and creates its own users, use cases, scenarios,
-functions, components, requirements, hazards, controls, verification cases,
-products, and evidence from those definitions. Project specializations retain
-their place in the ontology and continue to participate in its shared
-relationships, rules, and viewpoints.
-
-MEMO has three related parts: the **ontology** defines the architecture and
-assurance model; **viewpoints and views** document that model for particular
-stakeholders and concerns; and a **methodology** selects the layers and modules
-used by a project.
+A project can specialize these definitions in its own packages. It can also select a methodology, which determines the included library packages and applicable rule policies. Viewpoints specify how model content is selected and presented for particular stakeholders and concerns.
 
 [![MEMO architecture layers and cross-cutting assurance disciplines](../assets/memo-architecture-assurance-v-model.png)](../assets/memo-architecture-assurance-v-model.png){ .memo-zoomable aria-label="Open the MEMO architecture and assurance V-model" }
 
-The V-model is the primary map of the ontology. The architecture axis moves
-from operational intent to functional responsibility, logical organization,
-implementation technology, and realized product. Requirements, safety,
-cybersecurity, human factors, and V&V connect across those layers as assurance
-disciplines. Traceability and evidence close the engineering argument.
+The diagram locates the five architecture layers and the assurance disciplines. The [ontology guide](../ontology/index.md) explains each layer and discipline, including the elements it contains and their use.
 
 ## What MEMO adds to SysML v2
 
@@ -41,72 +23,42 @@ constructs for medical-device engineering:
 | views and viewpoints | architecture and assurance review viewpoints | select relevant facts from the same model for different engineering roles |
 | packages and imports | a versioned public medical-device library | reuse the ontology across device projects and project-specific extensions |
 
-![A need motivates a use case that a workflow realizes; a functional flow's step subsets a system function, which is allocated to a logical component; a verification case names the function as its subject and produces evidence.](../assets/ontology/relationship-sentences.svg){ .memo-presentation-graphic }
+![A need motivates a use case, and a workflow realizes it. A functional flow step subsets a system function. The function is allocated to a logical component. A verification case names the function as its subject and produces evidence.](../assets/ontology/relationship-sentences.svg){ .memo-presentation-graphic }
 
-## The mental model
+<a id="the-mental-model"></a>
 
-MEMO records a device concern, the design response, and the evidence for it in
-one model. Begin with a scenario and add the elements and relationships needed
-to answer a specific engineering or review question.
+## Using definitions in a project
 
-<div class="memo-argument-map" aria-label="An engineering argument from clinical intent to evidence">
-  <div class="argument-intent"><span>Why?</span><strong>Clinical intent</strong><small>What does a person need?</small></div>
-  <i>→</i>
-  <div class="argument-obligation"><span>What must be true?</span><strong>Requirement</strong><small>A testable obligation</small></div>
-  <i>→</i>
-  <div class="argument-design"><span>How?</span><strong>Design response</strong><small>Function and architecture</small></div>
-  <i>→</i>
-  <div class="argument-proof"><span>How do we know?</span><strong>Evidence</strong><small>Verification and records</small></div>
-</div>
+A project creates its own named elements using the imported definitions. An allocation can connect a project function to its responsible component. A satisfaction relationship can identify the design intended to meet a requirement. A verification case can identify the requirement or design element being checked.
 
-Risk participates throughout this argument. A hazard can introduce a new
-requirement, a control changes the design response, and a failed verification
-returns attention to the requirement, behavior, or architecture. MEMO records
-these feedback paths as typed relationships.
+The relationships carry different information. Moving a function to another component changes its allocation. Revising a test method changes the verification case. Neither edit changes the requirement unless its specified behavior also changes. Keeping these records separate makes their individual changes identifiable during review.
 
 ## Scenario-driven modeling
 
-Scenarios give a hazard and a system behavior a concrete **situation**: a
-particular user performing a particular task, in a particular context, while
-the system is in a particular state. This context makes the requirement,
-hazard, control, and verification case precise.
+A scenario describes one path through operational work, with a trigger, conditions, actions and an expected outcome. It provides the context for analyzing system behavior and possible failures. A bolus request during an active lockout, for example, requires a different response from a request after the lockout expires.
 
-MEMO therefore reaches system behavior through the path a real user takes.
-
-![Scenario-driven modeling: a use case is supported by workflows, a workflow selects nominal, alternate, and exception scenarios, and each scenario involves the functions required on that path](../assets/scenario-driven-modeling.png){ .memo-presentation-graphic }
+![A use case has supporting workflows. A workflow has nominal and alternate scenario paths, including exceptions. Each scenario uses the functions needed for its path.](../assets/scenario-driven-modeling.png){ .memo-presentation-graphic }
 
 ### The reading path
 
-Every MEMO device model begins with operational intent and reads in the same
-order:
+For a new operational model, the following order introduces the required context before the device behavior:
 
-1. **Use case** — the goal of the work being modeled. Why is anyone here?
-2. **Workflow** — the sequence of clinical or operational work that supports
-   that goal.
-3. **Operative scenario** — one concrete nominal, alternate, or exception path
-   through the workflow.
+1. **Use case** — the goal of the work being modeled.
+2. **Workflow** — the analysis of the clinical or operational work that supports
+   that goal: its context, resources and alternative paths.
+3. **Operative scenario** — one concrete nominal or alternate path through
+   the workflow, including exception and recovery paths.
 4. **Functions** — what the system has to do on that path, reached through its
    activities and functional flows.
 5. **Architecture and assurance** — the logical and implemented
    responsibilities, requirements, risks, controls, verification, and evidence
    connected to those functions.
 
-The scenario carries critical context. Splitting a workflow into named paths
-makes hazard analysis specific: an exception scenario describes the hazardous
-situation as work performed by users and the system, with an explicit device
-state and required behavior.
+Consider an infusion pump. “Deliver a bolus dose” is a use case. The workflow has a nominal path.
+It may also have an alternate path for a prescription change during therapy.
+An exception path handles an occlusion during delivery. The occlusion scenario identifies the participants, therapy state and required response to the blockage. Risk controls and verification cases can then refer to that particular path.
 
-Consider an infusion pump. “Deliver a bolus dose” is a use case. The workflow
-has a nominal path and may also have an alternate path where the clinician
-changes the prescription during therapy and an exception path where the line
-occludes during delivery. The occlusion scenario is where the hazard lives. It
-has a user, a context, a device state, and functions that must behave correctly.
-A control and a verification case can connect to that same situation.
-
-The scenario-driven foundation applies to every device technology. The
-realization may be mechanical, electronic, software-based, or a combination;
-the model still begins with operational intent, a concrete scenario, and the
-functions required on that path.
+The same operational description can be used when comparing mechanical, electronic and software implementations. Existing projects can also begin with available design information and add the operational links as the model develops.
 
 | Concept | MEMO definition | Package |
 |---|---|---|
@@ -115,55 +67,19 @@ functions required on that path.
 | Scenario | `OperativeScenario` | `scenarios` |
 | Activity on a path | `OperativeAction` | `activities` |
 
-## Architecture layers: from intent to realization
+## Architecture and assurance
 
-The architecture axis organizes distinct levels of system reasoning. Moving
-down the axis increases solution commitment while preserving traceability to
-the clinical intent and scenario established above it.
+Use the [Architecture](../ontology/architecture/index.md) section to choose a
+layer, and [Assurance](../ontology/assurance/index.md) to choose a discipline.
+Those pages explain the elements within each area. The following sections describe relationships used across the model.
 
-| Layer | Engineering question | Representative MEMO definitions |
-|---|---|---|
-| **Operational** | Who uses the device, for what goal, in which context and scenario? | `User`, `UseContext`, `Need`, `UseCase`, `Workflow`, `OperativeScenario` |
-| **Functional** | What must the system accomplish on that scenario path? | `SystemFunction`, `FunctionalFlow`, `FunctionalExchange` |
-| **Logical** | How are responsibilities, interactions, interfaces, and modes organized? | `LogicalComponent`, channels, ports, interfaces, modes |
-| **Implementation** | Which technology implements those responsibilities? | `SoftwareComponent`, `SoftwareModule`, `ElectronicComponent`, `MechanicalPart`, `UserInterface` |
-| **Realization** | How is the design assembled, hosted, and deployed? | `SoftwareDeploymentUnit`, `RuntimeEnvironment`, `ProcessingNode`, `HardwareAssembly`, `PhysicalAssembly` |
+<a id="functions-are-the-traceability-hub"></a>
 
-The layers preserve a chain of decisions: user and clinical intent establish
-the scenario; the scenario establishes required functions; functions are
-allocated to logical responsibilities; implementation elements implement
-those responsibilities; and realization elements describe the assembled and
-deployed device.
+## Connecting functions to design and verification
 
-## Assurance disciplines: across the architecture
+Functions can be allocated to logical components, identified as satisfying requirements, and named as verification subjects. A functional-flow step can reuse a function at a particular position in a scenario. These links let an analysis distinguish the reusable behavior from the conditions under which it is performed.
 
-Assurance elements remain distinct engineering facts and connect to the
-relevant scenario, function, architecture, implementation, and realization
-elements through typed relationships.
-
-![A requirement is satisfied by a logical component; a risk control and a cybersecurity mitigation are each implemented by software; a validation case produces evidence that evaluates an operative action; a verification case names a system function as its subject.](../assets/ontology/assurance-relationships.svg){ .memo-presentation-graphic }
-
-| Discipline | Engineering question | Representative MEMO definitions |
-|---|---|---|
-| **Requirements** | Which needs and obligations govern the device and its behavior? | `Need`, `Requirement` |
-| **Safety / risk** | Which hazardous situations, risks, and controls require management? | `Hazard`, `Risk`, `RiskControlMeasure`, FMEA and fault-tree elements |
-| **Cybersecurity** | Which assets, threats, vulnerabilities, and controls affect the device? | `CybersecurityAsset`, `Threat`, `Vulnerability`, cybersecurity controls |
-| **Human factors** | Which users, tasks, use errors, and evaluations shape safe and effective use? | `OperativeAction` with its `criticality`, `UseError`, and the formative and summative evaluations recorded as `ValidationCase` and `MemoEvidence` |
-| **Verification & validation** | Which cases and evidence establish that engineering claims are met? | `VerificationCase`, `ValidationCase`, `MemoEvidence` |
-
-Architecture definitions and assurance definitions retain their own package
-ownership. Typed relationships connect a requirement, hazard, control,
-verification case, or item of evidence to the scenario, function, component,
-interface, or realized product fact it concerns.
-
-## Functions are the traceability hub
-
-Once a scenario identifies what the system must do, the functions on that path
-become the hub of the engineering description. Requirements state the
-obligations those functions satisfy, architecture assigns responsibility for
-them, safety analysis examines them, and verification cases check them.
-
-![A requirement is satisfied by a system function; a functional flow's step subsets it; it is allocated to a logical component, which has a failure mode; a verification case names it as its subject and produces evidence.](../assets/ontology/function-relationships.svg){ .memo-presentation-graphic }
+![A system function satisfies a requirement. A functional flow step subsets the function. A logical component with a failure mode receives the function allocation. A verification case names the function as its subject and produces evidence.](../assets/ontology/function-relationships.svg){ .memo-presentation-graphic }
 
 ### Read each relationship by its meaning
 
@@ -186,9 +102,9 @@ The lowercase forms are SysML's own relationships; the capitalised ones are
 MEMO's. The relationship graph supports traversal in either direction. A
 reviewer can ask:
 
-- *Which operational path requires this function?* Follow the functional flow
-  steps that perform it to their flow and scenario, then to the workflow and
-  use case.
+- *Which operational path needs this function?*
+  Follow its functional flow steps to the flow and scenario.
+  Then follow the links to the workflow and use case.
 - *Which part is responsible for it?* Follow its `allocate` into the logical
   architecture, and `RealizedBy` into the implementation.
 - *What could go wrong with it?* Follow `HasFailureMode` into safety analysis
@@ -198,52 +114,15 @@ reviewer can ask:
 
 When a function changes, the same graph identifies the affected requirements,
 responsible components, analyses, hazards, controls, verification cases, and
-evidence. Impact analysis follows the semantics of the model.
+evidence. A reviewer must still assess which of those connected elements is affected by the particular change.
 
 ## Project elements and relationships
 
-A project develops a scenario-driven vertical slice in three steps:
+For an initial model, select one scenario and describe its participants, actions and required system behavior. Add the functions, component allocations and requirements needed to explain that scenario. Then add the relevant risk analysis, controls and verification records.
 
-<div class="memo-model-steps">
-  <article class="memo-model-step step-scope">
-    <span class="memo-step-number">1</span>
-    <div class="memo-step-content">
-      <h3>Model the operational scenario</h3>
-      <p>Define the <code>Need</code> and <code>UseCase</code>, the <code>Workflow</code> that supports the use case, and an <code>OperativeScenario</code> whose <code>OperativeAction</code> steps are the path.</p>
-    </div>
-    <a href="../reference/elements/operational/">Operational definitions →</a>
-  </article>
-  <article class="memo-model-step step-elements">
-    <span class="memo-step-number">2</span>
-    <div class="memo-step-content">
-      <h3>Describe system behavior and architecture</h3>
-      <p>Use a <code>FunctionalFlow</code> to identify the required <code>SystemFunction</code> sequence, then allocate those functions to the responsible <code>LogicalComponent</code> elements.</p>
-    </div>
-    <a href="../reference/elements/functional/">Functional definitions →</a>
-  </article>
-  <article class="memo-model-step step-relations">
-    <span class="memo-step-number">3</span>
-    <div class="memo-step-content">
-      <h3>Connect assurance to the scenario and design</h3>
-      <p>Add the applicable <code>Requirement</code>, <code>Hazard</code>, <code>RiskControlMeasure</code>, <code>VerificationCase</code>, and <code>Evidence</code>. Use typed relationships including <code>SatisfiedBy</code>, <code>Mitigates</code>, and <code>ControlImplementedBy</code> to state how the assurance facts depend on the functions and architecture.</p>
-    </div>
-    <a href="../reference/elements/assurance/">Assurance definitions →</a>
-  </article>
-</div>
+This limited scope gives the team a model it can review in detail. For example, the team can check whether every system-performed action has an identified function and whether a critical function has an applicable verification case. Expand the model when the team understands how these records are maintained and reviewed.
 
-The most productive starting scope is a **vertical slice**: one scenario that
-reaches from a real user concern to a checkable result.
-
-<div class="memo-slice-example">
-  <span class="slice-need"><b>Operational intent</b> Need and use case</span><i>→</i>
-  <span class="slice-requirement"><b>Scenario</b> Applicable workflow path</span><i>→</i>
-  <span class="slice-design"><b>Behavior and design</b> Functions and responsible components</span><i>→</i>
-  <span class="slice-proof"><b>Assurance</b> Requirements, controls, verification, and evidence</span>
-</div>
-
-That slice is sufficient to expose missing rationale, an unaddressed hazard,
-or an untestable requirement. The model expands scenario by scenario while
-preserving the connections already established.
+The [operational](../ontology/operational.md), [functional](../ontology/functional.md) and [assurance](../ontology/assurance/index.md) pages explain how to write these elements and relationships.
 
 ## Model, viewpoint, and view
 
@@ -292,10 +171,7 @@ selects nothing.
 
 ![A methodology selects the ontology layers and modules available to a project. The project uses those definitions to build one architecture and assurance model. Viewpoints select content from that model and organize it into project views.](../assets/memo-project-structure.svg){ .memo-presentation-graphic }
 
-A project selects its scope through a methodology, creates one connected
-architecture and assurance model, and documents that model through views that
-conform to defined viewpoints. The model remains the engineering source; the
-views provide the diagrams, tables, and text needed for review.
+Imports determine which definitions are available to the project. The project declares its device model using those definitions. Views select content from that model according to their viewpoints, without creating separate copies of the selected elements.
 
 ## Continue from here
 

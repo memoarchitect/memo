@@ -16,7 +16,7 @@ SysML `enum def` declarations in `src/`.
 
 | Name | SysML kind | Description | Source |
 | --- | --- | --- | --- |
-| [`ModuleKind`](architecture/implementation/software/structure/memo_software_structure.md#modulekind) | `enum def` | Controlled values for module: `unit`, `code`, `firmware`. | [`architecture/implementation/software/structure/memo_software_structure.sysml`](architecture/implementation/software/structure/memo_software_structure.md) |
+| [`ModuleKind`](architecture/implementation/software/structure/memo_software_structure.md#modulekind) | `enum def` | Controlled values for module: `item`, `unit`, `package`, `library`, `code`, `firmware`. | [`architecture/implementation/software/structure/memo_software_structure.sysml`](architecture/implementation/software/structure/memo_software_structure.md) |
 | [`SbomFormatKind`](architecture/implementation/software/structure/memo_software_structure.md#sbomformatkind) | `enum def` | Controlled values for sbom format: `spdx`, `cycloneDx`, `other`. | [`architecture/implementation/software/structure/memo_software_structure.sysml`](architecture/implementation/software/structure/memo_software_structure.md) |
 
 
@@ -53,7 +53,7 @@ SysML `enum def` declarations in `src/`.
 
 | Name | SysML kind | Description | Source |
 | --- | --- | --- | --- |
-| [`GovernKind`](architecture/operational/context/stakeholders/memo_stakeholders.md#governkind) | `enum def` | Controlled values for govern: `correspondence`. | [`architecture/operational/context/stakeholders/memo_stakeholders.sysml`](architecture/operational/context/stakeholders/memo_stakeholders.md) |
+| [`GovernKind`](architecture/operational/context/stakeholders/memo_stakeholders.md#governkind) | `enum def` | Controlled values for govern: `correspondence`, `use`. | [`architecture/operational/context/stakeholders/memo_stakeholders.sysml`](architecture/operational/context/stakeholders/memo_stakeholders.md) |
 
 
 ## `memo::architecture::operational::scenarios`
@@ -112,7 +112,7 @@ SysML `enum def` declarations in `src/`.
 
 | Name | SysML kind | Description | Source |
 | --- | --- | --- | --- |
-| [`NeedKind`](assurance/requirements/needs/memo_needs.md#needkind) | `enum def` | Controlled values for need: `user`, `clinicalUser`, `patientUser`, `business`, `service`, `regulatory`, `operational`, `designControl`. | [`assurance/requirements/needs/memo_needs.sysml`](assurance/requirements/needs/memo_needs.md) |
+| [`NeedKind`](assurance/requirements/needs/memo_needs.md#needkind) | `enum def` | Controlled values for need: `stakeholder`, `user`, `clinicalUser`, `patientUser`, `business`, `service`, `regulatory`, `operational`, `designControl`. | [`assurance/requirements/needs/memo_needs.sysml`](assurance/requirements/needs/memo_needs.md) |
 
 
 ## `memo::assurance::safety_risk`
@@ -133,8 +133,8 @@ SysML `enum def` declarations in `src/`.
 
 | Name | SysML kind | Description | Source |
 | --- | --- | --- | --- |
-| [`EvidenceKind`](core/common/memo_common.md#evidencekind) | `enum def` | Controlled values for evidence: `testArtifact`. | [`core/common/memo_common.sysml`](core/common/memo_common.md) |
-| [`StateKind`](core/common/memo_common.md#statekind) | `enum def` | Controlled values for state: `mode`. | [`core/common/memo_common.sysml`](core/common/memo_common.md) |
+| [`EvidenceKind`](core/common/memo_common.md#evidencekind) | `enum def` | Controlled values for evidence: `testArtifact`, `evidence`, `formativeEvaluation`, `usabilityValidation`, `securityClaim`. | [`core/common/memo_common.sysml`](core/common/memo_common.md) |
+| [`StateKind`](core/common/memo_common.md#statekind) | `enum def` | Controlled values for state: `mode`, `logical`. | [`core/common/memo_common.sysml`](core/common/memo_common.md) |
 
 
 ## `memo::core::dimensions`
@@ -182,7 +182,7 @@ SysML `enum def` declarations in `src/`.
 | [`FunctionalFlowKind`](core/enumerations/memo_enumerations.md#functionalflowkind) | `enum def` | Controlled values for functional flow: `nominal`, `error`, `degraded`, `alarm`, `startup`, `shutdown`, `calibration`. | [`core/enumerations/memo_enumerations.sysml`](core/enumerations/memo_enumerations.md) |
 | [`HazardTypeKind`](core/enumerations/memo_enumerations.md#hazardtypekind) | `enum def` | Controlled values for hazard type: `drugDeliveryError`, `energyExposure`, `informationError`, `mechanicalFailure`, `biologicalContamination`, `softwareAnomaly`, `useError`, `environmentalHazard`. | [`core/enumerations/memo_enumerations.sysml`](core/enumerations/memo_enumerations.md) |
 | [`HAZOPGuideWordKind`](core/enumerations/memo_enumerations.md#hazopguidewordkind) | `enum def` | Controlled values for hazopguide word: `no`, `more`, `less`, `asWellAs`, `partOf`, `reverse`, `other`, `early`, `late`, `before`, `subsequent`. | [`core/enumerations/memo_enumerations.sysml`](core/enumerations/memo_enumerations.md) |
-| [`InterfaceItemKind`](core/enumerations/memo_enumerations.md#interfaceitemkind) | `enum def` | Controlled values for interface item: `data`, `command`, `signal`, `material`, `energy`, `fluid`, `mechanicalForce`. | [`core/enumerations/memo_enumerations.sysml`](core/enumerations/memo_enumerations.md) |
+| [`InterfaceItemKind`](core/enumerations/memo_enumerations.md#interfaceitemkind) | `enum def` | Controlled values for interface item: `data`, `command`, `signal`, `event`, `material`, `energy`, `fluid`, `mechanicalForce`. | [`core/enumerations/memo_enumerations.sysml`](core/enumerations/memo_enumerations.md) |
 | [`InterfaceKind`](core/enumerations/memo_enumerations.md#interfacekind) | `enum def` | Controlled values for interface: `data`, `control`, `analogSignal`, `digitalSignal`, `power`, `network`, `api`, `userInteraction`, `notification`, `logging`, `mechanical`, `fluidic`. | [`core/enumerations/memo_enumerations.sysml`](core/enumerations/memo_enumerations.md) |
 | [`LegendScopeKind`](core/enumerations/memo_enumerations.md#legendscopekind) | `enum def` | What a legend colours. The values are SysML's own usage keywords, so a renderer matches an element's construct directly rather than translating a private vocabulary into one. | [`core/enumerations/memo_enumerations.sysml`](core/enumerations/memo_enumerations.md) |
 | [`LegendSourceKind`](core/enumerations/memo_enumerations.md#legendsourcekind) | `enum def` | Where a legend gets the value it colours by, when that value is not stored on the element at all but derived from the model. | [`core/enumerations/memo_enumerations.sysml`](core/enumerations/memo_enumerations.md) |

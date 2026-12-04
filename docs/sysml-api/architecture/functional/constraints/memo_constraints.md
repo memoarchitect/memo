@@ -29,10 +29,10 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`MaxResponseTimeConstraint`](#maxresponsetimeconstraint) | `constraint def` | Constraint that checks max response time constraint. | `MemoConstraint` |
-| [`LockoutIntervalConstraint`](#lockoutintervalconstraint) | `constraint def` | Constraint that checks lockout interval constraint. | `MemoConstraint` |
+| Name | SysML kind |
+| --- | --- |
+| [`MaxResponseTimeConstraint`](#maxresponsetimeconstraint) | `constraint def` |
+| [`LockoutIntervalConstraint`](#lockoutintervalconstraint) | `constraint def` |
 
 ## MaxResponseTimeConstraint
 

@@ -29,10 +29,10 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`MechanicalPart`](#mechanicalpart) | `part def` | Mechanical part definition specializing `PhysicalComponent`. | `PhysicalComponent` |
-| [`Enclosure`](#enclosure) | `part def` | Enclosure definition specializing `MechanicalPart`. | `MechanicalPart` |
+| Name | SysML kind |
+| --- | --- |
+| [`MechanicalPart`](#mechanicalpart) | `part def` |
+| [`Enclosure`](#enclosure) | `part def` |
 
 ## MechanicalPart
 

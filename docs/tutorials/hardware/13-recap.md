@@ -4,9 +4,7 @@
 
 ## What you built
 
-One file holds a connected slice of a device: hardware, what it does, why, what
-can go wrong, and how each claim will be checked. Every path between them runs
-through a function.
+The completed file contains the hardware, functions, requirements, risk controls and verification cases developed in this series. The relationships identify the relevant functions and implementing parts for each assessment.
 
 ![Need, requirement, function and hardware; failure mode, hazard, control and tests](../../assets/tutorials/hardware/13-traceability.svg)
 

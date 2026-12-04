@@ -37,14 +37,15 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`Workflow`](#workflow) | `part def` | Workflow definition specializing `MemoPart`. | `MemoPart` |
-| [`ClinicalWorkflow`](#clinicalworkflow) | `part def` | Clinical workflow definition specializing `Workflow`. | `Workflow` |
-| [`OperationalWorkflow`](#operationalworkflow) | `part def` | Operational workflow definition specializing `Workflow`. | `Workflow` |
-| [`RealizesUseCase`](#realizesusecase) | `connection def` | The use case a workflow realizes. Many workflows may trace to one use case; the use case does not own its workflows (the trace points upward, workflow → use case). | `MemoRelationship` |
-| [`ResourceKind`](#resourcekind) | `enum def` | Controlled values for resource: `instrument`, `equipment`, `consumable`, `material`, `information`, `space`. | — |
-| [`WorkflowResource`](#workflowresource) | `part def` | Resources a workflow requires: instruments, equipment, consumables, materials, information or space, by reference. Owned by the workflow as its parts. A staff member is not one: that is a `User`, which is a `MemoResource` of its own. | `MemoResource` |
+| Name | SysML kind |
+| --- | --- |
+| [`Workflow`](#workflow) | `part def` |
+| [`ClinicalWorkflow`](#clinicalworkflow) | `part def` |
+| [`OperationalWorkflow`](#operationalworkflow) | `part def` |
+| [`RealizesUseCase`](#realizesusecase) | `connection def` |
+| [`RealizesUseCaseMetadata`](#realizesusecasemetadata) | `metadata def` |
+| [`ResourceKind`](#resourcekind) | `enum def` |
+| [`WorkflowResource`](#workflowresource) | `part def` |
 
 ## Workflow
 
@@ -103,6 +104,21 @@ connection def RealizesUseCase :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_architecture_operational_workflows` |
+
+
+## RealizesUseCaseMetadata
+
+```sysml
+metadata def <realizesUseCase> RealizesUseCaseMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Realizes use case metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_architecture_operational_workflows` |
 
 

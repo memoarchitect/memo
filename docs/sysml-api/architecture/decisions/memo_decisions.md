@@ -32,13 +32,15 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`DesignDecision`](#designdecision) | `part def` | Design decision definition specializing `MemoPart`. | `MemoPart` |
-| [`Alternative`](#alternative) | `metadata def` | Alternative definition specializing `MemoTypedDependency`. | `MemoTypedDependency` |
-| [`Selected`](#selected) | `metadata def` | Selected definition specializing `MemoTypedDependency`. | `MemoTypedDependency` |
-| [`DecisionRecordedInADR`](#decisionrecordedinadr) | `connection def` | Typed relationship from `DesignDecision` to `ADRArtifact`. | `MemoRelationship` |
-| [`Decides`](#decides) | `connection def` | Typed relationship from `DesignDecision` to `MemoPart`. | `MemoRelationship` |
+| Name | SysML kind |
+| --- | --- |
+| [`DesignDecision`](#designdecision) | `part def` |
+| [`Alternative`](#alternative) | `metadata def` |
+| [`Selected`](#selected) | `metadata def` |
+| [`DecisionRecordedInADR`](#decisionrecordedinadr) | `connection def` |
+| [`DecisionRecordedInADRMetadata`](#decisionrecordedinadrmetadata) | `metadata def` |
+| [`Decides`](#decides) | `connection def` |
+| [`DecidesMetadata`](#decidesmetadata) | `metadata def` |
 
 ## DesignDecision
 
@@ -100,6 +102,21 @@ connection def DecisionRecordedInADR :> MemoRelationship
 | Owning package | `memo_architecture_decisions` |
 
 
+## DecisionRecordedInADRMetadata
+
+```sysml
+metadata def <decisionRecordedInADR> DecisionRecordedInADRMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Decision recorded in adrmetadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_architecture_decisions` |
+
+
 ## Decides
 
 ```sysml
@@ -112,6 +129,21 @@ connection def Decides :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_architecture_decisions` |
+
+
+## DecidesMetadata
+
+```sysml
+metadata def <decides> DecidesMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Decides metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_architecture_decisions` |
 
 

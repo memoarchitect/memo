@@ -32,14 +32,14 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`ProcessingNode`](#processingnode) | `part def` | Processing node definition specializing `PhysicalElement`. | `PhysicalElement` |
-| [`MemoryDevice`](#memorydevice) | `part def` | Memory device definition specializing `PhysicalElement`. | `PhysicalElement` |
-| [`PhysicalPort`](#physicalport) | `port def` | A physical boundary feature: the connector the outside world plugs into. A `port def`, not a part. Exchange ends are metaclass-neutral, and KerML forbids a port from specializing a part-based type, so it specializes `MemoPort`.… | `MemoPort` |
-| [`PhysicalInterface`](#physicalinterface) | `interface def` | Typed relationship from `PhysicalPort` to `PhysicalPort`. | `Interface` |
-| [`PhysicalFlow`](#physicalflow) | `flow def` | What crosses a physical interface, as a quantity: a voltage, a current, a pressure, a force, a flow of fluid. | — |
-| [`PhysicalTransfer`](#physicaltransfer) | `flow def` | The concrete flow a model types its physical flows by; a concrete `flow def` declares its two ends. | `PhysicalFlow` |
+| Name | SysML kind |
+| --- | --- |
+| [`ProcessingNode`](#processingnode) | `part def` |
+| [`MemoryDevice`](#memorydevice) | `part def` |
+| [`PhysicalPort`](#physicalport) | `port def` |
+| [`PhysicalInterface`](#physicalinterface) | `interface def` |
+| [`PhysicalFlow`](#physicalflow) | `flow def` |
+| [`PhysicalTransfer`](#physicaltransfer) | `flow def` |
 
 ## ProcessingNode
 

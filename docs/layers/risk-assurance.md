@@ -1,93 +1,35 @@
-# Risk, Cybersecurity, and Assurance
+# GPCA risk and assessment
 
-Risk and assurance are cross-cutting arguments. They connect to context,
-requirements, design, and evidence rather than sitting in isolated registers —
-and in MEMO they claim existing elements through typed relationships instead
-of copying them into a "safety model."
+The GPCA risk model includes opioid over-infusion as a hazard. Lockout and maximum-dose enforcement are proposed controls. The model relates those controls to the design and to assessment records, so the review can examine what is implemented and how it will be checked.
 
 ## Safety-risk chain (ISO 14971)
 
-| Element | Question |
-|---|---|
-| `IntendedUse` / `ReasonablyForeseeableMisuse` | What use and foreseeable misuse bound the analysis? |
-| `SafetyRelatedCharacteristic` | Which device characteristic can affect safety? |
-| `HazardCause` | What initiating or contributing cause is being analyzed? |
-| `Hazard` | What is the potential source of harm? |
-| `SequenceOfEvents` | What reasonably foreseeable sequence or combination of events can create exposure? |
-| `HazardousSituation` | When is someone exposed to the hazard? |
-| `Harm` | What injury or damage may result? |
-| `Risk` | What are the probability of occurrence of harm and its severity before control? |
-| `RiskControlMeasure` | What measure reduces probability or severity? |
-| `ResidualRisk` | What risk remains after the control measures? |
-| `Benefit` | What positive outcome supports a benefit-risk determination? |
-| `OverallResidualRiskEvaluation` | Is the combined residual risk acceptable? |
+`overdoseHazard` (`HZ-001`) identifies the hazard. `lockoutControl` (`RC-001`) records lockout and maximum-dose enforcement. `Mitigates` connects the control to the hazard, and the remaining risk records describe the exposure, possible harm and evaluations.
 
-```mermaid
-flowchart LR
-    Cause[HazardCause] --> Hazard[Hazard]
-    Hazard --> Events[SequenceOfEvents]
-    Events --> Situation[HazardousSituation]
-    Situation --> Harm[Harm]
-    Risk[Risk] -->|EstimatedFor| Harm
-    Control[RiskControlMeasure] -->|Mitigates · hazard| Hazard
-    Risk --> Control
-    Residual[ResidualRisk] -->|ReducedBy| Control
-    Residual -->|EvaluatedIn| Overall[OverallResidualRiskEvaluation]
-    Benefit[Benefit] --> Residual
-    Test[VerificationCase] -->|subject| Control
-    Test -->|ProducesEvidence| Evidence[Evidence]
-```
-
-These are dedicated ontology elements. Do not replace `SequenceOfEvents` with
-an `OperativeScenario`, or merge `HazardCause` with the FMEA-specific
-`FailureCause`. Risk-management plans, reports, matrices, and benefit-risk
-documents are artifact views over these elements.
+Read the hazard, circumstances of exposure and risk estimate together. A control link alone does not explain the initial risk or establish the remaining risk after implementation. The [Safety and risk page](../ontology/safety-risk.md) explains those records and their relationships.
 
 ## Human factors (IEC 62366-1, FDA HF guidance)
 
-The usability chain runs from the operational world into risk: a task (an
-`OperativeAction` a `User` performs) can commit a `UseError`
-(`CommitsUseError`); a safety-relevant use error must trace to a `Hazard`
-(`Causes`); a critical task, one with high `criticality`, must be validated by a
-summative usability test, a `ValidationCase` (`Validates`). Formative and
-summative results are `MemoEvidence`, with `evidenceKind` `formativeEvaluation`
-or `usabilityValidation`. A risk control implemented in the UI (a confirmation dialog, a
-guarded control, alarm re-annunciation) is linked to the implementing
-`UIElement` with `ControlImplementedBy` — the `temperature-alarm` example
-walks the entire chain.
+The example distinguishes the patient requesting a bolus from the nurse configuring therapy. Their training and tasks differ. It also records bolus-by-proxy misuse and related use errors in the operational context.
+
+The review must identify which user action and circumstances an assessment examines. A test of software lockout does not establish that the intended users can configure therapy correctly. See [Human factors](../ontology/human-factors.md) for linking tasks, use errors, controls and evaluation records.
 
 ## Cybersecurity chain
 
-Use `CybersecurityAsset`, `AttackSurface`, `Threat`, `Vulnerability`, an
-`OperativeScenario` that realises the threat (`RealizedByScenario`),
-`CyberRisk`, `CyberMitigation`, `SecurityRequirement`, `TrustBoundary`, and
-security claims as `MemoEvidence` with `evidenceKind = securityClaim`. Interfaces that cross a trust boundary
-say so (`CrossesTrustBoundary`); see `connected-patient-monitor`.
+Security-related conditions can affect the same dose-control behavior. Assess the affected asset, interface or software version and the conditions under which a threat could act. Link a safety consequence through `ImpactsSafety` when applicable.
 
-Safety and security are connected. Use `ImpactsSafety` when a cyber condition
-can affect a safety claim; do not duplicate the same risk independently in two
-registers.
+The [Cybersecurity page](../ontology/cybersecurity.md) explains those records. Their presence in a model does not establish that every possible attack path has been assessed.
 
 ## V&V and evidence
 
-| Element | Role |
-|---|---|
-| `VerificationCase` | Shows a design output meets a specified input; it names what it checks as its `subject` and `perform`s the `OperativeScenario` it exercises |
-| `ValidationCase` | Shows the device meets user needs and intended use — `Validates` closes the loop to the operational world; a summative usability test is one |
-| `MemoEvidence` | Reviewable support for a claim; `evidenceKind` says test artifact, usability validation, security claim, … |
+`vcLockout` (`VER-002`) names the lockout control, infusion-manager module and limit-enforcement function as subjects. Its objectives include `reqCs25`, `guaranteeLockoutPreventsBolus` and `tcBolusResponse`. Its acceptance criterion excludes initiation of a patient bolus while lockout or maximum-bolus constraints are active.
 
-The V-model is a **view over these relationships**, not an ontology hierarchy:
-each definition-side layer is validated or verified by the matching
-integration-side activity (see [The layers](index.md)). Coverage rules keep
-the graph honest: safety-critical functions must trace to verification, and
-critical tasks to usability validation.
+`ProducesEvidence` connects the case to `evidenceLockout` (`EVD-001`). The source declares that evidence record as development-stage and draft. It does not report a completed passing execution. An actual assessment must record the tested configuration, procedure and observations.
 
-Connect evidence to the claim it supports. A file path alone is not a complete
-assurance argument; record the verification case, acceptance basis, result,
-and the evidence artifact.
+The [lockout example](../what/closed-thread.md) explains the case and evidence in more detail. [Verification and validation](../ontology/verification-validation.md) explains how to distinguish assessment plans, coverage and results.
 
-## Continue the story
+<a id="continue-the-story"></a>
 
-Next, read [Elements](../modeling/elements.md) and
-[Relationships](../modeling/relationships.md) for the practical choices used
-to write this connected model.
+## Further reading
+
+Return to the [GPCA case study](../case-studies/gpca/index.md) to examine its viewpoints and views. Use the [ontology](../ontology/index.md) for the definitions referenced throughout this walkthrough.

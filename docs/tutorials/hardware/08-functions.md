@@ -5,7 +5,7 @@
 ## The idea
 
 So far the model says what the oximeter **is**. Functions say what it **does**,
-without saying how. In SysML v2 a function is a behaviour, so it is an
+without saying how. In SysML v2 a function is a behavior, so it is an
 `action`, never a `part`.
 
 MEMO has two function kinds:
@@ -43,13 +43,12 @@ After the last `flow`:
 
 ## Line by line
 
-Each line or small group from the snippet above, with its notation, what it says, and why it is written that way. The symbols are collected in [Reading the notation](00-reading-the-notation.md).
 
 ```sysml
 action fnMeasureSpO2 : SystemFunction {
 ```
 
-- **Notation.** `action` declares an action usage, a behaviour. The rest is the same shape as a part: name, `:`, type, body.
+- **Notation.** `action` declares an action usage, a behavior. The rest is the same shape as a part: name, `:`, type, body.
 - **What it says.** The system has a function, measure oxygen saturation.
 - **Why.** A function is something the device **does**, so it is an `action`, never a `part`; a part would claim it is a physical thing. `SystemFunction` because it is a responsibility of the oximeter as a whole, before deciding which piece of hardware does it. The `fn` prefix is a naming habit that keeps functions easy to spot, not a rule.
 
@@ -57,7 +56,7 @@ action fnMeasureSpO2 : SystemFunction {
 @MemoIdentity { :>> providedId = "FN-1"; :>> label = "Measure oxygen saturation"; }
 ```
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element whose body it is in. Inside it, `:>> providedId = "…";` gives a value (`=`) to an attribute the metadata already declares (`:>>`, "redefines"); each assignment ends with `;`.
+- [Identity notation](00-reading-the-notation.md).
 - **What it says.** This element's engineering id and the name people read.
 
 ```sysml
@@ -94,7 +93,8 @@ first fnIlluminate then fnSenseLight;
 
 - **Notation.** `first a then b` is a succession.
 - **What it says.** Sensing starts after illuminating ends.
-- **Why.** The order is real: there is nothing to sense until the LEDs are on. It also tells MEMO's rule CR-MED-023 that each step takes part in a chain; a function nothing triggers and nothing follows is reported as unreachable behaviour.
+- **Why.** The order is real: there is nothing to sense until the LEDs are on. CR-MED-023 uses the ordering to determine whether each step participates in a chain.
+A function with no trigger or successor is reported as unreachable behavior.
 
 ```sysml
 }
@@ -108,7 +108,8 @@ allocate fnMeasureSpO2 to oximeter;
 
 - **Notation.** `allocate a to b` is an allocation with no name, written at package level.
 - **What it says.** The oximeter carries out the system function.
-- **Why.** Functions and parts are two separate trees, and allocation is the line between them. Never nest a function in a part to say who does it: the function would stop being reusable, and changing the hardware would mean moving behaviour. MEMO recommends allocating every system function somewhere (CR-MED-022, a warning). No name, because nothing refers to the allocation.
+- **Why.** Functions and parts are two separate trees, and allocation is the line between them. Do not nest a function inside a part only to record the performer.
+That would prevent reuse and require behavior to move when the hardware changes. MEMO recommends allocating every system function somewhere (CR-MED-022, a warning). No name, because nothing refers to the allocation.
 
 ```sysml
 allocate fnMeasureSpO2.fnIlluminate to fingerProbe.ledPair;
@@ -116,7 +117,8 @@ allocate fnMeasureSpO2.fnIlluminate to fingerProbe.ledPair;
 
 - **Notation.** Dotted paths reach a nested step and a nested part.
 - **What it says.** The LEDs carry out illumination.
-- **Why.** An allocation may reach inside parts: it says who is responsible, it is not a wire, so the "through the port" rule from lesson 5 does not apply. A `ComponentFunction` gets exactly one allocation; a second is an error (CR-ONT-074), because a responsibility two components share is one nobody owns.
+- An allocation may reach inside parts because it assigns responsibility rather than connecting wires.
+  Lesson 5's "through the port" rule therefore does not apply. A `ComponentFunction` gets exactly one allocation; a second is an error (CR-ONT-074), because this type requires a single responsible component. Use a system function when responsibility remains shared.
 
 ```sysml
 allocate fnMeasureSpO2.fnSenseLight to fingerProbe.photodiode;

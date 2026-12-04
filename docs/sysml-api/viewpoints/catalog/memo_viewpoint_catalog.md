@@ -30,9 +30,9 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`DiagramIntentMapping`](#diagramintentmapping) | `part def` | Diagram intent mapping definition specializing `MemoPart`. | `MemoPart` |
+| Name | SysML kind |
+| --- | --- |
+| [`DiagramIntentMapping`](#diagramintentmapping) | `part def` |
 
 ## DiagramIntentMapping
 

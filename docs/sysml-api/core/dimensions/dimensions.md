@@ -27,13 +27,13 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`RealizationStageKind`](#realizationstagekind) | `enum def` | Realization stages of one element identity across the product lifecycle (proposal through retirement). Orthogonal to the axis: a single identity progresses through stages without changing its owner. | — |
-| [`CrossCuttingConcernKind`](#crosscuttingconcernkind) | `enum def` | Cross-cutting concerns orthogonal to the axis. | — |
-| [`ElementStatusKind`](#elementstatuskind) | `enum def` | Editorial status of the model element itself (distinct from the lifecycle of the thing the element describes). This is the ONE status vocabulary in MEMO: every element carries `status : ElementStatusKind`, whatever its metaclass.… | — |
-| [`RealizationClassification`](#realizationclassification) | `metadata def` | Metadata carriers for tagging non-part constructs (actions, ports, interfaces, items, views) with the orthogonal dimensions. Part-based elements carry these directly as attributes of MemoPart. Axis ownership is never tagged here — it is the construct's owning package. | — |
-| [`CrossCuttingClassification`](#crosscuttingclassification) | `metadata def` | Cross cutting classification definition. | — |
+| Name | SysML kind |
+| --- | --- |
+| [`RealizationStageKind`](#realizationstagekind) | `enum def` |
+| [`CrossCuttingConcernKind`](#crosscuttingconcernkind) | `enum def` |
+| [`ElementStatusKind`](#elementstatuskind) | `enum def` |
+| [`RealizationClassification`](#realizationclassification) | `metadata def` |
+| [`CrossCuttingClassification`](#crosscuttingclassification) | `metadata def` |
 
 ## RealizationStageKind
 

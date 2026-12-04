@@ -33,10 +33,10 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`RiskToReqTraceRule`](#risktoreqtracerule) | `constraint def` | Constraint that checks risk to req trace rule. | `MemoConsistencyRule` |
-| [`ReqToArchTraceRule`](#reqtoarchtracerule) | `constraint def` | Constraint that checks req to arch trace rule. | `MemoConsistencyRule` |
+| Name | SysML kind |
+| --- | --- |
+| [`RiskToReqTraceRule`](#risktoreqtracerule) | `constraint def` |
+| [`ReqToArchTraceRule`](#reqtoarchtracerule) | `constraint def` |
 
 ## RiskToReqTraceRule
 

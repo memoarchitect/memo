@@ -29,9 +29,9 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`RiskManagementFile`](#riskmanagementfile) | `part def` | Risk management file definition specializing `ModelOwnedArtifact`. | `ModelOwnedArtifact` |
+| Name | SysML kind |
+| --- | --- |
+| [`RiskManagementFile`](#riskmanagementfile) | `part def` |
 
 ## RiskManagementFile
 

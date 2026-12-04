@@ -5,9 +5,9 @@
 ## The idea
 
 A step is done by someone. SysML says so with `perform`, written **in the
-performer**: the clinician performs these steps. Who performs a step is a
-relationship, not part of the step's type, so a step can move from the user to
-the device (automation) without being redefined.
+performer**: the clinician performs these steps. A relationship records who performs a step.
+The performer is not part of the step's type.
+Automation can therefore move the step from a user to a device without redefining it.
 
 Because `perform` belongs to the performer, this lesson edits the hardware
 file, where the clinician is declared.
@@ -28,7 +28,6 @@ perform action recordPoorSignal references pulse_oximeter_use::wfSpotCheck.scPoo
 
 ## Line by line
 
-Each line or small group from the code above: its notation, what it says, and why it is written that way. Symbols are collected in [Reading the notation](../hardware/00-reading-the-notation.md).
 
 ```sysml
 perform action attachFirstTime references pulse_oximeter_use::wfSpotCheck.scNominal.attach;
@@ -36,7 +35,9 @@ perform action attachFirstTime references pulse_oximeter_use::wfSpotCheck.scNomi
 
 - **Notation.** `perform action <name> references <path>;` declares that the owner performs the action at the end of the path. The path starts with `pulse_oximeter_use::wfSpotCheck` (`::` reaches a member of a package) and continues with `.scNominal.attach` (`.` reaches a feature nested inside it).
 - **What it says.** The clinician attaches the probe on the nominal path.
-- **Why.** The **named** form, with its own name `attachFirstTime`, is required here. The short form `perform pulse_oximeter_use::wfSpotCheck.scNominal.attach;` names the perform after its target, `attach`, and the poor-signal path also has an `attach`: two members called `attach` in one part is a compile error. The name only keeps the two apart; what matters is the target. The path is fully qualified because this file does not import the operational package.
+- **Why.** The **named** form, with its own name `attachFirstTime`, is required here. The short form `perform pulse_oximeter_use::wfSpotCheck.scNominal.attach;` names the member after its target, `attach`.
+The poor-signal path also has `attach`.
+Two members named `attach` inside one part cause a compile error. The name only keeps the two apart; what matters is the target. The path is fully qualified because this file does not import the operational package.
 
 ```sysml
 perform action readFirstTime references pulse_oximeter_use::wfSpotCheck.scNominal.read;
@@ -55,7 +56,8 @@ perform action recordPoorSignal references pulse_oximeter_use::wfSpotCheck.scPoo
 
 - **Notation.** As above.
 - **What it says.** And every step of the poor-signal path.
-- **Why.** One perform per occurrence, not per definition: if a test later shows the reposition step is error-prone, it is this occurrence, done by this user, that the finding attaches to.
+- Use one perform per occurrence, not per definition.
+  If a test finds the reposition step error-prone, attach the finding to that occurrence and the user who performed it.
 
 ## Good to know
 

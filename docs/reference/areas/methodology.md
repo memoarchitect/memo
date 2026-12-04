@@ -5,8 +5,11 @@
 
 [Source layout](../index.md#source-layout)
 
-Methodology defines how a project selects and governs ontology use. It refers
-to model, viewpoint, artifact, and rule definitions without redefining them.
+A methodology specifies the library scope and rule policies used by a project. The package declaring a `MethodologyDefinition` selects ontology packages through public imports. A project's `ModelMethodBinding` references that methodology. The selected definitions remain the same library types; the methodology determines which packages and policies are included for this project.
+
+For example, a project may need operational, functional and safety-risk definitions before it has deployment information. Its methodology can select that scope and later be extended when deployment becomes part of the model. This selection must reflect the review being performed; excluding a package does not establish that the corresponding engineering work is unnecessary.
+
+Rule policies record permitted tailoring, including the affected rule, disposition and rationale. A `QualityGate` records a workflow stage and pass criteria. Declaring either record does not demonstrate that a review has occurred or that its criteria have been met.
 
 ![Methodology: every element definition it declares, by subfolder.](../../assets/ontology/area-methodology.svg){ .memo-presentation-graphic }
 
@@ -28,7 +31,7 @@ methodology/
 
 | Namespace | Element families | Purpose |
 | --- | --- | --- |
-| `core` | `MethodologyLibrary`, `MethodologyDefinition`, `ResolvedMethodology`, `ModelMethodBinding` (deprecated alias `ProjectMethodBinding` until 0.15.0), `DhfDocumentBinding` | Define and resolve a model's method |
+| `core` | `MethodologyLibrary`, `MethodologyDefinition`, `ResolvedMethodology`, `ModelMethodBinding`, `DhfDocumentBinding` | Define and resolve a model's method |
 | `archetypes` | `Archetype` definitions | Describe reusable project shapes |
 | `profiles` | named methodology profiles | Select predefined ontology scope |
 | `patterns` | `ModelingPattern` | Describe repeatable modeling expectations |

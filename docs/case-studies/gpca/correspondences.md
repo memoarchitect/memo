@@ -1,10 +1,9 @@
 # GPCA — Correspondences
 
-ISO/IEC/IEEE 42010 uses **correspondences** for relations *between* elements of
-an architecture description — across views, across models — and
-**correspondence rules** for the constraints those relations must satisfy.
-This is where an architecture description stops being a folder of diagrams and
-starts being one coherent claim.
+ISO/IEC/IEEE 42010 calls relations between architecture-description elements **correspondences**.
+They can cross views or models.
+**Correspondence rules** constrain those relations.
+The correspondences identify how elements selected in different views are related.
 
 In MEMO, correspondences are not a separate artifact. They are the typed
 relationships in the catalog, and the rules are the validation rules the model
@@ -24,14 +23,11 @@ clearest case:
 | Risk Mitigation Chain View | Risk | Which hazard does it control? |
 | V&V Coverage View | Verification | Which test demonstrates it? |
 
-This is why MEMO forbids copying elements into diagram-specific packages. A
-copy breaks the correspondence, and with it the ability to ask "where else does
-this appear?"
+Views should select the existing element. A copied element has a different identity, so its relationships and later updates can differ from the original.
 
 ## Correspondence 2 — the assurance chain
 
-The load-bearing correspondence for a medical device is the path from a hazard
-to the evidence that it is controlled:
+The following path connects a hazard to its control, implementing design and assessment records:
 
 ```mermaid
 flowchart LR
@@ -45,11 +41,11 @@ flowchart LR
     VC --> Ev[Evidence]
 ```
 
-Each arrow is a typed relationship in the catalog and crosses a viewpoint
-boundary: hazard and control live under the Risk viewpoint, the requirement
-under Requirements, the function and component under Functional and Logical,
-the verification case and evidence under Verification. The chain is what makes
-the separate views one architecture description.
+The diagram summarizes relationships between the risk, requirements, design and verification records.
+Risk owns the hazard and control.
+Requirements owns the requirement.
+Functional and Logical own the function and component.
+Verification owns the verification case and evidence. The relationships connect elements selected by different views, so a review can follow the control from its risk analysis to its assessment records.
 
 ## Correspondence 3 — views to regulatory documents
 
@@ -70,24 +66,13 @@ way, it says which views a document is assembled from:
 | DHF | Requirements, Physical, Verification, Usability, and the DHF index |
 | QMSR | Requirements, Logical, Software, Risk, Cybersecurity, Verification |
 
-The practical consequence: a change to one element propagates to every document
-that consumes a view containing it. That is the point of modelling rather than
-writing the documents by hand.
+When a selected element changes, regenerated views can reflect that change. Documents containing those views need regeneration and review; the model relationship does not update an already issued document.
 
 ## Correspondence rules
 
-The rules the model is checked against — MEMO reports these as validation
-violations rather than leaving them to review:
+Review the correspondences for the selected model scope. Check that views select the intended elements, requirements have their source and assessment links, and risk controls identify their implementation and verification.
 
-1. Every element sits in exactly one layer (single-axis ownership).
-2. A view selects canonical elements; it never declares its own copies.
-3. Every requirement traces up to a need and down to a verification case.
-4. Every hazard has at least one risk control measure.
-5. Every risk control measure is realized by a requirement or a function.
-
-GPCA reports **0 violations** against the active rule set. That is a statement
-about the rules that exist, not a proof of correctness — rule coverage is
-itself part of what a reviewer should question.
+Model rules can check encoded conditions such as required relationships or permitted endpoint types. The effective rule set depends on the methodology and policies. A successful rule run does not establish that the selected functions, risk estimates or assessment methods are correct.
 
 ## Where this leaves the conformance chain
 
@@ -98,4 +83,4 @@ Reading the four pages together:
 - 17 diagram views, each naming its viewpoint; 9 document views.
 - Usability and Clinical concerns reach reviewers only through document views.
 
-The last line is the honest gap. Everything else closes.
+Usability and Clinical concerns therefore lack a diagram viewpoint in this example. The listed document views provide their current presentation.

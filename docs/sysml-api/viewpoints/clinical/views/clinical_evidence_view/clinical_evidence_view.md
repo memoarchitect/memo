@@ -30,9 +30,9 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`MemoClinicalEvidenceView`](#memoclinicalevidenceview) | `view def` | Memo clinical evidence view definition specializing `MemoDocumentView`. | `MemoDocumentView` |
+| Name | SysML kind |
+| --- | --- |
+| [`MemoClinicalEvidenceView`](#memoclinicalevidenceview) | `view def` |
 
 ## MemoClinicalEvidenceView
 

@@ -1,23 +1,20 @@
 # Tutorial: model a temperature alarm
 
-This tutorial assumes MEMO is already available in your SysML project. Confirm
-that the import below resolves; [Installing MEMO](../how-to/install/index.md)
-provides the setup steps.
+This tutorial builds a model of a bedside alarm that detects a high temperature and alerts a clinician. It starts with the clinical need, adds the required behavior and design, and defines a verification case for the alarm. The temperatures and timing values are illustrative design values for this example.
 
-You will create one file: `temperature_alarm.sysml`. Start with the small file
-below, then add each following snippet immediately above the final `}` of
-`package temperature_alarm`. The final section shows the whole completed file.
-Every stage of it has been compiled and run through `memo validate`, and each
-section says what `memo validate` reports at that point.
+MEMO must already be available in your SysML project. Use the [installation guide](../how-to/install/index.md) if the library import does not resolve.
 
-## What you will build
+Create `temperature_alarm.sysml`. Start with section 1, then add each subsequent snippet above the package's final `}`. The complete file appears at the end. The sections also explain the rule findings expected as the model develops.
 
-You will build one connected engineering slice for a temperature alarm. The
-slice starts with the clinician's need, follows the clinical workflow into an
-operational scenario, and identifies the functions the system must perform.
-From those functions you will write an EARS requirement, assign the work to a
-logical component realized in software and hardware, record a hazard and the
-control that reduces it, and define a verification case.
+<a id="what-you-will-build"></a>
+<a id="the-use-case-you-are-modeling"></a>
+<a id="modeling-route"></a>
+
+## Model scope
+
+The clinician needs to observe the patient's temperature and respond to a high reading. The device contributes two functions: evaluate the reading and notify the clinician. The model assigns those functions to a logical alarm channel, relates that channel to software and hardware, and records the relevant requirement and risk control.
+
+The diagram shows the elements and relationships developed in the tutorial:
 
 ```mermaid
 flowchart LR
@@ -44,65 +41,6 @@ flowchart LR
   vc -->|subject| rc
 ```
 
-The diagram is the destination. Read it from the need on the left to the test
-on the right, and use the system function in the middle as the anchor when you
-review requirements, architecture, risk, and tests.
-
-<div class="memo-tutorial-overview" markdown>
-  <div class="memo-tutorial-copy">
-    <p class="memo-kicker">First model · about 20 minutes</p>
-    <h2>One small device, one connected argument</h2>
-    <p>A bedside temperature alarm warns a clinician when a measured temperature is too high. You will make its clinical reason, system obligation, design response, safety control, and test explicit.</p>
-  </div>
-  <div class="memo-device-card" aria-label="Temperature alarm concept">
-    <span class="memo-device-label">Simple device</span>
-    <strong>Temperature<br>alarm</strong>
-    <span class="memo-device-display">38.7 °C</span>
-    <span class="memo-device-alert">ALARM</span>
-  </div>
-</div>
-
-<div class="memo-tutorial-flow" aria-label="Tutorial model flow">
-  <div><span>01</span><strong>Need</strong><small>Who needs what?</small></div>
-  <i>→</i>
-  <div><span>02</span><strong>Requirement</strong><small>What must it do?</small></div>
-  <i>→</i>
-  <div><span>03</span><strong>Response + control</strong><small>How is it handled safely?</small></div>
-  <i>→</i>
-  <div><span>04</span><strong>Verification</strong><small>How will we check?</small></div>
-</div>
-
-## The use case you are modeling
-
-Before writing elements, make the interaction clear: a clinician relies on the
-device to observe a temperature and raise an audible alert. This small use-case
-view sets the scope for the first model.
-
-![Use-case context for the temperature alarm](../assets/temperature-alarm-use-case.svg)
-
-The use case is the clinician’s goal in context: maintaining patient
-temperature within a safe range. “Evaluate temperature” and “notify clinician”
-are functions that later support the goal.
-
-## Modeling route
-
-Use the clinical story to discover the system behavior, then use the functions
-as the anchor for the technical model. Read this path from left to right.
-
-<div class="memo-model-stages" aria-label="Function-anchored modeling path">
-  <div class="memo-stage-goal"><span>1</span><strong>Use case / goal</strong><small>Maintain safe patient temperature</small></div>
-  <i>→</i>
-  <div class="memo-stage-operational"><span>2</span><strong>Workflow + scenario</strong><small>Observe status, respond to alert</small></div>
-  <i>→</i>
-  <div class="memo-stage-function"><span>3</span><strong>Functional flow</strong><small>Evaluate temperature → notify clinician</small></div>
-  <i>→</i>
-  <div class="memo-stage-evidence"><span>4</span><strong>Connected engineering</strong><small>Requirements, architecture, risk, verification</small></div>
-</div>
-
-For a real device, revisit this route for each important scenario. A functional
-flow can reveal a new requirement, hazard, control, test, or allocation as the
-model becomes more detailed.
-
 ## 1. Clinical need
 
 Create `temperature_alarm.sysml` with this content.
@@ -127,17 +65,9 @@ package temperature_alarm {
 }
 ```
 
-- `part def TemperatureAlarm specializes System` declares the device the model
-  is about. Everything else in the file is linked back to it.
-- `clinician` is a `User`: a person who uses the device.
-- The `Need` records that person's desired clinical outcome in clinical
-  language, before any of it becomes a measurable system claim. `needKind`
-  says whose need it is, and `HeldBy` names who holds it.
+`TemperatureAlarm` defines the system boundary. `clinician` represents its user, and `maintainSafePatientTemperature` records the clinical need. `HeldBy` connects that need to the clinician.
 
-Every element has a plain name and nothing else. MEMO shows that name wherever
-the element appears. If your project gives elements identifiers such as
-`NEED-001`, add them later with `@MemoIdentity { :>> providedId = "NEED-001"; }`
-inside the element; nothing requires it.
+The example uses native names for references and display. Add `MemoIdentity` metadata if your process also assigns engineering identifiers or display labels.
 
 `memo validate` reports nothing at this point.
 
@@ -168,23 +98,13 @@ Add this snippet above the closing `}`.
     connection : RealizesUseCase connect temperatureCare to keepTemperatureSafe;
 ```
 
-- The use case is the clinician's goal. The clinician is its native SysML
-  `actor`, and `Motivates` records that the need is the reason for it.
-- The two `OperativeAction`s are clinical work: observing the temperature and
-  responding to an alert.
-- The workflow `temperatureCare` organises that work, and `RealizesUseCase`
-  says which goal it serves. Its scenario is one path through it: it
-  `perform`s the two actions, and `first … then` gives their order.
+The use case identifies the clinician's goal and names the clinician as its actor. The workflow groups the work supporting that goal. Its scenario orders two clinical actions: observe the temperature and respond to the alert. `RealizesUseCase` links the workflow to the use case, while `Motivates` identifies the need that led to the goal.
 
-This describes people and clinical work. It gives the next layer a clear source
-for the behaviour the system must provide. `memo validate` still reports
-nothing.
+`memo validate` reports no new findings at this stage.
 
 ## 3. Functions
 
-Add this snippet above the closing `}`. These functions are the anchor for the
-rest of the model: requirements specify them, architecture realizes them, risk
-analysis challenges them, and verification checks them.
+Add this snippet above the closing `}`. It declares the two device functions and their order in the alarm route.
 
 ```sysml
     action evaluateTemperature : SystemFunction;
@@ -196,24 +116,14 @@ analysis challenges them, and verification checks them.
     }
 ```
 
-- A `SystemFunction` is a technology-independent responsibility. It is an
-  `action`, because a function is behaviour.
-- The `FunctionalFlow` `alarmChain` puts them in order: each step is a
-  function performed at one position (`action evaluate :> evaluateTemperature`),
-  and `first … then` orders the steps.
-
-The functions say nothing about whether the alarm is a microcontroller, a
-mobile app, a display or a buzzer.
+The functions are actions because they describe behavior. `alarmChain` reuses each function at a named position through subsetting (`:>`), and `first … then` orders those positions. Hardware and software are introduced separately in section 5.
 
 `memo validate` now warns twice with **CR-MED-022**: neither function is
 allocated to anything that carries it out yet. Section 5 does that.
 
 ## 4. Requirement
 
-The need explains why the model matters, and the functions say what the system
-does. Now turn that into a precise, testable system claim. Add this snippet
-above the closing `}`. It uses the **event-driven EARS** form: **When** a
-trigger occurs, **the system shall** provide a defined response.
+The alarm requirement must specify the triggering condition, response and allowed delay. This example uses an event-driven EARS statement: when the measured temperature exceeds the threshold, the alarm must issue an audible alert within two seconds. Add the following snippet above the closing `}`.
 
 ```sysml
     requirement alarmAboveLimit : Requirement {
@@ -230,28 +140,15 @@ trigger occurs, **the system shall** provide a defined response.
     satisfy alarmAboveLimit by evaluateTemperature;
 ```
 
-- `doc` is the requirement's text. The attributes after it record the same
-  sentence in its EARS parts, so a tool can check each part is present.
-- `DerivesFrom` records the clinical rationale: the requirement comes from
-  the need.
-- `satisfy alarmAboveLimit by evaluateTemperature` is SysML's own
-  relationship: the function is the design response that meets it.
+Native `doc` contains the requirement text. The authoring attributes record its EARS fields. `DerivesFrom` identifies the source need, and `satisfy` identifies the evaluation function intended to meet it.
 
-EARS creates a consistent sentence pattern. SOPHIST adds a quality check:
-state the condition, the system subject, the `shall` obligation, the response,
-and an observable acceptance criterion. This requirement has all five.
-
-<div class="memo-requirement-craft">
-  <div><span>EARS statement</span><strong>When the measured temperature exceeds 38.0 °C, the temperature alarm shall issue an audible alert within 2 seconds.</strong></div>
-  <div><span>SOPHIST check</span><strong>Condition + subject + shall + response + measurable acceptance criterion</strong></div>
-</div>
+The acceptance criterion uses the same threshold and delay as the statement. An actual test procedure would also need to define how the input is applied and how the alert's start is measured. The sentence pattern alone does not settle those details.
 
 `memo validate` still reports the two CR-MED-022 warnings from section 3.
 
 ## 5. Architecture and risk
 
-Add this snippet above the closing `}`. It assigns the work, says what builds
-it, and records what could go wrong.
+Add this snippet above the closing `}`. It allocates the functions, identifies their implementation and adds the missed-alert risk analysis.
 
 ```sysml
     part alarmChannel : LogicalComponent {
@@ -306,22 +203,9 @@ it, and records what could go wrong.
     connection : DerivesFrom connect missedHighTemperature to alarmAboveLimit;
 ```
 
-- **Responsibility.** Both functions are allocated, with SysML's own
-  `allocate`, to `alarmChannel`, a `LogicalComponent`: the part of the design
-  answerable for deciding and alerting, before any technology is chosen.
-- **Realization.** The channel is `RealizedBy` the firmware module that runs
-  the comparison and by the probe that measures. `safetyClass` is the IEC 62304
-  class of the software; `patientContact` and its details say the sensor
-  touches the patient. The module also satisfies the requirement.
-- **Risk.** The `Hazard` is what could cause harm; `TracesRisk` and
-  `LeadsToHarm` carry it to the hazardous situation and the harm. The
-  `RiskControlMeasure` `Mitigates` the hazard and is implemented by the module
-  (`ControlImplementedBy`). The hazard also drives the requirement
-  (`DerivesFrom`): the alarm exists because a missed fever can hurt.
+Native allocation assigns the functions to `alarmChannel`. `RealizedBy` relates the channel to the firmware module and probe. The module's software safety class and the probe's patient-contact fields describe different implementation concerns.
 
-The function, hazard, and control are separate elements because they answer
-separate review questions: what the system does, what can cause harm, and which
-measure reduces it.
+The risk analysis records a missed high-temperature indication, the resulting exposure situation and possible harm. `independentAlarmCheck` is the proposed control. `Mitigates` identifies its hazard, and `ControlImplementedBy` identifies the implementing module. The hazard also drives the alarm requirement through `DerivesFrom`.
 
 The CR-MED-022 warnings are gone. `memo validate` now reports **CR-MED-003**:
 the risk control has not been verified yet, which ISO 14971 clause 7.2
@@ -346,13 +230,7 @@ Add this snippet above the closing `}`.
     connection : ProducesEvidence connect highTemperatureAlarmTest to alarmTestReport;
 ```
 
-- A `verification` case names what it checks as its `subject`: here the
-  evaluation function and the risk control. Its `objective` names the
-  requirement it verifies.
-- The acceptance criterion repeats the requirement's, so the expected result is
-  the same from specification to test.
-- `ProducesEvidence` links the case to the record its run produces, a
-  `MemoEvidence` whose `evidenceKind` says it is a test artifact.
+The verification case names the evaluation function and control as its subjects. Its objective identifies the requirement, and its acceptance criterion specifies the expected response. `ProducesEvidence` connects the case to its evidence record. The record still needs the observations and configuration from the assessment it documents.
 
 CR-MED-003 is gone.
 
@@ -492,11 +370,12 @@ exactly that pair. The rule reads only `TracesRisk` today, so it does not see
 the link. That is a known MEMO issue; writing `TracesRisk` there instead would
 silence the warning.
 
-Use your editor's reference navigation and check that you can follow the need
-to its requirement, the requirement to the function that satisfies it, the
-function to the component that carries it, and the hazard to the test that
-checks its control. Next, the step-by-step series take one area in depth:
-[hardware](hardware/index.md), [operational](operational/index.md) and
-[functional flow](functional-flow/index.md). [MEMO in a nutshell](../ontology/index.md)
-shows every element MEMO offers.
+Use your editor's reference navigation to follow these paths:
+
+1. Follow the need to its requirement.
+2. Follow the requirement to the function that satisfies it.
+3. Follow the function to its responsible component.
+4. Follow the hazard to the test that checks its control.
+
+Continue with the [hardware](hardware/index.md), [operational](operational/index.md) or [functional-flow](functional-flow/index.md) series for a more detailed model. The [ontology guide](../ontology/index.md) explains the elements within each layer and discipline.
 

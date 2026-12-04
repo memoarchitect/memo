@@ -35,7 +35,6 @@ package pulse_oximeter_use {
 
 ## Line by line
 
-Each line or small group from the code above: its notation, what it says, and why it is written that way. Symbols are collected in [Reading the notation](../hardware/00-reading-the-notation.md).
 
 ```sysml
 package pulse_oximeter_use {
@@ -66,13 +65,13 @@ part wardTeam : OperationalEntity {
 
 - **Notation.** A part usage, as in the hardware series.
 - **What it says.** There is an operational entity, the ward nursing team.
-- **Why.** The level-1 use case in lesson 2 needs a subject that is not the device: the care team whose work it is. `OperationalEntity` is MEMO's definition for an organisation, team or setting that takes part in the work.
+- **Why.** The level-1 use case in lesson 2 needs a subject that is not the device: the care team whose work it is. `OperationalEntity` is MEMO's definition for an organization, team or setting that takes part in the work.
 
 ```sysml
 @MemoIdentity { :>> providedId = "OE-1"; :>> label = "Ward nursing team"; }
 ```
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element whose body it is in; `:>> providedId = "…";` gives a value to an attribute the metadata already declares.
+- [Identity notation](../hardware/00-reading-the-notation.md).
 - **What it says.** Its engineering id and the name people read.
 
 ```sysml
@@ -87,13 +86,14 @@ part generalWard : UseContext {
 
 - **Notation.** A part usage.
 - **What it says.** There is a context of use, the general ward.
-- **Why.** IEC 62366-1 asks for the context of use as part of the use specification: the same task is harder in an ambulance than on a ward. `UseContext` holds it as an element, so scenarios and workflows can point at it instead of repeating a sentence.
+- IEC 62366-1 includes use context in the use specification.
+  The same task can be harder in an ambulance than on a ward. `UseContext` holds it as an element, so scenarios and workflows can point at it instead of repeating a sentence.
 
 ```sysml
 @MemoIdentity { :>> providedId = "CTX-1"; :>> label = "General ward"; }
 ```
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element whose body it is in; `:>> providedId = "…";` gives a value to an attribute the metadata already declares.
+- [Identity notation](../hardware/00-reading-the-notation.md).
 - **What it says.** Its engineering id and the name people read.
 
 ```sysml

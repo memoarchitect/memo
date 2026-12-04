@@ -1,19 +1,5 @@
-# Explanation
+# Introduction to MEMO
 
-The introduction to MEMO is organized around two questions:
+Read [Why MEMO](../why/index.md) for the design-change problem that motivates the model. Continue with [What is MEMO](../what/index.md) for the library, its organization and project use.
 
-## Why MEMO
-
-[Why MEMO](../why/index.md) explains the engineering problem: medical-device
-assurance depends on a connected argument, while design changes can leave
-requirements, architecture, risk, verification, and evidence describing
-different baselines.
-
-## What is MEMO
-
-[What is MEMO](../what/index.md) explains the ontology: its scenario-driven
-foundation, architecture layers, assurance disciplines, functions and typed
-relationships, model viewpoints and views, and methodology selection.
-
-Read [Why MEMO](../why/index.md) first, then continue to
-[What is MEMO](../what/index.md).
+The [ontology guide](../ontology/index.md) explains each architecture layer and assurance discipline. All three introductions are accessible from [Home](../index.md).

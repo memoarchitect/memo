@@ -73,26 +73,24 @@ plugins:
   - search
 
 docs_dir: docs
-# Tables the layer pages include; never pages of their own.
-exclude_docs: |
-  ontology/_generated/
-
 site_dir: site
 
 nav:
   - Home:
       - index.md
+      - Why MEMO: why/index.md
+      - What is MEMO: what/index.md
       - Getting Started: getting-started.md
   - The Ontology:
-      - MEMO in a nutshell: ontology/index.md
-      - Architecture layers:
+      - Overview: ontology/index.md
+      - Architecture:
           - ontology/architecture/index.md
           - Operational: ontology/operational.md
           - Functional: ontology/functional.md
           - Logical: ontology/logical.md
           - Implementation: ontology/implementation.md
           - Realization: ontology/realization.md
-      - Assurance disciplines:
+      - Assurance:
           - ontology/assurance/index.md
           - Requirements: ontology/requirements.md
           - Safety and risk: ontology/safety-risk.md
@@ -106,23 +104,20 @@ nav:
           - Viewpoints: reference/areas/viewpoints.md
           - Methodology: reference/areas/methodology.md
           - Rules: reference/areas/rules.md
-  - Explanation:
-      - explanation/index.md
-      - Why MEMO: why/index.md
-      - What is MEMO: what/index.md
+      - Clinical domain: ontology/clinical.md
   - Reference:
       - Source layout: reference/index.md
       - Native model format: reference/native-model-format.md
       - Naming and native constructs: reference/naming-and-native-constructs.md
       - Definition, usage, and context: reference/definition-usage-and-context.md
       - Building blocks: reference/building-blocks.md
-  - SysML API:
-      - sysml-api/index.md
-      - Elements: sysml-api/elements.md
-      - Relationships: sysml-api/relationships.md
-      - Enumerations: sysml-api/enumerations.md
-      - Constraints: sysml-api/constraints.md
-      - Type hierarchy: sysml-api/hierarchy.md
+      - SysML API:
+          - sysml-api/index.md
+          - Elements: sysml-api/elements.md
+          - Relationships: sysml-api/relationships.md
+          - Enumerations: sysml-api/enumerations.md
+          - Constraints: sysml-api/constraints.md
+          - Type hierarchy: sysml-api/hierarchy.md
   - How-to Guides:
       - how-to/index.md
       - Install MEMO:
@@ -136,7 +131,7 @@ nav:
       - Write a relationship: modeling/relationships.md
       - Model views and evidence: modeling/views-evidence.md
   - Tutorials:
-      - examples/index.md
+      - tutorials/index.md
       - Lessons:
           - "Your first model: temperature alarm": tutorials/first-model.md
           - Model hardware, step by step:
@@ -175,7 +170,45 @@ nav:
               - "5 · Safety and its tests": tutorials/functional-flow/05-safety.md
               - "6 · Recap: the function, opened up": tutorials/functional-flow/06-recap.md
           - Surgical workflow modelling: examples/surgical-closure-workflow.md
+      - Architecture walkthroughs:
+          - Operational:
+              - tutorials/architecture/operational/index.md
+              - "Step 1 · The work": tutorials/architecture/operational/01.md
+              - "Step 2 · Who and why": tutorials/architecture/operational/02.md
+              - "Step 3 · Where": tutorials/architecture/operational/03.md
+              - "Step 4 · Supporting detail": tutorials/architecture/operational/04.md
+              - "Step 5 · Two levels": tutorials/architecture/operational/05.md
+              - Complete example: tutorials/architecture/operational/recap.md
+          - Functional:
+              - tutorials/architecture/functional/index.md
+              - "Step 1 · The chain": tutorials/architecture/functional/01.md
+              - "Step 2 · Exchanges": tutorials/architecture/functional/02.md
+              - "Step 3 · Obligations": tutorials/architecture/functional/03.md
+              - "Step 4 · Behaviour and reuse": tutorials/architecture/functional/04.md
+              - Complete example: tutorials/architecture/functional/recap.md
+          - Logical:
+              - tutorials/architecture/logical/index.md
+              - "Step 1 · The hierarchy": tutorials/architecture/logical/01.md
+              - "Step 2 · Interfaces": tutorials/architecture/logical/02.md
+              - "Step 3 · Independence": tutorials/architecture/logical/03.md
+              - "Step 4 · State": tutorials/architecture/logical/04.md
+              - Complete example: tutorials/architecture/logical/recap.md
+          - Implementation:
+              - tutorials/architecture/implementation/index.md
+              - "Step 1 · Software": tutorials/architecture/implementation/01.md
+              - "Step 2 · Hardware": tutorials/architecture/implementation/02.md
+              - "Step 3 · User interface": tutorials/architecture/implementation/03.md
+              - "Step 4 · Third-party software": tutorials/architecture/implementation/04.md
+              - Complete example: tutorials/architecture/implementation/recap.md
+          - Realization:
+              - tutorials/architecture/realization/index.md
+              - "Step 1 · The deployment chain": tutorials/architecture/realization/01.md
+              - "Step 2 · What the node provides": tutorials/architecture/realization/02.md
+              - "Step 3 · End to end": tutorials/architecture/realization/03.md
+              - "Step 4 · The physical boundary": tutorials/architecture/realization/04.md
+              - Complete example: tutorials/architecture/realization/recap.md
       - Worked examples:
+          - examples/index.md
           - Temperature Alarm: examples/temperature-alarm.md
           - Manual Surgical Instrument: examples/manual-surgical-instrument.md
           - Reusable Instrument: examples/reusable-instrument.md
@@ -193,7 +226,7 @@ nav:
       - GPCA Pump:
           - case-studies/gpca/index.md
           - Narrative Walkthrough: examples/gpca-walkthrough.md
-          - Layer by layer:
+          - Design walkthrough:
               - layers/index.md
               - Context and use: layers/context.md
               - Use cases: layers/use-cases.md

@@ -29,17 +29,17 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`MemoArtifact`](#memoartifact) | `part def` | An artifact is a part: a document, a standard, a clause of one. A relationship end typed MemoArtifact (TracesToDocument) takes all of them. | `MemoPart` |
-| [`ControlledArtifact`](#controlledartifact) | `part def` | Controlled artifact definition specializing `MemoArtifact`. | `MemoArtifact` |
-| [`ModelOwnedArtifact`](#modelownedartifact) | `part def` | Model owned artifact definition specializing `ControlledArtifact`. | `ControlledArtifact` |
-| [`ADRArtifact`](#adrartifact) | `part def` | Adrartifact definition specializing `ModelOwnedArtifact`. | `ModelOwnedArtifact` |
-| [`MarkdownDocumentSource`](#markdowndocumentsource) | `part def` | Markdown document source definition specializing `ModelOwnedArtifact`. | `ModelOwnedArtifact` |
-| [`ModelQueryScript`](#modelqueryscript) | `part def` | Model query script definition specializing `ModelOwnedArtifact`. | `ModelOwnedArtifact` |
-| [`AnalysisNotebook`](#analysisnotebook) | `part def` | Analysis notebook definition specializing `ModelOwnedArtifact`. | `ModelOwnedArtifact` |
-| [`ModelDataset`](#modeldataset) | `part def` | Model dataset definition specializing `ModelOwnedArtifact`. | `ModelOwnedArtifact` |
-| [`GeneratedReport`](#generatedreport) | `part def` | Generated report definition specializing `ModelOwnedArtifact`. | `ModelOwnedArtifact` |
+| Name | SysML kind |
+| --- | --- |
+| [`MemoArtifact`](#memoartifact) | `part def` |
+| [`ControlledArtifact`](#controlledartifact) | `part def` |
+| [`ModelOwnedArtifact`](#modelownedartifact) | `part def` |
+| [`ADRArtifact`](#adrartifact) | `part def` |
+| [`MarkdownDocumentSource`](#markdowndocumentsource) | `part def` |
+| [`ModelQueryScript`](#modelqueryscript) | `part def` |
+| [`AnalysisNotebook`](#analysisnotebook) | `part def` |
+| [`ModelDataset`](#modeldataset) | `part def` |
+| [`GeneratedReport`](#generatedreport) | `part def` |
 
 ## MemoArtifact
 

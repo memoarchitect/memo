@@ -1,141 +1,206 @@
 # Safety and risk
 
-!!! question "The question this discipline answers"
-    **What could cause harm, and what keeps the risk acceptable?**
+<!-- layer-element-overview:start -->
+[![All elements in the safety and risk, grouped by purpose, with their SysML kinds and parent types.](../assets/ontology/elements-safety-risk.svg){ .memo-presentation-graphic }](../assets/ontology/elements-safety-risk.svg)
 
-Safety and risk follows ISO 14971. A **hazard** is a potential source of harm. A sequence of events turns it into a **hazardous situation**, which can lead to **harm**. Each **risk** is estimated and evaluated, reduced by **risk controls**, and what remains is the **residual risk**, judged once more against the device's benefit. MEMO models that chain as elements and relationships rather than rows in a spreadsheet, so a risk control is tied to the design element that implements it. When that element changes, the control's evidence is visibly at stake.
+[How to read the diagrams](foundations/index.md#how-to-read-the-figures).
 
-**Namespace:** `memo::assurance::safety_risk` · **Source:** `src/assurance/safety_risk/`
+[Open the diagram](../assets/ontology/elements-safety-risk.svg) · [Download the editable diagrams](../assets/ontology/layer-element-overviews.drawio)
+<!-- layer-element-overview:end -->
 
-[![Safety and risk: the chain from hazard to harm, with risk estimation, controls, residual risk and the analysis techniques](../assets/ontology/safety-risk.svg){ .memo-presentation-graphic }](../assets/ontology/safety-risk.svg){ title="Open full size" }
+<!-- element-reference:start -->
+## Element reference
 
-The colours say which part of MEMO an element belongs to: **blue** is
-architecture, **red** is assurance. A solid line is one of MEMO's own
-relationships, a dashed line is native SysML, a diamond is containment, and a
-dotted line is a reference. [How to read the figures](index.md#how-to-read-the-figures)
+### Analysis inputs and hazardous sequences
 
-## Building it up
+| Element | Description |
+| --- | --- |
+| [`RiskItem`](../sysml-api/assurance/safety_risk/memo_risk.md#riskitem) | The abstract item family for hazards and related safety-analysis content. |
+| [`SafetyRelatedCharacteristic`](../sysml-api/assurance/safety_risk/memo_risk.md#safetyrelatedcharacteristic) | A device characteristic that can influence safety and needs consideration in risk analysis. |
+| [`ReasonablyForeseeableMisuse`](../sysml-api/assurance/safety_risk/memo_risk.md#reasonablyforeseeablemisuse) | Use outside the intended purpose that can reasonably be anticipated. |
+| [`HazardCause`](../sysml-api/assurance/safety_risk/memo_risk.md#hazardcause) | An initiating or contributing factor in a hazardous sequence. |
+| [`Hazard`](../sysml-api/assurance/safety_risk/memo_risk.md#hazard) | A potential source of harm. |
+| [`SequenceOfEvents`](../sysml-api/assurance/safety_risk/memo_risk.md#sequenceofevents) | Events or contributing factors leading toward exposure to a hazard. |
+| [`HazardousSituation`](../sysml-api/assurance/safety_risk/memo_risk.md#hazardoussituation) | Circumstances in which people are exposed to a hazard. |
+| [`Harm`](../sysml-api/assurance/safety_risk/memo_risk.md#harm) | A possible injury or damage, including its severity and reversibility. |
 
-### Step 1 · The chain
+### Risk estimation and evaluation
 
-[![Step 1: Hazard, HazardousSituation, Harm](../assets/ontology/safety-risk-step1.svg){ .memo-presentation-graphic }](../assets/ontology/safety-risk-step1.svg){ title="Open full size" }
+| Element | Description |
+| --- | --- |
+| [`Risk`](../sysml-api/assurance/safety_risk/memo_risk.md#risk) | An estimate of probability, severity, risk level and acceptability for an analysis context. |
+| [`RiskMatrix`](../sysml-api/assurance/safety_risk/memo_risk.md#riskmatrix) | The classification scheme and acceptance basis used to evaluate risk estimates. |
+| [`ResidualRisk`](../sysml-api/assurance/safety_risk/memo_risk.md#residualrisk) | A separately identified evaluation of risk remaining after controls. |
+| [`Benefit`](../sysml-api/assurance/safety_risk/memo_risk.md#benefit) | A positive effect considered in a benefit-risk evaluation. |
+| [`OverallResidualRiskEvaluation`](../sysml-api/assurance/safety_risk/memo_risk.md#overallresidualriskevaluation) | The conclusion and basis for evaluating the combined residual risk. |
 
-`Hazard`, `HazardCause`, `SequenceOfEvents`, `HazardousSituation` and `Harm` are the chain's risk items. Risk items trace to each other along the sequence of events (`TracesRisk`), and a hazardous situation leads to a harm (`LeadsToHarm`), carrying the conditional probability that it does. A `ReasonablyForeseeableMisuse` records misuse the manufacturer must consider, and a `SafetyRelatedCharacteristic` a characteristic of the device that can affect safety.
+### Controls and monitoring
 
-### Step 2 · Estimation
+| Element | Description |
+| --- | --- |
+| [`RiskControlMeasure`](../sysml-api/assurance/safety_risk/memo_risk.md#riskcontrolmeasure) | A measure intended to reduce the probability or severity of harm, linked to implementation and assessment. |
+| [`PostMarketSurveillance`](../sysml-api/assurance/safety_risk/postmarket_surveillance/memo_postmarket_surveillance.md#postmarketsurveillance) | A record of a post-release monitoring source, kind and reporting obligation. |
 
-[![Step 2: Risk, RiskMatrix](../assets/ontology/safety-risk-step2.svg){ .memo-presentation-graphic }](../assets/ontology/safety-risk-step2.svg){ title="Open full size" }
+### Failure modes and effects analysis
 
-A `Risk` is estimated for a risk item (`EstimatedFor`) and assessed against a `RiskMatrix` (`AssessedAgainst`).
+| Element | Description |
+| --- | --- |
+| [`FMEAWorksheet`](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#fmeaworksheet) | The scope, basis, revision and review information for an FMEA. |
+| [`FailureMode`](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#failuremode) | A way in which an analyzed element can fail. |
+| [`FailureCause`](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#failurecause) | A reason or mechanism by which a failure can occur. |
+| [`FailureEffect`](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#failureeffect) | A separately identified consequence of a failure. |
+| [`DetectionMethod`](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#detectionmethod) | A method for detecting a failure, with stated detection confidence. |
+| [`FMEAAction`](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#fmeaaction) | An action responding to an FMEA finding, with responsibility and target completion. |
 
-### Step 3 · Control and residual risk
+### Fault-tree analysis
 
-[![Step 3: RiskControlMeasure, ResidualRisk, Benefit](../assets/ontology/safety-risk-step3.svg){ .memo-presentation-graphic }](../assets/ontology/safety-risk-step3.svg){ title="Open full size" }
+| Element | Description |
+| --- | --- |
+| [`FaultTree`](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#faulttree) | An analysis starting from a top event and recording combinations that can produce it. |
+| [`FaultTreeNode`](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#faulttreenode) | An event or gate in a fault tree, classified by its event and gate kinds. |
+| [`MinimalCutSet`](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#minimalcutset) | A minimal combination of events sufficient to produce the top event. |
 
-A `RiskControlMeasure` mitigates a risk item (`Mitigates`, with `mitigationKind` hazard or vulnerability). Its `controlKind` says what kind of control it is (inherent safe design, a protective measure, information for safety, an alarm, an interlock, monitoring, or a plausibility check) and its `implementationKind` how it is built (hardware design, software design, labelling, training, or a procedural control). A `ResidualRisk` is what remains, reduced by controls (`ReducedBy`) and evaluated in the `OverallResidualRiskEvaluation` (`EvaluatedIn`), which weighs it against the device's `Benefit` (`WeighedAgainst`). `ControlImplementedBy` links a control to the design element that implements it, in any architecture layer.
+### Hazard and operability analysis
 
-### Step 4 · Analysis techniques
+| Element | Description |
+| --- | --- |
+| [`HAZOPStudy`](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#hazopstudy) | The process, scope and review-team record for a HAZOP study. |
+| [`HAZOPNode`](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#hazopnode) | A selected study location with its design intent. |
+| [`HAZOPDeviation`](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#hazopdeviation) | A guide-word and parameter deviation with causes, consequences, safeguards and recommendations. |
 
-[![Step 4: FailureMode, DetectionMethod, HAZOPDeviation, FaultTreeNode](../assets/ontology/safety-risk-step4.svg){ .memo-presentation-graphic }](../assets/ontology/safety-risk-step4.svg){ title="Open full size" }
+The [SysML API](../sysml-api/index.md) also lists relationship definitions and enumeration values.
+<!-- element-reference:end -->
 
-*FMEA* (`FMEAWorksheet`, `FailureMode`, `FailureEffect`, `FailureCause`, `DetectionMethod`, `FMEAAction`): an element has failure modes (`HasFailureMode`), and a failure mode is detected by a detection method (`DetectedBy`). *Fault tree analysis* (`FaultTree`, `FaultTreeNode`, `MinimalCutSet`): nodes feed gates and produce events (`InputToGate`, `ProducesEvent`), and a minimal cut set contains events (`ContainsEvent`). *HAZOP* (`HAZOPStudy`, `HAZOPNode`, `HAZOPDeviation`): a deviation identifies a hazard (`IdentifiesHazard`). After release, `PostMarketSurveillance` feeds field information back into the design (`FeedsBackTo`).
+The safety and risk model describes hazards, the circumstances in which people can be exposed, and the resulting harm. It records probability and severity estimates, risk controls and residual-risk evaluations as separate elements. Their relationships identify which circumstances an estimate concerns and which risks a control is intended to reduce.
 
-## Where it leads
+For a condition monitor, an inaccurate indication can contribute to delayed treatment. The analysis must explain the failure or use context, who could be exposed, the possible harm and the basis for the probability and severity estimates. A control is then linked to the design that implements it and the evidence supporting its effectiveness.
 
-- **Operational:** a risk item is related to the operative scenario it occurs in (`HazardRelatedScenario`) ([Operational](operational.md)).
-- **Human factors:** a use error causes a hazard (`Causes`), with `causeKind` saying what kind of causation it is ([Human factors](human-factors.md)).
-- **Cybersecurity:** a security element can impact safety (`ImpactsSafety`), and a cyber risk is a `Risk` ([Cybersecurity](cybersecurity.md)).
-- **Requirements:** a risk is a requirement driver, so a safety requirement can derive from it ([Requirements](requirements.md)).
 
-## In the running example
+## Describe the causal chain before estimating risk
 
-A nurse who silences the alarm without assessing it commits a use error. That
-use error leads to the hazard of an undetected deviation. Re-announcing the alarm
-after silence is the control, and the alarm banner implements it.
+<a id="safetyrelatedcharacteristic"></a>
+
+`SafetyRelatedCharacteristic` identifies a characteristic that can influence safety. It provides an input to analysis, not a completed hazard or risk evaluation. Connect it to the affected safety elements through `ImpactsSafety`.
+
+<a id="hazardcause"></a>
+
+<a id="hazard"></a>
+
+<a id="sequenceofevents"></a>
+
+Describe how the unsafe condition could arise before assigning a risk score. `HazardCause` records an initiating or contributing factor. `Hazard` identifies the potential source of harm, and `SequenceOfEvents` describes how events can lead to exposure. Their relationships preserve the explanation behind the risk estimate.
+
+<a id="hazardoussituation"></a>
+
+<a id="harm"></a>
+
+`HazardousSituation` records the circumstances in which people are exposed, including operating conditions and exposed persons. `Harm` records the possible injury or damage, its severity and reversibility. A hazard is not itself an injury, and a hazardous situation is not a probability estimate detached from its context.
 
 ```sysml
---8<-- "examples/temperature-alarm/model/catalog/temperature_alarm.sysml:safety-risk"
+package condition_monitor_risk {
+    private import memo::*;
+
+    item missedCondition : Hazard;
+    item treatmentDelayed : HazardousSituation;
+    item patientInjury : Harm;
+    part missedConditionRisk : Risk;
+    part repeatIndication : RiskControlMeasure;
+
+    connection : TracesRisk
+        connect missedCondition to treatmentDelayed;
+    connection : LeadsToHarm
+        connect treatmentDelayed to patientInjury;
+    connection : EstimatedFor
+        connect missedConditionRisk to missedCondition;
+    connection : Mitigates
+        connect repeatIndication to missedCondition;
+}
 ```
 
-<details markdown="1">
-<summary><strong>Every element and relationship in this discipline</strong> (generated from <code>src/assurance/safety_risk/</code>)</summary>
+This records the chain and the risk/control associations. It does not supply the evidence needed to accept the estimates or claim that repeated indication is effective.
 
---8<-- "docs/ontology/_generated/safety-risk.md"
+## Estimate and evaluate the risk
 
-</details>
+<a id="risk"></a>
 
-<details markdown="1">
-<summary><strong>The detail behind the steps</strong>: every attribute and kind the discipline defines</summary>
+`Risk` records probability, severity, risk level and acceptability for an `analysisContext`. State the `estimationBasis`. The same hazard can need different evaluations when the exposed people, operating conditions or controls differ.
 
-### Every element in detail
+<a id="riskmatrix"></a>
 
-**The ISO 14971 chain.** `Hazard`, `HazardCause`, `SequenceOfEvents`,
-`HazardousSituation` and `Harm` are the chain's risk items. A
-`ReasonablyForeseeableMisuse` records misuse the manufacturer must consider. A
-`SafetyRelatedCharacteristic` records a characteristic of the device that can
-affect safety.
+`RiskMatrix` describes the classification and acceptance scheme. It gives the register a common basis. It does not calculate the estimate for an individual hazardous situation.
 
-**Risk and its evaluation.** A `Risk` is estimated for a risk item and assessed
-against a `RiskMatrix`. A `ResidualRisk` is what remains after control. An
-`OverallResidualRiskEvaluation` weighs all residual risk, together with the
-device's `Benefit`.
+<a id="riskitem"></a>
 
-**Controls.** A `RiskControlMeasure` reduces a risk. Its `controlKind` says what
-kind of control it is: inherent safe design, a protective measure, information
-for safety, an alarm, an interlock, monitoring, or a plausibility check. Its
-`implementationKind` says how it is built: in hardware design, in software
-design, in labelling, in training, or as a procedural control.
+`RiskItem` is the abstract item family behind hazards and much of the analysis content. `Risk` is a structural evaluation record derived from `RiskDriver`. This difference matters when writing item and part declarations or choosing relationship ends.
 
-**Analysis techniques.**
+## Connect controls to implementation and residual evaluation
 
-- *FMEA*: `FMEAWorksheet`, `FailureMode`, `FailureEffect`, `FailureCause`,
-  `DetectionMethod` and `FMEAAction`.
-- *Fault tree analysis*: `FaultTree`, `FaultTreeNode` and `MinimalCutSet`.
-- *HAZOP*: `HAZOPStudy`, `HAZOPNode` and `HAZOPDeviation`.
+<a id="riskcontrolmeasure"></a>
 
-**After release.** `PostMarketSurveillance` feeds field information back into
-the design.
+`RiskControlMeasure` states a measure intended to reduce risk. `Mitigates` identifies what it reduces. `ControlImplementedBy` identifies the design element implementing it. A verification case and evidence must support the effectiveness claim; the implementation link alone does not establish it.
 
-## How it connects
+<a id="residualrisk"></a>
 
-**The chain itself.** Risk items trace to each other along the sequence of
-events (`TracesRisk`). A hazardous situation leads to a harm (`LeadsToHarm`),
-carrying the conditional probability that it does. A risk is estimated for a
-risk item (`EstimatedFor`) and assessed against a matrix (`AssessedAgainst`). A
-residual risk is reduced by controls (`ReducedBy`) and evaluated in the overall
-evaluation (`EvaluatedIn`).
+After controls, the model can record residual estimates on the original risk. Use a separate `ResidualRisk` when the remaining-risk evaluation needs its own identity and traceability. Keep the evaluation connected to the risk and controls that explain it.
 
-**Causes and controls:**
+<a id="benefit"></a>
 
-- `Causes` links a cause to its effect. Its `causeKind` says what kind of
-  causation it is, for example a failure that causes an effect, or a use error
-  that leads to a hazard.
-- `Mitigates` links a control to the risk item it reduces. Its `mitigationKind`
-  is `hazard` or `vulnerability`.
-- `ControlImplementedBy` links a control to the design element that implements
-  it, in any architecture layer.
+<a id="overallresidualriskevaluation"></a>
 
-**Analysis.** An element has failure modes (`HasFailureMode`). A failure mode is
-detected by a detection method (`DetectedBy`). Fault-tree nodes feed gates and
-produce events (`InputToGate`, `ProducesEvent`), and a minimal cut set contains
-events (`ContainsEvent`). A HAZOP deviation identifies a hazard
-(`IdentifiesHazard`).
+`Benefit` records a positive effect considered in a benefit-risk evaluation. `WeighedAgainst` connects that benefit to the risk being evaluated. `OverallResidualRiskEvaluation` records the conclusion and basis for the combined residual risk. It does not replace the individual evaluations.
 
-**To other layers and disciplines:**
+<a id="fmea"></a>
 
-- **Operational**: a risk item is related to the operative scenario it occurs in
-  (`HazardRelatedScenario`). See [Operational](operational.md).
-- **Human factors**: a use error causes a hazard (`Causes`). See
-  [Human factors](human-factors.md).
-- **Cybersecurity**: a security element can impact safety (`ImpactsSafety`), and
-  a cyber risk is a `Risk`. See [Cybersecurity](cybersecurity.md).
-- **Requirements**: a risk is a requirement driver, so a safety requirement can
-  derive from it (`DerivesFrom`). See [Requirements](requirements.md).
-- **Post-market**: surveillance feeds back to a design element (`FeedsBackTo`).
+## Use FMEA to examine failure consequences
 
-</details>
+<a id="fmeaworksheet"></a>
 
-## Go deeper
+<a id="failuremode"></a>
 
-- The GPCA infusion pump: [risk, cybersecurity, and assurance](../layers/risk-assurance.md).
-- [The safety and risk API](../sysml-api/index.md#assurance).
+<a id="failureeffect"></a>
+
+An FMEA starts from an element and examines how it can fail and what follows. For a sensor, distinguish a loss of output from an incorrect output: their effects and detection methods can differ. `FMEAWorksheet` records the scope, basis, revision and reviewer. `FailureMode` records each failure and its scoring values. Use `FailureEffect` when a consequence needs its own identity and links.
+
+<a id="failurecause"></a>
+
+`FailureCause` explains why the failure can occur. `Causes` connects cause and consequence, with `causeKind` distinguishing the intended causal meaning. `HasFailureMode` connects the analysis to the design element being examined.
+
+<a id="detectionmethod"></a>
+
+<a id="fmeaaction"></a>
+
+`DetectionMethod` describes how a failure is detected and the stated confidence. `FMEAAction` records the response to a finding, including responsibility and target completion. A revised RPN is a scoring record; it is not evidence that the action is complete or that the remaining risk is acceptable.
+
+## Use fault trees and HAZOP for different questions
+
+<a id="faulttree"></a>
+
+<a id="faulttreenode"></a>
+
+A fault tree works backward from a top event, such as loss of an indication, to the combinations of events that could produce it. `FaultTree` records the analysis and `FaultTreeNode` represents events and gates. `eventKind` and `gateKind` distinguish their roles. Record the basis of probabilities, rates and exposure times; `kValue` and `nValue` apply only to gate forms that use them.
+
+<a id="minimalcutset"></a>
+
+`MinimalCutSet` records a minimal combination sufficient for the top event, with its order, probability and event summary. The existence of a cut-set record does not show that a solver calculated or checked it.
+
+<a id="hazopstudy"></a>
+
+<a id="hazopnode"></a>
+
+<a id="hazopdeviation"></a>
+
+`HAZOPStudy` records the process, scope and review team. `HAZOPNode` identifies a selected location and its design intent. `HAZOPDeviation` combines a guide word and parameter with causes, consequences, safeguards and recommendations. Connect significant findings into the same hazard and risk chain rather than maintain a disconnected analysis.
+
+<a id="postmarketsurveillance"></a>
+
+`PostMarketSurveillance` records the monitoring source, kind and reporting obligation after release. Use new evidence to revisit the affected risks and controls. A surveillance record should preserve the context needed to interpret the finding.
+
+<a id="faulttreeevent"></a>
+
+<a id="faulttreegate"></a>
+
+<a id="assuranceboundary"></a>
+
+The diagram's “FMEA” is `FMEAWorksheet`. “FaultTreeEvent” and “FaultTreeGate” use `FaultTreeNode`. There is no common `AssuranceBoundary` type: [Logical](logical.md) explains isolation and fault containment, while [Cybersecurity](cybersecurity.md) explains trust boundaries.
+
+The [safety-risk API](../sysml-api/assurance/safety_risk/memo_risk.md) records exact declarations. [Verification and validation](verification-validation.md) explains the plans and evidence used to assess control effectiveness.

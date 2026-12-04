@@ -34,77 +34,77 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`ContainmentAcyclicRule`](#containmentacyclicrule) | `constraint def` | Constraint that checks containment acyclic rule. | `MemoConsistencyRule` |
-| [`ModelDeclaresSystemRule`](#modeldeclaressystemrule) | `constraint def` | Constraint that checks model declares system rule. | `MemoConsistencyRule` |
-| [`SystemDefinitionsInOnePackageRule`](#systemdefinitionsinonepackagerule) | `constraint def` | A model's systems are its products, and a workspace starts at a system's definition. All of them are defined in one package, so one file lists every product and system of systems the model has. A package is declared in exactly one file, so comparing packages compares files.… | `MemoConsistencyRule` |
-| [`SystemUsageHasDefinitionRule`](#systemusagehasdefinitionrule) | `constraint def` | A usage typed by the System or SystemOfSystems kind itself states a system the model never defines. It is valid SysML, but no workspace starts at it and nothing else can be typed by it. | `MemoConsistencyRule` |
-| [`SystemOfSystemsUsageHasDefinitionRule`](#systemofsystemsusagehasdefinitionrule) | `constraint def` | Constraint that checks system of systems usage has definition rule. | `MemoConsistencyRule` |
-| [`SosUseCaseIncludesSystemUseCaseRule`](#sosusecaseincludessystemusecaserule) | `constraint def` | The level of a use case is its declared type (`ClinicalUseCase`, `OperationalUseCase`), and CR-ONT-093 keeps it in agreement with the subject (`hasSubject`). Rule 085 reads the subject for what it says about composition, not for the level.… | `MemoConsistencyRule` |
-| [`ReleaseSelectsProposedVariantRule`](#releaseselectsproposedvariantrule) | `constraint def` | A release record selects features (`#SelectsFeature`), and through them the variants that realize them (`#RealizesFeature`, variant to feature).… | `MemoConsistencyRule` |
-| [`ReleaseSelectionConsistentRule`](#releaseselectionconsistentrule) | `constraint def` | Constraint that checks release selection consistent rule. | `MemoConsistencyRule` |
-| [`ReleaseSelectsOneVariantRule`](#releaseselectsonevariantrule) | `constraint def` | Every variation point of the item a record is a release of is resolved to ONE variant, and no variation point anywhere has two. Two halves, one rule: at most one -- any record, any status: a record that selects the features of two variants of one point describes no product.… | `MemoConsistencyRule` |
-| [`NestedPartConnectedRule`](#nestedpartconnectedrule) | `constraint def` | Constraint that checks nested part connected rule. | `MemoConsistencyRule` |
-| [`BindingEndsAgreeInDirectionRule`](#bindingendsagreeindirectionrule) | `constraint def` | A port says `in` or `out` (or `inout`), and a `~` conjugates it. That is the only place direction is written. These two rules check the exchange against its ports, so a contradiction cannot be written.… | `MemoConsistencyRule` |
-| [`ExchangeLeavesOutEntersInRule`](#exchangeleavesoutentersinrule) | `constraint def` | Constraint that checks exchange leaves out enters in rule. | `MemoConsistencyRule` |
-| [`RuntimeTracesToModuleRule`](#runtimetracestomodulerule) | `constraint def` | Constraint that checks runtime traces to module rule. | `MemoConsistencyRule` |
-| [`LogicalRealizedByAllocationRule`](#logicalrealizedbyallocationrule) | `constraint def` | The ontology declares one relation for a logical component and what realizes it: `RealizedBy` in memo_architecture_realization_deployment. The general `#refinement` stays for every other realization, so this rule keeps the logical case to one spelling. | `MemoConsistencyRule` |
-| [`PatientContactCharacterizedRule`](#patientcontactcharacterizedrule) | `constraint def` | Constraint that checks patient contact characterized rule. | `MemoConsistencyRule` |
-| [`PatientContactStatedRule`](#patientcontactstatedrule) | `constraint def` | `patientContact` has no default: "not stated" must never read as "no contact". The question is a finding of its own until it is answered. A warning on every layer: the method can override a rule's severity, but not per layer, so it cannot be an error in Realization alone. | `MemoConsistencyRule` |
-| [`HazardReachesSystemRule`](#hazardreachessystemrule) | `constraint def` | A hazard is analysed for a design: through the trace links (`isTrace`), in either direction, it reaches a function or a part of one of the system's trees, by a risk control implemented there, a requirement satisfied there, a failure mode of a part.… | `MemoConsistencyRule` |
-| [`SafetyCriticalFunctionVerifiedRule`](#safetycriticalfunctionverifiedrule) | `constraint def` | Constraint that checks safety critical function verified rule. | `MemoConsistencyRule` |
-| [`SafetyCriticalStepVerifiedRule`](#safetycriticalstepverifiedrule) | `constraint def` | A flow's step is its own position of a function (`action step :> fn;`), and evidence is scoped to the position: a test of the function, or of another step, does not count for it. So a step whose function is safety-critical needs a verification case of its own.… | `MemoConsistencyRule` |
-| [`CriticalTaskValidatedRule`](#criticaltaskvalidatedrule) | `constraint def` | Constraint that checks critical task validated rule. | `MemoConsistencyRule` |
-| [`UseErrorTracesToHazardRule`](#useerrortracestohazardrule) | `constraint def` | Constraint that checks use error traces to hazard rule. | `MemoConsistencyRule` |
-| [`SatisfiedBySourceKindRule`](#satisfiedbysourcekindrule) | `constraint def` | These rules carry the constraints on `connection def` ends that a type cannot state: KerML forbids a port or a behaviour from specializing a part-based type, so a `MemoPart`-typed end would force every endpoint to be a part.… | `MemoConsistencyRule` |
-| [`SatisfiedByTargetKindRule`](#satisfiedbytargetkindrule) | `constraint def` | Constraint that checks satisfied by target kind rule. | `MemoConsistencyRule` |
-| [`VerifiedByTargetKindRule`](#verifiedbytargetkindrule) | `constraint def` | Constraint that checks verified by target kind rule. | `MemoConsistencyRule` |
-| [`AllocatedToSourceKindRule`](#allocatedtosourcekindrule) | `constraint def` | Constraint that checks allocated to source kind rule. | `MemoConsistencyRule` |
-| [`AllocatedToTargetKindRule`](#allocatedtotargetkindrule) | `constraint def` | Constraint that checks allocated to target kind rule. | `MemoConsistencyRule` |
-| [`ComposesParentKindRule`](#composesparentkindrule) | `constraint def` | Constraint that checks composes parent kind rule. | `MemoConsistencyRule` |
-| [`ComposesChildKindRule`](#composeschildkindrule) | `constraint def` | Constraint that checks composes child kind rule. | `MemoConsistencyRule` |
-| [`PrecedesEndKindRule`](#precedesendkindrule) | `constraint def` | Constraint that checks precedes end kind rule. | `MemoConsistencyRule` |
-| [`PerformsPerformerKindRule`](#performsperformerkindrule) | `constraint def` | Constraint that checks performs performer kind rule. | `MemoConsistencyRule` |
-| [`BindsToInterfaceEndKindRule`](#bindstointerfaceendkindrule) | `constraint def` | Constraint that checks binds to interface end kind rule. | `MemoConsistencyRule` |
-| [`CrossesTrustBoundaryEndKindRule`](#crossestrustboundaryendkindrule) | `constraint def` | Constraint that checks crosses trust boundary end kind rule. | `MemoConsistencyRule` |
-| [`ComponentExchangeSourceEndpointKindRule`](#componentexchangesourceendpointkindrule) | `constraint def` | A ComponentExchange is an interface, so its ends are the ports it connects, and `sourceEnd` / `targetEnd` are those elements. The compiler does not check this: a compiler accepts a part at an interface end even when the definition types the ends. | `MemoConsistencyRule` |
-| [`ComponentExchangeTargetEndpointKindRule`](#componentexchangetargetendpointkindrule) | `constraint def` | Constraint that checks component exchange target endpoint kind rule. | `MemoConsistencyRule` |
-| [`ComponentFunctionAllocatedRule`](#componentfunctionallocatedrule) | `constraint def` | What makes ComponentFunction a definition of its own rather than an enum member on SystemFunction. An enum value cannot change a multiplicity, and "answerable to exactly one component" is the whole content of the concept. | `MemoConsistencyRule` |
-| [`FunctionDecomposesIntoFunctionsRule`](#functiondecomposesintofunctionsrule) | `constraint def` | Constraint that checks function decomposes into functions rule. | `MemoConsistencyRule` |
-| [`SoftwareContainsSoftwareRule`](#softwarecontainssoftwarerule) | `constraint def` | CR-ONT-075 above is this rule for functions; these are the same shape for the other families. The invariant is FAMILY homogeneity, not type homogeneity: a System containing a Subsystem containing a LogicalComponent is correct decomposition even though all three types differ, a… | `MemoConsistencyRule` |
-| [`LogicalComponentPlacedRule`](#logicalcomponentplacedrule) | `constraint def` | Constraint that checks logical component placed rule. | `MemoConsistencyRule` |
-| [`SoftwareElementPlacedRule`](#softwareelementplacedrule) | `constraint def` | Constraint that checks software element placed rule. | `MemoConsistencyRule` |
-| [`PhysicalElementPlacedRule`](#physicalelementplacedrule) | `constraint def` | Constraint that checks physical element placed rule. | `MemoConsistencyRule` |
-| [`LogicalComponentRealizedRule`](#logicalcomponentrealizedrule) | `constraint def` | Constraint that checks logical component realized rule. | `MemoConsistencyRule` |
-| [`SoftwareElementRealizesRule`](#softwareelementrealizesrule) | `constraint def` | The other direction of CR-ONT-112: what is built carries a responsibility of the logical architecture. Judged below a tree root (the root realizes the system itself), on parts only: a port is judged with its part. A UI element is the user interface's, not the software tree's. | `MemoConsistencyRule` |
-| [`PhysicalElementRealizesRule`](#physicalelementrealizesrule) | `constraint def` | Constraint that checks physical element realizes rule. | `MemoConsistencyRule` |
-| [`ImplementationConnectionTypedRule`](#implementationconnectiontypedrule) | `constraint def` | A rough connection is a Logical statement ("these two talk"); between built items it has to say how, with an interface def. The subject is the connection: an untyped one is a ConnectionUsage, named or not. Each end is an implementation part, or a port of one.… | `MemoConsistencyRule` |
-| [`SystemHeldBySystemOfSystemsRule`](#systemheldbysystemofsystemsrule) | `constraint def` | Containment read from the part held, so the finding is on what has to move. A system of systems holds systems; nothing else holds a system or a system of systems, though both are logical components and CR-ONT-078 lets a logical component hold logical components. | `MemoConsistencyRule` |
-| [`UIElementOutsideSoftwareTreeRule`](#uielementoutsidesoftwaretreerule) | `constraint def` | A user interface is a family of its own: its elements sit in a UserInterface or in each other, never in the software tree, though UIElement specializes SoftwareElement and so passes CR-ONT-077. | `MemoConsistencyRule` |
-| [`DeploymentUnitDeployedRule`](#deploymentunitdeployedrule) | `constraint def` | Constraint that checks deployment unit deployed rule. | `MemoConsistencyRule` |
-| [`SoftwareModuleBuiltRule`](#softwaremodulebuiltrule) | `constraint def` | Constraint that checks software module built rule. | `MemoConsistencyRule` |
-| [`ExecutionPlatformPlacedRule`](#executionplatformplacedrule) | `constraint def` | Constraint that checks execution platform placed rule. | `MemoConsistencyRule` |
-| [`LogicalContainsLogicalRule`](#logicalcontainslogicalrule) | `constraint def` | Constraint that checks logical contains logical rule. | `MemoConsistencyRule` |
-| [`PhysicalContainsPhysicalRule`](#physicalcontainsphysicalrule) | `constraint def` | Constraint that checks physical contains physical rule. | `MemoConsistencyRule` |
-| [`ExchangeHasFlowRule`](#exchangehasflowrule) | `constraint def` | An interface is the path between two ports; the flow over it is what moves. This rule asks that a component exchange carries one: a flow whose ends are the exchange's own two ports. The ends are compared as elements (`intersects` matches exact ids), not as names.… | `MemoConsistencyRule` |
-| [`ExchangeEndsInBehaviourRule`](#exchangeendsinbehaviourrule) | `constraint def` | A functional exchange moves something between two functions. This asks that both ends sit in some behaviour: performed by an action or contained in one. It is weaker than "a scenario walks it", which the model cannot tell apart from a function nested in another function.… | `MemoConsistencyRule` |
-| [`AlternateScenarioHasBaseRule`](#alternatescenariohasbaserule) | `constraint def` | The predicate here named three features that do not exist — `variantKind`, `baseScenario`, `variationPoint` — so it could never fail, and a rule that cannot fail is coverage on paper only.… | `MemoConsistencyRule` |
-| [`DerivationGapRule`](#derivationgaprule) | `constraint def` | A WARNING, not an error: it describes a trace graph that is suspicious rather than invalid, and a regulated model has legitimate exceptions. It reads `upstream` / `downstream` because the bare relation name is bidirectional.… | `MemoConsistencyRule` |
-| [`CausesCauseKindRule`](#causescausekindrule) | `constraint def` | Causes' ends are untyped because its CauseKind spans parts and items (memo_fmea.sysml). These carry what the types cannot. | `MemoConsistencyRule` |
-| [`CausesEffectKindRule`](#causeseffectkindrule) | `constraint def` | Constraint that checks causes effect kind rule. | `MemoConsistencyRule` |
-| [`ViewTracesToViewpointRule`](#viewtracestoviewpointrule) | `constraint def` | ISO 42010 conformance is many-to-many, but never empty: `MemoView.viewpointDefinition` is `[1..*]`. A view that traces to a viewpoint is filed under it in Architect; one that traces to none has nowhere to be found. | `MemoConsistencyRule` |
-| [`UseCaseSubjectIsAtALevelRule`](#usecasesubjectisatalevelrule) | `constraint def` | Constraint that checks use case subject is at alevel rule. | `MemoConsistencyRule` |
-| [`LevelOneStepCarriesNoNumberRule`](#levelonestepcarriesnonumberrule) | `constraint def` | Constraint that checks level one step carries no number rule. | `MemoConsistencyRule` |
-| [`RealizerOfLevelOneStepIsLevelTwoRule`](#realizeroflevelonestepisleveltworule) | `constraint def` | Constraint that checks realizer of level one step is level two rule. | `MemoConsistencyRule` |
-| [`InternalSystemActivityPerformsAFunctionRule`](#internalsystemactivityperformsafunctionrule) | `constraint def` | Constraint that checks internal system activity performs afunction rule. | `MemoConsistencyRule` |
-| [`FunctionIsNotPerformedFromLevelOneRule`](#functionisnotperformedfromlevelonerule) | `constraint def` | Constraint that checks function is not performed from level one rule. | `MemoConsistencyRule` |
-| [`ProjectDeclaresOneCurrencyRule`](#projectdeclaresonecurrencyrule) | `constraint def` | Constraint that checks project declares one currency rule. | `MemoConsistencyRule` |
-| [`LevelOneScenarioCarriesNoLikelihoodRule`](#levelonescenariocarriesnolikelihoodrule) | `constraint def` | Constraint that checks level one scenario carries no likelihood rule. | `MemoConsistencyRule` |
-| [`LevelOneWorkflowCarriesNoCostRule`](#leveloneworkflowcarriesnocostrule) | `constraint def` | Constraint that checks level one workflow carries no cost rule. | `MemoConsistencyRule` |
-| [`TradeStudyVariantRefinesEveryStepRule`](#tradestudyvariantrefineseverysteprule) | `constraint def` | Constraint that checks trade study variant refines every step rule. | `MemoConsistencyRule` |
-| [`WorkflowOwnsNoStepsOutsideScenariosRule`](#workflowownsnostepsoutsidescenariosrule) | `constraint def` | Constraint that checks workflow owns no steps outside scenarios rule. | `MemoConsistencyRule` |
-| [`WorkflowRealizesUseCaseOfItsLevelRule`](#workflowrealizesusecaseofitslevelrule) | `constraint def` | Constraint that checks workflow realizes use case of its level rule. | `MemoConsistencyRule` |
+| Name | SysML kind |
+| --- | --- |
+| [`ContainmentAcyclicRule`](#containmentacyclicrule) | `constraint def` |
+| [`ModelDeclaresSystemRule`](#modeldeclaressystemrule) | `constraint def` |
+| [`SystemDefinitionsInOnePackageRule`](#systemdefinitionsinonepackagerule) | `constraint def` |
+| [`SystemUsageHasDefinitionRule`](#systemusagehasdefinitionrule) | `constraint def` |
+| [`SystemOfSystemsUsageHasDefinitionRule`](#systemofsystemsusagehasdefinitionrule) | `constraint def` |
+| [`SosUseCaseIncludesSystemUseCaseRule`](#sosusecaseincludessystemusecaserule) | `constraint def` |
+| [`ReleaseSelectsProposedVariantRule`](#releaseselectsproposedvariantrule) | `constraint def` |
+| [`ReleaseSelectionConsistentRule`](#releaseselectionconsistentrule) | `constraint def` |
+| [`ReleaseSelectsOneVariantRule`](#releaseselectsonevariantrule) | `constraint def` |
+| [`NestedPartConnectedRule`](#nestedpartconnectedrule) | `constraint def` |
+| [`BindingEndsAgreeInDirectionRule`](#bindingendsagreeindirectionrule) | `constraint def` |
+| [`ExchangeLeavesOutEntersInRule`](#exchangeleavesoutentersinrule) | `constraint def` |
+| [`RuntimeTracesToModuleRule`](#runtimetracestomodulerule) | `constraint def` |
+| [`LogicalRealizedByAllocationRule`](#logicalrealizedbyallocationrule) | `constraint def` |
+| [`PatientContactCharacterizedRule`](#patientcontactcharacterizedrule) | `constraint def` |
+| [`PatientContactStatedRule`](#patientcontactstatedrule) | `constraint def` |
+| [`HazardReachesSystemRule`](#hazardreachessystemrule) | `constraint def` |
+| [`SafetyCriticalFunctionVerifiedRule`](#safetycriticalfunctionverifiedrule) | `constraint def` |
+| [`SafetyCriticalStepVerifiedRule`](#safetycriticalstepverifiedrule) | `constraint def` |
+| [`CriticalTaskValidatedRule`](#criticaltaskvalidatedrule) | `constraint def` |
+| [`UseErrorTracesToHazardRule`](#useerrortracestohazardrule) | `constraint def` |
+| [`SatisfiedBySourceKindRule`](#satisfiedbysourcekindrule) | `constraint def` |
+| [`SatisfiedByTargetKindRule`](#satisfiedbytargetkindrule) | `constraint def` |
+| [`VerifiedByTargetKindRule`](#verifiedbytargetkindrule) | `constraint def` |
+| [`AllocatedToSourceKindRule`](#allocatedtosourcekindrule) | `constraint def` |
+| [`AllocatedToTargetKindRule`](#allocatedtotargetkindrule) | `constraint def` |
+| [`ComposesParentKindRule`](#composesparentkindrule) | `constraint def` |
+| [`ComposesChildKindRule`](#composeschildkindrule) | `constraint def` |
+| [`PrecedesEndKindRule`](#precedesendkindrule) | `constraint def` |
+| [`PerformsPerformerKindRule`](#performsperformerkindrule) | `constraint def` |
+| [`BindsToInterfaceEndKindRule`](#bindstointerfaceendkindrule) | `constraint def` |
+| [`CrossesTrustBoundaryEndKindRule`](#crossestrustboundaryendkindrule) | `constraint def` |
+| [`ComponentExchangeSourceEndpointKindRule`](#componentexchangesourceendpointkindrule) | `constraint def` |
+| [`ComponentExchangeTargetEndpointKindRule`](#componentexchangetargetendpointkindrule) | `constraint def` |
+| [`ComponentFunctionAllocatedRule`](#componentfunctionallocatedrule) | `constraint def` |
+| [`FunctionDecomposesIntoFunctionsRule`](#functiondecomposesintofunctionsrule) | `constraint def` |
+| [`SoftwareContainsSoftwareRule`](#softwarecontainssoftwarerule) | `constraint def` |
+| [`LogicalComponentPlacedRule`](#logicalcomponentplacedrule) | `constraint def` |
+| [`SoftwareElementPlacedRule`](#softwareelementplacedrule) | `constraint def` |
+| [`PhysicalElementPlacedRule`](#physicalelementplacedrule) | `constraint def` |
+| [`LogicalComponentRealizedRule`](#logicalcomponentrealizedrule) | `constraint def` |
+| [`SoftwareElementRealizesRule`](#softwareelementrealizesrule) | `constraint def` |
+| [`PhysicalElementRealizesRule`](#physicalelementrealizesrule) | `constraint def` |
+| [`ImplementationConnectionTypedRule`](#implementationconnectiontypedrule) | `constraint def` |
+| [`SystemHeldBySystemOfSystemsRule`](#systemheldbysystemofsystemsrule) | `constraint def` |
+| [`UIElementOutsideSoftwareTreeRule`](#uielementoutsidesoftwaretreerule) | `constraint def` |
+| [`DeploymentUnitDeployedRule`](#deploymentunitdeployedrule) | `constraint def` |
+| [`SoftwareModuleBuiltRule`](#softwaremodulebuiltrule) | `constraint def` |
+| [`ExecutionPlatformPlacedRule`](#executionplatformplacedrule) | `constraint def` |
+| [`LogicalContainsLogicalRule`](#logicalcontainslogicalrule) | `constraint def` |
+| [`PhysicalContainsPhysicalRule`](#physicalcontainsphysicalrule) | `constraint def` |
+| [`ExchangeHasFlowRule`](#exchangehasflowrule) | `constraint def` |
+| [`ExchangeEndsInBehaviourRule`](#exchangeendsinbehaviourrule) | `constraint def` |
+| [`AlternateScenarioHasBaseRule`](#alternatescenariohasbaserule) | `constraint def` |
+| [`DerivationGapRule`](#derivationgaprule) | `constraint def` |
+| [`CausesCauseKindRule`](#causescausekindrule) | `constraint def` |
+| [`CausesEffectKindRule`](#causeseffectkindrule) | `constraint def` |
+| [`ViewTracesToViewpointRule`](#viewtracestoviewpointrule) | `constraint def` |
+| [`UseCaseSubjectIsAtALevelRule`](#usecasesubjectisatalevelrule) | `constraint def` |
+| [`LevelOneStepCarriesNoNumberRule`](#levelonestepcarriesnonumberrule) | `constraint def` |
+| [`RealizerOfLevelOneStepIsLevelTwoRule`](#realizeroflevelonestepisleveltworule) | `constraint def` |
+| [`InternalSystemActivityPerformsAFunctionRule`](#internalsystemactivityperformsafunctionrule) | `constraint def` |
+| [`FunctionIsNotPerformedFromLevelOneRule`](#functionisnotperformedfromlevelonerule) | `constraint def` |
+| [`ProjectDeclaresOneCurrencyRule`](#projectdeclaresonecurrencyrule) | `constraint def` |
+| [`LevelOneScenarioCarriesNoLikelihoodRule`](#levelonescenariocarriesnolikelihoodrule) | `constraint def` |
+| [`LevelOneWorkflowCarriesNoCostRule`](#leveloneworkflowcarriesnocostrule) | `constraint def` |
+| [`TradeStudyVariantRefinesEveryStepRule`](#tradestudyvariantrefineseverysteprule) | `constraint def` |
+| [`WorkflowOwnsNoStepsOutsideScenariosRule`](#workflowownsnostepsoutsidescenariosrule) | `constraint def` |
+| [`WorkflowRealizesUseCaseOfItsLevelRule`](#workflowrealizesusecaseofitslevelrule) | `constraint def` |
 
 ## ContainmentAcyclicRule
 
@@ -774,7 +774,7 @@ constraint def SystemHeldBySystemOfSystemsRule :> MemoConsistencyRule
 
 | Property | Value |
 | --- | --- |
-| Description | Containment read from the part held, so the finding is on what has to move. A system of systems holds systems; nothing else holds a system or a system of systems, though both are logical components and CR-ONT-078 lets a logical component hold logical components. |
+| Description | Containment read from the part held, so the finding is on what has to move. A system of systems holds systems; nothing else holds a system or a system of systems, though both are logical components and CR-ONT-078 lets a logical component hold logical components.… |
 | Kind | `constraint def` |
 | Abstract | No |
 | Specializes | `MemoConsistencyRule` |
@@ -1866,6 +1866,8 @@ constraint def WorkflowRealizesUseCaseOfItsLevelRule :> MemoConsistencyRule
         // Containment read from the part held, so the finding is on what has to move. A system of
         // systems holds systems; nothing else holds a system or a system of systems, though both are
         // logical components and CR-ONT-078 lets a logical component hold logical components.
+        // A variant is not held: it is one choice of what its variation is (a surgical platform's
+        // laparoscopic tower or robot), so a variation's variants are left alone.
         constraint def SystemHeldBySystemOfSystemsRule :> MemoConsistencyRule {
             @MemoIdentity { :>> providedId = "CR-ONT-121"; }
             attribute tailoring = RuleTailoringKind::invariant;
@@ -1875,7 +1877,7 @@ constraint def WorkflowRealizesUseCaseOfItsLevelRule :> MemoConsistencyRule
             attribute severity = RuleSeverityKind::error;
             attribute rationaleText = "A system or a system of systems is held only by a system of systems. A component that holds a system makes the system a part of the component, the wrong way round.";
             attribute subjectCondition = "conformsTo(System) or conformsTo(SystemOfSystems)";
-            attribute predicateExpression = "owningType->forAll(not(conformsTo(LogicalComponent)) or conformsTo(SystemOfSystems))";
+            attribute predicateExpression = "owningType->forAll(isVariation == 'true' or not(conformsTo(LogicalComponent)) or conformsTo(SystemOfSystems))";
             attribute fix = RuleFixKind::placeUnder;
             constraint { true }
         }

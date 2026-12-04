@@ -33,11 +33,11 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`RuntimeKind`](#runtimekind) | `enum def` | Controlled values for runtime: `process`, `thread`, `task`, `service`, `container`, `partition`, `dataStore`, `messageBroker`. | — |
-| [`SoftwareComponent`](#softwarecomponent) | `part def` | Software component definition specializing `SoftwareElement`. | `SoftwareElement` |
-| [`OTSSoftwareComponent`](#otssoftwarecomponent) | `part def` | A runtime service or process that exists only because an OTS module is deployed. Optional: a library the product links normally needs only the module. | `SoftwareComponent` |
+| Name | SysML kind |
+| --- | --- |
+| [`RuntimeKind`](#runtimekind) | `enum def` |
+| [`SoftwareComponent`](#softwarecomponent) | `part def` |
+| [`OTSSoftwareComponent`](#otssoftwarecomponent) | `part def` |
 
 ## RuntimeKind
 

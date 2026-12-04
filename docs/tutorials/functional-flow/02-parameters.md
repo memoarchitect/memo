@@ -4,9 +4,8 @@
 
 ## The idea
 
-A function says what it takes in and what it gives out with **directed
-parameters**: `in item` and `out item`, typed by the item definitions from
-lesson 1. Sensing the light gives out a photodiode signal; checking the signal
+A function declares its inputs and outputs as **directed parameters**.
+Use `in item` and `out item` with the item definitions from lesson 1. Sensing the light gives out a photodiode signal; checking the signal
 takes that signal in and gives out a quality verdict.
 
 Nothing yet turns the signal into a reading, so this lesson also adds that
@@ -47,7 +46,6 @@ allocate fnMeasureSpO2.fnComputeSpO2 to oximeter;
 
 ## Line by line
 
-Each line or small group from the code above: its notation, what it says, and why it is written that way. Symbols are collected in [Reading the notation](../hardware/00-reading-the-notation.md).
 
 ```sysml
 out item photoSignal : pulse_oximeter_flow::PhotoSignal;
@@ -84,7 +82,7 @@ action fnComputeSpO2 : ComponentFunction {
 @MemoIdentity { :>> providedId = "FN-5"; :>> label = "Compute SpO2"; }
 ```
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element whose body it is in; `:>> … = "…";` gives a value to an attribute the metadata already declares.
+- [Identity notation](../hardware/00-reading-the-notation.md).
 - **What it says.** Its engineering id and the name people read.
 
 ```sysml
@@ -115,7 +113,7 @@ allocate fnMeasureSpO2.fnComputeSpO2 to oximeter;
 
 - **Notation.** An allocation, as in hardware lesson 8.
 - **What it says.** The oximeter carries out the computation.
-- **Why.** A component function must be allocated to exactly one component (CR-ONT-074). The processor that does the computing is not modelled as a part of its own yet, so the oximeter as a whole owns it.
+- **Why.** A component function must be allocated to exactly one component (CR-ONT-074). The processor that does the computing is not modeled as a part of its own yet, so the oximeter as a whole owns it.
 
 ## Validate it
 

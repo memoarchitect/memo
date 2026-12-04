@@ -30,10 +30,11 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`PostMarketSurveillance`](#postmarketsurveillance) | `part def` | Post market surveillance definition specializing `MemoPart`. | `MemoPart` |
-| [`FeedsBackTo`](#feedsbackto) | `connection def` | Typed relationship from `PostMarketSurveillance` to `MemoPart`. | `MemoRelationship` |
+| Name | SysML kind |
+| --- | --- |
+| [`PostMarketSurveillance`](#postmarketsurveillance) | `part def` |
+| [`FeedsBackTo`](#feedsbackto) | `connection def` |
+| [`FeedsBackToMetadata`](#feedsbacktometadata) | `metadata def` |
 
 ## PostMarketSurveillance
 
@@ -62,6 +63,21 @@ connection def FeedsBackTo :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_assurance_safety_risk_postmarket_surveillance` |
+
+
+## FeedsBackToMetadata
+
+```sysml
+metadata def <feedsBackTo> FeedsBackToMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Feeds back to metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_assurance_safety_risk_postmarket_surveillance` |
 
 

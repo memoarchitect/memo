@@ -32,13 +32,16 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`UseContext`](#usecontext) | `part def` | Use context definition specializing `MemoPart`. | `MemoPart` |
-| [`UseEnvironment`](#useenvironment) | `part def` | The physical/organizational environment of use (IEC 62366-1 3.20), separable from the care-setting context so environments are reusable. | `MemoPart` |
-| [`InteractsInContext`](#interactsincontext) | `connection def` | The single relation a system context view draws. A context diagram labels its edges with open-ended verbs — "directs procedure", "electrical power", "fluid supply", "environmental conditions".… | `MemoRelationship` |
-| [`AppliesInContext`](#appliesincontext) | `connection def` | An interaction between participants, or a physical connection, is native `connect`: write `connection connect <a> to <b>;`, the ordinary untyped binary connection. | `MemoRelationship` |
-| [`SituatedIn`](#situatedin) | `connection def` | Typed relationship from `UseContext` to `UseEnvironment`. | `MemoRelationship` |
+| Name | SysML kind |
+| --- | --- |
+| [`UseContext`](#usecontext) | `part def` |
+| [`UseEnvironment`](#useenvironment) | `part def` |
+| [`InteractsInContext`](#interactsincontext) | `connection def` |
+| [`InteractsInContextMetadata`](#interactsincontextmetadata) | `metadata def` |
+| [`AppliesInContext`](#appliesincontext) | `connection def` |
+| [`AppliesInContextMetadata`](#appliesincontextmetadata) | `metadata def` |
+| [`SituatedIn`](#situatedin) | `connection def` |
+| [`SituatedInMetadata`](#situatedinmetadata) | `metadata def` |
 
 ## UseContext
 
@@ -85,6 +88,21 @@ connection def InteractsInContext :> MemoRelationship
 | Owning package | `memo_architecture_operational_context_use_context` |
 
 
+## InteractsInContextMetadata
+
+```sysml
+metadata def <interactsInContext> InteractsInContextMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Interacts in context metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_architecture_operational_context_use_context` |
+
+
 ## AppliesInContext
 
 ```sysml
@@ -100,6 +118,21 @@ connection def AppliesInContext :> MemoRelationship
 | Owning package | `memo_architecture_operational_context_use_context` |
 
 
+## AppliesInContextMetadata
+
+```sysml
+metadata def <appliesInContext> AppliesInContextMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Applies in context metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_architecture_operational_context_use_context` |
+
+
 ## SituatedIn
 
 ```sysml
@@ -112,6 +145,21 @@ connection def SituatedIn :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_architecture_operational_context_use_context` |
+
+
+## SituatedInMetadata
+
+```sysml
+metadata def <situatedIn> SituatedInMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Situated in metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_architecture_operational_context_use_context` |
 
 

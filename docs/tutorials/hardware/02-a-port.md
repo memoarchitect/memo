@@ -25,7 +25,6 @@ Inside `part oximeter`, after the `doc`:
 
 ## Line by line
 
-Each line or small group from the snippet above, with its notation, what it says, and why it is written that way. The symbols are collected in [Reading the notation](00-reading-the-notation.md).
 
 ```sysml
 in port chargeIn : PhysicalPort {

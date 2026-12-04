@@ -1,6 +1,6 @@
 # Elements
 
-Choose an element by asking what kind of statement you are recording.
+Select a definition according to the information the element must contain and the relationships it needs. For example, an alerting function describes behavior, while a response-time requirement specifies a limit on that behavior. They can be related through satisfaction, but they need separate records because the design and specified limit can change independently.
 
 ![Visual element-selection guide](../assets/element-selection-guide.svg)
 
@@ -21,9 +21,7 @@ Choose an element by asking what kind of statement you are recording.
 
 ## Definition versus usage
 
-MEMO provides definitions such as `Requirement`, `Hazard`, and
-`LogicalComponent`. Your project creates usages that specialize those
-definitions and set the type attribute that records the level of the claim:
+MEMO provides definitions such as `Requirement`, `Hazard` and `LogicalComponent`. A project declares usages typed by these definitions. In the following example, `reqOcclusionAlarm` is the usage name and `Requirement` supplies its properties. The `requirementType` value classifies it as a system requirement:
 
 ```sysml
 requirement reqOcclusionAlarm : Requirement {

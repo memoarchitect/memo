@@ -28,13 +28,13 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`StandardReference`](#standardreference) | `metadata def` | Tags an element with the regulatory standard it derives from (e.g. ISO 14971, IEC 62304, ISO/IEC/IEEE 42010). | — |
-| [`ExternalSource`](#externalsource) | `metadata def` | An element imported from another system (a requirements tool, a PLM, a quality system, a test-result export). It annotates an element of ANY metaclass, because imported records span them: a requirement def is not a MemoPart.… | — |
-| [`ImportSource`](#importsource) | `metadata def` | Import source definition. | — |
-| [`TraceBaseline`](#tracebaseline) | `metadata def` | Trace baseline definition. | — |
-| [`Provenance`](#provenance) | `metadata def` | Marks an element as the rationale/provenance carrier for a decision. | — |
+| Name | SysML kind |
+| --- | --- |
+| [`StandardReference`](#standardreference) | `metadata def` |
+| [`ExternalSource`](#externalsource) | `metadata def` |
+| [`ImportSource`](#importsource) | `metadata def` |
+| [`TraceBaseline`](#tracebaseline) | `metadata def` |
+| [`Provenance`](#provenance) | `metadata def` |
 
 ## StandardReference
 

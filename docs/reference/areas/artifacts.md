@@ -5,8 +5,9 @@
 
 [Source layout](../index.md#source-layout)
 
-Artifacts classifies model-backed outputs. It defines what kind of artifact an
-output is, and the controlled records and their lifecycle.
+The artifacts package defines classifications for engineering outputs such as specifications, risk-management records and test documents. A classification identifies the kind of output expected. It does not contain the device design or replace the model elements selected into that output.
+
+For example, a risk-management document view can select hazards, risk estimates, controls and evidence from the model. Its artifact classification identifies the intended document kind. The view determines the selected content, while a controlled record identifies a particular output and its lifecycle state.
 
 ![Artifact ontology elements](../../assets/reference/artifacts-elements.svg){ .memo-presentation-graphic }
 

@@ -378,9 +378,9 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| — | — | — | — |
+| Name | SysML kind |
+| --- | --- |
+| — | — |
 
 
 ## Source

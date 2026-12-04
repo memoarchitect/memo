@@ -82,19 +82,10 @@ package memo_viewpoints_definitions {
 
     // ─── Legends ────────────────────────────────────────────────────────
     //
-    // A legend gives colour a meaning, and a view picks exactly one of them —
-    // because two legends at once would put two meanings on the same channel
-    // and neither could be read.
-    //
-    // Each legend is tied to ONE attribute or enumeration, which is what makes
-    // it a legend rather than a palette: every entry is a value of that same
-    // thing, so the key can be stated as "this attribute, these values, these
-    // colours". Colour is otherwise a property of a diagram, defined nowhere,
-    // reproducible in no other view and reviewable by nobody.
-    // A swatch, not an "entry": `entry` is a SysML keyword (a state's entry
-    // action), and the keyword-collision lint is right that a definition should
-    // not reach for one that means something else. A swatch is what this is —
-    // a colour with a label.
+    // A legend maps values of one attribute or enumeration to colours.
+    // A view selects one legend to define how those colours are interpreted.
+    // Each MemoLegendSwatch records a value, label and colour within that key.
+    // The name avoids the reserved SysML keyword entry.
     part def MemoLegendSwatch specializes MemoPart {
         @MemoIdentity { :>> label = "Legend swatch"; }
         /** The value of the legend's attribute or enumeration this entry is for. */

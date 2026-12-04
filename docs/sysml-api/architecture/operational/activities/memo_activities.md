@@ -34,13 +34,14 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`DemandLevelKind`](#demandlevelkind) | `enum def` | Controlled values for demand level: `minimal`, `low`, `moderate`, `high`, `extreme`. | — |
-| [`ProbabilityValue`](#probabilityvalue) | `attribute def` | A probability: a dimensionless quantity between 0 and 1. | `DimensionOneValue` |
-| [`OperativeAction`](#operativeaction) | `action def` | Operative action definition specializing `MemoAction`. | `MemoAction` |
-| [`TaskDifficultyAssessment`](#taskdifficultyassessment) | `part def` | Difficulty of a task in a particular context. Associated by typed references, not inheritance; assessments are evidence-bearing. | `MemoPart` |
-| [`AssessesDifficulty`](#assessesdifficulty) | `connection def` | Typed relationship from `TaskDifficultyAssessment` to `OperativeAction`. | `MemoRelationship` |
+| Name | SysML kind |
+| --- | --- |
+| [`DemandLevelKind`](#demandlevelkind) | `enum def` |
+| [`ProbabilityValue`](#probabilityvalue) | `attribute def` |
+| [`OperativeAction`](#operativeaction) | `action def` |
+| [`TaskDifficultyAssessment`](#taskdifficultyassessment) | `part def` |
+| [`AssessesDifficulty`](#assessesdifficulty) | `connection def` |
+| [`AssessesDifficultyMetadata`](#assessesdifficultymetadata) | `metadata def` |
 
 ## DemandLevelKind
 
@@ -114,6 +115,21 @@ connection def AssessesDifficulty :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_architecture_operational_activities` |
+
+
+## AssessesDifficultyMetadata
+
+```sysml
+metadata def <assessesDifficulty> AssessesDifficultyMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Assesses difficulty metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_architecture_operational_activities` |
 
 

@@ -1,48 +1,35 @@
-# Architecture layers
+# Architecture
 
-The five architecture layers **explain the device**, from why it exists down to
-where its software runs. Each layer answers one question, and answers it without
-borrowing the answer of the layer below.
+The architecture model describes the system's use, behavior, structure and deployment. MEMO separates these descriptions into five layers because they contain different information. A function describes behavior; a software module describes code structure; a processing node describes where built software executes.
 
-[![MEMO's five architecture layers, the question each answers, and the link that carries the work from each layer to the next](../../assets/ontology/overview-layers.svg){ .memo-presentation-graphic }](../../assets/ontology/overview-layers.svg){ title="Open full size" }
+The same device appears in all five layers. The model relates the descriptions through explicit relationships rather than putting every element in a single hierarchy. Function decomposition, component decomposition and physical assembly structure are separate hierarchies.
 
-The first two layers are about **understanding the need**: the work the device
-enters and what the system must do in it. The last three are about **designing
-the solution**: how it is organised, what it is built from, and where it runs.
-The orange arrows name the link that carries the work from one layer to the
-next. [MEMO in a nutshell](../index.md#the-five-layers) shows every element
-of each layer. Colours and line styles follow the
-[key](../index.md#how-to-read-the-figures).
+## What each layer describes
 
-## The layers
+The [Operational layer](../operational.md) describes goals, participants, use conditions and work. A use case states a goal. A workflow analyzes the work needed to achieve it. Scenarios describe individual paths through that work, including alternate paths. For a monitor, this includes the clinician attaching a probe, obtaining a reading and responding to an abnormal result.
 
-Each layer keeps to its own question. The operational layer never names the
-device's parts, and the functional layer never names a technology.
+The [Functional layer](../functional.md) describes the behavior required of the system. Functions decompose into smaller functions. Inputs, outputs and flows describe what those functions exchange. For the monitor, acquiring a reading, evaluating its limit and producing an indication are functions. This description can be written before selecting their hardware or software implementation.
 
-| Layer | The question it answers | Key elements |
-| --- | --- | --- |
-| [Operational](../operational.md) | Why does the device exist, for whom, and in what setting? | `UseCase`, `Workflow`, `OperativeScenario`, `OperativeAction`; supported by `User`, `IntendedUse`, `UseContext` |
-| [Functional](../functional.md) | What must the system do? | `SystemFunction`, `ComponentFunction`, `FunctionalFlow`, `FunctionalExchange`, `StateMachine` |
-| [Logical](../logical.md) | How is the solution organised, before choosing a technology? | `LogicalComponent`, `LogicalPort`, `LogicalInterface`, `ComponentExchange`, `IsolationBoundary` |
-| [Implementation](../implementation.md) | What is it built from? | `SoftwareSystem`, `SoftwareModule`, `HardwareComponent`, `Sensor`, `UserInterface`, `UIElement` |
-| [Realization](../realization.md) | Where does it run, and how do its parts reach each other? | `SoftwareDeploymentUnit`, `ProcessingNode`, `RuntimeEnvironment`, `EndToEndFlow` |
+The [Logical layer](../logical.md) describes system boundaries, components and interfaces. Function allocation identifies the component responsible for a function. For example, an evaluation component can receive readings from a sensing component and send an indication request to a display component. Their logical interfaces describe the interaction before a bus or software API is selected.
 
-A `DesignDecision` (in `memo::architecture::decisions`) records a choice that
-affects elements in any of these layers.
+The [Implementation layer](../implementation.md) describes the chosen software, hardware and user interface. It distinguishes code modules from runtime components such as tasks and services. It also describes physical assemblies and components. In the monitor, this includes the limit-evaluation library, its calling task, the sensor board and the rendered indication.
 
-## How the layers connect
+The [Realization layer](../realization.md) describes the built and deployed configuration. It relates source modules to a software deployment unit, that unit to an execution node, and the node to its physical host. It also describes memory bindings, physical connections and end-to-end paths used in resource and timing analysis.
 
-The native relationships do most of the connecting between architecture layers:
+[![The five architecture layers and their connecting relationships](../../assets/ontology/overview-layers.svg)](../../assets/ontology/overview-layers.svg)
 
-| Native SysML | Connects | Example |
-| --- | --- | --- |
-| `actor`, `subject` | a user to the use case they pursue, and the system the use case is about | the ICU nurse initiates *Monitor patient temperature* |
-| `perform` | an action to the function or scenario it carries out | a UI action performs *Detect temperature deviation* |
-| `allocate` | a function to the component responsible for it | *Detect temperature deviation* is allocated to the monitor channel |
-| `allocation … : BuildsInto`, `: DeploysTo`, `: HostedBy` | software to the image it builds into, the node it runs on, the board that hosts it | the firmware image deploys to the main controller |
-| `#refinement dependency` | a realizing element to the element it realizes (the realizing one first) | the sensor input interface realizes the hardware-software bus interface |
-| `satisfy` | a requirement to the design element that satisfies it | a software module satisfies a system requirement |
-| `dependency` | an element that supports or uses another | the bedside display supports the acknowledgement task |
+## How the layers are connected
 
-Each layer page lists every relationship that touches it, generated from the
-ontology source.
+Suppose the functional model contains `evaluateReading`, and the logical model contains an evaluation component. Native `allocate` records that the component is responsible for the function. This allocation does not make the function a child of the component. The function retains its position in the functional decomposition.
+
+`RealizedBy` connects that logical component to its software or hardware implementation. A software module can then contribute to a built image through `BuildsInto`. `DeploysTo` places the image on a `ProcessingNode`, and `HostedBy` identifies the assembly hosting the node.
+
+Each relationship records a specific design decision. If the code moves to a different processor, the deployment changes. The functional decomposition need not change unless the required behavior also changes. A [design decision record](../logical.md#design-decisions) can identify the alternatives considered and explain the selected arrangement.
+
+The layers are not required project phases. A team can start with an existing implementation or develop several layers at the same time. A relationship can be added when both of its ends are known. Whether the resulting model is complete depends on the purpose of the review and the applicable rules.
+
+## How assurance uses the architecture
+
+[Assurance](../assurance/index.md) refers to these same elements when specifying requirements, assessing risks and recording evidence. A response-time requirement can constrain the alerting behavior. A test case can check it on a deployed configuration. The allocation and deployment relationships identify the relevant design, but the test result must establish whether it meets the requirement.
+
+Read the layer page for the kind of information you need to model. Each page explains its elements together and shows their use in SysML.

@@ -34,15 +34,15 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`FunctionalRoot`](#functionalroot) | `metadata def` | The single top-level system function of a System or SystemOfSystems. Its native action decomposition describes that system's functional breakdown. | `MemoTypedDependency` |
-| [`MemoFunction`](#memofunction) | `action def` | Memo function definition specializing `MemoAction`. | `MemoAction` |
-| [`SystemFunction`](#systemfunction) | `action def` | A responsibility of the system as a whole. Allocation is optional: a system function that no single component owns is a normal intermediate state of the functional chain, not a defect. | `MemoFunction` |
-| [`ComponentFunction`](#componentfunction) | `action def` | A responsibility of exactly one component. `AllocatedTo` names that component; CR-ONT-074 requires it. A component function that reaches no component is a responsibility nobody has accepted. | `MemoFunction` |
-| [`FunctionalExchange`](#functionalexchange) | `flow def` | Typed relationship for functional exchange. | — |
-| [`FunctionalTransfer`](#functionaltransfer) | `flow def` | The concrete exchange. A concrete `flow def` must declare its two ends, so this is the member of the family a model types its flows by; the ends are left untyped, as an exchange runs from an `out` parameter of one function to an `in` parameter of another (or between ports). | `FunctionalExchange` |
-| [`FunctionalFlow`](#functionalflow) | `action def` | A reusable functional route through system responsibilities. Functional flows are part of functional architecture, never logical structure. An `action def`, like every other behaviour in MEMO.… | `MemoAction` |
+| Name | SysML kind |
+| --- | --- |
+| [`FunctionalRoot`](#functionalroot) | `metadata def` |
+| [`MemoFunction`](#memofunction) | `action def` |
+| [`SystemFunction`](#systemfunction) | `action def` |
+| [`ComponentFunction`](#componentfunction) | `action def` |
+| [`FunctionalExchange`](#functionalexchange) | `flow def` |
+| [`FunctionalTransfer`](#functionaltransfer) | `flow def` |
+| [`FunctionalFlow`](#functionalflow) | `action def` |
 
 ## FunctionalRoot
 
@@ -97,7 +97,7 @@ action def ComponentFunction specializes MemoFunction
 
 | Property | Value |
 | --- | --- |
-| Description | A responsibility of exactly one component. `AllocatedTo` names that component; CR-ONT-074 requires it. A component function that reaches no component is a responsibility nobody has accepted. |
+| Description | Behavior assigned to exactly one component by native allocation. CR-ONT-074 checks that the component function has one allocation target. |
 | Kind | `action def` |
 | Abstract | No |
 | Specializes | `MemoFunction` |
@@ -257,9 +257,8 @@ action def FunctionalFlow specializes MemoAction
             @MemoIdentity { :>> label = "System function"; }
         }
 
-        // A responsibility of exactly one component. `AllocatedTo` names that
-        // component; CR-ONT-074 requires it. A component function that reaches no
-        // component is a responsibility nobody has accepted.
+        // Behavior assigned to exactly one component by native allocation.
+        // CR-ONT-074 checks that the component function has one allocation target.
         action def ComponentFunction specializes MemoFunction {
             @MemoIdentity { :>> label = "Component function"; }
         }

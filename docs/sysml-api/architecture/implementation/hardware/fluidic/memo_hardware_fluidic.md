@@ -29,10 +29,10 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`FluidicComponent`](#fluidiccomponent) | `part def` | Fluidic component definition specializing `PhysicalComponent`. | `PhysicalComponent` |
-| [`PneumaticComponent`](#pneumaticcomponent) | `part def` | Pneumatic component definition specializing `PhysicalComponent`. | `PhysicalComponent` |
+| Name | SysML kind |
+| --- | --- |
+| [`FluidicComponent`](#fluidiccomponent) | `part def` |
+| [`PneumaticComponent`](#pneumaticcomponent) | `part def` |
 
 ## FluidicComponent
 

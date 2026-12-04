@@ -31,7 +31,6 @@ action fcSpotReading : FunctionalFlow {
 
 ## Line by line
 
-Each line or small group from the code above: its notation, what it says, and why it is written that way. Symbols are collected in [Reading the notation](../hardware/00-reading-the-notation.md).
 
 ```sysml
 action fcSpotReading : FunctionalFlow {
@@ -39,13 +38,14 @@ action fcSpotReading : FunctionalFlow {
 
 - **Notation.** An action usage typed by MEMO's `FunctionalFlow`.
 - **What it says.** There is a functional flow, producing a spot reading.
-- **Why.** A flow is a behaviour, so an `action`. It is separate from `fnMeasureSpO2` because a route can be reused and named on its own: an alarm route, a start-up route, each through some of the same functions.
+- **Why.** A flow is a behavior, so an `action`. The route is separate from `fnMeasureSpO2` so it can have its own name and reuse.
+Alarm and start-up routes can share some functions.
 
 ```sysml
 @MemoIdentity { :>> providedId = "FF-1"; :>> label = "Produce a spot reading"; }
 ```
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element whose body it is in; `:>> … = "…";` gives a value to an attribute the metadata already declares.
+- [Identity notation](../hardware/00-reading-the-notation.md).
 - **What it says.** Its engineering id and the name people read.
 
 ```sysml
@@ -62,7 +62,8 @@ action sense :> fnMeasureSpO2.fnSenseLight;
 
 - **Notation.** `:>` on a usage means "subsets": `sense` is one occurrence of `fnSenseLight`, reached by the path `fnMeasureSpO2.fnSenseLight`. The step inherits the function's parameters.
 - **What it says.** The first step of the route is sensing the light.
-- **Why.** Subsetting, not copying, keeps one function and many positions. Each position is its own element, so a test, a timing budget or a failure can be about *this* step without being claimed for every place the function is used.
+- **Why.** Subsetting, not copying, keeps one function and many positions. Each position has its own identity.
+A test, timing budget or failure can refer to *this* step without applying to every use of the function.
 
 ```sysml
 action check :> fnMeasureSpO2.fnCheckSignalQuality;

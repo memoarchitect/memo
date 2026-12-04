@@ -39,28 +39,34 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`UIElementFormKind`](#uielementformkind) | `enum def` | Controlled values for uielement form: `screen`, `dialog`, `panel`, `menu`, `tab`, `drawer`, `wizardStep`, `button`, `field`, `selector`, `slider`, `table`, `chart`, `icon`, `textMessage`, `decoration`. | — |
-| [`RegionBounds`](#regionbounds) | `attribute def` | Region bounds definition. | — |
-| [`UIDisclosureKind`](#uidisclosurekind) | `enum def` | How an element appears relative to its parent and siblings. It records design intent a bare rectangle cannot: an element whose box escapes its parent and covers its siblings is a defect if it is `inline` and correct if it is `overlay`, and the geometry alone does not say which… | — |
-| [`BoundsDetectionKind`](#boundsdetectionkind) | `enum def` | How the element's bounds were obtained. Automatic boundary detection PROPOSES; a reviewer DISPOSES. In a regulated review the reader must be able to see which boxes a human confirmed and which the tool guessed, so that provenance is model content and not a workbench-only flag. | — |
-| [`InteractionIntentKind`](#interactionintentkind) | `enum def` | The interaction intents a step or action can carry. | — |
-| [`UserInterface`](#userinterface) | `part def` | User interface definition specializing `MemoPart`. | `MemoPart` |
-| [`UIElement`](#uielement) | `part def` | Uielement definition specializing `SoftwareElement`. | `SoftwareElement` |
-| [`OperatorInterfaceFormKind`](#operatorinterfaceformkind) | `enum def` | Controlled values for operator interface form: `knob`, `dial`, `pushButton`, `toggleSwitch`, `rockerSwitch`, `lever`, `physicalSlider`, `keypad`, `footPedal`, `touchSurface`, `indicatorLamp`, `gauge`, `audibleIndicator`, `hapticIndicator`, `printedMarking`. | — |
-| [`OperatorInterfaceElement`](#operatorinterfaceelement) | `part def` | Operator interface element definition specializing `PhysicalComponent`. | `PhysicalComponent` |
-| [`ScreenCapture`](#screencapture) | `part def` | Screen capture definition specializing `MemoEvidence`. | `MemoEvidence` |
-| [`UIState`](#uistate) | `part def` | UI state is presentation state — distinct from system/device state. | `MemoPart` |
-| [`UIEvent`](#uievent) | `part def` | Uievent definition specializing `MemoPart`. | `MemoPart` |
-| [`UIAction`](#uiaction) | `action def` | Clicking a button IS an operative action: it has a trigger, a precondition, a criticality, a potential harm and a frequency of use, exactly as turning a knob does.… | `OperativeAction` |
-| [`InteractionFlow`](#interactionflow) | `action def` | A reusable dialogue structure through the UI; a selected path through it is a OperativeScenario with scenarioKind `ui`. | `MemoAction` |
-| [`CapturesScreen`](#capturesscreen) | `connection def` | Which modelled screen an image is a rendering of. | `MemoRelationship` |
-| [`NavigatesTo`](#navigatesto) | `connection def` | Typed relationship from `UIElement` to `UIElement`. | `MemoRelationship` |
-| [`ElementTriggersAction`](#elementtriggersaction) | `connection def` | Typed relationship from `MemoPart` to `UIAction`. | `MemoRelationship` |
-| [`FlowServesUseCase`](#flowservesusecase) | `connection def` | Typed relationship from `InteractionFlow` to `UseCase`. | `MemoRelationship` |
-| [`ErrorAtElement`](#erroratelement) | `connection def` | Typed relationship from `UseError` to `MemoPart`. | `MemoRelationship` |
-| [`ControlImplementedBy`](#controlimplementedby) | `connection def` | A risk control implemented by a UI element or by task design (confirmation dialog, lockout, guarded control). | `MemoRelationship` |
+| Name | SysML kind |
+| --- | --- |
+| [`UIElementFormKind`](#uielementformkind) | `enum def` |
+| [`RegionBounds`](#regionbounds) | `attribute def` |
+| [`UIDisclosureKind`](#uidisclosurekind) | `enum def` |
+| [`BoundsDetectionKind`](#boundsdetectionkind) | `enum def` |
+| [`InteractionIntentKind`](#interactionintentkind) | `enum def` |
+| [`UserInterface`](#userinterface) | `part def` |
+| [`UIElement`](#uielement) | `part def` |
+| [`OperatorInterfaceFormKind`](#operatorinterfaceformkind) | `enum def` |
+| [`OperatorInterfaceElement`](#operatorinterfaceelement) | `part def` |
+| [`ScreenCapture`](#screencapture) | `part def` |
+| [`UIState`](#uistate) | `part def` |
+| [`UIEvent`](#uievent) | `part def` |
+| [`UIAction`](#uiaction) | `action def` |
+| [`InteractionFlow`](#interactionflow) | `action def` |
+| [`CapturesScreen`](#capturesscreen) | `connection def` |
+| [`CapturesScreenMetadata`](#capturesscreenmetadata) | `metadata def` |
+| [`NavigatesTo`](#navigatesto) | `connection def` |
+| [`NavigatesToMetadata`](#navigatestometadata) | `metadata def` |
+| [`ElementTriggersAction`](#elementtriggersaction) | `connection def` |
+| [`ElementTriggersActionMetadata`](#elementtriggersactionmetadata) | `metadata def` |
+| [`FlowServesUseCase`](#flowservesusecase) | `connection def` |
+| [`FlowServesUseCaseMetadata`](#flowservesusecasemetadata) | `metadata def` |
+| [`ErrorAtElement`](#erroratelement) | `connection def` |
+| [`ErrorAtElementMetadata`](#erroratelementmetadata) | `metadata def` |
+| [`ControlImplementedBy`](#controlimplementedby) | `connection def` |
+| [`ControlImplementedByMetadata`](#controlimplementedbymetadata) | `metadata def` |
 
 ## UIElementFormKind
 
@@ -287,6 +293,21 @@ connection def CapturesScreen :> MemoRelationship
 | Owning package | `memo_architecture_implementation_ui` |
 
 
+## CapturesScreenMetadata
+
+```sysml
+metadata def <capturesScreen> CapturesScreenMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Captures screen metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_architecture_implementation_ui` |
+
+
 ## NavigatesTo
 
 ```sysml
@@ -299,6 +320,21 @@ connection def NavigatesTo :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_architecture_implementation_ui` |
+
+
+## NavigatesToMetadata
+
+```sysml
+metadata def <navigatesTo> NavigatesToMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Navigates to metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_architecture_implementation_ui` |
 
 
@@ -317,6 +353,21 @@ connection def ElementTriggersAction :> MemoRelationship
 | Owning package | `memo_architecture_implementation_ui` |
 
 
+## ElementTriggersActionMetadata
+
+```sysml
+metadata def <elementTriggersAction> ElementTriggersActionMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Element triggers action metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_architecture_implementation_ui` |
+
+
 ## FlowServesUseCase
 
 ```sysml
@@ -329,6 +380,21 @@ connection def FlowServesUseCase :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_architecture_implementation_ui` |
+
+
+## FlowServesUseCaseMetadata
+
+```sysml
+metadata def <flowServesUseCase> FlowServesUseCaseMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Flow serves use case metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_architecture_implementation_ui` |
 
 
@@ -347,6 +413,21 @@ connection def ErrorAtElement :> MemoRelationship
 | Owning package | `memo_architecture_implementation_ui` |
 
 
+## ErrorAtElementMetadata
+
+```sysml
+metadata def <errorAtElement> ErrorAtElementMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Error at element metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_architecture_implementation_ui` |
+
+
 ## ControlImplementedBy
 
 ```sysml
@@ -359,6 +440,21 @@ connection def ControlImplementedBy :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_architecture_implementation_ui` |
+
+
+## ControlImplementedByMetadata
+
+```sysml
+metadata def <controlImplementedBy> ControlImplementedByMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Control implemented by metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_architecture_implementation_ui` |
 
 

@@ -4,11 +4,14 @@
 
 ## The idea
 
-The operational model now answers, for the spot check: who does it (the
-clinician, for the ward team), toward what goal (knowing the patient's
-oxygenation), where (the general ward), along which paths (first time, or after
-repositioning the probe), and, with the oximeter, how long each step takes and
-which device function carries the reading out.
+The operational model answers these questions for the spot check:
+
+- Who performs it? The clinician acts for the ward team.
+- What is the goal? Learn the patient's oxygenation.
+- Where does it occur? In the general ward.
+- Which path applies? The first attempt, or another attempt after the clinician repositions the probe.
+- With the oximeter, how long does each step take?
+- Which device function performs the reading step?
 
 ## The chain
 

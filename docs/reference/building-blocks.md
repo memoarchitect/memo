@@ -12,7 +12,7 @@ Elements are SysML definitions used to create model content.
 | Logical | Logical components, interfaces, ports, connectors, exchanges, and decisions | [Architecture](../ontology/logical.md) |
 | Implementation | Software, hardware, and user-interface definitions | [Architecture](../ontology/implementation.md) |
 | Realization | Physical nodes, runtime environments, deployment units, and deployed flows | [Architecture](../ontology/realization.md) |
-| Assurance | Requirements, risk, cybersecurity, human factors, verification, validation, and evidence | [Assurance](../ontology/index.md#the-assurance-disciplines) |
+| Assurance | Requirements, risk, cybersecurity, human factors, verification, validation, and evidence | [Assurance](../ontology/assurance/index.md) |
 | Artifacts | Artifact classifications and controlled records | [Artifacts](areas/artifacts.md#elements) |
 | Viewpoints | Viewpoint contracts, selection definitions, and views | [Viewpoints](areas/viewpoints.md#elements) |
 | Methodology | Scope, profiles, patterns, workflow, gates, usage rules, and project bindings | [Methodology](areas/methodology.md#elements) |
@@ -21,11 +21,10 @@ Elements are SysML definitions used to create model content.
 
 ## Relationships
 
-MEMO connects elements with native SysML v2 relationships where the language has
-one, and with its own typed relationships (`connection def`s, and `allocation
-def`s for the deployment chain) where the native form would lose meaning.
-[MEMO in a nutshell](../ontology/index.md) explains the
-split, and each layer page lists every relationship that touches the layer.
+MEMO uses native SysML v2 relationships when they express the intended meaning.
+It adds typed `connection def`s and `allocation def`s when the native form would lose meaning in a medical-device argument.
+[Write a relationship](../modeling/relationships.md) explains the syntax.
+Each layer page explains the relevant relationships in context.
 
 | Purpose | Native SysML | MEMO relationships |
 | --- | --- | --- |

@@ -32,13 +32,15 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`RegulatoryStandard`](#regulatorystandard) | `part def` | A regulatory or consensus standard a project claims conformance to, identified by its full designation including edition and amendments (e.g. "IEC 62366-1:2015+AMD1:2020").… | `MemoArtifact` |
-| [`StandardClause`](#standardclause) | `part def` | One normative clause of a RegulatoryStandard, at the depth at which the standard makes a distinct requirement a MEMO document actually claims.… | `MemoArtifact` |
-| [`ConformsTo`](#conformsto) | `connection def` | Relationships | `MemoRelationship` |
-| [`TracesToDocument`](#tracestodocument) | `connection def` | Typed relationship from `MemoArtifact` to `ControlledArtifact`. | `MemoRelationship` |
-| [`EnforcesClause`](#enforcesclause) | `metadata def` | A rule's trace to the clause it enforces: `#EnforcesClause dependency from <Rule> to <clause>, <clause>;`. A rule may trace to several clauses, from several standards, or to none (a rule MEMO or a user holds for its own reasons).… | — |
+| Name | SysML kind |
+| --- | --- |
+| [`RegulatoryStandard`](#regulatorystandard) | `part def` |
+| [`StandardClause`](#standardclause) | `part def` |
+| [`ConformsTo`](#conformsto) | `connection def` |
+| [`ConformsToMetadata`](#conformstometadata) | `metadata def` |
+| [`TracesToDocument`](#tracestodocument) | `connection def` |
+| [`TracesToDocumentMetadata`](#tracestodocumentmetadata) | `metadata def` |
+| [`EnforcesClause`](#enforcesclause) | `metadata def` |
 
 ## RegulatoryStandard
 
@@ -85,6 +87,21 @@ connection def ConformsTo :> MemoRelationship
 | Owning package | `memo_artifacts_standards_traceability` |
 
 
+## ConformsToMetadata
+
+```sysml
+metadata def <conformsTo> ConformsToMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Conforms to metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_artifacts_standards_traceability` |
+
+
 ## TracesToDocument
 
 ```sysml
@@ -97,6 +114,21 @@ connection def TracesToDocument :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_artifacts_standards_traceability` |
+
+
+## TracesToDocumentMetadata
+
+```sysml
+metadata def <tracesToDocument> TracesToDocumentMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Traces to document metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_artifacts_standards_traceability` |
 
 

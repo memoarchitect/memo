@@ -1,4 +1,4 @@
-# Layer 1 — Context and use
+# GPCA context and use
 
 !!! abstract "Running example"
 
@@ -10,32 +10,25 @@
     same device one level further down, so the vocabulary accumulates rather
     than restarting.
 
-## The question this layer answers
+## Scope
 
 *Who is involved, where does the work happen, and what is the device for?*
 
-Context is the first layer because every later statement is conditional upon
-it. A hazard is hazardous to somebody, in some setting; a requirement is a
-requirement of a device with a stated purpose. Recording the context first
-means those conditions are written once and referenced thereafter, rather than
-assumed differently by each discipline.
+GPCA records its intended use, participants and hospital setting before describing therapy scenarios. These records establish the population, training and conditions used by the requirements and analyses.
 
 MEMO separates two roles that are often conflated. Someone *holds a need* the
-device must address, and someone *interacts with* the device. A need says whose
-it is with `HeldBy`; a person who uses the device is a `User`, joined to a use
-case as its native `actor`. The same person frequently occupies both roles, and
+device must address, and someone *interacts with* the device. `HeldBy` identifies whose need it is.
+A device user is a `User`.
+Native `actor` connects that user to a use case. The same person frequently occupies both roles, and
 the model relates the two rather than merging them into one element.
 
-## What is established before this layer
+## Starting information
 
-Nothing. Context is the base of the model, so its content is asserted rather
-than derived. One consequence is worth stating plainly: the context layer is
-where unexamined assumptions enter a model, and it is the layer most usefully
-reviewed with clinical staff rather than with engineers.
+Review the stated purpose, population, setting and assumptions with the relevant clinical and engineering staff. These inputs need an identified source; their position at the start of the model does not establish that they are correct.
 
 ## Assumptions and constraints
 
-The GPCA model records the following. Every later layer inherits them.
+The GPCA model records the following. The scenarios and analyses use this stated context.
 
 | | Value in the running example |
 | --- | --- |
@@ -52,13 +45,13 @@ removed for that reason. Because the population is adult in-patients, no
 paediatric dose logic appears at any later layer. A programme that needs those
 cases alters them here, not in the architecture.
 
-## The running example at this layer
+## Records in the model
 
 ### Intended use
 
-`IntendedUse` states what the device is for. It is a single element from which
-several standards read, and a requirement rather than a part: it is the top
-obligation the device's design inputs derive from, not a structural thing.
+`IntendedUse` states what the device is for. Several standards use this single element.
+It is a requirement because it states the top obligation from which the design inputs derive.
+It does not represent a structural part.
 
 ```sysml
 --8<-- "examples/gpca-pump/model/catalog/gpca_context.sysml:intended-use"
@@ -83,33 +76,28 @@ from a closed value set.
 | `actorPharmacist` | `clinician` | Maintains the drug library |
 | `actorTechnician` | `technician` | Maintains and services the device |
 
-The `trainingLevel` recorded on `actorPatient` performs real work in later
-layers. A patient instructed only on one control cannot be assumed to recognise
+The `trainingLevel` on `actorPatient` identifies the training assumed for bolus requests. A patient instructed only on one control cannot be assumed to recognise
 an alarm condition, and that assumption is inherited by the hazard analysis.
 
 `User` is reserved for humans, because it is the population for which IEC
-62366-1 usability engineering is accountable. Use errors, tasks, and usability
-validation attach to a `User` and never to an external system, which is
-recorded as an `OperationalEntity` (with `entityKind` such as `externalSystem`
-or `device`), as is an organization such as the hospital (`organization`) or
-a regulator (`regulatoryBody`). An actor that is neither the device's user nor an entity,
+62366-1 usability engineering is accountable. Use errors, tasks and usability validation attach to a `User`, never an external system.
+An `OperationalEntity` represents an external system, device, organization or regulator.
+Its `entityKind` records values such as `externalSystem`, `device`, `organization` or `regulatoryBody`. An actor that is neither the device's user nor an entity,
 such as a threat, is a `MemoActor`.
 
 ### Reasonably foreseeable misuse
 
-Misuse is recorded at this layer rather than at the risk layer, because it is a
-fact about people in a setting rather than a property of the design.
+This model records misuse with the operational context.
+Misuse describes people in a setting rather than a property of the design.
+Its ontology type still belongs to the assurance human-factors package.
 
 ```sysml
 --8<-- "examples/gpca-pump/model/catalog/gpca_context.sysml:misuse"
 ```
 
-Patient-controlled analgesia is safe in part because a sedated patient ceases
-to press the button. `RFM-001` records the case in which that self-limiting
-property is defeated. Every later layer that reasons about overdose depends on
-this element being present here.
+`RFM-001` describes bolus by proxy. It is included because a person other than the patient can operate the request button, changing the assumed use conditions. Follow that record into the related use-error and risk analyses.
 
-## What this layer hands to the next
+## Links to the next chapter
 
 The use case layer takes the actors and the use context and asks what those
 people are trying to achieve. It inherits:
@@ -123,4 +111,4 @@ Consistency between the layers is expressed by typed relationships rather than
 by narrative. An actor is bound to a use case natively, as its `actor`; a use
 context applies to what it governs by `AppliesInContext`.
 
-[Next: Layer 2 — Use cases](use-cases.md)
+[Next: Use cases](use-cases.md)

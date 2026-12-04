@@ -1,6 +1,6 @@
 # Model the use, step by step
 
-The hardware series modelled what the pulse oximeter **is**. This series models
+The hardware series modeled what the pulse oximeter **is**. This series models
 the work it is used in: who uses it, for what goal, in which setting, and the
 steps of that work. It follows IEC 62366-1, which builds usability engineering
 on exactly these things, and it keeps MEMO's two levels apart:
@@ -10,15 +10,14 @@ on exactly these things, and it keeps MEMO's two levels apart:
 - **Level 2, system:** the same work done with one product, where times and
   probabilities belong, and where steps reach the functions the device performs.
 
-Every lesson has the same shape as the hardware series: the idea, the lines to
-add, each line explained (notation, what it says, why), and the file so far.
+Each lesson follows the hardware series' structure.
+It introduces an idea, shows the added lines, explains their notation, meaning and purpose, and gives the file so far.
 
 ## Before you start
 
-This series continues the model from
-[Model hardware, step by step](../hardware/index.md): it uses the clinician,
-the need and the system definition from there, and lesson 7 adds to the
-hardware file. Have the finished `pulse_oximeter.sysml` in your project's
+This series continues [Model hardware, step by step](../hardware/index.md).
+It uses that series' clinician, need and system definition.
+Lesson 7 adds to the hardware file. Have the finished `pulse_oximeter.sysml` in your project's
 `model/catalog/` folder.
 
 The new work goes in a second file, `pulse_oximeter_use.sysml`, in the same

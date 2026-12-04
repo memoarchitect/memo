@@ -28,9 +28,9 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`ClinicalEvaluation`](#clinicalevaluation) | `part def` | Clinical evaluation definition specializing `MemoPart`. | `MemoPart` |
+| Name | SysML kind |
+| --- | --- |
+| [`ClinicalEvaluation`](#clinicalevaluation) | `part def` |
 
 ## ClinicalEvaluation
 

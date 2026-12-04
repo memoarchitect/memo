@@ -37,55 +37,72 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`CybersecurityAsset`](#cybersecurityasset) | `part def` | Cybersecurity asset definition specializing `MemoPart`. | `MemoPart` |
-| [`AttackSurface`](#attacksurface) | `part def` | Attack surface definition specializing `MemoPart`. | `MemoPart` |
-| [`Threat`](#threat) | `part def` | Threat definition specializing `RiskDriver`. | `RiskDriver` |
-| [`Vulnerability`](#vulnerability) | `item def` | Vulnerability definition specializing `RiskItem`. | `RiskItem` |
-| [`CyberHazard`](#cyberhazard) | `item def` | Cyber hazard definition specializing `Hazard`. | `Hazard` |
-| [`CyberRisk`](#cyberrisk) | `part def` | Cyber risk definition specializing `Risk`. | `Risk` |
-| [`CyberMitigation`](#cybermitigation) | `part def` | Cyber mitigation definition specializing `RiskControlMeasure`. | `RiskControlMeasure` |
-| [`SecurityRequirement`](#securityrequirement) | `requirement def` | Security requirement definition specializing `Requirement`. | `Requirement` |
-| [`TrustBoundary`](#trustboundary) | `part def` | Trust boundary definition specializing `InterfaceElement`. | `InterfaceElement` |
-| [`ThreatActorKind`](#threatactorkind) | `enum def` | Controlled values for threat actor: `insider`, `serviceTechnician`, `opportunistic`, `cybercriminal`, `nationState`, `supplyChain`. | — |
-| [`ThreatCapabilityKind`](#threatcapabilitykind) | `enum def` | Controlled values for threat capability: `low`, `moderate`, `high`, `advanced`. | — |
-| [`ThreatAccessKind`](#threataccesskind) | `enum def` | Controlled values for threat access: `physical`, `local`, `network`, `remote`, `supplyChain`. | — |
-| [`AttackTechniqueFrameworkKind`](#attacktechniqueframeworkkind) | `enum def` | Controlled values for attack technique framework: `mitreAttackIcs`, `mitreEmb3d`, `capec`, `other`. | — |
-| [`SecurityObjectiveKind`](#securityobjectivekind) | `enum def` | Controlled values for security objective: `confidentiality`, `integrity`, `availability`, `authenticity`, `accountability`, `privacy`, `safety`. | — |
-| [`CyberAssumptionValidityKind`](#cyberassumptionvaliditykind) | `enum def` | Controlled values for cyber assumption validity: `valid`, `reviewDue`, `invalid`, `retired`. | — |
-| [`VulnerabilityDispositionKind`](#vulnerabilitydispositionkind) | `enum def` | Controlled values for vulnerability disposition: `open`, `mitigated`, `accepted`, `closed`. | — |
-| [`SecurityFindingStatusKind`](#securityfindingstatuskind) | `enum def` | Controlled values for security finding status: `open`, `inRemediation`, `accepted`, `closed`. | — |
-| [`PostmarketProcessKind`](#postmarketprocesskind) | `enum def` | Controlled values for postmarket process: `monitoring`, `vulnerabilityDisclosure`, `patching`, `incidentResponse`. | — |
-| [`CyberRiskAssessmentStageKind`](#cyberriskassessmentstagekind) | `enum def` | Controlled values for cyber risk assessment stage: `inherent`, `residual`. | — |
-| [`ThreatActor`](#threatactor) | `part def` | A threat is an actor of its own: it takes part from outside the system, as MemoActor says. What kind of threat it is goes in threatActorKind; the inherited actorKind names a user role and is not set on a threat. | `MemoActor` |
-| [`AttackTechnique`](#attacktechnique) | `part def` | Attack technique definition specializing `MemoPart`. | `MemoPart` |
-| [`SecurityProperty`](#securityproperty) | `part def` | Security property definition specializing `MemoPart`. | `MemoPart` |
-| [`CybersecurityAssumption`](#cybersecurityassumption) | `part def` | Cybersecurity assumption definition specializing `MemoPart`. | `MemoPart` |
-| [`AttackPath`](#attackpath) | `action def` | The path's narrative is the inherited `pathSummary`. | `OperativeScenario` |
-| [`SecurityAssessmentMethodKind`](#securityassessmentmethodkind) | `enum def` | Controlled values for security assessment method: `penetrationTest`, `sast`, `dast`, `sca`. | — |
-| [`SecurityAssessmentCase`](#securityassessmentcase) | `verification def` | Security assessment case definition specializing `VerificationCase`. | `VerificationCase` |
-| [`SecurityFinding`](#securityfinding) | `part def` | Security finding definition specializing `MemoEvidence`. | `MemoEvidence` |
-| [`SecurityAssessmentReport`](#securityassessmentreport) | `part def` | Security assessment report definition specializing `MemoEvidence`. | `MemoEvidence` |
-| [`PostmarketProcess`](#postmarketprocess) | `action def` | Postmarket process definition specializing `MemoAction`. | `MemoAction` |
-| [`CyberRiskAssessment`](#cyberriskassessment) | `part def` | Cyber risk assessment definition specializing `MemoPart`. | `MemoPart` |
-| [`ThreatenedBy`](#threatenedby) | `connection def` | Typed relationship from `CybersecurityAsset` to `Threat`. | `MemoRelationship` |
-| [`Exploits`](#exploits) | `connection def` | Typed relationship from `Threat` to `Vulnerability`. | `MemoRelationship` |
-| [`RealizedByScenario`](#realizedbyscenario) | `connection def` | Typed relationship from `RequirementDriver` to `OperativeScenario`. | `MemoRelationship` |
-| [`ImpactsSafety`](#impactssafety) | `connection def` | Typed relationship from `MemoPart` to `RiskItem`. | `MemoRelationship` |
-| [`HasSecurityProperty`](#hassecurityproperty) | `connection def` | Typed relationship from `CybersecurityAsset` to `SecurityProperty`. | `MemoRelationship` |
-| [`ExposesAsset`](#exposesasset) | `connection def` | Typed relationship from `AttackSurface` to `CybersecurityAsset`. | `MemoRelationship` |
-| [`AttributedToThreatActor`](#attributedtothreatactor) | `connection def` | Typed relationship from `Threat` to `ThreatActor`. | `MemoRelationship` |
-| [`UsesAttackTechnique`](#usesattacktechnique) | `connection def` | Typed relationship from `Threat` to `AttackTechnique`. | `MemoRelationship` |
-| [`IncludesAttackTechnique`](#includesattacktechnique) | `connection def` | Typed relationship from `AttackPath` to `AttackTechnique`. | `MemoRelationship` |
-| [`RealizesCyberHazard`](#realizescyberhazard) | `connection def` | Typed relationship from `Threat` to `CyberHazard`. | `MemoRelationship` |
-| [`AssessesCyberRisk`](#assessescyberrisk) | `connection def` | Typed relationship from `CyberRiskAssessment` to `CyberRisk`. | `MemoRelationship` |
-| [`IdentifiesVulnerability`](#identifiesvulnerability) | `connection def` | Typed relationship from `SecurityFinding` to `Vulnerability`. | `MemoRelationship` |
-| [`AffectsSBOMEntry`](#affectssbomentry) | `connection def` | Typed relationship from `Vulnerability` to `SBOMEntry`. | `MemoRelationship` |
-| [`DemonstratesAttackPath`](#demonstratesattackpath) | `connection def` | Typed relationship from `SecurityFinding` to `AttackPath`. | `MemoRelationship` |
-| [`SupportsMitigationEffectiveness`](#supportsmitigationeffectiveness) | `connection def` | Typed relationship from `MemoEvidence` to `CyberMitigation`. | `MemoRelationship` |
-| [`ConditionsCyberElement`](#conditionscyberelement) | `connection def` | Typed relationship from `CybersecurityAssumption` to `any element`. | `MemoRelationship` |
-| [`MonitorsSBOMEntry`](#monitorssbomentry) | `connection def` | Typed relationship from `PostmarketProcess` to `SBOMEntry`. | `MemoRelationship` |
+| Name | SysML kind |
+| --- | --- |
+| [`CybersecurityAsset`](#cybersecurityasset) | `part def` |
+| [`AttackSurface`](#attacksurface) | `part def` |
+| [`Threat`](#threat) | `part def` |
+| [`Vulnerability`](#vulnerability) | `item def` |
+| [`CyberHazard`](#cyberhazard) | `item def` |
+| [`CyberRisk`](#cyberrisk) | `part def` |
+| [`CyberMitigation`](#cybermitigation) | `part def` |
+| [`SecurityRequirement`](#securityrequirement) | `requirement def` |
+| [`TrustBoundary`](#trustboundary) | `part def` |
+| [`ThreatActorKind`](#threatactorkind) | `enum def` |
+| [`ThreatCapabilityKind`](#threatcapabilitykind) | `enum def` |
+| [`ThreatAccessKind`](#threataccesskind) | `enum def` |
+| [`AttackTechniqueFrameworkKind`](#attacktechniqueframeworkkind) | `enum def` |
+| [`SecurityObjectiveKind`](#securityobjectivekind) | `enum def` |
+| [`CyberAssumptionValidityKind`](#cyberassumptionvaliditykind) | `enum def` |
+| [`VulnerabilityDispositionKind`](#vulnerabilitydispositionkind) | `enum def` |
+| [`SecurityFindingStatusKind`](#securityfindingstatuskind) | `enum def` |
+| [`PostmarketProcessKind`](#postmarketprocesskind) | `enum def` |
+| [`CyberRiskAssessmentStageKind`](#cyberriskassessmentstagekind) | `enum def` |
+| [`ThreatActor`](#threatactor) | `part def` |
+| [`AttackTechnique`](#attacktechnique) | `part def` |
+| [`SecurityProperty`](#securityproperty) | `part def` |
+| [`CybersecurityAssumption`](#cybersecurityassumption) | `part def` |
+| [`AttackPath`](#attackpath) | `action def` |
+| [`SecurityAssessmentMethodKind`](#securityassessmentmethodkind) | `enum def` |
+| [`SecurityAssessmentCase`](#securityassessmentcase) | `verification def` |
+| [`SecurityFinding`](#securityfinding) | `part def` |
+| [`SecurityAssessmentReport`](#securityassessmentreport) | `part def` |
+| [`PostmarketProcess`](#postmarketprocess) | `action def` |
+| [`CyberRiskAssessment`](#cyberriskassessment) | `part def` |
+| [`ThreatenedBy`](#threatenedby) | `connection def` |
+| [`ThreatenedByMetadata`](#threatenedbymetadata) | `metadata def` |
+| [`Exploits`](#exploits) | `connection def` |
+| [`ExploitsMetadata`](#exploitsmetadata) | `metadata def` |
+| [`RealizedByScenario`](#realizedbyscenario) | `connection def` |
+| [`RealizedByScenarioMetadata`](#realizedbyscenariometadata) | `metadata def` |
+| [`ImpactsSafety`](#impactssafety) | `connection def` |
+| [`ImpactsSafetyMetadata`](#impactssafetymetadata) | `metadata def` |
+| [`HasSecurityProperty`](#hassecurityproperty) | `connection def` |
+| [`HasSecurityPropertyMetadata`](#hassecuritypropertymetadata) | `metadata def` |
+| [`ExposesAsset`](#exposesasset) | `connection def` |
+| [`ExposesAssetMetadata`](#exposesassetmetadata) | `metadata def` |
+| [`AttributedToThreatActor`](#attributedtothreatactor) | `connection def` |
+| [`AttributedToThreatActorMetadata`](#attributedtothreatactormetadata) | `metadata def` |
+| [`UsesAttackTechnique`](#usesattacktechnique) | `connection def` |
+| [`UsesAttackTechniqueMetadata`](#usesattacktechniquemetadata) | `metadata def` |
+| [`IncludesAttackTechnique`](#includesattacktechnique) | `connection def` |
+| [`IncludesAttackTechniqueMetadata`](#includesattacktechniquemetadata) | `metadata def` |
+| [`RealizesCyberHazard`](#realizescyberhazard) | `connection def` |
+| [`RealizesCyberHazardMetadata`](#realizescyberhazardmetadata) | `metadata def` |
+| [`AssessesCyberRisk`](#assessescyberrisk) | `connection def` |
+| [`AssessesCyberRiskMetadata`](#assessescyberriskmetadata) | `metadata def` |
+| [`IdentifiesVulnerability`](#identifiesvulnerability) | `connection def` |
+| [`IdentifiesVulnerabilityMetadata`](#identifiesvulnerabilitymetadata) | `metadata def` |
+| [`AffectsSBOMEntry`](#affectssbomentry) | `connection def` |
+| [`AffectsSBOMEntryMetadata`](#affectssbomentrymetadata) | `metadata def` |
+| [`DemonstratesAttackPath`](#demonstratesattackpath) | `connection def` |
+| [`DemonstratesAttackPathMetadata`](#demonstratesattackpathmetadata) | `metadata def` |
+| [`SupportsMitigationEffectiveness`](#supportsmitigationeffectiveness) | `connection def` |
+| [`SupportsMitigationEffectivenessMetadata`](#supportsmitigationeffectivenessmetadata) | `metadata def` |
+| [`ConditionsCyberElement`](#conditionscyberelement) | `connection def` |
+| [`ConditionsCyberElementMetadata`](#conditionscyberelementmetadata) | `metadata def` |
+| [`MonitorsSBOMEntry`](#monitorssbomentry) | `connection def` |
+| [`MonitorsSBOMEntryMetadata`](#monitorssbomentrymetadata) | `metadata def` |
 
 ## CybersecurityAsset
 
@@ -552,6 +569,21 @@ connection def ThreatenedBy :> MemoRelationship
 | Owning package | `memo_assurance_cybersecurity` |
 
 
+## ThreatenedByMetadata
+
+```sysml
+metadata def <threatenedBy> ThreatenedByMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Threatened by metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_assurance_cybersecurity` |
+
+
 ## Exploits
 
 ```sysml
@@ -564,6 +596,21 @@ connection def Exploits :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_assurance_cybersecurity` |
+
+
+## ExploitsMetadata
+
+```sysml
+metadata def <exploits> ExploitsMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Exploits metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_assurance_cybersecurity` |
 
 
@@ -582,6 +629,21 @@ connection def RealizedByScenario :> MemoRelationship
 | Owning package | `memo_assurance_cybersecurity` |
 
 
+## RealizedByScenarioMetadata
+
+```sysml
+metadata def <realizedByScenario> RealizedByScenarioMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Realized by scenario metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_assurance_cybersecurity` |
+
+
 ## ImpactsSafety
 
 ```sysml
@@ -594,6 +656,21 @@ connection def ImpactsSafety :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_assurance_cybersecurity` |
+
+
+## ImpactsSafetyMetadata
+
+```sysml
+metadata def <impactsSafety> ImpactsSafetyMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Impacts safety metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_assurance_cybersecurity` |
 
 
@@ -612,6 +689,21 @@ connection def HasSecurityProperty :> MemoRelationship
 | Owning package | `memo_assurance_cybersecurity` |
 
 
+## HasSecurityPropertyMetadata
+
+```sysml
+metadata def <hasSecurityProperty> HasSecurityPropertyMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Has security property metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_assurance_cybersecurity` |
+
+
 ## ExposesAsset
 
 ```sysml
@@ -624,6 +716,21 @@ connection def ExposesAsset :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_assurance_cybersecurity` |
+
+
+## ExposesAssetMetadata
+
+```sysml
+metadata def <exposesAsset> ExposesAssetMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Exposes asset metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_assurance_cybersecurity` |
 
 
@@ -642,6 +749,21 @@ connection def AttributedToThreatActor :> MemoRelationship
 | Owning package | `memo_assurance_cybersecurity` |
 
 
+## AttributedToThreatActorMetadata
+
+```sysml
+metadata def <attributedToThreatActor> AttributedToThreatActorMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Attributed to threat actor metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_assurance_cybersecurity` |
+
+
 ## UsesAttackTechnique
 
 ```sysml
@@ -654,6 +776,21 @@ connection def UsesAttackTechnique :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_assurance_cybersecurity` |
+
+
+## UsesAttackTechniqueMetadata
+
+```sysml
+metadata def <usesAttackTechnique> UsesAttackTechniqueMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Uses attack technique metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_assurance_cybersecurity` |
 
 
@@ -672,6 +809,21 @@ connection def IncludesAttackTechnique :> MemoRelationship
 | Owning package | `memo_assurance_cybersecurity` |
 
 
+## IncludesAttackTechniqueMetadata
+
+```sysml
+metadata def <includesAttackTechnique> IncludesAttackTechniqueMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Includes attack technique metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_assurance_cybersecurity` |
+
+
 ## RealizesCyberHazard
 
 ```sysml
@@ -684,6 +836,21 @@ connection def RealizesCyberHazard :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_assurance_cybersecurity` |
+
+
+## RealizesCyberHazardMetadata
+
+```sysml
+metadata def <realizesCyberHazard> RealizesCyberHazardMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Realizes cyber hazard metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_assurance_cybersecurity` |
 
 
@@ -702,6 +869,21 @@ connection def AssessesCyberRisk :> MemoRelationship
 | Owning package | `memo_assurance_cybersecurity` |
 
 
+## AssessesCyberRiskMetadata
+
+```sysml
+metadata def <assessesCyberRisk> AssessesCyberRiskMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Assesses cyber risk metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_assurance_cybersecurity` |
+
+
 ## IdentifiesVulnerability
 
 ```sysml
@@ -714,6 +896,21 @@ connection def IdentifiesVulnerability :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_assurance_cybersecurity` |
+
+
+## IdentifiesVulnerabilityMetadata
+
+```sysml
+metadata def <identifiesVulnerability> IdentifiesVulnerabilityMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Identifies vulnerability metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_assurance_cybersecurity` |
 
 
@@ -732,6 +929,21 @@ connection def AffectsSBOMEntry :> MemoRelationship
 | Owning package | `memo_assurance_cybersecurity` |
 
 
+## AffectsSBOMEntryMetadata
+
+```sysml
+metadata def <affectsSBOMEntry> AffectsSBOMEntryMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Affects sbomentry metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_assurance_cybersecurity` |
+
+
 ## DemonstratesAttackPath
 
 ```sysml
@@ -744,6 +956,21 @@ connection def DemonstratesAttackPath :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_assurance_cybersecurity` |
+
+
+## DemonstratesAttackPathMetadata
+
+```sysml
+metadata def <demonstratesAttackPath> DemonstratesAttackPathMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Demonstrates attack path metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_assurance_cybersecurity` |
 
 
@@ -762,6 +989,21 @@ connection def SupportsMitigationEffectiveness :> MemoRelationship
 | Owning package | `memo_assurance_cybersecurity` |
 
 
+## SupportsMitigationEffectivenessMetadata
+
+```sysml
+metadata def <supportsMitigationEffectiveness> SupportsMitigationEffectivenessMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Supports mitigation effectiveness metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_assurance_cybersecurity` |
+
+
 ## ConditionsCyberElement
 
 ```sysml
@@ -777,6 +1019,21 @@ connection def ConditionsCyberElement :> MemoRelationship
 | Owning package | `memo_assurance_cybersecurity` |
 
 
+## ConditionsCyberElementMetadata
+
+```sysml
+metadata def <conditionsCyberElement> ConditionsCyberElementMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Conditions cyber element metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_assurance_cybersecurity` |
+
+
 ## MonitorsSBOMEntry
 
 ```sysml
@@ -789,6 +1046,21 @@ connection def MonitorsSBOMEntry :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_assurance_cybersecurity` |
+
+
+## MonitorsSBOMEntryMetadata
+
+```sysml
+metadata def <monitorsSBOMEntry> MonitorsSBOMEntryMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Monitors sbomentry metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_assurance_cybersecurity` |
 
 

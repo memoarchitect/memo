@@ -30,12 +30,12 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`HazardMaxControlsRule`](#hazardmaxcontrolsrule) | `constraint def` | Constraint that checks hazard max controls rule. | `MemoConsistencyRule` |
-| [`SwComponentMaxInterfacesRule`](#swcomponentmaxinterfacesrule) | `constraint def` | Constraint that checks sw component max interfaces rule. | `MemoConsistencyRule` |
-| [`SoftwareComponentWcetWithinDeadlineRule`](#softwarecomponentwcetwithindeadlinerule) | `constraint def` | Constraint that checks software component wcet within deadline rule. | `MemoConsistencyRule` |
-| [`ModelConstraintHoldsRule`](#modelconstraintholdsrule) | `constraint def` | The `require`, `assume` and `assert constraint`s a model declares are claims about its own values. A function evaluates them (`validator/model-constraints.ts`): names resolve from the owning element, its package, then a unique short name, and a quantity compares as a quantity.… | `MemoConsistencyRule` |
+| Name | SysML kind |
+| --- | --- |
+| [`HazardMaxControlsRule`](#hazardmaxcontrolsrule) | `constraint def` |
+| [`SwComponentMaxInterfacesRule`](#swcomponentmaxinterfacesrule) | `constraint def` |
+| [`SoftwareComponentWcetWithinDeadlineRule`](#softwarecomponentwcetwithindeadlinerule) | `constraint def` |
+| [`ModelConstraintHoldsRule`](#modelconstraintholdsrule) | `constraint def` |
 
 ## HazardMaxControlsRule
 

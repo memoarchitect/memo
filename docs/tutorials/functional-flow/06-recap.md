@@ -4,9 +4,8 @@
 
 ## The idea
 
-The function the clinician's reading step performs is now open: you can see
-what flows between its parts, in which order, within which time, and which test
-covers the safety-critical step.
+The function performed by the clinician's reading step is now visible in detail.
+You can follow the content between its parts, the order and timing, and the test covering the safety-critical step.
 
 ## The chain
 

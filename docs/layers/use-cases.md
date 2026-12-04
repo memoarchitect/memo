@@ -1,20 +1,17 @@
-# Layer 2 — Use cases
+# GPCA use cases
 
 !!! abstract "Running example"
 
     The **GPCA infusion pump**, continued from
-    [Layer 1 — Context and use](context.md).
+    [Context and use](context.md).
 
-## The question this layer answers
+## Scope
 
 *What are those people trying to achieve?*
 
-A use case names a goal held by an actor, in a context, that the device exists
-to serve. It is not yet a description of work, and it is certainly not a
-description of behaviour. It fixes the objective against which later work is
-judged adequate.
+The use case states the therapy goal and its success conditions. The workflows and scenarios describe how that goal is pursued under nominal, alternate and recovery conditions.
 
-## What is established before this layer
+## Starting information
 
 Layer 1 recorded the parties, the setting, and the purpose. In brief:
 
@@ -41,10 +38,10 @@ not assume one for bolus requests.
 
 **The goal statement bounds success.** `UC-001` succeeds when the patient
 receives prescribed analgesia *without exceeding dose, lockout, or safety
-limits*. Adequate pain relief alone is not success, and this is what makes the
-lockout logic a matter of the primary goal rather than an added safety feature.
+limits*. Pain relief alone does not establish success.
+The primary goal includes safe dose limits, so lockout logic is part of that goal rather than an extra safety feature.
 
-## The running example at this layer
+## Records in the model
 
 The GPCA model records one clinical use case.
 
@@ -64,19 +61,11 @@ something to attach to.
 
 ## Why one use case and not twelve
 
-A common failure is to record every interaction as a use case: *program the
-pump*, *change the reservoir*, *silence an alarm*, *review the log*. These are
-tasks within the therapy, not independent goals. Modelling them as peers
-produces a flat list with no statement of what the device is for, and gives
-the risk analysis no situation to attach to.
+GPCA groups programming, reservoir changes, alarm response and log review within the therapy work. Its workflows and scenarios describe those activities in context. The case study uses one therapy goal to examine the relationships between them.
 
-MEMO's structure pushes that detail one layer down. The therapy is the goal;
-the work of achieving it belongs to workflows, and the paths through that work
-belong to scenarios. The rule of thumb: if a candidate use case would be
-abandoned halfway through without anyone considering the therapy to have
-failed, it is a step and not a goal.
+This is a scope choice for the example. Another project may define separate goals for therapy, servicing or other work. Use a distinct use case when the goal and success conditions warrant separate analysis; do not derive the choice from the number of UI interactions.
 
-## What this layer hands to the next
+## Links to the next chapter
 
 The workflow and scenario layer takes `UC-001` and asks how the goal is
 actually pursued, including the ways it goes wrong. It inherits:
@@ -87,8 +76,10 @@ actually pursued, including the ways it goes wrong. It inherits:
   determines who acts at each step;
 - `RFM-001`, which the scenario set must cover.
 
-Consistency is expressed by `Motivates` from a need to a use case, the native
-`actor` for the users who pursue it, and `RealizesUseCase` from a workflow to
-the use case it serves.
+Three links express this consistency:
 
-[Next: Layer 3 — Workflows and scenarios](operational-world.md)
+- `Motivates` connects a need to a use case.
+- Native `actor` identifies the user who pursues it.
+- `RealizesUseCase` connects the workflow to the use case it serves.
+
+[Next: Workflows and scenarios](operational-world.md)

@@ -34,13 +34,14 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`UseCaseKind`](#usecasekind) | `enum def` | Controlled values for use case: `care`, `service`, `manufacturing`, `development`. | — |
-| [`UseCase`](#usecase) | `use case def` | Use case definition specializing `MemoUseCase`. | `MemoUseCase` |
-| [`ClinicalUseCase`](#clinicalusecase) | `use case def` | Clinical use case definition specializing `UseCase`. | `UseCase` |
-| [`OperationalUseCase`](#operationalusecase) | `use case def` | Operational use case definition specializing `UseCase`. | `UseCase` |
-| [`Motivates`](#motivates) | `connection def` | Typed relationship from `Need` to `UseCase`. | `MemoRelationship` |
+| Name | SysML kind |
+| --- | --- |
+| [`UseCaseKind`](#usecasekind) | `enum def` |
+| [`UseCase`](#usecase) | `use case def` |
+| [`ClinicalUseCase`](#clinicalusecase) | `use case def` |
+| [`OperationalUseCase`](#operationalusecase) | `use case def` |
+| [`Motivates`](#motivates) | `connection def` |
+| [`MotivatesMetadata`](#motivatesmetadata) | `metadata def` |
 
 ## UseCaseKind
 
@@ -114,6 +115,21 @@ connection def Motivates :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_architecture_operational_use_cases` |
+
+
+## MotivatesMetadata
+
+```sysml
+metadata def <motivates> MotivatesMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Motivates metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_architecture_operational_use_cases` |
 
 

@@ -5,10 +5,10 @@
 ## The idea
 
 Start with the thing you are building, as one part. In SysML v2 that is a
-`part` usage typed by a `part def`. In MEMO you rarely write the `part def`
-yourself: MEMO already has one for each kind of thing a device is made of, and
-you type your part by the one that says what it is. (The one exception, your
-system's own definition, comes in lesson 7.)
+`part` usage typed by a `part def`. MEMO supplies definitions for most kinds of device element.
+You usually type a part with the definition that describes it.
+You rarely write the `part def` yourself.
+Lesson 7 covers the exception: your system's own definition.
 
 The oximeter is a physical unit that other physical things go inside, so its
 type is `HardwareAssembly`.
@@ -33,7 +33,6 @@ package pulse_oximeter {
 
 ## Line by line
 
-Each line or small group from the snippet above, with its notation, what it says, and why it is written that way. The symbols are collected in [Reading the notation](00-reading-the-notation.md).
 
 ```sysml
 package pulse_oximeter {
@@ -57,7 +56,7 @@ part oximeter : HardwareAssembly {
 
 - **Notation.** `part` declares a part **usage**, one actual thing in this design. `oximeter` is its name. `:` reads "defined by" (the long form is `defined by`). `{` opens its body.
 - **What it says.** The design contains one thing called `oximeter`, and it is a `HardwareAssembly`.
-- **Why.** It is a `part` because it is a physical thing, not a behaviour (`action`) or a requirement. The type decides which attributes the part has and which MEMO rules check it; [Why `HardwareAssembly`](#why-hardwareassembly) below goes through the choice.
+- **Why.** It is a `part` because it is a physical thing, not a behavior (`action`) or a requirement. The type decides which attributes the part has and which MEMO rules check it; [Why `HardwareAssembly`](#why-hardwareassembly) below goes through the choice.
 
 ```sysml
 @MemoIdentity {
@@ -66,9 +65,13 @@ part oximeter : HardwareAssembly {
 }
 ```
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element whose body it is in. Inside it, `:>> providedId = "…";` gives a value (`=`) to an attribute the metadata already declares (`:>>`, "redefines"); each assignment ends with `;`.
+- [Identity notation](00-reading-the-notation.md).
 - **What it says.** This element's engineering id and the name people read.
-- **Why.** Metadata is description, not design: an id and a label say nothing about how the device works, so they are kept out of its attributes. Three names stay separate on purpose: the usage name is what other lines point at, `providedId` is what your process and documents track, `label` is what a diagram shows. Renaming one never breaks the others.
+- **Why.** Metadata is description, not design: an id and a label say nothing about how the device works, so they are kept out of its attributes. Keep these three names distinct:
+
+- Other source lines refer to the usage name.
+- Processes and documents track `providedId`.
+- Diagrams show `label`. Changing a label or provided ID does not rename the SysML usage; changing the usage name can require reference updates.
 
 ```sysml
 doc /* The handheld unit: case, battery, display and electronics. */
@@ -76,7 +79,9 @@ doc /* The handheld unit: case, battery, display and electronics. */
 
 - **Notation.** `doc` followed by a `/* … */` comment is the element's documentation.
 - **What it says.** The description of the oximeter.
-- **Why.** MEMO keeps prose in `doc`, not in a "description" attribute, so every SysML tool shows it as documentation and MEMO has no second place for the same text.
+- MEMO stores prose in native `doc`, not a separate "description" attribute.
+  SysML tools can show it as documentation.
+  MEMO has no second copy of the text.
 
 ```sysml
 }
@@ -91,7 +96,7 @@ doc /* The handheld unit: case, battery, display and electronics. */
 Four questions take you from "the oximeter" to `HardwareAssembly`. Each one
 rules out a different set of MEMO definitions.
 
-**1. Is it a thing or a behaviour?** A thing you can hold, so a `part`. If it
+**1. Is it a thing or a behavior?** A thing you can hold, so a `part`. If it
 were something the device *does*, such as measuring, it would be an `action`
 (lesson 8).
 
@@ -109,7 +114,7 @@ family. A `LogicalComponent` would say *a measuring block exists* without
 committing to hardware.
 
 **3. Assembly or component?** This is **not** about whether it has parts. Both
-can contain parts: a printed circuit board modelled as a component can contain
+can contain parts: a printed circuit board modeled as a component can contain
 its chips. The difference is what you need to state about it, because each
 brings different attributes:
 

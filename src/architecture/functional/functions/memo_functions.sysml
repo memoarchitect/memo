@@ -101,9 +101,8 @@ package memo_architecture_functional_functions {
         @MemoIdentity { :>> label = "System function"; }
     }
 
-    // A responsibility of exactly one component. `AllocatedTo` names that
-    // component; CR-ONT-074 requires it. A component function that reaches no
-    // component is a responsibility nobody has accepted.
+    // Behavior assigned to exactly one component by native allocation.
+    // CR-ONT-074 checks that the component function has one allocation target.
     action def ComponentFunction specializes MemoFunction {
         @MemoIdentity { :>> label = "Component function"; }
     }

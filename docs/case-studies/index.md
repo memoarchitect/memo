@@ -1,15 +1,15 @@
 # Case Studies
 
-A case study is a **complete** MEMO model of one device, documented the way
-ISO/IEC/IEEE 42010 asks an architecture description to be documented: by
-naming the stakeholders, the concerns they hold, the viewpoints that frame
-those concerns, and the views that conform to them.
+A case study documents a device model through its stakeholders, concerns, viewpoints, views and correspondences.
+It names the stakeholders, their concerns, the viewpoints that address those concerns, and the views that conform to the viewpoints.
 
-This is deliberately different from the [tutorials](../examples/index.md).
-A tutorial teaches one modelling move on a small model. A case study is a
-whole device you can interrogate: pick a review question, find the viewpoint
-that frames it, open the views governed by that viewpoint, and follow the
-typed links back into the catalog.
+A tutorial develops a small model in steps. A case study describes the scope and organization of a larger device model.
+To explore it:
+
+1. Select a review question.
+2. Find the viewpoint that addresses the question.
+3. Open the views governed by that viewpoint.
+4. Follow the typed links into the catalog.
 
 ## Available case studies
 
@@ -17,16 +17,12 @@ typed links back into the catalog.
 |---|---|---|---|
 | [GPCA Pump](gpca/index.md) | Generic Patient-Controlled Analgesia infusion pump | Complete — every layer populated | [`examples/gpca-pump`](https://github.com/memoarchitect/memo/tree/main/examples/gpca-pump) |
 
-GPCA is the reference model. It is not a partial teaching example: the model is
-populated across operational, functional, logical, and implementation layers
-and across every assurance discipline, which is what makes it usable as a
-conformance target for your own model.
+GPCA is the reference model. The model covers the operational, functional, logical and implementation layers and every assurance discipline.
+Use it to study relationships and views relevant to your project; its scope does not define the required scope of every device model.
 
-## How a case study is organised
+## How a case study is organized
 
-Every case study uses the same four pages, in 42010's own order. The standard
-is about *conformance*, so the pages are arranged so each one can be checked
-against the one before it:
+Each case study documents stakeholders and concerns, viewpoints, views and correspondences on separate pages. Read them in that order to examine whether the selected views address the identified concerns:
 
 | Page | 42010 concept | Answers |
 |---|---|---|
@@ -38,23 +34,19 @@ against the one before it:
 The overview page for each case study carries the device narrative — what it
 does, where the design came from, and how to read the model.
 
-## Why 42010 and not just "a list of diagrams"
+<a id="why-42010-and-not-just-a-list-of-diagrams"></a>
 
-A diagram list tells you what exists. It does not tell you whether anything is
-*missing*. 42010's contribution is the conformance chain: an architecture
-description is complete when every identified concern is framed by at least one
-viewpoint, and every view conforms to a viewpoint. That gives a reviewable
-question — *which concern has no viewpoint?* — instead of an aesthetic one.
+## Reviewing concern and viewpoint coverage
+
+The viewpoint and concern records explain why a view is included. A reviewer can compare the identified concerns with the viewpoints that frame them, then inspect the views produced under each viewpoint. This makes an unaddressed concern identifiable even when many diagrams have been produced.
 
 MEMO encodes this directly. A viewpoint (`MemoViewpoint`) names its
 stakeholders (`memoStakeholders`) and the concerns it frames (`framedConcerns`); a `MemoDiagramView` carries a
-`viewpointDefinition` naming the viewpoint it conforms to. The tables in each
-case study are read out of the model, not maintained by hand.
+`viewpointDefinition` naming the viewpoint it conforms to. The tables summarize declarations in the model and must be updated when those declarations change.
 
 ## Adding a case study
 
-Case studies are not scaffolded from a template — a partial model would defeat
-the point. A model qualifies when it has:
+A contributed case study should include:
 
 1. a real device with a public or clearly documented design basis, so claims
    can be cited rather than invented;

@@ -31,13 +31,11 @@ validator expects every model to declare one, as a `part def` that specializes
     }
 ```
 
-It is a definition rather than a usage because it names the product, not one
-part in it: the hardware, the functions and the requirements you add next all
-belong to this system.
+It is a definition because it names the product, not a part inside it.
+The hardware, functions and requirements added in later lessons belong to this system.
 
 ### Line by line
 
-Each line or small group from the snippet above, with its notation, what it says, and why it is written that way. The symbols are collected in [Reading the notation](00-reading-the-notation.md).
 
 ```sysml
 part def PulseOximeterSystem specializes System {
@@ -45,7 +43,9 @@ part def PulseOximeterSystem specializes System {
 
 - **Notation.** `part def` declares a **definition**, a type, not a part in the design. `specializes` (also written `:>`) makes it a kind of `System`. Definitions are PascalCase.
 - **What it says.** Pulse oximeter system is a kind of MEMO `System`.
-- **Why.** This is the one definition you write yourself, because it names your product. MEMO builds its workspaces from what is linked to a `System` definition, so a model without one cannot be scoped and every element is reported as unassigned (rule CR-ONT-084). A definition and not a usage because it names the product, not one instance of it.
+- **Why.** This is the one definition you write yourself, because it names your product. MEMO builds a workspace from the content linked to a `System` definition.
+Without that definition, the model cannot be scoped.
+CR-ONT-084 reports every element as unassigned. A definition and not a usage because it names the product, not one instance of it.
 
 ```sysml
 attribute :>> systemBoundaryDescription =
@@ -85,10 +85,9 @@ already there:
     private import pulse_oximeter::*;
 ```
 
-The entrypoint is how MEMO decides which packages are the project's model. A
-package it does not import is only partly checked: its elements are counted,
-but some rules never see it, so a missing finding would not mean a correct
-model. Every file you add later needs its package imported the same way.
+The entrypoint is how MEMO decides which packages are the project's model. An unimported package is only partly checked.
+Its elements count toward the model, but some rules never see them.
+An absent finding therefore does not establish that the model is correct. Every file you add later needs its package imported the same way.
 
 Then, in the project folder:
 
@@ -96,9 +95,10 @@ Then, in the project folder:
 npx memo validate .
 ```
 
-With the system named, the model so far has no rule findings. (The selected
-compiler may also print warnings located in MEMO's own library files; those are
-not about your model.) Each of these would have been a finding:
+With the system named, the model so far has no rule findings.
+The selected compiler may also report warnings in MEMO's library files.
+Those warnings do not concern your model.
+Each item below would have produced a finding:
 
 | Leave out | The validator reports |
 |---|---|

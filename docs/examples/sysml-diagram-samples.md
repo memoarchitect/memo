@@ -34,15 +34,11 @@ layout.
 ## What these samples are not
 
 They are not a device reference model and they do not teach the MEMO ontology.
-For a connected medical-device argument — context through evidence — use the
-[GPCA pump walkthrough](gpca-walkthrough.md), whose own `model/samples/` folder
-backs the same Samples experience.
+For an example containing device behavior, risk analyses and verification records, use the [GPCA pump walkthrough](gpca-walkthrough.md). Its `model/samples/` folder also contains sample views.
 
-<!-- memo:reinforce -->
+<a id="where-this-sits-in-memo"></a>
 
-## Where this sits in MEMO
-
-Every tutorial is one slice of the same structure. This example uses these definitions, by the part of the ontology they come from:
+## Model coverage
 
 | Part of the ontology | Definitions it uses | Reference |
 | --- | --- | --- |
@@ -59,8 +55,4 @@ Every tutorial is one slice of the same structure. This example uses these defin
 
 **Native SysML relationships it uses:** `actor`, `subject`, `allocate`, `satisfy`, `dependency`, `flow`, `bind`, succession (`first … then`), `include`, `transition`, `expose`.
 
-**Architecture layers it does not populate:** realization. A MEMO project includes only the layers selected by its methodology. For a device modelled all the way through, see the [GPCA Pump case study](../case-studies/gpca/index.md).
-
-**Narrative treatment:** [Context and Use](../layers/context.md) · [Functional Analysis](../layers/operations-system.md) · [Requirements and Architecture](../layers/requirements-architecture.md) · [Risk, Cybersecurity, and Assurance](../layers/risk-assurance.md).
-
-**Source model:** [`examples/sysml-diagram-samples`](https://github.com/memoarchitect/memo/tree/main/examples/sysml-diagram-samples)
+**Architecture layers it does not populate:** realization.

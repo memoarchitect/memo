@@ -32,14 +32,14 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`MethodologyWorkflowStep`](#methodologyworkflowstep) | `action def` | Methodology workflow step definition specializing `MemoAction`. | `MemoAction` |
-| [`MethodTaskKind`](#methodtaskkind) | `enum def` | A row of the method map: a layer of the architecture, or an assurance discipline. Its label is what the map calls it ("Logical"), its doc the question it answers ("How the system will work"). Rows are listed in the order the methodology declares them, each side apart.… | — |
-| [`MethodWorkTask`](#methodworktask) | `part def` | Method work task definition specializing `MemoPart`. | `MemoPart` |
-| [`MethodLayer`](#methodlayer) | `part def` | Method layer definition specializing `MemoPart`. | `MemoPart` |
-| [`DoneWhen`](#donewhen) | `metadata def` | `#DoneWhen dependency from <step> to <rule>, <rule>;` The step's own work is done when each of these rules has a subject in the workspace and no finding on it. | `MemoTypedDependency` |
-| [`LinkedWhen`](#linkedwhen) | `metadata def` | `#LinkedWhen dependency from <step> to <rule>, <rule>;` Each rule is a link from this step's work to another layer's. The links are made when each rule has no finding; a rule with no subject yet is waiting for the step that produces them. | `MemoTypedDependency` |
+| Name | SysML kind |
+| --- | --- |
+| [`MethodologyWorkflowStep`](#methodologyworkflowstep) | `action def` |
+| [`MethodTaskKind`](#methodtaskkind) | `enum def` |
+| [`MethodWorkTask`](#methodworktask) | `part def` |
+| [`MethodLayer`](#methodlayer) | `part def` |
+| [`DoneWhen`](#donewhen) | `metadata def` |
+| [`LinkedWhen`](#linkedwhen) | `metadata def` |
 
 ## MethodologyWorkflowStep
 

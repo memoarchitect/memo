@@ -1,881 +1,192 @@
 # Logical layer
 
-!!! question "The question this layer answers"
-    **How is the solution organised, before choosing a technology?**
+<!-- layer-element-overview:start -->
+[![All elements in the logical layer, grouped by purpose, with their SysML kinds and parent types.](../assets/ontology/elements-logical.svg){ .memo-presentation-graphic }](../assets/ontology/elements-logical.svg)
 
-The logical layer decides which parts of the solution exist and how they interact, before committing any of them to software, electronics or mechanics. It is where the big architectural decisions are made and compared: redundancy, monitoring, isolation, and how responsibilities are grouped. Its heart is the **component** (`LogicalComponent`) inside a **system hierarchy**, meeting other components at **ports** (`LogicalPort`) over an **exchange**. Because it stays technology-independent, it remains stable when the implementation technology changes.
+[How to read the diagrams](foundations/index.md#how-to-read-the-figures).
 
-**Namespace:** `memo::architecture::logical` · **Source:** `src/architecture/logical/`
+[Open the diagram](../assets/ontology/elements-logical.svg) · [Download the editable diagrams](../assets/ontology/layer-element-overviews.drawio)
+<!-- layer-element-overview:end -->
 
-[![The logical layer: a system hierarchy of components that meet at ports, with independence, boundaries and state around it](../assets/ontology/logical.svg){ .memo-presentation-graphic }](../assets/ontology/logical.svg){ title="Open full size" }
+<!-- element-reference:start -->
+## Element reference
 
-The colours say which part of MEMO an element belongs to: **blue** is
-architecture, **red** is assurance. A solid line is one of MEMO's own
-relationships, a dashed line is native SysML, a diamond is containment, and a
-dotted line is a reference. [How to read the figures](index.md#how-to-read-the-figures)
+### Systems and components
 
-## How to read this page
+| Element | Description |
+| --- | --- |
+| [`SystemOfSystems`](../sysml-api/architecture/logical/structure/memo_logical_structure.md#systemofsystems) | A collaboration of independently operated and managed constituent systems. |
+| [`System`](../sysml-api/architecture/logical/structure/memo_logical_structure.md#system) | A system boundary containing the subsystems and components that make up the solution. |
+| [`Subsystem`](../sysml-api/architecture/logical/structure/memo_logical_structure.md#subsystem) | An internal boundary grouping related subsystems and components. |
+| [`LogicalComponent`](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalcomponent) | A solution block with an assigned responsibility and a logical role. |
 
-Each step below introduces a few elements, then shows them in SysML and explains
-every line: its **notation**, **what it says**, and **why** it is written that
-way. One small example runs through all the steps: the logical architecture of a
-pulse oximeter, which senses light through a finger and shows an oxygen
-saturation reading. Each step's code adds to the previous one, and every stage
-compiles and passes `memo validate`. The symbols are collected in
-[Reading the notation](../tutorials/hardware/00-reading-the-notation.md); the
-same port, interface and flow pattern is built for hardware in
-[Connect them](../tutorials/hardware/05-connect-them.md).
+### Ports
 
-## Building it up
-### Step 1 · The hierarchy
+| Element | Description |
+| --- | --- |
+| [`LogicalPort`](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalport) | A logical component's boundary feature for typed inputs, outputs or interactions. |
+| [`DataPort`](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#dataport) | A boundary port for data interaction. |
+| [`SensorPort`](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#sensorport) | A data port with sensor-specific domain meaning. |
+| [`CommandPort`](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#commandport) | A data port with command-specific domain meaning. |
+| [`SoftwarePort`](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#softwareport) | A software-facing boundary port with port-kind and event/data descriptors. |
 
-[![Step 1: oximeter contains measurement : Subsystem, which contains sensing : LogicalComponent](../assets/ontology/logical-step1.svg){ .memo-presentation-graphic }](../assets/ontology/logical-step1.svg){ title="Open full size" }
+### Interface contracts
 
-A `LogicalComponent` is one block of the solution, named for what it is
-responsible for rather than what it is built from. Its `componentRole` says what
-kind of block it is (a channel, a data store, a control element, a user
-interface, an external system, or generic), and its `systemType` says what it
-will be realised in: software, hardware, or still undecided (`logical`). Blocks
-nest: a `System` contains `Subsystem`s and components, and a `Subsystem`
-contains further subsystems and components. `SystemOfSystems`, `System` and
-`Subsystem` are separate definitions rather than role values because each
-admits different children. A system of systems is made of independently
-operated and managed systems (ISO/IEC/IEEE 21841): a pump talking to a hospital
-infusion-management server is one, while a pump and its own battery are not.
+| Element | Description |
+| --- | --- |
+| [`Interface`](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#interface) | The abstract interface foundation carrying shared contract properties. |
+| [`SoftwareInterface`](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#softwareinterface) | An abstract interface contract with software API and schema descriptors. |
+| [`DataInterface`](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#datainterface) | An abstract interface contract for data interaction. |
+| [`ComponentExchange`](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#componentexchange) | A concrete interface contract joining component ports. |
+| [`LogicalInterface`](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalinterface) | A logical interface contract between participating ports. |
 
-#### Write it
+### Exchanged content and flows
 
-The package, the system, one subsystem with two channels, and the display:
+| Element | Description |
+| --- | --- |
+| [`InterfaceItem`](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#interfaceitem) | Reusable boundary content with classification and command-related properties. |
+| [`LogicalExchangeItem`](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalexchangeitem) | The typed content of a logical interaction, including information, energy or material. |
+| [`LogicalExchange`](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalexchange) | The abstract logical transfer family. |
+| [`LogicalTransfer`](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicaltransfer) | A concrete named flow between producing and consuming logical features. |
+
+### Behavior and fault separation
+
+| Element | Description |
+| --- | --- |
+| [`LogicalBehavior`](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalbehavior) | A descriptive record of a logical block's behavior and execution semantics. |
+| [`IsolationBoundary`](../sysml-api/architecture/logical/structure/memo_logical_structure.md#isolationboundary) | A record of a separation mechanism between design regions. |
+| [`FaultContainmentRegion`](../sysml-api/architecture/logical/structure/memo_logical_structure.md#faultcontainmentregion) | A record of the intended limit of fault propagation and its rationale. |
+
+### Decisions and selectable capabilities
+
+| Element | Description |
+| --- | --- |
+| [`DesignDecision`](../sysml-api/architecture/decisions/memo_decisions.md#designdecision) | A design choice with status, affected elements, alternatives and a selected variant. |
+| [`ProductFeature`](../sysml-api/architecture/variability/memo_variability.md#productfeature) | A selectable capability with required or excluded feature dependencies; declared in the shared variability vocabulary. |
+
+The [SysML API](../sysml-api/index.md) also lists relationship definitions and enumeration values.
+<!-- element-reference:end -->
+
+The logical layer assigns functions to components and describes how those components interact. It defines system and subsystem boundaries, component responsibilities, ports and interfaces. Hardware and software selections are recorded in the implementation layer.
+
+The monitor example separates sensing from evaluation. An interface connects the sensing output to the evaluation input. This lets the model specify their interaction before choosing a processor or communication mechanism.
+
+
+## Choose a boundary that matches the responsibility
+
+<a id="logicalcomponent"></a>
+
+`LogicalComponent` is the general block. State its `responsibility` and choose `componentRole` when a channel, data store, control element, user interface or external-system role applies. The role does not create a new hierarchy level.
+
+<a id="system"></a>
+
+<a id="subsystem"></a>
+
+`System` defines a system boundary and can contain systems, subsystems and components. `Subsystem` defines an internal boundary and decomposition. Use these types when their allowed children and boundary meaning matter, rather than encoding “system” or “subsystem” in `componentRole`.
+
+<a id="systemofsystems"></a>
+
+`SystemOfSystems` groups independently operated and managed systems that collaborate on a capability. Record their ownership with `constituentOwnership`. A monitor connected to an independently managed information system can form such a collaboration. A monitor and its own battery do not become a system of systems merely because both are large parts.
+
+`systemType` records intended realization discipline: logical, software or hardware. It does not change the element's logical-layer classification. Once the actual implementation exists, `RealizedBy` connects the logical component to it.
+
+## Allocate functions without mixing structures
+
+A component's responsibility should agree with the `ComponentFunction` elements allocated to it. Keep the functional breakdown separate from the logical part hierarchy. Native `allocate` makes the connection explicit.
 
 ```sysml
-package layer_logical {
+package condition_monitor_structure {
     private import memo::*;
 
-    part def OximeterSystem specializes System;
-    part oximeter : OximeterSystem {
-        @MemoIdentity { :>> label = "Pulse oximeter"; }
-        attribute :>> systemBoundaryDescription = "The handheld unit with its finger probe; the charger is outside";
-        attribute :>> origin = SystemOriginKind::internal;
-
-        part measurement : Subsystem {
-            @MemoIdentity { :>> label = "Measurement"; }
-
-            part sensing : LogicalComponent {
-                @MemoIdentity { :>> label = "Sensing channel"; }
-                attribute :>> componentRole = ComponentRoleKind::channel;
-                attribute :>> systemType = SystemTypeKind::hardware;
-                attribute :>> responsibility = "Turn the light through the finger into a signal";
-            }
-            part processing : LogicalComponent {
-                @MemoIdentity { :>> label = "Processing channel"; }
-                attribute :>> componentRole = ComponentRoleKind::channel;
-                attribute :>> systemType = SystemTypeKind::software;
-                attribute :>> responsibility = "Compute SpO2 from the signal";
-            }
+    part def ConditionMonitorSystem specializes System;
+    part monitor : ConditionMonitorSystem {
+        part sensing : LogicalComponent {
+            attribute :>> responsibility = "Acquire the condition reading";
+            out port readingOut : LogicalPort;
         }
-        part display : LogicalComponent {
-            @MemoIdentity { :>> label = "Display"; }
-            attribute :>> componentRole = ComponentRoleKind::userInterface;
-            attribute :>> systemType = SystemTypeKind::logical;
+        part evaluation : LogicalComponent {
+            attribute :>> responsibility = "Evaluate the condition reading";
+            in port readingIn : ~LogicalPort;
         }
+
+        interface readingLink : LogicalInterface
+            connect sensing.readingOut to evaluation.readingIn;
     }
 }
 ```
 
-#### Line by line
+The ports describe where the blocks interact. The interface joins those specific boundary features. Functions can be allocated to either block without being nested inside its part declaration.
 
-```sysml
-package layer_logical {
-```
+## Separate the boundary, contract and content
 
-- **Notation.** `package` opens a namespace; everything up to its `}` belongs to it.
-- **What it says.** A package for the logical model.
+<a id="logicalport"></a>
 
-```sysml
-private import memo::*;
-```
+<a id="logicalinterface"></a>
 
-- **Notation.** `import memo::*` makes every MEMO name usable here; `private` keeps them inside this package.
-- **What it says.** MEMO's definitions can be written by short name.
+A `LogicalPort` is a component's boundary feature. Declare native input or output features on it. A `LogicalInterface` is the contract between the participating ports. It records the kind of content and the agreement between their roles.
 
-```sysml
-part def OximeterSystem specializes System;
-```
+<a id="logicalexchangeitem"></a>
 
-- **Notation.** `part def` declares a definition; `specializes` makes it a kind of MEMO's `System`.
-- **What it says.** The pulse oximeter is a kind of system.
-- **Why.** Every model names its system (CR-ONT-084). A definition of its own, rather than a part typed by `System` directly, gives the product a type that other models and variants can reuse.
+Use `LogicalExchangeItem` to define the content crossing a boundary. For the monitor, that could be a reading containing a measured value and its status. Use the same definition at the producer and consumer. Other interactions can carry commands, energy, material, fluid or mechanical force.
 
-```sysml
-part oximeter : OximeterSystem {
-```
+<a id="logicalexchange"></a>
 
-- **Notation.** `part` declares a usage; `:` reads "defined by".
-- **What it says.** There is the oximeter, and the rest of this step is inside it.
-- **Why.** Nesting is containment in SysML v2: what is written inside the oximeter's body is part of the oximeter, so no "contains" relation is needed.
+<a id="logicaltransfer"></a>
 
-```sysml
-@MemoIdentity { :>> label = "Pulse oximeter"; }
-```
+`LogicalExchange` is the abstract transfer family. The concrete `LogicalTransfer` carries content between producing and consuming features. The interface states the contract; the flow states the transfer. A `LogicalConnector` records a structural connection between logical components when that form matches the claim.
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element it sits in; `:>> label = "…";` gives a value to an attribute the metadata declares.
-- **What it says.** Its display name.
+<a id="interface"></a>
 
-```sysml
-attribute :>> systemBoundaryDescription = "The handheld unit with its finger probe; the charger is outside";
-```
+<a id="softwareinterface"></a>
 
-- **Notation.** `attribute :>>` redefines an attribute the type declares and gives it a value.
-- **What it says.** What is inside the system and what is not.
-- **Why.** Everything the project must deliver and verify sits inside the boundary; what is outside is only interfaced with. Stating it is the first decision of a logical architecture.
+<a id="datainterface"></a>
 
-```sysml
-attribute :>> origin = SystemOriginKind::internal;
-```
+<a id="componentexchange"></a>
 
-- **Notation.** An enumeration value: `internal` or `external`.
-- **What it says.** This organisation builds the system.
-- **Why.** An external system is one the project only interfaces with and relies on what its maker states, so what has to be verified differs.
+The shared interface vocabulary also lives here. `Interface` and `MemoInterface` provide contract foundations. `ComponentExchange` is a concrete interface contract between component ports. `DataInterface` is an abstract data-contract family, while `SoftwareInterface` adds software API and schema information. Specialize an abstract interface before using it as a concrete contract.
 
-```sysml
-part measurement : Subsystem {
-```
+<a id="interfaceitem"></a>
 
-- **Notation.** A part usage **inside** the oximeter's body, defined by `Subsystem`.
-- **What it says.** The oximeter has a measurement subsystem.
-- **Why.** A subsystem groups components that work together and can be reasoned about as one: here, everything between the finger and the reading.
+<a id="dataport"></a>
 
-```sysml
-@MemoIdentity { :>> label = "Measurement"; }
-```
+<a id="sensorport"></a>
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element it sits in; `:>> label = "…";` gives a value to an attribute the metadata declares.
-- **What it says.** Its display name.
+<a id="commandport"></a>
 
-```sysml
-part sensing : LogicalComponent {
-```
+<a id="softwareport"></a>
 
-- **Notation.** A part usage inside the subsystem.
-- **What it says.** The measurement subsystem has a sensing channel.
-- **Why.** A logical component is named by its responsibility, not its technology: "sensing channel", not "photodiode board". The technology is the Implementation and Realization layers' decision.
+`InterfaceItem` describes reusable exchanged content, including security classifications and command-specific properties. `DataPort` exposes a data boundary. `SensorPort` and `CommandPort` add sensor-domain and command-domain meaning. `SoftwarePort` adds implementation-facing port kind and event/data category. Select a port for its boundary semantics, not because its name sounds similar to the payload.
 
-```sysml
-@MemoIdentity { :>> label = "Sensing channel"; }
-```
+## Explain safety separation and behavior
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element it sits in; `:>> label = "…";` gives a value to an attribute the metadata declares.
-- **What it says.** Its display name.
+A channel can record a `channelRole`, such as monitor, watchdog or independent protection. `IndependentOf` states an independence claim between channels and records its basis. Two similar-looking blocks do not establish independence by themselves.
 
-```sysml
-attribute :>> componentRole = ComponentRoleKind::channel;
-```
+<a id="isolationboundary"></a>
 
-- **Notation.** An enumeration value: `channel`, `dataStore`, `controlElement`, `userInterface`, `externalSystem` or `generic`.
-- **What it says.** It is a channel: a path a signal takes through the system.
-- **Why.** One definition with a role attribute, rather than a definition per role, because the roles share the same relationships and differ only in a few attributes.
+<a id="faultcontainmentregion"></a>
 
-```sysml
-attribute :>> systemType = SystemTypeKind::hardware;
-```
+`IsolationBoundary` records a separation mechanism. `FaultContainmentRegion` records a rationale for limiting fault propagation. These are distinct claims: isolation describes separation, while containment describes what a fault can affect. The current ontology leaves questions about membership and containment enforcement. A drawn enclosure alone does not settle them.
 
-- **Notation.** An enumeration value: `logical`, `software` or `hardware`.
-- **What it says.** It will be realised in hardware.
-- **Why.** This records a decision; it does not move the component out of the logical layer. Once the hardware exists, it refines this component.
+<a id="logicalbehavior"></a>
 
-```sysml
-attribute :>> responsibility = "Turn the light through the finger into a signal";
-```
+`LogicalBehavior` is a descriptive part record with a behavior summary and execution semantics. Use native actions and states for executable behavior. CR-ONT-078 currently limits how this record and state behaviors can be contained within a logical component. Do not assume that a valid-looking box hierarchy is accepted by that rule.
 
-- **Notation.** A text value.
-- **What it says.** What the component is answerable for.
-- **Why.** The responsibility is what functions are allocated against.
+## Design decisions
 
-```sysml
-}
-```
+<a id="designdecision"></a>
 
-- **Notation.** Closes the component.
+`DesignDecision` records a choice and its status. Use `decisionKind` to distinguish architecture or detailed-design concerns. Point `Alternative` dependencies at the actual variants considered and `Selected` at the chosen variant. `Decides` identifies affected elements. `DecisionRecordedInADR` links the explanatory ADR artifact.
 
-```sysml
-part processing : LogicalComponent {
-    @MemoIdentity { :>> label = "Processing channel"; }
-    attribute :>> componentRole = ComponentRoleKind::channel;
-    attribute :>> systemType = SystemTypeKind::software;
-    attribute :>> responsibility = "Compute SpO2 from the signal";
-}
-```
+For a choice between centralized and distributed processing, declare the alternatives in the model and point the dependencies at them. The decision then identifies the selected design and the record explaining the choice. A later review can find the affected components without matching names in a separate text list.
 
-- **Notation.** As above.
-- **What it says.** A second channel, realised in software, computes the saturation.
+<a id="productfeature"></a>
 
-```sysml
-}
-```
+`ProductFeature` represents a selectable product capability. It can state required and excluded features. Use native variation and variant constructs for the actual choices. A feature records the capability offered; a decision records why a particular design alternative was chosen.
 
-- **Notation.** Closes the subsystem.
+<a id="logicalsubsystem"></a>
 
-```sysml
-part display : LogicalComponent {
-```
+<a id="architecturedecision"></a>
 
-- **Notation.** A part usage directly inside the oximeter, outside the subsystem.
-- **What it says.** The oximeter has a display.
-- **Why.** It is not part of measuring, so it is not in the measurement subsystem.
+The diagram's `LogicalSubsystem` is the current `Subsystem`. Its `ArchitectureDecision` uses `DesignDecision`. There is no common `AssuranceBoundary` declaration replacing the distinct trust, isolation and containment concepts.
 
-```sysml
-@MemoIdentity { :>> label = "Display"; }
-```
-
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element it sits in; `:>> label = "…";` gives a value to an attribute the metadata declares.
-- **What it says.** Its display name.
-
-```sysml
-attribute :>> componentRole = ComponentRoleKind::userInterface;
-```
-
-- **Notation.** An enumeration value: `channel`, `dataStore`, `controlElement`, `userInterface`, `externalSystem` or `generic`.
-- **What it says.** It is a user interface.
-
-```sysml
-attribute :>> systemType = SystemTypeKind::logical;
-```
-
-- **Notation.** An enumeration value: `logical`, `software` or `hardware`.
-- **What it says.** What it will be built in is not decided yet.
-- **Why.** `logical` is a legitimate answer: the attribute is optional, and saying "undecided" is more useful than leaving it unset.
-
-```sysml
-}
-```
-
-- **Notation.** Closes the display.
-
-```sysml
-}
-```
-
-- **Notation.** Closes the oximeter.
-
-```sysml
-}
-```
-
-- **Notation.** Closes the package.
-
-At this stage `memo validate` warns four times (AR-IBD-001): each nested block has
-no connection yet, and a block nothing connects to is usually a block nobody has
-thought through. Step 2 adds the connections and the warnings go.
-
-### Step 2 · Interfaces
-
-[![Step 2: sensing.signalOut and processing.signalIn : LogicalPort, joined by ceSignal : ComponentExchange](../assets/ontology/logical-step2.svg){ .memo-presentation-graphic }](../assets/ontology/logical-step2.svg){ title="Open full size" }
-
-Components meet only at **ports**. A `LogicalPort` is a component's boundary
-feature, and it declares, with a direction, the **item** that crosses it. Two
-ports are joined in two statements, because they say two different things. A
-`ComponentExchange` is an `interface`: the path between the ports, with what kind
-of exchange it is. A `LogicalTransfer` is a `flow`: what actually moves along the
-path, from the item on one port to the item on the other, with what the
-transfer must meet. Between an enclosing block's own port and the port of a block
-inside it, nothing is exchanged: the inner port is simply exposed, which is a
-`bind`.
-
-#### Write it
-
-Before `OximeterSystem`, what crosses the ports:
-
-```sysml
-item def PhotoSignal specializes LogicalExchangeItem {
-    @MemoIdentity { :>> label = "Photodiode signal"; }
-    attribute :>> contentKind = FlowContentKind::measurement;
-}
-item def Spo2Reading specializes LogicalExchangeItem {
-    @MemoIdentity { :>> label = "SpO2 reading"; }
-    attribute :>> contentKind = FlowContentKind::measurement;
-}
-```
-
-The ports: in `measurement` after its label, in `sensing` and in `processing` after their responsibility, and in `display` after its system type:
-
-```sysml
-out port readingOut : LogicalPort { out item spo2 : Spo2Reading; }
-    out port signalOut : LogicalPort { out item photoSignal : PhotoSignal; }
-    in port signalIn : LogicalPort { in item photoSignal : PhotoSignal; }
-    out port readingOut : LogicalPort { out item spo2 : Spo2Reading; }
-in port readingIn : LogicalPort { in item spo2 : Spo2Reading; }
-```
-
-Inside `measurement`, after `processing`:
-
-```sysml
-interface ceSignal : ComponentExchange connect sensing.signalOut to processing.signalIn {
-    @MemoIdentity { :>> label = "Signal to processing"; }
-    attribute :>> exchangeKind = FlowKind::measurement;
-}
-flow fxSignal : LogicalTransfer from sensing.signalOut.photoSignal to processing.signalIn.photoSignal;
-bind readingOut = processing.readingOut;
-```
-
-Inside `oximeter`, after `display`:
-
-```sysml
-interface ceReading : ComponentExchange connect measurement.readingOut to display.readingIn {
-    @MemoIdentity { :>> label = "Reading to display"; }
-    attribute :>> exchangeKind = FlowKind::measurement;
-}
-flow fxReading : LogicalTransfer from measurement.readingOut.spo2 to display.readingIn.spo2 {
-    attribute :>> contentKind = FlowContentKind::measurement;
-    attribute :>> latencyRequirement = "Shown within one second of the measurement";
-}
-```
-
-#### Line by line
-
-```sysml
-item def PhotoSignal specializes LogicalExchangeItem {
-```
-
-- **Notation.** `item def` declares a definition of a thing that can cross a boundary; `specializes` makes it a kind of MEMO's `LogicalExchangeItem`.
-- **What it says.** A photodiode signal is a kind of logical exchange item.
-- **Why.** Defined once and used on every port it crosses, so both ends of a transfer name the same thing and a mismatch shows.
-
-```sysml
-@MemoIdentity { :>> label = "Photodiode signal"; }
-```
-
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element it sits in; `:>> label = "…";` gives a value to an attribute the metadata declares.
-- **What it says.** Its display name.
-
-```sysml
-attribute :>> contentKind = FlowContentKind::measurement;
-```
-
-- **Notation.** An enumeration value: `information`, `command`, `status`, `measurement`, `alarm`, `configuration`, `energy`, `material`, `fluid` or `mechanicalForce`.
-- **What it says.** It is a measurement.
-- **Why.** A logical exchange can carry energy or a fluid as well as information, and each fails differently: a measurement is wrong, a command is lost, a fluid leaks.
-
-```sysml
-}
-```
-
-- **Notation.** Closes the definition.
-
-```sysml
-item def Spo2Reading specializes LogicalExchangeItem {
-    @MemoIdentity { :>> label = "SpO2 reading"; }
-    attribute :>> contentKind = FlowContentKind::measurement;
-}
-```
-
-- **Notation.** As above.
-- **What it says.** The computed reading is a second item.
-
-```sysml
-out port readingOut : LogicalPort { out item spo2 : Spo2Reading; }
-```
-
-- **Notation.** `out port` declares a port that sends; the `out item` in its body is what it sends. This one is in `measurement`.
-- **What it says.** The measurement subsystem sends an SpO2 reading.
-- **Why.** The subsystem's port is its boundary as the rest of the oximeter sees it. The reading does not start here; the `bind` below says where it comes from.
-
-```sysml
-out port readingOut : LogicalPort { out item spo2 : Spo2Reading; }
-```
-
-- **Notation.** The same line, in `processing`.
-- **What it says.** The processing channel sends the reading.
-- **Why.** This is where the reading actually comes from.
-
-```sysml
-out port signalOut : LogicalPort { out item photoSignal : PhotoSignal; }
-```
-
-- **Notation.** As above, in `sensing`.
-- **What it says.** The sensing channel sends the photodiode signal.
-
-```sysml
-in port signalIn : LogicalPort { in item photoSignal : PhotoSignal; }
-```
-
-- **Notation.** `in port` declares a port that receives; its item is `in` too.
-- **What it says.** The processing channel receives the signal.
-- **Why.** The direction is written on the port and only there. Everything joined to the port is checked against it.
-
-```sysml
-in port readingIn : LogicalPort { in item spo2 : Spo2Reading; }
-```
-
-- **Notation.** As above, in `display`.
-- **What it says.** The display receives the reading.
-
-```sysml
-interface ceSignal : ComponentExchange connect sensing.signalOut to processing.signalIn {
-```
-
-- **Notation.** `interface name : Type connect a to b` declares an interface usage between two ports. `.` reaches a port of a part: `sensing.signalOut` is the `signalOut` port of `sensing`.
-- **What it says.** There is a path from the sensing channel to the processing channel.
-- **Why.** The ends are ports, never the components: a path needs a place on each component where it enters and leaves. A component at an end is an error (CR-ONT-072, CR-ONT-073); some compilers reject it first. Written inside `measurement` because both ends are inside it.
-
-```sysml
-@MemoIdentity { :>> label = "Signal to processing"; }
-```
-
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element it sits in; `:>> label = "…";` gives a value to an attribute the metadata declares.
-- **What it says.** Its display name.
-
-```sysml
-attribute :>> exchangeKind = FlowKind::measurement;
-```
-
-- **Notation.** An enumeration value: `information`, `command`, `status`, `telemetry`, `alarm`, `configuration`, `measurement`, …
-- **What it says.** The path carries measurements.
-- **Why.** It carries no direction: the ports already say which way.
-
-```sysml
-}
-```
-
-- **Notation.** Closes the interface.
-
-```sysml
-flow fxSignal : LogicalTransfer from sensing.signalOut.photoSignal to processing.signalIn.photoSignal;
-```
-
-- **Notation.** `flow name : Type from a to b`. The ends are the items on the two ports: `sensing.signalOut.photoSignal` is the `photoSignal` item of the `signalOut` port.
-- **What it says.** The photodiode signal moves along that path.
-- **Why.** The interface is the path and the flow is what moves; an interface with no flow over its ports is a path nothing uses (CR-ONT-076). A flow leaves an `out` and enters an `in`; written the other way round it is an error (AR-EXCH-002), and some compilers reject it first.
-
-```sysml
-bind readingOut = processing.readingOut;
-```
-
-- **Notation.** `bind a = b` says the two features are one and the same.
-- **What it says.** The subsystem's reading port is the processing channel's reading port, seen from outside.
-- **Why.** Nothing happens between them, so this is delegation, not an exchange. Use a `flow` instead only when the hop has something of its own to model, such as a delay or a protocol. A binding joins ports of the same direction (AR-EXCH-001).
-
-```sysml
-interface ceReading : ComponentExchange connect measurement.readingOut to display.readingIn {
-```
-
-- **Notation.** An interface, as above.
-- **What it says.** There is a path from the measurement subsystem to the display.
-- **Why.** Written inside `oximeter`, the smallest block that contains both ends. The display connects to the subsystem's port, never to `processing` inside it: a connection to a nested block goes through its parent.
-
-```sysml
-@MemoIdentity { :>> label = "Reading to display"; }
-```
-
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element it sits in; `:>> label = "…";` gives a value to an attribute the metadata declares.
-- **What it says.** Its display name.
-
-```sysml
-attribute :>> exchangeKind = FlowKind::measurement;
-```
-
-- **Notation.** An enumeration value.
-- **What it says.** It carries measurements.
-
-```sysml
-}
-```
-
-- **Notation.** Closes the interface.
-
-```sysml
-flow fxReading : LogicalTransfer from measurement.readingOut.spo2 to display.readingIn.spo2 {
-```
-
-- **Notation.** A flow with a body.
-- **What it says.** The reading moves from the subsystem to the display.
-
-```sysml
-attribute :>> contentKind = FlowContentKind::measurement;
-```
-
-- **Notation.** An enumeration value.
-- **What it says.** What moves is a measurement.
-
-```sysml
-attribute :>> latencyRequirement = "Shown within one second of the measurement";
-```
-
-- **Notation.** A text value.
-- **What it says.** How quickly it must arrive.
-- **Why.** The requirement belongs to the transfer, not to either end. It is text at this layer; a budget with a unit is set on the functional exchange.
-
-```sysml
-}
-```
-
-- **Notation.** Closes the flow.
-
-### Step 3 · Independence
-
-[![Step 3: monitor IndependentOf processing](../assets/ontology/logical-step3.svg){ .memo-presentation-graphic }](../assets/ontology/logical-step3.svg){ title="Open full size" }
-
-Redundancy and monitoring are expressed by **channel roles** and **stated
-independence**, never by copying a component under a similar name. A channel's
-`channelRole` gives its safety role: primary, secondary, redundant, diverse,
-monitor, watchdog, interlock, or independent protection, and `diversityBasis`
-says how it differs. A channel that claims independence from another is linked
-to it by `IndependentOf`, with the basis for the claim stated, because a safety
-argument that relies on two channels failing separately has to say why they
-would. A channel that watches another is a native `dependency`.
-
-#### Write it
-
-In `processing`, after its responsibility:
-
-```sysml
-attribute :>> channelRole = ChannelRoleKind::primary;
-```
-
-Inside `measurement`, after `processing`, a third channel:
-
-```sysml
-part monitor : LogicalComponent {
-    @MemoIdentity { :>> label = "Signal-quality monitor"; }
-    attribute :>> componentRole = ComponentRoleKind::channel;
-    attribute :>> systemType = SystemTypeKind::software;
-    attribute :>> responsibility = "Withhold a reading the raw signal cannot support";
-    attribute :>> channelRole = ChannelRoleKind::monitor;
-    attribute :>> diversityBasis = "Judges the raw signal against its own threshold, not by the processing algorithm";
-    in port signalIn : LogicalPort { in item photoSignal : PhotoSignal; }
-}
-```
-
-Inside `measurement`, after the `bind`:
-
-```sysml
-interface ceSignalToMonitor : ComponentExchange connect sensing.signalOut to monitor.signalIn {
-    attribute :>> exchangeKind = FlowKind::measurement;
-}
-flow fxSignalToMonitor : LogicalTransfer from sensing.signalOut.photoSignal to monitor.signalIn.photoSignal;
-
-connection : IndependentOf connect monitor to processing {
-    attribute :>> independenceBasis = "Separate software partition and its own threshold; shares only the sensing channel";
-}
-dependency monitor to processing;
-```
-
-#### Line by line
-
-```sysml
-attribute :>> channelRole = ChannelRoleKind::primary;
-```
-
-- **Notation.** An enumeration value: `primary`, `secondary`, `redundant`, `diverse`, `monitor`, `watchdog`, `interlock` or `independentProtection`.
-- **What it says.** The processing channel is the primary channel: it produces the reading.
-- **Why.** The role is what the safety argument reasons about; it is set only on components that play one.
-
-```sysml
-part monitor : LogicalComponent {
-```
-
-- **Notation.** A third component in the subsystem.
-- **What it says.** There is a signal-quality monitor.
-- **Why.** A separate block with its own responsibility, not a second copy of the processing channel.
-
-```sysml
-@MemoIdentity { :>> label = "Signal-quality monitor"; }
-```
-
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element it sits in; `:>> label = "…";` gives a value to an attribute the metadata declares.
-- **What it says.** Its display name.
-
-```sysml
-attribute :>> componentRole = ComponentRoleKind::channel;
-attribute :>> systemType = SystemTypeKind::software;
-attribute :>> responsibility = "Withhold a reading the raw signal cannot support";
-```
-
-- **Notation.** As in step 1.
-- **What it says.** It is a software channel that stops a reading the signal cannot support.
-
-```sysml
-attribute :>> channelRole = ChannelRoleKind::monitor;
-```
-
-- **Notation.** An enumeration value.
-- **What it says.** Its safety role is to monitor.
-
-```sysml
-attribute :>> diversityBasis = "Judges the raw signal against its own threshold, not by the processing algorithm";
-```
-
-- **Notation.** A text value.
-- **What it says.** How it differs from the channel it monitors.
-- **Why.** A monitor that runs the same algorithm fails in the same way, so the difference is the point and is written down.
-
-```sysml
-in port signalIn : LogicalPort { in item photoSignal : PhotoSignal; }
-```
-
-- **Notation.** A port, as in step 2.
-- **What it says.** It receives the raw signal.
-
-```sysml
-}
-```
-
-- **Notation.** Closes the monitor.
-
-```sysml
-interface ceSignalToMonitor : ComponentExchange connect sensing.signalOut to monitor.signalIn {
-    attribute :>> exchangeKind = FlowKind::measurement;
-}
-flow fxSignalToMonitor : LogicalTransfer from sensing.signalOut.photoSignal to monitor.signalIn.photoSignal;
-```
-
-- **Notation.** An interface and its flow, as in step 2.
-- **What it says.** The sensing channel also sends its signal to the monitor.
-- **Why.** One out port may feed several interfaces; each is its own path with its own flow.
-
-```sysml
-connection : IndependentOf connect monitor to processing {
-```
-
-- **Notation.** `connection : Type connect a to b` declares a connection usage; it has no name here because nothing refers to it. `IndependentOf` is MEMO's relationship between two channels.
-- **What it says.** The monitor claims independence from the processing channel.
-- **Why.** Independence is a claim the safety argument relies on, so it is an element that can be reviewed and challenged, not an adjective on either channel.
-
-```sysml
-attribute :>> independenceBasis = "Separate software partition and its own threshold; shares only the sensing channel";
-```
-
-- **Notation.** A text value.
-- **What it says.** Why the two would not fail together, and what they still share.
-- **Why.** An independence claim without its basis cannot be assessed. Naming what is shared (here, the sensing channel) is what a common-cause analysis starts from.
-
-```sysml
-}
-```
-
-- **Notation.** Closes the connection.
-
-```sysml
-dependency monitor to processing;
-```
-
-- **Notation.** `dependency a to b` is a native SysML dependency: `a` depends on `b`.
-- **What it says.** The monitor watches the processing channel.
-- **Why.** Watching is not an exchange, so it is not an interface; MEMO uses the native dependency for it.
-
-#### Boundaries
-
-`IsolationBoundary` and `FaultContainmentRegion` mark where faults and trust must
-stop. They are not in the example or the figure because MEMO cannot record
-that yet. Nothing relates a boundary to the
-components it encloses, and nesting components inside one within the system is
-rejected by CR-ONT-078, which admits only ports and logical components inside a
-logical component.
-
-### Step 4 · State
-
-`LogicalBehavior` is meant to hold the states and modes of the logical solution,
-kept apart from UI state and from physical configuration. A state machine is
-SysML's own way to write modes, and SysML lets a part own one. MEMO does not
-accept it here today: CR-ONT-078 rejects a `state`, or a `LogicalBehavior` part,
-inside a logical component, because it admits only ports and logical components
-there. So this step has no code. A native `StateMachine` written outside the
-components, the way the [Functional layer](functional.md) does, compiles and
-validates.
-
-## Where it leads
-
-- **Up to [Functional](functional.md):** functions are allocated to components with native `allocate`.
-- **Down to [Implementation](implementation.md) and [Realization](realization.md):** a logical component is allocated to the implementation element that realizes it (`allocation : RealizedBy allocate <logical> to <implementation>`), and an exchange is bound to the network medium that carries it (`ConnectionBinding`; `memo validate` does not read that binding correctly yet, see [Realization](realization.md#step-4-the-physical-boundary)).
-- **Across to assurance:** requirements are satisfied by components with `satisfy`. Safety relies on channel roles and independence for its controls ([Safety and risk](safety-risk.md)), and cybersecurity's `TrustBoundary` marks where trust changes between these components ([Cybersecurity](cybersecurity.md)).
-
-## Rules that check this layer
-
-Each was triggered deliberately on a model like this one, under both supported
-compilers, to confirm `memo validate` reports it:
-
-| Mistake | Reported by |
-|---|---|
-| a nested block with no connection | AR-IBD-001 (warning) |
-| an interface with no flow over its ports | CR-ONT-076 |
-| a binding between an `out` and an `in` port | AR-EXCH-001 |
-| an interface end on a component instead of a port | CR-ONT-072, CR-ONT-073 (some compilers reject it first) |
-| a flow that leaves an `in` port | AR-EXCH-002 (some compilers reject it first) |
-| a software or physical part inside a logical component | CR-ONT-078 |
-| a model with no system | CR-ONT-084 |
-
-<details markdown="1">
-<summary><strong>The whole example</strong> (all three stages; compiles and validates)</summary>
-
-```sysml
-package layer_logical {
-    private import memo::*;
-
-    item def PhotoSignal specializes LogicalExchangeItem {
-        @MemoIdentity { :>> label = "Photodiode signal"; }
-        attribute :>> contentKind = FlowContentKind::measurement;
-    }
-    item def Spo2Reading specializes LogicalExchangeItem {
-        @MemoIdentity { :>> label = "SpO2 reading"; }
-        attribute :>> contentKind = FlowContentKind::measurement;
-    }
-
-    part def OximeterSystem specializes System;
-    part oximeter : OximeterSystem {
-        @MemoIdentity { :>> label = "Pulse oximeter"; }
-        attribute :>> systemBoundaryDescription = "The handheld unit with its finger probe; the charger is outside";
-        attribute :>> origin = SystemOriginKind::internal;
-
-        part measurement : Subsystem {
-            @MemoIdentity { :>> label = "Measurement"; }
-            out port readingOut : LogicalPort { out item spo2 : Spo2Reading; }
-
-            part sensing : LogicalComponent {
-                @MemoIdentity { :>> label = "Sensing channel"; }
-                attribute :>> componentRole = ComponentRoleKind::channel;
-                attribute :>> systemType = SystemTypeKind::hardware;
-                attribute :>> responsibility = "Turn the light through the finger into a signal";
-                out port signalOut : LogicalPort { out item photoSignal : PhotoSignal; }
-            }
-            part processing : LogicalComponent {
-                @MemoIdentity { :>> label = "Processing channel"; }
-                attribute :>> componentRole = ComponentRoleKind::channel;
-                attribute :>> systemType = SystemTypeKind::software;
-                attribute :>> responsibility = "Compute SpO2 from the signal";
-                attribute :>> channelRole = ChannelRoleKind::primary;
-                in port signalIn : LogicalPort { in item photoSignal : PhotoSignal; }
-                out port readingOut : LogicalPort { out item spo2 : Spo2Reading; }
-            }
-            part monitor : LogicalComponent {
-                @MemoIdentity { :>> label = "Signal-quality monitor"; }
-                attribute :>> componentRole = ComponentRoleKind::channel;
-                attribute :>> systemType = SystemTypeKind::software;
-                attribute :>> responsibility = "Withhold a reading the raw signal cannot support";
-                attribute :>> channelRole = ChannelRoleKind::monitor;
-                attribute :>> diversityBasis = "Judges the raw signal against its own threshold, not by the processing algorithm";
-                in port signalIn : LogicalPort { in item photoSignal : PhotoSignal; }
-            }
-
-            interface ceSignal : ComponentExchange connect sensing.signalOut to processing.signalIn {
-                @MemoIdentity { :>> label = "Signal to processing"; }
-                attribute :>> exchangeKind = FlowKind::measurement;
-            }
-            flow fxSignal : LogicalTransfer from sensing.signalOut.photoSignal to processing.signalIn.photoSignal;
-            bind readingOut = processing.readingOut;
-
-            interface ceSignalToMonitor : ComponentExchange connect sensing.signalOut to monitor.signalIn {
-                attribute :>> exchangeKind = FlowKind::measurement;
-            }
-            flow fxSignalToMonitor : LogicalTransfer from sensing.signalOut.photoSignal to monitor.signalIn.photoSignal;
-
-            connection : IndependentOf connect monitor to processing {
-                attribute :>> independenceBasis = "Separate software partition and its own threshold; shares only the sensing channel";
-            }
-            dependency monitor to processing;
-        }
-        part display : LogicalComponent {
-            @MemoIdentity { :>> label = "Display"; }
-            attribute :>> componentRole = ComponentRoleKind::userInterface;
-            attribute :>> systemType = SystemTypeKind::logical;
-            in port readingIn : LogicalPort { in item spo2 : Spo2Reading; }
-        }
-
-        interface ceReading : ComponentExchange connect measurement.readingOut to display.readingIn {
-            @MemoIdentity { :>> label = "Reading to display"; }
-            attribute :>> exchangeKind = FlowKind::measurement;
-        }
-        flow fxReading : LogicalTransfer from measurement.readingOut.spo2 to display.readingIn.spo2 {
-            attribute :>> contentKind = FlowContentKind::measurement;
-            attribute :>> latencyRequirement = "Shown within one second of the measurement";
-        }
-    }
-}
-```
-
-</details>
-
-## In the running example
-
-The monitor channel detects deviations independently of the measurement
-channel. It has its own sensing element and power rail. The detection function
-is allocated to it.
-
-```sysml
---8<-- "examples/temperature-alarm/model/catalog/temperature_alarm.sysml:logical"
-```
-
-<details markdown="1">
-<summary><strong>Every element and relationship in this layer</strong> (generated from <code>src/architecture/logical/</code>)</summary>
-
---8<-- "docs/ontology/_generated/logical.md"
-
-</details>
-
-<details markdown="1">
-<summary><strong>The detail behind the steps</strong>: every attribute and kind the layer defines</summary>
-
-### Every element in detail
-
-**Components.** A `LogicalComponent` is one block of the solution. Its
-`componentRole` says what it is: a channel, a data store, a control element, a
-user interface, an external system, or generic. Its `systemType` says what it
-will be realised in: still logical, software, or hardware. That records a
-decision of this layer; it does not move the block out of the layer.
-
-**The system hierarchy.** `SystemOfSystems`, `System` and `Subsystem` are logical
-components that differ in what they may contain, so they are types rather than
-role values. A system of systems is made of independently operated and managed
-systems (ISO/IEC/IEEE 21841): a pump talking to a hospital infusion-management
-server is one, while a pump and its own battery are not.
-
-**Channels and independence.** A channel's `channelRole` gives its safety role:
-primary, secondary, redundant, diverse, monitor, watchdog, interlock, or
-independent protection. A channel that claims independence from another is
-linked to it by `IndependentOf`, with the basis for the claim stated; no rule
-checks that the link exists.
-
-**Boundaries.** An `IsolationBoundary` and a `FaultContainmentRegion` mark where
-faults and trust must stop.
-
-**Interfaces and exchanges.** A `LogicalPort` is a component's boundary feature.
-A `ComponentExchange` is an `interface def` between two ports: the edge is the
-path. A `LogicalExchange` is a typed `flow` between the same two ports: what
-moves over the path, with its content kind (information, command, status,
-measurement, alarm, configuration, energy, material, fluid, or mechanical
-force). `Interface` is the abstract common contract; `LogicalInterface`, `SoftwareInterface` and (in realization) `PhysicalInterface` specialize it, one per layer, and `DataInterface`, and the port types
-`DataPort`, `SensorPort`, `CommandPort` and `SoftwarePort`, are reusable
-building blocks for these.
-
-**State.** `LogicalBehavior` holds the states and modes of the logical solution,
-kept apart from UI state and from physical configuration.
-
-## How it connects
-
-**Within the layer.** Components connect at their ports, through an interface
-(the path) and a flow (the transfer). Between an enclosing part's boundary port
-and an inner part's port, use a `flow` if the hop has something of its own to
-model, such as a delay or a protocol. Use a `binding` if the inner port is
-simply exposed. `IndependentOf` links channels.
-
-**To other layers and disciplines:**
-
-- **Functions are allocated to components** with native `allocate`. See
-  [Functional](functional.md).
-- **The implementation realises the logical design.** An implementation element
-  is linked to the logical element it realises with a `RealizedBy` allocation,
-  and an exchange is bound to the network medium that carries it
-  (`ConnectionBinding`). See [Implementation](implementation.md) and
-  [Realization](realization.md).
-- **Requirements** are satisfied by components with `satisfy`.
-- **Safety** relies on channel roles and independence for its controls.
-  **Cybersecurity**'s `TrustBoundary` marks where trust changes between these
-  components. See [Safety and risk](safety-risk.md) and
-  [Cybersecurity](cybersecurity.md).
-
-</details>
-
-## Go deeper
-
-- The GPCA infusion pump: [requirements and architecture](../layers/requirements-architecture.md).
-- [Naming and native constructs](../reference/naming-and-native-constructs.md):
-  `flow` transports, `bind` delegates.
-- [The logical API](../sysml-api/index.md#architecture).
+The [logical walkthrough](../tutorials/architecture/logical/index.md) develops this structure progressively. The [logical API](../sysml-api/architecture/logical/structure/memo_logical_structure.md) gives the exact field and end types.

@@ -13,7 +13,7 @@ route. The requirements differ for using MEMO and building the repository.
 | **`.kpar` archive** | Your SysML v2 environment loads KerML Project Archives | [Build and install a KerML archive](kpar.md) |
 | **Source checkout** | You are contributing to MEMO, or you want to read and modify the library alongside your model | [Use a source checkout](source.md) |
 
-All three end at the same place. Your model imports one library:
+After the library is registered with the modeling environment, use the same public import for each route:
 
 ```sysml
 private import memo::*;
@@ -47,7 +47,8 @@ library resolves.
 ## Versioning
 
 Until 1.0 the content is experimental: names and structure may change between
-releases without migration support. Pin the version you built against—with npm
-that is the package version in your package-manager lock file, with `.kpar` it
-is the archive you retained, and with a checkout it is the commit. See
+releases without migration support. Pin the version used for the build.
+With npm, retain the package version in the package-manager lock file.
+With `.kpar`, retain the archive.
+With a source checkout, record the commit. See
 [Repository and packaging](../../architecture/repository.md).

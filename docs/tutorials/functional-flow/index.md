@@ -13,8 +13,8 @@ Three ideas carry it:
 - A **functional flow** is a route through functions; each of its steps is one
   position of a function, and **exchanges** carry items between steps.
 
-Every lesson has the same shape as the other series: the idea, the lines to
-add, each line explained (notation, what it says, why), and the file so far.
+Each lesson introduces an idea, shows the added lines and explains their notation, meaning and purpose.
+It ends with the file so far.
 
 ## Before you start
 

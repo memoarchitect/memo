@@ -8,9 +8,8 @@ The order of the steps says when each one runs. **Exchanges** say what passes
 between them: the signal from sensing to checking and to computing, and the
 quality verdict from checking to computing.
 
-An exchange is a SysML `flow` from one step's `out` parameter to another step's
-`in` parameter: the same keyword as the hardware flows, between parameters
-instead of ports.
+An exchange is a SysML `flow` from one step's `out` parameter to another's `in` parameter.
+Hardware flows use the same keyword with ports.
 
 ## Write it
 
@@ -31,7 +30,6 @@ flow qualityToCompute : FunctionalTransfer from check.quality to compute.quality
 
 ## Line by line
 
-Each line or small group from the code above: its notation, what it says, and why it is written that way. Symbols are collected in [Reading the notation](../hardware/00-reading-the-notation.md).
 
 ```sysml
 flow signalToCheck : FunctionalTransfer from sense.photoSignal to check.photoSignal {
@@ -39,7 +37,9 @@ flow signalToCheck : FunctionalTransfer from sense.photoSignal to check.photoSig
 
 - **Notation.** `flow name : Type from a to b`, as in hardware lesson 6. The ends are parameters of steps: `sense.photoSignal` is the `photoSignal` output of the `sense` step.
 - **What it says.** The signal goes from sensing to checking.
-- **Why.** `FunctionalTransfer` is MEMO's concrete type for an exchange between functions. The exchange is written inside the flow, between its steps, because it belongs to this route: another route through the same functions may exchange something else.
+- **Why.** `FunctionalTransfer` is MEMO's concrete type for an exchange between functions. Write the exchange inside the flow, between its steps.
+It belongs to this route.
+Another route through the same functions may exchange different content.
 
 ```sysml
 attribute :>> flowKind = FlowKind::measurement;
@@ -85,8 +85,8 @@ flow qualityToCompute : FunctionalTransfer from check.quality to compute.quality
 
 ## Good to know
 
-An exchange's two ends should belong to behaviours, so it can be reached by
-walking one (MEMO's rule CR-ONT-104): between step parameters, as here, they do. Between hardware ports
+CR-ONT-104 expects both exchange ends to belong to behaviors so traversal from a behavior can reach the exchange.
+The step parameters here meet that condition. Between hardware ports
 the same idea is a `PhysicalTransfer` (hardware lesson 6).
 
 ## The functional-flow file so far

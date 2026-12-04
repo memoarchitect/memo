@@ -4,9 +4,7 @@
 
 ## The idea
 
-A requirement says how well a function must be done. In MEMO the chain runs:
-
-**user → need → requirement → function**
+The clinician needs a reading suitable for assessing the patient. That need does not specify an accuracy limit. This lesson adds a system requirement limiting the difference between the reported SpO2 value and a reference value. It then identifies the measurement function intended to meet that requirement.
 
 - A **`Need`** is what someone needs, in their words. It names whose need it is.
 - A **`Requirement`** is the measurable obligation the design must meet. It
@@ -42,7 +40,6 @@ After the `allocate` lines:
 
 ## Line by line
 
-Each line or small group from the snippet above, with its notation, what it says, and why it is written that way. The symbols are collected in [Reading the notation](00-reading-the-notation.md).
 
 ```sysml
 requirement needTrustworthyReading : Need {
@@ -50,13 +47,14 @@ requirement needTrustworthyReading : Need {
 
 - **Notation.** `requirement` declares a requirement usage.
 - **What it says.** There is a need, a trustworthy oxygen reading.
-- **Why.** A `Need` is what someone needs, in their words, before anyone decides how the device will meet it. Keeping it apart from the requirement is what lets you show later that the design answers a real need (design input, ISO 13485 7.3.3). It is a `requirement` because SysML treats a need as a requirement on the system; MEMO's `Need` is a `requirement def`.
+- **Why.** A `Need` is what someone needs, in their words, before anyone decides how the device will meet it. Keeping the need separate lets you show that the design answers it.
+The need is a design input under ISO 13485 7.3.3. It is a `requirement` because SysML treats a need as a requirement on the system; MEMO's `Need` is a `requirement def`.
 
 ```sysml
 @MemoIdentity { :>> providedId = "NEED-1"; :>> label = "Trustworthy oxygen reading"; }
 ```
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element whose body it is in. Inside it, `:>> providedId = "…";` gives a value (`=`) to an attribute the metadata already declares (`:>>`, "redefines"); each assignment ends with `;`.
+- [Identity notation](00-reading-the-notation.md).
 - **What it says.** This element's engineering id and the name people read.
 
 ```sysml
@@ -93,7 +91,7 @@ requirement reqSpO2Accuracy : Requirement {
 @MemoIdentity { :>> providedId = "REQ-1"; :>> label = "SpO2 accuracy"; }
 ```
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element whose body it is in. Inside it, `:>> providedId = "…";` gives a value (`=`) to an attribute the metadata already declares (`:>>`, "redefines"); each assignment ends with `;`.
+- [Identity notation](00-reading-the-notation.md).
 - **What it says.** This element's engineering id and the name people read.
 
 ```sysml
@@ -102,7 +100,10 @@ attribute :>> requirementType = RequirementTypeKind::system;
 
 - **Notation.** An enumeration value: `system`, `software`, `hardware` or `ifu`.
 - **What it says.** It is a system-level requirement.
-- **Why.** The level decides where it traces from and how it is verified: a system requirement must derive from a need (CR-MED-010), a software one from a system requirement (IEC 62304), and an `ifu` requirement is met by the instructions for use and verified by review.
+- The level determines the requirement's source and verification.
+  A system requirement must derive from a need (CR-MED-010).
+  A software requirement must derive from a system requirement (IEC 62304).
+  The instructions for use meet an `ifu` requirement, and a review verifies it.
 
 ```sysml
 doc /* The oximeter shall report SpO2 within 2 percentage points of the
@@ -127,7 +128,7 @@ part clinician : User {
 
 - **Notation.** A part usage, as before.
 - **What it says.** There is a user, the ward clinician.
-- **Why.** A `User` is a `part` because it is a participant in the device's world, someone you can describe (training, impairments, environment), not a behaviour.
+- **Why.** A `User` is a `part` because it is a participant in the device's world, someone you can describe (training, impairments, environment), not a behavior.
 
 ```sysml
 connection : HeldBy connect needTrustworthyReading to clinician;
@@ -161,8 +162,9 @@ the hardware choice: change the hardware, and the requirement still holds on the
 function.
 
 !!! note "Three separate questions"
-    A function is **specified** when a requirement is satisfied by it, **used**
-    when it is allocated, and **verified** when a test names it. MEMO tracks
+    A requirement satisfied by a function **specifies** that function.
+    Allocation makes it **used** in this analysis.
+    A test naming the function records **verification coverage**. MEMO tracks
     each one apart; none implies another.
 
 ## The model so far

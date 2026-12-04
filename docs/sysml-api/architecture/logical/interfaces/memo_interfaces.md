@@ -31,17 +31,17 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`Interface`](#interface) | `interface def` | Typed relationship for interface. | `MemoInterface` |
-| [`SoftwareInterface`](#softwareinterface) | `interface def` | Software interaction contracts. Concrete technologies add their protocol roles and message flows; ports remain the endpoints that components actually own. | `Interface` |
-| [`InterfaceItem`](#interfaceitem) | `item def` | A typed thing exchanged at a boundary. Concrete items such as AlarmSignal and FlowCommand specialize this type; they are neither functions nor generic action-flow notation.… | `MemoItem` |
-| [`DataInterface`](#datainterface) | `interface def` | Typed relationship for data interface. | `MemoInterface` |
-| [`DataPort`](#dataport) | `port def` | Data port definition specializing `MemoPort`. | `MemoPort` |
-| [`SensorPort`](#sensorport) | `port def` | Sensor port definition specializing `DataPort`. | `DataPort` |
-| [`CommandPort`](#commandport) | `port def` | Command port definition specializing `DataPort`. | `DataPort` |
-| [`ComponentExchange`](#componentexchange) | `interface def` | Typed relationship for component exchange. | `MemoInterface` |
-| [`SoftwarePort`](#softwareport) | `port def` | Boundary data port of a software system (e.g. an AADL top-level data port), modeled as a first-class element so exchanges can reference it and views can render the system boundary.… | `MemoPort` |
+| Name | SysML kind |
+| --- | --- |
+| [`Interface`](#interface) | `interface def` |
+| [`SoftwareInterface`](#softwareinterface) | `interface def` |
+| [`InterfaceItem`](#interfaceitem) | `item def` |
+| [`DataInterface`](#datainterface) | `interface def` |
+| [`DataPort`](#dataport) | `port def` |
+| [`SensorPort`](#sensorport) | `port def` |
+| [`CommandPort`](#commandport) | `port def` |
+| [`ComponentExchange`](#componentexchange) | `interface def` |
+| [`SoftwarePort`](#softwareport) | `port def` |
 
 ## Interface
 
@@ -171,7 +171,7 @@ port def SoftwarePort specializes MemoPort
 
 | Property | Value |
 | --- | --- |
-| Description | Boundary data port of a software system (e.g. an AADL top-level data port), modeled as a first-class element so exchanges can reference it and views can render the system boundary.… |
+| Description | A software system's boundary port. Exchanges reference the port, and views can show its position on the system boundary.… |
 | Kind | `port def` |
 | Abstract | No |
 | Specializes | `MemoPort` |
@@ -338,9 +338,8 @@ port def SoftwarePort specializes MemoPort
             // connections deliver in the same execution step).
             attribute timingSemantics : String;
         }
-        // Boundary data port of a software system (e.g. an AADL top-level
-        // data port), modeled as a first-class element so exchanges can
-        // reference it and views can render the system boundary.
+        // A software system's boundary port. Exchanges reference the port,
+        // and views can show its position on the system boundary.
         //
         // A `port def` — see PhysicalPort in memo_architecture_realization_physical
         // for why `direction` is native and why `portKind` is declared on both

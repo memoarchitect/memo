@@ -1,24 +1,18 @@
 # Gastric Bypass Variants
 
-Use this example to see the two operational levels, and how three platforms are compared on one
-clinical baseline.
+The example compares three platforms against one clinical workflow. The clinical model defines the work without product-specific estimates. Each platform has an operational workflow whose action usages carry that platform's duration, success probability and instrument assignments.
 
-- The clinical workflow (level 1) uses each clinical action once, in order, and carries no number.
-- An operational workflow (level 2) per platform uses the same action definitions again as usages, and sets the time, success probability and instruments on its own usage. Who does the action is a `perform` from the platform, never a copy of the action.
-- The functional workflow (level 3) is a functional flow of our robot's functions, which a level-2 usage performs.
-- Every occurrence of an action is a usage, so how often a step is repeated is the number of its usages.
-- Resources carry a capacity cost rate and a unit cost, in the one currency the project declares.
-- The platforms are the variants of one `variation`, and a `TradeStudy` scores their workflows by the derived cost.
+Native refinement relates the operational actions to the clinical steps. Repeated work uses additional action usages, and `perform` identifies the platform or user carrying it out. A separate functional flow describes the robot functions performed by the product-specific activities; it is not a third operational level.
 
-The numbers are invented for illustration; this is a modelling example, not a cost study. Run `memo evaluate` in the example to see each platform's derived cost, duration and success, and which platform the trade study selects.
+Resources carry capacity cost rates and unit costs in the project's declared currency. The model derives workflow cost, duration and success values from the action usages. A `TradeStudy` compares the platform variants using those derived values.
+
+The values are invented for this modeling example. Run `memo evaluate` to inspect the derived results and the trade study's selection; they are not clinical or economic findings.
 
 [Open the source model](https://github.com/memoarchitect/memo/tree/main/examples/gastric-bypass-variants).
 
-<!-- memo:reinforce -->
+<a id="where-this-sits-in-memo"></a>
 
-## Where this sits in MEMO
-
-Every tutorial is one slice of the same structure. This example uses these definitions, by the part of the ontology they come from:
+## Model coverage
 
 | Part of the ontology | Definitions it uses | Reference |
 | --- | --- | --- |
@@ -31,8 +25,4 @@ Every tutorial is one slice of the same structure. This example uses these defin
 
 **Native SysML relationships it uses:** `perform`, `allocate`, `dependency`, `#refinement`, succession (`first … then`), `expose`.
 
-**Architecture layers it does not populate:** implementation, realization. A MEMO project includes only the layers selected by its methodology. For a device modelled all the way through, see the [GPCA Pump case study](../case-studies/gpca/index.md).
-
-**Narrative treatment:** [Workflows and scenarios](../layers/operational-world.md) · [Functional Analysis](../layers/operations-system.md).
-
-**Source model:** [`examples/gastric-bypass-variants`](https://github.com/memoarchitect/memo/tree/main/examples/gastric-bypass-variants)
+**Architecture layers it does not populate:** implementation, realization.

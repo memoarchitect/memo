@@ -29,9 +29,9 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`ModelingPattern`](#modelingpattern) | `part def` | Modeling pattern definition specializing `MemoPart`. | `MemoPart` |
+| Name | SysML kind |
+| --- | --- |
+| [`ModelingPattern`](#modelingpattern) | `part def` |
 
 ## ModelingPattern
 

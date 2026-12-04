@@ -28,12 +28,12 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`LayerRendering`](#layerrendering) | `part def` | The presentation identity of one architecture layer. | `MemoPart` |
-| [`ExplorerClassification`](#explorerclassification) | `part def` | Where a source namespace's kinds appear in the Model Explorer tree. `sourceNamespace` names the ontology namespace or kind group the classification applies to; `explorerDomain` and `explorerGroup` name its place in MEMO's V-model taxonomy. | `MemoPart` |
-| [`KindRendering`](#kindrendering) | `part def` | The colour every view and every application draws one kind of element in. A kind with no `KindRendering` of its own takes its supertype's, so colouring a family's root colours the family.… | `MemoPart` |
-| [`EnumRendering`](#enumrendering) | `part def` | The display identity of one enumeration value. `enumValue` is the FULLY QUALIFIED value as the model stores it ("StatusKind::tbd"), which is the only spelling that identifies a member unambiguously.… | `MemoPart` |
+| Name | SysML kind |
+| --- | --- |
+| [`LayerRendering`](#layerrendering) | `part def` |
+| [`ExplorerClassification`](#explorerclassification) | `part def` |
+| [`KindRendering`](#kindrendering) | `part def` |
+| [`EnumRendering`](#enumrendering) | `part def` |
 
 ## LayerRendering
 

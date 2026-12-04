@@ -153,9 +153,8 @@ package memo_architecture_logical_interfaces {
         // connections deliver in the same execution step).
         attribute timingSemantics : String;
     }
-    // Boundary data port of a software system (e.g. an AADL top-level
-    // data port), modeled as a first-class element so exchanges can
-    // reference it and views can render the system boundary.
+    // A software system's boundary port. Exchanges reference the port,
+    // and views can show its position on the system boundary.
     //
     // A `port def` — see PhysicalPort in memo_architecture_realization_physical
     // for why `direction` is native and why `portKind` is declared on both

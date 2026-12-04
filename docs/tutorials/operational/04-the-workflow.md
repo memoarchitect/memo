@@ -9,9 +9,7 @@ and ends, in which context, with what equipment. It is IEC 62366-1's use
 specification scoped to one piece of work. Its paths, the scenarios, come in
 the next two lessons.
 
-A workflow is a **part**, not an action. An action's nested actions all
-happen; a workflow's scenarios are alternatives, and only one of them happens
-each time.
+A workflow is a **part** that contains alternative scenario descriptions. Each scenario is an action with its own ordered steps. Containment within the workflow does not specify an execution order between those scenarios.
 
 ## Write it
 
@@ -27,7 +25,6 @@ connection : RealizesUseCase connect wfSpotCheck to ucCheckOxygenation;
 
 ## Line by line
 
-Each line or small group from the code above: its notation, what it says, and why it is written that way. Symbols are collected in [Reading the notation](../hardware/00-reading-the-notation.md).
 
 ```sysml
 part wfSpotCheck : ClinicalWorkflow {
@@ -41,7 +38,7 @@ part wfSpotCheck : ClinicalWorkflow {
 @MemoIdentity { :>> providedId = "WF-1"; :>> label = "Spot-check oxygenation"; }
 ```
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element whose body it is in; `:>> providedId = "…";` gives a value to an attribute the metadata already declares.
+- [Identity notation](../hardware/00-reading-the-notation.md).
 - **What it says.** Its engineering id and the name people read.
 
 ```sysml
@@ -63,13 +60,14 @@ connection : RealizesUseCase connect wfSpotCheck to ucCheckOxygenation;
 
 - **Notation.** A typed connection.
 - **What it says.** The spot-check workflow realizes the oxygenation goal.
-- **Why.** Workflow first, use case second. The link points from the workflow up to the goal because one goal can be realized by several workflows (a spot check, continuous monitoring), and the goal does not own them.
+- **Why.** Workflow first, use case second. The link points from the workflow to the goal.
+Several workflows, such as spot checking and continuous monitoring, can realize one goal.
+The goal does not own them.
 
 ## Good to know
 
 Equipment the work needs (a probe, a chart) is a `WorkflowResource` part inside
-the workflow. People are not resources here: who does a step is a `perform`
-(lesson 7).
+the workflow. People use `User`, which also specializes `MemoResource`. Native `perform` identifies who carries out each step (lesson 7).
 
 ## The operational file so far
 

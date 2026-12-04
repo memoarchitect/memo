@@ -29,9 +29,9 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`ArtifactKindDef`](#artifactkinddef) | `part def` | Artifact kind def definition specializing `MemoPart`. | `MemoPart` |
+| Name | SysML kind |
+| --- | --- |
+| [`ArtifactKindDef`](#artifactkinddef) | `part def` |
 
 ## ArtifactKindDef
 

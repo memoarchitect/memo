@@ -36,45 +36,45 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`HazardMitigationRule`](#hazardmitigationrule) | `constraint def` | Constraint that checks hazard mitigation rule. | `MemoConsistencyRule` |
-| [`HazardSeverityRule`](#hazardseverityrule) | `constraint def` | Constraint that checks hazard severity rule. | `MemoConsistencyRule` |
-| [`RiskControlVerificationRule`](#riskcontrolverificationrule) | `constraint def` | Constraint that checks risk control verification rule. | `MemoConsistencyRule` |
-| [`InitialRiskMatrixRule`](#initialriskmatrixrule) | `constraint def` | Constraint that checks initial risk matrix rule. | `MemoConsistencyRule` |
-| [`SysReqTraceRule`](#sysreqtracerule) | `constraint def` | Constraint that checks sys req trace rule. | `MemoConsistencyRule` |
-| [`SwReqTraceRule`](#swreqtracerule) | `constraint def` | Constraint that checks sw req trace rule. | `MemoConsistencyRule` |
-| [`SwComponentSafetyClassRule`](#swcomponentsafetyclassrule) | `constraint def` | Constraint that checks sw component safety class rule. | `MemoConsistencyRule` |
-| [`SwComponentReqRule`](#swcomponentreqrule) | `constraint def` | Constraint that checks sw component req rule. | `MemoConsistencyRule` |
-| [`LogicalFunctionAllocationRule`](#logicalfunctionallocationrule) | `constraint def` | Constraint that checks logical function allocation rule. | `MemoConsistencyRule` |
-| [`FunctionInChainRule`](#functioninchainrule) | `constraint def` | A function that no edge reaches is not in the chain. It is declared here: scoped by the ontology to the family it is about, tailorable by a methodology, and readable next to the rule that requires the allocation. | `MemoConsistencyRule` |
-| [`UserNeedIdentifiesUserRule`](#userneedidentifiesuserrule) | `constraint def` | A user need names the user whose need it is. IEC 62366-1's user profile is typed on the User element — population, impairments, training, qualification — so the need points at that element rather than restating any of it in prose. | `MemoConsistencyRule` |
-| [`VerificationCaseMethodRule`](#verificationcasemethodrule) | `constraint def` | Constraint that checks verification case method rule. | `MemoConsistencyRule` |
-| [`VerificationCaseTargetRule`](#verificationcasetargetrule) | `constraint def` | Constraint that checks verification case target rule. | `MemoConsistencyRule` |
-| [`EvidenceProductionRule`](#evidenceproductionrule) | `constraint def` | Constraint that checks evidence production rule. | `MemoConsistencyRule` |
-| [`ThreatMitigationRule`](#threatmitigationrule) | `constraint def` | Constraint that checks threat mitigation rule. | `MemoConsistencyRule` |
-| [`AssetThreatLinkRule`](#assetthreatlinkrule) | `constraint def` | Constraint that checks asset threat link rule. | `MemoConsistencyRule` |
-| [`SafetyClassCVerificationRule`](#safetyclasscverificationrule) | `constraint def` | Constraint that checks safety class cverification rule. | `MemoConsistencyRule` |
-| [`UiElementDesignRecordRule`](#uielementdesignrecordrule) | `constraint def` | The load-bearing traceability rule. A UI element that is not chrome must reach a design record — a requirement it satisfies, or an action it triggers. Chrome must be DECLARED `decoration`; an element left unclassified fails rather than passing as scenery. | `MemoConsistencyRule` |
-| [`ControlInvokesFunctionRule`](#controlinvokesfunctionrule) | `constraint def` | Interactive UI is where use error happens (IEC 62366-1), so a control that reaches no system function is either dead UI or unmodelled UI. The interactive-form restriction lives in the predicate because it spans several enum values. | `MemoConsistencyRule` |
-| [`BoundsDetectionConfirmedRule`](#boundsdetectionconfirmedrule) | `constraint def` | Automatic boundary detection proposes; a reviewer disposes. An unconfirmed machine guess must never reach a design review looking like an engineering decision. | `MemoConsistencyRule` |
-| [`ScreenCaptureProvenanceRule`](#screencaptureprovenancerule) | `constraint def` | A screenshot with no build behind it is undated design intent, not evidence of what the device does. | `MemoConsistencyRule` |
-| [`HazardHasSituationRule`](#hazardhassituationrule) | `constraint def` | Written from the classification in plans/memo-rules-domain-trace-and-editor.md (Step 5): each checks a property the model carries, and each traces to the clause it enforces. | `MemoConsistencyRule` |
-| [`SituationLeadsToHarmRule`](#situationleadstoharmrule) | `constraint def` | Constraint that checks situation leads to harm rule. | `MemoConsistencyRule` |
-| [`RiskEstimateRule`](#riskestimaterule) | `constraint def` | Constraint that checks risk estimate rule. | `MemoConsistencyRule` |
-| [`RiskAcceptabilityRule`](#riskacceptabilityrule) | `constraint def` | Constraint that checks risk acceptability rule. | `MemoConsistencyRule` |
-| [`ResidualRiskAcceptabilityRule`](#residualriskacceptabilityrule) | `constraint def` | Constraint that checks residual risk acceptability rule. | `MemoConsistencyRule` |
-| [`ResidualRiskEvaluatedRule`](#residualriskevaluatedrule) | `constraint def` | Constraint that checks residual risk evaluated rule. | `MemoConsistencyRule` |
-| [`MisuseReachesSituationRule`](#misusereachessituationrule) | `constraint def` | ISO 14971 clauses 5.2, 5.3 and 7.4 on the links the model already has: a misuse is not an item of the risk chain, so it reaches the chain by `causes` (the risk can start at any element: an operational flow, an FMEA row, a use error, a misuse); a safety-related characteristic r… | `MemoConsistencyRule` |
-| [`CharacteristicReachesHazardRule`](#characteristicreacheshazardrule) | `constraint def` | Constraint that checks characteristic reaches hazard rule. | `MemoConsistencyRule` |
-| [`BenefitRiskWeighedRule`](#benefitriskweighedrule) | `constraint def` | Constraint that checks benefit risk weighed rule. | `MemoConsistencyRule` |
-| [`SoupAnomaliesRule`](#soupanomaliesrule) | `constraint def` | Constraint that checks soup anomalies rule. | `MemoConsistencyRule` |
-| [`SoupIdentifiedRule`](#soupidentifiedrule) | `constraint def` | Constraint that checks soup identified rule. | `MemoConsistencyRule` |
-| [`SoupRequirementRule`](#souprequirementrule) | `constraint def` | Constraint that checks soup requirement rule. | `MemoConsistencyRule` |
-| [`UnitDecompositionRule`](#unitdecompositionrule) | `constraint def` | Constraint that checks unit decomposition rule. | `MemoConsistencyRule` |
-| [`ChangeImpactRule`](#changeimpactrule) | `constraint def` | Constraint that checks change impact rule. | `MemoConsistencyRule` |
-| [`ChangeApprovalRule`](#changeapprovalrule) | `constraint def` | Constraint that checks change approval rule. | `MemoConsistencyRule` |
-| [`ChangeTraceRule`](#changetracerule) | `constraint def` | Constraint that checks change trace rule. | `MemoConsistencyRule` |
+| Name | SysML kind |
+| --- | --- |
+| [`HazardMitigationRule`](#hazardmitigationrule) | `constraint def` |
+| [`HazardSeverityRule`](#hazardseverityrule) | `constraint def` |
+| [`RiskControlVerificationRule`](#riskcontrolverificationrule) | `constraint def` |
+| [`InitialRiskMatrixRule`](#initialriskmatrixrule) | `constraint def` |
+| [`SysReqTraceRule`](#sysreqtracerule) | `constraint def` |
+| [`SwReqTraceRule`](#swreqtracerule) | `constraint def` |
+| [`SwComponentSafetyClassRule`](#swcomponentsafetyclassrule) | `constraint def` |
+| [`SwComponentReqRule`](#swcomponentreqrule) | `constraint def` |
+| [`LogicalFunctionAllocationRule`](#logicalfunctionallocationrule) | `constraint def` |
+| [`FunctionInChainRule`](#functioninchainrule) | `constraint def` |
+| [`UserNeedIdentifiesUserRule`](#userneedidentifiesuserrule) | `constraint def` |
+| [`VerificationCaseMethodRule`](#verificationcasemethodrule) | `constraint def` |
+| [`VerificationCaseTargetRule`](#verificationcasetargetrule) | `constraint def` |
+| [`EvidenceProductionRule`](#evidenceproductionrule) | `constraint def` |
+| [`ThreatMitigationRule`](#threatmitigationrule) | `constraint def` |
+| [`AssetThreatLinkRule`](#assetthreatlinkrule) | `constraint def` |
+| [`SafetyClassCVerificationRule`](#safetyclasscverificationrule) | `constraint def` |
+| [`UiElementDesignRecordRule`](#uielementdesignrecordrule) | `constraint def` |
+| [`ControlInvokesFunctionRule`](#controlinvokesfunctionrule) | `constraint def` |
+| [`BoundsDetectionConfirmedRule`](#boundsdetectionconfirmedrule) | `constraint def` |
+| [`ScreenCaptureProvenanceRule`](#screencaptureprovenancerule) | `constraint def` |
+| [`HazardHasSituationRule`](#hazardhassituationrule) | `constraint def` |
+| [`SituationLeadsToHarmRule`](#situationleadstoharmrule) | `constraint def` |
+| [`RiskEstimateRule`](#riskestimaterule) | `constraint def` |
+| [`RiskAcceptabilityRule`](#riskacceptabilityrule) | `constraint def` |
+| [`ResidualRiskAcceptabilityRule`](#residualriskacceptabilityrule) | `constraint def` |
+| [`ResidualRiskEvaluatedRule`](#residualriskevaluatedrule) | `constraint def` |
+| [`MisuseReachesSituationRule`](#misusereachessituationrule) | `constraint def` |
+| [`CharacteristicReachesHazardRule`](#characteristicreacheshazardrule) | `constraint def` |
+| [`BenefitRiskWeighedRule`](#benefitriskweighedrule) | `constraint def` |
+| [`SoupAnomaliesRule`](#soupanomaliesrule) | `constraint def` |
+| [`SoupIdentifiedRule`](#soupidentifiedrule) | `constraint def` |
+| [`SoupRequirementRule`](#souprequirementrule) | `constraint def` |
+| [`UnitDecompositionRule`](#unitdecompositionrule) | `constraint def` |
+| [`ChangeImpactRule`](#changeimpactrule) | `constraint def` |
+| [`ChangeApprovalRule`](#changeapprovalrule) | `constraint def` |
+| [`ChangeTraceRule`](#changetracerule) | `constraint def` |
 
 ## HazardMitigationRule
 
@@ -339,7 +339,7 @@ constraint def UiElementDesignRecordRule :> MemoConsistencyRule
 
 | Property | Value |
 | --- | --- |
-| Description | The load-bearing traceability rule. A UI element that is not chrome must reach a design record — a requirement it satisfies, or an action it triggers. Chrome must be DECLARED `decoration`; an element left unclassified fails rather than passing as scenery. |
+| Description | A UI element must satisfy a requirement or trigger an action unless its formKind is explicitly decoration. An unclassified element must also have a design link. |
 | Kind | `constraint def` |
 | Abstract | No |
 | Specializes | `MemoConsistencyRule` |
@@ -369,7 +369,7 @@ constraint def BoundsDetectionConfirmedRule :> MemoConsistencyRule
 
 | Property | Value |
 | --- | --- |
-| Description | Automatic boundary detection proposes; a reviewer disposes. An unconfirmed machine guess must never reach a design review looking like an engineering decision. |
+| Description | Automatically detected UI bounds require reviewer confirmation. This rule warns when detectionMethod is automatic and confirmedBy is empty. |
 | Kind | `constraint def` |
 | Abstract | No |
 | Specializes | `MemoConsistencyRule` |
@@ -384,7 +384,7 @@ constraint def ScreenCaptureProvenanceRule :> MemoConsistencyRule
 
 | Property | Value |
 | --- | --- |
-| Description | A screenshot with no build behind it is undated design intent, not evidence of what the device does. |
+| Description | A screen capture must identify the software build it documents so reviewers can determine which interface version the image represents. |
 | Kind | `constraint def` |
 | Abstract | No |
 | Specializes | `MemoConsistencyRule` |
@@ -931,10 +931,9 @@ constraint def ChangeTraceRule :> MemoConsistencyRule
         // form, since the evaluator has no Real literal and binds one implicit
         // subject per quantifier.
 
-        // The load-bearing traceability rule. A UI element that is not chrome must
-        // reach a design record — a requirement it satisfies, or an action it
-        // triggers. Chrome must be DECLARED `decoration`; an element left
-        // unclassified fails rather than passing as scenery.
+        // A UI element must satisfy a requirement or trigger an action unless
+        // its formKind is explicitly decoration. An unclassified element must
+        // also have a design link.
         constraint def UiElementDesignRecordRule :> MemoConsistencyRule {
             @MemoIdentity { :>> providedId = "CR-MED-110"; }
             attribute tailoring = RuleTailoringKind::assurance;
@@ -963,9 +962,8 @@ constraint def ChangeTraceRule :> MemoConsistencyRule
             constraint { true }
         }
 
-        // Automatic boundary detection proposes; a reviewer disposes. An
-        // unconfirmed machine guess must never reach a design review looking like
-        // an engineering decision.
+        // Automatically detected UI bounds require reviewer confirmation.
+        // This rule warns when detectionMethod is automatic and confirmedBy is empty.
         constraint def BoundsDetectionConfirmedRule :> MemoConsistencyRule {
             @MemoIdentity { :>> providedId = "CR-MED-112"; }
             attribute tailoring = RuleTailoringKind::assurance;
@@ -978,8 +976,8 @@ constraint def ChangeTraceRule :> MemoConsistencyRule
             constraint { true }
         }
 
-        // A screenshot with no build behind it is undated design intent, not
-        // evidence of what the device does.
+        // A screen capture must identify the software build it documents so
+        // reviewers can determine which interface version the image represents.
         constraint def ScreenCaptureProvenanceRule :> MemoConsistencyRule {
             @MemoIdentity { :>> providedId = "CR-MED-113"; }
             attribute tailoring = RuleTailoringKind::assurance;

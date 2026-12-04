@@ -64,7 +64,6 @@ After the closing `}` of `part oximeter`, a second top-level part:
 
 ## Line by line
 
-Each line or small group from the snippet above, with its notation, what it says, and why it is written that way. The symbols are collected in [Reading the notation](00-reading-the-notation.md).
 
 ```sysml
 part frontEnd : ElectronicComponent {
@@ -78,7 +77,7 @@ part frontEnd : ElectronicComponent {
 @MemoIdentity { :>> providedId = "HW-2"; :>> label = "Analog front end"; }
 ```
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element whose body it is in. Inside it, `:>> providedId = "…";` gives a value (`=`) to an attribute the metadata already declares (`:>>`, "redefines"); each assignment ends with `;`.
+- [Identity notation](00-reading-the-notation.md).
 - **What it says.** This element's engineering id and the name people read.
 
 ```sysml
@@ -122,7 +121,7 @@ part fingerProbe : HardwareAssembly {
 @MemoIdentity { :>> providedId = "HW-3"; :>> label = "Finger probe"; }
 ```
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element whose body it is in. Inside it, `:>> providedId = "…";` gives a value (`=`) to an attribute the metadata already declares (`:>>`, "redefines"); each assignment ends with `;`.
+- [Identity notation](00-reading-the-notation.md).
 - **What it says.** This element's engineering id and the name people read.
 
 ```sysml
@@ -185,7 +184,7 @@ part photodiode : Sensor {
 @MemoIdentity { :>> providedId = "HW-5"; :>> label = "Photodiode"; }
 ```
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element whose body it is in. Inside it, `:>> providedId = "…";` gives a value (`=`) to an attribute the metadata already declares (`:>>`, "redefines"); each assignment ends with `;`.
+- [Identity notation](00-reading-the-notation.md).
 - **What it says.** This element's engineering id and the name people read.
 
 ```sysml
@@ -222,13 +221,15 @@ part fingerPad : MechanicalPart {
 
 - **Notation.** As before.
 - **What it says.** The probe contains a mechanical part, the pad the finger rests on.
-- **Why.** It is the part that touches the patient, so it is modelled even though it has no ports: ISO 10993 evaluates materials in contact, and this is where the contact is.
+- Model the part because it touches the patient, even though it has no ports.
+  ISO 10993 assesses materials in contact with the body.
+  This part is the point of contact.
 
 ```sysml
 @MemoIdentity { :>> providedId = "HW-6"; :>> label = "Finger pad"; }
 ```
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element whose body it is in. Inside it, `:>> providedId = "…";` gives a value (`=`) to an attribute the metadata already declares (`:>>`, "redefines"); each assignment ends with `;`.
+- [Identity notation](00-reading-the-notation.md).
 - **What it says.** This element's engineering id and the name people read.
 
 ```sysml

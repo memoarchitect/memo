@@ -30,11 +30,9 @@ The workflow realizes the use case:
 External manufacturing, QMS, or asset-management systems may associate their
 records with the occurrence. Those record schemas are outside MEMO.
 
-<!-- memo:reinforce -->
+<a id="where-this-sits-in-memo"></a>
 
-## Where this sits in MEMO
-
-Every tutorial is one slice of the same structure. This example uses these definitions, by the part of the ontology they come from:
+## Model coverage
 
 | Part of the ontology | Definitions it uses | Reference |
 | --- | --- | --- |
@@ -47,6 +45,6 @@ Every tutorial is one slice of the same structure. This example uses these defin
 
 **Native SysML relationships it uses:** `actor`, `subject`, `perform`, succession (`first … then`), `expose`.
 
-**Architecture layers it does not populate:** functional, implementation, realization. A MEMO project includes only the layers selected by its methodology. For a device modelled all the way through, see the [GPCA Pump case study](../case-studies/gpca/index.md).
+**Architecture layers it does not populate:** functional, implementation, realization.
 
 **Source model:** [`examples/reusable-instrument`](https://github.com/memoarchitect/memo/tree/main/examples/reusable-instrument)

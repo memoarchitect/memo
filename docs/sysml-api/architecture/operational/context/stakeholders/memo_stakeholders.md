@@ -32,13 +32,14 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`ArchitectureDescription`](#architecturedescription) | `part def` | Architecture description definition specializing `MemoPart`. | `MemoPart` |
-| [`ModelKind`](#modelkind) | `part def` | Model definition specializing `MemoPart`. | `MemoPart` |
-| [`CorrespondenceRule`](#correspondencerule) | `part def` | Correspondence rule definition specializing `MemoPart`. | `MemoPart` |
-| [`GovernKind`](#governkind) | `enum def` | Controlled values for govern: `correspondence`. | — |
-| [`Governs`](#governs) | `connection def` | Typed relationship from `any element` to `MemoPart`. | `MemoRelationship` |
+| Name | SysML kind |
+| --- | --- |
+| [`ArchitectureDescription`](#architecturedescription) | `part def` |
+| [`ModelKind`](#modelkind) | `part def` |
+| [`CorrespondenceRule`](#correspondencerule) | `part def` |
+| [`GovernKind`](#governkind) | `enum def` |
+| [`Governs`](#governs) | `connection def` |
+| [`GovernsMetadata`](#governsmetadata) | `metadata def` |
 
 ## ArchitectureDescription
 
@@ -93,7 +94,7 @@ enum def GovernKind
 
 | Property | Value |
 | --- | --- |
-| Description | Controlled values for govern: `correspondence`. |
+| Description | Controlled values for govern: `correspondence`, `use`. |
 | Kind | `enum def` |
 | Abstract | No |
 | Specializes | — |
@@ -112,6 +113,21 @@ connection def Governs :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_architecture_operational_context_stakeholders` |
+
+
+## GovernsMetadata
+
+```sysml
+metadata def <governs> GovernsMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Governs metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_architecture_operational_context_stakeholders` |
 
 

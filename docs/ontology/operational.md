@@ -1,1130 +1,257 @@
 # Operational layer
 
-!!! question "The question this layer answers"
-    **Why does the device exist, for whom, and in what setting?**
-
-The operational layer models the work the device enters, before it names any
-part of the device. Its heart is four elements: the **goal** a user pursues
-(`UseCase`), the **workflow** that realises it, the **scenarios** that are
-paths through the workflow, and the **actions** those scenarios are made of.
-Everything else on this page supports those four.
-
-[![The operational layer: use case, workflow, scenario and action at the centre, with who, why and where around them](../assets/ontology/operational.svg){ .memo-presentation-graphic }](../assets/ontology/operational.svg){ title="Open full size" }
-
-The colours say which part of MEMO an element belongs to: **blue** is
-architecture, **red** is assurance. A solid line is one of MEMO's own
-relationships, a dashed line is native SysML, a diamond is containment, and a
-dotted line is a reference. [How to read the figures](index.md#how-to-read-the-figures)
-
-## How to read this page
-
-Each step below introduces a few elements, then shows them in SysML and explains
-every line: its **notation**, **what it says**, and **why** it is written that
-way. One small example runs through all the steps: a ward nurse spot-checking a
-patient's oxygen saturation, and the pulse oximeter used for it. Each step's code
-adds to the previous one, and every stage compiles and passes `memo validate`.
-The symbols are collected in
-[Reading the notation](../tutorials/hardware/00-reading-the-notation.md); the
-same example is built as a story in
-[Model the use, step by step](../tutorials/operational/index.md).
-
-## Building it up
-
-### Step 1 · The work
-
-[![Step 1: UseCase, Workflow, OperativeScenario, OperativeAction](../assets/ontology/operational-step1.svg){ .memo-presentation-graphic }](../assets/ontology/operational-step1.svg){ title="Open full size" }
-
-Start from the goal. A `UseCase` is a standard SysML use case: a goal held by an
-actor, with a subject it is pursued with. At the clinical level its subject is
-the care team, not the device (`ClinicalUseCase`). An `Workflow` is
-how the work toward that goal is organised; it realises the use case
-(`RealizesUseCase`), and many workflows can realise one use case.
-
-A workflow contains its scenarios (`OperativeScenario`): one nominal path, and
-alternate paths for exceptions and recovery, told apart by `scenarioKind`. Each
-scenario contains the steps it is made of, ordered with `first … then`. A step is
-an `OperativeAction`: define each step once and use it in every scenario it
-appears in.
-
-#### Write it
-
-The package, with the system it is about and the work:
-
-```sysml
-package layer_operational {
-    private import memo::*;
-
-    part def OximeterSystem specializes System;
-
-    part careTeam : OperationalEntity {
-        @MemoIdentity { :>> label = "Ward nursing team"; }
-    }
-    use case ucCheckOxygenation : ClinicalUseCase {
-        @MemoIdentity { :>> providedId = "UC-1"; :>> label = "Check a patient's oxygenation"; }
-        attribute :>> goalStatement = "Know whether the patient is adequately oxygenated.";
-        subject :>> supportingSystem = careTeam;
-    }
-
-    action def AttachProbe specializes OperativeAction;
-    action def ReadSaturation specializes OperativeAction;
-    action def RepositionProbe specializes OperativeAction;
-
-    part wfSpotCheck : ClinicalWorkflow {
-        @MemoIdentity { :>> providedId = "WF-1"; :>> label = "Spot-check oxygenation"; }
-        action scNominal : OperativeScenario {
-            @MemoIdentity { :>> label = "Reading obtained first time"; }
-            action attach : AttachProbe;
-            action read : ReadSaturation;
-            first attach then read;
-        }
-        action scPoorSignal : OperativeScenario {
-            @MemoIdentity { :>> label = "Poor signal, probe repositioned"; }
-            attribute :>> scenarioKind = ScenarioKind::alternate;
-            action attach : AttachProbe;
-            action reposition : RepositionProbe;
-            action read : ReadSaturation;
-            first attach then reposition;
-            first reposition then read;
-        }
-    }
-    connection : RealizesUseCase connect wfSpotCheck to ucCheckOxygenation;
-}
-```
-
-#### Line by line
-
-```sysml
-package layer_operational {
-```
-
-- **Notation.** `package` opens a namespace; everything up to its `}` belongs to it.
-- **What it says.** A package for the operational model.
-- **Why.** Every element needs an owner; a package owns what is not inside a part.
-
-```sysml
-private import memo::*;
-```
+<!-- layer-element-overview:start -->
+[![All elements in the operational layer, grouped by purpose, with their SysML kinds and parent types.](../assets/ontology/elements-operational.svg){ .memo-presentation-graphic }](../assets/ontology/elements-operational.svg)
 
-- **Notation.** `import memo::*` makes every MEMO name usable here (`::*` is "every member of"); `private` keeps them inside this package.
-- **What it says.** MEMO's definitions can be written by short name.
+[How to read the diagrams](foundations/index.md#how-to-read-the-figures). The filled green arrow shows `AssessesDifficulty`: it links a `TaskDifficultyAssessment` to the `OperativeAction` being assessed.
 
-```sysml
-part def OximeterSystem specializes System;
-```
+[Open the diagram](../assets/ontology/elements-operational.svg) · [Download the editable diagrams](../assets/ontology/layer-element-overviews.drawio)
+<!-- layer-element-overview:end -->
 
-- **Notation.** `part def` declares a definition, a type; `specializes` makes it a kind of MEMO's `System`. With no body it ends in `;`.
-- **What it says.** The model is about a system, the pulse oximeter.
-- **Why.** Every model names the system it is about (rule CR-ONT-084); MEMO builds its workspaces from it. It is used at level 2, in step 5.
+<!-- element-reference:start -->
+## Element reference
 
-```sysml
-part careTeam : OperationalEntity {
-```
+### Use cases
 
-- **Notation.** `part` declares a part usage; `:` reads "defined by".
-- **What it says.** There is an operational entity, the ward nursing team.
-- **Why.** A clinical use case needs a subject that is not the device: the team whose work it is.
+| Element | What it is |
+| --- | --- |
+| [`UseCase`](../sysml-api/architecture/operational/use_cases/memo_use_cases.md#usecase) | The abstract base for a goal that a user or other participant wants to achieve. |
+| [`ClinicalUseCase`](../sysml-api/architecture/operational/use_cases/memo_use_cases.md#clinicalusecase) | A clinical goal defined without choosing a device. |
+| [`OperationalUseCase`](../sysml-api/architecture/operational/use_cases/memo_use_cases.md#operationalusecase) | A goal pursued using a particular system, such as taking a reading with a monitor. |
 
-```sysml
-@MemoIdentity { :>> label = "Ward nursing team"; }
-```
+### Workflows and scenarios
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element it sits in; `:>> label = "…";` gives a value to an attribute the metadata declares.
-- **What it says.** Its display name.
+| Element | What it is |
+| --- | --- |
+| [`Workflow`](../sysml-api/architecture/operational/workflows/memo_workflows.md#workflow) | The abstract base for clinical and operational workflows, grouping their setting, resources and scenarios. |
+| [`ClinicalWorkflow`](../sysml-api/architecture/operational/workflows/memo_workflows.md#clinicalworkflow) | Clinical work described without selecting a device or assigning product-specific estimates. |
+| [`OperationalWorkflow`](../sysml-api/architecture/operational/workflows/memo_workflows.md#operationalworkflow) | How work is done using a selected system, including its resources, duration and success estimates. |
+| [`OperativeScenario`](../sysml-api/architecture/operational/scenarios/memo_scenarios.md#operativescenario) | One path through a workflow, with start conditions, ordered steps and an expected result. |
 
-```sysml
-}
-```
+### Steps, resources and assessments
 
-- **Notation.** Closes the part.
+| Element | What it is |
+| --- | --- |
+| [`OperativeAction`](../sysml-api/architecture/operational/activities/memo_activities.md#operativeaction) | An action used as a step in a scenario, such as attaching a probe. |
+| [`WorkflowResource`](../sysml-api/architecture/operational/workflows/memo_workflows.md#workflowresource) | Equipment, materials, information or space used by a workflow's actions. |
+| [`TaskDifficultyAssessment`](../sysml-api/architecture/operational/activities/memo_activities.md#taskdifficultyassessment) | An assessment of how hard a task is for particular users in a stated environment. |
+| [`ProbabilityValue`](../sysml-api/architecture/operational/activities/memo_activities.md#probabilityvalue) | A probability between zero and one. |
 
-```sysml
-use case ucCheckOxygenation : ClinicalUseCase {
-```
+### Participants
 
-- **Notation.** `use case` declares a use case usage, SysML's construct for a goal.
-- **What it says.** There is a clinical-level goal: checking a patient's oxygenation.
-- **Why.** `ClinicalUseCase` is level 1: no product, no numbers. The type declares the level, and the validator checks that the subject agrees (CR-ONT-093).
+| Element | What it is |
+| --- | --- |
+| [`OperationalEntity`](../sysml-api/architecture/operational/structure/memo_operational.md#operationalentity) | An organization, team, external system or device represented in the operational model. |
+| [`OperationalParticipant`](../sysml-api/architecture/operational/context/actors/memo_actors.md#operationalparticipant) | The abstract base for people and non-human participants in a use case. |
+| [`User`](../sysml-api/architecture/operational/context/actors/memo_actors.md#user) | A person who uses the device, with their role, training and user characteristics. |
+| [`MemoActor`](../sysml-api/architecture/operational/context/actors/memo_actors.md#memoactor) | A non-human participant in a use case, such as another device or an external system. |
 
-```sysml
-@MemoIdentity { :>> providedId = "UC-1"; :>> label = "Check a patient's oxygenation"; }
-```
+### Context and environment
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element it sits in; `:>> label = "…";` gives a value to an attribute the metadata declares.
-- **What it says.** Its id and display name.
+| Element | What it is |
+| --- | --- |
+| [`UseContext`](../sysml-api/architecture/operational/context/use_context/memo_use_context.md#usecontext) | Where the device is used, which jurisdiction applies, and whether it connects to other systems. |
+| [`UseEnvironment`](../sysml-api/architecture/operational/context/use_context/memo_use_context.md#useenvironment) | Physical conditions during use, such as lighting, noise, temperature and movement. |
 
-```sysml
-attribute :>> goalStatement = "Know whether the patient is adequately oxygenated.";
-```
+### Intended use and capabilities
 
-- **Notation.** `attribute :>>` redefines an attribute the type declares and gives it a value.
-- **What it says.** The goal in one sentence.
-- **Why.** There is no separate goal element: the use case is the goal.
+| Element | What it is |
+| --- | --- |
+| [`IntendedUse`](../sysml-api/architecture/operational/structure/memo_operational.md#intendeduse) | What the device is intended to do, for which patients, and under what conditions. |
+| [`OperationalCapability`](../sysml-api/architecture/operational/structure/memo_operational.md#operationalcapability) | An ability the device or care team needs to provide, such as detecting a change in patient condition. |
 
-```sysml
-subject :>> supportingSystem = careTeam;
-```
+### Calculations
 
-- **Notation.** `subject` is the use case's subject parameter; MEMO's `UseCase` names it `supportingSystem`, `:>>` redefines it and `=` binds it.
-- **What it says.** The goal is pursued by the care team.
-- **Why.** At level 1 the subject is an operational entity, never the device, so any product (or none) can be compared against the same goal.
+| Element | What it is |
+| --- | --- |
+| [`ActivitiesOf`](../sysml-api/architecture/operational/rollups/memo_rollups.md#activitiesof) | Lists operational actions within a behavior. Stops at system functions. |
+| [`ActivityCost`](../sysml-api/architecture/operational/rollups/memo_rollups.md#activitycost) | Calculates an action's cost from duration, resource cost rates and per-use costs. |
+| [`ScenarioCost`](../sysml-api/architecture/operational/rollups/memo_rollups.md#scenariocost) | Adds the costs of a scenario's actions. |
+| [`FinishTime`](../sysml-api/architecture/operational/rollups/memo_rollups.md#finishtime) | Calculates when an action finishes, using its duration and the finish times of preceding actions. |
+| [`ScenarioDuration`](../sysml-api/architecture/operational/rollups/memo_rollups.md#scenarioduration) | Calculates how long a scenario takes, accounting for parallel actions. |
+| [`ScenarioSuccess`](../sysml-api/architecture/operational/rollups/memo_rollups.md#scenariosuccess) | Calculates planned scenario success by multiplying its actions' success probabilities. |
+| [`ScenarioWeight`](../sysml-api/architecture/operational/rollups/memo_rollups.md#scenarioweight) | Returns one for a nominal scenario or the recorded likelihood for an alternate scenario. |
+| [`ProcedureCost`](../sysml-api/architecture/operational/rollups/memo_rollups.md#procedurecost) | Adds weighted scenario costs and any per-procedure cost. |
+| [`ProcedureDuration`](../sysml-api/architecture/operational/rollups/memo_rollups.md#procedureduration) | Adds scenario durations multiplied by their scenario weights. |
+| [`HighDemandCount`](../sysml-api/architecture/operational/rollups/memo_rollups.md#highdemandcount) | Counts task assessments rated high or extreme. |
+| [`HighestDemand`](../sysml-api/architecture/operational/rollups/memo_rollups.md#highestdemand) | Returns the highest difficulty rating in a set of task assessments. |
 
-```sysml
-}
-```
+### Architecture-description records
 
-- **Notation.** Closes the use case.
+| Element | What it is |
+| --- | --- |
+| [`ArchitectureDescription`](../sysml-api/architecture/operational/context/stakeholders/memo_stakeholders.md#architecturedescription) | Records what an architecture description covers and who it is for. |
+| [`ModelKind`](../sysml-api/architecture/operational/context/stakeholders/memo_stakeholders.md#modelkind) | Records the conventions used to build and interpret a type of model. |
+| [`CorrespondenceRule`](../sysml-api/architecture/operational/context/stakeholders/memo_stakeholders.md#correspondencerule) | States what must agree between models or views. |
 
-```sysml
-action def AttachProbe specializes OperativeAction;
-```
+The [SysML API](../sysml-api/index.md) also lists relationship definitions and enumeration values.
+<!-- element-reference:end -->
 
-- **Notation.** `action def` declares an action definition; `specializes` makes it a kind of `OperativeAction`.
-- **What it says.** Attaching the probe is a kind of operational step.
-- **Why.** Defined once, because the step occurs in more than one scenario. Each occurrence is then its own usage, which a test, a timing or a performer can name on its own.
+The operational layer describes how a device is used. It covers the people involved, the outcome they need, the tasks they perform and the conditions in which they use the device. This provides the context for deciding what the device must do.
 
-```sysml
-action def ReadSaturation specializes OperativeAction;
-action def RepositionProbe specializes OperativeAction;
-```
+## How the model is organized
 
-- **Notation.** As above.
-- **What it says.** Two more steps.
+A goal can be reached through different paths. A task might succeed on the first attempt, or the user might need to correct a problem and try again. The model describes these paths separately so their steps, conditions and assessments can be examined.
 
-```sysml
-part wfSpotCheck : ClinicalWorkflow {
-```
+MEMO uses a **use case** for the goal and a **workflow** to describe the work supporting it. The workflow contains **scenarios**, each describing one path. A scenario contains the individual **steps**. Users, equipment and assessments are connected to the steps they concern.
 
-- **Notation.** A part usage.
-- **What it says.** There is a clinical workflow, the spot check.
-- **Why.** A workflow is a `part`, not an action: its scenarios are alternatives, and only one happens each time, whereas an action's nested actions all happen. `ClinicalWorkflow` is level 1 and must realize a level-1 use case (CR-ONT-103).
+## Example: a bedside spot check
 
-```sysml
-@MemoIdentity { :>> providedId = "WF-1"; :>> label = "Spot-check oxygenation"; }
-```
+A clinician wants to assess a patient's oxygenation. In the normal path, the clinician attaches a probe, reads the result and records it. If the signal is poor, another path includes repositioning the probe before reading again. Both paths belong to the same spot-check workflow.
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element it sits in; `:>> label = "…";` gives a value to an attribute the metadata declares.
-- **What it says.** Its id and display name.
+[![A workflow realizes a use case and contains nominal and alternate scenarios, each with its own steps.](../assets/ontology/operational-structure-example.svg){ .memo-presentation-graphic }](../assets/ontology/operational-structure-example.svg)
 
-```sysml
-action scNominal : OperativeScenario {
-```
+The outer box is the workflow. Inside it are two scenarios, each with its own steps. The arrow to the use case is `RealizesUseCase`: it identifies the goal that the workflow supports.
 
-- **Notation.** An action usage inside the workflow.
-- **What it says.** The workflow has a nominal scenario.
-- **Why.** A scenario is a behaviour, so an `action`; it is IEC 62366-1's use scenario. Nested in the workflow because it is one of that workflow's paths.
+The sections below explain the MEMO definitions used to build this model.
 
-```sysml
-@MemoIdentity { :>> label = "Reading obtained first time"; }
-```
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element it sits in; `:>> label = "…";` gives a value to an attribute the metadata declares.
-- **What it says.** Its display name.
 
-```sysml
-action attach : AttachProbe;
-action read : ReadSaturation;
-```
 
-- **Notation.** Action usages typed by the step definitions; no body, so `;`.
-- **What it says.** On this path the probe is attached, then the saturation read.
-- **Why.** Steps live inside scenarios. A step owned directly by the workflow belongs to no path and is reported (CR-ONT-102).
+## Use cases: the goal
 
-```sysml
-first attach then read;
-```
 
-- **Notation.** `first a then b` is a succession.
-- **What it says.** Reading starts after attaching ends.
+### UseCase
 
-```sysml
-}
-```
+`UseCase` is the abstract base. Use `ClinicalUseCase` or `OperationalUseCase` in your model. Set `useCaseKind` to `care` for patient care, `service` for device servicing, or another suitable value.
 
-- **Notation.** Closes the scenario.
+### ClinicalUseCase
 
-```sysml
-action scPoorSignal : OperativeScenario {
-```
+Use this for a goal defined without selecting a device. For example, “assess the patient's oxygenation” belongs to the care team. Its subject is an `OperationalEntity`.
 
-- **Notation.** As above.
-- **What it says.** A second scenario of the same workflow.
+### OperationalUseCase
 
-```sysml
-@MemoIdentity { :>> label = "Poor signal, probe repositioned"; }
-```
+Use this when the goal concerns a selected system, such as obtaining a saturation reading with a particular oximeter. Its subject is a `System` or `SystemOfSystems` usage.
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element it sits in; `:>> label = "…";` gives a value to an attribute the metadata declares.
-- **What it says.** Its display name.
+<a id="separate-goals-analyses-and-paths"></a>
+<a id="write-a-small-operational-model"></a>
 
-```sysml
-attribute :>> scenarioKind = ScenarioKind::alternate;
-```
+## Workflows and scenarios: the paths to the goal
 
-- **Notation.** An enumeration value, written `EnumName::member`: `nominal` (the default) or `alternate`.
-- **What it says.** This is an alternate path.
-- **Why.** Alternate paths are where use errors and recovery are analysed.
 
-```sysml
-action attach : AttachProbe;
-action reposition : RepositionProbe;
-action read : ReadSaturation;
-```
+### Workflow
 
-- **Notation.** Action usages.
-- **What it says.** Attach, reposition, read.
-- **Why.** The same definitions as the nominal path, as new usages: `scPoorSignal.attach` is a different occurrence from `scNominal.attach`, so the same name is fine.
+A workflow describes the work supporting a use case. Connect it to that use case with `RealizesUseCase`. The workflow owns its scenarios and resources, and references the use context and environment. It is an abstract base, so choose a clinical or operational workflow.
 
-```sysml
-first attach then reposition;
-first reposition then read;
-```
+### ClinicalWorkflow
 
-- **Notation.** Successions.
-- **What it says.** The order of the path.
+Pair this with a `ClinicalUseCase`. For the oxygenation example, it describes the spot-check work without selecting an oximeter or entering product-specific time and success estimates.
 
-```sysml
-}
-}
-```
+### OperationalWorkflow
 
-- **Notation.** Close the scenario, then the workflow.
+Pair this with an `OperationalUseCase`. It describes the work using the selected oximeter. Its activities can carry duration, resource and success estimates for that product and refine the corresponding clinical steps.
 
-```sysml
-connection : RealizesUseCase connect wfSpotCheck to ucCheckOxygenation;
-```
+<a id="scenario"></a>
 
-- **Notation.** `connection : T connect a to b;` is a connection typed by `T`, with no name of its own.
-- **What it says.** The workflow realizes the use case.
-- **Why.** Workflow first, use case second: the link points up, because one goal can be realized by several workflows and does not own them.
+### OperativeScenario
 
-```sysml
-}
-```
+Place each path inside its workflow. A nominal spot-check scenario contains attaching the probe, reading the result and recording it. An alternate scenario adds repositioning the probe after a poor signal. Set `scenarioKind` to `nominal` or `alternate`, record its conditions and expected result, and order its steps with native successions.
 
-- **Notation.** Closes the package.
+<a id="add-resources-estimates-and-assessments"></a>
 
-### Step 2 · Who and why
+## Steps and their resources and assessments
 
-[![Step 2: User, Need, IntendedUse, OperationalCapability](../assets/ontology/operational-step2.svg){ .memo-presentation-graphic }](../assets/ontology/operational-step2.svg){ title="Open full size" }
 
-A `User` takes part in the use case as its native `actor`, and performs steps
-(`perform`). Who performs a step is a relationship, not a type, so a step can
-move from the user to the device without being remodelled.
+### OperativeAction
 
-The goal exists for reasons. A `Need`, from [Requirements](requirements.md),
-motivates the use case (`Motivates`), and names the user who holds it
-(`HeldBy`). Above it all, the `IntendedUse` is the device's declared purpose
-(IEC 62366-1, ISO 14971). It requires operational capabilities
-(`OperationalCapability`, via `RequiresCapability`), and each capability enables
-use cases (`EnablesUseCase`).
+Use this for a step such as attaching the probe. Define the action once and create a usage in each scenario that needs it. Native `perform` identifies who performs the step. `instruments` identifies the resources used; `targets` identifies what the step acts on.
 
-#### Write it
+### WorkflowResource
 
-Inside `ucCheckOxygenation`, after `subject`:
+Declare equipment, materials, information or space as resources owned by the workflow. The probe used by the attach step is one example. The step references that resource through `instruments`. A person is a `User`, which also carries resource-cost properties.
 
-```sysml
-actor clinicianActor = clinician;
-```
+### TaskDifficultyAssessment
 
-After the `RealizesUseCase` connection:
+Associate the assessment with the step it assesses using `AssessesDifficulty`: the assessment is the source and the `OperativeAction` usage is the target. For example, an assessment can concern attaching the probe on the poor-signal path.
 
-```sysml
-part clinician : User {
-    @MemoIdentity { :>> label = "Ward clinician"; }
-    attribute :>> userPopulation = "registered nurses on general wards";
-    perform action attachFirstTime references wfSpotCheck.scNominal.attach;
-    perform action readFirstTime references wfSpotCheck.scNominal.read;
-}
-requirement needTrustworthyReading : Need {
-    @MemoIdentity { :>> providedId = "NEED-1"; :>> label = "Trustworthy oxygen reading"; }
-    attribute :>> needKind = NeedKind::clinicalUser;
-    doc /* A clinician needs an oxygen saturation reading they can act on. */
-}
-connection : HeldBy connect needTrustworthyReading to clinician;
-connection : Motivates connect needTrustworthyReading to ucCheckOxygenation;
+Record the physical, cognitive, perceptual and other demands, together with the assessor and method. `userPopulation` and `useEnvironment` identify the users and conditions assessed. A different user population or environment can require another assessment of the same step.
 
-requirement intendedUse : IntendedUse {
-    @MemoIdentity { :>> label = "Intended use"; }
-    attribute :>> indication = "spot-check of functional oxygen saturation";
-    attribute :>> patientPopulation = "adults on general wards";
-}
-part capSpotMeasurement : OperationalCapability {
-    @MemoIdentity { :>> label = "Measure saturation at the bedside"; }
-}
-connection : RequiresCapability connect intendedUse to capSpotMeasurement;
-connection : EnablesUseCase connect capSpotMeasurement to ucCheckOxygenation;
-```
+[![The clinician performs a step, the step uses a probe, and its difficulty assessment points to that step and references the users and environment.](../assets/ontology/operational-step-assessment.svg){ .memo-presentation-graphic }](../assets/ontology/operational-step-assessment.svg)
 
-#### Line by line
+### ProbabilityValue
 
-```sysml
-actor clinicianActor = clinician;
-```
+This is the value type of an action's `plannedSuccessProbability` and a scenario's `likelihood`. It accepts values from zero to one. Enter these estimates in the workflow for the selected device. The calculations below use them.
 
-- **Notation.** `actor` declares an actor parameter of the use case; `= clinician` binds it to the user below.
-- **What it says.** The clinician takes part in the goal.
-- **Why.** The actor is the modelled `User`, so everything known about that user applies. SysML does not mark which actor initiates; say it in the actor's name if it matters.
+<a id="identify-participants-and-their-roles"></a>
+<a id="actor"></a>
 
-```sysml
-part clinician : User {
-```
+## Participants: who performs the steps
 
-- **Notation.** A part usage.
-- **What it says.** There is a user, the ward clinician.
-- **Why.** `User` is MEMO's definition for a person who uses the device; IEC 62366-1 builds the usability file on who the users are.
 
-```sysml
-@MemoIdentity { :>> label = "Ward clinician"; }
-```
+### OperationalEntity
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element it sits in; `:>> label = "…";` gives a value to an attribute the metadata declares.
-- **What it says.** Its display name.
+Use this for the care team or organization whose work is modeled. It can be the subject of the clinical use case. It is separate from the individual clinician performing a step.
 
-```sysml
-attribute :>> userPopulation = "registered nurses on general wards";
-```
+### OperationalParticipant
 
-- **Notation.** A text value.
-- **What it says.** Which people this user stands for.
-- **Why.** The user profile (population, training, impairments) is what usability validation recruits against.
+This abstract base is shared by `User` and `MemoActor`. Select the concrete type that matches the participant.
 
-```sysml
-perform action attachFirstTime references wfSpotCheck.scNominal.attach;
-```
+### User
 
-- **Notation.** `perform action <name> references <path>;` says the owner performs the action at the path. `.` steps into nested features: the `attach` step of the `scNominal` scenario of `wfSpotCheck`.
-- **What it says.** The clinician attaches the probe on the nominal path.
-- **Why.** A `perform` is written in the performer. The named form is needed when one performer does two steps with the same name (both scenarios have an `attach`): the short form `perform wfSpotCheck.scNominal.attach;` would name the member `attach` twice, which is a compile error.
+Represent the clinician as a `User`. Record their role, training and relevant characteristics. A native `actor` role connects them to a use case, and native `perform` connects them to the steps they carry out. A difficulty assessment can reference the user population it assessed.
 
-```sysml
-perform action readFirstTime references wfSpotCheck.scNominal.read;
-```
+### MemoActor
 
-- **Notation.** As above.
-- **What it says.** And reads the saturation.
+Use this for a non-human participant, such as an external system involved in the use case. Reference it from the use case's native `actor` role.
 
-```sysml
-}
-```
+## Context and environment: where the work occurs
 
-- **Notation.** Closes the user.
 
-```sysml
-requirement needTrustworthyReading : Need {
-```
+### UseContext
 
-- **Notation.** `requirement` declares a requirement usage.
-- **What it says.** There is a need, a trustworthy oxygen reading.
-- **Why.** A need is what someone needs, in their words, before any design; it is a `requirement def` in MEMO.
+Record where the device is used, the applicable jurisdiction and whether it connects to other systems. The use case and workflow can reference the same context record; for example, the hospital ward used for the spot check.
 
-```sysml
-@MemoIdentity { :>> providedId = "NEED-1"; :>> label = "Trustworthy oxygen reading"; }
-```
+### UseEnvironment
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element it sits in; `:>> label = "…";` gives a value to an attribute the metadata declares.
-- **What it says.** Its id and display name.
+Record physical conditions such as light, noise and temperature. The workflow and `TaskDifficultyAssessment` can reference this environment. This identifies whether the difficulty rating concerns normal ward conditions, poor lighting or another stated environment.
 
-```sysml
-attribute :>> needKind = NeedKind::clinicalUser;
-```
+<a id="establish-the-purpose-and-setting"></a>
 
-- **Notation.** An enumeration value.
-- **What it says.** A clinical user holds it.
-- **Why.** A user kind of need must name its user (CR-MED-024), which `HeldBy` does below.
+## Intended use and capabilities
 
-```sysml
-doc /* A clinician needs an oxygen saturation reading they can act on. */
-```
 
-- **Notation.** Documentation.
-- **What it says.** The need in words.
+### IntendedUse
 
-```sysml
-}
-```
+Record the device's medical purpose, intended patient population, indication and contraindications. `RequiresCapability` links it to the capabilities needed to support that purpose.
 
-- **Notation.** Closes the need.
+### OperationalCapability
 
-```sysml
-connection : HeldBy connect needTrustworthyReading to clinician;
-```
+Use this for an ability needed to support the intended use. `EnablesUseCase` identifies the use cases it supports. A capability can support several goals; the workflows and scenarios describe how those goals are pursued.
 
-- **Notation.** A typed connection.
-- **What it says.** The clinician holds the need.
-- **Why.** Need first, holder second.
+## Supporting definitions
 
-```sysml
-connection : Motivates connect needTrustworthyReading to ucCheckOxygenation;
-```
+??? info "Calculations"
 
-- **Notation.** A typed connection.
-- **What it says.** The need motivates the goal.
-- **Why.** This joins the requirements chain to the operational one. Need first, use case second.
+    The cost, duration and success calculations use the estimates on operational steps and their resources. `HighDemandCount` and `HighestDemand` summarize the task-difficulty assessments.
 
-```sysml
-requirement intendedUse : IntendedUse {
-```
+    <a id="activitiesof"></a>
+    <a id="activitycost"></a>
+    <a id="scenariocost"></a>
+    <a id="finishtime"></a>
+    <a id="scenarioduration"></a>
+    <a id="scenariosuccess"></a>
+    <a id="scenarioweight"></a>
+    <a id="procedurecost"></a>
+    <a id="procedureduration"></a>
+    <a id="highdemandcount"></a>
+    <a id="highestdemand"></a>
 
-- **Notation.** A requirement usage.
-- **What it says.** There is the device's intended use.
-- **Why.** The intended use is the top obligation design inputs derive from, and ISO 14971 5.2 starts the risk analysis from it, so it is a requirement.
 
-```sysml
-@MemoIdentity { :>> label = "Intended use"; }
-```
+??? info "Architecture-description records"
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element it sits in; `:>> label = "…";` gives a value to an attribute the metadata declares.
-- **What it says.** Its display name.
+    These records describe the architecture documentation. They do not belong to the use-case, workflow or step hierarchy.
 
-```sysml
-attribute :>> indication = "spot-check of functional oxygen saturation";
-attribute :>> patientPopulation = "adults on general wards";
-```
+    <a id="describe-how-the-architecture-will-be-reviewed"></a>
+    <a id="architecturedescription"></a>
+    <a id="modelkind"></a>
+    <a id="correspondencerule"></a>
 
-- **Notation.** Two text values.
-- **What it says.** What it is for and for whom.
-- **Why.** Indication and population bound every use case below them.
 
-```sysml
-}
-```
+<a id="relate-this-page-to-the-modules-diagram"></a>
+<a id="memosystem"></a>
 
-- **Notation.** Closes the intended use.
 
-```sysml
-part capSpotMeasurement : OperationalCapability {
-    @MemoIdentity { :>> label = "Measure saturation at the bedside"; }
-}
-```
 
-- **Notation.** A part usage.
-- **What it says.** There is an operational capability: measuring saturation at the bedside.
-- **Why.** A capability is an ability the work needs, between the intended use and the goals; one capability can enable several use cases.
+## Worked example
 
-```sysml
-connection : RequiresCapability connect intendedUse to capSpotMeasurement;
-```
-
-- **Notation.** A typed connection.
-- **What it says.** The intended use requires that capability.
-- **Why.** Intended use first, capability second.
-
-```sysml
-connection : EnablesUseCase connect capSpotMeasurement to ucCheckOxygenation;
-```
-
-- **Notation.** A typed connection.
-- **What it says.** The capability enables the goal.
-- **Why.** Capability first, use case second.
-
-### Step 3 · Where
-
-[![Step 3: UseContext and UseEnvironment](../assets/ontology/operational-step3.svg){ .memo-presentation-graphic }](../assets/ontology/operational-step3.svg){ title="Open full size" }
-
-A use case and its workflow happen in a `UseContext`: the care setting, the
-jurisdiction, and whether use is connected. The context is situated in a
-`UseEnvironment`, the physical and organisational environment (IEC 62366-1,
-3.20): lighting, noise, vibration, temperature. Keeping the two apart lets one
-environment serve several contexts.
-
-#### Write it
-
-Inside `ucCheckOxygenation`, after `actor`, and inside `wfSpotCheck`, after its `@MemoIdentity`:
-
-```sysml
-ref :>> useContext = generalWard;
-ref :>> useContext = generalWard;
-```
-
-After the `EnablesUseCase` connection:
-
-```sysml
-part generalWard : UseContext {
-    @MemoIdentity { :>> label = "General ward"; }
-    attribute :>> careSetting = "general hospital ward";
-    attribute :>> connectedUse = false;
-}
-part wardEnvironment : UseEnvironment {
-    @MemoIdentity { :>> label = "Ward bedside"; }
-    attribute :>> lighting = "normal ward lighting, dimmed at night";
-    attribute :>> noise = "moderate, frequent alarms nearby";
-}
-connection : SituatedIn connect generalWard to wardEnvironment;
-```
-
-#### Line by line
-
-```sysml
-ref :>> useContext = generalWard;
-ref :>> useContext = generalWard;
-```
-
-- **Notation.** `ref` declares a reference: it points at an element owned elsewhere. `:>>` redefines the `useContext` reference that `UseCase` and `Workflow` each declare. The same line goes in each of the two.
-- **What it says.** The goal and the workflow both happen in the general ward.
-- **Why.** A reference, not ownership: the ward exists apart from any one use case.
-
-```sysml
-part generalWard : UseContext {
-```
-
-- **Notation.** A part usage.
-- **What it says.** There is a context of use, the general ward.
-- **Why.** IEC 62366-1 makes the context of use part of the use specification; as an element it can be referenced instead of repeated.
-
-```sysml
-@MemoIdentity { :>> label = "General ward"; }
-```
-
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element it sits in; `:>> label = "…";` gives a value to an attribute the metadata declares.
-- **What it says.** Its display name.
-
-```sysml
-attribute :>> careSetting = "general hospital ward";
-```
-
-- **Notation.** A text value.
-- **What it says.** The care setting.
-
-```sysml
-attribute :>> connectedUse = false;
-```
-
-- **Notation.** A Boolean value.
-- **What it says.** Used without a network connection.
-- **Why.** Connected use brings cybersecurity into scope, so the answer is stated.
-
-```sysml
-}
-```
-
-- **Notation.** Closes the context.
-
-```sysml
-part wardEnvironment : UseEnvironment {
-```
-
-- **Notation.** A part usage.
-- **What it says.** There is a use environment, the ward bedside.
-- **Why.** The physical conditions change how well a user perceives and acts; they are reused across contexts.
-
-```sysml
-@MemoIdentity { :>> label = "Ward bedside"; }
-```
-
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element it sits in; `:>> label = "…";` gives a value to an attribute the metadata declares.
-- **What it says.** Its display name.
-
-```sysml
-attribute :>> lighting = "normal ward lighting, dimmed at night";
-attribute :>> noise = "moderate, frequent alarms nearby";
-```
-
-- **Notation.** Two text values.
-- **What it says.** The lighting and noise there.
-- **Why.** Dim light and alarm noise are the conditions a display and an alarm must be designed for.
-
-```sysml
-}
-```
-
-- **Notation.** Closes the environment.
-
-```sysml
-connection : SituatedIn connect generalWard to wardEnvironment;
-```
-
-- **Notation.** A typed connection.
-- **What it says.** The ward context is situated in that environment.
-- **Why.** Context first, environment second.
-
-### Step 4 · Supporting detail
-
-[![Step 4: TaskDifficultyAssessment](../assets/ontology/operational-step4.svg){ .memo-presentation-graphic }](../assets/ontology/operational-step4.svg){ title="Open full size" }
-
-A scenario's decisions, forks, joins and merges are SysML's own control nodes
-inside it, not an ontology type. A `TaskDifficultyAssessment` records how
-demanding a step is for a user in an environment (`AssessesDifficulty`), which
-feeds the human-factors analysis.
-
-#### Write it
-
-After the `SituatedIn` connection:
-
-```sysml
-part tdaAttachProbe : TaskDifficultyAssessment {
-    @MemoIdentity { :>> label = "Difficulty of attaching the probe"; }
-    attribute :>> overallDifficulty = DemandLevelKind::low;
-    attribute :>> dexterityDemand = DemandLevelKind::moderate;
-    attribute :>> perceptualDemand = DemandLevelKind::low;
-    ref :>> userPopulation = clinician;
-    ref :>> useEnvironment = wardEnvironment;
-}
-connection : AssessesDifficulty connect tdaAttachProbe to wfSpotCheck.scNominal.attach;
-```
-
-#### Line by line
-
-```sysml
-part tdaAttachProbe : TaskDifficultyAssessment {
-```
-
-- **Notation.** A part usage.
-- **What it says.** There is an assessment of how hard attaching the probe is.
-- **Why.** Difficulty belongs to a step done by a user in an environment, not to the step alone: the same step is harder at night or for a trainee. The assessment is evidence-bearing, so it is an element of its own.
-
-```sysml
-@MemoIdentity { :>> label = "Difficulty of attaching the probe"; }
-```
-
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element it sits in; `:>> label = "…";` gives a value to an attribute the metadata declares.
-- **What it says.** Its display name.
-
-```sysml
-attribute :>> overallDifficulty = DemandLevelKind::low;
-attribute :>> dexterityDemand = DemandLevelKind::moderate;
-attribute :>> perceptualDemand = DemandLevelKind::low;
-```
-
-- **Notation.** Enumeration values: `minimal`, `low`, `moderate`, `high` or `extreme`.
-- **What it says.** Low overall, with a moderate need for dexterity.
-- **Why.** Each demand is rated separately because each points at a different design response: dexterity at the probe's shape, perception at the display.
-
-```sysml
-ref :>> userPopulation = clinician;
-ref :>> useEnvironment = wardEnvironment;
-```
-
-- **Notation.** Two references.
-- **What it says.** Assessed for the ward clinician, at the ward bedside.
-- **Why.** These are what make the rating meaningful.
-
-```sysml
-}
-```
-
-- **Notation.** Closes the assessment.
-
-```sysml
-connection : AssessesDifficulty connect tdaAttachProbe to wfSpotCheck.scNominal.attach;
-```
-
-- **Notation.** A typed connection; the target is a path to the nested step.
-- **What it says.** The assessment is of attaching the probe on the nominal path.
-- **Why.** It names the step usage, not the definition: on the poor-signal path the same step may be harder.
-
-### Step 5 · Two levels
-
-Everything so far is **level 1**: the clinical work, with no product and no
-numbers. It is the baseline every device is judged against. **Level 2** is the
-same work done with one product. Only there do steps carry numbers, and only
-there does a step reach the function the device performs, which is the link down
-to the [Functional](functional.md) layer.
-
-Each level-2 activity refines the level-1 step it carries out (`#refinement`),
-so several products can be compared step by step against one baseline.
-
-#### Write it
-
-After `private import memo::*;` at the top of the package:
-
-```sysml
-private import ModelingMetadata::*;
-```
-
-After the `AssessesDifficulty` connection:
-
-```sysml
-action fnMeasureSpO2 : SystemFunction {
-    @MemoIdentity { :>> label = "Measure oxygen saturation"; }
-}
-part oximeter : OximeterSystem {
-    @MemoIdentity { :>> label = "Pulse oximeter"; }
-    perform wfWithOximeter.scNominal.read;
-}
-allocate fnMeasureSpO2 to oximeter;
-use case ucCheckWithOximeter : OperationalUseCase {
-    @MemoIdentity { :>> providedId = "UC-2"; :>> label = "Check oxygenation with the oximeter"; }
-    subject :>> supportingSystem = oximeter;
-    actor clinicianActor = clinician;
-}
-part wfWithOximeter : OperationalWorkflow {
-    @MemoIdentity { :>> providedId = "WF-2"; :>> label = "Spot-check with the oximeter"; }
-    action scNominal : OperativeScenario {
-        action attach : AttachProbe {
-            attribute :>> expectedDuration = 10 [s];
-        }
-        action read : ReadSaturation {
-            attribute :>> expectedDuration = 15 [s];
-            perform fnMeasureSpO2;
-        }
-        first attach then read;
-    }
-}
-connection : RealizesUseCase connect wfWithOximeter to ucCheckWithOximeter;
-#refinement dependency wfWithOximeter::scNominal::attach to wfSpotCheck::scNominal::attach;
-#refinement dependency wfWithOximeter::scNominal::read to wfSpotCheck::scNominal::read;
-```
-
-#### Line by line
-
-```sysml
-private import ModelingMetadata::*;
-```
-
-- **Notation.** Imports SysML's `ModelingMetadata` library.
-- **What it says.** `#refinement` becomes available.
-- **Why.** `refinement` is defined there, not in MEMO.
-
-```sysml
-action fnMeasureSpO2 : SystemFunction {
-    @MemoIdentity { :>> label = "Measure oxygen saturation"; }
-}
-```
-
-- **Notation.** An action usage typed by MEMO's `SystemFunction`.
-- **What it says.** The device has a function, measuring oxygen saturation.
-- **Why.** A function belongs to the [Functional](functional.md) layer; it appears here only so a level-2 step can reach it.
-
-```sysml
-part oximeter : OximeterSystem {
-```
-
-- **Notation.** A part **usage** of the system definition from step 1.
-- **What it says.** There is the pulse oximeter.
-- **Why.** A use case's subject is bound to a usage; a definition cannot be bound.
-
-```sysml
-@MemoIdentity { :>> label = "Pulse oximeter"; }
-```
-
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element it sits in; `:>> label = "…";` gives a value to an attribute the metadata declares.
-- **What it says.** Its display name.
-
-```sysml
-perform wfWithOximeter.scNominal.read;
-```
-
-- **Notation.** The short `perform` form, fine because the oximeter performs one `read`.
-- **What it says.** The oximeter carries out the reading activity.
-- **Why.** A system-performed activity must perform the function behind it (CR-ONT-096); the `read` activity below does.
-
-```sysml
-}
-```
-
-- **Notation.** Closes the part.
-
-```sysml
-allocate fnMeasureSpO2 to oximeter;
-```
-
-- **Notation.** `allocate a to b`.
-- **What it says.** The oximeter carries out the function.
-- **Why.** A system function should be allocated somewhere (CR-MED-022).
-
-```sysml
-use case ucCheckWithOximeter : OperationalUseCase {
-```
-
-- **Notation.** A use case usage.
-- **What it says.** The same goal, pursued with the oximeter.
-- **Why.** `OperationalUseCase` is level 2; its subject must be a system (CR-ONT-093).
-
-```sysml
-@MemoIdentity { :>> providedId = "UC-2"; :>> label = "Check oxygenation with the oximeter"; }
-```
-
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element it sits in; `:>> label = "…";` gives a value to an attribute the metadata declares.
-- **What it says.** Its id and display name.
-
-```sysml
-subject :>> supportingSystem = oximeter;
-```
-
-- **Notation.** As in step 1.
-- **What it says.** The subject is the oximeter.
-
-```sysml
-actor clinicianActor = clinician;
-```
-
-- **Notation.** As in step 2.
-- **What it says.** The same clinician takes part.
-
-```sysml
-}
-```
-
-- **Notation.** Closes the use case.
-
-```sysml
-part wfWithOximeter : OperationalWorkflow {
-```
-
-- **Notation.** A part usage.
-- **What it says.** There is a level-2 workflow.
-- **Why.** `OperationalWorkflow` realizes an operational use case (CR-ONT-103).
-
-```sysml
-@MemoIdentity { :>> providedId = "WF-2"; :>> label = "Spot-check with the oximeter"; }
-```
-
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element it sits in; `:>> label = "…";` gives a value to an attribute the metadata declares.
-- **What it says.** Its id and display name.
-
-```sysml
-action scNominal : OperativeScenario {
-```
-
-- **Notation.** A scenario.
-- **What it says.** Its nominal path.
-
-```sysml
-action attach : AttachProbe {
-    attribute :>> expectedDuration = 10 [s];
-}
-```
-
-- **Notation.** `10 [s]` is a quantity: a number with its unit in brackets.
-- **What it says.** With this probe, attaching takes about ten seconds.
-- **Why.** A number belongs to one product, so it is allowed only at level 2; on a level-1 step it is reported (CR-ONT-094). As a quantity it can be summed into the workflow's duration.
-
-```sysml
-action read : ReadSaturation {
-    attribute :>> expectedDuration = 15 [s];
-```
-
-- **Notation.** As above.
-- **What it says.** Reading takes about fifteen seconds.
-
-```sysml
-perform fnMeasureSpO2;
-```
-
-- **Notation.** `perform` inside an action: the action carries out the function.
-- **What it says.** Reading the saturation, with the oximeter, is the device measuring it.
-- **Why.** The bridge to the functional layer. From a level-1 step it is reported (CR-ONT-097), because level 1 names no product.
-
-```sysml
-}
-```
-
-- **Notation.** Closes the activity.
-
-```sysml
-first attach then read;
-```
-
-- **Notation.** A succession.
-- **What it says.** The same order as level 1.
-
-```sysml
-}
-}
-```
-
-- **Notation.** Close the scenario and the workflow.
-
-```sysml
-connection : RealizesUseCase connect wfWithOximeter to ucCheckWithOximeter;
-```
-
-- **Notation.** As in step 1.
-- **What it says.** The level-2 workflow realizes the level-2 use case.
-
-```sysml
-#refinement dependency wfWithOximeter::scNominal::attach to wfSpotCheck::scNominal::attach;
-```
-
-- **Notation.** `dependency a to b` relates two elements named by qualified names (`::`); `#refinement` in front marks it as a refinement.
-- **What it says.** The level-2 attach refines the level-1 attach.
-- **Why.** This ties each activity to the baseline step, so products can be compared step by step.
-
-```sysml
-#refinement dependency wfWithOximeter::scNominal::read to wfSpotCheck::scNominal::read;
-```
-
-- **Notation.** As above.
-- **What it says.** The same for reading.
-
-| | Level 1 | Level 2 |
-|---|---|---|
-| Use case | `ClinicalUseCase`, subject an `OperationalEntity` | `OperationalUseCase`, subject a usage of your `System` |
-| Workflow | `ClinicalWorkflow` | `OperationalWorkflow` |
-| Numbers | none | `expectedDuration`, `plannedSuccessProbability`, scenario `likelihood` |
-| Functions | never performed | an activity `perform`s the function behind it |
-| Link | — | `#refinement` from each activity to its level-1 step |
-
-## Where it leads
-
-- **Down to [Functional](functional.md):** the functional layer answers this one.
-  A level-2 activity performs (`perform`) the function that carries it out, and
-  each activity refines its level-1 step (`#refinement`).
-- **Across to assurance:** a task is where a use error is committed
-  (`CommitsUseError`, [Human factors](human-factors.md)); risk items and threats
-  play out in scenarios (`HazardRelatedScenario`, `RealizedByScenario`); and a
-  validation case validates a use case or task (`Validates`,
-  [Verification and validation](verification-validation.md)).
-
-## Rules that check this layer
-
-Each was triggered deliberately on a model like this one to confirm `memo validate` reports it:
-
-| Mistake | Rule |
-|---|---|
-| a user need that names no user | CR-MED-024 |
-| clinical use case whose subject is a system | CR-ONT-093 |
-| number on a level-1 step | CR-ONT-094 |
-| system-performed activity that performs no function | CR-ONT-096 |
-| function performed from a level-1 step | CR-ONT-097 |
-| `likelihood` on a level-1 scenario | CR-ONT-099 |
-| step owned by the workflow instead of a scenario | CR-ONT-102 |
-| workflow realizing a use case of the other level | CR-ONT-103 |
-
-<details markdown="1">
-<summary><strong>The whole example</strong> (all five steps; compiles and validates)</summary>
-
-```sysml
-package layer_operational {
-    private import memo::*;
-    private import ModelingMetadata::*;
-
-    part def OximeterSystem specializes System;
-
-    part careTeam : OperationalEntity {
-        @MemoIdentity { :>> label = "Ward nursing team"; }
-    }
-    use case ucCheckOxygenation : ClinicalUseCase {
-        @MemoIdentity { :>> providedId = "UC-1"; :>> label = "Check a patient's oxygenation"; }
-        attribute :>> goalStatement = "Know whether the patient is adequately oxygenated.";
-        subject :>> supportingSystem = careTeam;
-        actor clinicianActor = clinician;
-        ref :>> useContext = generalWard;
-    }
-
-    action def AttachProbe specializes OperativeAction;
-    action def ReadSaturation specializes OperativeAction;
-    action def RepositionProbe specializes OperativeAction;
-
-    part wfSpotCheck : ClinicalWorkflow {
-        @MemoIdentity { :>> providedId = "WF-1"; :>> label = "Spot-check oxygenation"; }
-        ref :>> useContext = generalWard;
-        action scNominal : OperativeScenario {
-            @MemoIdentity { :>> label = "Reading obtained first time"; }
-            action attach : AttachProbe;
-            action read : ReadSaturation;
-            first attach then read;
-        }
-        action scPoorSignal : OperativeScenario {
-            @MemoIdentity { :>> label = "Poor signal, probe repositioned"; }
-            attribute :>> scenarioKind = ScenarioKind::alternate;
-            action attach : AttachProbe;
-            action reposition : RepositionProbe;
-            action read : ReadSaturation;
-            first attach then reposition;
-            first reposition then read;
-        }
-    }
-    connection : RealizesUseCase connect wfSpotCheck to ucCheckOxygenation;
-
-    part clinician : User {
-        @MemoIdentity { :>> label = "Ward clinician"; }
-        attribute :>> userPopulation = "registered nurses on general wards";
-        perform action attachFirstTime references wfSpotCheck.scNominal.attach;
-        perform action readFirstTime references wfSpotCheck.scNominal.read;
-    }
-    requirement needTrustworthyReading : Need {
-        @MemoIdentity { :>> providedId = "NEED-1"; :>> label = "Trustworthy oxygen reading"; }
-        attribute :>> needKind = NeedKind::clinicalUser;
-        doc /* A clinician needs an oxygen saturation reading they can act on. */
-    }
-    connection : HeldBy connect needTrustworthyReading to clinician;
-    connection : Motivates connect needTrustworthyReading to ucCheckOxygenation;
-
-    requirement intendedUse : IntendedUse {
-        @MemoIdentity { :>> label = "Intended use"; }
-        attribute :>> indication = "spot-check of functional oxygen saturation";
-        attribute :>> patientPopulation = "adults on general wards";
-    }
-    part capSpotMeasurement : OperationalCapability {
-        @MemoIdentity { :>> label = "Measure saturation at the bedside"; }
-    }
-    connection : RequiresCapability connect intendedUse to capSpotMeasurement;
-    connection : EnablesUseCase connect capSpotMeasurement to ucCheckOxygenation;
-
-    part generalWard : UseContext {
-        @MemoIdentity { :>> label = "General ward"; }
-        attribute :>> careSetting = "general hospital ward";
-        attribute :>> connectedUse = false;
-    }
-    part wardEnvironment : UseEnvironment {
-        @MemoIdentity { :>> label = "Ward bedside"; }
-        attribute :>> lighting = "normal ward lighting, dimmed at night";
-        attribute :>> noise = "moderate, frequent alarms nearby";
-    }
-    connection : SituatedIn connect generalWard to wardEnvironment;
-
-    part tdaAttachProbe : TaskDifficultyAssessment {
-        @MemoIdentity { :>> label = "Difficulty of attaching the probe"; }
-        attribute :>> overallDifficulty = DemandLevelKind::low;
-        attribute :>> dexterityDemand = DemandLevelKind::moderate;
-        attribute :>> perceptualDemand = DemandLevelKind::low;
-        ref :>> userPopulation = clinician;
-        ref :>> useEnvironment = wardEnvironment;
-    }
-    connection : AssessesDifficulty connect tdaAttachProbe to wfSpotCheck.scNominal.attach;
-
-    action fnMeasureSpO2 : SystemFunction {
-        @MemoIdentity { :>> label = "Measure oxygen saturation"; }
-    }
-    part oximeter : OximeterSystem {
-        @MemoIdentity { :>> label = "Pulse oximeter"; }
-        perform wfWithOximeter.scNominal.read;
-    }
-    allocate fnMeasureSpO2 to oximeter;
-    use case ucCheckWithOximeter : OperationalUseCase {
-        @MemoIdentity { :>> providedId = "UC-2"; :>> label = "Check oxygenation with the oximeter"; }
-        subject :>> supportingSystem = oximeter;
-        actor clinicianActor = clinician;
-    }
-    part wfWithOximeter : OperationalWorkflow {
-        @MemoIdentity { :>> providedId = "WF-2"; :>> label = "Spot-check with the oximeter"; }
-        action scNominal : OperativeScenario {
-            action attach : AttachProbe {
-                attribute :>> expectedDuration = 10 [s];
-            }
-            action read : ReadSaturation {
-                attribute :>> expectedDuration = 15 [s];
-                perform fnMeasureSpO2;
-            }
-            first attach then read;
-        }
-    }
-    connection : RealizesUseCase connect wfWithOximeter to ucCheckWithOximeter;
-    #refinement dependency wfWithOximeter::scNominal::attach to wfSpotCheck::scNominal::attach;
-    #refinement dependency wfWithOximeter::scNominal::read to wfSpotCheck::scNominal::read;
-}
-```
-
-</details>
-
-## In the running example
-
-In the temperature alarm, the ICU nurse is the user. *Monitor patient
-temperature* is the use case the nurse initiates, and *acknowledge alarm* is a
-high-criticality task inside the work of reviewing an alarm.
-
-```sysml
---8<-- "examples/temperature-alarm/model/catalog/temperature_alarm.sysml:operational"
-```
-
-The GPCA infusion pump shows the full shape: a workflow such as *manage active
-therapy* contains a nominal scenario and alternates such as *bolus request
-during lockout*. Read it [layer by layer](../layers/use-cases.md).
-
-<details markdown="1">
-<summary><strong>Every element and relationship in this layer</strong> (generated from <code>src/architecture/operational/</code>)</summary>
-
---8<-- "docs/ontology/_generated/operational.md"
-
-</details>
+The [operational walkthrough](../tutorials/architecture/operational/index.md) shows the SysML declarations and connections. Each element name in the tables links to its source definition.

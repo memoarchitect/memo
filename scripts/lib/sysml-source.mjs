@@ -94,7 +94,7 @@ const declarationBody = (source, match) => {
   return '';
 };
 
-const declarationPattern = /^\s*(abstract\s+)?(use case|part|item|action|requirement|verification|constraint|connection|interface|flow|allocation|port|attribute|viewpoint|view|metadata|enum|state|concern|occurrence|calc|analysis|case)\s+def\s+([A-Za-z_][A-Za-z0-9_]*)([^\n{;]*)/gm;
+const declarationPattern = /^\s*(abstract\s+)?(use case|part|item|action|requirement|verification|constraint|connection|interface|flow|allocation|port|attribute|viewpoint|view|metadata|enum|state|concern|occurrence|calc|analysis|case)\s+def\s+(?:<[^>\n]+>\s*)?([A-Za-z_][A-Za-z0-9_]*)([^\n{;]*)/gm;
 
 // The kinds of definition that relate two elements: their ends are the edge.
 export const RELATIONSHIP_KINDS = new Set(['connection def', 'interface def', 'flow def', 'allocation def']);
@@ -134,6 +134,7 @@ export const records = sourceFiles.map((path) => {
   const declarationNames = new Set(declarationMatches.map((match) => match[3]));
   const declarations = declarationMatches.map((match) => {
     const suffix = match[4].trim();
+    const shortName = match[0].match(/\bdef\s+<([^>]+)>/)?.[1];
     // Every supertype the declaration names after `:>` or `specializes`.
     const written = (suffix.match(/(?::>|specializes)\s+([^{;]+)/)?.[1] ?? '')
       .split(',').map((name) => name.trim().split(/\s+/)[0]).filter(Boolean);
@@ -146,11 +147,14 @@ export const records = sourceFiles.map((path) => {
     // Typed reference features (`ref name : Type`), and untyped ones (`ref name[1];`), which accept anything.
     const refs = [...body.matchAll(/^\s*ref\s+([A-Za-z_][A-Za-z0-9_]*)\s*(?::\s*([A-Za-z_][A-Za-z0-9_:]*)|\[[^\]]*\]\s*;|;)/gm)]
       .map(([, name, type]) => ({ name, type: type ? type.split('::').at(-1) : undefined }));
-    const enumValues = [...body.matchAll(/^\s*enum\s+([A-Za-z_][A-Za-z0-9_]*)\s*;/gm)].map((value) => value[1]);
+    const enumBody = body.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\//g, '');
+    const enumValues = [...enumBody.matchAll(/\benum\s+(?:'([^']+)'|([A-Za-z_][A-Za-z0-9_]*))\s*;/g)]
+      .map((value) => value[1] ?? value[2]);
     const declaration = {
       abstract: Boolean(match[1]),
       kind: `${match[2]} def`,
       name: match[3],
+      shortName,
       suffix,
       supertype,
       supertypes,
@@ -158,7 +162,7 @@ export const records = sourceFiles.map((path) => {
       relationEnds,
       refs,
       enumValues,
-      signature: `${match[1] ?? ''}${match[2]} def ${match[3]}${suffix ? ` ${suffix}` : ''}`.trim(),
+      signature: `${match[1] ?? ''}${match[2]} def ${shortName ? `<${shortName}> ` : ''}${match[3]}${suffix ? ` ${suffix}` : ''}`.trim(),
     };
     declaration.description = docOf(body)
       || precedingComment(source, match.index, declaration.name, declarationNames)

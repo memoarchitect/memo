@@ -1,19 +1,14 @@
 # Multidimensional Layers
 
-Use this example to keep one component as one record.
+The example uses one dose-limit checker in software, safety and cybersecurity views. The views select the same implementation element, so its requirements and verification links retain the same target in each presentation.
 
-- Start with one dose-limit checker.
-- Classify it as implementation architecture, safety-related, and cybersecurity-related.
-- Connect it to runtime and verification information.
-- Show the same element in different views instead of copying it.
+Its architecture classification identifies where it belongs in the design. Safety and cybersecurity concerns describe additional reasons to examine it. They do not require separate copies of the component.
 
 [Open the source model](https://github.com/memoarchitect/memo/tree/main/examples/multidimensional-layers).
 
-<!-- memo:reinforce -->
+<a id="where-this-sits-in-memo"></a>
 
-## Where this sits in MEMO
-
-Every tutorial is one slice of the same structure. This example uses these definitions, by the part of the ontology they come from:
+## Model coverage
 
 | Part of the ontology | Definitions it uses | Reference |
 | --- | --- | --- |
@@ -28,8 +23,4 @@ Every tutorial is one slice of the same structure. This example uses these defin
 
 **Native SysML relationships it uses:** `subject`, `satisfy`, `dependency`, `#refinement`, `expose`.
 
-**Architecture layers it does not populate:** operational, functional, realization. A MEMO project includes only the layers selected by its methodology. For a device modelled all the way through, see the [GPCA Pump case study](../case-studies/gpca/index.md).
-
-**Narrative treatment:** [Requirements and Architecture](../layers/requirements-architecture.md) · [Risk, Cybersecurity, and Assurance](../layers/risk-assurance.md).
-
-**Source model:** [`examples/multidimensional-layers`](https://github.com/memoarchitect/memo/tree/main/examples/multidimensional-layers)
+**Architecture layers it does not populate:** operational, functional, realization.

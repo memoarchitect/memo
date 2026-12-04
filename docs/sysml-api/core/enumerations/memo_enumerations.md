@@ -27,90 +27,90 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`LegendSourceKind`](#legendsourcekind) | `enum def` | Where a legend gets the value it colours by, when that value is not stored on the element at all but derived from the model. | — |
-| [`LegendScopeKind`](#legendscopekind) | `enum def` | What a legend colours. The values are SysML's own usage keywords, so a renderer matches an element's construct directly rather than translating a private vocabulary into one. | — |
-| [`ConcernKind`](#concernkind) | `enum def` | Controlled values for concern: `safety`, `usability`, `cybersecurity`, `performance`, `interoperability`, `reliability`, `privacy`, `regulatory`, `clinical`. | — |
-| [`RequirementSourceKind`](#requirementsourcekind) | `enum def` | Controlled values for requirement source: `stakeholderNeed`, `risk`, `designDecision`, `changeRequest`, `sourceDocument`, `extension`. | — |
-| [`NotificationPriorityKind`](#notificationprioritykind) | `enum def` | Notification/alarm priority as used by source requirement documents (e.g. CriSys GPCA REQ 59 action table: High/Med/Low). | — |
-| [`RequirementNotationKind`](#requirementnotationkind) | `enum def` | Controlled values for requirement notation: `freeText`, `ears`, `sophist`, `formalConstraint`. | — |
-| [`EarsPatternKind`](#earspatternkind) | `enum def` | Controlled values for ears pattern: `ubiquitous`, `eventDriven`, `stateDriven`, `optionalFeature`, `unwantedBehavior`, `complex`. | — |
-| [`ObligationKind`](#obligationkind) | `enum def` | Controlled values for obligation: `shall`, `should`, `will`. | — |
-| [`InterfaceKind`](#interfacekind) | `enum def` | Controlled values for interface: `data`, `control`, `analogSignal`, `digitalSignal`, `power`, `network`, `api`, `userInteraction`, `notification`, `logging`, `mechanical`, `fluidic`. | — |
-| [`SignalingKind`](#signalingkind) | `enum def` | Continuous value: the quantity IS the information (a 0.5-4.5 V sensor output, a 4-20 mA loop). Needs a range, accuracy and noise bound. | — |
-| [`PhysicalMediumKind`](#physicalmediumkind) | `enum def` | The physical medium a hardware connection runs over. | — |
-| [`PortCategoryKind`](#portcategorykind) | `enum def` | Sampled. The reader sees the most recent value; a missed deadline drops a sample and never blocks. | — |
-| [`FlowKind`](#flowkind) | `enum def` | Controlled values for flow: `information`, `command`, `status`, `telemetry`, `alarm`, `configuration`, `measurement`, `audit`, `power`. | — |
-| [`DirectionKind`](#directionkind) | `enum def` | Direction of a flow across a boundary. A port usage says `in` / `out` / `inout` natively, which is the language's own spelling and the only one a conforming tool reads.… | — |
-| [`CriticalityKind`](#criticalitykind) | `enum def` | Controlled values for criticality: `low`, `medium`, `high`, `catastrophic`. | — |
-| [`SafetyClassKind`](#safetyclasskind) | `enum def` | Controlled values for safety class: `none`, `A`, `B`, `C`. | — |
-| [`ComplexityKind`](#complexitykind) | `enum def` | Controlled values for complexity: `low`, `medium`, `high`, `complex`. | — |
-| [`LifecycleStateKind`](#lifecyclestatekind) | `enum def` | Controlled values for lifecycle state: `concept`, `development`, `released`, `maintenance`, `obsolete`. | — |
-| [`TestLevelKind`](#testlevelkind) | `enum def` | How much of the product a test exercises, and where it is carried out: the protocol of a verification case (FDA's recommended performance-testing information), not a record of a run. | — |
-| [`TestEnvironmentKind`](#testenvironmentkind) | `enum def` | Controlled values for test environment: `bench`, `inSilico`, `exVivo`, `cadaver`, `animal`, `clinical`. | — |
-| [`MemoVerificationMethodKind`](#memoverificationmethodkind) | `enum def` | Controlled values for memo verification method: `inspection`, `analytical`, `demonstration`, `test`, `simulation`, `formalProof`, `modelChecking`. | — |
-| [`RegulatoryRegimeKind`](#regulatoryregimekind) | `enum def` | The submission regime a model targets, and the regimes a standard has standing in. This is the axis that decides which clauses a model is required to claim: `required(model)` is the clauses of every standard whose `appliesToRegime` intersects the regimes the model's ModelMetho… | — |
-| [`ArtifactKind`](#artifactkind) | `enum def` | Controlled values for artifact: `plan`, `requirementSpecification`, `architectureDescription`, `softwareDesignDescription`, `riskRecord`, `traceMatrix`, `testProtocol`, `testReport`, `evidenceRecord`, `cybersecurityAssessment`, `threatModel`, `usabilityEngineeringReport`, `clinicalSafetyReport`, `failureModeEffectsAnalysis`, `soupList`, `designInputPlan`, `designOutputPlan`, `softwareDevelopmentPlan`, `labelingSpecification`, `designHistoryFileIndex`, `designChangeLog`. | — |
-| [`RiskControlKind`](#riskcontrolkind) | `enum def` | Controlled values for risk control: `inherentSafeDesign`, `protectiveMeasure`, `informationForSafety`, `alarm`, `interlock`, `monitoring`, `plausibilityCheck`. | — |
-| [`HazardTypeKind`](#hazardtypekind) | `enum def` | Controlled values for hazard type: `drugDeliveryError`, `energyExposure`, `informationError`, `mechanicalFailure`, `biologicalContamination`, `softwareAnomaly`, `useError`, `environmentalHazard`. | — |
-| [`CauseSourceKind`](#causesourcekind) | `enum def` | Cause-source categories for hazard causal trees. Mirrors the cause-source tables of the FDA GIIP hazard taxonomy (Zhang et al. 2010, Tables 2-9) and the section headings of the GIP Hazard Analysis v1.0 (Arney et al. 2009, section 2.4.1-2.4.8). | — |
-| [`PortDisplayKind`](#portdisplaykind) | `enum def` | Controlled values for port display: `everything`, `ports`, `hidden`. | — |
-| [`ConnectionDisplayKind`](#connectiondisplaykind) | `enum def` | Controlled values for connection display: `summary`, `everything`, `hidden`. | — |
-| [`DiagramViewKind`](#diagramviewkind) | `enum def` | Controlled values for diagram view: `general`, `interconnection`, `actionflow`, `statetransition`, `sequence`, `grid`, `browser`, `geometry`. | — |
-| [`DocumentViewKind`](#documentviewkind) | `enum def` | Controlled values for document view: `DHF`, `SDD`, `RMF`, `VV`, `architectureDescription`, `cybersecurityAssessment`, `threatModel`, `clinical`, `usability`. | — |
-| [`SchedulingPolicyKind`](#schedulingpolicykind) | `enum def` | Controlled values for scheduling policy: `nonRealTime`, `roundRobin`, `fixedPriorityPreemptive`, `rateMonotonic`, `deadlineMonotonic`, `EDF`. | — |
-| [`BehaviorPropertyKind`](#behaviorpropertykind) | `enum def` | Controlled values for behavior property: `stateInvariant`, `transitionRule`, `temporalProperty`, `safetyProperty`, `livenessProperty`, `assumption`, `guarantee`. | — |
-| [`InterfaceItemKind`](#interfaceitemkind) | `enum def` | Controlled values for interface item: `data`, `command`, `signal`, `material`, `energy`, `fluid`, `mechanicalForce`. | — |
-| [`PropertyLanguageKind`](#propertylanguagekind) | `enum def` | Controlled values for property language: `naturalLanguage`, `pseudoFormal`, `agreeLike`, `ltlLike`, `ctlLike`. | — |
-| [`RuleStrengthKind`](#rulestrengthkind) | `enum def` | Controlled values for rule strength: `optional`, `recommended`, `required`, `forbidden`. | — |
-| [`RulePredicateKind`](#rulepredicatekind) | `enum def` | Controlled values for rule predicate: `requireRelationship`, `conditionalRequireRelationship`, `requireAttribute`, `uniqueAttribute`, `cardinalityCheck`, `coverageCheck`. | — |
-| [`RuleSeverityKind`](#ruleseveritykind) | `enum def` | Controlled values for rule severity: `error`, `warning`, `info`. | — |
-| [`RuleCategoryKind`](#rulecategorykind) | `enum def` | Controlled values for rule category: `closure`, `coverage`, `lifecycle`, `crossLayer`, `quantitative`. | — |
-| [`RuleTailoringKind`](#ruletailoringkind) | `enum def` | How far a methodology may tailor a rule. `invariant` rules hold the ontology's own consistency and may only change in an ontology release; `assurance` and `methodology` rules may be disabled or replaced through an explicit RulePolicy carrying rationale and authority. | — |
-| [`RuleDomainKind`](#ruledomainkind) | `enum def` | Why a rule exists. `modelling` rules keep a model well formed whatever the product is. `medicalDevice` rules exist because a medical-device standard or guidance asks for the thing they check, and each should say which clause it enforces (`#EnforcesClause dependency from <rule>… | — |
-| [`RuleObligationKind`](#ruleobligationkind) | `enum def` | How firmly the rule's source asks for what it checks, separate from the severity a finding carries and from how far the rule may be tailored.… | — |
-| [`RuleFixKind`](#rulefixkind) | `enum def` | The one action a finding offers to clear itself, from those Architect has. A rule that names none offers to open the element. | — |
-| [`WorkspaceMembershipKind`](#workspacemembershipkind) | `enum def` | How a relation places elements in a workspace; see memo_core_relationships_workspace_membership. | — |
-| [`RuleDispositionKind`](#ruledispositionkind) | `enum def` | Controlled values for rule disposition: `enabled`, `disabled`, `replaced`. | — |
-| [`ScopeModeKind`](#scopemodekind) | `enum def` | Whether a methodology's inclusion lists are the whole selection or a deliberate subset. An empty list under `explicit` selects nothing; it never means "everything". `allAvailable` is the only way to say "all", and it is always deliberate.… | — |
-| [`WorkflowStageKind`](#workflowstagekind) | `enum def` | Controlled values for workflow stage: `context`, `requirements`, `behavior`, `architecture`, `interfaces`, `risk`, `verificationStage`, `evidence`, `documents`, `operational`, `functional`, `logical`, `physical`, `implementation`, `realization`, `humanFactors`, `security`, `release`. | — |
-| [`MethodLevelKind`](#methodlevelkind) | `enum def` | The level a method step is worked at: the system of systems, or one system. | — |
-| [`MethodAxisKind`](#methodaxiskind) | `enum def` | The two sides of the method map: the architecture, from intent to realization, and the assurance disciplines that work across every layer of it. | — |
-| [`ThreatCategoryKind`](#threatcategorykind) | `enum def` | Controlled values for threat category: `spoofing`, `tampering`, `repudiation`, `informationDisclosure`, `denialOfService`, `elevationOfPrivilege`, `privacyLoss`, `supplyChain`. | — |
-| [`CyberControlKind`](#cybercontrolkind) | `enum def` | Controlled values for cyber control: `prevent`, `detect`, `respond`, `recover`, `hardening`, `monitoring`, `authentication`, `authorization`, `encryption`, `integrityProtection`, `audit`, `updateMechanism`. | — |
-| [`AssetKind`](#assetkind) | `enum def` | Controlled values for asset: `data`, `credential`, `configuration`, `software`, `hardware`, `networkConnection`, `auditRecord`, `safetyCriticalFunction`. | — |
-| [`SecurityNeedKind`](#securityneedkind) | `enum def` | How much an asset needs confidentiality, integrity or availability protection. A rating, not prose, so assets can be compared and a rule can select the ones whose integrity need is high. | — |
-| [`ViewOutputKind`](#viewoutputkind) | `enum def` | Controlled values for view output: `diagram`, `table`, `matrix`, `documentSection`, `dashboard`. | — |
-| [`PresentationKind`](#presentationkind) | `enum def` | Controlled values for presentation: `blockDiagram`, `internalDiagram`, `activityDiagram`, `stateDiagram`, `riskTable`, `traceMatrix`, `narrativeSection`, `screenLayout`, `custom`. | — |
-| [`DeploymentKind`](#deploymentkind) | `enum def` | Controlled values for deployment: `native`, `containerized`, `cloudHosted`, `embedded`, `partitioned`. | — |
-| [`ContextSideKind`](#contextsidekind) | `enum def` | Which side of a system context diagram a participant belongs on. Animate and inanimate are kept apart because they are governed differently: a human participant carries training and use-error considerations (IEC 62366-1), an external system carries interface and interoperabili… | — |
-| [`ActorKind`](#actorkind) | `enum def` | Controlled values for actor: `patient`, `clinician`, `caregiver`, `technician`, `administrator`. | — |
-| [`ValidationMethodKind`](#validationmethodkind) | `enum def` | Controlled values for validation method: `clinicalTrial`, `summativeUsabilityTest`, `comparativeStudy`, `benchmarkTest`, `simulatedUse`. | — |
-| [`SOUPClassificationKind`](#soupclassificationkind) | `enum def` | Controlled values for soupclassification: `classA`, `classB`, `classC`, `unclassified`. | — |
-| [`OperationalEntityKind`](#operationalentitykind) | `enum def` | Controlled values for operational entity: `human`, `externalSystem`, `environmentalEntity`, `regulatoryBody`, `organization`, `device`, `informationArtifact`. | — |
-| [`FunctionalFlowKind`](#functionalflowkind) | `enum def` | Controlled values for functional flow: `nominal`, `error`, `degraded`, `alarm`, `startup`, `shutdown`, `calibration`. | — |
-| [`ProcessingNodeKind`](#processingnodekind) | `enum def` | Controlled values for processing node: `microcontroller`, `FPGA`, `SoC`, `gateway`, `cloudServer`, `edgeDevice`, `DSP`. | — |
-| [`FailureModeKind`](#failuremodekind) | `enum def` | Controlled values for failure mode: `lossOfFunction`, `degradedFunction`, `unintendedFunction`, `intermittentFunction`, `prematureFunction`, `delayedFunction`. | — |
-| [`FailureEffectLevelKind`](#failureeffectlevelkind) | `enum def` | Controlled values for failure effect level: `local`, `nextHigher`, `endEffect`. | — |
-| [`FailureCauseCategoryKind`](#failurecausecategorykind) | `enum def` | Controlled values for failure cause category: `design`, `manufacturing`, `material`, `wear`, `misuse`, `environmental`, `software`. | — |
-| [`SeverityKind`](#severitykind) | `enum def` | Controlled values for severity: `negligible`, `minor`, `serious`, `critical`, `catastrophic`. | — |
-| [`ProbabilityKind`](#probabilitykind) | `enum def` | Qualitative likelihood of occurrence (ISO 14971 / AAMI TIR style Likert scale), used wherever a hazard, failure, or fault-tree event carries a qualitative occurrence estimate rather than a measured rate. | — |
-| [`DetectionKind`](#detectionkind) | `enum def` | Qualitative ability to detect a failure/threat before it causes harm — used for FMEA detection ratings and cybersecurity detectability. | — |
-| [`RiskAcceptabilityKind`](#riskacceptabilitykind) | `enum def` | ISO 14971 clause 3.14/8 risk acceptability decision. | — |
-| [`DetectionMethodKind`](#detectionmethodkind) | `enum def` | Controlled values for detection method: `inspection`, `testing`, `monitoring`, `alarm`, `userReport`, `selfDiagnostic`, `periodicMaintenance`. | — |
-| [`FMEAActionKind`](#fmeaactionkind) | `enum def` | Controlled values for fmeaaction: `designChange`, `processChange`, `verificationActivity`, `labeling`, `training`, `monitoring`. | — |
-| [`FaultTreeEventKind`](#faulttreeeventkind) | `enum def` | Controlled values for fault tree event: `topEvent`, `intermediateEvent`, `basicEvent`, `undevelopedEvent`, `houseEvent`, `externalEvent`, `conditionalEvent`. | — |
-| [`FaultTreeGateKind`](#faulttreegatekind) | `enum def` | Controlled values for fault tree gate: `andGate`, `orGate`, `kOfNGate`, `xorGate`, `inhibitGate`, `priorityAndGate`. | — |
-| [`DesignDecisionStatusKind`](#designdecisionstatuskind) | `enum def` | Controlled values for design decision status: `proposed`, `accepted`, `superseded`, `rejected`. | — |
-| [`RiskControlImplementationKind`](#riskcontrolimplementationkind) | `enum def` | Controlled values for risk control implementation: `hardwareDesign`, `softwareDesign`, `labeling`, `training`, `proceduralControl`. | — |
-| [`ActionKind`](#actionkind) | `enum def` | Controlled values for action: `transform`, `validate`, `route`, `store`, `present`, `actuate`, `sense`, `compute`, `filtering`, `encrypt`, `authenticate`. | — |
-| [`MessageKind`](#messagekind) | `enum def` | Controlled values for message: `synchronous`, `asynchronous`, `reply`, `create`, `destroy`, `timeout`. | — |
-| [`TimingConstraintKind`](#timingconstraintkind) | `enum def` | Controlled values for timing constraint: `deadline`, `period`, `jitter`, `latency`, `separation`, `burstInterval`. | — |
-| [`HAZOPGuideWordKind`](#hazopguidewordkind) | `enum def` | Controlled values for hazopguide word: `no`, `more`, `less`, `asWellAs`, `partOf`, `reverse`, `other`, `early`, `late`, `before`, `subsequent`. | — |
-| [`ChangeTypeKind`](#changetypekind) | `enum def` | Controlled values for change type: `corrective`, `preventive`, `enhancement`, `regulatoryDriven`. | — |
-| [`UseErrorCategoryKind`](#useerrorcategorykind) | `enum def` | Controlled values for use error category: `perception`, `cognition`, `actionCategory`, `memoryRecall`. | — |
-| [`CommentStatusKind`](#commentstatuskind) | `enum def` | Lifecycle of a review remark on a model element. `rejected` is a closed state with a stated reason, not a deletion: a design review that considered a point and declined it is a record the DHF wants to keep. | — |
+| Name | SysML kind |
+| --- | --- |
+| [`LegendSourceKind`](#legendsourcekind) | `enum def` |
+| [`LegendScopeKind`](#legendscopekind) | `enum def` |
+| [`ConcernKind`](#concernkind) | `enum def` |
+| [`RequirementSourceKind`](#requirementsourcekind) | `enum def` |
+| [`NotificationPriorityKind`](#notificationprioritykind) | `enum def` |
+| [`RequirementNotationKind`](#requirementnotationkind) | `enum def` |
+| [`EarsPatternKind`](#earspatternkind) | `enum def` |
+| [`ObligationKind`](#obligationkind) | `enum def` |
+| [`InterfaceKind`](#interfacekind) | `enum def` |
+| [`SignalingKind`](#signalingkind) | `enum def` |
+| [`PhysicalMediumKind`](#physicalmediumkind) | `enum def` |
+| [`PortCategoryKind`](#portcategorykind) | `enum def` |
+| [`FlowKind`](#flowkind) | `enum def` |
+| [`DirectionKind`](#directionkind) | `enum def` |
+| [`CriticalityKind`](#criticalitykind) | `enum def` |
+| [`SafetyClassKind`](#safetyclasskind) | `enum def` |
+| [`ComplexityKind`](#complexitykind) | `enum def` |
+| [`LifecycleStateKind`](#lifecyclestatekind) | `enum def` |
+| [`TestLevelKind`](#testlevelkind) | `enum def` |
+| [`TestEnvironmentKind`](#testenvironmentkind) | `enum def` |
+| [`MemoVerificationMethodKind`](#memoverificationmethodkind) | `enum def` |
+| [`RegulatoryRegimeKind`](#regulatoryregimekind) | `enum def` |
+| [`ArtifactKind`](#artifactkind) | `enum def` |
+| [`RiskControlKind`](#riskcontrolkind) | `enum def` |
+| [`HazardTypeKind`](#hazardtypekind) | `enum def` |
+| [`CauseSourceKind`](#causesourcekind) | `enum def` |
+| [`PortDisplayKind`](#portdisplaykind) | `enum def` |
+| [`ConnectionDisplayKind`](#connectiondisplaykind) | `enum def` |
+| [`DiagramViewKind`](#diagramviewkind) | `enum def` |
+| [`DocumentViewKind`](#documentviewkind) | `enum def` |
+| [`SchedulingPolicyKind`](#schedulingpolicykind) | `enum def` |
+| [`BehaviorPropertyKind`](#behaviorpropertykind) | `enum def` |
+| [`InterfaceItemKind`](#interfaceitemkind) | `enum def` |
+| [`PropertyLanguageKind`](#propertylanguagekind) | `enum def` |
+| [`RuleStrengthKind`](#rulestrengthkind) | `enum def` |
+| [`RulePredicateKind`](#rulepredicatekind) | `enum def` |
+| [`RuleSeverityKind`](#ruleseveritykind) | `enum def` |
+| [`RuleCategoryKind`](#rulecategorykind) | `enum def` |
+| [`RuleTailoringKind`](#ruletailoringkind) | `enum def` |
+| [`RuleDomainKind`](#ruledomainkind) | `enum def` |
+| [`RuleObligationKind`](#ruleobligationkind) | `enum def` |
+| [`RuleFixKind`](#rulefixkind) | `enum def` |
+| [`WorkspaceMembershipKind`](#workspacemembershipkind) | `enum def` |
+| [`RuleDispositionKind`](#ruledispositionkind) | `enum def` |
+| [`ScopeModeKind`](#scopemodekind) | `enum def` |
+| [`WorkflowStageKind`](#workflowstagekind) | `enum def` |
+| [`MethodLevelKind`](#methodlevelkind) | `enum def` |
+| [`MethodAxisKind`](#methodaxiskind) | `enum def` |
+| [`ThreatCategoryKind`](#threatcategorykind) | `enum def` |
+| [`CyberControlKind`](#cybercontrolkind) | `enum def` |
+| [`AssetKind`](#assetkind) | `enum def` |
+| [`SecurityNeedKind`](#securityneedkind) | `enum def` |
+| [`ViewOutputKind`](#viewoutputkind) | `enum def` |
+| [`PresentationKind`](#presentationkind) | `enum def` |
+| [`DeploymentKind`](#deploymentkind) | `enum def` |
+| [`ContextSideKind`](#contextsidekind) | `enum def` |
+| [`ActorKind`](#actorkind) | `enum def` |
+| [`ValidationMethodKind`](#validationmethodkind) | `enum def` |
+| [`SOUPClassificationKind`](#soupclassificationkind) | `enum def` |
+| [`OperationalEntityKind`](#operationalentitykind) | `enum def` |
+| [`FunctionalFlowKind`](#functionalflowkind) | `enum def` |
+| [`ProcessingNodeKind`](#processingnodekind) | `enum def` |
+| [`FailureModeKind`](#failuremodekind) | `enum def` |
+| [`FailureEffectLevelKind`](#failureeffectlevelkind) | `enum def` |
+| [`FailureCauseCategoryKind`](#failurecausecategorykind) | `enum def` |
+| [`SeverityKind`](#severitykind) | `enum def` |
+| [`ProbabilityKind`](#probabilitykind) | `enum def` |
+| [`DetectionKind`](#detectionkind) | `enum def` |
+| [`RiskAcceptabilityKind`](#riskacceptabilitykind) | `enum def` |
+| [`DetectionMethodKind`](#detectionmethodkind) | `enum def` |
+| [`FMEAActionKind`](#fmeaactionkind) | `enum def` |
+| [`FaultTreeEventKind`](#faulttreeeventkind) | `enum def` |
+| [`FaultTreeGateKind`](#faulttreegatekind) | `enum def` |
+| [`DesignDecisionStatusKind`](#designdecisionstatuskind) | `enum def` |
+| [`RiskControlImplementationKind`](#riskcontrolimplementationkind) | `enum def` |
+| [`ActionKind`](#actionkind) | `enum def` |
+| [`MessageKind`](#messagekind) | `enum def` |
+| [`TimingConstraintKind`](#timingconstraintkind) | `enum def` |
+| [`HAZOPGuideWordKind`](#hazopguidewordkind) | `enum def` |
+| [`ChangeTypeKind`](#changetypekind) | `enum def` |
+| [`UseErrorCategoryKind`](#useerrorcategorykind) | `enum def` |
+| [`CommentStatusKind`](#commentstatuskind) | `enum def` |
 
 ## LegendSourceKind
 
@@ -600,7 +600,7 @@ enum def InterfaceItemKind
 
 | Property | Value |
 | --- | --- |
-| Description | Controlled values for interface item: `data`, `command`, `signal`, `material`, `energy`, `fluid`, `mechanicalForce`. |
+| Description | Controlled values for interface item: `data`, `command`, `signal`, `event`, `material`, `energy`, `fluid`, `mechanicalForce`. |
 | Kind | `enum def` |
 | Abstract | No |
 | Specializes | — |

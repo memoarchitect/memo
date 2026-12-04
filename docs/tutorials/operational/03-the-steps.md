@@ -9,9 +9,8 @@ reading, and, when the signal is poor, reposition the probe. Some steps appear
 in more than one path through the work.
 
 Define each step **once**, as an action definition, and use it wherever it
-happens. This is the second kind of definition you write yourself (the first
-was your `System`): MEMO gives you `OperativeAction`, and your steps are kinds
-of it.
+happens. You wrote your own `System` definition earlier.
+Now you write step definitions that specialize MEMO's `OperativeAction`.
 
 ## Write it
 
@@ -37,7 +36,6 @@ action def RepositionProbe specializes OperativeAction {
 
 ## Line by line
 
-Each line or small group from the code above: its notation, what it says, and why it is written that way. Symbols are collected in [Reading the notation](../hardware/00-reading-the-notation.md).
 
 ```sysml
 action def AttachProbe specializes OperativeAction {
@@ -45,7 +43,9 @@ action def AttachProbe specializes OperativeAction {
 
 - **Notation.** `action def` declares an action **definition**. `specializes` makes it a kind of `OperativeAction`. Definitions are PascalCase.
 - **What it says.** "Attach the probe" is a kind of operational step.
-- **Why.** A definition, not a usage, because the step will occur in several scenarios. Each occurrence will be its own usage of this definition, so evidence, timing and who performs it can differ per occurrence while what the step *is* is said once.
+- **Why.** A definition, not a usage, because the step will occur in several scenarios. Each occurrence uses the same definition but has its own usage.
+Evidence, timing and performer can differ by occurrence.
+The definition states what the step *is* once.
 
 ```sysml
 @MemoIdentity { :>> label = "Attach the probe"; }
@@ -53,7 +53,8 @@ action def AttachProbe specializes OperativeAction {
 
 - **Notation.** Identity metadata, label only.
 - **What it says.** Its display name.
-- **Why.** A definition only needs a name; give an id to the usages your process tracks, such as a step that a test or a critical-task analysis points at.
+- A definition needs only a name.
+  Add an id to usages that your process tracks, such as a step referenced by a test or critical-task analysis.
 
 ```sysml
 doc /* Place the probe on a finger with good perfusion. */

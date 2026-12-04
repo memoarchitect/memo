@@ -8,9 +8,7 @@ A weak photodiode signal can make a hypoxic patient read as normal. That is a
 hazard, and the risk file has to show where it comes from, what it can lead to,
 and what controls it.
 
-There is no "hazard of a function" relation in MEMO. A function is a behaviour,
-and a behaviour causes nothing. The hazard reaches the function along three
-paths, each of which says something true:
+There is no "hazard of a function" relation in MEMO. A function describes intended behavior; it does not by itself identify a failure or exposure condition. The model connects the hazard analysis to that function through the following relationships:
 
 1. **Where it comes from.** A *part* has a failure mode, and the failure mode
    causes the hazard.
@@ -91,7 +89,6 @@ Then the risk content, after `satisfy reqSpO2Accuracy`:
 
 ## Line by line
 
-Each line or small group from the snippet above, with its notation, what it says, and why it is written that way. The symbols are collected in [Reading the notation](00-reading-the-notation.md).
 
 ```sysml
 action fnCheckSignalQuality : ComponentFunction {
@@ -101,7 +98,7 @@ action fnCheckSignalQuality : ComponentFunction {
 
 - **Notation.** A new step, written inside `fnMeasureSpO2` after `fnSenseLight`.
 - **What it says.** Measuring SpO2 also includes checking the signal quality.
-- **Why.** The risk control below has to be carried out by something the design does. Adding it as a step of the existing function puts the safety behaviour inside the chain it protects.
+- **Why.** The risk control below has to be carried out by something the design does. Adding it as a step of the existing function puts the safety behavior inside the chain it protects.
 
 ```sysml
 first fnSenseLight then fnCheckSignalQuality;
@@ -125,13 +122,13 @@ item hzFalseNormalReading : Hazard {
 
 - **Notation.** `item` declares an item usage: something that exists or passes through, but is not a structural part of the design.
 - **What it says.** There is a hazard: a falsely normal SpO2 reading.
-- **Why.** A hazard is not built into the device, so it is not a `part`, and it is not a behaviour, so not an `action`. MEMO makes the risk elements `item`s so the risk relations can require a risk element at their ends and reject anything else.
+- **Why.** A hazard is not built into the device, so it is not a `part`, and it is not a behavior, so not an `action`. MEMO makes the risk elements `item`s so the risk relations can require a risk element at their ends and reject anything else.
 
 ```sysml
 @MemoIdentity { :>> providedId = "HAZ-1"; :>> label = "Falsely normal SpO2 reading"; }
 ```
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element whose body it is in. Inside it, `:>> providedId = "…";` gives a value (`=`) to an attribute the metadata already declares (`:>>`, "redefines"); each assignment ends with `;`.
+- [Identity notation](00-reading-the-notation.md).
 - **What it says.** This element's engineering id and the name people read.
 
 ```sysml
@@ -198,13 +195,15 @@ item fmPhotodiodeDegraded : FailureMode {
 
 - **Notation.** An item.
 - **What it says.** There is a failure mode: the photodiode signal degrades.
-- **Why.** This is where the hazard comes from. MEMO has no "hazard of a function" relation, because a function is a behaviour and a behaviour causes nothing; a **part** fails, and its failure mode causes the hazard.
+- **Why.** This is where the hazard comes from. MEMO has no "hazard of a function" relation.
+Its hazard chain describes a **part** that fails and a failure mode that causes the hazard.
+A function is a behavior, not the failing part.
 
 ```sysml
 @MemoIdentity { :>> providedId = "FM-1"; :>> label = "Photodiode signal degraded"; }
 ```
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element whose body it is in. Inside it, `:>> providedId = "…";` gives a value (`=`) to an attribute the metadata already declares (`:>>`, "redefines"); each assignment ends with `;`.
+- [Identity notation](00-reading-the-notation.md).
 - **What it says.** This element's engineering id and the name people read.
 
 ```sysml
@@ -257,13 +256,15 @@ part rcSignalQualityCheck : RiskControlMeasure {
 
 - **Notation.** A part usage.
 - **What it says.** There is a risk control: withhold the reading when the signal is poor.
-- **Why.** A risk control is a `part`, not an `item`, because it is something the design has and that can be verified; MEMO's rule CR-MED-003 requires every risk control to be verified (ISO 14971 7.2).
+- A risk control is a `part` because the design has it and verification can check it.
+  It is not an `item`.
+  CR-MED-003 requires verification of every risk control (ISO 14971 7.2).
 
 ```sysml
 @MemoIdentity { :>> providedId = "RC-1"; :>> label = "Withhold reading on poor signal"; }
 ```
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element whose body it is in. Inside it, `:>> providedId = "…";` gives a value (`=`) to an attribute the metadata already declares (`:>>`, "redefines"); each assignment ends with `;`.
+- [Identity notation](00-reading-the-notation.md).
 - **What it says.** This element's engineering id and the name people read.
 
 ```sysml
@@ -280,7 +281,7 @@ attribute :>> implementationKind = RiskControlImplementationKind::hardwareDesign
 
 - **Notation.** An enumeration value.
 - **What it says.** It is realized in hardware.
-- **Why.** The check runs in the front-end hardware, not in software or in the labelling.
+- **Why.** The check runs in the front-end hardware, not in software or in the labeling.
 
 ```sysml
 }
@@ -304,7 +305,8 @@ connection : ControlImplementedBy connect rcSignalQualityCheck to fnMeasureSpO2.
 
 - **Notation.** A typed connection.
 - **What it says.** The signal-quality function puts the control into effect.
-- **Why.** This is the link from the risk file into the functional design: the control is not just a promise, it is a step the device performs.
+- This links the risk file to the functional design.
+  The implementing function identifies where the design is intended to provide the control.
 
 ```sysml
 requirement reqWithholdOnPoorSignal : Requirement {
@@ -333,15 +335,17 @@ satisfy reqWithholdOnPoorSignal by fnMeasureSpO2.fnCheckSignalQuality;
 
 - **Notation.** As in lesson 9.
 - **What it says.** The signal-quality function meets the safety requirement.
-- **Why.** So the hazard reaches the function along three true paths: the control is implemented by it, the safety requirement is satisfied by it, and the failure that started it all is in a part it runs on.
+- The hazard reaches the function through three paths.
+  The function implements the control and satisfies the safety requirement.
+  The initiating failure occurs in a part that runs the function.
 
 ## Good to know
 
 !!! note "What the validator checks here"
-    A hazard with no control, a hazard that reaches no hazardous situation, and
-    a `Causes` that starts at a function are all reported. The control itself
-    must be verified too, so after this lesson `memo validate` reports the
-    unverified risk control as well as the unverified function from lesson 8.
+    The validator reports a hazard with no control.
+    It also reports a hazard without a hazardous situation.
+    A `Causes` link starting at a function is an error. The control also needs verification.
+After this lesson, `memo validate` reports both the unverified control and the unverified function from lesson 8.
     Lesson 12 clears both.
 
 ## The model so far

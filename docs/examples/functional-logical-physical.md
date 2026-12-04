@@ -1,19 +1,14 @@
 # Functional, Logical, Physical
 
-Use this example to see that realization is a graph, not a pipeline.
+A pressure-limiting function is allocated to a logical protection component. That component has both a software realization and a mechanical realization. The example shows how one required behavior can depend on more than one implementation technology.
 
-- An operational activity needs a pressure-limiting function.
-- The function is allocated to a logical pressure-protection element.
-- The same logical element is realized by software and a mechanical part.
-- Follow the typed links instead of assuming every function becomes software.
+Start with the operational activity and follow its function allocation. Then inspect the `RealizedBy` links to the software and mechanical part. The separate declarations preserve the distinction between required behavior, assigned responsibility and selected implementation.
 
 [Open the source model](https://github.com/memoarchitect/memo/tree/main/examples/functional-logical-physical).
 
-<!-- memo:reinforce -->
+<a id="where-this-sits-in-memo"></a>
 
-## Where this sits in MEMO
-
-Every tutorial is one slice of the same structure. This example uses these definitions, by the part of the ontology they come from:
+## Model coverage
 
 | Part of the ontology | Definitions it uses | Reference |
 | --- | --- | --- |
@@ -30,8 +25,4 @@ Every tutorial is one slice of the same structure. This example uses these defin
 
 **Native SysML relationships it uses:** `subject`, `perform`, `allocate`, `satisfy`, `expose`.
 
-**Architecture layers it does not populate:** realization. A MEMO project includes only the layers selected by its methodology. For a device modelled all the way through, see the [GPCA Pump case study](../case-studies/gpca/index.md).
-
-**Narrative treatment:** [Context and Use](../layers/context.md) · [Functional Analysis](../layers/operations-system.md) · [Requirements and Architecture](../layers/requirements-architecture.md).
-
-**Source model:** [`examples/functional-logical-physical`](https://github.com/memoarchitect/memo/tree/main/examples/functional-logical-physical)
+**Architecture layers it does not populate:** realization.

@@ -1,13 +1,12 @@
 # Use a source checkout
 
-Register the MEMO repository's `src/` directory as a library source in your
-SysML v2 editor. Use this route when you are contributing to MEMO, or when you
-want to read the definitions alongside the model you are writing against them.
+Use a source checkout when you contribute to MEMO or need to read its definitions alongside your model.
+Register the repository's `src/` directory as a library source in your SysML v2 editor.
 
 ## 1. Obtain the library source
 
-Use a local checkout of the [`memo`](https://github.com/memoarchitect/memo)
-repository and keep its `src/` directory intact. That directory is the MEMO
+1. Obtain a local checkout of the [`memo`](https://github.com/memoarchitect/memo) repository.
+2. Keep its `src/` directory intact. That directory is the MEMO
 source library; `src/memo_namespaces.sysml` declares its public entry point.
 
 ```text
@@ -31,13 +30,13 @@ project so it can resolve the MEMO source directory as a library.
 
 !!! warning "Do not copy MEMO definitions into your device model"
 
-    Copying makes upgrades and traceability harder, and it produces exactly the
-    duplicate-element problem the ontology is designed to prevent. Reference
-    the library; do not vendor its contents into your packages.
+    Reference the library instead of copying its definitions into your packages.
+    Copies make upgrades and traceability harder and create duplicate elements.
 
 ## 3. Confirm one import
 
-Create a small scratch file in your model and add the public import:
+1. Create a scratch file in your model.
+2. Add the public import:
 
 ```sysml
 package import_check {
@@ -51,9 +50,9 @@ If `User` resolves without an error, your model can use MEMO.
 
 ## Pinning
 
-A checkout is pinned by its commit. If several people work against the same
-model, agree on a commit or tag and record it, because `main` moves and — until
-1.0 — names may change between releases without migration support.
+A checkout is pinned by its commit. If several people use the same model, agree on a commit or tag.
+Record that revision.
+`main` changes, and names may change without migration support before 1.0.
 
 For a pinned dependency with a lock file instead, use
 [the npm route](npm.md).

@@ -31,24 +31,25 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`ChangeRequest`](#changerequest) | `part def` | Change request definition specializing `MemoPart`. | `MemoPart` |
-| [`ConfigurationItem`](#configurationitem) | `part def` | Configuration item definition specializing `MemoPart`. | `MemoPart` |
-| [`ReleaseRecord`](#releaserecord) | `part def` | Release record definition specializing `MemoPart`. | `MemoPart` |
-| [`ReleaseOf`](#releaseof) | `metadata def` | `#ReleaseOf dependency from <record> to <item definition>;` The record is a release of this item. One record, one item. | `MemoTypedDependency` |
-| [`Contains`](#contains) | `metadata def` | `#Contains dependency from <record> to <record>, <record>;` The release pins these releases: a system of systems version its systems, a system release its components. | `MemoTypedDependency` |
-| [`Implements`](#implements) | `metadata def` | `#Implements dependency from <record> to <interface record>;` The release implements this revision of an interface. | `MemoTypedDependency` |
-| [`VerifiedByCase`](#verifiedbycase) | `metadata def` | `#VerifiedByCase dependency from <record> to <verification case>;` The case that verified, or for a system of systems version validated, this release. `verifiedBy` is taken by the native relation from a requirement to its case. | `MemoTypedDependency` |
-| [`AffectsRelease`](#affectsrelease) | `metadata def` | `#AffectsRelease dependency from <change request> to <record>;` The release a change request is raised against. | `MemoTypedDependency` |
-| [`RegulatedDevice`](#regulateddevice) | `part def` | Regulated device definition specializing `MemoPart`. | `MemoPart` |
-| [`Covers`](#covers) | `metadata def` | `#Covers dependency from <device>, to <record>, <record>;` The approval covers these system releases. | `MemoTypedDependency` |
-| [`IntendedUseOf`](#intendeduseof) | `metadata def` | `#IntendedUseOf dependency from <intended use> to <device>;` The intended use (a requirement) states what this device is for. | `MemoTypedDependency` |
-| [`UsedWith`](#usedwith) | `metadata def` | `#UsedWith dependency from <device> to <device>, <device>;` The device is used with these regulated devices (compatible devices and approved accessories). | `MemoTypedDependency` |
-| [`Project`](#project) | `part def` | Project definition specializing `MemoPart`. | `MemoPart` |
-| [`Feeds`](#feeds) | `metadata def` | `#Feeds dependency from <project> to <record>, <record>;` The project's work is in these releases. | `MemoTypedDependency` |
-| [`IntroducedBy`](#introducedby) | `metadata def` | `#IntroducedBy dependency from <variant> to <project>;` The project that introduced this variant. | `MemoTypedDependency` |
-| [`Changes`](#changes) | `connection def` | Typed relationship from `ChangeRequest` to `MemoPart`. | `MemoRelationship` |
+| Name | SysML kind |
+| --- | --- |
+| [`ChangeRequest`](#changerequest) | `part def` |
+| [`ConfigurationItem`](#configurationitem) | `part def` |
+| [`ReleaseRecord`](#releaserecord) | `part def` |
+| [`ReleaseOf`](#releaseof) | `metadata def` |
+| [`Contains`](#contains) | `metadata def` |
+| [`Implements`](#implements) | `metadata def` |
+| [`VerifiedByCase`](#verifiedbycase) | `metadata def` |
+| [`AffectsRelease`](#affectsrelease) | `metadata def` |
+| [`RegulatedDevice`](#regulateddevice) | `part def` |
+| [`Covers`](#covers) | `metadata def` |
+| [`IntendedUseOf`](#intendeduseof) | `metadata def` |
+| [`UsedWith`](#usedwith) | `metadata def` |
+| [`Project`](#project) | `part def` |
+| [`Feeds`](#feeds) | `metadata def` |
+| [`IntroducedBy`](#introducedby) | `metadata def` |
+| [`Changes`](#changes) | `connection def` |
+| [`ChangesMetadata`](#changesmetadata) | `metadata def` |
 
 ## ChangeRequest
 
@@ -287,6 +288,21 @@ connection def Changes :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_artifacts_configuration_management` |
+
+
+## ChangesMetadata
+
+```sysml
+metadata def <changes> ChangesMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Changes metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_artifacts_configuration_management` |
 
 

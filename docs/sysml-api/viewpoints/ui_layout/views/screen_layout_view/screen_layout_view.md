@@ -30,9 +30,9 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`MemoScreenLayoutView`](#memoscreenlayoutview) | `view def` | Memo screen layout view definition specializing `MemoDiagramView`. | `MemoDiagramView` |
+| Name | SysML kind |
+| --- | --- |
+| [`MemoScreenLayoutView`](#memoscreenlayoutview) | `view def` |
 
 ## MemoScreenLayoutView
 

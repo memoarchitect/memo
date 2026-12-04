@@ -1,10 +1,6 @@
 # Temperature Alarm: a small, complete model
 
-This page explains the Temperature Alarm SysML model. It is not a list of
-things to model. Follow the code and the relationships to see the whole safety
-argument: a nurse monitors a patient, the device detects a deviation, the
-alarm supports a critical task, a foreseeable use error creates a hazard, and
-a design control is checked with evidence.
+The Temperature Alarm example models a nurse responding to an abnormal reading. It connects the detection function and display to the acknowledgement task, a possible use error and its risk control. The excerpts below explain how those records refer to the same task and design.
 
 | File | Role |
 | --- | --- |
@@ -31,10 +27,9 @@ flowchart LR
 ## Clinical purpose and human work
 
 The use case states the clinical goal once, and the nurse is its `actor`, the
-native SysML way to say who pursues a use case. The acknowledgement activity
-contains the task where the risk sits: `taskAckAlarm` is an `OperativeAction`
-with `criticality` high, and it states its goal, the harm if it fails, and how
-serious that harm is. A critical task is an operative action marked that way,
+native SysML way to say who pursues a use case. The acknowledgement activity contains the safety-relevant task.
+`taskAckAlarm` is an `OperativeAction` with high `criticality`.
+It states its goal, possible harm on failure and the harm's severity. A critical task is an operative action marked that way,
 not a separate kind of element.
 
 ```sysml
@@ -62,10 +57,12 @@ functional claim.
 
 The alarm banner is an element of the bedside display. It triggers the
 acknowledge action, and the display supports the nurse's task with a native
-`dependency`. The connections that follow form the safety argument: the task
-is where a use error is committed (`CommitsUseError`), the use error causes the
-hazard (`Causes`), the risk control mitigates it (`Mitigates`), and the control
-is implemented by the banner (`ControlImplementedBy`).
+`dependency`. The example uses the following relationships to locate the possible use error and the intended control:
+
+- `CommitsUseError` identifies the task where the use error can occur.
+- `Causes` connects the use error to the hazard.
+- `Mitigates` connects the risk control to the hazard.
+- `ControlImplementedBy` connects the control to the banner.
 
 ```sysml
 --8<-- "examples/temperature-alarm/model/catalog/temperature_alarm.sysml:implementation"
@@ -101,11 +98,9 @@ The [full catalog source](https://github.com/memoarchitect/memo/tree/main/exampl
 also holds the illustrative requirement, hazardous situation, harm and second
 verification case, which these excerpts leave out.
 
-<!-- memo:reinforce -->
+<a id="where-this-sits-in-memo"></a>
 
-## Where this sits in MEMO
-
-Every tutorial is one slice of the same structure. This example uses these definitions, by the part of the ontology they come from:
+## Model coverage
 
 | Part of the ontology | Definitions it uses | Reference |
 | --- | --- | --- |
@@ -124,8 +119,4 @@ Every tutorial is one slice of the same structure. This example uses these defin
 
 **Native SysML relationships it uses:** `actor`, `subject`, `perform`, `allocate`, `satisfy`, `dependency`, `expose`.
 
-**Architecture layers it does not populate:** realization. A MEMO project includes only the layers selected by its methodology. For a device modelled all the way through, see the [GPCA Pump case study](../case-studies/gpca/index.md).
-
-**Narrative treatment:** [Context and Use](../layers/context.md) · [Functional Analysis](../layers/operations-system.md) · [Requirements and Architecture](../layers/requirements-architecture.md) · [Risk, Cybersecurity, and Assurance](../layers/risk-assurance.md).
-
-**Source model:** [`examples/temperature-alarm`](https://github.com/memoarchitect/memo/tree/main/examples/temperature-alarm)
+**Architecture layers it does not populate:** realization.

@@ -27,11 +27,11 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`TerminologyCode`](#terminologycode) | `attribute def` | One coding of a concept in one code system. Mirrors the FHIR Coding datatype (system/version/code/display) so FHIR mappings stay lossless. | — |
-| [`UdiCarrier`](#udicarrier) | `attribute def` | A device-identity carrier per IMDRF UDI guidance: the DI portion belongs to the device definition, PI portions to the instance. | — |
-| [`ExternalReference`](#externalreference) | `attribute def` | A reference into an external registry or document (regulatory listing, standard clause, catalog page) with enough context to resolve it.… | — |
+| Name | SysML kind |
+| --- | --- |
+| [`TerminologyCode`](#terminologycode) | `attribute def` |
+| [`UdiCarrier`](#udicarrier) | `attribute def` |
+| [`ExternalReference`](#externalreference) | `attribute def` |
 
 ## TerminologyCode
 

@@ -34,11 +34,12 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`NeedKind`](#needkind) | `enum def` | Controlled values for need: `user`, `clinicalUser`, `patientUser`, `business`, `service`, `regulatory`, `operational`, `designControl`. | — |
-| [`Need`](#need) | `requirement def` | Need definition specializing `MemoNeed`. | `MemoNeed` |
-| [`HeldBy`](#heldby) | `connection def` | Whose need this is. The holder is a modelled participant — a User, with the profile IEC 62366-1 asks for, or another operational participant — so "which users does this need serve" is a question the model answers rather than a sentence a reader interprets. | `MemoRelationship` |
+| Name | SysML kind |
+| --- | --- |
+| [`NeedKind`](#needkind) | `enum def` |
+| [`Need`](#need) | `requirement def` |
+| [`HeldBy`](#heldby) | `connection def` |
+| [`HeldByMetadata`](#heldbymetadata) | `metadata def` |
 
 ## NeedKind
 
@@ -48,7 +49,7 @@ enum def NeedKind
 
 | Property | Value |
 | --- | --- |
-| Description | Controlled values for need: `user`, `clinicalUser`, `patientUser`, `business`, `service`, `regulatory`, `operational`, `designControl`. |
+| Description | Controlled values for need: `stakeholder`, `user`, `clinicalUser`, `patientUser`, `business`, `service`, `regulatory`, `operational`, `designControl`. |
 | Kind | `enum def` |
 | Abstract | No |
 | Specializes | — |
@@ -82,6 +83,21 @@ connection def HeldBy :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_assurance_requirements_needs` |
+
+
+## HeldByMetadata
+
+```sysml
+metadata def <heldBy> HeldByMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Held by metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_assurance_requirements_needs` |
 
 

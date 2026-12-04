@@ -1,11 +1,11 @@
-# Layer 3 — Workflows and scenarios
+# GPCA workflows and scenarios
 
 !!! abstract "Running example"
 
     The **GPCA infusion pump**, continued from
-    [Layer 2 — Use cases](use-cases.md).
+    [Use cases](use-cases.md).
 
-## The question this layer answers
+## Scope
 
 *How is the goal pursued, and what paths can the work take?*
 
@@ -13,12 +13,12 @@ The use case established the goal: deliver patient-controlled analgesia within
 prescribed limits. It did not describe the work required to achieve that goal
 or what happens when conditions depart from the nominal path.
 
-This layer adds that missing behavior without assigning responsibility to
+This chapter describes those paths without assigning responsibility to
 software, hardware, or mechanics yet.
 
 ## Use case, workflow, scenario
 
-Three elements, each with one job:
+The model uses separate elements for the goal, analysis of work and individual paths:
 
 | Element | What it is | IEC 62366-1 |
 | --- | --- | --- |
@@ -44,24 +44,30 @@ one is at.
 | Varies by | Clinical technique only | Platform: current, ours, a competitor's |
 
 The type and the subject must agree (`CR-ONT-093`), and a workflow realizes a use case of its own
-level (`CR-ONT-103`). The Architect groups use cases, the explorer and the viewpoints by the type:
-the clinical workflow is in the Clinical workflow viewpoint, the operational workflows in the
-Operational viewpoint. A step written once as an action definition and used from both levels is at
+level (`CR-ONT-103`). Architect uses the declared type to group use cases, the explorer and viewpoints.
+Clinical workflows appear under the Clinical workflow viewpoint.
+Operational workflows appear under the Operational viewpoint. A step written once as an action definition and used from both levels is at
 neither, and the explorer lists it outside both groups.
 
-Level 1 is the structure that is compared, and every number lives on a variant's level 2,
-because the same step takes a different time, uses different instruments and succeeds at a
-different rate on a laparoscopic tower than on a robot. A number on a level-1 step would
-belong to no variant. A level-2 activity refines the level-1 step it carries out by upward
-`#refinement`, so one level-1 use case is the baseline every variant is compared against.
+Level 1 defines the shared structure for comparison.
+Every number belongs to a variant's level 2.
+On a laparoscopic tower and a robot, the same step can have different durations, instruments and success rates. A number on a level-1 step would
+belong to no variant. A level-2 activity uses upward `#refinement` to name the level-1 step it carries out.
+The level-1 use case provides the shared baseline for comparing variants.
 
-A level-2 activity records what surgical process modelling records: who performs it
-(`perform`), what it is, with what (`instruments`), on what (`targets`), and when
-(`expectedDuration`, `plannedSuccessProbability`). A resource is a `MemoResource` and carries
-what an hour of its capacity costs and what one use costs; staff are resources too, since a
-`User` is one, and so is the platform. Money is a quantity, in the one currency a project
-declares. Time, cost and success of a scenario and a procedure are derived by the roll-up
-calculations, never entered, and a `TradeStudy` compares the variants by them.
+A product-specific activity records its performer, resources and estimates:
+
+- Native `perform` identifies the performer.
+- The activity definition states the work.
+- `instruments` names the resources used.
+- `targets` names what the activity acts on.
+- `expectedDuration` records planned duration.
+- `plannedSuccessProbability` records planned success probability. A `MemoResource` records the cost of an hour of capacity and the cost of one use.
+Staff are resources because `User` specializes `MemoResource`.
+The platform can also be a resource. Money is a quantity, in the one currency a project
+declares. Roll-up calculations derive scenario and procedure time, cost and success.
+Authors do not enter those totals.
+A `TradeStudy` compares the resulting values across variants.
 
 Current, proposed and competitor are `variant`s, not a state on the workflow.
 
@@ -80,11 +86,10 @@ The separation matters. Preparing therapy, managing active delivery, and
 responding to an alarm have different actors, preconditions, and success
 criteria. Combining them into one large flow would hide those boundaries.
 
-Each workflow is an `Workflow` part. Its analysis is modelled, not
-written as prose: the use context and environment are `UseContext` and
-`UseEnvironment` references, the equipment is its own `WorkflowResource` parts,
-and a `Need` names the workflow it arises in, with `metByCurrentPractice` false
-for an unmet need. The users are whoever performs its scenarios' steps.
+Each workflow is a `Workflow` part. The analysis is modeled through references and owned elements.
+`UseContext` and `UseEnvironment` references identify the setting.
+The workflow owns its `WorkflowResource` equipment parts.
+A `Need` names its workflow and sets `metByCurrentPractice` to false when current practice does not meet it. The users are whoever performs its scenarios' steps.
 
 ## A scenario is the steps
 
@@ -124,7 +129,7 @@ controls, functions, and verification cases refer to. Without it, “prevent
 overdose” remains a statement detached from the user action and device state
 that create the risk.
 
-## What this layer hands to the next
+## Links to the next chapter
 
 Functional analysis takes each selected scenario and asks what the system must
 do on that path. For the lockout scenario, it must at least:

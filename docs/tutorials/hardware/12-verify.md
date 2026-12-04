@@ -44,7 +44,6 @@ After the `allocation`:
 
 ## Line by line
 
-Each line or small group from the snippet above, with its notation, what it says, and why it is written that way. The symbols are collected in [Reading the notation](00-reading-the-notation.md).
 
 ```sysml
 verification vcSpO2Accuracy : VerificationCase {
@@ -58,7 +57,7 @@ verification vcSpO2Accuracy : VerificationCase {
 @MemoIdentity { :>> providedId = "VC-1"; :>> label = "Verify SpO2 accuracy"; }
 ```
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element whose body it is in. Inside it, `:>> providedId = "…";` gives a value (`=`) to an attribute the metadata already declares (`:>>`, "redefines"); each assignment ends with `;`.
+- [Identity notation](00-reading-the-notation.md).
 - **What it says.** This element's engineering id and the name people read.
 
 ```sysml
@@ -84,7 +83,7 @@ objective { verify reqSpO2Accuracy; }
 
 - **Notation.** `objective { … }` is the case's objective; `verify r` inside it names a requirement.
 - **What it says.** This case verifies the accuracy requirement.
-- **Why.** It ties the test to the obligation it proves, so a requirement with no verifying case can be found.
+- **Why.** It identifies the requirement the case is intended to verify. A coverage check can then find requirements without a case.
 
 ```sysml
 subject verified : Base::Anything[*] = (fnMeasureSpO2);
@@ -92,7 +91,7 @@ subject verified : Base::Anything[*] = (fnMeasureSpO2);
 
 - **Notation.** `subject` declares what is under test. `verified` is the subject's name. `Base::Anything` is the most general type in SysML (`::` picks `Anything` from the `Base` library). `[*]` means any number. `= ( … )` gives the list.
 - **What it says.** What this case tests is the measuring function.
-- **Why.** Naming the function here is what makes it *verified*, and clears the CR-ONT-040 finding from lesson 8. Name a function only when the test checks what that function produces.
+- **Why.** Naming the function here supplies its verification-case link and clears the CR-ONT-040 coverage finding from lesson 8. It does not record a passing execution. Name a function only when the test checks what that function produces.
 
 ```sysml
 }

@@ -1,9 +1,7 @@
-# Surgical workflow modelling: sleeve gastrectomy
+# Surgical workflow modeling: sleeve gastrectomy
 
 This tutorial models one illustrative operation end to end: a laparoscopic
-sleeve gastrectomy. It is a modelling example, not a clinical protocol. The
-point is to make the clinical work explicit before a device, software item, or
-architecture is selected.
+sleeve gastrectomy. It is a modeling example, not a clinical protocol. It describes the clinical actions and resources before selecting a device or implementation.
 
 ```mermaid
 flowchart LR
@@ -28,12 +26,9 @@ setting is the `useContext` it references, and a need `Motivates` it.
 
 ## A critical task inside the operation
 
-Sizing and creating the sleeve contains the task where the risk sits:
-`taskCreateStapleLine` is an `OperativeAction` with `criticality` high, which
-is what makes it a critical task. It states its goal, the harm if it fails, and
-how serious that is, and its four steps are ordered with native `first … then`
-successions: confirm anatomy, create the staple line, inspect for bleeding,
-assess integrity.
+The sleeve-creation activity contains the safety-relevant task, `taskCreateStapleLine`.
+That task is an `OperativeAction` with high `criticality`, which makes it a critical task. It states its goal, possible harm and the harm's severity.
+Native `first … then` successions order its four steps: confirm anatomy, create the staple line, inspect for bleeding and assess integrity.
 
 ```sysml
 --8<-- "examples/surgical-closure-workflow/model/catalog/surgical_closure_workflow.sysml:critical-task"
@@ -62,18 +57,15 @@ it:
 ## What this example deliberately does not model
 
 This is an operational surgical-workflow model. It stops at clinical work,
-tasks, workflow steps, scenarios, and action flows. A later model may trace a
-selected scenario to functions, devices, requirements, hazards, or evidence;
-those elements should be added only when there is a real review question.
+tasks, workflow steps, scenarios, and action flows. A later model may link a selected scenario to functions, devices, requirements, hazards or evidence.
+Add those elements only to answer a real review question.
 
 Open the [source model](https://github.com/memoarchitect/memo/tree/main/examples/surgical-closure-workflow)
 to inspect the full workflow and both scenario paths.
 
-<!-- memo:reinforce -->
+<a id="where-this-sits-in-memo"></a>
 
-## Where this sits in MEMO
-
-Every tutorial is one slice of the same structure. This example uses these definitions, by the part of the ontology they come from:
+## Model coverage
 
 | Part of the ontology | Definitions it uses | Reference |
 | --- | --- | --- |
@@ -87,8 +79,4 @@ Every tutorial is one slice of the same structure. This example uses these defin
 
 **Native SysML relationships it uses:** `actor`, `subject`, `perform`, `dependency`, `#refinement`, succession (`first … then`), `expose`.
 
-**Architecture layers it does not populate:** functional, implementation, realization. A MEMO project includes only the layers selected by its methodology. For a device modelled all the way through, see the [GPCA Pump case study](../case-studies/gpca/index.md).
-
-**Narrative treatment:** [Context and Use](../layers/context.md) · [Risk, Cybersecurity, and Assurance](../layers/risk-assurance.md).
-
-**Source model:** [`examples/surgical-closure-workflow`](https://github.com/memoarchitect/memo/tree/main/examples/surgical-closure-workflow)
+**Architecture layers it does not populate:** functional, implementation, realization.

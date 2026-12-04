@@ -31,15 +31,18 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`ModelAnnotation`](#modelannotation) | `part def` | Model annotation definition specializing `MemoPart`. | `MemoPart` |
-| [`ModelComment`](#modelcomment) | `part def` | Model comment definition specializing `ModelAnnotation`. | `ModelAnnotation` |
-| [`ModelRationale`](#modelrationale) | `part def` | Model rationale definition specializing `ModelAnnotation`. | `ModelAnnotation` |
-| [`ModelNote`](#modelnote) | `part def` | Model note definition specializing `ModelAnnotation`. | `ModelAnnotation` |
-| [`CommentsOn`](#commentson) | `connection def` | Replies form a thread through the ordinary Composes relation (parent comment → reply), so CR-ONT-001's acyclicity invariant already covers comment threads and no thread-specific relation is needed.… | `MemoRelationship` |
-| [`RationaleFor`](#rationalefor) | `connection def` | Typed relationship from `ModelRationale` to `any element`. | `MemoRelationship` |
-| [`NotesOn`](#noteson) | `connection def` | Typed relationship from `ModelNote` to `any element`. | `MemoRelationship` |
+| Name | SysML kind |
+| --- | --- |
+| [`ModelAnnotation`](#modelannotation) | `part def` |
+| [`ModelComment`](#modelcomment) | `part def` |
+| [`ModelRationale`](#modelrationale) | `part def` |
+| [`ModelNote`](#modelnote) | `part def` |
+| [`CommentsOn`](#commentson) | `connection def` |
+| [`CommentsOnMetadata`](#commentsonmetadata) | `metadata def` |
+| [`RationaleFor`](#rationalefor) | `connection def` |
+| [`RationaleForMetadata`](#rationaleformetadata) | `metadata def` |
+| [`NotesOn`](#noteson) | `connection def` |
+| [`NotesOnMetadata`](#notesonmetadata) | `metadata def` |
 
 ## ModelAnnotation
 
@@ -116,6 +119,21 @@ connection def CommentsOn :> MemoRelationship
 | Owning package | `memo_core_annotations` |
 
 
+## CommentsOnMetadata
+
+```sysml
+metadata def <commentsOn> CommentsOnMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Comments on metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_core_annotations` |
+
+
 ## RationaleFor
 
 ```sysml
@@ -131,6 +149,21 @@ connection def RationaleFor :> MemoRelationship
 | Owning package | `memo_core_annotations` |
 
 
+## RationaleForMetadata
+
+```sysml
+metadata def <rationaleFor> RationaleForMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Rationale for metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_core_annotations` |
+
+
 ## NotesOn
 
 ```sysml
@@ -143,6 +176,21 @@ connection def NotesOn :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_core_annotations` |
+
+
+## NotesOnMetadata
+
+```sysml
+metadata def <notesOn> NotesOnMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Notes on metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_core_annotations` |
 
 

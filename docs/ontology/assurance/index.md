@@ -1,83 +1,27 @@
-# Assurance disciplines
+# Assurance
 
-The assurance disciplines **test the explanation** the architecture layers give.
-Each one asks a question of every layer: is the need captured, can use go wrong,
-what could cause harm, what could an attacker do, and how do we know.
+The assurance model contains requirements, risk analyses, controls, assessment procedures and results. These records refer to the device elements being assessed. A software requirement can refer to a function; a use-error analysis can refer to an operator task and its UI; a test result can identify a deployed configuration.
 
-[![The assurance disciplines: requirements, human factors, safety and risk, cybersecurity, and verification and validation, attached to the architecture elements they are about](../../assets/ontology/assurance.svg){ .memo-presentation-graphic }](../../assets/ontology/assurance.svg){ title="Open full size" }
+For a changed software version, review which requirements and controls are affected and whether existing assessments still apply. The links identify the relevant records; the procedures, observations and tested configuration determine what has been established.
 
-The blue boxes along the top are architecture elements, the red ones are
-assurance, and the grey evidence record comes from Core. Colours and line
-styles follow the
-[key](../index.md#how-to-read-the-figures).
+## What each discipline describes
 
-## Building it up
+[Requirements](../requirements.md) describes needs, their sources and the resulting design obligations. For a monitor, a need to recognize an abnormal condition can lead to a requirement for the indication to begin within a specified time. Derivation identifies the source; satisfaction identifies the proposed design response.
 
-### Step 1 · Requirements
+[Safety and risk](../safety-risk.md) describes how harm can occur, estimates the associated risk and records control measures. A missed indication could delay treatment. The analysis must describe the circumstances leading to exposure, the possible harm and the basis of the risk estimate. It can then identify a control and the design element implementing it.
 
-[![Step 1: Need, Requirement](../../assets/ontology/assurance-step1.svg){ .memo-presentation-graphic }](../../assets/ontology/assurance-step1.svg){ title="Open full size" }
+[Human factors](../human-factors.md) describes users, tasks, use errors and assessments in the intended use environment. It can examine whether a clinician notices and understands the indication under expected lighting, noise and workload. Its records connect the task and possible use error to the relevant UI and control.
 
-A `Need` motivates a use case (`Motivates`), and requirements derive from it
-(`DerivesFrom`). The design meets a requirement with native `satisfy`.
+[Cybersecurity](../cybersecurity.md) describes assets, trust boundaries, threats, weaknesses and security controls. For a connected monitor, it can examine whether unauthorized changes could affect the indication. The security analysis can refer to the same interface and software as the safety analysis while recording its own attack conditions and assessment.
 
-### Step 2 · Human factors and safety
+[Verification and validation](../verification-validation.md) describes the planned assessments and their evidence. Verification checks specified obligations. Validation assesses whether the system meets user needs in the intended context. A case states the method and acceptance criteria; a run records what happened to a particular item and configuration.
 
-[![Step 2: UseError, Hazard, HazardousSituation, Harm, Risk, RiskControlMeasure](../../assets/ontology/assurance-step2.svg){ .memo-presentation-graphic }](../../assets/ontology/assurance-step2.svg){ title="Open full size" }
+## How the records are connected
 
-A task is where a `UseError` is committed (`CommitsUseError`), and a use error
-can cause a `Hazard` (`Causes`). The hazard traces to a `HazardousSituation`
-(`TracesRisk`), which leads to `Harm` (`LeadsToHarm`), the ISO 14971 chain. A
-`Risk` is estimated for the hazard (`EstimatedFor`). A `RiskControlMeasure`
-mitigates the hazard (`Mitigates`) and is implemented by a design element
-(`ControlImplementedBy`), which is how the argument returns to the architecture.
+For the monitor's indication, a `Requirement` can specify the allowed delay. Native `satisfy` identifies the function or implementation intended to meet it. A `VerificationCase` identifies the check and its acceptance criterion. `ProducesEvidence` connects that case to a `TestRun`, which records the observed result.
 
-### Step 3 · Cybersecurity
+The risk analysis can also identify a `RiskControlMeasure`. `Mitigates` connects it to the relevant risk analysis element, and `ControlImplementedBy` identifies its implementation. Its verification must assess the control's intended effect, which may require a different test from the indication-delay test.
 
-[![Step 3: CybersecurityAsset, Threat, Vulnerability, CyberMitigation](../../assets/ontology/assurance-step3.svg){ .memo-presentation-graphic }](../../assets/ontology/assurance-step3.svg){ title="Open full size" }
+These relationships record derivation, implementation and assessment separately. A passing delay test, for example, does not establish that a clinician will notice the indication. That conclusion needs evidence from an assessment with an appropriate user population, task and environment.
 
-A `CybersecurityAsset` is threatened by a `Threat` (`ThreatenedBy`), which
-exploits a `Vulnerability` (`Exploits`). A `CyberMitigation` is a risk control
-measure, so it mitigates the vulnerability with the same `Mitigates`
-relationship safety uses.
-
-### Step 4 · Verification and validation
-
-[![Step 4: VerificationCase, ValidationCase, MemoEvidence](../../assets/ontology/assurance-step4.svg){ .memo-presentation-graphic }](../../assets/ontology/assurance-step4.svg){ title="Open full size" }
-
-A `VerificationCase` names what it checks as its native `subject`: was the
-system built right? A `ValidationCase` checks a use case or task (`Validates`):
-was the right system built? Both produce `MemoEvidence` (`ProducesEvidence`),
-the record a reviewer reads.
-
-## The disciplines
-
-Each discipline owns its own elements and connects them to the architecture
-elements they are about. A hazard stays a hazard; a function stays a function.
-A relationship between them says how they meet.
-
-| Discipline | The question it answers | Key elements |
-| --- | --- | --- |
-| [Requirements](../requirements.md) | What must be true, and why? | `Need`, `Requirement`, `RiskDriver`, `SystemConstant` |
-| [Safety and risk](../safety-risk.md) | What could cause harm, and what keeps the risk acceptable? | `Hazard`, `HazardousSituation`, `Harm`, `Risk`, `RiskControlMeasure`, `FailureMode`, `FaultTree` |
-| [Cybersecurity](../cybersecurity.md) | What could an attacker do, and what stops them? | `CybersecurityAsset`, `Threat`, `Vulnerability`, `CyberRisk`, `CyberMitigation`, `TrustBoundary` |
-| [Human factors](../human-factors.md) | Where can use go wrong? | `UseError`, and the tasks it is committed in |
-| [Verification and validation](../verification-validation.md) | How do we know it works, and that it is the right device? | `VerificationCase`, `ValidationCase`, `TestStep`, `ClinicalEvaluation` |
-
-## Why assurance uses MEMO's own relationships
-
-The assurance disciplines mostly connect through MEMO's own relationships,
-because they carry information the native forms do not. For example, `Causes`
-records its kind of cause, and `Validates` keeps validation apart from
-verification, as IEC 62304 does.
-
-| MEMO relationship | Connects |
-| --- | --- |
-| `Motivates` | a need to the use case it motivates |
-| `DerivesFrom` | a requirement to the need, hazard, threat or component it derives from |
-| `CommitsUseError` | a task to a use error committed while performing it |
-| `Causes` | a cause to its effect, such as a use error that leads to a hazard |
-| `Mitigates` | a risk control to the hazard or vulnerability it reduces |
-| `ControlImplementedBy` | a risk control to the design element that implements it |
-| `Exploits`, `ThreatenedBy`, `ImpactsSafety` | threats to vulnerabilities, assets to threats, and security to safety |
-| `Validates` | a use case, task or claim to the validation case that checks it |
-| `ProducesEvidence` | a verification or validation case to the evidence it produced |
+Each discipline page explains the records and relationships used for that analysis. The [architecture pages](../architecture/index.md) explain the device elements to which those records refer.

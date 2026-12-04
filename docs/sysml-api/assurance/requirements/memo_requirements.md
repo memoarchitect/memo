@@ -30,13 +30,13 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`RiskDriver`](#riskdriver) | `part def` | Risk driver definition specializing `RequirementDriver`. | `RequirementDriver` |
-| [`RequirementTypeKind`](#requirementtypekind) | `enum def` | What a requirement is about: the system, the software, the hardware, or the instructions for use. One axis, and the members are its values.… | — |
-| [`Requirement`](#requirement) | `requirement def` | Requirement definition specializing `MemoRequirement`. | `MemoRequirement` |
-| [`SystemConstant`](#systemconstant) | `part def` | Named constant defined by a source requirements document (e.g. CriSys GPCA App. A.4) and referenced from requirement statements. | `MemoPart` |
-| [`NotificationSpec`](#notificationspec) | `part def` | One row of a notification/alarm action table (e.g. CriSys GPCA REQ 59): a named notification, its priority, and the actions the system must take. | `MemoPart` |
+| Name | SysML kind |
+| --- | --- |
+| [`RiskDriver`](#riskdriver) | `part def` |
+| [`RequirementTypeKind`](#requirementtypekind) | `enum def` |
+| [`Requirement`](#requirement) | `requirement def` |
+| [`SystemConstant`](#systemconstant) | `part def` |
+| [`NotificationSpec`](#notificationspec) | `part def` |
 
 ## RiskDriver
 

@@ -35,17 +35,17 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`MethodologyLibrary`](#methodologylibrary) | `part def` | Methodology library definition specializing `MemoPart`. | `MemoPart` |
-| [`RulePolicy`](#rulepolicy) | `part def` | A rule's disposition under one methodology or model binding. `targetRule` and `replacementRule` are typed references to the rule's own `constraint def`, narrowed at the usage with `ref :>> targetRule : <Rule>`.… | `MemoPart` |
-| [`MethodologyDefinition`](#methodologydefinition) | `part def` | Methodology definition definition specializing `MemoPart`. | `MemoPart` |
-| [`RoleView`](#roleview) | `part def` | Which viewpoints a role works with. A viewpoint names the stakeholders it is written for, and that is what a role sees by default; a methodology may say otherwise for a role, and then THIS is what the role sees, an override and not an addition.… | `MemoPart` |
-| [`ResolvedMethodology`](#resolvedmethodology) | `part def` | Derived, never authored. The resolver projects this from a binding and its methodology chain. If it is serialized for review it is generated output that records its input hashes; it does not compete with the authored methodology and binding, and ontology source declares no ins… | `MemoPart` |
-| [`ModelMethodBinding`](#modelmethodbinding) | `part def` | What a model is bound to: its name, the methodology it is governed by, and the rule policies it adds. "Model" is what Architect opens, one repository and one compile; "project" means a change set in an iteration. | `MemoPart` |
-| [`ProjectMethodBinding`](#projectmethodbinding) | `part def` | Project method binding definition specializing `ModelMethodBinding`. | `ModelMethodBinding` |
-| [`DhfDocumentBinding`](#dhfdocumentbinding) | `part def` | Dhf document binding definition specializing `MemoPart`. | `MemoPart` |
-| [`Archetype`](#archetype) | `part def` | Archetype definition specializing `MemoPart`. | `MemoPart` |
+| Name | SysML kind |
+| --- | --- |
+| [`MethodologyLibrary`](#methodologylibrary) | `part def` |
+| [`RulePolicy`](#rulepolicy) | `part def` |
+| [`MethodologyDefinition`](#methodologydefinition) | `part def` |
+| [`RoleView`](#roleview) | `part def` |
+| [`ResolvedMethodology`](#resolvedmethodology) | `part def` |
+| [`ModelMethodBinding`](#modelmethodbinding) | `part def` |
+| [`ProjectMethodBinding`](#projectmethodbinding) | `part def` |
+| [`DhfDocumentBinding`](#dhfdocumentbinding) | `part def` |
+| [`Archetype`](#archetype) | `part def` |
 
 ## MethodologyLibrary
 

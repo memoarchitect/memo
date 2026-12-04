@@ -29,10 +29,10 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`Sensor`](#sensor) | `part def` | Sensor definition specializing `PhysicalComponent`. | `PhysicalComponent` |
-| [`Actuator`](#actuator) | `part def` | Actuator definition specializing `PhysicalComponent`. | `PhysicalComponent` |
+| Name | SysML kind |
+| --- | --- |
+| [`Sensor`](#sensor) | `part def` |
+| [`Actuator`](#actuator) | `part def` |
 
 ## Sensor
 

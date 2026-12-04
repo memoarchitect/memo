@@ -6,8 +6,7 @@
 
 In lesson 5 the interface only said *these two ports are connected*. An
 interface is also a **contract**: what kind of signal crosses it, in which
-medium, through which connector. Two teams can build either side of it from
-the contract alone.
+medium, through which connector. The teams implementing either side can use these properties to check their interface assumptions. Any additional protocol, tolerance or timing requirements must also be specified.
 
 The contract is not the cable. The cable is a physical part that you buy, route
 and test; the interface is what the cable carries. MEMO keeps them apart and
@@ -37,7 +36,6 @@ After the last `satisfy`:
 
 ## Line by line
 
-Each line or small group from the snippet above, with its notation, what it says, and why it is written that way. The symbols are collected in [Reading the notation](00-reading-the-notation.md).
 
 ```sysml
 attribute :>> signalingKind = SignalingKind::analog;
@@ -75,7 +73,7 @@ part probeCable : Cable {
 @MemoIdentity { :>> providedId = "HW-7"; :>> label = "Probe cable"; }
 ```
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element whose body it is in. Inside it, `:>> providedId = "…";` gives a value (`=`) to an attribute the metadata already declares (`:>>`, "redefines"); each assignment ends with `;`.
+- [Identity notation](00-reading-the-notation.md).
 - **What it says.** This element's engineering id and the name people read.
 
 ```sysml
@@ -107,7 +105,9 @@ allocation : ConnectionBinding allocate probeLink to probeCable;
 
 - **Notation.** `allocation : T allocate a to b` is an allocation typed by `T`; compare the untyped `allocate` of lesson 8.
 - **What it says.** The cable carries the probe interface.
-- **Why.** Typed because "carries" is a specific kind of allocation: `ConnectionBinding`'s ends are typed, an interface first and a physical component second, so the line says exactly what it relates.
+- `ConnectionBinding` gives the allocation specific meaning and typed ends.
+  Its first end is an interface, and its second is a physical component.
+  The allocation therefore states exactly what carries the interface.
 
 ## Good to know
 
@@ -117,11 +117,10 @@ allocation : ConnectionBinding allocate probeLink to probeCable;
 shared `Interface` definition, so software and logical interfaces have them too.
 
 !!! tip "When to write your own `interface def`"
-    Here the contract is written once, on one usage. If the same probe interface
-    appears in several products, define it once as an `interface def` that
-    specializes `PhysicalInterface`, set the attributes there, and type each
-    usage by it. [Definition, usage, and context](../../reference/definition-usage-and-context.md)
-    explains when a definition of your own is the right call.
+    Here the contract is written once, on one usage. If several products use the same probe interface, define one `interface def` that specializes `PhysicalInterface`.
+Set the shared attributes on that definition.
+Type each usage with it.
+[Definition, usage, and context](../../reference/definition-usage-and-context.md) explains when to declare your own definition.
 
 ## The model so far
 

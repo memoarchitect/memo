@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="3006" viewBox="0 0 1140 3006" role="img" aria-labelledby="title desc">
+<title id="title">Safety and risk: 27 definitions and their inheritance</title>
+<desc id="desc">Amber cards are abstract types. White cards are concrete types. Hollow-triangle arrows point from a child to its direct parent. Dashed cards repeat a parent defined in another group. Other direct parents are named on each card.</desc>
+<defs><marker id="relationship-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#176b68"/></marker><marker id="parent-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#fff" stroke="#516477" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#182b40}.kind{font-size:14px;fill:#42566c}.name{font-size:19px;font-weight:700}.parent{font-size:13px;fill:#42566c}.edge{fill:none;stroke:#516477;stroke-width:1.7;stroke-linejoin:round;marker-end:url(#parent-arrow)}</style>
+<rect width="1140" height="3006" fill="#fff"/>
+<rect x="12" y="12" width="1116" height="2982" rx="9" fill="#fff" stroke="#a54442" stroke-width="2"/>
+<path d="M22 13H1118Q1127 13 1127 22V146H13V22Q13 13 22 13Z" fill="#fceeed"/>
+<text x="34" y="48" font-size="26" font-weight="700">Safety and risk</text>
+<text x="34" y="78" font-size="16">Assurance module · 27 definitions · direct inheritance</text>
+<rect x="34" y="101" width="18" height="18" rx="3" fill="#fff2cc" stroke="#946200"/><text x="61" y="115" font-size="14">Abstract type</text>
+<rect x="190" y="101" width="18" height="18" rx="3" fill="#ffffff" stroke="#668099"/><text x="217" y="115" font-size="14">Concrete type</text>
+<path d="M354 111H400" class="edge"/><text x="414" y="115" font-size="14">Child → parent</text>
+<rect x="576" y="101" width="18" height="18" rx="3" fill="#fff" stroke="#668099" stroke-dasharray="4 3"/><text x="603" y="115" font-size="14">Dashed card: parent shown elsewhere on this page</text>
+<rect x="28" y="164" width="1084" height="630" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 170Q29 165 35 165H1105Q1111 165 1111 170V198H29Z" fill="#fceeed"/>
+<text x="46" y="188" font-size="17" font-weight="700">Analysis inputs and hazardous sequences (8)</text>
+<path data-child="HazardCause" data-parent="RiskItem" d="M214 372 L214 340 L570 340 L570 308" class="edge"/>
+<path data-child="Hazard" data-parent="RiskItem" d="M570 372 L570 340 L570 340 L570 308" class="edge"/>
+<path data-child="SequenceOfEvents" data-parent="RiskItem" d="M926 372 L926 340 L570 340 L570 308" class="edge"/>
+<path data-child="HazardousSituation" data-parent="RiskItem" d="M392 526 L392 502 L40 502 L40 332 L570 332 L570 308" class="edge"/>
+<path data-child="Harm" data-parent="RiskItem" d="M748 526 L748 502 L1100 502 L1100 332 L570 332 L570 308" class="edge"/>
+<g data-element="RiskItem" data-reference="false" data-abstract="true"><title>RiskItem</title>
+<rect x="410" y="218" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5"/>
+<text x="424" y="241" class="kind">«abstract item def»</text>
+<text x="424" y="267" class="name">RiskItem</text>
+<text x="424" y="290" class="parent">Extends: MemoItem</text>
+</g>
+<g data-element="HazardCause" data-reference="false" data-abstract="false"><title>HazardCause</title>
+<rect x="54" y="372" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="395" class="kind">«item def»</text>
+<text x="68" y="421" class="name">HazardCause</text>
+<text x="68" y="444" class="parent">Extends: RiskItem</text>
+</g>
+<g data-element="Hazard" data-reference="false" data-abstract="false"><title>Hazard</title>
+<rect x="410" y="372" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="395" class="kind">«item def»</text>
+<text x="424" y="421" class="name">Hazard</text>
+<text x="424" y="444" class="parent">Extends: RiskItem</text>
+</g>
+<g data-element="SequenceOfEvents" data-reference="false" data-abstract="false"><title>SequenceOfEvents</title>
+<rect x="766" y="372" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="395" class="kind">«item def»</text>
+<text x="780" y="421" class="name">SequenceOfEvents</text>
+<text x="780" y="444" class="parent">Extends: RiskItem</text>
+</g>
+<g data-element="HazardousSituation" data-reference="false" data-abstract="false"><title>HazardousSituation</title>
+<rect x="232" y="526" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="549" class="kind">«item def»</text>
+<text x="246" y="575" class="name">HazardousSituation</text>
+<text x="246" y="598" class="parent">Extends: RiskItem</text>
+</g>
+<g data-element="Harm" data-reference="false" data-abstract="false"><title>Harm</title>
+<rect x="588" y="526" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="549" class="kind">«item def»</text>
+<text x="602" y="575" class="name">Harm</text>
+<text x="602" y="598" class="parent">Extends: RiskItem</text>
+</g>
+<g data-element="SafetyRelatedCharacteristic" data-reference="false" data-abstract="false"><title>SafetyRelatedCharacteristic</title>
+<rect x="232" y="680" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="703" class="kind">«part def»</text>
+<text x="246" y="729" class="name">SafetyRelatedCharacteristic</text>
+<text x="246" y="752" class="parent">Extends: MemoPart</text>
+</g>
+<g data-element="ReasonablyForeseeableMisuse" data-reference="false" data-abstract="false"><title>ReasonablyForeseeableMisuse</title>
+<rect x="588" y="680" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="703" class="kind">«part def»</text>
+<text x="602" y="729" class="name">ReasonablyForeseeableMisuse</text>
+<text x="602" y="752" class="parent">Extends: MemoPart</text>
+</g>
+<rect x="28" y="816" width="1084" height="476" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 822Q29 817 35 817H1105Q1111 817 1111 822V850H29Z" fill="#fceeed"/>
+<text x="46" y="840" font-size="17" font-weight="700">Risk estimation and evaluation (5)</text>
+<path data-child="ResidualRisk" data-parent="Risk" d="M570 1024 L570 992 L570 992 L570 960" class="edge"/>
+<g data-element="Risk" data-reference="false" data-abstract="false"><title>Risk</title>
+<rect x="410" y="870" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="893" class="kind">«part def»</text>
+<text x="424" y="919" class="name">Risk</text>
+<text x="424" y="942" class="parent">Extends: RiskDriver</text>
+</g>
+<g data-element="ResidualRisk" data-reference="false" data-abstract="false"><title>ResidualRisk</title>
+<rect x="410" y="1024" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="1047" class="kind">«part def»</text>
+<text x="424" y="1073" class="name">ResidualRisk</text>
+<text x="424" y="1096" class="parent">Extends: Risk</text>
+</g>
+<g data-element="RiskMatrix" data-reference="false" data-abstract="false"><title>RiskMatrix</title>
+<rect x="54" y="1178" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="1201" class="kind">«part def»</text>
+<text x="68" y="1227" class="name">RiskMatrix</text>
+<text x="68" y="1250" class="parent">Extends: MemoPart</text>
+</g>
+<g data-element="Benefit" data-reference="false" data-abstract="false"><title>Benefit</title>
+<rect x="410" y="1178" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="1201" class="kind">«part def»</text>
+<text x="424" y="1227" class="name">Benefit</text>
+<text x="424" y="1250" class="parent">Extends: MemoPart</text>
+</g>
+<g data-element="OverallResidualRiskEvaluation" data-reference="false" data-abstract="false"><title>OverallResidualRiskEvaluation</title>
+<rect x="766" y="1178" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="1201" class="kind">«part def»</text>
+<text x="780" y="1227" class="name">OverallResidualRiskEvaluation</text>
+<text x="780" y="1250" class="parent">Extends: MemoPart</text>
+</g>
+<rect x="28" y="1314" width="1084" height="168" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 1320Q29 1315 35 1315H1105Q1111 1315 1111 1320V1348H29Z" fill="#fceeed"/>
+<text x="46" y="1338" font-size="17" font-weight="700">Controls and monitoring (2)</text>
+<g data-element="RiskControlMeasure" data-reference="false" data-abstract="false"><title>RiskControlMeasure</title>
+<rect x="232" y="1368" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="1391" class="kind">«part def»</text>
+<text x="246" y="1417" class="name">RiskControlMeasure</text>
+<text x="246" y="1440" class="parent">Extends: VerifiableElement</text>
+</g>
+<g data-element="PostMarketSurveillance" data-reference="false" data-abstract="false"><title>PostMarketSurveillance</title>
+<rect x="588" y="1368" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="1391" class="kind">«part def»</text>
+<text x="602" y="1417" class="name">PostMarketSurveillance</text>
+<text x="602" y="1440" class="parent">Extends: MemoPart</text>
+</g>
+<rect x="28" y="1504" width="1084" height="476" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 1510Q29 1505 35 1505H1105Q1111 1505 1111 1510V1538H29Z" fill="#fceeed"/>
+<text x="46" y="1528" font-size="17" font-weight="700">Failure modes and effects analysis (6)</text>
+<path data-child="FailureMode" data-parent="RiskItem" d="M214 1712 L214 1680 L570 1680 L570 1648" class="edge"/>
+<path data-child="FailureCause" data-parent="RiskItem" d="M570 1712 L570 1680 L570 1680 L570 1648" class="edge"/>
+<path data-child="FailureEffect" data-parent="RiskItem" d="M926 1712 L926 1680 L570 1680 L570 1648" class="edge"/>
+<g data-element="RiskItem" data-reference="true" data-abstract="true"><title>Reference to RiskItem in Analysis inputs and hazardous sequences</title>
+<rect x="410" y="1558" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="424" y="1581" class="kind">«abstract item def»</text>
+<text x="424" y="1607" class="name">RiskItem</text>
+<text x="424" y="1630" class="parent">Reference · defined in another group</text>
+</g>
+<g data-element="FailureMode" data-reference="false" data-abstract="false"><title>FailureMode</title>
+<rect x="54" y="1712" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="1735" class="kind">«item def»</text>
+<text x="68" y="1761" class="name">FailureMode</text>
+<text x="68" y="1784" class="parent">Extends: RiskItem</text>
+</g>
+<g data-element="FailureCause" data-reference="false" data-abstract="false"><title>FailureCause</title>
+<rect x="410" y="1712" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="1735" class="kind">«item def»</text>
+<text x="424" y="1761" class="name">FailureCause</text>
+<text x="424" y="1784" class="parent">Extends: RiskItem</text>
+</g>
+<g data-element="FailureEffect" data-reference="false" data-abstract="false"><title>FailureEffect</title>
+<rect x="766" y="1712" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="1735" class="kind">«item def»</text>
+<text x="780" y="1761" class="name">FailureEffect</text>
+<text x="780" y="1784" class="parent">Extends: RiskItem</text>
+</g>
+<g data-element="FMEAWorksheet" data-reference="false" data-abstract="false"><title>FMEAWorksheet</title>
+<rect x="54" y="1866" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="1889" class="kind">«part def»</text>
+<text x="68" y="1915" class="name">FMEAWorksheet</text>
+<text x="68" y="1938" class="parent">Extends: AnalysisArtifact</text>
+</g>
+<g data-element="DetectionMethod" data-reference="false" data-abstract="false"><title>DetectionMethod</title>
+<rect x="410" y="1866" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="1889" class="kind">«part def»</text>
+<text x="424" y="1915" class="name">DetectionMethod</text>
+<text x="424" y="1938" class="parent">Extends: MemoPart</text>
+</g>
+<g data-element="FMEAAction" data-reference="false" data-abstract="false"><title>FMEAAction</title>
+<rect x="766" y="1866" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="1889" class="kind">«part def»</text>
+<text x="780" y="1915" class="name">FMEAAction</text>
+<text x="780" y="1938" class="parent">Extends: VerifiableElement</text>
+</g>
+<rect x="28" y="2002" width="1084" height="476" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 2008Q29 2003 35 2003H1105Q1111 2003 1111 2008V2036H29Z" fill="#fceeed"/>
+<text x="46" y="2026" font-size="17" font-weight="700">Fault-tree analysis (3)</text>
+<path data-child="MinimalCutSet" data-parent="RiskItem" d="M570 2210 L570 2178 L570 2178 L570 2146" class="edge"/>
+<g data-element="RiskItem" data-reference="true" data-abstract="true"><title>Reference to RiskItem in Analysis inputs and hazardous sequences</title>
+<rect x="410" y="2056" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="424" y="2079" class="kind">«abstract item def»</text>
+<text x="424" y="2105" class="name">RiskItem</text>
+<text x="424" y="2128" class="parent">Reference · defined in another group</text>
+</g>
+<g data-element="MinimalCutSet" data-reference="false" data-abstract="false"><title>MinimalCutSet</title>
+<rect x="410" y="2210" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="2233" class="kind">«item def»</text>
+<text x="424" y="2259" class="name">MinimalCutSet</text>
+<text x="424" y="2282" class="parent">Extends: RiskItem</text>
+</g>
+<g data-element="FaultTree" data-reference="false" data-abstract="false"><title>FaultTree</title>
+<rect x="232" y="2364" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="2387" class="kind">«part def»</text>
+<text x="246" y="2413" class="name">FaultTree</text>
+<text x="246" y="2436" class="parent">Extends: AnalysisArtifact</text>
+</g>
+<g data-element="FaultTreeNode" data-reference="false" data-abstract="false"><title>FaultTreeNode</title>
+<rect x="588" y="2364" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="2387" class="kind">«part def»</text>
+<text x="602" y="2413" class="name">FaultTreeNode</text>
+<text x="602" y="2436" class="parent">Extends: MemoPart</text>
+</g>
+<rect x="28" y="2500" width="1084" height="476" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 2506Q29 2501 35 2501H1105Q1111 2501 1111 2506V2534H29Z" fill="#fceeed"/>
+<text x="46" y="2524" font-size="17" font-weight="700">Hazard and operability analysis (3)</text>
+<path data-child="HAZOPDeviation" data-parent="RiskItem" d="M570 2708 L570 2676 L570 2676 L570 2644" class="edge"/>
+<g data-element="RiskItem" data-reference="true" data-abstract="true"><title>Reference to RiskItem in Analysis inputs and hazardous sequences</title>
+<rect x="410" y="2554" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="424" y="2577" class="kind">«abstract item def»</text>
+<text x="424" y="2603" class="name">RiskItem</text>
+<text x="424" y="2626" class="parent">Reference · defined in another group</text>
+</g>
+<g data-element="HAZOPDeviation" data-reference="false" data-abstract="false"><title>HAZOPDeviation</title>
+<rect x="410" y="2708" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="2731" class="kind">«item def»</text>
+<text x="424" y="2757" class="name">HAZOPDeviation</text>
+<text x="424" y="2780" class="parent">Extends: RiskItem</text>
+</g>
+<g data-element="HAZOPStudy" data-reference="false" data-abstract="false"><title>HAZOPStudy</title>
+<rect x="232" y="2862" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="2885" class="kind">«part def»</text>
+<text x="246" y="2911" class="name">HAZOPStudy</text>
+<text x="246" y="2934" class="parent">Extends: AnalysisArtifact</text>
+</g>
+<g data-element="HAZOPNode" data-reference="false" data-abstract="false"><title>HAZOPNode</title>
+<rect x="588" y="2862" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="2885" class="kind">«part def»</text>
+<text x="602" y="2911" class="name">HAZOPNode</text>
+<text x="602" y="2934" class="parent">Extends: MemoPart</text>
+</g>
+</svg>

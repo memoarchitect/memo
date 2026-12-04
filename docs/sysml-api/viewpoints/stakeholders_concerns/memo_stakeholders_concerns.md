@@ -28,38 +28,38 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`MemoConcern`](#memoconcern) | `concern def` | A concern is an interest in the system held by one or more stakeholders. `concern def` is the native SysML construct for it; a viewpoint frames the concerns it addresses.… | — |
-| [`SafetyConcern`](#safetyconcern) | `concern def` | Freedom from unacceptable risk of harm to the patient, the operator or a bystander. | `MemoConcern` |
-| [`UsabilityConcern`](#usabilityconcern) | `concern def` | Whether the intended user can operate the device correctly under use conditions. | `MemoConcern` |
-| [`CybersecurityConcern`](#cybersecurityconcern) | `concern def` | Resistance to compromise of the device, its data, or the network it participates in. | `MemoConcern` |
-| [`PerformanceConcern`](#performanceconcern) | `concern def` | Timing, throughput and capacity against what the clinical procedure demands. | `MemoConcern` |
-| [`InteroperabilityConcern`](#interoperabilityconcern) | `concern def` | Correct exchange with the equipment and systems the device is used alongside. | `MemoConcern` |
-| [`ReliabilityConcern`](#reliabilityconcern) | `concern def` | Continuity of correct service, and behaviour on failure. | `MemoConcern` |
-| [`PrivacyConcern`](#privacyconcern) | `concern def` | Protection of patient and operator data through its lifecycle. | `MemoConcern` |
-| [`RegulatoryConcern`](#regulatoryconcern) | `concern def` | Evidence a submission requires, and conformance to the standards claimed. | `MemoConcern` |
-| [`ClinicalConcern`](#clinicalconcern) | `concern def` | Whether the device serves the clinical procedure and its intended use. | `MemoConcern` |
-| [`MemoQualityAttribute`](#memoqualityattribute) | `part def` | Memo quality attribute definition specializing `MemoPart`. | `MemoPart` |
-| [`Availability`](#availability) | `part def` | Availability definition specializing `MemoQualityAttribute`. | `MemoQualityAttribute` |
-| [`Performance`](#performance) | `part def` | Performance definition specializing `MemoQualityAttribute`. | `MemoQualityAttribute` |
-| [`Security`](#security) | `part def` | Security definition specializing `MemoQualityAttribute`. | `MemoQualityAttribute` |
-| [`Modifiability`](#modifiability) | `part def` | Modifiability definition specializing `MemoQualityAttribute`. | `MemoQualityAttribute` |
-| [`Testability`](#testability) | `part def` | Testability definition specializing `MemoQualityAttribute`. | `MemoQualityAttribute` |
-| [`Usability`](#usability) | `part def` | Usability definition specializing `MemoQualityAttribute`. | `MemoQualityAttribute` |
-| [`Interoperability`](#interoperability) | `part def` | Interoperability definition specializing `MemoQualityAttribute`. | `MemoQualityAttribute` |
-| [`MemoStakeholder`](#memostakeholder) | `part def` | A stakeholder holds concerns. These are the engineering and regulatory roles a viewpoint is written FOR; the clinical actors who operate the device are OperationalParticipants and are a different population.… | `Parts::Part` |
-| [`SystemArchitect`](#systemarchitect) | `part def` | System architect definition specializing `MemoStakeholder`. | `MemoStakeholder` |
-| [`SoftwareArchitect`](#softwarearchitect) | `part def` | Software architect definition specializing `MemoStakeholder`. | `MemoStakeholder` |
-| [`HardwareEngineer`](#hardwareengineer) | `part def` | Hardware engineer definition specializing `MemoStakeholder`. | `MemoStakeholder` |
-| [`SafetyEngineer`](#safetyengineer) | `part def` | Safety engineer definition specializing `MemoStakeholder`. | `MemoStakeholder` |
-| [`VerificationEngineer`](#verificationengineer) | `part def` | Verification engineer definition specializing `MemoStakeholder`. | `MemoStakeholder` |
-| [`RegulatoryEngineer`](#regulatoryengineer) | `part def` | Regulatory engineer definition specializing `MemoStakeholder`. | `MemoStakeholder` |
-| [`ProjectLead`](#projectlead) | `part def` | Project lead definition specializing `MemoStakeholder`. | `MemoStakeholder` |
-| [`SecurityEngineer`](#securityengineer) | `part def` | Security engineer definition specializing `MemoStakeholder`. | `MemoStakeholder` |
-| [`PrivacyEngineer`](#privacyengineer) | `part def` | Privacy engineer definition specializing `MemoStakeholder`. | `MemoStakeholder` |
-| [`ClinicalEngineer`](#clinicalengineer) | `part def` | Clinical engineer definition specializing `MemoStakeholder`. | `MemoStakeholder` |
-| [`UsabilityEngineer`](#usabilityengineer) | `part def` | Usability engineer definition specializing `MemoStakeholder`. | `MemoStakeholder` |
+| Name | SysML kind |
+| --- | --- |
+| [`MemoConcern`](#memoconcern) | `concern def` |
+| [`SafetyConcern`](#safetyconcern) | `concern def` |
+| [`UsabilityConcern`](#usabilityconcern) | `concern def` |
+| [`CybersecurityConcern`](#cybersecurityconcern) | `concern def` |
+| [`PerformanceConcern`](#performanceconcern) | `concern def` |
+| [`InteroperabilityConcern`](#interoperabilityconcern) | `concern def` |
+| [`ReliabilityConcern`](#reliabilityconcern) | `concern def` |
+| [`PrivacyConcern`](#privacyconcern) | `concern def` |
+| [`RegulatoryConcern`](#regulatoryconcern) | `concern def` |
+| [`ClinicalConcern`](#clinicalconcern) | `concern def` |
+| [`MemoQualityAttribute`](#memoqualityattribute) | `part def` |
+| [`Availability`](#availability) | `part def` |
+| [`Performance`](#performance) | `part def` |
+| [`Security`](#security) | `part def` |
+| [`Modifiability`](#modifiability) | `part def` |
+| [`Testability`](#testability) | `part def` |
+| [`Usability`](#usability) | `part def` |
+| [`Interoperability`](#interoperability) | `part def` |
+| [`MemoStakeholder`](#memostakeholder) | `part def` |
+| [`SystemArchitect`](#systemarchitect) | `part def` |
+| [`SoftwareArchitect`](#softwarearchitect) | `part def` |
+| [`HardwareEngineer`](#hardwareengineer) | `part def` |
+| [`SafetyEngineer`](#safetyengineer) | `part def` |
+| [`VerificationEngineer`](#verificationengineer) | `part def` |
+| [`RegulatoryEngineer`](#regulatoryengineer) | `part def` |
+| [`ProjectLead`](#projectlead) | `part def` |
+| [`SecurityEngineer`](#securityengineer) | `part def` |
+| [`PrivacyEngineer`](#privacyengineer) | `part def` |
+| [`ClinicalEngineer`](#clinicalengineer) | `part def` |
+| [`UsabilityEngineer`](#usabilityengineer) | `part def` |
 
 ## MemoConcern
 

@@ -1,19 +1,14 @@
 # Embedded Infusion Pump
 
-Use this example to separate three software questions.
+The example separates source-code modules, runtime tasks and deployed software. A module describes how code is organized. A runtime component records scheduling and timing. A deployment unit identifies the built software placed on a processing node.
 
-- The module view names software items and units.
-- The runtime view records tasks, timing, and fault containment.
-- The deployment view records build units and processing nodes.
-- Typed links connect the same design across all three views.
+Follow the build and deployment allocations to relate these structures. Requirements and verification records refer to the same design. This is useful when reviewing how a change to code organization or execution placement affects the implementation.
 
 [Open the source model](https://github.com/memoarchitect/memo/tree/main/examples/embedded-infusion-pump).
 
-<!-- memo:reinforce -->
+<a id="where-this-sits-in-memo"></a>
 
-## Where this sits in MEMO
-
-Every tutorial is one slice of the same structure. This example uses these definitions, by the part of the ontology they come from:
+## Model coverage
 
 | Part of the ontology | Definitions it uses | Reference |
 | --- | --- | --- |
@@ -29,8 +24,4 @@ Every tutorial is one slice of the same structure. This example uses these defin
 
 **Native SysML relationships it uses:** `subject`, `allocate`, `satisfy`, `dependency`, `#refinement`, `expose`.
 
-**Architecture layers it does not populate:** operational, functional. A MEMO project includes only the layers selected by its methodology. For a device modelled all the way through, see the [GPCA Pump case study](../case-studies/gpca/index.md).
-
-**Narrative treatment:** [Requirements and Architecture](../layers/requirements-architecture.md).
-
-**Source model:** [`examples/embedded-infusion-pump`](https://github.com/memoarchitect/memo/tree/main/examples/embedded-infusion-pump)
+**Architecture layers it does not populate:** operational, functional.

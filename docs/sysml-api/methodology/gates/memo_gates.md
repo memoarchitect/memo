@@ -29,9 +29,9 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`QualityGate`](#qualitygate) | `part def` | Quality gate definition specializing `MemoPart`. | `MemoPart` |
+| Name | SysML kind |
+| --- | --- |
+| [`QualityGate`](#qualitygate) | `part def` |
 
 ## QualityGate
 

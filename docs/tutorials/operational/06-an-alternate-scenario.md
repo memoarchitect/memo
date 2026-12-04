@@ -33,7 +33,6 @@ action scPoorSignal : OperativeScenario {
 
 ## Line by line
 
-Each line or small group from the code above: its notation, what it says, and why it is written that way. Symbols are collected in [Reading the notation](../hardware/00-reading-the-notation.md).
 
 ```sysml
 action scPoorSignal : OperativeScenario {
@@ -47,7 +46,7 @@ action scPoorSignal : OperativeScenario {
 @MemoIdentity { :>> providedId = "SC-2"; :>> label = "Poor signal, probe repositioned"; }
 ```
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element whose body it is in; `:>> providedId = "…";` gives a value to an attribute the metadata already declares.
+- [Identity notation](../hardware/00-reading-the-notation.md).
 - **What it says.** Its engineering id and the name people read.
 
 ```sysml
@@ -56,7 +55,7 @@ attribute :>> scenarioKind = ScenarioKind::alternate;
 
 - **Notation.** An enumeration value: `nominal` (the default) or `alternate`.
 - **What it says.** This is an alternate path.
-- **Why.** Alternate paths are where use errors and recovery live, so they are the scenarios a risk analysis looks at first.
+- **Why.** This alternate path records recovery after poor signal. Analyze nominal paths as well; use errors and hazards are not limited to alternate paths.
 
 ```sysml
 attribute :>> trigger = "the oximeter shows poor signal";
@@ -82,7 +81,8 @@ action record : RecordReading;
 
 - **Notation.** Four action usages.
 - **What it says.** Attach, reposition, read, record.
-- **Why.** Three of the four definitions are the same as on the nominal path, but these are new usages. The same name, `attach`, is fine because each scenario is its own namespace: `scNominal.attach` and `scPoorSignal.attach` are two occurrences that can be tested and timed separately.
+- **Why.** Three of the four definitions are the same as on the nominal path, but these are new usages. Both steps can use the name `attach` because each scenario has its own namespace.
+`scNominal.attach` and `scPoorSignal.attach` have separate timing and verification targets.
 
 ```sysml
 first attach then reposition;

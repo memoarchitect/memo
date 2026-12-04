@@ -27,20 +27,20 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`MemoLayoutSide`](#memolayoutside) | `enum def` | Controlled values for memo layout side: `top`, `bottom`, `left`, `right`. | — |
-| [`MemoLayoutLineStyle`](#memolayoutlinestyle) | `enum def` | Controlled values for memo layout line style: `solid`, `dashed`, `dotted`. | — |
-| [`MemoLayoutAlign`](#memolayoutalign) | `enum def` | Controlled values for memo layout align: `left`, `center`, `right`. | — |
-| [`MemoLayoutVerticalAlign`](#memolayoutverticalalign) | `enum def` | Controlled values for memo layout vertical align: `top`, `middle`, `bottom`. | — |
-| [`MemoLayoutTextOrientation`](#memolayouttextorientation) | `enum def` | Controlled values for memo layout text orientation: `horizontal`, `vertical`. | — |
-| [`MemoLayout`](#memolayout) | `metadata def` | Memo layout definition. | — |
-| [`MemoLayoutExtension`](#memolayoutextension) | `metadata def` | Memo layout extension definition. | — |
-| [`MemoLayoutNode`](#memolayoutnode) | `metadata def` | Memo layout node definition. | — |
-| [`MemoLayoutPort`](#memolayoutport) | `metadata def` | Memo layout port definition. | — |
-| [`MemoLayoutPortWall`](#memolayoutportwall) | `metadata def` | Memo layout port wall definition. | — |
-| [`MemoLayoutEdge`](#memolayoutedge) | `metadata def` | Memo layout edge definition. | — |
-| [`MemoLayoutNote`](#memolayoutnote) | `metadata def` | Memo layout note definition. | — |
+| Name | SysML kind |
+| --- | --- |
+| [`MemoLayoutSide`](#memolayoutside) | `enum def` |
+| [`MemoLayoutLineStyle`](#memolayoutlinestyle) | `enum def` |
+| [`MemoLayoutAlign`](#memolayoutalign) | `enum def` |
+| [`MemoLayoutVerticalAlign`](#memolayoutverticalalign) | `enum def` |
+| [`MemoLayoutTextOrientation`](#memolayouttextorientation) | `enum def` |
+| [`MemoLayout`](#memolayout) | `metadata def` |
+| [`MemoLayoutExtension`](#memolayoutextension) | `metadata def` |
+| [`MemoLayoutNode`](#memolayoutnode) | `metadata def` |
+| [`MemoLayoutPort`](#memolayoutport) | `metadata def` |
+| [`MemoLayoutPortWall`](#memolayoutportwall) | `metadata def` |
+| [`MemoLayoutEdge`](#memolayoutedge) | `metadata def` |
+| [`MemoLayoutNote`](#memolayoutnote) | `metadata def` |
 
 ## MemoLayoutSide
 

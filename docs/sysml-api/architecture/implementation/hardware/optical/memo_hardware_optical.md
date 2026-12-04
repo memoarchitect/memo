@@ -29,9 +29,9 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`OpticalComponent`](#opticalcomponent) | `part def` | Optical component definition specializing `PhysicalComponent`. | `PhysicalComponent` |
+| Name | SysML kind |
+| --- | --- |
+| [`OpticalComponent`](#opticalcomponent) | `part def` |
 
 ## OpticalComponent
 

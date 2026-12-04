@@ -32,18 +32,26 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`MemoRelationship`](#memorelationship) | `connection def` | Typed relationship for memo relationship. | `Connections::BinaryConnection` |
-| [`MemoTypedDependency`](#memotypeddependency) | `metadata def` | A link whose ends are not both usages cannot be a `connection def`: a connection joins features, and a `ref` cannot point at a definition.… | — |
-| [`ScopedTo`](#scopedto) | `connection def` | Typed relationship from `any element` to `MemoPart`. | `MemoRelationship` |
-| [`DerivesFrom`](#derivesfrom) | `connection def` | Typed relationship from `any element` to `MemoRequirementElement`. | `MemoRelationship` |
-| [`ProducesEvidence`](#producesevidence) | `connection def` | A realization (realizing/concrete element → realized/abstract element) is native `#refinement dependency`: write `#refinement dependency <realizing> to <realized>;`. `#refinement` places no metaclass restriction on either end. | `MemoRelationship` |
-| [`DerivesCyberRequirement`](#derivescyberrequirement) | `connection def` | Precedence is native `succession` (`first a then b;`). | `MemoRelationship` |
-| [`CrossesTrustBoundary`](#crossestrustboundary) | `connection def` | Typed relationship from `any element` to `any element`. | `MemoRelationship` |
-| [`Validates`](#validates) | `connection def` | Typed relationship from `any element` to `MemoVerificationCase`. | `MemoRelationship` |
-| [`HostedBy`](#hostedby) | `allocation def` | A processing node hosted by an assembly is allocated to it. The builder binds ends by position, so write them in this order. See the reversed-end-name lint in memo-tools. | `MemoRelationship` |
-| [`BindsToInterface`](#bindstointerface) | `connection def` | Containment is NESTING — the child is declared inside the parent — which is how SysML v2 models composition: composite feature ownership, not a link.… | `MemoRelationship` |
+| Name | SysML kind |
+| --- | --- |
+| [`MemoRelationship`](#memorelationship) | `connection def` |
+| [`MemoTypedDependency`](#memotypeddependency) | `metadata def` |
+| [`ScopedTo`](#scopedto) | `connection def` |
+| [`ScopedToMetadata`](#scopedtometadata) | `metadata def` |
+| [`DerivesFrom`](#derivesfrom) | `connection def` |
+| [`DerivesFromMetadata`](#derivesfrommetadata) | `metadata def` |
+| [`ProducesEvidence`](#producesevidence) | `connection def` |
+| [`ProducesEvidenceMetadata`](#producesevidencemetadata) | `metadata def` |
+| [`DerivesCyberRequirement`](#derivescyberrequirement) | `connection def` |
+| [`DerivesCyberRequirementMetadata`](#derivescyberrequirementmetadata) | `metadata def` |
+| [`CrossesTrustBoundary`](#crossestrustboundary) | `connection def` |
+| [`CrossesTrustBoundaryMetadata`](#crossestrustboundarymetadata) | `metadata def` |
+| [`Validates`](#validates) | `connection def` |
+| [`ValidatesMetadata`](#validatesmetadata) | `metadata def` |
+| [`HostedBy`](#hostedby) | `allocation def` |
+| [`HostedByMetadata`](#hostedbymetadata) | `metadata def` |
+| [`BindsToInterface`](#bindstointerface) | `connection def` |
+| [`BindsToInterfaceMetadata`](#bindstointerfacemetadata) | `metadata def` |
 
 ## MemoRelationship
 
@@ -90,6 +98,21 @@ connection def ScopedTo :> MemoRelationship
 | Owning package | `memo_core_relationships` |
 
 
+## ScopedToMetadata
+
+```sysml
+metadata def <scopedTo> ScopedToMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Scoped to metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_core_relationships` |
+
+
 ## DerivesFrom
 
 ```sysml
@@ -102,6 +125,21 @@ connection def DerivesFrom :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_core_relationships` |
+
+
+## DerivesFromMetadata
+
+```sysml
+metadata def <derivesFrom> DerivesFromMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Derives from metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_core_relationships` |
 
 
@@ -120,6 +158,21 @@ connection def ProducesEvidence :> MemoRelationship
 | Owning package | `memo_core_relationships` |
 
 
+## ProducesEvidenceMetadata
+
+```sysml
+metadata def <producesEvidence> ProducesEvidenceMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Produces evidence metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_core_relationships` |
+
+
 ## DerivesCyberRequirement
 
 ```sysml
@@ -132,6 +185,21 @@ connection def DerivesCyberRequirement :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_core_relationships` |
+
+
+## DerivesCyberRequirementMetadata
+
+```sysml
+metadata def <derivesCyberRequirement> DerivesCyberRequirementMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Derives cyber requirement metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_core_relationships` |
 
 
@@ -150,6 +218,21 @@ connection def CrossesTrustBoundary :> MemoRelationship
 | Owning package | `memo_core_relationships` |
 
 
+## CrossesTrustBoundaryMetadata
+
+```sysml
+metadata def <crossesTrustBoundary> CrossesTrustBoundaryMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Crosses trust boundary metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_core_relationships` |
+
+
 ## Validates
 
 ```sysml
@@ -162,6 +245,21 @@ connection def Validates :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_core_relationships` |
+
+
+## ValidatesMetadata
+
+```sysml
+metadata def <validates> ValidatesMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Validates metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_core_relationships` |
 
 
@@ -180,6 +278,21 @@ allocation def HostedBy :> MemoRelationship, Allocations::Allocation
 | Owning package | `memo_core_relationships` |
 
 
+## HostedByMetadata
+
+```sysml
+metadata def <hostedBy> HostedByMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Hosted by metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_core_relationships` |
+
+
 ## BindsToInterface
 
 ```sysml
@@ -192,6 +305,21 @@ connection def BindsToInterface :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_core_relationships` |
+
+
+## BindsToInterfaceMetadata
+
+```sysml
+metadata def <bindsToInterface> BindsToInterfaceMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Binds to interface metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_core_relationships` |
 
 

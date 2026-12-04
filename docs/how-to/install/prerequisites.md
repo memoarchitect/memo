@@ -27,13 +27,16 @@ Building the ontology repository has additional requirements.
 | --- | --- |
 | Install repository dependencies | Node.js 26 or later and pnpm 9.15 |
 | Build and validate `.kpar` archives | [`sysand`](https://docs.sysand.org/) available on `PATH` |
-| Build this documentation | Python 3, MkDocs, Material for MkDocs, and PyMdown Extensions |
+| Build this documentation | Python 3.12 and PDM; dependencies are declared in `pyproject.toml` and pinned in `pdm.lock` |
 
-Install the documentation dependencies with:
+From the ontology repository, install the pinned documentation environment and build the site:
 
 ```bash
-python3 -m pip install "mkdocs>=1.6" "mkdocs-material>=9.5" "pymdown-extensions>=10.0"
+pdm install
+pdm run docs-build
 ```
+
+Use `pdm run docs-serve` for a local preview. These commands use the repository's Python selection and documentation dependencies.
 
 `sysand` is a repository build dependency. It is not required when a project
 uses the npm package, a prebuilt `.kpar`, or the source through another

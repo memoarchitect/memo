@@ -35,19 +35,19 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`ActivitiesOf`](#activitiesof) | `calc def` | Activities of definition. | — |
-| [`ActivityCost`](#activitycost) | `calc def` | Activity cost definition. | — |
-| [`ScenarioCost`](#scenariocost) | `calc def` | Scenario cost definition. | — |
-| [`FinishTime`](#finishtime) | `calc def` | The time at which a step is done: its own duration after the latest of the steps before it. `predecessors` is the kernel library's (every earlier occurrence along the successions, not only the adjacent ones), which is enough because a step's finish time never falls short of th… | — |
-| [`ScenarioDuration`](#scenarioduration) | `calc def` | Scenario duration definition. | — |
-| [`ScenarioSuccess`](#scenariosuccess) | `calc def` | Scenario success definition. | — |
-| [`ProcedureCost`](#procedurecost) | `calc def` | Procedure cost definition. | — |
-| [`ProcedureDuration`](#procedureduration) | `calc def` | Procedure duration definition. | — |
-| [`ScenarioWeight`](#scenarioweight) | `calc def` | Scenario weight definition. | — |
-| [`HighDemandCount`](#highdemandcount) | `calc def` | High demand count definition. | — |
-| [`HighestDemand`](#highestdemand) | `calc def` | Highest demand definition. | — |
+| Name | SysML kind |
+| --- | --- |
+| [`ActivitiesOf`](#activitiesof) | `calc def` |
+| [`ActivityCost`](#activitycost) | `calc def` |
+| [`ScenarioCost`](#scenariocost) | `calc def` |
+| [`FinishTime`](#finishtime) | `calc def` |
+| [`ScenarioDuration`](#scenarioduration) | `calc def` |
+| [`ScenarioSuccess`](#scenariosuccess) | `calc def` |
+| [`ProcedureCost`](#procedurecost) | `calc def` |
+| [`ProcedureDuration`](#procedureduration) | `calc def` |
+| [`ScenarioWeight`](#scenarioweight) | `calc def` |
+| [`HighDemandCount`](#highdemandcount) | `calc def` |
+| [`HighestDemand`](#highestdemand) | `calc def` |
 
 ## ActivitiesOf
 

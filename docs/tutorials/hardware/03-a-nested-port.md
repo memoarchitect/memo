@@ -4,8 +4,9 @@
 
 ## The idea
 
-The finger probe plugs into one socket, but two different things cross it: the
-unit drives the probe's LEDs, and the probe's photodiode sends a signal back.
+The finger probe uses one socket for two transfers.
+The unit drives the probe's LEDs.
+The probe's photodiode returns a signal.
 One connector, two groups of pins, travelling in opposite directions.
 
 Model that as a port that owns ports. The socket is the outer port; each group
@@ -34,7 +35,6 @@ Inside `part oximeter`, after `chargeIn`:
 
 ## Line by line
 
-Each line or small group from the snippet above, with its notation, what it says, and why it is written that way. The symbols are collected in [Reading the notation](00-reading-the-notation.md).
 
 ```sysml
 inout port probeSocket : PhysicalPort {
@@ -91,8 +91,8 @@ in port photoSignal : PhysicalPort {
     unplugged together. If they are separate connectors on the case, they are
     separate ports on the part, side by side like `chargeIn`.
 
-In a diagram, a port drawn on the frame of a part is a port of that part, and
-a port drawn on another port is a nested port.
+A port on a part's frame belongs to that part.
+A port drawn on another port is a nested port.
 
 ## The model so far
 

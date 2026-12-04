@@ -9,7 +9,7 @@ Every lesson has the same shape:
 
 - **The idea** — one concept, in a few sentences.
 - **Write it** — the lines to add.
-- **What MEMO adds** — the MEMO element or relation, and why it is that one.
+- **Line by line** — the meaning of the added declarations and why those types or relationships are used.
 - **The model so far** — the whole file, which compiles as it stands.
 
 You need one file, `pulse_oximeter.sysml`, in a project where MEMO is

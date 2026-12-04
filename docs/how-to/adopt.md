@@ -1,120 +1,50 @@
 # Adopting MEMO
 
-Start small and keep it typed. Use the ontology and the methodology first;
-introduce automation and UI support once the project workflow has stabilised.
+An initial MEMO model should have a scope small enough for the team to review against its existing engineering records. Select a device scenario or a planned change for which requirements, design information and assessment records are available. This gives the team a way to check whether the model describes the device accurately.
 
-The first win is **shared meaning**, not tool replacement.
+<a id="start-with-one-scenario-driven-thread"></a>
 
-## Start with one scenario-driven thread
+## Select the initial scope
 
-Do not begin by modelling the device. Begin with one clinically meaningful use
-case, turn it into a concrete scenario, and walk that single scenario through
-every discipline. One thread that reaches evidence is worth more than four
-layers that reach nothing.
+For example, a team could model a request for an additional dose while an infusion pump's lockout is active. The scenario identifies the user action, therapy state and expected rejection of the request. The model then identifies the functions that evaluate the request, their responsible components and the requirement being implemented.
 
-| Step | What you produce |
-| --- | --- |
-| 1 · Use case | The clinical goal — for example, patient-controlled bolus during active infusion |
-| 2 · Scenario | One concrete path: lockout, alarm, timing, interface, or a user action that changes |
-| 3 · Operational analysis | Clinical context, actors, therapy state, system response |
-| 4 · Functional flow | Functions, mode transitions, alarms, timing, user and system actions |
-| 5 · Logical architecture | Responsibilities, software items, interfaces, SOUP, data paths |
-| 6 · Implementation and realization | Hardware/software boundary, sensors, actuators, UI, network, and deployment |
-| 7 · Change impact | Affected requirements, hazards, interfaces, tests, and decisions |
-| 8 · Evidence thread | Verification results, validation claims, DHF and RMF evidence state |
+Include the relevant risk control and verification case. If assessment results exist, record their source and applicable configuration. If they do not, keep the assessment as planned work. A linked placeholder must remain distinguishable from a completed result. The [GPCA lockout example](../what/closed-thread.md) illustrates this distinction.
 
-[One closed thread](../what/closed-thread.md) shows this walk on a real
-scenario from operational intent to evidence.
+<a id="cross-cutting-work-that-runs-alongside"></a>
 
-### Cross-cutting work that runs alongside
+### Include the relevant analyses
 
-These are not a ninth step. They accompany every step above:
+Review the scenario with the engineers responsible for safety, software, cybersecurity, human factors and verification, as applicable. Identify the hazards and use errors, the controls that affect the design, and the criteria needed to assess them. These records should reference the scenario and design elements already in the model.
 
-- **Risk** (ISO 14971 context) — identify hazard, hazardous situation, harm,
-  risk control, verification, residual risk.
-- **Software safety** (IEC 62304 context) — classify, derive software
-  requirements, update architecture, verify change impact.
-- **Cybersecurity** — identify assets, trust boundaries, threat scenarios,
-  mitigations, and their safety impact.
-- **V&V** — define acceptance criteria, execute, and tie results back to the
-  claims they support.
+<a id="four-rules-for-the-pilot"></a>
 
-## Four rules for the pilot
+## Set up the project
 
-**1. One product slice.** Model one safety thread completely rather than every
-layer partially. The methodology scope determines which layers and modules the
-project includes.
+Select a methodology that includes the required layers and modules. Agree which rules will run and which views the team will use during review. Record project-specific definitions in the project's own packages so they can be maintained separately from the installed MEMO library.
 
-**2. Keep the core stable.** Extend in your own package or profile. Device
-modes, organisation-specific kinds, and project vocabulary belong outside
-`memo::core`, which stays small so upgrades stay cheap.
+Use the [installation guides](install/index.md) to install a pinned library version. The [first-model tutorial](../tutorials/first-model.md) shows the import and declaration syntax. Start with manual review of the model and rule findings before adding model checks to CI.
 
-**3. Methodology before tooling.** Agree the rules and the viewpoints your team
-will actually use before you automate anything. A rule nobody agreed to is a
-build failure nobody will fix.
+<a id="adopt-by-team-context"></a>
 
-**4. Add automation gradually.** Prove the value of the shared model first.
-Validation, CI, and visual review can be added without changing the ontology
-content.
+## Use existing engineering records
 
-## Adopt by team context
+A team with established specifications and risk files can begin by referencing those records. Record enough source information to identify the relevant item and revision. Decide who maintains each record and how a change in the source will be reflected in the model.
 
-MEMO should fit the team's current maturity, not the other way round.
+If the project has little existing architecture information, document the selected scenario's functions, responsible components and interfaces first. Review these with the developers and domain engineers before expanding the model. An inferred allocation needs confirmation from the people responsible for the implementation.
 
-<div class="memo-card-grid" markdown>
+<a id="startup-keep-it-lightweight"></a>
+<a id="enterprise-bridge-existing-tools"></a>
+<a id="review-driven-give-each-role-a-view"></a>
+<a id="what-good-looks-like-after-one-quarter"></a>
 
-<div class="memo-card memo-card-purple" markdown>
+## Review the initial model
 
-### Startup — keep it lightweight
+Check whether another team member can use the model to locate the requirement, implementation, risk control and applicable assessment record for the selected scenario. Compare the model with the source records and investigate discrepancies. Review rule findings separately: a model can satisfy its selected structural checks while containing an incorrect engineering assumption.
 
-- Start with intended use and one safety thread.
-- Model only the key architecture, interfaces, and controls.
-- Add verification cases and lightweight review views.
-
-</div>
-
-<div class="memo-card memo-card-blue" markdown>
-
-### Enterprise — bridge existing tools
-
-- Pick one change-impact problem worth solving.
-- Reference the requirements and risks you already have.
-- Connect architecture to evidence before integrating tools.
-
-</div>
-
-<div class="memo-card memo-card-teal" markdown>
-
-### Review-driven — give each role a view
-
-- Architecture sees responsibilities and impact paths.
-- Safety sees controls and residual risk.
-- V&V sees targets, evidence state, and release impact.
-
-</div>
-
-</div>
-
-The enterprise pattern is worth stressing: you do not have to migrate anything.
-Referencing existing requirements and risks from a MEMO model is a legitimate
-first step, and it is usually the one that demonstrates value fastest, because
-change impact is where document-based traceability hurts most.
-
-## What good looks like after one quarter
-
-- One scenario is modelled from use case to evidence.
-- The selected SysML v2 environment validates the model in CI and the team
-  fixes what it reports.
-- At least one review question that used to take a day of searching is
-  answered by querying the model.
-- The core ontology is unmodified; everything project-specific lives in your
-  own package.
-
-If those four hold, the thread can be widened. If they do not, widening the
-model will not help.
+Expand the scope when ownership, update procedures and review practices are established for these records. Additional scenarios can reuse the functions and components already modeled, adding distinct action usages where their conditions or evidence differ.
 
 ## Next
 
-- [Installing MEMO](install/index.md) — get the library resolvable
-- [First model tutorial](../tutorials/first-model.md) — build a thread in about 20 minutes
-- [One closed thread](../what/closed-thread.md) — the target shape
+- [First model](../tutorials/first-model.md) provides a complete small example.
+- [Native model format](../reference/native-model-format.md) explains imports, methodology selection and project settings.
+- [Ontology](../ontology/index.md) explains the elements within each layer and discipline.

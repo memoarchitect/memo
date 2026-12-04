@@ -38,12 +38,11 @@ Operational packages are nested below `memo::architecture::operational` rather
 than repeated as root aliases. Examples live outside the ontology and import
 the public library like other projects.
 
-Optional vocabulary that is not true of every project — clinical procedures,
-AADL runtime families, cloud services, containers, messaging, ROS 2 — lives in
-extension packages under `extensions/`. Extensions are a way to model, so they
-sit beside the ontology rather than under `examples/`; each remains outside
-`memo::` and is brought into a project by publicly importing its facade
-package, `memo_extension_<name>`.
+Optional vocabulary belongs in extension packages under `extensions/`.
+Examples include clinical procedures, AADL runtime families, cloud services, containers, messaging and ROS 2.
+These concepts do not apply to every project. Extensions provide reusable modeling vocabulary, so they belong beside the ontology rather than under `examples/`.
+They remain outside `memo::`.
+A project selects an extension by publicly importing its facade, `memo_extension_<name>`.
 
 ## Architecture namespaces expose the five layers
 

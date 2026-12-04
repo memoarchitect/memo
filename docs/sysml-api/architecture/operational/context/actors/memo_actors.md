@@ -29,11 +29,11 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`OperationalParticipant`](#operationalparticipant) | `part def` | Operational participant definition specializing `MemoPart`. | `MemoPart` |
-| [`User`](#user) | `part def` | A human who interacts with the medical device (IEC 62366-1 intended user). User is the only human actor type: do not add an alternative type name. The human actor.… | `OperationalParticipant` |
-| [`MemoActor`](#memoactor) | `part def` | An actor that is not the device's user, such as a threat or a person present who does not use the device. An organization, an external system or a device is an OperationalEntity. `actor` is a SysML keyword, hence the prefix. | `OperationalParticipant` |
+| Name | SysML kind |
+| --- | --- |
+| [`OperationalParticipant`](#operationalparticipant) | `part def` |
+| [`User`](#user) | `part def` |
+| [`MemoActor`](#memoactor) | `part def` |
 
 ## OperationalParticipant
 

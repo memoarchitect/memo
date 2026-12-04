@@ -32,13 +32,15 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`IntendedUse`](#intendeduse) | `requirement def` | IEC 62366-1 / ISO 14971 intended use: the medical device's declared purpose and the root of the operational spine. A MemoMission, because "mission" has no medical-device meaning — intended use is what a device exists to do.… | `MemoMission` |
-| [`OperationalEntity`](#operationalentity) | `part def` | Operational entity definition specializing `MemoPart`. | `MemoPart` |
-| [`OperationalCapability`](#operationalcapability) | `part def` | Operational capability definition specializing `MemoPart`. | `MemoPart` |
-| [`RequiresCapability`](#requirescapability) | `connection def` | The intended use requires these operational capabilities (ARCADIA: Mission Requires Capability). | `MemoRelationship` |
-| [`EnablesUseCase`](#enablesusecase) | `connection def` | An operational capability enables a use case (the ability the actor draws on to accomplish the goal). Capability is tied to the use case, not to individual activities. | `MemoRelationship` |
+| Name | SysML kind |
+| --- | --- |
+| [`IntendedUse`](#intendeduse) | `requirement def` |
+| [`OperationalEntity`](#operationalentity) | `part def` |
+| [`OperationalCapability`](#operationalcapability) | `part def` |
+| [`RequiresCapability`](#requirescapability) | `connection def` |
+| [`RequiresCapabilityMetadata`](#requirescapabilitymetadata) | `metadata def` |
+| [`EnablesUseCase`](#enablesusecase) | `connection def` |
+| [`EnablesUseCaseMetadata`](#enablesusecasemetadata) | `metadata def` |
 
 ## IntendedUse
 
@@ -100,6 +102,21 @@ connection def RequiresCapability :> MemoRelationship
 | Owning package | `memo_architecture_operational_structure` |
 
 
+## RequiresCapabilityMetadata
+
+```sysml
+metadata def <requiresCapability> RequiresCapabilityMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Requires capability metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_architecture_operational_structure` |
+
+
 ## EnablesUseCase
 
 ```sysml
@@ -112,6 +129,21 @@ connection def EnablesUseCase :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_architecture_operational_structure` |
+
+
+## EnablesUseCaseMetadata
+
+```sysml
+metadata def <enablesUseCase> EnablesUseCaseMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Enables use case metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_architecture_operational_structure` |
 
 

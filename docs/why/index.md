@@ -1,25 +1,14 @@
 # Why MEMO
 
-Medical-device development must establish that the device performs the
-functions required by its users and that those functions are implemented and
-verified safely. This requires a connected model of clinical intent, system
-behavior, architecture, risk controls, verification, and evidence.
+A device change can affect requirements, risk analyses and tests maintained in different tools. Reviewing that change requires more than finding records with matching identifiers. The reviewer needs to know which behavior changed, which parts implement it, and whether existing evidence covers the revised design.
 
-The engineering chain begins with a clinical need and a use scenario. The
-scenario establishes the system functions required from the device;
-architecture assigns responsibility for those functions; risk analysis links
-hazards and controls to the design; and verification produces evidence for the
-reviewed product baseline.
+MEMO models those relationships explicitly. The example below shows why the context of a requirement-to-test link matters during a design change.
 
 ![A shared model connects clinical intent, system behavior, and architecture to risk controls, verification evidence, and change-impact paths.](../assets/memo-shared-model.svg){ .memo-presentation-graphic }
 
-Each part of the chain answers a different question. Together they explain why
-the device exists, what it must do, which design elements are responsible, what
-can go wrong, how risk is controlled, and which evidence supports the result.
-
 ## The engineering problem
 
-The information needed for this chain is usually distributed across several
+The information needed for a change review is often distributed across several
 engineering artifacts and tools:
 
 | Engineering information | Typical location |
@@ -30,11 +19,7 @@ engineering artifacts and tools:
 | Hazards and controls | risk-management files, safety analyses, and cybersecurity analyses |
 | Verification and evidence | test protocols, test results, analysis reports, and review records |
 
-Traceability matrices connect many of these artifacts, but an identifier link
-establishes only that two records are associated. For example,
-`SW-REQ-104 → TC-221` can answer **“Is this requirement linked to a test?”** It
-cannot answer the more important assurance question: **“Does this test result
-demonstrate the required behavior for the current design?”**
+A traceability matrix can record an association such as `SW-REQ-104 → TC-221`. To determine whether the test covers the current design, the reviewer also needs its procedure, conditions, result and tested configuration.
 
 Answering that question requires three kinds of context:
 
@@ -44,10 +29,7 @@ Answering that question requires three kinds of context:
 | **Design and risk** | the architecture element responsible for the function and the hazards or risk controls that depend on it |
 | **Evidence applicability** | the operating conditions exercised by the test and the design and product baseline to which the result applies |
 
-**The specific problem is that traceability coverage and evidence validity are
-treated as the same thing.** A matrix can report that every requirement has a
-linked test while the current product baseline has no applicable passing
-evidence for some of those requirements.
+A linked test can therefore contribute to reported coverage even when its result applies only to an earlier configuration.
 
 Consider a patient-controlled analgesia pump. `SW-REQ-104` requires the pump to
 reject **every** patient bolus request while the lockout is active. `TC-221`
@@ -56,14 +38,10 @@ test passes.
 
 The next baseline adds a touchscreen as an alternate way to request a bolus.
 The button and its passing test remain valid, while the touchscreen introduces
-a second input path through a new event adapter. `SW-REQ-104` is still linked to
-`TC-221`, so the traceability matrix reports the requirement as covered even
-though the touchscreen path has never been tested during lockout.
+a second input path through a new event adapter. `SW-REQ-104` remains linked to `TC-221`, so the matrix reports coverage.
+However, no lockout test has exercised the touchscreen path.
 
-This is the gap: **the requirement applies to every request path, while the
-linked test exercises only one path.** The model must connect the requirement
-and verification evidence to the architecture path they cover, so the new path
-is identified as requiring verification.
+The review must identify both request paths and determine whether the lockout behavior has been checked on each. Linking the test to the exercised scenario distinguishes its coverage from the additional touchscreen path.
 
 ![The button and touchscreen are alternate paths to the same bolus handler. The linked test covers the button path, while the touchscreen path remains untested.](../assets/home-generic-trace.svg){ .memo-presentation-graphic }
 
@@ -92,32 +70,13 @@ Change-impact analysis must be able to follow all of those dependencies.
 
 ## Architecture provides the connection
 
-System architecture connects operational intent to the implemented and
-realized device:
+A component allocation identifies which part of the design performs a function. Interfaces identify where data or commands enter and leave that part. These relationships help locate the implementation affected by a changed requirement or operating condition.
 
-![The MEMO architecture and assurance V-model organizes five architecture layers from operational intent to realization, with requirements, safety, cybersecurity, human factors, and verification connecting across them.](../assets/memo-architecture-assurance-v-model.png){ .memo-presentation-graphic }
-
-1. Operational concepts define the users, context, goals, workflows, and
-   scenarios.
-2. Functions define what the system must accomplish in those scenarios.
-3. Logical architecture assigns responsibilities and defines interactions.
-4. Implementation architecture identifies the software, electronics,
-   mechanical elements, and user interfaces that implement the design.
-5. Realization identifies deployment, processing nodes, assemblies, and the
-   product configuration.
-
-Requirements, safety, cybersecurity, human factors, and verification connect
-to the relevant elements across these architecture layers. This allows each
-discipline to work with the same description of system behavior and design.
-
-When each discipline reproduces part of the design in its own artifact, those
-representations can change at different times. A shared model provides one
-identity for each scenario, function, component, interface, hazard, control,
-verification case, and item of evidence.
+Risk analyses and tests can refer to those same components and interfaces. If an interface changes, the reviewer can find the connected analyses and tests and assess their applicability. See [Architecture](../ontology/architecture/index.md) for the layer structure and its relationships.
 
 ### Why architecture is difficult to maintain
 
-The presentation identifies four structural causes. They affect established
+The following structural causes affect established
 organizations as well as code-first product teams:
 
 | Cause | Effect on the engineering model |
@@ -133,72 +92,23 @@ The architecture records intent, responsibility, interfaces, allocation, and
 safety assumptions. Keeping both connected allows implementation changes to be
 reviewed against the complete system design.
 
-Aerospace uses architecture and allocation chains to connect functions, safety
-analysis, and verification evidence. Automotive uses platform architectures
-and interface contracts to support safety mechanisms and reuse. Medical-device
-standards define rigorous lifecycle, risk, usability, electrical-safety, and
-cybersecurity activities; the manufacturer supplies the architecture model
-that connects them. MEMO provides reusable semantics for that connective
-model.
-
 ## Relationships need defined semantics
 
-The relationship between two model elements must state the engineering claim
-being made. MEMO uses SysML's own relationships where they say it, and defines
-its own, with specific meanings and legal endpoint types, where a medical-device
-argument needs more:
+An allocation, a satisfaction relationship and an evidence link require different interpretations. Allocation assigns a function to a component. Satisfaction identifies a design element intended to meet a requirement. An evidence link identifies a record produced by an assessment.
 
-| Relationship | Engineering meaning |
-|---|---|
-| `Motivates` | a `Need` provides the rationale for a use case |
-| `satisfy … by` | a requirement is satisfied by an architecture element (SysML's own) |
-| `allocate … to` | a function is allocated to the architecture element responsible for it (SysML's own) |
-| `HasFailureMode` | an architecture element has a failure mode that safety analysis examines |
-| `Mitigates` | a control mitigates a hazard or another risk element |
-| `ControlImplementedBy` | a risk control is implemented by a design element |
-| a verification case's `subject` | the element a `VerificationCase` checks (SysML's own) |
-| `ProducesEvidence` | a `VerificationCase` produces an evidence record |
+MEMO uses native SysML relationships where they express the required meaning. Its own definitions add relationships such as `Mitigates` and `ControlImplementedBy`, with declared endpoint types and additional properties.
 
-![Representative typed relationships across MEMO domains](../assets/ontology/traceability-backbone.svg){ .memo-presentation-graphic }
-
-The distinction between these relationships allows tools to evaluate specific
-questions. For example:
-
-- Which functions have no architecture allocation?
-- Which hazards have no mitigating control?
-- Which controls have no implementing design element?
-- Which requirements and controls have no verification case?
-- Which verification cases have no evidence for the reviewed baseline?
-
-These are model queries because the elements and relationships have defined
-semantics.
-
-## Requirements for a shared engineering model
-
-A shared medical-device model needs the following capabilities:
-
-| Capability | Purpose |
-|---|---|
-| **Medical-device domain definitions** | provide common meanings for users, scenarios, functions, components, hazards, controls, verification, evidence, and products |
-| **Scenario-based behavior** | preserve the users, system state, operating conditions, and nominal or exception path associated with a claim |
-| **Architecture allocation** | connect required functions to logical responsibility, implementation, and realization |
-| **Typed relationships** | record the engineering meaning of each connection and constrain its endpoints |
-| **Baseline and lifecycle information** | identify which design and product configuration a claim or evidence item applies to |
-| **Executable rules** | check closure, coverage, cross-layer consistency, lifecycle conditions, and ontology consistency |
-| **Views and viewpoints** | present focused information for architecture, risk, cybersecurity, usability, V&V, and regulated reviews |
-| **Versionable source** | review model changes with the corresponding engineering baseline |
-| **Methodology support** | provide reusable profiles, modeling patterns, workflows, and quality gates for applying the ontology |
+[What is MEMO: read each relationship by its meaning](../what/index.md#read-each-relationship-by-its-meaning)
+provides the relationship definitions and examples. The
+[ontology](../ontology/index.md) documents the individual elements and their
+connections.
 
 ## MEMO's purpose
 
-MEMO supplies these capabilities as a SysML v2 ontology for medical-device
-engineering. A project uses MEMO definitions to create its device-specific
-model. The project model connects clinical intent, scenarios, functions,
-architecture, assurance, realization, and evidence using shared relationship
-semantics and rules.
+MEMO supplies reusable definitions for these model elements and relationships.
+[What is MEMO](../what/index.md) explains the library, model structure and project use.
 
-The resulting model supports two activities that are difficult to perform from
-document identifiers alone:
+The recorded relationships can be used for two kinds of check:
 
 ![Completeness checking follows the required engineering path; change-impact analysis traverses typed relationships from a changed model element to the affected review scope.](../assets/memo-purpose-checks.svg){ .memo-presentation-graphic }
 
@@ -206,6 +116,6 @@ document identifiers alone:
    assurance connections are present.
 2. **Change-impact analysis** — follow a changed scenario, function,
    component, interface, requirement, hazard, control, or baseline to the
-   dependent elements that require review.
+   connected elements for review. A connection identifies a possible dependency; a reviewer must determine the effect of the change.
 
 [Continue to What is MEMO →](../what/index.md)

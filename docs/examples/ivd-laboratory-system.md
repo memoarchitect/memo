@@ -1,19 +1,14 @@
 # IVD Laboratory System
 
-Use this example when the system moves material as well as information.
+The laboratory-system example handles specimens as well as measurement data. Its analyzer assembly contains fluidic and optical components. Flows describe specimen movement, and the measurement result has a coded terminology binding.
 
-- Define the analyzer as a physical assembly.
-- Model specimen movement through fluidic components.
-- Record the measurement result with a coded terminology binding.
-- Model the operational activity that runs a panel.
+Read the physical structure and specimen path together, then follow the result into the information exchange. The operational activity identifies the panel being performed. This distinguishes the material handled by the analyzer from the information it reports.
 
 [Open the source model](https://github.com/memoarchitect/memo/tree/main/examples/ivd-laboratory-system).
 
-<!-- memo:reinforce -->
+<a id="where-this-sits-in-memo"></a>
 
-## Where this sits in MEMO
-
-Every tutorial is one slice of the same structure. This example uses these definitions, by the part of the ontology they come from:
+## Model coverage
 
 | Part of the ontology | Definitions it uses | Reference |
 | --- | --- | --- |
@@ -28,8 +23,4 @@ Every tutorial is one slice of the same structure. This example uses these defin
 
 **Native SysML relationships it uses:** `flow`, `expose`.
 
-**Architecture layers it does not populate:** functional. A MEMO project includes only the layers selected by its methodology. For a device modelled all the way through, see the [GPCA Pump case study](../case-studies/gpca/index.md).
-
-**Narrative treatment:** [Context and Use](../layers/context.md) · [Requirements and Architecture](../layers/requirements-architecture.md).
-
-**Source model:** [`examples/ivd-laboratory-system`](https://github.com/memoarchitect/memo/tree/main/examples/ivd-laboratory-system)
+**Architecture layers it does not populate:** functional.

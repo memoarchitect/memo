@@ -5,9 +5,11 @@
 
 [Source layout](../index.md#source-layout)
 
-A viewpoint defines how model content is selected and presented for a stated
-concern. A view applies that contract to a particular model. Neither owns a
-second copy of the selected content.
+A viewpoint specifies the stakeholders, concerns, selected content and presentation conventions for a kind of view. A view applies those conventions to a particular project model. For example, a function-allocation view selects project functions, components and their allocations so that a reviewer can examine how responsibilities are assigned.
+
+The viewpoint is reusable across projects. The view refers to the actual elements in one project. Those elements retain their identities and ownership, so changing a component does not require separately editing a copy in each diagram.
+
+Choose the content according to the review. A component diagram alone cannot show whether all required functions have allocations; that review also needs the functions and allocation relationships. A verification-coverage review needs the targets and assessment links relevant to the scope being checked.
 
 ![Viewpoints: every element, viewpoint and view definition it declares, by subfolder.](../../assets/ontology/area-viewpoints.svg){ .memo-presentation-graphic }
 
@@ -44,7 +46,9 @@ viewpoints/
 
 ## Relationships
 
-A viewpoint names the concerns it frames with its `framedConcerns` reference, and its stakeholders with `memoStakeholders`; both point at the stakeholder and concern definitions, not at enum values.
+A viewpoint's `framedConcerns` references concern definitions.
+Its `memoStakeholders` references stakeholder definitions.
+Neither field stores enum values.
 A view selects existing model content with the native `expose` member, not a
 typed relationship — see [Naming and native constructs](../naming-and-native-constructs.md).
 Selection does not change ownership of the selected element.

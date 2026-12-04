@@ -31,12 +31,12 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`MoneyValue`](#moneyvalue) | `attribute def` | Money value definition specializing `ScalarQuantityValue`. | `ScalarQuantityValue` |
-| [`CurrencyUnit`](#currencyunit) | `attribute def` | Currency unit definition specializing `SimpleUnit`. | `SimpleUnit` |
-| [`CostRateValue`](#costratevalue) | `attribute def` | Cost rate value definition specializing `ScalarQuantityValue`. | `ScalarQuantityValue` |
-| [`CostRateUnit`](#costrateunit) | `attribute def` | Cost rate unit definition specializing `DerivedUnit`. | `DerivedUnit` |
+| Name | SysML kind |
+| --- | --- |
+| [`MoneyValue`](#moneyvalue) | `attribute def` |
+| [`CurrencyUnit`](#currencyunit) | `attribute def` |
+| [`CostRateValue`](#costratevalue) | `attribute def` |
+| [`CostRateUnit`](#costrateunit) | `attribute def` |
 
 ## MoneyValue
 

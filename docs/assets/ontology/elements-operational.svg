@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="3254" viewBox="0 0 1140 3254" role="img" aria-labelledby="title desc">
+<title id="title">Operational layer: 33 definitions and their inheritance</title>
+<desc id="desc">Amber cards are abstract types. White cards are concrete types. Hollow-triangle arrows point from a child to its direct parent. Dashed cards repeat a parent defined in another group. Other direct parents are named on each card.</desc>
+<defs><marker id="relationship-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#176b68"/></marker><marker id="parent-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#fff" stroke="#516477" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#182b40}.kind{font-size:14px;fill:#42566c}.name{font-size:19px;font-weight:700}.parent{font-size:13px;fill:#42566c}.edge{fill:none;stroke:#516477;stroke-width:1.7;stroke-linejoin:round;marker-end:url(#parent-arrow)}</style>
+<rect width="1140" height="3254" fill="#fff"/>
+<rect x="12" y="12" width="1116" height="3230" rx="9" fill="#fff" stroke="#315f9b" stroke-width="2"/>
+<path d="M22 13H1118Q1127 13 1127 22V146H13V22Q13 13 22 13Z" fill="#e8f0fc"/>
+<text x="34" y="48" font-size="26" font-weight="700">Operational layer</text>
+<text x="34" y="78" font-size="16">Architecture module · 33 definitions · inheritance and assessment link</text>
+<rect x="34" y="101" width="18" height="18" rx="3" fill="#fff2cc" stroke="#946200"/><text x="61" y="115" font-size="14">Abstract type</text>
+<rect x="190" y="101" width="18" height="18" rx="3" fill="#ffffff" stroke="#668099"/><text x="217" y="115" font-size="14">Concrete type</text>
+<path d="M354 111H400" class="edge"/><text x="414" y="115" font-size="14">Child → parent</text>
+<rect x="576" y="101" width="18" height="18" rx="3" fill="#fff" stroke="#668099" stroke-dasharray="4 3"/><text x="603" y="115" font-size="14">Dashed card: parent shown elsewhere on this page</text>
+<path d="M34 135H66" fill="none" stroke="#176b68" stroke-width="2" marker-end="url(#relationship-arrow)"/><text x="78" y="139" font-size="13">Filled green arrow: named relationship between model usages</text>
+<rect x="28" y="164" width="1084" height="322" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 170Q29 165 35 165H1105Q1111 165 1111 170V198H29Z" fill="#e8f0fc"/>
+<text x="46" y="188" font-size="17" font-weight="700">Use cases (3)</text>
+<path data-child="ClinicalUseCase" data-parent="UseCase" d="M392 372 L392 340 L570 340 L570 308" class="edge"/>
+<path data-child="OperationalUseCase" data-parent="UseCase" d="M748 372 L748 340 L570 340 L570 308" class="edge"/>
+<g data-element="UseCase" data-reference="false" data-abstract="true"><title>UseCase</title>
+<rect x="410" y="218" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5"/>
+<text x="424" y="241" class="kind">«abstract use case def»</text>
+<text x="424" y="267" class="name">UseCase</text>
+<text x="424" y="290" class="parent">Extends: MemoUseCase, UseCases::UseCase</text>
+</g>
+<g data-element="ClinicalUseCase" data-reference="false" data-abstract="false"><title>ClinicalUseCase</title>
+<rect x="232" y="372" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="395" class="kind">«use case def»</text>
+<text x="246" y="421" class="name">ClinicalUseCase</text>
+<text x="246" y="444" class="parent">Extends: UseCase</text>
+</g>
+<g data-element="OperationalUseCase" data-reference="false" data-abstract="false"><title>OperationalUseCase</title>
+<rect x="588" y="372" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="395" class="kind">«use case def»</text>
+<text x="602" y="421" class="name">OperationalUseCase</text>
+<text x="602" y="444" class="parent">Extends: UseCase</text>
+</g>
+<rect x="28" y="508" width="1084" height="487" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 514Q29 509 35 509H1105Q1111 509 1111 514V542H29Z" fill="#e8f0fc"/>
+<text x="46" y="532" font-size="17" font-weight="700">Workflows and scenarios (4)</text>
+<path data-child="ClinicalWorkflow" data-parent="Workflow" d="M392 716 L392 684 L570 684 L570 652" class="edge"/>
+<path data-child="OperationalWorkflow" data-parent="Workflow" d="M748 716 L748 684 L570 684 L570 652" class="edge"/>
+<g data-element="Workflow" data-reference="false" data-abstract="true"><title>Workflow</title>
+<rect x="410" y="562" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5"/>
+<text x="424" y="585" class="kind">«abstract part def»</text>
+<text x="424" y="611" class="name">Workflow</text>
+<text x="424" y="634" class="parent">Extends: MemoPart</text>
+</g>
+<g data-element="ClinicalWorkflow" data-reference="false" data-abstract="false"><title>ClinicalWorkflow</title>
+<rect x="232" y="716" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="739" class="kind">«part def»</text>
+<text x="246" y="765" class="name">ClinicalWorkflow</text>
+<text x="246" y="788" class="parent">Extends: Workflow</text>
+</g>
+<g data-element="OperationalWorkflow" data-reference="false" data-abstract="false"><title>OperationalWorkflow</title>
+<rect x="588" y="716" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="739" class="kind">«part def»</text>
+<text x="602" y="765" class="name">OperationalWorkflow</text>
+<text x="602" y="788" class="parent">Extends: Workflow</text>
+</g>
+<g data-element="OperativeScenario" data-reference="false" data-abstract="false"><title>OperativeScenario</title>
+<rect x="410" y="870" width="320" height="101" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="893" class="kind">«action def»</text>
+<text x="424" y="919" class="name">OperativeScenario</text>
+<text x="424" y="942" class="parent">Extends: MemoAction,</text>
+<text x="424" y="959" class="parent">MemoConstrainedOccurrence</text>
+</g>
+<rect x="28" y="1017" width="1084" height="476" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 1023Q29 1018 35 1018H1105Q1111 1018 1111 1023V1051H29Z" fill="#e8f0fc"/>
+<text x="46" y="1041" font-size="17" font-weight="700">Steps, resources and assessments (4)</text>
+<path data-relation="AssessesDifficulty" data-source="TaskDifficultyAssessment" data-target="OperativeAction" d="M570 1161V1193H570V1225" fill="none" stroke="#176b68" stroke-width="2" marker-end="url(#relationship-arrow)"/>
+<rect x="490" y="1170" width="160" height="22" rx="3" fill="#f8fafc"/>
+<text x="570" y="1186" text-anchor="middle" font-size="15" fill="#176b68">AssessesDifficulty</text>
+<g data-element="TaskDifficultyAssessment" data-reference="false" data-abstract="false"><title>TaskDifficultyAssessment</title>
+<rect x="410" y="1071" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="1094" class="kind">«part def»</text>
+<text x="424" y="1120" class="name">TaskDifficultyAssessment</text>
+<text x="424" y="1143" class="parent">Extends: MemoPart</text>
+</g>
+<g data-element="OperativeAction" data-reference="false" data-abstract="false"><title>OperativeAction</title>
+<rect x="410" y="1225" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="1248" class="kind">«action def»</text>
+<text x="424" y="1274" class="name">OperativeAction</text>
+<text x="424" y="1297" class="parent">Extends: MemoAction</text>
+</g>
+<g data-element="WorkflowResource" data-reference="false" data-abstract="false"><title>WorkflowResource</title>
+<rect x="232" y="1379" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="1402" class="kind">«part def»</text>
+<text x="246" y="1428" class="name">WorkflowResource</text>
+<text x="246" y="1451" class="parent">Extends: MemoResource</text>
+</g>
+<g data-element="ProbabilityValue" data-reference="false" data-abstract="false"><title>ProbabilityValue</title>
+<rect x="588" y="1379" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="1402" class="kind">«attribute def»</text>
+<text x="602" y="1428" class="name">ProbabilityValue</text>
+<text x="602" y="1451" class="parent">Extends: DimensionOneValue</text>
+</g>
+<rect x="28" y="1515" width="1084" height="487" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 1521Q29 1516 35 1516H1105Q1111 1516 1111 1521V1549H29Z" fill="#e8f0fc"/>
+<text x="46" y="1539" font-size="17" font-weight="700">Participants (4)</text>
+<path data-child="User" data-parent="OperationalParticipant" d="M392 1723 L392 1691 L570 1691 L570 1659" class="edge"/>
+<path data-child="MemoActor" data-parent="OperationalParticipant" d="M748 1723 L748 1691 L570 1691 L570 1659" class="edge"/>
+<g data-element="OperationalParticipant" data-reference="false" data-abstract="true"><title>OperationalParticipant</title>
+<rect x="410" y="1569" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5"/>
+<text x="424" y="1592" class="kind">«abstract part def»</text>
+<text x="424" y="1618" class="name">OperationalParticipant</text>
+<text x="424" y="1641" class="parent">Extends: MemoPart</text>
+</g>
+<g data-element="User" data-reference="false" data-abstract="false"><title>User</title>
+<rect x="232" y="1723" width="320" height="101" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="1746" class="kind">«part def»</text>
+<text x="246" y="1772" class="name">User</text>
+<text x="246" y="1795" class="parent">Extends: OperationalParticipant,</text>
+<text x="246" y="1812" class="parent">MemoResource</text>
+</g>
+<g data-element="MemoActor" data-reference="false" data-abstract="false"><title>MemoActor</title>
+<rect x="588" y="1723" width="320" height="101" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="1746" class="kind">«part def»</text>
+<text x="602" y="1772" class="name">MemoActor</text>
+<text x="602" y="1795" class="parent">Extends: OperationalParticipant</text>
+</g>
+<g data-element="OperationalEntity" data-reference="false" data-abstract="false"><title>OperationalEntity</title>
+<rect x="410" y="1888" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="1911" class="kind">«part def»</text>
+<text x="424" y="1937" class="name">OperationalEntity</text>
+<text x="424" y="1960" class="parent">Extends: MemoPart</text>
+</g>
+<rect x="28" y="2024" width="1084" height="168" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 2030Q29 2025 35 2025H1105Q1111 2025 1111 2030V2058H29Z" fill="#e8f0fc"/>
+<text x="46" y="2048" font-size="17" font-weight="700">Context and environment (2)</text>
+<g data-element="UseContext" data-reference="false" data-abstract="false"><title>UseContext</title>
+<rect x="232" y="2078" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="2101" class="kind">«part def»</text>
+<text x="246" y="2127" class="name">UseContext</text>
+<text x="246" y="2150" class="parent">Extends: MemoPart</text>
+</g>
+<g data-element="UseEnvironment" data-reference="false" data-abstract="false"><title>UseEnvironment</title>
+<rect x="588" y="2078" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="2101" class="kind">«part def»</text>
+<text x="602" y="2127" class="name">UseEnvironment</text>
+<text x="602" y="2150" class="parent">Extends: MemoPart</text>
+</g>
+<rect x="28" y="2214" width="1084" height="168" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 2220Q29 2215 35 2215H1105Q1111 2215 1111 2220V2248H29Z" fill="#e8f0fc"/>
+<text x="46" y="2238" font-size="17" font-weight="700">Intended use and capabilities (2)</text>
+<g data-element="IntendedUse" data-reference="false" data-abstract="false"><title>IntendedUse</title>
+<rect x="232" y="2268" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="2291" class="kind">«requirement def»</text>
+<text x="246" y="2317" class="name">IntendedUse</text>
+<text x="246" y="2340" class="parent">Extends: MemoMission</text>
+</g>
+<g data-element="OperationalCapability" data-reference="false" data-abstract="false"><title>OperationalCapability</title>
+<rect x="588" y="2268" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="2291" class="kind">«part def»</text>
+<text x="602" y="2317" class="name">OperationalCapability</text>
+<text x="602" y="2340" class="parent">Extends: MemoPart</text>
+</g>
+<rect x="28" y="2404" width="1084" height="630" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 2410Q29 2405 35 2405H1105Q1111 2405 1111 2410V2438H29Z" fill="#e8f0fc"/>
+<text x="46" y="2428" font-size="17" font-weight="700">Calculations (11)</text>
+<g data-element="ActivitiesOf" data-reference="false" data-abstract="false"><title>ActivitiesOf</title>
+<rect x="54" y="2458" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="2481" class="kind">«calc def»</text>
+<text x="68" y="2507" class="name">ActivitiesOf</text>
+<text x="68" y="2530" class="parent">No explicit parent</text>
+</g>
+<g data-element="ActivityCost" data-reference="false" data-abstract="false"><title>ActivityCost</title>
+<rect x="410" y="2458" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="2481" class="kind">«calc def»</text>
+<text x="424" y="2507" class="name">ActivityCost</text>
+<text x="424" y="2530" class="parent">No explicit parent</text>
+</g>
+<g data-element="ScenarioCost" data-reference="false" data-abstract="false"><title>ScenarioCost</title>
+<rect x="766" y="2458" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="2481" class="kind">«calc def»</text>
+<text x="780" y="2507" class="name">ScenarioCost</text>
+<text x="780" y="2530" class="parent">No explicit parent</text>
+</g>
+<g data-element="FinishTime" data-reference="false" data-abstract="false"><title>FinishTime</title>
+<rect x="54" y="2612" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="2635" class="kind">«calc def»</text>
+<text x="68" y="2661" class="name">FinishTime</text>
+<text x="68" y="2684" class="parent">No explicit parent</text>
+</g>
+<g data-element="ScenarioDuration" data-reference="false" data-abstract="false"><title>ScenarioDuration</title>
+<rect x="410" y="2612" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="2635" class="kind">«calc def»</text>
+<text x="424" y="2661" class="name">ScenarioDuration</text>
+<text x="424" y="2684" class="parent">No explicit parent</text>
+</g>
+<g data-element="ScenarioSuccess" data-reference="false" data-abstract="false"><title>ScenarioSuccess</title>
+<rect x="766" y="2612" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="2635" class="kind">«calc def»</text>
+<text x="780" y="2661" class="name">ScenarioSuccess</text>
+<text x="780" y="2684" class="parent">No explicit parent</text>
+</g>
+<g data-element="ScenarioWeight" data-reference="false" data-abstract="false"><title>ScenarioWeight</title>
+<rect x="54" y="2766" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="2789" class="kind">«calc def»</text>
+<text x="68" y="2815" class="name">ScenarioWeight</text>
+<text x="68" y="2838" class="parent">No explicit parent</text>
+</g>
+<g data-element="ProcedureCost" data-reference="false" data-abstract="false"><title>ProcedureCost</title>
+<rect x="410" y="2766" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="2789" class="kind">«calc def»</text>
+<text x="424" y="2815" class="name">ProcedureCost</text>
+<text x="424" y="2838" class="parent">No explicit parent</text>
+</g>
+<g data-element="ProcedureDuration" data-reference="false" data-abstract="false"><title>ProcedureDuration</title>
+<rect x="766" y="2766" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="2789" class="kind">«calc def»</text>
+<text x="780" y="2815" class="name">ProcedureDuration</text>
+<text x="780" y="2838" class="parent">No explicit parent</text>
+</g>
+<g data-element="HighDemandCount" data-reference="false" data-abstract="false"><title>HighDemandCount</title>
+<rect x="232" y="2920" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="2943" class="kind">«calc def»</text>
+<text x="246" y="2969" class="name">HighDemandCount</text>
+<text x="246" y="2992" class="parent">No explicit parent</text>
+</g>
+<g data-element="HighestDemand" data-reference="false" data-abstract="false"><title>HighestDemand</title>
+<rect x="588" y="2920" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="2943" class="kind">«calc def»</text>
+<text x="602" y="2969" class="name">HighestDemand</text>
+<text x="602" y="2992" class="parent">No explicit parent</text>
+</g>
+<rect x="28" y="3056" width="1084" height="168" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 3062Q29 3057 35 3057H1105Q1111 3057 1111 3062V3090H29Z" fill="#e8f0fc"/>
+<text x="46" y="3080" font-size="17" font-weight="700">Architecture-description records (3)</text>
+<g data-element="ArchitectureDescription" data-reference="false" data-abstract="false"><title>ArchitectureDescription</title>
+<rect x="54" y="3110" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="3133" class="kind">«part def»</text>
+<text x="68" y="3159" class="name">ArchitectureDescription</text>
+<text x="68" y="3182" class="parent">Extends: MemoPart</text>
+</g>
+<g data-element="ModelKind" data-reference="false" data-abstract="false"><title>ModelKind</title>
+<rect x="410" y="3110" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="3133" class="kind">«part def»</text>
+<text x="424" y="3159" class="name">ModelKind</text>
+<text x="424" y="3182" class="parent">Extends: MemoPart</text>
+</g>
+<g data-element="CorrespondenceRule" data-reference="false" data-abstract="false"><title>CorrespondenceRule</title>
+<rect x="766" y="3110" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="3133" class="kind">«part def»</text>
+<text x="780" y="3159" class="name">CorrespondenceRule</text>
+<text x="780" y="3182" class="parent">Extends: MemoPart</text>
+</g>
+</svg>

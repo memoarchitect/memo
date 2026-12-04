@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="1595" viewBox="0 0 1140 1595" role="img" aria-labelledby="title desc">
+<title id="title">Functional layer: 15 definitions and their inheritance</title>
+<desc id="desc">Amber cards are abstract types. White cards are concrete types. Hollow-triangle arrows point from a child to its direct parent. Dashed cards repeat a parent defined in another group. Other direct parents are named on each card.</desc>
+<defs><marker id="relationship-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#176b68"/></marker><marker id="parent-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#fff" stroke="#516477" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#182b40}.kind{font-size:14px;fill:#42566c}.name{font-size:19px;font-weight:700}.parent{font-size:13px;fill:#42566c}.edge{fill:none;stroke:#516477;stroke-width:1.7;stroke-linejoin:round;marker-end:url(#parent-arrow)}</style>
+<rect width="1140" height="1595" fill="#fff"/>
+<rect x="12" y="12" width="1116" height="1571" rx="9" fill="#fff" stroke="#315f9b" stroke-width="2"/>
+<path d="M22 13H1118Q1127 13 1127 22V146H13V22Q13 13 22 13Z" fill="#e8f0fc"/>
+<text x="34" y="48" font-size="26" font-weight="700">Functional layer</text>
+<text x="34" y="78" font-size="16">Architecture module · 15 definitions · direct inheritance</text>
+<rect x="34" y="101" width="18" height="18" rx="3" fill="#fff2cc" stroke="#946200"/><text x="61" y="115" font-size="14">Abstract type</text>
+<rect x="190" y="101" width="18" height="18" rx="3" fill="#ffffff" stroke="#668099"/><text x="217" y="115" font-size="14">Concrete type</text>
+<path d="M354 111H400" class="edge"/><text x="414" y="115" font-size="14">Child → parent</text>
+<rect x="576" y="101" width="18" height="18" rx="3" fill="#fff" stroke="#668099" stroke-dasharray="4 3"/><text x="603" y="115" font-size="14">Dashed card: parent shown elsewhere on this page</text>
+<rect x="28" y="164" width="1084" height="487" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 170Q29 165 35 165H1105Q1111 165 1111 170V198H29Z" fill="#e8f0fc"/>
+<text x="46" y="188" font-size="17" font-weight="700">Functions and routes (5)</text>
+<path data-child="SystemFunction" data-parent="MemoFunction" d="M392 383 L392 351 L570 351 L570 319" class="edge"/>
+<path data-child="ComponentFunction" data-parent="MemoFunction" d="M748 383 L748 351 L570 351 L570 319" class="edge"/>
+<g data-element="MemoFunction" data-reference="false" data-abstract="true"><title>MemoFunction</title>
+<rect x="410" y="218" width="320" height="101" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5"/>
+<text x="424" y="241" class="kind">«abstract action def»</text>
+<text x="424" y="267" class="name">MemoFunction</text>
+<text x="424" y="290" class="parent">Extends: MemoAction,</text>
+<text x="424" y="307" class="parent">MemoConstrainedOccurrence</text>
+</g>
+<g data-element="SystemFunction" data-reference="false" data-abstract="false"><title>SystemFunction</title>
+<rect x="232" y="383" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="406" class="kind">«action def»</text>
+<text x="246" y="432" class="name">SystemFunction</text>
+<text x="246" y="455" class="parent">Extends: MemoFunction</text>
+</g>
+<g data-element="ComponentFunction" data-reference="false" data-abstract="false"><title>ComponentFunction</title>
+<rect x="588" y="383" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="406" class="kind">«action def»</text>
+<text x="602" y="432" class="name">ComponentFunction</text>
+<text x="602" y="455" class="parent">Extends: MemoFunction</text>
+</g>
+<g data-element="FunctionalFlow" data-reference="false" data-abstract="false"><title>FunctionalFlow</title>
+<rect x="232" y="537" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="560" class="kind">«action def»</text>
+<text x="246" y="586" class="name">FunctionalFlow</text>
+<text x="246" y="609" class="parent">Extends: MemoAction</text>
+</g>
+<g data-element="FunctionalRoot" data-reference="false" data-abstract="false"><title>FunctionalRoot</title>
+<rect x="588" y="537" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="560" class="kind">«metadata def»</text>
+<text x="602" y="586" class="name">FunctionalRoot</text>
+<text x="602" y="609" class="parent">Extends: MemoTypedDependency</text>
+</g>
+<rect x="28" y="673" width="1084" height="322" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 679Q29 674 35 674H1105Q1111 674 1111 679V707H29Z" fill="#e8f0fc"/>
+<text x="46" y="697" font-size="17" font-weight="700">Exchanges (2)</text>
+<path data-child="FunctionalTransfer" data-parent="FunctionalExchange" d="M570 881 L570 849 L570 849 L570 817" class="edge"/>
+<g data-element="FunctionalExchange" data-reference="false" data-abstract="true"><title>FunctionalExchange</title>
+<rect x="410" y="727" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5"/>
+<text x="424" y="750" class="kind">«abstract flow def»</text>
+<text x="424" y="776" class="name">FunctionalExchange</text>
+<text x="424" y="799" class="parent">No explicit parent</text>
+</g>
+<g data-element="FunctionalTransfer" data-reference="false" data-abstract="false"><title>FunctionalTransfer</title>
+<rect x="410" y="881" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="904" class="kind">«flow def»</text>
+<text x="424" y="930" class="name">FunctionalTransfer</text>
+<text x="424" y="953" class="parent">Extends: FunctionalExchange</text>
+</g>
+<rect x="28" y="1017" width="1084" height="168" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 1023Q29 1018 35 1018H1105Q1111 1018 1111 1023V1051H29Z" fill="#e8f0fc"/>
+<text x="46" y="1041" font-size="17" font-weight="700">States and configurations (3)</text>
+<g data-element="StateMachine" data-reference="false" data-abstract="false"><title>StateMachine</title>
+<rect x="54" y="1071" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="1094" class="kind">«state def»</text>
+<text x="68" y="1120" class="name">StateMachine</text>
+<text x="68" y="1143" class="parent">Extends: MemoState</text>
+</g>
+<g data-element="ModeConfiguration" data-reference="false" data-abstract="false"><title>ModeConfiguration</title>
+<rect x="410" y="1071" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="1094" class="kind">«part def»</text>
+<text x="424" y="1120" class="name">ModeConfiguration</text>
+<text x="424" y="1143" class="parent">Extends: MemoPart</text>
+</g>
+<g data-element="TransitionRecord" data-reference="false" data-abstract="false"><title>TransitionRecord</title>
+<rect x="766" y="1071" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="1094" class="kind">«metadata def»</text>
+<text x="780" y="1120" class="name">TransitionRecord</text>
+<text x="780" y="1143" class="parent">No explicit parent</text>
+</g>
+<rect x="28" y="1207" width="1084" height="168" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 1213Q29 1208 35 1208H1105Q1111 1208 1111 1213V1241H29Z" fill="#e8f0fc"/>
+<text x="46" y="1231" font-size="17" font-weight="700">Behavioral and timing requirements (3)</text>
+<g data-element="BehaviorProperty" data-reference="false" data-abstract="false"><title>BehaviorProperty</title>
+<rect x="54" y="1261" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="1284" class="kind">«requirement def»</text>
+<text x="68" y="1310" class="name">BehaviorProperty</text>
+<text x="68" y="1333" class="parent">Extends: MemoRequirementElement</text>
+</g>
+<g data-element="Contract" data-reference="false" data-abstract="false"><title>Contract</title>
+<rect x="410" y="1261" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="1284" class="kind">«requirement def»</text>
+<text x="424" y="1310" class="name">Contract</text>
+<text x="424" y="1333" class="parent">Extends: MemoRequirementElement</text>
+</g>
+<g data-element="TimingConstraint" data-reference="false" data-abstract="false"><title>TimingConstraint</title>
+<rect x="766" y="1261" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="1284" class="kind">«requirement def»</text>
+<text x="780" y="1310" class="name">TimingConstraint</text>
+<text x="780" y="1333" class="parent">Extends: MemoRequirementElement</text>
+</g>
+<rect x="28" y="1397" width="1084" height="168" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 1403Q29 1398 35 1398H1105Q1111 1398 1111 1403V1431H29Z" fill="#e8f0fc"/>
+<text x="46" y="1421" font-size="17" font-weight="700">Quantitative constraint definitions (2)</text>
+<g data-element="MaxResponseTimeConstraint" data-reference="false" data-abstract="false"><title>MaxResponseTimeConstraint</title>
+<rect x="232" y="1451" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="1474" class="kind">«constraint def»</text>
+<text x="246" y="1500" class="name">MaxResponseTimeConstraint</text>
+<text x="246" y="1523" class="parent">Extends: MemoConstraint</text>
+</g>
+<g data-element="LockoutIntervalConstraint" data-reference="false" data-abstract="false"><title>LockoutIntervalConstraint</title>
+<rect x="588" y="1451" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="1474" class="kind">«constraint def»</text>
+<text x="602" y="1500" class="name">LockoutIntervalConstraint</text>
+<text x="602" y="1523" class="parent">Extends: MemoConstraint</text>
+</g>
+</svg>

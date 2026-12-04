@@ -1,11 +1,11 @@
 # Install with npm
 
-The whole MEMO ontology ships as one npm package, `@memoarchitect/ontology`.
-The package carries **content only** — SysML v2 source, a manifest, and the
-starter template. There is no JavaScript to run.
+MEMO ships as one npm package, `@memoarchitect/ontology`.
+It contains SysML v2 source, a manifest, and the starter template.
+It contains no JavaScript to run.
 
-Use this route when your project already has a Node toolchain, or when you want
-a pinned, versioned dependency rather than a checkout.
+Use this route if your project has a Node toolchain.
+You can also use it when you need a dependency pinned to a version.
 
 ## 1. Add the dependency
 
@@ -13,9 +13,10 @@ a pinned, versioned dependency rather than a checkout.
 npm install @memoarchitect/ontology
 ```
 
-`pnpm add` and `yarn add` work identically. The package installs into
-`node_modules/@memoarchitect/ontology/`, with the SysML sources under `src/`
-and the packaging contract at `memo.manifest.yaml`.
+For pnpm, use `pnpm add`.
+For Yarn, use `yarn add`.
+The package manager installs the package in `node_modules/@memoarchitect/ontology/`.
+That directory contains the SysML source in `src/` and the packaging contract in `memo.manifest.yaml`.
 
 ## 2. Point the modeling environment at it
 
@@ -45,13 +46,16 @@ package import_check {
 }
 ```
 
-If the environment resolves `User`, the ontology is available. If it does not,
-verify that the library path points to the package's `src/` directory.
+If the environment resolves `User`, the ontology is available.
+If resolution fails, inspect the library path.
+The path must point to the package's `src/` directory.
 
 ## Pinning
 
-Pin the ontology version in `package.json` and commit the package-manager lock
-file. Until 1.0, an unpinned dependency can receive namespace or API changes.
+1. Pin the ontology version in `package.json`.
+2. Commit the package-manager lock file.
+
+Until 1.0, an unpinned dependency can receive namespace or API changes.
 
 ## Next
 

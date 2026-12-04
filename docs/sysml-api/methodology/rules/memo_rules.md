@@ -30,10 +30,10 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`ElementUsageRule`](#elementusagerule) | `part def` | Element usage rule definition specializing `ConsistencyRule`. | `ConsistencyRule` |
-| [`RelationUsageRule`](#relationusagerule) | `part def` | Relation usage rule definition specializing `ConsistencyRule`. | `ConsistencyRule` |
+| Name | SysML kind |
+| --- | --- |
+| [`ElementUsageRule`](#elementusagerule) | `part def` |
+| [`RelationUsageRule`](#relationusagerule) | `part def` |
 
 ## ElementUsageRule
 

@@ -33,18 +33,18 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`MemoViewpoint`](#memoviewpoint) | `viewpoint def` | Extends the native SysML viewpoint (Views::ViewpointCheck, a RequirementCheck whose subject is a View) with MEMO's catalog attributes.… | `Views::ViewpointCheck` |
-| [`ViewRule`](#viewrule) | `part def` | View rule definition specializing `MemoPart`. | `MemoPart` |
-| [`ViewSelectionQuery`](#viewselectionquery) | `part def` | View selection query definition specializing `MemoPart`. | `MemoPart` |
-| [`MemoLegendSwatch`](#memolegendswatch) | `part def` | A legend gives colour a meaning, and a view picks exactly one of them — because two legends at once would put two meanings on the same channel and neither could be read.… | `MemoPart` |
-| [`MemoLegend`](#memolegend) | `part def` | Memo legend definition specializing `MemoPart`. | `MemoPart` |
-| [`MemoView`](#memoview) | `view def` | Memo view definition specializing `Views::View`. | `Views::View` |
-| [`MemoDiagramView`](#memodiagramview) | `view def` | Memo diagram view definition specializing `MemoView`. | `MemoView` |
-| [`MemoDocumentBackedView`](#memodocumentbackedview) | `view def` | Memo document backed view definition specializing `MemoView`. | `MemoView` |
-| [`MemoDocumentView`](#memodocumentview) | `view def` | Memo document view definition specializing `MemoDocumentBackedView`. | `MemoDocumentBackedView` |
-| [`ViewInclusionRule`](#viewinclusionrule) | `part def` | View inclusion rule definition specializing `MemoPart`. | `MemoPart` |
+| Name | SysML kind |
+| --- | --- |
+| [`MemoViewpoint`](#memoviewpoint) | `viewpoint def` |
+| [`ViewRule`](#viewrule) | `part def` |
+| [`ViewSelectionQuery`](#viewselectionquery) | `part def` |
+| [`MemoLegendSwatch`](#memolegendswatch) | `part def` |
+| [`MemoLegend`](#memolegend) | `part def` |
+| [`MemoView`](#memoview) | `view def` |
+| [`MemoDiagramView`](#memodiagramview) | `view def` |
+| [`MemoDocumentBackedView`](#memodocumentbackedview) | `view def` |
+| [`MemoDocumentView`](#memodocumentview) | `view def` |
+| [`ViewInclusionRule`](#viewinclusionrule) | `part def` |
 
 ## MemoViewpoint
 
@@ -99,7 +99,7 @@ part def MemoLegendSwatch specializes MemoPart
 
 | Property | Value |
 | --- | --- |
-| Description | A legend gives colour a meaning, and a view picks exactly one of them — because two legends at once would put two meanings on the same channel and neither could be read.… |
+| Description | A legend maps values of one attribute or enumeration to colours. A view selects one legend to define how those colours are interpreted. Each MemoLegendSwatch records a value, label and colour within that key. The name avoids the reserved SysML keyword entry. |
 | Kind | `part def` |
 | Abstract | No |
 | Specializes | `MemoPart` |
@@ -285,19 +285,10 @@ part def ViewInclusionRule specializes MemoPart
 
         // ─── Legends ────────────────────────────────────────────────────────
         //
-        // A legend gives colour a meaning, and a view picks exactly one of them —
-        // because two legends at once would put two meanings on the same channel
-        // and neither could be read.
-        //
-        // Each legend is tied to ONE attribute or enumeration, which is what makes
-        // it a legend rather than a palette: every entry is a value of that same
-        // thing, so the key can be stated as "this attribute, these values, these
-        // colours". Colour is otherwise a property of a diagram, defined nowhere,
-        // reproducible in no other view and reviewable by nobody.
-        // A swatch, not an "entry": `entry` is a SysML keyword (a state's entry
-        // action), and the keyword-collision lint is right that a definition should
-        // not reach for one that means something else. A swatch is what this is —
-        // a colour with a label.
+        // A legend maps values of one attribute or enumeration to colours.
+        // A view selects one legend to define how those colours are interpreted.
+        // Each MemoLegendSwatch records a value, label and colour within that key.
+        // The name avoids the reserved SysML keyword entry.
         part def MemoLegendSwatch specializes MemoPart {
             @MemoIdentity { :>> label = "Legend swatch"; }
             /** The value of the legend's attribute or enumeration this entry is for. */

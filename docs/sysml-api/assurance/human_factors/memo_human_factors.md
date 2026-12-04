@@ -33,12 +33,15 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`UseError`](#useerror) | `part def` | Use error definition specializing `MemoPart`. | `MemoPart` |
-| [`CommitsUseError`](#commitsuseerror) | `connection def` | Typed relationship from `OperativeAction` to `UseError`. | `MemoRelationship` |
-| [`EvaluatesTask`](#evaluatestask) | `connection def` | Typed relationship from `MemoEvidence` to `OperativeAction`. | `MemoRelationship` |
-| [`TestedByUsability`](#testedbyusability) | `connection def` | Typed relationship from `any element` to `MemoVerificationCase`. | `MemoRelationship` |
+| Name | SysML kind |
+| --- | --- |
+| [`UseError`](#useerror) | `part def` |
+| [`CommitsUseError`](#commitsuseerror) | `connection def` |
+| [`CommitsUseErrorMetadata`](#commitsuseerrormetadata) | `metadata def` |
+| [`EvaluatesTask`](#evaluatestask) | `connection def` |
+| [`EvaluatesTaskMetadata`](#evaluatestaskmetadata) | `metadata def` |
+| [`TestedByUsability`](#testedbyusability) | `connection def` |
+| [`TestedByUsabilityMetadata`](#testedbyusabilitymetadata) | `metadata def` |
 
 ## UseError
 
@@ -70,6 +73,21 @@ connection def CommitsUseError :> MemoRelationship
 | Owning package | `memo_assurance_human_factors` |
 
 
+## CommitsUseErrorMetadata
+
+```sysml
+metadata def <commitsUseError> CommitsUseErrorMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Commits use error metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_assurance_human_factors` |
+
+
 ## EvaluatesTask
 
 ```sysml
@@ -85,6 +103,21 @@ connection def EvaluatesTask :> MemoRelationship
 | Owning package | `memo_assurance_human_factors` |
 
 
+## EvaluatesTaskMetadata
+
+```sysml
+metadata def <evaluatesTask> EvaluatesTaskMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Evaluates task metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_assurance_human_factors` |
+
+
 ## TestedByUsability
 
 ```sysml
@@ -97,6 +130,21 @@ connection def TestedByUsability :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_assurance_human_factors` |
+
+
+## TestedByUsabilityMetadata
+
+```sysml
+metadata def <testedByUsability> TestedByUsabilityMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Tested by usability metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_assurance_human_factors` |
 
 

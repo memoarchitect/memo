@@ -19,16 +19,14 @@ parallel name for the same concept.
 | Extend needs, requirements, risk, cybersecurity, human factors, or V&V | `src/assurance/<discipline>/` |
 | Extend architecture semantics (functional, logical, software, deployment, physical) | `src/architecture/<layer>` |
 | Add technology or domain vocabulary that is not true of every project | `extensions/<extension>/src`, publicly imported by its facade package `memo_extension_<extension>` |
-| Demonstrate using an extension | a focused example under `examples/` whose binding lists the module |
+| Demonstrate using an extension | a focused example under `examples/` whose binding package publicly imports the extension facade |
 | Extend UI or interaction definitions | `src/architecture/implementation/ui` |
 | Add a device-specific mode, interface, control, or kind | `profile/` or a project package — **not** the core |
 | Add or adjust a workflow, gate, or viewpoint binding | `src/methodology/`, `src/viewpoints/`, or `methodologies/` |
 | Change or add a starter project | `templates/<template-id>/` and the `templates` map in `memo.manifest.yaml` |
 | Demonstrate a modeling pattern | a focused example under `examples/` (see [the examples guide](examples/index.md)) |
 
-The core vocabulary is deliberately small. Growth happens in the profile,
-methodologies, and project extensions — that is what keeps every existing
-model valid as MEMO evolves.
+Add project-specific vocabulary in project or extension packages. Change the core when the concept is shared across domains and its relationships need common semantics. A change to a public definition must be reviewed for its effect on existing models.
 
 ## Design rules that reviews enforce
 
@@ -39,8 +37,7 @@ a documented modeling rule, not a quiet exception:
    never add a per-layer or per-discipline copy of an element, and never add a
    scalar "layer" string.
 2. **Construct-specific bases**:
-   behaviors are `action def`s, flowing content is an `item def`, relations
-   are `connection def`s off `MemoRelationship` — do not force everything into
+   behaviors are `action def`s, flowing content is an `item def`, domain relationships use the appropriate native `connection def`, `allocation def`, `interface def` or `flow def` — do not force everything into
    `part def`.
 3. **Workflow ≠ scenario ≠ occurrence**:
    scenarios select paths; they never restate workflows.
@@ -61,7 +58,7 @@ node ../memo-tools/packages/tools/lib/bin/memo.js toolchain check --toolchain.va
 node ../memo-tools/packages/tools/lib/bin/memo.js toolchain check --toolchain.validator=<compiler> examples
 node --test test/package.test.mjs
 node scripts/build-kpar.mjs          # external portability gate
-python3 -m mkdocs build --strict    # if you touched docs
+pdm run docs-build                # if you touched docs
 ```
 
 A new concept additionally needs: a row in the

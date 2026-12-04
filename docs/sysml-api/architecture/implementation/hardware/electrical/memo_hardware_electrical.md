@@ -29,15 +29,15 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`ElectricalComponent`](#electricalcomponent) | `part def` | Electrical component definition specializing `PhysicalComponent`. | `PhysicalComponent` |
-| [`ElectronicComponent`](#electroniccomponent) | `part def` | Electronic component definition specializing `PhysicalComponent`. | `PhysicalComponent` |
-| [`PowerSupply`](#powersupply) | `part def` | Power supply definition specializing `ElectricalComponent`. | `ElectricalComponent` |
-| [`Battery`](#battery) | `part def` | Battery definition specializing `ElectricalComponent`. | `ElectricalComponent` |
-| [`Cable`](#cable) | `part def` | Cable definition specializing `PhysicalComponent`. | `PhysicalComponent` |
-| [`PhysicalConnectorPart`](#physicalconnectorpart) | `part def` | Physical connector part definition specializing `PhysicalComponent`. | `PhysicalComponent` |
-| [`NetworkMedium`](#networkmedium) | `part def` | Network medium definition specializing `PhysicalComponent`. | `PhysicalComponent` |
+| Name | SysML kind |
+| --- | --- |
+| [`ElectricalComponent`](#electricalcomponent) | `part def` |
+| [`ElectronicComponent`](#electroniccomponent) | `part def` |
+| [`PowerSupply`](#powersupply) | `part def` |
+| [`Battery`](#battery) | `part def` |
+| [`Cable`](#cable) | `part def` |
+| [`PhysicalConnectorPart`](#physicalconnectorpart) | `part def` |
+| [`NetworkMedium`](#networkmedium) | `part def` |
 
 ## ElectricalComponent
 

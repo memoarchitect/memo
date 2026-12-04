@@ -293,10 +293,9 @@ package memo_rules_closure {
     // form, since the evaluator has no Real literal and binds one implicit
     // subject per quantifier.
 
-    // The load-bearing traceability rule. A UI element that is not chrome must
-    // reach a design record — a requirement it satisfies, or an action it
-    // triggers. Chrome must be DECLARED `decoration`; an element left
-    // unclassified fails rather than passing as scenery.
+    // A UI element must satisfy a requirement or trigger an action unless
+    // its formKind is explicitly decoration. An unclassified element must
+    // also have a design link.
     constraint def UiElementDesignRecordRule :> MemoConsistencyRule {
         @MemoIdentity { :>> providedId = "CR-MED-110"; }
         attribute tailoring = RuleTailoringKind::assurance;
@@ -325,9 +324,8 @@ package memo_rules_closure {
         constraint { true }
     }
 
-    // Automatic boundary detection proposes; a reviewer disposes. An
-    // unconfirmed machine guess must never reach a design review looking like
-    // an engineering decision.
+    // Automatically detected UI bounds require reviewer confirmation.
+    // This rule warns when detectionMethod is automatic and confirmedBy is empty.
     constraint def BoundsDetectionConfirmedRule :> MemoConsistencyRule {
         @MemoIdentity { :>> providedId = "CR-MED-112"; }
         attribute tailoring = RuleTailoringKind::assurance;
@@ -340,8 +338,8 @@ package memo_rules_closure {
         constraint { true }
     }
 
-    // A screenshot with no build behind it is undated design intent, not
-    // evidence of what the device does.
+    // A screen capture must identify the software build it documents so
+    // reviewers can determine which interface version the image represents.
     constraint def ScreenCaptureProvenanceRule :> MemoConsistencyRule {
         @MemoIdentity { :>> providedId = "CR-MED-113"; }
         attribute tailoring = RuleTailoringKind::assurance;

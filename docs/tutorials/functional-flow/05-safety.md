@@ -7,9 +7,8 @@
 A wrong reading can hide hypoxia, so the computation is safety-critical, and so
 is the route that produces the reading. Saying so asks for evidence.
 
-Evidence is **scoped to the element it names**. A test that names the function
-says nothing about one particular step of a route, and a test of a step says
-nothing about the function in general. A test of the computation inside this
+Evidence is **scoped to the element it names**. A test of a function does not establish coverage for one specific route step.
+A test of a step does not establish coverage for the function generally. A test of the computation inside this
 route is evidence for both, so it names both.
 
 ## Write it
@@ -41,7 +40,6 @@ verification vcComputeStep : VerificationCase {
 
 ## Line by line
 
-Each line or small group from the code above: its notation, what it says, and why it is written that way. Symbols are collected in [Reading the notation](../hardware/00-reading-the-notation.md).
 
 ```sysml
 attribute :>> criticality = CriticalityKind::high;
@@ -78,7 +76,7 @@ verification vcComputeStep : VerificationCase {
 @MemoIdentity { :>> providedId = "VC-3"; :>> label = "Verify SpO2 computation in the spot reading"; }
 ```
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element whose body it is in; `:>> … = "…";` gives a value to an attribute the metadata already declares.
+- [Identity notation](../hardware/00-reading-the-notation.md).
 - **What it says.** Its engineering id and the name people read.
 
 ```sysml

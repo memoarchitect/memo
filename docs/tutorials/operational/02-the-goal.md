@@ -8,10 +8,9 @@ A use case is a goal someone pursues: here, knowing whether a patient is
 adequately oxygenated. It is written as a SysML **use case**, which has a
 subject (what the goal is pursued with) and actors (who takes part).
 
-At level 1 the subject is the care team, not the oximeter. The clinical goal
-exists before any device is chosen, and keeping the device out of it is what
-lets every option, including a manual check, be compared against the same
-baseline.
+At level 1 the subject is the care team, not the oximeter. The clinical goal exists before anyone chooses a device.
+Keep the device out of that goal.
+Then every option, including a manual check, can use the same comparison baseline.
 
 ## Write it
 
@@ -34,7 +33,6 @@ connection : Motivates connect needTrustworthyReading to ucCheckOxygenation;
 
 ## Line by line
 
-Each line or small group from the code above: its notation, what it says, and why it is written that way. Symbols are collected in [Reading the notation](../hardware/00-reading-the-notation.md).
 
 ```sysml
 use case ucCheckOxygenation : ClinicalUseCase {
@@ -48,7 +46,7 @@ use case ucCheckOxygenation : ClinicalUseCase {
 @MemoIdentity { :>> providedId = "UC-1"; :>> label = "Check a patient's oxygenation"; }
 ```
 
-- **Notation.** `@MemoIdentity { … }` attaches metadata to the element whose body it is in; `:>> providedId = "…";` gives a value to an attribute the metadata already declares.
+- [Identity notation](../hardware/00-reading-the-notation.md).
 - **What it says.** Its engineering id and the name people read.
 
 ```sysml

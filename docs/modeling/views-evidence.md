@@ -1,7 +1,6 @@
 # Views and Evidence
 
-The model is the source; a view is a purposeful selection of it. Build each
-view for a review question, not simply to display every element.
+A view selects model elements and presents them as a diagram, table or document. Its content depends on the review being performed. A function-allocation review needs functions and responsible components; a risk-control review also needs the relevant hazards, controls and assessment records.
 
 | Review question | Useful view |
 |---|---|
@@ -22,18 +21,13 @@ without changing engineering meaning.
 
 ## Depth is a view decision, not a model decision
 
-Composite states and composite actions are model structure: a state owns
-substates, an action owns steps, and those relationships are real. How much of
-that depth a reader unfolds is not.
+A composite state owns substates, and a composite action owns steps. Those ownership relationships belong to the model. The view determines how many levels are displayed initially.
 
-Keep the two apart. Declaring `depth` on a view says what it offers by
-default; folding a composite to a single box, or drilling into one so it
-becomes its own diagram, is a reading move made at the renderer. Neither
-rewrites the model, and neither should be recorded as if it did. A deep
-hierarchy is not a modelling error to be flattened — it is content the reader
-navigates.
+A view's `depth` declares the default display depth. Readers can fold a composite into one box or open it as a separate diagram. These display operations retain the model's ownership hierarchy. Change that hierarchy only when the underlying design decomposition changes.
 
-## Evidence closes the loop
+<a id="evidence-closes-the-loop"></a>
+
+## Recording assessment evidence
 
 A useful assurance path is:
 
@@ -56,9 +50,9 @@ Record enough metadata to reproduce and review the result:
 Use views to expose missing links, then use the underlying model to correct
 them.
 
-## Continue the story
+<a id="continue-the-story"></a>
 
-Read the [GPCA case study](../case-studies/gpca/index.md) to see the same
-path—from clinical scenario through architecture, risk, and evidence—in a
-complete reference model, documented as an ISO/IEC/IEEE 42010 architecture
-description.
+## Worked example
+
+The [GPCA case study](../case-studies/gpca/index.md) follows this path through a complete reference model.
+It connects clinical scenarios, architecture, risk and evidence in an ISO/IEC/IEEE 42010 architecture description.

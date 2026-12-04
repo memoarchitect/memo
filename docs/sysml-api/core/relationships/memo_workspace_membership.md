@@ -29,9 +29,9 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`WorkspaceMembershipEntry`](#workspacemembershipentry) | `part def` | One relation and the direction it places elements in a workspace. | `MemoPart` |
+| Name | SysML kind |
+| --- | --- |
+| [`WorkspaceMembershipEntry`](#workspacemembershipentry) | `part def` |
 
 ## WorkspaceMembershipEntry
 

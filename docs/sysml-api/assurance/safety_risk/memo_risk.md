@@ -33,32 +33,41 @@
 
 ## Declarations
 
-| Name | SysML kind | Description | Specializes |
-| --- | --- | --- | --- |
-| [`ReasonablyForeseeableMisuse`](#reasonablyforeseeablemisuse) | `part def` | ISO 14971 / IEC 62366-1 risk-analysis input. A model element so hazards, scenarios, requirements, and DHF records can trace to the foreseeable misuse that motivated them.… | `MemoPart` |
-| [`Risk`](#risk) | `part def` | Risk definition specializing `RiskDriver`. | `RiskDriver` |
-| [`ResidualRisk`](#residualrisk) | `part def` | Residual risk definition specializing `Risk`. | `Risk` |
-| [`RiskMatrix`](#riskmatrix) | `part def` | Risk matrix definition specializing `MemoPart`. | `MemoPart` |
-| [`SafetyRelatedCharacteristic`](#safetyrelatedcharacteristic) | `part def` | Safety related characteristic definition specializing `MemoPart`. | `MemoPart` |
-| [`RiskItem`](#riskitem) | `item def` | Risk item definition specializing `MemoItem`. | `MemoItem` |
-| [`Hazard`](#hazard) | `item def` | Hazard definition specializing `RiskItem`. | `RiskItem` |
-| [`SequenceOfEvents`](#sequenceofevents) | `item def` | Sequence of events definition specializing `RiskItem`. | `RiskItem` |
-| [`HazardCause`](#hazardcause) | `item def` | Hazard cause definition specializing `RiskItem`. | `RiskItem` |
-| [`HazardousSituation`](#hazardoussituation) | `item def` | Hazardous situation definition specializing `RiskItem`. | `RiskItem` |
-| [`Harm`](#harm) | `item def` | Harm definition specializing `RiskItem`. | `RiskItem` |
-| [`RiskControlMeasure`](#riskcontrolmeasure) | `part def` | Risk control measure definition specializing `VerifiableElement`. | `VerifiableElement` |
-| [`Benefit`](#benefit) | `part def` | Benefit definition specializing `MemoPart`. | `MemoPart` |
-| [`OverallResidualRiskEvaluation`](#overallresidualriskevaluation) | `part def` | Overall residual risk evaluation definition specializing `MemoPart`. | `MemoPart` |
-| [`TracesRisk`](#tracesrisk) | `connection def` | Typed relationship from `RiskItem` to `RiskItem`. | `MemoRelationship` |
-| [`LeadsToHarm`](#leadstoharm) | `connection def` | The final ISO 14971 chain edge. P2 is the conditional probability that the hazardous situation results in the harm. | `MemoRelationship` |
-| [`HazardRelatedScenario`](#hazardrelatedscenario) | `connection def` | Typed relationship from `RiskItem` to `OperativeScenario`. | `MemoRelationship` |
-| [`AssessedAgainst`](#assessedagainst) | `connection def` | Typed relationship from `Risk` to `RiskMatrix`. | `MemoRelationship` |
-| [`EstimatedFor`](#estimatedfor) | `connection def` | Typed relationship from `Risk` to `RiskItem`. | `MemoRelationship` |
-| [`ReducedBy`](#reducedby) | `connection def` | Typed relationship from `ResidualRisk` to `RiskControlMeasure`. | `MemoRelationship` |
-| [`EvaluatedIn`](#evaluatedin) | `connection def` | Typed relationship from `ResidualRisk` to `OverallResidualRiskEvaluation`. | `MemoRelationship` |
-| [`MitigationKind`](#mitigationkind) | `enum def` | Controlled values for mitigation: `hazard`, `vulnerability`, `failureMode`, `cutSet`, `fmeaAction`. | — |
-| [`Mitigates`](#mitigates) | `connection def` | Typed relationship from `any element` to `RiskItem`. | `MemoRelationship` |
-| [`WeighedAgainst`](#weighedagainst) | `connection def` | Typed relationship from `Benefit` to `Risk`. | `MemoRelationship` |
+| Name | SysML kind |
+| --- | --- |
+| [`ReasonablyForeseeableMisuse`](#reasonablyforeseeablemisuse) | `part def` |
+| [`Risk`](#risk) | `part def` |
+| [`ResidualRisk`](#residualrisk) | `part def` |
+| [`RiskMatrix`](#riskmatrix) | `part def` |
+| [`SafetyRelatedCharacteristic`](#safetyrelatedcharacteristic) | `part def` |
+| [`RiskItem`](#riskitem) | `item def` |
+| [`Hazard`](#hazard) | `item def` |
+| [`SequenceOfEvents`](#sequenceofevents) | `item def` |
+| [`HazardCause`](#hazardcause) | `item def` |
+| [`HazardousSituation`](#hazardoussituation) | `item def` |
+| [`Harm`](#harm) | `item def` |
+| [`RiskControlMeasure`](#riskcontrolmeasure) | `part def` |
+| [`Benefit`](#benefit) | `part def` |
+| [`OverallResidualRiskEvaluation`](#overallresidualriskevaluation) | `part def` |
+| [`TracesRisk`](#tracesrisk) | `connection def` |
+| [`TracesRiskMetadata`](#tracesriskmetadata) | `metadata def` |
+| [`LeadsToHarm`](#leadstoharm) | `connection def` |
+| [`LeadsToHarmMetadata`](#leadstoharmmetadata) | `metadata def` |
+| [`HazardRelatedScenario`](#hazardrelatedscenario) | `connection def` |
+| [`HazardRelatedScenarioMetadata`](#hazardrelatedscenariometadata) | `metadata def` |
+| [`AssessedAgainst`](#assessedagainst) | `connection def` |
+| [`AssessedAgainstMetadata`](#assessedagainstmetadata) | `metadata def` |
+| [`EstimatedFor`](#estimatedfor) | `connection def` |
+| [`EstimatedForMetadata`](#estimatedformetadata) | `metadata def` |
+| [`ReducedBy`](#reducedby) | `connection def` |
+| [`ReducedByMetadata`](#reducedbymetadata) | `metadata def` |
+| [`EvaluatedIn`](#evaluatedin) | `connection def` |
+| [`EvaluatedInMetadata`](#evaluatedinmetadata) | `metadata def` |
+| [`MitigationKind`](#mitigationkind) | `enum def` |
+| [`Mitigates`](#mitigates) | `connection def` |
+| [`MitigatesMetadata`](#mitigatesmetadata) | `metadata def` |
+| [`WeighedAgainst`](#weighedagainst) | `connection def` |
+| [`WeighedAgainstMetadata`](#weighedagainstmetadata) | `metadata def` |
 
 ## ReasonablyForeseeableMisuse
 
@@ -285,6 +294,21 @@ connection def TracesRisk :> MemoRelationship
 | Owning package | `memo_assurance_safety_risk` |
 
 
+## TracesRiskMetadata
+
+```sysml
+metadata def <tracesRisk> TracesRiskMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Traces risk metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_assurance_safety_risk` |
+
+
 ## LeadsToHarm
 
 ```sysml
@@ -297,6 +321,21 @@ connection def LeadsToHarm :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_assurance_safety_risk` |
+
+
+## LeadsToHarmMetadata
+
+```sysml
+metadata def <leadsToHarm> LeadsToHarmMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Leads to harm metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_assurance_safety_risk` |
 
 
@@ -315,6 +354,21 @@ connection def HazardRelatedScenario :> MemoRelationship
 | Owning package | `memo_assurance_safety_risk` |
 
 
+## HazardRelatedScenarioMetadata
+
+```sysml
+metadata def <hazardRelatedScenario> HazardRelatedScenarioMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Hazard related scenario metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_assurance_safety_risk` |
+
+
 ## AssessedAgainst
 
 ```sysml
@@ -327,6 +381,21 @@ connection def AssessedAgainst :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_assurance_safety_risk` |
+
+
+## AssessedAgainstMetadata
+
+```sysml
+metadata def <assessedAgainst> AssessedAgainstMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Assessed against metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_assurance_safety_risk` |
 
 
@@ -345,6 +414,21 @@ connection def EstimatedFor :> MemoRelationship
 | Owning package | `memo_assurance_safety_risk` |
 
 
+## EstimatedForMetadata
+
+```sysml
+metadata def <estimatedFor> EstimatedForMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Estimated for metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_assurance_safety_risk` |
+
+
 ## ReducedBy
 
 ```sysml
@@ -360,6 +444,21 @@ connection def ReducedBy :> MemoRelationship
 | Owning package | `memo_assurance_safety_risk` |
 
 
+## ReducedByMetadata
+
+```sysml
+metadata def <reducedBy> ReducedByMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Reduced by metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_assurance_safety_risk` |
+
+
 ## EvaluatedIn
 
 ```sysml
@@ -372,6 +471,21 @@ connection def EvaluatedIn :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_assurance_safety_risk` |
+
+
+## EvaluatedInMetadata
+
+```sysml
+metadata def <evaluatedIn> EvaluatedInMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Evaluated in metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_assurance_safety_risk` |
 
 
@@ -405,6 +519,21 @@ connection def Mitigates :> MemoRelationship
 | Owning package | `memo_assurance_safety_risk` |
 
 
+## MitigatesMetadata
+
+```sysml
+metadata def <mitigates> MitigatesMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Mitigates metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+| Owning package | `memo_assurance_safety_risk` |
+
+
 ## WeighedAgainst
 
 ```sysml
@@ -417,6 +546,21 @@ connection def WeighedAgainst :> MemoRelationship
 | Kind | `connection def` |
 | Abstract | No |
 | Specializes | `MemoRelationship` |
+| Owning package | `memo_assurance_safety_risk` |
+
+
+## WeighedAgainstMetadata
+
+```sysml
+metadata def <weighedAgainst> WeighedAgainstMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Description | Weighed against metadata definition specializing `SemanticMetadata`. |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
 | Owning package | `memo_assurance_safety_risk` |
 
 

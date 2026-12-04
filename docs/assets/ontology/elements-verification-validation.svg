@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="753" viewBox="0 0 1140 753" role="img" aria-labelledby="title desc">
+<title id="title">Verification and validation: 6 definitions and their inheritance</title>
+<desc id="desc">Amber cards are abstract types. White cards are concrete types. Hollow-triangle arrows point from a child to its direct parent. Dashed cards repeat a parent defined in another group. Other direct parents are named on each card.</desc>
+<defs><marker id="relationship-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#176b68"/></marker><marker id="parent-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#fff" stroke="#516477" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#182b40}.kind{font-size:14px;fill:#42566c}.name{font-size:19px;font-weight:700}.parent{font-size:13px;fill:#42566c}.edge{fill:none;stroke:#516477;stroke-width:1.7;stroke-linejoin:round;marker-end:url(#parent-arrow)}</style>
+<rect width="1140" height="753" fill="#fff"/>
+<rect x="12" y="12" width="1116" height="729" rx="9" fill="#fff" stroke="#a54442" stroke-width="2"/>
+<path d="M22 13H1118Q1127 13 1127 22V146H13V22Q13 13 22 13Z" fill="#fceeed"/>
+<text x="34" y="48" font-size="26" font-weight="700">Verification and validation</text>
+<text x="34" y="78" font-size="16">Assurance module · 6 definitions · direct inheritance</text>
+<rect x="34" y="101" width="18" height="18" rx="3" fill="#fff2cc" stroke="#946200"/><text x="61" y="115" font-size="14">Abstract type</text>
+<rect x="190" y="101" width="18" height="18" rx="3" fill="#ffffff" stroke="#668099"/><text x="217" y="115" font-size="14">Concrete type</text>
+<path d="M354 111H400" class="edge"/><text x="414" y="115" font-size="14">Child → parent</text>
+<rect x="576" y="101" width="18" height="18" rx="3" fill="#fff" stroke="#668099" stroke-dasharray="4 3"/><text x="603" y="115" font-size="14">Dashed card: parent shown elsewhere on this page</text>
+<rect x="28" y="164" width="1084" height="179" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 170Q29 165 35 165H1105Q1111 165 1111 170V198H29Z" fill="#fceeed"/>
+<text x="46" y="188" font-size="17" font-weight="700">Assessment plans and protocol steps (3)</text>
+<g data-element="VerificationCase" data-reference="false" data-abstract="false"><title>VerificationCase</title>
+<rect x="54" y="218" width="320" height="101" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="241" class="kind">«verification def»</text>
+<text x="68" y="267" class="name">VerificationCase</text>
+<text x="68" y="290" class="parent">Extends: MemoVerificationCase,</text>
+<text x="68" y="307" class="parent">VerificationCases::VerificationCase</text>
+</g>
+<g data-element="ValidationCase" data-reference="false" data-abstract="false"><title>ValidationCase</title>
+<rect x="410" y="218" width="320" height="101" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="241" class="kind">«verification def»</text>
+<text x="424" y="267" class="name">ValidationCase</text>
+<text x="424" y="290" class="parent">Extends: MemoVerificationCase</text>
+</g>
+<g data-element="TestStep" data-reference="false" data-abstract="false"><title>TestStep</title>
+<rect x="766" y="218" width="320" height="101" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="241" class="kind">«action def»</text>
+<text x="780" y="267" class="name">TestStep</text>
+<text x="780" y="290" class="parent">Extends: MemoAction</text>
+</g>
+<rect x="28" y="365" width="1084" height="168" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 371Q29 366 35 366H1105Q1111 366 1111 371V399H29Z" fill="#fceeed"/>
+<text x="46" y="389" font-size="17" font-weight="700">Execution results (2)</text>
+<g data-element="TestRun" data-reference="false" data-abstract="false"><title>TestRun</title>
+<rect x="232" y="419" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="442" class="kind">«part def»</text>
+<text x="246" y="468" class="name">TestRun</text>
+<text x="246" y="491" class="parent">Extends: MemoEvidence</text>
+</g>
+<g data-element="MeasuredValue" data-reference="false" data-abstract="false"><title>MeasuredValue</title>
+<rect x="588" y="419" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="442" class="kind">«attribute def»</text>
+<text x="602" y="468" class="name">MeasuredValue</text>
+<text x="602" y="491" class="parent">No explicit parent</text>
+</g>
+<rect x="28" y="555" width="1084" height="168" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 561Q29 556 35 556H1105Q1111 556 1111 561V589H29Z" fill="#fceeed"/>
+<text x="46" y="579" font-size="17" font-weight="700">Clinical evaluation (1)</text>
+<g data-element="ClinicalEvaluation" data-reference="false" data-abstract="false"><title>ClinicalEvaluation</title>
+<rect x="410" y="609" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="632" class="kind">«part def»</text>
+<text x="424" y="658" class="name">ClinicalEvaluation</text>
+<text x="424" y="681" class="parent">Extends: MemoPart</text>
+</g>
+</svg>
