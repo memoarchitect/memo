@@ -54,7 +54,7 @@ constraint def HazardMitigationRule :> MemoConsistencyRule { ... }
 A rule may trace to several clauses from several standards, or to no clause.
 MEMO and users can also retain rules for their own reasons. `EnforcesClause` is
 declared in `memo_artifacts_standards_traceability`. Before 0.15.0 the trace was
-a `ref enforces` member of the rule; see the [release notes](../../release-notes.md).
+a `ref enforces` member of the rule; see the [release notes](../../release-notes/index.md).
 
 ## Obligation
 

@@ -7,7 +7,7 @@
 A SysML v2 library for modeling medical-device use, functions, components,
 requirements, risks and verification records.
 
-**Current release: 0.25.0** · [Release notes](release-notes.md#0250) · [npm package](https://www.npmjs.com/package/@memoarchitect/ontology/v/0.25.0)
+**Current release: 0.25.0** · [Release notes](release-notes/0.25.0.md) · [npm package](https://www.npmjs.com/package/@memoarchitect/ontology/v/0.25.0)
 
 </div>
 

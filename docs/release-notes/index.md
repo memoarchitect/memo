@@ -1,0 +1,31 @@
+# Release notes
+
+Versioned under [semantic versioning](https://semver.org/). Before 1.0 a breaking change to the ontology raises the minor number; any other release raises the patch. Every release is tagged in the repository. These notes cover the ontology library, its examples and its documentation.
+
+**Current release: [0.25.0](0.25.0.md)**
+
+Each release has its own page. Select a version for its changes and migration instructions.
+
+| Release | Notes |
+| --- | --- |
+| <a id="0250"></a>[0.25.0](0.25.0.md) | Breaking changes and migration |
+| <a id="0240"></a>[0.24.0](0.24.0.md) | Breaking changes and migration |
+| <a id="0230"></a>[0.23.0](0.23.0.md) | Breaking changes and migration |
+| <a id="0220"></a>[0.22.0](0.22.0.md) | Breaking changes and migration |
+| <a id="0210"></a>[0.21.0](0.21.0.md) | Breaking changes and migration |
+| <a id="0203"></a>[0.20.3](0.20.3.md) | No ontology content changes |
+| <a id="0202"></a>[0.20.2](0.20.2.md) | No ontology content changes |
+| <a id="0201"></a>[0.20.1](0.20.1.md) | No ontology content changes |
+| <a id="0200"></a>[0.20.0](0.20.0.md) | Ontology changes |
+| <a id="0190"></a>[0.19.0](0.19.0.md) | Ontology changes |
+| <a id="0180"></a>[0.18.0](0.18.0.md) | Ontology changes |
+| <a id="0171"></a>[0.17.1](0.17.1.md) | Ontology changes |
+| <a id="0170"></a>[0.17.0](0.17.0.md) | Ontology changes |
+| <a id="0165"></a>[0.16.5](0.16.5.md) | No ontology content changes |
+| <a id="0164"></a>[0.16.4](0.16.4.md) | Ontology changes |
+| <a id="0162"></a>[0.16.2](0.16.2.md) | Ontology changes |
+| <a id="0160"></a>[0.16.0](0.16.0.md) | No ontology content changes |
+| <a id="0153"></a>[0.15.3](0.15.3.md) | Ontology changes |
+| <a id="0152"></a>[0.15.2](0.15.2.md) | No ontology content changes |
+| <a id="0151"></a>[0.15.1](0.15.1.md) | Ontology changes |
+| <a id="0150-experimental-release"></a>[0.15.0 (experimental release)](0.15.0.md) | Breaking changes and migration |
