@@ -68,3 +68,7 @@ _site/
 
 # A compiler's export of the library set, written at release by `memo ship-library`
 stage1/
+
+# A project's local state, written by Architect and the CLI: change-mark baselines,
+# compiler output, settings and credentials. Per machine, never shared.
+.memo/
