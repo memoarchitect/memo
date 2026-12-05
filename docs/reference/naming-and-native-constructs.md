@@ -18,7 +18,7 @@ Keep an initialism's trailing capitals, as in `DecisionRecordedInADR`. Existing 
 
 ## Definition names in source
 
-Use the declared type name, such as `DerivesFrom`, in SysML source. Its capitalization is part of the name. The [SysML API](../sysml-api/index.md) lists the exact names and declarations.
+Use the declared type name, such as `DerivesFrom`, in SysML source. Its capitalization is part of the name. The [SysML reference](../sysml-api/index.md) lists the exact names and declarations.
 
 ## Check the corpus before defining a `connection def`
 

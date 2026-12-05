@@ -1,6 +1,6 @@
 # Source layout
 
-The reference covers the ontology in `src/`.
+Use this section to find source packages and check the SysML declarations behind the ontology guides. The base ontology is in `src/`; optional domain and technology packages are in `extensions/`.
 
 Product models import the public ontology package:
 
@@ -39,11 +39,13 @@ For example, `memo::architecture::logical::interfaces` is in
 
 | Building block | Describes |
 | --- | --- |
-| [Elements](building-blocks.md#elements) | The types used to create model content, grouped by source area |
+| [Elements](building-blocks.md#elements) | The types used to create model content, grouped by layer and discipline |
 | [Relationships](building-blocks.md#relationships) | Typed semantic connections between elements |
 | [Enumerations](building-blocks.md#enumerations) | Controlled values used by element and relationship attributes |
 | [Rules](areas/rules.md) | Constraints selected to check a model |
 
-## SysML API
+## SysML reference
 
-[Browse every SysML file and declaration under `src/`.](../sysml-api/index.md)
+[Browse definitions by layer, discipline and extension.](../sysml-api/index.md)
+
+The [extension guides](../ontology/extensions/index.md) explain the optional packages and their dependencies. Their public packages use names such as `memo_extension_clinical`; they are outside the base `memo::` namespace.

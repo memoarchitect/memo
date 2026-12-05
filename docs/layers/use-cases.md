@@ -13,7 +13,7 @@ The use case states the therapy goal and its success conditions. The workflows a
 
 ## Starting information
 
-Layer 1 recorded the parties, the setting, and the purpose. In brief:
+The context chapter recorded the parties, the setting, and the purpose. In brief:
 
 - Five actors, of which `actorPatient` is instructed on one control only and
   `actorNurse` is trained on programming and alarms.
@@ -24,11 +24,11 @@ Layer 1 recorded the parties, the setting, and the purpose. In brief:
 
 A use case is only meaningful relative to these. "Deliver analgesia" means
 something different in an ambulatory home-care setting, and the model would
-differ from this layer downward.
+differ from this point onward.
 
 ## Assumptions and constraints
 
-Two constraints are introduced here, and both narrow what later layers may
+Two constraints are introduced here, and both narrow what later chapters may
 assume.
 
 **The primary user is the nurse, not the patient.** The patient requests
@@ -49,14 +49,14 @@ The GPCA model records one clinical use case.
 --8<-- "examples/gpca-pump/model/catalog/gpca_operational.sysml:use-case"
 ```
 
-Its participants are references to Layer 1 rather than restatements of it.
+Its participants are references to the context records rather than restatements of it.
 Each native `actor` is bound to an actor element, and the actor's name says
 which one initiates; `useContext` points at `hospitalWardContext`. Renaming or re-scoping an actor
 therefore propagates, and cannot leave a stale copy behind in the use case.
 
 Note also `trigger` and `successOutcome`. A use case with a trigger but no
 success outcome cannot be verified, because nothing states what the device was
-supposed to achieve. Both are recorded here so that the verification layer has
+supposed to achieve. Both are recorded here so that verification and validation has
 something to attach to.
 
 ## Why one use case and not twelve
@@ -67,7 +67,7 @@ This is a scope choice for the example. Another project may define separate goal
 
 ## Links to the next chapter
 
-The workflow and scenario layer takes `UC-001` and asks how the goal is
+The workflow-and-scenario chapter takes `UC-001` and asks how the goal is
 actually pursued, including the ways it goes wrong. It inherits:
 
 - the goal statement, as the criterion for a nominal path;

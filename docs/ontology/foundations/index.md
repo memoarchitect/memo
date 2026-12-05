@@ -20,9 +20,8 @@ MEMO does not add new kinds of element to SysML v2. A MEMO model uses SysML's ow
 specification writes them. What MEMO adds is a **library of definitions**, the types those
 elements are defined by.
 
-Each SysML kind has a MEMO **base** definition.
-That base holds shared attributes such as `status`. Sitting on
-a base does not change the kind: a `HardwareAssembly` is still a `part def`.
+MEMO supplies shared **base definitions** for the principal SysML kinds it uses.
+These bases hold shared attributes such as `status`. Specializing a base preserves the SysML kind: a `HardwareAssembly` is still a `part def`.
 
 | SysML kind | MEMO base | Definitions you use, for example | Use the base directly? |
 | --- | --- | --- | --- |
@@ -40,7 +39,7 @@ a base does not change the kind: a `HardwareAssembly` is still a `part def`.
 The direct-use column is modeling guidance. It does not claim that every
 discouraged base usage is rejected by the compiler or by a MEMO rule.
 
-Three things follow.
+Use the following conventions:
 
 - **Define an element by the most specific definition that fits.** Rules read both. A rule on a base applies to every element of that kind.
 For example, a `MemoPort` rule checks port direction.

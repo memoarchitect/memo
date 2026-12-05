@@ -10,12 +10,13 @@ Use this route only when your SysML v2 environment can load `.kpar` libraries.
 
 The repository build stages its sources in a `sysand` project and produces versioned `.kpar` archives. Use an archive when the target environment supports that package format. The build check verifies the staged sources with the configured toolchain; it does not establish compatibility with every modeling environment.
 
-Two archives are produced:
+The build produces the base ontology, the default methodology and a separate archive for each of the seven optional extensions:
 
 | Archive | Contains |
 | --- | --- |
-| `memo-ontology` | The ontology: core, architecture, assurance, rules, viewpoints, compliance |
+| `memo-ontology` | The ontology: core, architecture, assurance, artifacts, rules and viewpoints |
 | `memo-methodology-default` | The default methodology, which depends on `memo-ontology` |
+| `memo-extension-<name>` | One optional extension: clinical, anatomy, aadl, cloud, container, messaging or ros. It depends on the base, default methodology and any extensions it imports. |
 
 Compiled archives are build output and are not stored under `src/` or committed
 to the repository.
@@ -38,7 +39,8 @@ node scripts/build-kpar.mjs
 ```
 
 The script writes versioned archives below `output/kpar/memo-ontology/` and
-`output/kpar/memo-methodology-default/`. It fails when the external parse
+`output/kpar/memo-methodology-default/`, with each extension below
+`output/kpar/memo-extension-<name>/`. It fails when the external parse
 reports an error.
 
 ## 3. Install the archive
@@ -64,6 +66,8 @@ in `.project.json`:
 
 If you also want the default methodology, add
 `{ "resource": "urn:kpar:memo-methodology-default" }`.
+
+For an optional extension, register its archive and dependencies too. Clinical requires Anatomy; ROS requires Messaging and Containers. See [Extensions](../../ontology/extensions/index.md) before choosing the archives.
 
 ## 4. Confirm the import resolves
 

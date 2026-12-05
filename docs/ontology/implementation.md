@@ -100,7 +100,7 @@
 | [`RegionBounds`](#regionbounds) | A structured value describing the bounds of a UI region. | [API](../sysml-api/architecture/implementation/ui/memo_ui.md#regionbounds) |
 | [`ScreenCapture`](#screencapture) | Evidence of the appearance of a particular user-interface version. | [API](../sysml-api/architecture/implementation/ui/memo_ui.md#screencapture) |
 
-The [SysML API](../sysml-api/index.md) also lists relationship definitions and enumeration values.
+The [SysML reference](../sysml-api/index.md) also lists relationship definitions and enumeration values.
 <!-- element-reference:end -->
 
 The implementation layer describes how the logical design is built. It records software modules, runtime components, physical parts and the user interface, related to logical components through `RealizedBy`.
@@ -134,7 +134,7 @@ A `SoftwareModule` does not describe when code runs. It can contribute to a `Sof
 
 <a id="configurationartifact"></a>
 
-`Algorithm` describes a computation, its inputs, outputs and any clinical performance claim. `DataModel` identifies a schema and persistence scope. `ConfigurationArtifact` identifies a versioned configuration input. These records explain implementation content but are not executable functions. The current software containment rule does not permit all three to be nested inside a software module.
+`Algorithm` describes a computation, its inputs, outputs and any clinical performance claim. `DataModel` identifies a schema and persistence scope. `ConfigurationArtifact` identifies a versioned configuration input. These records explain implementation content but are not executable functions. All three specialize `MemoPart`, so CR-ONT-077 rejects them as contained children of a software module. Keep these records alongside the software structure. Their ownership is recorded for ontology review.
 
 <a id="dataitem"></a>
 

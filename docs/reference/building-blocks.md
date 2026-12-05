@@ -2,7 +2,7 @@
 
 ## Elements
 
-Elements are SysML definitions used to create model content.
+A definition specifies a reusable type. A usage applies that type to a model element, such as one component or one scenario step. The element index below lists the definitions supplied by MEMO.
 
 | Source area | Elements | Reference |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ Elements are SysML definitions used to create model content.
 | Viewpoints | Viewpoint contracts, selection definitions, and views | [Viewpoints](areas/viewpoints.md#elements) |
 | Methodology | Scope, profiles, patterns, workflow, gates, usage rules, and project bindings | [Methodology](areas/methodology.md#elements) |
 
-[Browse element declarations by namespace.](../sysml-api/elements.md)
+[Browse element declarations by layer and discipline.](../sysml-api/elements.md)
 
 ## Relationships
 
@@ -36,7 +36,7 @@ Each layer page explains the relevant relationships in context.
 | Cybersecurity and safety | | `ThreatenedBy`, `Exploits`, `CrossesTrustBoundary`, `ImpactsSafety`, `DerivesCyberRequirement` |
 | Verification and evidence | `subject`, `perform` | `Validates`, `ProducesEvidence`, `PerformsStep`, `TestedByUsability`, `EvaluatesTask` |
 
-[Browse relationship declarations by namespace.](../sysml-api/relationships.md)
+[Browse relationship declarations by layer and discipline.](../sysml-api/relationships.md)
 
 ## Enumerations
 
@@ -51,4 +51,4 @@ Enumerations are SysML `enum def` declarations that define controlled values.
 | Assurance | `RequirementTypeKind`, `SeverityKind`, `ProbabilityKind`, `RiskControlKind`, `ThreatCategoryKind`, `MemoVerificationMethodKind` |
 | Viewpoints and methodology | `PresentationKind`, `ViewOutputKind`, `DiagramViewKind`, `WorkflowStageKind`, `RuleStrengthKind` |
 
-[Browse enumeration declarations by namespace.](../sysml-api/enumerations.md)
+[Browse enumeration declarations by layer and discipline.](../sysml-api/enumerations.md)

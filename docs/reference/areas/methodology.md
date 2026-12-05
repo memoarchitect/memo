@@ -58,18 +58,7 @@ An extension is an ordinary SysML package outside `src/`, with one facade
 package that publicly imports the rest of it. A project or a methodology brings
 it in by publicly importing that facade.
 
-| Location | Purpose |
-| --- | --- |
-| `extensions/template/` | Extension package skeleton (source under `model/`) |
-| `extensions/clinical/` | Clinical-procedure vocabulary |
-| `extensions/aadl/` | AADL (SAE AS5506) correspondence profile and runtime families |
-| `extensions/cloud/` | Networked services and managed data stores |
-| `extensions/container/` | OCI container images and runtimes |
-| `extensions/messaging/` | Message items, directional ports, topic interfaces, brokers, and delivery semantics |
-| `extensions/ros/` | ROS 2 nodes, messages, topic/service/action interfaces, QoS, and containerized deployment |
-
-The rules an extension follows — relations specialize base relations, and every
-definition carries the extension's prefix — are in `extensions/README.md`.
+See the [extension guides](../../ontology/extensions/index.md) for the available packages, their dependencies and the types they add. [Create an extension](../../ontology/extensions/authoring.md) explains the naming, import and specialization rules.
 
 ## SysML source
 

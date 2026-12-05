@@ -31,7 +31,7 @@ what it uses: the base ontology and default methodology, the SysML libraries,
 and **every other extension its source imports** (`import memo_extension_<name>`
 is read from the files, not listed twice). `ros` therefore declares
 `memo-extension-messaging` and `memo-extension-container`; `clinical` declares
-neither. Add an `import` of another extension and the next build records the
+`memo-extension-anatomy`. Add an `import` of another extension and the next build records the
 dependency; remove it and the dependency goes.
 
 ## One import brings an extension in
@@ -134,6 +134,9 @@ Enumeration literals are not definitions and are not prefixed —
 | --- | --- | --- |
 | `template/` | `Template` | The skeleton to copy. |
 | `clinical/` | `Clinical` | Clinical-procedure data on the base operational workflow. |
+| `anatomy/` | `Anatomy` | Anatomy vocabulary, FMA selectors and a supplied preset. |
+| `container/` | `Container` | Container images and runtime environments. |
+| `messaging/` | `Messaging` | Message payloads, publisher/subscriber ports, topic interfaces and brokers. |
 | `aadl/` | `Aadl` | The AADL (SAE AS5506) correspondence profile: MEMO names mapped to AADL categories, plus the process / thread / virtual-processor component families. |
 | `cloud/` | `Cloud` | Networked services and managed data stores. |
 | `ros/` | `Ros` | ROS 2: nodes, messages, directional ports, topic/service/action interfaces, QoS, and containerized deployment. |

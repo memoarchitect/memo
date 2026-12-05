@@ -84,7 +84,7 @@
 | [`ModelKind`](#modelkind) | Records the conventions used to build and interpret a type of model. | [API](../sysml-api/architecture/operational/context/stakeholders/memo_stakeholders.md#modelkind) |
 | [`CorrespondenceRule`](#correspondencerule) | States what must agree between models or views. | [API](../sysml-api/architecture/operational/context/stakeholders/memo_stakeholders.md#correspondencerule) |
 
-The [SysML API](../sysml-api/index.md) also lists relationship definitions and enumeration values.
+The [SysML reference](../sysml-api/index.md) also lists relationship definitions and enumeration values.
 <!-- element-reference:end -->
 
 The operational layer describes how a device is used. It covers the people involved, the outcome they need, the tasks they perform and the conditions in which they use the device. This provides the context for deciding what the device must do.

@@ -36,7 +36,7 @@ The key distinction is the native SysML kind. A component is a part, a function 
 
 <a id="calculation"></a>
 
-The diagram's `MemoElement` is a conceptual label for these shared semantics, not a root type that every metaclass specializes. The current item root is `MemoItem`, not a separate `MemoExchangeItem`. A native SysML calculation uses `calc def`; there is no MEMO type named `Calculation`.
+Use `MemoItem` as the common parent for item definitions. Calculations use native SysML `calc def` declarations.
 
 ## Keep identity separate from the code name
 
@@ -124,6 +124,6 @@ Use the native SysML relationship when it already expresses the claim. `allocate
 
 <a id="environmentelement"></a>
 
-The diagram's `EnvironmentElement` has no current declaration. [Operational context](../../ontology/operational.md#establish-the-purpose-and-setting) uses `UseContext` and `UseEnvironment`; native constraints handle executable conditions.
+Use `UseContext` and `UseEnvironment` for [operational context](../../ontology/operational.md#establish-the-purpose-and-setting). Use native constraints for conditions that can be evaluated.
 
 [How MEMO builds on SysML](../../ontology/foundations/index.md#how-memo-builds-on-sysml) explains the notation policy. The [core API](../../sysml-api/core/common/memo_common.md) gives the exact shared declarations.

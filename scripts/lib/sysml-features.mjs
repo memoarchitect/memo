@@ -29,7 +29,7 @@ export function featuresOf(body) {
   const add = (end) => {
     const header = clean.slice(start, end).replace(/^\s*doc\s*/, '').trim().replace(/\s+/g, ' ');
     const parameter = header.match(/^(inout|in|out|return)\s+([A-Za-z_]\w*)(\s*(?::|\[|=|default\b|$)[\s\S]*)$/);
-    const m = parameter ? [header, parameter[1], 'parameter', undefined, parameter[2], parameter[3]] : header.match(/^(?:(?:abstract|readonly|derived|constant|variation|individual|ordered|nonunique)\s+)*(?:(inout|in|out)\s+)?(attribute|ref|part|item|port|action|state|subject|actor|occurrence|end)\s+(?!def\b)(?:(:>>|:>)\s*)?([A-Za-z_]\w*)(.*)$/);
+    const m = parameter ? [header, parameter[1], 'parameter', undefined, parameter[2], parameter[3]] : header.match(/^(?:(?:abstract|readonly|derived|constant|variation|individual|ordered|nonunique)\s+)*(?:(inout|in|out)\s+)?((?:ref\s+)?(?:attribute|part|item|port|action|state|occurrence)|ref|subject|actor|end)\s+(?!def\b)(?:(:>>|:>)\s*)?([A-Za-z_]\w*)(.*)$/);
     if (!m) return;
     const [, direction, kind, redefinition, name, rest] = m;
     const typeMatch = rest.match(/^\s*:\s*(?![>:=])([A-Za-z_][\w:]*)/);

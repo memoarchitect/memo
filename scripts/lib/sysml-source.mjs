@@ -115,17 +115,18 @@ const endsOf = (body) => {
 const packagePattern = /^\s*package\s+([A-Za-z_][A-Za-z0-9_]*)\s*\{/gm;
 const importPattern = /^\s*(public|private)?\s*import\s+([^;]+);/gm;
 
-const sourceFiles = walk(sourceRoot)
+const sourceFiles = [...walk(sourceRoot), ...walk(join(root, 'extensions')).filter((path) => posix(relative(join(root, 'extensions'), path)).split('/')[1] === 'src')]
   .filter((path) => path.endsWith('.sysml'))
   .sort();
 
 export const records = sourceFiles.map((path) => {
   const source = readFileSync(path, 'utf8');
   const sourcePath = posix(relative(root, path));
-  const relativeSource = posix(relative(sourceRoot, path));
+  const isExtension = sourcePath.startsWith('extensions/');
+  const relativeSource = isExtension ? sourcePath : posix(relative(sourceRoot, path));
   const outputPath = relativeSource.replace(/\.sysml$/, '.md');
   const directoryParts = relativeSource.split('/').slice(0, -1);
-  const publicNamespace = relativeSource === 'memo_namespaces.sysml'
+  const publicNamespace = isExtension ? [...source.matchAll(packagePattern)][0]?.[1] : relativeSource === 'memo_namespaces.sysml'
     ? 'memo'
     : ['memo', ...directoryParts].join('::');
   const packages = [...source.matchAll(packagePattern)].map((match) => match[1]);

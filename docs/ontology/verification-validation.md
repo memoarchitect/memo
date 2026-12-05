@@ -32,7 +32,7 @@
 | --- | --- | --- |
 | [`ClinicalEvaluation`](#clinicalevaluation) | A record of evaluation stage, clinical data source and conclusion; its current base is MemoPart rather than MemoEvidence. | [API](../sysml-api/assurance/verification_validation/clinical_evaluation/memo_clinical_evaluation.md#clinicalevaluation) |
 
-The [SysML API](../sysml-api/index.md) also lists relationship definitions and enumeration values.
+The [SysML reference](../sysml-api/index.md) also lists relationship definitions and enumeration values.
 <!-- element-reference:end -->
 
 Use the verification and validation model to specify an assessment and record its results. Define the target, method and acceptance criteria in a case. Record each execution separately so its observations and verdict remain associated with the tested item and configuration.
@@ -104,8 +104,6 @@ A requirement can be linked to a case while the current design has no applicable
 Review the target, method, exercised scenario, acceptance criterion and configuration together. [Why MEMO](../why/index.md) explains this distinction through a design-change example. The [verification API](../sysml-api/assurance/verification_validation/memo_assurance.md) records exact case and run declarations.
 
 <a id="evidence"></a>
-
-The modules diagram's general “Evidence” concept is represented by `MemoEvidence` and its specialized records. It is not a separate importable type named `Evidence`.
 
 ### MeasuredValue
 

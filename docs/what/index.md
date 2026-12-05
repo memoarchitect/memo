@@ -157,7 +157,7 @@ and ontology modules that a project will use.
 | **Architecture layer** | the layer's package, which publicly imports every package in the layer | `public import memo_architecture_operational::*;` |
 | **MEMO module** | a specific public ontology package | `public import memo_assurance_safety_risk::*;` |
 | **Extension** | the extension's facade, which publicly imports all of its packages | `public import memo_extension_ros::*;` |
-| **External module** | any package made available to the project alongside MEMO | `public import acme_infusion_extension::*;` |
+| **External module** | any package made available to the project alongside MEMO | `public import facility_extension::*;` |
 
 There is one inclusion mechanism, and it is SysML's own: a **public import**.
 A methodology selects what the package that declares it publicly imports, and a

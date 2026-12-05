@@ -68,7 +68,7 @@
 | [`HAZOPNode`](#hazopnode) | A selected study location with its design intent. | [API](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#hazopnode) |
 | [`HAZOPDeviation`](#hazopdeviation) | A guide-word and parameter deviation with causes, consequences, safeguards and recommendations. | [API](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#hazopdeviation) |
 
-The [SysML API](../sysml-api/index.md) also lists relationship definitions and enumeration values.
+The [SysML reference](../sysml-api/index.md) also lists relationship definitions and enumeration values.
 <!-- element-reference:end -->
 
 The safety and risk model describes hazards, the circumstances in which people can be exposed, and the resulting harm. It records probability and severity estimates, risk controls and residual-risk evaluations as separate elements. Their relationships identify which circumstances an estimate concerns and which risks a control is intended to reduce.
@@ -201,7 +201,7 @@ A fault tree works backward from a top event, such as loss of an indication, to 
 
 <a id="assuranceboundary"></a>
 
-The diagram's “FMEA” is `FMEAWorksheet`. “FaultTreeEvent” and “FaultTreeGate” use `FaultTreeNode`. There is no common `AssuranceBoundary` type: [Logical](logical.md) explains isolation and fault containment, while [Cybersecurity](cybersecurity.md) explains trust boundaries.
+[Logical](logical.md) explains isolation and fault containment. [Cybersecurity](cybersecurity.md) explains trust boundaries. Refer to those design elements when an analysis relies on separation or protection.
 
 The [safety-risk API](../sysml-api/assurance/safety_risk/memo_risk.md) records exact declarations. [Verification and validation](verification-validation.md) explains the plans and evidence used to assess control effectiveness.
 

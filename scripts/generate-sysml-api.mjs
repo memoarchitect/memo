@@ -4,6 +4,8 @@ import {
   RELATIONSHIP_KINDS, byName, anchor, declarationRecords, escapeCell, fenceSource, records, root,
 } from './lib/sysml-source.mjs';
 
+import { referenceSections, sectionFor } from './lib/reference-sections.mjs';
+
 const outputRoot = join(root, 'docs', 'sysml-api');
 
 const linkFor = (record) => record.outputPath;
@@ -12,9 +14,20 @@ const sourceUrl = (sourcePath) => `https://github.com/memoarchitect/memo/blob/ma
 import { effectiveFeatures } from './lib/sysml-features.mjs';
 
 const guideByType = new Map();
+const descriptionsByType = new Map();
+const extensionDescriptions = JSON.parse(readFileSync(join(root, 'scripts/lib/extension-descriptions.json'), 'utf8'));
+for (const declaration of declarationRecords) {
+  if (declaration.record.relativeSource.startsWith('extensions/')) {
+    guideByType.set(declaration.name, {path: sectionFor(declaration.record).guide});
+    descriptionsByType.set(declaration.name, extensionDescriptions[declaration.name]);
+  }
+}
 for (const slug of ['operational', 'functional', 'logical', 'implementation', 'realization', 'requirements', 'safety-risk', 'cybersecurity', 'human-factors', 'verification-validation']) {
   const page = readFileSync(join(root, `docs/ontology/${slug}.md`), 'utf8');
-  for (const match of page.matchAll(/\| \[\`([^`]+)\`\]\(/g)) {
+  for (const row of page.split('\n')) {
+    const match = row.match(/\| \[\`([^`]+)\`\]\([^)]*\) \| (.*?) \|/);
+    if (!match) continue;
+    descriptionsByType.set(match[1], match[2]);
     if (!guideByType.has(match[1])) guideByType.set(match[1], { path: `ontology/${slug}.md`, slug });
   }
 }
@@ -28,12 +41,13 @@ const featureTable = (record, declaration, inherited) => {
   const features = effectiveFeatures(declaration.name, byName)
     .filter((feature) => (feature.declaredBy !== declaration.name) === inherited);
   if (!features.length) return '';
-  return `### ${inherited ? 'Inherited MEMO features' : 'Direct features'}
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+  const table = `| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 ${features.map((f) => `| \`${f.name}\` | ${f.direction ? f.direction + ' ' : ''}${f.kind} | ${typeLink(record, f.type)} | \`${escapeCell(f.multiplicity)}\` | ${f.default ? '\`' + escapeCell(f.default).replaceAll('`', '&#96;') + '\`' : '—'} | ${typeLink(record, f.declaredBy)} |`).join('\n')}
 `;
+  return inherited
+    ? `### Inherited MEMO features\n\n??? info "Show ${features.length} inherited features"\n\n${table.trimEnd().split('\n').map((line) => '    ' + line).join('\n')}\n`
+    : `### Direct features\n\n${table}`;
 };
 const explanation = (record, name) => {
   const guide = guideByType.get(name);
@@ -41,22 +55,14 @@ const explanation = (record, name) => {
 };
 
 const renderFilePage = (record) => {
-  const title = record.packages[0] ?? record.relativeSource.split('/').at(-1).replace(/\.sysml$/, '');
-  const namespaceParts = record.publicNamespace.split('::');
-  const hierarchy = namespaceParts.map((_, index) => `\`${namespaceParts.slice(0, index + 1).join('::')}\``).join(' → ');
-  const packageRows = record.packages.length
-    ? record.packages.map((name) => `| \`${escapeCell(name)}\` |`).join('\n')
-    : '| _No package declaration_ |';
-  const importRows = record.imports.length
-    ? record.imports.map(({ visibility, target }) => `| ${visibility} | \`${escapeCell(target)}\` |`).join('\n')
-    : '| — | _No imports_ |';
-  const declarationRows = record.declarations.length
-    ? record.declarations.map((declaration) =>
-      `| [\`${declaration.name}\`](#${anchor(declaration.name)}) | \`${declaration.kind}\` |`,
-    ).join('\n')
-    : '| — | — |';
+  const rawTitle = (record.packages[0] ?? record.relativeSource.split('/').at(-1).replace(/\.sysml$/, '')).replace(/^memo_(?:extension_)?/, '').replaceAll('_', ' ');
+  const title = rawTitle[0].toUpperCase() + rawTitle.slice(1);
   const declarationSections = record.declarations.map((declaration) => `
 ## ${declaration.name}
+
+${escapeCell(descriptionsByType.get(declaration.name) ?? declaration.description)}
+
+${explanation(record, declaration.name)}
 
 \`\`\`sysml
 ${declaration.signature}
@@ -64,13 +70,11 @@ ${declaration.signature}
 
 | Property | Value |
 | --- | --- |
-| Description | ${escapeCell(declaration.description)} |
 | Kind | \`${declaration.kind}\` |
 | Abstract | ${declaration.abstract ? 'Yes' : 'No'} |
 | Specializes | ${(declaration.parentNames ?? []).map((name) => typeLink(record, name)).join(', ') || '—'} |
-| Owning package | ${record.packages[0] ? `\`${record.packages[0]}\`` : '—'} |
 
-${explanation(record, declaration.name)}
+${declaration.enumValues.length ? "### Allowed values\n\n" + declaration.enumValues.map((v) => "- `" + v + "`").join("\n") : ""}
 
 ${featureTable(record, declaration, false)}
 ${featureTable(record, declaration, true)}
@@ -81,42 +85,27 @@ ${featureTable(record, declaration, true)}
   return `<!-- Generated by scripts/generate-sysml-api.mjs. Do not edit. -->
 # ${title}
 
-[Reference](${pageLink(record, 'reference/index.md')}) → [SysML API](${apiIndexLink})
+[Reference](${pageLink(record, 'reference/index.md')}) → [SysML reference](${apiIndexLink})
 
-Feature tables show direct and inherited MEMO declarations. Multiplicity without an explicit declaration is one. Default values retain their source expressions and units; “—” means no value is assigned here. Native SysML/KerML parent contracts also apply; qualified external parent names retain their full spelling.
+${sectionFor(record).title} · [Read the guide](${pageLink(record, sectionFor(record).guide)})
 
-${[...new Set(record.declarations.map((d) => guideByType.get(d.name)?.path).filter(Boolean))].map((path) => `[Layer explanation](${pageLink(record, path)})`).join(' · ')}
+[Table notation](${apiIndexLink}#how-to-read-a-definition)
 
-| | |
-| --- | --- |
-| Public namespace | \`${record.publicNamespace}\` |
-| Declared package | ${record.packages.length ? record.packages.map((name) => `\`${name}\``).join(', ') : '—'} |
-| Source | [\`${record.sourcePath}\`](${sourceUrl(record.sourcePath)}) |
+${record.declarations.length ? record.declarations.map((d) => `- [\`${d.name}\`](#${anchor(d.name)})`).join('\n') : 'This file imports packages or declares model content. It introduces no new types.'}
 
-## Namespace hierarchy
-
-${hierarchy}
-
-## Packages
-
-| Package |
-| --- |
-${packageRows}
-
-## Imports
-
-| Visibility | Target |
-| --- | --- |
-${importRows}
-
-## Declarations
-
-| Name | SysML kind |
-| --- | --- |
-${declarationRows}
 ${declarationSections}
 
-## Source
+## Package and source details
+
+Public namespace: \`${record.publicNamespace}\`. Declared packages: ${record.packages.map((p) => `\`${p}\``).join(', ') || '—'}.
+
+[Open source file](${sourceUrl(record.sourcePath)})
+
+??? info "Imports"
+
+    | Visibility | Target |
+    | --- | --- |
+${record.imports.map(({visibility,target}) => `    | ${visibility} | \`${escapeCell(target)}\` |`).join('\n') || '    | — | No imports |'}
 
 ??? code "${record.relativeSource}"
 
@@ -128,28 +117,31 @@ ${fenceSource(record.source).split('\n').map((line) => line.length ? `    ${line
 
 
 const renderDeclarationIndex = (title, description, declarations) => {
-  const namespaces = Map.groupBy(
-    [...declarations].sort((left, right) => left.name.localeCompare(right.name)),
-    ({ record }) => record.publicNamespace,
-  );
-  const sections = [...namespaces.entries()]
-    .sort(([left], [right]) => left.localeCompare(right))
-    .map(([namespace, entries]) => `
-## \`${namespace}\`
+  let area = '';
+  const sections = referenceSections.map((section) => {
+    const entries = declarations.filter(({record}) => sectionFor(record) === section).sort((a,b) => a.name.localeCompare(b.name));
+    if (!entries.length) return '';
+    const heading = area === section.area ? '' : `\n## ${section.area}\n`;
+    area = section.area;
+    return `${heading}
+### ${section.title}
 
-| Name | SysML kind | Description | Source |
-| --- | --- | --- | --- |
-${entries.map(({ name, kind, description: entryDescription, record }) => `| [\`${name}\`](${linkFor(record)}#${anchor(name)}) | \`${kind}\` | ${escapeCell(entryDescription)} | [\`${record.relativeSource}\`](${linkFor(record)}) |`).join('\n')}
-`).join('\n');
+[${section.title} guide](../${section.guide})
+
+| Definition | Description | SysML kind |
+| --- | --- | --- |
+${entries.map(({name, kind, abstract, description: text, record}) => `| [\`${name}\`](${linkFor(record)}#${anchor(name)})${abstract ? ' (abstract)' : ''} | ${escapeCell(descriptionsByType.get(name) ?? text)} | \`${kind}\` |`).join('\n')}
+`;
+  }).join('\n');
 
   return `<!-- Generated by scripts/generate-sysml-api.mjs. Do not edit. -->
 # ${title}
 
-[SysML API](index.md)
+[SysML reference](index.md)
 
 ${description}
 ${sections}
-`;
+`.trimEnd() + '\n';
 };
 
 const childrenBySupertype = new Map();
@@ -163,79 +155,104 @@ for (const declaration of declarationRecords) {
 
 const hierarchyRows = [...childrenBySupertype.entries()]
   .sort(([left], [right]) => left.localeCompare(right))
-  .map(([supertype, children]) => `| \`${escapeCell(supertype)}\` | ${children
-    .sort((left, right) => left.name.localeCompare(right.name))
-    .map(({ name, record }) => `[\`${name}\`](${linkFor(record)}#${anchor(name)})`)
-    .join(', ')} |`)
-  .join('\n');
+  .map(([supertype, children]) => {
+    const rows = referenceSections.flatMap((section) => children.filter(({record}) => sectionFor(record) === section)
+      .sort((a,b) => a.name.localeCompare(b.name))
+      .map(({name, record, abstract}) => `| ${section.area}: ${section.title} | [\`${name}\`](${linkFor(record)}#${anchor(name)})${abstract ? ' (abstract)' : ''} |`)).join('\n');
+    return `## ${supertype}\n\n| Layer or area | Direct specialization |\n| --- | --- |\n${rows}\n`;
+  }).join('\n');
 
-const groups = Map.groupBy(records, (record) => record.relativeSource.split('/')[0]);
-const groupSections = [...groups.entries()].map(([group, files]) => `
-## ${group === 'memo_namespaces.sysml' ? 'Root namespace' : group.replaceAll('_', ' ')}
-
-| Public namespace | Declared package | Source file |
-| --- | --- | --- |
-${files.map((record) => `| \`${record.publicNamespace}\` | ${record.packages.length ? record.packages.map((name) => `\`${name}\``).join(', ') : '—'} | [\`${record.relativeSource}\`](${linkFor(record)}) |`).join('\n')}
-`).join('\n');
-
+const groups = new Map(referenceSections.map((section) => [section, records.filter((r) => sectionFor(r) === section)]).filter(([,entries]) => entries.length));
 const index = `<!-- Generated by scripts/generate-sysml-api.mjs. Do not edit. -->
-# SysML API
+# SysML reference
 
-This reference is generated from ` + '`src/**/*.sysml`' + `. Use it to check a definition's SysML kind, parent types and source declaration. The [ontology guide](../ontology/index.md) explains when and how to use the definitions.
+Use this reference when you know which MEMO definition you need and want to check its exact SysML declaration. If you are choosing elements for a model, start with the [ontology guides](../ontology/index.md). Those pages explain the elements and show how to use them together.
 
-Each definition lists all direct parents and tables of its direct and inherited MEMO features: type, multiplicity, default and declaring definition. Qualified SysML/KerML parents retain their native contracts. Source expressions preserve units. The full source remains available below the reference tables.
+## Find a definition
 
-[Source layout](../reference/index.md) describes the directory and namespace organization.
+| What you need | Where to look |
+| --- | --- |
+| A function, component, workflow, requirement or other modeling type | [Elements by layer and discipline](elements.md) |
+| A named connection, allocation, interface or flow | [Relationships by layer and discipline](relationships.md) |
+| The allowed values of a typed attribute | [Enumerations](enumerations.md) |
+| A declared constraint type | [Constraints](constraints.md) |
+| SysML annotations and relationship keywords | [Semantic metadata](metadata.md) |
+| The types that specialize a parent | [Type hierarchy](hierarchy.md) |
+| Definitions added by an optional extension | [Extension guides](../ontology/extensions/index.md) or the Extensions section of each index |
 
-## Indexes
+Each index follows the same order: Architecture, Assurance, Foundations, then Extensions. Use the site search to find a definition by its exact name.
 
-- [Elements](elements.md)
-- [Relationships](relationships.md)
-- [Enumerations](enumerations.md)
-- [Constraints](constraints.md)
-- [Type hierarchy](hierarchy.md)
-- [Ontology source layout](../reference/index.md#source-layout)
+## Browse by layer and discipline
 
-## Source files
-${groupSections}
+<a id="architecture"></a>
+
+**Architecture:** [Operational](elements.md#operational) · [Functional](elements.md#functional) · [Logical](elements.md#logical) · [Implementation](elements.md#implementation) · [Realization](elements.md#realization)
+
+<a id="assurance"></a>
+
+**Assurance:** [Requirements](elements.md#requirements) · [Safety and risk](elements.md#safety-and-risk) · [Cybersecurity](elements.md#cybersecurity) · [Human factors](elements.md#human-factors) · [Verification and validation](elements.md#verification-and-validation)
+
+<a id="core"></a><a id="artifacts"></a><a id="viewpoints"></a><a id="methodology"></a><a id="rules"></a>
+
+**Foundations:** [Core](elements.md#core) · [Artifacts](elements.md#artifacts) · [Viewpoints](elements.md#viewpoints) · [Methodology](elements.md#methodology) · [Rules](constraints.md#rules)
+
+**Extensions:** [Clinical](elements.md#clinical) · [Anatomy](elements.md#anatomy) · [AADL](elements.md#aadl) · [Cloud](elements.md#cloud) · [Containers](elements.md#containers) · [Messaging](elements.md#messaging) · [ROS 2](elements.md#ros-2)
+
+## How to read a definition
+
+Each definition starts with its purpose, a link to its guide and its SysML signature. **Specializes** lists its direct parent types. An **abstract** definition supplies a common parent for more specific definitions.
+
+**Direct features** are declared on that definition. **Inherited MEMO features** come from its MEMO parents. Each row gives the feature name, kind, type, multiplicity, assigned value and declaring type. For example, \`0..1\` means optional and \`1..*\` means one or more. When no multiplicity is written, SysML supplies one. “—” in the value column means that the declaration assigns no value.
+
+Assigned values retain their source expressions and units. Qualified SysML and KerML parent types retain their native contracts; these tables do not reproduce the standard libraries. An enum definition lists its allowed values. A relationship's end features identify the types it connects.
+
+## Check the source
+
+The reference is generated from the base ontology in \`src/\` and the seven extensions in \`extensions/*/src/\`. A linked page can contain several definitions because they share one source file. Each definition has its own heading and direct link.
+
+Package names, imports and the full source are below the definition tables. Use [Source layout](../reference/index.md) when you need to locate a file or understand the public namespaces.
 `;
 
 const hierarchy = `<!-- Generated by scripts/generate-sysml-api.mjs. Do not edit. -->
 # Type hierarchy
 
-[SysML API](index.md)
+[SysML reference](index.md)
 
-This index lists direct specialization relationships declared in ` + '`src/`' + `.
-Follow a type link to its source-file landing page.
+This index lists direct specialization relationships declared in the base ontology and optional extensions.
+Find a parent by name below. Its children are grouped by layer, discipline or extension. A child may appear under several parents when it uses multiple specialization. Follow its link to check the exact declaration.
 
-| Supertype | Direct specializations |
-| --- | --- |
 ${hierarchyRows}
 `;
 
 rmSync(outputRoot, { recursive: true, force: true });
 mkdirSync(outputRoot, { recursive: true });
 writeFileSync(join(outputRoot, 'index.md'), index);
-writeFileSync(join(outputRoot, 'hierarchy.md'), hierarchy);
+writeFileSync(join(outputRoot, 'hierarchy.md'), hierarchy.trimEnd() + '\n');
 writeFileSync(join(outputRoot, 'elements.md'), renderDeclarationIndex(
   'Elements',
-  'Element definitions declared in `src/`, excluding relationships, enumerations, and constraints.',
-  declarationRecords.filter(({ kind }) => !RELATIONSHIP_KINDS.has(kind) && !['enum def', 'constraint def'].includes(kind)),
+  'Choose a layer or discipline below. Each name opens the exact definition and its features. Interfaces and flows are in the [Relationships index](relationships.md); value sets are in [Enumerations](enumerations.md).',
+  declarationRecords.filter(({ kind }) => !RELATIONSHIP_KINDS.has(kind) && !['enum def', 'constraint def', 'metadata def'].includes(kind)),
 ));
 writeFileSync(join(outputRoot, 'relationships.md'), renderDeclarationIndex(
   'Relationships',
-  'SysML `connection def`, `interface def`, `flow def` and `allocation def` declarations in `src/`.',
+  'SysML `connection def`, `interface def`, `flow def` and `allocation def` declarations in the base ontology and optional extensions.',
   declarationRecords.filter(({ kind }) => RELATIONSHIP_KINDS.has(kind)),
 ));
 writeFileSync(join(outputRoot, 'enumerations.md'), renderDeclarationIndex(
   'Enumerations',
-  'SysML `enum def` declarations in `src/`.',
+  'SysML `enum def` declarations in the base ontology and optional extensions.',
   declarationRecords.filter(({ kind }) => kind === 'enum def'),
 ));
 writeFileSync(join(outputRoot, 'constraints.md'), renderDeclarationIndex(
   'Constraints',
-  'SysML `constraint def` declarations in `src/`.',
+  'SysML `constraint def` declarations in the base ontology and optional extensions.',
   declarationRecords.filter(({ kind }) => kind === 'constraint def'),
+));
+
+writeFileSync(join(outputRoot, 'metadata.md'), renderDeclarationIndex(
+  'Semantic metadata',
+  'Metadata definitions supply annotations and semantic keywords. For modeled parts, actions, requirements and other types, use the [Elements index](elements.md).',
+  declarationRecords.filter(({ kind }) => kind === 'metadata def'),
 ));
 
 for (const record of records) {
@@ -244,15 +261,15 @@ for (const record of records) {
   writeFileSync(destination, renderFilePage(record));
 }
 
-console.log('Generated SysML API from src/.');
+console.log('Generated SysML reference from the base ontology and extensions.');
 
 // Register generated source pages so a deep API link retains Reference navigation.
 const navPath = join(root, 'mkdocs.yml');
 let navigation = readFileSync(navPath, 'utf8');
 navigation = navigation.replace(/          # api-source-pages:start[\s\S]*?          # api-source-pages:end\n/g, '');
 const sourceNav = '          # api-source-pages:start\n          - Source declarations:\n'
-  + [...groups].map(([group, entries]) => `              - "${group === 'memo_namespaces.sysml' ? 'Root namespace' : group.replaceAll('_', ' ')}":\n`
-    + entries.map((record) => `                  - "${record.publicNamespace.replace('memo::', '')}": sysml-api/${record.outputPath}\n`).join('')).join('')
+  + [...groups].map(([group, entries]) => `              - "${`${group.area} — ${group.title}`}":\n`
+    + entries.map((record) => `                  - "${record.packages[0] ?? record.publicNamespace}": sysml-api/${record.outputPath}\n`).join('')).join('')
   + '          # api-source-pages:end\n';
 navigation = navigation.replace('          - Type hierarchy: sysml-api/hierarchy.md\n', '          - Type hierarchy: sysml-api/hierarchy.md\n' + sourceNav);
 writeFileSync(navPath, navigation);

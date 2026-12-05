@@ -14,7 +14,7 @@ Three ideas carry it:
   position of a function, and **exchanges** carry items between steps.
 
 Each lesson introduces an idea, shows the added lines and explains their notation, meaning and purpose.
-It ends with the file so far.
+It ends with the functional-flow file so far. Lessons 2 and 5 also change the hardware file. The [recap provides both finished files](06-recap.md#download-and-check-the-finished-model), so you can check the complete model.
 
 ## Before you start
 

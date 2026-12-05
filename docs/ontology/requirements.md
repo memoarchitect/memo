@@ -26,7 +26,7 @@
 | [`SystemConstant`](#systemconstant) | A named design value shared by requirements or calculations. | [API](../sysml-api/assurance/requirements/memo_requirements.md#systemconstant) |
 | [`NotificationSpec`](#notificationspec) | A specification entry describing a notification's conditions and response properties. | [API](../sysml-api/assurance/requirements/memo_requirements.md#notificationspec) |
 
-The [SysML API](../sysml-api/index.md) also lists relationship definitions and enumeration values.
+The [SysML reference](../sysml-api/index.md) also lists relationship definitions and enumeration values.
 <!-- element-reference:end -->
 
 Requirements specify the behavior, performance and other conditions that a design must meet. In MEMO, a requirement is recorded separately from the need or other source that led to it. This allows the project to preserve the original expectation while developing the detailed specification used for design and verification.

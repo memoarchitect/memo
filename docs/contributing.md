@@ -49,20 +49,15 @@ a documented modeling rule, not a quiet exception:
 
 ## Validate before you open a pull request
 
-Check the SysML with any supported compiler (`<compiler>` below; the
-[toolchain reference](https://memoarchitect.com/memo-tools/reference/configuration/)
-lists them and what each needs installed):
+Check the base ontology, extensions and changed examples with a SysML v2 compiler. If you use MEMO Tools for this check, follow its [toolchain guide](https://memoarchitect.com/memo-tools/reference/configuration/). Run the repository checks from this checkout:
 
 ```bash
-node ../memo-tools/packages/tools/lib/bin/memo.js toolchain check --toolchain.validator=<compiler> src
-node ../memo-tools/packages/tools/lib/bin/memo.js toolchain check --toolchain.validator=<compiler> examples
 node --test test/package.test.mjs
 node scripts/build-kpar.mjs          # external portability gate
 pdm run docs-build                # if you touched docs
 ```
 
-A new concept additionally needs: a row in the
-registration in `src/memo_namespaces.sysml`, an update to the
+A new concept additionally needs registration in `src/memo_namespaces.sysml`, an update to the
 [SysML source reference](reference/index.md), and an example that exercises
 it.
 

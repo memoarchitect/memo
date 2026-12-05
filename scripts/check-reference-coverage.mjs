@@ -1,19 +1,11 @@
-import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 
-function walk(directory, suffix) {
-  return readdirSync(directory)
-    .flatMap((name) => {
-      const path = join(directory, name);
-      return statSync(path).isDirectory() ? walk(path, suffix) : [path];
-    })
-    .filter((path) => path.endsWith(suffix));
-}
+import { records } from './lib/sysml-source.mjs';
 
-const sourceFiles = walk(join(root, "src"), ".sysml");
 const apiRoot = join(root, "docs", "sysml-api");
 
 const declarationPattern =
@@ -22,10 +14,8 @@ const declarationPattern =
 const missingPages = [];
 const missingDeclarations = [];
 
-for (const path of sourceFiles) {
-  const source = readFileSync(path, "utf8");
-  const relativeSource = relative(join(root, "src"), path);
-  const apiPage = join(apiRoot, relativeSource.replace(/\.sysml$/, ".md"));
+for (const {path, source, outputPath} of records) {
+  const apiPage = join(apiRoot, outputPath);
   if (!existsSync(apiPage)) {
     missingPages.push(relative(root, apiPage));
     continue;
@@ -33,7 +23,7 @@ for (const path of sourceFiles) {
 
   const page = readFileSync(apiPage, "utf8");
   for (const match of source.matchAll(declarationPattern)) {
-    if (!new RegExp(`\\b${match[1]}\\b`).test(page)) {
+    if (!page.includes(`\n## ${match[1]}\n`)) {
       missingDeclarations.push({ name: match[1], path: relative(root, path) });
     }
   }

@@ -50,7 +50,7 @@
 | [`SecurityAssessmentReport`](#securityassessmentreport) | A report of assessment scope and conclusions supported by cases and findings. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityassessmentreport) |
 | [`PostmarketProcess`](#postmarketprocess) | A reusable process for monitoring and responding to post-release security findings. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#postmarketprocess) |
 
-The [SysML API](../sysml-api/index.md) also lists relationship definitions and enumeration values.
+The [SysML reference](../sysml-api/index.md) also lists relationship definitions and enumeration values.
 <!-- element-reference:end -->
 
 The cybersecurity model identifies protected assets, exposed interfaces, threats, vulnerabilities and security controls. Each assessment needs a defined system scope, configuration and operating context. For example, a vulnerability in an update package matters only if the affected version is present and the attack conditions are possible in that deployment.

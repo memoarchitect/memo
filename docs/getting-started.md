@@ -16,7 +16,7 @@ The published npm library is 0.24.0. This site's development reference describes
 | Understand why the model connects design and assessment records | [Why MEMO](why/index.md) and [What is MEMO](what/index.md) |
 | Choose an element or relationship | [The ontology](ontology/index.md) |
 | Study an existing model | [Worked examples](examples/index.md) |
-| Look up properties, types and inheritance | [SysML API](sysml-api/index.md) |
+| Look up properties, types and inheritance | [SysML reference](sysml-api/index.md) |
 | Understand packages, imports or definitions and usages | [Reference](reference/index.md) |
 | Review a larger model through its views | [GPCA case study](case-studies/gpca/index.md) |
 

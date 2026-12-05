@@ -36,7 +36,7 @@
 | [`FlowSpecification`](#flowspecification) | A source, sink or path segment declared at a component boundary. | [API](../sysml-api/architecture/realization/deployment/memo_deployment.md#flowspecification) |
 | [`EndToEndFlow`](#endtoendflow) | An ordered route with a latency budget and analysis purpose. | [API](../sysml-api/architecture/realization/deployment/memo_deployment.md#endtoendflow) |
 
-The [SysML API](../sysml-api/index.md) also lists relationship definitions and enumeration values.
+The [SysML reference](../sysml-api/index.md) also lists relationship definitions and enumeration values.
 <!-- element-reference:end -->
 
 The realization layer identifies the built software and the resources on which it runs. It records the modules included in a deployment unit, the execution node receiving that unit, and the assembly hosting the node. It also describes memory bindings and physical connections.
@@ -117,10 +117,10 @@ The assembly and component taxonomy is declared under [Implementation](implement
 
 To assess the delay from sensing to indication, first identify the boundary segments of the route. A `FlowSpecification` describes a source, sink or path segment. `EndToEndFlow` collects the route and its latency budget, and `FlowComprisesSpec` records the segment order. This identifies which processing and communication delays belong in the assessment.
 
-`FlowTraversesBinding` currently targets `SoftwareDeploymentUnit`, despite its binding-oriented name. Record the actual declared target. The ontology review must settle whether a unit identifies the intended deployment unambiguously when more than one deployment exists.
+`FlowTraversesBinding` connects an `EndToEndFlow` to a `SoftwareDeploymentUnit`. Its target is the unit, not a deployment allocation. If the same unit has several deployments, this relationship alone cannot distinguish which deployment the flow traverses. That ambiguity is recorded for ontology review.
 
 For a monitor alert, the path might start at a sensing output and end at the indication. Review the software processing, traversed media, execution placement and accumulated delay together. A stated end-to-end budget is not a measured result or proof that a latency analysis ran.
 
 <a id="deploymentunit"></a>
 
-The modules diagram's `DeploymentUnit` is named `SoftwareDeploymentUnit` in the current ontology. The [realization walkthrough](../tutorials/architecture/realization/index.md) provides a larger example, and the [realization API](../sysml-api/index.md#architecture) records exact feature types and relationship ends.
+The [realization walkthrough](../tutorials/architecture/realization/index.md) provides a larger example, and the [realization API](../sysml-api/index.md#architecture) records exact feature types and relationship ends.

@@ -51,7 +51,7 @@
 | [`MaxResponseTimeConstraint`](#maxresponsetimeconstraint) | A constraint definition carrying response duration and allowed maximum; the current declaration has no comparison expression. | [API](../sysml-api/architecture/functional/constraints/memo_constraints.md#maxresponsetimeconstraint) |
 | [`LockoutIntervalConstraint`](#lockoutintervalconstraint) | A constraint definition carrying elapsed and lockout durations; the current declaration has no comparison expression. | [API](../sysml-api/architecture/functional/constraints/memo_constraints.md#lockoutintervalconstraint) |
 
-The [SysML API](../sysml-api/index.md) also lists relationship definitions and enumeration values.
+The [SysML reference](../sysml-api/index.md) also lists relationship definitions and enumeration values.
 <!-- element-reference:end -->
 
 The functional layer describes what the system must do. Start with the device actions needed by an operational scenario, then divide them into functions with defined inputs and outputs. Allocation identifies which components will perform those functions.
@@ -120,7 +120,7 @@ For example, connect the sensing output to the evaluation input using the same r
 
 <a id="transition"></a>
 
-A monitor can be in standby, measuring or fault handling. Use `StateMachine` and native transitions to describe such states and their permitted changes. Individual states use `MemoState`; `stateKind` distinguishes modes from logical states. The diagram's “State” and “Transition” are SysML concepts, not additional MEMO part definitions.
+A monitor can be in standby, measuring or fault handling. Use `StateMachine` and native transitions to describe such states and their permitted changes. Individual states use `MemoState`; `stateKind` distinguishes modes from logical states. Use native SysML states and transitions.
 
 <a id="transitionrecord"></a>
 
@@ -130,7 +130,7 @@ A monitor can be in standby, measuring or fault handling. Use `StateMachine` and
 
 `ModeConfiguration` identifies the active `MemoState` for a selectable configuration. Its `activeMode` reference points to that state. It does not replace the state machine or establish the transition that reaches the mode.
 
-The current rule set has an unresolved conflict about states performing functions. Keep that distinction visible instead of teaching an unchecked state-performance pattern as validated usage.
+**Current limitation:** CR-ONT-068 rejects a state that performs a function, although an ontology comment describes that pattern. Use the state model for states and transitions, and keep function allocation in the function model. The conflict is recorded for ontology review.
 
 ## Express obligations on the behavior
 
@@ -160,4 +160,4 @@ Operational activities perform the system's functions. Logical components accept
 
 <a id="function"></a>
 
-Follow the [functional walkthrough](../tutorials/architecture/functional/index.md) to develop a complete example. Use the [functional API](../sysml-api/architecture/functional/functions/memo_functions.md) for exact declarations. The diagram's general “Function” means `SystemFunction` or `ComponentFunction` in the current ontology.
+Follow the [functional walkthrough](../tutorials/architecture/functional/index.md) to develop a complete example. Use the [functional API](../sysml-api/architecture/functional/functions/memo_functions.md) for exact declarations.

@@ -1,6 +1,6 @@
 # Native model format
 
-SysML declares the model elements, relationships, imports and methodology binding. YAML files locate source packages, pin dependency versions and configure commands; they do not declare model semantics.
+A MEMO model declares its elements, relationships, imports and methodology binding in SysML v2. This page explains the MEMO conventions for organizing those declarations. SysML itself does not require a MEMO directory layout, YAML descriptor or methodology binding. A small standalone model can import the library and declare elements directly.
 
 ## Model content and application settings
 
@@ -28,51 +28,21 @@ model/
       reviews/      comments.sysml, notes.sysml, rationales.sysml
       documents/    templates/  analyses/  configuration_management/
     traces.sysml                        cross-namespace relationships
-memo.package.yaml                       REQUIRED locator (identity + entrypoint + include)
-memo.lock.yaml                          optional generated resolution record
+
 ```
 
-Only the namespace mirroring is normative. Filenames and directories provide a default layout.
-Parsed package ownership determines origin.
+This is MEMO’s recommended source organization. SysML package membership determines ownership; directory and file names do not.
 Neither `activities.sysml` nor `model/methodology/project.sysml` is a mandatory filename.
 
 ## The entrypoint
 
-The entrypoint is named by `entrypoint` in `memo.package.yaml`. It is a
-locator, not semantics: it says WHERE identity and import scope start, and the
-SysML file it names still says WHAT they are.
-
-```yaml
-name: my-project
-entrypoint: model/methodology/project.sysml
-include: [model]
-```
-
-The locator names the entrypoint explicitly. `model/methodology/project.sysml` is the layout used by the examples; another source path can serve the same purpose. `include` identifies the directories containing the model's source.
-
-The ontology package uses `src/` for its reusable library. Projects normally keep their own model under `model/`. These locations organize the repository; the SysML packages and imports determine names and visibility.
+A MEMO project can designate a source package as its entrypoint. That package imports project content and declares a `ModelMethodBinding`. Its file is conventionally `model/methodology/project.sysml`, but another file can serve the same purpose.
 
 ## Depending on another package
 
-A model can use its own reusable package, such as shared parts for a product family.
-That package can have a version independent of the model. The model
-lists it under `dependencies` in `memo.package.yaml`, with the versions it
-accepts:
+A reusable package can supply shared parts for several models and have its own version. Make its SysML source available to the compiler, then import the package members your model uses. Importing does not transfer ownership: the reusable package still owns its definitions.
 
-```yaml
-dependencies:
-  robot-platform: "^1.0.0"
-```
-
-The dependency declaration identifies an accepted package version. Resolving and installing that package is a package-management task; see [MEMO Tools](https://memoarchitect.com/memo-tools/).
-
-The model selects dependency content through imports, just as it selects its own sources.
-A dependency package that nothing imports contributes no model element. Imported elements belong to the model's resolved content.
-Links can name them, and parts can use them as types.
-The package still owns them.
-They keep their package identity.
-Rules assess the model's own content, not the imported package's content. To change one, change
-the package and take the new version.
+Dependency installation, accepted versions and package locators belong to the [MEMO Tools package documentation](https://memoarchitect.com/memo-tools/). These settings make source available; SysML imports control name visibility, and MEMO methodology selection determines the active library scope.
 
 The entrypoint file imports what the model uses and declares its binding:
 
@@ -100,12 +70,9 @@ package infusion_pump_catalog {
 `selectedMethodology` is a typed SysML reference, not a string. There is no
 `methodologyId` to keep in sync with anything.
 
-Use `ModelMethodBinding` and `modelName`. The former `ProjectMethodBinding`
-and `projectName` spellings were removed in 0.15.0.
-
 ## Selection
 
-Two native facts decide what a model contains:
+MEMO interprets these declarations when determining the model’s resolved content and selected library scope:
 
 1. **The import graph.** Starting at the entrypoint's package, imports are
    followed transitively. A package the graph does not reach is not in the
@@ -120,6 +87,8 @@ effective scope then decides what is *active*. Loading and selecting are
 different questions with different answers.
 
 ## Scope
+
+The following abbreviated declaration illustrates selection fields; the ellipses stand for project-specific references and values.
 
 A methodology selects packages by **publicly importing** them in the package
 that declares it. Nothing else lists them:
@@ -179,9 +148,8 @@ package ros_mobile_robot_project {
 
 `allAvailable` is spelled that way because SysML v2 reserves `all` as a keyword.
 
-A methodology specializes at most one base — `ref baseMethodology :
-MethodologyDefinition[0..1]` — so single inheritance is a multiplicity, not a
-convention. The base supplies inherited methodology choices; the child supplies its selected scope mode.
+A methodology references at most one base — `ref baseMethodology :
+MethodologyDefinition[0..1]` — so the reference multiplicity allows only one base methodology. This is methodology configuration, not SysML type specialization. The base supplies inherited methodology choices; the child supplies its selected scope mode.
 
 Standards, viewpoints and artifact kinds remain typed references.
 A `RulePolicy` uses the string `targetCategory` to name a layer namespace.
@@ -189,7 +157,7 @@ A value cannot reference a package.
 
 ## Rule tailoring
 
-Every rule is a `constraint def` specializing `MemoConsistencyRule`, carrying a
+Each selectable MEMO consistency rule is a `constraint def` specializing `MemoConsistencyRule`, carrying a
 stable ID and a tailoring class:
 
 ```sysml

@@ -44,10 +44,7 @@ one is at.
 | Varies by | Clinical technique only | Platform: current, ours, a competitor's |
 
 The type and the subject must agree (`CR-ONT-093`), and a workflow realizes a use case of its own
-level (`CR-ONT-103`). Architect uses the declared type to group use cases, the explorer and viewpoints.
-Clinical workflows appear under the Clinical workflow viewpoint.
-Operational workflows appear under the Operational viewpoint. A step written once as an action definition and used from both levels is at
-neither, and the explorer lists it outside both groups.
+level (`CR-ONT-103`). A reusable action definition can be used in both clinical and product-specific scenarios. Each scenario owns its own action usage, so product-specific estimates remain attached to the relevant usage.
 
 Level 1 defines the shared structure for comparison.
 Every number belongs to a variant's level 2.

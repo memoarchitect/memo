@@ -18,7 +18,7 @@ declared by the ontology:
 
 Most links between architecture layers are **native SysML v2**. MEMO adds its own
 typed relationship only where the native form would lose meaning a
-medical-device argument needs. The [layer and discipline pages](../ontology/index.md) explain the relationships in context. The [SysML API](../sysml-api/index.md) gives their exact declarations and endpoint types.
+medical-device argument needs. The [layer and discipline pages](../ontology/index.md) explain the relationships in context. The [SysML reference](../sysml-api/index.md) gives their exact declarations and endpoint types.
 
 | Write | From | To | Use it to say… |
 |---|---|---|---|

@@ -2,11 +2,11 @@
 
 !!! abstract "Running example"
 
-    Every layer page uses the same device: the **GPCA infusion pump**, a
+    Every chapter in this walkthrough uses the same device: the **GPCA infusion pump**, a
     patient-controlled analgesia pump. The complete model is
     [`examples/gpca-pump`](https://github.com/memoarchitect/memo/tree/main/examples/gpca-pump),
     and its architecture description is the
-    [GPCA case study](../case-studies/gpca/index.md). Each layer page shows the
+    [GPCA case study](../case-studies/gpca/index.md). Each chapter shows the
     same device one level further down, so the vocabulary accumulates rather
     than restarting.
 
@@ -42,7 +42,7 @@ The GPCA model records the following. The scenarios and analyses use this stated
 The exclusions matter as much as the inclusions. Because the device is not
 ambulatory, the model carries no transport use context; an earlier `UC-002` was
 removed for that reason. Because the population is adult in-patients, no
-paediatric dose logic appears at any later layer. A programme that needs those
+paediatric dose logic appears in later chapters. A programme that needs those
 cases alters them here, not in the architecture.
 
 ## Records in the model
@@ -99,7 +99,7 @@ Its ontology type still belongs to the assurance human-factors package.
 
 ## Links to the next chapter
 
-The use case layer takes the actors and the use context and asks what those
+The use-case chapter takes the actors and the use context and asks what those
 people are trying to achieve. It inherits:
 
 - the five actors, as parties that can initiate or participate in a use case;
@@ -107,7 +107,7 @@ people are trying to achieve. It inherits:
 - `IU-001`, as the purpose each use case must serve;
 - `RFM-001`, as a known deviation the later scenarios must account for.
 
-Consistency between the layers is expressed by typed relationships rather than
+Consistency between these records is expressed by typed relationships rather than
 by narrative. An actor is bound to a use case natively, as its `actor`; a use
 context applies to what it governs by `AppliesInContext`.
 

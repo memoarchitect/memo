@@ -64,7 +64,7 @@
 | [`DesignDecision`](#designdecision) | A design choice with status, affected elements, alternatives and a selected variant. | [API](../sysml-api/architecture/decisions/memo_decisions.md#designdecision) |
 | [`ProductFeature`](#productfeature) | A selectable capability with required or excluded feature dependencies; declared in the shared variability vocabulary. | [API](../sysml-api/architecture/variability/memo_variability.md#productfeature) |
 
-The [SysML API](../sysml-api/index.md) also lists relationship definitions and enumeration values.
+The [SysML reference](../sysml-api/index.md) also lists relationship definitions and enumeration values.
 <!-- element-reference:end -->
 
 The logical layer assigns functions to components and describes how those components interact. It defines system and subsystem boundaries, component responsibilities, ports and interfaces. Hardware and software selections are recorded in the implementation layer.
@@ -165,11 +165,11 @@ A channel can record a `channelRole`, such as monitor, watchdog or independent p
 
 <a id="faultcontainmentregion"></a>
 
-`IsolationBoundary` records a separation mechanism. `FaultContainmentRegion` records a rationale for limiting fault propagation. These are distinct claims: isolation describes separation, while containment describes what a fault can affect. The current ontology leaves questions about membership and containment enforcement. A drawn enclosure alone does not settle them.
+`IsolationBoundary` records a separation mechanism. `FaultContainmentRegion` records a rationale for limiting fault propagation. These are distinct claims: isolation describes separation, while containment describes what a fault can affect. Neither definition declares a list of enclosed components. A diagram enclosure therefore does not establish membership or demonstrate separation.
 
 <a id="logicalbehavior"></a>
 
-`LogicalBehavior` is a descriptive part record with a behavior summary and execution semantics. Use native actions and states for executable behavior. CR-ONT-078 currently limits how this record and state behaviors can be contained within a logical component. Do not assume that a valid-looking box hierarchy is accepted by that rule.
+`LogicalBehavior` is a descriptive part record with a behavior summary and execution semantics. Use native actions and states for executable behavior. CR-ONT-078 rejects this record and native state behaviors as children of a logical component. Keep descriptive behavior records alongside the logical structure; do not nest them inside a component to represent executable behavior.
 
 ## Design decisions
 
@@ -187,6 +187,6 @@ For a choice between centralized and distributed processing, declare the alterna
 
 <a id="architecturedecision"></a>
 
-The diagram's `LogicalSubsystem` is the current `Subsystem`. Its `ArchitectureDecision` uses `DesignDecision`. There is no common `AssuranceBoundary` declaration replacing the distinct trust, isolation and containment concepts.
+Use separate records for trust boundaries, isolation and fault containment. They describe different restrictions and need different supporting analysis.
 
 The [logical walkthrough](../tutorials/architecture/logical/index.md) develops this structure progressively. The [logical API](../sysml-api/architecture/logical/structure/memo_logical_structure.md) gives the exact field and end types.

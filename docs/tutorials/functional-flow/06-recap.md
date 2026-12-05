@@ -25,6 +25,15 @@ You can follow the content between its parts, the order and timing, and the test
 | Function | this series | the route inside `fnMeasureSpO2`, its exchanges and budgets |
 | Hardware | [hardware](../hardware/index.md) | the parts each function is allocated to |
 
+## Download and check the finished model
+
+The series changes two files. Keep both together:
+
+- [Hardware and function definitions](../../assets/tutorials/functional-flow/pulse_oximeter.sysml), including the parameters and computation function added in lesson 2 and the criticality added in lesson 5.
+- [Functional flow and its verification case](../../assets/tutorials/functional-flow/pulse_oximeter_flow.sysml).
+
+Compile both files with the MEMO base library. The operational tutorial is optional. The downloads contain model declarations; compiling them does not execute the verification case.
+
 ## The finished functional-flow file
 
 ```sysml

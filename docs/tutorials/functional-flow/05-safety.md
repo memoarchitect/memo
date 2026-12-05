@@ -8,8 +8,7 @@ A wrong reading can hide hypoxia, so the computation is safety-critical, and so
 is the route that produces the reading. Saying so asks for evidence.
 
 Evidence is **scoped to the element it names**. A test of a function does not establish coverage for one specific route step.
-A test of a step does not establish coverage for the function generally. A test of the computation inside this
-route is evidence for both, so it names both.
+A test of a step does not establish coverage for the function generally. To assess both the reusable computation and its use on this route, name both targets and specify a procedure that exercises both. Naming them alone does not establish coverage.
 
 ## Write it
 

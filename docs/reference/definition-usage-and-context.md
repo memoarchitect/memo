@@ -4,7 +4,7 @@ The package containing a definition, the location of a project usage and the own
 
 | Axis | The question it answers | What settles it |
 |---|---|---|
-| **Library namespace** | Who owns this contract's API? | The package the `def` is declared in |
+| **Library namespace** | Where is this reusable type declared? | The package the `def` is declared in |
 | **Project context** | Which engineering perspective is this reasoning from? | The package the element is authored in |
 | **Native containment** | Which structure or behavior owns this occurrence? | The `{ … }` body the usage sits in |
 
@@ -13,7 +13,7 @@ another. A component's type, authored location and containment can differ.
 Its definition can belong to the operational package, its file to `architecture/logical/`, and its containing part to a subsystem.
 All three facts can be correct.
 
-## 1. A `def` is a contract; a usage is a fact about one system
+## 1. Define a type, then use it in a model
 
 Declare a definition when several usages need the same properties, interfaces or behavior. Declare a usage for a particular part, step or port in the system. A definition can be useful even when the project currently has only one usage, provided it describes a reusable type rather than an individual occurrence.
 
@@ -23,8 +23,8 @@ Definitions live in two places, and both are legitimate:
 
 | Where | What its definitions are |
 |---|---|
-| `src/` | the medical-device library — the public contract |
-| `examples/` | project-owned contracts, declared by the project that reuses them |
+| `src/` | the reusable medical-device library |
+| `examples/` | project-specific types used by the example model |
 
 In `ros-mobile-robot`, the project declares `item def LaserScan specializes RosMessage`. Topics carrying that message reuse the definition. The message format belongs to the robot project; its properties do not need to be added to the general MEMO library.
 
@@ -34,7 +34,7 @@ A usage takes its type from the definition it names. Moving a usage into another
 
 The source location helps readers find related work. It does not replace the type declaration. Use the [layer guides](../ontology/architecture/index.md) to choose the definition that matches the modeled concept.
 
-## 3. A view exposes; it never owns
+## 3. Select existing design elements into a view
 
 Keep reusable definitions and design usages in the library or catalog packages that own them. Views select and present that content. A function shown in two views is still one function; it does not need a second declaration for the second diagram.
 
@@ -79,19 +79,17 @@ part controller : Controller {
 }
 ```
 
-Both usages share the contract. Both are separately addressable.
+Both performances refer to the shared action definition. Each scenario step has its own owner and name.
 
 ### Give repeated performances distinct names
 
 The two performances above both target a step called `evaluate`. Their local names, `buttonEvaluation` and `touchscreenEvaluation`, distinguish them within the controller. Keep these local names distinct while their `references` clauses identify the scenario steps being performed.
 
-## 6. Untyped is a claim, not a default
+## 6. Give reusable actions a definition
 
 An untyped action usage can describe a local step without a reusable definition. Use a definition when several scenarios need the same action contract.
 
-Across `examples/*/model`, a share of the action usages are bare
-`action <name>;` steps — the scenario bodies in `gpca_operational.sysml` and
-friends. Each of those says the step is one-off.
+A bare `action evaluate;` declares an action usage without naming a reusable action definition. It can describe a local step. Its name alone does not establish that it performs the same work as a similarly named step elsewhere.
 
 When a second scenario needs that step, declare a shared definition and type both usages by it. Each scenario then retains its own occurrence, timing and evidence scope.
 

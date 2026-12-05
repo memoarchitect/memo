@@ -97,3 +97,49 @@ test('calculation parameters include returns and complete expression bodies', ()
   assert.equal(fields[1].default, 'items->select{ it > 0 }');
   assert.deepEqual(byName.get('ActivitiesOf').features.map((field) => field.name), ['owner', 'activities']);
 });
+
+test('reference sections cover every base and extension source once in reader order', async () => {
+  const { referenceSections, sectionFor } = await import('../scripts/lib/reference-sections.mjs');
+  const { records } = await import('../scripts/lib/sysml-source.mjs');
+  for (const record of records) {
+    assert.equal(referenceSections.filter(({prefix}) => record.relativeSource.startsWith(prefix)).length, 1, record.sourcePath);
+    assert.ok(sectionFor(record).guide);
+  }
+  assert.deepEqual([...new Set(referenceSections.map((section) => section.area))], ['Architecture', 'Assurance', 'Foundations', 'Extensions']);
+  assert.deepEqual(referenceSections.slice(0,5).map((section) => section.title), ['Operational', 'Functional', 'Logical', 'Implementation', 'Realization']);
+});
+
+test('extension reference preserves package identity, parents, fields and abstract types', async () => {
+  const clinical = byName.get('ClinicalProcedureWorkflow');
+  assert.equal(clinical.record.publicNamespace, 'memo_extension_clinical_procedures');
+  assert.equal(clinical.record.sourcePath, 'extensions/clinical/src/procedures/memo_clinical_procedures.sysml');
+  assert.equal(clinical.record.outputPath, clinical.record.sourcePath.replace('.sysml', '.md'));
+  assert.deepEqual(clinical.parentNames, ['ClinicalWorkflow']);
+  assert.ok(effectiveFeatures('RosPublisher', byName).some((f) => f.name === 'deliverySemantics' && f.declaredBy === 'MessagingPublisher'));
+  assert.equal(byName.get('RosMessage').abstract, true);
+  assert.equal(byName.get('RosActionSucceeded').kind, 'state def');
+  const { readFileSync } = await import('node:fs');
+  const { root, declarationRecords } = await import('../scripts/lib/sysml-source.mjs');
+  const descriptions = JSON.parse(readFileSync(root + 'scripts/lib/extension-descriptions.json', 'utf8'));
+  for (const declaration of declarationRecords.filter((d) => d.record.sourcePath.startsWith('extensions/'))) {
+    const extension = declaration.record.sourcePath.split('/')[1];
+    const guide = readFileSync(root + `docs/ontology/extensions/${extension}.md`, 'utf8');
+    assert.ok(descriptions[declaration.name], declaration.name);
+    assert.ok(guide.includes(`id="${declaration.name.toLowerCase()}"`), declaration.name);
+  }
+});
+
+
+test('reference prefixes preserve the underlying feature kind and name', () => {
+  const features = featuresOf(`abstract ref part adjacentToFeatures : AnatomyEntity[0..*];
+    ref item topic : MessagingMessage;
+    ref occurrence target : MemoAction[1];`);
+  assert.deepEqual(features.map(({name, kind, type, multiplicity}) => ({name, kind, type, multiplicity})), [
+    {name:'adjacentToFeatures', kind:'ref part', type:'AnatomyEntity', multiplicity:'0..*'},
+    {name:'topic', kind:'ref item', type:'MessagingMessage', multiplicity:''},
+    {name:'target', kind:'ref occurrence', type:'MemoAction', multiplicity:'1'},
+  ]);
+  const anatomy = effectiveFeatures('AnatomyEntity', byName);
+  assert.equal(anatomy.find((f) => f.name === 'adjacentToFeatures').type, 'AnatomyEntity');
+  assert.equal(effectiveFeatures('MessagingPublisher', byName).find((f) => f.name === 'topic').type, 'MessagingMessage');
+});

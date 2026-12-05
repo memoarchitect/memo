@@ -18,7 +18,7 @@
 | [`UseError`](#useerror) | An action or omission producing an unintended interaction outcome, linked to the affected task and interface. | [API](../sysml-api/assurance/human_factors/memo_human_factors.md#useerror) |
 | [`ReasonablyForeseeableMisuse`](#reasonablyforeseeablemisuse) | Foreseeable use outside the intended purpose; declared in safety and risk and used in human-factors analysis. | [API](../sysml-api/assurance/safety_risk/memo_risk.md#reasonablyforeseeablemisuse) |
 
-The [SysML API](../sysml-api/index.md) also lists relationship definitions and enumeration values.
+The [SysML reference](../sysml-api/index.md) also lists relationship definitions and enumeration values.
 <!-- element-reference:end -->
 
 Human-factors analysis explains how people use the device in a real setting and where that interaction can produce an unintended outcome. The user, task, interface and environment all affect the analysis. A task that is clear on a quiet ward can be difficult under movement, poor light or time pressure.
