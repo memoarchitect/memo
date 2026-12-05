@@ -6,6 +6,24 @@ The model does not add a manufacturer-designed hardware assembly merely to wrap 
 
 [Open the source model](https://github.com/memoarchitect/memo/tree/main/examples/software-only-medical-device).
 
+## Separate the code from the running service
+
+`swGradingModule` wraps the grading model and handles input validation. It depends on `soupInference`, the supplied inference library. The library record carries the supplier, version, classification and known anomalies rather than copying those properties onto the application module.
+
+`svcGrading` describes the running service: its contract, discovery, update and rollback policies. A refinement dependency relates it to the module. `duContainerImage` is the installable image, and `DeploysTo` places that image on `nodeCloud`.
+
+Read the two placement statements separately. Deployment locates the image; hosting locates the service. These links do not themselves identify which modules were built into the image. That requires build-membership information if the review needs it.
+
+[![Connected elements in this example](../assets/ontology/example-software-only-medical-device.svg){ .memo-presentation-graphic }](../assets/ontology/example-software-only-medical-device.svg)
+
+### Read the declarations
+
+These excerpts are included from the repository model. They show selected declarations, not a standalone file; the source link above opens the full model.
+
+```sysml
+--8<-- "docs/_snippets/examples/software-only-medical-device.sysml"
+```
+
 <a id="where-this-sits-in-memo"></a>
 
 ## Model coverage

@@ -159,7 +159,7 @@ because withholding the reading is exactly what it observes.
 
 ## Validate it
 
-Run `memo validate` again. The unverified function and risk control from
+Run consistency checking again. The unverified function and risk control from
 lessons 8 and 10 are gone. One rule finding is left, a warning:
 
 > Verification results should be documented as evidence records.

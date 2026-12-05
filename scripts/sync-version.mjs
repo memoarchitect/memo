@@ -9,7 +9,7 @@ if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(version)) {
 const packageName = JSON.parse(readFileSync('package.json', 'utf8')).name;
 const changes = [];
 const replace = (path, pattern, replacement) => {
-  const before = readFileSync(path, 'utf8');
+  const before = changes.findLast((change) => change.path === path)?.after ?? readFileSync(path, 'utf8');
   const after = before.replace(pattern, replacement);
   if (after === before && !pattern.test(before)) throw new Error(`${path}: version marker not found`);
   if (after !== before) changes.push({ path, after });
@@ -48,10 +48,16 @@ if (packageName === '@memoarchitect/ontology') {
     'src/methodology/profiles/memo_profiles.sysml',
   ]) replace(path, /^(\s+attribute :>> version = ")[^"]+(";)$/gm, `$1${version}$2`);
   replace('README.md', /@memoarchitect\/ontology@\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?/g, `@memoarchitect/ontology@${version}`);
-  replace('docs/index.md', /^\*\*Current release: [^\n]+$/m,
-    `**Current release: ${version}** · [Release notes](release-notes/${version}.md) · [npm package](https://www.npmjs.com/package/@memoarchitect/ontology/v/${version})`);
-  replace('docs/release-notes/index.md', /^\*\*Current release: [^\n]+$/m,
-    `**Current release: [${version}](${version}.md)**`);
+  const { publishedVersion } = JSON.parse(readFileSync('docs/release-status.json', 'utf8'));
+  const status = version === publishedVersion ? 'published' : 'development';
+  replace('docs/index.md', /^\*\*(?:Current release|Documentation version): [^\n]+$/m,
+    `**Documentation version: ${version} (${status})** · [Version notes](release-notes/${version}.md)`);
+  replace('docs/index.md', /^\*\*Published npm release: [^\n]+$/m,
+    `**Published npm release: ${publishedVersion}** · [Install this release](how-to/install/npm.md) · [npm package](https://www.npmjs.com/package/@memoarchitect/ontology/v/${publishedVersion})`);
+  replace('docs/how-to/install/npm.md', /^npm install --save-exact @memoarchitect\/ontology@[^\n]+$/m,
+    `npm install --save-exact @memoarchitect/ontology@${publishedVersion}`);
+  replace('docs/release-notes/index.md', /^\*\*(?:Current release|Documentation version): [^\n]+$/m,
+    `**Documentation version: [${version}](${version}.md) (${status})**`);
 } else if (packageName === '@memoarchitect/tools') {
   replace('README.md', /memo-tools \d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?/g, `memo-tools ${version}`);
 } else if (packageName === '@memoarchitect/architect') {

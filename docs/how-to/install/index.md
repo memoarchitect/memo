@@ -41,7 +41,7 @@ package import_check {
 ```
 
 If `User` resolves without an error, your model can use MEMO. Continue to the
-[Temperature Alarm tutorial](../../tutorials/first-model.md), which assumes the
+[First-model setup](../../tutorials/first-model-setup.md), which assumes the
 library resolves.
 
 ## Versioning

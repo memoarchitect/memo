@@ -6,6 +6,7 @@
 // and generate-ontology-figures.mjs both read the ontology through this, so
 // what the API pages say exists and what the figures check against agree.
 
+import { featuresOf, maskSource } from './sysml-features.mjs';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -41,6 +42,7 @@ const precedingComment = (source, index, currentName, declarationNames) => {
     .replace(/\s+/g, ' ')
     .trim();
   if (!description) return '';
+  if (/\bmemo[- ](?:tools|architect)\b|\b[a-z-]+\.ts\b/i.test(description)) return '';
   const namesAnotherDeclaration = [...declarationNames]
     .some((name) => name !== currentName && new RegExp(`\\b${name}\\b`).test(description));
   if (namesAnotherDeclaration || /\b(now lives|renamed from|relocated|former|compatibility|retained name)\b/i.test(description)) return '';
@@ -85,10 +87,11 @@ const declarationBody = (source, match) => {
   const open = source.indexOf('{', searchStart);
   const semicolon = source.indexOf(';', searchStart);
   if (open < 0 || (semicolon >= 0 && semicolon < open)) return '';
+  const syntax = maskSource(source, true);
   let depth = 0;
   for (let index = open; index < source.length; index += 1) {
-    if (source[index] === '{') depth += 1;
-    if (source[index] === '}') depth -= 1;
+    if (syntax[index] === '{') depth += 1;
+    if (syntax[index] === '}') depth -= 1;
     if (depth === 0) return source.slice(open + 1, index);
   }
   return '';
@@ -158,6 +161,8 @@ export const records = sourceFiles.map((path) => {
       suffix,
       supertype,
       supertypes,
+      parentNames: written,
+      features: featuresOf(body),
       ends,
       relationEnds,
       refs,

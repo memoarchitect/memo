@@ -13,18 +13,18 @@
 
 ### Needs and design obligations
 
-| Element | Description |
-| --- | --- |
-| [`Need`](../sysml-api/assurance/requirements/needs/memo_needs.md#need) | A stakeholder expectation or problem, with its source, holder and need category. |
-| [`Requirement`](../sysml-api/assurance/requirements/memo_requirements.md#requirement) | A specified design obligation with source information and acceptance criteria. |
-| [`RiskDriver`](../sysml-api/assurance/requirements/memo_requirements.md#riskdriver) | A requirement-source family specialized by risk-related elements such as risks and threats. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`Need`](#need) | A stakeholder expectation or problem, with its source, holder and need category. | [API](../sysml-api/assurance/requirements/needs/memo_needs.md#need) |
+| [`Requirement`](#requirement) | A specified design obligation with source information and acceptance criteria. | [API](../sysml-api/assurance/requirements/memo_requirements.md#requirement) |
+| [`RiskDriver`](#riskdriver) | A requirement-source family specialized by risk-related elements such as risks and threats. | [API](../sysml-api/assurance/requirements/memo_requirements.md#riskdriver) |
 
 ### Supporting specification records
 
-| Element | Description |
-| --- | --- |
-| [`SystemConstant`](../sysml-api/assurance/requirements/memo_requirements.md#systemconstant) | A named design value shared by requirements or calculations. |
-| [`NotificationSpec`](../sysml-api/assurance/requirements/memo_requirements.md#notificationspec) | A specification entry describing a notification's conditions and response properties. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`SystemConstant`](#systemconstant) | A named design value shared by requirements or calculations. | [API](../sysml-api/assurance/requirements/memo_requirements.md#systemconstant) |
+| [`NotificationSpec`](#notificationspec) | A specification entry describing a notification's conditions and response properties. | [API](../sysml-api/assurance/requirements/memo_requirements.md#notificationspec) |
 
 The [SysML API](../sysml-api/index.md) also lists relationship definitions and enumeration values.
 <!-- element-reference:end -->

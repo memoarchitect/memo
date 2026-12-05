@@ -3,7 +3,7 @@
 
 This reference is generated from `src/**/*.sysml`. Use it to check a definition's SysML kind, parent types and source declaration. The [ontology guide](../ontology/index.md) explains when and how to use the definitions.
 
-Each source-file page lists its packages, imports and declarations, followed by the source text. Follow the specialization hierarchy for inherited features. A declaration signature alone does not show every inherited property or applicable model rule.
+Each definition lists all direct parents and tables of its direct and inherited MEMO features: type, multiplicity, default and declaring definition. Qualified SysML/KerML parents retain their native contracts. Source expressions preserve units. The full source remains available below the reference tables.
 
 [Source layout](../reference/index.md) describes the directory and namespace organization.
 

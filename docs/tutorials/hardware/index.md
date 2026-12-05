@@ -12,11 +12,7 @@ Every lesson has the same shape:
 - **Line by line** — the meaning of the added declarations and why those types or relationships are used.
 - **The model so far** — the whole file, which compiles as it stands.
 
-You need one file, `pulse_oximeter.sysml`, in a project where MEMO is
-installed ([Installing MEMO](../../how-to/install/index.md)). The quickest start
-is `npx memo-architect init pulse-oximeter`, with the file in the new project's
-`model/catalog/` folder; from lesson 7 on you will also run MEMO's validator
-there.
+Use `pulse_oximeter.sysml` with the library configuration from [First-model setup](../first-model-setup.md). The lessons explain the ontology declarations; product commands and application setup are covered in their own documentation.
 
 ## Lessons
 
@@ -29,7 +25,7 @@ there.
 | 4 | [Parts inside parts](04-a-second-part.md) | nested parts, a second unit, patient contact |
 | 5 | [Connect them](05-connect-them.md) | `interface … : PhysicalInterface`, and `bind` to reach inside |
 | 6 | [What flows](06-what-flows.md) | `flow … : PhysicalTransfer`; flow versus bind |
-| 7 | [Recap: the hardware](07-recap-hardware.md) | your `System`, `memo validate`, common mistakes |
+| 7 | [Recap: the hardware](07-recap-hardware.md) | your `System`, compiler checks, common mistakes |
 | 8 | [Functions](08-functions.md) | `SystemFunction`, `ComponentFunction`, `allocate` |
 | 9 | [Requirements on functions](09-requirements.md) | `User`, `Need`, `Requirement`, `DerivesFrom`, `satisfy` |
 | 10 | [Risk on functions](10-risk.md) | the hazard chain, failure mode, risk control |

@@ -1,41 +1,23 @@
 # Getting started
 
-## How this documentation is organized
+Start by making one small model compile. You can read the ontology explanations while extending that model.
 
-The main navigation is divided by what the reader is trying to do:
+1. Follow [First-model setup](tutorials/first-model-setup.md). It installs a pinned library and configures its source path.
+2. Build the [temperature alarm](tutorials/first-model.md). The page provides the complete file and explains each addition.
+3. Use your SysML environment to compile it and follow its references.
+4. Open a [layer guide](ontology/index.md) when choosing another element. Each guide has a type map, a definition table and usage explanations.
 
-| Section | Purpose |
+The published npm library is 0.24.0. This site's development reference describes 0.25.0; the setup page identifies the versions against which its tutorial is checked.
+
+## Find the next task
+
+| You need to… | Read… |
 | --- | --- |
-| **[Home](index.md)** | Identifies the current release and links to the introductions and ontology. |
-| **[Getting Started](getting-started.md)** | Explains how this documentation is organized and where to begin. |
-| **[The Ontology](ontology/index.md)** | Explains the elements and relationships within each layer and discipline. |
-| **[Reference](reference/index.md)** | Provides source layout, authoring conventions and the [SysML API](sysml-api/index.md). |
-| **[How-to Guides](how-to/index.md)** | Gives task-focused instructions for installation and modeling work. |
-| **[Tutorials](tutorials/index.md)** | Teaches MEMO through guided lessons and worked models. |
-| **[Case Studies](case-studies/index.md)** | Shows complete device models and end-to-end assurance threads. |
-| **[Contribute](contributing.md)** | Explains how to propose and review changes to MEMO. |
+| Understand why the model connects design and assessment records | [Why MEMO](why/index.md) and [What is MEMO](what/index.md) |
+| Choose an element or relationship | [The ontology](ontology/index.md) |
+| Study an existing model | [Worked examples](examples/index.md) |
+| Look up properties, types and inheritance | [SysML API](sysml-api/index.md) |
+| Understand packages, imports or definitions and usages | [Reference](reference/index.md) |
+| Review a larger model through its views | [GPCA case study](case-studies/gpca/index.md) |
 
-## Recommended reading path
-
-If this is your first visit:
-
-1. Read [Why MEMO](why/index.md) for the change-review problem and [What is MEMO](what/index.md) for the library and model structure.
-2. Check the [prerequisites](how-to/install/prerequisites.md) and install MEMO.
-3. Open [Tutorials](tutorials/index.md) and build one small model.
-4. Use [How-to Guides](how-to/index.md) when you begin applying MEMO to your own
-   work.
-5. Keep [Reference](reference/index.md) open for exact ontology definitions.
-6. Use [The ontology](ontology/index.md) for explanations of each layer and discipline.
-7. Study the [GPCA case study](case-studies/gpca/index.md) when you are ready for
-   a complete model.
-
-The Reference section is organized for direct lookup from tutorials, how-to
-guides, and model reviews.
-
-## Public repository
-
-The MEMO ontology and this documentation are developed in public at
-[**github.com/memoarchitect/memo**](https://github.com/memoarchitect/memo).
-
-MEMO Tools and MEMO Architect are separate products, each with its own
-documentation.
+MEMO Tools and MEMO Architect have their own documentation. This site explains the ontology and how it is used in SysML models.

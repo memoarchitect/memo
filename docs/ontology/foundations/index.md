@@ -80,3 +80,7 @@ Example diagrams identify MEMO types and element names. Definition diagrams show
 
 The architecture tutorials build their figures in steps. The layer pages explain
 the elements and relationships used in those tutorials.
+
+## Inspect a large diagram
+
+Activate an image with a click or Enter. The viewer opens at a readable width and keeps the full diagram scrollable. Use **+** and **−** to zoom, **Fit width** to align it with the window, or **Original size** to return to the source size. Drag to pan, or use the scrollable area with the keyboard. Escape closes the viewer and returns focus to the image. **Open image** retains access to the SVG itself.

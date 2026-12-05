@@ -142,7 +142,7 @@ Allocation rules:
     a part inside a function to say who does it.
 
 !!! note "One finding until lesson 12"
-    From here `memo validate` reports that *Measure oxygen saturation* is
+    From here consistency checking reports that *Measure oxygen saturation* is
     safety-critical and traces to no verification case. That is true until
     lesson 12 adds one; `criticality = high` is what asks for it.
 

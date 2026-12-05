@@ -85,3 +85,7 @@ docs. Every public element or relationship must be documented with:
 3. source and target direction (for relationships);
 4. a worked scenario where practical;
 5. its owning package and validation coverage.
+
+## Keep release labels accurate
+
+`VERSION` identifies the source and documentation version. `docs/release-status.json` records the npm release last verified as published, with the verification date and registry URL. Update that record only after checking publication. Run `node scripts/sync-version.mjs` to update Home, the release index and the pinned npm install command together. Development documentation must not present an unavailable version as the published npm release.

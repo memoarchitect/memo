@@ -13,43 +13,43 @@
 
 ### Functions and routes
 
-| Element | Description |
-| --- | --- |
-| [`MemoFunction`](../sysml-api/architecture/functional/functions/memo_functions.md#memofunction) | The abstract action family carrying functional classification, trigger and criticality information. |
-| [`SystemFunction`](../sysml-api/architecture/functional/functions/memo_functions.md#systemfunction) | Behavior required of the system as a whole, before assigning it to one responsible component. |
-| [`ComponentFunction`](../sysml-api/architecture/functional/functions/memo_functions.md#componentfunction) | Behavior assigned to exactly one responsible component. |
-| [`FunctionalFlow`](../sysml-api/architecture/functional/functions/memo_functions.md#functionalflow) | A reusable ordered route through usages of existing functions. |
-| [`FunctionalRoot`](../sysml-api/architecture/functional/functions/memo_functions.md#functionalroot) | Metadata marking the dependency from a system to its top-level system function. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`MemoFunction`](#memofunction) | The abstract action family carrying functional classification, trigger and criticality information. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#memofunction) |
+| [`SystemFunction`](#systemfunction) | Behavior required of the system as a whole, before assigning it to one responsible component. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#systemfunction) |
+| [`ComponentFunction`](#componentfunction) | Behavior assigned to exactly one responsible component. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#componentfunction) |
+| [`FunctionalFlow`](#functionalflow) | A reusable ordered route through usages of existing functions. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#functionalflow) |
+| [`FunctionalRoot`](#functionalroot) | Metadata marking the dependency from a system to its top-level system function. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#functionalroot) |
 
 ### Exchanges
 
-| Element | Description |
-| --- | --- |
-| [`FunctionalExchange`](../sysml-api/architecture/functional/functions/memo_functions.md#functionalexchange) | The abstract flow family carrying transfer kind, latency, staleness and integrity information. |
-| [`FunctionalTransfer`](../sysml-api/architecture/functional/functions/memo_functions.md#functionaltransfer) | A concrete named flow connecting producing and consuming function parameters. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`FunctionalExchange`](#functionalexchange) | The abstract flow family carrying transfer kind, latency, staleness and integrity information. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#functionalexchange) |
+| [`FunctionalTransfer`](#functionaltransfer) | A concrete named flow connecting producing and consuming function parameters. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#functionaltransfer) |
 
 ### States and configurations
 
-| Element | Description |
-| --- | --- |
-| [`StateMachine`](../sysml-api/architecture/functional/behavior/memo_behavior.md#statemachine) | A native state hierarchy describing modes and transitions with recorded execution semantics. |
-| [`ModeConfiguration`](../sysml-api/architecture/functional/behavior/memo_behavior.md#modeconfiguration) | A selectable configuration referring to its active mode state. |
-| [`TransitionRecord`](../sysml-api/architecture/functional/behavior/memo_behavior.md#transitionrecord) | Metadata recording an identifier and descriptive trigger, guard and effect information for a transition. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`StateMachine`](#statemachine) | A native state hierarchy describing modes and transitions with recorded execution semantics. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#statemachine) |
+| [`ModeConfiguration`](#modeconfiguration) | A selectable configuration referring to its active mode state. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#modeconfiguration) |
+| [`TransitionRecord`](#transitionrecord) | Metadata recording an identifier and descriptive trigger, guard and effect information for a transition. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#transitionrecord) |
 
 ### Behavioral and timing requirements
 
-| Element | Description |
-| --- | --- |
-| [`BehaviorProperty`](../sysml-api/architecture/functional/behavior/memo_behavior.md#behaviorproperty) | A requirement expressing an invariant, temporal property, assumption or guarantee about behavior. |
-| [`Contract`](../sysml-api/architecture/functional/behavior/memo_behavior.md#contract) | A requirement grouping assumptions and guarantees for its subject component. |
-| [`TimingConstraint`](../sysml-api/architecture/functional/behavior/memo_behavior.md#timingconstraint) | A time budget and verification method associated with a referenced behavior or feature. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`BehaviorProperty`](#behaviorproperty) | A requirement expressing an invariant, temporal property, assumption or guarantee about behavior. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#behaviorproperty) |
+| [`Contract`](#contract) | A requirement grouping assumptions and guarantees for its subject component. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#contract) |
+| [`TimingConstraint`](#timingconstraint) | A time budget and verification method associated with a referenced behavior or feature. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#timingconstraint) |
 
 ### Quantitative constraint definitions
 
-| Element | Description |
-| --- | --- |
-| [`MaxResponseTimeConstraint`](../sysml-api/architecture/functional/constraints/memo_constraints.md#maxresponsetimeconstraint) | A constraint definition carrying response duration and allowed maximum; the current declaration has no comparison expression. |
-| [`LockoutIntervalConstraint`](../sysml-api/architecture/functional/constraints/memo_constraints.md#lockoutintervalconstraint) | A constraint definition carrying elapsed and lockout durations; the current declaration has no comparison expression. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`MaxResponseTimeConstraint`](#maxresponsetimeconstraint) | A constraint definition carrying response duration and allowed maximum; the current declaration has no comparison expression. | [API](../sysml-api/architecture/functional/constraints/memo_constraints.md#maxresponsetimeconstraint) |
+| [`LockoutIntervalConstraint`](#lockoutintervalconstraint) | A constraint definition carrying elapsed and lockout durations; the current declaration has no comparison expression. | [API](../sysml-api/architecture/functional/constraints/memo_constraints.md#lockoutintervalconstraint) |
 
 The [SysML API](../sysml-api/index.md) also lists relationship definitions and enumeration values.
 <!-- element-reference:end -->

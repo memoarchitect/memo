@@ -13,28 +13,28 @@
 
 ### Build, deployment and execution resources
 
-| Element | Description |
-| --- | --- |
-| [`SoftwareDeploymentUnit`](../sysml-api/architecture/realization/deployment/memo_deployment.md#softwaredeploymentunit) | A built, installable software unit with its own version and integrity information. |
-| [`ProcessingNode`](../sysml-api/architecture/realization/physical/memo_physical_architecture.md#processingnode) | An execution target with processor, memory, operating-system and platform descriptors. |
-| [`RuntimeEnvironment`](../sysml-api/architecture/realization/deployment/memo_deployment.md#runtimeenvironment) | The runtime or operating-system services available on an execution node. |
-| [`MemoryDevice`](../sysml-api/architecture/realization/physical/memo_physical_architecture.md#memorydevice) | Physical memory identified by its capacity and volatility. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`SoftwareDeploymentUnit`](#softwaredeploymentunit) | A built, installable software unit with its own version and integrity information. | [API](../sysml-api/architecture/realization/deployment/memo_deployment.md#softwaredeploymentunit) |
+| [`ProcessingNode`](#processingnode) | An execution target with processor, memory, operating-system and platform descriptors. | [API](../sysml-api/architecture/realization/physical/memo_physical_architecture.md#processingnode) |
+| [`RuntimeEnvironment`](#runtimeenvironment) | The runtime or operating-system services available on an execution node. | [API](../sysml-api/architecture/realization/deployment/memo_deployment.md#runtimeenvironment) |
+| [`MemoryDevice`](#memorydevice) | Physical memory identified by its capacity and volatility. | [API](../sysml-api/architecture/realization/physical/memo_physical_architecture.md#memorydevice) |
 
 ### Physical interfaces and transfers
 
-| Element | Description |
-| --- | --- |
-| [`PhysicalPort`](../sysml-api/architecture/realization/physical/memo_physical_architecture.md#physicalport) | A physical boundary feature with native direction and typed content. |
-| [`PhysicalInterface`](../sysml-api/architecture/realization/physical/memo_physical_architecture.md#physicalinterface) | A contract joining physical ports and specifying their signaling and medium. |
-| [`PhysicalFlow`](../sysml-api/architecture/realization/physical/memo_physical_architecture.md#physicalflow) | The abstract physical transfer family. |
-| [`PhysicalTransfer`](../sysml-api/architecture/realization/physical/memo_physical_architecture.md#physicaltransfer) | A concrete named flow between physical producing and consuming features. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`PhysicalPort`](#physicalport) | A physical boundary feature with native direction and typed content. | [API](../sysml-api/architecture/realization/physical/memo_physical_architecture.md#physicalport) |
+| [`PhysicalInterface`](#physicalinterface) | A contract joining physical ports and specifying their signaling and medium. | [API](../sysml-api/architecture/realization/physical/memo_physical_architecture.md#physicalinterface) |
+| [`PhysicalFlow`](#physicalflow) | The abstract physical transfer family. | [API](../sysml-api/architecture/realization/physical/memo_physical_architecture.md#physicalflow) |
+| [`PhysicalTransfer`](#physicaltransfer) | A concrete named flow between physical producing and consuming features. | [API](../sysml-api/architecture/realization/physical/memo_physical_architecture.md#physicaltransfer) |
 
 ### End-to-end paths
 
-| Element | Description |
-| --- | --- |
-| [`FlowSpecification`](../sysml-api/architecture/realization/deployment/memo_deployment.md#flowspecification) | A source, sink or path segment declared at a component boundary. |
-| [`EndToEndFlow`](../sysml-api/architecture/realization/deployment/memo_deployment.md#endtoendflow) | An ordered route with a latency budget and analysis purpose. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`FlowSpecification`](#flowspecification) | A source, sink or path segment declared at a component boundary. | [API](../sysml-api/architecture/realization/deployment/memo_deployment.md#flowspecification) |
+| [`EndToEndFlow`](#endtoendflow) | An ordered route with a latency budget and analysis purpose. | [API](../sysml-api/architecture/realization/deployment/memo_deployment.md#endtoendflow) |
 
 The [SysML API](../sysml-api/index.md) also lists relationship definitions and enumeration values.
 <!-- element-reference:end -->

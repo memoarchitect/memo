@@ -13,60 +13,60 @@
 
 ### Analysis inputs and hazardous sequences
 
-| Element | Description |
-| --- | --- |
-| [`RiskItem`](../sysml-api/assurance/safety_risk/memo_risk.md#riskitem) | The abstract item family for hazards and related safety-analysis content. |
-| [`SafetyRelatedCharacteristic`](../sysml-api/assurance/safety_risk/memo_risk.md#safetyrelatedcharacteristic) | A device characteristic that can influence safety and needs consideration in risk analysis. |
-| [`ReasonablyForeseeableMisuse`](../sysml-api/assurance/safety_risk/memo_risk.md#reasonablyforeseeablemisuse) | Use outside the intended purpose that can reasonably be anticipated. |
-| [`HazardCause`](../sysml-api/assurance/safety_risk/memo_risk.md#hazardcause) | An initiating or contributing factor in a hazardous sequence. |
-| [`Hazard`](../sysml-api/assurance/safety_risk/memo_risk.md#hazard) | A potential source of harm. |
-| [`SequenceOfEvents`](../sysml-api/assurance/safety_risk/memo_risk.md#sequenceofevents) | Events or contributing factors leading toward exposure to a hazard. |
-| [`HazardousSituation`](../sysml-api/assurance/safety_risk/memo_risk.md#hazardoussituation) | Circumstances in which people are exposed to a hazard. |
-| [`Harm`](../sysml-api/assurance/safety_risk/memo_risk.md#harm) | A possible injury or damage, including its severity and reversibility. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`RiskItem`](#riskitem) | The abstract item family for hazards and related safety-analysis content. | [API](../sysml-api/assurance/safety_risk/memo_risk.md#riskitem) |
+| [`SafetyRelatedCharacteristic`](#safetyrelatedcharacteristic) | A device characteristic that can influence safety and needs consideration in risk analysis. | [API](../sysml-api/assurance/safety_risk/memo_risk.md#safetyrelatedcharacteristic) |
+| [`ReasonablyForeseeableMisuse`](#reasonablyforeseeablemisuse) | Use outside the intended purpose that can reasonably be anticipated. | [API](../sysml-api/assurance/safety_risk/memo_risk.md#reasonablyforeseeablemisuse) |
+| [`HazardCause`](#hazardcause) | An initiating or contributing factor in a hazardous sequence. | [API](../sysml-api/assurance/safety_risk/memo_risk.md#hazardcause) |
+| [`Hazard`](#hazard) | A potential source of harm. | [API](../sysml-api/assurance/safety_risk/memo_risk.md#hazard) |
+| [`SequenceOfEvents`](#sequenceofevents) | Events or contributing factors leading toward exposure to a hazard. | [API](../sysml-api/assurance/safety_risk/memo_risk.md#sequenceofevents) |
+| [`HazardousSituation`](#hazardoussituation) | Circumstances in which people are exposed to a hazard. | [API](../sysml-api/assurance/safety_risk/memo_risk.md#hazardoussituation) |
+| [`Harm`](#harm) | A possible injury or damage, including its severity and reversibility. | [API](../sysml-api/assurance/safety_risk/memo_risk.md#harm) |
 
 ### Risk estimation and evaluation
 
-| Element | Description |
-| --- | --- |
-| [`Risk`](../sysml-api/assurance/safety_risk/memo_risk.md#risk) | An estimate of probability, severity, risk level and acceptability for an analysis context. |
-| [`RiskMatrix`](../sysml-api/assurance/safety_risk/memo_risk.md#riskmatrix) | The classification scheme and acceptance basis used to evaluate risk estimates. |
-| [`ResidualRisk`](../sysml-api/assurance/safety_risk/memo_risk.md#residualrisk) | A separately identified evaluation of risk remaining after controls. |
-| [`Benefit`](../sysml-api/assurance/safety_risk/memo_risk.md#benefit) | A positive effect considered in a benefit-risk evaluation. |
-| [`OverallResidualRiskEvaluation`](../sysml-api/assurance/safety_risk/memo_risk.md#overallresidualriskevaluation) | The conclusion and basis for evaluating the combined residual risk. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`Risk`](#risk) | An estimate of probability, severity, risk level and acceptability for an analysis context. | [API](../sysml-api/assurance/safety_risk/memo_risk.md#risk) |
+| [`RiskMatrix`](#riskmatrix) | The classification scheme and acceptance basis used to evaluate risk estimates. | [API](../sysml-api/assurance/safety_risk/memo_risk.md#riskmatrix) |
+| [`ResidualRisk`](#residualrisk) | A separately identified evaluation of risk remaining after controls. | [API](../sysml-api/assurance/safety_risk/memo_risk.md#residualrisk) |
+| [`Benefit`](#benefit) | A positive effect considered in a benefit-risk evaluation. | [API](../sysml-api/assurance/safety_risk/memo_risk.md#benefit) |
+| [`OverallResidualRiskEvaluation`](#overallresidualriskevaluation) | The conclusion and basis for evaluating the combined residual risk. | [API](../sysml-api/assurance/safety_risk/memo_risk.md#overallresidualriskevaluation) |
 
 ### Controls and monitoring
 
-| Element | Description |
-| --- | --- |
-| [`RiskControlMeasure`](../sysml-api/assurance/safety_risk/memo_risk.md#riskcontrolmeasure) | A measure intended to reduce the probability or severity of harm, linked to implementation and assessment. |
-| [`PostMarketSurveillance`](../sysml-api/assurance/safety_risk/postmarket_surveillance/memo_postmarket_surveillance.md#postmarketsurveillance) | A record of a post-release monitoring source, kind and reporting obligation. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`RiskControlMeasure`](#riskcontrolmeasure) | A measure intended to reduce the probability or severity of harm, linked to implementation and assessment. | [API](../sysml-api/assurance/safety_risk/memo_risk.md#riskcontrolmeasure) |
+| [`PostMarketSurveillance`](#postmarketsurveillance) | A record of a post-release monitoring source, kind and reporting obligation. | [API](../sysml-api/assurance/safety_risk/postmarket_surveillance/memo_postmarket_surveillance.md#postmarketsurveillance) |
 
 ### Failure modes and effects analysis
 
-| Element | Description |
-| --- | --- |
-| [`FMEAWorksheet`](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#fmeaworksheet) | The scope, basis, revision and review information for an FMEA. |
-| [`FailureMode`](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#failuremode) | A way in which an analyzed element can fail. |
-| [`FailureCause`](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#failurecause) | A reason or mechanism by which a failure can occur. |
-| [`FailureEffect`](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#failureeffect) | A separately identified consequence of a failure. |
-| [`DetectionMethod`](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#detectionmethod) | A method for detecting a failure, with stated detection confidence. |
-| [`FMEAAction`](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#fmeaaction) | An action responding to an FMEA finding, with responsibility and target completion. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`FMEAWorksheet`](#fmeaworksheet) | The scope, basis, revision and review information for an FMEA. | [API](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#fmeaworksheet) |
+| [`FailureMode`](#failuremode) | A way in which an analyzed element can fail. | [API](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#failuremode) |
+| [`FailureCause`](#failurecause) | A reason or mechanism by which a failure can occur. | [API](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#failurecause) |
+| [`FailureEffect`](#failureeffect) | A separately identified consequence of a failure. | [API](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#failureeffect) |
+| [`DetectionMethod`](#detectionmethod) | A method for detecting a failure, with stated detection confidence. | [API](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#detectionmethod) |
+| [`FMEAAction`](#fmeaaction) | An action responding to an FMEA finding, with responsibility and target completion. | [API](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#fmeaaction) |
 
 ### Fault-tree analysis
 
-| Element | Description |
-| --- | --- |
-| [`FaultTree`](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#faulttree) | An analysis starting from a top event and recording combinations that can produce it. |
-| [`FaultTreeNode`](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#faulttreenode) | An event or gate in a fault tree, classified by its event and gate kinds. |
-| [`MinimalCutSet`](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#minimalcutset) | A minimal combination of events sufficient to produce the top event. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`FaultTree`](#faulttree) | An analysis starting from a top event and recording combinations that can produce it. | [API](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#faulttree) |
+| [`FaultTreeNode`](#faulttreenode) | An event or gate in a fault tree, classified by its event and gate kinds. | [API](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#faulttreenode) |
+| [`MinimalCutSet`](#minimalcutset) | A minimal combination of events sufficient to produce the top event. | [API](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#minimalcutset) |
 
 ### Hazard and operability analysis
 
-| Element | Description |
-| --- | --- |
-| [`HAZOPStudy`](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#hazopstudy) | The process, scope and review-team record for a HAZOP study. |
-| [`HAZOPNode`](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#hazopnode) | A selected study location with its design intent. |
-| [`HAZOPDeviation`](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#hazopdeviation) | A guide-word and parameter deviation with causes, consequences, safeguards and recommendations. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`HAZOPStudy`](#hazopstudy) | The process, scope and review-team record for a HAZOP study. | [API](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#hazopstudy) |
+| [`HAZOPNode`](#hazopnode) | A selected study location with its design intent. | [API](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#hazopnode) |
+| [`HAZOPDeviation`](#hazopdeviation) | A guide-word and parameter deviation with causes, consequences, safeguards and recommendations. | [API](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#hazopdeviation) |
 
 The [SysML API](../sysml-api/index.md) also lists relationship definitions and enumeration values.
 <!-- element-reference:end -->
@@ -204,3 +204,7 @@ A fault tree works backward from a top event, such as loss of an indication, to 
 The diagram's “FMEA” is `FMEAWorksheet`. “FaultTreeEvent” and “FaultTreeGate” use `FaultTreeNode`. There is no common `AssuranceBoundary` type: [Logical](logical.md) explains isolation and fault containment, while [Cybersecurity](cybersecurity.md) explains trust boundaries.
 
 The [safety-risk API](../sysml-api/assurance/safety_risk/memo_risk.md) records exact declarations. [Verification and validation](verification-validation.md) explains the plans and evidence used to assess control effectiveness.
+
+### ReasonablyForeseeableMisuse
+
+Record the use outside the intended purpose in `misuseContext`, and explain in `foreseeableBasis` why it can reasonably be anticipated. `affectedUseContext` identifies the setting concerned. This record describes the misuse; the hazard sequence and risk assessment describe its possible consequences.

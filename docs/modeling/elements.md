@@ -8,16 +8,25 @@ Select a definition according to the information the element must contain and th
 
 | You are recording… | Prefer… | Avoid… |
 |---|---|---|
-| A person who uses the device | `User`, the only human actor type; another party is an `OperationalEntity` | A component named “User” |
-| A user outcome | `Need` (needKind: stakeholder) | A premature software requirement |
+| A person who uses the device | `User` | A component named “User” |
+| A non-human participant in a use case | `MemoActor` | Using a human user type for another system |
+| A team, organization or device in the operational setting | `OperationalEntity` | Confusing the entity with a specific participant role |
+| A stakeholder expectation or problem | `Need` | A design choice stated as a need |
+| A clinical goal / a goal using a selected system | `ClinicalUseCase` / `OperationalUseCase` | Treating the goal as a task list |
+| The work supporting that goal | `ClinicalWorkflow` / `OperationalWorkflow` | A component structure |
+| One path through the work | `OperativeScenario` | Combining nominal and alternate paths into one sequence |
+| One step in that path | `OperativeAction` | A separate task definition for every occurrence |
 | A measurable system obligation | `Requirement` (`requirementType = RequirementTypeKind::system`) | A vague function name |
 | A transformation | `SystemFunction` | A component unless responsibility is the point |
 | A solution-independent responsibility | `LogicalComponent` | A vendor-specific hardware part |
-| Implemented software | `SoftwareComponent`, `SoftwareModule`, or `SoftwareDeploymentUnit` | A generic logical component |
+| Code structure | `SoftwareModule` | Treating the module as the running task |
+| A running task or service | `SoftwareComponent` or a concrete subtype | Treating it as an installable image |
+| A built, installable unit | `SoftwareDeploymentUnit` | A module without build information |
 | A potential source of harm | `Hazard` | A failure mode or harm |
 | A design measure that reduces risk | `RiskControlMeasure` | A requirement with no risk link |
 | A testable assurance activity | `VerificationCase` | An evidence file by itself |
-| A test result or approved record | `MemoEvidence` | An unstructured URL |
+| One execution and its measured result | `TestRun` | Storing a result on the reusable test case |
+| Another supporting assessment record | `MemoEvidence` or its appropriate subtype | An unstructured URL |
 
 ## Definition versus usage
 

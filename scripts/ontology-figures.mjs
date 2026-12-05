@@ -1,3 +1,4 @@
+import { WORKED_EXAMPLES } from './worked-examples.mjs';
 // ─── What the ontology figures show ─────────────────────────────────────────
 //
 // Read by scripts/generate-ontology-figures.mjs, which checks every name here
@@ -856,3 +857,5 @@ export const REFERENCE_CARDS = [
     depth: 1,
   },
 ];
+
+FIGURES.push(...WORKED_EXAMPLES.map((example) => ({ ...example, id: `example-${example.slug}`, usages: true })));

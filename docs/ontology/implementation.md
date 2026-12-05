@@ -13,92 +13,92 @@
 
 ### Software structure and content
 
-| Element | Description |
-| --- | --- |
-| [`SoftwareElement`](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#softwareelement) | The abstract software-item family carrying properties shared by software implementation records. |
-| [`SoftwareSystem`](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#softwaresystem) | The top-level software item containing its software decomposition. |
-| [`SoftwareModule`](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#softwaremodule) | A code item or unit, classified as a module, package, library, firmware or other module kind. |
-| [`Algorithm`](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#algorithm) | A descriptive record of a computation, its inputs, outputs and performance claims. |
-| [`DataModel`](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#datamodel) | A schema and its persistence scope. |
-| [`ConfigurationArtifact`](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#configurationartifact) | A versioned configuration input used by the implementation. |
-| [`DataItem`](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#dataitem) | The abstract item family for stored or exchanged software data. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`SoftwareElement`](#softwareelement) | The abstract software-item family carrying properties shared by software implementation records. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#softwareelement) |
+| [`SoftwareSystem`](#softwaresystem) | The top-level software item containing its software decomposition. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#softwaresystem) |
+| [`SoftwareModule`](#softwaremodule) | A code item or unit, classified as a module, package, library, firmware or other module kind. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#softwaremodule) |
+| [`Algorithm`](#algorithm) | A descriptive record of a computation, its inputs, outputs and performance claims. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#algorithm) |
+| [`DataModel`](#datamodel) | A schema and its persistence scope. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#datamodel) |
+| [`ConfigurationArtifact`](#configurationartifact) | A versioned configuration input used by the implementation. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#configurationartifact) |
+| [`DataItem`](#dataitem) | The abstract item family for stored or exchanged software data. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
 
 ### Runtime software
 
-| Element | Description |
-| --- | --- |
-| [`SoftwareComponent`](../sysml-api/architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) | A runtime process, thread, task, service or other executing or interacting software component. |
-| [`OTSSoftwareComponent`](../sysml-api/architecture/implementation/software/runtime/memo_software_runtime.md#otssoftwarecomponent) | A runtime component supplied as off-the-shelf software. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`SoftwareComponent`](#softwarecomponent) | A runtime process, thread, task, service or other executing or interacting software component. | [API](../sysml-api/architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
+| [`OTSSoftwareComponent`](#otssoftwarecomponent) | A runtime component supplied as off-the-shelf software. | [API](../sysml-api/architecture/implementation/software/runtime/memo_software_runtime.md#otssoftwarecomponent) |
 
 ### Supplied software and inventories
 
-| Element | Description |
-| --- | --- |
-| [`SOUPSoftwareModule`](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#soupsoftwaremodule) | A software module of unknown provenance, with supplier, version, anomaly and risk information. |
-| [`OTSSoftwareModule`](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#otssoftwaremodule) | An off-the-shelf module with package, license and integrity descriptors. |
-| [`SoftwareBillOfMaterials`](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#softwarebillofmaterials) | A versioned inventory identifying the software composition in scope. |
-| [`SBOMEntry`](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#sbomentry) | An inventory entry identifying one software element and its supplied version or package information. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`SOUPSoftwareModule`](#soupsoftwaremodule) | A software module of unknown provenance, with supplier, version, anomaly and risk information. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#soupsoftwaremodule) |
+| [`OTSSoftwareModule`](#otssoftwaremodule) | An off-the-shelf module with package, license and integrity descriptors. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#otssoftwaremodule) |
+| [`SoftwareBillOfMaterials`](#softwarebillofmaterials) | A versioned inventory identifying the software composition in scope. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#softwarebillofmaterials) |
+| [`SBOMEntry`](#sbomentry) | An inventory entry identifying one software element and its supplied version or package information. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#sbomentry) |
 
 ### Physical structure
 
-| Element | Description |
-| --- | --- |
-| [`PhysicalElement`](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#physicalelement) | The abstract family for physical implementation elements. |
-| [`PhysicalAssembly`](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#physicalassembly) | Parts built and assessed as a unit, with unit-level protection and reliability properties. |
-| [`PhysicalSubassembly`](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#physicalsubassembly) | A physical assembly forming part of a larger assembly. |
-| [`HardwareAssembly`](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#hardwareassembly) | A physical assembly classified as hardware. |
-| [`PhysicalComponent`](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#physicalcomponent) | A physical implementation component carrying material and patient-contact information. |
-| [`HardwareComponent`](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#hardwarecomponent) | A general hardware component, specialized further when a more specific physical role applies. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`PhysicalElement`](#physicalelement) | The abstract family for physical implementation elements. | [API](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#physicalelement) |
+| [`PhysicalAssembly`](#physicalassembly) | Parts built and assessed as a unit, with unit-level protection and reliability properties. | [API](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#physicalassembly) |
+| [`PhysicalSubassembly`](#physicalsubassembly) | A physical assembly forming part of a larger assembly. | [API](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#physicalsubassembly) |
+| [`HardwareAssembly`](#hardwareassembly) | A physical assembly classified as hardware. | [API](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#hardwareassembly) |
+| [`PhysicalComponent`](#physicalcomponent) | A physical implementation component carrying material and patient-contact information. | [API](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#physicalcomponent) |
+| [`HardwareComponent`](#hardwarecomponent) | A general hardware component, specialized further when a more specific physical role applies. | [API](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#hardwarecomponent) |
 
 ### Electrical hardware and power
 
-| Element | Description |
-| --- | --- |
-| [`ElectricalComponent`](../sysml-api/architecture/implementation/hardware/electrical/memo_hardware_electrical.md#electricalcomponent) | A component whose electrical function and ratings need to be recorded. |
-| [`ElectronicComponent`](../sysml-api/architecture/implementation/hardware/electrical/memo_hardware_electrical.md#electroniccomponent) | An electronic component with implementation-specific hardware properties. |
-| [`PowerSupply`](../sysml-api/architecture/implementation/hardware/electrical/memo_hardware_electrical.md#powersupply) | A component that supplies or converts electrical power. |
-| [`Battery`](../sysml-api/architecture/implementation/hardware/electrical/memo_hardware_electrical.md#battery) | A component storing electrical energy. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`ElectricalComponent`](#electricalcomponent) | A component whose electrical function and ratings need to be recorded. | [API](../sysml-api/architecture/implementation/hardware/electrical/memo_hardware_electrical.md#electricalcomponent) |
+| [`ElectronicComponent`](#electroniccomponent) | An electronic component with implementation-specific hardware properties. | [API](../sysml-api/architecture/implementation/hardware/electrical/memo_hardware_electrical.md#electroniccomponent) |
+| [`PowerSupply`](#powersupply) | A component that supplies or converts electrical power. | [API](../sysml-api/architecture/implementation/hardware/electrical/memo_hardware_electrical.md#powersupply) |
+| [`Battery`](#battery) | A component storing electrical energy. | [API](../sysml-api/architecture/implementation/hardware/electrical/memo_hardware_electrical.md#battery) |
 
 ### Mechanical and other physical domains
 
-| Element | Description |
-| --- | --- |
-| [`MechanicalPart`](../sysml-api/architecture/implementation/hardware/mechanical/memo_hardware_mechanical.md#mechanicalpart) | A component providing mechanical structure or function. |
-| [`Enclosure`](../sysml-api/architecture/implementation/hardware/mechanical/memo_hardware_mechanical.md#enclosure) | The physical housing protecting or containing other elements. |
-| [`FluidicComponent`](../sysml-api/architecture/implementation/hardware/fluidic/memo_hardware_fluidic.md#fluidiccomponent) | A component handling fluid movement or containment. |
-| [`PneumaticComponent`](../sysml-api/architecture/implementation/hardware/fluidic/memo_hardware_fluidic.md#pneumaticcomponent) | A fluidic component handling gas pressure or flow. |
-| [`OpticalComponent`](../sysml-api/architecture/implementation/hardware/optical/memo_hardware_optical.md#opticalcomponent) | A component with a specified optical function or wavelength characteristics. |
-| [`AcousticComponent`](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#acousticcomponent) | A component providing an acoustic function. |
-| [`ThermalComponent`](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#thermalcomponent) | A component providing a thermal function. |
-| [`Sensor`](../sysml-api/architecture/implementation/hardware/sensing/memo_hardware_sensing.md#sensor) | Hardware acquiring a measured quantity or condition, with range and accuracy descriptors. |
-| [`Actuator`](../sysml-api/architecture/implementation/hardware/sensing/memo_hardware_sensing.md#actuator) | Hardware producing a physical action. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`MechanicalPart`](#mechanicalpart) | A component providing mechanical structure or function. | [API](../sysml-api/architecture/implementation/hardware/mechanical/memo_hardware_mechanical.md#mechanicalpart) |
+| [`Enclosure`](#enclosure) | The physical housing protecting or containing other elements. | [API](../sysml-api/architecture/implementation/hardware/mechanical/memo_hardware_mechanical.md#enclosure) |
+| [`FluidicComponent`](#fluidiccomponent) | A component handling fluid movement or containment. | [API](../sysml-api/architecture/implementation/hardware/fluidic/memo_hardware_fluidic.md#fluidiccomponent) |
+| [`PneumaticComponent`](#pneumaticcomponent) | A fluidic component handling gas pressure or flow. | [API](../sysml-api/architecture/implementation/hardware/fluidic/memo_hardware_fluidic.md#pneumaticcomponent) |
+| [`OpticalComponent`](#opticalcomponent) | A component with a specified optical function or wavelength characteristics. | [API](../sysml-api/architecture/implementation/hardware/optical/memo_hardware_optical.md#opticalcomponent) |
+| [`AcousticComponent`](#acousticcomponent) | A component providing an acoustic function. | [API](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#acousticcomponent) |
+| [`ThermalComponent`](#thermalcomponent) | A component providing a thermal function. | [API](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#thermalcomponent) |
+| [`Sensor`](#sensor) | Hardware acquiring a measured quantity or condition, with range and accuracy descriptors. | [API](../sysml-api/architecture/implementation/hardware/sensing/memo_hardware_sensing.md#sensor) |
+| [`Actuator`](#actuator) | Hardware producing a physical action. | [API](../sysml-api/architecture/implementation/hardware/sensing/memo_hardware_sensing.md#actuator) |
 
 ### Carriers and connector hardware
 
-| Element | Description |
-| --- | --- |
-| [`Cable`](../sysml-api/architecture/implementation/hardware/electrical/memo_hardware_electrical.md#cable) | A physical cable carrying an interface between components or assemblies. |
-| [`PhysicalConnectorPart`](../sysml-api/architecture/implementation/hardware/electrical/memo_hardware_electrical.md#physicalconnectorpart) | Connector hardware with its own physical identity, distinct from a port feature. |
-| [`NetworkMedium`](../sysml-api/architecture/implementation/hardware/electrical/memo_hardware_electrical.md#networkmedium) | A physical medium used to carry network communication. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`Cable`](#cable) | A physical cable carrying an interface between components or assemblies. | [API](../sysml-api/architecture/implementation/hardware/electrical/memo_hardware_electrical.md#cable) |
+| [`PhysicalConnectorPart`](#physicalconnectorpart) | Connector hardware with its own physical identity, distinct from a port feature. | [API](../sysml-api/architecture/implementation/hardware/electrical/memo_hardware_electrical.md#physicalconnectorpart) |
+| [`NetworkMedium`](#networkmedium) | A physical medium used to carry network communication. | [API](../sysml-api/architecture/implementation/hardware/electrical/memo_hardware_electrical.md#networkmedium) |
 
 ### User-interface structure and interaction
 
-| Element | Description |
-| --- | --- |
-| [`UserInterface`](../sysml-api/architecture/implementation/ui/memo_ui.md#userinterface) | The implemented interaction surface, including its modality and technology. |
-| [`UIElement`](../sysml-api/architecture/implementation/ui/memo_ui.md#uielement) | A rendered screen, region or control, classified by its form. |
-| [`OperatorInterfaceElement`](../sysml-api/architecture/implementation/ui/memo_ui.md#operatorinterfaceelement) | A physical operator control or indication, such as a molded button. |
-| [`UIAction`](../sysml-api/architecture/implementation/ui/memo_ui.md#uiaction) | An operational action specialized for user-interface interaction. |
-| [`InteractionFlow`](../sysml-api/architecture/implementation/ui/memo_ui.md#interactionflow) | A reusable ordered interaction sequence associated with a use case. |
-| [`UIState`](../sysml-api/architecture/implementation/ui/memo_ui.md#uistate) | A descriptive user-interface state record. |
-| [`UIEvent`](../sysml-api/architecture/implementation/ui/memo_ui.md#uievent) | A descriptive record of a user-interface event. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`UserInterface`](#userinterface) | The implemented interaction surface, including its modality and technology. | [API](../sysml-api/architecture/implementation/ui/memo_ui.md#userinterface) |
+| [`UIElement`](#uielement) | A rendered screen, region or control, classified by its form. | [API](../sysml-api/architecture/implementation/ui/memo_ui.md#uielement) |
+| [`OperatorInterfaceElement`](#operatorinterfaceelement) | A physical operator control or indication, such as a molded button. | [API](../sysml-api/architecture/implementation/ui/memo_ui.md#operatorinterfaceelement) |
+| [`UIAction`](#uiaction) | An operational action specialized for user-interface interaction. | [API](../sysml-api/architecture/implementation/ui/memo_ui.md#uiaction) |
+| [`InteractionFlow`](#interactionflow) | A reusable ordered interaction sequence associated with a use case. | [API](../sysml-api/architecture/implementation/ui/memo_ui.md#interactionflow) |
+| [`UIState`](#uistate) | A descriptive user-interface state record. | [API](../sysml-api/architecture/implementation/ui/memo_ui.md#uistate) |
+| [`UIEvent`](#uievent) | A descriptive record of a user-interface event. | [API](../sysml-api/architecture/implementation/ui/memo_ui.md#uievent) |
 
 ### Interface geometry and evidence
 
-| Element | Description |
-| --- | --- |
-| [`RegionBounds`](../sysml-api/architecture/implementation/ui/memo_ui.md#regionbounds) | A structured value describing the bounds of a UI region. |
-| [`ScreenCapture`](../sysml-api/architecture/implementation/ui/memo_ui.md#screencapture) | Evidence of the appearance of a particular user-interface version. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`RegionBounds`](#regionbounds) | A structured value describing the bounds of a UI region. | [API](../sysml-api/architecture/implementation/ui/memo_ui.md#regionbounds) |
+| [`ScreenCapture`](#screencapture) | Evidence of the appearance of a particular user-interface version. | [API](../sysml-api/architecture/implementation/ui/memo_ui.md#screencapture) |
 
 The [SysML API](../sysml-api/index.md) also lists relationship definitions and enumeration values.
 <!-- element-reference:end -->
@@ -278,3 +278,7 @@ The physical interface contract and its transfer are explained in [Realization](
 `ScreenCapture` is evidence of an interface version. `CapturesScreen` connects it to the relevant UI. A screenshot can show appearance; assessment or test evidence is still needed for a claim about safe and effective use. Link the applicable user tasks, use errors, controls and validation to explain the interface's role.
 
 The [implementation walkthrough](../tutorials/architecture/implementation/index.md) combines these views in a progressive example. The [implementation API](../sysml-api/index.md#architecture) records the exact declarations.
+
+### RegionBounds
+
+`RegionBounds` stores a region's `x`, `y`, `width` and `height` values. Keep the coordinate system consistent with the screen or capture to which the region belongs; these four numbers alone do not identify a software version or establish that the region is usable.

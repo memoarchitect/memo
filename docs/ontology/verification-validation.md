@@ -13,24 +13,24 @@
 
 ### Assessment plans and protocol steps
 
-| Element | Description |
-| --- | --- |
-| [`VerificationCase`](../sysml-api/assurance/verification_validation/memo_assurance.md#verificationcase) | A planned check of specified requirements or design properties, with method and acceptance criteria. |
-| [`ValidationCase`](../sysml-api/assurance/verification_validation/memo_assurance.md#validationcase) | A planned assessment of user needs or intended use in a stated clinical context. |
-| [`TestStep`](../sysml-api/assurance/verification_validation/memo_assurance.md#teststep) | A reusable protocol action with an expected result and referenced test item. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`VerificationCase`](#verificationcase) | A planned check of specified requirements or design properties, with method and acceptance criteria. | [API](../sysml-api/assurance/verification_validation/memo_assurance.md#verificationcase) |
+| [`ValidationCase`](#validationcase) | A planned assessment of user needs or intended use in a stated clinical context. | [API](../sysml-api/assurance/verification_validation/memo_assurance.md#validationcase) |
+| [`TestStep`](#teststep) | A reusable protocol action with an expected result and referenced test item. | [API](../sysml-api/assurance/verification_validation/memo_assurance.md#teststep) |
 
 ### Execution results
 
-| Element | Description |
-| --- | --- |
-| [`TestRun`](../sysml-api/assurance/verification_validation/memo_assurance.md#testrun) | Evidence from one verification execution, including verdict, tested item, configuration and observations. |
-| [`MeasuredValue`](../sysml-api/assurance/verification_validation/memo_assurance.md#measuredvalue) | A measured quantity paired with the criterion it assesses. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`TestRun`](#testrun) | Evidence from one verification execution, including verdict, tested item, configuration and observations. | [API](../sysml-api/assurance/verification_validation/memo_assurance.md#testrun) |
+| [`MeasuredValue`](#measuredvalue) | A measured quantity paired with the criterion it assesses. | [API](../sysml-api/assurance/verification_validation/memo_assurance.md#measuredvalue) |
 
 ### Clinical evaluation
 
-| Element | Description |
-| --- | --- |
-| [`ClinicalEvaluation`](../sysml-api/assurance/verification_validation/clinical_evaluation/memo_clinical_evaluation.md#clinicalevaluation) | A record of evaluation stage, clinical data source and conclusion; its current base is MemoPart rather than MemoEvidence. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`ClinicalEvaluation`](#clinicalevaluation) | A record of evaluation stage, clinical data source and conclusion; its current base is MemoPart rather than MemoEvidence. | [API](../sysml-api/assurance/verification_validation/clinical_evaluation/memo_clinical_evaluation.md#clinicalevaluation) |
 
 The [SysML API](../sysml-api/index.md) also lists relationship definitions and enumeration values.
 <!-- element-reference:end -->
@@ -106,3 +106,7 @@ Review the target, method, exercised scenario, acceptance criterion and configur
 <a id="evidence"></a>
 
 The modules diagram's general “Evidence” concept is represented by `MemoEvidence` and its specialized records. It is not a separate importable type named `Evidence`.
+
+### MeasuredValue
+
+Each `MeasuredValue` pairs a named `criterion` with a quantity in `value`. Store it on the test run's `measuredValues` list. Keep the unit with the quantity, so a measured response time cannot be confused with a unitless number or the procedure's allowed limit.

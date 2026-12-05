@@ -6,6 +6,24 @@ Follow the monitoring dependency and force flow to see how the channel structure
 
 [Open the source model](https://github.com/memoarchitect/memo/tree/main/examples/surgical-robot).
 
+## Read the monitoring claim before the physical path
+
+The primary and monitoring channels are separate logical components. `IndependentOf` records the stated basis: separate sensing, power and processing. The link preserves the design claim and its rationale; it does not perform the common-cause analysis.
+
+The physical path runs from the joint drive's output port to the instrument shaft's input port. The source names that flow `exTipForce`. Patient-contact information belongs to the shaft, while the actuator is explicitly non-contacting.
+
+`elHapticGrip` is an `OperatorInterfaceElement` because it is physical hardware the surgeon holds. This avoids representing a physical grip as a rendered software control. Compare its guarded-actuation property with the shaft's contact properties: they describe different concerns on different parts.
+
+[![Connected elements in this example](../assets/ontology/example-surgical-robot.svg){ .memo-presentation-graphic }](../assets/ontology/example-surgical-robot.svg)
+
+### Read the declarations
+
+These excerpts are included from the repository model. They show selected declarations, not a standalone file; the source link above opens the full model.
+
+```sysml
+--8<-- "docs/_snippets/examples/surgical-robot.sysml"
+```
+
 <a id="where-this-sits-in-memo"></a>
 
 ## Model coverage

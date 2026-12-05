@@ -6,6 +6,24 @@ Follow the build and deployment allocations to relate these structures. Requirem
 
 [Open the source model](https://github.com/memoarchitect/memo/tree/main/examples/embedded-infusion-pump).
 
+## Follow the control software into the device
+
+The module is the code structure. `BuildsInto` records its contribution to `duControlImage`, and `DeploysTo` records where the image is installed. `rtControlLoop` describes the running task and is hosted on the same processing node. Its refinement link identifies the module it implements.
+
+The runtime record states a 10 ms period and deadline and a 2.5 ms execution-time budget. Those are design values. `reqControlLoopDeadline` states the deadline as a requirement and includes a native constraint. The verification case defines the check; `runControlLoopDeadline1` records one illustrative execution.
+
+Compare the runtime budget with the test run's measured value and tested configuration. A declared budget, a verification procedure and a test result answer different questions. The example run is illustrative; it is not evidence about a manufactured pump.
+
+[![Connected elements in this example](../assets/ontology/example-embedded-infusion-pump.svg){ .memo-presentation-graphic }](../assets/ontology/example-embedded-infusion-pump.svg)
+
+### Read the declarations
+
+These excerpts are included from the repository model. They show selected declarations, not a standalone file; the source link above opens the full model.
+
+```sysml
+--8<-- "docs/_snippets/examples/embedded-infusion-pump.sysml"
+```
+
 <a id="where-this-sits-in-memo"></a>
 
 ## Model coverage

@@ -136,11 +136,11 @@ beside the import of `pulse_oximeter`:
 ```
 
 As in [hardware lesson 7](../hardware/07-recap-hardware.md#validate-it): a package
-the entrypoint does not import is only partly checked by `memo validate`.
+the entrypoint does not import is only partly checked by consistency checking.
 
 ## Validate it
 
-`npx memo validate .` reports nothing new. The one warning left from the hardware
+A methodology check reports nothing new. The one warning left from the hardware
 series (the second verification case has no evidence yet) stays until that test
 is run.
 

@@ -62,42 +62,14 @@ attribute :>> systemBoundaryDescription =
 
 - **Notation.** Closes the definition.
 
-If your project was created with `memo-architect init`, it already has one:
-`ProductSystem` in `model/catalog/architecture/system.sysml`. Rename that to
-`PulseOximeterSystem` instead of adding a second.
+<a id="validate-it"></a>
 
-## Validate it
+## Check the model
 
-The compiler checks that the file is valid SysML. MEMO's validator checks the
-MEMO rules: completeness, required attributes, legal relations. It runs on a
-project, so if you have been working in a lone file, create one and put
-`pulse_oximeter.sysml` in its `model/catalog/` folder:
+Use the library configuration in [First-model setup](../first-model-setup.md), replacing the model filename with `pulse_oximeter.sysml`. Compile the file in your SysML environment. A clean result confirms that the declarations and references are valid SysML.
 
-```bash
-npx memo-architect init pulse-oximeter
-```
+A methodology can also check completeness and traceability. These checks are separate from compilation. Use the [Tools documentation](https://memoarchitect.com/memo-tools/) for running them; application setup belongs in the [Architect documentation](https://memoarchitect.com/memo-architect/).
 
-Then tell the project about your package. Open `model/methodology/project.sysml`,
-the project's entrypoint, and add an import of your package beside the ones
-already there:
-
-```sysml
-    private import pulse_oximeter::*;
-```
-
-The entrypoint is how MEMO decides which packages are the project's model. An unimported package is only partly checked.
-Its elements count toward the model, but some rules never see them.
-An absent finding therefore does not establish that the model is correct. Every file you add later needs its package imported the same way.
-
-Then, in the project folder:
-
-```bash
-npx memo validate .
-```
-
-With the system named, the model so far has no rule findings.
-The selected compiler may also report warnings in MEMO's library files.
-Those warnings do not concern your model.
 Each item below would have produced a finding:
 
 | Leave out | The validator reports |

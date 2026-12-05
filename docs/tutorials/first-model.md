@@ -2,9 +2,9 @@
 
 This tutorial builds a model of a bedside alarm that detects a high temperature and alerts a clinician. It starts with the clinical need, adds the required behavior and design, and defines a verification case for the alarm. The temperatures and timing values are illustrative design values for this example.
 
-MEMO must already be available in your SysML project. Use the [installation guide](../how-to/install/index.md) if the library import does not resolve.
+Use the [first-model setup](first-model-setup.md) to create the directory, install the pinned library and configure library resolution before starting. The tutorial is checked with the published 0.24.0 library and the 0.25.0 development source.
 
-Create `temperature_alarm.sysml`. Start with section 1, then add each subsequent snippet above the package's final `}`. The complete file appears at the end. The sections also explain the rule findings expected as the model develops.
+Create `temperature_alarm.sysml`. Start with section 1, then add each subsequent snippet above the package's final `}`. The complete file appears at the end. Compile the completed file to check its declarations and references.
 
 <a id="what-you-will-build"></a>
 <a id="the-use-case-you-are-modeling"></a>
@@ -69,8 +69,6 @@ package temperature_alarm {
 
 The example uses native names for references and display. Add `MemoIdentity` metadata if your process also assigns engineering identifiers or display labels.
 
-`memo validate` reports nothing at this point.
-
 ## 2. Use case, workflow and scenario
 
 Add this snippet above the closing `}`.
@@ -100,8 +98,6 @@ Add this snippet above the closing `}`.
 
 The use case identifies the clinician's goal and names the clinician as its actor. The workflow groups the work supporting that goal. Its scenario orders two clinical actions: observe the temperature and respond to the alert. `RealizesUseCase` links the workflow to the use case, while `Motivates` identifies the need that led to the goal.
 
-`memo validate` reports no new findings at this stage.
-
 ## 3. Functions
 
 Add this snippet above the closing `}`. It declares the two device functions and their order in the alarm route.
@@ -117,9 +113,6 @@ Add this snippet above the closing `}`. It declares the two device functions and
 ```
 
 The functions are actions because they describe behavior. `alarmChain` reuses each function at a named position through subsetting (`:>`), and `first … then` orders those positions. Hardware and software are introduced separately in section 5.
-
-`memo validate` now warns twice with **CR-MED-022**: neither function is
-allocated to anything that carries it out yet. Section 5 does that.
 
 ## 4. Requirement
 
@@ -143,8 +136,6 @@ The alarm requirement must specify the triggering condition, response and allowe
 Native `doc` contains the requirement text. The authoring attributes record its EARS fields. `DerivesFrom` identifies the source need, and `satisfy` identifies the evaluation function intended to meet it.
 
 The acceptance criterion uses the same threshold and delay as the statement. An actual test procedure would also need to define how the input is applied and how the alert's start is measured. The sentence pattern alone does not settle those details.
-
-`memo validate` still reports the two CR-MED-022 warnings from section 3.
 
 ## 5. Architecture and risk
 
@@ -207,11 +198,6 @@ Native allocation assigns the functions to `alarmChannel`. `RealizedBy` relates 
 
 The risk analysis records a missed high-temperature indication, the resulting exposure situation and possible harm. `independentAlarmCheck` is the proposed control. `Mitigates` identifies its hazard, and `ControlImplementedBy` identifies the implementing module. The hazard also drives the alarm requirement through `DerivesFrom`.
 
-The CR-MED-022 warnings are gone. `memo validate` now reports **CR-MED-003**:
-the risk control has not been verified yet, which ISO 14971 clause 7.2
-requires. Section 6 adds the test. It also warns **CR-MED-006**, which stays:
-see the note after the complete file.
-
 ## 6. Verification
 
 Add this snippet above the closing `}`.
@@ -231,8 +217,6 @@ Add this snippet above the closing `}`.
 ```
 
 The verification case names the evaluation function and control as its subjects. Its objective identifies the requirement, and its acceptance criterion specifies the expected response. `ProducesEvidence` connects the case to its evidence record. The record still needs the observations and configuration from the assessment it documents.
-
-CR-MED-003 is gone.
 
 ## Complete file
 
@@ -363,12 +347,7 @@ package temperature_alarm {
 }
 ```
 
-`memo validate` reports one warning on this file, **CR-MED-006**: "a hazardous
-situation is described by the harm it can cause". The model does link the
-situation to its harm, with `LeadsToHarm`, the relationship MEMO declares for
-exactly that pair. The rule reads only `TracesRisk` today, so it does not see
-the link. That is a known MEMO issue; writing `TracesRisk` there instead would
-silence the warning.
+A clean compiler result checks SysML syntax, types and references. It does not mean that the device has passed verification or that every methodology rule has been satisfied. For rule-checking procedures, use the [MEMO Tools documentation](https://memoarchitect.com/memo-tools/).
 
 Use your editor's reference navigation to follow these paths:
 
@@ -378,4 +357,3 @@ Use your editor's reference navigation to follow these paths:
 4. Follow the hazard to the test that checks its control.
 
 Continue with the [hardware](hardware/index.md), [operational](operational/index.md) or [functional-flow](functional-flow/index.md) series for a more detailed model. The [ontology guide](../ontology/index.md) explains the elements within each layer and discipline.
-

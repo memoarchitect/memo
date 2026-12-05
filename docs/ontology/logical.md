@@ -13,56 +13,56 @@
 
 ### Systems and components
 
-| Element | Description |
-| --- | --- |
-| [`SystemOfSystems`](../sysml-api/architecture/logical/structure/memo_logical_structure.md#systemofsystems) | A collaboration of independently operated and managed constituent systems. |
-| [`System`](../sysml-api/architecture/logical/structure/memo_logical_structure.md#system) | A system boundary containing the subsystems and components that make up the solution. |
-| [`Subsystem`](../sysml-api/architecture/logical/structure/memo_logical_structure.md#subsystem) | An internal boundary grouping related subsystems and components. |
-| [`LogicalComponent`](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalcomponent) | A solution block with an assigned responsibility and a logical role. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`SystemOfSystems`](#systemofsystems) | A collaboration of independently operated and managed constituent systems. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#systemofsystems) |
+| [`System`](#system) | A system boundary containing the subsystems and components that make up the solution. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#system) |
+| [`Subsystem`](#subsystem) | An internal boundary grouping related subsystems and components. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#subsystem) |
+| [`LogicalComponent`](#logicalcomponent) | A solution block with an assigned responsibility and a logical role. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalcomponent) |
 
 ### Ports
 
-| Element | Description |
-| --- | --- |
-| [`LogicalPort`](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalport) | A logical component's boundary feature for typed inputs, outputs or interactions. |
-| [`DataPort`](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#dataport) | A boundary port for data interaction. |
-| [`SensorPort`](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#sensorport) | A data port with sensor-specific domain meaning. |
-| [`CommandPort`](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#commandport) | A data port with command-specific domain meaning. |
-| [`SoftwarePort`](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#softwareport) | A software-facing boundary port with port-kind and event/data descriptors. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`LogicalPort`](#logicalport) | A logical component's boundary feature for typed inputs, outputs or interactions. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalport) |
+| [`DataPort`](#dataport) | A boundary port for data interaction. | [API](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#dataport) |
+| [`SensorPort`](#sensorport) | A data port with sensor-specific domain meaning. | [API](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#sensorport) |
+| [`CommandPort`](#commandport) | A data port with command-specific domain meaning. | [API](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#commandport) |
+| [`SoftwarePort`](#softwareport) | A software-facing boundary port with port-kind and event/data descriptors. | [API](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#softwareport) |
 
 ### Interface contracts
 
-| Element | Description |
-| --- | --- |
-| [`Interface`](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#interface) | The abstract interface foundation carrying shared contract properties. |
-| [`SoftwareInterface`](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#softwareinterface) | An abstract interface contract with software API and schema descriptors. |
-| [`DataInterface`](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#datainterface) | An abstract interface contract for data interaction. |
-| [`ComponentExchange`](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#componentexchange) | A concrete interface contract joining component ports. |
-| [`LogicalInterface`](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalinterface) | A logical interface contract between participating ports. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`Interface`](#interface) | The abstract interface foundation carrying shared contract properties. | [API](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#interface) |
+| [`SoftwareInterface`](#softwareinterface) | An abstract interface contract with software API and schema descriptors. | [API](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#softwareinterface) |
+| [`DataInterface`](#datainterface) | An abstract interface contract for data interaction. | [API](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#datainterface) |
+| [`ComponentExchange`](#componentexchange) | A concrete interface contract joining component ports. | [API](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#componentexchange) |
+| [`LogicalInterface`](#logicalinterface) | A logical interface contract between participating ports. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalinterface) |
 
 ### Exchanged content and flows
 
-| Element | Description |
-| --- | --- |
-| [`InterfaceItem`](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#interfaceitem) | Reusable boundary content with classification and command-related properties. |
-| [`LogicalExchangeItem`](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalexchangeitem) | The typed content of a logical interaction, including information, energy or material. |
-| [`LogicalExchange`](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalexchange) | The abstract logical transfer family. |
-| [`LogicalTransfer`](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicaltransfer) | A concrete named flow between producing and consuming logical features. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`InterfaceItem`](#interfaceitem) | Reusable boundary content with classification and command-related properties. | [API](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#interfaceitem) |
+| [`LogicalExchangeItem`](#logicalexchangeitem) | The typed content of a logical interaction, including information, energy or material. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalexchangeitem) |
+| [`LogicalExchange`](#logicalexchange) | The abstract logical transfer family. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalexchange) |
+| [`LogicalTransfer`](#logicaltransfer) | A concrete named flow between producing and consuming logical features. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicaltransfer) |
 
 ### Behavior and fault separation
 
-| Element | Description |
-| --- | --- |
-| [`LogicalBehavior`](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalbehavior) | A descriptive record of a logical block's behavior and execution semantics. |
-| [`IsolationBoundary`](../sysml-api/architecture/logical/structure/memo_logical_structure.md#isolationboundary) | A record of a separation mechanism between design regions. |
-| [`FaultContainmentRegion`](../sysml-api/architecture/logical/structure/memo_logical_structure.md#faultcontainmentregion) | A record of the intended limit of fault propagation and its rationale. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`LogicalBehavior`](#logicalbehavior) | A descriptive record of a logical block's behavior and execution semantics. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalbehavior) |
+| [`IsolationBoundary`](#isolationboundary) | A record of a separation mechanism between design regions. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#isolationboundary) |
+| [`FaultContainmentRegion`](#faultcontainmentregion) | A record of the intended limit of fault propagation and its rationale. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#faultcontainmentregion) |
 
 ### Decisions and selectable capabilities
 
-| Element | Description |
-| --- | --- |
-| [`DesignDecision`](../sysml-api/architecture/decisions/memo_decisions.md#designdecision) | A design choice with status, affected elements, alternatives and a selected variant. |
-| [`ProductFeature`](../sysml-api/architecture/variability/memo_variability.md#productfeature) | A selectable capability with required or excluded feature dependencies; declared in the shared variability vocabulary. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`DesignDecision`](#designdecision) | A design choice with status, affected elements, alternatives and a selected variant. | [API](../sysml-api/architecture/decisions/memo_decisions.md#designdecision) |
+| [`ProductFeature`](#productfeature) | A selectable capability with required or excluded feature dependencies; declared in the shared variability vocabulary. | [API](../sysml-api/architecture/variability/memo_variability.md#productfeature) |
 
 The [SysML API](../sysml-api/index.md) also lists relationship definitions and enumeration values.
 <!-- element-reference:end -->

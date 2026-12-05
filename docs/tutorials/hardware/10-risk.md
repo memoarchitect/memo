@@ -226,7 +226,7 @@ connection : HasFailureMode connect fingerProbe.photodiode to fmPhotodiodeDegrad
 
 - **Notation.** A typed connection.
 - **What it says.** The photodiode has this failure mode.
-- **Why.** The part first, its failure mode second. The source end is typed as a part; put a function there and `memo validate` reports an error.
+- **Why.** The part first, its failure mode second. The source end is typed as a part; put a function there and consistency checking reports an error.
 
 ```sysml
 connection : Causes connect fmPhotodiodeDegraded to hzFalseNormalReading {
@@ -345,7 +345,7 @@ satisfy reqWithholdOnPoorSignal by fnMeasureSpO2.fnCheckSignalQuality;
     The validator reports a hazard with no control.
     It also reports a hazard without a hazardous situation.
     A `Causes` link starting at a function is an error. The control also needs verification.
-After this lesson, `memo validate` reports both the unverified control and the unverified function from lesson 8.
+After this lesson, consistency checking reports both the unverified control and the unverified function from lesson 8.
     Lesson 12 clears both.
 
 ## The model so far

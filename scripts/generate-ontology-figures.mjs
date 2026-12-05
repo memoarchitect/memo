@@ -96,7 +96,7 @@ function renderNode(node, state) {
   const kind = kindLabel(node.type);
   const lines = node.name
     ? `<text x="${x + W / 2}" y="${y + 22}" text-anchor="middle" font-size="11.5" fill="${area.text}">«${esc(node.type)}»</text>
-  <text x="${x + W / 2}" y="${y + 46}" text-anchor="middle" font-size="${node.name.length > 20 ? 13.5 : 15.5}" font-weight="700" fill="${area.text}">${esc(node.name)}</text>
+  <text x="${x + W / 2}" y="${y + 46}" text-anchor="middle" font-size="${Math.min(15.5, (W - 24) / (node.name.length * 0.62))}" font-weight="700" fill="${area.text}">${esc(node.name)}</text>
 `
     : `<text x="${x + W / 2}" y="${y + 23}" text-anchor="middle" font-size="12" fill="${area.text}" font-style="italic">«${esc(kind)}»</text>
   <text x="${x + W / 2}" y="${y + 45}" text-anchor="middle" font-size="${(node.label ?? node.type).length > 21 ? 13.5 : (node.label ?? node.type).length > 17 ? 15 : 16}" font-weight="700" fill="${area.text}">${esc(node.label ?? node.type)}</text>`;
@@ -127,15 +127,19 @@ function renderEdge(edge, nodes, state) {
 </g>`;
 }
 
-function legend(y, areasShown, complete) {
+function legend(y, areasShown, complete, width) {
   const items = [...areasShown].map((key) => AREAS[key]);
   let x = PAD;
+  const top = y;
+  const reserve = (size) => { if (x + size > width - PAD && x !== PAD) { x = PAD; y += 27; } };
   const parts = [];
   for (const area of items) {
+    reserve(40 + area.label.length * 7.5);
     parts.push(`<rect x="${x}" y="${y}" width="16" height="16" rx="3" fill="${area.fill}" stroke="${area.stroke}" stroke-width="2"/><text x="${x + 24}" y="${y + 13}" font-size="13" fill="#2c3640">${esc(area.label)}</text>`);
     x += 40 + area.label.length * 7.5;
   }
   const line = (dash, text, marker = '') => {
+    reserve(70 + text.replace(/<[^>]+>/g, '').length * 7.6);
     const piece = `<line x1="${x}" y1="${y + 8}" x2="${x + 34}" y2="${y + 8}" stroke="#1f2a37" stroke-width="2" ${dash} ${marker}/><text x="${x + 42}" y="${y + 13}" font-size="13" fill="#2c3640">${text}</text>`;
     x += 70 + text.replace(/<[^>]+>/g, '').length * 7.6;
     return piece;
@@ -145,7 +149,7 @@ function legend(y, areasShown, complete) {
   parts.push(line('', 'contains', 'marker-start="url(#diamond)"'));
   parts.push(line('stroke-dasharray="2 4"', 'reference'));
   if (!complete) parts.push(`<rect x="${x}" y="${y - 1}" width="40" height="18" rx="9" fill="#2f6fc4"/><text x="${x + 20}" y="${y + 12}" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">NEW</text><text x="${x + 48}" y="${y + 13}" font-size="13" fill="#2c3640">added in this step</text>`);
-  return parts.join('\n  ');
+  return { markup: parts.join('\n  '), height: y - top + 20 };
 }
 
 function renderStep(figure, stepIndex, complete = false) {
@@ -163,8 +167,9 @@ function renderStep(figure, stepIndex, complete = false) {
   const rows = Math.max(...allNodes.map(({ row }) => row)) + 1;
   const width = PAD * 2 + (cols - 1) * colWidth + W;
   const legendY = PAD + 30 + (rows - 1) * ROW + H + 40;
-  const height = legendY + 40;
   const areasShown = new Set(allNodes.map(({ type }) => areaOf(type)));
+  const renderedLegend = legend(legendY, areasShown, complete, width);
+  const height = legendY + renderedLegend.height + 24;
   const step = figure.steps[stepIndex];
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" font-family="Nunito, 'Segoe UI', Arial, sans-serif" role="img" aria-label="${esc(`${figure.title}, step ${stepIndex + 1}: ${step.title}`)}">
 <defs>
@@ -175,7 +180,7 @@ function renderStep(figure, stepIndex, complete = false) {
 <text x="${PAD}" y="${PAD}" font-size="18" font-weight="800" fill="#123b6b">${figure.single ? esc(figure.title) : complete ? `${esc(figure.title)} · the whole picture` : `Step ${stepIndex + 1} of ${figure.steps.length} · ${esc(step.title)}`}</text>
 ${edges.map((edge) => renderEdge(edge, nodes, edge.state)).join('\n')}
 ${[...nodes.values()].map((node) => renderNode(node, node.state)).join('\n')}
-${legend(legendY, areasShown, complete)}
+${renderedLegend.markup}
 </svg>
 `;
 }
@@ -415,3 +420,7 @@ console.log(`Generated ontology figures: overview, ${LAYER_FIGURES.length} layer
 
 // Keep the complete layer inventories beside the explanatory figures.
 await import('./generate-layer-element-maps.mjs');
+
+await import("./generate-element-selector.mjs");
+
+await import("./generate-worked-examples.mjs");

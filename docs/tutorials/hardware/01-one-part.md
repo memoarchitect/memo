@@ -145,7 +145,7 @@ assembly has `ipRating`, a component has `patientContact`. Set only attributes
 the part's own type declares; `:>>` is meant to redefine an attribute the part
 inherits. The type also decides which rules check the part. Every physical
 part, assembly or component, may contain only physical things: put a
-`SoftwareComponent` inside the oximeter and `memo validate` reports rule
+`SoftwareComponent` inside the oximeter and consistency checking reports rule
 CR-ONT-079. Software runs *on* hardware and is related to it by allocation, not
 by nesting. Every physical component must answer the patient-contact question
 (CR-ONT-032, lesson 4).

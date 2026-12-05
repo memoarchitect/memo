@@ -117,7 +117,7 @@ allocate fnMeasureSpO2.fnComputeSpO2 to oximeter;
 
 ## Validate it
 
-`memo validate` now warns that *Compute SpO2* takes part in no chain (CR-MED-023):
+consistency checking now warns that *Compute SpO2* takes part in no chain (CR-MED-023):
 nothing triggers it and nothing uses what it produces. That is true until the
 next lesson puts it in a flow.
 

@@ -118,6 +118,144 @@ nav:
           - Enumerations: sysml-api/enumerations.md
           - Constraints: sysml-api/constraints.md
           - Type hierarchy: sysml-api/hierarchy.md
+          # api-source-pages:start
+          - Source declarations:
+              - "architecture":
+                  - "architecture::decisions": sysml-api/architecture/decisions/memo_decisions.md
+                  - "architecture::functional::behavior": sysml-api/architecture/functional/behavior/memo_behavior.md
+                  - "architecture::functional::constraints": sysml-api/architecture/functional/constraints/memo_constraints.md
+                  - "architecture::functional::functions": sysml-api/architecture/functional/functions/memo_functions.md
+                  - "architecture::functional": sysml-api/architecture/functional/memo_architecture_functional.md
+                  - "architecture::implementation::hardware::common": sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md
+                  - "architecture::implementation::hardware::electrical": sysml-api/architecture/implementation/hardware/electrical/memo_hardware_electrical.md
+                  - "architecture::implementation::hardware::fluidic": sysml-api/architecture/implementation/hardware/fluidic/memo_hardware_fluidic.md
+                  - "architecture::implementation::hardware::mechanical": sysml-api/architecture/implementation/hardware/mechanical/memo_hardware_mechanical.md
+                  - "architecture::implementation::hardware::optical": sysml-api/architecture/implementation/hardware/optical/memo_hardware_optical.md
+                  - "architecture::implementation::hardware::sensing": sysml-api/architecture/implementation/hardware/sensing/memo_hardware_sensing.md
+                  - "architecture::implementation::hardware::structure": sysml-api/architecture/implementation/hardware/structure/memo_hardware_structure.md
+                  - "architecture::implementation": sysml-api/architecture/implementation/memo_architecture_implementation.md
+                  - "architecture::implementation::software::runtime": sysml-api/architecture/implementation/software/runtime/memo_software_runtime.md
+                  - "architecture::implementation::software::structure": sysml-api/architecture/implementation/software/structure/memo_software_structure.md
+                  - "architecture::implementation::ui": sysml-api/architecture/implementation/ui/memo_ui.md
+                  - "architecture::logical::interfaces": sysml-api/architecture/logical/interfaces/memo_interfaces.md
+                  - "architecture::logical": sysml-api/architecture/logical/memo_architecture_logical.md
+                  - "architecture::logical::structure": sysml-api/architecture/logical/structure/memo_logical_structure.md
+                  - "architecture::operational::activities": sysml-api/architecture/operational/activities/memo_activities.md
+                  - "architecture::operational::context::actors": sysml-api/architecture/operational/context/actors/memo_actors.md
+                  - "architecture::operational::context::stakeholders": sysml-api/architecture/operational/context/stakeholders/memo_stakeholders.md
+                  - "architecture::operational::context::use_context": sysml-api/architecture/operational/context/use_context/memo_use_context.md
+                  - "architecture::operational": sysml-api/architecture/operational/memo_architecture_operational.md
+                  - "architecture::operational::rollups": sysml-api/architecture/operational/rollups/memo_rollups.md
+                  - "architecture::operational::scenarios": sysml-api/architecture/operational/scenarios/memo_scenarios.md
+                  - "architecture::operational::structure": sysml-api/architecture/operational/structure/memo_operational.md
+                  - "architecture::operational::use_cases": sysml-api/architecture/operational/use_cases/memo_use_cases.md
+                  - "architecture::operational::workflows": sysml-api/architecture/operational/workflows/memo_workflows.md
+                  - "architecture::realization::deployment": sysml-api/architecture/realization/deployment/memo_deployment.md
+                  - "architecture::realization": sysml-api/architecture/realization/memo_architecture_realization.md
+                  - "architecture::realization::physical": sysml-api/architecture/realization/physical/memo_physical_architecture.md
+                  - "architecture::variability": sysml-api/architecture/variability/memo_variability.md
+              - "artifacts":
+                  - "artifacts::configuration_management": sysml-api/artifacts/configuration_management/memo_configuration_management.md
+                  - "artifacts::core": sysml-api/artifacts/core/memo_controlled_artifacts.md
+                  - "artifacts::definitions": sysml-api/artifacts/definitions/memo_artifact_definitions.md
+                  - "artifacts::documents::risk_management": sysml-api/artifacts/documents/risk_management/memo_risk_management.md
+                  - "artifacts::standards": sysml-api/artifacts/standards/cfr_21_820.md
+                  - "artifacts::standards": sysml-api/artifacts/standards/fda_cybersecurity_2023.md
+                  - "artifacts::standards": sysml-api/artifacts/standards/iec_60601_1.md
+                  - "artifacts::standards": sysml-api/artifacts/standards/iec_60601_1_2.md
+                  - "artifacts::standards": sysml-api/artifacts/standards/iec_60812.md
+                  - "artifacts::standards": sysml-api/artifacts/standards/iec_62304.md
+                  - "artifacts::standards": sysml-api/artifacts/standards/iec_62366_1.md
+                  - "artifacts::standards": sysml-api/artifacts/standards/iec_81001_5_1.md
+                  - "artifacts::standards": sysml-api/artifacts/standards/iso_13485.md
+                  - "artifacts::standards": sysml-api/artifacts/standards/iso_14971.md
+                  - "artifacts::standards": sysml-api/artifacts/standards/iso_iec_ieee_42010.md
+                  - "artifacts::standards": sysml-api/artifacts/standards/memo_artifacts_standards_traceability.md
+              - "assurance":
+                  - "assurance::cybersecurity": sysml-api/assurance/cybersecurity/memo_cybersecurity.md
+                  - "assurance::human_factors": sysml-api/assurance/human_factors/memo_human_factors.md
+                  - "assurance::requirements": sysml-api/assurance/requirements/memo_requirements.md
+                  - "assurance::requirements::needs": sysml-api/assurance/requirements/needs/memo_needs.md
+                  - "assurance::safety_risk::analysis": sysml-api/assurance/safety_risk/analysis/memo_fmea.md
+                  - "assurance::safety_risk": sysml-api/assurance/safety_risk/memo_arch_risk.md
+                  - "assurance::safety_risk": sysml-api/assurance/safety_risk/memo_risk.md
+                  - "assurance::safety_risk::postmarket_surveillance": sysml-api/assurance/safety_risk/postmarket_surveillance/memo_postmarket_surveillance.md
+                  - "assurance::verification_validation::clinical_evaluation": sysml-api/assurance/verification_validation/clinical_evaluation/memo_clinical_evaluation.md
+                  - "assurance::verification_validation": sysml-api/assurance/verification_validation/memo_assurance.md
+              - "core":
+                  - "core::annotations": sysml-api/core/annotations/memo_annotations.md
+                  - "core::common": sysml-api/core/common/memo_common.md
+                  - "core::consistency_rules": sysml-api/core/consistency_rules/consistency_rules.md
+                  - "core::dimensions": sysml-api/core/dimensions/dimensions.md
+                  - "core::enumerations": sysml-api/core/enumerations/memo_enumerations.md
+                  - "core::methodology_scope": sysml-api/core/methodology_scope/methodology_scope.md
+                  - "core::relationships": sysml-api/core/relationships/memo_relationships.md
+                  - "core::relationships": sysml-api/core/relationships/memo_workspace_membership.md
+                  - "core::semantics": sysml-api/core/semantics/semantics.md
+                  - "core::stdlib::analysis": sysml-api/core/stdlib/analysis/analysis.md
+                  - "core::stdlib::collections": sysml-api/core/stdlib/collections/collections.md
+                  - "core::stdlib::functions": sysml-api/core/stdlib/functions/functions.md
+                  - "core::stdlib::money": sysml-api/core/stdlib/money/money.md
+                  - "core::stdlib::quantities": sysml-api/core/stdlib/quantities/quantities.md
+                  - "core::stdlib::scalars": sysml-api/core/stdlib/scalars/scalars.md
+                  - "core::stdlib::time": sysml-api/core/stdlib/time/time.md
+                  - "core::terminology": sysml-api/core/terminology/terminology.md
+              - "Root namespace":
+                  - "memo": sysml-api/memo_namespaces.md
+              - "methodology":
+                  - "methodology::archetypes": sysml-api/methodology/archetypes/memo_archetypes.md
+                  - "methodology::core": sysml-api/methodology/core/memo_core.md
+                  - "methodology::gates": sysml-api/methodology/gates/memo_gates.md
+                  - "methodology::patterns": sysml-api/methodology/patterns/memo_patterns.md
+                  - "methodology::profiles": sysml-api/methodology/profiles/memo_profiles.md
+                  - "methodology::rules": sysml-api/methodology/rules/memo_rules.md
+                  - "methodology::viewpoints": sysml-api/methodology/viewpoints/memo_viewpoints.md
+                  - "methodology::workflow": sysml-api/methodology/workflow/memo_workflow.md
+              - "rules":
+                  - "rules::closure": sysml-api/rules/closure/closure_rules.md
+                  - "rules::coverage": sysml-api/rules/coverage/coverage_rules.md
+                  - "rules::crosslayer": sysml-api/rules/crosslayer/cross_layer_rules.md
+                  - "rules::lifecycle": sysml-api/rules/lifecycle/lifecycle_rules.md
+                  - "rules::ontology": sysml-api/rules/ontology/ontology_invariants.md
+                  - "rules::quantitative": sysml-api/rules/quantitative/quantitative_rules.md
+              - "viewpoints":
+                  - "viewpoints::catalog": sysml-api/viewpoints/catalog/memo_viewpoint_catalog.md
+                  - "viewpoints::clinical": sysml-api/viewpoints/clinical/clinical_viewpoint.md
+                  - "viewpoints::clinical::views::clinical_evidence_view": sysml-api/viewpoints/clinical/views/clinical_evidence_view/clinical_evidence_view.md
+                  - "viewpoints::clinical_workflow": sysml-api/viewpoints/clinical_workflow/clinical_workflow_viewpoint.md
+                  - "viewpoints::context": sysml-api/viewpoints/context/context_viewpoint.md
+                  - "viewpoints::context::views::system_context_view": sysml-api/viewpoints/context/views/system_context_view/system_context_view.md
+                  - "viewpoints::cybersecurity": sysml-api/viewpoints/cybersecurity/cybersecurity_viewpoint.md
+                  - "viewpoints::cybersecurity::views::cybersecurity_assessment_view": sysml-api/viewpoints/cybersecurity/views/cybersecurity_assessment_view/cybersecurity_assessment_view.md
+                  - "viewpoints::cybersecurity::views::threat_model_view": sysml-api/viewpoints/cybersecurity/views/threat_model_view/threat_model_view.md
+                  - "viewpoints::definitions": sysml-api/viewpoints/definitions/memo_view_layout.md
+                  - "viewpoints::definitions": sysml-api/viewpoints/definitions/memo_viewpoint_definitions.md
+                  - "viewpoints::functional": sysml-api/viewpoints/functional/functional_viewpoint.md
+                  - "viewpoints::functional::views::function_allocation_view": sysml-api/viewpoints/functional/views/function_allocation_view/function_allocation_view.md
+                  - "viewpoints::functional::views::system_functional_tree_view": sysml-api/viewpoints/functional/views/system_functional_tree_view/system_functional_tree_view.md
+                  - "viewpoints::logical": sysml-api/viewpoints/logical/logical_viewpoint.md
+                  - "viewpoints::logical::views::logical_architecture_view": sysml-api/viewpoints/logical/views/logical_architecture_view/logical_architecture_view.md
+                  - "viewpoints::matrix": sysml-api/viewpoints/matrix/memo_matrix_views.md
+                  - "viewpoints::operational": sysml-api/viewpoints/operational/operational_viewpoint.md
+                  - "viewpoints::operational::views::use_case_view": sysml-api/viewpoints/operational/views/use_case_view/use_case_view.md
+                  - "viewpoints::physical": sysml-api/viewpoints/physical/physical_viewpoint.md
+                  - "viewpoints::physical::views::network_topology_view": sysml-api/viewpoints/physical/views/network_topology_view/network_topology_view.md
+                  - "viewpoints::physical::views::physical_bom_view": sysml-api/viewpoints/physical/views/physical_bom_view/physical_bom_view.md
+                  - "viewpoints::rendering": sysml-api/viewpoints/rendering/memo_rendering.md
+                  - "viewpoints::requirements": sysml-api/viewpoints/requirements/requirements_viewpoint.md
+                  - "viewpoints::requirements::views::requirements_traceability_view": sysml-api/viewpoints/requirements/views/requirements_traceability_view/requirements_traceability_view.md
+                  - "viewpoints::risk": sysml-api/viewpoints/risk/risk_viewpoint.md
+                  - "viewpoints::risk::views::risk_chain_view": sysml-api/viewpoints/risk/views/risk_chain_view/risk_chain_view.md
+                  - "viewpoints::software": sysml-api/viewpoints/software/software_viewpoint.md
+                  - "viewpoints::software::views::software_architecture_view": sysml-api/viewpoints/software/views/software_architecture_view/software_architecture_view.md
+                  - "viewpoints::stakeholders_concerns": sysml-api/viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md
+                  - "viewpoints::ui_layout": sysml-api/viewpoints/ui_layout/ui_layout_viewpoint.md
+                  - "viewpoints::ui_layout::views::screen_layout_view": sysml-api/viewpoints/ui_layout/views/screen_layout_view/screen_layout_view.md
+                  - "viewpoints::usability": sysml-api/viewpoints/usability/usability_viewpoint.md
+                  - "viewpoints::usability::views::usability_engineering_view": sysml-api/viewpoints/usability/views/usability_engineering_view/usability_engineering_view.md
+                  - "viewpoints::verification": sysml-api/viewpoints/verification/verification_viewpoint.md
+                  - "viewpoints::verification::views::verification_coverage_view": sysml-api/viewpoints/verification/views/verification_coverage_view/verification_coverage_view.md
+          # api-source-pages:end
   - How-to Guides:
       - how-to/index.md
       - Install MEMO:
@@ -133,6 +271,7 @@ nav:
   - Tutorials:
       - tutorials/index.md
       - Lessons:
+          - First-model setup: tutorials/first-model-setup.md
           - "Your first model: temperature alarm": tutorials/first-model.md
           - Model hardware, step by step:
               - tutorials/hardware/index.md

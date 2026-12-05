@@ -32,7 +32,8 @@ const pages = slugs.map((slug, index) => {
     if (!element) throw new Error(`${slug}: unknown element ${row[1]}`);
     if (!groups.length) throw new Error(`${slug}: ungrouped element ${row[1]}`);
     const expected = `../sysml-api/${element.record.outputPath}#${element.name.toLowerCase()}`;
-    if (row[2] !== expected) throw new Error(`${slug}: incorrect source link for ${row[1]}: expected ${expected}`);
+    const sourceLink = line.match(/\]\((\.\.\/sysml-api\/[^)]+)\)/)?.[1];
+    if (sourceLink !== expected) throw new Error(`${slug}: incorrect source link for ${row[1]}: expected ${expected}`);
     groups.at(-1).elements.push(element);
   }
   const names = groups.flatMap((group) => group.elements.map((element) => element.name));

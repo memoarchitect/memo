@@ -13,76 +13,76 @@
 
 ### Use cases
 
-| Element | What it is |
-| --- | --- |
-| [`UseCase`](../sysml-api/architecture/operational/use_cases/memo_use_cases.md#usecase) | The abstract base for a goal that a user or other participant wants to achieve. |
-| [`ClinicalUseCase`](../sysml-api/architecture/operational/use_cases/memo_use_cases.md#clinicalusecase) | A clinical goal defined without choosing a device. |
-| [`OperationalUseCase`](../sysml-api/architecture/operational/use_cases/memo_use_cases.md#operationalusecase) | A goal pursued using a particular system, such as taking a reading with a monitor. |
+| Element | What it is | Declaration |
+| --- | --- | --- |
+| [`UseCase`](#usecase) | The abstract base for a goal that a user or other participant wants to achieve. | [API](../sysml-api/architecture/operational/use_cases/memo_use_cases.md#usecase) |
+| [`ClinicalUseCase`](#clinicalusecase) | A clinical goal defined without choosing a device. | [API](../sysml-api/architecture/operational/use_cases/memo_use_cases.md#clinicalusecase) |
+| [`OperationalUseCase`](#operationalusecase) | A goal pursued using a particular system, such as taking a reading with a monitor. | [API](../sysml-api/architecture/operational/use_cases/memo_use_cases.md#operationalusecase) |
 
 ### Workflows and scenarios
 
-| Element | What it is |
-| --- | --- |
-| [`Workflow`](../sysml-api/architecture/operational/workflows/memo_workflows.md#workflow) | The abstract base for clinical and operational workflows, grouping their setting, resources and scenarios. |
-| [`ClinicalWorkflow`](../sysml-api/architecture/operational/workflows/memo_workflows.md#clinicalworkflow) | Clinical work described without selecting a device or assigning product-specific estimates. |
-| [`OperationalWorkflow`](../sysml-api/architecture/operational/workflows/memo_workflows.md#operationalworkflow) | How work is done using a selected system, including its resources, duration and success estimates. |
-| [`OperativeScenario`](../sysml-api/architecture/operational/scenarios/memo_scenarios.md#operativescenario) | One path through a workflow, with start conditions, ordered steps and an expected result. |
+| Element | What it is | Declaration |
+| --- | --- | --- |
+| [`Workflow`](#workflow) | The abstract base for clinical and operational workflows, grouping their setting, resources and scenarios. | [API](../sysml-api/architecture/operational/workflows/memo_workflows.md#workflow) |
+| [`ClinicalWorkflow`](#clinicalworkflow) | Clinical work described without selecting a device or assigning product-specific estimates. | [API](../sysml-api/architecture/operational/workflows/memo_workflows.md#clinicalworkflow) |
+| [`OperationalWorkflow`](#operationalworkflow) | How work is done using a selected system, including its resources, duration and success estimates. | [API](../sysml-api/architecture/operational/workflows/memo_workflows.md#operationalworkflow) |
+| [`OperativeScenario`](#operativescenario) | One path through a workflow, with start conditions, ordered steps and an expected result. | [API](../sysml-api/architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
 
 ### Steps, resources and assessments
 
-| Element | What it is |
-| --- | --- |
-| [`OperativeAction`](../sysml-api/architecture/operational/activities/memo_activities.md#operativeaction) | An action used as a step in a scenario, such as attaching a probe. |
-| [`WorkflowResource`](../sysml-api/architecture/operational/workflows/memo_workflows.md#workflowresource) | Equipment, materials, information or space used by a workflow's actions. |
-| [`TaskDifficultyAssessment`](../sysml-api/architecture/operational/activities/memo_activities.md#taskdifficultyassessment) | An assessment of how hard a task is for particular users in a stated environment. |
-| [`ProbabilityValue`](../sysml-api/architecture/operational/activities/memo_activities.md#probabilityvalue) | A probability between zero and one. |
+| Element | What it is | Declaration |
+| --- | --- | --- |
+| [`OperativeAction`](#operativeaction) | An action used as a step in a scenario, such as attaching a probe. | [API](../sysml-api/architecture/operational/activities/memo_activities.md#operativeaction) |
+| [`WorkflowResource`](#workflowresource) | Equipment, materials, information or space used by a workflow's actions. | [API](../sysml-api/architecture/operational/workflows/memo_workflows.md#workflowresource) |
+| [`TaskDifficultyAssessment`](#taskdifficultyassessment) | An assessment of how hard a task is for particular users in a stated environment. | [API](../sysml-api/architecture/operational/activities/memo_activities.md#taskdifficultyassessment) |
+| [`ProbabilityValue`](#probabilityvalue) | A probability between zero and one. | [API](../sysml-api/architecture/operational/activities/memo_activities.md#probabilityvalue) |
 
 ### Participants
 
-| Element | What it is |
-| --- | --- |
-| [`OperationalEntity`](../sysml-api/architecture/operational/structure/memo_operational.md#operationalentity) | An organization, team, external system or device represented in the operational model. |
-| [`OperationalParticipant`](../sysml-api/architecture/operational/context/actors/memo_actors.md#operationalparticipant) | The abstract base for people and non-human participants in a use case. |
-| [`User`](../sysml-api/architecture/operational/context/actors/memo_actors.md#user) | A person who uses the device, with their role, training and user characteristics. |
-| [`MemoActor`](../sysml-api/architecture/operational/context/actors/memo_actors.md#memoactor) | A non-human participant in a use case, such as another device or an external system. |
+| Element | What it is | Declaration |
+| --- | --- | --- |
+| [`OperationalEntity`](#operationalentity) | An organization, team, external system or device represented in the operational model. | [API](../sysml-api/architecture/operational/structure/memo_operational.md#operationalentity) |
+| [`OperationalParticipant`](#operationalparticipant) | The abstract base for people and non-human participants in a use case. | [API](../sysml-api/architecture/operational/context/actors/memo_actors.md#operationalparticipant) |
+| [`User`](#user) | A person who uses the device, with their role, training and user characteristics. | [API](../sysml-api/architecture/operational/context/actors/memo_actors.md#user) |
+| [`MemoActor`](#memoactor) | A non-human participant in a use case, such as another device or an external system. | [API](../sysml-api/architecture/operational/context/actors/memo_actors.md#memoactor) |
 
 ### Context and environment
 
-| Element | What it is |
-| --- | --- |
-| [`UseContext`](../sysml-api/architecture/operational/context/use_context/memo_use_context.md#usecontext) | Where the device is used, which jurisdiction applies, and whether it connects to other systems. |
-| [`UseEnvironment`](../sysml-api/architecture/operational/context/use_context/memo_use_context.md#useenvironment) | Physical conditions during use, such as lighting, noise, temperature and movement. |
+| Element | What it is | Declaration |
+| --- | --- | --- |
+| [`UseContext`](#usecontext) | Where the device is used, which jurisdiction applies, and whether it connects to other systems. | [API](../sysml-api/architecture/operational/context/use_context/memo_use_context.md#usecontext) |
+| [`UseEnvironment`](#useenvironment) | Physical conditions during use, such as lighting, noise, temperature and movement. | [API](../sysml-api/architecture/operational/context/use_context/memo_use_context.md#useenvironment) |
 
 ### Intended use and capabilities
 
-| Element | What it is |
-| --- | --- |
-| [`IntendedUse`](../sysml-api/architecture/operational/structure/memo_operational.md#intendeduse) | What the device is intended to do, for which patients, and under what conditions. |
-| [`OperationalCapability`](../sysml-api/architecture/operational/structure/memo_operational.md#operationalcapability) | An ability the device or care team needs to provide, such as detecting a change in patient condition. |
+| Element | What it is | Declaration |
+| --- | --- | --- |
+| [`IntendedUse`](#intendeduse) | What the device is intended to do, for which patients, and under what conditions. | [API](../sysml-api/architecture/operational/structure/memo_operational.md#intendeduse) |
+| [`OperationalCapability`](#operationalcapability) | An ability the device or care team needs to provide, such as detecting a change in patient condition. | [API](../sysml-api/architecture/operational/structure/memo_operational.md#operationalcapability) |
 
 ### Calculations
 
-| Element | What it is |
-| --- | --- |
-| [`ActivitiesOf`](../sysml-api/architecture/operational/rollups/memo_rollups.md#activitiesof) | Lists operational actions within a behavior. Stops at system functions. |
-| [`ActivityCost`](../sysml-api/architecture/operational/rollups/memo_rollups.md#activitycost) | Calculates an action's cost from duration, resource cost rates and per-use costs. |
-| [`ScenarioCost`](../sysml-api/architecture/operational/rollups/memo_rollups.md#scenariocost) | Adds the costs of a scenario's actions. |
-| [`FinishTime`](../sysml-api/architecture/operational/rollups/memo_rollups.md#finishtime) | Calculates when an action finishes, using its duration and the finish times of preceding actions. |
-| [`ScenarioDuration`](../sysml-api/architecture/operational/rollups/memo_rollups.md#scenarioduration) | Calculates how long a scenario takes, accounting for parallel actions. |
-| [`ScenarioSuccess`](../sysml-api/architecture/operational/rollups/memo_rollups.md#scenariosuccess) | Calculates planned scenario success by multiplying its actions' success probabilities. |
-| [`ScenarioWeight`](../sysml-api/architecture/operational/rollups/memo_rollups.md#scenarioweight) | Returns one for a nominal scenario or the recorded likelihood for an alternate scenario. |
-| [`ProcedureCost`](../sysml-api/architecture/operational/rollups/memo_rollups.md#procedurecost) | Adds weighted scenario costs and any per-procedure cost. |
-| [`ProcedureDuration`](../sysml-api/architecture/operational/rollups/memo_rollups.md#procedureduration) | Adds scenario durations multiplied by their scenario weights. |
-| [`HighDemandCount`](../sysml-api/architecture/operational/rollups/memo_rollups.md#highdemandcount) | Counts task assessments rated high or extreme. |
-| [`HighestDemand`](../sysml-api/architecture/operational/rollups/memo_rollups.md#highestdemand) | Returns the highest difficulty rating in a set of task assessments. |
+| Element | What it is | Declaration |
+| --- | --- | --- |
+| [`ActivitiesOf`](#activitiesof) | Lists operational actions within a behavior. Stops at system functions. | [API](../sysml-api/architecture/operational/rollups/memo_rollups.md#activitiesof) |
+| [`ActivityCost`](#activitycost) | Calculates an action's cost from duration, resource cost rates and per-use costs. | [API](../sysml-api/architecture/operational/rollups/memo_rollups.md#activitycost) |
+| [`ScenarioCost`](#scenariocost) | Adds the costs of a scenario's actions. | [API](../sysml-api/architecture/operational/rollups/memo_rollups.md#scenariocost) |
+| [`FinishTime`](#finishtime) | Calculates when an action finishes, using its duration and the finish times of preceding actions. | [API](../sysml-api/architecture/operational/rollups/memo_rollups.md#finishtime) |
+| [`ScenarioDuration`](#scenarioduration) | Calculates how long a scenario takes, accounting for parallel actions. | [API](../sysml-api/architecture/operational/rollups/memo_rollups.md#scenarioduration) |
+| [`ScenarioSuccess`](#scenariosuccess) | Calculates planned scenario success by multiplying its actions' success probabilities. | [API](../sysml-api/architecture/operational/rollups/memo_rollups.md#scenariosuccess) |
+| [`ScenarioWeight`](#scenarioweight) | Returns one for a nominal scenario or the recorded likelihood for an alternate scenario. | [API](../sysml-api/architecture/operational/rollups/memo_rollups.md#scenarioweight) |
+| [`ProcedureCost`](#procedurecost) | Adds weighted scenario costs and any per-procedure cost. | [API](../sysml-api/architecture/operational/rollups/memo_rollups.md#procedurecost) |
+| [`ProcedureDuration`](#procedureduration) | Adds scenario durations multiplied by their scenario weights. | [API](../sysml-api/architecture/operational/rollups/memo_rollups.md#procedureduration) |
+| [`HighDemandCount`](#highdemandcount) | Counts task assessments rated high or extreme. | [API](../sysml-api/architecture/operational/rollups/memo_rollups.md#highdemandcount) |
+| [`HighestDemand`](#highestdemand) | Returns the highest difficulty rating in a set of task assessments. | [API](../sysml-api/architecture/operational/rollups/memo_rollups.md#highestdemand) |
 
 ### Architecture-description records
 
-| Element | What it is |
-| --- | --- |
-| [`ArchitectureDescription`](../sysml-api/architecture/operational/context/stakeholders/memo_stakeholders.md#architecturedescription) | Records what an architecture description covers and who it is for. |
-| [`ModelKind`](../sysml-api/architecture/operational/context/stakeholders/memo_stakeholders.md#modelkind) | Records the conventions used to build and interpret a type of model. |
-| [`CorrespondenceRule`](../sysml-api/architecture/operational/context/stakeholders/memo_stakeholders.md#correspondencerule) | States what must agree between models or views. |
+| Element | What it is | Declaration |
+| --- | --- | --- |
+| [`ArchitectureDescription`](#architecturedescription) | Records what an architecture description covers and who it is for. | [API](../sysml-api/architecture/operational/context/stakeholders/memo_stakeholders.md#architecturedescription) |
+| [`ModelKind`](#modelkind) | Records the conventions used to build and interpret a type of model. | [API](../sysml-api/architecture/operational/context/stakeholders/memo_stakeholders.md#modelkind) |
+| [`CorrespondenceRule`](#correspondencerule) | States what must agree between models or views. | [API](../sysml-api/architecture/operational/context/stakeholders/memo_stakeholders.md#correspondencerule) |
 
 The [SysML API](../sysml-api/index.md) also lists relationship definitions and enumeration values.
 <!-- element-reference:end -->

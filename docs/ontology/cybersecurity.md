@@ -13,42 +13,42 @@
 
 ### Assets, exposure and trust
 
-| Element | Description |
-| --- | --- |
-| [`CybersecurityAsset`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cybersecurityasset) | Information or a capability needing protection, with ownership and confidentiality, integrity and availability needs. |
-| [`AttackSurface`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#attacksurface) | An exposed entry point, its reachability and the expected authentication. |
-| [`TrustBoundary`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#trustboundary) | A boundary across which trust assumptions or access constraints change. |
-| [`SecurityProperty`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityproperty) | A property the security design is intended to preserve. |
-| [`CybersecurityAssumption`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cybersecurityassumption) | A security premise with the context in which it is considered valid. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`CybersecurityAsset`](#cybersecurityasset) | Information or a capability needing protection, with ownership and confidentiality, integrity and availability needs. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cybersecurityasset) |
+| [`AttackSurface`](#attacksurface) | An exposed entry point, its reachability and the expected authentication. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#attacksurface) |
+| [`TrustBoundary`](#trustboundary) | A boundary across which trust assumptions or access constraints change. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#trustboundary) |
+| [`SecurityProperty`](#securityproperty) | A property the security design is intended to preserve. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityproperty) |
+| [`CybersecurityAssumption`](#cybersecurityassumption) | A security premise with the context in which it is considered valid. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cybersecurityassumption) |
 
 ### Threats and attack paths
 
-| Element | Description |
-| --- | --- |
-| [`Threat`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#threat) | A potential adverse action or circumstance, with its source, vector and preconditions. |
-| [`Vulnerability`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#vulnerability) | An exploitable weakness, with affected elements, discovery information and disposition. |
-| [`ThreatActor`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#threatactor) | An actor's capabilities and motivation relevant to an attack. |
-| [`AttackTechnique`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#attacktechnique) | A reusable attack technique or reference to an external technique catalog. |
-| [`AttackPath`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#attackpath) | An ordered operational scenario describing how an attack can proceed. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`Threat`](#threat) | A potential adverse action or circumstance, with its source, vector and preconditions. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#threat) |
+| [`Vulnerability`](#vulnerability) | An exploitable weakness, with affected elements, discovery information and disposition. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#vulnerability) |
+| [`ThreatActor`](#threatactor) | An actor's capabilities and motivation relevant to an attack. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#threatactor) |
+| [`AttackTechnique`](#attacktechnique) | A reusable attack technique or reference to an external technique catalog. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#attacktechnique) |
+| [`AttackPath`](#attackpath) | An ordered operational scenario describing how an attack can proceed. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#attackpath) |
 
 ### Consequences, requirements and controls
 
-| Element | Description |
-| --- | --- |
-| [`CyberHazard`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cyberhazard) | A hazard with security-related safety, privacy or operational consequences. |
-| [`CyberRisk`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cyberrisk) | A risk evaluation carrying security-specific estimation information such as exploitability and attack complexity. |
-| [`SecurityRequirement`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityrequirement) | A testable design obligation with a security objective. |
-| [`CyberMitigation`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cybermitigation) | A risk control specialized for a security mechanism, hardening scope and verification expectation. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`CyberHazard`](#cyberhazard) | A hazard with security-related safety, privacy or operational consequences. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cyberhazard) |
+| [`CyberRisk`](#cyberrisk) | A risk evaluation carrying security-specific estimation information such as exploitability and attack complexity. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cyberrisk) |
+| [`SecurityRequirement`](#securityrequirement) | A testable design obligation with a security objective. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityrequirement) |
+| [`CyberMitigation`](#cybermitigation) | A risk control specialized for a security mechanism, hardening scope and verification expectation. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cybermitigation) |
 
 ### Assessment and ongoing response
 
-| Element | Description |
-| --- | --- |
-| [`CyberRiskAssessment`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cyberriskassessment) | The scope and stage of an assessment relating assets, threats, weaknesses and risk evaluations. |
-| [`SecurityAssessmentCase`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityassessmentcase) | A planned assessment of a security claim, including its method and acceptance criteria. |
-| [`SecurityFinding`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityfinding) | An assessment observation with an affected weakness and status or disposition. |
-| [`SecurityAssessmentReport`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityassessmentreport) | A report of assessment scope and conclusions supported by cases and findings. |
-| [`PostmarketProcess`](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#postmarketprocess) | A reusable process for monitoring and responding to post-release security findings. |
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`CyberRiskAssessment`](#cyberriskassessment) | The scope and stage of an assessment relating assets, threats, weaknesses and risk evaluations. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cyberriskassessment) |
+| [`SecurityAssessmentCase`](#securityassessmentcase) | A planned assessment of a security claim, including its method and acceptance criteria. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityassessmentcase) |
+| [`SecurityFinding`](#securityfinding) | An assessment observation with an affected weakness and status or disposition. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityfinding) |
+| [`SecurityAssessmentReport`](#securityassessmentreport) | A report of assessment scope and conclusions supported by cases and findings. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityassessmentreport) |
+| [`PostmarketProcess`](#postmarketprocess) | A reusable process for monitoring and responding to post-release security findings. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#postmarketprocess) |
 
 The [SysML API](../sysml-api/index.md) also lists relationship definitions and enumeration values.
 <!-- element-reference:end -->

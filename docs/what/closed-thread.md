@@ -23,7 +23,7 @@ The verification case `vcLockout` (`VER-002`) specifies a test with the acceptan
 
 ## What model validation checks
 
-`memo validate` evaluates the selected model rules. A rule can report a missing relationship or required property, such as a control without verification. Such a check establishes only the condition encoded by that rule. It does not execute the bolus behavior or establish that the lockout prevents a dose.
+consistency checking evaluates the selected model rules. A rule can report a missing relationship or required property, such as a control without verification. Such a check establishes only the condition encoded by that rule. It does not execute the bolus behavior or establish that the lockout prevents a dose.
 
 The [rules reference](../reference/areas/rules.md) describes the available rule groups. The project methodology and rule policies determine which checks apply to a model.
 

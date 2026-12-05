@@ -322,34 +322,17 @@
   outline: none;
   transform: scale(1.01);
 }
-.memo-image-dialog {
-  width: min(96vw, 1500px);
-  max-width: none;
-  max-height: 94vh;
-  margin: auto;
-  padding: 0;
-  border: 0;
-  border-radius: 16px;
-  background: transparent;
-  box-shadow: 0 24px 70px rgba(0, 0, 0, .42);
-}
-.memo-image-dialog::backdrop { background: rgba(3, 18, 31, .74); }
-.memo-image-dialog__content { position: relative; padding: 0.6rem; background: var(--memo-paper); }
-.memo-image-dialog img { display: block; width: 100%; max-height: calc(94vh - 1.2rem); object-fit: contain; }
-.memo-image-dialog button {
-  position: absolute;
-  top: 0.9rem;
-  right: 0.9rem;
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 0;
-  border-radius: 50%;
-  background: var(--memo-night);
-  color: #fff;
-  cursor: pointer;
-  font-size: 1.45rem;
-  line-height: 1;
-}
+.memo-image-dialog { width: min(96vw, 1500px); max-width: none; height: 94vh; max-height: 94vh; margin: auto; padding: .6rem; border: 0; border-radius: 12px; background: var(--memo-paper); color: var(--memo-ink); box-shadow: 0 24px 70px rgba(0,0,0,.42); }
+.memo-image-dialog::backdrop { background: rgba(3,18,31,.74); }
+.memo-image-dialog__toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.memo-image-dialog__toolbar button, .memo-image-dialog__toolbar a { border: 1px solid var(--memo-line); border-radius: 5px; padding: .35rem .65rem; cursor: pointer; background: var(--memo-paper); color: var(--memo-ink); font: inherit; }
+.memo-image-dialog__toolbar [data-action="close"] { margin-left: auto; }
+.memo-image-dialog__toolbar output { min-width: 3.5rem; text-align: center; }
+.memo-image-dialog__hint { font-size: .7rem; margin: .4rem 0; }
+.memo-image-dialog__viewport { height: calc(100% - 5rem); overflow: auto; cursor: grab; background: #fff; }
+.memo-image-dialog__viewport.is-panning { cursor: grabbing; }
+.memo-image-dialog__viewport img { display: block; max-width: none; max-height: none; height: auto; margin: 0; user-select: none; }
+.memo-image-dialog button:focus-visible, .memo-image-dialog a:focus-visible, .memo-image-dialog__viewport:focus-visible { outline: 3px solid #267bba; outline-offset: 2px; }
 .memo-card-teal { border-color: #9bded5; background: var(--memo-teal-soft); }
 .memo-card-blue { border-color: #cce2f6; background: var(--memo-blue-soft); }
 .memo-card-purple { border-color: #ddd5f6; background: var(--memo-purple-soft); }
@@ -952,3 +935,5 @@
   border-radius: 3px;
   vertical-align: -0.05em;
 }
+
+.md-content a[role="button"]:focus-visible img { outline: 3px solid #267bba; outline-offset: 2px; }

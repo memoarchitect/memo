@@ -118,7 +118,7 @@ Add the package to the project's entrypoint, `model/methodology/project.sysml`:
 ```
 
 A package the entrypoint does not import is only partly checked by
-`memo validate`.
+consistency checking.
 
 ## The functional-flow file so far
 
