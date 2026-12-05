@@ -1,39 +1,41 @@
 # Messaging extension
 
+<!-- layer-element-overview:start -->
+[![All definitions in the messaging extension, grouped by purpose, with their SysML kinds and parent types.](../../assets/ontology/elements-extension-messaging.svg){ .memo-presentation-graphic }](../../assets/ontology/elements-extension-messaging.svg)
+
+[How to read the diagrams](../foundations/index.md#how-to-read-the-figures). Dashed cards show parent types defined outside the group. Each card names its direct parents.
+
+[Open the diagram](../../assets/ontology/elements-extension-messaging.svg) · [Download the editable diagrams](../../assets/ontology/extension-element-overviews.drawio)
+<!-- layer-element-overview:end -->
+
+<!-- element-reference:start -->
+## Element reference
+
+### Payloads and delivery guarantees
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| <span id="messagingmessage"></span>[`MessagingMessage`](#messagingmessage) | A message payload with a stated message schema. | [API](../../sysml-api/extensions/messaging/src/messaging_extension.md#messagingmessage) |
+| <span id="messagingdeliverykind"></span>[`MessagingDeliveryKind`](#messagingdeliverykind) | Delivery guarantees: atMostOnce, atLeastOnce or exactlyOnce. | [API](../../sysml-api/extensions/messaging/src/messaging_extension.md#messagingdeliverykind) |
+
+### Communication endpoints and topic interfaces
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| <span id="messagingpublisher"></span>[`MessagingPublisher`](#messagingpublisher) | An output endpoint with a payload, topic reference, delivery guarantee and publication rate. | [API](../../sysml-api/extensions/messaging/src/messaging_extension.md#messagingpublisher) |
+| <span id="messagingsubscriber"></span>[`MessagingSubscriber`](#messagingsubscriber) | An input endpoint with a payload, topic reference, delivery guarantee and loss behavior. | [API](../../sysml-api/extensions/messaging/src/messaging_extension.md#messagingsubscriber) |
+| <span id="messagingtopicinterface"></span>[`MessagingTopicInterface`](#messagingtopicinterface) | An interface connecting a publisher to a subscriber with a message flow. | [API](../../sysml-api/extensions/messaging/src/messaging_extension.md#messagingtopicinterface) |
+
+### Brokers
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| <span id="messagingbroker"></span>[`MessagingBroker`](#messagingbroker) | A message broker component with its product name and persistence setting. | [API](../../sysml-api/extensions/messaging/src/messaging_extension.md#messagingbroker) |
+
+The [SysML reference](../../sysml-api/index.md) lists each definition’s direct and inherited features, including its parent types.
+<!-- element-reference:end -->
+
 Use the Messaging extension for communication through topics and message payloads. Publishers and subscribers are port definitions, messages are item definitions, and a topic interface connects the endpoints. The definitions do not assume a particular messaging protocol.
-
-## Elements added by this extension
-
-### Values
-
-| Definition | Parent | What it represents |
-| --- | --- | --- |
-| <span id="messagingdeliverykind"></span>[`MessagingDeliveryKind`](../../sysml-api/extensions/messaging/src/messaging_extension.md#messagingdeliverykind) | Native SysML | Delivery guarantees: atMostOnce, atLeastOnce or exactlyOnce. |
-
-### Messages
-
-| Definition | Parent | What it represents |
-| --- | --- | --- |
-| <span id="messagingmessage"></span>[`MessagingMessage`](../../sysml-api/extensions/messaging/src/messaging_extension.md#messagingmessage) | `DataItem` | A message payload with a stated message schema. |
-
-### Ports
-
-| Definition | Parent | What it represents |
-| --- | --- | --- |
-| <span id="messagingpublisher"></span>[`MessagingPublisher`](../../sysml-api/extensions/messaging/src/messaging_extension.md#messagingpublisher) | `SoftwarePort` | An output endpoint with a payload, topic reference, delivery guarantee and publication rate. |
-| <span id="messagingsubscriber"></span>[`MessagingSubscriber`](../../sysml-api/extensions/messaging/src/messaging_extension.md#messagingsubscriber) | `SoftwarePort` | An input endpoint with a payload, topic reference, delivery guarantee and loss behavior. |
-
-### Interfaces
-
-| Definition | Parent | What it represents |
-| --- | --- | --- |
-| <span id="messagingtopicinterface"></span>[`MessagingTopicInterface`](../../sysml-api/extensions/messaging/src/messaging_extension.md#messagingtopicinterface) | `SoftwareInterface` | An interface connecting a publisher to a subscriber with a message flow. |
-
-### Parts
-
-| Definition | Parent | What it represents |
-| --- | --- | --- |
-| <span id="messagingbroker"></span>[`MessagingBroker`](../../sysml-api/extensions/messaging/src/messaging_extension.md#messagingbroker) | `SoftwareComponent` | A message broker component with its product name and persistence setting. |
 
 ## Import the extension
 

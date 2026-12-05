@@ -1,68 +1,85 @@
 # ROS 2 extension
 
+<!-- layer-element-overview:start -->
+[![All definitions in the ros extension, grouped by purpose, with their SysML kinds and parent types.](../../assets/ontology/elements-extension-ros.svg){ .memo-presentation-graphic }](../../assets/ontology/elements-extension-ros.svg)
+
+[How to read the diagrams](../foundations/index.md#how-to-read-the-figures). Dashed cards show parent types defined outside the group. Each card names its direct parents.
+
+[Open the diagram](../../assets/ontology/elements-extension-ros.svg) · [Download the editable diagrams](../../assets/ontology/extension-element-overviews.drawio)
+<!-- layer-element-overview:end -->
+
+<!-- element-reference:start -->
+## Element reference
+
+### Nodes and messages
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| <span id="rosnode"></span>[`RosNode`](#rosnode) | A ROS software component with its node namespace, lifecycle setting and executor model. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#rosnode) |
+| <span id="rosmessage"></span>[`RosMessage`](#rosmessage) | Abstract parent for ROS message definitions, with the ROS type name. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#rosmessage) |
+
+### Topics
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| <span id="rospublisher"></span>[`RosPublisher`](#rospublisher) | A topic publisher that states the quality of service it offers. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#rospublisher) |
+| <span id="rossubscriber"></span>[`RosSubscriber`](#rossubscriber) | A topic subscriber that states the quality of service it requests. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#rossubscriber) |
+| <span id="rostopicinterface"></span>[`RosTopicInterface`](#rostopicinterface) | A topic connection between a ROS publisher and subscriber. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#rostopicinterface) |
+
+### Services
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| <span id="rosservicerequest"></span>[`RosServiceRequest`](#rosservicerequest) | Abstract payload type for a service request. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#rosservicerequest) |
+| <span id="rosserviceresponse"></span>[`RosServiceResponse`](#rosserviceresponse) | Abstract payload type for the corresponding service response. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#rosserviceresponse) |
+| <span id="rosserviceclient"></span>[`RosServiceClient`](#rosserviceclient) | The endpoint that sends a service request and receives a response. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#rosserviceclient) |
+| <span id="rosserviceserver"></span>[`RosServiceServer`](#rosserviceserver) | The endpoint that receives a service request and returns a response. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#rosserviceserver) |
+| <span id="rosserviceinterface"></span>[`RosServiceInterface`](#rosserviceinterface) | An interface carrying the request and response between a service client and server. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#rosserviceinterface) |
+
+### Actions
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| <span id="rosactiongoal"></span>[`RosActionGoal`](#rosactiongoal) | Abstract payload type for an action goal sent by a client. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#rosactiongoal) |
+| <span id="rosactionacceptance"></span>[`RosActionAcceptance`](#rosactionacceptance) | Abstract payload type for the server response that accepts or rejects a goal. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#rosactionacceptance) |
+| <span id="rosactionfeedback"></span>[`RosActionFeedback`](#rosactionfeedback) | Abstract payload type for progress feedback from an action server. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#rosactionfeedback) |
+| <span id="rosactionresult"></span>[`RosActionResult`](#rosactionresult) | Abstract payload type for the outcome of an action. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#rosactionresult) |
+| <span id="rosactioncancel"></span>[`RosActionCancel`](#rosactioncancel) | Abstract payload type for a request to cancel an action. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#rosactioncancel) |
+| <span id="rosactionstatus"></span>[`RosActionStatus`](#rosactionstatus) | Abstract payload type for an action status report. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#rosactionstatus) |
+| <span id="rosactionclient"></span>[`RosActionClient`](#rosactionclient) | An endpoint that sends goals and cancellation requests, and receives acceptance, feedback, results and status. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#rosactionclient) |
+| <span id="rosactionserver"></span>[`RosActionServer`](#rosactionserver) | An endpoint that receives goals and cancellation requests, and sends acceptance, feedback, results and status. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#rosactionserver) |
+| <span id="rosactioninterface"></span>[`RosActionInterface`](#rosactioninterface) | An interface carrying the six action message families between a client and server. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#rosactioninterface) |
+
+### Action execution states
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| <span id="rosactionexecution"></span>[`RosActionExecution`](#rosactionexecution) | Abstract parent for the execution states of a ROS action. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#rosactionexecution) |
+| <span id="rosactionaccepted"></span>[`RosActionAccepted`](#rosactionaccepted) | The state in which the server has accepted the goal. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#rosactionaccepted) |
+| <span id="rosactionexecuting"></span>[`RosActionExecuting`](#rosactionexecuting) | The state in which the server is performing the action. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#rosactionexecuting) |
+| <span id="rosactioncanceling"></span>[`RosActionCanceling`](#rosactioncanceling) | The state in which cancellation is in progress. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#rosactioncanceling) |
+| <span id="rosactionsucceeded"></span>[`RosActionSucceeded`](#rosactionsucceeded) | The terminal state for successful completion. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#rosactionsucceeded) |
+| <span id="rosactioncanceled"></span>[`RosActionCanceled`](#rosactioncanceled) | The terminal state for a canceled action. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#rosactioncanceled) |
+| <span id="rosactionaborted"></span>[`RosActionAborted`](#rosactionaborted) | The terminal state for an action that the server aborted. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#rosactionaborted) |
+
+### Quality of service
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| <span id="rosdurabilitykind"></span>[`RosDurabilityKind`](#rosdurabilitykind) | ROS durability values: volatile or transientLocal. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#rosdurabilitykind) |
+| <span id="rosqosprofile"></span>[`RosQosProfile`](#rosqosprofile) | A quality-of-service value containing durability, deadline, liveliness lease and history depth. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#rosqosprofile) |
+
+### Deployment
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| <span id="roscontainerimage"></span>[`RosContainerImage`](#roscontainerimage) | A container image that also records the ROS distribution and workspace overlay. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#roscontainerimage) |
+| <span id="roscontainerruntime"></span>[`RosContainerRuntime`](#roscontainerruntime) | A container runtime that also records the ROS distribution, middleware implementation and domain identifier. | [API](../../sysml-api/extensions/ros/src/ros_extension.md#roscontainerruntime) |
+
+The [SysML reference](../../sysml-api/index.md) lists each definition’s direct and inherited features, including its parent types.
+<!-- element-reference:end -->
+
 Use the ROS extension when the software design needs ROS nodes, topics, services, actions or ROS deployment settings. It specializes the base ontology, Messaging and Containers. It describes these elements in SysML; it does not generate ROS code or configure a running system.
-
-## Elements added by this extension
-
-### Values
-
-| Definition | Parent | What it represents |
-| --- | --- | --- |
-| <span id="rosdurabilitykind"></span>[`RosDurabilityKind`](../../sysml-api/extensions/ros/src/ros_extension.md#rosdurabilitykind) | Native SysML | ROS durability values: volatile or transientLocal. |
-| <span id="rosqosprofile"></span>[`RosQosProfile`](../../sysml-api/extensions/ros/src/ros_extension.md#rosqosprofile) | Native SysML | A quality-of-service value containing durability, deadline, liveliness lease and history depth. |
-
-### Parts
-
-| Definition | Parent | What it represents |
-| --- | --- | --- |
-| <span id="rosnode"></span>[`RosNode`](../../sysml-api/extensions/ros/src/ros_extension.md#rosnode) | `SoftwareComponent` | A ROS software component with its node namespace, lifecycle setting and executor model. |
-| <span id="roscontainerimage"></span>[`RosContainerImage`](../../sysml-api/extensions/ros/src/ros_extension.md#roscontainerimage) | `ContainerImage` | A container image that also records the ROS distribution and workspace overlay. |
-| <span id="roscontainerruntime"></span>[`RosContainerRuntime`](../../sysml-api/extensions/ros/src/ros_extension.md#roscontainerruntime) | `ContainerRuntime` | A container runtime that also records the ROS distribution, middleware implementation and domain identifier. |
-
-### Messages
-
-| Definition | Parent | What it represents |
-| --- | --- | --- |
-| <span id="rosmessage"></span>[`RosMessage`](../../sysml-api/extensions/ros/src/ros_extension.md#rosmessage) (abstract) | `MessagingMessage` | Abstract parent for ROS message definitions, with the ROS type name. |
-| <span id="rosservicerequest"></span>[`RosServiceRequest`](../../sysml-api/extensions/ros/src/ros_extension.md#rosservicerequest) (abstract) | `RosMessage` | Abstract payload type for a service request. |
-| <span id="rosserviceresponse"></span>[`RosServiceResponse`](../../sysml-api/extensions/ros/src/ros_extension.md#rosserviceresponse) (abstract) | `RosMessage` | Abstract payload type for the corresponding service response. |
-| <span id="rosactiongoal"></span>[`RosActionGoal`](../../sysml-api/extensions/ros/src/ros_extension.md#rosactiongoal) (abstract) | `RosMessage` | Abstract payload type for an action goal sent by a client. |
-| <span id="rosactionacceptance"></span>[`RosActionAcceptance`](../../sysml-api/extensions/ros/src/ros_extension.md#rosactionacceptance) (abstract) | `RosMessage` | Abstract payload type for the server response that accepts or rejects a goal. |
-| <span id="rosactionfeedback"></span>[`RosActionFeedback`](../../sysml-api/extensions/ros/src/ros_extension.md#rosactionfeedback) (abstract) | `RosMessage` | Abstract payload type for progress feedback from an action server. |
-| <span id="rosactionresult"></span>[`RosActionResult`](../../sysml-api/extensions/ros/src/ros_extension.md#rosactionresult) (abstract) | `RosMessage` | Abstract payload type for the outcome of an action. |
-| <span id="rosactioncancel"></span>[`RosActionCancel`](../../sysml-api/extensions/ros/src/ros_extension.md#rosactioncancel) (abstract) | `RosMessage` | Abstract payload type for a request to cancel an action. |
-| <span id="rosactionstatus"></span>[`RosActionStatus`](../../sysml-api/extensions/ros/src/ros_extension.md#rosactionstatus) (abstract) | `RosMessage` | Abstract payload type for an action status report. |
-
-### Ports
-
-| Definition | Parent | What it represents |
-| --- | --- | --- |
-| <span id="rospublisher"></span>[`RosPublisher`](../../sysml-api/extensions/ros/src/ros_extension.md#rospublisher) | `MessagingPublisher` | A topic publisher that states the quality of service it offers. |
-| <span id="rossubscriber"></span>[`RosSubscriber`](../../sysml-api/extensions/ros/src/ros_extension.md#rossubscriber) | `MessagingSubscriber` | A topic subscriber that states the quality of service it requests. |
-| <span id="rosserviceclient"></span>[`RosServiceClient`](../../sysml-api/extensions/ros/src/ros_extension.md#rosserviceclient) | `SoftwarePort` | The endpoint that sends a service request and receives a response. |
-| <span id="rosserviceserver"></span>[`RosServiceServer`](../../sysml-api/extensions/ros/src/ros_extension.md#rosserviceserver) | `SoftwarePort` | The endpoint that receives a service request and returns a response. |
-| <span id="rosactionclient"></span>[`RosActionClient`](../../sysml-api/extensions/ros/src/ros_extension.md#rosactionclient) | `SoftwarePort` | An endpoint that sends goals and cancellation requests, and receives acceptance, feedback, results and status. |
-| <span id="rosactionserver"></span>[`RosActionServer`](../../sysml-api/extensions/ros/src/ros_extension.md#rosactionserver) | `SoftwarePort` | An endpoint that receives goals and cancellation requests, and sends acceptance, feedback, results and status. |
-
-### Interfaces
-
-| Definition | Parent | What it represents |
-| --- | --- | --- |
-| <span id="rostopicinterface"></span>[`RosTopicInterface`](../../sysml-api/extensions/ros/src/ros_extension.md#rostopicinterface) | `MessagingTopicInterface` | A topic connection between a ROS publisher and subscriber. |
-| <span id="rosserviceinterface"></span>[`RosServiceInterface`](../../sysml-api/extensions/ros/src/ros_extension.md#rosserviceinterface) | `SoftwareInterface` | An interface carrying the request and response between a service client and server. |
-| <span id="rosactioninterface"></span>[`RosActionInterface`](../../sysml-api/extensions/ros/src/ros_extension.md#rosactioninterface) | `SoftwareInterface` | An interface carrying the six action message families between a client and server. |
-
-### Execution states
-
-| Definition | Parent | What it represents |
-| --- | --- | --- |
-| <span id="rosactionexecution"></span>[`RosActionExecution`](../../sysml-api/extensions/ros/src/ros_extension.md#rosactionexecution) (abstract) | `MemoState` | Abstract parent for the execution states of a ROS action. |
-| <span id="rosactionaccepted"></span>[`RosActionAccepted`](../../sysml-api/extensions/ros/src/ros_extension.md#rosactionaccepted) | `RosActionExecution` | The state in which the server has accepted the goal. |
-| <span id="rosactionexecuting"></span>[`RosActionExecuting`](../../sysml-api/extensions/ros/src/ros_extension.md#rosactionexecuting) | `RosActionExecution` | The state in which the server is performing the action. |
-| <span id="rosactioncanceling"></span>[`RosActionCanceling`](../../sysml-api/extensions/ros/src/ros_extension.md#rosactioncanceling) | `RosActionExecution` | The state in which cancellation is in progress. |
-| <span id="rosactionsucceeded"></span>[`RosActionSucceeded`](../../sysml-api/extensions/ros/src/ros_extension.md#rosactionsucceeded) | `RosActionExecution` | The terminal state for successful completion. |
-| <span id="rosactioncanceled"></span>[`RosActionCanceled`](../../sysml-api/extensions/ros/src/ros_extension.md#rosactioncanceled) | `RosActionExecution` | The terminal state for a canceled action. |
-| <span id="rosactionaborted"></span>[`RosActionAborted`](../../sysml-api/extensions/ros/src/ros_extension.md#rosactionaborted) | `RosActionExecution` | The terminal state for an action that the server aborted. |
 
 ## Import the extension
 

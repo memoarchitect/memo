@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { root, byName, declarationRecords } from './lib/sysml-source.mjs';
+import { sectionFor } from './lib/reference-sections.mjs';
 
 const slugs = ['operational', 'functional', 'logical', 'implementation', 'realization',
   'requirements', 'safety-risk', 'cybersecurity', 'human-factors', 'verification-validation'];
@@ -17,8 +18,13 @@ const wrap = (value, limit = 45) => {
   }
   return lines;
 };
-const pages = slugs.map((slug, index) => {
-  const page = readFileSync(join(root, `docs/ontology/${slug}.md`), 'utf8');
+const extensions = ['clinical', 'anatomy', 'aadl', 'cloud', 'container', 'messaging', 'ros'];
+const pageSpecs = [
+  ...slugs.map((slug, index) => ({slug, index, path: `docs/ontology/${slug}.md`, extension: false})),
+  ...extensions.map((name) => ({slug: `extension-${name}`, name, path: `docs/ontology/extensions/${name}.md`, extension: true})),
+];
+const pages = pageSpecs.map(({slug, index, path, extension, name}) => {
+  const page = readFileSync(join(root, path), 'utf8');
   const title = page.match(/^# (.+)$/m)[1];
   const region = page.split('<!-- element-reference:start -->')[1]?.split('<!-- element-reference:end -->')[0];
   if (!region) throw new Error(`${slug}: missing element tables`);
@@ -26,13 +32,13 @@ const pages = slugs.map((slug, index) => {
   for (const line of region.split('\n')) {
     const heading = line.match(/^### (.+)$/);
     if (heading) groups.push({ title: heading[1], elements: [] });
-    const row = line.match(/^\| \[`([^`]+)`\]\(([^)]+)\)/);
+    const row = line.match(/^\| (?:<span id="[^"]+"><\/span>)?\[`([^`]+)`\]\(([^)]+)\)/);
     if (!row) continue;
     const element = byName.get(row[1]);
     if (!element) throw new Error(`${slug}: unknown element ${row[1]}`);
     if (!groups.length) throw new Error(`${slug}: ungrouped element ${row[1]}`);
-    const expected = `../sysml-api/${element.record.outputPath}#${element.name.toLowerCase()}`;
-    const sourceLink = line.match(/\]\((\.\.\/sysml-api\/[^)]+)\)/)?.[1];
+    const expected = `${extension ? '../..' : '..'}/sysml-api/${element.record.outputPath}#${element.name.toLowerCase()}`;
+    const sourceLink = line.match(/\]\((\.\.\/(?:\.\.\/)?sysml-api\/[^)]+)\)/)?.[1];
     if (sourceLink !== expected) throw new Error(`${slug}: incorrect source link for ${row[1]}: expected ${expected}`);
     groups.at(-1).elements.push(element);
   }
@@ -41,8 +47,8 @@ const pages = slugs.map((slug, index) => {
   const kinds = new Set(['part def', 'item def', 'action def', 'use case def',
     'requirement def', 'verification def', 'state def', 'port def', 'interface def',
     'flow def', 'constraint def', 'calc def', 'attribute def']);
-  const sourcePrefix = `${index < 5 ? 'architecture' : 'assurance'}/${slug.replaceAll('-', '_')}/`;
-  const expected = declarationRecords.filter((element) => kinds.has(element.kind)
+  const sourcePrefix = extension ? `extensions/${name}/src/` : `${index < 5 ? 'architecture' : 'assurance'}/${slug.replaceAll('-', '_')}/`;
+  const expected = declarationRecords.filter((element) => (extension || kinds.has(element.kind))
     && (element.record.relativeSource.startsWith(sourcePrefix)
       || (slug === 'logical' && element.record.relativeSource.startsWith('architecture/decisions/'))))
     .map((element) => element.name);
@@ -52,8 +58,8 @@ const pages = slugs.map((slug, index) => {
   const missing = expected.filter((name) => !names.includes(name));
   const extra = names.filter((name) => !expected.includes(name));
   if (missing.length || extra.length) throw new Error(`${slug}: inventory mismatch; missing ${missing}; extra ${extra}`);
-  return { slug, title, groups, count: names.length, color: index < 5 ? '#315f9b' : '#a54442',
-    fill: index < 5 ? '#e8f0fc' : '#fceeed', module: index < 5 ? 'Architecture' : 'Assurance' };
+  return { slug, title, groups, extension, count: names.length, color: extension || index < 5 ? '#315f9b' : '#a54442',
+    fill: extension || index < 5 ? '#e8f0fc' : '#fceeed', module: extension ? 'Optional extension' : index < 5 ? 'Architecture' : 'Assurance' };
 });
 
 const declaredParents = (element) => (element.signature.match(/(?:specializes|:>)\s+(.+)$/)?.[1] ?? '')
@@ -67,9 +73,10 @@ const abstractFill = '#fff2cc', abstractStroke = '#946200';
 const concreteFill = '#ffffff', concreteStroke = '#668099';
 const cardWidth = 320, width = 1140;
 mkdirSync(output, { recursive: true });
-const drawioPages = [];
+const drawioPages = [], extensionDrawioPages = [];
 for (const page of pages) {
-  const { title, slug, color, fill, groups, count, module } = page;
+  const { title, slug, color, fill, groups, count, module, extension } = page;
+  const moduleLabel = `${module}${extension ? '' : ' module'}`;
   const allNames = new Set(groups.flatMap((group) => group.elements.map((element) => element.name)));
   const groupOf = new Map(groups.flatMap((group) => group.elements.map((element) => [element.name, group.title])));
   let cursor = 164;
@@ -78,7 +85,7 @@ for (const page of pages) {
     const names = new Set(group.elements.map((element) => element.name));
     // Qualified standard-library names are never resolved as MEMO definitions.
     const referenceNames = [...new Set(group.elements.flatMap(declaredParents))]
-      .filter((name) => allNames.has(name) && !names.has(name));
+      .filter((name) => (allNames.has(name) || (extension && byName.has(name))) && !names.has(name));
     const nodes = [...referenceNames.map((name) => ({ element: byName.get(name), reference: true })),
       ...group.elements.map((element) => ({ element, reference: false }))];
     const byNodeName = new Map(nodes.map((node) => [node.element.name, node]));
@@ -116,7 +123,7 @@ for (const page of pages) {
       for (let i = 0; i < level.length; i += 3) {
         const row = level.slice(i, i + 3).map((node) => {
           const parents = declaredParents(node.element);
-          const parentLines = node.reference ? ['Reference · defined in another group']
+          const parentLines = node.reference ? [allNames.has(node.element.name) ? 'Reference · defined in another group' : `Reference · ${sectionFor(node.element.record).title}`]
             : wrap(parents.length ? `Extends: ${parents.join(', ')}` : 'No explicit parent', 41);
           return { ...node, parentLines, height: Math.max(90, 67 + parentLines.length * 17) };
         });
@@ -141,7 +148,7 @@ for (const page of pages) {
   const height = cursor + 8;
   const svg = [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title desc">`,
-    `<title id="title">${xml(title)}: ${count} definitions and their inheritance</title>`,
+    `<title id="title">${xml(title)}: ${count} definition${count === 1 ? '' : 's'} and their inheritance</title>`,
     `<desc id="desc">Amber cards are abstract types. White cards are concrete types. Hollow-triangle arrows point from a child to its direct parent. Dashed cards repeat a parent defined in another group. Other direct parents are named on each card.</desc>`,
     `<defs><marker id="relationship-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#176b68"/></marker><marker id="parent-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#fff" stroke="#516477" stroke-width="1.5"/></marker></defs>`,
     `<style>text{font-family:Arial,Helvetica,sans-serif;fill:#182b40}.kind{font-size:14px;fill:#42566c}.name{font-size:19px;font-weight:700}.parent{font-size:13px;fill:#42566c}.edge{fill:none;stroke:#516477;stroke-width:1.7;stroke-linejoin:round;marker-end:url(#parent-arrow)}</style>`,
@@ -149,16 +156,16 @@ for (const page of pages) {
     `<rect x="12" y="12" width="1116" height="${height - 24}" rx="9" fill="#fff" stroke="${color}" stroke-width="2"/>`,
     `<path d="M22 13H1118Q1127 13 1127 22V146H13V22Q13 13 22 13Z" fill="${fill}"/>`,
     `<text x="34" y="48" font-size="26" font-weight="700">${xml(title)}</text>`,
-    `<text x="34" y="78" font-size="16">${module} module · ${count} definitions · ${slug === 'operational' ? 'inheritance and assessment link' : 'direct inheritance'}</text>`,
+    `<text x="34" y="78" font-size="16">${moduleLabel} · ${count} definition${count === 1 ? '' : 's'} · ${slug === 'operational' ? 'inheritance and assessment link' : 'direct inheritance'}</text>`,
     `<rect x="34" y="101" width="18" height="18" rx="3" fill="${abstractFill}" stroke="${abstractStroke}"/><text x="61" y="115" font-size="14">Abstract type</text>`,
     `<rect x="190" y="101" width="18" height="18" rx="3" fill="${concreteFill}" stroke="${concreteStroke}"/><text x="217" y="115" font-size="14">Concrete type</text>`,
     `<path d="M354 111H400" class="edge"/><text x="414" y="115" font-size="14">Child → parent</text>`,
-    `<rect x="576" y="101" width="18" height="18" rx="3" fill="#fff" stroke="${concreteStroke}" stroke-dasharray="4 3"/><text x="603" y="115" font-size="14">Dashed card: parent shown elsewhere on this page</text>`,
+    `<rect x="576" y="101" width="18" height="18" rx="3" fill="#fff" stroke="${concreteStroke}" stroke-dasharray="4 3"/><text x="603" y="115" font-size="14">${extension ? 'Dashed card: parent defined outside this group' : 'Dashed card: parent shown elsewhere on this page'}</text>`,
   ];
   if (slug === 'operational') svg.push('<path d="M34 135H66" fill="none" stroke="#176b68" stroke-width="2" marker-end="url(#relationship-arrow)"/><text x="78" y="139" font-size="13">Filled green arrow: named relationship between model usages</text>');
   const cells = ['<mxCell id="0"/>', '<mxCell id="1" parent="0"/>'];
   const cell = (id, label, style, parent, x, y, w, h) => cells.push(`<mxCell id="${id}" value="${xml(label)}" style="${style}" vertex="1" parent="${parent}"><mxGeometry x="${x}" y="${y}" width="${w}" height="${h}" as="geometry"/></mxCell>`);
-  cell('module', `${title} — ${module} module (${count} definitions)<br><span style="font-size:14px">Amber: abstract · White: concrete · Hollow triangle: parent · Dashed: reference to another group</span>`,
+  cell('module', `${title} — ${moduleLabel} (${count} definition${count === 1 ? '' : 's'})<br><span style="font-size:14px">Amber: abstract · White: concrete · Hollow triangle: parent · Dashed: reference to another group</span>`,
     `swimlane;html=1;startSize=134;horizontal=1;fillColor=${fill};strokeColor=${color};fontSize=22;fontStyle=1;`, '1', 12, 12, 1116, height - 24);
   for (const [g, group] of layout.entries()) {
     svg.push(`<rect x="28" y="${group.y}" width="1084" height="${group.height}" rx="6" fill="#f8fafc" stroke="#c0ccda"/>`,
@@ -191,7 +198,7 @@ for (const page of pages) {
       const kind = `«${element.abstract ? 'abstract ' : ''}${element.kind}»`;
       const cardFill = element.abstract ? abstractFill : concreteFill;
       const cardStroke = element.abstract ? abstractStroke : concreteStroke;
-      svg.push(`<g data-element="${xml(element.name)}" data-reference="${reference}" data-abstract="${element.abstract}"><title>${xml(reference ? `Reference to ${element.name} in ${groupOf.get(element.name)}` : element.name)}</title>`,
+      svg.push(`<g data-element="${xml(element.name)}" data-reference="${reference}" data-abstract="${element.abstract}"><title>${xml(reference ? `Reference to ${element.name} in ${groupOf.get(element.name) ?? sectionFor(element.record).title}` : element.name)}</title>`,
         `<rect x="${x}" y="${y}" width="${cardWidth}" height="${h}" rx="6" fill="${cardFill}" stroke="${cardStroke}" stroke-width="1.5"${reference ? ' stroke-dasharray="6 4"' : ''}/>`,
         `<text x="${x + 14}" y="${y + 23}" class="kind">${xml(kind)}</text>`,
         `<text x="${x + 14}" y="${y + 49}" class="name">${xml(element.name)}</text>`);
@@ -203,7 +210,9 @@ for (const page of pages) {
   }
   svg.push('</svg>');
   writeFileSync(join(output, `elements-${slug}.svg`), `${svg.join('\n')}\n`);
-  drawioPages.push(`<diagram id="${slug}" name="${xml(title)}"><mxGraphModel dx="1140" dy="${height}" grid="1" gridSize="10" page="1" pageWidth="1140" pageHeight="${height}"><root>${cells.join('')}</root></mxGraphModel></diagram>`);
+  (extension ? extensionDrawioPages : drawioPages).push(`<diagram id="${slug}" name="${xml(title)}"><mxGraphModel dx="1140" dy="${height}" grid="1" gridSize="10" page="1" pageWidth="1140" pageHeight="${height}"><root>${cells.join('')}</root></mxGraphModel></diagram>`);
   console.log(`${slug}: ${count} source-checked elements; ${layout.reduce((sum, group) => sum + group.edges.length, 0)} arrows`);
 }
 writeFileSync(join(output, 'layer-element-overviews.drawio'), `<?xml version="1.0" encoding="UTF-8"?>\n<mxfile host="app.diagrams.net">${drawioPages.join('\n')}</mxfile>\n`);
+
+writeFileSync(join(output, 'extension-element-overviews.drawio'), `<?xml version="1.0" encoding="UTF-8"?>\n<mxfile host="app.diagrams.net">${extensionDrawioPages.join('\n')}</mxfile>\n`);

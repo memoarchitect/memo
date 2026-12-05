@@ -1,16 +1,28 @@
 # AADL extension
 
-Use the AADL extension when the software design distinguishes processes, threads and scheduled partitions using AADL categories. Its three runtime definitions specialize SoftwareComponent. It also supplies CorrespondenceRule records that map MEMO types and properties to AADL names. These records describe the mapping; they do not export or execute an AADL model.
+<!-- layer-element-overview:start -->
+[![All definitions in the aadl extension, grouped by purpose, with their SysML kinds and parent types.](../../assets/ontology/elements-extension-aadl.svg){ .memo-presentation-graphic }](../../assets/ontology/elements-extension-aadl.svg)
 
-## Elements added by this extension
+[How to read the diagrams](../foundations/index.md#how-to-read-the-figures). Dashed cards show parent types defined outside the group. Each card names its direct parents.
 
-### Parts
+[Open the diagram](../../assets/ontology/elements-extension-aadl.svg) · [Download the editable diagrams](../../assets/ontology/extension-element-overviews.drawio)
+<!-- layer-element-overview:end -->
 
-| Definition | Parent | What it represents |
+<!-- element-reference:start -->
+## Element reference
+
+### Processes, threads and partitions
+
+| Element | Description | Declaration |
 | --- | --- | --- |
-| <span id="aadlprocess"></span>[`AadlProcess`](../../sysml-api/extensions/aadl/src/runtime/memo_aadl_runtime.md#aadlprocess) | `SoftwareComponent` | A runtime process with an explicit statement of whether its address space is isolated. |
-| <span id="aadlthread"></span>[`AadlThread`](../../sysml-api/extensions/aadl/src/runtime/memo_aadl_runtime.md#aadlthread) | `SoftwareComponent` | A schedulable thread. The owningProcessName field names the process in which it runs. |
-| <span id="aadlvirtualprocessor"></span>[`AadlVirtualProcessor`](../../sysml-api/extensions/aadl/src/runtime/memo_aadl_runtime.md#aadlvirtualprocessor) | `SoftwareComponent` | A scheduled partition with a time budget and a stated isolation mechanism. |
+| <span id="aadlprocess"></span>[`AadlProcess`](#aadlprocess) | A runtime process with an explicit statement of whether its address space is isolated. | [API](../../sysml-api/extensions/aadl/src/runtime/memo_aadl_runtime.md#aadlprocess) |
+| <span id="aadlthread"></span>[`AadlThread`](#aadlthread) | A schedulable thread. The owningProcessName field names the process in which it runs. | [API](../../sysml-api/extensions/aadl/src/runtime/memo_aadl_runtime.md#aadlthread) |
+| <span id="aadlvirtualprocessor"></span>[`AadlVirtualProcessor`](#aadlvirtualprocessor) | A scheduled partition with a time budget and a stated isolation mechanism. | [API](../../sysml-api/extensions/aadl/src/runtime/memo_aadl_runtime.md#aadlvirtualprocessor) |
+
+The [SysML reference](../../sysml-api/index.md) lists each definition’s direct and inherited features, including its parent types.
+<!-- element-reference:end -->
+
+Use the AADL extension when the software design distinguishes processes, threads and scheduled partitions using AADL categories. Its three runtime definitions specialize SoftwareComponent. It also supplies CorrespondenceRule records that map MEMO types and properties to AADL names. These records describe the mapping; they do not export or execute an AADL model.
 
 ## Import the extension
 

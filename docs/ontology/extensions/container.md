@@ -1,15 +1,27 @@
 # Containers extension
 
-Use the Container extension to describe a built container image and the environment that runs it. Keep the image separate from the runtime: the image is the deployable artifact, while the runtime is an execution environment provided by a processing node.
+<!-- layer-element-overview:start -->
+[![All definitions in the container extension, grouped by purpose, with their SysML kinds and parent types.](../../assets/ontology/elements-extension-container.svg){ .memo-presentation-graphic }](../../assets/ontology/elements-extension-container.svg)
 
-## Elements added by this extension
+[How to read the diagrams](../foundations/index.md#how-to-read-the-figures). Dashed cards show parent types defined outside the group. Each card names its direct parents.
 
-### Parts
+[Open the diagram](../../assets/ontology/elements-extension-container.svg) · [Download the editable diagrams](../../assets/ontology/extension-element-overviews.drawio)
+<!-- layer-element-overview:end -->
 
-| Definition | Parent | What it represents |
+<!-- element-reference:start -->
+## Element reference
+
+### Images and execution environments
+
+| Element | Description | Declaration |
 | --- | --- | --- |
-| <span id="containerimage"></span>[`ContainerImage`](../../sysml-api/extensions/container/src/container_extension.md#containerimage) | `SoftwareDeploymentUnit` | A built container image identified by its image reference, registry, digest and base image. |
-| <span id="containerruntime"></span>[`ContainerRuntime`](../../sysml-api/extensions/container/src/container_extension.md#containerruntime) | `RuntimeEnvironment` | The runtime environment that executes containers, including its engine and orchestration platform. |
+| <span id="containerimage"></span>[`ContainerImage`](#containerimage) | A built container image identified by its image reference, registry, digest and base image. | [API](../../sysml-api/extensions/container/src/container_extension.md#containerimage) |
+| <span id="containerruntime"></span>[`ContainerRuntime`](#containerruntime) | The runtime environment that executes containers, including its engine and orchestration platform. | [API](../../sysml-api/extensions/container/src/container_extension.md#containerruntime) |
+
+The [SysML reference](../../sysml-api/index.md) lists each definition’s direct and inherited features, including its parent types.
+<!-- element-reference:end -->
+
+Use the Container extension to describe a built container image and the environment that runs it. Keep the image separate from the runtime: the image is the deployable artifact, while the runtime is an execution environment provided by a processing node.
 
 ## Import the extension
 

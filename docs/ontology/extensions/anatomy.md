@@ -1,15 +1,27 @@
 # Anatomy extension
 
-Use the Anatomy extension when an action must identify the anatomical structure on which it acts. It supplies an abstract vocabulary and selectors for a project anatomy library. It does not declare the complete FMA anatomy as part of every model.
+<!-- layer-element-overview:start -->
+[![All definitions in the anatomy extension, grouped by purpose, with their SysML kinds and parent types.](../../assets/ontology/elements-extension-anatomy.svg){ .memo-presentation-graphic }](../../assets/ontology/elements-extension-anatomy.svg)
 
-## Elements added by this extension
+[How to read the diagrams](../foundations/index.md#how-to-read-the-figures). Dashed cards show parent types defined outside the group. Each card names its direct parents.
 
-### Parts
+[Open the diagram](../../assets/ontology/elements-extension-anatomy.svg) · [Download the editable diagrams](../../assets/ontology/extension-element-overviews.drawio)
+<!-- layer-element-overview:end -->
 
-| Definition | Parent | What it represents |
+<!-- element-reference:start -->
+## Element reference
+
+### Anatomy definitions and selection
+
+| Element | Description | Declaration |
 | --- | --- | --- |
-| <span id="anatomyselector"></span>[`AnatomySelector`](../../sysml-api/extensions/anatomy/src/selector/memo_extension_anatomy_selector.md#anatomyselector) | `MemoPart` | A selection of FMA identifiers and a depth for including their anatomical parts in a project library. |
-| <span id="anatomyentity"></span>[`AnatomyEntity`](../../sysml-api/extensions/anatomy/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) (abstract) | `MemoPart` | Abstract parent for anatomical structures in a generated anatomy library. It supplies the common anatomical part and reference features. |
+| <span id="anatomyentity"></span>[`AnatomyEntity`](#anatomyentity) | Abstract parent for anatomical structures in a generated anatomy library. It supplies the common anatomical part and reference features. | [API](../../sysml-api/extensions/anatomy/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) |
+| <span id="anatomyselector"></span>[`AnatomySelector`](#anatomyselector) | A selection of FMA identifiers and a depth for including their anatomical parts in a project library. | [API](../../sysml-api/extensions/anatomy/src/selector/memo_extension_anatomy_selector.md#anatomyselector) |
+
+The [SysML reference](../../sysml-api/index.md) lists each definition’s direct and inherited features, including its parent types.
+<!-- element-reference:end -->
+
+Use the Anatomy extension when an action must identify the anatomical structure on which it acts. It supplies an abstract vocabulary and selectors for a project anatomy library. It does not declare the complete FMA anatomy as part of every model.
 
 ## Import the extension
 

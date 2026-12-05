@@ -1,14 +1,26 @@
 # Clinical extension
 
-Use the Clinical extension when a procedure needs a clinical objective, an anesthesia requirement or a controlled procedure code. Goals, participants, scenarios, actions and resources already belong to the base Operational layer. The extension adds one definition, ClinicalProcedureWorkflow. It also imports Anatomy so that procedure steps can refer to anatomical structures.
+<!-- layer-element-overview:start -->
+[![All definitions in the clinical extension, grouped by purpose, with their SysML kinds and parent types.](../../assets/ontology/elements-extension-clinical.svg){ .memo-presentation-graphic }](../../assets/ontology/elements-extension-clinical.svg)
 
-## Elements added by this extension
+[How to read the diagrams](../foundations/index.md#how-to-read-the-figures). Dashed cards show parent types defined outside the group. Each card names its direct parents.
 
-### Parts
+[Open the diagram](../../assets/ontology/elements-extension-clinical.svg) · [Download the editable diagrams](../../assets/ontology/extension-element-overviews.drawio)
+<!-- layer-element-overview:end -->
 
-| Definition | Parent | What it represents |
+<!-- element-reference:start -->
+## Element reference
+
+### Procedure workflows
+
+| Element | Description | Declaration |
 | --- | --- | --- |
-| <span id="clinicalprocedureworkflow"></span>[`ClinicalProcedureWorkflow`](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalprocedureworkflow) | `ClinicalWorkflow` | A clinical procedure workflow with its objective, anesthesia requirement and optional procedure code. Its scenarios and actions use the base Operational types. |
+| <span id="clinicalprocedureworkflow"></span>[`ClinicalProcedureWorkflow`](#clinicalprocedureworkflow) | A clinical procedure workflow with its objective, anesthesia requirement and optional procedure code. Its scenarios and actions use the base Operational types. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalprocedureworkflow) |
+
+The [SysML reference](../../sysml-api/index.md) lists each definition’s direct and inherited features, including its parent types.
+<!-- element-reference:end -->
+
+Use the Clinical extension when a procedure needs a clinical objective, an anesthesia requirement or a controlled procedure code. Goals, participants, scenarios, actions and resources already belong to the base Operational layer. The extension adds one definition, ClinicalProcedureWorkflow. It also imports Anatomy so that procedure steps can refer to anatomical structures.
 
 ## Import the extension
 

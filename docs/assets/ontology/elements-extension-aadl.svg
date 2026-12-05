@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="516" viewBox="0 0 1140 516" role="img" aria-labelledby="title desc">
+<title id="title">AADL extension: 3 definitions and their inheritance</title>
+<desc id="desc">Amber cards are abstract types. White cards are concrete types. Hollow-triangle arrows point from a child to its direct parent. Dashed cards repeat a parent defined in another group. Other direct parents are named on each card.</desc>
+<defs><marker id="relationship-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#176b68"/></marker><marker id="parent-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#fff" stroke="#516477" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#182b40}.kind{font-size:14px;fill:#42566c}.name{font-size:19px;font-weight:700}.parent{font-size:13px;fill:#42566c}.edge{fill:none;stroke:#516477;stroke-width:1.7;stroke-linejoin:round;marker-end:url(#parent-arrow)}</style>
+<rect width="1140" height="516" fill="#fff"/>
+<rect x="12" y="12" width="1116" height="492" rx="9" fill="#fff" stroke="#315f9b" stroke-width="2"/>
+<path d="M22 13H1118Q1127 13 1127 22V146H13V22Q13 13 22 13Z" fill="#e8f0fc"/>
+<text x="34" y="48" font-size="26" font-weight="700">AADL extension</text>
+<text x="34" y="78" font-size="16">Optional extension · 3 definitions · direct inheritance</text>
+<rect x="34" y="101" width="18" height="18" rx="3" fill="#fff2cc" stroke="#946200"/><text x="61" y="115" font-size="14">Abstract type</text>
+<rect x="190" y="101" width="18" height="18" rx="3" fill="#ffffff" stroke="#668099"/><text x="217" y="115" font-size="14">Concrete type</text>
+<path d="M354 111H400" class="edge"/><text x="414" y="115" font-size="14">Child → parent</text>
+<rect x="576" y="101" width="18" height="18" rx="3" fill="#fff" stroke="#668099" stroke-dasharray="4 3"/><text x="603" y="115" font-size="14">Dashed card: parent defined outside this group</text>
+<rect x="28" y="164" width="1084" height="322" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 170Q29 165 35 165H1105Q1111 165 1111 170V198H29Z" fill="#e8f0fc"/>
+<text x="46" y="188" font-size="17" font-weight="700">Processes, threads and partitions (3)</text>
+<path data-child="AadlProcess" data-parent="SoftwareComponent" d="M214 372 L214 340 L570 340 L570 308" class="edge"/>
+<path data-child="AadlThread" data-parent="SoftwareComponent" d="M570 372 L570 340 L570 340 L570 308" class="edge"/>
+<path data-child="AadlVirtualProcessor" data-parent="SoftwareComponent" d="M926 372 L926 340 L570 340 L570 308" class="edge"/>
+<g data-element="SoftwareComponent" data-reference="true" data-abstract="false"><title>Reference to SoftwareComponent in Implementation</title>
+<rect x="410" y="218" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="424" y="241" class="kind">«part def»</text>
+<text x="424" y="267" class="name">SoftwareComponent</text>
+<text x="424" y="290" class="parent">Reference · Implementation</text>
+</g>
+<g data-element="AadlProcess" data-reference="false" data-abstract="false"><title>AadlProcess</title>
+<rect x="54" y="372" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="395" class="kind">«part def»</text>
+<text x="68" y="421" class="name">AadlProcess</text>
+<text x="68" y="444" class="parent">Extends: SoftwareComponent</text>
+</g>
+<g data-element="AadlThread" data-reference="false" data-abstract="false"><title>AadlThread</title>
+<rect x="410" y="372" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="395" class="kind">«part def»</text>
+<text x="424" y="421" class="name">AadlThread</text>
+<text x="424" y="444" class="parent">Extends: SoftwareComponent</text>
+</g>
+<g data-element="AadlVirtualProcessor" data-reference="false" data-abstract="false"><title>AadlVirtualProcessor</title>
+<rect x="766" y="372" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="395" class="kind">«part def»</text>
+<text x="780" y="421" class="name">AadlVirtualProcessor</text>
+<text x="780" y="444" class="parent">Extends: SoftwareComponent</text>
+</g>
+</svg>
