@@ -52,6 +52,7 @@ Rules · [Read the guide](../../../reference/areas/rules.md)
 - [`PhysicalElementRealizesRule`](#physicalelementrealizesrule)
 - [`ImplementationConnectionTypedRule`](#implementationconnectiontypedrule)
 - [`SystemHeldBySystemOfSystemsRule`](#systemheldbysystemofsystemsrule)
+- [`VirtualSystemHoldsSystemsRule`](#virtualsystemholdssystemsrule)
 - [`UIElementOutsideSoftwareTreeRule`](#uielementoutsidesoftwaretreerule)
 - [`DeploymentUnitDeployedRule`](#deploymentunitdeployedrule)
 - [`SoftwareModuleBuiltRule`](#softwaremodulebuiltrule)
@@ -1593,7 +1594,7 @@ constraint def LogicalComponentPlacedRule :> MemoConsistencyRule
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"LogicalComponent"` | [`LogicalComponentPlacedRule`](ontology_invariants.md#logicalcomponentplacedrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`LogicalComponentPlacedRule`](ontology_invariants.md#logicalcomponentplacedrule) |
 | `rationaleText` | attribute | `inferred by SysML` | `1` | `"The logical architecture is one tree: every logical component is a part of a system or of another logical component, up to the system. A component declared on its own belongs to no system, so nothing reads it as part of the architecture. Place it under the part it belongs to."` | [`LogicalComponentPlacedRule`](ontology_invariants.md#logicalcomponentplacedrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"isDefinition == 'true' or conformsTo(System) or conformsTo(SystemOfSystems) or upstream(composes)->exists(conformsTo(LogicalComponent))"` | [`LogicalComponentPlacedRule`](ontology_invariants.md#logicalcomponentplacedrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"isDefinition == 'true' or conformsTo(System) or conformsTo(SystemOfSystems) or conformsTo(VirtualSystem) or upstream(composes)->exists(conformsTo(LogicalComponent))"` | [`LogicalComponentPlacedRule`](ontology_invariants.md#logicalcomponentplacedrule) |
 | `fix` | attribute | `inferred by SysML` | `1` | `RuleFixKind::placeUnder` | [`LogicalComponentPlacedRule`](ontology_invariants.md#logicalcomponentplacedrule) |
 
 ### Inherited MEMO features
@@ -1716,7 +1717,7 @@ constraint def LogicalComponentRealizedRule :> MemoConsistencyRule
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"LogicalComponent"` | [`LogicalComponentRealizedRule`](ontology_invariants.md#logicalcomponentrealizedrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`LogicalComponentRealizedRule`](ontology_invariants.md#logicalcomponentrealizedrule) |
 | `rationaleText` | attribute | `inferred by SysML` | `1` | `"Each logical component is realized by something that is built: a software or physical part names it as what it realizes. A component nothing realizes is a responsibility no implementation carries. A component made of components is realized through them, and each of them is judged."` | [`LogicalComponentRealizedRule`](ontology_invariants.md#logicalcomponentrealizedrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"isDefinition == 'true' or conformsTo(System) or conformsTo(SystemOfSystems) or downstream(realizedBy)->notEmpty() or downstream(composes)->exists(conformsTo(LogicalComponent))"` | [`LogicalComponentRealizedRule`](ontology_invariants.md#logicalcomponentrealizedrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"isDefinition == 'true' or conformsTo(System) or conformsTo(SystemOfSystems) or conformsTo(VirtualSystem) or downstream(realizedBy)->notEmpty() or downstream(composes)->exists(conformsTo(LogicalComponent))"` | [`LogicalComponentRealizedRule`](ontology_invariants.md#logicalcomponentrealizedrule) |
 | `fix` | attribute | `inferred by SysML` | `1` | `RuleFixKind::realizeBy` | [`LogicalComponentRealizedRule`](ontology_invariants.md#logicalcomponentrealizedrule) |
 
 ### Inherited MEMO features
@@ -1882,10 +1883,51 @@ constraint def SystemHeldBySystemOfSystemsRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`SystemHeldBySystemOfSystemsRule`](ontology_invariants.md#systemheldbysystemofsystemsrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"LogicalComponent"` | [`SystemHeldBySystemOfSystemsRule`](ontology_invariants.md#systemheldbysystemofsystemsrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`SystemHeldBySystemOfSystemsRule`](ontology_invariants.md#systemheldbysystemofsystemsrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A system or a system of systems is held only by a system of systems. A component that holds a system makes the system a part of the component, the wrong way round."` | [`SystemHeldBySystemOfSystemsRule`](ontology_invariants.md#systemheldbysystemofsystemsrule) |
-| `subjectCondition` | attribute | `inferred by SysML` | `1` | `"conformsTo(System) or conformsTo(SystemOfSystems)"` | [`SystemHeldBySystemOfSystemsRule`](ontology_invariants.md#systemheldbysystemofsystemsrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"owningType->forAll(isVariation == 'true' or not(conformsTo(LogicalComponent)) or conformsTo(SystemOfSystems))"` | [`SystemHeldBySystemOfSystemsRule`](ontology_invariants.md#systemheldbysystemofsystemsrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A system, a system of systems or a virtual system is held only by a system of systems. A component that holds a system makes the system a part of the component, the wrong way round. A reference (a virtual system's &#96;ref part&#96;) holds nothing, so it is left alone."` | [`SystemHeldBySystemOfSystemsRule`](ontology_invariants.md#systemheldbysystemofsystemsrule) |
+| `subjectCondition` | attribute | `inferred by SysML` | `1` | `"conformsTo(System) or conformsTo(SystemOfSystems) or conformsTo(VirtualSystem)"` | [`SystemHeldBySystemOfSystemsRule`](ontology_invariants.md#systemheldbysystemofsystemsrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"isReference == 'true' or owningType->forAll(isVariation == 'true' or not(conformsTo(LogicalComponent)) or conformsTo(SystemOfSystems))"` | [`SystemHeldBySystemOfSystemsRule`](ontology_invariants.md#systemheldbysystemofsystemsrule) |
 | `fix` | attribute | `inferred by SysML` | `1` | `RuleFixKind::placeUnder` | [`SystemHeldBySystemOfSystemsRule`](ontology_invariants.md#systemheldbysystemofsystemsrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+
+
+
+## VirtualSystemHoldsSystemsRule
+
+What a virtual system holds, read from the part held as CR-ONT-121 is: references to systems and other virtual systems, never a part of its own. A system it owned would be taken out of the structure it belongs to, and a component in it belongs to no system that is built.…
+
+
+
+```sysml
+constraint def VirtualSystemHoldsSystemsRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`VirtualSystemHoldsSystemsRule`](ontology_invariants.md#virtualsystemholdssystemsrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`VirtualSystemHoldsSystemsRule`](ontology_invariants.md#virtualsystemholdssystemsrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`VirtualSystemHoldsSystemsRule`](ontology_invariants.md#virtualsystemholdssystemsrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"MemoPart"` | [`VirtualSystemHoldsSystemsRule`](ontology_invariants.md#virtualsystemholdssystemsrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`VirtualSystemHoldsSystemsRule`](ontology_invariants.md#virtualsystemholdssystemsrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A virtual system names systems and other virtual systems by reference (&#96;ref part&#96;), and owns no part. Each system keeps its one place in the structure; a subsystem or component belongs to one of the systems, not to the group."` | [`VirtualSystemHoldsSystemsRule`](ontology_invariants.md#virtualsystemholdssystemsrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"isDefinition == 'true' or owningType->forAll(not(conformsTo(VirtualSystem))) or (isReference == 'true' and (conformsTo(System) or conformsTo(VirtualSystem)))"` | [`VirtualSystemHoldsSystemsRule`](ontology_invariants.md#virtualsystemholdssystemsrule) |
+| `fix` | attribute | `inferred by SysML` | `1` | `RuleFixKind::placeUnder` | [`VirtualSystemHoldsSystemsRule`](ontology_invariants.md#virtualsystemholdssystemsrule) |
 
 ### Inherited MEMO features
 
@@ -3511,7 +3553,7 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute appliesTo = "LogicalComponent";
             attribute severity = RuleSeverityKind::warning;
             attribute rationaleText = "The logical architecture is one tree: every logical component is a part of a system or of another logical component, up to the system. A component declared on its own belongs to no system, so nothing reads it as part of the architecture. Place it under the part it belongs to.";
-            attribute predicateExpression = "isDefinition == 'true' or conformsTo(System) or conformsTo(SystemOfSystems) or upstream(composes)->exists(conformsTo(LogicalComponent))";
+            attribute predicateExpression = "isDefinition == 'true' or conformsTo(System) or conformsTo(SystemOfSystems) or conformsTo(VirtualSystem) or upstream(composes)->exists(conformsTo(LogicalComponent))";
             attribute fix = RuleFixKind::placeUnder;
             constraint { true }
         }
@@ -3547,7 +3589,7 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute appliesTo = "LogicalComponent";
             attribute severity = RuleSeverityKind::warning;
             attribute rationaleText = "Each logical component is realized by something that is built: a software or physical part names it as what it realizes. A component nothing realizes is a responsibility no implementation carries. A component made of components is realized through them, and each of them is judged.";
-            attribute predicateExpression = "isDefinition == 'true' or conformsTo(System) or conformsTo(SystemOfSystems) or downstream(realizedBy)->notEmpty() or downstream(composes)->exists(conformsTo(LogicalComponent))";
+            attribute predicateExpression = "isDefinition == 'true' or conformsTo(System) or conformsTo(SystemOfSystems) or conformsTo(VirtualSystem) or downstream(realizedBy)->notEmpty() or downstream(composes)->exists(conformsTo(LogicalComponent))";
             attribute fix = RuleFixKind::realizeBy;
             constraint { true }
         }
@@ -3602,7 +3644,9 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
         #EnforcesClause dependency from ImplementationConnectionTypedRule to iec62304::iec62304Clause5::iec62304Clause5_3::iec62304Clause5_3_2;
         // Containment read from the part held, so the finding is on what has to move. A system of
         // systems holds systems; nothing else holds a system or a system of systems, though both are
-        // logical components and CR-ONT-078 lets a logical component hold logical components.
+        // logical components and CR-ONT-078 lets a logical component hold logical components. A
+        // reference holds nothing: a virtual system names its systems by `ref part`, which leaves
+        // each system where it is.
         // A variant is not held: it is one choice of what its variation is (a surgical platform's
         // laparoscopic tower or robot), so a variation's variants are left alone.
         constraint def SystemHeldBySystemOfSystemsRule :> MemoConsistencyRule {
@@ -3612,9 +3656,25 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "LogicalComponent";
             attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "A system or a system of systems is held only by a system of systems. A component that holds a system makes the system a part of the component, the wrong way round.";
-            attribute subjectCondition = "conformsTo(System) or conformsTo(SystemOfSystems)";
-            attribute predicateExpression = "owningType->forAll(isVariation == 'true' or not(conformsTo(LogicalComponent)) or conformsTo(SystemOfSystems))";
+            attribute rationaleText = "A system, a system of systems or a virtual system is held only by a system of systems. A component that holds a system makes the system a part of the component, the wrong way round. A reference (a virtual system's `ref part`) holds nothing, so it is left alone.";
+            attribute subjectCondition = "conformsTo(System) or conformsTo(SystemOfSystems) or conformsTo(VirtualSystem)";
+            attribute predicateExpression = "isReference == 'true' or owningType->forAll(isVariation == 'true' or not(conformsTo(LogicalComponent)) or conformsTo(SystemOfSystems))";
+            attribute fix = RuleFixKind::placeUnder;
+            constraint { true }
+        }
+        // What a virtual system holds, read from the part held as CR-ONT-121 is: references to
+        // systems and other virtual systems, never a part of its own. A system it owned would be
+        // taken out of the structure it belongs to, and a component in it belongs to no system that
+        // is built. Ports are not parts, so a port its systems share at its boundary is left alone.
+        constraint def VirtualSystemHoldsSystemsRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-123"; }
+            attribute tailoring = RuleTailoringKind::invariant;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "MemoPart";
+            attribute severity = RuleSeverityKind::error;
+            attribute rationaleText = "A virtual system names systems and other virtual systems by reference (`ref part`), and owns no part. Each system keeps its one place in the structure; a subsystem or component belongs to one of the systems, not to the group.";
+            attribute predicateExpression = "isDefinition == 'true' or owningType->forAll(not(conformsTo(VirtualSystem))) or (isReference == 'true' and (conformsTo(System) or conformsTo(VirtualSystem)))";
             attribute fix = RuleFixKind::placeUnder;
             constraint { true }
         }

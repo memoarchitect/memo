@@ -14,6 +14,7 @@ Logical · [Read the guide](../../../../ontology/logical.md)
 - [`SystemOriginKind`](#systemoriginkind)
 - [`SystemOfSystems`](#systemofsystems)
 - [`System`](#system)
+- [`VirtualSystem`](#virtualsystem)
 - [`Subsystem`](#subsystem)
 - [`LogicalComponent`](#logicalcomponent)
 - [`LogicalPort`](#logicalport)
@@ -261,6 +262,64 @@ part def System specializes LogicalComponent
 | `system` | part | [`System`](memo_logical_structure.md#system) | `0..*` | — | [`System`](memo_logical_structure.md#system) |
 | `subsystem` | part | [`Subsystem`](memo_logical_structure.md#subsystem) | `0..*` | — | [`System`](memo_logical_structure.md#system) |
 | `component` | part | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) | `0..*` | — | [`System`](memo_logical_structure.md#system) |
+
+### Inherited MEMO features
+
+??? info "Show 22 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `componentRole` | attribute | [`ComponentRoleKind`](memo_logical_structure.md#componentrolekind) | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
+    | `systemType` | attribute | [`SystemTypeKind`](memo_logical_structure.md#systemtypekind) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
+    | `responsibility` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
+    | `decompositionLevel` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
+    | `safetyPartition` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
+    | `channelRole` | attribute | [`ChannelRoleKind`](memo_logical_structure.md#channelrolekind) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
+    | `diversityBasis` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
+    | `persistenceRequirement` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
+    | `integrityRequirement` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
+    | `controlLaw` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
+    | `controlledVariable` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
+    | `interactionSummary` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
+    | `externalOwner` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
+
+
+
+## VirtualSystem
+
+A group of systems that belong together, such as every catheter used with a system. It names its systems by reference and owns nothing.
+
+[How to use VirtualSystem](../../../../ontology/logical.md#virtualsystem)
+
+```sysml
+part def VirtualSystem specializes LogicalComponent
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `systemBoundaryDescription` | attribute | `String` | `1` | — | [`VirtualSystem`](memo_logical_structure.md#virtualsystem) |
+| `groupingBasis` | attribute | `String` | `1` | — | [`VirtualSystem`](memo_logical_structure.md#virtualsystem) |
+| `system` | ref part | [`System`](memo_logical_structure.md#system) | `0..*` | — | [`VirtualSystem`](memo_logical_structure.md#virtualsystem) |
+| `virtualSystem` | ref part | [`VirtualSystem`](memo_logical_structure.md#virtualsystem) | `0..*` | — | [`VirtualSystem`](memo_logical_structure.md#virtualsystem) |
 
 ### Inherited MEMO features
 
@@ -991,6 +1050,26 @@ Public namespace: `memo::architecture::logical::structure`. Declared packages: `
             part system : System[0..*];
             part subsystem : Subsystem[0..*];
             part component : LogicalComponent[0..*];
+        }
+
+        // A group of systems that belong together for a reason the model states
+        // (a product line, every catheter used with a system, the equipment of a
+        // room). It OWNS nothing: it names its systems by reference (`ref part`),
+        // and each system keeps its one place in the structure, so a group can
+        // name systems this organisation builds beside ones others build, which
+        // no system of systems here holds. A system may be named by several
+        // groups. It is a type of its own because it differs in what it may hold:
+        // references to systems and to other virtual systems, never a part
+        // (CR-ONT-123). It carries no `origin`: each system states its own. Not
+        // ISO/IEC/IEEE 21841's "virtual" system of systems, which is one without
+        // central management: that is a SystemOfSystems.
+        part def VirtualSystem specializes LogicalComponent {
+            @MemoIdentity { :>> label = "Virtual system"; }
+            attribute systemBoundaryDescription : String;
+            /** Why these systems are grouped: a product line, an interface, a place. */
+            attribute groupingBasis : String;
+            ref part system : System[0..*];
+            ref part virtualSystem : VirtualSystem[0..*];
         }
 
         part def Subsystem specializes LogicalComponent {

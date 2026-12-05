@@ -17,6 +17,7 @@
 | --- | --- | --- |
 | [`SystemOfSystems`](#systemofsystems) | A collaboration of independently operated and managed constituent systems. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#systemofsystems) |
 | [`System`](#system) | A system boundary containing the subsystems and components that make up the solution. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#system) |
+| [`VirtualSystem`](#virtualsystem) | A group of systems that belong together, such as every catheter used with a system. It names its systems by reference and owns nothing. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#virtualsystem) |
 | [`Subsystem`](#subsystem) | An internal boundary grouping related subsystems and components. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#subsystem) |
 | [`LogicalComponent`](#logicalcomponent) | A solution block with an assigned responsibility and a logical role. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalcomponent) |
 
@@ -87,6 +88,18 @@ The monitor example separates sensing from evaluation. An interface connects the
 <a id="systemofsystems"></a>
 
 `SystemOfSystems` groups independently operated and managed systems that collaborate on a capability. Record their ownership with `constituentOwnership`. A monitor connected to an independently managed information system can form such a collaboration. A monitor and its own battery do not become a system of systems merely because both are large parts.
+
+<a id="virtualsystem"></a>
+
+`VirtualSystem` groups systems that belong together for a reason you state in `groupingBasis`: a product line, every catheter used with a system, the equipment of one room. It owns nothing. It names its systems by reference (`ref part`), so each system keeps its one place in the structure, and a group can name systems you build beside systems others build, which no system of systems of yours holds. Each system states who builds it with `origin`; the group has none. A system may be named by several groups. A virtual system holds only references to systems and other virtual systems (CR-ONT-123). Choosing one as the workspace shows its own elements and everything its systems hold. It is not the "virtual" system of systems of ISO/IEC/IEEE 21841, which has no central management; model that as a `SystemOfSystems`.
+
+```sysml
+part def CatheterFamily specializes VirtualSystem {
+    attribute :>> groupingBasis = "Every catheter used with the pump, whoever makes it.";
+    ref part ownCatheter : OwnCatheterSystem;            // origin = internal, a constituent of our system of systems
+    ref part compatibleCatheter : CompatibleCatheterSystem; // origin = external
+}
+```
 
 `systemType` records intended realization discipline: logical, software or hardware. It does not change the element's logical-layer classification. Once the actual implementation exists, `RealizedBy` connects the logical component to it.
 

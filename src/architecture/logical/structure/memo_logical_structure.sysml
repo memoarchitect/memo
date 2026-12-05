@@ -124,6 +124,26 @@ package memo_architecture_logical_structure {
         part component : LogicalComponent[0..*];
     }
 
+    // A group of systems that belong together for a reason the model states
+    // (a product line, every catheter used with a system, the equipment of a
+    // room). It OWNS nothing: it names its systems by reference (`ref part`),
+    // and each system keeps its one place in the structure, so a group can
+    // name systems this organisation builds beside ones others build, which
+    // no system of systems here holds. A system may be named by several
+    // groups. It is a type of its own because it differs in what it may hold:
+    // references to systems and to other virtual systems, never a part
+    // (CR-ONT-123). It carries no `origin`: each system states its own. Not
+    // ISO/IEC/IEEE 21841's "virtual" system of systems, which is one without
+    // central management: that is a SystemOfSystems.
+    part def VirtualSystem specializes LogicalComponent {
+        @MemoIdentity { :>> label = "Virtual system"; }
+        attribute systemBoundaryDescription : String;
+        /** Why these systems are grouped: a product line, an interface, a place. */
+        attribute groupingBasis : String;
+        ref part system : System[0..*];
+        ref part virtualSystem : VirtualSystem[0..*];
+    }
+
     part def Subsystem specializes LogicalComponent {
         @MemoIdentity { :>> label = "Subsystem"; }
         attribute systemBoundaryDescription : String;

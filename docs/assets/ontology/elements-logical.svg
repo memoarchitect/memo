@@ -1,23 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="2401" viewBox="0 0 1140 2401" role="img" aria-labelledby="title desc">
-<title id="title">Logical layer: 23 definitions and their inheritance</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="2555" viewBox="0 0 1140 2555" role="img" aria-labelledby="title desc">
+<title id="title">Logical layer: 24 definitions and their inheritance</title>
 <desc id="desc">Amber cards are abstract types. White cards are concrete types. Hollow-triangle arrows point from a child to its direct parent. Dashed cards repeat a parent defined in another group. Other direct parents are named on each card.</desc>
 <defs><marker id="relationship-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#176b68"/></marker><marker id="parent-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#fff" stroke="#516477" stroke-width="1.5"/></marker></defs>
 <style>text{font-family:Arial,Helvetica,sans-serif;fill:#182b40}.kind{font-size:14px;fill:#42566c}.name{font-size:19px;font-weight:700}.parent{font-size:13px;fill:#42566c}.edge{fill:none;stroke:#516477;stroke-width:1.7;stroke-linejoin:round;marker-end:url(#parent-arrow)}</style>
-<rect width="1140" height="2401" fill="#fff"/>
-<rect x="12" y="12" width="1116" height="2377" rx="9" fill="#fff" stroke="#315f9b" stroke-width="2"/>
+<rect width="1140" height="2555" fill="#fff"/>
+<rect x="12" y="12" width="1116" height="2531" rx="9" fill="#fff" stroke="#315f9b" stroke-width="2"/>
 <path d="M22 13H1118Q1127 13 1127 22V146H13V22Q13 13 22 13Z" fill="#e8f0fc"/>
 <text x="34" y="48" font-size="26" font-weight="700">Logical layer</text>
-<text x="34" y="78" font-size="16">Architecture module · 23 definitions · direct inheritance</text>
+<text x="34" y="78" font-size="16">Architecture module · 24 definitions · direct inheritance</text>
 <rect x="34" y="101" width="18" height="18" rx="3" fill="#fff2cc" stroke="#946200"/><text x="61" y="115" font-size="14">Abstract type</text>
 <rect x="190" y="101" width="18" height="18" rx="3" fill="#ffffff" stroke="#668099"/><text x="217" y="115" font-size="14">Concrete type</text>
 <path d="M354 111H400" class="edge"/><text x="414" y="115" font-size="14">Child → parent</text>
 <rect x="576" y="101" width="18" height="18" rx="3" fill="#fff" stroke="#668099" stroke-dasharray="4 3"/><text x="603" y="115" font-size="14">Dashed card: parent shown elsewhere on this page</text>
-<rect x="28" y="164" width="1084" height="322" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<rect x="28" y="164" width="1084" height="476" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
 <path d="M29 170Q29 165 35 165H1105Q1111 165 1111 170V198H29Z" fill="#e8f0fc"/>
-<text x="46" y="188" font-size="17" font-weight="700">Systems and components (4)</text>
+<text x="46" y="188" font-size="17" font-weight="700">Systems and components (5)</text>
 <path data-child="SystemOfSystems" data-parent="LogicalComponent" d="M214 372 L214 340 L570 340 L570 308" class="edge"/>
 <path data-child="System" data-parent="LogicalComponent" d="M570 372 L570 340 L570 340 L570 308" class="edge"/>
-<path data-child="Subsystem" data-parent="LogicalComponent" d="M926 372 L926 340 L570 340 L570 308" class="edge"/>
+<path data-child="VirtualSystem" data-parent="LogicalComponent" d="M926 372 L926 340 L570 340 L570 308" class="edge"/>
+<path data-child="Subsystem" data-parent="LogicalComponent" d="M570 526 L570 502 L40 502 L40 332 L570 332 L570 308" class="edge"/>
 <g data-element="LogicalComponent" data-reference="false" data-abstract="false"><title>LogicalComponent</title>
 <rect x="410" y="218" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
 <text x="424" y="241" class="kind">«part def»</text>
@@ -36,145 +37,151 @@
 <text x="424" y="421" class="name">System</text>
 <text x="424" y="444" class="parent">Extends: LogicalComponent</text>
 </g>
-<g data-element="Subsystem" data-reference="false" data-abstract="false"><title>Subsystem</title>
+<g data-element="VirtualSystem" data-reference="false" data-abstract="false"><title>VirtualSystem</title>
 <rect x="766" y="372" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
 <text x="780" y="395" class="kind">«part def»</text>
-<text x="780" y="421" class="name">Subsystem</text>
+<text x="780" y="421" class="name">VirtualSystem</text>
 <text x="780" y="444" class="parent">Extends: LogicalComponent</text>
 </g>
-<rect x="28" y="508" width="1084" height="476" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
-<path d="M29 514Q29 509 35 509H1105Q1111 509 1111 514V542H29Z" fill="#e8f0fc"/>
-<text x="46" y="532" font-size="17" font-weight="700">Ports (5)</text>
-<path data-child="SensorPort" data-parent="DataPort" d="M392 716 L392 684 L570 684 L570 652" class="edge"/>
-<path data-child="CommandPort" data-parent="DataPort" d="M748 716 L748 684 L570 684 L570 652" class="edge"/>
+<g data-element="Subsystem" data-reference="false" data-abstract="false"><title>Subsystem</title>
+<rect x="410" y="526" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="549" class="kind">«part def»</text>
+<text x="424" y="575" class="name">Subsystem</text>
+<text x="424" y="598" class="parent">Extends: LogicalComponent</text>
+</g>
+<rect x="28" y="662" width="1084" height="476" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 668Q29 663 35 663H1105Q1111 663 1111 668V696H29Z" fill="#e8f0fc"/>
+<text x="46" y="686" font-size="17" font-weight="700">Ports (5)</text>
+<path data-child="SensorPort" data-parent="DataPort" d="M392 870 L392 838 L570 838 L570 806" class="edge"/>
+<path data-child="CommandPort" data-parent="DataPort" d="M748 870 L748 838 L570 838 L570 806" class="edge"/>
 <g data-element="DataPort" data-reference="false" data-abstract="false"><title>DataPort</title>
-<rect x="410" y="562" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="424" y="585" class="kind">«port def»</text>
-<text x="424" y="611" class="name">DataPort</text>
-<text x="424" y="634" class="parent">Extends: MemoPort</text>
+<rect x="410" y="716" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="739" class="kind">«port def»</text>
+<text x="424" y="765" class="name">DataPort</text>
+<text x="424" y="788" class="parent">Extends: MemoPort</text>
 </g>
 <g data-element="SensorPort" data-reference="false" data-abstract="false"><title>SensorPort</title>
-<rect x="232" y="716" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="246" y="739" class="kind">«port def»</text>
-<text x="246" y="765" class="name">SensorPort</text>
-<text x="246" y="788" class="parent">Extends: DataPort</text>
-</g>
-<g data-element="CommandPort" data-reference="false" data-abstract="false"><title>CommandPort</title>
-<rect x="588" y="716" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="602" y="739" class="kind">«port def»</text>
-<text x="602" y="765" class="name">CommandPort</text>
-<text x="602" y="788" class="parent">Extends: DataPort</text>
-</g>
-<g data-element="LogicalPort" data-reference="false" data-abstract="false"><title>LogicalPort</title>
 <rect x="232" y="870" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
 <text x="246" y="893" class="kind">«port def»</text>
-<text x="246" y="919" class="name">LogicalPort</text>
-<text x="246" y="942" class="parent">Extends: MemoPort</text>
+<text x="246" y="919" class="name">SensorPort</text>
+<text x="246" y="942" class="parent">Extends: DataPort</text>
 </g>
-<g data-element="SoftwarePort" data-reference="false" data-abstract="false"><title>SoftwarePort</title>
+<g data-element="CommandPort" data-reference="false" data-abstract="false"><title>CommandPort</title>
 <rect x="588" y="870" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
 <text x="602" y="893" class="kind">«port def»</text>
-<text x="602" y="919" class="name">SoftwarePort</text>
-<text x="602" y="942" class="parent">Extends: MemoPort</text>
+<text x="602" y="919" class="name">CommandPort</text>
+<text x="602" y="942" class="parent">Extends: DataPort</text>
 </g>
-<rect x="28" y="1006" width="1084" height="487" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
-<path d="M29 1012Q29 1007 35 1007H1105Q1111 1007 1111 1012V1040H29Z" fill="#e8f0fc"/>
-<text x="46" y="1030" font-size="17" font-weight="700">Interface contracts (5)</text>
-<path data-child="SoftwareInterface" data-parent="Interface" d="M392 1225 L392 1193 L570 1193 L570 1161" class="edge"/>
-<path data-child="LogicalInterface" data-parent="Interface" d="M748 1225 L748 1193 L570 1193 L570 1161" class="edge"/>
+<g data-element="LogicalPort" data-reference="false" data-abstract="false"><title>LogicalPort</title>
+<rect x="232" y="1024" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="1047" class="kind">«port def»</text>
+<text x="246" y="1073" class="name">LogicalPort</text>
+<text x="246" y="1096" class="parent">Extends: MemoPort</text>
+</g>
+<g data-element="SoftwarePort" data-reference="false" data-abstract="false"><title>SoftwarePort</title>
+<rect x="588" y="1024" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="1047" class="kind">«port def»</text>
+<text x="602" y="1073" class="name">SoftwarePort</text>
+<text x="602" y="1096" class="parent">Extends: MemoPort</text>
+</g>
+<rect x="28" y="1160" width="1084" height="487" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 1166Q29 1161 35 1161H1105Q1111 1161 1111 1166V1194H29Z" fill="#e8f0fc"/>
+<text x="46" y="1184" font-size="17" font-weight="700">Interface contracts (5)</text>
+<path data-child="SoftwareInterface" data-parent="Interface" d="M392 1379 L392 1347 L570 1347 L570 1315" class="edge"/>
+<path data-child="LogicalInterface" data-parent="Interface" d="M748 1379 L748 1347 L570 1347 L570 1315" class="edge"/>
 <g data-element="Interface" data-reference="false" data-abstract="true"><title>Interface</title>
-<rect x="410" y="1060" width="320" height="101" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5"/>
-<text x="424" y="1083" class="kind">«abstract interface def»</text>
-<text x="424" y="1109" class="name">Interface</text>
-<text x="424" y="1132" class="parent">Extends: MemoInterface,</text>
-<text x="424" y="1149" class="parent">Interfaces::Interface</text>
+<rect x="410" y="1214" width="320" height="101" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5"/>
+<text x="424" y="1237" class="kind">«abstract interface def»</text>
+<text x="424" y="1263" class="name">Interface</text>
+<text x="424" y="1286" class="parent">Extends: MemoInterface,</text>
+<text x="424" y="1303" class="parent">Interfaces::Interface</text>
 </g>
 <g data-element="SoftwareInterface" data-reference="false" data-abstract="true"><title>SoftwareInterface</title>
-<rect x="232" y="1225" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5"/>
-<text x="246" y="1248" class="kind">«abstract interface def»</text>
-<text x="246" y="1274" class="name">SoftwareInterface</text>
-<text x="246" y="1297" class="parent">Extends: Interface</text>
-</g>
-<g data-element="LogicalInterface" data-reference="false" data-abstract="false"><title>LogicalInterface</title>
-<rect x="588" y="1225" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="602" y="1248" class="kind">«interface def»</text>
-<text x="602" y="1274" class="name">LogicalInterface</text>
-<text x="602" y="1297" class="parent">Extends: Interface</text>
-</g>
-<g data-element="DataInterface" data-reference="false" data-abstract="true"><title>DataInterface</title>
 <rect x="232" y="1379" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5"/>
 <text x="246" y="1402" class="kind">«abstract interface def»</text>
-<text x="246" y="1428" class="name">DataInterface</text>
-<text x="246" y="1451" class="parent">Extends: MemoInterface</text>
+<text x="246" y="1428" class="name">SoftwareInterface</text>
+<text x="246" y="1451" class="parent">Extends: Interface</text>
 </g>
-<g data-element="ComponentExchange" data-reference="false" data-abstract="false"><title>ComponentExchange</title>
+<g data-element="LogicalInterface" data-reference="false" data-abstract="false"><title>LogicalInterface</title>
 <rect x="588" y="1379" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
 <text x="602" y="1402" class="kind">«interface def»</text>
-<text x="602" y="1428" class="name">ComponentExchange</text>
-<text x="602" y="1451" class="parent">Extends: MemoInterface</text>
+<text x="602" y="1428" class="name">LogicalInterface</text>
+<text x="602" y="1451" class="parent">Extends: Interface</text>
 </g>
-<rect x="28" y="1515" width="1084" height="476" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
-<path d="M29 1521Q29 1516 35 1516H1105Q1111 1516 1111 1521V1549H29Z" fill="#e8f0fc"/>
-<text x="46" y="1539" font-size="17" font-weight="700">Exchanged content and flows (4)</text>
-<path data-child="LogicalTransfer" data-parent="LogicalExchange" d="M570 1723 L570 1691 L570 1691 L570 1659" class="edge"/>
+<g data-element="DataInterface" data-reference="false" data-abstract="true"><title>DataInterface</title>
+<rect x="232" y="1533" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5"/>
+<text x="246" y="1556" class="kind">«abstract interface def»</text>
+<text x="246" y="1582" class="name">DataInterface</text>
+<text x="246" y="1605" class="parent">Extends: MemoInterface</text>
+</g>
+<g data-element="ComponentExchange" data-reference="false" data-abstract="false"><title>ComponentExchange</title>
+<rect x="588" y="1533" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="1556" class="kind">«interface def»</text>
+<text x="602" y="1582" class="name">ComponentExchange</text>
+<text x="602" y="1605" class="parent">Extends: MemoInterface</text>
+</g>
+<rect x="28" y="1669" width="1084" height="476" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 1675Q29 1670 35 1670H1105Q1111 1670 1111 1675V1703H29Z" fill="#e8f0fc"/>
+<text x="46" y="1693" font-size="17" font-weight="700">Exchanged content and flows (4)</text>
+<path data-child="LogicalTransfer" data-parent="LogicalExchange" d="M570 1877 L570 1845 L570 1845 L570 1813" class="edge"/>
 <g data-element="LogicalExchange" data-reference="false" data-abstract="true"><title>LogicalExchange</title>
-<rect x="410" y="1569" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5"/>
-<text x="424" y="1592" class="kind">«abstract flow def»</text>
-<text x="424" y="1618" class="name">LogicalExchange</text>
-<text x="424" y="1641" class="parent">No explicit parent</text>
+<rect x="410" y="1723" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5"/>
+<text x="424" y="1746" class="kind">«abstract flow def»</text>
+<text x="424" y="1772" class="name">LogicalExchange</text>
+<text x="424" y="1795" class="parent">No explicit parent</text>
 </g>
 <g data-element="LogicalTransfer" data-reference="false" data-abstract="false"><title>LogicalTransfer</title>
-<rect x="410" y="1723" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="424" y="1746" class="kind">«flow def»</text>
-<text x="424" y="1772" class="name">LogicalTransfer</text>
-<text x="424" y="1795" class="parent">Extends: LogicalExchange</text>
+<rect x="410" y="1877" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="1900" class="kind">«flow def»</text>
+<text x="424" y="1926" class="name">LogicalTransfer</text>
+<text x="424" y="1949" class="parent">Extends: LogicalExchange</text>
 </g>
 <g data-element="InterfaceItem" data-reference="false" data-abstract="false"><title>InterfaceItem</title>
-<rect x="232" y="1877" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="246" y="1900" class="kind">«item def»</text>
-<text x="246" y="1926" class="name">InterfaceItem</text>
-<text x="246" y="1949" class="parent">Extends: MemoItem</text>
+<rect x="232" y="2031" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="2054" class="kind">«item def»</text>
+<text x="246" y="2080" class="name">InterfaceItem</text>
+<text x="246" y="2103" class="parent">Extends: MemoItem</text>
 </g>
 <g data-element="LogicalExchangeItem" data-reference="false" data-abstract="false"><title>LogicalExchangeItem</title>
-<rect x="588" y="1877" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="602" y="1900" class="kind">«item def»</text>
-<text x="602" y="1926" class="name">LogicalExchangeItem</text>
-<text x="602" y="1949" class="parent">Extends: MemoItem</text>
+<rect x="588" y="2031" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="2054" class="kind">«item def»</text>
+<text x="602" y="2080" class="name">LogicalExchangeItem</text>
+<text x="602" y="2103" class="parent">Extends: MemoItem</text>
 </g>
-<rect x="28" y="2013" width="1084" height="168" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
-<path d="M29 2019Q29 2014 35 2014H1105Q1111 2014 1111 2019V2047H29Z" fill="#e8f0fc"/>
-<text x="46" y="2037" font-size="17" font-weight="700">Behavior and fault separation (3)</text>
+<rect x="28" y="2167" width="1084" height="168" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 2173Q29 2168 35 2168H1105Q1111 2168 1111 2173V2201H29Z" fill="#e8f0fc"/>
+<text x="46" y="2191" font-size="17" font-weight="700">Behavior and fault separation (3)</text>
 <g data-element="LogicalBehavior" data-reference="false" data-abstract="false"><title>LogicalBehavior</title>
-<rect x="54" y="2067" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="68" y="2090" class="kind">«part def»</text>
-<text x="68" y="2116" class="name">LogicalBehavior</text>
-<text x="68" y="2139" class="parent">Extends: MemoPart</text>
+<rect x="54" y="2221" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="2244" class="kind">«part def»</text>
+<text x="68" y="2270" class="name">LogicalBehavior</text>
+<text x="68" y="2293" class="parent">Extends: MemoPart</text>
 </g>
 <g data-element="IsolationBoundary" data-reference="false" data-abstract="false"><title>IsolationBoundary</title>
-<rect x="410" y="2067" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="424" y="2090" class="kind">«part def»</text>
-<text x="424" y="2116" class="name">IsolationBoundary</text>
-<text x="424" y="2139" class="parent">Extends: MemoPart</text>
+<rect x="410" y="2221" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="2244" class="kind">«part def»</text>
+<text x="424" y="2270" class="name">IsolationBoundary</text>
+<text x="424" y="2293" class="parent">Extends: MemoPart</text>
 </g>
 <g data-element="FaultContainmentRegion" data-reference="false" data-abstract="false"><title>FaultContainmentRegion</title>
-<rect x="766" y="2067" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="780" y="2090" class="kind">«part def»</text>
-<text x="780" y="2116" class="name">FaultContainmentRegion</text>
-<text x="780" y="2139" class="parent">Extends: MemoPart</text>
+<rect x="766" y="2221" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="2244" class="kind">«part def»</text>
+<text x="780" y="2270" class="name">FaultContainmentRegion</text>
+<text x="780" y="2293" class="parent">Extends: MemoPart</text>
 </g>
-<rect x="28" y="2203" width="1084" height="168" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
-<path d="M29 2209Q29 2204 35 2204H1105Q1111 2204 1111 2209V2237H29Z" fill="#e8f0fc"/>
-<text x="46" y="2227" font-size="17" font-weight="700">Decisions and selectable capabilities (2)</text>
+<rect x="28" y="2357" width="1084" height="168" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 2363Q29 2358 35 2358H1105Q1111 2358 1111 2363V2391H29Z" fill="#e8f0fc"/>
+<text x="46" y="2381" font-size="17" font-weight="700">Decisions and selectable capabilities (2)</text>
 <g data-element="DesignDecision" data-reference="false" data-abstract="false"><title>DesignDecision</title>
-<rect x="232" y="2257" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="246" y="2280" class="kind">«part def»</text>
-<text x="246" y="2306" class="name">DesignDecision</text>
-<text x="246" y="2329" class="parent">Extends: MemoPart</text>
+<rect x="232" y="2411" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="2434" class="kind">«part def»</text>
+<text x="246" y="2460" class="name">DesignDecision</text>
+<text x="246" y="2483" class="parent">Extends: MemoPart</text>
 </g>
 <g data-element="ProductFeature" data-reference="false" data-abstract="false"><title>ProductFeature</title>
-<rect x="588" y="2257" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="602" y="2280" class="kind">«part def»</text>
-<text x="602" y="2306" class="name">ProductFeature</text>
-<text x="602" y="2329" class="parent">Extends: MemoPart</text>
+<rect x="588" y="2411" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="2434" class="kind">«part def»</text>
+<text x="602" y="2460" class="name">ProductFeature</text>
+<text x="602" y="2483" class="parent">Extends: MemoPart</text>
 </g>
 </svg>

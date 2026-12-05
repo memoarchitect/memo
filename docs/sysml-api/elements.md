@@ -85,6 +85,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`Subsystem`](architecture/logical/structure/memo_logical_structure.md#subsystem) | An internal boundary grouping related subsystems and components. | `part def` |
 | [`System`](architecture/logical/structure/memo_logical_structure.md#system) | A system boundary containing the subsystems and components that make up the solution. | `part def` |
 | [`SystemOfSystems`](architecture/logical/structure/memo_logical_structure.md#systemofsystems) | A collaboration of independently operated and managed constituent systems. | `part def` |
+| [`VirtualSystem`](architecture/logical/structure/memo_logical_structure.md#virtualsystem) | A group of systems that belong together, such as every catheter used with a system. It names its systems by reference and owns nothing. | `part def` |
 
 
 ### Implementation

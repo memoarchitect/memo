@@ -626,7 +626,7 @@ package memo_rules_ontology {
         attribute appliesTo = "LogicalComponent";
         attribute severity = RuleSeverityKind::warning;
         attribute rationaleText = "The logical architecture is one tree: every logical component is a part of a system or of another logical component, up to the system. A component declared on its own belongs to no system, so nothing reads it as part of the architecture. Place it under the part it belongs to.";
-        attribute predicateExpression = "isDefinition == 'true' or conformsTo(System) or conformsTo(SystemOfSystems) or upstream(composes)->exists(conformsTo(LogicalComponent))";
+        attribute predicateExpression = "isDefinition == 'true' or conformsTo(System) or conformsTo(SystemOfSystems) or conformsTo(VirtualSystem) or upstream(composes)->exists(conformsTo(LogicalComponent))";
         attribute fix = RuleFixKind::placeUnder;
         constraint { true }
     }
@@ -662,7 +662,7 @@ package memo_rules_ontology {
         attribute appliesTo = "LogicalComponent";
         attribute severity = RuleSeverityKind::warning;
         attribute rationaleText = "Each logical component is realized by something that is built: a software or physical part names it as what it realizes. A component nothing realizes is a responsibility no implementation carries. A component made of components is realized through them, and each of them is judged.";
-        attribute predicateExpression = "isDefinition == 'true' or conformsTo(System) or conformsTo(SystemOfSystems) or downstream(realizedBy)->notEmpty() or downstream(composes)->exists(conformsTo(LogicalComponent))";
+        attribute predicateExpression = "isDefinition == 'true' or conformsTo(System) or conformsTo(SystemOfSystems) or conformsTo(VirtualSystem) or downstream(realizedBy)->notEmpty() or downstream(composes)->exists(conformsTo(LogicalComponent))";
         attribute fix = RuleFixKind::realizeBy;
         constraint { true }
     }
@@ -717,7 +717,9 @@ package memo_rules_ontology {
     #EnforcesClause dependency from ImplementationConnectionTypedRule to iec62304::iec62304Clause5::iec62304Clause5_3::iec62304Clause5_3_2;
     // Containment read from the part held, so the finding is on what has to move. A system of
     // systems holds systems; nothing else holds a system or a system of systems, though both are
-    // logical components and CR-ONT-078 lets a logical component hold logical components.
+    // logical components and CR-ONT-078 lets a logical component hold logical components. A
+    // reference holds nothing: a virtual system names its systems by `ref part`, which leaves
+    // each system where it is.
     // A variant is not held: it is one choice of what its variation is (a surgical platform's
     // laparoscopic tower or robot), so a variation's variants are left alone.
     constraint def SystemHeldBySystemOfSystemsRule :> MemoConsistencyRule {
@@ -727,9 +729,25 @@ package memo_rules_ontology {
         attribute obligation = RuleObligationKind::recommended;
         attribute appliesTo = "LogicalComponent";
         attribute severity = RuleSeverityKind::error;
-        attribute rationaleText = "A system or a system of systems is held only by a system of systems. A component that holds a system makes the system a part of the component, the wrong way round.";
-        attribute subjectCondition = "conformsTo(System) or conformsTo(SystemOfSystems)";
-        attribute predicateExpression = "owningType->forAll(isVariation == 'true' or not(conformsTo(LogicalComponent)) or conformsTo(SystemOfSystems))";
+        attribute rationaleText = "A system, a system of systems or a virtual system is held only by a system of systems. A component that holds a system makes the system a part of the component, the wrong way round. A reference (a virtual system's `ref part`) holds nothing, so it is left alone.";
+        attribute subjectCondition = "conformsTo(System) or conformsTo(SystemOfSystems) or conformsTo(VirtualSystem)";
+        attribute predicateExpression = "isReference == 'true' or owningType->forAll(isVariation == 'true' or not(conformsTo(LogicalComponent)) or conformsTo(SystemOfSystems))";
+        attribute fix = RuleFixKind::placeUnder;
+        constraint { true }
+    }
+    // What a virtual system holds, read from the part held as CR-ONT-121 is: references to
+    // systems and other virtual systems, never a part of its own. A system it owned would be
+    // taken out of the structure it belongs to, and a component in it belongs to no system that
+    // is built. Ports are not parts, so a port its systems share at its boundary is left alone.
+    constraint def VirtualSystemHoldsSystemsRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-123"; }
+        attribute tailoring = RuleTailoringKind::invariant;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "MemoPart";
+        attribute severity = RuleSeverityKind::error;
+        attribute rationaleText = "A virtual system names systems and other virtual systems by reference (`ref part`), and owns no part. Each system keeps its one place in the structure; a subsystem or component belongs to one of the systems, not to the group.";
+        attribute predicateExpression = "isDefinition == 'true' or owningType->forAll(not(conformsTo(VirtualSystem))) or (isReference == 'true' and (conformsTo(System) or conformsTo(VirtualSystem)))";
         attribute fix = RuleFixKind::placeUnder;
         constraint { true }
     }

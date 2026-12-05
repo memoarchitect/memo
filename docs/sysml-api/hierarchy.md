@@ -137,6 +137,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Logical | [`Subsystem`](architecture/logical/structure/memo_logical_structure.md#subsystem) |
 | Architecture: Logical | [`System`](architecture/logical/structure/memo_logical_structure.md#system) |
 | Architecture: Logical | [`SystemOfSystems`](architecture/logical/structure/memo_logical_structure.md#systemofsystems) |
+| Architecture: Logical | [`VirtualSystem`](architecture/logical/structure/memo_logical_structure.md#virtualsystem) |
 
 ## LogicalExchange
 
@@ -305,6 +306,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`VerificationCaseTargetRule`](rules/closure/closure_rules.md#verificationcasetargetrule) |
 | Foundations: Rules | [`VerifiedByTargetKindRule`](rules/ontology/ontology_invariants.md#verifiedbytargetkindrule) |
 | Foundations: Rules | [`ViewTracesToViewpointRule`](rules/ontology/ontology_invariants.md#viewtracestoviewpointrule) |
+| Foundations: Rules | [`VirtualSystemHoldsSystemsRule`](rules/ontology/ontology_invariants.md#virtualsystemholdssystemsrule) |
 | Foundations: Rules | [`WorkflowOwnsNoStepsOutsideScenariosRule`](rules/ontology/ontology_invariants.md#workflowownsnostepsoutsidescenariosrule) |
 | Foundations: Rules | [`WorkflowRealizesUseCaseOfItsLevelRule`](rules/ontology/ontology_invariants.md#workflowrealizesusecaseofitslevelrule) |
 
