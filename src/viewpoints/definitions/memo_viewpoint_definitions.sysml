@@ -14,6 +14,16 @@ package memo_viewpoints_definitions {
     private import memo_core_relationships::*;
     private import memo_viewpoints_stakeholders_concerns::*;
 
+    // A kind of viewpoint a project sorts its viewpoints into (global, feature,
+    // ...). The category names the family its viewpoints' ids belong to:
+    // a viewpoint in it is `<idPrefix>-<idCode>` (`VPF-PACING`). Architect
+    // shows one section per category, under its label, in `order`.
+    part def MemoViewpointCategory :> MemoPart {
+        @MemoIdentity { :>> label = "Viewpoint category"; }
+        attribute idPrefix : String;
+        attribute order : Integer[0..1];
+    }
+
     // Extends the native SysML viewpoint (Views::ViewpointCheck, a
     // RequirementCheck whose subject is a View) with MEMO's catalog
     // attributes. Identity comes from the `@MemoIdentity` metadata carrier
@@ -50,6 +60,12 @@ package memo_viewpoints_definitions {
         // members and selectionQuery.
         attribute extendsViewpointIds : String[*];
         attribute userExtensible : Boolean;
+        // The category this viewpoint belongs to, and its code within it: its
+        // id is the category's `idPrefix`, a hyphen and `idCode`. A viewpoint
+        // declared inside another takes its parent's category when it names
+        // none. A code is letters, digits and hyphens, once per category.
+        ref category : MemoViewpointCategory[0..1];
+        attribute idCode : String[0..1];
         // Optional navigation grouping interpreted by Memo Architect.
         attribute group : String;
         // Explorer placement follows the MEMO V-model: Architecture is read
