@@ -516,6 +516,9 @@ package memo_viewpoints_rendering {
     part kindNotificationSpecRendering : KindRendering { :>> kindName = "NotificationSpec"; :>> kindColor = "#2563EB"; }
     // Functional
     part kindMemoFunctionRendering : KindRendering { :>> kindName = "MemoFunction"; :>> kindColor = "#EA580C"; }
+    // A component function is a function one component owns: a darker shade of the functional colour, so a reader
+    // tells it from a system function at a glance in every list and diagram.
+    part kindComponentFunctionRendering : KindRendering { :>> kindName = "ComponentFunction"; :>> kindColor = "#9A3412"; }
     part kindFunctionalFlowRendering : KindRendering { :>> kindName = "FunctionalFlow"; :>> kindColor = "#EA580C"; }
     part kindFunctionalExchangeRendering : KindRendering { :>> kindName = "FunctionalExchange"; :>> kindColor = "#EA580C"; }
     part kindStateMachineRendering : KindRendering { :>> kindName = "StateMachine"; :>> kindColor = "#EA580C"; }
