@@ -474,6 +474,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Viewpoints | [`MemoLegendSwatch`](viewpoints/definitions/memo_viewpoint_definitions.md#memolegendswatch) |
 | Foundations: Viewpoints | [`MemoMatrixGroup`](viewpoints/matrix/memo_matrix_views.md#memomatrixgroup) |
 | Foundations: Viewpoints | [`MemoQualityAttribute`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#memoqualityattribute) (abstract) |
+| Foundations: Viewpoints | [`MemoViewpointCategory`](viewpoints/definitions/memo_viewpoint_definitions.md#memoviewpointcategory) |
 | Foundations: Viewpoints | [`ViewInclusionRule`](viewpoints/definitions/memo_viewpoint_definitions.md#viewinclusionrule) |
 | Foundations: Viewpoints | [`ViewRule`](viewpoints/definitions/memo_viewpoint_definitions.md#viewrule) |
 | Foundations: Viewpoints | [`ViewSelectionQuery`](viewpoints/definitions/memo_viewpoint_definitions.md#viewselectionquery) |

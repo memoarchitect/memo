@@ -55,6 +55,8 @@ package observation_messages {
 }
 ```
 
+The publisher states `@MemoDirectionWords { :>> outWord = "publishes"; }` and the subscriber `inWord = "subscribes to"`, so a document about a component says it publishes or subscribes to a topic rather than sends or receives. A specialization that needs other words states its own.
+
 Place publisher and subscriber ports on the software components that send and receive the messages. Connect the ports with `MessagingTopicInterface`; it defines a payload flow from publisher to subscriber. Use `MessagingBroker` only when the design includes a broker component.
 
 ## Record delivery behavior

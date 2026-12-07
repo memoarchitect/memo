@@ -19,6 +19,7 @@ Core · [Read the guide](../../../reference/areas/core.md)
 - [`AnalysisArtifact`](#analysisartifact)
 - [`MemoAction`](#memoaction)
 - [`MemoConstrainedOccurrence`](#memoconstrainedoccurrence)
+- [`MemoDirectionWords`](#memodirectionwords)
 - [`MemoPort`](#memoport)
 - [`MemoInterface`](#memointerface)
 - [`MemoItem`](#memoitem)
@@ -450,6 +451,35 @@ abstract occurrence def MemoConstrainedOccurrence
 | --- | --- | --- | --- | --- | --- |
 | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](memo_common.md#memoconstrainedoccurrence) |
 | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](memo_common.md#memoconstrainedoccurrence) |
+
+
+
+
+## MemoDirectionWords
+
+Memo direction words definition.
+
+
+
+```sysml
+metadata def MemoDirectionWords
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | — |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `inWord` | attribute | `String` | `0..1` | — | [`MemoDirectionWords`](memo_common.md#memodirectionwords) |
+| `outWord` | attribute | `String` | `0..1` | — | [`MemoDirectionWords`](memo_common.md#memodirectionwords) |
+| `inoutWord` | attribute | `String` | `0..1` | — | [`MemoDirectionWords`](memo_common.md#memodirectionwords) |
 
 
 
@@ -1086,9 +1116,21 @@ Public namespace: `memo::core::common`. Declared packages: `memo_core_common`.
             ref occurrence :>> endShot { assert constraint :> postcondition; }
         }
 
+        // How a port's direction reads in a sentence about the part that has it:
+        // the verb for what goes out of it, what comes in, and both. A port
+        // definition states the words its domain uses (a messaging publisher
+        // "publishes", a subscriber "subscribes to"); a word it does not state
+        // comes from the definition it specializes, ending at MemoPort's.
+        metadata def MemoDirectionWords {
+            attribute inWord : String[0..1];
+            attribute outWord : String[0..1];
+            attribute inoutWord : String[0..1];
+        }
+
         // Boundary feature foundation for typed ports.
         port def MemoPort {
             @MemoIdentity { :>> label = "Port"; }
+            @MemoDirectionWords { :>> inWord = "receives"; :>> outWord = "sends"; :>> inoutWord = "exchanges"; }
             attribute status : ElementStatusKind;
         }
 

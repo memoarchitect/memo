@@ -209,9 +209,21 @@ package memo_core_common {
         ref occurrence :>> endShot { assert constraint :> postcondition; }
     }
 
+    // How a port's direction reads in a sentence about the part that has it:
+    // the verb for what goes out of it, what comes in, and both. A port
+    // definition states the words its domain uses (a messaging publisher
+    // "publishes", a subscriber "subscribes to"); a word it does not state
+    // comes from the definition it specializes, ending at MemoPort's.
+    metadata def MemoDirectionWords {
+        attribute inWord : String[0..1];
+        attribute outWord : String[0..1];
+        attribute inoutWord : String[0..1];
+    }
+
     // Boundary feature foundation for typed ports.
     port def MemoPort {
         @MemoIdentity { :>> label = "Port"; }
+        @MemoDirectionWords { :>> inWord = "receives"; :>> outWord = "sends"; :>> inoutWord = "exchanges"; }
         attribute status : ElementStatusKind;
     }
 

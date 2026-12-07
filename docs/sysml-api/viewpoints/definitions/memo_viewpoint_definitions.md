@@ -7,6 +7,7 @@ Viewpoints · [Read the guide](../../../reference/areas/viewpoints.md)
 
 [Table notation](../../index.md#how-to-read-a-definition)
 
+- [`MemoViewpointCategory`](#memoviewpointcategory)
 - [`MemoViewpoint`](#memoviewpoint)
 - [`ViewRule`](#viewrule)
 - [`ViewSelectionQuery`](#viewselectionquery)
@@ -17,6 +18,49 @@ Viewpoints · [Read the guide](../../../reference/areas/viewpoints.md)
 - [`MemoDocumentBackedView`](#memodocumentbackedview)
 - [`MemoDocumentView`](#memodocumentview)
 - [`ViewInclusionRule`](#viewinclusionrule)
+
+
+## MemoViewpointCategory
+
+A kind of viewpoint a project sorts its viewpoints into (global, feature, ...). The category names the family its viewpoints' ids belong to: a viewpoint in it is `<idPrefix>-<idCode>` (`VPF-PACING`). Architect shows one section per category, under its label, in `order`.
+
+
+
+```sysml
+part def MemoViewpointCategory :> MemoPart
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `idPrefix` | attribute | `String` | `1` | — | [`MemoViewpointCategory`](memo_viewpoint_definitions.md#memoviewpointcategory) |
+| `order` | attribute | `Integer` | `0..1` | — | [`MemoViewpointCategory`](memo_viewpoint_definitions.md#memoviewpointcategory) |
+
+### Inherited MEMO features
+
+??? info "Show 9 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+
 
 
 ## MemoViewpoint
@@ -56,6 +100,8 @@ viewpoint def MemoViewpoint :> Views::ViewpointCheck
 | `framedConcerns` | ref | [`MemoConcern`](../stakeholders_concerns/memo_stakeholders_concerns.md#memoconcern) | `*` | — | [`MemoViewpoint`](memo_viewpoint_definitions.md#memoviewpoint) |
 | `extendsViewpointIds` | attribute | `String` | `*` | — | [`MemoViewpoint`](memo_viewpoint_definitions.md#memoviewpoint) |
 | `userExtensible` | attribute | `Boolean` | `1` | — | [`MemoViewpoint`](memo_viewpoint_definitions.md#memoviewpoint) |
+| `category` | ref | [`MemoViewpointCategory`](memo_viewpoint_definitions.md#memoviewpointcategory) | `0..1` | — | [`MemoViewpoint`](memo_viewpoint_definitions.md#memoviewpoint) |
+| `idCode` | attribute | `String` | `0..1` | — | [`MemoViewpoint`](memo_viewpoint_definitions.md#memoviewpoint) |
 | `group` | attribute | `String` | `1` | — | [`MemoViewpoint`](memo_viewpoint_definitions.md#memoviewpoint) |
 | `explorerLane` | attribute | `String` | `1` | — | [`MemoViewpoint`](memo_viewpoint_definitions.md#memoviewpoint) |
 | `explorerOrder` | attribute | `Integer` | `1` | — | [`MemoViewpoint`](memo_viewpoint_definitions.md#memoviewpoint) |
@@ -549,6 +595,16 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
         private import memo_core_relationships::*;
         private import memo_viewpoints_stakeholders_concerns::*;
 
+        // A kind of viewpoint a project sorts its viewpoints into (global, feature,
+        // ...). The category names the family its viewpoints' ids belong to:
+        // a viewpoint in it is `<idPrefix>-<idCode>` (`VPF-PACING`). Architect
+        // shows one section per category, under its label, in `order`.
+        part def MemoViewpointCategory :> MemoPart {
+            @MemoIdentity { :>> label = "Viewpoint category"; }
+            attribute idPrefix : String;
+            attribute order : Integer[0..1];
+        }
+
         // Extends the native SysML viewpoint (Views::ViewpointCheck, a
         // RequirementCheck whose subject is a View) with MEMO's catalog
         // attributes. Identity comes from the `@MemoIdentity` metadata carrier
@@ -585,6 +641,12 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
             // members and selectionQuery.
             attribute extendsViewpointIds : String[*];
             attribute userExtensible : Boolean;
+            // The category this viewpoint belongs to, and its code within it: its
+            // id is the category's `idPrefix`, a hyphen and `idCode`. A viewpoint
+            // declared inside another takes its parent's category when it names
+            // none. A code is letters, digits and hyphens, once per category.
+            ref category : MemoViewpointCategory[0..1];
+            attribute idCode : String[0..1];
             // Optional navigation grouping interpreted by Memo Architect.
             attribute group : String;
             // Explorer placement follows the MEMO V-model: Architecture is read

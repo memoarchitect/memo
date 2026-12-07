@@ -41,6 +41,7 @@ package memo_extension_messaging {
     // points every endpoint at the same named item usage.
     port def MessagingPublisher specializes SoftwarePort {
         @MemoIdentity { :>> label = "Messaging publisher"; }
+        @MemoDirectionWords { :>> outWord = "publishes"; }
         out item payload : MessagingMessage;
         ref item topic : MessagingMessage;
         attribute deliverySemantics : MessagingDeliveryKind;
@@ -49,6 +50,7 @@ package memo_extension_messaging {
 
     port def MessagingSubscriber specializes SoftwarePort {
         @MemoIdentity { :>> label = "Messaging subscriber"; }
+        @MemoDirectionWords { :>> inWord = "subscribes to"; }
         in item payload : MessagingMessage;
         ref item topic : MessagingMessage;
         attribute deliverySemantics : MessagingDeliveryKind;

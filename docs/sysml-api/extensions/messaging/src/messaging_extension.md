@@ -343,6 +343,7 @@ Public namespace: `memo_extension_messaging`. Declared packages: `memo_extension
         // points every endpoint at the same named item usage.
         port def MessagingPublisher specializes SoftwarePort {
             @MemoIdentity { :>> label = "Messaging publisher"; }
+            @MemoDirectionWords { :>> outWord = "publishes"; }
             out item payload : MessagingMessage;
             ref item topic : MessagingMessage;
             attribute deliverySemantics : MessagingDeliveryKind;
@@ -351,6 +352,7 @@ Public namespace: `memo_extension_messaging`. Declared packages: `memo_extension
 
         port def MessagingSubscriber specializes SoftwarePort {
             @MemoIdentity { :>> label = "Messaging subscriber"; }
+            @MemoDirectionWords { :>> inWord = "subscribes to"; }
             in item payload : MessagingMessage;
             ref item topic : MessagingMessage;
             attribute deliverySemantics : MessagingDeliveryKind;
