@@ -358,7 +358,7 @@ abstract part def MemoQualityAttribute :> MemoPart
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -401,7 +401,7 @@ part def Availability :> MemoQualityAttribute
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -444,7 +444,7 @@ part def Performance :> MemoQualityAttribute
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -487,7 +487,7 @@ part def Security :> MemoQualityAttribute
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -530,7 +530,7 @@ part def Modifiability :> MemoQualityAttribute
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -573,7 +573,7 @@ part def Testability :> MemoQualityAttribute
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -616,7 +616,7 @@ part def Usability :> MemoQualityAttribute
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -659,7 +659,7 @@ part def Interoperability :> MemoQualityAttribute
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |

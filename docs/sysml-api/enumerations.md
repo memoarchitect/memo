@@ -41,10 +41,10 @@ SysML `enum def` declarations in the base ontology and optional extensions.
 | Definition | Description | SysML kind |
 | --- | --- | --- |
 | [`BoundsDetectionKind`](architecture/implementation/ui/memo_ui.md#boundsdetectionkind) | How the element's bounds were obtained. Automatic boundary detection PROPOSES; a reviewer DISPOSES. In a regulated review the reader must be able to see which boxes a human confirmed and which the tool guessed, so that provenance is model content and not a workbench-only flag. | `enum def` |
+| [`CloudStorageKind`](architecture/implementation/software/runtime/memo_software_runtime.md#cloudstoragekind) | Storage category for managed or cloud-hosted data stores. | `enum def` |
 | [`InteractionIntentKind`](architecture/implementation/ui/memo_ui.md#interactionintentkind) | The interaction intents a step or action can carry. | `enum def` |
 | [`ModuleKind`](architecture/implementation/software/structure/memo_software_structure.md#modulekind) | Controlled values for module: `item`, `unit`, `package`, `library`, `code`, `firmware`. | `enum def` |
 | [`OperatorInterfaceFormKind`](architecture/implementation/ui/memo_ui.md#operatorinterfaceformkind) | Controlled values for operator interface form: `knob`, `dial`, `pushButton`, `toggleSwitch`, `rockerSwitch`, `lever`, `physicalSlider`, `keypad`, `footPedal`, `touchSurface`, `indicatorLamp`, `gauge`, `audibleIndicator`, `hapticIndicator`, `printedMarking`. | `enum def` |
-| [`RuntimeKind`](architecture/implementation/software/runtime/memo_software_runtime.md#runtimekind) | Controlled values for runtime: `process`, `thread`, `task`, `service`, `container`, `partition`, `dataStore`, `messageBroker`. | `enum def` |
 | [`SbomFormatKind`](architecture/implementation/software/structure/memo_software_structure.md#sbomformatkind) | Controlled values for sbom format: `spdx`, `cycloneDx`, `other`. | `enum def` |
 | [`UIDisclosureKind`](architecture/implementation/ui/memo_ui.md#uidisclosurekind) | How an element appears relative to its parent and siblings. It records design intent a bare rectangle cannot: an element whose box escapes its parent and covers its siblings is a defect if it is `inline` and correct if it is `overlay`, and the geometry alone does not say which… | `enum def` |
 | [`UIElementFormKind`](architecture/implementation/ui/memo_ui.md#uielementformkind) | Controlled values for uielement form: `screen`, `dialog`, `panel`, `menu`, `tab`, `drawer`, `wizardStep`, `button`, `field`, `selector`, `slider`, `table`, `chart`, `icon`, `textMessage`, `decoration`. | `enum def` |
@@ -164,7 +164,7 @@ SysML `enum def` declarations in the base ontology and optional extensions.
 | [`PortDisplayKind`](core/enumerations/memo_enumerations.md#portdisplaykind) | Controlled values for port display: `everything`, `ports`, `hidden`. | `enum def` |
 | [`PresentationKind`](core/enumerations/memo_enumerations.md#presentationkind) | Controlled values for presentation: `blockDiagram`, `internalDiagram`, `activityDiagram`, `stateDiagram`, `riskTable`, `traceMatrix`, `narrativeSection`, `screenLayout`, `custom`. | `enum def` |
 | [`ProbabilityKind`](core/enumerations/memo_enumerations.md#probabilitykind) | Qualitative likelihood of occurrence (ISO 14971 / AAMI TIR style Likert scale), used wherever a hazard, failure, or fault-tree event carries a qualitative occurrence estimate rather than a measured rate. | `enum def` |
-| [`ProcessingNodeKind`](core/enumerations/memo_enumerations.md#processingnodekind) | Controlled values for processing node: `microcontroller`, `FPGA`, `SoC`, `gateway`, `cloudServer`, `edgeDevice`, `DSP`. | `enum def` |
+| [`ProcessingNodeKind`](core/enumerations/memo_enumerations.md#processingnodekind) | Controlled values for processing node: `CPU`, `GPU`, `microcontroller`, `FPGA`, `SoC`, `gateway`, `cloudServer`, `edgeDevice`, `DSP`. | `enum def` |
 | [`PropertyLanguageKind`](core/enumerations/memo_enumerations.md#propertylanguagekind) | Controlled values for property language: `naturalLanguage`, `pseudoFormal`, `agreeLike`, `ltlLike`, `ctlLike`. | `enum def` |
 | [`RealizationStageKind`](core/dimensions/dimensions.md#realizationstagekind) | Realization stages of one element identity across the product lifecycle (proposal through retirement). Orthogonal to the axis: a single identity progresses through stages without changing its owner. | `enum def` |
 | [`RegulatoryRegimeKind`](core/enumerations/memo_enumerations.md#regulatoryregimekind) | The submission regime a model targets, and the regimes a standard has standing in. This is the axis that decides which clauses a model is required to claim: `required(model)` is the clauses of every standard whose `appliesToRegime` intersects the regimes the model's ModelMetho… | `enum def` |
@@ -228,34 +228,21 @@ SysML `enum def` declarations in the base ontology and optional extensions.
 
 
 
-
-
-
-## Extensions
-
-### Cloud
-
-[Cloud guide](../ontology/extensions/cloud.md)
-
-| Definition | Description | SysML kind |
-| --- | --- | --- |
-| [`CloudStorageKind`](extensions/cloud/src/cloud_extension.md#cloudstoragekind) | The storage categories relational, document, keyValue, objectStore, timeSeries and blockVolume. | `enum def` |
-
-
+## Middleware
 
 ### Messaging
 
-[Messaging guide](../ontology/extensions/messaging.md)
+[Messaging guide](../ontology/middleware/messaging.md)
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
-| [`MessagingDeliveryKind`](extensions/messaging/src/messaging_extension.md#messagingdeliverykind) | Delivery guarantees: atMostOnce, atLeastOnce or exactlyOnce. | `enum def` |
+| [`MessagingDeliveryKind`](middleware/messaging/memo_middleware_messaging.md#messagingdeliverykind) | Delivery guarantees: atMostOnce, atLeastOnce or exactlyOnce. | `enum def` |
 
 
 ### ROS 2
 
-[ROS 2 guide](../ontology/extensions/ros.md)
+[ROS 2 guide](../ontology/middleware/ros.md)
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
-| [`RosDurabilityKind`](extensions/ros/src/ros_extension.md#rosdurabilitykind) | ROS durability values: volatile or transientLocal. | `enum def` |
+| [`RosDurabilityKind`](middleware/ros/memo_middleware_ros.md#rosdurabilitykind) | ROS durability values: volatile or transientLocal. | `enum def` |

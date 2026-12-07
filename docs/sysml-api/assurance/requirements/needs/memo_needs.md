@@ -81,7 +81,7 @@ requirement def Need specializes MemoNeed
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoRequirementElement`](../../../core/common/memo_common.md#memorequirementelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
     | `needSource` | attribute | `String` | `1` | — | [`MemoNeed`](../../../core/common/memo_common.md#memoneed) |
     | `priority` | attribute | `String` | `1` | — | [`MemoNeed`](../../../core/common/memo_common.md#memoneed) |
 

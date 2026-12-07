@@ -14,6 +14,7 @@ Implementation · [Read the guide](../../../../../ontology/implementation.md)
 - [`Cable`](#cable)
 - [`PhysicalConnectorPart`](#physicalconnectorpart)
 - [`NetworkMedium`](#networkmedium)
+- [`NetworkInterface`](#networkinterface)
 
 
 ## ElectricalComponent
@@ -47,7 +48,7 @@ part def ElectricalComponent specializes PhysicalComponent
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
@@ -93,7 +94,7 @@ part def ElectronicComponent specializes PhysicalComponent
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
@@ -140,7 +141,7 @@ part def PowerSupply specializes ElectricalComponent
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
@@ -190,7 +191,7 @@ part def Battery specializes ElectricalComponent
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
@@ -239,7 +240,7 @@ part def Cable specializes PhysicalComponent
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
@@ -286,7 +287,7 @@ part def PhysicalConnectorPart specializes PhysicalComponent
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
@@ -304,19 +305,19 @@ part def PhysicalConnectorPart specializes PhysicalComponent
 
 ## NetworkMedium
 
-A physical medium used to carry network communication.
+A physical medium (`AADL::Bus`) used to carry network communication.
 
 [How to use NetworkMedium](../../../../../ontology/implementation.md#networkmedium)
 
 ```sysml
-part def NetworkMedium specializes PhysicalComponent
+part def NetworkMedium specializes PhysicalComponent, AADL::Bus
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+| Specializes | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent), `AADL::Bus` |
 
 
 
@@ -333,7 +334,55 @@ part def NetworkMedium specializes PhysicalComponent
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `contactDuration` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+
+
+
+## NetworkInterface
+
+A physical network interface device (`AADL::Device`), such as an Ethernet NIC or CAN controller.
+
+[How to use NetworkInterface](../../../../../ontology/implementation.md#networkinterface)
+
+```sysml
+part def NetworkInterface specializes PhysicalComponent, AADL::Device
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent), `AADL::Device` |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `interfaceKind` | attribute | `String` | `1` | — | [`NetworkInterface`](memo_hardware_electrical.md#networkinterface) |
+| `protocol` | attribute | `String` | `1` | — | [`NetworkInterface`](memo_hardware_electrical.md#networkinterface) |
+| `linkSpeedSummary` | attribute | `String` | `1` | — | [`NetworkInterface`](memo_hardware_electrical.md#networkinterface) |
+
+### Inherited MEMO features
+
+??? info "Show 13 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
@@ -404,10 +453,19 @@ Public namespace: `memo::architecture::implementation::hardware::electrical`. De
             attribute connectorStandard : String;
             attribute matingCycles : String;
         }
-        part def NetworkMedium specializes PhysicalComponent {
+        part def NetworkMedium specializes PhysicalComponent, AADL::Bus {
             @MemoIdentity { :>> label = "Network medium"; }
             attribute mediumKind : String;
             attribute bandwidthSummary : String;
+        }
+        // Physical network interface device (NIC, Ethernet/Wi-Fi/CAN controller),
+        // specializing AADL::Device (SAE AS5506 §6.5) so compute nodes can model
+        // their network hardware alongside CPU, GPU, and RAM.
+        part def NetworkInterface specializes PhysicalComponent, AADL::Device {
+            @MemoIdentity { :>> label = "Network interface"; }
+            attribute interfaceKind : String;
+            attribute protocol : String;
+            attribute linkSpeedSummary : String;
         }
     }
 

@@ -23,7 +23,18 @@ import {
 
 const BASE_USAGE = '{"resource":"urn:kpar:memo-ontology"},{"resource":"urn:kpar:memo-methodology-default"},{"resource":"urn:kpar:semantic-library"},{"resource":"urn:kpar:systems-library"},{"resource":"urn:kpar:metadata-library"}';
 const projects = [
-    { proj: '.', name: 'memo-ontology', usage: '[{"resource":"urn:kpar:semantic-library"},{"resource":"urn:kpar:systems-library"},{"resource":"urn:kpar:metadata-library"}]' },
+    {
+        proj: 'externals/sysmlv2-aadl',
+        name: 'sysmlv2-aadl',
+        version: '0.0.1',
+        license: 'CC-BY-ND-4.0',
+        usage: '[{"resource":"urn:kpar:semantic-library"},{"resource":"urn:kpar:systems-library"},{"resource":"urn:kpar:metadata-library"}]',
+    },
+    {
+        proj: '.',
+        name: 'memo-ontology',
+        usage: '[{"resource":"urn:kpar:sysmlv2-aadl"},{"resource":"urn:kpar:semantic-library"},{"resource":"urn:kpar:systems-library"},{"resource":"urn:kpar:metadata-library"}]',
+    },
     { proj: 'src/methodology', name: 'memo-methodology-default', usage: '[{"resource":"urn:kpar:memo-ontology"},{"resource":"urn:kpar:semantic-library"},{"resource":"urn:kpar:systems-library"}]' },
 ];
 
@@ -58,7 +69,7 @@ console.log(`── memo-sysmlv2 build: external SysML v2 parse via ${run(sysand
 const version = JSON.parse(readFileSync(join(REPO_ROOT, 'package.json'), 'utf8')).version;
 let fail = false;
 
-for (const { proj, name, usage } of projects) {
+for (const { proj, name, usage, version: projectVersion, license: explicitLicense } of projects) {
     const dir = join(REPO_ROOT, proj);
     console.log(`\n▶ ${proj}`);
 
@@ -78,18 +89,23 @@ for (const { proj, name, usage } of projects) {
             cpSync(join(dir, source), join(staging, source));
         }
         // SysAnd resolves the project license from LICENSES/<SPDX-ID>.txt relative to .project.json.
-        // A package whose descriptor names more than MIT (the anatomy extension carries FMA's
-        // CC BY 4.0 content) ships its own LICENSES/ beside the descriptor, and its expression.
+        // External upstream libraries (e.g. sysmlv2-aadl under CC-BY-ND-4.0) ship their own LICENSES/
+        // and NOTICE.md; MIT packages carry MEMO's MIT.txt plus any extension-owned licences.
         mkdirSync(join(staging, 'LICENSES'), { recursive: true });
-        cpSync(join(REPO_ROOT, 'LICENSES', 'MIT.txt'), join(staging, 'LICENSES', 'MIT.txt'));
+        if (!explicitLicense || explicitLicense.includes('MIT')) {
+            cpSync(join(REPO_ROOT, 'LICENSES', 'MIT.txt'), join(staging, 'LICENSES', 'MIT.txt'));
+        }
         const ownLicenses = join(dir, 'LICENSES');
         if (proj !== '.' && existsSync(ownLicenses)) {
             for (const file of readdirSync(ownLicenses)) cpSync(join(ownLicenses, file), join(staging, 'LICENSES', file));
         }
+        if (proj !== '.' && existsSync(join(dir, 'NOTICE.md'))) {
+            cpSync(join(dir, 'NOTICE.md'), join(staging, 'NOTICE.md'));
+        }
         const descriptor = proj !== '.' && existsSync(join(dir, 'memo.package.yaml')) ? readFileSync(join(dir, 'memo.package.yaml'), 'utf8') : '';
-        const license = /^license:\s*(.+)$/m.exec(descriptor)?.[1].trim().replace(/^['"]|['"]$/g, '') ?? 'MIT';
+        const license = explicitLicense ?? (/^license:\s*(.+)$/m.exec(descriptor)?.[1].trim().replace(/^['"]|['"]$/g, '') ?? 'MIT');
         writeFileSync(join(staging, '.project.json'),
-            `{\n  "name": "${name}",\n  "version": "${version}",\n  "license": "${license}",\n  "usage": ${usage}\n}\n`);
+            `{\n  "name": "${name}",\n  "version": "${projectVersion ?? version}",\n  "license": "${license}",\n  "usage": ${usage}\n}\n`);
 
         // Index sources in batches: a command line has a length limit, and Windows' is the smallest.
         for (let i = 0; i < files.length; i += 100) {

@@ -1250,8 +1250,9 @@ elements:
     shortId: "DTX-1"
     uuid: "b5216019-53f8-5eb3-aba0-f878fa323e7f"
   "memo_examples_gpca_pump_gpca_interfaces::SensorInputPort":
-    shortId: "SNS-1"
+    shortId: "SFT-68"
     uuid: "770eb05c-fff6-5d25-ae0e-18523dff9c85"
+    retired: "SNS-1"
   "memo_examples_gpca_pump_gpca_interfaces::actuatorCommandInterface":
     shortId: "LGC-6"
     uuid: "6a93cde9-649d-5c9f-9b89-d7a50834e07c"
@@ -1804,6 +1805,12 @@ elements:
   "memo_examples_gpca_pump_gpca_physical::mainController":
     shortId: "PRC-1"
     uuid: "bcfd8a62-2026-579b-afc0-c4c90ecb1b50"
+  "memo_examples_gpca_pump_gpca_physical::mainController::mainControllerFlash":
+    shortId: "MMR-1"
+    uuid: "1cb7bc66-f0dc-59cb-9e7c-f3101c902b75"
+  "memo_examples_gpca_pump_gpca_physical::mainCyclicExecutive":
+    shortId: "RNT-1"
+    uuid: "ac8d1c7f-2469-54ab-91ab-17915662a10c"
   "memo_examples_gpca_pump_gpca_physical::portMainsInlet":
     shortId: "PHY-9"
     uuid: "d7119553-aef9-519f-b201-158a4558176e"

@@ -20,7 +20,8 @@ export const referenceSections = [
     ['Methodology', 'methodology'], ['Rules', 'rules'],
   ].map(([title, slug]) => section('Foundations', title, `${slug}/`, `reference/areas/${slug}.md`, `Shared ${title.toLowerCase()} definitions.`)),
   section('Foundations', 'Root namespace', 'memo_namespaces.sysml', 'reference/index.md', 'Public imports of the base ontology.'),
-  ...['clinical', 'anatomy', 'aadl', 'cloud', 'container', 'messaging', 'ros'].map((slug) => section('Extensions', {aadl:'AADL',ros:'ROS 2',container:'Containers'}[slug] ?? slug[0].toUpperCase()+slug.slice(1), `extensions/${slug}/`, `ontology/extensions/${slug}.md`, 'Optional definitions that specialize the base ontology.')),
+  ...['messaging', 'ros'].map((slug) => section('Middleware', { ros: 'ROS 2' }[slug] ?? slug[0].toUpperCase() + slug.slice(1), `middleware/${slug}/`, `ontology/middleware/${slug}.md`, 'Opt-in middleware definitions inside the ontology.')),
+  ...['clinical', 'anatomy'].map((slug) => section('Extensions', slug[0].toUpperCase() + slug.slice(1), `extensions/${slug}/`, `ontology/extensions/${slug}.md`, 'Optional domain definitions that specialize the base ontology.')),
 ];
 export function sectionFor(record) {
   const found = referenceSections.find(({ prefix }) => record.relativeSource.startsWith(prefix));

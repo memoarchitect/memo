@@ -7,7 +7,7 @@
 // what the API pages say exists and what the figures check against agree.
 
 import { featuresOf, maskSource } from './sysml-features.mjs';
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -192,6 +192,21 @@ export const declarationRecords = records.flatMap((record) =>
   record.declarations.map((declaration) => ({ ...declaration, record })),
 );
 
+/** Supertypes declared by vendored external libraries (for `conformsTo` checks without registering them as MEMO kinds). */
+const externalSupertypes = new Map();
+const externalAadlDir = join(root, 'externals', 'sysmlv2-aadl', 'aadl.library');
+if (existsSync(externalAadlDir)) {
+  for (const name of readdirSync(externalAadlDir).filter((f) => f.endsWith('.sysml'))) {
+    const src = readFileSync(join(externalAadlDir, name), 'utf8');
+    const re = /^\s*(?:abstract\s+)?(?:part|port|item|connection|allocation|interface|flow|attribute|action|state|occurrence)\s+def\s+([A-Za-z_][A-Za-z0-9_]*)\s*(?::>|specializes)\s*([^{;]+)/gm;
+    let m;
+    while ((m = re.exec(src)) !== null) {
+      const supers = m[2].split(',').map((s) => s.trim().split('::').pop()).filter(Boolean);
+      externalSupertypes.set(m[1], [...(externalSupertypes.get(m[1]) ?? []), ...supers]);
+    }
+  }
+}
+
 /** Every supertype of a definition, transitively, by name. */
 export const byName = new Map(declarationRecords.map((declaration) => [declaration.name, declaration]));
 export const conformsTo = (name, superName) => {
@@ -200,7 +215,8 @@ export const conformsTo = (name, superName) => {
     if (current === superName) return true;
     if (seen.has(current)) return false;
     seen.add(current);
-    return (byName.get(current)?.supertypes ?? []).some(visit);
+    const parents = [...(byName.get(current)?.supertypes ?? []), ...(externalSupertypes.get(current) ?? [])];
+    return parents.some(visit);
   };
   return visit(name);
 };

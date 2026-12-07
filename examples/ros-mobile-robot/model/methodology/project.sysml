@@ -11,10 +11,11 @@ package memo_examples_ros_mobile_robot_project {
     // closure from a single entrypoint.
     private import memo_examples_ros_mobile_robot_viewpoints_logical_views_ros_mobile_robot_overview::*;
 
-    // The ROS extension, brought into the project by importing it. The import
-    // is public, so it is the project's selection as well as its vocabulary;
-    // ROS publicly imports messaging and container, which come with it.
-    public import memo_extension_ros::*;
+    // The opt-in ROS 2 ontology package (`memo_middleware_ros`), brought into
+    // the project by importing it. The import is public, so it is the project's
+    // selection as well as its vocabulary; ROS publicly re-exports messaging,
+    // while container deployment lives in core `memo`.
+    public import memo_middleware_ros::*;
     part projectBinding : ModelMethodBinding {
         @MemoIdentity { :>> providedId = "PMB-ROS-MOBILE-ROBOT-001"; :>> label = "ROS mobile robot model method binding"; }
         attribute :>> modelName = "ROS Mobile Robot";

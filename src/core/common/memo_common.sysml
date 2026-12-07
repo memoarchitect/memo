@@ -41,6 +41,7 @@ package memo_core_common {
     private import memo_core_terminology::*;
     private import memo_core_enumerations::*;
     private import memo_core_stdlib_money::*;
+    private import memo_core_stdlib_quantities::*;
 
     // The metaclass-agnostic carrier for MEMO's identity fields.
     //
@@ -121,10 +122,18 @@ package memo_core_common {
     // `shortDescription` on `@MemoIdentity` remains the one-line register a
     // table cell or chip shows whole; it is a different density, not a
     // different authority.
-    abstract part def MemoPart {
-        @MemoIdentity { :>> label = "Part"; }
-        // editorial status and lifecycle
+    // Shared occurrence foundation across every metaclass base (part, action,
+    // port, interface, item, use case, constraint, requirement, verification,
+    // state). Declares editorial `status` once rather than repeating it on each
+    // metaclass base.
+    abstract occurrence def MemoElement {
+        @MemoIdentity { :>> label = "Element"; }
         attribute status : ElementStatusKind;
+    }
+
+    abstract part def MemoPart specializes MemoElement {
+        @MemoIdentity { :>> label = "Part"; }
+        // lifecycle
         attribute lifecycleState : LifecycleStateKind;
         // orthogonal dimensions
         attribute realizationStage : RealizationStageKind[0..1];
@@ -185,9 +194,8 @@ package memo_core_common {
 
     // Behavioral foundation: operational activities, tasks, system actions,
     // and interaction steps specialize MemoAction.
-    action def MemoAction {
+    action def MemoAction specializes MemoElement {
         @MemoIdentity { :>> label = "Action"; }
-        attribute status : ElementStatusKind;
     }
 
     // An occurrence whose start is guarded by a precondition and whose end by a postcondition: it
@@ -221,26 +229,48 @@ package memo_core_common {
     }
 
     // Boundary feature foundation for typed ports.
-    port def MemoPort {
+    port def MemoPort specializes MemoElement {
         @MemoIdentity { :>> label = "Port"; }
         @MemoDirectionWords { :>> inWord = "receives"; :>> outWord = "sends"; :>> inoutWord = "exchanges"; }
-        attribute status : ElementStatusKind;
     }
 
     // Interaction-contract foundation for interface definitions between ports.
-    abstract interface def MemoInterface {
+    abstract interface def MemoInterface specializes MemoElement {
         @MemoIdentity { :>> label = "MEMO interface"; }
         end source;
         end target;
+    }
+
+    // The common contract of an interface, whatever layer it is on: what
+    // crosses, which way, under what timing, and how much it matters to
+    // safety and security. Concrete layers specialize it as LogicalInterface,
+    // SoftwareInterface, or PhysicalInterface.
+    abstract interface def Interface specializes MemoInterface, Interfaces::Interface {
+        @MemoIdentity { :>> label = "Interface"; }
+        attribute interfaceKind : InterfaceKind;
+        attribute direction : DirectionKind;
+        attribute protocol : String;
+        attribute protocolSemantics : String;
+        attribute timeoutMs : DurationValue[0..1];
+        attribute retryPolicy : String[0..1];
+        attribute interactionPattern : String;
+        attribute timingSummary : String;
+        attribute timingConstraint : String;
+        attribute bandwidth : String;
+        attribute compatibilitySummary : String;
+        attribute isolationRequirement : String;
+        attribute safetyRelevant : Boolean;
+        attribute securityCriticality : CriticalityKind;
+        // Applied-part/patient-contact interfaces (IEC 60601-1) must state it.
+        attribute patientContactInterface : Boolean;
     }
 
     // Single item foundation. Standards, hazards, stored software data, and
     // message payloads are all item-native concepts. Whether an item is
     // exchanged is expressed by its use in a port or flow, not by a second
     // ontology root.
-    abstract item def MemoItem {
+    abstract item def MemoItem specializes MemoElement {
         @MemoIdentity { :>> label = "Item"; }
-        attribute status : ElementStatusKind;
         // What the item CARRIES, as distinct from what it is called. Removed
         // by `595bfac` while modelling native wrappers; nothing replaced them,
         // and every exchange item in the examples went on setting them. A
@@ -257,15 +287,13 @@ package memo_core_common {
 
     // Use-case foundation. The domain UseCase adds its goal and actor
     // references; identity is `@MemoIdentity`, as everywhere else.
-    abstract use case def MemoUseCase {
+    abstract use case def MemoUseCase specializes MemoElement {
         @MemoIdentity { :>> label = "MEMO use case"; }
-        attribute status : ElementStatusKind;
     }
 
     // General constraint foundation. Executable consistency rules and
     // reusable quantitative constraints are both native constraint defs.
-    abstract constraint def MemoConstraint {
-        attribute status : ElementStatusKind;
+    abstract constraint def MemoConstraint specializes MemoElement {
     }
 
     // Requirement-family foundations. MemoNeed captures a problem-space
@@ -274,9 +302,8 @@ package memo_core_common {
     // exists so a relation end can say "a need or a requirement" with one type
     // name. The text of a need or a requirement is its native `doc`, which SysML
     // defines as the requirement's text.
-    abstract requirement def MemoRequirementElement {
+    abstract requirement def MemoRequirementElement specializes MemoElement {
         @MemoIdentity { :>> label = "Requirement element"; }
-        attribute status : ElementStatusKind;
     }
 
     requirement def MemoNeed :> MemoRequirementElement {
@@ -308,9 +335,8 @@ package memo_core_common {
     // (it checks requirements), and KerML forbids a behaviour from specializing
     // the part-based MemoPart — so, like MemoAction, it stands on its own and
     // takes its identity from `@MemoIdentity`.
-    verification def MemoVerificationCase {
+    verification def MemoVerificationCase specializes MemoElement {
         @MemoIdentity { :>> label = "MEMO verification case"; }
-        attribute status : ElementStatusKind;
     }
 
     // State foundation. SysML v2 states (state machines and their mode states)
@@ -320,10 +346,9 @@ package memo_core_common {
     // attributes (id, sourceReference, priority, sameStepCritical).
     enum def StateKind { enum mode; enum logical; }
 
-    state def MemoState {
+    state def MemoState specializes MemoElement {
         @MemoIdentity { :>> label = "State"; }
         attribute stateKind : StateKind;
-        attribute status : ElementStatusKind;
         attribute modeKind : String;
         attribute entryCondition : String;
         attribute exitCondition : String;

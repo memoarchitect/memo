@@ -6,6 +6,91 @@
 This index lists direct specialization relationships declared in the base ontology and optional extensions.
 Find a parent by name below. Its children are grouped by layer, discipline or extension. A child may appear under several parents when it uses multiple specialization. Follow its link to check the exact declaration.
 
+## AADL::Bus
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Implementation | [`NetworkMedium`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#networkmedium) |
+
+## AADL::Component
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Implementation | [`SoftwareComponent`](architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
+
+## AADL::DataPort
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Implementation | [`SoftwareDataPort`](architecture/implementation/software/interfaces/memo_software_interfaces.md#softwaredataport) |
+
+## AADL::Device
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Implementation | [`NetworkInterface`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#networkinterface) |
+
+## AADL::EventDataPort
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Implementation | [`SoftwareEventDataPort`](architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareeventdataport) |
+
+## AADL::EventPort
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Implementation | [`SoftwareEventPort`](architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareeventport) |
+
+## AADL::Feature
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Implementation | [`PhysicalPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#physicalport) |
+| Architecture: Implementation | [`SoftwarePort`](architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareport) |
+
+## AADL::Memory
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Realization | [`MemoryDevice`](architecture/realization/physical/memo_physical_architecture.md#memorydevice) |
+
+## AADL::PortConnection
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Implementation | [`ComponentExchange`](architecture/implementation/software/interfaces/memo_software_interfaces.md#componentexchange) |
+
+## AADL::Process
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Implementation | [`SoftwareProcess`](architecture/implementation/software/runtime/memo_software_runtime.md#softwareprocess) |
+
+## AADL::Processor
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Realization | [`ProcessingNode`](architecture/realization/physical/memo_physical_architecture.md#processingnode) |
+
+## AADL::Subprogram
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Implementation | [`SoftwareSubprogram`](architecture/implementation/software/structure/memo_software_structure.md#softwaresubprogram) |
+
+## AADL::Thread
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Implementation | [`SoftwareThread`](architecture/implementation/software/runtime/memo_software_runtime.md#softwarethread) |
+
+## AADL::VirtualProcessor
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Realization | [`RuntimeEnvironment`](architecture/realization/deployment/memo_deployment.md#runtimeenvironment) |
+
 ## Allocations::Allocation
 
 | Layer or area | Direct specialization |
@@ -14,7 +99,6 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Realization | [`ConnectionBinding`](architecture/realization/deployment/memo_deployment.md#connectionbinding) |
 | Architecture: Realization | [`DeploysTo`](architecture/realization/deployment/memo_deployment.md#deploysto) |
 | Architecture: Realization | [`FlowTraversesBinding`](architecture/realization/deployment/memo_deployment.md#flowtraversesbinding) |
-| Architecture: Realization | [`MemoryBinding`](architecture/realization/deployment/memo_deployment.md#memorybinding) |
 | Architecture: Realization | [`RealizedBy`](architecture/realization/deployment/memo_deployment.md#realizedby) |
 | Foundations: Core | [`HostedBy`](core/relationships/memo_relationships.md#hostedby) |
 
@@ -52,13 +136,13 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Extensions: ROS 2 | [`RosContainerImage`](extensions/ros/src/ros_extension.md#roscontainerimage) |
+| Middleware: ROS 2 | [`RosContainerImage`](middleware/ros/memo_middleware_ros.md#roscontainerimage) |
 
 ## ContainerRuntime
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Extensions: ROS 2 | [`RosContainerRuntime`](extensions/ros/src/ros_extension.md#roscontainerruntime) |
+| Middleware: ROS 2 | [`RosContainerRuntime`](middleware/ros/memo_middleware_ros.md#roscontainerruntime) |
 
 ## ControlledArtifact
 
@@ -70,14 +154,19 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Extensions: Messaging | [`MessagingMessage`](extensions/messaging/src/messaging_extension.md#messagingmessage) |
+| Middleware: Messaging | [`MessagingMessage`](middleware/messaging/memo_middleware_messaging.md#messagingmessage) |
 
-## DataPort
+## Deployment_Properties::Actual_Memory_Binding
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Architecture: Logical | [`CommandPort`](architecture/logical/interfaces/memo_interfaces.md#commandport) |
-| Architecture: Logical | [`SensorPort`](architecture/logical/interfaces/memo_interfaces.md#sensorport) |
+| Architecture: Realization | [`MemoryBinding`](architecture/realization/deployment/memo_deployment.md#memorybinding) |
+
+## Deployment_Properties::Actual_Processor_Binding
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Realization | [`DeployedOn`](architecture/realization/deployment/memo_deployment.md#deployedon) |
 
 ## DerivedUnit
 
@@ -115,8 +204,8 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Layer or area | Direct specialization |
 | --- | --- |
 | Architecture: Logical | [`LogicalInterface`](architecture/logical/structure/memo_logical_structure.md#logicalinterface) |
-| Architecture: Logical | [`SoftwareInterface`](architecture/logical/interfaces/memo_interfaces.md#softwareinterface) (abstract) |
-| Architecture: Realization | [`PhysicalInterface`](architecture/realization/physical/memo_physical_architecture.md#physicalinterface) |
+| Architecture: Implementation | [`PhysicalInterface`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#physicalinterface) |
+| Architecture: Implementation | [`SoftwareInterface`](architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareinterface) (abstract) |
 
 ## InterfaceElement
 
@@ -128,7 +217,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Architecture: Logical | [`Interface`](architecture/logical/interfaces/memo_interfaces.md#interface) (abstract) |
+| Foundations: Core | [`Interface`](core/common/memo_common.md#interface) (abstract) |
 
 ## LogicalComponent
 
@@ -219,6 +308,8 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`ControlInvokesFunctionRule`](rules/closure/closure_rules.md#controlinvokesfunctionrule) |
 | Foundations: Rules | [`CriticalTaskValidatedRule`](rules/ontology/ontology_invariants.md#criticaltaskvalidatedrule) |
 | Foundations: Rules | [`CrossesTrustBoundaryEndKindRule`](rules/ontology/ontology_invariants.md#crossestrustboundaryendkindrule) |
+| Foundations: Rules | [`DeployedOnSourceRule`](rules/ontology/ontology_invariants.md#deployedonsourcerule) |
+| Foundations: Rules | [`DeployedOnTargetRule`](rules/ontology/ontology_invariants.md#deployedontargetrule) |
 | Foundations: Rules | [`DeploymentUnitDeployedRule`](rules/ontology/ontology_invariants.md#deploymentunitdeployedrule) |
 | Foundations: Rules | [`DerivationGapRule`](rules/ontology/ontology_invariants.md#derivationgaprule) |
 | Foundations: Rules | [`EvidenceProductionRule`](rules/closure/closure_rules.md#evidenceproductionrule) |
@@ -236,6 +327,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`HazardSeverityRule`](rules/closure/closure_rules.md#hazardseverityrule) |
 | Foundations: Rules | [`ImplementationConnectionTypedRule`](rules/ontology/ontology_invariants.md#implementationconnectiontypedrule) |
 | Foundations: Rules | [`InitialRiskMatrixRule`](rules/closure/closure_rules.md#initialriskmatrixrule) |
+| Foundations: Rules | [`InLayerMemberKindRule`](rules/ontology/ontology_invariants.md#inlayermemberkindrule) |
 | Foundations: Rules | [`InternalSystemActivityPerformsAFunctionRule`](rules/ontology/ontology_invariants.md#internalsystemactivityperformsafunctionrule) |
 | Foundations: Rules | [`LevelOneScenarioCarriesNoLikelihoodRule`](rules/ontology/ontology_invariants.md#levelonescenariocarriesnolikelihoodrule) |
 | Foundations: Rules | [`LevelOneStepCarriesNoNumberRule`](rules/ontology/ontology_invariants.md#levelonestepcarriesnonumberrule) |
@@ -252,6 +344,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`PatientContactCharacterizedRule`](rules/ontology/ontology_invariants.md#patientcontactcharacterizedrule) |
 | Foundations: Rules | [`PatientContactStatedRule`](rules/ontology/ontology_invariants.md#patientcontactstatedrule) |
 | Foundations: Rules | [`PerformsPerformerKindRule`](rules/ontology/ontology_invariants.md#performsperformerkindrule) |
+| Foundations: Rules | [`PeriodicThreadTimingBudgetRule`](rules/ontology/ontology_invariants.md#periodicthreadtimingbudgetrule) |
 | Foundations: Rules | [`PhysicalContainsPhysicalRule`](rules/ontology/ontology_invariants.md#physicalcontainsphysicalrule) |
 | Foundations: Rules | [`PhysicalElementPlacedRule`](rules/ontology/ontology_invariants.md#physicalelementplacedrule) |
 | Foundations: Rules | [`PhysicalElementRealizesRule`](rules/ontology/ontology_invariants.md#physicalelementrealizesrule) |
@@ -272,15 +365,17 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`SafetyClassCVerificationRule`](rules/closure/closure_rules.md#safetyclasscverificationrule) |
 | Foundations: Rules | [`SafetyCriticalFunctionVerifiedRule`](rules/ontology/ontology_invariants.md#safetycriticalfunctionverifiedrule) |
 | Foundations: Rules | [`SafetyCriticalStepVerifiedRule`](rules/ontology/ontology_invariants.md#safetycriticalstepverifiedrule) |
+| Foundations: Rules | [`SafetyThreadDeployedOnProcessorRule`](rules/ontology/ontology_invariants.md#safetythreaddeployedonprocessorrule) |
 | Foundations: Rules | [`SatisfiedBySourceKindRule`](rules/ontology/ontology_invariants.md#satisfiedbysourcekindrule) |
 | Foundations: Rules | [`SatisfiedByTargetKindRule`](rules/ontology/ontology_invariants.md#satisfiedbytargetkindrule) |
 | Foundations: Rules | [`ScreenCaptureProvenanceRule`](rules/closure/closure_rules.md#screencaptureprovenancerule) |
 | Foundations: Rules | [`SituationLeadsToHarmRule`](rules/closure/closure_rules.md#situationleadstoharmrule) |
-| Foundations: Rules | [`SoftwareComponentWcetWithinDeadlineRule`](rules/quantitative/quantitative_rules.md#softwarecomponentwcetwithindeadlinerule) |
+| Foundations: Rules | [`SoftwareComponentCategoryRule`](rules/ontology/ontology_invariants.md#softwarecomponentcategoryrule) |
 | Foundations: Rules | [`SoftwareContainsSoftwareRule`](rules/ontology/ontology_invariants.md#softwarecontainssoftwarerule) |
 | Foundations: Rules | [`SoftwareElementPlacedRule`](rules/ontology/ontology_invariants.md#softwareelementplacedrule) |
 | Foundations: Rules | [`SoftwareElementRealizesRule`](rules/ontology/ontology_invariants.md#softwareelementrealizesrule) |
 | Foundations: Rules | [`SoftwareModuleBuiltRule`](rules/ontology/ontology_invariants.md#softwaremodulebuiltrule) |
+| Foundations: Rules | [`SoftwareThreadExecutionWithinDeadlineRule`](rules/quantitative/quantitative_rules.md#softwarethreadexecutionwithindeadlinerule) |
 | Foundations: Rules | [`SosUseCaseIncludesSystemUseCaseRule`](rules/ontology/ontology_invariants.md#sosusecaseincludessystemusecaserule) |
 | Foundations: Rules | [`SoupAnomaliesRule`](rules/closure/closure_rules.md#soupanomaliesrule) |
 | Foundations: Rules | [`SoupIdentifiedRule`](rules/closure/closure_rules.md#soupidentifiedrule) |
@@ -348,6 +443,21 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Viewpoints | [`MemoCybersecurityThreatModelView`](viewpoints/cybersecurity/views/threat_model_view/threat_model_view.md#memocybersecuritythreatmodelview) |
 | Foundations: Viewpoints | [`MemoUsabilityEngineeringView`](viewpoints/usability/views/usability_engineering_view/usability_engineering_view.md#memousabilityengineeringview) |
 
+## MemoElement
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Foundations: Core | [`MemoAction`](core/common/memo_common.md#memoaction) |
+| Foundations: Core | [`MemoConstraint`](core/common/memo_common.md#memoconstraint) (abstract) |
+| Foundations: Core | [`MemoInterface`](core/common/memo_common.md#memointerface) (abstract) |
+| Foundations: Core | [`MemoItem`](core/common/memo_common.md#memoitem) (abstract) |
+| Foundations: Core | [`MemoPart`](core/common/memo_common.md#memopart) (abstract) |
+| Foundations: Core | [`MemoPort`](core/common/memo_common.md#memoport) |
+| Foundations: Core | [`MemoRequirementElement`](core/common/memo_common.md#memorequirementelement) (abstract) |
+| Foundations: Core | [`MemoState`](core/common/memo_common.md#memostate) |
+| Foundations: Core | [`MemoUseCase`](core/common/memo_common.md#memousecase) (abstract) |
+| Foundations: Core | [`MemoVerificationCase`](core/common/memo_common.md#memoverificationcase) |
+
 ## MemoEvidence
 
 | Layer or area | Direct specialization |
@@ -368,17 +478,17 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Architecture: Logical | [`ComponentExchange`](architecture/logical/interfaces/memo_interfaces.md#componentexchange) |
-| Architecture: Logical | [`DataInterface`](architecture/logical/interfaces/memo_interfaces.md#datainterface) (abstract) |
-| Architecture: Logical | [`Interface`](architecture/logical/interfaces/memo_interfaces.md#interface) (abstract) |
+| Architecture: Implementation | [`ComponentExchange`](architecture/implementation/software/interfaces/memo_software_interfaces.md#componentexchange) |
+| Architecture: Implementation | [`DataInterface`](architecture/implementation/software/interfaces/memo_software_interfaces.md#datainterface) (abstract) |
+| Foundations: Core | [`Interface`](core/common/memo_common.md#interface) (abstract) |
 
 ## MemoItem
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Architecture: Logical | [`InterfaceItem`](architecture/logical/interfaces/memo_interfaces.md#interfaceitem) |
 | Architecture: Logical | [`LogicalExchangeItem`](architecture/logical/structure/memo_logical_structure.md#logicalexchangeitem) |
 | Architecture: Implementation | [`DataItem`](architecture/implementation/software/structure/memo_software_structure.md#dataitem) (abstract) |
+| Architecture: Implementation | [`InterfaceItem`](architecture/implementation/software/interfaces/memo_software_interfaces.md#interfaceitem) |
 | Assurance: Safety and risk | [`RiskItem`](assurance/safety_risk/memo_risk.md#riskitem) (abstract) |
 
 ## MemoMission
@@ -410,7 +520,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Functional | [`ModeConfiguration`](architecture/functional/behavior/memo_behavior.md#modeconfiguration) |
 | Architecture: Logical | [`FaultContainmentRegion`](architecture/logical/structure/memo_logical_structure.md#faultcontainmentregion) |
 | Architecture: Logical | [`IsolationBoundary`](architecture/logical/structure/memo_logical_structure.md#isolationboundary) |
-| Architecture: Logical | [`LogicalBehavior`](architecture/logical/structure/memo_logical_structure.md#logicalbehavior) |
+| Architecture: Logical | [`Layer`](architecture/logical/structure/memo_logical_structure.md#layer) |
 | Architecture: Logical | [`LogicalComponent`](architecture/logical/structure/memo_logical_structure.md#logicalcomponent) |
 | Architecture: Implementation | [`Algorithm`](architecture/implementation/software/structure/memo_software_structure.md#algorithm) |
 | Architecture: Implementation | [`ConfigurationArtifact`](architecture/implementation/software/structure/memo_software_structure.md#configurationartifact) |
@@ -497,10 +607,9 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Architecture: Logical | [`DataPort`](architecture/logical/interfaces/memo_interfaces.md#dataport) |
 | Architecture: Logical | [`LogicalPort`](architecture/logical/structure/memo_logical_structure.md#logicalport) |
-| Architecture: Logical | [`SoftwarePort`](architecture/logical/interfaces/memo_interfaces.md#softwareport) |
-| Architecture: Realization | [`PhysicalPort`](architecture/realization/physical/memo_physical_architecture.md#physicalport) |
+| Architecture: Implementation | [`PhysicalPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#physicalport) |
+| Architecture: Implementation | [`SoftwarePort`](architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareport) |
 
 ## MemoQualityAttribute
 
@@ -527,7 +636,9 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Operational | [`RealizesUseCase`](architecture/operational/workflows/memo_workflows.md#realizesusecase) |
 | Architecture: Operational | [`RequiresCapability`](architecture/operational/structure/memo_operational.md#requirescapability) |
 | Architecture: Operational | [`SituatedIn`](architecture/operational/context/use_context/memo_use_context.md#situatedin) |
+| Architecture: Logical | [`AllowedToUse`](architecture/logical/structure/memo_logical_structure.md#allowedtouse) |
 | Architecture: Logical | [`IndependentOf`](architecture/logical/structure/memo_logical_structure.md#independentof) |
+| Architecture: Logical | [`InLayer`](architecture/logical/structure/memo_logical_structure.md#inlayer) |
 | Architecture: Logical | [`LogicalConnector`](architecture/logical/structure/memo_logical_structure.md#logicalconnector) |
 | Architecture: Implementation | [`CapturesScreen`](architecture/implementation/ui/memo_ui.md#capturesscreen) |
 | Architecture: Implementation | [`ControlImplementedBy`](architecture/implementation/ui/memo_ui.md#controlimplementedby) |
@@ -538,11 +649,11 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Implementation | [`NavigatesTo`](architecture/implementation/ui/memo_ui.md#navigatesto) |
 | Architecture: Realization | [`BuildsInto`](architecture/realization/deployment/memo_deployment.md#buildsinto) |
 | Architecture: Realization | [`ConnectionBinding`](architecture/realization/deployment/memo_deployment.md#connectionbinding) |
+| Architecture: Realization | [`DeployedOn`](architecture/realization/deployment/memo_deployment.md#deployedon) |
 | Architecture: Realization | [`DeploysTo`](architecture/realization/deployment/memo_deployment.md#deploysto) |
 | Architecture: Realization | [`FlowComprisesSpec`](architecture/realization/deployment/memo_deployment.md#flowcomprisesspec) |
 | Architecture: Realization | [`FlowTraversesBinding`](architecture/realization/deployment/memo_deployment.md#flowtraversesbinding) |
 | Architecture: Realization | [`MemoryBinding`](architecture/realization/deployment/memo_deployment.md#memorybinding) |
-| Architecture: Realization | [`ProvidesEnvironment`](architecture/realization/deployment/memo_deployment.md#providesenvironment) |
 | Architecture: Realization | [`RealizedBy`](architecture/realization/deployment/memo_deployment.md#realizedby) |
 | Architecture: Design decisions | [`Decides`](architecture/decisions/memo_decisions.md#decides) |
 | Architecture: Design decisions | [`DecisionRecordedInADR`](architecture/decisions/memo_decisions.md#decisionrecordedinadr) |
@@ -647,7 +758,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Layer or area | Direct specialization |
 | --- | --- |
 | Architecture: Functional | [`StateMachine`](architecture/functional/behavior/memo_behavior.md#statemachine) |
-| Extensions: ROS 2 | [`RosActionExecution`](extensions/ros/src/ros_extension.md#rosactionexecution) (abstract) |
+| Middleware: ROS 2 | [`RosActionExecution`](middleware/ros/memo_middleware_ros.md#rosactionexecution) (abstract) |
 
 ## MemoTypedDependency
 
@@ -696,25 +807,25 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Extensions: ROS 2 | [`RosMessage`](extensions/ros/src/ros_extension.md#rosmessage) (abstract) |
+| Middleware: ROS 2 | [`RosMessage`](middleware/ros/memo_middleware_ros.md#rosmessage) (abstract) |
 
 ## MessagingPublisher
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Extensions: ROS 2 | [`RosPublisher`](extensions/ros/src/ros_extension.md#rospublisher) |
+| Middleware: ROS 2 | [`RosPublisher`](middleware/ros/memo_middleware_ros.md#rospublisher) |
 
 ## MessagingSubscriber
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Extensions: ROS 2 | [`RosSubscriber`](extensions/ros/src/ros_extension.md#rossubscriber) |
+| Middleware: ROS 2 | [`RosSubscriber`](middleware/ros/memo_middleware_ros.md#rossubscriber) |
 
 ## MessagingTopicInterface
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Extensions: ROS 2 | [`RosTopicInterface`](extensions/ros/src/ros_extension.md#rostopicinterface) |
+| Middleware: ROS 2 | [`RosTopicInterface`](middleware/ros/memo_middleware_ros.md#rostopicinterface) |
 
 ## ModelAnnotation
 
@@ -786,6 +897,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Implementation | [`FluidicComponent`](architecture/implementation/hardware/fluidic/memo_hardware_fluidic.md#fluidiccomponent) |
 | Architecture: Implementation | [`HardwareComponent`](architecture/implementation/hardware/common/memo_hardware_common.md#hardwarecomponent) |
 | Architecture: Implementation | [`MechanicalPart`](architecture/implementation/hardware/mechanical/memo_hardware_mechanical.md#mechanicalpart) |
+| Architecture: Implementation | [`NetworkInterface`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#networkinterface) |
 | Architecture: Implementation | [`NetworkMedium`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#networkmedium) |
 | Architecture: Implementation | [`OperatorInterfaceElement`](architecture/implementation/ui/memo_ui.md#operatorinterfaceelement) |
 | Architecture: Implementation | [`OpticalComponent`](architecture/implementation/hardware/optical/memo_hardware_optical.md#opticalcomponent) |
@@ -807,7 +919,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Architecture: Realization | [`PhysicalTransfer`](architecture/realization/physical/memo_physical_architecture.md#physicaltransfer) |
+| Architecture: Implementation | [`PhysicalTransfer`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#physicaltransfer) |
 
 ## RelationshipConsistencyRule
 
@@ -867,31 +979,36 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Extensions: ROS 2 | [`RosActionAborted`](extensions/ros/src/ros_extension.md#rosactionaborted) |
-| Extensions: ROS 2 | [`RosActionAccepted`](extensions/ros/src/ros_extension.md#rosactionaccepted) |
-| Extensions: ROS 2 | [`RosActionCanceled`](extensions/ros/src/ros_extension.md#rosactioncanceled) |
-| Extensions: ROS 2 | [`RosActionCanceling`](extensions/ros/src/ros_extension.md#rosactioncanceling) |
-| Extensions: ROS 2 | [`RosActionExecuting`](extensions/ros/src/ros_extension.md#rosactionexecuting) |
-| Extensions: ROS 2 | [`RosActionSucceeded`](extensions/ros/src/ros_extension.md#rosactionsucceeded) |
+| Middleware: ROS 2 | [`RosActionAborted`](middleware/ros/memo_middleware_ros.md#rosactionaborted) |
+| Middleware: ROS 2 | [`RosActionAccepted`](middleware/ros/memo_middleware_ros.md#rosactionaccepted) |
+| Middleware: ROS 2 | [`RosActionCanceled`](middleware/ros/memo_middleware_ros.md#rosactioncanceled) |
+| Middleware: ROS 2 | [`RosActionCanceling`](middleware/ros/memo_middleware_ros.md#rosactioncanceling) |
+| Middleware: ROS 2 | [`RosActionExecuting`](middleware/ros/memo_middleware_ros.md#rosactionexecuting) |
+| Middleware: ROS 2 | [`RosActionSucceeded`](middleware/ros/memo_middleware_ros.md#rosactionsucceeded) |
 
 ## RosMessage
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Extensions: ROS 2 | [`RosActionAcceptance`](extensions/ros/src/ros_extension.md#rosactionacceptance) (abstract) |
-| Extensions: ROS 2 | [`RosActionCancel`](extensions/ros/src/ros_extension.md#rosactioncancel) (abstract) |
-| Extensions: ROS 2 | [`RosActionFeedback`](extensions/ros/src/ros_extension.md#rosactionfeedback) (abstract) |
-| Extensions: ROS 2 | [`RosActionGoal`](extensions/ros/src/ros_extension.md#rosactiongoal) (abstract) |
-| Extensions: ROS 2 | [`RosActionResult`](extensions/ros/src/ros_extension.md#rosactionresult) (abstract) |
-| Extensions: ROS 2 | [`RosActionStatus`](extensions/ros/src/ros_extension.md#rosactionstatus) (abstract) |
-| Extensions: ROS 2 | [`RosServiceRequest`](extensions/ros/src/ros_extension.md#rosservicerequest) (abstract) |
-| Extensions: ROS 2 | [`RosServiceResponse`](extensions/ros/src/ros_extension.md#rosserviceresponse) (abstract) |
+| Middleware: ROS 2 | [`RosActionAcceptance`](middleware/ros/memo_middleware_ros.md#rosactionacceptance) (abstract) |
+| Middleware: ROS 2 | [`RosActionCancel`](middleware/ros/memo_middleware_ros.md#rosactioncancel) (abstract) |
+| Middleware: ROS 2 | [`RosActionFeedback`](middleware/ros/memo_middleware_ros.md#rosactionfeedback) (abstract) |
+| Middleware: ROS 2 | [`RosActionGoal`](middleware/ros/memo_middleware_ros.md#rosactiongoal) (abstract) |
+| Middleware: ROS 2 | [`RosActionResult`](middleware/ros/memo_middleware_ros.md#rosactionresult) (abstract) |
+| Middleware: ROS 2 | [`RosActionStatus`](middleware/ros/memo_middleware_ros.md#rosactionstatus) (abstract) |
+| Middleware: ROS 2 | [`RosServiceRequest`](middleware/ros/memo_middleware_ros.md#rosservicerequest) (abstract) |
+| Middleware: ROS 2 | [`RosServiceResponse`](middleware/ros/memo_middleware_ros.md#rosserviceresponse) (abstract) |
 
 ## RuntimeEnvironment
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Extensions: Containers | [`ContainerRuntime`](extensions/container/src/container_extension.md#containerruntime) |
+| Architecture: Realization | [`Container`](architecture/realization/deployment/memo_deployment.md#container) |
+| Architecture: Realization | [`ContainerRuntime`](architecture/realization/deployment/memo_deployment.md#containerruntime) |
+| Architecture: Realization | [`Hypervisor`](architecture/realization/deployment/memo_deployment.md#hypervisor) |
+| Architecture: Realization | [`OperatingSystem`](architecture/realization/deployment/memo_deployment.md#operatingsystem) |
+| Architecture: Realization | [`OperatingSystemKernel`](architecture/realization/deployment/memo_deployment.md#operatingsystemkernel) |
+| Architecture: Realization | [`RTOSPartition`](architecture/realization/deployment/memo_deployment.md#rtospartition) |
 
 ## ScalarQuantityValue
 
@@ -913,7 +1030,9 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Operational | [`RealizesUseCaseMetadata`](architecture/operational/workflows/memo_workflows.md#realizesusecasemetadata) |
 | Architecture: Operational | [`RequiresCapabilityMetadata`](architecture/operational/structure/memo_operational.md#requirescapabilitymetadata) |
 | Architecture: Operational | [`SituatedInMetadata`](architecture/operational/context/use_context/memo_use_context.md#situatedinmetadata) |
+| Architecture: Logical | [`AllowedToUseMetadata`](architecture/logical/structure/memo_logical_structure.md#allowedtousemetadata) |
 | Architecture: Logical | [`IndependentOfMetadata`](architecture/logical/structure/memo_logical_structure.md#independentofmetadata) |
+| Architecture: Logical | [`InLayerMetadata`](architecture/logical/structure/memo_logical_structure.md#inlayermetadata) |
 | Architecture: Logical | [`LogicalConnectorMetadata`](architecture/logical/structure/memo_logical_structure.md#logicalconnectormetadata) |
 | Architecture: Implementation | [`CapturesScreenMetadata`](architecture/implementation/ui/memo_ui.md#capturesscreenmetadata) |
 | Architecture: Implementation | [`ControlImplementedByMetadata`](architecture/implementation/ui/memo_ui.md#controlimplementedbymetadata) |
@@ -924,11 +1043,11 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Implementation | [`NavigatesToMetadata`](architecture/implementation/ui/memo_ui.md#navigatestometadata) |
 | Architecture: Realization | [`BuildsIntoMetadata`](architecture/realization/deployment/memo_deployment.md#buildsintometadata) |
 | Architecture: Realization | [`ConnectionBindingMetadata`](architecture/realization/deployment/memo_deployment.md#connectionbindingmetadata) |
+| Architecture: Realization | [`DeployedOnMetadata`](architecture/realization/deployment/memo_deployment.md#deployedonmetadata) |
 | Architecture: Realization | [`DeploysToMetadata`](architecture/realization/deployment/memo_deployment.md#deploystometadata) |
 | Architecture: Realization | [`FlowComprisesSpecMetadata`](architecture/realization/deployment/memo_deployment.md#flowcomprisesspecmetadata) |
 | Architecture: Realization | [`FlowTraversesBindingMetadata`](architecture/realization/deployment/memo_deployment.md#flowtraversesbindingmetadata) |
 | Architecture: Realization | [`MemoryBindingMetadata`](architecture/realization/deployment/memo_deployment.md#memorybindingmetadata) |
-| Architecture: Realization | [`ProvidesEnvironmentMetadata`](architecture/realization/deployment/memo_deployment.md#providesenvironmentmetadata) |
 | Architecture: Realization | [`RealizedByMetadata`](architecture/realization/deployment/memo_deployment.md#realizedbymetadata) |
 | Architecture: Design decisions | [`DecidesMetadata`](architecture/decisions/memo_decisions.md#decidesmetadata) |
 | Architecture: Design decisions | [`DecisionRecordedInADRMetadata`](architecture/decisions/memo_decisions.md#decisionrecordedinadrmetadata) |
@@ -998,20 +1117,20 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
+| Architecture: Implementation | [`CloudDataStore`](architecture/implementation/software/runtime/memo_software_runtime.md#clouddatastore) |
+| Architecture: Implementation | [`CloudService`](architecture/implementation/software/runtime/memo_software_runtime.md#cloudservice) |
+| Architecture: Implementation | [`FirmwareComponent`](architecture/implementation/software/runtime/memo_software_runtime.md#firmwarecomponent) |
 | Architecture: Implementation | [`OTSSoftwareComponent`](architecture/implementation/software/runtime/memo_software_runtime.md#otssoftwarecomponent) |
-| Extensions: AADL | [`AadlProcess`](extensions/aadl/src/runtime/memo_aadl_runtime.md#aadlprocess) |
-| Extensions: AADL | [`AadlThread`](extensions/aadl/src/runtime/memo_aadl_runtime.md#aadlthread) |
-| Extensions: AADL | [`AadlVirtualProcessor`](extensions/aadl/src/runtime/memo_aadl_runtime.md#aadlvirtualprocessor) |
-| Extensions: Cloud | [`CloudDataStore`](extensions/cloud/src/cloud_extension.md#clouddatastore) |
-| Extensions: Cloud | [`CloudService`](extensions/cloud/src/cloud_extension.md#cloudservice) |
-| Extensions: Messaging | [`MessagingBroker`](extensions/messaging/src/messaging_extension.md#messagingbroker) |
-| Extensions: ROS 2 | [`RosNode`](extensions/ros/src/ros_extension.md#rosnode) |
+| Architecture: Implementation | [`SoftwareProcess`](architecture/implementation/software/runtime/memo_software_runtime.md#softwareprocess) |
+| Architecture: Implementation | [`SoftwareThread`](architecture/implementation/software/runtime/memo_software_runtime.md#softwarethread) |
+| Middleware: Messaging | [`MessagingBroker`](middleware/messaging/memo_middleware_messaging.md#messagingbroker) |
+| Middleware: ROS 2 | [`RosNode`](middleware/ros/memo_middleware_ros.md#rosnode) |
 
 ## SoftwareDeploymentUnit
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Extensions: Containers | [`ContainerImage`](extensions/container/src/container_extension.md#containerimage) |
+| Architecture: Realization | [`ContainerImage`](architecture/realization/deployment/memo_deployment.md#containerimage) |
 
 ## SoftwareElement
 
@@ -1019,6 +1138,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | --- | --- |
 | Architecture: Implementation | [`SoftwareComponent`](architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
 | Architecture: Implementation | [`SoftwareModule`](architecture/implementation/software/structure/memo_software_structure.md#softwaremodule) |
+| Architecture: Implementation | [`SoftwareSubprogram`](architecture/implementation/software/structure/memo_software_structure.md#softwaresubprogram) |
 | Architecture: Implementation | [`SoftwareSystem`](architecture/implementation/software/structure/memo_software_structure.md#softwaresystem) |
 | Architecture: Implementation | [`UIElement`](architecture/implementation/ui/memo_ui.md#uielement) |
 
@@ -1026,9 +1146,9 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Extensions: Messaging | [`MessagingTopicInterface`](extensions/messaging/src/messaging_extension.md#messagingtopicinterface) |
-| Extensions: ROS 2 | [`RosActionInterface`](extensions/ros/src/ros_extension.md#rosactioninterface) |
-| Extensions: ROS 2 | [`RosServiceInterface`](extensions/ros/src/ros_extension.md#rosserviceinterface) |
+| Middleware: Messaging | [`MessagingTopicInterface`](middleware/messaging/memo_middleware_messaging.md#messagingtopicinterface) |
+| Middleware: ROS 2 | [`RosActionInterface`](middleware/ros/memo_middleware_ros.md#rosactioninterface) |
+| Middleware: ROS 2 | [`RosServiceInterface`](middleware/ros/memo_middleware_ros.md#rosserviceinterface) |
 
 ## SoftwareModule
 
@@ -1040,12 +1160,15 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Extensions: Messaging | [`MessagingPublisher`](extensions/messaging/src/messaging_extension.md#messagingpublisher) |
-| Extensions: Messaging | [`MessagingSubscriber`](extensions/messaging/src/messaging_extension.md#messagingsubscriber) |
-| Extensions: ROS 2 | [`RosActionClient`](extensions/ros/src/ros_extension.md#rosactionclient) |
-| Extensions: ROS 2 | [`RosActionServer`](extensions/ros/src/ros_extension.md#rosactionserver) |
-| Extensions: ROS 2 | [`RosServiceClient`](extensions/ros/src/ros_extension.md#rosserviceclient) |
-| Extensions: ROS 2 | [`RosServiceServer`](extensions/ros/src/ros_extension.md#rosserviceserver) |
+| Architecture: Implementation | [`SoftwareDataPort`](architecture/implementation/software/interfaces/memo_software_interfaces.md#softwaredataport) |
+| Architecture: Implementation | [`SoftwareEventDataPort`](architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareeventdataport) |
+| Architecture: Implementation | [`SoftwareEventPort`](architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareeventport) |
+| Middleware: Messaging | [`MessagingPublisher`](middleware/messaging/memo_middleware_messaging.md#messagingpublisher) |
+| Middleware: Messaging | [`MessagingSubscriber`](middleware/messaging/memo_middleware_messaging.md#messagingsubscriber) |
+| Middleware: ROS 2 | [`RosActionClient`](middleware/ros/memo_middleware_ros.md#rosactionclient) |
+| Middleware: ROS 2 | [`RosActionServer`](middleware/ros/memo_middleware_ros.md#rosactionserver) |
+| Middleware: ROS 2 | [`RosServiceClient`](middleware/ros/memo_middleware_ros.md#rosserviceclient) |
+| Middleware: ROS 2 | [`RosServiceServer`](middleware/ros/memo_middleware_ros.md#rosserviceserver) |
 
 ## SOUPSoftwareModule
 

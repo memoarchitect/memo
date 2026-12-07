@@ -74,7 +74,7 @@ part def ReasonablyForeseeableMisuse specializes MemoPart
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -125,7 +125,7 @@ part def Risk specializes RiskDriver
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -168,7 +168,7 @@ part def ResidualRisk specializes Risk
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -224,7 +224,7 @@ part def RiskMatrix specializes MemoPart
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -269,7 +269,7 @@ part def SafetyRelatedCharacteristic specializes MemoPart
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -306,7 +306,7 @@ abstract item def RiskItem specializes MemoItem
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
     | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `encoding` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
@@ -347,7 +347,7 @@ item def Hazard specializes RiskItem
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
     | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `encoding` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
@@ -387,7 +387,7 @@ item def SequenceOfEvents specializes RiskItem
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
     | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `encoding` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
@@ -427,7 +427,7 @@ item def HazardCause specializes RiskItem
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
     | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `encoding` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
@@ -468,7 +468,7 @@ item def HazardousSituation specializes RiskItem
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
     | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `encoding` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
@@ -509,7 +509,7 @@ item def Harm specializes RiskItem
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
     | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `encoding` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
@@ -550,7 +550,7 @@ part def RiskControlMeasure specializes VerifiableElement
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -595,7 +595,7 @@ part def Benefit specializes MemoPart
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -638,7 +638,7 @@ part def OverallResidualRiskEvaluation specializes MemoPart
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |

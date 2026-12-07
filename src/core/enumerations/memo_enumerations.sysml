@@ -623,6 +623,8 @@ package memo_core_enumerations {
         enum calibration;
     }
     enum def ProcessingNodeKind {
+        enum CPU;
+        enum GPU;
         enum microcontroller;
         enum FPGA;
         enum SoC;

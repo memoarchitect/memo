@@ -40,15 +40,13 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
-| [`ComponentExchange`](architecture/logical/interfaces/memo_interfaces.md#componentexchange) | A concrete interface contract joining component ports. | `interface def` |
-| [`DataInterface`](architecture/logical/interfaces/memo_interfaces.md#datainterface) (abstract) | An abstract interface contract for data interaction. | `interface def` |
+| [`AllowedToUse`](architecture/logical/structure/memo_logical_structure.md#allowedtouse) | SEI Layered Style dependency contract: elements in `upperLayer` are allowed to use services provided by `lowerLayer`. | `connection def` |
 | [`IndependentOf`](architecture/logical/structure/memo_logical_structure.md#independentof) | Claimed independence between channels (common-cause defense). | `connection def` |
-| [`Interface`](architecture/logical/interfaces/memo_interfaces.md#interface) (abstract) | The abstract interface foundation carrying shared contract properties. | `interface def` |
+| [`InLayer`](architecture/logical/structure/memo_logical_structure.md#inlayer) | Typed relationship from `MemoPart` to `Layer`. | `connection def` |
 | [`LogicalConnector`](architecture/logical/structure/memo_logical_structure.md#logicalconnector) | A typed logical connection between two components' ports. | `connection def` |
 | [`LogicalExchange`](architecture/logical/structure/memo_logical_structure.md#logicalexchange) (abstract) | The abstract logical transfer family. | `flow def` |
 | [`LogicalInterface`](architecture/logical/structure/memo_logical_structure.md#logicalinterface) | A logical interface contract between participating ports. | `interface def` |
 | [`LogicalTransfer`](architecture/logical/structure/memo_logical_structure.md#logicaltransfer) | A concrete named flow between producing and consuming logical features. | `flow def` |
-| [`SoftwareInterface`](architecture/logical/interfaces/memo_interfaces.md#softwareinterface) (abstract) | An abstract interface contract with software API and schema descriptors. | `interface def` |
 
 
 ### Implementation
@@ -58,12 +56,18 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 | Definition | Description | SysML kind |
 | --- | --- | --- |
 | [`CapturesScreen`](architecture/implementation/ui/memo_ui.md#capturesscreen) | Which modelled screen an image is a rendering of. | `connection def` |
+| [`ComponentExchange`](architecture/implementation/software/interfaces/memo_software_interfaces.md#componentexchange) | A concrete port connection (`AADL::PortConnection`) joining component ports. | `interface def` |
 | [`ControlImplementedBy`](architecture/implementation/ui/memo_ui.md#controlimplementedby) | A risk control implemented by a UI element or by task design (confirmation dialog, lockout, guarded control). | `connection def` |
+| [`DataInterface`](architecture/implementation/software/interfaces/memo_software_interfaces.md#datainterface) (abstract) | An abstract interface contract for data interaction. | `interface def` |
 | [`DependsOnSoup`](architecture/implementation/software/structure/memo_software_structure.md#dependsonsoup) | Typed relationship from `MemoPart` to `SoftwareElement`. | `connection def` |
 | [`ElementTriggersAction`](architecture/implementation/ui/memo_ui.md#elementtriggersaction) | Typed relationship from `MemoPart` to `UIAction`. | `connection def` |
 | [`ErrorAtElement`](architecture/implementation/ui/memo_ui.md#erroratelement) | Typed relationship from `UseError` to `MemoPart`. | `connection def` |
 | [`FlowServesUseCase`](architecture/implementation/ui/memo_ui.md#flowservesusecase) | Typed relationship from `InteractionFlow` to `UseCase`. | `connection def` |
 | [`NavigatesTo`](architecture/implementation/ui/memo_ui.md#navigatesto) | Typed relationship from `UIElement` to `UIElement`. | `connection def` |
+| [`PhysicalFlow`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#physicalflow) (abstract) | The abstract physical transfer family. | `flow def` |
+| [`PhysicalInterface`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#physicalinterface) | A contract joining physical ports and specifying their signaling and medium. | `interface def` |
+| [`PhysicalTransfer`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#physicaltransfer) | A concrete named flow between physical producing and consuming features. | `flow def` |
+| [`SoftwareInterface`](architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareinterface) (abstract) | An abstract interface contract with software API and schema descriptors. | `interface def` |
 
 
 ### Realization
@@ -73,15 +77,12 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 | Definition | Description | SysML kind |
 | --- | --- | --- |
 | [`BuildsInto`](architecture/realization/deployment/memo_deployment.md#buildsinto) | Typed relationship from `SoftwareElement` to `SoftwareDeploymentUnit`. | `allocation def` |
-| [`ConnectionBinding`](architecture/realization/deployment/memo_deployment.md#connectionbinding) | AADL `actual_connection_binding`. Which physical thing carries an interface: a network medium under a component exchange, a cable or harness under a hardware `Interface`, a connector, a tube.… | `allocation def` |
+| [`ConnectionBinding`](architecture/realization/deployment/memo_deployment.md#connectionbinding) | Corresponds to AADL `Deployment_Properties::Actual_Connection_Binding` (SAE AS5506 §11.3), kept MEMO-only because the upstream library types its `cnx` end as `AADL::Component` whereas MEMO binds a `MemoInterface` (ComponentExchange or PhysicalInterface) to a `PhysicalComponent… | `allocation def` |
+| [`DeployedOn`](architecture/realization/deployment/memo_deployment.md#deployedon) | Typed relationship from `Component` to `Component`. | `allocation def` |
 | [`DeploysTo`](architecture/realization/deployment/memo_deployment.md#deploysto) | Written `allocation x : DeploysTo allocate a to b;`. | `allocation def` |
 | [`FlowComprisesSpec`](architecture/realization/deployment/memo_deployment.md#flowcomprisesspec) | The end-to-end flow is realized by an ordered flow specification, one segment per traversed component boundary (AADL flow-spec → end-to-end). | `connection def` |
-| [`FlowTraversesBinding`](architecture/realization/deployment/memo_deployment.md#flowtraversesbinding) | Typed relationship from `EndToEndFlow` to `SoftwareDeploymentUnit`. | `allocation def` |
-| [`MemoryBinding`](architecture/realization/deployment/memo_deployment.md#memorybinding) | AADL `actual_memory_binding`. Which memory a software component's code and data occupy — what makes a memory budget a claim about a device rather than a string. | `allocation def` |
-| [`PhysicalFlow`](architecture/realization/physical/memo_physical_architecture.md#physicalflow) (abstract) | The abstract physical transfer family. | `flow def` |
-| [`PhysicalInterface`](architecture/realization/physical/memo_physical_architecture.md#physicalinterface) | A contract joining physical ports and specifying their signaling and medium. | `interface def` |
-| [`PhysicalTransfer`](architecture/realization/physical/memo_physical_architecture.md#physicaltransfer) | A concrete named flow between physical producing and consuming features. | `flow def` |
-| [`ProvidesEnvironment`](architecture/realization/deployment/memo_deployment.md#providesenvironment) | Typed relationship from `ProcessingNode` to `RuntimeEnvironment`. | `connection def` |
+| [`FlowTraversesBinding`](architecture/realization/deployment/memo_deployment.md#flowtraversesbinding) | Typed relationship from `EndToEndFlow` to `any element`. | `allocation def` |
+| [`MemoryBinding`](architecture/realization/deployment/memo_deployment.md#memorybinding) | AADL `Actual_Memory_Binding` (SAE AS5506 §11.3). Which memory a software component's code and data occupy — what makes a memory budget a claim about a device rather than a string. | `allocation def` |
 | [`RealizedBy`](architecture/realization/deployment/memo_deployment.md#realizedby) | Typed relationship from `LogicalComponent` to `MemoPart`. | `allocation def` |
 
 
@@ -200,6 +201,7 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 | [`DerivesCyberRequirement`](core/relationships/memo_relationships.md#derivescyberrequirement) | Precedence is native `succession` (`first a then b;`). | `connection def` |
 | [`DerivesFrom`](core/relationships/memo_relationships.md#derivesfrom) | Typed relationship from `any element` to `MemoRequirementElement`. | `connection def` |
 | [`HostedBy`](core/relationships/memo_relationships.md#hostedby) | Typed relationship from `MemoPart` to `MemoPart`. | `allocation def` |
+| [`Interface`](core/common/memo_common.md#interface) (abstract) | The common contract of an interface, whatever layer it is on: what crosses, which way, under what timing, and how much it matters to safety and security. Concrete layers specialize it as LogicalInterface, SoftwareInterface, or PhysicalInterface. | `interface def` |
 | [`MemoInterface`](core/common/memo_common.md#memointerface) (abstract) | Interaction-contract foundation for interface definitions between ports. | `interface def` |
 | [`MemoRelationship`](core/relationships/memo_relationships.md#memorelationship) (abstract) | Typed relationship for memo relationship. | `connection def` |
 | [`NotesOn`](core/annotations/memo_annotations.md#noteson) | Typed relationship from `ModelNote` to `any element`. | `connection def` |
@@ -224,28 +226,23 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 
 
 
-
-
-
-
-
-## Extensions
+## Middleware
 
 ### Messaging
 
-[Messaging guide](../ontology/extensions/messaging.md)
+[Messaging guide](../ontology/middleware/messaging.md)
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
-| [`MessagingTopicInterface`](extensions/messaging/src/messaging_extension.md#messagingtopicinterface) | An interface connecting a publisher to a subscriber with a message flow. | `interface def` |
+| [`MessagingTopicInterface`](middleware/messaging/memo_middleware_messaging.md#messagingtopicinterface) | An interface connecting a publisher to a subscriber with a message flow. | `interface def` |
 
 
 ### ROS 2
 
-[ROS 2 guide](../ontology/extensions/ros.md)
+[ROS 2 guide](../ontology/middleware/ros.md)
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
-| [`RosActionInterface`](extensions/ros/src/ros_extension.md#rosactioninterface) | An interface carrying the six action message families between a client and server. | `interface def` |
-| [`RosServiceInterface`](extensions/ros/src/ros_extension.md#rosserviceinterface) | An interface carrying the request and response between a service client and server. | `interface def` |
-| [`RosTopicInterface`](extensions/ros/src/ros_extension.md#rostopicinterface) | A topic connection between a ROS publisher and subscriber. | `interface def` |
+| [`RosActionInterface`](middleware/ros/memo_middleware_ros.md#rosactioninterface) | An interface carrying the six action message families between a client and server. | `interface def` |
+| [`RosServiceInterface`](middleware/ros/memo_middleware_ros.md#rosserviceinterface) | An interface carrying the request and response between a service client and server. | `interface def` |
+| [`RosTopicInterface`](middleware/ros/memo_middleware_ros.md#rostopicinterface) | A topic connection between a ROS publisher and subscriber. | `interface def` |

@@ -41,7 +41,7 @@ part def WorkspaceMembershipEntry specializes MemoPart
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
@@ -131,6 +131,10 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
         part membershipLogicalConnector : WorkspaceMembershipEntry { attribute :>> relation = "logicalConnector"; attribute :>> direction = WorkspaceMembershipKind::neither; }
         // Neither: independence is a claim about two channels, not a placement.
         part membershipIndependentOf : WorkspaceMembershipEntry { attribute :>> relation = "independentOf"; attribute :>> direction = WorkspaceMembershipKind::neither; }
+        // A logical architectural Layer follows the components placed in it.
+        part membershipInLayer : WorkspaceMembershipEntry { attribute :>> relation = "inLayer"; attribute :>> direction = WorkspaceMembershipKind::targetFollowsSource; }
+        // Neither: allowed-to-use is a layering contract between peer layers.
+        part membershipAllowedToUse : WorkspaceMembershipEntry { attribute :>> relation = "allowedToUse"; attribute :>> direction = WorkspaceMembershipKind::neither; }
         // A difficulty assessment follows its task.
         part membershipAssessesDifficulty : WorkspaceMembershipEntry { attribute :>> relation = "assessesDifficulty"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
         // Neither: a governing rule or standard applies to many elements and is placed by none.
@@ -157,8 +161,8 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
         part membershipRealizedBy : WorkspaceMembershipEntry { attribute :>> relation = "realizedBy"; attribute :>> direction = WorkspaceMembershipKind::targetFollowsSource; }
         // A deployment unit follows the node it runs on.
         part membershipDeploysTo : WorkspaceMembershipEntry { attribute :>> relation = "deploysTo"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
-        // A runtime environment follows the node that provides it.
-        part membershipProvidesEnvironment : WorkspaceMembershipEntry { attribute :>> relation = "providesEnvironment"; attribute :>> direction = WorkspaceMembershipKind::targetFollowsSource; }
+        // A runtime component or environment follows the environment or node it is deployed on.
+        part membershipDeployedOn : WorkspaceMembershipEntry { attribute :>> relation = "deployedOn"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
         // A memory device follows the component bound to it.
         part membershipMemoryBinding : WorkspaceMembershipEntry { attribute :>> relation = "memoryBinding"; attribute :>> direction = WorkspaceMembershipKind::targetFollowsSource; }
         // A physical medium follows the exchange bound to it.

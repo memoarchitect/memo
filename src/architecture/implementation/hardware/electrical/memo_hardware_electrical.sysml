@@ -36,9 +36,18 @@ package memo_architecture_implementation_hardware_electrical {
         attribute connectorStandard : String;
         attribute matingCycles : String;
     }
-    part def NetworkMedium specializes PhysicalComponent {
+    part def NetworkMedium specializes PhysicalComponent, AADL::Bus {
         @MemoIdentity { :>> label = "Network medium"; }
         attribute mediumKind : String;
         attribute bandwidthSummary : String;
+    }
+    // Physical network interface device (NIC, Ethernet/Wi-Fi/CAN controller),
+    // specializing AADL::Device (SAE AS5506 §6.5) so compute nodes can model
+    // their network hardware alongside CPU, GPU, and RAM.
+    part def NetworkInterface specializes PhysicalComponent, AADL::Device {
+        @MemoIdentity { :>> label = "Network interface"; }
+        attribute interfaceKind : String;
+        attribute protocol : String;
+        attribute linkSpeedSummary : String;
     }
 }

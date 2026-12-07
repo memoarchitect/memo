@@ -40,7 +40,9 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
+| [`AllowedToUseMetadata`](architecture/logical/structure/memo_logical_structure.md#allowedtousemetadata) | Allowed to use metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`IndependentOfMetadata`](architecture/logical/structure/memo_logical_structure.md#independentofmetadata) | Independent of metadata definition specializing `SemanticMetadata`. | `metadata def` |
+| [`InLayerMetadata`](architecture/logical/structure/memo_logical_structure.md#inlayermetadata) | In layer metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`LogicalConnectorMetadata`](architecture/logical/structure/memo_logical_structure.md#logicalconnectormetadata) | Logical connector metadata definition specializing `SemanticMetadata`. | `metadata def` |
 
 
@@ -67,11 +69,11 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | --- | --- | --- |
 | [`BuildsIntoMetadata`](architecture/realization/deployment/memo_deployment.md#buildsintometadata) | Builds into metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`ConnectionBindingMetadata`](architecture/realization/deployment/memo_deployment.md#connectionbindingmetadata) | Connection binding metadata definition specializing `SemanticMetadata`. | `metadata def` |
+| [`DeployedOnMetadata`](architecture/realization/deployment/memo_deployment.md#deployedonmetadata) | Deployed on metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`DeploysToMetadata`](architecture/realization/deployment/memo_deployment.md#deploystometadata) | Deploys to metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`FlowComprisesSpecMetadata`](architecture/realization/deployment/memo_deployment.md#flowcomprisesspecmetadata) | Flow comprises spec metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`FlowTraversesBindingMetadata`](architecture/realization/deployment/memo_deployment.md#flowtraversesbindingmetadata) | Flow traverses binding metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`MemoryBindingMetadata`](architecture/realization/deployment/memo_deployment.md#memorybindingmetadata) | Memory binding metadata definition specializing `SemanticMetadata`. | `metadata def` |
-| [`ProvidesEnvironmentMetadata`](architecture/realization/deployment/memo_deployment.md#providesenvironmentmetadata) | Provides environment metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`RealizedByMetadata`](architecture/realization/deployment/memo_deployment.md#realizedbymetadata) | Realized by metadata definition specializing `SemanticMetadata`. | `metadata def` |
 
 

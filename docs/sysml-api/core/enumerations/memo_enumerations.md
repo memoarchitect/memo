@@ -1853,7 +1853,7 @@ enum def FunctionalFlowKind
 
 ## ProcessingNodeKind
 
-Controlled values for processing node: `microcontroller`, `FPGA`, `SoC`, `gateway`, `cloudServer`, `edgeDevice`, `DSP`.
+Controlled values for processing node: `CPU`, `GPU`, `microcontroller`, `FPGA`, `SoC`, `gateway`, `cloudServer`, `edgeDevice`, `DSP`.
 
 
 
@@ -1869,6 +1869,8 @@ enum def ProcessingNodeKind
 
 ### Allowed values
 
+- `CPU`
+- `GPU`
 - `microcontroller`
 - `FPGA`
 - `SoC`
@@ -3097,6 +3099,8 @@ Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enum
             enum calibration;
         }
         enum def ProcessingNodeKind {
+            enum CPU;
+            enum GPU;
             enum microcontroller;
             enum FPGA;
             enum SoC;

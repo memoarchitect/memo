@@ -614,8 +614,8 @@ package memo_rules_ontology {
         attribute obligation = RuleObligationKind::recommended;
         attribute appliesTo = "SoftwareElement";
         attribute severity = RuleSeverityKind::error;
-        attribute rationaleText = "Software contains software. A software element containing a logical or physical one is realization, not containment — that is a refinement dependency.";
-        attribute predicateExpression = "downstream(composes)->forAll(construct == 'port' or construct == 'package' or conformsTo(SoftwareElement))";
+        attribute rationaleText = "Software contains software, and the SEI Module and C&C views never contain each other: a SoftwareModule contains modules, subprograms, algorithms, data models, or configuration artifacts (never runtime components); a SoftwareProcess contains threads or runtime components (never modules or subprograms); and a SoftwareThread never contains a process.";
+        attribute predicateExpression = "(not(conformsTo(SoftwareModule)) or downstream(composes)->forAll(construct == 'port' or construct == 'package' or conformsTo(SoftwareModule) or conformsTo(SoftwareSubprogram) or conformsTo(Algorithm) or conformsTo(DataModel) or conformsTo(ConfigurationArtifact))) and (not(conformsTo(SoftwareSubprogram)) or downstream(composes)->forAll(construct == 'port' or construct == 'package' or conformsTo(SoftwareSubprogram))) and (not(conformsTo(SoftwareComponent)) or downstream(composes)->forAll(construct == 'port' or construct == 'package' or conformsTo(SoftwareComponent))) and (not(conformsTo(SoftwareThread)) or downstream(composes)->forAll(construct == 'port' or construct == 'package' or not(conformsTo(SoftwareProcess)))) and downstream(composes)->forAll(construct == 'port' or construct == 'package' or conformsTo(SoftwareElement) or conformsTo(Algorithm) or conformsTo(DataModel) or conformsTo(ConfigurationArtifact))";
         constraint { true }
     }
     constraint def LogicalComponentPlacedRule :> MemoConsistencyRule {
@@ -795,10 +795,11 @@ package memo_rules_ontology {
         attribute tailoring = RuleTailoringKind::methodology;
         attribute domain = RuleDomainKind::modelling;
         attribute obligation = RuleObligationKind::recommended;
-        attribute appliesTo = "PhysicalElement";
+        attribute appliesTo = "MemoPart";
+        attribute subjectCondition = "conformsTo(ProcessingNode) or conformsTo(MemoryDevice) or conformsTo(RuntimeEnvironment)";
         attribute severity = RuleSeverityKind::warning;
-        attribute rationaleText = "A processing node or memory device is part of a physical element, or hosted by one: the board it is mounted on. One that is neither is hardware the product never says it carries. A cloud server is hosted outside the product and is exempt.";
-        attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or not(conformsTo(ProcessingNode) or conformsTo(MemoryDevice)) or attributes.nodeKind == 'ProcessingNodeKind::cloudServer' or upstream(composes)->exists(conformsTo(PhysicalElement)) or downstream(hostedBy)->exists(conformsTo(PhysicalElement))";
+        attribute rationaleText = "A processing node or memory device is part of a physical element or hosted by one (except a cloud server); a runtime environment is deployed on a processing node or another runtime environment via DeployedOn. One that is neither is execution platform the product never says where it runs.";
+        attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or (conformsTo(RuntimeEnvironment) and downstream(deployedOn)->exists(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))) or ((conformsTo(ProcessingNode) or conformsTo(MemoryDevice)) and (attributes.nodeKind == 'ProcessingNodeKind::cloudServer' or upstream(composes)->exists(conformsTo(PhysicalElement)) or downstream(hostedBy)->exists(conformsTo(PhysicalElement))))";
         attribute fix = RuleFixKind::allocateTo;
         constraint { true }
     }
@@ -1087,4 +1088,82 @@ package memo_rules_ontology {
         constraint { true }
     }
     #EnforcesClause dependency from WorkflowOwnsNoStepsOutsideScenariosRule to iec62366_1::iec62366_1Clause5::iec62366_1Clause5_4;
+
+    // ─── AADL execution & binding invariants (SAE AS5506) ────────────────
+
+    constraint def SafetyThreadDeployedOnProcessorRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-124"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::medicalDevice;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "SoftwareThread";
+        attribute subjectCondition = "isDefinition != 'true' and construct == 'part' and (attributes.safetyClass == 'SafetyClassKind::B' or attributes.safetyClass == 'SafetyClassKind::C')";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "A safety-critical software thread (IEC 62304 Class B or C) must be bound via DeployedOn to a ProcessingNode, directly, through stacked RuntimeEnvironments, or via its owning SoftwareProcess (SAE AS5506 §5.4, §11.3; ISO 14971).";
+        attribute predicateExpression = "downstream(deployedOn)->exists(conformsTo(ProcessingNode)) or upstream(composes)->exists(conformsTo(SoftwareProcess) and downstream(deployedOn)->exists(conformsTo(ProcessingNode)))";
+        attribute fix = RuleFixKind::allocateTo;
+        constraint { true }
+    }
+    #EnforcesClause dependency from SafetyThreadDeployedOnProcessorRule to iec62304::iec62304Clause5::iec62304Clause5_3::iec62304Clause5_3_1;
+
+    constraint def PeriodicThreadTimingBudgetRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-125"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "SoftwareThread";
+        attribute subjectCondition = "isDefinition != 'true' and construct == 'part' and (attributes.Dispatch_Protocol == 'Periodic' or attributes.Dispatch_Protocol == 'Supported_Dispatch_Protocols::Periodic' or attributes.Dispatch_Protocol == 'AADL_Project::Periodic' or attributes.Dispatch_Protocol == 'AADL_Project::Supported_Dispatch_Protocols::Periodic')";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "A periodic software thread must state both Period and Deadline (SAE AS5506 §5.4, Appendix A.3) so real-time schedulability can be verified.";
+        attribute predicateExpression = "attributes.Period != '' and attributes.Deadline != ''";
+        constraint { true }
+    }
+
+    constraint def SoftwareComponentCategoryRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-126"; }
+        attribute tailoring = RuleTailoringKind::invariant;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "SoftwareComponent";
+        attribute severity = RuleSeverityKind::error;
+        attribute rationaleText = "A SoftwareComponent specializes AADL::Component and must carry a software AADL category (Process, Thread, ThreadGroup, Subprogram, SubprogramGroup, Data, or Abstract), never a hardware platform category such as Processor, Memory, Bus, Device, VirtualProcessor, or VirtualBus (SAE AS5506 §4.2, §5).";
+        attribute predicateExpression = "attributes.category == '' or attributes.category == 'Process' or attributes.category == 'Thread' or attributes.category == 'ThreadGroup' or attributes.category == 'Subprogram' or attributes.category == 'SubprogramGroup' or attributes.category == 'Data' or attributes.category == 'Abstract' or attributes.category == 'ComponentCategory::Process' or attributes.category == 'ComponentCategory::Thread' or attributes.category == 'ComponentCategory::ThreadGroup' or attributes.category == 'ComponentCategory::Subprogram' or attributes.category == 'ComponentCategory::SubprogramGroup' or attributes.category == 'ComponentCategory::Data' or attributes.category == 'ComponentCategory::Abstract' or attributes.category == 'AADL::ComponentCategory::Process' or attributes.category == 'AADL::ComponentCategory::Thread' or attributes.category == 'AADL::ComponentCategory::ThreadGroup' or attributes.category == 'AADL::ComponentCategory::Subprogram' or attributes.category == 'AADL::ComponentCategory::SubprogramGroup' or attributes.category == 'AADL::ComponentCategory::Data' or attributes.category == 'AADL::ComponentCategory::Abstract'";
+        constraint { true }
+    }
+
+    constraint def DeployedOnSourceRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-127"; }
+        attribute tailoring = RuleTailoringKind::invariant;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "Model";
+        attribute severity = RuleSeverityKind::error;
+        attribute rationaleText = "DeployedOn specializes AADL Actual_Processor_Binding (SAE AS5506 §11.3): its source must be a SoftwareComponent or RuntimeEnvironment.";
+        attribute predicateExpression = "sourcesOf(deployedOn)->forAll(conformsTo(SoftwareComponent) or conformsTo(RuntimeEnvironment))";
+        constraint { true }
+    }
+
+    constraint def DeployedOnTargetRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-128"; }
+        attribute tailoring = RuleTailoringKind::invariant;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "Model";
+        attribute severity = RuleSeverityKind::error;
+        attribute rationaleText = "DeployedOn specializes AADL Actual_Processor_Binding (SAE AS5506 §11.3): its target must be a RuntimeEnvironment or ProcessingNode.";
+        attribute predicateExpression = "targetsOf(deployedOn)->forAll(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))";
+        constraint { true }
+    }
+
+    constraint def InLayerMemberKindRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-129"; }
+        attribute tailoring = RuleTailoringKind::invariant;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "Model";
+        attribute severity = RuleSeverityKind::error;
+        attribute rationaleText = "InLayer (SEI Layered Style) groups architectural components into a Layer without changing their containment tree: its source must be a LogicalComponent, SoftwareElement, or PhysicalElement.";
+        attribute predicateExpression = "sourcesOf(inLayer)->forAll(conformsTo(LogicalComponent) or conformsTo(SoftwareElement) or conformsTo(PhysicalElement))";
+        constraint { true }
+    }
 }

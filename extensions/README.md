@@ -1,9 +1,14 @@
 # Extensions
 
-An extension is a **way to model**, not a sample. It is a reusable ontology
-package that specializes the base and is brought into a project by importing
-it — so extensions live here, beside `src/`, and not under `examples/`.
-Examples *use* extensions; `examples/ros-mobile-robot` demonstrates one.
+An extension is a **way to model**, not a sample. It is a reusable domain
+ontology package that specializes the base and is brought into a project by
+importing it — so extensions live here, beside `src/`, and not under `examples/`.
+Examples *use* extensions; `examples/gastric-bypass-variants` demonstrates
+`clinical` and `anatomy`.
+
+*(Container deployment and cloud services are part of the core ontology under
+`src/architecture/`, and publish/subscribe messaging and ROS 2 live in opt-in
+packages under `src/middleware/`.)*
 
 MEMO defines no extension metaclass and no extension methodology. An extension
 is plain SysML packages:
@@ -27,18 +32,17 @@ exactly as it does the base.
 ## Each extension is its own package
 
 An extension is built, versioned and depended on by itself. Its KPAR declares
-what it uses: the base ontology and default methodology, the SysML libraries,
-and **every other extension its source imports** (`import memo_extension_<name>`
-is read from the files, not listed twice). `ros` therefore declares
-`memo-extension-messaging` and `memo-extension-container`; `clinical` declares
-`memo-extension-anatomy`. Add an `import` of another extension and the next build records the
-dependency; remove it and the dependency goes.
+what it uses: the base ontology and default methodology, the SysML libraries, and **every other extension its source imports**
+(`import memo_extension_<name>` is read from the files, not listed twice).
+`clinical` therefore declares `memo-extension-anatomy`. Add an `import` of
+another extension and the next build records the dependency; remove it and the
+dependency goes.
 
 ## One import brings an extension in
 
 ```sysml
-package memo_examples_ros_mobile_robot_project {
-    public import memo_extension_ros::*;
+package gastric_bypass_variants_project {
+    public import memo_extension_clinical::*;
 
     part projectBinding : ModelMethodBinding {
         ref :>> selectedMethodology = mdDefaultDefinition;
@@ -53,20 +57,18 @@ SysML's own meaning of a public import — it passes the imported members on to
 whoever imports the importing package — so there is no list of package names
 beside it, and a misspelled package is an import the compiler rejects. A
 private import makes the names visible to the importing package and selects
-nothing: the ROS package privately imports the architecture packages it
-specializes, and selecting ROS does not select them.
+nothing.
 
 So an extension's facade publicly imports what selecting the extension has to
 select:
 
-- **its own packages.** `aadl`'s facade publicly imports
-  `memo_extension_aadl_runtime` and `memo_extension_aadl_correspondence`, the
-  packages that declare its definitions and rules. A facade that left one out
-  would leave it out of every project that imports the extension.
-- **the extensions it builds on.** `ros` publicly imports `memo_extension_messaging`
-  and `memo_extension_container`. The dependency is declared once, by that
-  import, and it is the same line the KPAR build reads to record the dependency,
-  so the two cannot disagree.
+- **its own packages.** `clinical`'s facade publicly imports every package
+  under `clinical/src/`, declaring its definitions and rules. A facade that left
+  one out would leave it out of every project that imports the extension.
+- **the extensions it builds on.** `clinical` publicly imports
+  `memo_extension_anatomy`. The dependency is declared once, by that import, and
+  it is the same line the KPAR build reads to record the dependency, so the two
+  cannot disagree.
 
 A test holds each facade's public imports equal to the packages the directory
 declares plus the extensions it imports, and checks that every example using an
@@ -111,8 +113,8 @@ guarding.
 > **An extension's definition names all begin with the PascalCase form of its
 > directory name.**
 
-`clinical/` gives `ClinicalProcedureWorkflow`, `ros/` gives `RosNode`, `aadl/`
-gives `AadlThread`. Definition names share one flat namespace with the base and
+`clinical/` gives `ClinicalProcedureWorkflow`, `ros/` gives `RosNode`, `cloud/`
+gives `CloudService`. Definition names share one flat namespace with the base and
 with every other extension, so without a prefix two independent extensions could
 both declare `Node` and a project could not include both. The uniqueness check
 compares each extension against the base *and* against every other extension;
@@ -137,10 +139,10 @@ Enumeration literals are not definitions and are not prefixed —
 | `anatomy/` | `Anatomy` | Anatomy vocabulary, FMA selectors and a supplied preset. |
 | `container/` | `Container` | Container images and runtime environments. |
 | `messaging/` | `Messaging` | Message payloads, publisher/subscriber ports, topic interfaces and brokers. |
-| `aadl/` | `Aadl` | The AADL (SAE AS5506) correspondence profile: MEMO names mapped to AADL categories, plus the process / thread / virtual-processor component families. |
 | `cloud/` | `Cloud` | Networked services and managed data stores. |
 | `ros/` | `Ros` | ROS 2: nodes, messages, directional ports, topic/service/action interfaces, QoS, and containerized deployment. |
 
-`aadl`, `cloud`, and `ros` between them are where the twelve runtime-technology
-attributes that used to sit on `SoftwareComponent` now live — see
-`plans/reference/memo-r1-arcadia-residue.md`.
+AADL runtime categories (`SoftwareProcess`, `SoftwareThread`, `SoftwareSubprogram`,
+`ProcessingNode`, `MemoryDevice`, `RuntimeEnvironment`, `NetworkMedium`, and
+software ports) are built directly into core MEMO via the external
+`externals/sysmlv2-aadl` library rather than shipped as a separate extension.

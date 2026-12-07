@@ -71,7 +71,7 @@ package memo_methodology_core {
         //
         //     public import memo_architecture_logical::*;   // a layer
         //     public import memo_assurance_safety_risk::*;  // one package
-        //     public import memo_extension_ros::*;          // an extension
+        //     public import memo_extension_clinical::*;     // an extension
         //
         // A public import is how SysML says a package passes another's members
         // on to whoever imports it, so the selection is the import, followed
@@ -129,7 +129,7 @@ package memo_methodology_core {
         // whatever the methodology selects; anything else leaves the
         // methodology's mode in force. A model ADDS packages to the
         // selection by importing them publicly in the package that declares
-        // this binding (`public import memo_extension_ros::*;`), the same way
+        // this binding (`public import memo_middleware_ros::*;`), the same way
         // a methodology selects them. There is no list to keep beside it.
         attribute scopeMode : ScopeModeKind;
         // The approvals this model targets are `RegulatedDevice` parts (one jurisdiction each), not a setting here:

@@ -40,7 +40,7 @@ abstract constraint def MemoConsistencyRule :> MemoConstraint
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../common/memo_common.md#memoelement) |
 
 
 
@@ -79,7 +79,7 @@ part def ConsistencyRule specializes MemoPart
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
@@ -125,7 +125,7 @@ part def RelationshipConsistencyRule specializes ConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
@@ -173,7 +173,7 @@ part def AttributeConsistencyRule specializes ConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
@@ -223,7 +223,7 @@ part def ConditionalConsistencyRule specializes RelationshipConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
@@ -278,7 +278,7 @@ part def CoverageConsistencyRule specializes ConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |

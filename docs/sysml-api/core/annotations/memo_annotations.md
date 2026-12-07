@@ -52,7 +52,7 @@ abstract part def ModelAnnotation specializes MemoPart
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
@@ -97,7 +97,7 @@ part def ModelComment specializes ModelAnnotation
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
@@ -143,7 +143,7 @@ part def ModelRationale specializes ModelAnnotation
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
@@ -189,7 +189,7 @@ part def ModelNote specializes ModelAnnotation
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |

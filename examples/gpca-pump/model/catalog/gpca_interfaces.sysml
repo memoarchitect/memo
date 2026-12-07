@@ -9,10 +9,9 @@ package memo_examples_gpca_pump_gpca_interfaces {
         attribute :>> interfaceKind = InterfaceKind::data;
         attribute :>> protocolSemantics = "flow, air, occlusion, door, battery, cpu, memory, pump state";
     }
-    port def SensorInputPort :> SensorPort {
+    port def SensorInputPort :> DataPort {
         in item sensorData : MemoItem;
         attribute :>> interfaceType = "SensorDataInterface";
-        attribute :>> sensorDomain = "physiological and device state";
     }
     abstract interface sensorInputInterface : LogicalInterface {
         @MemoIdentity { :>> providedId = "LI-005"; }

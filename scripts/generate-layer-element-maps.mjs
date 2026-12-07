@@ -18,12 +18,14 @@ const wrap = (value, limit = 45) => {
   }
   return lines;
 };
-const extensions = ['clinical', 'anatomy', 'aadl', 'cloud', 'container', 'messaging', 'ros'];
+const middleware = ['messaging', 'ros'];
+const extensions = ['clinical', 'anatomy'];
 const pageSpecs = [
-  ...slugs.map((slug, index) => ({slug, index, path: `docs/ontology/${slug}.md`, extension: false})),
-  ...extensions.map((name) => ({slug: `extension-${name}`, name, path: `docs/ontology/extensions/${name}.md`, extension: true})),
+  ...slugs.map((slug, index) => ({slug, index, path: `docs/ontology/${slug}.md`, extension: false, middleware: false})),
+  ...middleware.map((name) => ({slug: `middleware-${name}`, name, path: `docs/ontology/middleware/${name}.md`, extension: true, middleware: true})),
+  ...extensions.map((name) => ({slug: `extension-${name}`, name, path: `docs/ontology/extensions/${name}.md`, extension: true, middleware: false})),
 ];
-const pages = pageSpecs.map(({slug, index, path, extension, name}) => {
+const pages = pageSpecs.map(({slug, index, path, extension, middleware: isMiddleware, name}) => {
   const page = readFileSync(join(root, path), 'utf8');
   const title = page.match(/^# (.+)$/m)[1];
   const region = page.split('<!-- element-reference:start -->')[1]?.split('<!-- element-reference:end -->')[0];
@@ -47,7 +49,7 @@ const pages = pageSpecs.map(({slug, index, path, extension, name}) => {
   const kinds = new Set(['part def', 'item def', 'action def', 'use case def',
     'requirement def', 'verification def', 'state def', 'port def', 'interface def',
     'flow def', 'constraint def', 'calc def', 'attribute def']);
-  const sourcePrefix = extension ? `extensions/${name}/src/` : `${index < 5 ? 'architecture' : 'assurance'}/${slug.replaceAll('-', '_')}/`;
+  const sourcePrefix = isMiddleware ? `middleware/${name}/` : extension ? `extensions/${name}/src/` : `${index < 5 ? 'architecture' : 'assurance'}/${slug.replaceAll('-', '_')}/`;
   const expected = declarationRecords.filter((element) => (extension || kinds.has(element.kind))
     && (element.record.relativeSource.startsWith(sourcePrefix)
       || (slug === 'logical' && element.record.relativeSource.startsWith('architecture/decisions/'))))
@@ -59,7 +61,7 @@ const pages = pageSpecs.map(({slug, index, path, extension, name}) => {
   const extra = names.filter((name) => !expected.includes(name));
   if (missing.length || extra.length) throw new Error(`${slug}: inventory mismatch; missing ${missing}; extra ${extra}`);
   return { slug, title, groups, extension, count: names.length, color: extension || index < 5 ? '#315f9b' : '#a54442',
-    fill: extension || index < 5 ? '#e8f0fc' : '#fceeed', module: extension ? 'Optional extension' : index < 5 ? 'Architecture' : 'Assurance' };
+    fill: extension || index < 5 ? '#e8f0fc' : '#fceeed', module: isMiddleware ? 'Opt-in middleware' : extension ? 'Optional extension' : index < 5 ? 'Architecture' : 'Assurance' };
 });
 
 const declaredParents = (element) => (element.signature.match(/(?:specializes|:>)\s+(.+)$/)?.[1] ?? '')

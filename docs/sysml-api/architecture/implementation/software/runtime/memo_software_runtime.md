@@ -7,57 +7,31 @@ Implementation · [Read the guide](../../../../../ontology/implementation.md)
 
 [Table notation](../../../../index.md#how-to-read-a-definition)
 
-- [`RuntimeKind`](#runtimekind)
 - [`SoftwareComponent`](#softwarecomponent)
+- [`SoftwareProcess`](#softwareprocess)
+- [`SoftwareThread`](#softwarethread)
+- [`FirmwareComponent`](#firmwarecomponent)
+- [`CloudStorageKind`](#cloudstoragekind)
+- [`CloudService`](#cloudservice)
+- [`CloudDataStore`](#clouddatastore)
 - [`OTSSoftwareComponent`](#otssoftwarecomponent)
-
-
-## RuntimeKind
-
-Controlled values for runtime: `process`, `thread`, `task`, `service`, `container`, `partition`, `dataStore`, `messageBroker`.
-
-
-
-```sysml
-enum def RuntimeKind
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `enum def` |
-| Abstract | No |
-| Specializes | — |
-
-### Allowed values
-
-- `process`
-- `thread`
-- `task`
-- `service`
-- `container`
-- `partition`
-- `dataStore`
-- `messageBroker`
-
-
-
 
 
 ## SoftwareComponent
 
-A runtime process, thread, task, service or other executing or interacting software component.
+The runtime component root (`AADL::Component`) for executing and interacting software elements.
 
 [How to use SoftwareComponent](../../../../../ontology/implementation.md#softwarecomponent)
 
 ```sysml
-part def SoftwareComponent specializes SoftwareElement
+part def SoftwareComponent specializes SoftwareElement, AADL::Component
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement) |
+| Specializes | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement), `AADL::Component` |
 
 
 
@@ -65,13 +39,7 @@ part def SoftwareComponent specializes SoftwareElement
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `runtimeKind` | attribute | [`RuntimeKind`](memo_software_runtime.md#runtimekind) | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
 | `responsibility` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-| `periodMs` | attribute | `DurationValue` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-| `deadlineMs` | attribute | `DurationValue` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-| `wcetMs` | attribute | `DurationValue` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-| `schedulingPolicy` | attribute | [`SchedulingPolicyKind`](../../../../core/enumerations/memo_enumerations.md#schedulingpolicykind) | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-| `priority` | attribute | `Integer` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
 | `activation` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
 | `synchronizationMechanism` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
 | `sharedResources` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
@@ -91,7 +59,7 @@ part def SoftwareComponent specializes SoftwareElement
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
@@ -102,6 +70,322 @@ part def SoftwareComponent specializes SoftwareElement
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `safetyClass` | attribute | [`SafetyClassKind`](../../../../core/enumerations/memo_enumerations.md#safetyclasskind) | `1` | — | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement) |
     | `complexity` | attribute | [`ComplexityKind`](../../../../core/enumerations/memo_enumerations.md#complexitykind) | `1` | — | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement) |
+
+
+
+## SoftwareProcess
+
+A protected address space (`AADL::Process`) containing threads.
+
+[How to use SoftwareProcess](../../../../../ontology/implementation.md#softwareprocess)
+
+```sysml
+part def SoftwareProcess specializes SoftwareComponent, AADL::Process
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent), `AADL::Process` |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `addressSpaceIsolated` | attribute | `Boolean` | `1` | — | [`SoftwareProcess`](memo_software_runtime.md#softwareprocess) |
+
+### Inherited MEMO features
+
+??? info "Show 24 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `safetyClass` | attribute | [`SafetyClassKind`](../../../../core/enumerations/memo_enumerations.md#safetyclasskind) | `1` | — | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement) |
+    | `complexity` | attribute | [`ComplexityKind`](../../../../core/enumerations/memo_enumerations.md#complexitykind) | `1` | — | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement) |
+    | `responsibility` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `activation` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `synchronizationMechanism` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `sharedResources` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `memoryBudget` | attribute | `StorageCapacityValue` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `healthMonitoring` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `restartPolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `faultContainment` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `version` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `cybersecurityCriticality` | attribute | [`CriticalityKind`](../../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `auditable` | attribute | `Boolean` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `updatePolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `rollbackPolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+
+
+
+## SoftwareThread
+
+A schedulable concurrent thread (`AADL::Thread`) with AADL timing and dispatch properties.
+
+[How to use SoftwareThread](../../../../../ontology/implementation.md#softwarethread)
+
+```sysml
+part def SoftwareThread specializes SoftwareComponent, AADL::Thread
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent), `AADL::Thread` |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `calledSubprograms` | ref part | [`SoftwareSubprogram`](../structure/memo_software_structure.md#softwaresubprogram) | `0..*` | — | [`SoftwareThread`](memo_software_runtime.md#softwarethread) |
+
+### Inherited MEMO features
+
+??? info "Show 24 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `safetyClass` | attribute | [`SafetyClassKind`](../../../../core/enumerations/memo_enumerations.md#safetyclasskind) | `1` | — | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement) |
+    | `complexity` | attribute | [`ComplexityKind`](../../../../core/enumerations/memo_enumerations.md#complexitykind) | `1` | — | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement) |
+    | `responsibility` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `activation` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `synchronizationMechanism` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `sharedResources` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `memoryBudget` | attribute | `StorageCapacityValue` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `healthMonitoring` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `restartPolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `faultContainment` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `version` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `cybersecurityCriticality` | attribute | [`CriticalityKind`](../../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `auditable` | attribute | `Boolean` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `updatePolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `rollbackPolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+
+
+
+## FirmwareComponent
+
+A bare-metal, bootloader, or supervisor firmware runtime executing on a processing node.
+
+[How to use FirmwareComponent](../../../../../ontology/implementation.md#firmwarecomponent)
+
+```sysml
+part def FirmwareComponent specializes SoftwareComponent
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `firmwareKind` | attribute | `String` | `1` | — | [`FirmwareComponent`](memo_software_runtime.md#firmwarecomponent) |
+
+### Inherited MEMO features
+
+??? info "Show 24 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `safetyClass` | attribute | [`SafetyClassKind`](../../../../core/enumerations/memo_enumerations.md#safetyclasskind) | `1` | — | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement) |
+    | `complexity` | attribute | [`ComplexityKind`](../../../../core/enumerations/memo_enumerations.md#complexitykind) | `1` | — | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement) |
+    | `responsibility` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `activation` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `synchronizationMechanism` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `sharedResources` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `memoryBudget` | attribute | `StorageCapacityValue` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `healthMonitoring` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `restartPolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `faultContainment` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `version` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `cybersecurityCriticality` | attribute | [`CriticalityKind`](../../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `auditable` | attribute | `Boolean` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `updatePolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `rollbackPolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+
+
+
+## CloudStorageKind
+
+Storage category for managed or cloud-hosted data stores.
+
+
+
+```sysml
+enum def CloudStorageKind
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `enum def` |
+| Abstract | No |
+| Specializes | — |
+
+### Allowed values
+
+- `relational`
+- `document`
+- `keyValue`
+- `objectStore`
+- `timeSeries`
+- `blockVolume`
+
+
+
+
+
+## CloudService
+
+A networked software service with an explicit service contract and discovery mechanism.
+
+[How to use CloudService](../../../../../ontology/implementation.md#cloudservice)
+
+```sysml
+part def CloudService specializes SoftwareComponent
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `serviceContract` | attribute | `String` | `1` | — | [`CloudService`](memo_software_runtime.md#cloudservice) |
+| `discoveryMechanism` | attribute | `String` | `1` | — | [`CloudService`](memo_software_runtime.md#cloudservice) |
+
+### Inherited MEMO features
+
+??? info "Show 24 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `safetyClass` | attribute | [`SafetyClassKind`](../../../../core/enumerations/memo_enumerations.md#safetyclasskind) | `1` | — | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement) |
+    | `complexity` | attribute | [`ComplexityKind`](../../../../core/enumerations/memo_enumerations.md#complexitykind) | `1` | — | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement) |
+    | `responsibility` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `activation` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `synchronizationMechanism` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `sharedResources` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `memoryBudget` | attribute | `StorageCapacityValue` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `healthMonitoring` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `restartPolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `faultContainment` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `version` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `cybersecurityCriticality` | attribute | [`CriticalityKind`](../../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `auditable` | attribute | `Boolean` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `updatePolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `rollbackPolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+
+
+
+## CloudDataStore
+
+A managed data store with a storage category and regulated retention policy.
+
+[How to use CloudDataStore](../../../../../ontology/implementation.md#clouddatastore)
+
+```sysml
+part def CloudDataStore specializes SoftwareComponent
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `storageKind` | attribute | [`CloudStorageKind`](memo_software_runtime.md#cloudstoragekind) | `1` | — | [`CloudDataStore`](memo_software_runtime.md#clouddatastore) |
+| `retentionPolicy` | attribute | `String` | `1` | — | [`CloudDataStore`](memo_software_runtime.md#clouddatastore) |
+
+### Inherited MEMO features
+
+??? info "Show 24 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `safetyClass` | attribute | [`SafetyClassKind`](../../../../core/enumerations/memo_enumerations.md#safetyclasskind) | `1` | — | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement) |
+    | `complexity` | attribute | [`ComplexityKind`](../../../../core/enumerations/memo_enumerations.md#complexitykind) | `1` | — | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement) |
+    | `responsibility` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `activation` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `synchronizationMechanism` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `sharedResources` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `memoryBudget` | attribute | `StorageCapacityValue` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `healthMonitoring` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `restartPolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `faultContainment` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `version` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `cybersecurityCriticality` | attribute | [`CriticalityKind`](../../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `auditable` | attribute | `Boolean` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `updatePolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `rollbackPolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
 
 
 
@@ -131,11 +415,11 @@ part def OTSSoftwareComponent specializes SoftwareComponent
 
 ### Inherited MEMO features
 
-??? info "Show 30 inherited features"
+??? info "Show 24 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
@@ -146,13 +430,7 @@ part def OTSSoftwareComponent specializes SoftwareComponent
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `safetyClass` | attribute | [`SafetyClassKind`](../../../../core/enumerations/memo_enumerations.md#safetyclasskind) | `1` | — | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement) |
     | `complexity` | attribute | [`ComplexityKind`](../../../../core/enumerations/memo_enumerations.md#complexitykind) | `1` | — | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement) |
-    | `runtimeKind` | attribute | [`RuntimeKind`](memo_software_runtime.md#runtimekind) | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `responsibility` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-    | `periodMs` | attribute | `DurationValue` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-    | `deadlineMs` | attribute | `DurationValue` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-    | `wcetMs` | attribute | `DurationValue` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-    | `schedulingPolicy` | attribute | [`SchedulingPolicyKind`](../../../../core/enumerations/memo_enumerations.md#schedulingpolicykind) | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-    | `priority` | attribute | `Integer` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `activation` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `synchronizationMechanism` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `sharedResources` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
@@ -192,15 +470,10 @@ Public namespace: `memo::architecture::implementation::software::runtime`. Decla
     // Software runtime (component-and-connector) view, matching the SEI Views and
     // Beyond distinction between runtime components and implementation modules.
     // Runtime structure carries concurrency, scheduling, health monitoring, fault
-    // containment, and update/rollback semantics. Module structure lives in
-    // memo_architecture_implementation_software_structure; allocation in
+    // containment, and update/rollback semantics, specializing the OMG RTESC AADL
+    // SysML v2 library (`externals/sysmlv2-aadl`) directly. Module structure lives
+    // in memo_architecture_implementation_software_structure; allocation lives in
     // memo_architecture_realization_deployment.
-    //
-    // Detailed AADL categories live in the AADL correspondence profile, which is an
-    // extension package: `extensions/aadl`. It carries the process / thread /
-    // virtual-processor families and a correspondence rule per mapped name and
-    // property. This comment pointed at `examples/aadl-mapping` for a long time and
-    // that directory never existed; the pointer above resolves.
     package memo_architecture_implementation_software_runtime {
         private import memo_core_stdlib_quantities::*;
         private import Metaobjects::SemanticMetadata;
@@ -211,28 +484,15 @@ Public namespace: `memo::architecture::implementation::software::runtime`. Decla
         private import memo_core_relationships::*;
         private import memo_architecture_implementation_software_structure::*;
 
-        // process / thread / task / service / container / partition /
-        // dataStore / messageBroker.
-        enum def RuntimeKind {
-            enum process;
-            enum thread;
-            enum task;
-            enum service;
-            enum container;
-            enum partition;
-            enum dataStore;
-            enum messageBroker;
-        }
-
-        part def SoftwareComponent specializes SoftwareElement {
+        // Runtime software component root (SEI C&C view). Specializes AADL::Component
+        // so processes, threads, firmware, and OTS services participate uniformly in
+        // AADL processor and memory bindings. Real-time dispatch and timing properties
+        // (`Period`, `Deadline`, `Compute_Execution_Time`, `Priority`,
+        // `Dispatch_Protocol`) are inherited on `SoftwareProcess` / `SoftwareThread`
+        // from `AADL::Process` / `AADL::Thread`.
+        part def SoftwareComponent specializes SoftwareElement, AADL::Component {
             @MemoIdentity { :>> label = "Software component"; }
-            attribute runtimeKind : RuntimeKind;
             attribute responsibility : String;
-            attribute periodMs : DurationValue;
-            attribute deadlineMs : DurationValue;
-            attribute wcetMs : DurationValue;
-            attribute schedulingPolicy : SchedulingPolicyKind;
-            attribute priority : Integer;
             attribute activation : String;
             attribute synchronizationMechanism : String;
             attribute sharedResources : String;
@@ -248,24 +508,57 @@ Public namespace: `memo::architecture::implementation::software::runtime`. Decla
             attribute auditable : Boolean;
             attribute updatePolicy : String;
             attribute rollbackPolicy : String;
-            // An attribute that applies to only one `runtimeKind` lives on a type
-            // in an extension, where it is unconditional and therefore checkable
-            // (extensions/README.md):
-            //
-            //   addressSpaceIsolated, owningProcessName,
-            //   partitionBudget, isolationMechanism          -> extensions/aadl
-            //   serviceContract, discoveryMechanism,
-            //   storageKind, retentionPolicy                 -> extensions/cloud
-            //   imageReference, orchestrationPlatform        -> extensions/container
-            //   deliverySemantics, topicStructure            -> extensions/messaging
-            //
-            // The last two are not component properties at all: a component does
-            // not have a topic, a publication does.
-            //
-            // What is here is what is true of EVERY runtime component in every
-            // regulated project — the AADL thread properties above and the
-            // assurance ones — plus `runtimeKind` itself, which says which family a
-            // component belongs to without claiming to describe it.
+        }
+
+        // Protected address space (AADL Process, SAE AS5506 §5.6) containing
+        // SoftwareThreads. Forms the fault-containment and memory-protection
+        // boundary cited in IEC 62304 and ISO 14971 safety arguments.
+        part def SoftwareProcess specializes SoftwareComponent, AADL::Process {
+            @MemoIdentity { :>> label = "Software process"; }
+            attribute addressSpaceIsolated : Boolean;
+        }
+
+        // Schedulable concurrent unit of execution (AADL Thread, SAE AS5506 §5.4),
+        // owned by a SoftwareProcess. Inherits AADL timing and dispatch properties
+        // (`Period`, `Deadline`, `Compute_Execution_Time`, `Priority`,
+        // `Dispatch_Protocol`). Names the module-owned subprograms it invokes via
+        // `ref part`, keeping module ownership separate from runtime call graphs.
+        part def SoftwareThread specializes SoftwareComponent, AADL::Thread {
+            @MemoIdentity { :>> label = "Software thread"; }
+            ref part calledSubprograms : SoftwareSubprogram[0..*];
+        }
+
+        // Bare-metal, bootloader, or supervisor firmware runtime executing directly
+        // on a ProcessingNode without a separate OS process abstraction.
+        part def FirmwareComponent specializes SoftwareComponent {
+            @MemoIdentity { :>> label = "Firmware component"; }
+            attribute firmwareKind : String;
+        }
+
+        // Storage category for managed or cloud-hosted data stores.
+        enum def CloudStorageKind {
+            enum relational;
+            enum document;
+            enum keyValue;
+            enum objectStore;
+            enum timeSeries;
+            enum blockVolume;
+        }
+
+        // Networked service (API, microservice, SaMD back-end) deployed onto
+        // cloud or managed infrastructure.
+        part def CloudService specializes SoftwareComponent {
+            @MemoIdentity { :>> label = "Cloud service"; }
+            attribute serviceContract : String;
+            attribute discoveryMechanism : String;
+        }
+
+        // Managed data store (database, object store, time-series store) with an
+        // explicit regulated retention policy.
+        part def CloudDataStore specializes SoftwareComponent {
+            @MemoIdentity { :>> label = "Cloud data store"; }
+            attribute storageKind : CloudStorageKind;
+            attribute retentionPolicy : String;
         }
 
         // A runtime service or process that exists only because an OTS module is

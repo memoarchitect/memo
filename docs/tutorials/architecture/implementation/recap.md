@@ -49,7 +49,6 @@ package layer_implementation {
     part firmware : SoftwareSystem {
         @MemoIdentity { :>> label = "Oximeter firmware"; }
         attribute :>> safetyClass = SafetyClassKind::B;
-        attribute :>> operatingSystem = "Real-time kernel";
 
         part spo2Item : SoftwareModule {
             @MemoIdentity { :>> label = "SpO2 computation"; }
@@ -66,13 +65,13 @@ package layer_implementation {
             }
         }
 
-        part measurementTask : SoftwareComponent {
+        part measurementTask : SoftwareThread {
             @MemoIdentity { :>> label = "Measurement task"; }
-            attribute :>> runtimeKind = RuntimeKind::task;
-            attribute :>> periodMs = 20 [milli*s];
-            attribute :>> deadlineMs = 20 [milli*s];
-            attribute :>> wcetMs = 4 [milli*s];
-            attribute :>> schedulingPolicy = SchedulingPolicyKind::fixedPriorityPreemptive;
+            attribute :>> safetyClass = SafetyClassKind::B;
+            attribute :>> Dispatch_Protocol = AADL_Project::Supported_Dispatch_Protocols::Periodic as Thread_Properties::Dispatch_Protocol;
+            attribute :>> Period = 20 [milli*s];
+            attribute :>> Deadline = 20 [milli*s];
+            attribute :>> Execution_Time = 4 [milli*s];
         }
 
         part rtosKernel : OTSSoftwareModule {

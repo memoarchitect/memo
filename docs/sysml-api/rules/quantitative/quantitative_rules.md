@@ -9,7 +9,7 @@ Rules · [Read the guide](../../../reference/areas/rules.md)
 
 - [`HazardMaxControlsRule`](#hazardmaxcontrolsrule)
 - [`SwComponentMaxInterfacesRule`](#swcomponentmaxinterfacesrule)
-- [`SoftwareComponentWcetWithinDeadlineRule`](#softwarecomponentwcetwithindeadlinerule)
+- [`SoftwareThreadExecutionWithinDeadlineRule`](#softwarethreadexecutionwithindeadlinerule)
 - [`ModelConstraintHoldsRule`](#modelconstraintholdsrule)
 
 
@@ -49,7 +49,7 @@ constraint def HazardMaxControlsRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -89,18 +89,18 @@ constraint def SwComponentMaxInterfacesRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
-## SoftwareComponentWcetWithinDeadlineRule
+## SoftwareThreadExecutionWithinDeadlineRule
 
-Constraint that checks software component wcet within deadline rule.
+Constraint that checks software thread execution within deadline rule.
 
 
 
 ```sysml
-constraint def SoftwareComponentWcetWithinDeadlineRule :> MemoConsistencyRule
+constraint def SoftwareThreadExecutionWithinDeadlineRule :> MemoConsistencyRule
 ```
 
 | Property | Value |
@@ -115,13 +115,13 @@ constraint def SoftwareComponentWcetWithinDeadlineRule :> MemoConsistencyRule
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`SoftwareComponentWcetWithinDeadlineRule`](quantitative_rules.md#softwarecomponentwcetwithindeadlinerule) |
-| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`SoftwareComponentWcetWithinDeadlineRule`](quantitative_rules.md#softwarecomponentwcetwithindeadlinerule) |
-| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`SoftwareComponentWcetWithinDeadlineRule`](quantitative_rules.md#softwarecomponentwcetwithindeadlinerule) |
-| `appliesTo` | attribute | `inferred by SysML` | `1` | `"SoftwareComponent"` | [`SoftwareComponentWcetWithinDeadlineRule`](quantitative_rules.md#softwarecomponentwcetwithindeadlinerule) |
-| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`SoftwareComponentWcetWithinDeadlineRule`](quantitative_rules.md#softwarecomponentwcetwithindeadlinerule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A component whose worst-case execution time exceeds its deadline cannot meet it. Both are durations, compared in one unit whatever each was written in."` | [`SoftwareComponentWcetWithinDeadlineRule`](quantitative_rules.md#softwarecomponentwcetwithindeadlinerule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"attributes.wcetMs == '' or attributes.deadlineMs == '' or wcetMs <= deadlineMs"` | [`SoftwareComponentWcetWithinDeadlineRule`](quantitative_rules.md#softwarecomponentwcetwithindeadlinerule) |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`SoftwareThreadExecutionWithinDeadlineRule`](quantitative_rules.md#softwarethreadexecutionwithindeadlinerule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`SoftwareThreadExecutionWithinDeadlineRule`](quantitative_rules.md#softwarethreadexecutionwithindeadlinerule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`SoftwareThreadExecutionWithinDeadlineRule`](quantitative_rules.md#softwarethreadexecutionwithindeadlinerule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"SoftwareThread"` | [`SoftwareThreadExecutionWithinDeadlineRule`](quantitative_rules.md#softwarethreadexecutionwithindeadlinerule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`SoftwareThreadExecutionWithinDeadlineRule`](quantitative_rules.md#softwarethreadexecutionwithindeadlinerule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A software thread whose execution time exceeds its deadline cannot meet it (SAE AS5506 §5.4). Both AADL Timing_Properties durations are compared in one unit whatever each was written in."` | [`SoftwareThreadExecutionWithinDeadlineRule`](quantitative_rules.md#softwarethreadexecutionwithindeadlinerule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"attributes.Execution_Time == '' or attributes.Deadline == '' or Execution_Time <= Deadline"` | [`SoftwareThreadExecutionWithinDeadlineRule`](quantitative_rules.md#softwarethreadexecutionwithindeadlinerule) |
 
 ### Inherited MEMO features
 
@@ -129,7 +129,7 @@ constraint def SoftwareComponentWcetWithinDeadlineRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -170,7 +170,7 @@ constraint def ModelConstraintHoldsRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -225,15 +225,15 @@ Public namespace: `memo::rules::quantitative`. Declared packages: `memo_rules_qu
             constraint { true }
         }
 
-        constraint def SoftwareComponentWcetWithinDeadlineRule :> MemoConsistencyRule {
+        constraint def SoftwareThreadExecutionWithinDeadlineRule :> MemoConsistencyRule {
             @MemoIdentity { :>> providedId = "QT-004"; }
             attribute tailoring = RuleTailoringKind::assurance;
             attribute domain = RuleDomainKind::modelling;
             attribute obligation = RuleObligationKind::recommended;
-            attribute appliesTo = "SoftwareComponent";
+            attribute appliesTo = "SoftwareThread";
             attribute severity = RuleSeverityKind::warning;
-            attribute rationaleText = "A component whose worst-case execution time exceeds its deadline cannot meet it. Both are durations, compared in one unit whatever each was written in.";
-            attribute predicateExpression = "attributes.wcetMs == '' or attributes.deadlineMs == '' or wcetMs <= deadlineMs";
+            attribute rationaleText = "A software thread whose execution time exceeds its deadline cannot meet it (SAE AS5506 §5.4). Both AADL Timing_Properties durations are compared in one unit whatever each was written in.";
+            attribute predicateExpression = "attributes.Execution_Time == '' or attributes.Deadline == '' or Execution_Time <= Deadline";
             constraint { true }
         }
 

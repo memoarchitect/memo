@@ -31,7 +31,7 @@ Each layer page explains the relevant relationships in context.
 | Operational context | `actor`, `subject` | `AppliesInContext`, `SituatedIn`, `InteractsInContext`, `Governs` |
 | Use cases and workflow | `include use case`, `succession` | `Motivates`, `RequiresCapability`, `EnablesUseCase`, `RealizesUseCase` |
 | Function and architecture | `allocate`, `perform`, `#refinement dependency`, `flow`, `bind` | `IndependentOf`, `BindsToInterface`, `ConnectionBinding` |
-| Implementation and deployment | `dependency` | `BuildsInto`, `DeploysTo`, `HostedBy`, `ProvidesEnvironment`, `MemoryBinding`, `FlowTraversesBinding`, `DependsOnSoup` |
+| Implementation and deployment | `dependency` | `BuildsInto`, `DeploysTo`, `DeployedOn`, `HostedBy`, `MemoryBinding`, `FlowTraversesBinding`, `DependsOnSoup` |
 | Requirements and risk | `satisfy` | `DerivesFrom`, `Causes`, `LeadsToHarm`, `IdentifiesHazard`, `Mitigates`, `ControlImplementedBy` |
 | Cybersecurity and safety | | `ThreatenedBy`, `Exploits`, `CrossesTrustBoundary`, `ImpactsSafety`, `DerivesCyberRequirement` |
 | Verification and evidence | `subject`, `perform` | `Validates`, `ProducesEvidence`, `PerformsStep`, `TestedByUsability`, `EvaluatesTask` |
@@ -47,7 +47,7 @@ Enumerations are SysML `enum def` declarations that define controlled values.
 | Core identity and classification | `ElementStatusKind`, `LifecycleStateKind`, `RealizationStageKind`, `CrossCuttingConcernKind` |
 | Operational | `UseCaseKind`, `ResourceKind`, `ScenarioKind`, `DemandLevelKind` |
 | Functional and logical | `ActionKind`, `FunctionalFlowKind`, `TimingConstraintKind`, `InterfaceKind`, `DirectionKind`, `ComponentRoleKind` |
-| Implementation and realization | `ModuleKind`, `RuntimeKind`, `SafetyClassKind`, `UIElementFormKind`, `DeploymentKind`, `ProcessingNodeKind` |
+| Implementation and realization | `ModuleKind`, `SafetyClassKind`, `UIElementFormKind`, `DeploymentKind`, `ProcessingNodeKind` |
 | Assurance | `RequirementTypeKind`, `SeverityKind`, `ProbabilityKind`, `RiskControlKind`, `ThreatCategoryKind`, `MemoVerificationMethodKind` |
 | Viewpoints and methodology | `PresentationKind`, `ViewOutputKind`, `DiagramViewKind`, `WorkflowStageKind`, `RuleStrengthKind` |
 

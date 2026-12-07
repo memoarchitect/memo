@@ -260,6 +260,12 @@ elements:
   "robot_cell_family_systems_manipulation_manipulation_system::controllerCpu":
     shortId: "PRC-2"
     uuid: "9d3ebb28-565d-576c-94c5-029387d8273c"
+  "robot_cell_family_systems_manipulation_manipulation_system::controllerCpu::controllerMemory":
+    shortId: "MMR-1"
+    uuid: "b7fd88cb-ed22-5a30-9718-8b4a77aa91e1"
+  "robot_cell_family_systems_manipulation_manipulation_system::controllerRtos":
+    shortId: "RNT-1"
+    uuid: "e21e5e16-446a-5d9c-9319-cb0594ab4434"
   "robot_cell_family_systems_manipulation_manipulation_system::crushOrImpactInjury":
     shortId: "HRM-1"
     uuid: "f3a6e1e2-dc64-54b6-acef-aac3505290dd"

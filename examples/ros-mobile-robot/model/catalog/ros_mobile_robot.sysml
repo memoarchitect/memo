@@ -1,25 +1,21 @@
-// Focused example: a ROS 2 mobile logistics robot, modelled with the ROS
-// extension. The point of the example is the MECHANISM, not the robot — it
-// demonstrates how an extension is used, and it is deliberately the only place
-// ROS vocabulary appears outside `extensions/ros`.
+// Focused example: a ROS 2 mobile logistics robot, modelled with the opt-in
+// `memo_middleware_ros` package inside the MEMO ontology.
 //
 // Three things it shows:
-//   1. Extension types are used exactly like base types. `RosNode` is a
-//      `SoftwareComponent`, so period, WCET, safety class and the rest are
+//   1. Middleware types are used exactly like base types. `RosNode` is a
+//      `SoftwareComponent`, so timing, safety class, and bindings are
 //      inherited and every base rule still applies to it.
 //   2. ROS communication uses native item definitions/usages, directional
 //      ports, interfaces, and flows — no publish/subscribe relation is added.
 //   3. Deployment reuses the BASE relations unchanged — `BuildsInto`,
-//      `DeploysTo`, `ProvidesEnvironment` — with no ROS-specific relation
-//      anywhere in the chain.
+//      `DeploysTo`, `DeployedOn` — across host OS, shared kernel, container
+//      runtime, containers, and physical CPU/GPU/RAM/NIC hardware, plus SEI
+//      `Layer` / `InLayer` / `AllowedToUse` grouping.
 package memo_examples_ros_mobile_robot {
     private import memo::*;
     private import ScalarValues::*;
     private import ModelingMetadata::*;
-
-    private import memo_extension_messaging::*;
-    private import memo_extension_container::*;
-    private import memo_extension_ros::*;
+    private import memo_middleware_ros::*;
 
     part def RosMobileRobotSystem specializes memo_architecture_logical_structure::System {
         attribute :>> systemBoundaryDescription = "The ROS mobile robot: the system this example models, with the software and hardware that realize it.";
@@ -73,18 +69,20 @@ package memo_examples_ros_mobile_robot {
 
     // ── Nodes ───────────────────────────────────────────────────────────
     //
-    // `runtimeKind` is set per node rather than by the type: the first two are
-    // composed into one container process, the safety monitor runs as its own
-    // process so a fault in navigation cannot take it down. That distinction
-    // is exactly what an extension type must NOT decide for the modeller.
-    part nodeLidar : RosNode {
-        attribute :>> runtimeKind = RuntimeKind::thread;
+    // AADL runtime category is chosen per node rather than fixed on `RosNode`:
+    // the first two are threads composed into one container process, while the
+    // safety monitor runs as its own process so a fault in navigation cannot
+    // take it down. That distinction is what an extension type must NOT decide
+    // for the modeller.
+    part nodeLidar : RosNode, SoftwareThread {
         @MemoIdentity { :>> providedId = "RMR-ND-001"; :>> label = "LiDAR driver node"; }
         attribute :>> nodeNamespace = "/robot/perception";
         attribute :>> lifecycleManaged = true;
         attribute :>> executorModel = "single-threaded executor, composed";
-        attribute :>> periodMs = 50 [milli*s];
-        attribute :>> wcetMs = 8 [milli*s];
+        attribute :>> Dispatch_Protocol = AADL_Project::Supported_Dispatch_Protocols::Periodic as Thread_Properties::Dispatch_Protocol;
+        attribute :>> Period = 50 [milli*s];
+        attribute :>> Deadline = 50 [milli*s];
+        attribute :>> Execution_Time = 8 [milli*s];
         attribute :>> safetyClass = SafetyClassKind::B;
         out port scanPublisher : RosPublisher {
             ref :>> topic = topicScan;
@@ -98,14 +96,15 @@ package memo_examples_ros_mobile_robot {
             }
         }
     }
-    part nodeNavigation : RosNode {
-        attribute :>> runtimeKind = RuntimeKind::thread;
+    part nodeNavigation : RosNode, SoftwareThread {
         @MemoIdentity { :>> providedId = "RMR-ND-002"; :>> label = "Navigation node"; }
         attribute :>> nodeNamespace = "/robot/navigation";
         attribute :>> lifecycleManaged = true;
         attribute :>> executorModel = "multi-threaded executor, composed";
-        attribute :>> periodMs = 100 [milli*s];
-        attribute :>> wcetMs = 35 [milli*s];
+        attribute :>> Dispatch_Protocol = AADL_Project::Supported_Dispatch_Protocols::Periodic as Thread_Properties::Dispatch_Protocol;
+        attribute :>> Period = 100 [milli*s];
+        attribute :>> Deadline = 100 [milli*s];
+        attribute :>> Execution_Time = 35 [milli*s];
         attribute :>> safetyClass = SafetyClassKind::B;
         in port scanSubscriber : RosSubscriber {
             ref :>> topic = topicScan;
@@ -147,16 +146,15 @@ package memo_examples_ros_mobile_robot {
             attribute :>> actionName = "/robot/navigation/navigate_to_pose";
         }
     }
-    part nodeSafetyMonitor : RosNode {
-        attribute :>> runtimeKind = RuntimeKind::process;
+    part nodeSafetyMonitor : RosNode, SoftwareProcess {
         @MemoIdentity { :>> providedId = "RMR-ND-003"; :>> label = "Safety monitor node"; }
         attribute :>> nodeNamespace = "/robot/safety";
         attribute :>> lifecycleManaged = false;
         attribute :>> executorModel = "own process, real-time priority";
-        attribute :>> periodMs = 20 [milli*s];
-        attribute :>> deadlineMs = 20 [milli*s];
-        attribute :>> wcetMs = 3 [milli*s];
-        attribute :>> priority = 90;
+        attribute :>> addressSpaceIsolated = true;
+        attribute :>> Period = 20 [milli*s];
+        attribute :>> Deadline = 20 [milli*s];
+        attribute :>> Priority = 90 as Thread_Properties::Priority;
         attribute :>> safetyClass = SafetyClassKind::C;
         attribute :>> faultContainment = "separate process; watchdog-fed; stops the base on its own timeout";
         in port scanSubscriber : RosSubscriber {
@@ -263,14 +261,32 @@ package memo_examples_ros_mobile_robot {
     allocation : BuildsInto allocate swNavigation to imageRuntime;
     allocation : BuildsInto allocate swSafety to imageSafety;
 
+    // Physical hardware on the onboard compute node (CPU, GPU, RAM, NIC).
     part nodeComputeUnit : ProcessingNode {
-        @MemoIdentity { :>> providedId = "RMR-HW-001"; :>> label = "Onboard compute unit"; }
-        attribute :>> nodeKind = ProcessingNodeKind::SoC;
+        @MemoIdentity { :>> providedId = "RMR-HW-001"; :>> label = "Onboard compute CPU"; }
+        attribute :>> nodeKind = ProcessingNodeKind::CPU;
         attribute :>> processorArchitecture = "arm64, 8 core";
-        attribute :>> memoryMB = 16384 [mega*B];
-        attribute :>> operatingSystem = "Linux with PREEMPT_RT";
         attribute :>> supportsContainerization = true;
         attribute :>> realTimeCapable = true;
+        part computeMemory : MemoryDevice {
+            @MemoIdentity { :>> providedId = "RMR-MEM-001"; :>> label = "Onboard compute RAM"; }
+            attribute :>> memoryKind = "LPDDR5";
+            attribute :>> capacityMB = 16384 [mega*B];
+            attribute :>> nonVolatile = false;
+        }
+    }
+    part nodeComputeGpu : ProcessingNode {
+        @MemoIdentity { :>> providedId = "RMR-HW-002"; :>> label = "Onboard perception GPU"; }
+        attribute :>> nodeKind = ProcessingNodeKind::GPU;
+        attribute :>> processorArchitecture = "integrated neural / CUDA cores";
+        attribute :>> supportsContainerization = true;
+        attribute :>> realTimeCapable = false;
+    }
+    part nicEthernet : NetworkInterface {
+        @MemoIdentity { :>> providedId = "RMR-NIC-001"; :>> label = "Onboard Gigabit NIC"; }
+        attribute :>> interfaceKind = "Ethernet NIC";
+        attribute :>> protocol = "1000BASE-T / DDS multicast";
+        attribute :>> linkSpeedSummary = "1 Gbps";
     }
     allocation runtimeImageDeployment : DeploysTo allocate imageRuntime to nodeComputeUnit {
         attribute :>> deploymentKind = DeploymentKind::containerized;
@@ -279,20 +295,86 @@ package memo_examples_ros_mobile_robot {
         attribute :>> deploymentKind = DeploymentKind::containerized;
     }
 
+    // Host OS, shared kernel, host daemons, container runtime, and containers
+    // stacked recursively via DeployedOn.
+    part hostUbuntuOs : OperatingSystem {
+        @MemoIdentity { :>> providedId = "RMR-OS-001"; :>> label = "Ubuntu Host OS"; }
+        attribute :>> environmentKind = "host operating system";
+        attribute :>> osOrRtos = "Ubuntu 24.04 LTS (PREEMPT_RT)";
+        attribute :>> osFamily = "Linux";
+        attribute :>> osVersion = "24.04 LTS";
+        part sharedLinuxKernel : OperatingSystemKernel {
+            @MemoIdentity { :>> providedId = "RMR-KRN-001"; :>> label = "Shared Linux Kernel"; }
+            attribute :>> kernelKind = "Linux 6.8 PREEMPT_RT";
+            attribute :>> schedulingModel = "SCHED_FIFO + CFS";
+            attribute :>> isolationMechanisms = "namespaces, cgroups v2";
+            attribute :>> driverSupport = "GPU, Ethernet NIC, LiDAR USB/Eth";
+        }
+    }
+    part procSystemd : SoftwareProcess {
+        @MemoIdentity { :>> providedId = "RMR-PROC-001"; :>> label = "systemd"; }
+        attribute :>> responsibility = "Init system and host service supervision.";
+        attribute :>> safetyClass = SafetyClassKind::A;
+        attribute :>> addressSpaceIsolated = true;
+    }
+    part procDockerDaemon : SoftwareProcess {
+        @MemoIdentity { :>> providedId = "RMR-PROC-002"; :>> label = "Docker daemon"; }
+        attribute :>> responsibility = "Manages OCI container lifecycle and virtual networks.";
+        attribute :>> safetyClass = SafetyClassKind::A;
+        attribute :>> addressSpaceIsolated = true;
+    }
     part rosRuntime : RosContainerRuntime {
-        @MemoIdentity { :>> providedId = "RMR-RT-001"; :>> label = "Onboard ROS runtime"; }
+        @MemoIdentity { :>> providedId = "RMR-RT-001"; :>> label = "Onboard ROS container runtime"; }
         attribute :>> environmentKind = "container runtime";
         attribute :>> osOrRtos = "Linux with PREEMPT_RT";
         attribute :>> orchestrationPlatform = "systemd-managed compose, no cluster orchestrator";
         attribute :>> runtimeEngine = "containerd";
         attribute :>> rosDistribution = "jazzy";
         attribute :>> rmwImplementation = "rmw_cyclonedds_cpp";
-        // Fixed per robot. Two robots sharing a domain would see each other's
-        // topics, which is a hazard on a shared network and is visible in no
-        // single node.
         attribute :>> rosDomainId = 42;
     }
-    connection : ProvidesEnvironment connect nodeComputeUnit to rosRuntime;
+    part mappingContainer : Container {
+        @MemoIdentity { :>> providedId = "RMR-CTR-001"; :>> label = "Mapping container"; }
+        attribute :>> containerName = "robot-mapping";
+        attribute :>> userSpace = "Alpine user space";
+        attribute :>> isolationProfile = "cgroups v2 + dedicated DDS domain";
+        ref :>> image = imageRuntime;
+    }
+    part safetyContainer : Container {
+        @MemoIdentity { :>> providedId = "RMR-CTR-002"; :>> label = "Safety container"; }
+        attribute :>> containerName = "robot-safety";
+        attribute :>> userSpace = "Ubuntu user space";
+        attribute :>> isolationProfile = "pinned RT CPU cores + read-only rootfs";
+        ref :>> image = imageSafety;
+    }
+    allocation : DeployedOn allocate hostUbuntuOs to nodeComputeUnit;
+    allocation : DeployedOn allocate procSystemd to hostUbuntuOs;
+    allocation : DeployedOn allocate procDockerDaemon to hostUbuntuOs;
+    allocation : DeployedOn allocate rosRuntime to hostUbuntuOs;
+    allocation : DeployedOn allocate mappingContainer to rosRuntime;
+    allocation : DeployedOn allocate safetyContainer to rosRuntime;
+    allocation : DeployedOn allocate nodeLidar to mappingContainer;
+    allocation : DeployedOn allocate nodeNavigation to mappingContainer;
+    allocation : DeployedOn allocate nodeSafetyMonitor to safetyContainer;
+
+    // SEI Layered Style: logical layers grouping the ROS nodes without
+    // changing their containment or deployment trees.
+    part layerPerception : Layer {
+        @MemoIdentity { :>> providedId = "RMR-LAY-001"; :>> label = "Perception layer"; }
+        attribute :>> responsibility = "Sensor acquisition and obstacle mapping.";
+        attribute :>> layerOrder = 1;
+        attribute :>> strict = false;
+    }
+    part layerAutonomy : Layer {
+        @MemoIdentity { :>> providedId = "RMR-LAY-002"; :>> label = "Autonomy and safety layer"; }
+        attribute :>> responsibility = "Path planning and safety-rated speed supervision.";
+        attribute :>> layerOrder = 2;
+        attribute :>> strict = false;
+    }
+    connection : InLayer connect nodeLidar to layerPerception;
+    connection : InLayer connect nodeNavigation to layerAutonomy;
+    connection : InLayer connect nodeSafetyMonitor to layerAutonomy;
+    connection : AllowedToUse connect layerAutonomy to layerPerception;
     // Illustrative: authored for this example, not the record of a real evaluation.
     verification vcAuthoredSwSafety : VerificationCase {
         @MemoIdentity { :>> providedId = "RMR-VC-A01"; :>> label = "Verify safety monitor"; }

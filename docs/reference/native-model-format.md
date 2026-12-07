@@ -131,7 +131,7 @@ rejects, so a selection cannot silently name nothing.
 ```sysml
 package ros_mobile_robot_project {
     private import memo::*;
-    public import memo_extension_ros::*;
+    public import memo_middleware_ros::*;
 
     part projectBinding : ModelMethodBinding {
         ref :>> selectedMethodology = mdDefaultDefinition;

@@ -24,11 +24,15 @@ Logical · [Read the guide](../../../../ontology/logical.md)
 - [`LogicalConnectorMetadata`](#logicalconnectormetadata)
 - [`LogicalExchange`](#logicalexchange)
 - [`LogicalTransfer`](#logicaltransfer)
-- [`LogicalBehavior`](#logicalbehavior)
 - [`IsolationBoundary`](#isolationboundary)
 - [`FaultContainmentRegion`](#faultcontainmentregion)
 - [`IndependentOf`](#independentof)
 - [`IndependentOfMetadata`](#independentofmetadata)
+- [`Layer`](#layer)
+- [`InLayer`](#inlayer)
+- [`InLayerMetadata`](#inlayermetadata)
+- [`AllowedToUse`](#allowedtouse)
+- [`AllowedToUseMetadata`](#allowedtousemetadata)
 
 
 ## FlowContentKind
@@ -210,7 +214,7 @@ part def SystemOfSystems specializes LogicalComponent
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -269,7 +273,7 @@ part def System specializes LogicalComponent
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -327,7 +331,7 @@ part def VirtualSystem specializes LogicalComponent
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -384,7 +388,7 @@ part def Subsystem specializes LogicalComponent
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -451,7 +455,7 @@ part def LogicalComponent specializes MemoPart
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -488,7 +492,7 @@ port def LogicalPort specializes MemoPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPort`](../../../core/common/memo_common.md#memoport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -506,7 +510,7 @@ interface def LogicalInterface specializes Interface
 | --- | --- |
 | Kind | `interface def` |
 | Abstract | No |
-| Specializes | [`Interface`](../interfaces/memo_interfaces.md#interface) |
+| Specializes | [`Interface`](../../../core/common/memo_common.md#interface) |
 
 
 
@@ -520,27 +524,28 @@ interface def LogicalInterface specializes Interface
 
 ### Inherited MEMO features
 
-??? info "Show 17 inherited features"
+??? info "Show 18 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
     | `source` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../../core/common/memo_common.md#memointerface) |
     | `target` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../../core/common/memo_common.md#memointerface) |
-    | `interfaceKind` | attribute | [`InterfaceKind`](../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | — | [`Interface`](../interfaces/memo_interfaces.md#interface) |
-    | `direction` | attribute | [`DirectionKind`](../../../core/enumerations/memo_enumerations.md#directionkind) | `1` | — | [`Interface`](../interfaces/memo_interfaces.md#interface) |
-    | `protocol` | attribute | `String` | `1` | — | [`Interface`](../interfaces/memo_interfaces.md#interface) |
-    | `protocolSemantics` | attribute | `String` | `1` | — | [`Interface`](../interfaces/memo_interfaces.md#interface) |
-    | `timeoutMs` | attribute | `DurationValue` | `0..1` | — | [`Interface`](../interfaces/memo_interfaces.md#interface) |
-    | `retryPolicy` | attribute | `String` | `0..1` | — | [`Interface`](../interfaces/memo_interfaces.md#interface) |
-    | `interactionPattern` | attribute | `String` | `1` | — | [`Interface`](../interfaces/memo_interfaces.md#interface) |
-    | `timingSummary` | attribute | `String` | `1` | — | [`Interface`](../interfaces/memo_interfaces.md#interface) |
-    | `timingConstraint` | attribute | `String` | `1` | — | [`Interface`](../interfaces/memo_interfaces.md#interface) |
-    | `bandwidth` | attribute | `String` | `1` | — | [`Interface`](../interfaces/memo_interfaces.md#interface) |
-    | `compatibilitySummary` | attribute | `String` | `1` | — | [`Interface`](../interfaces/memo_interfaces.md#interface) |
-    | `isolationRequirement` | attribute | `String` | `1` | — | [`Interface`](../interfaces/memo_interfaces.md#interface) |
-    | `safetyRelevant` | attribute | `Boolean` | `1` | — | [`Interface`](../interfaces/memo_interfaces.md#interface) |
-    | `securityCriticality` | attribute | [`CriticalityKind`](../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`Interface`](../interfaces/memo_interfaces.md#interface) |
-    | `patientContactInterface` | attribute | `Boolean` | `1` | — | [`Interface`](../interfaces/memo_interfaces.md#interface) |
+    | `interfaceKind` | attribute | [`InterfaceKind`](../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | — | [`Interface`](../../../core/common/memo_common.md#interface) |
+    | `direction` | attribute | [`DirectionKind`](../../../core/enumerations/memo_enumerations.md#directionkind) | `1` | — | [`Interface`](../../../core/common/memo_common.md#interface) |
+    | `protocol` | attribute | `String` | `1` | — | [`Interface`](../../../core/common/memo_common.md#interface) |
+    | `protocolSemantics` | attribute | `String` | `1` | — | [`Interface`](../../../core/common/memo_common.md#interface) |
+    | `timeoutMs` | attribute | `DurationValue` | `0..1` | — | [`Interface`](../../../core/common/memo_common.md#interface) |
+    | `retryPolicy` | attribute | `String` | `0..1` | — | [`Interface`](../../../core/common/memo_common.md#interface) |
+    | `interactionPattern` | attribute | `String` | `1` | — | [`Interface`](../../../core/common/memo_common.md#interface) |
+    | `timingSummary` | attribute | `String` | `1` | — | [`Interface`](../../../core/common/memo_common.md#interface) |
+    | `timingConstraint` | attribute | `String` | `1` | — | [`Interface`](../../../core/common/memo_common.md#interface) |
+    | `bandwidth` | attribute | `String` | `1` | — | [`Interface`](../../../core/common/memo_common.md#interface) |
+    | `compatibilitySummary` | attribute | `String` | `1` | — | [`Interface`](../../../core/common/memo_common.md#interface) |
+    | `isolationRequirement` | attribute | `String` | `1` | — | [`Interface`](../../../core/common/memo_common.md#interface) |
+    | `safetyRelevant` | attribute | `Boolean` | `1` | — | [`Interface`](../../../core/common/memo_common.md#interface) |
+    | `securityCriticality` | attribute | [`CriticalityKind`](../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`Interface`](../../../core/common/memo_common.md#interface) |
+    | `patientContactInterface` | attribute | `Boolean` | `1` | — | [`Interface`](../../../core/common/memo_common.md#interface) |
 
 
 
@@ -574,7 +579,7 @@ item def LogicalExchangeItem specializes MemoItem
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
     | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
     | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
     | `encoding` | attribute | `String` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
@@ -713,49 +718,6 @@ flow def LogicalTransfer specializes LogicalExchange
 
 
 
-## LogicalBehavior
-
-A descriptive record of a logical block's behavior and execution semantics.
-
-[How to use LogicalBehavior](../../../../ontology/logical.md#logicalbehavior)
-
-```sysml
-part def LogicalBehavior specializes MemoPart
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `part def` |
-| Abstract | No |
-| Specializes | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `behaviorSummary` | attribute | `String` | `1` | — | [`LogicalBehavior`](memo_logical_structure.md#logicalbehavior) |
-| `executionSemantics` | attribute | `String` | `1` | — | [`LogicalBehavior`](memo_logical_structure.md#logicalbehavior) |
-
-### Inherited MEMO features
-
-??? info "Show 9 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-
-
-
 ## IsolationBoundary
 
 A record of a separation mechanism between design regions.
@@ -787,7 +749,7 @@ part def IsolationBoundary specializes MemoPart
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -829,7 +791,7 @@ part def FaultContainmentRegion specializes MemoPart
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -906,6 +868,179 @@ metadata def <independentOf> IndependentOfMetadata :> SemanticMetadata
 
 
 
+## Layer
+
+A logical architectural tier (SEI Layered Style) grouping logical, software, or hardware elements via `InLayer` without taking ownership.
+
+[How to use Layer](../../../../ontology/logical.md#layer)
+
+```sysml
+part def Layer specializes MemoPart
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `responsibility` | attribute | `String` | `1` | — | [`Layer`](memo_logical_structure.md#layer) |
+| `layerOrder` | attribute | `Integer` | `0..1` | — | [`Layer`](memo_logical_structure.md#layer) |
+| `strict` | attribute | `Boolean` | `0..1` | — | [`Layer`](memo_logical_structure.md#layer) |
+| `subLayer` | part | [`Layer`](memo_logical_structure.md#layer) | `0..*` | — | [`Layer`](memo_logical_structure.md#layer) |
+
+### Inherited MEMO features
+
+??? info "Show 9 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+
+
+
+## InLayer
+
+Typed relationship from `MemoPart` to `Layer`.
+
+
+
+```sysml
+connection def InLayer :> MemoRelationship
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `connection def` |
+| Abstract | No |
+| Specializes | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `member` | end | [`MemoPart`](../../../core/common/memo_common.md#memopart) | `1` | — | [`InLayer`](memo_logical_structure.md#inlayer) |
+| `layer` | end | [`Layer`](memo_logical_structure.md#layer) | `1` | — | [`InLayer`](memo_logical_structure.md#inlayer) |
+
+### Inherited MEMO features
+
+??? info "Show 8 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+## InLayerMetadata
+
+In layer metadata definition specializing `SemanticMetadata`.
+
+
+
+```sysml
+metadata def <inLayer> InLayerMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+
+
+
+
+
+
+
+## AllowedToUse
+
+SEI Layered Style dependency contract: elements in `upperLayer` are allowed to use services provided by `lowerLayer`.
+
+
+
+```sysml
+connection def AllowedToUse :> MemoRelationship
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `connection def` |
+| Abstract | No |
+| Specializes | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `upperLayer` | end | [`Layer`](memo_logical_structure.md#layer) | `1` | — | [`AllowedToUse`](memo_logical_structure.md#allowedtouse) |
+| `lowerLayer` | end | [`Layer`](memo_logical_structure.md#layer) | `1` | — | [`AllowedToUse`](memo_logical_structure.md#allowedtouse) |
+
+### Inherited MEMO features
+
+??? info "Show 8 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+## AllowedToUseMetadata
+
+Allowed to use metadata definition specializing `SemanticMetadata`.
+
+
+
+```sysml
+metadata def <allowedToUse> AllowedToUseMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+
+
+
+
+
+
+
 ## Package and source details
 
 Public namespace: `memo::architecture::logical::structure`. Declared packages: `memo_architecture_logical_structure`.
@@ -921,7 +1056,6 @@ Public namespace: `memo::architecture::logical::structure`. Declared packages: `
     | private | `memo_core_common::*` |
     | private | `memo_core_enumerations::*` |
     | private | `memo_core_relationships::*` |
-    | private | `memo_architecture_logical_interfaces::Interface` |
 
 ??? code "architecture/logical/structure/memo_logical_structure.sysml"
 
@@ -938,7 +1072,6 @@ Public namespace: `memo::architecture::logical::structure`. Declared packages: `
         private import memo_core_common::*;
         private import memo_core_enumerations::*;
         private import memo_core_relationships::*;
-        private import memo_architecture_logical_interfaces::Interface;
 
         // What a logical connection carries: information and control, but also
         // energy, material, fluid, and mechanical force.
@@ -1170,15 +1303,6 @@ Public namespace: `memo::architecture::logical::structure`. Declared packages: `
             end target;
         }
 
-        // States and modes of the logical solution (kept distinct from UI state
-        // and from physical device configuration).
-
-        part def LogicalBehavior specializes MemoPart {
-            @MemoIdentity { :>> label = "Logical behavior"; }
-            attribute behaviorSummary : String;
-            attribute executionSemantics : String;
-        }
-
         // Isolation, fault containment, and trust boundaries.
         part def IsolationBoundary specializes MemoPart {
             @MemoIdentity { :>> label = "Isolation boundary"; }
@@ -1205,6 +1329,51 @@ Public namespace: `memo::architecture::logical::structure`. Declared packages: `
         }
         // A channel monitoring a component is a native `dependency`: write
         // `dependency <monitorChannel> to <monitoredComponent>;`.
+
+        // ─── SEI Layered Style (Views and Beyond, Ch. 2) ─────────────────────
+        //
+        // A `Layer` is a logical architectural grouping (e.g. Presentation,
+        // Application, Middleware, HAL, Hardware) that does NOT take SysML part
+        // ownership of its members. Components keep their one true ownership tree
+        // (logical, software, or hardware) and join a layer through `InLayer`,
+        // while `AllowedToUse` states the legal dependency direction between
+        // layers. Distinct from `MethodLayer` (MEMO's engineering methodology
+        // layers: Operational, Functional, Logical, Implementation, Realization).
+        part def Layer specializes MemoPart {
+            @MemoIdentity { :>> label = "Layer"; }
+            attribute responsibility : String;
+            attribute layerOrder : Integer[0..1];
+            attribute strict : Boolean[0..1];
+            part subLayer : Layer[0..*];
+        }
+
+        // Places a LogicalComponent, SoftwareElement, or PhysicalElement into a
+        // `Layer` without altering its containment tree (validated by CR-ONT-129).
+        connection def InLayer :> MemoRelationship {
+            @MemoIdentity { :>> label = "In layer"; }
+            end member : MemoPart :>> source;
+            end layer : Layer :>> target;
+        }
+        abstract connection inLayerLinks : InLayer[*];
+        metadata def <inLayer> InLayerMetadata :> SemanticMetadata {
+            :> annotatedElement : SysML::ConnectionDefinition;
+            :> annotatedElement : SysML::ConnectionUsage;
+            :>> baseType = inLayerLinks meta SysML::Usage;
+        }
+
+        // SEI Layered Style dependency contract: elements in `upperLayer` are
+        // allowed to use services provided by `lowerLayer`.
+        connection def AllowedToUse :> MemoRelationship {
+            @MemoIdentity { :>> label = "Allowed to use"; }
+            end upperLayer : Layer :>> source;
+            end lowerLayer : Layer :>> target;
+        }
+        abstract connection allowedToUseLinks : AllowedToUse[*];
+        metadata def <allowedToUse> AllowedToUseMetadata :> SemanticMetadata {
+            :> annotatedElement : SysML::ConnectionDefinition;
+            :> annotatedElement : SysML::ConnectionUsage;
+            :>> baseType = allowedToUseLinks meta SysML::Usage;
+        }
 
     }
 

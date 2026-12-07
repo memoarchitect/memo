@@ -17,7 +17,7 @@ const guideByType = new Map();
 const descriptionsByType = new Map();
 const extensionDescriptions = JSON.parse(readFileSync(join(root, 'scripts/lib/extension-descriptions.json'), 'utf8'));
 for (const declaration of declarationRecords) {
-  if (declaration.record.relativeSource.startsWith('extensions/')) {
+  if (declaration.record.relativeSource.startsWith('extensions/') || declaration.record.relativeSource.startsWith('middleware/')) {
     guideByType.set(declaration.name, {path: sectionFor(declaration.record).guide});
     descriptionsByType.set(declaration.name, extensionDescriptions[declaration.name]);
   }
@@ -196,7 +196,9 @@ Each index follows the same order: Architecture, Assurance, Foundations, then Ex
 
 **Foundations:** [Core](elements.md#core) · [Artifacts](elements.md#artifacts) · [Viewpoints](elements.md#viewpoints) · [Methodology](elements.md#methodology) · [Rules](constraints.md#rules)
 
-**Extensions:** [Clinical](elements.md#clinical) · [Anatomy](elements.md#anatomy) · [AADL](elements.md#aadl) · [Cloud](elements.md#cloud) · [Containers](elements.md#containers) · [Messaging](elements.md#messaging) · [ROS 2](elements.md#ros-2)
+**Middleware (opt-in):** [Messaging](elements.md#messaging) · [ROS 2](elements.md#ros-2)
+
+**Extensions:** [Clinical](elements.md#clinical) · [Anatomy](elements.md#anatomy)
 
 ## How to read a definition
 
@@ -208,7 +210,7 @@ Assigned values retain their source expressions and units. Qualified SysML and K
 
 ## Check the source
 
-The reference is generated from the base ontology in \`src/\` and the seven extensions in \`extensions/*/src/\`. A linked page can contain several definitions because they share one source file. Each definition has its own heading and direct link.
+The reference is generated from the base ontology in \`src/\` (including opt-in middleware packages in \`src/middleware/\`) and the domain extensions in \`extensions/*/src/\`. A linked page can contain several definitions because they share one source file. Each definition has its own heading and direct link.
 
 Package names, imports and the full source are below the definition tables. Use [Source layout](../reference/index.md) when you need to locate a file or understand the public namespaces.
 `;

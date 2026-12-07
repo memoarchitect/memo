@@ -8,6 +8,5 @@
 // to exactly the packages in the namespace, so a package added to the layer is
 // selected with it.
 package memo_architecture_logical {
-    public import memo_architecture_logical_interfaces::*;
     public import memo_architecture_logical_structure::*;
 }

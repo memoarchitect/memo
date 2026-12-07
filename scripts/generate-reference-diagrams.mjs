@@ -315,11 +315,10 @@ write('architecture-logical-elements', {
     ${node(1010, 220, 200, 70, 'LogicalExchange', '#008a8a')}${node(1305, 220, 210, 70, 'LogicalExchangeItem', '#008a8a')}${edge(1210, 255, 1305, 255, 'exchangedItem ref')}
     ${node(1010, 350, 200, 68, 'LogicalMode', '#008a8a')}${edge(925, 255, 1010, 384, 'ExhibitsMode', { labelX: 1015, labelY: 315 })}
 
-    ${group(40, 550, 930, 300, 'Reusable interface definitions', '#008a8a')}
-    ${node(85, 650, 190, 66, 'MemoInterface', '#008a8a')}${node(355, 620, 175, 66, 'Interface', '#008a8a')}${node(355, 730, 175, 66, 'DataInterface', '#008a8a')}
+    ${group(40, 550, 930, 300, 'Logical transfers and contracts', '#008a8a')}
+    ${node(85, 650, 190, 66, 'MemoInterface', '#008a8a')}${node(355, 620, 175, 66, 'Interface', '#008a8a')}${node(355, 730, 195, 66, 'LogicalInterface', '#008a8a')}
     ${edge(275, 683, 355, 653, 'specialized by')}${edge(275, 683, 355, 763, 'specialized by')}
-    ${node(610, 620, 170, 66, 'DataPort', '#008a8a')}${node(830, 590, 110, 66, 'SensorPort', '#008a8a')}${node(830, 700, 110, 66, 'CommandPort', '#008a8a')}
-    ${edge(830, 623, 780, 653, 'specializes')}${edge(830, 733, 780, 653, 'specializes')}
+    ${node(640, 650, 210, 66, 'LogicalTransfer', '#008a8a')}
 
     ${group(1010, 550, 550, 300, 'Boundaries and containment', '#008a8a')}
     ${node(1050, 650, 215, 70, 'IsolationBoundary', '#008a8a')}${node(1305, 650, 215, 70, 'FaultContainmentRegion', '#008a8a')}
@@ -353,8 +352,8 @@ write('architecture-realization-elements', {
   body: `
     ${group(40, 120, 1520, 300, 'Deployment', '#294a73')}
     ${node(80, 225, 210, 70, 'SoftwareModule', '#294a73')}${node(390, 225, 220, 70, 'DeploymentUnit', '#294a73')}${node(710, 225, 220, 70, 'ProcessingNode', '#294a73')}${node(1030, 225, 230, 70, 'RuntimeEnvironment', '#294a73')}
-    ${edge(290, 260, 390, 260, 'BuildsInto')}${edge(610, 260, 710, 260, 'DeploysTo')}${edge(930, 260, 1030, 260, 'ProvidesEnvironment')}
-    ${node(710, 335, 190, 60, 'MemoryDevice', '#294a73')}${node(970, 335, 180, 60, 'PhysicalPort', '#294a73')}
+    ${edge(290, 260, 390, 260, 'BuildsInto')}${edge(610, 260, 710, 260, 'DeploysTo')}${edge(1030, 260, 930, 260, 'DeployedOn')}
+    ${node(710, 335, 190, 60, 'MemoryDevice', '#294a73')}
 
     ${group(40, 460, 1520, 230, 'Realized flow', '#294a73')}
     ${node(90, 555, 210, 70, 'EndToEndFlow', '#294a73')}${node(410, 555, 220, 70, 'FlowSpecification', '#294a73')}${node(740, 555, 220, 70, 'DeploymentUnit', '#294a73')}${node(1070, 555, 220, 70, 'ProcessingNode', '#294a73')}

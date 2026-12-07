@@ -31,15 +31,15 @@ package memo_rules_quantitative {
         constraint { true }
     }
 
-    constraint def SoftwareComponentWcetWithinDeadlineRule :> MemoConsistencyRule {
+    constraint def SoftwareThreadExecutionWithinDeadlineRule :> MemoConsistencyRule {
         @MemoIdentity { :>> providedId = "QT-004"; }
         attribute tailoring = RuleTailoringKind::assurance;
         attribute domain = RuleDomainKind::modelling;
         attribute obligation = RuleObligationKind::recommended;
-        attribute appliesTo = "SoftwareComponent";
+        attribute appliesTo = "SoftwareThread";
         attribute severity = RuleSeverityKind::warning;
-        attribute rationaleText = "A component whose worst-case execution time exceeds its deadline cannot meet it. Both are durations, compared in one unit whatever each was written in.";
-        attribute predicateExpression = "attributes.wcetMs == '' or attributes.deadlineMs == '' or wcetMs <= deadlineMs";
+        attribute rationaleText = "A software thread whose execution time exceeds its deadline cannot meet it (SAE AS5506 §5.4). Both AADL Timing_Properties durations are compared in one unit whatever each was written in.";
+        attribute predicateExpression = "attributes.Execution_Time == '' or attributes.Deadline == '' or Execution_Time <= Deadline";
         constraint { true }
     }
 

@@ -24,10 +24,12 @@ Public namespace: `memo::architecture::implementation`. Declared packages: `memo
     | public | `memo_architecture_implementation_hardware_common::*` |
     | public | `memo_architecture_implementation_hardware_electrical::*` |
     | public | `memo_architecture_implementation_hardware_fluidic::*` |
+    | public | `memo_architecture_implementation_hardware_interfaces::*` |
     | public | `memo_architecture_implementation_hardware_mechanical::*` |
     | public | `memo_architecture_implementation_hardware_optical::*` |
     | public | `memo_architecture_implementation_hardware_sensing::*` |
     | public | `memo_architecture_implementation_hardware_structure::*` |
+    | public | `memo_architecture_implementation_software_interfaces::*` |
     | public | `memo_architecture_implementation_software_runtime::*` |
     | public | `memo_architecture_implementation_software_structure::*` |
     | public | `memo_architecture_implementation_ui::*` |
@@ -48,10 +50,12 @@ Public namespace: `memo::architecture::implementation`. Declared packages: `memo
         public import memo_architecture_implementation_hardware_common::*;
         public import memo_architecture_implementation_hardware_electrical::*;
         public import memo_architecture_implementation_hardware_fluidic::*;
+        public import memo_architecture_implementation_hardware_interfaces::*;
         public import memo_architecture_implementation_hardware_mechanical::*;
         public import memo_architecture_implementation_hardware_optical::*;
         public import memo_architecture_implementation_hardware_sensing::*;
         public import memo_architecture_implementation_hardware_structure::*;
+        public import memo_architecture_implementation_software_interfaces::*;
         public import memo_architecture_implementation_software_runtime::*;
         public import memo_architecture_implementation_software_structure::*;
         public import memo_architecture_implementation_ui::*;

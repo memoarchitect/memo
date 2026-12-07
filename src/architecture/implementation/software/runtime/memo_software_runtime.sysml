@@ -1,15 +1,10 @@
 // Software runtime (component-and-connector) view, matching the SEI Views and
 // Beyond distinction between runtime components and implementation modules.
 // Runtime structure carries concurrency, scheduling, health monitoring, fault
-// containment, and update/rollback semantics. Module structure lives in
-// memo_architecture_implementation_software_structure; allocation in
+// containment, and update/rollback semantics, specializing the OMG RTESC AADL
+// SysML v2 library (`externals/sysmlv2-aadl`) directly. Module structure lives
+// in memo_architecture_implementation_software_structure; allocation lives in
 // memo_architecture_realization_deployment.
-//
-// Detailed AADL categories live in the AADL correspondence profile, which is an
-// extension package: `extensions/aadl`. It carries the process / thread /
-// virtual-processor families and a correspondence rule per mapped name and
-// property. This comment pointed at `examples/aadl-mapping` for a long time and
-// that directory never existed; the pointer above resolves.
 package memo_architecture_implementation_software_runtime {
     private import memo_core_stdlib_quantities::*;
     private import Metaobjects::SemanticMetadata;
@@ -20,28 +15,15 @@ package memo_architecture_implementation_software_runtime {
     private import memo_core_relationships::*;
     private import memo_architecture_implementation_software_structure::*;
 
-    // process / thread / task / service / container / partition /
-    // dataStore / messageBroker.
-    enum def RuntimeKind {
-        enum process;
-        enum thread;
-        enum task;
-        enum service;
-        enum container;
-        enum partition;
-        enum dataStore;
-        enum messageBroker;
-    }
-
-    part def SoftwareComponent specializes SoftwareElement {
+    // Runtime software component root (SEI C&C view). Specializes AADL::Component
+    // so processes, threads, firmware, and OTS services participate uniformly in
+    // AADL processor and memory bindings. Real-time dispatch and timing properties
+    // (`Period`, `Deadline`, `Compute_Execution_Time`, `Priority`,
+    // `Dispatch_Protocol`) are inherited on `SoftwareProcess` / `SoftwareThread`
+    // from `AADL::Process` / `AADL::Thread`.
+    part def SoftwareComponent specializes SoftwareElement, AADL::Component {
         @MemoIdentity { :>> label = "Software component"; }
-        attribute runtimeKind : RuntimeKind;
         attribute responsibility : String;
-        attribute periodMs : DurationValue;
-        attribute deadlineMs : DurationValue;
-        attribute wcetMs : DurationValue;
-        attribute schedulingPolicy : SchedulingPolicyKind;
-        attribute priority : Integer;
         attribute activation : String;
         attribute synchronizationMechanism : String;
         attribute sharedResources : String;
@@ -57,24 +39,57 @@ package memo_architecture_implementation_software_runtime {
         attribute auditable : Boolean;
         attribute updatePolicy : String;
         attribute rollbackPolicy : String;
-        // An attribute that applies to only one `runtimeKind` lives on a type
-        // in an extension, where it is unconditional and therefore checkable
-        // (extensions/README.md):
-        //
-        //   addressSpaceIsolated, owningProcessName,
-        //   partitionBudget, isolationMechanism          -> extensions/aadl
-        //   serviceContract, discoveryMechanism,
-        //   storageKind, retentionPolicy                 -> extensions/cloud
-        //   imageReference, orchestrationPlatform        -> extensions/container
-        //   deliverySemantics, topicStructure            -> extensions/messaging
-        //
-        // The last two are not component properties at all: a component does
-        // not have a topic, a publication does.
-        //
-        // What is here is what is true of EVERY runtime component in every
-        // regulated project — the AADL thread properties above and the
-        // assurance ones — plus `runtimeKind` itself, which says which family a
-        // component belongs to without claiming to describe it.
+    }
+
+    // Protected address space (AADL Process, SAE AS5506 §5.6) containing
+    // SoftwareThreads. Forms the fault-containment and memory-protection
+    // boundary cited in IEC 62304 and ISO 14971 safety arguments.
+    part def SoftwareProcess specializes SoftwareComponent, AADL::Process {
+        @MemoIdentity { :>> label = "Software process"; }
+        attribute addressSpaceIsolated : Boolean;
+    }
+
+    // Schedulable concurrent unit of execution (AADL Thread, SAE AS5506 §5.4),
+    // owned by a SoftwareProcess. Inherits AADL timing and dispatch properties
+    // (`Period`, `Deadline`, `Compute_Execution_Time`, `Priority`,
+    // `Dispatch_Protocol`). Names the module-owned subprograms it invokes via
+    // `ref part`, keeping module ownership separate from runtime call graphs.
+    part def SoftwareThread specializes SoftwareComponent, AADL::Thread {
+        @MemoIdentity { :>> label = "Software thread"; }
+        ref part calledSubprograms : SoftwareSubprogram[0..*];
+    }
+
+    // Bare-metal, bootloader, or supervisor firmware runtime executing directly
+    // on a ProcessingNode without a separate OS process abstraction.
+    part def FirmwareComponent specializes SoftwareComponent {
+        @MemoIdentity { :>> label = "Firmware component"; }
+        attribute firmwareKind : String;
+    }
+
+    // Storage category for managed or cloud-hosted data stores.
+    enum def CloudStorageKind {
+        enum relational;
+        enum document;
+        enum keyValue;
+        enum objectStore;
+        enum timeSeries;
+        enum blockVolume;
+    }
+
+    // Networked service (API, microservice, SaMD back-end) deployed onto
+    // cloud or managed infrastructure.
+    part def CloudService specializes SoftwareComponent {
+        @MemoIdentity { :>> label = "Cloud service"; }
+        attribute serviceContract : String;
+        attribute discoveryMechanism : String;
+    }
+
+    // Managed data store (database, object store, time-series store) with an
+    // explicit regulated retention policy.
+    part def CloudDataStore specializes SoftwareComponent {
+        @MemoIdentity { :>> label = "Cloud data store"; }
+        attribute storageKind : CloudStorageKind;
+        attribute retentionPolicy : String;
     }
 
     // A runtime service or process that exists only because an OTS module is

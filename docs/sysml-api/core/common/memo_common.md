@@ -9,6 +9,7 @@ Core · [Read the guide](../../../reference/areas/core.md)
 
 - [`MemoIdentity`](#memoidentity)
 - [`MemoKind`](#memokind)
+- [`MemoElement`](#memoelement)
 - [`MemoPart`](#memopart)
 - [`MemoResource`](#memoresource)
 - [`RequirementDriver`](#requirementdriver)
@@ -22,6 +23,7 @@ Core · [Read the guide](../../../reference/areas/core.md)
 - [`MemoDirectionWords`](#memodirectionwords)
 - [`MemoPort`](#memoport)
 - [`MemoInterface`](#memointerface)
+- [`Interface`](#interface)
 - [`MemoItem`](#memoitem)
 - [`MemoUseCase`](#memousecase)
 - [`MemoConstraint`](#memoconstraint)
@@ -93,19 +95,19 @@ metadata def MemoKind
 
 
 
-## MemoPart
+## MemoElement
 
-Memo part definition.
+Memo element definition.
 
 
 
 ```sysml
-abstract part def MemoPart
+abstract occurrence def MemoElement
 ```
 
 | Property | Value |
 | --- | --- |
-| Kind | `part def` |
+| Kind | `occurrence def` |
 | Abstract | Yes |
 | Specializes | — |
 
@@ -115,7 +117,33 @@ abstract part def MemoPart
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](memo_common.md#memopart) |
+| `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](memo_common.md#memoelement) |
+
+
+
+
+## MemoPart
+
+Memo part definition specializing `MemoElement`.
+
+
+
+```sysml
+abstract part def MemoPart specializes MemoElement
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | Yes |
+| Specializes | [`MemoElement`](memo_common.md#memoelement) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
 | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](memo_common.md#memopart) |
 | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](memo_common.md#memopart) |
 | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](memo_common.md#memopart) |
@@ -125,6 +153,13 @@ abstract part def MemoPart
 | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](memo_common.md#memopart) |
 | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](memo_common.md#memopart) |
 
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](memo_common.md#memoelement) |
 
 
 
@@ -159,7 +194,7 @@ abstract part def MemoResource specializes MemoPart
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](memo_common.md#memopart) |
@@ -196,7 +231,7 @@ part def RequirementDriver specializes MemoPart
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](memo_common.md#memopart) |
@@ -233,7 +268,7 @@ abstract part def VerifiableElement specializes MemoPart
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](memo_common.md#memopart) |
@@ -270,7 +305,7 @@ part def InterfaceElement specializes MemoPart
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](memo_common.md#memopart) |
@@ -351,7 +386,7 @@ part def MemoEvidence specializes MemoPart
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](memo_common.md#memopart) |
@@ -388,7 +423,7 @@ abstract part def AnalysisArtifact specializes MemoPart
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](memo_common.md#memopart) |
@@ -407,23 +442,25 @@ Behavioral foundation: operational activities, tasks, system actions, and intera
 
 
 ```sysml
-action def MemoAction
+action def MemoAction specializes MemoElement
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `action def` |
 | Abstract | No |
-| Specializes | — |
+| Specializes | [`MemoElement`](memo_common.md#memoelement) |
 
 
 
-### Direct features
 
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoAction`](memo_common.md#memoaction) |
+### Inherited MEMO features
 
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](memo_common.md#memoelement) |
 
 
 
@@ -491,23 +528,25 @@ Boundary feature foundation for typed ports.
 
 
 ```sysml
-port def MemoPort
+port def MemoPort specializes MemoElement
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `port def` |
 | Abstract | No |
-| Specializes | — |
+| Specializes | [`MemoElement`](memo_common.md#memoelement) |
 
 
 
-### Direct features
 
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPort`](memo_common.md#memoport) |
+### Inherited MEMO features
 
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](memo_common.md#memoelement) |
 
 
 
@@ -518,14 +557,14 @@ Interaction-contract foundation for interface definitions between ports.
 
 
 ```sysml
-abstract interface def MemoInterface
+abstract interface def MemoInterface specializes MemoElement
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `interface def` |
 | Abstract | Yes |
-| Specializes | — |
+| Specializes | [`MemoElement`](memo_common.md#memoelement) |
 
 
 
@@ -536,6 +575,63 @@ abstract interface def MemoInterface
 | `source` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](memo_common.md#memointerface) |
 | `target` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](memo_common.md#memointerface) |
 
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](memo_common.md#memoelement) |
+
+
+
+## Interface
+
+The common contract of an interface, whatever layer it is on: what crosses, which way, under what timing, and how much it matters to safety and security. Concrete layers specialize it as LogicalInterface, SoftwareInterface, or PhysicalInterface.
+
+
+
+```sysml
+abstract interface def Interface specializes MemoInterface, Interfaces::Interface
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `interface def` |
+| Abstract | Yes |
+| Specializes | [`MemoInterface`](memo_common.md#memointerface), `Interfaces::Interface` |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `interfaceKind` | attribute | [`InterfaceKind`](../enumerations/memo_enumerations.md#interfacekind) | `1` | — | [`Interface`](memo_common.md#interface) |
+| `direction` | attribute | [`DirectionKind`](../enumerations/memo_enumerations.md#directionkind) | `1` | — | [`Interface`](memo_common.md#interface) |
+| `protocol` | attribute | `String` | `1` | — | [`Interface`](memo_common.md#interface) |
+| `protocolSemantics` | attribute | `String` | `1` | — | [`Interface`](memo_common.md#interface) |
+| `timeoutMs` | attribute | `DurationValue` | `0..1` | — | [`Interface`](memo_common.md#interface) |
+| `retryPolicy` | attribute | `String` | `0..1` | — | [`Interface`](memo_common.md#interface) |
+| `interactionPattern` | attribute | `String` | `1` | — | [`Interface`](memo_common.md#interface) |
+| `timingSummary` | attribute | `String` | `1` | — | [`Interface`](memo_common.md#interface) |
+| `timingConstraint` | attribute | `String` | `1` | — | [`Interface`](memo_common.md#interface) |
+| `bandwidth` | attribute | `String` | `1` | — | [`Interface`](memo_common.md#interface) |
+| `compatibilitySummary` | attribute | `String` | `1` | — | [`Interface`](memo_common.md#interface) |
+| `isolationRequirement` | attribute | `String` | `1` | — | [`Interface`](memo_common.md#interface) |
+| `safetyRelevant` | attribute | `Boolean` | `1` | — | [`Interface`](memo_common.md#interface) |
+| `securityCriticality` | attribute | [`CriticalityKind`](../enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`Interface`](memo_common.md#interface) |
+| `patientContactInterface` | attribute | `Boolean` | `1` | — | [`Interface`](memo_common.md#interface) |
+
+### Inherited MEMO features
+
+??? info "Show 3 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](memo_common.md#memoelement) |
+    | `source` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](memo_common.md#memointerface) |
+    | `target` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](memo_common.md#memointerface) |
 
 
 
@@ -546,14 +642,14 @@ Single item foundation. Standards, hazards, stored software data, and message pa
 
 
 ```sysml
-abstract item def MemoItem
+abstract item def MemoItem specializes MemoElement
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `item def` |
 | Abstract | Yes |
-| Specializes | — |
+| Specializes | [`MemoElement`](memo_common.md#memoelement) |
 
 
 
@@ -561,40 +657,48 @@ abstract item def MemoItem
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoItem`](memo_common.md#memoitem) |
 | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](memo_common.md#memoitem) |
 | `unit` | attribute | `String` | `1` | — | [`MemoItem`](memo_common.md#memoitem) |
 | `encoding` | attribute | `String` | `1` | — | [`MemoItem`](memo_common.md#memoitem) |
 | `timestampRequired` | attribute | `Boolean` | `1` | — | [`MemoItem`](memo_common.md#memoitem) |
 | `codes` | attribute | [`TerminologyCode`](../terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](memo_common.md#memoitem) |
 
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](memo_common.md#memoelement) |
 
 
 
 ## MemoUseCase
 
-Memo use case definition.
+Memo use case definition specializing `MemoElement`.
 
 
 
 ```sysml
-abstract use case def MemoUseCase
+abstract use case def MemoUseCase specializes MemoElement
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `use case def` |
 | Abstract | Yes |
-| Specializes | — |
+| Specializes | [`MemoElement`](memo_common.md#memoelement) |
 
 
 
-### Direct features
 
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoUseCase`](memo_common.md#memousecase) |
+### Inherited MEMO features
 
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](memo_common.md#memoelement) |
 
 
 
@@ -605,50 +709,54 @@ General constraint foundation. Executable consistency rules and reusable quantit
 
 
 ```sysml
-abstract constraint def MemoConstraint
+abstract constraint def MemoConstraint specializes MemoElement
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `constraint def` |
 | Abstract | Yes |
-| Specializes | — |
+| Specializes | [`MemoElement`](memo_common.md#memoelement) |
 
 
 
-### Direct features
 
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](memo_common.md#memoconstraint) |
+### Inherited MEMO features
 
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](memo_common.md#memoelement) |
 
 
 
 ## MemoRequirementElement
 
-Memo requirement element definition.
+Memo requirement element definition specializing `MemoElement`.
 
 
 
 ```sysml
-abstract requirement def MemoRequirementElement
+abstract requirement def MemoRequirementElement specializes MemoElement
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `requirement def` |
 | Abstract | Yes |
-| Specializes | — |
+| Specializes | [`MemoElement`](memo_common.md#memoelement) |
 
 
 
-### Direct features
 
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoRequirementElement`](memo_common.md#memorequirementelement) |
+### Inherited MEMO features
 
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](memo_common.md#memoelement) |
 
 
 
@@ -683,7 +791,7 @@ requirement def MemoNeed :> MemoRequirementElement
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoRequirementElement`](memo_common.md#memorequirementelement) |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](memo_common.md#memoelement) |
 
 
 
@@ -717,7 +825,7 @@ requirement def MemoRequirement :> MemoRequirementElement
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoRequirementElement`](memo_common.md#memorequirementelement) |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](memo_common.md#memoelement) |
 
 
 
@@ -753,34 +861,36 @@ abstract requirement def MemoMission :> MemoRequirementElement
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoRequirementElement`](memo_common.md#memorequirementelement) |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](memo_common.md#memoelement) |
 
 
 
 ## MemoVerificationCase
 
-Memo verification case definition.
+Memo verification case definition specializing `MemoElement`.
 
 
 
 ```sysml
-verification def MemoVerificationCase
+verification def MemoVerificationCase specializes MemoElement
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `verification def` |
 | Abstract | No |
-| Specializes | — |
+| Specializes | [`MemoElement`](memo_common.md#memoelement) |
 
 
 
-### Direct features
 
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoVerificationCase`](memo_common.md#memoverificationcase) |
+### Inherited MEMO features
 
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](memo_common.md#memoelement) |
 
 
 
@@ -811,19 +921,19 @@ enum def StateKind
 
 ## MemoState
 
-Memo state definition.
+Memo state definition specializing `MemoElement`.
 
 
 
 ```sysml
-state def MemoState
+state def MemoState specializes MemoElement
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `state def` |
 | Abstract | No |
-| Specializes | — |
+| Specializes | [`MemoElement`](memo_common.md#memoelement) |
 
 
 
@@ -832,12 +942,18 @@ state def MemoState
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `stateKind` | attribute | [`StateKind`](memo_common.md#statekind) | `1` | — | [`MemoState`](memo_common.md#memostate) |
-| `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoState`](memo_common.md#memostate) |
 | `modeKind` | attribute | `String` | `1` | — | [`MemoState`](memo_common.md#memostate) |
 | `entryCondition` | attribute | `String` | `1` | — | [`MemoState`](memo_common.md#memostate) |
 | `exitCondition` | attribute | `String` | `1` | — | [`MemoState`](memo_common.md#memostate) |
 | `modePurpose` | attribute | `String` | `1` | — | [`MemoState`](memo_common.md#memostate) |
 
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](memo_common.md#memoelement) |
 
 
 
@@ -874,7 +990,7 @@ part def Citation specializes MemoPart
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](memo_common.md#memopart) |
@@ -901,6 +1017,7 @@ Public namespace: `memo::core::common`. Declared packages: `memo_core_common`.
     | private | `memo_core_terminology::*` |
     | private | `memo_core_enumerations::*` |
     | private | `memo_core_stdlib_money::*` |
+    | private | `memo_core_stdlib_quantities::*` |
 
 ??? code "core/common/memo_common.sysml"
 
@@ -948,6 +1065,7 @@ Public namespace: `memo::core::common`. Declared packages: `memo_core_common`.
         private import memo_core_terminology::*;
         private import memo_core_enumerations::*;
         private import memo_core_stdlib_money::*;
+        private import memo_core_stdlib_quantities::*;
 
         // The metaclass-agnostic carrier for MEMO's identity fields.
         //
@@ -1028,10 +1146,18 @@ Public namespace: `memo::core::common`. Declared packages: `memo_core_common`.
         // `shortDescription` on `@MemoIdentity` remains the one-line register a
         // table cell or chip shows whole; it is a different density, not a
         // different authority.
-        abstract part def MemoPart {
-            @MemoIdentity { :>> label = "Part"; }
-            // editorial status and lifecycle
+        // Shared occurrence foundation across every metaclass base (part, action,
+        // port, interface, item, use case, constraint, requirement, verification,
+        // state). Declares editorial `status` once rather than repeating it on each
+        // metaclass base.
+        abstract occurrence def MemoElement {
+            @MemoIdentity { :>> label = "Element"; }
             attribute status : ElementStatusKind;
+        }
+
+        abstract part def MemoPart specializes MemoElement {
+            @MemoIdentity { :>> label = "Part"; }
+            // lifecycle
             attribute lifecycleState : LifecycleStateKind;
             // orthogonal dimensions
             attribute realizationStage : RealizationStageKind[0..1];
@@ -1092,9 +1218,8 @@ Public namespace: `memo::core::common`. Declared packages: `memo_core_common`.
 
         // Behavioral foundation: operational activities, tasks, system actions,
         // and interaction steps specialize MemoAction.
-        action def MemoAction {
+        action def MemoAction specializes MemoElement {
             @MemoIdentity { :>> label = "Action"; }
-            attribute status : ElementStatusKind;
         }
 
         // An occurrence whose start is guarded by a precondition and whose end by a postcondition: it
@@ -1128,26 +1253,48 @@ Public namespace: `memo::core::common`. Declared packages: `memo_core_common`.
         }
 
         // Boundary feature foundation for typed ports.
-        port def MemoPort {
+        port def MemoPort specializes MemoElement {
             @MemoIdentity { :>> label = "Port"; }
             @MemoDirectionWords { :>> inWord = "receives"; :>> outWord = "sends"; :>> inoutWord = "exchanges"; }
-            attribute status : ElementStatusKind;
         }
 
         // Interaction-contract foundation for interface definitions between ports.
-        abstract interface def MemoInterface {
+        abstract interface def MemoInterface specializes MemoElement {
             @MemoIdentity { :>> label = "MEMO interface"; }
             end source;
             end target;
+        }
+
+        // The common contract of an interface, whatever layer it is on: what
+        // crosses, which way, under what timing, and how much it matters to
+        // safety and security. Concrete layers specialize it as LogicalInterface,
+        // SoftwareInterface, or PhysicalInterface.
+        abstract interface def Interface specializes MemoInterface, Interfaces::Interface {
+            @MemoIdentity { :>> label = "Interface"; }
+            attribute interfaceKind : InterfaceKind;
+            attribute direction : DirectionKind;
+            attribute protocol : String;
+            attribute protocolSemantics : String;
+            attribute timeoutMs : DurationValue[0..1];
+            attribute retryPolicy : String[0..1];
+            attribute interactionPattern : String;
+            attribute timingSummary : String;
+            attribute timingConstraint : String;
+            attribute bandwidth : String;
+            attribute compatibilitySummary : String;
+            attribute isolationRequirement : String;
+            attribute safetyRelevant : Boolean;
+            attribute securityCriticality : CriticalityKind;
+            // Applied-part/patient-contact interfaces (IEC 60601-1) must state it.
+            attribute patientContactInterface : Boolean;
         }
 
         // Single item foundation. Standards, hazards, stored software data, and
         // message payloads are all item-native concepts. Whether an item is
         // exchanged is expressed by its use in a port or flow, not by a second
         // ontology root.
-        abstract item def MemoItem {
+        abstract item def MemoItem specializes MemoElement {
             @MemoIdentity { :>> label = "Item"; }
-            attribute status : ElementStatusKind;
             // What the item CARRIES, as distinct from what it is called. Removed
             // by `595bfac` while modelling native wrappers; nothing replaced them,
             // and every exchange item in the examples went on setting them. A
@@ -1164,15 +1311,13 @@ Public namespace: `memo::core::common`. Declared packages: `memo_core_common`.
 
         // Use-case foundation. The domain UseCase adds its goal and actor
         // references; identity is `@MemoIdentity`, as everywhere else.
-        abstract use case def MemoUseCase {
+        abstract use case def MemoUseCase specializes MemoElement {
             @MemoIdentity { :>> label = "MEMO use case"; }
-            attribute status : ElementStatusKind;
         }
 
         // General constraint foundation. Executable consistency rules and
         // reusable quantitative constraints are both native constraint defs.
-        abstract constraint def MemoConstraint {
-            attribute status : ElementStatusKind;
+        abstract constraint def MemoConstraint specializes MemoElement {
         }
 
         // Requirement-family foundations. MemoNeed captures a problem-space
@@ -1181,9 +1326,8 @@ Public namespace: `memo::core::common`. Declared packages: `memo_core_common`.
         // exists so a relation end can say "a need or a requirement" with one type
         // name. The text of a need or a requirement is its native `doc`, which SysML
         // defines as the requirement's text.
-        abstract requirement def MemoRequirementElement {
+        abstract requirement def MemoRequirementElement specializes MemoElement {
             @MemoIdentity { :>> label = "Requirement element"; }
-            attribute status : ElementStatusKind;
         }
 
         requirement def MemoNeed :> MemoRequirementElement {
@@ -1215,9 +1359,8 @@ Public namespace: `memo::core::common`. Declared packages: `memo_core_common`.
         // (it checks requirements), and KerML forbids a behaviour from specializing
         // the part-based MemoPart — so, like MemoAction, it stands on its own and
         // takes its identity from `@MemoIdentity`.
-        verification def MemoVerificationCase {
+        verification def MemoVerificationCase specializes MemoElement {
             @MemoIdentity { :>> label = "MEMO verification case"; }
-            attribute status : ElementStatusKind;
         }
 
         // State foundation. SysML v2 states (state machines and their mode states)
@@ -1227,10 +1370,9 @@ Public namespace: `memo::core::common`. Declared packages: `memo_core_common`.
         // attributes (id, sourceReference, priority, sameStepCritical).
         enum def StateKind { enum mode; enum logical; }
 
-        state def MemoState {
+        state def MemoState specializes MemoElement {
             @MemoIdentity { :>> label = "State"; }
             attribute stateKind : StateKind;
-            attribute status : ElementStatusKind;
             attribute modeKind : String;
             attribute entryCondition : String;
             attribute exitCondition : String;

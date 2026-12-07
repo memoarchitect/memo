@@ -10,7 +10,6 @@ package memo_architecture_logical_structure {
     private import memo_core_common::*;
     private import memo_core_enumerations::*;
     private import memo_core_relationships::*;
-    private import memo_architecture_logical_interfaces::Interface;
 
     // What a logical connection carries: information and control, but also
     // energy, material, fluid, and mechanical force.
@@ -242,15 +241,6 @@ package memo_architecture_logical_structure {
         end target;
     }
 
-    // States and modes of the logical solution (kept distinct from UI state
-    // and from physical device configuration).
-
-    part def LogicalBehavior specializes MemoPart {
-        @MemoIdentity { :>> label = "Logical behavior"; }
-        attribute behaviorSummary : String;
-        attribute executionSemantics : String;
-    }
-
     // Isolation, fault containment, and trust boundaries.
     part def IsolationBoundary specializes MemoPart {
         @MemoIdentity { :>> label = "Isolation boundary"; }
@@ -277,5 +267,50 @@ package memo_architecture_logical_structure {
     }
     // A channel monitoring a component is a native `dependency`: write
     // `dependency <monitorChannel> to <monitoredComponent>;`.
+
+    // ─── SEI Layered Style (Views and Beyond, Ch. 2) ─────────────────────
+    //
+    // A `Layer` is a logical architectural grouping (e.g. Presentation,
+    // Application, Middleware, HAL, Hardware) that does NOT take SysML part
+    // ownership of its members. Components keep their one true ownership tree
+    // (logical, software, or hardware) and join a layer through `InLayer`,
+    // while `AllowedToUse` states the legal dependency direction between
+    // layers. Distinct from `MethodLayer` (MEMO's engineering methodology
+    // layers: Operational, Functional, Logical, Implementation, Realization).
+    part def Layer specializes MemoPart {
+        @MemoIdentity { :>> label = "Layer"; }
+        attribute responsibility : String;
+        attribute layerOrder : Integer[0..1];
+        attribute strict : Boolean[0..1];
+        part subLayer : Layer[0..*];
+    }
+
+    // Places a LogicalComponent, SoftwareElement, or PhysicalElement into a
+    // `Layer` without altering its containment tree (validated by CR-ONT-129).
+    connection def InLayer :> MemoRelationship {
+        @MemoIdentity { :>> label = "In layer"; }
+        end member : MemoPart :>> source;
+        end layer : Layer :>> target;
+    }
+    abstract connection inLayerLinks : InLayer[*];
+    metadata def <inLayer> InLayerMetadata :> SemanticMetadata {
+        :> annotatedElement : SysML::ConnectionDefinition;
+        :> annotatedElement : SysML::ConnectionUsage;
+        :>> baseType = inLayerLinks meta SysML::Usage;
+    }
+
+    // SEI Layered Style dependency contract: elements in `upperLayer` are
+    // allowed to use services provided by `lowerLayer`.
+    connection def AllowedToUse :> MemoRelationship {
+        @MemoIdentity { :>> label = "Allowed to use"; }
+        end upperLayer : Layer :>> source;
+        end lowerLayer : Layer :>> target;
+    }
+    abstract connection allowedToUseLinks : AllowedToUse[*];
+    metadata def <allowedToUse> AllowedToUseMetadata :> SemanticMetadata {
+        :> annotatedElement : SysML::ConnectionDefinition;
+        :> annotatedElement : SysML::ConnectionUsage;
+        :>> baseType = allowedToUseLinks meta SysML::Usage;
+    }
 
 }

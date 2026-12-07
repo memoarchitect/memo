@@ -10,13 +10,13 @@ part doseLimitChecker : SoftwareModule {
         CrossCuttingConcernKind::evidence);
 }
 
-part doseLimitCheckerRuntime : SoftwareComponent {
-    @MemoIdentity { :>> providedId = "MDL-RT-001"; :>> label = "Dose limit checker task"; }
-    attribute :>> periodMs = 50 [milli*s];
-    attribute :>> deadlineMs = 50 [milli*s];
-    attribute :>> wcetMs = 8 [milli*s];
+part doseLimitCheckerRuntime : SoftwareThread {
+    @MemoIdentity { :>> providedId = "MDL-RT-001"; :>> label = "Dose limit checker thread"; }
+    attribute :>> Dispatch_Protocol = AADL_Project::Supported_Dispatch_Protocols::Periodic as Thread_Properties::Dispatch_Protocol;
+    attribute :>> Period = 50 [milli*s];
+    attribute :>> Deadline = 50 [milli*s];
+    attribute :>> Execution_Time = 8 [milli*s];
     attribute :>> memoryBudget = 64 [mega*B];
-    attribute :>> schedulingPolicy = SchedulingPolicyKind::fixedPriorityPreemptive;
     attribute :>> realizationStage = RealizationStageKind::deployed;
 }
 

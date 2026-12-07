@@ -1,0 +1,328 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="3196" viewBox="0 0 1140 3196" role="img" aria-labelledby="title desc">
+<title id="title">ROS 2: 30 definitions and their inheritance</title>
+<desc id="desc">Amber cards are abstract types. White cards are concrete types. Hollow-triangle arrows point from a child to its direct parent. Dashed cards repeat a parent defined in another group. Other direct parents are named on each card.</desc>
+<defs><marker id="relationship-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#176b68"/></marker><marker id="parent-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#fff" stroke="#516477" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#182b40}.kind{font-size:14px;fill:#42566c}.name{font-size:19px;font-weight:700}.parent{font-size:13px;fill:#42566c}.edge{fill:none;stroke:#516477;stroke-width:1.7;stroke-linejoin:round;marker-end:url(#parent-arrow)}</style>
+<rect width="1140" height="3196" fill="#fff"/>
+<rect x="12" y="12" width="1116" height="3172" rx="9" fill="#fff" stroke="#315f9b" stroke-width="2"/>
+<path d="M22 13H1118Q1127 13 1127 22V146H13V22Q13 13 22 13Z" fill="#e8f0fc"/>
+<text x="34" y="48" font-size="26" font-weight="700">ROS 2</text>
+<text x="34" y="78" font-size="16">Opt-in middleware · 30 definitions · direct inheritance</text>
+<rect x="34" y="101" width="18" height="18" rx="3" fill="#fff2cc" stroke="#946200"/><text x="61" y="115" font-size="14">Abstract type</text>
+<rect x="190" y="101" width="18" height="18" rx="3" fill="#ffffff" stroke="#668099"/><text x="217" y="115" font-size="14">Concrete type</text>
+<path d="M354 111H400" class="edge"/><text x="414" y="115" font-size="14">Child → parent</text>
+<rect x="576" y="101" width="18" height="18" rx="3" fill="#fff" stroke="#668099" stroke-dasharray="4 3"/><text x="603" y="115" font-size="14">Dashed card: parent defined outside this group</text>
+<rect x="28" y="164" width="1084" height="322" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 170Q29 165 35 165H1105Q1111 165 1111 170V198H29Z" fill="#e8f0fc"/>
+<text x="46" y="188" font-size="17" font-weight="700">Nodes and messages (2)</text>
+<path data-child="RosNode" data-parent="SoftwareComponent" d="M392 372 L392 340 L392 340 L392 308" class="edge"/>
+<path data-child="RosMessage" data-parent="MessagingMessage" d="M748 372 L748 340 L748 340 L748 308" class="edge"/>
+<g data-element="SoftwareComponent" data-reference="true" data-abstract="false"><title>Reference to SoftwareComponent in Implementation</title>
+<rect x="232" y="218" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="246" y="241" class="kind">«part def»</text>
+<text x="246" y="267" class="name">SoftwareComponent</text>
+<text x="246" y="290" class="parent">Reference · Implementation</text>
+</g>
+<g data-element="MessagingMessage" data-reference="true" data-abstract="false"><title>Reference to MessagingMessage in Messaging</title>
+<rect x="588" y="218" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="602" y="241" class="kind">«item def»</text>
+<text x="602" y="267" class="name">MessagingMessage</text>
+<text x="602" y="290" class="parent">Reference · Messaging</text>
+</g>
+<g data-element="RosNode" data-reference="false" data-abstract="false"><title>RosNode</title>
+<rect x="232" y="372" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="395" class="kind">«part def»</text>
+<text x="246" y="421" class="name">RosNode</text>
+<text x="246" y="444" class="parent">Extends: SoftwareComponent</text>
+</g>
+<g data-element="RosMessage" data-reference="false" data-abstract="true"><title>RosMessage</title>
+<rect x="588" y="372" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5"/>
+<text x="602" y="395" class="kind">«abstract item def»</text>
+<text x="602" y="421" class="name">RosMessage</text>
+<text x="602" y="444" class="parent">Extends: MessagingMessage</text>
+</g>
+<rect x="28" y="508" width="1084" height="322" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 514Q29 509 35 509H1105Q1111 509 1111 514V542H29Z" fill="#e8f0fc"/>
+<text x="46" y="532" font-size="17" font-weight="700">Topics (3)</text>
+<path data-child="RosPublisher" data-parent="MessagingPublisher" d="M214 716 L214 684 L214 684 L214 652" class="edge"/>
+<path data-child="RosSubscriber" data-parent="MessagingSubscriber" d="M570 716 L570 684 L570 684 L570 652" class="edge"/>
+<path data-child="RosTopicInterface" data-parent="MessagingTopicInterface" d="M926 716 L926 684 L926 684 L926 652" class="edge"/>
+<g data-element="MessagingPublisher" data-reference="true" data-abstract="false"><title>Reference to MessagingPublisher in Messaging</title>
+<rect x="54" y="562" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="68" y="585" class="kind">«port def»</text>
+<text x="68" y="611" class="name">MessagingPublisher</text>
+<text x="68" y="634" class="parent">Reference · Messaging</text>
+</g>
+<g data-element="MessagingSubscriber" data-reference="true" data-abstract="false"><title>Reference to MessagingSubscriber in Messaging</title>
+<rect x="410" y="562" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="424" y="585" class="kind">«port def»</text>
+<text x="424" y="611" class="name">MessagingSubscriber</text>
+<text x="424" y="634" class="parent">Reference · Messaging</text>
+</g>
+<g data-element="MessagingTopicInterface" data-reference="true" data-abstract="false"><title>Reference to MessagingTopicInterface in Messaging</title>
+<rect x="766" y="562" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="780" y="585" class="kind">«interface def»</text>
+<text x="780" y="611" class="name">MessagingTopicInterface</text>
+<text x="780" y="634" class="parent">Reference · Messaging</text>
+</g>
+<g data-element="RosPublisher" data-reference="false" data-abstract="false"><title>RosPublisher</title>
+<rect x="54" y="716" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="739" class="kind">«port def»</text>
+<text x="68" y="765" class="name">RosPublisher</text>
+<text x="68" y="788" class="parent">Extends: MessagingPublisher</text>
+</g>
+<g data-element="RosSubscriber" data-reference="false" data-abstract="false"><title>RosSubscriber</title>
+<rect x="410" y="716" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="739" class="kind">«port def»</text>
+<text x="424" y="765" class="name">RosSubscriber</text>
+<text x="424" y="788" class="parent">Extends: MessagingSubscriber</text>
+</g>
+<g data-element="RosTopicInterface" data-reference="false" data-abstract="false"><title>RosTopicInterface</title>
+<rect x="766" y="716" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="739" class="kind">«interface def»</text>
+<text x="780" y="765" class="name">RosTopicInterface</text>
+<text x="780" y="788" class="parent">Extends: MessagingTopicInterface</text>
+</g>
+<rect x="28" y="852" width="1084" height="476" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 858Q29 853 35 853H1105Q1111 853 1111 858V886H29Z" fill="#e8f0fc"/>
+<text x="46" y="876" font-size="17" font-weight="700">Services (5)</text>
+<path data-child="RosServiceRequest" data-parent="RosMessage" d="M214 1060 L214 1028 L214 1028 L214 996" class="edge"/>
+<path data-child="RosServiceResponse" data-parent="RosMessage" d="M570 1060 L570 1028 L214 1028 L214 996" class="edge"/>
+<path data-child="RosServiceClient" data-parent="SoftwarePort" d="M926 1060 L926 1028 L570 1028 L570 996" class="edge"/>
+<path data-child="RosServiceServer" data-parent="SoftwarePort" d="M392 1214 L392 1190 L40 1190 L40 1020 L570 1020 L570 996" class="edge"/>
+<path data-child="RosServiceInterface" data-parent="SoftwareInterface" d="M748 1214 L748 1190 L1100 1190 L1100 1020 L926 1020 L926 996" class="edge"/>
+<g data-element="RosMessage" data-reference="true" data-abstract="true"><title>Reference to RosMessage in Nodes and messages</title>
+<rect x="54" y="906" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="68" y="929" class="kind">«abstract item def»</text>
+<text x="68" y="955" class="name">RosMessage</text>
+<text x="68" y="978" class="parent">Reference · defined in another group</text>
+</g>
+<g data-element="SoftwarePort" data-reference="true" data-abstract="false"><title>Reference to SoftwarePort in Implementation</title>
+<rect x="410" y="906" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="424" y="929" class="kind">«port def»</text>
+<text x="424" y="955" class="name">SoftwarePort</text>
+<text x="424" y="978" class="parent">Reference · Implementation</text>
+</g>
+<g data-element="SoftwareInterface" data-reference="true" data-abstract="true"><title>Reference to SoftwareInterface in Implementation</title>
+<rect x="766" y="906" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="780" y="929" class="kind">«abstract interface def»</text>
+<text x="780" y="955" class="name">SoftwareInterface</text>
+<text x="780" y="978" class="parent">Reference · Implementation</text>
+</g>
+<g data-element="RosServiceRequest" data-reference="false" data-abstract="true"><title>RosServiceRequest</title>
+<rect x="54" y="1060" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5"/>
+<text x="68" y="1083" class="kind">«abstract item def»</text>
+<text x="68" y="1109" class="name">RosServiceRequest</text>
+<text x="68" y="1132" class="parent">Extends: RosMessage</text>
+</g>
+<g data-element="RosServiceResponse" data-reference="false" data-abstract="true"><title>RosServiceResponse</title>
+<rect x="410" y="1060" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5"/>
+<text x="424" y="1083" class="kind">«abstract item def»</text>
+<text x="424" y="1109" class="name">RosServiceResponse</text>
+<text x="424" y="1132" class="parent">Extends: RosMessage</text>
+</g>
+<g data-element="RosServiceClient" data-reference="false" data-abstract="false"><title>RosServiceClient</title>
+<rect x="766" y="1060" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="1083" class="kind">«port def»</text>
+<text x="780" y="1109" class="name">RosServiceClient</text>
+<text x="780" y="1132" class="parent">Extends: SoftwarePort</text>
+</g>
+<g data-element="RosServiceServer" data-reference="false" data-abstract="false"><title>RosServiceServer</title>
+<rect x="232" y="1214" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="1237" class="kind">«port def»</text>
+<text x="246" y="1263" class="name">RosServiceServer</text>
+<text x="246" y="1286" class="parent">Extends: SoftwarePort</text>
+</g>
+<g data-element="RosServiceInterface" data-reference="false" data-abstract="false"><title>RosServiceInterface</title>
+<rect x="588" y="1214" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="1237" class="kind">«interface def»</text>
+<text x="602" y="1263" class="name">RosServiceInterface</text>
+<text x="602" y="1286" class="parent">Extends: SoftwareInterface</text>
+</g>
+<rect x="28" y="1350" width="1084" height="630" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 1356Q29 1351 35 1351H1105Q1111 1351 1111 1356V1384H29Z" fill="#e8f0fc"/>
+<text x="46" y="1374" font-size="17" font-weight="700">Actions (9)</text>
+<path data-child="RosActionGoal" data-parent="RosMessage" d="M214 1558 L214 1526 L214 1526 L214 1494" class="edge"/>
+<path data-child="RosActionAcceptance" data-parent="RosMessage" d="M570 1558 L570 1526 L214 1526 L214 1494" class="edge"/>
+<path data-child="RosActionFeedback" data-parent="RosMessage" d="M926 1558 L926 1526 L214 1526 L214 1494" class="edge"/>
+<path data-child="RosActionResult" data-parent="RosMessage" d="M214 1712 L214 1688 L40 1688 L40 1518 L214 1518 L214 1494" class="edge"/>
+<path data-child="RosActionCancel" data-parent="RosMessage" d="M570 1712 L570 1688 L40 1688 L40 1518 L214 1518 L214 1494" class="edge"/>
+<path data-child="RosActionStatus" data-parent="RosMessage" d="M926 1712 L926 1688 L1100 1688 L1100 1518 L214 1518 L214 1494" class="edge"/>
+<path data-child="RosActionClient" data-parent="SoftwarePort" d="M214 1866 L214 1842 L40 1842 L40 1518 L570 1518 L570 1494" class="edge"/>
+<path data-child="RosActionServer" data-parent="SoftwarePort" d="M570 1866 L570 1842 L40 1842 L40 1518 L570 1518 L570 1494" class="edge"/>
+<path data-child="RosActionInterface" data-parent="SoftwareInterface" d="M926 1866 L926 1842 L1100 1842 L1100 1518 L926 1518 L926 1494" class="edge"/>
+<g data-element="RosMessage" data-reference="true" data-abstract="true"><title>Reference to RosMessage in Nodes and messages</title>
+<rect x="54" y="1404" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="68" y="1427" class="kind">«abstract item def»</text>
+<text x="68" y="1453" class="name">RosMessage</text>
+<text x="68" y="1476" class="parent">Reference · defined in another group</text>
+</g>
+<g data-element="SoftwarePort" data-reference="true" data-abstract="false"><title>Reference to SoftwarePort in Implementation</title>
+<rect x="410" y="1404" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="424" y="1427" class="kind">«port def»</text>
+<text x="424" y="1453" class="name">SoftwarePort</text>
+<text x="424" y="1476" class="parent">Reference · Implementation</text>
+</g>
+<g data-element="SoftwareInterface" data-reference="true" data-abstract="true"><title>Reference to SoftwareInterface in Implementation</title>
+<rect x="766" y="1404" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="780" y="1427" class="kind">«abstract interface def»</text>
+<text x="780" y="1453" class="name">SoftwareInterface</text>
+<text x="780" y="1476" class="parent">Reference · Implementation</text>
+</g>
+<g data-element="RosActionGoal" data-reference="false" data-abstract="true"><title>RosActionGoal</title>
+<rect x="54" y="1558" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5"/>
+<text x="68" y="1581" class="kind">«abstract item def»</text>
+<text x="68" y="1607" class="name">RosActionGoal</text>
+<text x="68" y="1630" class="parent">Extends: RosMessage</text>
+</g>
+<g data-element="RosActionAcceptance" data-reference="false" data-abstract="true"><title>RosActionAcceptance</title>
+<rect x="410" y="1558" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5"/>
+<text x="424" y="1581" class="kind">«abstract item def»</text>
+<text x="424" y="1607" class="name">RosActionAcceptance</text>
+<text x="424" y="1630" class="parent">Extends: RosMessage</text>
+</g>
+<g data-element="RosActionFeedback" data-reference="false" data-abstract="true"><title>RosActionFeedback</title>
+<rect x="766" y="1558" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5"/>
+<text x="780" y="1581" class="kind">«abstract item def»</text>
+<text x="780" y="1607" class="name">RosActionFeedback</text>
+<text x="780" y="1630" class="parent">Extends: RosMessage</text>
+</g>
+<g data-element="RosActionResult" data-reference="false" data-abstract="true"><title>RosActionResult</title>
+<rect x="54" y="1712" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5"/>
+<text x="68" y="1735" class="kind">«abstract item def»</text>
+<text x="68" y="1761" class="name">RosActionResult</text>
+<text x="68" y="1784" class="parent">Extends: RosMessage</text>
+</g>
+<g data-element="RosActionCancel" data-reference="false" data-abstract="true"><title>RosActionCancel</title>
+<rect x="410" y="1712" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5"/>
+<text x="424" y="1735" class="kind">«abstract item def»</text>
+<text x="424" y="1761" class="name">RosActionCancel</text>
+<text x="424" y="1784" class="parent">Extends: RosMessage</text>
+</g>
+<g data-element="RosActionStatus" data-reference="false" data-abstract="true"><title>RosActionStatus</title>
+<rect x="766" y="1712" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5"/>
+<text x="780" y="1735" class="kind">«abstract item def»</text>
+<text x="780" y="1761" class="name">RosActionStatus</text>
+<text x="780" y="1784" class="parent">Extends: RosMessage</text>
+</g>
+<g data-element="RosActionClient" data-reference="false" data-abstract="false"><title>RosActionClient</title>
+<rect x="54" y="1866" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="1889" class="kind">«port def»</text>
+<text x="68" y="1915" class="name">RosActionClient</text>
+<text x="68" y="1938" class="parent">Extends: SoftwarePort</text>
+</g>
+<g data-element="RosActionServer" data-reference="false" data-abstract="false"><title>RosActionServer</title>
+<rect x="410" y="1866" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="1889" class="kind">«port def»</text>
+<text x="424" y="1915" class="name">RosActionServer</text>
+<text x="424" y="1938" class="parent">Extends: SoftwarePort</text>
+</g>
+<g data-element="RosActionInterface" data-reference="false" data-abstract="false"><title>RosActionInterface</title>
+<rect x="766" y="1866" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="1889" class="kind">«interface def»</text>
+<text x="780" y="1915" class="name">RosActionInterface</text>
+<text x="780" y="1938" class="parent">Extends: SoftwareInterface</text>
+</g>
+<rect x="28" y="2002" width="1084" height="630" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 2008Q29 2003 35 2003H1105Q1111 2003 1111 2008V2036H29Z" fill="#e8f0fc"/>
+<text x="46" y="2026" font-size="17" font-weight="700">Action execution states (7)</text>
+<path data-child="RosActionExecution" data-parent="MemoState" d="M570 2210 L570 2178 L570 2178 L570 2146" class="edge"/>
+<path data-child="RosActionAccepted" data-parent="RosActionExecution" d="M214 2364 L214 2332 L570 2332 L570 2300" class="edge"/>
+<path data-child="RosActionExecuting" data-parent="RosActionExecution" d="M570 2364 L570 2332 L570 2332 L570 2300" class="edge"/>
+<path data-child="RosActionCanceling" data-parent="RosActionExecution" d="M926 2364 L926 2332 L570 2332 L570 2300" class="edge"/>
+<path data-child="RosActionSucceeded" data-parent="RosActionExecution" d="M214 2518 L214 2494 L40 2494 L40 2324 L570 2324 L570 2300" class="edge"/>
+<path data-child="RosActionCanceled" data-parent="RosActionExecution" d="M570 2518 L570 2494 L40 2494 L40 2324 L570 2324 L570 2300" class="edge"/>
+<path data-child="RosActionAborted" data-parent="RosActionExecution" d="M926 2518 L926 2494 L1100 2494 L1100 2324 L570 2324 L570 2300" class="edge"/>
+<g data-element="MemoState" data-reference="true" data-abstract="false"><title>Reference to MemoState in Core</title>
+<rect x="410" y="2056" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="424" y="2079" class="kind">«state def»</text>
+<text x="424" y="2105" class="name">MemoState</text>
+<text x="424" y="2128" class="parent">Reference · Core</text>
+</g>
+<g data-element="RosActionExecution" data-reference="false" data-abstract="true"><title>RosActionExecution</title>
+<rect x="410" y="2210" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5"/>
+<text x="424" y="2233" class="kind">«abstract state def»</text>
+<text x="424" y="2259" class="name">RosActionExecution</text>
+<text x="424" y="2282" class="parent">Extends: MemoState</text>
+</g>
+<g data-element="RosActionAccepted" data-reference="false" data-abstract="false"><title>RosActionAccepted</title>
+<rect x="54" y="2364" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="2387" class="kind">«state def»</text>
+<text x="68" y="2413" class="name">RosActionAccepted</text>
+<text x="68" y="2436" class="parent">Extends: RosActionExecution</text>
+</g>
+<g data-element="RosActionExecuting" data-reference="false" data-abstract="false"><title>RosActionExecuting</title>
+<rect x="410" y="2364" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="2387" class="kind">«state def»</text>
+<text x="424" y="2413" class="name">RosActionExecuting</text>
+<text x="424" y="2436" class="parent">Extends: RosActionExecution</text>
+</g>
+<g data-element="RosActionCanceling" data-reference="false" data-abstract="false"><title>RosActionCanceling</title>
+<rect x="766" y="2364" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="2387" class="kind">«state def»</text>
+<text x="780" y="2413" class="name">RosActionCanceling</text>
+<text x="780" y="2436" class="parent">Extends: RosActionExecution</text>
+</g>
+<g data-element="RosActionSucceeded" data-reference="false" data-abstract="false"><title>RosActionSucceeded</title>
+<rect x="54" y="2518" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="2541" class="kind">«state def»</text>
+<text x="68" y="2567" class="name">RosActionSucceeded</text>
+<text x="68" y="2590" class="parent">Extends: RosActionExecution</text>
+</g>
+<g data-element="RosActionCanceled" data-reference="false" data-abstract="false"><title>RosActionCanceled</title>
+<rect x="410" y="2518" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="2541" class="kind">«state def»</text>
+<text x="424" y="2567" class="name">RosActionCanceled</text>
+<text x="424" y="2590" class="parent">Extends: RosActionExecution</text>
+</g>
+<g data-element="RosActionAborted" data-reference="false" data-abstract="false"><title>RosActionAborted</title>
+<rect x="766" y="2518" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="2541" class="kind">«state def»</text>
+<text x="780" y="2567" class="name">RosActionAborted</text>
+<text x="780" y="2590" class="parent">Extends: RosActionExecution</text>
+</g>
+<rect x="28" y="2654" width="1084" height="168" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 2660Q29 2655 35 2655H1105Q1111 2655 1111 2660V2688H29Z" fill="#e8f0fc"/>
+<text x="46" y="2678" font-size="17" font-weight="700">Quality of service (2)</text>
+<g data-element="RosDurabilityKind" data-reference="false" data-abstract="false"><title>RosDurabilityKind</title>
+<rect x="232" y="2708" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="2731" class="kind">«enum def»</text>
+<text x="246" y="2757" class="name">RosDurabilityKind</text>
+<text x="246" y="2780" class="parent">No explicit parent</text>
+</g>
+<g data-element="RosQosProfile" data-reference="false" data-abstract="false"><title>RosQosProfile</title>
+<rect x="588" y="2708" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="2731" class="kind">«attribute def»</text>
+<text x="602" y="2757" class="name">RosQosProfile</text>
+<text x="602" y="2780" class="parent">No explicit parent</text>
+</g>
+<rect x="28" y="2844" width="1084" height="322" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 2850Q29 2845 35 2845H1105Q1111 2845 1111 2850V2878H29Z" fill="#e8f0fc"/>
+<text x="46" y="2868" font-size="17" font-weight="700">Deployment (2)</text>
+<path data-child="RosContainerImage" data-parent="ContainerImage" d="M392 3052 L392 3020 L392 3020 L392 2988" class="edge"/>
+<path data-child="RosContainerRuntime" data-parent="ContainerRuntime" d="M748 3052 L748 3020 L748 3020 L748 2988" class="edge"/>
+<g data-element="ContainerImage" data-reference="true" data-abstract="false"><title>Reference to ContainerImage in Realization</title>
+<rect x="232" y="2898" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="246" y="2921" class="kind">«part def»</text>
+<text x="246" y="2947" class="name">ContainerImage</text>
+<text x="246" y="2970" class="parent">Reference · Realization</text>
+</g>
+<g data-element="ContainerRuntime" data-reference="true" data-abstract="false"><title>Reference to ContainerRuntime in Realization</title>
+<rect x="588" y="2898" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="602" y="2921" class="kind">«part def»</text>
+<text x="602" y="2947" class="name">ContainerRuntime</text>
+<text x="602" y="2970" class="parent">Reference · Realization</text>
+</g>
+<g data-element="RosContainerImage" data-reference="false" data-abstract="false"><title>RosContainerImage</title>
+<rect x="232" y="3052" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="3075" class="kind">«part def»</text>
+<text x="246" y="3101" class="name">RosContainerImage</text>
+<text x="246" y="3124" class="parent">Extends: ContainerImage</text>
+</g>
+<g data-element="RosContainerRuntime" data-reference="false" data-abstract="false"><title>RosContainerRuntime</title>
+<rect x="588" y="3052" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="3075" class="kind">«part def»</text>
+<text x="602" y="3101" class="name">RosContainerRuntime</text>
+<text x="602" y="3124" class="parent">Extends: ContainerRuntime</text>
+</g>
+</svg>

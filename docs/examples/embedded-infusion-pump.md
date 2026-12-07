@@ -30,15 +30,16 @@ These excerpts are included from the repository model. They show selected declar
 
 | Part of the ontology | Definitions it uses | Reference |
 | --- | --- | --- |
-| Logical | `System` | [Logical](../ontology/logical.md) |
-| Implementation | `SoftwareComponent`, `SoftwareModule` | [Implementation](../ontology/implementation.md) |
-| Realization | `ProcessingNode`, `RuntimeEnvironment`, `SoftwareDeploymentUnit` | [Realization](../ontology/realization.md) |
+| Logical | `Layer`, `System` | [Logical](../ontology/logical.md) |
+| Implementation | `FirmwareComponent`, `SoftwareModule`, `SoftwareProcess`, `SoftwareSubprogram`, `SoftwareThread` | [Implementation](../ontology/implementation.md) |
+| Realization | `Container`, `ContainerImage`, `MemoryDevice`, `OperatingSystem`, `OperatingSystemKernel`, `ProcessingNode`, `RTOSPartition`, `SoftwareDeploymentUnit` | [Realization](../ontology/realization.md) |
 | Requirements | `Need`, `Requirement` | [Requirements](../ontology/requirements.md) |
+| Safety and risk | `Hazard`, `RiskControlMeasure` | [Safety and risk](../ontology/safety-risk.md) |
 | Verification and validation | `TestRun`, `VerificationCase` | [Verification and validation](../ontology/verification-validation.md) |
 | Core | `MemoEvidence` | [Core](../reference/areas/core.md) |
 | Views and methodology | `MemoDiagramView`, `ModelMethodBinding` | [Views and methodology](../reference/areas/viewpoints.md) |
 
-**MEMO relationships it uses:** `BuildsInto`, `DeploysTo`, `DerivesFrom`, `HostedBy`, `ProducesEvidence`, `ProvidesEnvironment`. See [Relationships](../reference/building-blocks.md#relationships) for what each one claims and which ends are legal.
+**MEMO relationships it uses:** `AllowedToUse`, `BuildsInto`, `ControlImplementedBy`, `DeployedOn`, `DeploysTo`, `DerivesFrom`, `InLayer`, `MemoryBinding`, `Mitigates`, `ProducesEvidence`. See [Relationships](../reference/building-blocks.md#relationships) for what each one claims and which ends are legal.
 
 **Native SysML relationships it uses:** `subject`, `allocate`, `satisfy`, `dependency`, `#refinement`, `expose`.
 

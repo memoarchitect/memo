@@ -52,7 +52,7 @@ export const OVERVIEW = {
       down: [{ from: 'LogicalComponent', rel: 'RealizedBy', to: ['SoftwareSystem', 'HardwareAssembly'] }],
       assurance: [
         { from: 'Requirement', native: 'satisfy', to: ['LogicalComponent'] },
-        { from: 'TrustBoundary', rel: 'CrossesTrustBoundary', to: ['ComponentExchange'] },
+        { from: 'TrustBoundary', rel: 'CrossesTrustBoundary', to: ['LogicalInterface'] },
       ],
     },
     {
@@ -341,14 +341,15 @@ export const LAYER_FIGURES = [
         ],
       },
       {
-        title: 'What the node provides: a runtime environment, and the memory a task is bound to',
+        title: 'Where runtime executes: a runtime environment and thread deployed on the node, and memory bound to the thread',
         nodes: [
           { id: 're', name: 'kernelRuntime', type: 'RuntimeEnvironment', col: 0, row: 2 },
           { id: 'mem', name: 'sram', type: 'MemoryDevice', col: 0, row: 3 },
-          { id: 'task', name: 'measurementTask', type: 'SoftwareComponent', col: 0, row: 4 },
+          { id: 'task', name: 'measurementTask', type: 'SoftwareThread', col: 0, row: 4 },
         ],
         edges: [
-          { from: 'pn', to: 're', rel: 'ProvidesEnvironment' },
+          { from: 're', to: 'pn', rel: 'DeployedOn' },
+          { from: 'task', to: 're', rel: 'DeployedOn' },
           { from: 'pn', to: 'mem', contains: true },
           { from: 'task', to: 'mem', rel: 'MemoryBinding' },
         ],

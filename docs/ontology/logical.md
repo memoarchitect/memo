@@ -20,41 +20,32 @@
 | [`VirtualSystem`](#virtualsystem) | A group of systems that belong together, such as every catheter used with a system. It names its systems by reference and owns nothing. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#virtualsystem) |
 | [`Subsystem`](#subsystem) | An internal boundary grouping related subsystems and components. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#subsystem) |
 | [`LogicalComponent`](#logicalcomponent) | A solution block with an assigned responsibility and a logical role. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalcomponent) |
+| [`Layer`](#layer) | A logical architectural tier (SEI Layered Style) grouping logical, software, or hardware elements via `InLayer` without taking ownership. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#layer) |
 
 ### Ports
 
 | Element | Description | Declaration |
 | --- | --- | --- |
 | [`LogicalPort`](#logicalport) | A logical component's boundary feature for typed inputs, outputs or interactions. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalport) |
-| [`DataPort`](#dataport) | A boundary port for data interaction. | [API](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#dataport) |
-| [`SensorPort`](#sensorport) | A data port with sensor-specific domain meaning. | [API](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#sensorport) |
-| [`CommandPort`](#commandport) | A data port with command-specific domain meaning. | [API](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#commandport) |
-| [`SoftwarePort`](#softwareport) | A software-facing boundary port with port-kind and event/data descriptors. | [API](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#softwareport) |
 
 ### Interface contracts
 
 | Element | Description | Declaration |
 | --- | --- | --- |
-| [`Interface`](#interface) | The abstract interface foundation carrying shared contract properties. | [API](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#interface) |
-| [`SoftwareInterface`](#softwareinterface) | An abstract interface contract with software API and schema descriptors. | [API](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#softwareinterface) |
-| [`DataInterface`](#datainterface) | An abstract interface contract for data interaction. | [API](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#datainterface) |
-| [`ComponentExchange`](#componentexchange) | A concrete interface contract joining component ports. | [API](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#componentexchange) |
 | [`LogicalInterface`](#logicalinterface) | A logical interface contract between participating ports. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalinterface) |
 
 ### Exchanged content and flows
 
 | Element | Description | Declaration |
 | --- | --- | --- |
-| [`InterfaceItem`](#interfaceitem) | Reusable boundary content with classification and command-related properties. | [API](../sysml-api/architecture/logical/interfaces/memo_interfaces.md#interfaceitem) |
 | [`LogicalExchangeItem`](#logicalexchangeitem) | The typed content of a logical interaction, including information, energy or material. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalexchangeitem) |
 | [`LogicalExchange`](#logicalexchange) | The abstract logical transfer family. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalexchange) |
 | [`LogicalTransfer`](#logicaltransfer) | A concrete named flow between producing and consuming logical features. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicaltransfer) |
 
-### Behavior and fault separation
+### Fault separation
 
 | Element | Description | Declaration |
 | --- | --- | --- |
-| [`LogicalBehavior`](#logicalbehavior) | A descriptive record of a logical block's behavior and execution semantics. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalbehavior) |
 | [`IsolationBoundary`](#isolationboundary) | A record of a separation mechanism between design regions. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#isolationboundary) |
 | [`FaultContainmentRegion`](#faultcontainmentregion) | A record of the intended limit of fault propagation and its rationale. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#faultcontainmentregion) |
 
@@ -148,29 +139,38 @@ Use `LogicalExchangeItem` to define the content crossing a boundary. For the mon
 
 `LogicalExchange` is the abstract transfer family. The concrete `LogicalTransfer` carries content between producing and consuming features. The interface states the contract; the flow states the transfer. A `LogicalConnector` records a structural connection between logical components when that form matches the claim.
 
-<a id="interface"></a>
+Software and data ports, software interfaces, and `ComponentExchange` live in [Implementation](implementation.md#connect-software-and-hardware-boundaries), and the abstract `Interface` root lives in Core.
 
-<a id="softwareinterface"></a>
+## Group components into architectural layers
 
-<a id="datainterface"></a>
+<a id="layer"></a>
 
-<a id="componentexchange"></a>
+Use `Layer` when the architecture follows a tiered or layered style (such as Presentation, Application, Middleware, Hardware Abstraction, and Hardware). Following the SEI Views and Beyond Layered Style, a `Layer` owns no components of its own — each `LogicalComponent`, `SoftwareElement`, or `PhysicalElement` keeps its true ownership tree and joins one or more layers through `InLayer` (`CR-ONT-129`). State `layerOrder` and `strict` when layer ordering matters, nest sub-layers with `subLayer`, and record legal dependency directions between layers with `AllowedToUse`.
 
-The shared interface vocabulary also lives here. `Interface` and `MemoInterface` provide contract foundations. `ComponentExchange` is a concrete interface contract between component ports. `DataInterface` is an abstract data-contract family, while `SoftwareInterface` adds software API and schema information. Specialize an abstract interface before using it as a concrete contract.
+```sysml
+package layered_monitor_example {
+    private import memo::*;
 
-<a id="interfaceitem"></a>
+    part applicationLayer : Layer {
+        attribute :>> responsibility = "Therapy logic and clinician workflows.";
+        attribute :>> layerOrder = 1;
+        attribute :>> strict = true;
+    }
+    part halLayer : Layer {
+        attribute :>> responsibility = "Device drivers and hardware registers.";
+        attribute :>> layerOrder = 2;
+        attribute :>> strict = true;
+    }
+    part controlModule : SoftwareModule;
+    part driverModule : SoftwareModule;
 
-<a id="dataport"></a>
+    connection : InLayer connect controlModule to applicationLayer;
+    connection : InLayer connect driverModule to halLayer;
+    connection : AllowedToUse connect applicationLayer to halLayer;
+}
+```
 
-<a id="sensorport"></a>
-
-<a id="commandport"></a>
-
-<a id="softwareport"></a>
-
-`InterfaceItem` describes reusable exchanged content, including security classifications and command-specific properties. `DataPort` exposes a data boundary. `SensorPort` and `CommandPort` add sensor-domain and command-domain meaning. `SoftwarePort` adds implementation-facing port kind and event/data category. Select a port for its boundary semantics, not because its name sounds similar to the payload.
-
-## Explain safety separation and behavior
+## Explain safety separation
 
 A channel can record a `channelRole`, such as monitor, watchdog or independent protection. `IndependentOf` states an independence claim between channels and records its basis. Two similar-looking blocks do not establish independence by themselves.
 
@@ -178,11 +178,7 @@ A channel can record a `channelRole`, such as monitor, watchdog or independent p
 
 <a id="faultcontainmentregion"></a>
 
-`IsolationBoundary` records a separation mechanism. `FaultContainmentRegion` records a rationale for limiting fault propagation. These are distinct claims: isolation describes separation, while containment describes what a fault can affect. Neither definition declares a list of enclosed components. A diagram enclosure therefore does not establish membership or demonstrate separation.
-
-<a id="logicalbehavior"></a>
-
-`LogicalBehavior` is a descriptive part record with a behavior summary and execution semantics. Use native actions and states for executable behavior. CR-ONT-078 rejects this record and native state behaviors as children of a logical component. Keep descriptive behavior records alongside the logical structure; do not nest them inside a component to represent executable behavior.
+`IsolationBoundary` records a separation mechanism. `FaultContainmentRegion` records a rationale for limiting fault propagation. These are distinct claims: isolation describes separation, while containment describes what a fault can affect. Neither definition declares a list of enclosed components. A diagram enclosure therefore does not establish membership or demonstrate separation. Use native actions and states in [Functional](functional.md) for executable behavior.
 
 ## Design decisions
 

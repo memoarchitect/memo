@@ -525,7 +525,6 @@ package memo_viewpoints_rendering {
     part kindModeConfigurationRendering : KindRendering { :>> kindName = "ModeConfiguration"; :>> kindColor = "#EA580C"; }
     // Logical
     part kindLogicalComponentRendering : KindRendering { :>> kindName = "LogicalComponent"; :>> kindColor = "#7C3AED"; }
-    part kindLogicalBehaviorRendering : KindRendering { :>> kindName = "LogicalBehavior"; :>> kindColor = "#7C3AED"; }
     part kindIsolationBoundaryRendering : KindRendering { :>> kindName = "IsolationBoundary"; :>> kindColor = "#7C3AED"; }
     part kindFaultContainmentRegionRendering : KindRendering { :>> kindName = "FaultContainmentRegion"; :>> kindColor = "#7C3AED"; }
     part kindLogicalExchangeRendering : KindRendering { :>> kindName = "LogicalExchange"; :>> kindColor = "#7C3AED"; }
@@ -538,6 +537,12 @@ package memo_viewpoints_rendering {
     part kindDataItemRendering : KindRendering { :>> kindName = "DataItem"; :>> kindColor = "#DB2777"; }
     // Software
     part kindSoftwareElementRendering : KindRendering { :>> kindName = "SoftwareElement"; :>> kindColor = "#D97706"; }
+    part kindSoftwareProcessRendering : KindRendering { :>> kindName = "SoftwareProcess"; :>> kindColor = "#D97706"; }
+    part kindSoftwareThreadRendering : KindRendering { :>> kindName = "SoftwareThread"; :>> kindColor = "#D97706"; }
+    part kindSoftwareSubprogramRendering : KindRendering { :>> kindName = "SoftwareSubprogram"; :>> kindColor = "#D97706"; }
+    part kindFirmwareComponentRendering : KindRendering { :>> kindName = "FirmwareComponent"; :>> kindColor = "#D97706"; }
+    part kindCloudServiceRendering : KindRendering { :>> kindName = "CloudService"; :>> kindColor = "#D97706"; }
+    part kindCloudDataStoreRendering : KindRendering { :>> kindName = "CloudDataStore"; :>> kindColor = "#D97706"; }
     part kindAlgorithmRendering : KindRendering { :>> kindName = "Algorithm"; :>> kindColor = "#D97706"; }
     part kindDataModelRendering : KindRendering { :>> kindName = "DataModel"; :>> kindColor = "#D97706"; }
     part kindConfigurationArtifactRendering : KindRendering { :>> kindName = "ConfigurationArtifact"; :>> kindColor = "#D97706"; }
@@ -545,15 +550,25 @@ package memo_viewpoints_rendering {
     part kindSoftwareBillOfMaterialsRendering : KindRendering { :>> kindName = "SoftwareBillOfMaterials"; :>> kindColor = "#D97706"; }
     // Hardware
     part kindPhysicalElementRendering : KindRendering { :>> kindName = "PhysicalElement"; :>> kindColor = "#475569"; }
+    part kindNetworkInterfaceRendering : KindRendering { :>> kindName = "NetworkInterface"; :>> kindColor = "#475569"; }
     part kindPhysicalFlowRendering : KindRendering { :>> kindName = "PhysicalFlow"; :>> kindColor = "#475569"; }
     // User interface
     part kindUserInterfaceRendering : KindRendering { :>> kindName = "UserInterface"; :>> kindColor = "#0284C7"; }
     part kindUIStateRendering : KindRendering { :>> kindName = "UIState"; :>> kindColor = "#0284C7"; }
     part kindUIEventRendering : KindRendering { :>> kindName = "UIEvent"; :>> kindColor = "#0284C7"; }
     part kindInteractionFlowRendering : KindRendering { :>> kindName = "InteractionFlow"; :>> kindColor = "#0284C7"; }
+    // Logical layering
+    part kindLayerRendering : KindRendering { :>> kindName = "Layer"; :>> kindColor = "#2563EB"; }
     // Deployment
     part kindSoftwareDeploymentUnitRendering : KindRendering { :>> kindName = "SoftwareDeploymentUnit"; :>> kindColor = "#4338CA"; }
+    part kindContainerImageRendering : KindRendering { :>> kindName = "ContainerImage"; :>> kindColor = "#4338CA"; }
     part kindRuntimeEnvironmentRendering : KindRendering { :>> kindName = "RuntimeEnvironment"; :>> kindColor = "#4338CA"; }
+    part kindOperatingSystemRendering : KindRendering { :>> kindName = "OperatingSystem"; :>> kindColor = "#0F766E"; }
+    part kindOperatingSystemKernelRendering : KindRendering { :>> kindName = "OperatingSystemKernel"; :>> kindColor = "#0F766E"; }
+    part kindRTOSPartitionRendering : KindRendering { :>> kindName = "RTOSPartition"; :>> kindColor = "#4338CA"; }
+    part kindHypervisorRendering : KindRendering { :>> kindName = "Hypervisor"; :>> kindColor = "#4338CA"; }
+    part kindContainerRuntimeRendering : KindRendering { :>> kindName = "ContainerRuntime"; :>> kindColor = "#1D4ED8"; }
+    part kindContainerRendering : KindRendering { :>> kindName = "Container"; :>> kindColor = "#1D4ED8"; }
     part kindFlowSpecificationRendering : KindRendering { :>> kindName = "FlowSpecification"; :>> kindColor = "#4338CA"; }
     part kindEndToEndFlowRendering : KindRendering { :>> kindName = "EndToEndFlow"; :>> kindColor = "#4338CA"; }
     // Risk

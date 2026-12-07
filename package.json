@@ -67,12 +67,18 @@
     "src/methodology/viewpoints/",
     "src/methodology/workflow/",
     "src/methodology/LICENSES/",
+    "src/middleware/",
     "src/rules/",
     "src/viewpoints/",
     "src/memo_namespaces.sysml",
     "templates/",
     "examples/",
     "extensions/",
+    "externals/sysmlv2-aadl/aadl.library/",
+    "externals/sysmlv2-aadl/LICENSE.txt",
+    "externals/sysmlv2-aadl/LICENSES/",
+    "externals/sysmlv2-aadl/NOTICE.md",
+    "externals/sysmlv2-aadl/README.md",
     "stage1/"
   ]
 }

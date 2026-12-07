@@ -63,8 +63,8 @@ Pick the port type by the layer the part is in, not by what travels through it:
 | The part is | Its ports are |
 |---|---|
 | hardware (`HardwareAssembly`, `Sensor`, …) | `PhysicalPort` |
-| software (`SoftwareComponent`, …) | `SoftwarePort` |
-| logical (`LogicalComponent`) | `LogicalPort`, or one of `DataPort`, `SensorPort`, `CommandPort` |
+| software (`SoftwareComponent`, …) | `SoftwarePort`, or `SoftwareDataPort` (`DataPort`), `SoftwareEventPort` (`EventPort`), `SoftwareEventDataPort` (`EventDataPort`) |
+| logical (`LogicalComponent`) | `LogicalPort` |
 
 What travels (power, a signal, a fluid) is said later, by the flow and the
 interface, not by the port.

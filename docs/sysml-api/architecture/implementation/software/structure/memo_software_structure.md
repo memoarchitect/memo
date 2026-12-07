@@ -11,6 +11,7 @@ Implementation · [Read the guide](../../../../../ontology/implementation.md)
 - [`SoftwareSystem`](#softwaresystem)
 - [`ModuleKind`](#modulekind)
 - [`SoftwareModule`](#softwaremodule)
+- [`SoftwareSubprogram`](#softwaresubprogram)
 - [`Algorithm`](#algorithm)
 - [`DataModel`](#datamodel)
 - [`ConfigurationArtifact`](#configurationartifact)
@@ -55,7 +56,7 @@ abstract part def SoftwareElement specializes MemoPart
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
@@ -85,11 +86,6 @@ part def SoftwareSystem specializes SoftwareElement
 
 
 
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `operatingSystem` | attribute | `String` | `1` | — | [`SoftwareSystem`](memo_software_structure.md#softwaresystem) |
 
 ### Inherited MEMO features
 
@@ -97,7 +93,7 @@ part def SoftwareSystem specializes SoftwareElement
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
@@ -169,7 +165,6 @@ part def SoftwareModule specializes SoftwareElement
 | `namespacePath` | attribute | `String` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
 | `libraryVersion` | attribute | `String` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
 | `internallyDeveloped` | attribute | `Boolean` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
-| `firmwareTarget` | attribute | `String` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
 | `updateMechanism` | attribute | `String` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
 
 ### Inherited MEMO features
@@ -178,7 +173,46 @@ part def SoftwareModule specializes SoftwareElement
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `safetyClass` | attribute | [`SafetyClassKind`](../../../../core/enumerations/memo_enumerations.md#safetyclasskind) | `1` | — | [`SoftwareElement`](memo_software_structure.md#softwareelement) |
+    | `complexity` | attribute | [`ComplexityKind`](../../../../core/enumerations/memo_enumerations.md#complexitykind) | `1` | — | [`SoftwareElement`](memo_software_structure.md#softwareelement) |
+
+
+
+## SoftwareSubprogram
+
+A callable sequential code unit (`AADL::Subprogram`), owned by the module that defines it.
+
+[How to use SoftwareSubprogram](../../../../../ontology/implementation.md#softwaresubprogram)
+
+```sysml
+part def SoftwareSubprogram specializes SoftwareElement, AADL::Subprogram
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`SoftwareElement`](memo_software_structure.md#softwareelement), `AADL::Subprogram` |
+
+
+
+
+### Inherited MEMO features
+
+??? info "Show 11 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
@@ -225,7 +259,7 @@ part def Algorithm specializes MemoPart
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
@@ -268,7 +302,7 @@ part def DataModel specializes MemoPart
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
@@ -311,7 +345,7 @@ part def ConfigurationArtifact specializes MemoPart
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
@@ -356,7 +390,7 @@ abstract item def DataItem specializes MemoItem
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoItem`](../../../../core/common/memo_common.md#memoitem) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
     | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../../../core/common/memo_common.md#memoitem) |
     | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../../../core/common/memo_common.md#memoitem) |
@@ -393,11 +427,11 @@ part def SOUPSoftwareModule specializes SoftwareModule
 
 ### Inherited MEMO features
 
-??? info "Show 20 inherited features"
+??? info "Show 19 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
@@ -415,7 +449,6 @@ part def SOUPSoftwareModule specializes SoftwareModule
     | `namespacePath` | attribute | `String` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
     | `libraryVersion` | attribute | `String` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
     | `internallyDeveloped` | attribute | `Boolean` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
-    | `firmwareTarget` | attribute | `String` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
     | `updateMechanism` | attribute | `String` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
 
 
@@ -448,11 +481,11 @@ part def OTSSoftwareModule specializes SOUPSoftwareModule
 
 ### Inherited MEMO features
 
-??? info "Show 25 inherited features"
+??? info "Show 24 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
@@ -470,7 +503,6 @@ part def OTSSoftwareModule specializes SOUPSoftwareModule
     | `namespacePath` | attribute | `String` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
     | `libraryVersion` | attribute | `String` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
     | `internallyDeveloped` | attribute | `Boolean` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
-    | `firmwareTarget` | attribute | `String` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
     | `updateMechanism` | attribute | `String` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
     | `supplier` | attribute | `String` | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
     | `version` | attribute | `String` | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
@@ -543,7 +575,7 @@ part def SBOMEntry specializes MemoPart
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
@@ -589,7 +621,7 @@ part def SoftwareBillOfMaterials specializes MemoPart
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
@@ -722,11 +754,11 @@ Public namespace: `memo::architecture::implementation::software::structure`. Dec
 
         part def SoftwareSystem specializes SoftwareElement {
             @MemoIdentity { :>> label = "Software system"; }
-            attribute operatingSystem : String;
         }
 
         // Module-view element (design responsibility). Runtime properties
-        // (period, WCET, scheduling) moved to SoftwareComponent.
+        // (period, deadline, execution time, scheduling) live on AADL::Thread
+        // through SoftwareThread in memo_architecture_implementation_software_runtime.
         // item / unit / package / library / code / firmware (IEC 62304). SOUP is
         // a type (SOUPSoftwareModule), not a value here.
         enum def ModuleKind {
@@ -748,8 +780,15 @@ Public namespace: `memo::architecture::implementation::software::structure`. Dec
             attribute namespacePath : String[0..1];
             attribute libraryVersion : String[0..1];
             attribute internallyDeveloped : Boolean[0..1];
-            attribute firmwareTarget : String[0..1];
             attribute updateMechanism : String[0..1];
+        }
+
+        // Callable sequential code unit (AADL Subprogram, SAE AS5506 §5.2),
+        // owned by the SoftwareModule that defines it. A SoftwareThread names the
+        // subprograms it calls via `ref part`, keeping module ownership separate
+        // from runtime call graphs.
+        part def SoftwareSubprogram specializes SoftwareElement, AADL::Subprogram {
+            @MemoIdentity { :>> label = "Software subprogram"; }
         }
 
         part def Algorithm specializes MemoPart {

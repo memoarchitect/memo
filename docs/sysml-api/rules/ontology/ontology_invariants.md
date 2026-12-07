@@ -77,6 +77,12 @@ Rules · [Read the guide](../../../reference/areas/rules.md)
 - [`TradeStudyVariantRefinesEveryStepRule`](#tradestudyvariantrefineseverysteprule)
 - [`WorkflowOwnsNoStepsOutsideScenariosRule`](#workflowownsnostepsoutsidescenariosrule)
 - [`WorkflowRealizesUseCaseOfItsLevelRule`](#workflowrealizesusecaseofitslevelrule)
+- [`SafetyThreadDeployedOnProcessorRule`](#safetythreaddeployedonprocessorrule)
+- [`PeriodicThreadTimingBudgetRule`](#periodicthreadtimingbudgetrule)
+- [`SoftwareComponentCategoryRule`](#softwarecomponentcategoryrule)
+- [`DeployedOnSourceRule`](#deployedonsourcerule)
+- [`DeployedOnTargetRule`](#deployedontargetrule)
+- [`InLayerMemberKindRule`](#inlayermemberkindrule)
 
 
 ## ContainmentAcyclicRule
@@ -115,7 +121,7 @@ constraint def ContainmentAcyclicRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -155,7 +161,7 @@ constraint def ModelDeclaresSystemRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -195,7 +201,7 @@ constraint def SystemDefinitionsInOnePackageRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -235,7 +241,7 @@ constraint def SystemUsageHasDefinitionRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -275,7 +281,7 @@ constraint def SystemOfSystemsUsageHasDefinitionRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -315,7 +321,7 @@ constraint def SosUseCaseIncludesSystemUseCaseRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -355,7 +361,7 @@ constraint def ReleaseSelectsProposedVariantRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -395,7 +401,7 @@ constraint def ReleaseSelectionConsistentRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -435,7 +441,7 @@ constraint def ReleaseSelectsOneVariantRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -476,7 +482,7 @@ constraint def NestedPartConnectedRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -517,7 +523,7 @@ constraint def BindingEndsAgreeInDirectionRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -558,7 +564,7 @@ constraint def ExchangeLeavesOutEntersInRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -599,7 +605,7 @@ constraint def RuntimeTracesToModuleRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -639,7 +645,7 @@ constraint def LogicalRealizedByAllocationRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -679,7 +685,7 @@ constraint def PatientContactCharacterizedRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -720,7 +726,7 @@ constraint def PatientContactStatedRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -760,7 +766,7 @@ constraint def HazardReachesSystemRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -800,7 +806,7 @@ constraint def SafetyCriticalFunctionVerifiedRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -842,7 +848,7 @@ constraint def SafetyCriticalStepVerifiedRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -882,7 +888,7 @@ constraint def CriticalTaskValidatedRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -922,7 +928,7 @@ constraint def UseErrorTracesToHazardRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -962,7 +968,7 @@ constraint def SatisfiedBySourceKindRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -1002,7 +1008,7 @@ constraint def SatisfiedByTargetKindRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -1042,7 +1048,7 @@ constraint def VerifiedByTargetKindRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -1082,7 +1088,7 @@ constraint def AllocatedToSourceKindRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -1122,7 +1128,7 @@ constraint def AllocatedToTargetKindRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -1162,7 +1168,7 @@ constraint def ComposesParentKindRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -1202,7 +1208,7 @@ constraint def ComposesChildKindRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -1242,7 +1248,7 @@ constraint def PrecedesEndKindRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -1282,7 +1288,7 @@ constraint def PerformsPerformerKindRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -1322,7 +1328,7 @@ constraint def BindsToInterfaceEndKindRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -1362,7 +1368,7 @@ constraint def CrossesTrustBoundaryEndKindRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -1402,7 +1408,7 @@ constraint def ComponentExchangeSourceEndpointKindRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -1442,7 +1448,7 @@ constraint def ComponentExchangeTargetEndpointKindRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -1482,7 +1488,7 @@ constraint def ComponentFunctionAllocatedRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -1522,7 +1528,7 @@ constraint def FunctionDecomposesIntoFunctionsRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -1553,8 +1559,8 @@ constraint def SoftwareContainsSoftwareRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`SoftwareContainsSoftwareRule`](ontology_invariants.md#softwarecontainssoftwarerule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"SoftwareElement"` | [`SoftwareContainsSoftwareRule`](ontology_invariants.md#softwarecontainssoftwarerule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`SoftwareContainsSoftwareRule`](ontology_invariants.md#softwarecontainssoftwarerule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"Software contains software. A software element containing a logical or physical one is realization, not containment — that is a refinement dependency."` | [`SoftwareContainsSoftwareRule`](ontology_invariants.md#softwarecontainssoftwarerule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"downstream(composes)->forAll(construct == 'port' or construct == 'package' or conformsTo(SoftwareElement))"` | [`SoftwareContainsSoftwareRule`](ontology_invariants.md#softwarecontainssoftwarerule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"Software contains software, and the SEI Module and C&C views never contain each other: a SoftwareModule contains modules, subprograms, algorithms, data models, or configuration artifacts (never runtime components); a SoftwareProcess contains threads or runtime components (never modules or subprograms); and a SoftwareThread never contains a process."` | [`SoftwareContainsSoftwareRule`](ontology_invariants.md#softwarecontainssoftwarerule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"(not(conformsTo(SoftwareModule)) or downstream(composes)->forAll(construct == 'port' or construct == 'package' or conformsTo(SoftwareModule) or conformsTo(SoftwareSubprogram) or conformsTo(Algorithm) or conformsTo(DataModel) or conformsTo(ConfigurationArtifact))) and (not(conformsTo(SoftwareSubprogram)) or downstream(composes)->forAll(construct == 'port' or construct == 'package' or conformsTo(SoftwareSubprogram))) and (not(conformsTo(SoftwareComponent)) or downstream(composes)->forAll(construct == 'port' or construct == 'package' or conformsTo(SoftwareComponent))) and (not(conformsTo(SoftwareThread)) or downstream(composes)->forAll(construct == 'port' or construct == 'package' or not(conformsTo(SoftwareProcess)))) and downstream(composes)->forAll(construct == 'port' or construct == 'package' or conformsTo(SoftwareElement) or conformsTo(Algorithm) or conformsTo(DataModel) or conformsTo(ConfigurationArtifact))"` | [`SoftwareContainsSoftwareRule`](ontology_invariants.md#softwarecontainssoftwarerule) |
 
 ### Inherited MEMO features
 
@@ -1562,7 +1568,7 @@ constraint def SoftwareContainsSoftwareRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -1603,7 +1609,7 @@ constraint def LogicalComponentPlacedRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -1644,7 +1650,7 @@ constraint def SoftwareElementPlacedRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -1685,7 +1691,7 @@ constraint def PhysicalElementPlacedRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -1726,7 +1732,7 @@ constraint def LogicalComponentRealizedRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -1768,7 +1774,7 @@ constraint def SoftwareElementRealizesRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -1810,7 +1816,7 @@ constraint def PhysicalElementRealizesRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -1852,7 +1858,7 @@ constraint def ImplementationConnectionTypedRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -1894,7 +1900,7 @@ constraint def SystemHeldBySystemOfSystemsRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -1935,7 +1941,7 @@ constraint def VirtualSystemHoldsSystemsRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -1976,7 +1982,7 @@ constraint def UIElementOutsideSoftwareTreeRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -2017,7 +2023,7 @@ constraint def DeploymentUnitDeployedRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -2058,7 +2064,7 @@ constraint def SoftwareModuleBuiltRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -2087,10 +2093,11 @@ constraint def ExecutionPlatformPlacedRule :> MemoConsistencyRule
 | `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::methodology` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
 | `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
-| `appliesTo` | attribute | `inferred by SysML` | `1` | `"PhysicalElement"` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"MemoPart"` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
+| `subjectCondition` | attribute | `inferred by SysML` | `1` | `"conformsTo(ProcessingNode) or conformsTo(MemoryDevice) or conformsTo(RuntimeEnvironment)"` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A processing node or memory device is part of a physical element, or hosted by one: the board it is mounted on. One that is neither is hardware the product never says it carries. A cloud server is hosted outside the product and is exempt."` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"isDefinition == 'true' or construct != 'part' or not(conformsTo(ProcessingNode) or conformsTo(MemoryDevice)) or attributes.nodeKind == 'ProcessingNodeKind::cloudServer' or upstream(composes)->exists(conformsTo(PhysicalElement)) or downstream(hostedBy)->exists(conformsTo(PhysicalElement))"` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A processing node or memory device is part of a physical element or hosted by one (except a cloud server); a runtime environment is deployed on a processing node or another runtime environment via DeployedOn. One that is neither is execution platform the product never says where it runs."` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"isDefinition == 'true' or construct != 'part' or (conformsTo(RuntimeEnvironment) and downstream(deployedOn)->exists(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))) or ((conformsTo(ProcessingNode) or conformsTo(MemoryDevice)) and (attributes.nodeKind == 'ProcessingNodeKind::cloudServer' or upstream(composes)->exists(conformsTo(PhysicalElement)) or downstream(hostedBy)->exists(conformsTo(PhysicalElement))))"` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
 | `fix` | attribute | `inferred by SysML` | `1` | `RuleFixKind::allocateTo` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
 
 ### Inherited MEMO features
@@ -2099,7 +2106,7 @@ constraint def ExecutionPlatformPlacedRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -2139,7 +2146,7 @@ constraint def LogicalContainsLogicalRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -2179,7 +2186,7 @@ constraint def PhysicalContainsPhysicalRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -2219,7 +2226,7 @@ constraint def ExchangeHasFlowRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -2259,7 +2266,7 @@ constraint def ExchangeEndsInBehaviourRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -2299,7 +2306,7 @@ constraint def AlternateScenarioHasBaseRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -2339,7 +2346,7 @@ constraint def DerivationGapRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -2379,7 +2386,7 @@ constraint def CausesCauseKindRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -2419,7 +2426,7 @@ constraint def CausesEffectKindRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -2459,7 +2466,7 @@ constraint def ViewTracesToViewpointRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -2499,7 +2506,7 @@ constraint def UseCaseSubjectIsAtALevelRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -2539,7 +2546,7 @@ constraint def LevelOneStepCarriesNoNumberRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -2579,7 +2586,7 @@ constraint def RealizerOfLevelOneStepIsLevelTwoRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -2619,7 +2626,7 @@ constraint def InternalSystemActivityPerformsAFunctionRule :> MemoConsistencyRul
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -2659,7 +2666,7 @@ constraint def FunctionIsNotPerformedFromLevelOneRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -2699,7 +2706,7 @@ constraint def ProjectDeclaresOneCurrencyRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -2739,7 +2746,7 @@ constraint def LevelOneScenarioCarriesNoLikelihoodRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -2779,7 +2786,7 @@ constraint def LevelOneWorkflowCarriesNoCostRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -2819,7 +2826,7 @@ constraint def TradeStudyVariantRefinesEveryStepRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -2859,7 +2866,7 @@ constraint def WorkflowOwnsNoStepsOutsideScenariosRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -2899,7 +2906,250 @@ constraint def WorkflowRealizesUseCaseOfItsLevelRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoConstraint`](../../core/common/memo_common.md#memoconstraint) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## SafetyThreadDeployedOnProcessorRule
+
+Constraint that checks safety thread deployed on processor rule.
+
+
+
+```sysml
+constraint def SafetyThreadDeployedOnProcessorRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`SafetyThreadDeployedOnProcessorRule`](ontology_invariants.md#safetythreaddeployedonprocessorrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::medicalDevice` | [`SafetyThreadDeployedOnProcessorRule`](ontology_invariants.md#safetythreaddeployedonprocessorrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`SafetyThreadDeployedOnProcessorRule`](ontology_invariants.md#safetythreaddeployedonprocessorrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"SoftwareThread"` | [`SafetyThreadDeployedOnProcessorRule`](ontology_invariants.md#safetythreaddeployedonprocessorrule) |
+| `subjectCondition` | attribute | `inferred by SysML` | `1` | `"isDefinition != 'true' and construct == 'part' and (attributes.safetyClass == 'SafetyClassKind::B' or attributes.safetyClass == 'SafetyClassKind::C')"` | [`SafetyThreadDeployedOnProcessorRule`](ontology_invariants.md#safetythreaddeployedonprocessorrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`SafetyThreadDeployedOnProcessorRule`](ontology_invariants.md#safetythreaddeployedonprocessorrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A safety-critical software thread (IEC 62304 Class B or C) must be bound via DeployedOn to a ProcessingNode, directly, through stacked RuntimeEnvironments, or via its owning SoftwareProcess (SAE AS5506 §5.4, §11.3; ISO 14971)."` | [`SafetyThreadDeployedOnProcessorRule`](ontology_invariants.md#safetythreaddeployedonprocessorrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"downstream(deployedOn)->exists(conformsTo(ProcessingNode)) or upstream(composes)->exists(conformsTo(SoftwareProcess) and downstream(deployedOn)->exists(conformsTo(ProcessingNode)))"` | [`SafetyThreadDeployedOnProcessorRule`](ontology_invariants.md#safetythreaddeployedonprocessorrule) |
+| `fix` | attribute | `inferred by SysML` | `1` | `RuleFixKind::allocateTo` | [`SafetyThreadDeployedOnProcessorRule`](ontology_invariants.md#safetythreaddeployedonprocessorrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## PeriodicThreadTimingBudgetRule
+
+Constraint that checks periodic thread timing budget rule.
+
+
+
+```sysml
+constraint def PeriodicThreadTimingBudgetRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`PeriodicThreadTimingBudgetRule`](ontology_invariants.md#periodicthreadtimingbudgetrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`PeriodicThreadTimingBudgetRule`](ontology_invariants.md#periodicthreadtimingbudgetrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`PeriodicThreadTimingBudgetRule`](ontology_invariants.md#periodicthreadtimingbudgetrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"SoftwareThread"` | [`PeriodicThreadTimingBudgetRule`](ontology_invariants.md#periodicthreadtimingbudgetrule) |
+| `subjectCondition` | attribute | `inferred by SysML` | `1` | `"isDefinition != 'true' and construct == 'part' and (attributes.Dispatch_Protocol == 'Periodic' or attributes.Dispatch_Protocol == 'Supported_Dispatch_Protocols::Periodic' or attributes.Dispatch_Protocol == 'AADL_Project::Periodic' or attributes.Dispatch_Protocol == 'AADL_Project::Supported_Dispatch_Protocols::Periodic')"` | [`PeriodicThreadTimingBudgetRule`](ontology_invariants.md#periodicthreadtimingbudgetrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`PeriodicThreadTimingBudgetRule`](ontology_invariants.md#periodicthreadtimingbudgetrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A periodic software thread must state both Period and Deadline (SAE AS5506 §5.4, Appendix A.3) so real-time schedulability can be verified."` | [`PeriodicThreadTimingBudgetRule`](ontology_invariants.md#periodicthreadtimingbudgetrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"attributes.Period != '' and attributes.Deadline != ''"` | [`PeriodicThreadTimingBudgetRule`](ontology_invariants.md#periodicthreadtimingbudgetrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## SoftwareComponentCategoryRule
+
+Constraint that checks software component category rule.
+
+
+
+```sysml
+constraint def SoftwareComponentCategoryRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`SoftwareComponentCategoryRule`](ontology_invariants.md#softwarecomponentcategoryrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`SoftwareComponentCategoryRule`](ontology_invariants.md#softwarecomponentcategoryrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`SoftwareComponentCategoryRule`](ontology_invariants.md#softwarecomponentcategoryrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"SoftwareComponent"` | [`SoftwareComponentCategoryRule`](ontology_invariants.md#softwarecomponentcategoryrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`SoftwareComponentCategoryRule`](ontology_invariants.md#softwarecomponentcategoryrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A SoftwareComponent specializes AADL::Component and must carry a software AADL category (Process, Thread, ThreadGroup, Subprogram, SubprogramGroup, Data, or Abstract), never a hardware platform category such as Processor, Memory, Bus, Device, VirtualProcessor, or VirtualBus (SAE AS5506 §4.2, §5)."` | [`SoftwareComponentCategoryRule`](ontology_invariants.md#softwarecomponentcategoryrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"attributes.category == '' or attributes.category == 'Process' or attributes.category == 'Thread' or attributes.category == 'ThreadGroup' or attributes.category == 'Subprogram' or attributes.category == 'SubprogramGroup' or attributes.category == 'Data' or attributes.category == 'Abstract' or attributes.category == 'ComponentCategory::Process' or attributes.category == 'ComponentCategory::Thread' or attributes.category == 'ComponentCategory::ThreadGroup' or attributes.category == 'ComponentCategory::Subprogram' or attributes.category == 'ComponentCategory::SubprogramGroup' or attributes.category == 'ComponentCategory::Data' or attributes.category == 'ComponentCategory::Abstract' or attributes.category == 'AADL::ComponentCategory::Process' or attributes.category == 'AADL::ComponentCategory::Thread' or attributes.category == 'AADL::ComponentCategory::ThreadGroup' or attributes.category == 'AADL::ComponentCategory::Subprogram' or attributes.category == 'AADL::ComponentCategory::SubprogramGroup' or attributes.category == 'AADL::ComponentCategory::Data' or attributes.category == 'AADL::ComponentCategory::Abstract'"` | [`SoftwareComponentCategoryRule`](ontology_invariants.md#softwarecomponentcategoryrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## DeployedOnSourceRule
+
+Constraint that checks deployed on source rule.
+
+
+
+```sysml
+constraint def DeployedOnSourceRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`DeployedOnSourceRule`](ontology_invariants.md#deployedonsourcerule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`DeployedOnSourceRule`](ontology_invariants.md#deployedonsourcerule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`DeployedOnSourceRule`](ontology_invariants.md#deployedonsourcerule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`DeployedOnSourceRule`](ontology_invariants.md#deployedonsourcerule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`DeployedOnSourceRule`](ontology_invariants.md#deployedonsourcerule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"DeployedOn specializes AADL Actual_Processor_Binding (SAE AS5506 §11.3): its source must be a SoftwareComponent or RuntimeEnvironment."` | [`DeployedOnSourceRule`](ontology_invariants.md#deployedonsourcerule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"sourcesOf(deployedOn)->forAll(conformsTo(SoftwareComponent) or conformsTo(RuntimeEnvironment))"` | [`DeployedOnSourceRule`](ontology_invariants.md#deployedonsourcerule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## DeployedOnTargetRule
+
+Constraint that checks deployed on target rule.
+
+
+
+```sysml
+constraint def DeployedOnTargetRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`DeployedOnTargetRule`](ontology_invariants.md#deployedontargetrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`DeployedOnTargetRule`](ontology_invariants.md#deployedontargetrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`DeployedOnTargetRule`](ontology_invariants.md#deployedontargetrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`DeployedOnTargetRule`](ontology_invariants.md#deployedontargetrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`DeployedOnTargetRule`](ontology_invariants.md#deployedontargetrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"DeployedOn specializes AADL Actual_Processor_Binding (SAE AS5506 §11.3): its target must be a RuntimeEnvironment or ProcessingNode."` | [`DeployedOnTargetRule`](ontology_invariants.md#deployedontargetrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"targetsOf(deployedOn)->forAll(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))"` | [`DeployedOnTargetRule`](ontology_invariants.md#deployedontargetrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## InLayerMemberKindRule
+
+Constraint that checks in layer member kind rule.
+
+
+
+```sysml
+constraint def InLayerMemberKindRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`InLayerMemberKindRule`](ontology_invariants.md#inlayermemberkindrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`InLayerMemberKindRule`](ontology_invariants.md#inlayermemberkindrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`InLayerMemberKindRule`](ontology_invariants.md#inlayermemberkindrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`InLayerMemberKindRule`](ontology_invariants.md#inlayermemberkindrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`InLayerMemberKindRule`](ontology_invariants.md#inlayermemberkindrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"InLayer (SEI Layered Style) groups architectural components into a Layer without changing their containment tree: its source must be a LogicalComponent, SoftwareElement, or PhysicalElement."` | [`InLayerMemberKindRule`](ontology_invariants.md#inlayermemberkindrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"sourcesOf(inLayer)->forAll(conformsTo(LogicalComponent) or conformsTo(SoftwareElement) or conformsTo(PhysicalElement))"` | [`InLayerMemberKindRule`](ontology_invariants.md#inlayermemberkindrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -3541,8 +3791,8 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "SoftwareElement";
             attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "Software contains software. A software element containing a logical or physical one is realization, not containment — that is a refinement dependency.";
-            attribute predicateExpression = "downstream(composes)->forAll(construct == 'port' or construct == 'package' or conformsTo(SoftwareElement))";
+            attribute rationaleText = "Software contains software, and the SEI Module and C&C views never contain each other: a SoftwareModule contains modules, subprograms, algorithms, data models, or configuration artifacts (never runtime components); a SoftwareProcess contains threads or runtime components (never modules or subprograms); and a SoftwareThread never contains a process.";
+            attribute predicateExpression = "(not(conformsTo(SoftwareModule)) or downstream(composes)->forAll(construct == 'port' or construct == 'package' or conformsTo(SoftwareModule) or conformsTo(SoftwareSubprogram) or conformsTo(Algorithm) or conformsTo(DataModel) or conformsTo(ConfigurationArtifact))) and (not(conformsTo(SoftwareSubprogram)) or downstream(composes)->forAll(construct == 'port' or construct == 'package' or conformsTo(SoftwareSubprogram))) and (not(conformsTo(SoftwareComponent)) or downstream(composes)->forAll(construct == 'port' or construct == 'package' or conformsTo(SoftwareComponent))) and (not(conformsTo(SoftwareThread)) or downstream(composes)->forAll(construct == 'port' or construct == 'package' or not(conformsTo(SoftwareProcess)))) and downstream(composes)->forAll(construct == 'port' or construct == 'package' or conformsTo(SoftwareElement) or conformsTo(Algorithm) or conformsTo(DataModel) or conformsTo(ConfigurationArtifact))";
             constraint { true }
         }
         constraint def LogicalComponentPlacedRule :> MemoConsistencyRule {
@@ -3722,10 +3972,11 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute tailoring = RuleTailoringKind::methodology;
             attribute domain = RuleDomainKind::modelling;
             attribute obligation = RuleObligationKind::recommended;
-            attribute appliesTo = "PhysicalElement";
+            attribute appliesTo = "MemoPart";
+            attribute subjectCondition = "conformsTo(ProcessingNode) or conformsTo(MemoryDevice) or conformsTo(RuntimeEnvironment)";
             attribute severity = RuleSeverityKind::warning;
-            attribute rationaleText = "A processing node or memory device is part of a physical element, or hosted by one: the board it is mounted on. One that is neither is hardware the product never says it carries. A cloud server is hosted outside the product and is exempt.";
-            attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or not(conformsTo(ProcessingNode) or conformsTo(MemoryDevice)) or attributes.nodeKind == 'ProcessingNodeKind::cloudServer' or upstream(composes)->exists(conformsTo(PhysicalElement)) or downstream(hostedBy)->exists(conformsTo(PhysicalElement))";
+            attribute rationaleText = "A processing node or memory device is part of a physical element or hosted by one (except a cloud server); a runtime environment is deployed on a processing node or another runtime environment via DeployedOn. One that is neither is execution platform the product never says where it runs.";
+            attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or (conformsTo(RuntimeEnvironment) and downstream(deployedOn)->exists(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))) or ((conformsTo(ProcessingNode) or conformsTo(MemoryDevice)) and (attributes.nodeKind == 'ProcessingNodeKind::cloudServer' or upstream(composes)->exists(conformsTo(PhysicalElement)) or downstream(hostedBy)->exists(conformsTo(PhysicalElement))))";
             attribute fix = RuleFixKind::allocateTo;
             constraint { true }
         }
@@ -4014,6 +4265,84 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             constraint { true }
         }
         #EnforcesClause dependency from WorkflowOwnsNoStepsOutsideScenariosRule to iec62366_1::iec62366_1Clause5::iec62366_1Clause5_4;
+
+        // ─── AADL execution & binding invariants (SAE AS5506) ────────────────
+
+        constraint def SafetyThreadDeployedOnProcessorRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-124"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::medicalDevice;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "SoftwareThread";
+            attribute subjectCondition = "isDefinition != 'true' and construct == 'part' and (attributes.safetyClass == 'SafetyClassKind::B' or attributes.safetyClass == 'SafetyClassKind::C')";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A safety-critical software thread (IEC 62304 Class B or C) must be bound via DeployedOn to a ProcessingNode, directly, through stacked RuntimeEnvironments, or via its owning SoftwareProcess (SAE AS5506 §5.4, §11.3; ISO 14971).";
+            attribute predicateExpression = "downstream(deployedOn)->exists(conformsTo(ProcessingNode)) or upstream(composes)->exists(conformsTo(SoftwareProcess) and downstream(deployedOn)->exists(conformsTo(ProcessingNode)))";
+            attribute fix = RuleFixKind::allocateTo;
+            constraint { true }
+        }
+        #EnforcesClause dependency from SafetyThreadDeployedOnProcessorRule to iec62304::iec62304Clause5::iec62304Clause5_3::iec62304Clause5_3_1;
+
+        constraint def PeriodicThreadTimingBudgetRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-125"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "SoftwareThread";
+            attribute subjectCondition = "isDefinition != 'true' and construct == 'part' and (attributes.Dispatch_Protocol == 'Periodic' or attributes.Dispatch_Protocol == 'Supported_Dispatch_Protocols::Periodic' or attributes.Dispatch_Protocol == 'AADL_Project::Periodic' or attributes.Dispatch_Protocol == 'AADL_Project::Supported_Dispatch_Protocols::Periodic')";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A periodic software thread must state both Period and Deadline (SAE AS5506 §5.4, Appendix A.3) so real-time schedulability can be verified.";
+            attribute predicateExpression = "attributes.Period != '' and attributes.Deadline != ''";
+            constraint { true }
+        }
+
+        constraint def SoftwareComponentCategoryRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-126"; }
+            attribute tailoring = RuleTailoringKind::invariant;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "SoftwareComponent";
+            attribute severity = RuleSeverityKind::error;
+            attribute rationaleText = "A SoftwareComponent specializes AADL::Component and must carry a software AADL category (Process, Thread, ThreadGroup, Subprogram, SubprogramGroup, Data, or Abstract), never a hardware platform category such as Processor, Memory, Bus, Device, VirtualProcessor, or VirtualBus (SAE AS5506 §4.2, §5).";
+            attribute predicateExpression = "attributes.category == '' or attributes.category == 'Process' or attributes.category == 'Thread' or attributes.category == 'ThreadGroup' or attributes.category == 'Subprogram' or attributes.category == 'SubprogramGroup' or attributes.category == 'Data' or attributes.category == 'Abstract' or attributes.category == 'ComponentCategory::Process' or attributes.category == 'ComponentCategory::Thread' or attributes.category == 'ComponentCategory::ThreadGroup' or attributes.category == 'ComponentCategory::Subprogram' or attributes.category == 'ComponentCategory::SubprogramGroup' or attributes.category == 'ComponentCategory::Data' or attributes.category == 'ComponentCategory::Abstract' or attributes.category == 'AADL::ComponentCategory::Process' or attributes.category == 'AADL::ComponentCategory::Thread' or attributes.category == 'AADL::ComponentCategory::ThreadGroup' or attributes.category == 'AADL::ComponentCategory::Subprogram' or attributes.category == 'AADL::ComponentCategory::SubprogramGroup' or attributes.category == 'AADL::ComponentCategory::Data' or attributes.category == 'AADL::ComponentCategory::Abstract'";
+            constraint { true }
+        }
+
+        constraint def DeployedOnSourceRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-127"; }
+            attribute tailoring = RuleTailoringKind::invariant;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "Model";
+            attribute severity = RuleSeverityKind::error;
+            attribute rationaleText = "DeployedOn specializes AADL Actual_Processor_Binding (SAE AS5506 §11.3): its source must be a SoftwareComponent or RuntimeEnvironment.";
+            attribute predicateExpression = "sourcesOf(deployedOn)->forAll(conformsTo(SoftwareComponent) or conformsTo(RuntimeEnvironment))";
+            constraint { true }
+        }
+
+        constraint def DeployedOnTargetRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-128"; }
+            attribute tailoring = RuleTailoringKind::invariant;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "Model";
+            attribute severity = RuleSeverityKind::error;
+            attribute rationaleText = "DeployedOn specializes AADL Actual_Processor_Binding (SAE AS5506 §11.3): its target must be a RuntimeEnvironment or ProcessingNode.";
+            attribute predicateExpression = "targetsOf(deployedOn)->forAll(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))";
+            constraint { true }
+        }
+
+        constraint def InLayerMemberKindRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-129"; }
+            attribute tailoring = RuleTailoringKind::invariant;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "Model";
+            attribute severity = RuleSeverityKind::error;
+            attribute rationaleText = "InLayer (SEI Layered Style) groups architectural components into a Layer without changing their containment tree: its source must be a LogicalComponent, SoftwareElement, or PhysicalElement.";
+            attribute predicateExpression = "sourcesOf(inLayer)->forAll(conformsTo(LogicalComponent) or conformsTo(SoftwareElement) or conformsTo(PhysicalElement))";
+            constraint { true }
+        }
     }
 
     ```

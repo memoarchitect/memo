@@ -4,6 +4,7 @@
 # a SysIDE root marker. Include the canonical source tree explicitly so its
 # namespace-aligned source modules and the memo:: facade resolve as one model.
 include = [
+    "externals/sysmlv2-aadl/aadl.library",
     "src",
     # Extensions are ontology, not examples: reusable packages that specialize
     # the base and are selected by a methodology or a project binding. They

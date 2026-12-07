@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
@@ -61,7 +62,7 @@ test('manifest declares the four logical packages and content-owned init values'
     'standard-sysml-diagrams: ./examples/sysml-diagram-samples',
     'ros-mobile-robot: ./examples/ros-mobile-robot',
     'clinical: ./extensions/clinical',
-    'ros: ./extensions/ros',
+    'anatomy: ./extensions/anatomy',
   ]) assert.match(manifest, new RegExp(expected.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
 });
 
@@ -726,5 +727,46 @@ test('each architecture layer facade publicly imports exactly the packages in it
     assert.deepEqual(imported.map(([, , pkg]) => pkg).sort(), expected, `${name} imports its namespace`);
     assert.doesNotMatch(source.replace(/\/\/.*$/gm, ''), /\b(part|item|attribute|port|connection|action|constraint|enum)\s+def\b/,
       `${name} declares nothing of its own`);
+  }
+});
+
+test('external sysmlv2-aadl library carries verbatim upstream files (SHA-256), attribution, and licence', () => {
+  const base = join('externals', 'sysmlv2-aadl');
+  for (const required of [
+    join(base, '.project.json'),
+    join(base, '.meta.json'),
+    join(base, 'LICENSE.txt'),
+    join(base, 'LICENSES', 'CC-BY-ND-4.0.txt'),
+    join(base, 'NOTICE.md'),
+  ]) assert.equal(existsSync(join(root, required)), true, `missing ${required}`);
+  assert.equal(existsSync(join(root, base, 'local-compat.patch')), false, 'local-compat.patch must not ship');
+
+  assert.match(read(base, 'LICENSE.txt'), /Attribution-NoDerivatives 4\.0 International/);
+  assert.match(read(base, 'NOTICE.md'), /d7a4a8a9fdc8ad521f110e3a0137911ef5fa7572/);
+
+  const project = JSON.parse(read(base, '.project.json'));
+  assert.equal(project.name, 'sysmlv2-aadl');
+
+  // Exact upstream SHA-256 digests from Systems-Modeling/SysML-v2-AADL-Release
+  // @ d7a4a8a9fdc8ad521f110e3a0137911ef5fa7572 (CC BY-ND 4.0 verbatim check).
+  const expectedHashes = {
+    'AADL.sysml': '79a8715fd99450d5ee8549d3ba8282b8f04ff505399425d12cd7363e69bc0212',
+    'AADL_Project.sysml': '6801ecb0c269ad64b40aaa7a4e1287cd5a47b0ae18a4a6c6d40e71a3fa932acc',
+    'Base_Types.sysml': '80c4cc796509d782b66f59f1856686b0ebe7a8dcfa81d10f9e3baf833ba1d2da',
+    'Communication_Properties.sysml': '01be2b9e686623c05fc01d673dce201627184303bd1e7a21402572f1e5427b73',
+    'Data_Model.sysml': 'fb4bb8361292db9de45bb5b3f99cadfa14df92f5e0d5758dec17c81849c03e37',
+    'Deployment_Properties.sysml': '95a946d87a3eff61796ad2ff8ef4d267a2c7ba42efef64399cacf4f711f1d934',
+    'Memory_Properties.sysml': 'ed7e1bed47fa1a8157892c6e9aaa758b441409167b7cedfa3f3f81c044c30de8',
+    'Programming_Properties.sysml': '21550e4fdb4db10b0bb070314b955ba20319f6b1e90fd79a6ef976196d11ac04',
+    'Thread_Properties.sysml': '0c4440f8d6dba75a9e262d32a17f14b22983ff38f42cca3c6262a74bdaf604cc',
+    'Timing_Properties.sysml': 'c08ef66b7818d088cfcd3acbc1dab81e03b7c2f2a80c38be07934af676cc252e',
+    'behavior_properties.sysml': '6c6b24d9d7692ba78ed56df59ef20a4d3aa8b4aca165165cf9fe334729906565',
+  };
+  const actual = readdirSync(join(root, base, 'aadl.library')).filter(f => f.endsWith('.sysml')).sort();
+  assert.deepEqual(actual, Object.keys(expectedHashes).sort());
+  for (const [file, digest] of Object.entries(expectedHashes)) {
+    const bytes = readFileSync(join(root, base, 'aadl.library', file));
+    const sha = createHash('sha256').update(bytes).digest('hex');
+    assert.equal(sha, digest, `external AADL file ${file} must remain byte-for-byte verbatim upstream`);
   }
 });

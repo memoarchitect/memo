@@ -122,10 +122,10 @@ package memo_examples_gpca_pump_gpca_architecture {
     // flows were always written at package level.
     part gpcaSoftware : SoftwareSystem {
         @MemoIdentity { :>> providedId = "SWS-001"; }
+        doc /* Synchronous data-flow execution with AADL immediate port semantics (source specifies no timing). */
         attribute :>> lifecycleState = LifecycleStateKind::development;
         attribute :>> safetyClass = SafetyClassKind::C;
         attribute :>> complexity = ComplexityKind::high;
-        attribute :>> operatingSystem = "synchronous data-flow execution; AADL immediate port semantics (source specifies no timing)";
 
         in port portOpCmdIn : SoftwarePort {
             @MemoIdentity { :>> providedId = "PORT-01"; :>> label = "OP_CMD_IN"; }

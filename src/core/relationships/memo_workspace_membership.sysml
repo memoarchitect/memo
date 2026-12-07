@@ -59,6 +59,10 @@ package memo_core_relationships_workspace_membership {
     part membershipLogicalConnector : WorkspaceMembershipEntry { attribute :>> relation = "logicalConnector"; attribute :>> direction = WorkspaceMembershipKind::neither; }
     // Neither: independence is a claim about two channels, not a placement.
     part membershipIndependentOf : WorkspaceMembershipEntry { attribute :>> relation = "independentOf"; attribute :>> direction = WorkspaceMembershipKind::neither; }
+    // A logical architectural Layer follows the components placed in it.
+    part membershipInLayer : WorkspaceMembershipEntry { attribute :>> relation = "inLayer"; attribute :>> direction = WorkspaceMembershipKind::targetFollowsSource; }
+    // Neither: allowed-to-use is a layering contract between peer layers.
+    part membershipAllowedToUse : WorkspaceMembershipEntry { attribute :>> relation = "allowedToUse"; attribute :>> direction = WorkspaceMembershipKind::neither; }
     // A difficulty assessment follows its task.
     part membershipAssessesDifficulty : WorkspaceMembershipEntry { attribute :>> relation = "assessesDifficulty"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
     // Neither: a governing rule or standard applies to many elements and is placed by none.
@@ -85,8 +89,8 @@ package memo_core_relationships_workspace_membership {
     part membershipRealizedBy : WorkspaceMembershipEntry { attribute :>> relation = "realizedBy"; attribute :>> direction = WorkspaceMembershipKind::targetFollowsSource; }
     // A deployment unit follows the node it runs on.
     part membershipDeploysTo : WorkspaceMembershipEntry { attribute :>> relation = "deploysTo"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
-    // A runtime environment follows the node that provides it.
-    part membershipProvidesEnvironment : WorkspaceMembershipEntry { attribute :>> relation = "providesEnvironment"; attribute :>> direction = WorkspaceMembershipKind::targetFollowsSource; }
+    // A runtime component or environment follows the environment or node it is deployed on.
+    part membershipDeployedOn : WorkspaceMembershipEntry { attribute :>> relation = "deployedOn"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
     // A memory device follows the component bound to it.
     part membershipMemoryBinding : WorkspaceMembershipEntry { attribute :>> relation = "memoryBinding"; attribute :>> direction = WorkspaceMembershipKind::targetFollowsSource; }
     // A physical medium follows the exchange bound to it.

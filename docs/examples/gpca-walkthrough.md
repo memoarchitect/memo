@@ -163,9 +163,9 @@ elements. The views select and present those elements for a review question.
 | --- | --- | --- |
 | Operational | `IntendedUse`, `OperationalCapability`, `OperationalEntity`, `OperativeAction`, `OperativeScenario`, `OperationalUseCase`, `OperationalWorkflow`, `UseCase`, `UseContext`, `User` | [Operational](../ontology/operational.md) |
 | Functional | `BehaviorProperty`, `ComponentFunction`, `Contract`, `FunctionalFlow`, `ModeConfiguration`, `StateMachine`, `SystemFunction`, `TimingConstraint` | [Functional](../ontology/functional.md) |
-| Logical | `InterfaceItem`, `LogicalComponent`, `SensorPort`, `SoftwarePort`, `System` | [Logical](../ontology/logical.md) |
-| Implementation | `HardwareAssembly`, `PhysicalAssembly`, `SoftwareModule`, `SoftwareSystem` | [Implementation](../ontology/implementation.md) |
-| Realization | `PhysicalPort`, `ProcessingNode`, `SoftwareDeploymentUnit` | [Realization](../ontology/realization.md) |
+| Logical | `LogicalComponent`, `System` | [Logical](../ontology/logical.md) |
+| Implementation | `HardwareAssembly`, `InterfaceItem`, `PhysicalAssembly`, `PhysicalPort`, `SoftwareDataPort`, `SoftwareModule`, `SoftwarePort`, `SoftwareSystem` | [Implementation](../ontology/implementation.md) |
+| Realization | `MemoryDevice`, `ProcessingNode`, `RuntimeEnvironment`, `SoftwareDeploymentUnit` | [Realization](../ontology/realization.md) |
 | Requirements | `Need`, `NotificationSpec`, `Requirement`, `SystemConstant` | [Requirements](../ontology/requirements.md) |
 | Safety and risk | `Benefit`, `DetectionMethod`, `FMEAAction`, `FMEAWorksheet`, `FailureCause`, `FailureEffect`, `FailureMode`, `FaultTree`, `FaultTreeNode`, `Harm`, `Hazard`, `HazardCause`, `HazardousSituation`, `MinimalCutSet`, `OverallResidualRiskEvaluation`, `ReasonablyForeseeableMisuse`, `ResidualRisk`, `Risk`, `RiskControlMeasure`, `RiskMatrix`, `SafetyRelatedCharacteristic`, `SequenceOfEvents` | [Safety and risk](../ontology/safety-risk.md) |
 | Cybersecurity | `CyberHazard`, `CyberMitigation`, `CyberRisk`, `CybersecurityAsset`, `SecurityRequirement`, `Threat`, `TrustBoundary`, `Vulnerability` | [Cybersecurity](../ontology/cybersecurity.md) |

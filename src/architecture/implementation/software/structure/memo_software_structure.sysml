@@ -35,11 +35,11 @@ package memo_architecture_implementation_software_structure {
 
     part def SoftwareSystem specializes SoftwareElement {
         @MemoIdentity { :>> label = "Software system"; }
-        attribute operatingSystem : String;
     }
 
     // Module-view element (design responsibility). Runtime properties
-    // (period, WCET, scheduling) moved to SoftwareComponent.
+    // (period, deadline, execution time, scheduling) live on AADL::Thread
+    // through SoftwareThread in memo_architecture_implementation_software_runtime.
     // item / unit / package / library / code / firmware (IEC 62304). SOUP is
     // a type (SOUPSoftwareModule), not a value here.
     enum def ModuleKind {
@@ -61,8 +61,15 @@ package memo_architecture_implementation_software_structure {
         attribute namespacePath : String[0..1];
         attribute libraryVersion : String[0..1];
         attribute internallyDeveloped : Boolean[0..1];
-        attribute firmwareTarget : String[0..1];
         attribute updateMechanism : String[0..1];
+    }
+
+    // Callable sequential code unit (AADL Subprogram, SAE AS5506 §5.2),
+    // owned by the SoftwareModule that defines it. A SoftwareThread names the
+    // subprograms it calls via `ref part`, keeping module ownership separate
+    // from runtime call graphs.
+    part def SoftwareSubprogram specializes SoftwareElement, AADL::Subprogram {
+        @MemoIdentity { :>> label = "Software subprogram"; }
     }
 
     part def Algorithm specializes MemoPart {

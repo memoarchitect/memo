@@ -1,7 +1,8 @@
-// Focused example: embedded programmable device — the three software views
-// (module / runtime / deployment) on a minimal infusion pump.
-// SoftwareElement buildsInto SoftwareDeploymentUnit deploysTo ProcessingNode;
-// SoftwareComponent hostedBy ProcessingNode with scheduling properties.
+// Focused example: embedded programmable device — the SEI module and C&C
+// views in Implementation plus packaging and AADL execution-platform bindings
+// in Realization on a neutral infusion pump (MCU + CPU + FPGA, RTOS partition,
+// Linux, container, process/thread/subprogram/firmware, DeployedOn, BuildsInto,
+// DeploysTo, and ISO 14971 risk trace to the safety-critical control thread).
 package memo_examples_embedded_infusion_pump {
     private import memo::*;
     private import ScalarValues::*;
@@ -23,6 +24,11 @@ package memo_examples_embedded_infusion_pump {
             @MemoIdentity { :>> providedId = "EIP-SW-003"; :>> label = "Dose command unit"; }
             attribute :>> safetyClass = SafetyClassKind::C;
         }
+        // Callable sequential subprogram owned by its defining module (AADL Subprogram).
+        part subComputeDose : SoftwareSubprogram {
+            @MemoIdentity { :>> providedId = "EIP-SW-004"; :>> label = "Compute dose step"; }
+            attribute :>> safetyClass = SafetyClassKind::C;
+        }
     }
     part swMotorDriver : SoftwareModule {
         attribute :>> moduleKind = ModuleKind::unit;
@@ -30,52 +36,197 @@ package memo_examples_embedded_infusion_pump {
         attribute :>> implementationLanguage = "C";
         attribute :>> safetyClass = SafetyClassKind::C;
     }
+    part swUiApplication : SoftwareModule {
+        attribute :>> moduleKind = ModuleKind::'item';
+        @MemoIdentity { :>> providedId = "EIP-SW-005"; :>> label = "UI application module"; }
+        attribute :>> implementationLanguage = "C++";
+        attribute :>> safetyClass = SafetyClassKind::A;
+    }
+    part swFpgaInterlock : SoftwareModule {
+        attribute :>> moduleKind = ModuleKind::firmware;
+        @MemoIdentity { :>> providedId = "EIP-SW-006"; :>> label = "FPGA hardware interlock RTL"; }
+        attribute :>> implementationLanguage = "VHDL";
+        attribute :>> safetyClass = SafetyClassKind::C;
+    }
     #refinement dependency swMotorDriver to swInfusionControl;
 
-    // Runtime view.
-    part rtControlLoop : SoftwareComponent {
-        attribute :>> runtimeKind = RuntimeKind::task;
-        @MemoIdentity { :>> providedId = "EIP-RT-001"; :>> label = "Control loop task"; }
-        attribute :>> periodMs = 10 [milli*s];
-        attribute :>> deadlineMs = 10 [milli*s];
-        attribute :>> wcetMs = 2.5 [milli*s];
+    // Runtime (C&C) view — separate tree from modules, linked via #refinement and ref part.
+    part rtControlLoop : SoftwareThread {
+        @MemoIdentity { :>> providedId = "EIP-RT-001"; :>> label = "Control loop thread"; }
+        attribute :>> safetyClass = SafetyClassKind::C;
+        attribute :>> Dispatch_Protocol = AADL_Project::Supported_Dispatch_Protocols::Periodic as Thread_Properties::Dispatch_Protocol;
+        attribute :>> Period = 10 [milli*s];
+        attribute :>> Deadline = 10 [milli*s];
+        attribute :>> Execution_Time = 2500 [micro*s];
+        attribute :>> Priority = 90 as Thread_Properties::Priority;
         attribute :>> memoryBudget = 96 [mega*B];
-        attribute :>> schedulingPolicy = SchedulingPolicyKind::rateMonotonic;
         attribute :>> restartPolicy = "watchdog reset to safe state (pump stopped)";
-        attribute :>> faultContainment = "MPU-protected region; safe-state on overrun";
+        attribute :>> faultContainment = "MPU-protected RTOS partition; safe-state on overrun";
+        ref :>> calledSubprograms = (swInfusionControl.subComputeDose);
     }
     #refinement dependency rtControlLoop to swInfusionControl;
 
-    // Deployment view.
+    part fwBootloader : FirmwareComponent {
+        @MemoIdentity { :>> providedId = "EIP-RT-002"; :>> label = "Signed MCU bootloader"; }
+        attribute :>> firmwareKind = "bare-metal verified-boot supervisor";
+        attribute :>> safetyClass = SafetyClassKind::C;
+    }
+    part procUiService : SoftwareProcess {
+        @MemoIdentity { :>> providedId = "EIP-RT-003"; :>> label = "Clinician UI process"; }
+        attribute :>> addressSpaceIsolated = true;
+        attribute :>> safetyClass = SafetyClassKind::A;
+        part thrUiDisplay : SoftwareThread {
+            @MemoIdentity { :>> providedId = "EIP-RT-004"; :>> label = "Display refresh thread"; }
+            attribute :>> safetyClass = SafetyClassKind::A;
+            attribute :>> Dispatch_Protocol = AADL_Project::Supported_Dispatch_Protocols::Periodic as Thread_Properties::Dispatch_Protocol;
+            attribute :>> Period = 50 [milli*s];
+            attribute :>> Deadline = 50 [milli*s];
+            attribute :>> Execution_Time = 12 [milli*s];
+        }
+    }
+    #refinement dependency procUiService to swUiApplication;
+
+    // Realization: packaging (BuildsInto -> DeploysTo) and execution platform (DeployedOn).
     part duControlImage : SoftwareDeploymentUnit {
         @MemoIdentity { :>> providedId = "EIP-DU-001"; :>> label = "Control firmware image"; }
         attribute :>> unitKind = "signed firmware image";
         attribute :>> version = "3.1.0";
         attribute :>> integrityProtection = "signature verified by boot loader";
     }
+    part duUiContainerImage : ContainerImage {
+        @MemoIdentity { :>> providedId = "EIP-DU-002"; :>> label = "UI OCI container image"; }
+        attribute :>> unitKind = "OCI container image";
+        attribute :>> version = "3.1.0";
+        attribute :>> imageReference = "registry.example.com/pump-ui:3.1.0";
+        attribute :>> registry = "registry.example.com";
+        attribute :>> digest = "sha256:3c7a91de2b04";
+        attribute :>> baseImage = "alpine:3.20";
+        attribute :>> integrityProtection = "signed image digest";
+    }
+    part duFpgaBitstream : SoftwareDeploymentUnit {
+        @MemoIdentity { :>> providedId = "EIP-DU-003"; :>> label = "FPGA interlock bitstream"; }
+        attribute :>> unitKind = "signed FPGA bitstream";
+        attribute :>> version = "1.2.0";
+        attribute :>> integrityProtection = "authenticated configuration flash";
+    }
     part mcuSafety : ProcessingNode {
         @MemoIdentity { :>> providedId = "EIP-HW-001"; :>> label = "Safety MCU"; }
         attribute :>> nodeKind = ProcessingNodeKind::microcontroller;
         attribute :>> realTimeCapable = true;
         attribute :>> supportsContainerization = false;
+        part mcuSafetyFlash : MemoryDevice {
+            @MemoIdentity { :>> providedId = "EIP-MEM-001"; :>> label = "Safety MCU internal flash"; }
+            attribute :>> memoryKind = "ECC NOR flash";
+            attribute :>> capacityMB = 1 [mega*B];
+            attribute :>> nonVolatile = true;
+        }
     }
-    part rteBareMetal : RuntimeEnvironment {
-        @MemoIdentity { :>> providedId = "EIP-RTE-001"; :>> label = "Static RTOS"; }
+    part cpuHost : ProcessingNode {
+        @MemoIdentity { :>> providedId = "EIP-HW-002"; :>> label = "Application CPU"; }
+        attribute :>> nodeKind = ProcessingNodeKind::CPU;
+        attribute :>> realTimeCapable = false;
+        attribute :>> supportsContainerization = true;
+        part cpuHostRam : MemoryDevice {
+            @MemoIdentity { :>> providedId = "EIP-MEM-002"; :>> label = "Application CPU LPDDR4"; }
+            attribute :>> memoryKind = "LPDDR4";
+            attribute :>> capacityMB = 2048 [mega*B];
+            attribute :>> nonVolatile = false;
+        }
+    }
+    part fpgaSafety : ProcessingNode {
+        @MemoIdentity { :>> providedId = "EIP-HW-003"; :>> label = "Safety interlock FPGA"; }
+        attribute :>> nodeKind = ProcessingNodeKind::FPGA;
+        attribute :>> realTimeCapable = true;
+        attribute :>> supportsContainerization = false;
+    }
+    part rteBareMetal : RTOSPartition {
+        @MemoIdentity { :>> providedId = "EIP-RTE-001"; :>> label = "Static RTOS safety partition"; }
+        attribute :>> environmentKind = "RTOS partition";
         attribute :>> osOrRtos = "static-priority RTOS, no dynamic allocation";
+        attribute :>> timeWindowMs = 10 [milli*s];
+        attribute :>> isolationMechanism = "MPU spatial and temporal partition";
     }
+    part rteLinux : OperatingSystem {
+        @MemoIdentity { :>> providedId = "EIP-RTE-002"; :>> label = "Embedded Linux"; }
+        attribute :>> environmentKind = "OS";
+        attribute :>> osOrRtos = "Linux 6.6 LTS";
+        attribute :>> osFamily = "Linux";
+        attribute :>> osVersion = "6.6 LTS";
+        part linuxKernel : OperatingSystemKernel {
+            @MemoIdentity { :>> providedId = "EIP-RTE-004"; :>> label = "Embedded Linux kernel"; }
+            attribute :>> kernelKind = "Linux 6.6";
+            attribute :>> schedulingModel = "CFS + RT priorities";
+            attribute :>> isolationMechanisms = "namespaces, cgroups v2";
+            attribute :>> driverSupport = "display, touch, network";
+        }
+    }
+    part rteUiContainer : Container {
+        @MemoIdentity { :>> providedId = "EIP-RTE-003"; :>> label = "UI container"; }
+        attribute :>> environmentKind = "OCI container";
+        attribute :>> containerName = "pump-ui";
+        attribute :>> userSpace = "Alpine user space";
+        attribute :>> isolationProfile = "unprivileged namespace + cgroups";
+        ref :>> image = duUiContainerImage;
+    }
+
+    // SEI Layered Style: logical architectural layers grouping software modules
+    // and runtime elements without changing their ownership trees.
+    part layerApplication : Layer {
+        @MemoIdentity { :>> providedId = "EIP-LAY-001"; :>> label = "Application layer"; }
+        attribute :>> responsibility = "Infusion therapy control and clinician user interface.";
+        attribute :>> layerOrder = 1;
+        attribute :>> strict = true;
+    }
+    part layerHal : Layer {
+        @MemoIdentity { :>> providedId = "EIP-LAY-002"; :>> label = "Hardware abstraction layer"; }
+        attribute :>> responsibility = "Motor drive and FPGA interlock hardware drivers.";
+        attribute :>> layerOrder = 2;
+        attribute :>> strict = true;
+    }
+    connection : InLayer connect swInfusionControl to layerApplication;
+    connection : InLayer connect swUiApplication to layerApplication;
+    connection : InLayer connect swMotorDriver to layerHal;
+    connection : InLayer connect swFpgaInterlock to layerHal;
+    connection : AllowedToUse connect layerApplication to layerHal;
     allocation swInfusionControlBuild : BuildsInto allocate swInfusionControl to duControlImage;
+    allocation swMotorDriverBuild : BuildsInto allocate swMotorDriver to duControlImage;
+    allocation swUiApplicationBuild : BuildsInto allocate swUiApplication to duUiContainerImage;
+    allocation swFpgaInterlockBuild : BuildsInto allocate swFpgaInterlock to duFpgaBitstream;
     allocation duControlImageDeployment : DeploysTo allocate duControlImage to mcuSafety {
         attribute :>> deploymentKind = DeploymentKind::embedded;
     }
-    allocation : HostedBy allocate rtControlLoop to mcuSafety;
-    connection : ProvidesEnvironment connect mcuSafety to rteBareMetal;
+    allocation duUiContainerDeployment : DeploysTo allocate duUiContainerImage to cpuHost {
+        attribute :>> deploymentKind = DeploymentKind::containerized;
+    }
+    allocation duFpgaBitstreamDeployment : DeploysTo allocate duFpgaBitstream to fpgaSafety {
+        attribute :>> deploymentKind = DeploymentKind::embedded;
+    }
+    allocation rteBareMetalOnMcu : DeployedOn allocate rteBareMetal to mcuSafety;
+    allocation rtControlLoopOnRtos : DeployedOn allocate rtControlLoop to rteBareMetal;
+    allocation fwBootloaderOnMcu : DeployedOn allocate fwBootloader to mcuSafety;
+    allocation rteLinuxOnCpu : DeployedOn allocate rteLinux to cpuHost;
+    allocation rteUiContainerOnLinux : DeployedOn allocate rteUiContainer to rteLinux;
+    allocation procUiServiceOnContainer : DeployedOn allocate procUiService to rteUiContainer;
+    allocation rtControlLoopMemory : MemoryBinding allocate rtControlLoop to mcuSafety.mcuSafetyFlash;
+
+    // ISO 14971 safety trace to the safety-critical control thread.
+    item hazMissedControlDeadline : Hazard {
+        @MemoIdentity { :>> providedId = "EIP-HAZ-001"; :>> label = "Uncontrolled infusion rate on missed control deadline"; }
+        attribute :>> hazardType = HazardTypeKind::drugDeliveryError;
+    }
+    part rcmControlLoopDeadline : RiskControlMeasure {
+        @MemoIdentity { :>> providedId = "EIP-RCM-001"; :>> label = "Bounded periodic control loop in isolated RTOS partition"; }
+        attribute :>> controlKind = RiskControlKind::protectiveMeasure;
+    }
+    connection : Mitigates connect rcmControlLoopDeadline to hazMissedControlDeadline;
+    connection : ControlImplementedBy connect rcmControlLoopDeadline to rtControlLoop;
     // The deadline as a requirement a tool can check: a typed `require constraint` beside the statement.
     requirement reqControlLoopDeadline : Requirement {
         attribute :>> requirementType = RequirementTypeKind::system;
         @MemoIdentity { :>> providedId = "EIP-REQ-A10"; :>> label = "Control loop within deadline"; }
         doc /* The control loop shall finish each cycle within 10 ms. */
         attribute :>> status = ElementStatusKind::draft;
-        require constraint withinDeadline { rtControlLoop.wcetMs <= 10 [milli*s] }
+        require constraint withinDeadline { rtControlLoop.Execution_Time <= 10 [milli*s] }
     }
     satisfy reqControlLoopDeadline by rtControlLoop;
     verification vcControlLoopDeadline : VerificationCase {
@@ -85,7 +236,7 @@ package memo_examples_embedded_infusion_pump {
         attribute :>> testLevel = TestLevelKind::unit;
         attribute :>> testEnvironment = TestEnvironmentKind::bench;
         attribute :>> worstCaseCondition = "all three pump channels active with the display refreshing";
-        assert constraint wcetWithinBudget { rtControlLoop.wcetMs <= rtControlLoop.deadlineMs }
+        assert constraint wcetWithinBudget { rtControlLoop.Execution_Time <= rtControlLoop.Deadline }
         subject verified : Base::Anything[*] = (rtControlLoop);
     }
     // Illustrative: authored for this example, not the record of a real analysis.

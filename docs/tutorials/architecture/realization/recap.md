@@ -70,7 +70,8 @@ package layer_realization {
         attribute :>> osOrRtos = "Real-time kernel 10.6.2";
         attribute :>> providedServices = "Fixed-priority scheduling, timers, message queues";
     }
-    connection : ProvidesEnvironment connect mcu to kernelRuntime;
+    allocation : DeployedOn allocate kernelRuntime to mcu;
+    allocation : DeployedOn allocate firmware.measurementTask to kernelRuntime;
     allocation : MemoryBinding allocate firmware.measurementTask to mcu.sram {
         attribute :>> bindingKind = "Stack and data";
     }

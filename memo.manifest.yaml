@@ -22,8 +22,6 @@ extensions:
   template: ./extensions/template
   clinical: ./extensions/clinical
   anatomy: ./extensions/anatomy
-  aadl: ./extensions/aadl
-  cloud: ./extensions/cloud
-  container: ./extensions/container
-  messaging: ./extensions/messaging
-  ros: ./extensions/ros
+# External upstream SysML v2 libraries kept separate from `src/` (own KPAR and licence).
+externals:
+  sysmlv2-aadl: ./externals/sysmlv2-aadl/aadl.library

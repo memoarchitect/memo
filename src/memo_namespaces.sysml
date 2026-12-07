@@ -26,12 +26,13 @@ package memo {
     public import memo_assurance_requirements::*;
     public import memo_architecture_functional_functions::*;
     public import memo_architecture_logical_structure::*;
-    public import memo_architecture_logical_interfaces::*;
     public import memo_architecture_functional_behavior::*;
     public import memo_architecture_implementation_software_structure::*;
     public import memo_architecture_implementation_software_runtime::*;
+    public import memo_architecture_implementation_software_interfaces::*;
     public import memo_architecture_realization_deployment::*;
     public import memo_architecture_implementation_hardware_structure::*;
+    public import memo_architecture_implementation_hardware_interfaces::*;
     public import memo_architecture_functional_constraints::*;
     public import memo_assurance_safety_risk::*;
     public import memo_assurance_cybersecurity::*;
@@ -107,6 +108,7 @@ package memo {
     alias artifacts for memo_namespace_artifacts;
     alias core for memo_namespace_core;
     alias methodology for memo_namespace_methodology;
+    alias middleware for memo_namespace_middleware;
     alias rules for memo_namespace_rules;
     alias viewpoints for memo_namespace_viewpoints;
 }
@@ -204,6 +206,10 @@ package memo_namespace_architecture_hardware_fluidic {
     public import memo_architecture_implementation_hardware_fluidic::*;
 }
 
+package memo_namespace_architecture_hardware_interfaces {
+    public import memo_architecture_implementation_hardware_interfaces::*;
+}
+
 package memo_namespace_architecture_hardware_optical {
     public import memo_architecture_implementation_hardware_optical::*;
 }
@@ -239,18 +245,19 @@ package memo_namespace_architecture {
         alias functions for memo_namespace_architecture_functions;
     }
     package logical {
-        alias interfaces for memo_namespace_architecture_interfaces;
         alias structure for memo_namespace_architecture_logical_structure;
     }
     package implementation {
         package software {
             alias structure for memo_namespace_architecture_software_structure;
             alias runtime for memo_namespace_architecture_software_runtime;
+            alias interfaces for memo_namespace_architecture_software_interfaces;
         }
         package hardware {
             alias common for memo_namespace_architecture_hardware_common;
             alias structure for memo_namespace_architecture_hardware_structure;
             alias electrical for memo_namespace_architecture_hardware_electrical;
+            alias interfaces for memo_namespace_architecture_hardware_interfaces;
             alias mechanical for memo_namespace_architecture_hardware_mechanical;
             alias fluidic for memo_namespace_architecture_hardware_fluidic;
             alias optical for memo_namespace_architecture_hardware_optical;
@@ -361,8 +368,8 @@ package memo_namespace_architecture_hardware_structure {
     public import memo_architecture_implementation_hardware_structure::*;
 }
 
-package memo_namespace_architecture_interfaces {
-    public import memo_architecture_logical_interfaces::*;
+package memo_namespace_architecture_software_interfaces {
+    public import memo_architecture_implementation_software_interfaces::*;
 }
 
 package memo_namespace_architecture_logical_structure {
@@ -709,4 +716,20 @@ package memo_namespace_viewpoints_ui_layout_screen_layout_view {
 
 package memo_namespace_viewpoints_verification_verification_coverage_view {
     public import memo_viewpoints_verification_views_verification_coverage_view::*;
+}
+
+// Opt-in middleware & robotics packages: part of the MEMO ontology under
+// `memo::middleware`, NOT publicly re-exported by `memo::*` so projects that do
+// not use messaging or ROS 2 stay unaffected unless they import them explicitly.
+package memo_namespace_middleware {
+    alias messaging for memo_namespace_middleware_messaging;
+    alias ros for memo_namespace_middleware_ros;
+}
+
+package memo_namespace_middleware_messaging {
+    public import memo_middleware_messaging::*;
+}
+
+package memo_namespace_middleware_ros {
+    public import memo_middleware_ros::*;
 }

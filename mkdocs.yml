@@ -90,6 +90,7 @@ nav:
           - Logical: ontology/logical.md
           - Implementation: ontology/implementation.md
           - Realization: ontology/realization.md
+          - Implementation or Realization?: ontology/implementation-vs-realization.md
       - Assurance:
           - ontology/assurance/index.md
           - Requirements: ontology/requirements.md
@@ -104,15 +105,13 @@ nav:
           - Viewpoints: reference/areas/viewpoints.md
           - Methodology: reference/areas/methodology.md
           - Rules: reference/areas/rules.md
+      - Middleware:
+          - Messaging: ontology/middleware/messaging.md
+          - ROS 2: ontology/middleware/ros.md
       - Extensions:
           - ontology/extensions/index.md
           - Clinical: ontology/extensions/clinical.md
           - Anatomy: ontology/extensions/anatomy.md
-          - AADL: ontology/extensions/aadl.md
-          - Cloud: ontology/extensions/cloud.md
-          - Containers: ontology/extensions/container.md
-          - Messaging: ontology/extensions/messaging.md
-          - ROS 2: ontology/extensions/ros.md
           - Create an extension: ontology/extensions/authoring.md
   - Reference:
       - Source layout: reference/index.md
@@ -147,18 +146,19 @@ nav:
                   - "memo_architecture_functional_functions": sysml-api/architecture/functional/functions/memo_functions.md
                   - "memo_architecture_functional": sysml-api/architecture/functional/memo_architecture_functional.md
               - "Architecture — Logical":
-                  - "memo_architecture_logical_interfaces": sysml-api/architecture/logical/interfaces/memo_interfaces.md
                   - "memo_architecture_logical": sysml-api/architecture/logical/memo_architecture_logical.md
                   - "memo_architecture_logical_structure": sysml-api/architecture/logical/structure/memo_logical_structure.md
               - "Architecture — Implementation":
                   - "memo_architecture_implementation_hardware_common": sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md
                   - "memo_architecture_implementation_hardware_electrical": sysml-api/architecture/implementation/hardware/electrical/memo_hardware_electrical.md
                   - "memo_architecture_implementation_hardware_fluidic": sysml-api/architecture/implementation/hardware/fluidic/memo_hardware_fluidic.md
+                  - "memo_architecture_implementation_hardware_interfaces": sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md
                   - "memo_architecture_implementation_hardware_mechanical": sysml-api/architecture/implementation/hardware/mechanical/memo_hardware_mechanical.md
                   - "memo_architecture_implementation_hardware_optical": sysml-api/architecture/implementation/hardware/optical/memo_hardware_optical.md
                   - "memo_architecture_implementation_hardware_sensing": sysml-api/architecture/implementation/hardware/sensing/memo_hardware_sensing.md
                   - "memo_architecture_implementation_hardware_structure": sysml-api/architecture/implementation/hardware/structure/memo_hardware_structure.md
                   - "memo_architecture_implementation": sysml-api/architecture/implementation/memo_architecture_implementation.md
+                  - "memo_architecture_implementation_software_interfaces": sysml-api/architecture/implementation/software/interfaces/memo_software_interfaces.md
                   - "memo_architecture_implementation_software_runtime": sysml-api/architecture/implementation/software/runtime/memo_software_runtime.md
                   - "memo_architecture_implementation_software_structure": sysml-api/architecture/implementation/software/structure/memo_software_structure.md
                   - "memo_architecture_implementation_ui": sysml-api/architecture/implementation/ui/memo_ui.md
@@ -275,6 +275,10 @@ nav:
                   - "memo_rules_quantitative": sysml-api/rules/quantitative/quantitative_rules.md
               - "Foundations — Root namespace":
                   - "memo": sysml-api/memo_namespaces.md
+              - "Middleware — Messaging":
+                  - "memo_middleware_messaging": sysml-api/middleware/messaging/memo_middleware_messaging.md
+              - "Middleware — ROS 2":
+                  - "memo_middleware_ros": sysml-api/middleware/ros/memo_middleware_ros.md
               - "Extensions — Clinical":
                   - "memo_extension_clinical": sysml-api/extensions/clinical/src/clinical_extension.md
                   - "memo_extension_clinical_procedures": sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md
@@ -283,18 +287,6 @@ nav:
                   - "memo_extension_anatomy_presets": sysml-api/extensions/anatomy/src/presets/memo_extension_anatomy_presets.md
                   - "memo_extension_anatomy_selector": sysml-api/extensions/anatomy/src/selector/memo_extension_anatomy_selector.md
                   - "memo_extension_anatomy_vocabulary": sysml-api/extensions/anatomy/src/vocabulary/memo_extension_anatomy_vocabulary.md
-              - "Extensions — AADL":
-                  - "memo_extension_aadl": sysml-api/extensions/aadl/src/aadl_extension.md
-                  - "memo_extension_aadl_correspondence": sysml-api/extensions/aadl/src/correspondence/memo_aadl_correspondence.md
-                  - "memo_extension_aadl_runtime": sysml-api/extensions/aadl/src/runtime/memo_aadl_runtime.md
-              - "Extensions — Cloud":
-                  - "memo_extension_cloud": sysml-api/extensions/cloud/src/cloud_extension.md
-              - "Extensions — Containers":
-                  - "memo_extension_container": sysml-api/extensions/container/src/container_extension.md
-              - "Extensions — Messaging":
-                  - "memo_extension_messaging": sysml-api/extensions/messaging/src/messaging_extension.md
-              - "Extensions — ROS 2":
-                  - "memo_extension_ros": sysml-api/extensions/ros/src/ros_extension.md
           # api-source-pages:end
   - How-to Guides:
       - how-to/index.md

@@ -8,15 +8,22 @@ Realization · [Read the guide](../../../../ontology/realization.md)
 [Table notation](../../../index.md#how-to-read-a-definition)
 
 - [`SoftwareDeploymentUnit`](#softwaredeploymentunit)
+- [`ContainerImage`](#containerimage)
 - [`RuntimeEnvironment`](#runtimeenvironment)
+- [`OperatingSystemKernel`](#operatingsystemkernel)
+- [`OperatingSystem`](#operatingsystem)
+- [`RTOSPartition`](#rtospartition)
+- [`Hypervisor`](#hypervisor)
+- [`ContainerRuntime`](#containerruntime)
+- [`Container`](#container)
 - [`BuildsInto`](#buildsinto)
 - [`BuildsIntoMetadata`](#buildsintometadata)
 - [`RealizedBy`](#realizedby)
 - [`RealizedByMetadata`](#realizedbymetadata)
 - [`DeploysTo`](#deploysto)
 - [`DeploysToMetadata`](#deploystometadata)
-- [`ProvidesEnvironment`](#providesenvironment)
-- [`ProvidesEnvironmentMetadata`](#providesenvironmentmetadata)
+- [`DeployedOn`](#deployedon)
+- [`DeployedOnMetadata`](#deployedonmetadata)
 - [`MemoryBinding`](#memorybinding)
 - [`MemoryBindingMetadata`](#memorybindingmetadata)
 - [`ConnectionBinding`](#connectionbinding)
@@ -63,7 +70,7 @@ part def SoftwareDeploymentUnit specializes MemoPart
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -75,21 +82,70 @@ part def SoftwareDeploymentUnit specializes MemoPart
 
 
 
-## RuntimeEnvironment
+## ContainerImage
 
-The runtime or operating-system services available on an execution node.
+An OCI container image identified by its image reference, registry, digest and base image.
 
-[How to use RuntimeEnvironment](../../../../ontology/realization.md#runtimeenvironment)
+[How to use ContainerImage](../../../../ontology/realization.md#containerimage)
 
 ```sysml
-part def RuntimeEnvironment specializes MemoPart
+part def ContainerImage specializes SoftwareDeploymentUnit
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+| Specializes | [`SoftwareDeploymentUnit`](memo_deployment.md#softwaredeploymentunit) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `imageReference` | attribute | `String` | `1` | — | [`ContainerImage`](memo_deployment.md#containerimage) |
+| `registry` | attribute | `String` | `1` | — | [`ContainerImage`](memo_deployment.md#containerimage) |
+| `digest` | attribute | `String` | `1` | — | [`ContainerImage`](memo_deployment.md#containerimage) |
+| `baseImage` | attribute | `String` | `1` | — | [`ContainerImage`](memo_deployment.md#containerimage) |
+
+### Inherited MEMO features
+
+??? info "Show 13 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `unitKind` | attribute | `String` | `1` | — | [`SoftwareDeploymentUnit`](memo_deployment.md#softwaredeploymentunit) |
+    | `version` | attribute | `String` | `1` | — | [`SoftwareDeploymentUnit`](memo_deployment.md#softwaredeploymentunit) |
+    | `integrityProtection` | attribute | `String` | `1` | — | [`SoftwareDeploymentUnit`](memo_deployment.md#softwaredeploymentunit) |
+    | `installationMechanism` | attribute | `String` | `1` | — | [`SoftwareDeploymentUnit`](memo_deployment.md#softwaredeploymentunit) |
+
+
+
+## RuntimeEnvironment
+
+An execution environment (`AADL::VirtualProcessor`) stacked recursively via `DeployedOn`.
+
+[How to use RuntimeEnvironment](../../../../ontology/realization.md#runtimeenvironment)
+
+```sysml
+part def RuntimeEnvironment specializes MemoPart, AADL::VirtualProcessor
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`MemoPart`](../../../core/common/memo_common.md#memopart), `AADL::VirtualProcessor` |
 
 
 
@@ -108,7 +164,7 @@ part def RuntimeEnvironment specializes MemoPart
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -117,6 +173,293 @@ part def RuntimeEnvironment specializes MemoPart
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+
+
+
+## OperatingSystemKernel
+
+A shared or dedicated OS kernel providing scheduling, namespaces, cgroups and drivers.
+
+[How to use OperatingSystemKernel](../../../../ontology/realization.md#operatingsystemkernel)
+
+```sysml
+part def OperatingSystemKernel specializes RuntimeEnvironment
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `kernelKind` | attribute | `String` | `1` | — | [`OperatingSystemKernel`](memo_deployment.md#operatingsystemkernel) |
+| `schedulingModel` | attribute | `String` | `1` | — | [`OperatingSystemKernel`](memo_deployment.md#operatingsystemkernel) |
+| `isolationMechanisms` | attribute | `String` | `1` | — | [`OperatingSystemKernel`](memo_deployment.md#operatingsystemkernel) |
+| `driverSupport` | attribute | `String` | `1` | — | [`OperatingSystemKernel`](memo_deployment.md#operatingsystemkernel) |
+
+### Inherited MEMO features
+
+??? info "Show 13 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `environmentKind` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `osOrRtos` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `providedServices` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `certificationEvidence` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+
+
+
+## OperatingSystem
+
+A host or guest operating system (Linux, QNX, VxWorks, FreeRTOS) owning an optional kernel.
+
+[How to use OperatingSystem](../../../../ontology/realization.md#operatingsystem)
+
+```sysml
+part def OperatingSystem specializes RuntimeEnvironment
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `osFamily` | attribute | `String` | `1` | — | [`OperatingSystem`](memo_deployment.md#operatingsystem) |
+| `osVersion` | attribute | `String` | `1` | — | [`OperatingSystem`](memo_deployment.md#operatingsystem) |
+| `kernel` | part | [`OperatingSystemKernel`](memo_deployment.md#operatingsystemkernel) | `0..1` | — | [`OperatingSystem`](memo_deployment.md#operatingsystem) |
+
+### Inherited MEMO features
+
+??? info "Show 13 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `environmentKind` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `osOrRtos` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `providedServices` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `certificationEvidence` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+
+
+
+## RTOSPartition
+
+A time- and space-partitioned RTOS execution environment (e.g. ARINC 653 or MPU partition).
+
+[How to use RTOSPartition](../../../../ontology/realization.md#rtospartition)
+
+```sysml
+part def RTOSPartition specializes RuntimeEnvironment
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `timeWindowMs` | attribute | `DurationValue` | `1` | — | [`RTOSPartition`](memo_deployment.md#rtospartition) |
+| `isolationMechanism` | attribute | `String` | `1` | — | [`RTOSPartition`](memo_deployment.md#rtospartition) |
+
+### Inherited MEMO features
+
+??? info "Show 13 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `environmentKind` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `osOrRtos` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `providedServices` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `certificationEvidence` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+
+
+
+## Hypervisor
+
+A virtualization hypervisor hosting guest operating systems or isolated partitions.
+
+[How to use Hypervisor](../../../../ontology/realization.md#hypervisor)
+
+```sysml
+part def Hypervisor specializes RuntimeEnvironment
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `hypervisorKind` | attribute | `String` | `1` | — | [`Hypervisor`](memo_deployment.md#hypervisor) |
+| `virtualizationType` | attribute | `String` | `1` | — | [`Hypervisor`](memo_deployment.md#hypervisor) |
+
+### Inherited MEMO features
+
+??? info "Show 13 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `environmentKind` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `osOrRtos` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `providedServices` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `certificationEvidence` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+
+
+
+## ContainerRuntime
+
+A container daemon or orchestrator runtime (Docker, containerd, CRI-O, Kubernetes).
+
+[How to use ContainerRuntime](../../../../ontology/realization.md#containerruntime)
+
+```sysml
+part def ContainerRuntime specializes RuntimeEnvironment
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `orchestrationPlatform` | attribute | `String` | `1` | — | [`ContainerRuntime`](memo_deployment.md#containerruntime) |
+| `runtimeEngine` | attribute | `String` | `1` | — | [`ContainerRuntime`](memo_deployment.md#containerruntime) |
+
+### Inherited MEMO features
+
+??? info "Show 13 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `environmentKind` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `osOrRtos` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `providedServices` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `certificationEvidence` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+
+
+
+## Container
+
+A running OCI container instance with its isolated user space and image reference.
+
+[How to use Container](../../../../ontology/realization.md#container)
+
+```sysml
+part def Container specializes RuntimeEnvironment
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `containerName` | attribute | `String` | `1` | — | [`Container`](memo_deployment.md#container) |
+| `userSpace` | attribute | `String` | `1` | — | [`Container`](memo_deployment.md#container) |
+| `isolationProfile` | attribute | `String` | `1` | — | [`Container`](memo_deployment.md#container) |
+| `image` | ref part | [`ContainerImage`](memo_deployment.md#containerimage) | `0..1` | — | [`Container`](memo_deployment.md#container) |
+
+### Inherited MEMO features
+
+??? info "Show 13 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `environmentKind` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `osOrRtos` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `providedServices` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `certificationEvidence` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
 
 
 
@@ -313,21 +656,21 @@ metadata def <deploysTo> DeploysToMetadata :> SemanticMetadata
 
 
 
-## ProvidesEnvironment
+## DeployedOn
 
-Typed relationship from `ProcessingNode` to `RuntimeEnvironment`.
+Typed relationship from `Component` to `Component`.
 
 
 
 ```sysml
-connection def ProvidesEnvironment :> MemoRelationship
+allocation def DeployedOn :> MemoRelationship, Deployment_Properties::Actual_Processor_Binding
 ```
 
 | Property | Value |
 | --- | --- |
-| Kind | `connection def` |
+| Kind | `allocation def` |
 | Abstract | No |
-| Specializes | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+| Specializes | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship), `Deployment_Properties::Actual_Processor_Binding` |
 
 
 
@@ -335,8 +678,7 @@ connection def ProvidesEnvironment :> MemoRelationship
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `node` | end | [`ProcessingNode`](../physical/memo_physical_architecture.md#processingnode) | `1` | — | [`ProvidesEnvironment`](memo_deployment.md#providesenvironment) |
-| `environment` | end | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) | `1` | — | [`ProvidesEnvironment`](memo_deployment.md#providesenvironment) |
+| `part` | end | `inferred by SysML` | `1` | — | [`DeployedOn`](memo_deployment.md#deployedon) |
 
 ### Inherited MEMO features
 
@@ -355,14 +697,14 @@ connection def ProvidesEnvironment :> MemoRelationship
 
 
 
-## ProvidesEnvironmentMetadata
+## DeployedOnMetadata
 
-Provides environment metadata definition specializing `SemanticMetadata`.
+Deployed on metadata definition specializing `SemanticMetadata`.
 
 
 
 ```sysml
-metadata def <providesEnvironment> ProvidesEnvironmentMetadata :> SemanticMetadata
+metadata def <deployedOn> DeployedOnMetadata :> SemanticMetadata
 ```
 
 | Property | Value |
@@ -379,19 +721,19 @@ metadata def <providesEnvironment> ProvidesEnvironmentMetadata :> SemanticMetada
 
 ## MemoryBinding
 
-AADL `actual_memory_binding`. Which memory a software component's code and data occupy — what makes a memory budget a claim about a device rather than a string.
+AADL `Actual_Memory_Binding` (SAE AS5506 §11.3). Which memory a software component's code and data occupy — what makes a memory budget a claim about a device rather than a string.
 
 
 
 ```sysml
-allocation def MemoryBinding :> MemoRelationship, Allocations::Allocation
+allocation def MemoryBinding :> MemoRelationship, Deployment_Properties::Actual_Memory_Binding
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `allocation def` |
 | Abstract | No |
-| Specializes | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship), `Allocations::Allocation` |
+| Specializes | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship), `Deployment_Properties::Actual_Memory_Binding` |
 
 
 
@@ -400,8 +742,7 @@ allocation def MemoryBinding :> MemoRelationship, Allocations::Allocation
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `bindingKind` | attribute | `String` | `1` | — | [`MemoryBinding`](memo_deployment.md#memorybinding) |
-| `boundComponent` | end | [`SoftwareComponent`](../../implementation/software/runtime/memo_software_runtime.md#softwarecomponent) | `1` | — | [`MemoryBinding`](memo_deployment.md#memorybinding) |
-| `memory` | end | [`MemoryDevice`](../physical/memo_physical_architecture.md#memorydevice) | `1` | — | [`MemoryBinding`](memo_deployment.md#memorybinding) |
+| `part` | end | `inferred by SysML` | `1` | — | [`MemoryBinding`](memo_deployment.md#memorybinding) |
 
 ### Inherited MEMO features
 
@@ -444,7 +785,7 @@ metadata def <memoryBinding> MemoryBindingMetadata :> SemanticMetadata
 
 ## ConnectionBinding
 
-AADL `actual_connection_binding`. Which physical thing carries an interface: a network medium under a component exchange, a cable or harness under a hardware `Interface`, a connector, a tube.…
+Corresponds to AADL `Deployment_Properties::Actual_Connection_Binding` (SAE AS5506 §11.3), kept MEMO-only because the upstream library types its `cnx` end as `AADL::Component` whereas MEMO binds a `MemoInterface` (ComponentExchange or PhysicalInterface) to a `PhysicalComponent…
 
 
 
@@ -566,7 +907,7 @@ part def FlowSpecification specializes MemoPart
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -614,7 +955,7 @@ part def EndToEndFlow specializes MemoPart
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -693,7 +1034,7 @@ metadata def <flowComprisesSpec> FlowComprisesSpecMetadata :> SemanticMetadata
 
 ## FlowTraversesBinding
 
-Typed relationship from `EndToEndFlow` to `SoftwareDeploymentUnit`.
+Typed relationship from `EndToEndFlow` to `any element`.
 
 
 
@@ -714,7 +1055,7 @@ allocation def FlowTraversesBinding :> MemoRelationship, Allocations::Allocation
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `endToEndFlow` | end | [`EndToEndFlow`](memo_deployment.md#endtoendflow) | `1` | — | [`FlowTraversesBinding`](memo_deployment.md#flowtraversesbinding) |
-| `deploymentUnit` | end | [`SoftwareDeploymentUnit`](memo_deployment.md#softwaredeploymentunit) | `1` | — | [`FlowTraversesBinding`](memo_deployment.md#flowtraversesbinding) |
+| `bindingTarget` | end | `inferred by SysML` | `1` | — | [`FlowTraversesBinding`](memo_deployment.md#flowtraversesbinding) |
 
 ### Inherited MEMO features
 
@@ -778,7 +1119,7 @@ Public namespace: `memo::architecture::realization::deployment`. Declared packag
     | private | `memo_architecture_realization_physical::*` |
     | private | `memo_architecture_functional_functions::*` |
     | private | `memo_architecture_logical_structure::*` |
-    | private | `memo_architecture_logical_interfaces::*` |
+    | private | `memo_architecture_implementation_software_interfaces::*` |
 
 ??? code "architecture/realization/deployment/memo_deployment.sysml"
 
@@ -809,7 +1150,7 @@ Public namespace: `memo::architecture::realization::deployment`. Declared packag
         private import memo_architecture_realization_physical::*;
         private import memo_architecture_functional_functions::*;
         private import memo_architecture_logical_structure::*;
-        private import memo_architecture_logical_interfaces::*;                   // ComponentExchange
+        private import memo_architecture_implementation_software_interfaces::*;    // ComponentExchange
 
         part def SoftwareDeploymentUnit specializes MemoPart {
             @MemoIdentity { :>> label = "Software deployment unit"; }
@@ -819,12 +1160,82 @@ Public namespace: `memo::architecture::realization::deployment`. Declared packag
             attribute installationMechanism : String;
         }
 
-        part def RuntimeEnvironment specializes MemoPart {
+        // OCI container image — a reproducible packaged deployment artifact built
+        // from software modules (`BuildsInto`) and deployed to a node (`DeploysTo`).
+        part def ContainerImage specializes SoftwareDeploymentUnit {
+            @MemoIdentity { :>> label = "Container image"; }
+            // Pullable reference, e.g. "registry.example.com/screening:1.4.0".
+            attribute imageReference : String;
+            attribute registry : String;
+            // Content digest supporting DHF reproducibility arguments.
+            attribute digest : String;
+            attribute baseImage : String;
+        }
+
+        // Execution environment (OS, kernel, hypervisor, ARINC 653 / RTOS partition,
+        // container runtime, or container), specializing AADL::VirtualProcessor
+        // (SAE AS5506 §6.2). Stacked recursively via DeployedOn onto another
+        // RuntimeEnvironment or a ProcessingNode.
+        part def RuntimeEnvironment specializes MemoPart, AADL::VirtualProcessor {
             @MemoIdentity { :>> label = "Runtime environment"; }
             attribute environmentKind : String;
             attribute osOrRtos : String;
             attribute providedServices : String;
             attribute certificationEvidence : String;
+        }
+
+        // Shared or dedicated OS kernel providing scheduling, namespaces, cgroups,
+        // memory isolation, and device drivers underneath host OS processes and
+        // containers.
+        part def OperatingSystemKernel specializes RuntimeEnvironment {
+            @MemoIdentity { :>> label = "Operating system kernel"; }
+            attribute kernelKind : String;
+            attribute schedulingModel : String;
+            attribute isolationMechanisms : String;
+            attribute driverSupport : String;
+        }
+
+        // Host or guest operating system (Linux, QNX, VxWorks, FreeRTOS) providing
+        // process management and optional nested kernel.
+        part def OperatingSystem specializes RuntimeEnvironment {
+            @MemoIdentity { :>> label = "Operating system"; }
+            attribute osFamily : String;
+            attribute osVersion : String;
+            part kernel : OperatingSystemKernel[0..1];
+        }
+
+        // Time- and space-partitioned RTOS execution environment (e.g. ARINC 653
+        // or safety-partitioned RTOS).
+        part def RTOSPartition specializes RuntimeEnvironment {
+            @MemoIdentity { :>> label = "RTOS partition"; }
+            attribute timeWindowMs : DurationValue;
+            attribute isolationMechanism : String;
+        }
+
+        // Virtualization hypervisor hosting guest operating systems or partitions.
+        part def Hypervisor specializes RuntimeEnvironment {
+            @MemoIdentity { :>> label = "Hypervisor"; }
+            attribute hypervisorKind : String;
+            attribute virtualizationType : String;
+        }
+
+        // Container orchestration / daemon runtime (Docker, containerd, CRI-O,
+        // Kubernetes, systemd-nspawn) running on a host OS or node.
+        part def ContainerRuntime specializes RuntimeEnvironment {
+            @MemoIdentity { :>> label = "Container runtime"; }
+            attribute orchestrationPlatform : String;
+            attribute runtimeEngine : String;
+        }
+
+        // Running OCI container instance with its isolated user space (e.g. Alpine
+        // or Ubuntu user space), sharing the host OS kernel and executing one or
+        // more SoftwareProcesses via DeployedOn.
+        part def Container specializes RuntimeEnvironment {
+            @MemoIdentity { :>> label = "Container"; }
+            attribute containerName : String;
+            attribute userSpace : String;
+            attribute isolationProfile : String;
+            ref part image : ContainerImage[0..1];
         }
 
         // Software BUILDS INTO a deployment unit: that is an allocation, and the
@@ -875,42 +1286,44 @@ Public namespace: `memo::architecture::realization::deployment`. Declared packag
             :> annotatedElement : SysML::AllocationUsage;
             :>> baseType = deploysToLinks meta SysML::Usage;
         }
-        connection def ProvidesEnvironment :> MemoRelationship {
-            @MemoIdentity { :>> label = "Provides environment"; }
-            end node : ProcessingNode :>> source;
-            end environment : RuntimeEnvironment :>> target;
-        }
-        abstract connection providesEnvironmentLinks : ProvidesEnvironment[*];
-        metadata def <providesEnvironment> ProvidesEnvironmentMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = providesEnvironmentLinks meta SysML::Usage;
-        }
-
         // ─── AADL bindings (SAE AS5506) ────────────────────────────
         //
         // AADL's analytic power is that EVERYTHING is bound to something, and the
         // binding is where latency, bandwidth and fault propagation accrue.
-        // `DeploysTo` is `actual_processor_binding`. Without the other two,
-        // `SoftwareComponent.memoryBudget` is unanalysable and
-        // `EndToEndFlow.latencyBudgetMs` cannot be checked against the media the
-        // flow traverses.
+        // `DeployedOn` is `Actual_Processor_Binding` (recursive: software component
+        // or runtime environment → runtime environment or processing node).
+        // `DeploysTo` remains the build-artifact installation link
+        // (`SoftwareDeploymentUnit` → `ProcessingNode`, including FPGA bitstreams).
         //
-        // Both are `allocation def`s rooted on the standard's
-        // `Allocations::Allocation`, because a binding IS an allocation and the
-        // language says so. The double specialization keeps MEMO's identification
-        // core from `MemoRelationship` while adding the standard's allocation
-        // semantics; both root on `Connections::BinaryConnection`, so this is a
-        // diamond and not a conflict.
+        // Both `DeployedOn` and `MemoryBinding` specialize the AADL library's
+        // `Deployment_Properties::Actual_*_Binding` alongside `MemoRelationship`
+        // (merging the diamond ends explicitly).
 
-        // AADL `actual_memory_binding`. Which memory a software component's code
-        // and data occupy — what makes a memory budget a claim about a device
-        // rather than a string.
-        allocation def MemoryBinding :> MemoRelationship, Allocations::Allocation {
+        // AADL `Actual_Processor_Binding` (SAE AS5506 §11.3): binds a runtime
+        // software component or a nested runtime environment to the runtime
+        // environment or processing node that executes it. Replaces the former
+        // `ProvidesEnvironment` relation. Ends stay `AADL::Component` to conform to
+        // the upstream library; CR-ONT-127 restricts them to the allowed MEMO kinds.
+        allocation def DeployedOn :> MemoRelationship, Deployment_Properties::Actual_Processor_Binding {
+            @MemoIdentity { :>> label = "Deployed on"; }
+            end part boundElement : AADL::Component :>> MemoRelationship::source, Deployment_Properties::Actual_Processor_Binding::sw;
+            end part executionHost : AADL::Component :>> MemoRelationship::target, Deployment_Properties::Actual_Processor_Binding::hw;
+        }
+        abstract connection deployedOnLinks : DeployedOn[*];
+        metadata def <deployedOn> DeployedOnMetadata :> SemanticMetadata {
+            :> annotatedElement : SysML::AllocationDefinition;
+            :> annotatedElement : SysML::AllocationUsage;
+            :>> baseType = deployedOnLinks meta SysML::Usage;
+        }
+
+        // AADL `Actual_Memory_Binding` (SAE AS5506 §11.3). Which memory a software
+        // component's code and data occupy — what makes a memory budget a claim
+        // about a device rather than a string.
+        allocation def MemoryBinding :> MemoRelationship, Deployment_Properties::Actual_Memory_Binding {
             @MemoIdentity { :>> label = "Memory binding"; }
             attribute bindingKind : String;
-            end boundComponent : SoftwareComponent :>> source;
-            end memory : MemoryDevice :>> target;
+            end part boundComponent : SoftwareComponent :>> MemoRelationship::source, Deployment_Properties::Actual_Memory_Binding::sw;
+            end part memory : MemoryDevice :>> MemoRelationship::target, Deployment_Properties::Actual_Memory_Binding::hw;
         }
         abstract connection memoryBindingLinks : MemoryBinding[*];
         metadata def <memoryBinding> MemoryBindingMetadata :> SemanticMetadata {
@@ -919,14 +1332,12 @@ Public namespace: `memo::architecture::realization::deployment`. Declared packag
             :>> baseType = memoryBindingLinks meta SysML::Usage;
         }
 
-        // AADL `actual_connection_binding`. Which physical thing carries an
-        // interface: a network medium under a component exchange, a cable or
-        // harness under a hardware `Interface`, a connector, a tube. The source is
-        // the interface usage rather than a link, because the interface is the
-        // ELEMENT that owns the budget and a link instance is not something the
-        // graph can bind to; it is also exactly where the latency the medium
-        // contributes has to be accounted. Ends are the two bases (MemoInterface,
-        // PhysicalComponent) so one binding serves every layer.
+        // Corresponds to AADL `Deployment_Properties::Actual_Connection_Binding`
+        // (SAE AS5506 §11.3), kept MEMO-only because the upstream library types its
+        // `cnx` end as `AADL::Component` whereas MEMO binds a `MemoInterface`
+        // (ComponentExchange or PhysicalInterface) to a `PhysicalComponent`
+        // (NetworkMedium, Cable, PhysicalConnectorPart, tube). Ends are the two
+        // bases so one binding serves every layer.
         allocation def ConnectionBinding :> MemoRelationship, Allocations::Allocation {
             @MemoIdentity { :>> label = "Connection binding"; }
             attribute allocatedBandwidth : String;
@@ -990,13 +1401,12 @@ Public namespace: `memo::architecture::realization::deployment`. Declared packag
             :> annotatedElement : SysML::ConnectionUsage;
             :>> baseType = flowComprisesSpecLinks meta SysML::Usage;
         }
-        // The flow traverses a software→hardware binding; latency accrues here.
-        // A binding IS an allocation, exactly as MemoryBinding and
-        // ConnectionBinding already declare.
+        // The flow traverses a software→hardware binding (either a DeployedOn
+        // allocation or a SoftwareDeploymentUnit); latency accrues here.
         allocation def FlowTraversesBinding :> MemoRelationship, Allocations::Allocation {
             @MemoIdentity { :>> label = "Flow traverses binding"; }
             end endToEndFlow : EndToEndFlow :>> source;
-            end deploymentUnit : SoftwareDeploymentUnit :>> target;
+            end bindingTarget :>> target;
         }
         abstract connection flowTraversesBindingLinks : FlowTraversesBinding[*];
         metadata def <flowTraversesBinding> FlowTraversesBindingMetadata :> SemanticMetadata {

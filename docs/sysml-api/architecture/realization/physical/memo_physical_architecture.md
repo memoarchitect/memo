@@ -9,27 +9,23 @@ Realization · [Read the guide](../../../../ontology/realization.md)
 
 - [`ProcessingNode`](#processingnode)
 - [`MemoryDevice`](#memorydevice)
-- [`PhysicalPort`](#physicalport)
-- [`PhysicalInterface`](#physicalinterface)
-- [`PhysicalFlow`](#physicalflow)
-- [`PhysicalTransfer`](#physicaltransfer)
 
 
 ## ProcessingNode
 
-An execution target with processor, memory, operating-system and platform descriptors.
+An execution target (`AADL::Processor`) representing a CPU, GPU, MCU, FPGA, SoC, or cloud host.
 
 [How to use ProcessingNode](../../../../ontology/realization.md#processingnode)
 
 ```sysml
-part def ProcessingNode specializes PhysicalElement
+part def ProcessingNode specializes PhysicalElement, AADL::Processor
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`PhysicalElement`](../../implementation/hardware/common/memo_hardware_common.md#physicalelement) |
+| Specializes | [`PhysicalElement`](../../implementation/hardware/common/memo_hardware_common.md#physicalelement), `AADL::Processor` |
 
 
 
@@ -39,8 +35,6 @@ part def ProcessingNode specializes PhysicalElement
 | --- | --- | --- | --- | --- | --- |
 | `nodeKind` | attribute | [`ProcessingNodeKind`](../../../core/enumerations/memo_enumerations.md#processingnodekind) | `1` | — | [`ProcessingNode`](memo_physical_architecture.md#processingnode) |
 | `processorArchitecture` | attribute | `String` | `1` | — | [`ProcessingNode`](memo_physical_architecture.md#processingnode) |
-| `memoryMB` | attribute | `StorageCapacityValue` | `1` | — | [`ProcessingNode`](memo_physical_architecture.md#processingnode) |
-| `operatingSystem` | attribute | `String` | `1` | — | [`ProcessingNode`](memo_physical_architecture.md#processingnode) |
 | `safetyPartition` | attribute | `Boolean` | `1` | — | [`ProcessingNode`](memo_physical_architecture.md#processingnode) |
 | `redundancyKind` | attribute | `String` | `1` | — | [`ProcessingNode`](memo_physical_architecture.md#processingnode) |
 | `supportsContainerization` | attribute | `Boolean` | `1` | — | [`ProcessingNode`](memo_physical_architecture.md#processingnode) |
@@ -52,7 +46,7 @@ part def ProcessingNode specializes PhysicalElement
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -66,19 +60,19 @@ part def ProcessingNode specializes PhysicalElement
 
 ## MemoryDevice
 
-Physical memory identified by its capacity and volatility.
+Physical memory (`AADL::Memory`) identified by its capacity and volatility.
 
 [How to use MemoryDevice](../../../../ontology/realization.md#memorydevice)
 
 ```sysml
-part def MemoryDevice specializes PhysicalElement
+part def MemoryDevice specializes PhysicalElement, AADL::Memory
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`PhysicalElement`](../../implementation/hardware/common/memo_hardware_common.md#physicalelement) |
+| Specializes | [`PhysicalElement`](../../implementation/hardware/common/memo_hardware_common.md#physicalelement), `AADL::Memory` |
 
 
 
@@ -96,7 +90,7 @@ part def MemoryDevice specializes PhysicalElement
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -105,166 +99,6 @@ part def MemoryDevice specializes PhysicalElement
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-
-
-
-## PhysicalPort
-
-A physical boundary feature with native direction and typed content.
-
-[How to use PhysicalPort](../../../../ontology/realization.md#physicalport)
-
-```sysml
-port def PhysicalPort specializes MemoPort
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `port def` |
-| Abstract | No |
-| Specializes | [`MemoPort`](../../../core/common/memo_common.md#memoport) |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `portKind` | attribute | [`InterfaceKind`](../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | — | [`PhysicalPort`](memo_physical_architecture.md#physicalport) |
-| `portCategory` | attribute | [`PortCategoryKind`](../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_physical_architecture.md#physicalport) |
-| `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_physical_architecture.md#physicalport) |
-
-### Inherited MEMO features
-
-??? info "Show 1 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoPort`](../../../core/common/memo_common.md#memoport) |
-
-
-
-## PhysicalInterface
-
-A contract joining physical ports and specifying their signaling and medium.
-
-[How to use PhysicalInterface](../../../../ontology/realization.md#physicalinterface)
-
-```sysml
-interface def PhysicalInterface specializes Interface
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `interface def` |
-| Abstract | No |
-| Specializes | [`Interface`](../../logical/interfaces/memo_interfaces.md#interface) |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `signalingKind` | attribute | [`SignalingKind`](../../../core/enumerations/memo_enumerations.md#signalingkind) | `1` | — | [`PhysicalInterface`](memo_physical_architecture.md#physicalinterface) |
-| `mediumKind` | attribute | [`PhysicalMediumKind`](../../../core/enumerations/memo_enumerations.md#physicalmediumkind) | `1` | — | [`PhysicalInterface`](memo_physical_architecture.md#physicalinterface) |
-| `electricalStandard` | attribute | `String` | `1` | — | [`PhysicalInterface`](memo_physical_architecture.md#physicalinterface) |
-| `nominalVoltageV` | attribute | `ElectricPotentialDifferenceValue` | `0..1` | — | [`PhysicalInterface`](memo_physical_architecture.md#physicalinterface) |
-| `nominalCurrentA` | attribute | `ElectricCurrentValue` | `0..1` | — | [`PhysicalInterface`](memo_physical_architecture.md#physicalinterface) |
-| `bitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | — | [`PhysicalInterface`](memo_physical_architecture.md#physicalinterface) |
-| `connectorStandard` | attribute | `String` | `1` | — | [`PhysicalInterface`](memo_physical_architecture.md#physicalinterface) |
-| `sourcePort` | end | [`PhysicalPort`](memo_physical_architecture.md#physicalport) | `1` | — | [`PhysicalInterface`](memo_physical_architecture.md#physicalinterface) |
-| `targetPort` | end | [`PhysicalPort`](memo_physical_architecture.md#physicalport) | `1` | — | [`PhysicalInterface`](memo_physical_architecture.md#physicalinterface) |
-
-### Inherited MEMO features
-
-??? info "Show 17 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `source` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../../core/common/memo_common.md#memointerface) |
-    | `target` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../../core/common/memo_common.md#memointerface) |
-    | `interfaceKind` | attribute | [`InterfaceKind`](../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | — | [`Interface`](../../logical/interfaces/memo_interfaces.md#interface) |
-    | `direction` | attribute | [`DirectionKind`](../../../core/enumerations/memo_enumerations.md#directionkind) | `1` | — | [`Interface`](../../logical/interfaces/memo_interfaces.md#interface) |
-    | `protocol` | attribute | `String` | `1` | — | [`Interface`](../../logical/interfaces/memo_interfaces.md#interface) |
-    | `protocolSemantics` | attribute | `String` | `1` | — | [`Interface`](../../logical/interfaces/memo_interfaces.md#interface) |
-    | `timeoutMs` | attribute | `DurationValue` | `0..1` | — | [`Interface`](../../logical/interfaces/memo_interfaces.md#interface) |
-    | `retryPolicy` | attribute | `String` | `0..1` | — | [`Interface`](../../logical/interfaces/memo_interfaces.md#interface) |
-    | `interactionPattern` | attribute | `String` | `1` | — | [`Interface`](../../logical/interfaces/memo_interfaces.md#interface) |
-    | `timingSummary` | attribute | `String` | `1` | — | [`Interface`](../../logical/interfaces/memo_interfaces.md#interface) |
-    | `timingConstraint` | attribute | `String` | `1` | — | [`Interface`](../../logical/interfaces/memo_interfaces.md#interface) |
-    | `bandwidth` | attribute | `String` | `1` | — | [`Interface`](../../logical/interfaces/memo_interfaces.md#interface) |
-    | `compatibilitySummary` | attribute | `String` | `1` | — | [`Interface`](../../logical/interfaces/memo_interfaces.md#interface) |
-    | `isolationRequirement` | attribute | `String` | `1` | — | [`Interface`](../../logical/interfaces/memo_interfaces.md#interface) |
-    | `safetyRelevant` | attribute | `Boolean` | `1` | — | [`Interface`](../../logical/interfaces/memo_interfaces.md#interface) |
-    | `securityCriticality` | attribute | [`CriticalityKind`](../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`Interface`](../../logical/interfaces/memo_interfaces.md#interface) |
-    | `patientContactInterface` | attribute | `Boolean` | `1` | — | [`Interface`](../../logical/interfaces/memo_interfaces.md#interface) |
-
-
-
-## PhysicalFlow
-
-The abstract physical transfer family.
-
-[How to use PhysicalFlow](../../../../ontology/realization.md#physicalflow)
-
-```sysml
-abstract flow def PhysicalFlow
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `flow def` |
-| Abstract | Yes |
-| Specializes | — |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `quantity` | attribute | `String` | `1` | — | [`PhysicalFlow`](memo_physical_architecture.md#physicalflow) |
-| `unit` | attribute | `String` | `1` | — | [`PhysicalFlow`](memo_physical_architecture.md#physicalflow) |
-| `nominalValue` | attribute | `String` | `1` | — | [`PhysicalFlow`](memo_physical_architecture.md#physicalflow) |
-
-
-
-
-## PhysicalTransfer
-
-A concrete named flow between physical producing and consuming features.
-
-[How to use PhysicalTransfer](../../../../ontology/realization.md#physicaltransfer)
-
-```sysml
-flow def PhysicalTransfer specializes PhysicalFlow
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `flow def` |
-| Abstract | No |
-| Specializes | [`PhysicalFlow`](memo_physical_architecture.md#physicalflow) |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `source` | end | `inferred by SysML` | `1` | — | [`PhysicalTransfer`](memo_physical_architecture.md#physicaltransfer) |
-| `target` | end | `inferred by SysML` | `1` | — | [`PhysicalTransfer`](memo_physical_architecture.md#physicaltransfer) |
-
-### Inherited MEMO features
-
-??? info "Show 3 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `quantity` | attribute | `String` | `1` | — | [`PhysicalFlow`](memo_physical_architecture.md#physicalflow) |
-    | `unit` | attribute | `String` | `1` | — | [`PhysicalFlow`](memo_physical_architecture.md#physicalflow) |
-    | `nominalValue` | attribute | `String` | `1` | — | [`PhysicalFlow`](memo_physical_architecture.md#physicalflow) |
 
 
 
@@ -282,140 +116,50 @@ Public namespace: `memo::architecture::realization::physical`. Declared packages
     | private | `ScalarValues::*` |
     | private | `memo_core_common::*` |
     | private | `memo_core_enumerations::*` |
-    | private | `memo_architecture_logical_interfaces::Interface` |
     | private | `memo_architecture_implementation_hardware_common::PhysicalElement` |
 
 ??? code "architecture/realization/physical/memo_physical_architecture.sysml"
 
     ```sysml
-    // Execution-platform elements of the physical architecture: the nodes software
-    // runs on and the ports the outside world plugs into. The broader physical
-    // taxonomy lives in memo_architecture_implementation_hardware_structure.
+    // Execution-platform elements of the physical architecture: the compute nodes
+    // and memory devices software runs on. The broader physical taxonomy lives in
+    // memo_architecture_implementation_hardware_structure, and hardware ports and
+    // interfaces live in memo_architecture_implementation_hardware_interfaces.
     package memo_architecture_realization_physical {
         private import memo_core_stdlib_quantities::*;
         private import ScalarValues::*;
 
         private import memo_core_common::*;
         private import memo_core_enumerations::*;
-        private import memo_architecture_logical_interfaces::Interface;
         // For PhysicalElement: a processing node and a memory device ARE physical
         // things — a board and a chip — and specialized MemoPart directly only
         // because the physical family had no shared root until CR-ONT-079 needed
         // one. Their home package reflects their ROLE (deployment target), not
         // their nature.
         private import memo_architecture_implementation_hardware_common::PhysicalElement;
-        part def ProcessingNode specializes PhysicalElement {
+
+        // Physical compute node (CPU, MCU, FPGA, SoC, cloud host), specializing
+        // AADL::Processor (SAE AS5506 §6.1). Operating systems, hypervisors, and
+        // RTOS partitions are modeled as RuntimeEnvironments DeployedOn the node,
+        // and physical RAM/flash as nested or hosted MemoryDevices.
+        part def ProcessingNode specializes PhysicalElement, AADL::Processor {
             @MemoIdentity { :>> label = "Processing node"; }
             attribute nodeKind : ProcessingNodeKind;
             attribute processorArchitecture : String;
-            attribute memoryMB : StorageCapacityValue;
-            attribute operatingSystem : String;
             attribute safetyPartition : Boolean;
             attribute redundancyKind : String;
             // Capabilities relevant to deployment feasibility checks.
             attribute supportsContainerization : Boolean;
             attribute realTimeCapable : Boolean;
         }
-        part def MemoryDevice specializes PhysicalElement {
+
+        // Physical storage/memory device (RAM, flash, EEPROM, NVMe), specializing
+        // AADL::Memory (SAE AS5506 §6.3).
+        part def MemoryDevice specializes PhysicalElement, AADL::Memory {
             @MemoIdentity { :>> label = "Memory device"; }
             attribute memoryKind : String;
             attribute capacityMB : StorageCapacityValue;
             attribute nonVolatile : Boolean;
-        }
-        // A physical boundary feature: the connector the outside world plugs into.
-        //
-        // A `port def`, not a part. Exchange ends are metaclass-neutral, and KerML
-        // forbids a port from specializing a part-based type, so it specializes
-        // `MemoPort`.
-        //
-        // It declares no `direction`: the port usage carries `in` / `out` / `inout`
-        // natively. `DirectionKind` is for the non-port constructs that need one —
-        // see memo_core_enumerations.
-        //
-        // `portKind` is declared here AND on SoftwarePort rather than on a shared
-        // base. `MemoPort` is the identification core and nothing else — the block
-        // comment in memo_core_common makes that a stated invariant across all five
-        // bases — and pushing `portKind` down onto DataPort, SensorPort,
-        // CommandPort, and LogicalPort would give them a second classifier beside
-        // the ones they already carry (`interfaceType`, `sensorDomain`,
-        // `commandDomain`, `contentKind`). An intermediate `abstract port def`
-        // holding one attribute is a class standing in for an attribute. One
-        // attribute, two sites, no new type.
-        port def PhysicalPort specializes MemoPort {
-            @MemoIdentity { :>> label = "Physical port"; }
-            attribute portKind : InterfaceKind;
-            // AADL port category — see SoftwarePort. A physical port carries it for
-            // the same reason: a sampled sensor line and a queued interrupt line
-            // fail differently under overload.
-            attribute portCategory : PortCategoryKind;
-            attribute connectorType : String;
-        }
-
-        // ─── Connecting hardware ─────────────────────────────────────────────
-        //
-        // Hardware is parts with ports. A port on one part is joined to a port on
-        // another by a PhysicalInterface, and what crosses it is a PhysicalFlow.
-        // They are the hardware-layer counterparts of LogicalInterface and
-        // LogicalExchange, and of SoftwareInterface: the same shape, but each
-        // states only what its layer can, so a hardware interface is never
-        // described in terms of a software API or a logical content kind.
-        //
-        // The interface is the CONTRACT (an `interface` usage joins two specific
-        // ports; the def says what kind of link it is). The plug, cable, header
-        // or tube that physically carries it is a part of its own (Cable,
-        // PhysicalConnectorPart, ...), related to the interface by a
-        // ConnectionBinding allocation. PhysicalPort.connectorType names what a
-        // port exposes.
-        //
-        //     part pump {
-        //         out port pMotorDrive : PhysicalPort { out item drive; }
-        //     }
-        //     part driver {
-        //         in port pMotorIn : PhysicalPort { in item drive; }
-        //     }
-        //     part motorHarness : Cable;
-        //     interface cnMotorDrive : PhysicalInterface
-        //         connect pump.pMotorDrive to driver.pMotorIn {
-        //         attribute :>> signalingKind = SignalingKind::pulse;
-        //         attribute :>> nominalVoltageV = 3.3;
-        //     }
-        //     flow flMotorDrive : PhysicalFlow
-        //         from pump.pMotorDrive.drive to driver.pMotorIn.drive {
-        //         attribute :>> quantity = "step pulses";
-        //     }
-        //     allocation cbMotorDrive : ConnectionBinding
-        //         allocate cnMotorDrive to motorHarness;
-        interface def PhysicalInterface specializes Interface {
-            @MemoIdentity { :>> label = "Physical interface"; }
-            // analog, digital, discrete, pulse or power transfer. Fill in the
-            // descriptors that kind needs: a bit rate and protocol for digital,
-            // a frequency for pulse. An analog signal's range is a constraint on
-            // the type of the attribute that holds it, as every range is.
-            attribute signalingKind : SignalingKind;
-            attribute mediumKind : PhysicalMediumKind;
-            attribute electricalStandard : String;
-            attribute nominalVoltageV : ElectricPotentialDifferenceValue[0..1];
-            attribute nominalCurrentA : ElectricCurrentValue[0..1];
-            attribute bitRateBps : BinaryDigitRateValue[0..1];
-            attribute connectorStandard : String;
-            end sourcePort : PhysicalPort;
-            end targetPort : PhysicalPort;
-        }
-
-        // What crosses a physical interface, as a quantity: a voltage, a
-        // current, a pressure, a force, a flow of fluid.
-        abstract flow def PhysicalFlow {
-            @MemoIdentity { :>> label = "Physical flow"; }
-            attribute quantity : String;
-            attribute unit : String;
-            attribute nominalValue : String;
-        }
-
-        // The concrete flow a model types its physical flows by; a concrete `flow def` declares its two ends.
-        flow def PhysicalTransfer specializes PhysicalFlow {
-            @MemoIdentity { :>> label = "Physical transfer"; }
-            end source;
-            end target;
         }
     }
 

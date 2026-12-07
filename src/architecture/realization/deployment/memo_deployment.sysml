@@ -24,7 +24,7 @@ package memo_architecture_realization_deployment {
     private import memo_architecture_realization_physical::*;
     private import memo_architecture_functional_functions::*;
     private import memo_architecture_logical_structure::*;
-    private import memo_architecture_logical_interfaces::*;                   // ComponentExchange
+    private import memo_architecture_implementation_software_interfaces::*;    // ComponentExchange
 
     part def SoftwareDeploymentUnit specializes MemoPart {
         @MemoIdentity { :>> label = "Software deployment unit"; }
@@ -34,12 +34,82 @@ package memo_architecture_realization_deployment {
         attribute installationMechanism : String;
     }
 
-    part def RuntimeEnvironment specializes MemoPart {
+    // OCI container image — a reproducible packaged deployment artifact built
+    // from software modules (`BuildsInto`) and deployed to a node (`DeploysTo`).
+    part def ContainerImage specializes SoftwareDeploymentUnit {
+        @MemoIdentity { :>> label = "Container image"; }
+        // Pullable reference, e.g. "registry.example.com/screening:1.4.0".
+        attribute imageReference : String;
+        attribute registry : String;
+        // Content digest supporting DHF reproducibility arguments.
+        attribute digest : String;
+        attribute baseImage : String;
+    }
+
+    // Execution environment (OS, kernel, hypervisor, ARINC 653 / RTOS partition,
+    // container runtime, or container), specializing AADL::VirtualProcessor
+    // (SAE AS5506 §6.2). Stacked recursively via DeployedOn onto another
+    // RuntimeEnvironment or a ProcessingNode.
+    part def RuntimeEnvironment specializes MemoPart, AADL::VirtualProcessor {
         @MemoIdentity { :>> label = "Runtime environment"; }
         attribute environmentKind : String;
         attribute osOrRtos : String;
         attribute providedServices : String;
         attribute certificationEvidence : String;
+    }
+
+    // Shared or dedicated OS kernel providing scheduling, namespaces, cgroups,
+    // memory isolation, and device drivers underneath host OS processes and
+    // containers.
+    part def OperatingSystemKernel specializes RuntimeEnvironment {
+        @MemoIdentity { :>> label = "Operating system kernel"; }
+        attribute kernelKind : String;
+        attribute schedulingModel : String;
+        attribute isolationMechanisms : String;
+        attribute driverSupport : String;
+    }
+
+    // Host or guest operating system (Linux, QNX, VxWorks, FreeRTOS) providing
+    // process management and optional nested kernel.
+    part def OperatingSystem specializes RuntimeEnvironment {
+        @MemoIdentity { :>> label = "Operating system"; }
+        attribute osFamily : String;
+        attribute osVersion : String;
+        part kernel : OperatingSystemKernel[0..1];
+    }
+
+    // Time- and space-partitioned RTOS execution environment (e.g. ARINC 653
+    // or safety-partitioned RTOS).
+    part def RTOSPartition specializes RuntimeEnvironment {
+        @MemoIdentity { :>> label = "RTOS partition"; }
+        attribute timeWindowMs : DurationValue;
+        attribute isolationMechanism : String;
+    }
+
+    // Virtualization hypervisor hosting guest operating systems or partitions.
+    part def Hypervisor specializes RuntimeEnvironment {
+        @MemoIdentity { :>> label = "Hypervisor"; }
+        attribute hypervisorKind : String;
+        attribute virtualizationType : String;
+    }
+
+    // Container orchestration / daemon runtime (Docker, containerd, CRI-O,
+    // Kubernetes, systemd-nspawn) running on a host OS or node.
+    part def ContainerRuntime specializes RuntimeEnvironment {
+        @MemoIdentity { :>> label = "Container runtime"; }
+        attribute orchestrationPlatform : String;
+        attribute runtimeEngine : String;
+    }
+
+    // Running OCI container instance with its isolated user space (e.g. Alpine
+    // or Ubuntu user space), sharing the host OS kernel and executing one or
+    // more SoftwareProcesses via DeployedOn.
+    part def Container specializes RuntimeEnvironment {
+        @MemoIdentity { :>> label = "Container"; }
+        attribute containerName : String;
+        attribute userSpace : String;
+        attribute isolationProfile : String;
+        ref part image : ContainerImage[0..1];
     }
 
     // Software BUILDS INTO a deployment unit: that is an allocation, and the
@@ -90,42 +160,44 @@ package memo_architecture_realization_deployment {
         :> annotatedElement : SysML::AllocationUsage;
         :>> baseType = deploysToLinks meta SysML::Usage;
     }
-    connection def ProvidesEnvironment :> MemoRelationship {
-        @MemoIdentity { :>> label = "Provides environment"; }
-        end node : ProcessingNode :>> source;
-        end environment : RuntimeEnvironment :>> target;
-    }
-    abstract connection providesEnvironmentLinks : ProvidesEnvironment[*];
-    metadata def <providesEnvironment> ProvidesEnvironmentMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = providesEnvironmentLinks meta SysML::Usage;
-    }
-
     // ─── AADL bindings (SAE AS5506) ────────────────────────────
     //
     // AADL's analytic power is that EVERYTHING is bound to something, and the
     // binding is where latency, bandwidth and fault propagation accrue.
-    // `DeploysTo` is `actual_processor_binding`. Without the other two,
-    // `SoftwareComponent.memoryBudget` is unanalysable and
-    // `EndToEndFlow.latencyBudgetMs` cannot be checked against the media the
-    // flow traverses.
+    // `DeployedOn` is `Actual_Processor_Binding` (recursive: software component
+    // or runtime environment → runtime environment or processing node).
+    // `DeploysTo` remains the build-artifact installation link
+    // (`SoftwareDeploymentUnit` → `ProcessingNode`, including FPGA bitstreams).
     //
-    // Both are `allocation def`s rooted on the standard's
-    // `Allocations::Allocation`, because a binding IS an allocation and the
-    // language says so. The double specialization keeps MEMO's identification
-    // core from `MemoRelationship` while adding the standard's allocation
-    // semantics; both root on `Connections::BinaryConnection`, so this is a
-    // diamond and not a conflict.
+    // Both `DeployedOn` and `MemoryBinding` specialize the AADL library's
+    // `Deployment_Properties::Actual_*_Binding` alongside `MemoRelationship`
+    // (merging the diamond ends explicitly).
 
-    // AADL `actual_memory_binding`. Which memory a software component's code
-    // and data occupy — what makes a memory budget a claim about a device
-    // rather than a string.
-    allocation def MemoryBinding :> MemoRelationship, Allocations::Allocation {
+    // AADL `Actual_Processor_Binding` (SAE AS5506 §11.3): binds a runtime
+    // software component or a nested runtime environment to the runtime
+    // environment or processing node that executes it. Replaces the former
+    // `ProvidesEnvironment` relation. Ends stay `AADL::Component` to conform to
+    // the upstream library; CR-ONT-127 restricts them to the allowed MEMO kinds.
+    allocation def DeployedOn :> MemoRelationship, Deployment_Properties::Actual_Processor_Binding {
+        @MemoIdentity { :>> label = "Deployed on"; }
+        end part boundElement : AADL::Component :>> MemoRelationship::source, Deployment_Properties::Actual_Processor_Binding::sw;
+        end part executionHost : AADL::Component :>> MemoRelationship::target, Deployment_Properties::Actual_Processor_Binding::hw;
+    }
+    abstract connection deployedOnLinks : DeployedOn[*];
+    metadata def <deployedOn> DeployedOnMetadata :> SemanticMetadata {
+        :> annotatedElement : SysML::AllocationDefinition;
+        :> annotatedElement : SysML::AllocationUsage;
+        :>> baseType = deployedOnLinks meta SysML::Usage;
+    }
+
+    // AADL `Actual_Memory_Binding` (SAE AS5506 §11.3). Which memory a software
+    // component's code and data occupy — what makes a memory budget a claim
+    // about a device rather than a string.
+    allocation def MemoryBinding :> MemoRelationship, Deployment_Properties::Actual_Memory_Binding {
         @MemoIdentity { :>> label = "Memory binding"; }
         attribute bindingKind : String;
-        end boundComponent : SoftwareComponent :>> source;
-        end memory : MemoryDevice :>> target;
+        end part boundComponent : SoftwareComponent :>> MemoRelationship::source, Deployment_Properties::Actual_Memory_Binding::sw;
+        end part memory : MemoryDevice :>> MemoRelationship::target, Deployment_Properties::Actual_Memory_Binding::hw;
     }
     abstract connection memoryBindingLinks : MemoryBinding[*];
     metadata def <memoryBinding> MemoryBindingMetadata :> SemanticMetadata {
@@ -134,14 +206,12 @@ package memo_architecture_realization_deployment {
         :>> baseType = memoryBindingLinks meta SysML::Usage;
     }
 
-    // AADL `actual_connection_binding`. Which physical thing carries an
-    // interface: a network medium under a component exchange, a cable or
-    // harness under a hardware `Interface`, a connector, a tube. The source is
-    // the interface usage rather than a link, because the interface is the
-    // ELEMENT that owns the budget and a link instance is not something the
-    // graph can bind to; it is also exactly where the latency the medium
-    // contributes has to be accounted. Ends are the two bases (MemoInterface,
-    // PhysicalComponent) so one binding serves every layer.
+    // Corresponds to AADL `Deployment_Properties::Actual_Connection_Binding`
+    // (SAE AS5506 §11.3), kept MEMO-only because the upstream library types its
+    // `cnx` end as `AADL::Component` whereas MEMO binds a `MemoInterface`
+    // (ComponentExchange or PhysicalInterface) to a `PhysicalComponent`
+    // (NetworkMedium, Cable, PhysicalConnectorPart, tube). Ends are the two
+    // bases so one binding serves every layer.
     allocation def ConnectionBinding :> MemoRelationship, Allocations::Allocation {
         @MemoIdentity { :>> label = "Connection binding"; }
         attribute allocatedBandwidth : String;
@@ -205,13 +275,12 @@ package memo_architecture_realization_deployment {
         :> annotatedElement : SysML::ConnectionUsage;
         :>> baseType = flowComprisesSpecLinks meta SysML::Usage;
     }
-    // The flow traverses a software→hardware binding; latency accrues here.
-    // A binding IS an allocation, exactly as MemoryBinding and
-    // ConnectionBinding already declare.
+    // The flow traverses a software→hardware binding (either a DeployedOn
+    // allocation or a SoftwareDeploymentUnit); latency accrues here.
     allocation def FlowTraversesBinding :> MemoRelationship, Allocations::Allocation {
         @MemoIdentity { :>> label = "Flow traverses binding"; }
         end endToEndFlow : EndToEndFlow :>> source;
-        end deploymentUnit : SoftwareDeploymentUnit :>> target;
+        end bindingTarget :>> target;
     }
     abstract connection flowTraversesBindingLinks : FlowTraversesBinding[*];
     metadata def <flowTraversesBinding> FlowTraversesBindingMetadata :> SemanticMetadata {

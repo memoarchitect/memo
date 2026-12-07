@@ -231,7 +231,7 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
         }
         part layerLogical : MethodLayer {
             attribute :>> workbench = "architecture";
-            attribute :>> elementKinds = ("DesignDecision", "ComponentFunction", "Interface", "SoftwareInterface", "InterfaceItem", "DataInterface", "DataPort", "SensorPort", "CommandPort", "ComponentExchange", "SoftwarePort", "SystemOfSystems", "System", "VirtualSystem", "Subsystem", "LogicalComponent", "LogicalPort", "LogicalInterface", "LogicalExchangeItem", "LogicalExchange", "LogicalTransfer", "LogicalBehavior", "IsolationBoundary", "FaultContainmentRegion");
+            attribute :>> elementKinds = ("DesignDecision", "ComponentFunction", "SystemOfSystems", "System", "VirtualSystem", "Subsystem", "LogicalComponent", "Layer", "LogicalPort", "LogicalInterface", "LogicalExchangeItem", "LogicalExchange", "LogicalTransfer", "IsolationBoundary", "FaultContainmentRegion");
             @MemoIdentity { :>> providedId = "ROW-ARC-3"; :>> label = "Logical"; }
             doc /* How the system will work. */
             attribute :>> axis = MethodAxisKind::architecture;
@@ -241,7 +241,7 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
         part layerImplementation : MethodLayer {
             attribute :>> workbench = "architecture";
             attribute :>> treeKinds = ("PhysicalElement", "SoftwareElement");
-            attribute :>> elementKinds = ("PhysicalElement", "PhysicalAssembly", "PhysicalSubassembly", "HardwareAssembly", "PhysicalComponent", "HardwareComponent", "AcousticComponent", "ThermalComponent", "ElectricalComponent", "ElectronicComponent", "PowerSupply", "Battery", "Cable", "PhysicalConnectorPart", "NetworkMedium", "FluidicComponent", "PneumaticComponent", "MechanicalPart", "Enclosure", "OpticalComponent", "Sensor", "Actuator", "SoftwareComponent", "OTSSoftwareComponent", "SoftwareElement", "SoftwareSystem", "SoftwareModule", "Algorithm", "DataModel", "ConfigurationArtifact", "DataItem", "SOUPSoftwareModule", "OTSSoftwareModule", "SBOMEntry", "SoftwareBillOfMaterials", "UserInterface", "UIElement", "OperatorInterfaceElement", "ScreenCapture", "UIState", "UIEvent", "UIAction", "InteractionFlow");
+            attribute :>> elementKinds = ("PhysicalElement", "PhysicalAssembly", "PhysicalSubassembly", "HardwareAssembly", "PhysicalComponent", "HardwareComponent", "AcousticComponent", "ThermalComponent", "ElectricalComponent", "ElectronicComponent", "PowerSupply", "Battery", "Cable", "PhysicalConnectorPart", "NetworkMedium", "NetworkInterface", "FluidicComponent", "PneumaticComponent", "MechanicalPart", "Enclosure", "OpticalComponent", "Sensor", "Actuator", "PhysicalPort", "PhysicalInterface", "PhysicalFlow", "PhysicalTransfer", "SoftwareComponent", "SoftwareProcess", "SoftwareThread", "FirmwareComponent", "CloudService", "CloudDataStore", "OTSSoftwareComponent", "SoftwareElement", "SoftwareSystem", "SoftwareModule", "SoftwareSubprogram", "Algorithm", "DataModel", "ConfigurationArtifact", "DataItem", "SOUPSoftwareModule", "OTSSoftwareModule", "SBOMEntry", "SoftwareBillOfMaterials", "SoftwareInterface", "InterfaceItem", "DataInterface", "SoftwarePort", "SoftwareDataPort", "SoftwareEventPort", "SoftwareEventDataPort", "ComponentExchange", "UserInterface", "UIElement", "OperatorInterfaceElement", "ScreenCapture", "UIState", "UIEvent", "UIAction", "InteractionFlow");
             @MemoIdentity { :>> providedId = "ROW-ARC-4"; :>> label = "Implementation"; }
             doc /* How it is built. */
             attribute :>> axis = MethodAxisKind::architecture;
@@ -249,13 +249,13 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
             ref :>> layerViewpoints = (vpSoftwareComponents, vpHardwareArchitecture, vpUILayout, softwareViewpoint);
         }
         part layerRealization : MethodLayer {
-            attribute :>> elementKinds = ("SoftwareDeploymentUnit", "RuntimeEnvironment", "FlowSpecification", "EndToEndFlow", "ProcessingNode", "MemoryDevice", "PhysicalPort", "PhysicalInterface", "PhysicalFlow", "PhysicalTransfer");
+            attribute :>> elementKinds = ("SoftwareDeploymentUnit", "ContainerImage", "RuntimeEnvironment", "OperatingSystem", "OperatingSystemKernel", "RTOSPartition", "Hypervisor", "ContainerRuntime", "Container", "FlowSpecification", "EndToEndFlow", "ProcessingNode", "MemoryDevice");
             @MemoIdentity { :>> providedId = "ROW-ARC-5"; :>> label = "Realization"; }
             doc /* How it is assembled and deployed. */
             attribute :>> axis = MethodAxisKind::architecture;
             attribute :>> stages = (WorkflowStageKind::realization);
             attribute :>> workbench = "architecture";
-            attribute :>> placedBy = ("hostedBy", "deploysTo", "buildsInto");
+            attribute :>> placedBy = ("hostedBy", "deploysTo", "buildsInto", "deployedOn");
             ref :>> layerViewpoints = (vpPhysicalArchitecture, vpNetworkDeployment, physicalViewpoint);
         }
         part disciplineRequirements : MethodLayer {

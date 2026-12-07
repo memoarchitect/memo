@@ -138,16 +138,29 @@ export const WORKED_EXAMPLES = [
       {
         "id": "duContainerImage",
         "name": "duContainerImage",
-        "type": "SoftwareDeploymentUnit",
+        "type": "ContainerImage",
         "col": 2,
         "row": 0
       },
       {
         "id": "svcGrading",
         "name": "svcGrading",
-        "type": "SoftwareComponent",
-        "as": "CloudService",
+        "type": "CloudService",
         "col": 0,
+        "row": 1
+      },
+      {
+        "id": "gradingContainer",
+        "name": "gradingContainer",
+        "type": "Container",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "id": "cloudContainerRuntime",
+        "name": "cloudContainerRuntime",
+        "type": "ContainerRuntime",
+        "col": 2,
         "row": 1
       },
       {
@@ -155,13 +168,18 @@ export const WORKED_EXAMPLES = [
         "name": "nodeCloud",
         "type": "ProcessingNode",
         "col": 2,
-        "row": 1
+        "row": 2
       }
     ],
     "edges": [
       {
         "to": "soupInference",
         "native": "dependency",
+        "from": "swGradingModule"
+      },
+      {
+        "to": "duContainerImage",
+        "rel": "BuildsInto",
         "from": "swGradingModule"
       },
       {
@@ -175,9 +193,19 @@ export const WORKED_EXAMPLES = [
         "from": "duContainerImage"
       },
       {
-        "to": "nodeCloud",
-        "rel": "HostedBy",
+        "to": "gradingContainer",
+        "rel": "DeployedOn",
         "from": "svcGrading"
+      },
+      {
+        "to": "cloudContainerRuntime",
+        "rel": "DeployedOn",
+        "from": "gradingContainer"
+      },
+      {
+        "to": "nodeCloud",
+        "rel": "DeployedOn",
+        "from": "cloudContainerRuntime"
       }
     ],
     "selected": [
@@ -185,9 +213,11 @@ export const WORKED_EXAMPLES = [
       "soupInference",
       "svcGrading",
       "duContainerImage",
+      "gradingContainer",
+      "cloudContainerRuntime",
       "nodeCloud"
     ],
-    "text": "## Separate the code from the running service\n\n`swGradingModule` wraps the grading model and handles input validation. It depends on `soupInference`, the supplied inference library. The library record carries the supplier, version, classification and known anomalies rather than copying those properties onto the application module.\n\n`svcGrading` describes the running service: its contract, discovery, update and rollback policies. A refinement dependency relates it to the module. `duContainerImage` is the installable image, and `DeploysTo` places that image on `nodeCloud`.\n\nRead the two placement statements separately. Deployment locates the image; hosting locates the service. These links do not themselves identify which modules were built into the image. That requires build-membership information if the review needs it.\n"
+    "text": "## Separate the code from the running service\n\n`swGradingModule` wraps the grading model and handles input validation. It depends on `soupInference`, the supplied inference library. The library record carries the supplier, version, classification and known anomalies rather than copying those properties onto the application module.\n\n`svcGrading` (`CloudService`) describes the running service: its contract, discovery, update and rollback policies. A refinement dependency relates it to `swGradingModule`. `swGradingModule` `BuildsInto` `duContainerImage` (`ContainerImage`), and `DeploysTo` places that image on `nodeCloud`.\n\nAt runtime, `DeployedOn` binds `svcGrading` onto `gradingContainer` (`Container`), `gradingContainer` onto `cloudContainerRuntime` (`ContainerRuntime`), and `cloudContainerRuntime` onto `nodeCloud`. Packaging (`BuildsInto`/`DeploysTo`) and execution placement (`DeployedOn`) stay separate so a review can trace both build provenance and runtime isolation.\n"
   },
   {
     "slug": "embedded-infusion-pump",
@@ -216,9 +246,16 @@ export const WORKED_EXAMPLES = [
         "row": 0
       },
       {
+        "id": "rteBareMetal",
+        "name": "rteBareMetal",
+        "type": "RTOSPartition",
+        "col": 1,
+        "row": 1
+      },
+      {
         "id": "rtControlLoop",
         "name": "rtControlLoop",
-        "type": "SoftwareComponent",
+        "type": "SoftwareThread",
         "col": 2,
         "row": 1
       }
@@ -236,7 +273,12 @@ export const WORKED_EXAMPLES = [
       },
       {
         "to": "mcuSafety",
-        "rel": "HostedBy",
+        "rel": "DeployedOn",
+        "from": "rteBareMetal"
+      },
+      {
+        "to": "rteBareMetal",
+        "rel": "DeployedOn",
         "from": "rtControlLoop"
       },
       {
@@ -252,7 +294,7 @@ export const WORKED_EXAMPLES = [
       "reqControlLoopDeadline",
       "runControlLoopDeadline1"
     ],
-    "text": "## Follow the control software into the device\n\nThe module is the code structure. `BuildsInto` records its contribution to `duControlImage`, and `DeploysTo` records where the image is installed. `rtControlLoop` describes the running task and is hosted on the same processing node. Its refinement link identifies the module it implements.\n\nThe runtime record states a 10 ms period and deadline and a 2.5 ms execution-time budget. Those are design values. `reqControlLoopDeadline` states the deadline as a requirement and includes a native constraint. The verification case defines the check; `runControlLoopDeadline1` records one illustrative execution.\n\nCompare the runtime budget with the test run's measured value and tested configuration. A declared budget, a verification procedure and a test result answer different questions. The example run is illustrative; it is not evidence about a manufactured pump.\n"
+    "text": "## Follow the control software into the device\n\nThe module is the code structure. `BuildsInto` records its contribution to `duControlImage`, and `DeploysTo` records where the image is installed on `mcuSafety`. `rtControlLoop` describes the running thread bound via `DeployedOn` through `rteBareMetal` (`RTOSPartition`) to `mcuSafety`. Its refinement link identifies the module it implements.\n\nThe runtime record states a 10 ms period and deadline and a 2500 µs execution-time budget. Those are design values. `reqControlLoopDeadline` states the deadline as a requirement and includes a native constraint. The verification case defines the check; `runControlLoopDeadline1` records one illustrative execution.\n\nCompare the runtime budget with the test run's measured value and tested configuration. A declared budget, a verification procedure and a test result answer different questions. The example run is illustrative; it is not evidence about a manufactured pump.\n"
   },
   {
     "slug": "connected-patient-monitor",
@@ -436,7 +478,7 @@ export const WORKED_EXAMPLES = [
       {
         "id": "doseLimitCheckerRuntime",
         "name": "doseLimitCheckerRuntime",
-        "type": "SoftwareComponent",
+        "type": "SoftwareThread",
         "col": 0,
         "row": 1
       },

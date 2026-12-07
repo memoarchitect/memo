@@ -71,17 +71,12 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
-| [`CommandPort`](architecture/logical/interfaces/memo_interfaces.md#commandport) | A data port with command-specific domain meaning. | `port def` |
-| [`DataPort`](architecture/logical/interfaces/memo_interfaces.md#dataport) | A boundary port for data interaction. | `port def` |
 | [`FaultContainmentRegion`](architecture/logical/structure/memo_logical_structure.md#faultcontainmentregion) | A record of the intended limit of fault propagation and its rationale. | `part def` |
-| [`InterfaceItem`](architecture/logical/interfaces/memo_interfaces.md#interfaceitem) | Reusable boundary content with classification and command-related properties. | `item def` |
 | [`IsolationBoundary`](architecture/logical/structure/memo_logical_structure.md#isolationboundary) | A record of a separation mechanism between design regions. | `part def` |
-| [`LogicalBehavior`](architecture/logical/structure/memo_logical_structure.md#logicalbehavior) | A descriptive record of a logical block's behavior and execution semantics. | `part def` |
+| [`Layer`](architecture/logical/structure/memo_logical_structure.md#layer) | A logical architectural tier (SEI Layered Style) grouping logical, software, or hardware elements via `InLayer` without taking ownership. | `part def` |
 | [`LogicalComponent`](architecture/logical/structure/memo_logical_structure.md#logicalcomponent) | A solution block with an assigned responsibility and a logical role. | `part def` |
 | [`LogicalExchangeItem`](architecture/logical/structure/memo_logical_structure.md#logicalexchangeitem) | The typed content of a logical interaction, including information, energy or material. | `item def` |
 | [`LogicalPort`](architecture/logical/structure/memo_logical_structure.md#logicalport) | A logical component's boundary feature for typed inputs, outputs or interactions. | `port def` |
-| [`SensorPort`](architecture/logical/interfaces/memo_interfaces.md#sensorport) | A data port with sensor-specific domain meaning. | `port def` |
-| [`SoftwarePort`](architecture/logical/interfaces/memo_interfaces.md#softwareport) | A software-facing boundary port with port-kind and event/data descriptors. | `port def` |
 | [`Subsystem`](architecture/logical/structure/memo_logical_structure.md#subsystem) | An internal boundary grouping related subsystems and components. | `part def` |
 | [`System`](architecture/logical/structure/memo_logical_structure.md#system) | A system boundary containing the subsystems and components that make up the solution. | `part def` |
 | [`SystemOfSystems`](architecture/logical/structure/memo_logical_structure.md#systemofsystems) | A collaboration of independently operated and managed constituent systems. | `part def` |
@@ -99,18 +94,23 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`Algorithm`](architecture/implementation/software/structure/memo_software_structure.md#algorithm) | A descriptive record of a computation, its inputs, outputs and performance claims. | `part def` |
 | [`Battery`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#battery) | A component storing electrical energy. | `part def` |
 | [`Cable`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#cable) | A physical cable carrying an interface between components or assemblies. | `part def` |
+| [`CloudDataStore`](architecture/implementation/software/runtime/memo_software_runtime.md#clouddatastore) | A managed data store with a storage category and regulated retention policy. | `part def` |
+| [`CloudService`](architecture/implementation/software/runtime/memo_software_runtime.md#cloudservice) | A networked software service with an explicit service contract and discovery mechanism. | `part def` |
 | [`ConfigurationArtifact`](architecture/implementation/software/structure/memo_software_structure.md#configurationartifact) | A versioned configuration input used by the implementation. | `part def` |
 | [`DataItem`](architecture/implementation/software/structure/memo_software_structure.md#dataitem) (abstract) | The abstract item family for stored or exchanged software data. | `item def` |
 | [`DataModel`](architecture/implementation/software/structure/memo_software_structure.md#datamodel) | A schema and its persistence scope. | `part def` |
 | [`ElectricalComponent`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#electricalcomponent) | A component whose electrical function and ratings need to be recorded. | `part def` |
 | [`ElectronicComponent`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#electroniccomponent) | An electronic component with implementation-specific hardware properties. | `part def` |
 | [`Enclosure`](architecture/implementation/hardware/mechanical/memo_hardware_mechanical.md#enclosure) | The physical housing protecting or containing other elements. | `part def` |
+| [`FirmwareComponent`](architecture/implementation/software/runtime/memo_software_runtime.md#firmwarecomponent) | A bare-metal, bootloader, or supervisor firmware runtime executing on a processing node. | `part def` |
 | [`FluidicComponent`](architecture/implementation/hardware/fluidic/memo_hardware_fluidic.md#fluidiccomponent) | A component handling fluid movement or containment. | `part def` |
 | [`HardwareAssembly`](architecture/implementation/hardware/common/memo_hardware_common.md#hardwareassembly) | A physical assembly classified as hardware. | `part def` |
 | [`HardwareComponent`](architecture/implementation/hardware/common/memo_hardware_common.md#hardwarecomponent) | A general hardware component, specialized further when a more specific physical role applies. | `part def` |
 | [`InteractionFlow`](architecture/implementation/ui/memo_ui.md#interactionflow) | A reusable ordered interaction sequence associated with a use case. | `action def` |
+| [`InterfaceItem`](architecture/implementation/software/interfaces/memo_software_interfaces.md#interfaceitem) | Reusable boundary content with classification and command-related properties. | `item def` |
 | [`MechanicalPart`](architecture/implementation/hardware/mechanical/memo_hardware_mechanical.md#mechanicalpart) | A component providing mechanical structure or function. | `part def` |
-| [`NetworkMedium`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#networkmedium) | A physical medium used to carry network communication. | `part def` |
+| [`NetworkInterface`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#networkinterface) | A physical network interface device (`AADL::Device`), such as an Ethernet NIC or CAN controller. | `part def` |
+| [`NetworkMedium`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#networkmedium) | A physical medium (`AADL::Bus`) used to carry network communication. | `part def` |
 | [`OperatorInterfaceElement`](architecture/implementation/ui/memo_ui.md#operatorinterfaceelement) | A physical operator control or indication, such as a molded button. | `part def` |
 | [`OpticalComponent`](architecture/implementation/hardware/optical/memo_hardware_optical.md#opticalcomponent) | A component with a specified optical function or wavelength characteristics. | `part def` |
 | [`OTSSoftwareComponent`](architecture/implementation/software/runtime/memo_software_runtime.md#otssoftwarecomponent) | A runtime component supplied as off-the-shelf software. | `part def` |
@@ -119,6 +119,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`PhysicalComponent`](architecture/implementation/hardware/common/memo_hardware_common.md#physicalcomponent) | A physical implementation component carrying material and patient-contact information. | `part def` |
 | [`PhysicalConnectorPart`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#physicalconnectorpart) | Connector hardware with its own physical identity, distinct from a port feature. | `part def` |
 | [`PhysicalElement`](architecture/implementation/hardware/common/memo_hardware_common.md#physicalelement) (abstract) | The abstract family for physical implementation elements. | `part def` |
+| [`PhysicalPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#physicalport) | A physical boundary feature (`AADL::Feature`) with native direction and typed content. | `port def` |
 | [`PhysicalSubassembly`](architecture/implementation/hardware/common/memo_hardware_common.md#physicalsubassembly) | A physical assembly forming part of a larger assembly. | `part def` |
 | [`PneumaticComponent`](architecture/implementation/hardware/fluidic/memo_hardware_fluidic.md#pneumaticcomponent) | A fluidic component handling gas pressure or flow. | `part def` |
 | [`PowerSupply`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#powersupply) | A component that supplies or converts electrical power. | `part def` |
@@ -127,10 +128,17 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`ScreenCapture`](architecture/implementation/ui/memo_ui.md#screencapture) | Evidence of the appearance of a particular user-interface version. | `part def` |
 | [`Sensor`](architecture/implementation/hardware/sensing/memo_hardware_sensing.md#sensor) | Hardware acquiring a measured quantity or condition, with range and accuracy descriptors. | `part def` |
 | [`SoftwareBillOfMaterials`](architecture/implementation/software/structure/memo_software_structure.md#softwarebillofmaterials) | A versioned inventory identifying the software composition in scope. | `part def` |
-| [`SoftwareComponent`](architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) | A runtime process, thread, task, service or other executing or interacting software component. | `part def` |
+| [`SoftwareComponent`](architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) | The runtime component root (`AADL::Component`) for executing and interacting software elements. | `part def` |
+| [`SoftwareDataPort`](architecture/implementation/software/interfaces/memo_software_interfaces.md#softwaredataport) | A sampled data port (`AADL::DataPort`, alias `DataPort`) carrying the latest value without queueing. | `port def` |
 | [`SoftwareElement`](architecture/implementation/software/structure/memo_software_structure.md#softwareelement) (abstract) | The abstract software-item family carrying properties shared by software implementation records. | `part def` |
+| [`SoftwareEventDataPort`](architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareeventdataport) | A queued event-data port (`AADL::EventDataPort`, alias `EventDataPort`) carrying typed message payloads. | `port def` |
+| [`SoftwareEventPort`](architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareeventport) | A queued event signal port (`AADL::EventPort`, alias `EventPort`) without a data payload. | `port def` |
 | [`SoftwareModule`](architecture/implementation/software/structure/memo_software_structure.md#softwaremodule) | A code item or unit, classified as a module, package, library, firmware or other module kind. | `part def` |
+| [`SoftwarePort`](architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareport) | A software boundary port (`AADL::Feature`) specialized by delivery semantics. | `port def` |
+| [`SoftwareProcess`](architecture/implementation/software/runtime/memo_software_runtime.md#softwareprocess) | A protected address space (`AADL::Process`) containing threads. | `part def` |
+| [`SoftwareSubprogram`](architecture/implementation/software/structure/memo_software_structure.md#softwaresubprogram) | A callable sequential code unit (`AADL::Subprogram`), owned by the module that defines it. | `part def` |
 | [`SoftwareSystem`](architecture/implementation/software/structure/memo_software_structure.md#softwaresystem) | The top-level software item containing its software decomposition. | `part def` |
+| [`SoftwareThread`](architecture/implementation/software/runtime/memo_software_runtime.md#softwarethread) | A schedulable concurrent thread (`AADL::Thread`) with AADL timing and dispatch properties. | `part def` |
 | [`SOUPSoftwareModule`](architecture/implementation/software/structure/memo_software_structure.md#soupsoftwaremodule) | A software module of unknown provenance, with supplier, version, anomaly and risk information. | `part def` |
 | [`ThermalComponent`](architecture/implementation/hardware/common/memo_hardware_common.md#thermalcomponent) | A component providing a thermal function. | `part def` |
 | [`UIAction`](architecture/implementation/ui/memo_ui.md#uiaction) | An operational action specialized for user-interface interaction. | `action def` |
@@ -146,12 +154,18 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
+| [`Container`](architecture/realization/deployment/memo_deployment.md#container) | A running OCI container instance with its isolated user space and image reference. | `part def` |
+| [`ContainerImage`](architecture/realization/deployment/memo_deployment.md#containerimage) | An OCI container image identified by its image reference, registry, digest and base image. | `part def` |
+| [`ContainerRuntime`](architecture/realization/deployment/memo_deployment.md#containerruntime) | A container daemon or orchestrator runtime (Docker, containerd, CRI-O, Kubernetes). | `part def` |
 | [`EndToEndFlow`](architecture/realization/deployment/memo_deployment.md#endtoendflow) | An ordered route with a latency budget and analysis purpose. | `part def` |
 | [`FlowSpecification`](architecture/realization/deployment/memo_deployment.md#flowspecification) | A source, sink or path segment declared at a component boundary. | `part def` |
-| [`MemoryDevice`](architecture/realization/physical/memo_physical_architecture.md#memorydevice) | Physical memory identified by its capacity and volatility. | `part def` |
-| [`PhysicalPort`](architecture/realization/physical/memo_physical_architecture.md#physicalport) | A physical boundary feature with native direction and typed content. | `port def` |
-| [`ProcessingNode`](architecture/realization/physical/memo_physical_architecture.md#processingnode) | An execution target with processor, memory, operating-system and platform descriptors. | `part def` |
-| [`RuntimeEnvironment`](architecture/realization/deployment/memo_deployment.md#runtimeenvironment) | The runtime or operating-system services available on an execution node. | `part def` |
+| [`Hypervisor`](architecture/realization/deployment/memo_deployment.md#hypervisor) | A virtualization hypervisor hosting guest operating systems or isolated partitions. | `part def` |
+| [`MemoryDevice`](architecture/realization/physical/memo_physical_architecture.md#memorydevice) | Physical memory (`AADL::Memory`) identified by its capacity and volatility. | `part def` |
+| [`OperatingSystem`](architecture/realization/deployment/memo_deployment.md#operatingsystem) | A host or guest operating system (Linux, QNX, VxWorks, FreeRTOS) owning an optional kernel. | `part def` |
+| [`OperatingSystemKernel`](architecture/realization/deployment/memo_deployment.md#operatingsystemkernel) | A shared or dedicated OS kernel providing scheduling, namespaces, cgroups and drivers. | `part def` |
+| [`ProcessingNode`](architecture/realization/physical/memo_physical_architecture.md#processingnode) | An execution target (`AADL::Processor`) representing a CPU, GPU, MCU, FPGA, SoC, or cloud host. | `part def` |
+| [`RTOSPartition`](architecture/realization/deployment/memo_deployment.md#rtospartition) | A time- and space-partitioned RTOS execution environment (e.g. ARINC 653 or MPU partition). | `part def` |
+| [`RuntimeEnvironment`](architecture/realization/deployment/memo_deployment.md#runtimeenvironment) | An execution environment (`AADL::VirtualProcessor`) stacked recursively via `DeployedOn`. | `part def` |
 | [`SoftwareDeploymentUnit`](architecture/realization/deployment/memo_deployment.md#softwaredeploymentunit) | A built, installable software unit with its own version and integrity information. | `part def` |
 
 
@@ -295,18 +309,19 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`InterfaceElement`](core/common/memo_common.md#interfaceelement) | Interface element definition specializing `MemoPart`. | `part def` |
 | [`MemoAction`](core/common/memo_common.md#memoaction) | Behavioral foundation: operational activities, tasks, system actions, and interaction steps specialize MemoAction. | `action def` |
 | [`MemoConstrainedOccurrence`](core/common/memo_common.md#memoconstrainedoccurrence) (abstract) | An occurrence whose start is guarded by a precondition and whose end by a postcondition: it starts only once the precondition holds and is done only once the postcondition does.… | `occurrence def` |
+| [`MemoElement`](core/common/memo_common.md#memoelement) (abstract) | Memo element definition. | `occurrence def` |
 | [`MemoEvidence`](core/common/memo_common.md#memoevidence) | Memo evidence definition specializing `MemoPart`. | `part def` |
 | [`MemoItem`](core/common/memo_common.md#memoitem) (abstract) | Single item foundation. Standards, hazards, stored software data, and message payloads are all item-native concepts. Whether an item is exchanged is expressed by its use in a port or flow, not by a second ontology root. | `item def` |
 | [`MemoMission`](core/common/memo_common.md#memomission) (abstract) | Memo mission definition specializing `MemoRequirementElement`. | `requirement def` |
 | [`MemoNeed`](core/common/memo_common.md#memoneed) | Memo need definition specializing `MemoRequirementElement`. | `requirement def` |
-| [`MemoPart`](core/common/memo_common.md#memopart) (abstract) | Memo part definition. | `part def` |
+| [`MemoPart`](core/common/memo_common.md#memopart) (abstract) | Memo part definition specializing `MemoElement`. | `part def` |
 | [`MemoPort`](core/common/memo_common.md#memoport) | Boundary feature foundation for typed ports. | `port def` |
 | [`MemoRequirement`](core/common/memo_common.md#memorequirement) | Memo requirement definition specializing `MemoRequirementElement`. | `requirement def` |
-| [`MemoRequirementElement`](core/common/memo_common.md#memorequirementelement) (abstract) | Memo requirement element definition. | `requirement def` |
+| [`MemoRequirementElement`](core/common/memo_common.md#memorequirementelement) (abstract) | Memo requirement element definition specializing `MemoElement`. | `requirement def` |
 | [`MemoResource`](core/common/memo_common.md#memoresource) (abstract) | A resource a body of work spends: an instrument, a person, a consumable or the platform. It carries what an hour of its capacity costs and what one use of it costs. | `part def` |
-| [`MemoState`](core/common/memo_common.md#memostate) | Memo state definition. | `state def` |
-| [`MemoUseCase`](core/common/memo_common.md#memousecase) (abstract) | Memo use case definition. | `use case def` |
-| [`MemoVerificationCase`](core/common/memo_common.md#memoverificationcase) | Memo verification case definition. | `verification def` |
+| [`MemoState`](core/common/memo_common.md#memostate) | Memo state definition specializing `MemoElement`. | `state def` |
+| [`MemoUseCase`](core/common/memo_common.md#memousecase) (abstract) | Memo use case definition specializing `MemoElement`. | `use case def` |
+| [`MemoVerificationCase`](core/common/memo_common.md#memoverificationcase) | Memo verification case definition specializing `MemoElement`. | `verification def` |
 | [`ModelAnnotation`](core/annotations/memo_annotations.md#modelannotation) (abstract) | Model annotation definition specializing `MemoPart`. | `part def` |
 | [`ModelComment`](core/annotations/memo_annotations.md#modelcomment) | Model comment definition specializing `ModelAnnotation`. | `part def` |
 | [`ModelNote`](core/annotations/memo_annotations.md#modelnote) | Model note definition specializing `ModelAnnotation`. | `part def` |
@@ -435,6 +450,54 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 
 
 
+## Middleware
+
+### Messaging
+
+[Messaging guide](../ontology/middleware/messaging.md)
+
+| Definition | Description | SysML kind |
+| --- | --- | --- |
+| [`MessagingBroker`](middleware/messaging/memo_middleware_messaging.md#messagingbroker) | A message broker component with its product name and persistence setting. | `part def` |
+| [`MessagingMessage`](middleware/messaging/memo_middleware_messaging.md#messagingmessage) | A message payload with a stated message schema. | `item def` |
+| [`MessagingPublisher`](middleware/messaging/memo_middleware_messaging.md#messagingpublisher) | An output endpoint with a payload, topic reference, delivery guarantee and publication rate. | `port def` |
+| [`MessagingSubscriber`](middleware/messaging/memo_middleware_messaging.md#messagingsubscriber) | An input endpoint with a payload, topic reference, delivery guarantee and loss behavior. | `port def` |
+
+
+### ROS 2
+
+[ROS 2 guide](../ontology/middleware/ros.md)
+
+| Definition | Description | SysML kind |
+| --- | --- | --- |
+| [`RosActionAborted`](middleware/ros/memo_middleware_ros.md#rosactionaborted) | The terminal state for an action that the server aborted. | `state def` |
+| [`RosActionAcceptance`](middleware/ros/memo_middleware_ros.md#rosactionacceptance) (abstract) | Abstract payload type for the server response that accepts or rejects a goal. | `item def` |
+| [`RosActionAccepted`](middleware/ros/memo_middleware_ros.md#rosactionaccepted) | The state in which the server has accepted the goal. | `state def` |
+| [`RosActionCancel`](middleware/ros/memo_middleware_ros.md#rosactioncancel) (abstract) | Abstract payload type for a request to cancel an action. | `item def` |
+| [`RosActionCanceled`](middleware/ros/memo_middleware_ros.md#rosactioncanceled) | The terminal state for a canceled action. | `state def` |
+| [`RosActionCanceling`](middleware/ros/memo_middleware_ros.md#rosactioncanceling) | The state in which cancellation is in progress. | `state def` |
+| [`RosActionClient`](middleware/ros/memo_middleware_ros.md#rosactionclient) | An endpoint that sends goals and cancellation requests, and receives acceptance, feedback, results and status. | `port def` |
+| [`RosActionExecuting`](middleware/ros/memo_middleware_ros.md#rosactionexecuting) | The state in which the server is performing the action. | `state def` |
+| [`RosActionExecution`](middleware/ros/memo_middleware_ros.md#rosactionexecution) (abstract) | Abstract parent for the execution states of a ROS action. | `state def` |
+| [`RosActionFeedback`](middleware/ros/memo_middleware_ros.md#rosactionfeedback) (abstract) | Abstract payload type for progress feedback from an action server. | `item def` |
+| [`RosActionGoal`](middleware/ros/memo_middleware_ros.md#rosactiongoal) (abstract) | Abstract payload type for an action goal sent by a client. | `item def` |
+| [`RosActionResult`](middleware/ros/memo_middleware_ros.md#rosactionresult) (abstract) | Abstract payload type for the outcome of an action. | `item def` |
+| [`RosActionServer`](middleware/ros/memo_middleware_ros.md#rosactionserver) | An endpoint that receives goals and cancellation requests, and sends acceptance, feedback, results and status. | `port def` |
+| [`RosActionStatus`](middleware/ros/memo_middleware_ros.md#rosactionstatus) (abstract) | Abstract payload type for an action status report. | `item def` |
+| [`RosActionSucceeded`](middleware/ros/memo_middleware_ros.md#rosactionsucceeded) | The terminal state for successful completion. | `state def` |
+| [`RosContainerImage`](middleware/ros/memo_middleware_ros.md#roscontainerimage) | A container image that also records the ROS distribution and workspace overlay. | `part def` |
+| [`RosContainerRuntime`](middleware/ros/memo_middleware_ros.md#roscontainerruntime) | A container runtime that also records the ROS distribution, middleware implementation and domain identifier. | `part def` |
+| [`RosMessage`](middleware/ros/memo_middleware_ros.md#rosmessage) (abstract) | Abstract parent for ROS message definitions, with the ROS type name. | `item def` |
+| [`RosNode`](middleware/ros/memo_middleware_ros.md#rosnode) | A ROS software component with its node namespace, lifecycle setting and executor model. | `part def` |
+| [`RosPublisher`](middleware/ros/memo_middleware_ros.md#rospublisher) | A topic publisher that states the quality of service it offers. | `port def` |
+| [`RosQosProfile`](middleware/ros/memo_middleware_ros.md#rosqosprofile) | A quality-of-service value containing durability, deadline, liveliness lease and history depth. | `attribute def` |
+| [`RosServiceClient`](middleware/ros/memo_middleware_ros.md#rosserviceclient) | The endpoint that sends a service request and receives a response. | `port def` |
+| [`RosServiceRequest`](middleware/ros/memo_middleware_ros.md#rosservicerequest) (abstract) | Abstract payload type for a service request. | `item def` |
+| [`RosServiceResponse`](middleware/ros/memo_middleware_ros.md#rosserviceresponse) (abstract) | Abstract payload type for the corresponding service response. | `item def` |
+| [`RosServiceServer`](middleware/ros/memo_middleware_ros.md#rosserviceserver) | The endpoint that receives a service request and returns a response. | `port def` |
+| [`RosSubscriber`](middleware/ros/memo_middleware_ros.md#rossubscriber) | A topic subscriber that states the quality of service it requests. | `port def` |
+
+
 ## Extensions
 
 ### Clinical
@@ -454,80 +517,3 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | --- | --- | --- |
 | [`AnatomyEntity`](extensions/anatomy/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) (abstract) | Abstract parent for anatomical structures in a generated anatomy library. It supplies the common anatomical part and reference features. | `part def` |
 | [`AnatomySelector`](extensions/anatomy/src/selector/memo_extension_anatomy_selector.md#anatomyselector) | A selection of FMA identifiers and a depth for including their anatomical parts in a project library. | `part def` |
-
-
-### AADL
-
-[AADL guide](../ontology/extensions/aadl.md)
-
-| Definition | Description | SysML kind |
-| --- | --- | --- |
-| [`AadlProcess`](extensions/aadl/src/runtime/memo_aadl_runtime.md#aadlprocess) | A runtime process with an explicit statement of whether its address space is isolated. | `part def` |
-| [`AadlThread`](extensions/aadl/src/runtime/memo_aadl_runtime.md#aadlthread) | A schedulable thread. The owningProcessName field names the process in which it runs. | `part def` |
-| [`AadlVirtualProcessor`](extensions/aadl/src/runtime/memo_aadl_runtime.md#aadlvirtualprocessor) | A scheduled partition with a time budget and a stated isolation mechanism. | `part def` |
-
-
-### Cloud
-
-[Cloud guide](../ontology/extensions/cloud.md)
-
-| Definition | Description | SysML kind |
-| --- | --- | --- |
-| [`CloudDataStore`](extensions/cloud/src/cloud_extension.md#clouddatastore) | A managed data store with a storage category and a record retention policy. | `part def` |
-| [`CloudService`](extensions/cloud/src/cloud_extension.md#cloudservice) | A network service with a service contract and a mechanism by which callers find it. | `part def` |
-
-
-### Containers
-
-[Containers guide](../ontology/extensions/container.md)
-
-| Definition | Description | SysML kind |
-| --- | --- | --- |
-| [`ContainerImage`](extensions/container/src/container_extension.md#containerimage) | A built container image identified by its image reference, registry, digest and base image. | `part def` |
-| [`ContainerRuntime`](extensions/container/src/container_extension.md#containerruntime) | The runtime environment that executes containers, including its engine and orchestration platform. | `part def` |
-
-
-### Messaging
-
-[Messaging guide](../ontology/extensions/messaging.md)
-
-| Definition | Description | SysML kind |
-| --- | --- | --- |
-| [`MessagingBroker`](extensions/messaging/src/messaging_extension.md#messagingbroker) | A message broker component with its product name and persistence setting. | `part def` |
-| [`MessagingMessage`](extensions/messaging/src/messaging_extension.md#messagingmessage) | A message payload with a stated message schema. | `item def` |
-| [`MessagingPublisher`](extensions/messaging/src/messaging_extension.md#messagingpublisher) | An output endpoint with a payload, topic reference, delivery guarantee and publication rate. | `port def` |
-| [`MessagingSubscriber`](extensions/messaging/src/messaging_extension.md#messagingsubscriber) | An input endpoint with a payload, topic reference, delivery guarantee and loss behavior. | `port def` |
-
-
-### ROS 2
-
-[ROS 2 guide](../ontology/extensions/ros.md)
-
-| Definition | Description | SysML kind |
-| --- | --- | --- |
-| [`RosActionAborted`](extensions/ros/src/ros_extension.md#rosactionaborted) | The terminal state for an action that the server aborted. | `state def` |
-| [`RosActionAcceptance`](extensions/ros/src/ros_extension.md#rosactionacceptance) (abstract) | Abstract payload type for the server response that accepts or rejects a goal. | `item def` |
-| [`RosActionAccepted`](extensions/ros/src/ros_extension.md#rosactionaccepted) | The state in which the server has accepted the goal. | `state def` |
-| [`RosActionCancel`](extensions/ros/src/ros_extension.md#rosactioncancel) (abstract) | Abstract payload type for a request to cancel an action. | `item def` |
-| [`RosActionCanceled`](extensions/ros/src/ros_extension.md#rosactioncanceled) | The terminal state for a canceled action. | `state def` |
-| [`RosActionCanceling`](extensions/ros/src/ros_extension.md#rosactioncanceling) | The state in which cancellation is in progress. | `state def` |
-| [`RosActionClient`](extensions/ros/src/ros_extension.md#rosactionclient) | An endpoint that sends goals and cancellation requests, and receives acceptance, feedback, results and status. | `port def` |
-| [`RosActionExecuting`](extensions/ros/src/ros_extension.md#rosactionexecuting) | The state in which the server is performing the action. | `state def` |
-| [`RosActionExecution`](extensions/ros/src/ros_extension.md#rosactionexecution) (abstract) | Abstract parent for the execution states of a ROS action. | `state def` |
-| [`RosActionFeedback`](extensions/ros/src/ros_extension.md#rosactionfeedback) (abstract) | Abstract payload type for progress feedback from an action server. | `item def` |
-| [`RosActionGoal`](extensions/ros/src/ros_extension.md#rosactiongoal) (abstract) | Abstract payload type for an action goal sent by a client. | `item def` |
-| [`RosActionResult`](extensions/ros/src/ros_extension.md#rosactionresult) (abstract) | Abstract payload type for the outcome of an action. | `item def` |
-| [`RosActionServer`](extensions/ros/src/ros_extension.md#rosactionserver) | An endpoint that receives goals and cancellation requests, and sends acceptance, feedback, results and status. | `port def` |
-| [`RosActionStatus`](extensions/ros/src/ros_extension.md#rosactionstatus) (abstract) | Abstract payload type for an action status report. | `item def` |
-| [`RosActionSucceeded`](extensions/ros/src/ros_extension.md#rosactionsucceeded) | The terminal state for successful completion. | `state def` |
-| [`RosContainerImage`](extensions/ros/src/ros_extension.md#roscontainerimage) | A container image that also records the ROS distribution and workspace overlay. | `part def` |
-| [`RosContainerRuntime`](extensions/ros/src/ros_extension.md#roscontainerruntime) | A container runtime that also records the ROS distribution, middleware implementation and domain identifier. | `part def` |
-| [`RosMessage`](extensions/ros/src/ros_extension.md#rosmessage) (abstract) | Abstract parent for ROS message definitions, with the ROS type name. | `item def` |
-| [`RosNode`](extensions/ros/src/ros_extension.md#rosnode) | A ROS software component with its node namespace, lifecycle setting and executor model. | `part def` |
-| [`RosPublisher`](extensions/ros/src/ros_extension.md#rospublisher) | A topic publisher that states the quality of service it offers. | `port def` |
-| [`RosQosProfile`](extensions/ros/src/ros_extension.md#rosqosprofile) | A quality-of-service value containing durability, deadline, liveliness lease and history depth. | `attribute def` |
-| [`RosServiceClient`](extensions/ros/src/ros_extension.md#rosserviceclient) | The endpoint that sends a service request and receives a response. | `port def` |
-| [`RosServiceRequest`](extensions/ros/src/ros_extension.md#rosservicerequest) (abstract) | Abstract payload type for a service request. | `item def` |
-| [`RosServiceResponse`](extensions/ros/src/ros_extension.md#rosserviceresponse) (abstract) | Abstract payload type for the corresponding service response. | `item def` |
-| [`RosServiceServer`](extensions/ros/src/ros_extension.md#rosserviceserver) | The endpoint that receives a service request and returns a response. | `port def` |
-| [`RosSubscriber`](extensions/ros/src/ros_extension.md#rossubscriber) | A topic subscriber that states the quality of service it requests. | `port def` |

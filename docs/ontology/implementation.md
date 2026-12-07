@@ -1,5 +1,12 @@
 # Implementation layer
 
+> **Implementation is the design:** what you build or buy, authored as nested trees of software, hardware, and UI definitions and usages.
+>
+> **Three placement questions** (see [Implementation or Realization?](implementation-vs-realization.md)):
+> 1. *Is it part of the design you build or buy (code, runtime processes/threads, boards, sensors, cables, ports, interfaces)?* → **Implementation**.
+> 2. *Is it a built artifact, execution host, or binding saying what is packaged into what and where it runs (`BuildsInto`, `DeploysTo`, `DeployedOn`, `HostedBy`, `MemoryBinding`)?* → **Realization**.
+> 3. *Does it nest inside a software or hardware tree?* → **Implementation** (nothing nests across Realization links).
+
 <!-- layer-element-overview:start -->
 [![All elements in the implementation layer, grouped by purpose, with their SysML kinds and parent types.](../assets/ontology/elements-implementation.svg){ .memo-presentation-graphic }](../assets/ontology/elements-implementation.svg)
 
@@ -18,6 +25,7 @@
 | [`SoftwareElement`](#softwareelement) | The abstract software-item family carrying properties shared by software implementation records. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#softwareelement) |
 | [`SoftwareSystem`](#softwaresystem) | The top-level software item containing its software decomposition. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#softwaresystem) |
 | [`SoftwareModule`](#softwaremodule) | A code item or unit, classified as a module, package, library, firmware or other module kind. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#softwaremodule) |
+| [`SoftwareSubprogram`](#softwaresubprogram) | A callable sequential code unit (`AADL::Subprogram`), owned by the module that defines it. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#softwaresubprogram) |
 | [`Algorithm`](#algorithm) | A descriptive record of a computation, its inputs, outputs and performance claims. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#algorithm) |
 | [`DataModel`](#datamodel) | A schema and its persistence scope. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#datamodel) |
 | [`ConfigurationArtifact`](#configurationartifact) | A versioned configuration input used by the implementation. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#configurationartifact) |
@@ -27,8 +35,26 @@
 
 | Element | Description | Declaration |
 | --- | --- | --- |
-| [`SoftwareComponent`](#softwarecomponent) | A runtime process, thread, task, service or other executing or interacting software component. | [API](../sysml-api/architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
+| [`SoftwareComponent`](#softwarecomponent) | The runtime component root (`AADL::Component`) for executing and interacting software elements. | [API](../sysml-api/architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
+| [`SoftwareProcess`](#softwareprocess) | A protected address space (`AADL::Process`) containing threads. | [API](../sysml-api/architecture/implementation/software/runtime/memo_software_runtime.md#softwareprocess) |
+| [`SoftwareThread`](#softwarethread) | A schedulable concurrent thread (`AADL::Thread`) with AADL timing and dispatch properties. | [API](../sysml-api/architecture/implementation/software/runtime/memo_software_runtime.md#softwarethread) |
+| [`FirmwareComponent`](#firmwarecomponent) | A bare-metal, bootloader, or supervisor firmware runtime executing on a processing node. | [API](../sysml-api/architecture/implementation/software/runtime/memo_software_runtime.md#firmwarecomponent) |
+| [`CloudService`](#cloudservice) | A networked software service with an explicit service contract and discovery mechanism. | [API](../sysml-api/architecture/implementation/software/runtime/memo_software_runtime.md#cloudservice) |
+| [`CloudDataStore`](#clouddatastore) | A managed data store with a storage category and regulated retention policy. | [API](../sysml-api/architecture/implementation/software/runtime/memo_software_runtime.md#clouddatastore) |
 | [`OTSSoftwareComponent`](#otssoftwarecomponent) | A runtime component supplied as off-the-shelf software. | [API](../sysml-api/architecture/implementation/software/runtime/memo_software_runtime.md#otssoftwarecomponent) |
+
+### Software ports and interfaces
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`SoftwarePort`](#softwareport) | A software boundary port (`AADL::Feature`) specialized by delivery semantics. | [API](../sysml-api/architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareport) |
+| [`SoftwareDataPort`](#softwaredataport) | A sampled data port (`AADL::DataPort`, alias `DataPort`) carrying the latest value without queueing. | [API](../sysml-api/architecture/implementation/software/interfaces/memo_software_interfaces.md#softwaredataport) |
+| [`SoftwareEventPort`](#softwareeventport) | A queued event signal port (`AADL::EventPort`, alias `EventPort`) without a data payload. | [API](../sysml-api/architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareeventport) |
+| [`SoftwareEventDataPort`](#softwareeventdataport) | A queued event-data port (`AADL::EventDataPort`, alias `EventDataPort`) carrying typed message payloads. | [API](../sysml-api/architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareeventdataport) |
+| [`SoftwareInterface`](#softwareinterface) | An abstract interface contract with software API and schema descriptors. | [API](../sysml-api/architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareinterface) |
+| [`DataInterface`](#datainterface) | An abstract interface contract for data interaction. | [API](../sysml-api/architecture/implementation/software/interfaces/memo_software_interfaces.md#datainterface) |
+| [`ComponentExchange`](#componentexchange) | A concrete port connection (`AADL::PortConnection`) joining component ports. | [API](../sysml-api/architecture/implementation/software/interfaces/memo_software_interfaces.md#componentexchange) |
+| [`InterfaceItem`](#interfaceitem) | Reusable boundary content with classification and command-related properties. | [API](../sysml-api/architecture/implementation/software/interfaces/memo_software_interfaces.md#interfaceitem) |
 
 ### Supplied software and inventories
 
@@ -79,7 +105,17 @@
 | --- | --- | --- |
 | [`Cable`](#cable) | A physical cable carrying an interface between components or assemblies. | [API](../sysml-api/architecture/implementation/hardware/electrical/memo_hardware_electrical.md#cable) |
 | [`PhysicalConnectorPart`](#physicalconnectorpart) | Connector hardware with its own physical identity, distinct from a port feature. | [API](../sysml-api/architecture/implementation/hardware/electrical/memo_hardware_electrical.md#physicalconnectorpart) |
-| [`NetworkMedium`](#networkmedium) | A physical medium used to carry network communication. | [API](../sysml-api/architecture/implementation/hardware/electrical/memo_hardware_electrical.md#networkmedium) |
+| [`NetworkMedium`](#networkmedium) | A physical medium (`AADL::Bus`) used to carry network communication. | [API](../sysml-api/architecture/implementation/hardware/electrical/memo_hardware_electrical.md#networkmedium) |
+| [`NetworkInterface`](#networkinterface) | A physical network interface device (`AADL::Device`), such as an Ethernet NIC or CAN controller. | [API](../sysml-api/architecture/implementation/hardware/electrical/memo_hardware_electrical.md#networkinterface) |
+
+### Hardware ports, interfaces and transfers
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`PhysicalPort`](#physicalport) | A physical boundary feature (`AADL::Feature`) with native direction and typed content. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#physicalport) |
+| [`PhysicalInterface`](#physicalinterface) | A contract joining physical ports and specifying their signaling and medium. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#physicalinterface) |
+| [`PhysicalFlow`](#physicalflow) | The abstract physical transfer family. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#physicalflow) |
+| [`PhysicalTransfer`](#physicaltransfer) | A concrete named flow between physical producing and consuming features. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#physicaltransfer) |
 
 ### User-interface structure and interaction
 
@@ -144,9 +180,27 @@ A `SoftwareModule` does not describe when code runs. It can contribute to a `Sof
 
 <a id="softwarecomponent"></a>
 
-`SoftwareComponent` represents an interacting runtime element. Its `runtimeKind` distinguishes process, thread, task, service, container, partition, data store or message broker. State its responsibility, activation and scheduling policy. Record period, deadline and worst-case execution time as quantities.
+<a id="softwareprocess"></a>
 
-A code module can support several runtime components, and a runtime component can execute code from several modules. Native refinement can connect the runtime element to its code responsibility. Timing and memory budgets belong to the runtime view, where activation and resource use can be assessed.
+<a id="softwarethread"></a>
+
+<a id="softwaresubprogram"></a>
+
+<a id="firmwarecomponent"></a>
+
+<a id="cloudservice"></a>
+
+<a id="clouddatastore"></a>
+
+`SoftwareComponent` specializes `SoftwareElement` and `AADL::Component` as the root of the SEI Component-and-Connector (runtime) view. Choose its concrete subtype for the execution role:
+
+- `SoftwareProcess` (`:> AADL::Process`) is a protected address space containing threads — the fault-containment boundary cited in IEC 62304 and ISO 14971 safety arguments.
+- `SoftwareThread` (`:> AADL::Thread`) is a schedulable unit of concurrent execution carrying AADL `Timing_Properties` and `Thread_Properties` (`Period`, `Deadline`, `Execution_Time`, `Compute_Execution_Time`, `Priority`, `Dispatch_Protocol`). A thread names the module-owned `SoftwareSubprogram`s it invokes via `ref part calledSubprograms`.
+- `FirmwareComponent` models bare-metal, bootloader, or supervisor firmware executing directly on a `ProcessingNode`.
+- `CloudService` and `CloudDataStore` model networked back-end services (contract, discovery mechanism) and managed stores (storage category, regulated retention policy).
+- `SoftwareSubprogram` (`:> SoftwareElement, AADL::Subprogram`) belongs to the Module view, owned by the `SoftwareModule` that defines it.
+
+A code module can support several runtime components, and a runtime component can execute code from several modules (`#refinement dependency`). CR-ONT-077 keeps the Module tree and the C&C tree strictly separate: modules contain modules and subprograms; processes contain threads; neither tree contains the other.
 
 ```sysml
 package condition_monitor_implementation {
@@ -156,18 +210,64 @@ package condition_monitor_implementation {
     part evaluationModule : SoftwareModule {
         attribute :>> moduleKind = ModuleKind::'library';
         attribute :>> responsibility = "Implement limit evaluation";
+        part evaluateReading : SoftwareSubprogram;
     }
 
-    part evaluationTask : SoftwareComponent {
-        attribute :>> runtimeKind = RuntimeKind::task;
-        attribute :>> responsibility = "Evaluate each acquired reading";
+    part evaluationProcess : SoftwareProcess {
+        attribute :>> addressSpaceIsolated = true;
+        part evaluationThread : SoftwareThread {
+            attribute :>> responsibility = "Evaluate each acquired reading";
+            attribute :>> Dispatch_Protocol = AADL_Project::Supported_Dispatch_Protocols::Periodic as Thread_Properties::Dispatch_Protocol;
+            attribute :>> Period = 20 [milli*s];
+            attribute :>> Deadline = 20 [milli*s];
+            attribute :>> Execution_Time = 4 [milli*s];
+            ref :>> calledSubprograms = (evaluationModule.evaluateReading);
+        }
     }
 
-    #refinement dependency from evaluationTask to evaluationModule;
+    #refinement dependency from evaluationProcess to evaluationModule;
 }
 ```
 
-This distinguishes the code unit from the task. Deployment later connects the built software to the execution platform. `MemoryBinding` can then make a runtime memory budget a claim about a specific `MemoryDevice`.
+This distinguishes the code unit from the executing process and thread. [Realization](realization.md) connects the built software to the execution platform (`BuildsInto`, `DeploysTo`, `DeployedOn`, `MemoryBinding`).
+
+## Connect software and hardware boundaries
+
+<a id="softwareinterface"></a>
+
+<a id="datainterface"></a>
+
+<a id="componentexchange"></a>
+
+<a id="interfaceitem"></a>
+
+<a id="softwareport"></a>
+
+<a id="softwaredataport"></a>
+
+<a id="softwareeventport"></a>
+
+<a id="softwareeventdataport"></a>
+
+Software boundary ports and interfaces belong to Implementation (`memo_architecture_implementation_software_interfaces`):
+
+- `SoftwarePort` (`:> MemoPort, AADL::Feature`) is the software port base. Its subtypes replace `portCategory`: `SoftwareDataPort` (`:> AADL::DataPort`, alias `DataPort`, sampled latest value), `SoftwareEventPort` (`:> AADL::EventPort`, alias `EventPort`, queued signal), and `SoftwareEventDataPort` (`:> AADL::EventDataPort`, alias `EventDataPort`, queued payload).
+- `ComponentExchange` (`:> MemoInterface, AADL::PortConnection`) joins component ports with AADL connection timing semantics.
+- `SoftwareInterface` and `DataInterface` are abstract contract families specializing core `Interface`; `InterfaceItem` describes reusable exchanged payloads.
+
+<a id="physicalport"></a>
+
+<a id="physicalinterface"></a>
+
+<a id="physicalflow"></a>
+
+<a id="physicaltransfer"></a>
+
+Hardware boundary ports, interfaces, and transfers also belong to Implementation (`memo_architecture_implementation_hardware_interfaces`):
+
+- `PhysicalPort` (`:> MemoPort, AADL::Feature`) is a physical boundary feature with native direction and typed content.
+- `PhysicalInterface` joins physical ports and states signaling, medium, voltage/current, and bit-rate contracts.
+- `PhysicalFlow` and `PhysicalTransfer` state the physical quantities crossing a `PhysicalInterface`. Use `ConnectionBinding` in Realization to bind an interface to the `Cable`, `PhysicalConnectorPart`, or `NetworkMedium` (`:> AADL::Bus`) that carries it.
 
 ## Record supplied software and composition
 
@@ -245,9 +345,11 @@ Use `PhysicalComponent` for component-level information such as material and pat
 
 <a id="networkmedium"></a>
 
-`Cable`, `PhysicalConnectorPart` and `NetworkMedium` represent physical carriers and connector hardware. A connector part has an assembly identity. A port is the boundary feature exposed by its owner. The two are not interchangeable.
+<a id="networkinterface"></a>
 
-The physical interface contract and its transfer are explained in [Realization](realization.md#physical-connections). Use `ConnectionBinding` to record the carrier of a particular interface. This preserves the difference between an agreement, the content transferred and the physical means of transfer.
+`Cable`, `PhysicalConnectorPart`, `NetworkMedium` (`:> AADL::Bus`), and `NetworkInterface` (`:> AADL::Device`, such as an Ethernet NIC or CAN controller) represent physical carriers, network hardware, and connectors. A connector part or NIC has a physical hardware identity; a port is the boundary feature exposed by its owner. The two are not interchangeable.
+
+The physical interface contract and its transfer are declared alongside hardware in [Connect software and hardware boundaries](#connect-software-and-hardware-boundaries). Use `ConnectionBinding` to record the carrier of a particular interface. This preserves the difference between an agreement, the content transferred and the physical means of transfer.
 
 ## Explain the user interface in its use context
 

@@ -7,12 +7,6 @@ package memo_examples_software_only_medical_device {
     private import ScalarValues::*;
     private import ModelingMetadata::*;
 
-    // `serviceContract` was an optional attribute on SoftwareComponent, set
-    // only when runtimeKind = service. It moved to `CloudService` in the cloud
-    // extension, so the project that uses it includes the extension — which is
-    // the mechanism working as designed rather than a cost of the move.
-    private import memo_extension_cloud::*;
-
     part def SoftwareOnlyMedicalDeviceSystem specializes memo_architecture_logical_structure::System {
         attribute :>> systemBoundaryDescription = "The software-only medical device: the system this example models, with the software and hardware that realize it.";
     }
@@ -49,9 +43,13 @@ package memo_examples_software_only_medical_device {
     }
     #refinement dependency svcGrading to swGradingModule;
 
-    part duContainerImage : SoftwareDeploymentUnit {
+    part duContainerImage : ContainerImage {
         @MemoIdentity { :>> providedId = "SMD-DU-001"; :>> label = "Screening service image"; }
         attribute :>> unitKind = "OCI container image";
+        attribute :>> imageReference = "registry.example.com/screening-service:1.4.0";
+        attribute :>> registry = "registry.example.com";
+        attribute :>> digest = "sha256:8e41b02f9d13";
+        attribute :>> baseImage = "distroless/static-debian12";
         attribute :>> integrityProtection = "image signature + SBOM attestation";
     }
     part nodeCloud : ProcessingNode {
@@ -60,10 +58,26 @@ package memo_examples_software_only_medical_device {
         attribute :>> supportsContainerization = true;
         attribute :>> realTimeCapable = false;
     }
+    part cloudContainerRuntime : ContainerRuntime {
+        @MemoIdentity { :>> providedId = "SMD-RTE-001"; :>> label = "Managed Kubernetes runtime"; }
+        attribute :>> environmentKind = "container runtime";
+        attribute :>> orchestrationPlatform = "Kubernetes";
+        attribute :>> runtimeEngine = "containerd";
+    }
+    part gradingContainer : Container {
+        @MemoIdentity { :>> providedId = "SMD-RTE-002"; :>> label = "Grading service container"; }
+        attribute :>> containerName = "screening-grading";
+        attribute :>> userSpace = "Debian 12 distroless user space";
+        attribute :>> isolationProfile = "seccomp + read-only rootfs";
+        ref :>> image = duContainerImage;
+    }
+    allocation : BuildsInto allocate swGradingModule to duContainerImage;
     allocation duContainerImageDeployment : DeploysTo allocate duContainerImage to nodeCloud {
         attribute :>> deploymentKind = DeploymentKind::containerized;
     }
-    allocation : HostedBy allocate svcGrading to nodeCloud;
+    allocation : DeployedOn allocate cloudContainerRuntime to nodeCloud;
+    allocation : DeployedOn allocate gradingContainer to cloudContainerRuntime;
+    allocation : DeployedOn allocate svcGrading to gradingContainer;
     // Illustrative: authored for this example.
     requirement reqAuthoredSwGradingModule : Requirement {
         attribute :>> requirementType = RequirementTypeKind::system;

@@ -365,15 +365,25 @@ package robot_cell_family_systems_manipulation_manipulation_system {
         @MemoIdentity { :>> label = "Controller CPU"; }
         attribute :>> nodeKind = ProcessingNodeKind::SoC;
         attribute :>> processorArchitecture = "ARMv8-A";
-        attribute :>> memoryMB = 512 [mega*B];
-        attribute :>> operatingSystem = "RTOS 4.2.1";
         attribute :>> safetyPartition = true;
         attribute :>> redundancyKind = "none";
         attribute :>> supportsContainerization = false;
         attribute :>> realTimeCapable = true;
         attribute :>> status = ElementStatusKind::draft;
         attribute :>> lifecycleState = LifecycleStateKind::development;
+        part controllerMemory : MemoryDevice {
+            @MemoIdentity { :>> label = "Controller memory"; }
+            attribute :>> memoryKind = "DDR4";
+            attribute :>> capacityMB = 512 [mega*B];
+            attribute :>> nonVolatile = false;
+        }
     }
+    part controllerRtos : RuntimeEnvironment {
+        @MemoIdentity { :>> label = "Controller RTOS"; }
+        attribute :>> environmentKind = "RTOS";
+        attribute :>> osOrRtos = "RTOS 4.2.1";
+    }
+    allocation : DeployedOn allocate controllerRtos to controllerCpu;
     part armFirmwareImage : SoftwareDeploymentUnit {
         @MemoIdentity { :>> label = "Arm firmware image"; }
         attribute :>> unitKind = "firmware image";
