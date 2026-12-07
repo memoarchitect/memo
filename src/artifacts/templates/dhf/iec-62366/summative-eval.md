@@ -1,6 +1,7 @@
 ---
 id: summative-eval
 title: Summative Usability Evaluation Report
+category: Verification & Validation
 standard: IEC 62366-1:2015+AMD1:2020
 clauses: ["5.9"]
 required_for: ["CE", "FDA_510k", "MDR"]

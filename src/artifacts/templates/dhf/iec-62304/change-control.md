@@ -1,6 +1,7 @@
 ---
 id: change-control
 title: Software Change Control Log
+category: Project Management & Planning
 standard: IEC 62304:2006+AMD1:2015
 clauses: ["6"]
 required_for: ["CE", "FDA_510k", "MDR"]

@@ -1,6 +1,7 @@
 ---
 id: detailed-design
 title: Software Detailed Design
+category: Architecture & Design
 standard: IEC 62304:2006+AMD1:2015
 clauses: ["5.4"]
 required_for: ["CE", "FDA_510k"]

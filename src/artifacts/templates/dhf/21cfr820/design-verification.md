@@ -1,6 +1,7 @@
 ---
 id: design-verification
 title: Design Verification Records
+category: Verification & Validation
 standard: 21 CFR Part 820
 clauses: ["820.30(f)"]
 required_for: ["FDA_510k", "FDA_PMA"]

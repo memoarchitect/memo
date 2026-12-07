@@ -1,6 +1,7 @@
 ---
 id: ui-spec
 title: User Interface Specification
+category: Needs & Requirements
 standard: IEC 62366-1:2015+AMD1:2020
 clauses: ["5.6"]
 required_for: ["CE", "MDR"]

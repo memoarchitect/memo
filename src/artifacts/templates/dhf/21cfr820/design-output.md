@@ -1,6 +1,7 @@
 ---
 id: design-output
 title: Design Output Plan
+category: Project Management & Planning
 standard: 21 CFR Part 820
 clauses: ["820.30(d)"]
 required_for: ["FDA_510k", "FDA_PMA"]

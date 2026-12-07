@@ -1,6 +1,7 @@
 ---
 id: change-record
 title: Design Change Record
+category: Project Management & Planning
 standard: 21 CFR Part 820
 clauses: ["820.30(i)"]
 required_for: ["FDA_510k", "FDA_PMA"]

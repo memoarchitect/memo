@@ -1,6 +1,7 @@
 ---
 id: sbom
 title: Software Bill of Materials (SBOM)
+category: Architecture & Design
 standard: IEC 62304:2006+AMD1:2015
 clauses: ["8.1.2"]
 required_for: ["FDA_510k", "FDA_PMA", "CE"]

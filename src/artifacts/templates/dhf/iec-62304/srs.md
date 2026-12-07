@@ -1,6 +1,7 @@
 ---
 id: srs
 title: Software Requirements Specification
+category: Needs & Requirements
 standard: IEC 62304:2006+AMD1:2015
 clauses: ["5.2", "5.2.2", "5.2.3", "5.2.6"]
 required_for: ["CE", "FDA_510k", "MDR"]

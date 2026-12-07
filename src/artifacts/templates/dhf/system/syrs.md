@@ -1,6 +1,7 @@
 ---
 id: syrs
 title: System Requirements Specification
+category: Needs & Requirements
 standard: IEC 60601-1:2005+AMD1:2012+AMD2:2020
 clauses: ["4.2", "IEC 62304:2006+AMD1:2015 §5.2", "ISO 14971:2019 §5"]
 required_for: ["CE", "FDA_510k", "MDR"]

@@ -1,6 +1,7 @@
 ---
 id: integration-test
 title: Software Integration Test Plan
+category: Verification & Validation
 standard: IEC 62304:2006+AMD1:2015
 clauses: ["5.6"]
 required_for: ["CE", "FDA_510k", "MDR"]

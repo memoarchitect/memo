@@ -1,6 +1,7 @@
 ---
 id: vv-report
 title: Verification and Validation Report
+category: Verification & Validation
 standard: 21 CFR Part 820
 clauses: ["820.30(f)", "820.30(g)"]
 required_for: ["FDA_510k", "FDA_PMA", "CE"]

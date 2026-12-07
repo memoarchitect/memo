@@ -1,6 +1,7 @@
 ---
 id: fmea
 title: Failure Mode and Effects Analysis
+category: Risk & Safety
 standard: IEC 60812:2018
 clauses: ["5", "6", "7", "ISO 14971:2019 §7"]
 required_for: ["CE", "FDA_510k", "FDA_PMA"]

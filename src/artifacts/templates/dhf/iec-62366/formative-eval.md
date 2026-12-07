@@ -1,6 +1,7 @@
 ---
 id: formative-eval
 title: Formative Usability Evaluation Report
+category: Verification & Validation
 standard: IEC 62366-1:2015+AMD1:2020
 clauses: ["5.7"]
 required_for: ["CE", "MDR"]

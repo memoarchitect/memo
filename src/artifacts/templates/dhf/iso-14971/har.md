@@ -1,6 +1,7 @@
 ---
 id: har
 title: Hazard Analysis Report
+category: Risk & Safety
 standard: ISO 14971:2019
 clauses: ["5", "6", "7"]
 required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]

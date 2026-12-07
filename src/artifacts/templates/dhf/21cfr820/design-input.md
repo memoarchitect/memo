@@ -1,6 +1,7 @@
 ---
 id: design-input
 title: Design Input Plan
+category: Project Management & Planning
 standard: 21 CFR Part 820
 clauses: ["820.30(c)"]
 required_for: ["FDA_510k", "FDA_PMA"]

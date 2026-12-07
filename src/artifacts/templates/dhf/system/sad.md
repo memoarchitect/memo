@@ -1,6 +1,7 @@
 ---
 id: sad-system
 title: System Architecture Description
+category: Architecture & Design
 standard: ISO/IEC/IEEE 42010:2022
 clauses: ["5", "6", "IEC 62304:2006+AMD1:2015 §5.3", "IEC 60601-1:2005+AMD1:2012+AMD2:2020 §4.2"]
 required_for: ["CE", "FDA_510k", "MDR"]

@@ -1,6 +1,7 @@
 ---
 id: design-review
 title: Design Review Record
+category: Project Management & Planning
 standard: 21 CFR Part 820
 clauses: ["820.30(e)"]
 required_for: ["FDA_510k", "FDA_PMA"]

@@ -1,6 +1,7 @@
 ---
 id: standards-traceability
 title: Standards Traceability Matrix
+category: Regulatory & Compliance
 standard: ISO 13485:2016
 clauses: ["7.3.9", "IEC 62304:2006+AMD1:2015 §5.1", "IEC 60601-1:2005+AMD1:2012+AMD2:2020 §4.2", "ISO 14971:2019 §4.4"]
 required_for: ["CE", "FDA_510k", "MDR"]

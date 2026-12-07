@@ -1,6 +1,7 @@
 ---
 id: ue-plan
 title: Usability Engineering Plan
+category: Project Management & Planning
 standard: IEC 62366-1:2015+AMD1:2020
 clauses: ["4"]
 required_for: ["CE", "FDA_510k", "MDR"]

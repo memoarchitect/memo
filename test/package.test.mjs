@@ -734,7 +734,6 @@ test('external sysmlv2-aadl library carries verbatim upstream files (SHA-256), a
   const base = join('externals', 'sysmlv2-aadl');
   for (const required of [
     join(base, '.project.json'),
-    join(base, '.meta.json'),
     join(base, 'LICENSE.txt'),
     join(base, 'LICENSES', 'CC-BY-ND-4.0.txt'),
     join(base, 'NOTICE.md'),

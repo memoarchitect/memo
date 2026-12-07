@@ -1,6 +1,7 @@
 ---
 id: system-test
 title: Software System Test Plan
+category: Verification & Validation
 standard: IEC 62304:2006+AMD1:2015
 clauses: ["5.7"]
 required_for: ["CE", "FDA_510k", "MDR"]

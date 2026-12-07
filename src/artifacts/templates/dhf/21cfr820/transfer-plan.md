@@ -1,6 +1,7 @@
 ---
 id: transfer-plan
 title: Design Transfer Plan
+category: Project Management & Planning
 standard: 21 CFR Part 820
 clauses: ["820.30(h)"]
 required_for: ["FDA_510k", "FDA_PMA"]

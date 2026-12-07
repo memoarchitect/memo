@@ -1,6 +1,7 @@
 ---
 id: hrs
 title: Hardware Requirements Specification
+category: Needs & Requirements
 standard: IEC 60601-1:2005+AMD1:2012+AMD2:2020
 clauses: ["8", "9", "11", "15", "IEC 60601-1-2:2014+AMD1:2020 §7"]
 required_for: ["CE", "FDA_510k", "MDR"]

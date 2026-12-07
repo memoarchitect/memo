@@ -1,6 +1,7 @@
 ---
 id: risk-matrix
 title: Risk Matrix
+category: Risk & Safety
 standard: ISO 14971:2019
 clauses: ["5", "6"]
 required_for: ["CE", "MDR"]

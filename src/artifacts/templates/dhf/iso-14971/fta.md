@@ -1,6 +1,7 @@
 ---
 id: fta
 title: Fault Tree Analysis
+category: Risk & Safety
 standard: ISO 14971:2019
 clauses: ["5", "6"]
 required_for: ["CE"]

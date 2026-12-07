@@ -1,6 +1,7 @@
 ---
 id: vuln-assessment
 title: Vulnerability Assessment and Penetration Testing Report
+category: Cybersecurity & Post-Market
 standard: FDA Cybersecurity Guidance 2023
 clauses: ["V.C"]
 required_for: ["FDA_510k", "FDA_PMA"]

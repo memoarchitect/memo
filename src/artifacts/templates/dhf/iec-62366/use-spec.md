@@ -1,6 +1,7 @@
 ---
 id: use-spec
 title: Intended Use and Indications for Use Specification
+category: Needs & Requirements
 standard: IEC 62366-1:2015+AMD1:2020
 clauses: ["5.1"]
 required_for: ["CE", "FDA_510k", "MDR"]

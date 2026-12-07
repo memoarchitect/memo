@@ -1,6 +1,7 @@
 ---
 id: sad
 title: Software Architecture Description
+category: Architecture & Design
 standard: IEC 62304:2006+AMD1:2015
 clauses: ["5.3"]
 required_for: ["CE", "FDA_510k", "MDR"]

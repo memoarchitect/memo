@@ -1,6 +1,7 @@
 ---
 id: dhf-index
 title: Design History File Index
+category: Regulatory & Compliance
 standard: 21 CFR Part 820
 clauses: ["820.30(j)", "ISO 13485:2016 §4.2.4"]
 required_for: ["FDA_510k", "FDA_PMA", "CE", "MDR"]

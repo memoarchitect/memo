@@ -1,6 +1,7 @@
 ---
 id: sw-traceability
 title: Software Traceability Matrix
+category: Verification & Validation
 standard: IEC 62304:2006+AMD1:2015
 clauses: ["5.1.1", "5.7.5"]
 required_for: ["CE", "FDA_510k", "MDR"]

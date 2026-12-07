@@ -1,6 +1,7 @@
 ---
 id: task-analysis
 title: Task Analysis
+category: Verification & Validation
 standard: IEC 62366-1:2015+AMD1:2020
 clauses: ["5.4"]
 required_for: ["CE", "MDR"]

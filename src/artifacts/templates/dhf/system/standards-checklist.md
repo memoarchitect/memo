@@ -1,6 +1,7 @@
 ---
 id: standards-checklist
 title: Standards Conformance Checklist
+category: Regulatory & Compliance
 standard: ISO 13485:2016
 clauses: ["4.2", "7.3.10"]
 required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]

@@ -1,6 +1,7 @@
 ---
 id: security-arch
 title: Cybersecurity Architecture Description
+category: Architecture & Design
 standard: FDA Cybersecurity Guidance 2023
 clauses: ["V.B"]
 required_for: ["FDA_510k", "FDA_PMA"]
