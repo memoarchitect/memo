@@ -2,7 +2,7 @@
 
 This tutorial builds a model of a bedside alarm that detects a high temperature and alerts a clinician. It starts with the clinical need, adds the required behavior and design, and defines a verification case for the alarm. The temperatures and timing values are illustrative design values for this example.
 
-Use the [first-model setup](first-model-setup.md) to create the directory, install the pinned library and configure library resolution before starting. The tutorial is checked with the published 0.24.0 library and the 0.25.0 development source.
+Use the [first-model setup](first-model-setup.md) to create the directory, install the pinned library and configure library resolution before starting. The tutorial is checked with the published 0.24.0 library and the 0.26.0 development source.
 
 Create `temperature_alarm.sysml`. Start with section 1, then add each subsequent snippet above the package's final `}`. The complete file appears at the end. Compile the completed file to check its declarations and references.
 

@@ -1,6 +1,6 @@
 # Set up the first model
 
-This setup uses the published ontology 0.24.0. The temperature-alarm tutorial uses definitions available in that release and in the 0.25.0 development source. No MEMO application is required to compile the model.
+This setup uses the published ontology 0.24.0. The temperature-alarm tutorial uses definitions available in that release and in the 0.26.0 development source. No MEMO application is required to compile the model.
 
 ## Create the directory and install the library
 
