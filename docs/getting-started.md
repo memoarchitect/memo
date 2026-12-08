@@ -7,7 +7,9 @@ Start by making one small model compile. You can read the ontology explanations 
 3. Use your SysML environment to compile it and follow its references.
 4. Open a [layer guide](ontology/index.md) when choosing another element. Each guide has a type map, a definition table and usage explanations.
 
-The published npm library is 0.24.0. This site's development reference describes 0.26.0; the setup page identifies the versions against which its tutorial is checked.
+This site's reference describes the 0.26.0 source release. The last registry check recorded 0.24.0 on 2026-12-04; check your registry for current availability. The setup page identifies the version used by its tutorial.
+
+For an existing model, follow [Move a model to MEMO 0.26.0](reference/migration-0.26.md) before changing dependencies.
 
 ## Find the next task
 
