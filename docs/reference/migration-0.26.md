@@ -1,7 +1,7 @@
-# Move a model to MEMO 0.26.0
+# Move a model to MEMO 0.26
 
-This guide covers the ontology changes between 0.24.0 and the 0.26.0 source release.
-Read the [release notes](../release-notes/0.26.0.md) for the complete change list.
+This guide covers the ontology changes between 0.24.0 and 0.26. The ontology changed in 0.26.0; 0.26.1 changes no ontology element.
+Read the [0.26.0 release notes](../release-notes/0.26.0.md) for the complete change list.
 The repository version does not establish which version a package registry currently serves.
 
 ## Choose the right product guide
@@ -20,7 +20,7 @@ The repository version does not establish which version a package registry curre
 4. Save the current rule findings for comparison.
 5. Install matching Ontology, Tools and Architect versions if you use the applications.
 
-For application projects, use `memo-architect upgrade 0.26.0` when that version is available in your configured registry.
+For application projects, use `memo-architect upgrade 0.26.1` when that version is available in your configured registry.
 A plain SysML project can depend on the ontology alone.
 Use the [installation guide](../how-to/install/npm.md) for that workflow.
 

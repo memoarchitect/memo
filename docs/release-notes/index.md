@@ -2,7 +2,7 @@
 
 Versioned under [semantic versioning](https://semver.org/). Before 1.0 a breaking change to the ontology raises the minor number; any other release raises the patch. Every release is tagged in the repository. These notes cover the ontology library, its examples and its documentation.
 
-**Documentation version: [0.26.0](0.26.0.md) (development)**
+**Documentation version: [0.26.1](0.26.1.md) (development)**
 
 Each release has its own page. Select a version for its changes and migration instructions.
 

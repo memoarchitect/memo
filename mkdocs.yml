@@ -81,7 +81,7 @@ nav:
       - Why MEMO: why/index.md
       - What is MEMO: what/index.md
       - Getting Started: getting-started.md
-      - Move to 0.26.0: reference/migration-0.26.md
+      - Move to 0.26: reference/migration-0.26.md
   - The Ontology:
       - Overview: ontology/index.md
       - Architecture:
@@ -419,6 +419,7 @@ nav:
       - Architect documentation: https://memoarchitect.com/memo-architect/
   - Release notes:
       - release-notes/index.md
+      - "0.26.1": release-notes/0.26.1.md
       - "0.26.0": release-notes/0.26.0.md
       - "0.24.0": release-notes/0.24.0.md
       - "0.23.0": release-notes/0.23.0.md
