@@ -250,6 +250,7 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | [`MemoLayoutNote`](viewpoints/definitions/memo_view_layout.md#memolayoutnote) | Memo layout note definition. | `metadata def` |
 | [`MemoLayoutPort`](viewpoints/definitions/memo_view_layout.md#memolayoutport) | Memo layout port definition. | `metadata def` |
 | [`MemoLayoutPortWall`](viewpoints/definitions/memo_view_layout.md#memolayoutportwall) | Memo layout port wall definition. | `metadata def` |
+| [`MemoStyle`](viewpoints/rendering/memo_rendering.md#memostyle) | Memo style definition. | `metadata def` |
 
 
 ### Methodology

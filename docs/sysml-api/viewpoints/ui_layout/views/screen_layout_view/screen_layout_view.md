@@ -41,7 +41,7 @@ view def MemoScreenLayoutView :> MemoDiagramView
 
 ### Inherited MEMO features
 
-??? info "Show 24 inherited features"
+??? info "Show 25 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -68,6 +68,7 @@ view def MemoScreenLayoutView :> MemoDiagramView
     | `showPortText` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](../../../definitions/memo_viewpoint_definitions.md#memodiagramview) |
     | `showConnectionText` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](../../../definitions/memo_viewpoint_definitions.md#memodiagramview) |
     | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](../../../definitions/memo_viewpoint_definitions.md#memodiagramview) |
+    | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](../../../definitions/memo_viewpoint_definitions.md#memodiagramview) |
     | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](../../../definitions/memo_viewpoint_definitions.md#memodiagramview) |
 
 

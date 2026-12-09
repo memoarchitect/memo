@@ -11,6 +11,9 @@ Viewpoints · [Read the guide](../../../reference/areas/viewpoints.md)
 - [`ExplorerClassification`](#explorerclassification)
 - [`KindRendering`](#kindrendering)
 - [`EnumRendering`](#enumrendering)
+- [`ImagePlacementKind`](#imageplacementkind)
+- [`ColorStyle`](#colorstyle)
+- [`MemoStyle`](#memostyle)
 
 
 ## LayerRendering
@@ -189,6 +192,107 @@ part def EnumRendering :> MemoPart
 
 
 
+## ImagePlacementKind
+
+Controlled values for image placement: `icon`, `header`, `cover`.
+
+
+
+```sysml
+enum def ImagePlacementKind
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `enum def` |
+| Abstract | No |
+| Specializes | — |
+
+### Allowed values
+
+- `icon`
+- `header`
+- `cover`
+
+
+
+
+
+## ColorStyle
+
+Color style definition specializing `MemoPart`.
+
+
+
+```sysml
+part def ColorStyle :> MemoPart
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `fillColor` | attribute | `String` | `0..1` | — | [`ColorStyle`](memo_rendering.md#colorstyle) |
+| `borderColor` | attribute | `String` | `0..1` | — | [`ColorStyle`](memo_rendering.md#colorstyle) |
+| `lineColor` | attribute | `String` | `0..1` | — | [`ColorStyle`](memo_rendering.md#colorstyle) |
+| `textColor` | attribute | `String` | `0..1` | — | [`ColorStyle`](memo_rendering.md#colorstyle) |
+| `lineStyle` | attribute | [`MemoLayoutLineStyle`](../definitions/memo_view_layout.md#memolayoutlinestyle) | `0..1` | — | [`ColorStyle`](memo_rendering.md#colorstyle) |
+
+### Inherited MEMO features
+
+??? info "Show 9 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+
+
+
+## MemoStyle
+
+Memo style definition.
+
+
+
+```sysml
+metadata def MemoStyle
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | — |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `style` | ref | [`ColorStyle`](memo_rendering.md#colorstyle) | `0..1` | — | [`MemoStyle`](memo_rendering.md#memostyle) |
+| `image` | attribute | `String` | `0..1` | — | [`MemoStyle`](memo_rendering.md#memostyle) |
+| `imagePlacement` | attribute | [`ImagePlacementKind`](memo_rendering.md#imageplacementkind) | `0..1` | — | [`MemoStyle`](memo_rendering.md#memostyle) |
+
+
+
+
 ## Package and source details
 
 Public namespace: `memo::viewpoints::rendering`. Declared packages: `memo_viewpoints_rendering`.
@@ -201,6 +305,7 @@ Public namespace: `memo::viewpoints::rendering`. Declared packages: `memo_viewpo
     | --- | --- |
     | private | `ScalarValues::*` |
     | private | `memo_core_common::*` |
+    | private | `memo_viewpoints_definitions_layout::MemoLayoutLineStyle` |
 
 ??? code "viewpoints/rendering/memo_rendering.sysml"
 
@@ -218,6 +323,7 @@ Public namespace: `memo::viewpoints::rendering`. Declared packages: `memo_viewpo
         private import ScalarValues::*;
 
         private import memo_core_common::*;
+        private import memo_viewpoints_definitions_layout::MemoLayoutLineStyle;
 
         // The presentation identity of one architecture layer.
         part def LayerRendering :> MemoPart {
@@ -269,6 +375,37 @@ Public namespace: `memo::viewpoints::rendering`. Declared packages: `memo_viewpo
             attribute label : String;
             attribute shortLabel : String[0..1];
             attribute enumColor : String[0..1];
+        }
+
+        /** Where an optional part image renders inside its diagram box. */
+        enum def ImagePlacementKind {
+            enum icon;
+            enum header;
+            enum cover;
+        }
+
+        /**
+         * Reusable named colour and line style that can be instantiated in a model
+         * and linked to parts, ports, or connectors via `@MemoStyle`.
+         */
+        part def ColorStyle :> MemoPart {
+            @MemoIdentity { :>> label = "Color style"; }
+            attribute fillColor : String[0..1];
+            attribute borderColor : String[0..1];
+            attribute lineColor : String[0..1];
+            attribute textColor : String[0..1];
+            attribute lineStyle : MemoLayoutLineStyle[0..1];
+        }
+
+        /**
+         * Optional visual appearance attached to a part, port, or connector/interface.
+         * Links a reusable `ColorStyle` and/or an optional image without polluting
+         * the domain definition with presentation attributes.
+         */
+        metadata def MemoStyle {
+            ref style : ColorStyle[0..1];
+            attribute image : String[0..1];
+            attribute imagePlacement : ImagePlacementKind[0..1];
         }
 
         part layerOperationalRendering : LayerRendering {

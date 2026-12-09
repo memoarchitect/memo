@@ -292,6 +292,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`BenefitRiskWeighedRule`](rules/closure/closure_rules.md#benefitriskweighedrule) |
 | Foundations: Rules | [`BindingEndsAgreeInDirectionRule`](rules/ontology/ontology_invariants.md#bindingendsagreeindirectionrule) |
 | Foundations: Rules | [`BindsToInterfaceEndKindRule`](rules/ontology/ontology_invariants.md#bindstointerfaceendkindrule) |
+| Foundations: Rules | [`BoundaryCrossingDelegatesThroughPortRule`](rules/ontology/ontology_invariants.md#boundarycrossingdelegatesthroughportrule) |
 | Foundations: Rules | [`BoundsDetectionConfirmedRule`](rules/closure/closure_rules.md#boundsdetectionconfirmedrule) |
 | Foundations: Rules | [`CausesCauseKindRule`](rules/ontology/ontology_invariants.md#causescausekindrule) |
 | Foundations: Rules | [`CausesEffectKindRule`](rules/ontology/ontology_invariants.md#causeseffectkindrule) |
@@ -575,6 +576,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Artifacts | [`Project`](artifacts/configuration_management/memo_configuration_management.md#project) |
 | Foundations: Artifacts | [`RegulatedDevice`](artifacts/configuration_management/memo_configuration_management.md#regulateddevice) |
 | Foundations: Artifacts | [`ReleaseRecord`](artifacts/configuration_management/memo_configuration_management.md#releaserecord) |
+| Foundations: Viewpoints | [`ColorStyle`](viewpoints/rendering/memo_rendering.md#colorstyle) |
 | Foundations: Viewpoints | [`DiagramIntentMapping`](viewpoints/catalog/memo_viewpoint_catalog.md#diagramintentmapping) |
 | Foundations: Viewpoints | [`EnumRendering`](viewpoints/rendering/memo_rendering.md#enumrendering) |
 | Foundations: Viewpoints | [`ExplorerClassification`](viewpoints/rendering/memo_rendering.md#explorerclassification) |

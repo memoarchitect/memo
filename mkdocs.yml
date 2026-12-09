@@ -419,6 +419,7 @@ nav:
       - Architect documentation: https://memoarchitect.com/memo-architect/
   - Release notes:
       - release-notes/index.md
+      - "0.26.2": release-notes/0.26.2.md
       - "0.26.1": release-notes/0.26.1.md
       - "0.26.0": release-notes/0.26.0.md
       - "0.24.0": release-notes/0.24.0.md

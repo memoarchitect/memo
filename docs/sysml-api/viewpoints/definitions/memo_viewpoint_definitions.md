@@ -371,6 +371,7 @@ view def MemoDiagramView :> MemoView
 | `showPortText` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
 | `showConnectionText` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
 | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+| `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
 | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
 
 ### Inherited MEMO features
@@ -778,6 +779,8 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
             attribute showConnectionText : Boolean[0..1];
             /** Animate direction along connectors. */
             attribute flowAnimation : Boolean[0..1];
+            /** Bypass binding/delegation intermediaries and connect directly to underlying endpoints. */
+            attribute bypassBindings : Boolean[0..1];
             /** The renderer profile this view opts into, by id. */
             attribute rendererProfile : String[0..1];
         }

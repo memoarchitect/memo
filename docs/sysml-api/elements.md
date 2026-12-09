@@ -370,6 +370,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`Availability`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#availability) | Availability definition specializing `MemoQualityAttribute`. | `part def` |
 | [`ClinicalConcern`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#clinicalconcern) | Whether the device serves the clinical procedure and its intended use. | `concern def` |
 | [`ClinicalEngineer`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#clinicalengineer) | Clinical engineer definition specializing `MemoStakeholder`. | `part def` |
+| [`ColorStyle`](viewpoints/rendering/memo_rendering.md#colorstyle) | Color style definition specializing `MemoPart`. | `part def` |
 | [`CybersecurityConcern`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#cybersecurityconcern) | Resistance to compromise of the device, its data, or the network it participates in. | `concern def` |
 | [`DiagramIntentMapping`](viewpoints/catalog/memo_viewpoint_catalog.md#diagramintentmapping) | Diagram intent mapping definition specializing `MemoPart`. | `part def` |
 | [`EnumRendering`](viewpoints/rendering/memo_rendering.md#enumrendering) | The display identity of one enumeration value. `enumValue` is the FULLY QUALIFIED value as the model stores it ("StatusKind::tbd"), which is the only spelling that identifies a member unambiguously.… | `part def` |

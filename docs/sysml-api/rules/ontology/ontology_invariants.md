@@ -17,6 +17,7 @@ Rules · [Read the guide](../../../reference/areas/rules.md)
 - [`ReleaseSelectionConsistentRule`](#releaseselectionconsistentrule)
 - [`ReleaseSelectsOneVariantRule`](#releaseselectsonevariantrule)
 - [`NestedPartConnectedRule`](#nestedpartconnectedrule)
+- [`BoundaryCrossingDelegatesThroughPortRule`](#boundarycrossingdelegatesthroughportrule)
 - [`BindingEndsAgreeInDirectionRule`](#bindingendsagreeindirectionrule)
 - [`ExchangeLeavesOutEntersInRule`](#exchangeleavesoutentersinrule)
 - [`RuntimeTracesToModuleRule`](#runtimetracestomodulerule)
@@ -475,6 +476,47 @@ constraint def NestedPartConnectedRule :> MemoConsistencyRule
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`NestedPartConnectedRule`](ontology_invariants.md#nestedpartconnectedrule) |
 | `rationaleText` | attribute | `inferred by SysML` | `1` | `"A structural part nested inside another part should expose at least one modeled interface connector. Passive or intentionally isolated parts may retain this warning with an explicit modelling rationale."` | [`NestedPartConnectedRule`](ontology_invariants.md#nestedpartconnectedrule) |
 | `predicateExpression` | attribute | `inferred by SysML` | `1` | `"hasConnectorInComposition"` | [`NestedPartConnectedRule`](ontology_invariants.md#nestedpartconnectedrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## BoundaryCrossingDelegatesThroughPortRule
+
+Constraint that checks boundary crossing delegates through port rule.
+
+
+
+```sysml
+constraint def BoundaryCrossingDelegatesThroughPortRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`BoundaryCrossingDelegatesThroughPortRule`](ontology_invariants.md#boundarycrossingdelegatesthroughportrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`BoundaryCrossingDelegatesThroughPortRule`](ontology_invariants.md#boundarycrossingdelegatesthroughportrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`BoundaryCrossingDelegatesThroughPortRule`](ontology_invariants.md#boundarycrossingdelegatesthroughportrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"LogicalComponent"` | [`BoundaryCrossingDelegatesThroughPortRule`](ontology_invariants.md#boundarycrossingdelegatesthroughportrule) |
+| `evaluator` | attribute | `inferred by SysML` | `1` | `"architecture"` | [`BoundaryCrossingDelegatesThroughPortRule`](ontology_invariants.md#boundarycrossingdelegatesthroughportrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`BoundaryCrossingDelegatesThroughPortRule`](ontology_invariants.md#boundarycrossingdelegatesthroughportrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A connector between a part nested inside a container and a part outside that container should cross the container boundary through a delegate port and a &#96;bind&#96; connector rather than piercing the container directly."` | [`BoundaryCrossingDelegatesThroughPortRule`](ontology_invariants.md#boundarycrossingdelegatesthroughportrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"boundaryCrossingDelegatesThroughPort"` | [`BoundaryCrossingDelegatesThroughPortRule`](ontology_invariants.md#boundarycrossingdelegatesthroughportrule) |
 
 ### Inherited MEMO features
 
@@ -3379,6 +3421,18 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             // composition/trace/deployment links, and includes a connected child's
             // containing assemblies. The generic KerML expression evaluator cannot
             // represent that transitive containment query.
+            constraint { true }
+        }
+        constraint def BoundaryCrossingDelegatesThroughPortRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "AR-IBD-002"; }
+            attribute tailoring = RuleTailoringKind::invariant;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "LogicalComponent";
+            attribute evaluator = "architecture";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A connector between a part nested inside a container and a part outside that container should cross the container boundary through a delegate port and a `bind` connector rather than piercing the container directly.";
+            attribute predicateExpression = "boundaryCrossingDelegatesThroughPort";
             constraint { true }
         }
 

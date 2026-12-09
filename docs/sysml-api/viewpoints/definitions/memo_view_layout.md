@@ -252,6 +252,7 @@ metadata def MemoLayoutNode
 | `verticalAlign` | attribute | [`MemoLayoutVerticalAlign`](memo_view_layout.md#memolayoutverticalalign) | `0..1` | — | [`MemoLayoutNode`](memo_view_layout.md#memolayoutnode) |
 | `textOrientation` | attribute | [`MemoLayoutTextOrientation`](memo_view_layout.md#memolayouttextorientation) | `0..1` | — | [`MemoLayoutNode`](memo_view_layout.md#memolayoutnode) |
 | `opacity` | attribute | `Real` | `0..1` | — | [`MemoLayoutNode`](memo_view_layout.md#memolayoutnode) |
+| `image` | attribute | `String` | `0..1` | — | [`MemoLayoutNode`](memo_view_layout.md#memolayoutnode) |
 
 
 
@@ -537,6 +538,7 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
             attribute verticalAlign : MemoLayoutVerticalAlign[0..1];
             attribute textOrientation : MemoLayoutTextOrientation[0..1];
             attribute opacity : Real[0..1];
+            attribute image : String[0..1];
         }
 
         /** Where a boundary port sits on its owner's box, relative to that box. */

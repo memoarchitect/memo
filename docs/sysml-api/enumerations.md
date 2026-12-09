@@ -208,6 +208,7 @@ SysML `enum def` declarations in the base ontology and optional extensions.
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
+| [`ImagePlacementKind`](viewpoints/rendering/memo_rendering.md#imageplacementkind) | Controlled values for image placement: `icon`, `header`, `cover`. | `enum def` |
 | [`MatrixGroupKind`](viewpoints/matrix/memo_matrix_views.md#matrixgroupkind) | Controlled values for matrix group: `owningPackage`, `memoQuery`, `clusterResult`. | `enum def` |
 | [`MatrixOrderingKind`](viewpoints/matrix/memo_matrix_views.md#matrixorderingkind) | Controlled values for matrix ordering: `natural`, `kind`, `partition`, `cluster`. | `enum def` |
 | [`MemoLayoutAlign`](viewpoints/definitions/memo_view_layout.md#memolayoutalign) | Controlled values for memo layout align: `left`, `center`, `right`. | `enum def` |
