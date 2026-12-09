@@ -11,6 +11,7 @@ package memo_viewpoints_rendering {
     private import ScalarValues::*;
 
     private import memo_core_common::*;
+    private import memo_viewpoints_definitions_layout::MemoLayoutLineStyle;
 
     // The presentation identity of one architecture layer.
     part def LayerRendering :> MemoPart {
@@ -62,6 +63,37 @@ package memo_viewpoints_rendering {
         attribute label : String;
         attribute shortLabel : String[0..1];
         attribute enumColor : String[0..1];
+    }
+
+    /** Where an optional part image renders inside its diagram box. */
+    enum def ImagePlacementKind {
+        enum icon;
+        enum header;
+        enum cover;
+    }
+
+    /**
+     * Reusable named colour and line style that can be instantiated in a model
+     * and linked to parts, ports, or connectors via `@MemoStyle`.
+     */
+    part def ColorStyle :> MemoPart {
+        @MemoIdentity { :>> label = "Color style"; }
+        attribute fillColor : String[0..1];
+        attribute borderColor : String[0..1];
+        attribute lineColor : String[0..1];
+        attribute textColor : String[0..1];
+        attribute lineStyle : MemoLayoutLineStyle[0..1];
+    }
+
+    /**
+     * Optional visual appearance attached to a part, port, or connector/interface.
+     * Links a reusable `ColorStyle` and/or an optional image without polluting
+     * the domain definition with presentation attributes.
+     */
+    metadata def MemoStyle {
+        ref style : ColorStyle[0..1];
+        attribute image : String[0..1];
+        attribute imagePlacement : ImagePlacementKind[0..1];
     }
 
     part layerOperationalRendering : LayerRendering {

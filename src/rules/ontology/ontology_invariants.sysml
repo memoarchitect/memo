@@ -204,6 +204,18 @@ package memo_rules_ontology {
         // represent that transitive containment query.
         constraint { true }
     }
+    constraint def BoundaryCrossingDelegatesThroughPortRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "AR-IBD-002"; }
+        attribute tailoring = RuleTailoringKind::invariant;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "LogicalComponent";
+        attribute evaluator = "architecture";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "A connector between a part nested inside a container and a part outside that container should cross the container boundary through a delegate port and a `bind` connector rather than piercing the container directly.";
+        attribute predicateExpression = "boundaryCrossingDelegatesThroughPort";
+        constraint { true }
+    }
 
     // ─── Direction is written on the ports, and an exchange has to agree with them ──
     //

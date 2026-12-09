@@ -106,6 +106,7 @@ package memo_viewpoints_definitions_layout {
         attribute verticalAlign : MemoLayoutVerticalAlign[0..1];
         attribute textOrientation : MemoLayoutTextOrientation[0..1];
         attribute opacity : Real[0..1];
+        attribute image : String[0..1];
     }
 
     /** Where a boundary port sits on its owner's box, relative to that box. */

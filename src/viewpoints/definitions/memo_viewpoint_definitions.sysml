@@ -197,6 +197,8 @@ package memo_viewpoints_definitions {
         attribute showConnectionText : Boolean[0..1];
         /** Animate direction along connectors. */
         attribute flowAnimation : Boolean[0..1];
+        /** Bypass binding/delegation intermediaries and connect directly to underlying endpoints. */
+        attribute bypassBindings : Boolean[0..1];
         /** The renderer profile this view opts into, by id. */
         attribute rendererProfile : String[0..1];
     }
