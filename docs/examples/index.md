@@ -18,4 +18,7 @@ These pages explain models included in the repository. Choose the modeling probl
 | [Standard SysML diagram samples](sysml-diagram-samples.md) | Selecting a standard SysML v2 view kind |
 
 For instructions on building a model, use the [tutorials](../tutorials/index.md).
-The [GPCA case study](../case-studies/gpca/index.md) covers a larger model, its source material and review views.
+Each example here explains one concept. Complete, end-to-end models live in their own repositories:
+
+- [memo-gpca-example](https://github.com/memoarchitect/memo-gpca-example): the GPCA infusion pump reference model, described in the [GPCA case study](../case-studies/gpca/index.md) with its source material and review views.
+- [memo-surgical-robotics-example](https://github.com/memoarchitect/memo-surgical-robotics-example): a full surgical robotic system and the robot cell product family, a system of systems with a robotic arm modelled down to realization.

@@ -1,5 +1,0 @@
-name: gpca-pump
-entrypoint: model/methodology/project.sysml
-include: [model]
-toolchain:
-  packager: internal

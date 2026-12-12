@@ -73,7 +73,7 @@ test('version synchronization updates development and published Home labels toge
   try {
     const files = ['VERSION', 'package.json', 'pyproject.toml', 'README.md',
       'ontology/memo.package.yaml', 'profile/memo.package.yaml',
-      'methodologies/default/memo.package.yaml', 'methodologies/gpca/memo.package.yaml',
+      'methodologies/default/memo.package.yaml',
       ...['aadl','anatomy','clinical','cloud','container','messaging','ros'].map((name) => `extensions/${name}/memo.package.yaml`),
       'src/methodology/profiles/memo_profiles.sysml', 'docs/index.md', 'docs/release-status.json',
       'docs/how-to/install/npm.md', 'docs/release-notes/index.md'];

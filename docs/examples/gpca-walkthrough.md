@@ -1,6 +1,6 @@
 # GPCA Pump: Reference Scenario-Driven Model
 
-The Generic Patient-Controlled Analgesia (GPCA) example models infusion therapy, including dose requests, lockout and alarm responses. This walkthrough follows its scenarios into the functions, implementation and assessment records. The source is under [`examples/gpca-pump`](https://github.com/memoarchitect/memo/tree/main/examples/gpca-pump); use the smaller tutorials when creating a first project.
+The Generic Patient-Controlled Analgesia (GPCA) example models infusion therapy, including dose requests, lockout and alarm responses. This walkthrough follows its scenarios into the functions, implementation and assessment records. The source is under [memo-gpca-example](https://github.com/memoarchitect/memo-gpca-example); use the smaller tutorials when creating a first project.
 
 <a id="read-gpca-as-a-scenario-driven-model"></a>
 
@@ -80,13 +80,27 @@ element. Its actors are native SysML `actor` features, and the system that
 supports it is its `subject`.
 
 ```sysml
---8<-- "examples/gpca-pump/model/catalog/gpca_operational.sysml:use-case"
+use case ucDeliverPcaTherapy : OperationalUseCase {
+    attribute :>> useCaseKind = UseCaseKind::care;
+    @MemoIdentity { :>> providedId = "UC-001"; :>> label = "Deliver patient controlled analgesia"; }
+    attribute :>> goalStatement = "Deliver prescribed analgesia safely while allowing patient-controlled bolus requests within configured limits.";
+    attribute :>> trigger = "A clinician starts prescribed patient-controlled analgesia therapy.";
+    attribute :>> successOutcome = "The patient receives prescribed analgesia without exceeding dose, lockout, or safety limits.";
+    ref :>> useContext = hospitalWardContext;
+    subject :>> supportingSystem = gpcaPump;
+    actor nurseInitiator = actorNurse;
+    actor patientActor = actorPatient;
+    actor prescriberActor = actorPrescriber;
+    actor pharmacistActor = actorPharmacist;
+}
 ```
 
 Three workflows realize that one goal, each with `RealizesUseCase`:
 
 ```sysml
---8<-- "examples/gpca-pump/model/catalog/gpca_operational.sysml:realizes-use-case"
+connection : RealizesUseCase connect wfPrepareAndStartTherapy to ucDeliverPcaTherapy;
+connection : RealizesUseCase connect wfManageActiveTherapy to ucDeliverPcaTherapy;
+connection : RealizesUseCase connect wfRespondToTherapyAlarm to ucDeliverPcaTherapy;
 ```
 
 ### 2. A workflow has scenarios; each scenario owns its operational activity
@@ -97,13 +111,26 @@ The scenario owns its activity: an action flow of operational steps for that pat
 generic activity.
 
 ```sysml
---8<-- "examples/gpca-pump/model/catalog/gpca_operational.sysml:lockout-scenario"
+action osLockoutBolus : OperativeScenario {
+    attribute :>> scenarioKind = ScenarioKind::alternate;
+    @MemoIdentity { :>> providedId = "OS-002"; :>> label = "Bolus request during lockout"; }
+    attribute :>> preCondition = "basal infusion active; lockout interval running";
+    attribute :>> postCondition = "request ignored, logged; basal continues unchanged";
+    attribute :>> pathSummary = "Patient presses bolus button during lockout > infusion manager rejects request > event logged > no additional drug delivered.";
+    @MemoIdentity { :>> sourceReference = "CITE-001: CriSys GPCA System Requirements (2013), §4.1.9 PATIENT BOLUS mode (lockout requirements)"; }
+
+    action oaRejectBolusDuringLockout : OperativeAction {
+        @MemoIdentity { :>> label = "Reject bolus during lockout"; }
+        action checkLockout; action rejectAndLog;
+        first start then checkLockout; first checkLockout then rejectAndLog; first rejectAndLog then done;
+    }
+}
 ```
 
 The scenario refines the use case it is a path of:
 
 ```sysml
---8<-- "examples/gpca-pump/model/catalog/gpca_operational.sysml:lockout-refines"
+#refinement dependency wfManageActiveTherapy::osLockoutBolus to ucDeliverPcaTherapy;
 ```
 
 ### 3. A functional chain names the system responsibilities on the path
@@ -114,7 +141,39 @@ subset the exchange items, and a `flow` joins two steps where one's output is
 the next one's input.
 
 ```sysml
---8<-- "examples/gpca-pump/model/catalog/gpca_system.sysml:patient-bolus-chain"
+action fcPatientBolus : FunctionalFlow {
+    @MemoIdentity { :>> providedId = "FC-001"; :>> label = "Patient bolus chain"; }
+    attribute :>> flowCategory = FunctionalFlowKind::nominal;
+    attribute :>> endToEndLatencyBudgetMs = 100 [milli*s];
+    attribute :>> safetyRelevant = true;
+    attribute :>> securityRelevant = false;
+    doc /* Bolus button press through lockout/max-dose check to pump actuation and logging. */
+    action fcsBolusSense :> fnAcquireSensors {
+        @MemoIdentity { :>> providedId = "FCS-001"; :>> label = "Sense bolus request"; }
+        out item bolusRequest :> ddBolusRequest;
+    }
+    action fcsBolusValidate :> fnEnforceLimits {
+        @MemoIdentity { :>> providedId = "FCS-002"; :>> label = "Check lockout and max dose"; }
+        in item prescription :> ddPrescription;
+    }
+    action fcsBolusCommand :> fnManageInfusion {
+        @MemoIdentity { :>> providedId = "FCS-003"; :>> label = "Command bolus flow"; }
+        out item flowCommand :> cdFlowCommand;
+    }
+    action fcsBolusActuate :> fnCommandPump {
+        @MemoIdentity { :>> providedId = "FCS-004"; :>> label = "Actuate pump motor"; }
+        in item flowCommand :> cdFlowCommand;
+    }
+    action fcsBolusLog :> fnLogEvents {
+        @MemoIdentity { :>> providedId = "FCS-005"; :>> label = "Log bolus outcome"; }
+        out item eventRecord :> ddEventRecord;
+    }
+    first fcsBolusSense then fcsBolusValidate;
+    first fcsBolusValidate then fcsBolusCommand;
+    first fcsBolusCommand then fcsBolusActuate;
+    first fcsBolusActuate then fcsBolusLog;
+    flow from fcsBolusCommand.flowCommand to fcsBolusActuate.flowCommand;
+}
 ```
 
 ### 4. A viewpoint selects the model for a review
@@ -124,7 +183,32 @@ operational scenarios and functional chains from the GPCA catalog and presents
 them as a sequence diagram, under the operational viewpoint.
 
 ```sysml
---8<-- "examples/gpca-pump/model/catalog/viewpoints/operational/views/operational_scenario_sequence_view.sysml"
+package memo_examples_gpca_pump_viewpoints_operational_views_operational_scenario_sequence_view {
+    private import memo::*;
+    private import ScalarValues::*;
+
+
+    view gpcaScenarioSequenceView : MemoDiagramView {
+        expose memo_examples_gpca_pump_viewpoints_operational_views_operational_scenario_sequence_view::*;
+        attribute depth = 2;
+        @MemoIdentity { :>> providedId = "VIEW-BHV-002"; :>> label = "GPCA_ScenarioSequenceView"; :>> shortDescription = "Key therapy and alarm scenarios rendered as sequences over the functional chains."; }
+        attribute :>> outputKind = (ViewOutputKind::diagram);
+        attribute :>> presentationKind = (PresentationKind::activityDiagram);
+        attribute :>> viewKind = DiagramViewKind::sequence;
+        attribute :>> diagramType = "seq";
+        attribute :>> dataSourceDescription = "GPCA system scenarios, functional chains, and chain steps";
+        attribute :>> autoPopulate = true;
+        attribute :>> queryDescription = "Include system scenarios with the functional chains and steps that realize them.";
+        part :>> selectionQuery {
+            @MemoIdentity { :>> providedId = "QRY-BHV-102"; :>> label = "GPCA_ScenarioSequenceQuery"; }
+            attribute :>> includeElementKinds = ("OperativeScenario", "FunctionalFlow");
+            attribute :>> includeLayers = ("operational", "system");
+            attribute :>> selectionExpression = "product == 'GPCA'";
+            attribute :>> rationaleText = "Auto-populate scenario sequences from the system layer.";
+        }
+        ref :>> viewpointDefinition = operationalViewpoint;
+    }
+}
 ```
 
 <a id="how-the-viewpoints-work-together"></a>

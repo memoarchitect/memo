@@ -23,7 +23,6 @@ if (packageName === '@memoarchitect/ontology') {
     'ontology/memo.package.yaml',
     'profile/memo.package.yaml',
     'methodologies/default/memo.package.yaml',
-    'methodologies/gpca/memo.package.yaml',
     // The five technology extensions were added after this list was written and
     // drifted a whole minor version behind the product before anyone noticed.
     // They ship from this repo and carry the product's version, so they belong

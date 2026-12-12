@@ -1,8 +1,8 @@
 # GPCA Pump
 
-The Generic Patient-Controlled Analgesia pump is the repository's complete
-reference model, under
-[`examples/gpca-pump`](https://github.com/memoarchitect/memo/tree/main/examples/gpca-pump).
+The Generic Patient-Controlled Analgesia pump is MEMO's complete reference
+model. It lives in its own repository,
+[memo-gpca-example](https://github.com/memoarchitect/memo-gpca-example).
 It is the one model in MEMO that is documented as a full architecture
 description in the sense of ISO/IEC/IEEE 42010.
 

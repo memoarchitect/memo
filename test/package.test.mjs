@@ -47,18 +47,16 @@ const namespaceMembers = (source) => {
   return members;
 };
 
-test('manifest declares the four logical packages and content-owned init values', () => {
+test('manifest declares the three logical packages and content-owned init values', () => {
   const manifest = read('memo.manifest.yaml');
   for (const expected of [
     'manifest: 1',
     '"@memoarchitect/ontology": ./ontology',
     '"@memoarchitect/medical-modeling-profile": ./profile',
     '"@memoarchitect/methodology-default": ./methodologies/default',
-    '"@memoarchitect/methodology-gpca": ./methodologies/gpca',
     'defaultExtends: "@memoarchitect/methodology-default"',
     'rootImport: "memo"',
     'template: ./templates/default',
-    'gpca: ./examples/gpca-pump',
     'standard-sysml-diagrams: ./examples/sysml-diagram-samples',
     'ros-mobile-robot: ./examples/ros-mobile-robot',
     'clinical: ./extensions/clinical',
@@ -67,7 +65,7 @@ test('manifest declares the four logical packages and content-owned init values'
 });
 
 test('logical package descriptors contain identity/location only and no .project.json', () => {
-  const packages = ['ontology', 'profile', 'methodologies/default', 'methodologies/gpca'];
+  const packages = ['ontology', 'profile', 'methodologies/default'];
   for (const pkg of packages) {
     const descriptor = read(pkg, 'memo.package.yaml');
     assert.match(descriptor, /^name:/m);
@@ -108,7 +106,6 @@ test('repository contains one npm package identity', () => {
     'ontology/package.json',
     'profile/package.json',
     'methodologies/default/package.json',
-    'methodologies/gpca/package.json',
   ]) assert.equal(existsSync(join(root, nested)), false, `${nested} must remain an internal directory`);
 });
 
@@ -117,7 +114,7 @@ test('content uses canonical @memoarchitect names and no packages/ mirror exists
   // packages/ mirror and @memo/* names are gone; the manifest is the only
   // resolution contract.
   assert.equal(existsSync(join(root, 'packages')), false);
-  for (const pkg of ['ontology', 'profile', 'methodologies/default', 'methodologies/gpca']) {
+  for (const pkg of ['ontology', 'profile', 'methodologies/default']) {
     assert.match(read(pkg, 'memo.package.yaml'), /^name: ["']@memoarchitect\//m);
     assert.doesNotMatch(read(pkg, 'memo.package.yaml'), /"@memo\//);
   }
@@ -147,15 +144,19 @@ test('the manifest template is a complete source project using the public memo i
   }
 });
 
-test('gpca-pump is canonical and src contains no examples (0.5 §24)', () => {
+test('examples are focused, full models live in their own repositories, and src contains no examples', () => {
   assert.equal(existsSync(join(root, 'src', 'examples')), false);
-  assert.equal(existsSync(join(root, 'examples', 'gpca-pump', 'model', 'methodology', 'project.sysml')), true);
+  // End-to-end models moved out: memo-gpca-example and memo-surgical-robotics-example.
+  for (const moved of ['gpca-pump', 'robot-cell-family', 'robot-platform']) {
+    assert.equal(existsSync(join(root, 'examples', moved)), false, `${moved} belongs in its own repository`);
+  }
+  assert.equal(existsSync(join(root, 'methodologies', 'gpca')), false, 'the GPCA methodology moved with its example');
   const examples = readdirSync(join(root, 'examples')).filter((entry) => !entry.startsWith('.')).sort();
   const expected = [
     'connected-patient-monitor', 'embedded-infusion-pump',
-    'functional-logical-physical', 'gastric-bypass-variants', 'gpca-pump', 'ivd-laboratory-system',
+    'functional-logical-physical', 'gastric-bypass-variants', 'ivd-laboratory-system',
     'manual-surgical-instrument', 'multidimensional-layers', 'nested-architecture-dsm', 'reusable-instrument',
-    'robot-cell-family', 'robot-platform', 'ros-mobile-robot', 'software-only-medical-device',
+    'ros-mobile-robot', 'software-only-medical-device',
     'surgical-closure-workflow', 'surgical-robot', 'sysml-diagram-samples', 'temperature-alarm',
     'ui-screen-regions',
   ];
@@ -286,7 +287,7 @@ test('source modules follow the nested memo namespace layout', () => {
 });
 
 test('migrated names do not reappear in ontology or canonical example', () => {
-  const roots = ['src', 'examples/gpca-pump'];
+  const roots = ['src', 'examples'];
   const banned = [
     /\bSemanticLink\b/, /\bLogicalFunction\b/, /\bFunctionalChain\b/,
     /\bArcadiaLayerKind\b/, /\barchLayer\b/, /\bRiskBeforeMitigation\b/,
@@ -662,7 +663,6 @@ test('npm pack includes all content and no JavaScript', () => {
     'memo.manifest.yaml',
     'ontology/memo.package.yaml',
     'methodologies/default/memo.package.yaml',
-    'methodologies/gpca/memo.package.yaml',
     'templates/default/memo.package.yaml',
     'templates/default/package.json',
     'templates/default/syside.toml',
@@ -670,7 +670,7 @@ test('npm pack includes all content and no JavaScript', () => {
     'templates/default/model/catalog/architecture/system.sysml',
     'templates/default/model/catalog/assurance/requirements.sysml',
     'templates/default/model/catalog/artifacts/catalog.sysml',
-    'examples/gpca-pump/model/methodology/project.sysml',
+    'examples/surgical-robot/model/methodology/project.sysml',
     'examples/sysml-diagram-samples/README.md',
     'src/memo_namespaces.sysml',
   ]) assert.ok(files.includes(expected), `missing ${expected}`);

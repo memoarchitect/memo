@@ -4,7 +4,7 @@
 
     Every chapter in this walkthrough uses the same device: the **GPCA infusion pump**, a
     patient-controlled analgesia pump. The complete model is
-    [`examples/gpca-pump`](https://github.com/memoarchitect/memo/tree/main/examples/gpca-pump),
+    [memo-gpca-example](https://github.com/memoarchitect/memo-gpca-example),
     and its architecture description is the
     [GPCA case study](../case-studies/gpca/index.md). Each chapter shows the
     same device one level further down, so the vocabulary accumulates rather
@@ -54,7 +54,19 @@ It is a requirement because it states the top obligation from which the design i
 It does not represent a structural part.
 
 ```sysml
---8<-- "examples/gpca-pump/model/catalog/gpca_context.sysml:intended-use"
+requirement gpcaIntendedUse : IntendedUse {
+    @MemoIdentity { :>> providedId = "IU-001"; :>> shortDescription = "Patient-controlled analgesia infusion of prescribed opioid analgesics."; }
+    doc /* The GPCA pump delivers a prescribed analgesic drug intravenously at a programmed basal rate, supplemented by square boluses delivered automatically at programmed intervals and by patient-requested bolus doses, subject to lockout intervals and maximum-dose limits. */
+    attribute :>> indication = "Management of acute post-operative or chronic pain requiring titrated intravenous opioid analgesia.";
+    attribute :>> contraindication = "Patients unable to comprehend or operate the bolus request mechanism; drugs without safe-value records in the hospital pharmacy database.";
+    attribute :>> patientPopulation = "Adult in-patients under clinical supervision.";
+    attribute :>> clinicalBenefit = "Timely, patient-titrated analgesia with lower total opioid consumption than fixed-schedule dosing.";
+    attribute :>> regulatoryClassification = "FDA Class II infusion pump (21 CFR 880.5725); IEC 62304 software safety class C.";
+    attribute :>> missionKind = "therapeutic device mission";
+    attribute :>> successCriteria = "Drug delivered per prescription; no overdose or undetected under-infusion; every hazardous condition annunciated within its alarm latency budget.";
+    attribute :>> operationalContext = "Acute-care hospital ward, fixed (non-ambulatory) location (UC-001).";
+    @MemoIdentity { :>> sourceReference = "CITE-001: CriSys GPCA System Requirements (2013), §2.1-2.3 (GPCA overview, system functions, user characteristics)"; }
+}
 ```
 
 ### Use context
@@ -92,7 +104,14 @@ Misuse describes people in a setting rather than a property of the design.
 Its ontology type still belongs to the assurance human-factors package.
 
 ```sysml
---8<-- "examples/gpca-pump/model/catalog/gpca_context.sysml:misuse"
+part bolusByProxyMisuse : ReasonablyForeseeableMisuse {
+    @MemoIdentity { :>> providedId = "RFM-001"; :>> label = "Bolus request by someone other than patient"; :>> shortDescription = "A caregiver or visitor presses the patient bolus control."; }
+    doc /* A person other than the patient activates the bolus request control, bypassing the intended patient self-limiting behavior. */
+    attribute :>> misuseContext = "Patient-controlled analgesia in a supervised hospital setting.";
+    attribute :>> foreseeableBasis = "Known PCA use pattern represented in the GPCA hazard analysis.";
+    attribute :>> affectedUseContext = "UC-001";
+    @MemoIdentity { :>> sourceReference = "CITE-004: GIP Hazard Analysis v1.0 (2009), §2.4.8; CITE-005: Open PCA ISO 14971 risk analysis, bolus-by-proxy event"; }
+}
 ```
 
 `RFM-001` describes bolus by proxy. It is included because a person other than the patient can operate the request button, changing the assumed use conditions. Follow that record into the related use-error and risk analyses.

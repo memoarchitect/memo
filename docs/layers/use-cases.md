@@ -46,7 +46,19 @@ The primary goal includes safe dose limits, so lockout logic is part of that goa
 The GPCA model records one clinical use case.
 
 ```sysml
---8<-- "examples/gpca-pump/model/catalog/gpca_operational.sysml:use-case"
+use case ucDeliverPcaTherapy : OperationalUseCase {
+    attribute :>> useCaseKind = UseCaseKind::care;
+    @MemoIdentity { :>> providedId = "UC-001"; :>> label = "Deliver patient controlled analgesia"; }
+    attribute :>> goalStatement = "Deliver prescribed analgesia safely while allowing patient-controlled bolus requests within configured limits.";
+    attribute :>> trigger = "A clinician starts prescribed patient-controlled analgesia therapy.";
+    attribute :>> successOutcome = "The patient receives prescribed analgesia without exceeding dose, lockout, or safety limits.";
+    ref :>> useContext = hospitalWardContext;
+    subject :>> supportingSystem = gpcaPump;
+    actor nurseInitiator = actorNurse;
+    actor patientActor = actorPatient;
+    actor prescriberActor = actorPrescriber;
+    actor pharmacistActor = actorPharmacist;
+}
 ```
 
 Its participants are references to the context records rather than restatements of it.

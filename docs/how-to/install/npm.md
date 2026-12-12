@@ -36,7 +36,6 @@ use it to locate the ontology, profile, methodology, templates, and examples:
 | `@memoarchitect/ontology` | The core reusable element, relationship, rule, and viewpoint definitions |
 | `@memoarchitect/medical-modeling-profile` | The default modeling profile — the package a medical project usually imports |
 | `@memoarchitect/methodology-default` | The default methodology |
-| `@memoarchitect/methodology-gpca` | The methodology used by the GPCA reference model |
 
 ## 3. Confirm the import resolves
 

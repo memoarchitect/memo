@@ -5,8 +5,7 @@
   "description": "MEMO \u2014 Medical Engineering Modelling Ontology. Pure SysML v2 medical-device ontology with native constraints, portable to any conformant SysML v2 tool (SysIDE, SysON, sysand).",
   "scripts": {
     "build": "node scripts/build-kpar.mjs",
-    "check": "node scripts/build-kpar.mjs && npm run lint",
-    "lint": "cd examples/gpca-pump && node ../../../memo-architect/lib/bin/memo-architect.js dhf lint",
+    "check": "node scripts/build-kpar.mjs",
     "test": "node --test test/package.test.mjs",
     "docs:api": "node scripts/generate-sysml-api.mjs",
     "docs:figures": "node scripts/generate-ontology-figures.mjs",
@@ -53,7 +52,6 @@
     "ontology/memo.package.yaml",
     "profile/memo.package.yaml",
     "methodologies/default/memo.package.yaml",
-    "methodologies/gpca/memo.package.yaml",
     "src/assurance/",
     "src/architecture/",
     "src/artifacts/",

@@ -15,7 +15,7 @@ To explore it:
 
 | Case study | Device | Coverage | Model |
 |---|---|---|---|
-| [GPCA Pump](gpca/index.md) | Generic Patient-Controlled Analgesia infusion pump | Complete — every layer populated | [`examples/gpca-pump`](https://github.com/memoarchitect/memo/tree/main/examples/gpca-pump) |
+| [GPCA Pump](gpca/index.md) | Generic Patient-Controlled Analgesia infusion pump | Complete — every layer populated | [memo-gpca-example](https://github.com/memoarchitect/memo-gpca-example) |
 
 GPCA is the reference model. The model covers the operational, functional, logical and implementation layers and every assurance discipline.
 Use it to study relationships and views relevant to your project; its scope does not define the required scope of every device model.

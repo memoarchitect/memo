@@ -48,7 +48,17 @@ Start with the [published documentation](https://memoarchitect.com/memo/) to lea
 MEMO's layer model, choose
 elements and relationships, and follow the GPCA pump example. The reference
 section describes packages, source layout, and maintenance. Its source starts at
-[`docs/index.md`](docs/index.md). Build the site with:
+[`docs/index.md`](docs/index.md).
+
+The examples in this repository are focused: each explains one MEMO concept.
+Complete, end-to-end models live in their own repositories:
+
+- [memo-gpca-example](https://github.com/memoarchitect/memo-gpca-example):
+  the GPCA infusion pump reference model and its methodology.
+- [memo-surgical-robotics-example](https://github.com/memoarchitect/memo-surgical-robotics-example):
+  a full surgical robotic system and the robot cell product family.
+
+Build the site with:
 
 ```bash
 python3 -m pip install "mkdocs>=1.6" "mkdocs-material>=9.5" "pymdown-extensions>=10.0"
@@ -62,7 +72,7 @@ and [repository](https://github.com/memoarchitect/memo-architect).
 
 ## Layout
 
-The package exposes four logical MEMO packages through `memo.manifest.yaml`.
+The package exposes three logical MEMO packages through `memo.manifest.yaml`.
 The manifest maps package identifiers to package subpaths.
 
 ```
@@ -70,9 +80,8 @@ memo.manifest.yaml           logical package, init, and example map
 ontology/                    @memoarchitect/ontology descriptor
 profile/                     @memoarchitect/medical-modeling-profile
 methodologies/default/       @memoarchitect/methodology-default descriptor
-methodologies/gpca/          @memoarchitect/methodology-gpca descriptor
 templates/                   the empty project skeleton memo-architect init copies
-examples/gpca-pump/          reference model (not a scaffold template)
+examples/                    focused examples, one MEMO concept each
 src/                         all reusable .sysml content (namespace = directory)
   memo_namespaces.sysml          public memo-architect import and nested namespace map
   core/                          common/ enumerations/ relationships/

@@ -40,3 +40,5 @@ These excerpts are included from the repository model. They show selected declar
 **Native SysML relationships it uses:** `dependency`, `flow`, `expose`.
 
 **Architecture layers it does not populate:** operational, functional.
+
+The [memo-surgical-robotics-example](https://github.com/memoarchitect/memo-surgical-robotics-example) repository applies these patterns inside a complete surgical robotic system.

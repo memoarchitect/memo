@@ -77,7 +77,7 @@ test:
     - cp -R templates/default .phase1-template
     - grep -rl '{{name}}' .phase1-template | xargs sed -i 's/{{name}}/phase1-template/g'
     - node /tmp/memo-tools/packages/tools/lib/bin/memo.js validate .phase1-template
-    - node /tmp/memo-tools/packages/tools/lib/bin/memo.js validate examples/gpca-pump
+    - node /tmp/memo-tools/packages/tools/lib/bin/memo.js validate examples/surgical-robot
   after_script:
     - rm -rf "$CI_PROJECT_DIR/.phase1-template"
 

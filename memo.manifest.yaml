@@ -3,13 +3,11 @@ packages:
   "@memoarchitect/ontology": ./ontology
   "@memoarchitect/medical-modeling-profile": ./profile
   "@memoarchitect/methodology-default": ./methodologies/default
-  "@memoarchitect/methodology-gpca": ./methodologies/gpca
 init:
   defaultExtends: "@memoarchitect/methodology-default"
   rootImport: "memo"
   template: ./templates/default
 examples:
-  gpca: ./examples/gpca-pump
   standard-sysml-diagrams: ./examples/sysml-diagram-samples
   ui-screen-regions: ./examples/ui-screen-regions
   nested-architecture-dsm: ./examples/nested-architecture-dsm
