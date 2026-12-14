@@ -86,5 +86,6 @@ jobs:
             echo "@memoarchitect/tools@$version is already published; skipping."
           else
             pnpm run tools:build
+            node -e 'const fs=require("fs");const p="packages/tools/package.json";const j=JSON.parse(fs.readFileSync(p,"utf8"));j.dependencies["@memoarchitect/ontology"]=j.version;fs.writeFileSync(p,JSON.stringify(j,null,2)+"\n");'
             (cd packages/tools && npm publish --access public $tag)
           fi
