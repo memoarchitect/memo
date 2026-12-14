@@ -376,7 +376,7 @@ Public namespace: `memo::architecture::operational::rollups`. Declared packages:
     // paid for. Time is the longest path (`ScenarioDuration`), so a fork whose branches
     // overlap takes its longest branch; a cost is still the sum, because each branch is paid for.
     //
-    // `memo evaluate` runs them from these bodies over the built model (memo-tools, analysis/calc), and a
+    // `memo-architect evaluate` runs them from these bodies over the built model (analysis/calc), and a
     // `TradeStudy` reads the results, so no figure is written twice. Units follow the SysML library's own
     // conversions, so minutes and hours add and a rate times a duration is an amount.
     package memo_architecture_operational_rollups {

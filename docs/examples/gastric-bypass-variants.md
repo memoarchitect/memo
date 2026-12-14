@@ -6,7 +6,7 @@ Native refinement relates the operational actions to the clinical steps. Repeate
 
 Resources carry capacity cost rates and unit costs in the project's declared currency. The model derives workflow cost, duration and success values from the action usages. A `TradeStudy` compares the platform variants using those derived values.
 
-The values are invented for this modeling example. Run `memo evaluate` to inspect the derived results and the trade study's selection; they are not clinical or economic findings.
+The values are invented for this modeling example. Run `memo-architect evaluate` to inspect the derived results and the trade study's selection; they are not clinical or economic findings.
 
 [Open the source model](https://github.com/memoarchitect/memo/tree/main/examples/gastric-bypass-variants).
 
