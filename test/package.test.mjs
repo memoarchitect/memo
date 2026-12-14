@@ -109,11 +109,14 @@ test('repository contains one npm package identity', () => {
   ]) assert.equal(existsSync(join(root, nested)), false, `${nested} must remain an internal directory`);
 });
 
-test('content uses canonical @memoarchitect names and no packages/ mirror exists', () => {
+test('content uses canonical @memoarchitect names and no ontology packages/ mirror exists', () => {
   // Pre-1.0 policy: no legacy-name compatibility. The pre-consolidation
-  // packages/ mirror and @memo/* names are gone; the manifest is the only
-  // resolution contract.
-  assert.equal(existsSync(join(root, 'packages')), false);
+  // packages/ ontology mirror and @memo/* names are gone; packages/ holds only
+  // the @memoarchitect/tools workspace package.
+  const packageDirs = existsSync(join(root, 'packages'))
+    ? readdirSync(join(root, 'packages'), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)
+    : [];
+  assert.deepEqual(packageDirs, ['tools']);
   for (const pkg of ['ontology', 'profile', 'methodologies/default']) {
     assert.match(read(pkg, 'memo.package.yaml'), /^name: ["']@memoarchitect\//m);
     assert.doesNotMatch(read(pkg, 'memo.package.yaml'), /"@memo\//);

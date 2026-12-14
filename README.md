@@ -5,18 +5,20 @@
 [GitHub repository](https://github.com/memoarchitect/memo) ·
 [npm package](https://www.npmjs.com/package/@memoarchitect/ontology)
 
-> **0.15.0 is an experimental release.** It adds support for the OpenSysML compiler alongside SysIDE; the OpenSysML path is new and has had less use. The next version will be more stable. Pin an exact version.
-
 **MEMO — Medical Engineering Modelling Ontology** — the pure SysML v2 content layer.
 
-A standalone, tool-portable SysML v2 / KerML ontology for medical-device architecture
-per **ISO 14971**, **IEC 62304**, and **ISO/IEC/IEEE 42010**. Consistency rules ship as
-native `constraint def` / `requirement def` bodies (no engine plug-ins), so the ontology
-is portable *content* consumable by any conformant SysML v2 tool — SysIDE, SysON, or
-[`sysand`](https://docs.sysand.org/).
+A standalone, tool-portable SysML v2 / KerML ontology for medical-device systems
+engineering per **ISO 14971**, **IEC 62304**, and **ISO/IEC/IEEE 42010**. Consistency
+rules ship as native `constraint def` / `requirement def` bodies (no engine plug-ins),
+so the ontology is portable *content* consumable by any conformant SysML v2 tool —
+SysIDE, SysON, `sysml-toolkit`, or [`sysand`](https://docs.sysand.org/).
 
-The published package contains **no JavaScript, TypeScript, or engine code**. The MEMO
-engine and CLI live in `memo-tools`; the web app lives in `memo-architect`.
+The published `@memoarchitect/ontology` npm package contains **only SysML v2 ontology
+content, rules, viewpoints, templates, and examples — no JavaScript or TypeScript**.
+The compiler integration, rule validator, and `memo` CLI live alongside it in
+[`packages/tools/`](packages/tools/) (published separately as `@memoarchitect/tools`);
+the visual workbench lives in
+[`memo-architect`](https://github.com/memoarchitect/memo-architect).
 
 ## Current package state
 
@@ -33,14 +35,10 @@ pnpm add @memoarchitect/ontology@0.26.2
 > [tagged release](https://github.com/memoarchitect/memo/releases) rather than
 > tracking `main` for reproducible project work.
 
-For coordinated development, the private `memo-meta` workspace checks out
-Ontology, Tools, and Architect as sibling repositories and links this package
-into its dependants with meta-only pnpm overrides.
-
-`VERSION` is the sole release-version source for this repository. Run
-`pnpm version:sync` after changing it; CI rejects unsynchronized manifests and
-automatically creates the matching `v<version>` tag when the change reaches
-`main`.
+`VERSION` is the sole release-version source for this repository (both
+`@memoarchitect/ontology` and `@memoarchitect/tools`). Run `pnpm version:sync` after
+changing it; CI validates pull requests with `sysml-toolkit` and publishes new
+versions to npm automatically when merged to `main`.
 
 ## Documentation
 

@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "./lib",
+    "rootDir": "./src",
+    "baseUrl": ".",
+    "paths": {
+      "@memoarchitect/tools": ["./src/index.ts"],
+      "@memoarchitect/tools/browser": ["./src/browser/index.ts"],
+      "@memoarchitect/tools/types": ["./src/types/index.ts"],
+      "@memoarchitect/tools/testing": ["./src/testing/index.ts"]
+    }
+  },
+  "include": ["src/**/*.ts"]
+}

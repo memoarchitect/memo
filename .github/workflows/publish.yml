@@ -1,36 +1,90 @@
-# Publish this package to npm when a GitHub Release is published.
-# npm trusts this workflow by its file name (trusted publishing, set on npmjs.com), so no npm token is stored
-# here and nobody approves the publish by hand. A release marked as a pre-release is published under the `next` tag.
+# Validate with sysml-toolkit on push to main and publish any new package version to npm.
+# npm trusts this workflow by its file name (trusted publishing, configured on npmjs.com for
+# both @memoarchitect/ontology and @memoarchitect/tools), so no npm token is stored here.
 name: Publish
 
 on:
-  release:
-    types: [published]
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
   id-token: write
 
+concurrency:
+  group: publish-memo
+  cancel-in-progress: false
+
+env:
+  SYSML_TOOLKIT_VERSION: 0.13.1
+
 jobs:
-  publish:
+  ci:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
         with:
-          ref: ${{ github.event.release.tag_name }}
+          node-version: 26
+      - name: Download sysml-toolkit wasm runtime
+        run: |
+          mkdir -p "$RUNNER_TEMP/sysml-wasm"
+          curl -fsSL "https://github.com/Open-MBEE/sysml-toolkit/releases/download/v$SYSML_TOOLKIT_VERSION/sysml-wasm-$SYSML_TOOLKIT_VERSION.tgz" | tar -xz -C "$RUNNER_TEMP/sysml-wasm"
+          echo "MEMO_SYSML_TOOLKIT_WASM=$RUNNER_TEMP/sysml-wasm/package" >> "$GITHUB_ENV"
+      - run: pnpm install --no-frozen-lockfile
+      - name: Check synchronized version
+        run: node scripts/sync-version.mjs --check
+      - name: Test @memoarchitect/ontology package
+        run: pnpm test
+      - name: Build and type-check @memoarchitect/tools
+        run: |
+          pnpm run tools:build
+          pnpm run tools:type-check
+      - name: Test @memoarchitect/tools with sysml-toolkit
+        env:
+          MEMO_TEST_COMPILER: sysml-toolkit
+          MEMO_TOOLCHAIN_COMPILER: sysml-toolkit
+        run: pnpm run tools:test
+      - name: Verify baselines with sysml-toolkit
+        env:
+          MEMO_TOOLCHAIN_COMPILER: sysml-toolkit
+        run: pnpm run check:baselines
+
+  publish:
+    needs: ci
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 26
           registry-url: https://registry.npmjs.org
-      - name: The release is the version in VERSION and package.json
-        env:
-          TAG: ${{ github.event.release.tag_name }}
+      - run: pnpm install --no-frozen-lockfile
+      - name: Publish @memoarchitect/ontology if version is new
         run: |
-          version="$(tr -d '[:space:]' < VERSION)"
-          [ "$TAG" = "v$version" ] || { echo "The release is $TAG but VERSION says $version."; exit 1; }
-          [ "$(node -p 'require("./package.json").version')" = "$version" ] || { echo "package.json is not $version."; exit 1; }
-          node scripts/sync-version.mjs --check
-      - name: Publish
-        env:
-          NEXT: ${{ github.event.release.prerelease && '--tag next' || '' }}
-        run: npm publish --access public $NEXT
+          version="$(node -p 'require("./package.json").version')"
+          tag=""
+          case "$version" in *-*) tag="--tag next" ;; esac
+          if npm view "@memoarchitect/ontology@$version" version >/dev/null 2>&1; then
+            echo "@memoarchitect/ontology@$version is already published; skipping."
+          else
+            npm publish --access public $tag
+            for i in $(seq 60); do
+              npm view "@memoarchitect/ontology@$version" version >/dev/null 2>&1 && break
+              sleep 5
+            done
+          fi
+      - name: Publish @memoarchitect/tools if version is new
+        run: |
+          version="$(node -p 'require("./packages/tools/package.json").version')"
+          tag=""
+          case "$version" in *-*) tag="--tag next" ;; esac
+          if npm view "@memoarchitect/tools@$version" version >/dev/null 2>&1; then
+            echo "@memoarchitect/tools@$version is already published; skipping."
+          else
+            pnpm run tools:build
+            (cd packages/tools && npm publish --access public $tag)
+          fi

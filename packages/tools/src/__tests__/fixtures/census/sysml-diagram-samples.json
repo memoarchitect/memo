@@ -1,0 +1,364 @@
+{
+  "project": "sysml-diagram-samples",
+  "totals": {
+    "files": 20,
+    "elements": 299,
+    "definitions": 39,
+    "relationships": 325,
+    "packages": 23,
+    "parseErrors": 0,
+    "builderFindings": 0
+  },
+  "files": {
+    "model/catalog/samples/action_flow_view.sysml": {
+      "elements": 17,
+      "definitions": 7,
+      "kinds": {
+        "InterfaceItem": 3,
+        "LogicalComponent": 2,
+        "ProcessInput": 3,
+        "ReceiveInput": 1,
+        "RecordResult": 1,
+        "SystemFunction": 5,
+        "ValidateInput": 2
+      },
+      "relationships": 28,
+      "relationshipTypes": {
+        "allocatedTo": 8,
+        "composes": 7,
+        "dependency": 1,
+        "flow": 3,
+        "succession": 9
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/samples/browser_view.sysml": {
+      "elements": 10,
+      "definitions": 0,
+      "kinds": {
+        "OperationalEntity": 4,
+        "OperationalUseCase": 3,
+        "User": 3
+      },
+      "relationships": 6,
+      "relationshipTypes": {
+        "composes": 3,
+        "participatesIn": 3
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/samples/context_view.sysml": {
+      "elements": 8,
+      "definitions": 0,
+      "kinds": {
+        "MemoPort": 2,
+        "OperationalEntity": 2,
+        "UseContext": 1,
+        "User": 3
+      },
+      "relationships": 5,
+      "relationshipTypes": {
+        "appliesInContext": 1,
+        "connect": 3,
+        "flow": 1
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/samples/drill_down_view.sysml": {
+      "elements": 35,
+      "definitions": 6,
+      "kinds": {
+        "DrillCalibrate": 1,
+        "DrillController": 1,
+        "DrillDrive": 1,
+        "DrillGearbox": 1,
+        "DrillMotor": 1,
+        "DrillVerify": 1,
+        "LogicalComponent": 9,
+        "SoftwareDataPort": 13,
+        "SystemFunction": 7
+      },
+      "relationships": 34,
+      "relationshipTypes": {
+        "allocatedTo": 7,
+        "composes": 14,
+        "logicalConnector": 4,
+        "succession": 9
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/samples/functional_flow_view.sysml": {
+      "elements": 35,
+      "definitions": 12,
+      "kinds": {
+        "ForkNode": 1,
+        "FxAcquire": 1,
+        "FxCompute": 1,
+        "FxDeliverMedication": 1,
+        "FxDetect": 1,
+        "FxDrive": 1,
+        "FxEnforce": 1,
+        "FxMonitor": 1,
+        "InterfaceItem": 5,
+        "JoinNode": 1,
+        "LogicalComponent": 9,
+        "SystemFunction": 12
+      },
+      "relationships": 57,
+      "relationshipTypes": {
+        "allocatedTo": 12,
+        "composes": 21,
+        "flow": 5,
+        "logicalConnector": 3,
+        "succession": 16
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/samples/grid_view.sysml": {
+      "elements": 3,
+      "definitions": 0,
+      "kinds": {
+        "FailureMode": 3
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/samples/interconnection_view.sysml": {
+      "elements": 30,
+      "definitions": 0,
+      "kinds": {
+        "LogicalComponent": 10,
+        "SoftwareDataPort": 20
+      },
+      "relationships": 19,
+      "relationshipTypes": {
+        "bind": 5,
+        "composes": 7,
+        "flow": 7
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/samples/operational_behaviour_view.sysml": {
+      "elements": 28,
+      "definitions": 6,
+      "kinds": {
+        "ForkNode": 1,
+        "InterfaceItem": 2,
+        "JoinNode": 1,
+        "OpCheckLockout": 1,
+        "OperationalEntity": 1,
+        "OperativeAction": 13,
+        "OpPrescribeTherapy": 1,
+        "OpRequestBolus": 1,
+        "OpVerifyPrescription": 1,
+        "User": 6
+      },
+      "relationships": 51,
+      "relationshipTypes": {
+        "allocatedTo": 12,
+        "composes": 20,
+        "flow": 2,
+        "succession": 17
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/samples/package_view.sysml": {
+      "elements": 16,
+      "definitions": 0,
+      "kinds": {
+        "LogicalComponent": 7,
+        "SoftwareDataPort": 9
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 4,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/samples/requirements_view.sysml": {
+      "elements": 6,
+      "definitions": 0,
+      "kinds": {
+        "LogicalComponent": 1,
+        "Need": 2,
+        "Requirement": 3
+      },
+      "relationships": 7,
+      "relationshipTypes": {
+        "derivesFrom": 4,
+        "satisfiedBy": 3
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/samples/sequence_view.sysml": {
+      "elements": 15,
+      "definitions": 0,
+      "kinds": {
+        "ActionUsage": 9,
+        "FunctionalFlow": 1,
+        "LogicalComponent": 2,
+        "Unknown": 2,
+        "User": 1
+      },
+      "relationships": 29,
+      "relationshipTypes": {
+        "allocatedTo": 9,
+        "composes": 9,
+        "succession": 11
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/samples/standard_activity_view.sysml": {
+      "elements": 0,
+      "definitions": 0,
+      "kinds": {},
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/samples/state_transition_view.sysml": {
+      "elements": 17,
+      "definitions": 0,
+      "kinds": {
+        "MemoState": 7,
+        "StateMachine": 1,
+        "Unknown": 9
+      },
+      "relationships": 7,
+      "relationshipTypes": {
+        "composes": 7
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/samples/tree_view.sysml": {
+      "elements": 9,
+      "definitions": 0,
+      "kinds": {
+        "HardwareAssembly": 9
+      },
+      "relationships": 8,
+      "relationshipTypes": {
+        "composes": 8
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/samples/use_case_view.sysml": {
+      "elements": 10,
+      "definitions": 1,
+      "kinds": {
+        "MemoRelationship": 1,
+        "OperationalUseCase": 5,
+        "User": 4
+      },
+      "relationships": 10,
+      "relationshipTypes": {
+        "dependency": 1,
+        "includesStep": 2,
+        "participatesIn": 5,
+        "specialization": 2
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/sysml_diagram_samples_system.sysml": {
+      "elements": 1,
+      "definitions": 1,
+      "kinds": {
+        "System": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/sysml_v2_activity_example.sysml": {
+      "elements": 36,
+      "definitions": 6,
+      "kinds": {
+        "AcceptActionUsage": 1,
+        "ActionDefinition": 3,
+        "ActionUsage": 16,
+        "ActivityFinalNodeUsage": 4,
+        "DecisionNode": 4,
+        "ForkNode": 1,
+        "ItemDefinition": 2,
+        "JoinNode": 1,
+        "MergeNode": 2,
+        "PartDefinition": 1,
+        "SendActionUsage": 1
+      },
+      "relationships": 64,
+      "relationshipTypes": {
+        "composes": 30,
+        "flow": 1,
+        "succession": 33
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/viewpoints/shared/viewpoint.sysml": {
+      "elements": 0,
+      "definitions": 0,
+      "kinds": {},
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/viewpoints/shared/views/diagram_samples.sysml": {
+      "elements": 22,
+      "definitions": 0,
+      "kinds": {
+        "MemoDiagramView": 22
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/methodology/project.sysml": {
+      "elements": 1,
+      "definitions": 0,
+      "kinds": {
+        "ModelMethodBinding": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "name": "memo-sysml",
+  "scopeName": "source.memo-sysml",
+  "fileTypes": [
+    ".sysml"
+  ],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "name": "keyword.control.memo-sysml",
+      "match": "\\b(abstract|accept|action|actor|alias|allocate|allocation|and|assert|assume|attribute|bind|binding|by|case|concern|connect|connection|constraint|decide|def|default|dependency|do|done|end|enum|exhibit|expose|false|first|flow|for|fork|frame|from|function|if|import|in|include|inout|interface|item|join|library|merge|message|meta|metadata|not|objective|of|operator|or|out|package|part|perform|port|private|public|redefines|ref|references|require|requirement|satisfy|send|specializes|stakeholder|standard|start|state|subject|succession|terminate|then|to|transition|true|use|variant|variation|verification|verify|view|viewpoint)\\b"
+    },
+    {
+      "name": "string.quoted.double.memo-sysml",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "include": "#string-character-escape"
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "begin": "//",
+          "beginCaptures": {
+            "1": {
+              "name": "punctuation.whitespace.comment.leading.memo-sysml"
+            }
+          },
+          "end": "(?=$)",
+          "name": "comment.line.memo-sysml"
+        },
+        {
+          "name": "comment.block.memo-sysml",
+          "begin": "/\\*",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.memo-sysml"
+            }
+          },
+          "end": "\\*/",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.definition.comment.memo-sysml"
+            }
+          }
+        }
+      ]
+    },
+    "string-character-escape": {
+      "name": "constant.character.escape.memo-sysml",
+      "match": "\\\\(x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|u\\{[0-9A-Fa-f]+\\}|[0-2][0-7]{0,2}|3[0-6][0-7]?|37[0-7]?|[4-7][0-7]?|.|$)"
+    }
+  }
+}

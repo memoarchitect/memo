@@ -1,0 +1,69 @@
+{
+  "project": "connected-patient-monitor",
+  "totals": {
+    "files": 4,
+    "elements": 12,
+    "definitions": 1,
+    "relationships": 5,
+    "packages": 4,
+    "parseErrors": 0,
+    "builderFindings": 0
+  },
+  "files": {
+    "model/catalog/connected_patient_monitor.sysml": {
+      "elements": 10,
+      "definitions": 1,
+      "kinds": {
+        "LogicalComponent": 3,
+        "LogicalExchangeItem": 1,
+        "LogicalPort": 4,
+        "System": 1,
+        "TrustBoundary": 1
+      },
+      "relationships": 5,
+      "relationshipTypes": {
+        "crossesTrustBoundary": 1,
+        "flow": 1,
+        "interface": 1,
+        "logicalConnector": 2
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/viewpoints/logical/viewpoint.sysml": {
+      "elements": 0,
+      "definitions": 0,
+      "kinds": {},
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/viewpoints/logical/views/connected_patient_monitor_overview.sysml": {
+      "elements": 1,
+      "definitions": 0,
+      "kinds": {
+        "MemoDiagramView": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/methodology/project.sysml": {
+      "elements": 1,
+      "definitions": 0,
+      "kinds": {
+        "ModelMethodBinding": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    }
+  }
+}

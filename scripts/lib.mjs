@@ -76,24 +76,23 @@ export function zipEntryNames(file) {
 }
 
 /**
- * Locate the memo-tools CLI. SysML checks go through `memo toolchain check`, never a tool spawned directly:
- * memo-tools owns the validator providers, so the engine is a setting (MEMO_VALIDATOR here) and the gaps in
- * `validator-exceptions.json` are excepted wherever a check runs.
+ * Locate the memo CLI. SysML checks go through `memo toolchain check`, never a tool spawned directly:
+ * `@memoarchitect/tools` (in `packages/tools/`) owns the validator providers, so the engine is a setting
+ * (MEMO_VALIDATOR here) and the gaps in `validator-exceptions.json` are excepted wherever a check runs.
  *
- * Resolved in order: $MEMO_CLI, the built checkout beside this one (memo-meta/memo-tools), then `memo` on
- * PATH. The checkout comes before PATH because a globally installed memo-tools is a release, usually older
- * than the tree being built, and a check run by the wrong version is not the check.
+ * Resolved in order: $MEMO_CLI, the built workspace package (`packages/tools/lib/bin/memo.js`), then
+ * `memo` on PATH.
  */
 export function resolveMemoCli(root = REPO_ROOT) {
     if (process.env.MEMO_CLI) {
         const [command, ...args] = process.env.MEMO_CLI.split(/\s+/).filter(Boolean);
         return { command, args };
     }
-    const built = resolve(root, '..', 'memo-tools', 'packages', 'tools', 'lib', 'bin', 'memo.js');
+    const built = resolve(root, 'packages', 'tools', 'lib', 'bin', 'memo.js');
     if (existsSync(built)) return { command: process.execPath, args: [built] };
     const onPath = findBinary('memo');
     if (onPath) return { command: onPath, args: [] };
-    console.error('✖ memo-tools CLI not found — set MEMO_CLI, put `memo` on PATH, or build ../memo-tools (pnpm build)');
+    console.error('✖ memo CLI not found — set MEMO_CLI, put `memo` on PATH, or run `pnpm run tools:build`');
     return undefined;
 }
 

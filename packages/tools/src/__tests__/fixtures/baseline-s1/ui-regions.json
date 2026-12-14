@@ -1,0 +1,1198 @@
+{
+  "id": "ui-regions",
+  "model": {
+    "elements": [
+      {
+        "id": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay",
+        "kind": "SystemFunction",
+        "construct": "action",
+        "layer": "functional",
+        "package": "memo_examples_ui_screen_regions_architecture_functional_functions"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnPresentBatteryStatus",
+        "kind": "SystemFunction",
+        "construct": "action",
+        "layer": "functional",
+        "package": "memo_examples_ui_screen_regions_architecture_functional_functions"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnPresentDeliveryStatus",
+        "kind": "SystemFunction",
+        "construct": "action",
+        "layer": "functional",
+        "package": "memo_examples_ui_screen_regions_architecture_functional_functions"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnPresentLocalTime",
+        "kind": "SystemFunction",
+        "construct": "action",
+        "layer": "functional",
+        "package": "memo_examples_ui_screen_regions_architecture_functional_functions"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnSetInfusionRate",
+        "kind": "SystemFunction",
+        "construct": "action",
+        "layer": "functional",
+        "package": "memo_examples_ui_screen_regions_architecture_functional_functions"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnValidateDrugSelection",
+        "kind": "SystemFunction",
+        "construct": "action",
+        "layer": "functional",
+        "package": "memo_examples_ui_screen_regions_architecture_functional_functions"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen",
+        "kind": "UIElement",
+        "construct": "part",
+        "layer": "implementation",
+        "package": "memo_examples_ui_screen_regions_architecture_implementation_ui"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen::elDrugSelectorRegion",
+        "kind": "UIElement",
+        "construct": "part",
+        "layer": "implementation",
+        "package": "memo_examples_ui_screen_regions_architecture_implementation_ui"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen::elDrugSelectorRegion::elDrugMenuExpanded",
+        "kind": "UIElement",
+        "construct": "part",
+        "layer": "implementation",
+        "package": "memo_examples_ui_screen_regions_architecture_implementation_ui"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen::elDrugSelectorRegion::elDrugSelectorClosed",
+        "kind": "UIElement",
+        "construct": "part",
+        "layer": "implementation",
+        "package": "memo_examples_ui_screen_regions_architecture_implementation_ui"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen::uiElement12",
+        "kind": "UIElement",
+        "construct": "part",
+        "layer": "implementation",
+        "package": "memo_examples_ui_screen_regions_architecture_implementation_ui"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_architecture_implementation_ui::elSettingsScreen",
+        "kind": "UIElement",
+        "construct": "part",
+        "layer": "implementation",
+        "package": "memo_examples_ui_screen_regions_architecture_implementation_ui"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_architecture_implementation_ui::elSettingsScreen::elRateConfirmDialog",
+        "kind": "UIElement",
+        "construct": "part",
+        "layer": "implementation",
+        "package": "memo_examples_ui_screen_regions_architecture_implementation_ui"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_architecture_implementation_ui::uiaEditRate",
+        "kind": "UIAction",
+        "construct": "action",
+        "layer": "implementation",
+        "package": "memo_examples_ui_screen_regions_architecture_implementation_ui"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_architecture_implementation_ui::uiaOpenSettings",
+        "kind": "UIAction",
+        "construct": "action",
+        "layer": "implementation",
+        "package": "memo_examples_ui_screen_regions_architecture_implementation_ui"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_architecture_implementation_ui::uiaSelectDrug",
+        "kind": "UIAction",
+        "construct": "action",
+        "layer": "implementation",
+        "package": "memo_examples_ui_screen_regions_architecture_implementation_ui"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_architecture_implementation_ui::uiPumpPanel",
+        "kind": "UserInterface",
+        "construct": "part",
+        "layer": "implementation",
+        "package": "memo_examples_ui_screen_regions_architecture_implementation_ui"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_artifacts_assets::capDrugSelector",
+        "kind": "ScreenCapture",
+        "construct": "part",
+        "layer": "implementation",
+        "package": "memo_examples_ui_screen_regions_artifacts_assets"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_artifacts_assets::capMain",
+        "kind": "ScreenCapture",
+        "construct": "part",
+        "layer": "implementation",
+        "package": "memo_examples_ui_screen_regions_artifacts_assets"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_artifacts_assets::capSettings",
+        "kind": "ScreenCapture",
+        "construct": "part",
+        "layer": "implementation",
+        "package": "memo_examples_ui_screen_regions_artifacts_assets"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_artifacts_reviews_comments::cmtDecimalSalience",
+        "kind": "ModelComment",
+        "construct": "part",
+        "layer": "core",
+        "package": "memo_examples_ui_screen_regions_artifacts_reviews_comments"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_artifacts_reviews_comments::cmtStatusBarScope",
+        "kind": "ModelComment",
+        "construct": "part",
+        "layer": "core",
+        "package": "memo_examples_ui_screen_regions_artifacts_reviews_comments"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_artifacts_reviews_comments::cmtStatusBarScope::cmtStatusBarReply",
+        "kind": "ModelComment",
+        "construct": "part",
+        "layer": "core",
+        "package": "memo_examples_ui_screen_regions_artifacts_reviews_comments"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_artifacts_reviews_notes::noteCaptureReview",
+        "kind": "ModelNote",
+        "construct": "part",
+        "layer": "core",
+        "package": "memo_examples_ui_screen_regions_artifacts_reviews_notes"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_artifacts_reviews_rationales::ratOverlayGeometry",
+        "kind": "ModelRationale",
+        "construct": "part",
+        "layer": "core",
+        "package": "memo_examples_ui_screen_regions_artifacts_reviews_rationales"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_human_factors::ueMisreadDisplayedTime",
+        "kind": "UseError",
+        "construct": "part",
+        "layer": "human-factors",
+        "package": "memo_examples_ui_screen_regions_assurance_human_factors"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_human_factors::ueMisreadRate",
+        "kind": "UseError",
+        "construct": "part",
+        "layer": "human-factors",
+        "package": "memo_examples_ui_screen_regions_assurance_human_factors"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_human_factors::ueMissLowBattery",
+        "kind": "UseError",
+        "construct": "part",
+        "layer": "human-factors",
+        "package": "memo_examples_ui_screen_regions_assurance_human_factors"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_human_factors::ueRelyOnStaleVolume",
+        "kind": "UseError",
+        "construct": "part",
+        "layer": "human-factors",
+        "package": "memo_examples_ui_screen_regions_assurance_human_factors"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_human_factors::ueSelectWrongDrug",
+        "kind": "UseError",
+        "construct": "part",
+        "layer": "human-factors",
+        "package": "memo_examples_ui_screen_regions_assurance_human_factors"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_requirements_needs::needReadableProgramming",
+        "kind": "Need",
+        "construct": "requirement",
+        "layer": "requirements",
+        "package": "memo_examples_ui_screen_regions_assurance_requirements_needs"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_requirements::reqActiveRateDisplay",
+        "kind": "Requirement",
+        "construct": "requirement",
+        "layer": "requirements",
+        "package": "memo_examples_ui_screen_regions_assurance_requirements"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_requirements::reqBatteryStatusDisplay",
+        "kind": "Requirement",
+        "construct": "requirement",
+        "layer": "requirements",
+        "package": "memo_examples_ui_screen_regions_assurance_requirements"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_requirements::reqBatteryWarningPerformance",
+        "kind": "Requirement",
+        "construct": "requirement",
+        "layer": "requirements",
+        "package": "memo_examples_ui_screen_regions_assurance_requirements"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_requirements::reqDisplayFreshness",
+        "kind": "Requirement",
+        "construct": "requirement",
+        "layer": "requirements",
+        "package": "memo_examples_ui_screen_regions_assurance_requirements"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_requirements::reqDrugIdentityDisplay",
+        "kind": "Requirement",
+        "construct": "requirement",
+        "layer": "requirements",
+        "package": "memo_examples_ui_screen_regions_assurance_requirements"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_requirements::reqDrugLibrarySelection",
+        "kind": "Requirement",
+        "construct": "requirement",
+        "layer": "requirements",
+        "package": "memo_examples_ui_screen_regions_assurance_requirements"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_requirements::reqDrugSelectionPerformance",
+        "kind": "Requirement",
+        "construct": "requirement",
+        "layer": "requirements",
+        "package": "memo_examples_ui_screen_regions_assurance_requirements"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_requirements::reqRateEntry",
+        "kind": "Requirement",
+        "construct": "requirement",
+        "layer": "requirements",
+        "package": "memo_examples_ui_screen_regions_assurance_requirements"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_requirements::reqRateLegibility",
+        "kind": "Requirement",
+        "construct": "requirement",
+        "layer": "requirements",
+        "package": "memo_examples_ui_screen_regions_assurance_requirements"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_requirements::reqTimeAccuracy",
+        "kind": "Requirement",
+        "construct": "requirement",
+        "layer": "requirements",
+        "package": "memo_examples_ui_screen_regions_assurance_requirements"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_requirements::reqTimeDisplay",
+        "kind": "Requirement",
+        "construct": "requirement",
+        "layer": "requirements",
+        "package": "memo_examples_ui_screen_regions_assurance_requirements"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_requirements::reqVolumeDisplay",
+        "kind": "Requirement",
+        "construct": "requirement",
+        "layer": "requirements",
+        "package": "memo_examples_ui_screen_regions_assurance_requirements"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_safety_risk::harmAuthoredHzIncorrectDeliveredVolumeAssessment",
+        "kind": "Harm",
+        "construct": "item",
+        "layer": "safety_risk",
+        "package": "memo_examples_ui_screen_regions_assurance_safety_risk"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_safety_risk::harmAuthoredHzIncorrectEventChronology",
+        "kind": "Harm",
+        "construct": "item",
+        "layer": "safety_risk",
+        "package": "memo_examples_ui_screen_regions_assurance_safety_risk"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_safety_risk::harmAuthoredHzUnexpectedPowerLoss",
+        "kind": "Harm",
+        "construct": "item",
+        "layer": "safety_risk",
+        "package": "memo_examples_ui_screen_regions_assurance_safety_risk"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_safety_risk::harmAuthoredHzWrongDrug",
+        "kind": "Harm",
+        "construct": "item",
+        "layer": "safety_risk",
+        "package": "memo_examples_ui_screen_regions_assurance_safety_risk"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_safety_risk::harmAuthoredHzWrongRate",
+        "kind": "Harm",
+        "construct": "item",
+        "layer": "safety_risk",
+        "package": "memo_examples_ui_screen_regions_assurance_safety_risk"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_safety_risk::hsAuthoredHzIncorrectDeliveredVolumeAssessment",
+        "kind": "HazardousSituation",
+        "construct": "item",
+        "layer": "safety_risk",
+        "package": "memo_examples_ui_screen_regions_assurance_safety_risk"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_safety_risk::hsAuthoredHzIncorrectEventChronology",
+        "kind": "HazardousSituation",
+        "construct": "item",
+        "layer": "safety_risk",
+        "package": "memo_examples_ui_screen_regions_assurance_safety_risk"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_safety_risk::hsAuthoredHzUnexpectedPowerLoss",
+        "kind": "HazardousSituation",
+        "construct": "item",
+        "layer": "safety_risk",
+        "package": "memo_examples_ui_screen_regions_assurance_safety_risk"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_safety_risk::hsAuthoredHzWrongDrug",
+        "kind": "HazardousSituation",
+        "construct": "item",
+        "layer": "safety_risk",
+        "package": "memo_examples_ui_screen_regions_assurance_safety_risk"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_safety_risk::hsAuthoredHzWrongRate",
+        "kind": "HazardousSituation",
+        "construct": "item",
+        "layer": "safety_risk",
+        "package": "memo_examples_ui_screen_regions_assurance_safety_risk"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_safety_risk::hzIncorrectDeliveredVolumeAssessment",
+        "kind": "Hazard",
+        "construct": "item",
+        "layer": "safety_risk",
+        "package": "memo_examples_ui_screen_regions_assurance_safety_risk"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_safety_risk::hzIncorrectEventChronology",
+        "kind": "Hazard",
+        "construct": "item",
+        "layer": "safety_risk",
+        "package": "memo_examples_ui_screen_regions_assurance_safety_risk"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_safety_risk::hzUnexpectedPowerLoss",
+        "kind": "Hazard",
+        "construct": "item",
+        "layer": "safety_risk",
+        "package": "memo_examples_ui_screen_regions_assurance_safety_risk"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_safety_risk::hzWrongDrug",
+        "kind": "Hazard",
+        "construct": "item",
+        "layer": "safety_risk",
+        "package": "memo_examples_ui_screen_regions_assurance_safety_risk"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_safety_risk::hzWrongRate",
+        "kind": "Hazard",
+        "construct": "item",
+        "layer": "safety_risk",
+        "package": "memo_examples_ui_screen_regions_assurance_safety_risk"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_safety_risk::rcClockFreshnessCheck",
+        "kind": "RiskControlMeasure",
+        "construct": "part",
+        "layer": "safety_risk",
+        "package": "memo_examples_ui_screen_regions_assurance_safety_risk"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_safety_risk::rcDisplayFreshnessMonitor",
+        "kind": "RiskControlMeasure",
+        "construct": "part",
+        "layer": "safety_risk",
+        "package": "memo_examples_ui_screen_regions_assurance_safety_risk"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_safety_risk::rcDrugLibraryGuard",
+        "kind": "RiskControlMeasure",
+        "construct": "part",
+        "layer": "safety_risk",
+        "package": "memo_examples_ui_screen_regions_assurance_safety_risk"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_safety_risk::rcLowBatteryProminence",
+        "kind": "RiskControlMeasure",
+        "construct": "part",
+        "layer": "safety_risk",
+        "package": "memo_examples_ui_screen_regions_assurance_safety_risk"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_safety_risk::rcRateConfirm",
+        "kind": "RiskControlMeasure",
+        "construct": "part",
+        "layer": "safety_risk",
+        "package": "memo_examples_ui_screen_regions_assurance_safety_risk"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_verification_validation::evDrugLibrarySelection",
+        "kind": "MemoEvidence",
+        "construct": "part",
+        "layer": "core",
+        "package": "memo_examples_ui_screen_regions_assurance_verification_validation"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_verification_validation::evInfusionStatusContent",
+        "kind": "MemoEvidence",
+        "construct": "part",
+        "layer": "core",
+        "package": "memo_examples_ui_screen_regions_assurance_verification_validation"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_verification_validation::evRateChange",
+        "kind": "MemoEvidence",
+        "construct": "part",
+        "layer": "core",
+        "package": "memo_examples_ui_screen_regions_assurance_verification_validation"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_verification_validation::vcDrugLibrarySelection",
+        "kind": "VerificationCase",
+        "construct": "verification",
+        "layer": "verification_validation",
+        "package": "memo_examples_ui_screen_regions_assurance_verification_validation"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_verification_validation::vcInfusionStatusContent",
+        "kind": "VerificationCase",
+        "construct": "verification",
+        "layer": "verification_validation",
+        "package": "memo_examples_ui_screen_regions_assurance_verification_validation"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_assurance_verification_validation::vcRateChange",
+        "kind": "VerificationCase",
+        "construct": "verification",
+        "layer": "verification_validation",
+        "package": "memo_examples_ui_screen_regions_assurance_verification_validation"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_project::uiScreenRegionsBinding",
+        "kind": "ModelMethodBinding",
+        "construct": "part",
+        "layer": "methodology",
+        "package": "memo_examples_ui_screen_regions_project"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_ui_screen_regions_system::UiScreenRegionsSystem",
+        "kind": "System",
+        "construct": "part",
+        "layer": "logical",
+        "package": "memo_examples_ui_screen_regions_ui_screen_regions_system"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_viewpoints_functional_views_ui_functional_tree::uiFunctionalTree",
+        "kind": "MemoDiagramView",
+        "construct": "view",
+        "layer": "unknown",
+        "package": "memo_examples_ui_screen_regions_viewpoints_functional_views_ui_functional_tree"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_viewpoints_requirements_views_ui_requirements_trace::uiRequirementsTrace",
+        "kind": "MemoDiagramView",
+        "construct": "view",
+        "layer": "unknown",
+        "package": "memo_examples_ui_screen_regions_viewpoints_requirements_views_ui_requirements_trace"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_viewpoints_risk_views_ui_risk_chain::uiRiskChain",
+        "kind": "MemoDiagramView",
+        "construct": "view",
+        "layer": "unknown",
+        "package": "memo_examples_ui_screen_regions_viewpoints_risk_views_ui_risk_chain"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_viewpoints_ui_layout_views_main_screen_layout::mainScreenLayout",
+        "kind": "MemoScreenLayoutView",
+        "construct": "view",
+        "layer": "unknown",
+        "package": "memo_examples_ui_screen_regions_viewpoints_ui_layout_views_main_screen_layout"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_viewpoints_ui_layout_views_settings_screen_layout::settingsScreenLayout",
+        "kind": "MemoScreenLayoutView",
+        "construct": "view",
+        "layer": "unknown",
+        "package": "memo_examples_ui_screen_regions_viewpoints_ui_layout_views_settings_screen_layout"
+      },
+      {
+        "id": "memo_examples_ui_screen_regions_viewpoints_ui_layout_views_ui_region_trace::uiRegionTrace",
+        "kind": "MemoDiagramView",
+        "construct": "view",
+        "layer": "unknown",
+        "package": "memo_examples_ui_screen_regions_viewpoints_ui_layout_views_ui_region_trace"
+      }
+    ],
+    "relationships": [
+      {
+        "type": "allocatedTo",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnPresentBatteryStatus",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::uiPumpPanel"
+      },
+      {
+        "type": "allocatedTo",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnPresentDeliveryStatus",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::uiPumpPanel"
+      },
+      {
+        "type": "allocatedTo",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnPresentLocalTime",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::uiPumpPanel"
+      },
+      {
+        "type": "allocatedTo",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnSetInfusionRate",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elSettingsScreen::elRateConfirmDialog"
+      },
+      {
+        "type": "allocatedTo",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnSetInfusionRate",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::uiPumpPanel"
+      },
+      {
+        "type": "allocatedTo",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnValidateDrugSelection",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen::elDrugSelectorRegion"
+      },
+      {
+        "type": "allocatedTo",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnValidateDrugSelection",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::uiPumpPanel"
+      },
+      {
+        "type": "allocatedTo",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::uiPumpPanel"
+      },
+      {
+        "type": "capturesScreen",
+        "sourceId": "memo_examples_ui_screen_regions_artifacts_assets::capDrugSelector",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen::elDrugSelectorRegion"
+      },
+      {
+        "type": "capturesScreen",
+        "sourceId": "memo_examples_ui_screen_regions_artifacts_assets::capMain",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen"
+      },
+      {
+        "type": "capturesScreen",
+        "sourceId": "memo_examples_ui_screen_regions_artifacts_assets::capSettings",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elSettingsScreen"
+      },
+      {
+        "type": "causes",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_human_factors::ueMisreadDisplayedTime",
+        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::hzIncorrectEventChronology"
+      },
+      {
+        "type": "causes",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_human_factors::ueMisreadRate",
+        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::hzWrongRate"
+      },
+      {
+        "type": "causes",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_human_factors::ueMissLowBattery",
+        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::hzUnexpectedPowerLoss"
+      },
+      {
+        "type": "causes",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_human_factors::ueRelyOnStaleVolume",
+        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::hzIncorrectDeliveredVolumeAssessment"
+      },
+      {
+        "type": "causes",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_human_factors::ueSelectWrongDrug",
+        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::hzWrongDrug"
+      },
+      {
+        "type": "commentsOn",
+        "sourceId": "memo_examples_ui_screen_regions_artifacts_reviews_comments::cmtDecimalSalience",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen"
+      },
+      {
+        "type": "commentsOn",
+        "sourceId": "memo_examples_ui_screen_regions_artifacts_reviews_comments::cmtStatusBarScope",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen"
+      },
+      {
+        "type": "composes",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay",
+        "targetId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnPresentBatteryStatus"
+      },
+      {
+        "type": "composes",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay",
+        "targetId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnPresentDeliveryStatus"
+      },
+      {
+        "type": "composes",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay",
+        "targetId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnPresentLocalTime"
+      },
+      {
+        "type": "composes",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay",
+        "targetId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnSetInfusionRate"
+      },
+      {
+        "type": "composes",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay",
+        "targetId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnValidateDrugSelection"
+      },
+      {
+        "type": "composes",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen::elDrugSelectorRegion",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen::elDrugSelectorRegion::elDrugMenuExpanded"
+      },
+      {
+        "type": "composes",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen::elDrugSelectorRegion",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen::elDrugSelectorRegion::elDrugSelectorClosed"
+      },
+      {
+        "type": "composes",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen::elDrugSelectorRegion"
+      },
+      {
+        "type": "composes",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen::uiElement12"
+      },
+      {
+        "type": "composes",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elSettingsScreen",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elSettingsScreen::elRateConfirmDialog"
+      },
+      {
+        "type": "composes",
+        "sourceId": "memo_examples_ui_screen_regions_artifacts_reviews_comments::cmtStatusBarScope",
+        "targetId": "memo_examples_ui_screen_regions_artifacts_reviews_comments::cmtStatusBarScope::cmtStatusBarReply"
+      },
+      {
+        "type": "controlImplementedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::rcClockFreshnessCheck",
+        "targetId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnPresentLocalTime"
+      },
+      {
+        "type": "controlImplementedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::rcDisplayFreshnessMonitor",
+        "targetId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnPresentDeliveryStatus"
+      },
+      {
+        "type": "controlImplementedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::rcDrugLibraryGuard",
+        "targetId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnValidateDrugSelection"
+      },
+      {
+        "type": "controlImplementedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::rcDrugLibraryGuard",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen::elDrugSelectorRegion"
+      },
+      {
+        "type": "controlImplementedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::rcLowBatteryProminence",
+        "targetId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnPresentBatteryStatus"
+      },
+      {
+        "type": "controlImplementedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::rcRateConfirm",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elSettingsScreen::elRateConfirmDialog"
+      },
+      {
+        "type": "derivesFrom",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements_needs::needReadableProgramming",
+        "targetId": "memo_examples_ui_screen_regions_assurance_requirements::reqActiveRateDisplay"
+      },
+      {
+        "type": "derivesFrom",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements_needs::needReadableProgramming",
+        "targetId": "memo_examples_ui_screen_regions_assurance_requirements::reqBatteryStatusDisplay"
+      },
+      {
+        "type": "derivesFrom",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements_needs::needReadableProgramming",
+        "targetId": "memo_examples_ui_screen_regions_assurance_requirements::reqDisplayFreshness"
+      },
+      {
+        "type": "derivesFrom",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements_needs::needReadableProgramming",
+        "targetId": "memo_examples_ui_screen_regions_assurance_requirements::reqDrugIdentityDisplay"
+      },
+      {
+        "type": "derivesFrom",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements_needs::needReadableProgramming",
+        "targetId": "memo_examples_ui_screen_regions_assurance_requirements::reqDrugLibrarySelection"
+      },
+      {
+        "type": "derivesFrom",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements_needs::needReadableProgramming",
+        "targetId": "memo_examples_ui_screen_regions_assurance_requirements::reqRateLegibility"
+      },
+      {
+        "type": "derivesFrom",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements_needs::needReadableProgramming",
+        "targetId": "memo_examples_ui_screen_regions_assurance_requirements::reqTimeDisplay"
+      },
+      {
+        "type": "derivesFrom",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqBatteryStatusDisplay",
+        "targetId": "memo_examples_ui_screen_regions_assurance_requirements::reqBatteryWarningPerformance"
+      },
+      {
+        "type": "derivesFrom",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqDrugLibrarySelection",
+        "targetId": "memo_examples_ui_screen_regions_assurance_requirements::reqDrugSelectionPerformance"
+      },
+      {
+        "type": "derivesFrom",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqRateLegibility",
+        "targetId": "memo_examples_ui_screen_regions_assurance_requirements::reqRateEntry"
+      },
+      {
+        "type": "derivesFrom",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqRateLegibility",
+        "targetId": "memo_examples_ui_screen_regions_assurance_requirements::reqVolumeDisplay"
+      },
+      {
+        "type": "derivesFrom",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqTimeDisplay",
+        "targetId": "memo_examples_ui_screen_regions_assurance_requirements::reqTimeAccuracy"
+      },
+      {
+        "type": "derivesFrom",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::hzIncorrectDeliveredVolumeAssessment",
+        "targetId": "memo_examples_ui_screen_regions_assurance_requirements::reqDisplayFreshness"
+      },
+      {
+        "type": "derivesFrom",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::hzIncorrectEventChronology",
+        "targetId": "memo_examples_ui_screen_regions_assurance_requirements::reqTimeAccuracy"
+      },
+      {
+        "type": "derivesFrom",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::hzUnexpectedPowerLoss",
+        "targetId": "memo_examples_ui_screen_regions_assurance_requirements::reqBatteryWarningPerformance"
+      },
+      {
+        "type": "derivesFrom",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::hzWrongDrug",
+        "targetId": "memo_examples_ui_screen_regions_assurance_requirements::reqDrugLibrarySelection"
+      },
+      {
+        "type": "derivesFrom",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::hzWrongRate",
+        "targetId": "memo_examples_ui_screen_regions_assurance_requirements::reqRateEntry"
+      },
+      {
+        "type": "elementTriggersAction",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen::elDrugSelectorRegion::elDrugMenuExpanded",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::uiaSelectDrug"
+      },
+      {
+        "type": "elementTriggersAction",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen::elDrugSelectorRegion::elDrugSelectorClosed",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::uiaSelectDrug"
+      },
+      {
+        "type": "elementTriggersAction",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen::elDrugSelectorRegion",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::uiaSelectDrug"
+      },
+      {
+        "type": "errorAtElement",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_human_factors::ueMisreadDisplayedTime",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen"
+      },
+      {
+        "type": "errorAtElement",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_human_factors::ueMisreadRate",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen"
+      },
+      {
+        "type": "errorAtElement",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_human_factors::ueMissLowBattery",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen"
+      },
+      {
+        "type": "errorAtElement",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_human_factors::ueRelyOnStaleVolume",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen"
+      },
+      {
+        "type": "errorAtElement",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_human_factors::ueSelectWrongDrug",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen::elDrugSelectorRegion"
+      },
+      {
+        "type": "mitigates",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::rcClockFreshnessCheck",
+        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::hzIncorrectEventChronology"
+      },
+      {
+        "type": "mitigates",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::rcDisplayFreshnessMonitor",
+        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::hzIncorrectDeliveredVolumeAssessment"
+      },
+      {
+        "type": "mitigates",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::rcDrugLibraryGuard",
+        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::hzWrongDrug"
+      },
+      {
+        "type": "mitigates",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::rcLowBatteryProminence",
+        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::hzUnexpectedPowerLoss"
+      },
+      {
+        "type": "mitigates",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::rcRateConfirm",
+        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::hzWrongRate"
+      },
+      {
+        "type": "notesOn",
+        "sourceId": "memo_examples_ui_screen_regions_artifacts_reviews_notes::noteCaptureReview",
+        "targetId": "memo_examples_ui_screen_regions_artifacts_assets::capMain"
+      },
+      {
+        "type": "performs",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_implementation_ui::uiaEditRate",
+        "targetId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnSetInfusionRate"
+      },
+      {
+        "type": "performs",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_implementation_ui::uiaOpenSettings",
+        "targetId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay"
+      },
+      {
+        "type": "performs",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_implementation_ui::uiaSelectDrug",
+        "targetId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnValidateDrugSelection"
+      },
+      {
+        "type": "producesEvidence",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_verification_validation::vcDrugLibrarySelection",
+        "targetId": "memo_examples_ui_screen_regions_assurance_verification_validation::evDrugLibrarySelection"
+      },
+      {
+        "type": "producesEvidence",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_verification_validation::vcInfusionStatusContent",
+        "targetId": "memo_examples_ui_screen_regions_assurance_verification_validation::evInfusionStatusContent"
+      },
+      {
+        "type": "producesEvidence",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_verification_validation::vcRateChange",
+        "targetId": "memo_examples_ui_screen_regions_assurance_verification_validation::evRateChange"
+      },
+      {
+        "type": "rationaleFor",
+        "sourceId": "memo_examples_ui_screen_regions_artifacts_reviews_rationales::ratOverlayGeometry",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen::elDrugSelectorRegion::elDrugMenuExpanded"
+      },
+      {
+        "type": "satisfiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqActiveRateDisplay",
+        "targetId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnPresentDeliveryStatus"
+      },
+      {
+        "type": "satisfiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqBatteryStatusDisplay",
+        "targetId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnPresentBatteryStatus"
+      },
+      {
+        "type": "satisfiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqBatteryWarningPerformance",
+        "targetId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnPresentBatteryStatus"
+      },
+      {
+        "type": "satisfiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqDisplayFreshness",
+        "targetId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnPresentDeliveryStatus"
+      },
+      {
+        "type": "satisfiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqDrugIdentityDisplay",
+        "targetId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnValidateDrugSelection"
+      },
+      {
+        "type": "satisfiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqDrugIdentityDisplay",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen::elDrugSelectorRegion::elDrugSelectorClosed"
+      },
+      {
+        "type": "satisfiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqDrugLibrarySelection",
+        "targetId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnValidateDrugSelection"
+      },
+      {
+        "type": "satisfiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqDrugLibrarySelection",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen::elDrugSelectorRegion"
+      },
+      {
+        "type": "satisfiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqDrugSelectionPerformance",
+        "targetId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnValidateDrugSelection"
+      },
+      {
+        "type": "satisfiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqDrugSelectionPerformance",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen::elDrugSelectorRegion"
+      },
+      {
+        "type": "satisfiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqRateEntry",
+        "targetId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnSetInfusionRate"
+      },
+      {
+        "type": "satisfiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqRateEntry",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elSettingsScreen"
+      },
+      {
+        "type": "satisfiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqRateEntry",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elSettingsScreen::elRateConfirmDialog"
+      },
+      {
+        "type": "satisfiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqRateLegibility",
+        "targetId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnPresentDeliveryStatus"
+      },
+      {
+        "type": "satisfiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqRateLegibility",
+        "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen"
+      },
+      {
+        "type": "satisfiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqTimeAccuracy",
+        "targetId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnPresentLocalTime"
+      },
+      {
+        "type": "satisfiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqTimeDisplay",
+        "targetId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnPresentLocalTime"
+      },
+      {
+        "type": "satisfiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqVolumeDisplay",
+        "targetId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnPresentDeliveryStatus"
+      },
+      {
+        "type": "succession",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnPresentDeliveryStatus",
+        "targetId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnPresentLocalTime"
+      },
+      {
+        "type": "succession",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnPresentLocalTime",
+        "targetId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnPresentBatteryStatus"
+      },
+      {
+        "type": "tracesRisk",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::hsAuthoredHzIncorrectDeliveredVolumeAssessment",
+        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::harmAuthoredHzIncorrectDeliveredVolumeAssessment"
+      },
+      {
+        "type": "tracesRisk",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::hsAuthoredHzIncorrectEventChronology",
+        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::harmAuthoredHzIncorrectEventChronology"
+      },
+      {
+        "type": "tracesRisk",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::hsAuthoredHzUnexpectedPowerLoss",
+        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::harmAuthoredHzUnexpectedPowerLoss"
+      },
+      {
+        "type": "tracesRisk",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::hsAuthoredHzWrongDrug",
+        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::harmAuthoredHzWrongDrug"
+      },
+      {
+        "type": "tracesRisk",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::hsAuthoredHzWrongRate",
+        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::harmAuthoredHzWrongRate"
+      },
+      {
+        "type": "tracesRisk",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::hzIncorrectDeliveredVolumeAssessment",
+        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::hsAuthoredHzIncorrectDeliveredVolumeAssessment"
+      },
+      {
+        "type": "tracesRisk",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::hzIncorrectEventChronology",
+        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::hsAuthoredHzIncorrectEventChronology"
+      },
+      {
+        "type": "tracesRisk",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::hzUnexpectedPowerLoss",
+        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::hsAuthoredHzUnexpectedPowerLoss"
+      },
+      {
+        "type": "tracesRisk",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::hzWrongDrug",
+        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::hsAuthoredHzWrongDrug"
+      },
+      {
+        "type": "tracesRisk",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::hzWrongRate",
+        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::hsAuthoredHzWrongRate"
+      },
+      {
+        "type": "verifiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnPresentBatteryStatus",
+        "targetId": "memo_examples_ui_screen_regions_assurance_verification_validation::vcInfusionStatusContent"
+      },
+      {
+        "type": "verifiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnPresentDeliveryStatus",
+        "targetId": "memo_examples_ui_screen_regions_assurance_verification_validation::vcInfusionStatusContent"
+      },
+      {
+        "type": "verifiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnPresentLocalTime",
+        "targetId": "memo_examples_ui_screen_regions_assurance_verification_validation::vcInfusionStatusContent"
+      },
+      {
+        "type": "verifiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnSetInfusionRate",
+        "targetId": "memo_examples_ui_screen_regions_assurance_verification_validation::vcRateChange"
+      },
+      {
+        "type": "verifiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnValidateDrugSelection",
+        "targetId": "memo_examples_ui_screen_regions_assurance_verification_validation::vcDrugLibrarySelection"
+      },
+      {
+        "type": "verifiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay",
+        "targetId": "memo_examples_ui_screen_regions_assurance_verification_validation::vcRateChange"
+      },
+      {
+        "type": "verifiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqActiveRateDisplay",
+        "targetId": "memo_examples_ui_screen_regions_assurance_verification_validation::vcInfusionStatusContent"
+      },
+      {
+        "type": "verifiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqBatteryStatusDisplay",
+        "targetId": "memo_examples_ui_screen_regions_assurance_verification_validation::vcInfusionStatusContent"
+      },
+      {
+        "type": "verifiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqBatteryWarningPerformance",
+        "targetId": "memo_examples_ui_screen_regions_assurance_verification_validation::vcInfusionStatusContent"
+      },
+      {
+        "type": "verifiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqDrugIdentityDisplay",
+        "targetId": "memo_examples_ui_screen_regions_assurance_verification_validation::vcInfusionStatusContent"
+      },
+      {
+        "type": "verifiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqTimeAccuracy",
+        "targetId": "memo_examples_ui_screen_regions_assurance_verification_validation::vcInfusionStatusContent"
+      },
+      {
+        "type": "verifiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqTimeDisplay",
+        "targetId": "memo_examples_ui_screen_regions_assurance_verification_validation::vcInfusionStatusContent"
+      },
+      {
+        "type": "verifiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_requirements::reqVolumeDisplay",
+        "targetId": "memo_examples_ui_screen_regions_assurance_verification_validation::vcInfusionStatusContent"
+      },
+      {
+        "type": "verifiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::rcClockFreshnessCheck",
+        "targetId": "memo_examples_ui_screen_regions_assurance_verification_validation::vcInfusionStatusContent"
+      },
+      {
+        "type": "verifiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::rcDisplayFreshnessMonitor",
+        "targetId": "memo_examples_ui_screen_regions_assurance_verification_validation::vcInfusionStatusContent"
+      },
+      {
+        "type": "verifiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::rcDrugLibraryGuard",
+        "targetId": "memo_examples_ui_screen_regions_assurance_verification_validation::vcDrugLibrarySelection"
+      },
+      {
+        "type": "verifiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::rcLowBatteryProminence",
+        "targetId": "memo_examples_ui_screen_regions_assurance_verification_validation::vcInfusionStatusContent"
+      },
+      {
+        "type": "verifiedBy",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::rcRateConfirm",
+        "targetId": "memo_examples_ui_screen_regions_assurance_verification_validation::vcRateChange"
+      }
+    ],
+    "kindCounts": {
+      "Harm": 5,
+      "Hazard": 5,
+      "HazardousSituation": 5,
+      "MemoDiagramView": 4,
+      "MemoEvidence": 3,
+      "MemoScreenLayoutView": 2,
+      "ModelComment": 3,
+      "ModelMethodBinding": 1,
+      "ModelNote": 1,
+      "ModelRationale": 1,
+      "Need": 1,
+      "Requirement": 12,
+      "RiskControlMeasure": 5,
+      "ScreenCapture": 3,
+      "System": 1,
+      "SystemFunction": 6,
+      "UIAction": 3,
+      "UIElement": 7,
+      "UseError": 5,
+      "UserInterface": 1,
+      "VerificationCase": 3
+    },
+    "layerCounts": {
+      "core": 8,
+      "functional": 6,
+      "human-factors": 5,
+      "implementation": 14,
+      "logical": 1,
+      "methodology": 1,
+      "requirements": 13,
+      "safety_risk": 20,
+      "unknown": 6,
+      "verification_validation": 3
+    },
+    "diagrams": []
+  },
+  "validation": {
+    "violations": [],
+    "counts": {}
+  },
+  "errors": [],
+  "summary": {
+    "elements": 77,
+    "completeness": 100
+  }
+}

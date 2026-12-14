@@ -1,0 +1,139 @@
+{
+  "project": "gastric-bypass-variants",
+  "totals": {
+    "files": 8,
+    "elements": 83,
+    "definitions": 7,
+    "relationships": 122,
+    "packages": 8,
+    "parseErrors": 0,
+    "builderFindings": 0
+  },
+  "files": {
+    "model/catalog/gastric_bypass_variants.sysml": {
+      "elements": 76,
+      "definitions": 7,
+      "kinds": {
+        "ActionUsage": 4,
+        "ClinicalProcedureWorkflow": 1,
+        "ClinicalUseCase": 1,
+        "ConvertToOpenSurgery": 4,
+        "CreateGastricPouch": 4,
+        "CreateGastrojejunostomy": 4,
+        "CurrencyUnit": 1,
+        "EstablishPneumoperitoneumAndAccess": 4,
+        "FunctionalFlow": 1,
+        "FunctionUsage": 11,
+        "Jejunum": 1,
+        "OperationalEntity": 1,
+        "OperationalUseCase": 3,
+        "OperationalWorkflow": 3,
+        "OperativeAction": 5,
+        "OperativeScenario": 8,
+        "PerformLeakTest": 4,
+        "Stapler": 3,
+        "Stomach": 1,
+        "SurgicalPlatform": 4,
+        "System": 1,
+        "SystemFunction": 3,
+        "User": 3,
+        "WorkflowResource": 1
+      },
+      "relationships": 122,
+      "relationshipTypes": {
+        "allocatedTo": 3,
+        "composes": 39,
+        "dependency": 15,
+        "hasSubject": 7,
+        "performs": 19,
+        "realizes": 15,
+        "realizesUseCase": 4,
+        "subsets": 3,
+        "succession": 14,
+        "variant": 3
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/viewpoints/clinical_workflow/viewpoint.sysml": {
+      "elements": 0,
+      "definitions": 0,
+      "kinds": {},
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/viewpoints/clinical_workflow/views/bypass_flow.sysml": {
+      "elements": 1,
+      "definitions": 0,
+      "kinds": {
+        "MemoDiagramView": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/viewpoints/functional/viewpoint.sysml": {
+      "elements": 0,
+      "definitions": 0,
+      "kinds": {},
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/viewpoints/functional/views/bypass_flows.sysml": {
+      "elements": 1,
+      "definitions": 0,
+      "kinds": {
+        "MemoDiagramView": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/viewpoints/operational/viewpoint.sysml": {
+      "elements": 0,
+      "definitions": 0,
+      "kinds": {},
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/viewpoints/operational/views/bypass_flows.sysml": {
+      "elements": 3,
+      "definitions": 0,
+      "kinds": {
+        "MemoDiagramView": 3
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/methodology/project.sysml": {
+      "elements": 2,
+      "definitions": 0,
+      "kinds": {
+        "ModelMethodBinding": 1,
+        "Unknown": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    }
+  }
+}

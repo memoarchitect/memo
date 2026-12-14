@@ -18,6 +18,8 @@ sysand_env/
 # Package and compiler output
 build/
 dist/
+packages/tools/lib/
+packages/tools/src/language/generated/
 *.whl
 *.tar.gz
 *.tgz

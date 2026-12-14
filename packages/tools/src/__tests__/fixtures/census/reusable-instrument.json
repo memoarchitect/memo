@@ -1,0 +1,73 @@
+{
+  "project": "reusable-instrument",
+  "totals": {
+    "files": 4,
+    "elements": 13,
+    "definitions": 1,
+    "relationships": 11,
+    "packages": 4,
+    "parseErrors": 0,
+    "builderFindings": 0
+  },
+  "files": {
+    "model/catalog/reusable_instrument.sysml": {
+      "elements": 11,
+      "definitions": 1,
+      "kinds": {
+        "ClinicalUseCase": 1,
+        "ClinicalWorkflow": 1,
+        "OperativeAction": 3,
+        "OperativeScenario": 1,
+        "System": 1,
+        "User": 1,
+        "ValidationCase": 3
+      },
+      "relationships": 11,
+      "relationshipTypes": {
+        "composes": 1,
+        "participatesIn": 1,
+        "performs": 3,
+        "realizesUseCase": 1,
+        "succession": 2,
+        "validates": 3
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/viewpoints/logical/viewpoint.sysml": {
+      "elements": 0,
+      "definitions": 0,
+      "kinds": {},
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/viewpoints/logical/views/reusable_instrument_overview.sysml": {
+      "elements": 1,
+      "definitions": 0,
+      "kinds": {
+        "MemoDiagramView": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/methodology/project.sysml": {
+      "elements": 1,
+      "definitions": 0,
+      "kinds": {
+        "ModelMethodBinding": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    }
+  }
+}

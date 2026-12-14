@@ -1,0 +1,79 @@
+{
+  "project": "software-only-medical-device",
+  "totals": {
+    "files": 4,
+    "elements": 15,
+    "definitions": 1,
+    "relationships": 12,
+    "packages": 4,
+    "parseErrors": 0,
+    "builderFindings": 0
+  },
+  "files": {
+    "model/catalog/software_only_medical_device.sysml": {
+      "elements": 13,
+      "definitions": 1,
+      "kinds": {
+        "Algorithm": 1,
+        "CloudService": 1,
+        "Container": 1,
+        "ContainerImage": 1,
+        "ContainerRuntime": 1,
+        "Need": 1,
+        "OTSSoftwareModule": 1,
+        "ProcessingNode": 1,
+        "Requirement": 2,
+        "SoftwareModule": 1,
+        "SoftwareSystem": 1,
+        "System": 1
+      },
+      "relationships": 12,
+      "relationshipTypes": {
+        "buildsInto": 1,
+        "dependency": 2,
+        "deployedOn": 3,
+        "deploysTo": 1,
+        "derivesFrom": 2,
+        "realizes": 1,
+        "satisfiedBy": 2
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/viewpoints/logical/viewpoint.sysml": {
+      "elements": 0,
+      "definitions": 0,
+      "kinds": {},
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/viewpoints/logical/views/software_only_medical_device_overview.sysml": {
+      "elements": 1,
+      "definitions": 0,
+      "kinds": {
+        "MemoDiagramView": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/methodology/project.sysml": {
+      "elements": 1,
+      "definitions": 0,
+      "kinds": {
+        "ModelMethodBinding": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    }
+  }
+}

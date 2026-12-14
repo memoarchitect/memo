@@ -1,0 +1,118 @@
+{
+  "name": "@memoarchitect/tools",
+  "version": "0.26.2",
+  "description": "SysML v2 compilation, semantic model builder, rule validator, and CLI for MEMO",
+  "type": "module",
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "bin": {
+    "memo": "lib/bin/memo.js"
+  },
+  "memo": {
+    "contentPackage": "@memoarchitect/ontology",
+    "nodeSecurity": {
+      "advisory": "https://nodejs.org/en/blog/vulnerability/november-2026-security-releases",
+      "patched": {
+        "22": "22.23.5",
+        "24": "24.22.3",
+        "26": "26.13.1"
+      }
+    }
+  },
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js"
+    },
+    "./browser": {
+      "types": "./lib/browser/index.d.ts",
+      "import": "./lib/browser/index.js"
+    },
+    "./testing": {
+      "types": "./lib/testing/index.d.ts",
+      "import": "./lib/testing/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/index.d.ts",
+      "import": "./lib/types/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "pnpm generate:ir && tsc",
+    "generate:ir": "node scripts/generate-sysml-ir.mjs",
+    "prepack": "pnpm clean && pnpm build",
+    "dev": "tsc -p tsconfig.json --watch",
+    "test": "node scripts/check-config-boundary.mjs && vitest run",
+    "test:syside-gate": "node scripts/check-syside-gate.mjs",
+    "test:coverage": "vitest run --coverage",
+    "type-check": "tsc -p tsconfig.json --noEmit",
+    "clean": "rm -rf lib src/language/generated",
+    "memo": "node lib/bin/memo.js",
+    "example:validate": "node scripts/validate-example.mjs",
+    "ontology:lint": "node tools/ontology-tools/lint.mjs",
+    "ontology:compat": "node tools/ontology-tools/syside-compat.mjs",
+    "check:boundary": "node scripts/check-config-boundary.mjs",
+    "check:baselines": "node scripts/verify-baseline.mjs",
+    "census:capture": "node scripts/capture-census.mjs",
+    "check:corpus": "node scripts/convert-corpus.mjs",
+    "check:metamodel": "node scripts/generate-sysml-ir.mjs --check",
+    "corpus:vendor": "node scripts/vendor-corpus.mjs",
+    "corpus:verify": "node scripts/vendor-corpus.mjs --verify",
+    "check:transport": "node scripts/measure-transport-latency.mjs"
+  },
+  "dependencies": {
+    "@memoarchitect/ontology": "0.26.2",
+    "@openmbee/opensysml": "0.13.0",
+    "chalk": "^5.3.0",
+    "commander": "^12.1.0",
+    "ora": "^8.1.0",
+    "uuid": "^11.1.1",
+    "vscode-jsonrpc": "^8.2.0",
+    "vscode-languageserver": "^9.0.1",
+    "vscode-languageserver-textdocument": "^1.0.12",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@vitest/coverage-v8": "^4.1.12",
+    "typescript": "~5.5.0",
+    "vite": "^6.4.6",
+    "vitest": "^4.1.12"
+  },
+  "files": [
+    "lib/",
+    "python/",
+    "!lib/__tests__/",
+    "!lib/**/*.test.*",
+    "src/grammar/",
+    "corpus/sysml-v2-release/bnf/SysML-graphical-bnf.kgbnf",
+    "corpus/sysml-v2-release/sysml.library/Domain Libraries/Quantities and Units/SI.sysml",
+    "corpus/sysml-v2-release/sysml.library/Domain Libraries/Quantities and Units/SIPrefixes.sysml",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/memoarchitect/memo.git",
+    "directory": "packages/tools"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "pnpm": {
+    "overrides": {
+      "brace-expansion@2": ">=2.1.7 <3",
+      "brace-expansion@5": ">=5.0.12 <6",
+      "glob@>=9 <14.0.2": "^14.0.2",
+      "minimatch@>=7 <11.0.1": "^11.0.1",
+      "tsx@<4.23": "^4.23.15",
+      "ip-address@<10.7.4": "^10.7.4"
+    }
+  },
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=26.0.0"
+  }
+}

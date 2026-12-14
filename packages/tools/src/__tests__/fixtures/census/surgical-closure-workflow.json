@@ -1,0 +1,80 @@
+{
+  "project": "surgical-closure-workflow",
+  "totals": {
+    "files": 4,
+    "elements": 32,
+    "definitions": 1,
+    "relationships": 46,
+    "packages": 4,
+    "parseErrors": 0,
+    "builderFindings": 0
+  },
+  "files": {
+    "model/catalog/surgical_closure_workflow.sysml": {
+      "elements": 30,
+      "definitions": 1,
+      "kinds": {
+        "ActionUsage": 4,
+        "ClinicalProcedureWorkflow": 1,
+        "ClinicalUseCase": 1,
+        "Need": 1,
+        "OperativeAction": 13,
+        "OperativeScenario": 2,
+        "System": 1,
+        "UseContext": 1,
+        "User": 3,
+        "ValidationCase": 3
+      },
+      "relationships": 46,
+      "relationshipTypes": {
+        "composes": 12,
+        "dependency": 2,
+        "heldBy": 1,
+        "motivates": 1,
+        "participatesIn": 3,
+        "performs": 7,
+        "realizes": 2,
+        "realizesUseCase": 1,
+        "succession": 14,
+        "validates": 3
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/viewpoints/logical/viewpoint.sysml": {
+      "elements": 0,
+      "definitions": 0,
+      "kinds": {},
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/viewpoints/logical/views/surgical_closure_workflow_overview.sysml": {
+      "elements": 1,
+      "definitions": 0,
+      "kinds": {
+        "MemoDiagramView": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/methodology/project.sysml": {
+      "elements": 1,
+      "definitions": 0,
+      "kinds": {
+        "ModelMethodBinding": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    }
+  }
+}

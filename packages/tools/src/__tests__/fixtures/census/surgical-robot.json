@@ -1,0 +1,69 @@
+{
+  "project": "surgical-robot",
+  "totals": {
+    "files": 4,
+    "elements": 11,
+    "definitions": 1,
+    "relationships": 3,
+    "packages": 4,
+    "parseErrors": 0,
+    "builderFindings": 0
+  },
+  "files": {
+    "model/catalog/surgical_robot.sysml": {
+      "elements": 9,
+      "definitions": 1,
+      "kinds": {
+        "Actuator": 1,
+        "LogicalComponent": 3,
+        "MechanicalPart": 1,
+        "OperatorInterfaceElement": 1,
+        "PhysicalPort": 2,
+        "System": 1
+      },
+      "relationships": 3,
+      "relationshipTypes": {
+        "dependency": 1,
+        "flow": 1,
+        "independentOf": 1
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/viewpoints/logical/viewpoint.sysml": {
+      "elements": 0,
+      "definitions": 0,
+      "kinds": {},
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/viewpoints/logical/views/surgical_robot_overview.sysml": {
+      "elements": 1,
+      "definitions": 0,
+      "kinds": {
+        "MemoDiagramView": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/methodology/project.sysml": {
+      "elements": 1,
+      "definitions": 0,
+      "kinds": {
+        "ModelMethodBinding": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    }
+  }
+}

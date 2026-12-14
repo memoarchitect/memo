@@ -16,6 +16,8 @@ const replace = (path, pattern, replacement) => {
 };
 
 replace('package.json', /^(  "version": ")[^"]+(",)$/m, `$1${version}$2`);
+replace('packages/tools/package.json', /^(  "version": ")[^"]+(",)$/m, `$1${version}$2`);
+replace('packages/tools/package.json', /^(    "@memoarchitect\/ontology": ")[^"]+(",)$/m, `$1${version}$2`);
 replace('pyproject.toml', /^(version = ")[^"]+("$)/m, `$1${version}$2`);
 
 if (packageName === '@memoarchitect/ontology') {
