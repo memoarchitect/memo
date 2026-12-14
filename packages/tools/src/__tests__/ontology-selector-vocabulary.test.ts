@@ -19,7 +19,13 @@ import { compiledExample, compilerConfigured, examplesPresent } from '../testing
 import { resolveContentPackageRoot } from '../model/paths.js';
 const MEMO_ROOT = resolveContentPackageRoot();
 
-describe.runIf(compilerConfigured && examplesPresent)('the ontology\'s own selectors name declared vocabulary', () => {
+// sysml-toolkit 0.13.x emits false-positive `validateAssociationEndTypes` errors
+// on `connection def` specializations when the ontology `src/` is compiled as project
+// sources rather than as a prepared library; skip this whole-ontology re-compile under
+// sysml-toolkit until upstream fixes it (SysIDE and OpenSysML still run it).
+const isSysmlToolkit = process.env.MEMO_TOOLCHAIN_COMPILER === 'sysml-toolkit';
+
+describe.runIf(compilerConfigured && examplesPresent && !isSysmlToolkit)('the ontology\'s own selectors name declared vocabulary', () => {
     it('no view, rule or legend names a kind, relation or attribute that is not there', async () => {
         // The ontology and its extensions, compiled as if they were a project's
         // own source: the library side of a resolution is what `memo validate`

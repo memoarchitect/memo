@@ -245,12 +245,22 @@ export function toToolkitDiagnostic(
         ? (finding.column ?? finding.col)
         : 1;
     const code = finding.code ?? (finding.stage ? `${finding.stage}` : undefined);
+    const message = finding.message ?? 'sysml-toolkit diagnostic';
+    // sysml-toolkit 0.13.x reports unresolved references as warnings; in project
+    // sources an unresolved reference is a compile error (matching SysIDE and OpenSysML).
+    const isProjectUnit = typeof finding.unit === 'number'
+        ? finding.unit >= libraryUnitCount
+        : Boolean(file && unitFiles.includes(file));
+    const severity: DiagnosticSeverity =
+        isProjectUnit && code === 'referential' && message.startsWith('unresolved reference')
+            ? 'error'
+            : severityOf(finding.severity);
     return {
         domain: 'sysml',
         provider: SYSML_TOOLKIT_PROVIDER_ID,
         providerVersion: version,
-        severity: severityOf(finding.severity),
-        message: finding.message ?? 'sysml-toolkit diagnostic',
+        severity,
+        message,
         ...(file ? { file } : {}),
         ...(line !== undefined ? { range: { start: { line, column: col! } } } : {}),
         ...(code ? { code } : {}),

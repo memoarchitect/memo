@@ -461,7 +461,7 @@ describe('DD-6: naming + casing lint (ADR-1-12)', () => {
 
     it('lint.mjs exits cleanly with zero P6 violations', async () => {
         const { execSync } = await import('node:child_process');
-        const repoRoot = resolve(__dirname, '../../../..');
+        const repoRoot = resolve(__dirname, '../..');
         const result = execSync('node tools/ontology-tools/lint.mjs', {
             cwd: repoRoot,
             encoding: 'utf-8',

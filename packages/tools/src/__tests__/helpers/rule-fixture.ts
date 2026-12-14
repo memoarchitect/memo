@@ -12,6 +12,7 @@ import { cpSync, existsSync, mkdtempSync, realpathSync, rmSync, writeFileSync } 
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { EXAMPLES, openSysMLFlags, openSysMLUnderTest } from '../../testing/compile-source.js';
+import { resolveSysmlToolkitWasmDir } from '../../toolchain/providers/sysml-toolkit.js';
 
 const example = join(EXAMPLES, 'temperature-alarm');
 const cli = resolve(__dirname, '../../../lib/bin/memo.js');
@@ -22,10 +23,13 @@ export interface RuleReport {
     ruleResults?: Record<string, { subjects: number; failed: number }>;
 }
 
+const sysmlToolkitWasm = resolveSysmlToolkitWasmDir({ modelName: 'test' });
+
 /** The compilers configured for this run, each with the flags that select it. */
 export const rulesCompilers: { name: string; flags: string[] }[] = existsSync(example) ? [
     ...(python ? [{ name: 'SysIDE', flags: ['--toolchain.compiler=syside', `--toolchain.syside.python=${python}`] }] : []),
     ...(openSysMLUnderTest ? [{ name: 'OpenSysML', flags: openSysMLFlags(openSysMLUnderTest) }] : []),
+    ...(!python && !openSysMLUnderTest && sysmlToolkitWasm ? [{ name: 'sysml-toolkit', flags: ['--toolchain.compiler=sysml-toolkit'] }] : []),
 ] : [];
 
 /** The example with `fixture` written as `model/catalog/<name>.sysml`, validated; the report's violations and rule counts. */

@@ -158,7 +158,14 @@ function normalizeToolkitElements(
         } else if (element['@type'] === 'VariantMembership') {
             const variantId = refIds(element.ownedRelatedElement)[0];
             const variant = variantId ? byId.get(variantId) : undefined;
-            if (!variant || variant['@type'] !== 'ReferenceUsage' || typeof variant.declaredName !== 'string') continue;
+            if (!variant) continue;
+            // sysml-toolkit leaves `isComposite` false on owned `variant part ...` usages;
+            // in SysML v2 an owned variant part is composite, matching SysIDE.
+            if (variant['@type'] === 'PartUsage') {
+                variant.isReference = false;
+                variant.isComposite = true;
+            }
+            if (variant['@type'] !== 'ReferenceUsage' || typeof variant.declaredName !== 'string') continue;
             const hasSubsetting = refIds(variant.ownedRelationship).some(id => byId.get(id)?.['@type'] === 'ReferenceSubsetting');
             if (hasSubsetting) continue;
 

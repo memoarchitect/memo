@@ -1,6 +1,6 @@
 {
   "name": "@memoarchitect/tools",
-  "version": "0.26.2",
+  "version": "0.26.3",
   "description": "SysML v2 compilation, semantic model builder, rule validator, and CLI for MEMO",
   "type": "module",
   "main": "./lib/index.js",
@@ -62,7 +62,7 @@
     "check:transport": "node scripts/measure-transport-latency.mjs"
   },
   "dependencies": {
-    "@memoarchitect/ontology": "0.26.2",
+    "@memoarchitect/ontology": "workspace:*",
     "@openmbee/opensysml": "0.13.0",
     "chalk": "^5.3.0",
     "commander": "^12.1.0",
