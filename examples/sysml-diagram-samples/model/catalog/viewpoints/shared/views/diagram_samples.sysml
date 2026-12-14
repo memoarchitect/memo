@@ -89,7 +89,7 @@ package diagram_samples {
     // ─── browser view ────────────────────────────────────────────────────
 
     view operationalBrowserTree : MemoDiagramView {
-        expose controlSystem::**;
+        expose memo_examples_sysml_diagram_samples_samples_browser_view::controlSystem::**;
         expose systemOperator;
         expose maintenanceEngineer;
         expose remoteMonitor;

@@ -15,6 +15,9 @@ sysand_env/
 # KerML Project Archives (build artifacts)
 *.kpar
 
+# Keep vendored SysML v2 Release corpus intact (includes .meta.json and .kpar files)
+!packages/tools/corpus/**
+
 # Package and compiler output
 build/
 dist/
