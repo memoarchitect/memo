@@ -21,25 +21,25 @@ package memo_artifacts_standards_iec_60601_1_2 {
         part iec60601_1_2Clause4 : StandardClause {
             @MemoIdentity { :>> providedId = "STD-IEC-60601-1-2-4"; }
             attribute :>> clauseNumber = "4";
-            attribute :>> title = "general requirements for electromagnetic disturbances";
+            attribute :>> title = "baseline EMC obligations";
             attribute :>> normativeStrength = "shall";
         }
         part iec60601_1_2Clause5 : StandardClause {
             @MemoIdentity { :>> providedId = "STD-IEC-60601-1-2-5"; }
             attribute :>> clauseNumber = "5";
-            attribute :>> title = "electromagnetic compatibility information in accompanying documents";
+            attribute :>> title = "EMC information given to users";
             attribute :>> normativeStrength = "shall";
         }
         part iec60601_1_2Clause7 : StandardClause {
             @MemoIdentity { :>> providedId = "STD-IEC-60601-1-2-7"; }
             attribute :>> clauseNumber = "7";
-            attribute :>> title = "electromagnetic emissions";
+            attribute :>> title = "limiting the disturbance the equipment emits";
             attribute :>> normativeStrength = "shall";
         }
         part iec60601_1_2Clause8 : StandardClause {
             @MemoIdentity { :>> providedId = "STD-IEC-60601-1-2-8"; }
             attribute :>> clauseNumber = "8";
-            attribute :>> title = "electromagnetic immunity";
+            attribute :>> title = "tolerating disturbance from the surroundings";
             attribute :>> normativeStrength = "shall";
         }
     }

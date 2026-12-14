@@ -20,17 +20,17 @@ package memo_artifacts_standards_iso_13485 {
         part iso13485Clause4 : StandardClause {
             @MemoIdentity { :>> providedId = "STD-ISO-13485-4"; }
             attribute :>> clauseNumber = "4";
-            attribute :>> title = "quality management system";
+            attribute :>> title = "the organisation's quality system";
             attribute :>> normativeStrength = "shall";
             part iso13485Clause4_2 : StandardClause {
                 @MemoIdentity { :>> providedId = "STD-ISO-13485-4-2"; }
                 attribute :>> clauseNumber = "4.2";
-                attribute :>> title = "quality management system documentation";
+                attribute :>> title = "the documents that define the quality system";
                 attribute :>> normativeStrength = "shall";
                 part iso13485Clause4_2_4 : StandardClause {
                     @MemoIdentity { :>> providedId = "STD-ISO-13485-4-2-4"; }
                     attribute :>> clauseNumber = "4.2.4";
-                    attribute :>> title = "control of documents";
+                    attribute :>> title = "approving, updating and distributing controlled documents";
                     attribute :>> normativeStrength = "shall";
                 }
             }
@@ -38,47 +38,47 @@ package memo_artifacts_standards_iso_13485 {
         part iso13485Clause7 : StandardClause {
             @MemoIdentity { :>> providedId = "STD-ISO-13485-7"; }
             attribute :>> clauseNumber = "7";
-            attribute :>> title = "product realization";
+            attribute :>> title = "turning requirements into a product";
             attribute :>> normativeStrength = "shall";
             part iso13485Clause7_3 : StandardClause {
                 @MemoIdentity { :>> providedId = "STD-ISO-13485-7-3"; }
                 attribute :>> clauseNumber = "7.3";
-                attribute :>> title = "design and development";
+                attribute :>> title = "controlled design of the device";
                 attribute :>> normativeStrength = "shall";
                 part iso13485Clause7_3_3 : StandardClause {
                     @MemoIdentity { :>> providedId = "STD-ISO-13485-7-3-3"; }
                     attribute :>> clauseNumber = "7.3.3";
-                    attribute :>> title = "design and development inputs";
+                    attribute :>> title = "the requirements a design starts from";
                     attribute :>> normativeStrength = "shall";
                 }
                 part iso13485Clause7_3_4 : StandardClause {
                     @MemoIdentity { :>> providedId = "STD-ISO-13485-7-3-4"; }
                     attribute :>> clauseNumber = "7.3.4";
-                    attribute :>> title = "design and development outputs";
+                    attribute :>> title = "the results a design produces";
                     attribute :>> normativeStrength = "shall";
                 }
                 part iso13485Clause7_3_6 : StandardClause {
                     @MemoIdentity { :>> providedId = "STD-ISO-13485-7-3-6"; }
                     attribute :>> clauseNumber = "7.3.6";
-                    attribute :>> title = "design and development verification";
+                    attribute :>> title = "showing that design results meet their requirements";
                     attribute :>> normativeStrength = "shall";
                 }
                 part iso13485Clause7_3_7 : StandardClause {
                     @MemoIdentity { :>> providedId = "STD-ISO-13485-7-3-7"; }
                     attribute :>> clauseNumber = "7.3.7";
-                    attribute :>> title = "design and development validation";
+                    attribute :>> title = "showing that the device meets user needs and its intended use";
                     attribute :>> normativeStrength = "shall";
                 }
                 part iso13485Clause7_3_9 : StandardClause {
                     @MemoIdentity { :>> providedId = "STD-ISO-13485-7-3-9"; }
                     attribute :>> clauseNumber = "7.3.9";
-                    attribute :>> title = "control of design and development changes";
+                    attribute :>> title = "managing changes to the design";
                     attribute :>> normativeStrength = "shall";
                 }
                 part iso13485Clause7_3_10 : StandardClause {
                     @MemoIdentity { :>> providedId = "STD-ISO-13485-7-3-10"; }
                     attribute :>> clauseNumber = "7.3.10";
-                    attribute :>> title = "design and development files";
+                    attribute :>> title = "the file kept for each device type's design";
                     attribute :>> normativeStrength = "shall";
                 }
             }

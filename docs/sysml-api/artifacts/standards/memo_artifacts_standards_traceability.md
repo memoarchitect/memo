@@ -356,10 +356,10 @@ Public namespace: `memo::artifacts::standards`. Declared packages: `memo_artifac
         part def StandardClause :> MemoArtifact {
             doc /* One normative clause of a RegulatoryStandard, at the depth at
                  * which the standard makes a distinct requirement a MEMO document
-                 * actually claims. `title` is a MEMO-authored scope phrase — a
-                 * representative synonym for what the clause governs ("§17" →
-                 * "electromagnetic compatibility") — never the standard's own
-                 * normative wording, which is copyrighted. The scope phrase is a
+                 * actually claims. `title` is a MEMO-authored scope phrase in MEMO's
+                 * own words for what the clause governs ("§8" → "electric shock and
+                 * other electrical dangers"). It is never the standard's wording,
+                 * its clause heading included: standards are copyrighted. The scope phrase is a
                  * label: queries traverse ConformsTo to the clause instance, they
                  * never match on its text.
                  *

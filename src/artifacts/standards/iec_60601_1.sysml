@@ -25,91 +25,91 @@ package memo_artifacts_standards_iec_60601_1 {
         part iec60601_1Clause4 : StandardClause {
             @MemoIdentity { :>> providedId = "STD-IEC-60601-1-4"; }
             attribute :>> clauseNumber = "4";
-            attribute :>> title = "general requirements for basic safety and essential performance";
+            attribute :>> title = "baseline obligations for basic safety and essential performance";
             attribute :>> normativeStrength = "shall";
             part iec60601_1Clause4_2 : StandardClause {
                 @MemoIdentity { :>> providedId = "STD-IEC-60601-1-4-2"; }
                 attribute :>> clauseNumber = "4.2";
-                attribute :>> title = "risk management process for medical electrical equipment";
+                attribute :>> title = "applying risk management to medical electrical equipment";
                 attribute :>> normativeStrength = "shall";
             }
             part iec60601_1Clause4_3 : StandardClause {
                 @MemoIdentity { :>> providedId = "STD-IEC-60601-1-4-3"; }
                 attribute :>> clauseNumber = "4.3";
-                attribute :>> title = "essential performance identification";
+                attribute :>> title = "deciding which performance is essential";
                 attribute :>> normativeStrength = "shall";
             }
         }
         part iec60601_1Clause5 : StandardClause {
             @MemoIdentity { :>> providedId = "STD-IEC-60601-1-5"; }
             attribute :>> clauseNumber = "5";
-            attribute :>> title = "general requirements for testing";
+            attribute :>> title = "conditions for type testing";
             attribute :>> normativeStrength = "shall";
         }
         part iec60601_1Clause7 : StandardClause {
             @MemoIdentity { :>> providedId = "STD-IEC-60601-1-7"; }
             attribute :>> clauseNumber = "7";
-            attribute :>> title = "equipment identification, marking and accompanying documents";
+            attribute :>> title = "labels, markings and the documents shipped with the equipment";
             attribute :>> normativeStrength = "shall";
         }
         part iec60601_1Clause8 : StandardClause {
             @MemoIdentity { :>> providedId = "STD-IEC-60601-1-8"; }
             attribute :>> clauseNumber = "8";
-            attribute :>> title = "protection against electrical hazards";
+            attribute :>> title = "electric shock and other electrical dangers";
             attribute :>> normativeStrength = "shall";
         }
         part iec60601_1Clause9 : StandardClause {
             @MemoIdentity { :>> providedId = "STD-IEC-60601-1-9"; }
             attribute :>> clauseNumber = "9";
-            attribute :>> title = "protection against mechanical hazards";
+            attribute :>> title = "moving parts, stability and other mechanical dangers";
             attribute :>> normativeStrength = "shall";
         }
         part iec60601_1Clause10 : StandardClause {
             @MemoIdentity { :>> providedId = "STD-IEC-60601-1-10"; }
             attribute :>> clauseNumber = "10";
-            attribute :>> title = "protection against unwanted and excessive radiation";
+            attribute :>> title = "X-ray and other radiation";
             attribute :>> normativeStrength = "shall";
         }
         part iec60601_1Clause11 : StandardClause {
             @MemoIdentity { :>> providedId = "STD-IEC-60601-1-11"; }
             attribute :>> clauseNumber = "11";
-            attribute :>> title = "protection against excessive temperatures and related hazards";
+            attribute :>> title = "heat, fire and related dangers";
             attribute :>> normativeStrength = "shall";
         }
         part iec60601_1Clause12 : StandardClause {
             @MemoIdentity { :>> providedId = "STD-IEC-60601-1-12"; }
             attribute :>> clauseNumber = "12";
-            attribute :>> title = "accuracy of controls and protection against hazardous output";
+            attribute :>> title = "control accuracy and dangerous output";
             attribute :>> normativeStrength = "shall";
         }
         part iec60601_1Clause13 : StandardClause {
             @MemoIdentity { :>> providedId = "STD-IEC-60601-1-13"; }
             attribute :>> clauseNumber = "13";
-            attribute :>> title = "hazardous situations and fault conditions";
+            attribute :>> title = "faults and the dangers they cause";
             attribute :>> normativeStrength = "shall";
         }
         part iec60601_1Clause14 : StandardClause {
             @MemoIdentity { :>> providedId = "STD-IEC-60601-1-14"; }
             attribute :>> clauseNumber = "14";
-            attribute :>> title = "programmable electrical medical systems";
+            attribute :>> title = "equipment whose safety depends on programmable electronics (PEMS)";
             attribute :>> normativeStrength = "shall";
         }
         part iec60601_1Clause15 : StandardClause {
             @MemoIdentity { :>> providedId = "STD-IEC-60601-1-15"; }
             attribute :>> clauseNumber = "15";
-            attribute :>> title = "construction of medical electrical equipment";
+            attribute :>> title = "how the equipment is built";
             attribute :>> normativeStrength = "shall";
         }
         part iec60601_1Clause16 : StandardClause {
             @MemoIdentity { :>> providedId = "STD-IEC-60601-1-16"; }
             attribute :>> clauseNumber = "16";
-            attribute :>> title = "medical electrical systems";
+            attribute :>> title = "systems that combine medical and other equipment";
             attribute :>> normativeStrength = "shall";
         }
         part iec60601_1Clause17 : StandardClause {
             @MemoIdentity { :>> providedId = "STD-IEC-60601-1-17"; }
             attribute :>> clauseNumber = "17";
-            attribute :>> title = "electromagnetic compatibility";
+            attribute :>> title = "EMC, referred to the collateral standard";
             attribute :>> normativeStrength = "shall";
         }
     }
