@@ -52,6 +52,7 @@ part nodeCloud : ProcessingNode {
 }
 
 dependency swGradingModule to soupInference;
+connection : DependsOnSoup connect component ::> swScreeningApp to soupItem ::> soupInference;
 #refinement dependency svcGrading to swGradingModule;
 allocation : BuildsInto allocate swGradingModule to duContainerImage;
 allocation : DeployedOn allocate cloudContainerRuntime to nodeCloud;

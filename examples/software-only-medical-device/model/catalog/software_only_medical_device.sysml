@@ -37,6 +37,7 @@ package memo_examples_software_only_medical_device {
         attribute :>> safetyClass = SafetyClassKind::B;
     }
     dependency swGradingModule to soupInference;
+    connection : DependsOnSoup connect component ::> swScreeningApp to soupItem ::> soupInference;
 
     part svcGrading : CloudService {
         @MemoIdentity { :>> providedId = "SMD-RT-001"; :>> label = "Grading service"; }
