@@ -275,6 +275,21 @@ Hardware boundary ports, interfaces, and transfers also belong to Implementation
 
 `SOUPSoftwareModule` represents software of unknown provenance under IEC 62304. It can be software developed outside the manufacturer's process or legacy software without development records. It holds what does not change from version to version: supplier, risk acceptance and, for an `OTSSoftwareModule`, license and package location.
 
+The label is the name people read. `libraryName` is the name that code imports and package managers use. Leave the version out of both: it is the `revision` of each version.
+
+A SOUP item that is made of components nests them, as all software structure does. Software depends on the component it uses, or on the whole item:
+
+```sysml
+part uiToolkit : OTSSoftwareModule {
+    @MemoIdentity { :>> label = "UI toolkit"; }
+    attribute :>> libraryName = "uitk";
+    part widgets : OTSSoftwareModule { attribute :>> libraryName = "uitk.widgets"; }
+    part charts : OTSSoftwareModule { attribute :>> libraryName = "uitk.charts"; }
+}
+```
+
+A component is supplied and versioned with the item that holds it, so it needs no supplier, version or requirement of its own. Give it versions when its supplier releases it apart from the item.
+
 <a id="soupversion"></a>
 
 Each version is a `SOUPVersion`, a release record that is `#ReleaseOf` the module and holds what does change: the version (as `revision`), release date, end of support, checksum and the result of evaluating the supplier's anomaly list. The software that uses the module points at it with `DependsOnSoup`, and a product release `#Contains` the versions it ships:
@@ -287,14 +302,14 @@ connection : DependsOnSoup connect component ::> pumpSoftware to soupItem ::> tl
 #Contains dependency from pumpRelease to tlsLibrary_3_0;
 ```
 
-To read the list as two tables, declare a `grid` view for each kind. A grid view has a column for each attribute its rows carry and one for each relationship kind its query names:
+To read the list as two tables, declare a `grid` view for each kind. A grid view has a column for each attribute its rows carry and one for each relationship kind its query names. Name `Composes` to list components under the item that holds them:
 
 ```sysml
 view soupVersions : MemoDiagramView {
     attribute :>> viewKind = DiagramViewKind::grid;
     part :>> selectionQuery {
         attribute :>> includeElementKinds = ("SOUPVersion");
-        attribute :>> includeRelationshipKinds = ("ReleaseOf", "Contains");
+        attribute :>> includeRelationshipKinds = ("Contains");
     }
 }
 ```

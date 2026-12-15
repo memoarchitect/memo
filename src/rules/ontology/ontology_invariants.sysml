@@ -689,8 +689,8 @@ package memo_rules_ontology {
         attribute obligation = RuleObligationKind::recommended;
         attribute appliesTo = "SoftwareElement";
         attribute severity = RuleSeverityKind::warning;
-        attribute rationaleText = "Each software item below its tree's root realizes a logical component: the architecture shows which part of the design every built item carries. One that realizes nothing is built for no stated reason.";
-        attribute subjectCondition = "isDefinition != 'true' and construct == 'part' and not(conformsTo(UIElement)) and upstream(composes)->exists(conformsTo(SoftwareElement))";
+        attribute rationaleText = "Each software item below its tree's root realizes a logical component: the architecture shows which part of the design every built item carries. One that realizes nothing is built for no stated reason. A component of a SOUP item is its supplier's structure, not the architecture's, and is not judged.";
+        attribute subjectCondition = "isDefinition != 'true' and construct == 'part' and not(conformsTo(UIElement)) and not(conformsTo(SOUPSoftwareModule) and upstream(composes)->exists(conformsTo(SOUPSoftwareModule))) and upstream(composes)->exists(conformsTo(SoftwareElement))";
         attribute predicateExpression = "upstream(realizedBy)->exists(conformsTo(LogicalComponent))";
         attribute fix = RuleFixKind::realizeBy;
         constraint { true }
@@ -797,7 +797,8 @@ package memo_rules_ontology {
         attribute obligation = RuleObligationKind::recommended;
         attribute appliesTo = "SoftwareModule";
         attribute severity = RuleSeverityKind::warning;
-        attribute rationaleText = "Each software module is built into a deployment unit, itself or through the module it is part of: building a module builds its parts. A module built into nothing is code no released unit contains.";
+        attribute rationaleText = "Each software module is built into a deployment unit, itself or through the module it is part of: building a module builds its parts. A module built into nothing is code no released unit contains. A component of a SOUP item is judged with the item.";
+        attribute subjectCondition = "not(conformsTo(SOUPSoftwareModule) and upstream(composes)->exists(conformsTo(SOUPSoftwareModule)))";
         attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or downstream(buildsInto)->notEmpty() or upstream(composes)->exists(conformsTo(SoftwareModule) and downstream(buildsInto)->notEmpty())";
         attribute fix = RuleFixKind::allocateTo;
         constraint { true }

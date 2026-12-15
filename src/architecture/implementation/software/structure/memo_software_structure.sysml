@@ -117,8 +117,24 @@ package memo_architecture_implementation_software_structure {
     // a `SOUPVersion` that is `#ReleaseOf` the item, one per version. A
     // product release `#Contains` the versions it ships, so one master list of
     // items and versions serves every product.
+    //
+    // The label is the name people read; `libraryName` is the name code imports
+    // and package managers use. Neither holds the version.
+    //
+    // A SOUP item made of components nests them, as all software structure does:
+    //
+    //   part uiToolkit : OTSSoftwareModule {
+    //       @MemoIdentity { :>> label = "UI toolkit"; }
+    //       attribute :>> libraryName = "uitk";
+    //       part widgets : OTSSoftwareModule { attribute :>> libraryName = "uitk.widgets"; }
+    //   }
+    //
+    // Software depends on the component it uses, or on the whole item. A
+    // component is supplied and versioned with the item that holds it, unless it
+    // has versions of its own.
     part def SOUPSoftwareModule specializes SoftwareModule {
         @MemoIdentity { :>> label = "SOUP software module"; }
+        attribute libraryName : String[0..1];
         attribute supplier : String[0..1];
         attribute riskAcceptance : String[0..1];
         attribute soupClassification : SOUPClassificationKind[0..1];

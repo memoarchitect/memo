@@ -26,7 +26,7 @@ The complete inventory of SOUP and third-party components in **{{project.product
 ```memo-query
 where: kind is SOUPSoftwareModule
 display: table
-columns: name, supplier, licenseExpression, packageUrl, safetyClass
+columns: name, libraryName, supplier, licenseExpression, packageUrl, safetyClass
 sort: name
 empty: "No SOUP components defined. Add SOUPSoftwareModule or OTSSoftwareModule elements to the model."
 ```

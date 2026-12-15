@@ -51,6 +51,7 @@ const MODEL = `package org_lifecycle {
     part bareOts : OTSSoftwareModule {
         @MemoIdentity { :>> providedId = "T-006"; :>> label = "BareOts"; }
         attribute :>> supplier = "vendor";
+        part otsComponent : OTSSoftwareModule { @MemoIdentity { :>> providedId = "T-019"; :>> label = "OtsComponent"; } attribute :>> libraryName = "ots.component"; }
     }
     part identifiedSoup : SOUPSoftwareModule {
         @MemoIdentity { :>> providedId = "T-007"; :>> label = "IdentifiedSoup"; }
@@ -84,7 +85,7 @@ const MODEL = `package org_lifecycle {
         @MemoIdentity { :>> providedId = "T-012"; :>> label = "ProductSoftware"; }
         part subsystem : SoftwareSystem { @MemoIdentity { :>> providedId = "T-013"; :>> label = "Subsystem"; } }
     }
-    connection : DependsOnSoup connect component ::> productSoftware.subsystem to soupItem ::> bareOts;
+    connection : DependsOnSoup connect component ::> productSoftware.subsystem to soupItem ::> bareOts.otsComponent;
     part relA : ReleaseRecord {
         @MemoIdentity { :>> providedId = "T-014"; :>> label = "CompleteRelease"; }
         attribute :>> revision = "A";
@@ -145,10 +146,12 @@ function clauseRules(name: string, flags: string[], available: boolean): void {
                     expect(flagged(rule, 'ProjectSoup')).toBe(false);
                     expect(flagged(rule, 'ExtendedSoup')).toBe(true);
                 }
+                // A component is identified, classified and versioned with the SOUP item that holds it.
+                for (const rule of ['CR-MED-016', 'CR-MED-017', 'CR-MED-020', 'CR-MED-021', 'CR-ONT-114', 'CR-ONT-117']) expect(flagged(rule, 'OtsComponent')).toBe(false);
                 // The anomaly list is judged per version, and only for a version a release contains.
                 expect(flagged('CR-MED-015', 'UnreviewedVersion')).toBe(true);
                 for (const label of ['UnusedVersion', 'IdentifiedSoupV1']) expect(flagged('CR-MED-015', label)).toBe(false);
-                // A release contains a version of each SOUP item its system depends on, and one version of each,
+                // A release contains a version of each SOUP item its system depends on, or depends on a component of, and one version of each,
                 // and a revision of each document in its design history.
                 for (const rule of ['CR-MED-114', 'CR-MED-115', 'CR-MED-116']) {
                     expect(flagged(rule, 'CompleteRelease')).toBe(false);

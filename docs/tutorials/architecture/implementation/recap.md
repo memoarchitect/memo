@@ -90,7 +90,7 @@ package layer_implementation {
     satisfy reqComputeSpo2 by firmware.spo2Item;
     satisfy reqComputeSpo2 by firmware.spo2Item.ratioUnit;
     part rtosKernel_10_6_2 : SOUPVersion {
-        @MemoIdentity { :>> label = "Real-time kernel 10.6.2"; }
+        @MemoIdentity { :>> label = "Real-time kernel"; }
         attribute :>> revision = "10.6.2";
         attribute :>> checksum = "sha256:3f2a9c";
         attribute :>> knownAnomalies = "The supplier's published anomaly list was reviewed; none affects the scheduling this firmware uses";
