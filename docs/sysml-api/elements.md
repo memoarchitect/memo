@@ -347,6 +347,8 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`ChangeRequest`](artifacts/configuration_management/memo_configuration_management.md#changerequest) | Change request definition specializing `MemoPart`. | `part def` |
 | [`ConfigurationItem`](artifacts/configuration_management/memo_configuration_management.md#configurationitem) | Configuration item definition specializing `MemoPart`. | `part def` |
 | [`ControlledArtifact`](artifacts/core/memo_controlled_artifacts.md#controlledartifact) | Controlled artifact definition specializing `MemoArtifact`. | `part def` |
+| [`DocumentDefinition`](artifacts/configuration_management/memo_configuration_management.md#documentdefinition) | Document definition definition specializing `MemoPart`. | `part def` |
+| [`DocumentRevision`](artifacts/configuration_management/memo_configuration_management.md#documentrevision) | Document revision definition specializing `ReleaseRecord`. | `part def` |
 | [`GeneratedReport`](artifacts/core/memo_controlled_artifacts.md#generatedreport) | Generated report definition specializing `ModelOwnedArtifact`. | `part def` |
 | [`MarkdownDocumentSource`](artifacts/core/memo_controlled_artifacts.md#markdowndocumentsource) | Markdown document source definition specializing `ModelOwnedArtifact`. | `part def` |
 | [`MemoArtifact`](artifacts/core/memo_controlled_artifacts.md#memoartifact) (abstract) | An artifact is a part: a document, a standard, a clause of one. A relationship end typed MemoArtifact (TracesToDocument) takes all of them. | `part def` |
@@ -358,6 +360,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`RegulatoryStandard`](artifacts/standards/memo_artifacts_standards_traceability.md#regulatorystandard) | A regulatory or consensus standard a project claims conformance to, identified by its full designation including edition and amendments (e.g. "IEC 62366-1:2015+AMD1:2020").… | `part def` |
 | [`ReleaseRecord`](artifacts/configuration_management/memo_configuration_management.md#releaserecord) | Release record definition specializing `MemoPart`. | `part def` |
 | [`RiskManagementFile`](artifacts/documents/risk_management/memo_risk_management.md#riskmanagementfile) | Risk management file definition specializing `ModelOwnedArtifact`. | `part def` |
+| [`SOUPVersion`](artifacts/configuration_management/memo_configuration_management.md#soupversion) | Soupversion definition specializing `ReleaseRecord`. | `part def` |
 | [`StandardClause`](artifacts/standards/memo_artifacts_standards_traceability.md#standardclause) | One normative clause of a RegulatoryStandard, at the depth at which the standard makes a distinct requirement a MEMO document actually claims.… | `part def` |
 
 

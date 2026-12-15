@@ -114,7 +114,7 @@ package memo_architecture_implementation_software_structure {
     // supplier here, and the license and package location of a bought or
     // downloaded package on OTSSoftwareModule. Version, checksum and the
     // evaluated anomaly list (§8.1.2, §7.1.3) differ by version, so they sit on
-    // a `ReleaseRecord` that is `#ReleaseOf` the item, one per version. A
+    // a `SOUPVersion` that is `#ReleaseOf` the item, one per version. A
     // product release `#Contains` the versions it ships, so one master list of
     // items and versions serves every product.
     part def SOUPSoftwareModule specializes SoftwareModule {

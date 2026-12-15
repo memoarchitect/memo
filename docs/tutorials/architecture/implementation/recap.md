@@ -79,12 +79,9 @@ package layer_implementation {
             attribute :>> moduleKind = ModuleKind::'library';
             attribute :>> safetyClass = SafetyClassKind::B;
             attribute :>> supplier = "Kernel supplier";
-            attribute :>> version = "10.6.2";
-            attribute :>> knownAnomalies = "The supplier's published anomaly list was reviewed; none affects the scheduling this firmware uses";
             attribute :>> soupClassification = SOUPClassificationKind::classB;
             attribute :>> licenseExpression = "MIT";
-            attribute :>> packageUrl = "pkg:generic/rtos-kernel@10.6.2";
-            attribute :>> checksum = "sha256:3f2a9c";
+            attribute :>> packageUrl = "pkg:generic/rtos-kernel";
         }
     }
     allocation : RealizedBy allocate oximeter.measurement.processing to firmware.spo2Item;
@@ -92,6 +89,13 @@ package layer_implementation {
     connection : DerivesFrom connect reqSpo2Reading to reqComputeSpo2;
     satisfy reqComputeSpo2 by firmware.spo2Item;
     satisfy reqComputeSpo2 by firmware.spo2Item.ratioUnit;
+    part rtosKernel_10_6_2 : SOUPVersion {
+        @MemoIdentity { :>> label = "Real-time kernel 10.6.2"; }
+        attribute :>> revision = "10.6.2";
+        attribute :>> checksum = "sha256:3f2a9c";
+        attribute :>> knownAnomalies = "The supplier's published anomaly list was reviewed; none affects the scheduling this firmware uses";
+    }
+    #ReleaseOf dependency from rtosKernel_10_6_2 to firmware.rtosKernel;
     connection : DependsOnSoup connect firmware.spo2Item to firmware.rtosKernel;
     connection : DerivesFrom connect reqSpo2Reading to reqRtosScheduling;
     satisfy reqRtosScheduling by firmware.rtosKernel;

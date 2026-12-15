@@ -97,6 +97,37 @@ Use measured values with their quantity and unit. A number without its criterion
 
 `ClinicalEvaluation` records an evaluation stage, clinical data source and conclusion. Its current definition specializes `MemoPart`, not `MemoEvidence`. It therefore does not inherit the general evidence fields. Keep the evaluation's source and supporting records explicit rather than assuming the type supplies that provenance automatically.
 
+## List the documents of a release
+
+<a id="documentdefinition"></a>
+
+A design history is a list of documents, and the document a release has for each. The two are kept apart. `DocumentDefinition` says a document is expected: its number, title and kind. It holds no content, so a document is on the list whether MEMO builds it, another system holds it, or nobody has written it yet. `templateId` names the template MEMO builds it from, and is left out for a document held elsewhere.
+
+<a id="indesignhistoryof"></a>
+
+`#InDesignHistoryOf` puts a definition on the list of a system. One definition can be on the lists of several systems.
+
+<a id="documentrevision"></a>
+
+`DocumentRevision` is the document itself, as approved. It is a release record of its definition, with its `revision`, `status` and the `uri` where it is held. A release `#Contains` the revisions it was made with:
+
+```sysml
+part docRiskPlan : DocumentDefinition {
+    @MemoIdentity { :>> label = "Risk management plan"; }
+    attribute :>> documentNumber = "DOC-1001";
+}
+#InDesignHistoryOf dependency from docRiskPlan to PumpSystem;
+
+part docRiskPlan_B : DocumentRevision {
+    attribute :>> revision = "B";
+    attribute :>> uri = "https://plm.example/DOC-1001/B";
+}
+#ReleaseOf dependency from docRiskPlan_B to docRiskPlan;
+#Contains dependency from pumpRelease to docRiskPlan_B;
+```
+
+An approved or released product contains a revision of every document on its system's list (CR-MED-116).
+
 ## Review coverage and applicability separately
 
 A requirement can be linked to a case while the current design has no applicable passing run. A new input path, changed operating condition or revised implementation can invalidate the assumed coverage without breaking the link.

@@ -275,19 +275,33 @@ Hardware boundary ports, interfaces, and transfers also belong to Implementation
 
 `SOUPSoftwareModule` represents software of unknown provenance under IEC 62304. It can be software developed outside the manufacturer's process or legacy software without development records. It holds what does not change from version to version: supplier, risk acceptance and, for an `OTSSoftwareModule`, license and package location.
 
-Each version is a `ReleaseRecord` that is `#ReleaseOf` the module and holds what does change: the version (as `revision`), release date, end of support, checksum and the result of evaluating the supplier's anomaly list. The software that uses the module points at it with `DependsOnSoup`, and a product release `#Contains` the versions it ships:
+<a id="soupversion"></a>
+
+Each version is a `SOUPVersion`, a release record that is `#ReleaseOf` the module and holds what does change: the version (as `revision`), release date, end of support, checksum and the result of evaluating the supplier's anomaly list. The software that uses the module points at it with `DependsOnSoup`, and a product release `#Contains` the versions it ships:
 
 ```sysml
 part tlsLibrary : OTSSoftwareModule { attribute :>> supplier = "Example project"; }
-part tlsLibrary_3_0 : ReleaseRecord { attribute :>> revision = "3.0"; }
+part tlsLibrary_3_0 : SOUPVersion { attribute :>> revision = "3.0"; }
 #ReleaseOf dependency from tlsLibrary_3_0 to tlsLibrary;
 connection : DependsOnSoup connect component ::> pumpSoftware to soupItem ::> tlsLibrary;
 #Contains dependency from pumpRelease to tlsLibrary_3_0;
 ```
 
+To read the list as two tables, declare a `grid` view for each kind. A grid view has a column for each attribute its rows carry and one for each relationship kind its query names:
+
+```sysml
+view soupVersions : MemoDiagramView {
+    attribute :>> viewKind = DiagramViewKind::grid;
+    part :>> selectionQuery {
+        attribute :>> includeElementKinds = ("SOUPVersion");
+        attribute :>> includeRelationshipKinds = ("ReleaseOf", "Contains");
+    }
+}
+```
+
 One list of modules and versions can serve several products. A released product contains a version of every SOUP module its software uses (CR-MED-114) and one version of each (CR-MED-115).
 
-To record something MEMO has no attribute for, specialize the module or the release record and add it there. The rules judge the modules typed by that kind, not the kind itself:
+To record something MEMO has no attribute for, specialize the module or `SOUPVersion` and add it there. The rules judge the modules typed by that kind, not the kind itself:
 
 ```sysml
 part def ReviewedSoupModule specializes OTSSoftwareModule { attribute legalReview : String[0..1]; }

@@ -272,6 +272,8 @@ package memo_core_relationships_workspace_membership {
     // A release record follows the item it releases: a release of a system is in that system's
     // workspace. With `neither` every record is Unassigned, which is a finding.
     part membershipReleaseOf : WorkspaceMembershipEntry { attribute :>> relation = "releaseOf"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
+    // A document is expected by the systems whose design history lists it, and its revisions follow it (releaseOf).
+    part membershipInDesignHistoryOf : WorkspaceMembershipEntry { attribute :>> relation = "inDesignHistoryOf"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
     // Neither: a system of systems version contains system releases that belong to their systems.
     part membershipContains : WorkspaceMembershipEntry { attribute :>> relation = "contains"; attribute :>> direction = WorkspaceMembershipKind::neither; }
     // Neither: an interface revision belongs to the system of systems, and the systems that implement it are peers.

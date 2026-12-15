@@ -25,7 +25,7 @@ package memo_examples_software_only_medical_device {
         attribute :>> soupClassification = SOUPClassificationKind::classB;
         attribute :>> safetyClass = SafetyClassKind::B;
     }
-    part soupInference_1_14_0 : ReleaseRecord {
+    part soupInference_1_14_0 : SOUPVersion {
         @MemoIdentity { :>> providedId = "SMD-SOUP-001-1.14.0"; :>> label = "Inference runtime library 1.14.0"; }
         attribute :>> revision = "1.14.0";
         attribute :>> knownAnomalies = "Illustrative: the supplier's published anomaly list was reviewed; none leads to a hazardous situation in this use.";

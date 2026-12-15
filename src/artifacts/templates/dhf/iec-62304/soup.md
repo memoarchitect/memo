@@ -24,7 +24,7 @@ This document lists all Software of Unknown Provenance (SOUP) components used in
 The complete inventory of SOUP and third-party components in **{{project.product}}**, generated from the model:
 
 ```memo-query
-kind: [SOUPSoftwareModule, OTSSoftwareModule]
+where: kind is SOUPSoftwareModule
 display: table
 columns: name, supplier, licenseExpression, packageUrl, safetyClass
 sort: name
@@ -33,15 +33,14 @@ empty: "No SOUP components defined. Add SOUPSoftwareModule or OTSSoftwareModule 
 
 ### 2.1 Versions
 
-Each version is a release record of the SOUP component.
+Each version of a SOUP component:
 
 ```memo-query
-kind: [SOUPSoftwareModule, OTSSoftwareModule]
-traverse: incoming releaseOf
+kind: SOUPVersion
 display: table
 columns: name, revision, releaseDate, endOfSupport, status
 sort: name
-empty: "No SOUP version is recorded. Add a ReleaseRecord that is #ReleaseOf the component, one per version."
+empty: "No SOUP version is recorded. Add a SOUPVersion that is #ReleaseOf the component, one per version."
 ```
 
 ### 2.2 Where It Is Used
@@ -62,7 +61,7 @@ empty: "No software item is linked to a SOUP component. Add a DependsOnSoup conn
 For each SOUP component, the potential impact on device safety must be evaluated.
 
 ```memo-query
-kind: [SOUPSoftwareModule, OTSSoftwareModule]
+where: kind is SOUPSoftwareModule
 display: table
 columns: name, doc
 sort: name
@@ -74,8 +73,7 @@ empty: "No SOUP components to evaluate."
 The result of evaluating the supplier's anomaly list, for each version:
 
 ```memo-query
-kind: [SOUPSoftwareModule, OTSSoftwareModule]
-traverse: incoming releaseOf
+kind: SOUPVersion
 display: table
 columns: name, revision, knownAnomalies
 sort: name
@@ -92,7 +90,7 @@ _[TODO: Describe the process for monitoring SOUP components for security patches
 
 ### 4.2 Version Pinning
 
-A product release contains the release record of each SOUP version it ships. A new version is a new record, so an earlier product release keeps the version it contained.
+A product release contains each SOUP version it ships. A new version is a new record, so an earlier product release keeps the version it contained.
 
 ---
 

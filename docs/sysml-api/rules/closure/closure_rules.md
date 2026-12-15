@@ -42,6 +42,7 @@ Rules · [Read the guide](../../../reference/areas/rules.md)
 - [`SoupRequirementRule`](#souprequirementrule)
 - [`ReleaseContainsSoupRule`](#releasecontainssouprule)
 - [`ReleaseOneSoupVersionRule`](#releaseonesoupversionrule)
+- [`ReleaseContainsDocumentsRule`](#releasecontainsdocumentsrule)
 - [`UnitDecompositionRule`](#unitdecompositionrule)
 - [`ChangeImpactRule`](#changeimpactrule)
 - [`ChangeApprovalRule`](#changeapprovalrule)
@@ -1253,7 +1254,7 @@ constraint def BenefitRiskWeighedRule :> MemoConsistencyRule
 
 ## SoupAnomaliesRule
 
-A project extends a SOUP item or its release record with its own attributes by specializing the kind. The rules judge the items typed by that kind, not the kind itself.
+A project extends a SOUP item or a SOUP version with its own attributes by specializing the kind. The rules judge the items typed by that kind, not the kind itself.
 
 
 
@@ -1276,10 +1277,10 @@ constraint def SoupAnomaliesRule :> MemoConsistencyRule
 | `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`SoupAnomaliesRule`](closure_rules.md#soupanomaliesrule) |
 | `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::medicalDevice` | [`SoupAnomaliesRule`](closure_rules.md#soupanomaliesrule) |
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::required` | [`SoupAnomaliesRule`](closure_rules.md#soupanomaliesrule) |
-| `appliesTo` | attribute | `inferred by SysML` | `1` | `"ReleaseRecord"` | [`SoupAnomaliesRule`](closure_rules.md#soupanomaliesrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"SOUPVersion"` | [`SoupAnomaliesRule`](closure_rules.md#soupanomaliesrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`SoupAnomaliesRule`](closure_rules.md#soupanomaliesrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"The published anomaly list of a SOUP item is evaluated for anomalies that could lead to a hazardous situation. The list differs by version, so the result is recorded on the release record of each version that a release contains. A version that no release contains is not judged."` | [`SoupAnomaliesRule`](closure_rules.md#soupanomaliesrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"not(downstream(releaseOf)->exists(conformsTo(SOUPSoftwareModule)) and upstream(contains)->notEmpty()) or attributes.knownAnomalies != ''"` | [`SoupAnomaliesRule`](closure_rules.md#soupanomaliesrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"The published anomaly list of a SOUP item is evaluated for anomalies that could lead to a hazardous situation. The list differs by version, so the result is recorded on each version that a release contains. A version that no release contains is not judged."` | [`SoupAnomaliesRule`](closure_rules.md#soupanomaliesrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"upstream(contains)->isEmpty() or attributes.knownAnomalies != ''"` | [`SoupAnomaliesRule`](closure_rules.md#soupanomaliesrule) |
 
 ### Inherited MEMO features
 
@@ -1318,8 +1319,8 @@ constraint def SoupIdentifiedRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::required` | [`SoupIdentifiedRule`](closure_rules.md#soupidentifiedrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"SOUPSoftwareModule"` | [`SoupIdentifiedRule`](closure_rules.md#soupidentifiedrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`SoupIdentifiedRule`](closure_rules.md#soupidentifiedrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A SOUP item is identified under configuration management by its title, manufacturer and version, so a SOUP item states a vendor and has at least one release record, each stating the version as its revision."` | [`SoupIdentifiedRule`](closure_rules.md#soupidentifiedrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"(isDefinition == 'true' and typedUsages->notEmpty()) or (attributes.supplier != '' and upstream(releaseOf)->notEmpty() and upstream(releaseOf)->forAll(attributes.revision != ''))"` | [`SoupIdentifiedRule`](closure_rules.md#soupidentifiedrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A SOUP item is identified under configuration management by its title, manufacturer and version, so a SOUP item states a vendor and has at least one SOUP version, each stating the supplier's version as its revision."` | [`SoupIdentifiedRule`](closure_rules.md#soupidentifiedrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"(isDefinition == 'true' and typedUsages->notEmpty()) or (attributes.supplier != '' and upstream(releaseOf)->notEmpty() and upstream(releaseOf)->forAll(conformsTo(SOUPVersion) and attributes.revision != ''))"` | [`SoupIdentifiedRule`](closure_rules.md#soupidentifiedrule) |
 
 ### Inherited MEMO features
 
@@ -1398,7 +1399,7 @@ constraint def ReleaseContainsSoupRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::required` | [`ReleaseContainsSoupRule`](closure_rules.md#releasecontainssouprule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"ReleaseRecord"` | [`ReleaseContainsSoupRule`](closure_rules.md#releasecontainssouprule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`ReleaseContainsSoupRule`](closure_rules.md#releasecontainssouprule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A release of a system identifies every SOUP item its software depends on at a version, so it contains a release record of each SOUP item that the system, anything it is composed of, or the software that realizes either, depends on."` | [`ReleaseContainsSoupRule`](closure_rules.md#releasecontainssouprule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A release of a system identifies every SOUP item its software depends on at a version, so it contains a version of each SOUP item that the system, anything it is composed of, or the software that realizes either, depends on."` | [`ReleaseContainsSoupRule`](closure_rules.md#releasecontainssouprule) |
 | `predicateExpression` | attribute | `inferred by SysML` | `1` | `"not(attributes.status == 'ElementStatusKind::approved' or attributes.status == 'ElementStatusKind::released') or downstream(releaseOf)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))) and downstream(composes)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id)))) and downstream(realizedBy)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))) and downstream(composes)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))))) and downstream(composes)->forAll(downstream(realizedBy)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))) and downstream(composes)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id)))))) and typedUsages->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))) and downstream(composes)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id)))) and downstream(realizedBy)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))) and downstream(composes)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))))) and downstream(composes)->forAll(downstream(realizedBy)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))) and downstream(composes)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))))))))"` | [`ReleaseContainsSoupRule`](closure_rules.md#releasecontainssouprule) |
 
 ### Inherited MEMO features
@@ -1438,8 +1439,48 @@ constraint def ReleaseOneSoupVersionRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::required` | [`ReleaseOneSoupVersionRule`](closure_rules.md#releaseonesoupversionrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"ReleaseRecord"` | [`ReleaseOneSoupVersionRule`](closure_rules.md#releaseonesoupversionrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`ReleaseOneSoupVersionRule`](closure_rules.md#releaseonesoupversionrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A release that contains two versions of one SOUP item does not say which one it is built with, so a release contains at most one release record of each SOUP item directly."` | [`ReleaseOneSoupVersionRule`](closure_rules.md#releaseonesoupversionrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A release that contains two versions of one SOUP item does not say which one it is built with, so a release contains at most one version of each SOUP item directly."` | [`ReleaseOneSoupVersionRule`](closure_rules.md#releaseonesoupversionrule) |
 | `predicateExpression` | attribute | `inferred by SysML` | `1` | `"allOfKind(\"SOUPSoftwareModule\")->forAll(upstream(releaseOf)->select(contains->exists(id == subject.id))->size() <= 1)"` | [`ReleaseOneSoupVersionRule`](closure_rules.md#releaseonesoupversionrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## ReleaseContainsDocumentsRule
+
+Judged on a released or approved record only, as CR-ONT-088 is.
+
+
+
+```sysml
+constraint def ReleaseContainsDocumentsRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`ReleaseContainsDocumentsRule`](closure_rules.md#releasecontainsdocumentsrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::medicalDevice` | [`ReleaseContainsDocumentsRule`](closure_rules.md#releasecontainsdocumentsrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::required` | [`ReleaseContainsDocumentsRule`](closure_rules.md#releasecontainsdocumentsrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"ReleaseRecord"` | [`ReleaseContainsDocumentsRule`](closure_rules.md#releasecontainsdocumentsrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`ReleaseContainsDocumentsRule`](closure_rules.md#releasecontainsdocumentsrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"The design history of a release holds the documents as they were approved for it, so a release contains a revision of every document in the design history of the item it is a release of."` | [`ReleaseContainsDocumentsRule`](closure_rules.md#releasecontainsdocumentsrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"not(attributes.status == 'ElementStatusKind::approved' or attributes.status == 'ElementStatusKind::released') or downstream(releaseOf)->forAll(upstream(inDesignHistoryOf)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))))"` | [`ReleaseContainsDocumentsRule`](closure_rules.md#releasecontainsdocumentsrule) |
 
 ### Inherited MEMO features
 
@@ -1626,6 +1667,7 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
     | private | `memo_core_enumerations::*` |
     | private | `memo_core_common::*` |
     | private | `memo_artifacts_standards_traceability::EnforcesClause` |
+    | private | `memo_artifacts_standards_cfr_21_820::*` |
     | private | `memo_artifacts_standards_fda_cybersecurity_2023::*` |
     | private | `memo_artifacts_standards_iec_62304::*` |
     | private | `memo_artifacts_standards_iec_62366_1::*` |
@@ -1646,6 +1688,7 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
 
         private import memo_core_common::*;
         private import memo_artifacts_standards_traceability::EnforcesClause;
+        private import memo_artifacts_standards_cfr_21_820::*;
         private import memo_artifacts_standards_fda_cybersecurity_2023::*;
         private import memo_artifacts_standards_iec_62304::*;
         private import memo_artifacts_standards_iec_62366_1::*;
@@ -2114,17 +2157,17 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
         }
         #EnforcesClause dependency from BenefitRiskWeighedRule to iso14971::iso14971Clause7::iso14971Clause7_4;
 
-        // A project extends a SOUP item or its release record with its own attributes by specializing the kind.
+        // A project extends a SOUP item or a SOUP version with its own attributes by specializing the kind.
         // The rules judge the items typed by that kind, not the kind itself.
         constraint def SoupAnomaliesRule :> MemoConsistencyRule {
             @MemoIdentity { :>> providedId = "CR-MED-015"; }
             attribute tailoring = RuleTailoringKind::assurance;
             attribute domain = RuleDomainKind::medicalDevice;
             attribute obligation = RuleObligationKind::required;
-            attribute appliesTo = "ReleaseRecord";
+            attribute appliesTo = "SOUPVersion";
             attribute severity = RuleSeverityKind::warning;
-            attribute rationaleText = "The published anomaly list of a SOUP item is evaluated for anomalies that could lead to a hazardous situation. The list differs by version, so the result is recorded on the release record of each version that a release contains. A version that no release contains is not judged.";
-            attribute predicateExpression = "not(downstream(releaseOf)->exists(conformsTo(SOUPSoftwareModule)) and upstream(contains)->notEmpty()) or attributes.knownAnomalies != ''";
+            attribute rationaleText = "The published anomaly list of a SOUP item is evaluated for anomalies that could lead to a hazardous situation. The list differs by version, so the result is recorded on each version that a release contains. A version that no release contains is not judged.";
+            attribute predicateExpression = "upstream(contains)->isEmpty() or attributes.knownAnomalies != ''";
             constraint { true }
         }
         #EnforcesClause dependency from SoupAnomaliesRule to iec62304::iec62304Clause7::iec62304Clause7_1::iec62304Clause7_1_3;
@@ -2136,8 +2179,8 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
             attribute obligation = RuleObligationKind::required;
             attribute appliesTo = "SOUPSoftwareModule";
             attribute severity = RuleSeverityKind::warning;
-            attribute rationaleText = "A SOUP item is identified under configuration management by its title, manufacturer and version, so a SOUP item states a vendor and has at least one release record, each stating the version as its revision.";
-            attribute predicateExpression = "(isDefinition == 'true' and typedUsages->notEmpty()) or (attributes.supplier != '' and upstream(releaseOf)->notEmpty() and upstream(releaseOf)->forAll(attributes.revision != ''))";
+            attribute rationaleText = "A SOUP item is identified under configuration management by its title, manufacturer and version, so a SOUP item states a vendor and has at least one SOUP version, each stating the supplier's version as its revision.";
+            attribute predicateExpression = "(isDefinition == 'true' and typedUsages->notEmpty()) or (attributes.supplier != '' and upstream(releaseOf)->notEmpty() and upstream(releaseOf)->forAll(conformsTo(SOUPVersion) and attributes.revision != ''))";
             constraint { true }
         }
         #EnforcesClause dependency from SoupIdentifiedRule to iec62304::iec62304Clause8::iec62304Clause8_1::iec62304Clause8_1_2;
@@ -2163,7 +2206,7 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
             attribute obligation = RuleObligationKind::required;
             attribute appliesTo = "ReleaseRecord";
             attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "A release of a system identifies every SOUP item its software depends on at a version, so it contains a release record of each SOUP item that the system, anything it is composed of, or the software that realizes either, depends on.";
+            attribute rationaleText = "A release of a system identifies every SOUP item its software depends on at a version, so it contains a version of each SOUP item that the system, anything it is composed of, or the software that realizes either, depends on.";
             attribute predicateExpression = "not(attributes.status == 'ElementStatusKind::approved' or attributes.status == 'ElementStatusKind::released') or downstream(releaseOf)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))) and downstream(composes)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id)))) and downstream(realizedBy)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))) and downstream(composes)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))))) and downstream(composes)->forAll(downstream(realizedBy)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))) and downstream(composes)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id)))))) and typedUsages->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))) and downstream(composes)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id)))) and downstream(realizedBy)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))) and downstream(composes)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))))) and downstream(composes)->forAll(downstream(realizedBy)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))) and downstream(composes)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))))))))";
             constraint { true }
         }
@@ -2178,11 +2221,25 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
             attribute obligation = RuleObligationKind::required;
             attribute appliesTo = "ReleaseRecord";
             attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "A release that contains two versions of one SOUP item does not say which one it is built with, so a release contains at most one release record of each SOUP item directly.";
+            attribute rationaleText = "A release that contains two versions of one SOUP item does not say which one it is built with, so a release contains at most one version of each SOUP item directly.";
             attribute predicateExpression = "allOfKind(\"SOUPSoftwareModule\")->forAll(upstream(releaseOf)->select(contains->exists(id == subject.id))->size() <= 1)";
             constraint { true }
         }
         #EnforcesClause dependency from ReleaseOneSoupVersionRule to iec62304::iec62304Clause8::iec62304Clause8_1::iec62304Clause8_1_2;
+
+        // Judged on a released or approved record only, as CR-ONT-088 is.
+        constraint def ReleaseContainsDocumentsRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-MED-116"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::medicalDevice;
+            attribute obligation = RuleObligationKind::required;
+            attribute appliesTo = "ReleaseRecord";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "The design history of a release holds the documents as they were approved for it, so a release contains a revision of every document in the design history of the item it is a release of.";
+            attribute predicateExpression = "not(attributes.status == 'ElementStatusKind::approved' or attributes.status == 'ElementStatusKind::released') or downstream(releaseOf)->forAll(upstream(inDesignHistoryOf)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))))";
+            constraint { true }
+        }
+        #EnforcesClause dependency from ReleaseContainsDocumentsRule to cfr21Part820::cfr820_30::cfr820_30j;
 
         constraint def UnitDecompositionRule :> MemoConsistencyRule {
             @MemoIdentity { :>> providedId = "CR-MED-018"; }

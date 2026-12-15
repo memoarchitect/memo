@@ -56,24 +56,24 @@ const MODEL = `package org_lifecycle {
         @MemoIdentity { :>> providedId = "T-007"; :>> label = "IdentifiedSoup"; }
         attribute :>> supplier = "vendor";
     }
-    part v1 : ReleaseRecord {
+    part v1 : SOUPVersion {
         @MemoIdentity { :>> providedId = "T-008"; :>> label = "IdentifiedSoupV1"; }
         attribute :>> revision = "1.2.3";
         attribute :>> knownAnomalies = "none affecting the device";
     }
     #ReleaseOf dependency from v1 to identifiedSoup;
-    part v2 : ReleaseRecord {
+    part v2 : SOUPVersion {
         @MemoIdentity { :>> providedId = "T-009"; :>> label = "IdentifiedSoupV2"; }
         attribute :>> revision = "1.3.0";
         attribute :>> knownAnomalies = "none affecting the device";
     }
     #ReleaseOf dependency from v2 to identifiedSoup;
-    part ots1 : ReleaseRecord {
+    part ots1 : SOUPVersion {
         @MemoIdentity { :>> providedId = "T-010"; :>> label = "UnreviewedVersion"; }
         attribute :>> revision = "1.0";
     }
     #ReleaseOf dependency from ots1 to bareOts;
-    part ots2 : ReleaseRecord {
+    part ots2 : SOUPVersion {
         @MemoIdentity { :>> providedId = "T-011"; :>> label = "UnusedVersion"; }
         attribute :>> revision = "0.9";
     }
@@ -91,7 +91,17 @@ const MODEL = `package org_lifecycle {
         attribute :>> status = ElementStatusKind::released;
     }
     #ReleaseOf dependency from relA to productSoftware;
-    #Contains dependency from relA to v1, ots1;
+    #Contains dependency from relA to v1, ots1, plan_B;
+    // Held elsewhere: the definition is on the list, and only a revision says the document exists.
+    part docPlan : DocumentDefinition { @MemoIdentity { :>> providedId = "T-017"; :>> label = "Plan"; } attribute :>> documentNumber = "DOC-1"; }
+    #InDesignHistoryOf dependency from docPlan to productSoftware;
+    part plan_B : DocumentRevision {
+        @MemoIdentity { :>> providedId = "T-018"; :>> label = "PlanRevB"; }
+        attribute :>> revision = "B";
+        attribute :>> status = ElementStatusKind::released;
+        attribute :>> uri = "https://plm.example/DOC-1/B";
+    }
+    #ReleaseOf dependency from plan_B to docPlan;
     part relB : ReleaseRecord {
         @MemoIdentity { :>> providedId = "T-015"; :>> label = "IncompleteRelease"; }
         attribute :>> revision = "B";
@@ -138,8 +148,9 @@ function clauseRules(name: string, flags: string[], available: boolean): void {
                 // The anomaly list is judged per version, and only for a version a release contains.
                 expect(flagged('CR-MED-015', 'UnreviewedVersion')).toBe(true);
                 for (const label of ['UnusedVersion', 'IdentifiedSoupV1']) expect(flagged('CR-MED-015', label)).toBe(false);
-                // A release contains a version of each SOUP item its system depends on, and one version of each.
-                for (const rule of ['CR-MED-114', 'CR-MED-115']) {
+                // A release contains a version of each SOUP item its system depends on, and one version of each,
+                // and a revision of each document in its design history.
+                for (const rule of ['CR-MED-114', 'CR-MED-115', 'CR-MED-116']) {
                     expect(flagged(rule, 'CompleteRelease')).toBe(false);
                     expect(flagged(rule, 'IncompleteRelease')).toBe(true);
                 }
