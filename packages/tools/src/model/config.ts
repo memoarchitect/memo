@@ -103,6 +103,20 @@ export interface MEMOConfig {
     /** Project-relative .sysml file that owns relationships with no better home. */
     canonicalRelationshipFile?: string;
 
+    /**
+     * The packages that hold each system's content: a System or SystemOfSystems
+     * definition's qualified name to one package or several. What they publicly
+     * import counts as theirs. Decides which system an element or view is listed
+     * under (`model/system-home.ts`), and nothing else.
+     */
+    systemPackages?: Record<string, string[]>;
+
+    /**
+     * Where a layer, or a whole domain of the ontology, is listed: `sos` for one that spans the systems, `system` for
+     * one that is always a single system's. A layer not named goes by its packages and links.
+     */
+    systemLayers?: Record<string, string>;
+
     /** Validator, lowering and packager provider selection. */
     toolchain?: ToolchainConfig;
 

@@ -45,6 +45,19 @@ export function findConfigFile(startDir: string): string | undefined {
     return undefined;
 }
 
+/** `systemLayers:` as written; a value that is not a word is kept as text, so the load can say it is wrong. */
+function systemLayersOf(raw: unknown): Record<string, string> | undefined {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined;
+    return Object.fromEntries(Object.entries(raw as Record<string, unknown>).map(([layer, value]) => [layer, String(value)]));
+}
+
+/** `systemPackages:` as written: each system's package, or a list of them. Anything else in it is left out. */
+function systemPackagesOf(raw: unknown): Record<string, string[]> | undefined {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined;
+    return Object.fromEntries(Object.entries(raw as Record<string, unknown>).map(([system, value]) =>
+        [system, (Array.isArray(value) ? value : [value]).filter((name): name is string => typeof name === 'string' && name !== '')]));
+}
+
 /**
  * Load application settings from a file.
  *
@@ -62,6 +75,8 @@ export function loadConfig(filePath: string): MEMOConfig {
         projectName: modelName,   // deprecated alias, deleted in 0.15.0
         relationshipFiles: raw.relationshipFiles as Record<string, string> | undefined,
         canonicalRelationshipFile: raw.canonicalRelationshipFile as string | undefined,
+        systemPackages: systemPackagesOf(raw.systemPackages),
+        systemLayers: systemLayersOf(raw.systemLayers),
         toolchain: raw.toolchain as MEMOConfig['toolchain'],
         projectToolchain: raw.toolchain as MEMOConfig['toolchain'],
         projectSettingsFile: filePath,

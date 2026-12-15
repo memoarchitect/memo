@@ -37,6 +37,7 @@ export type { UserToolchainStatus, UserSettingReport } from '../toolchain/user-s
 
 export * from '../model/variant-overlay.js';
 
+export { homeOfView } from '../model/system-home.js';
 export { functionalStructure, functionTrees, treeMembers } from '../model/functional-structure.js';
 export { functionalScope, functionalScopes, functionalDisplayIds } from '../model/functional-scope.js';
 export { completenessPercent, healthNumbers, healthTrend, idsInWorkspace, validationForWorkspace, workspaceElementIds, type HealthHistory, type HealthNumbers, type HealthPoint, type HealthTrend } from '../model/model-health.js';

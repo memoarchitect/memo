@@ -66,6 +66,7 @@ export * from './completeness/tracker.js';
 export { rebaseProvidedIds, rebaseRegistry, type IdChange } from './model/id-rebase.js';
 export { IDENTITY_FILENAME, parseIdentityRegistry, serializeIdentityRegistry } from './model/identity-registry.js';
 export { narrowModel } from './model/narrow-model.js';
+export { computeSystemHomes, homeOfView, type HomePackage, type SystemHomes } from './model/system-home.js';
 export { computeWorkspaceMembership, selectWorkspace, type WorkspaceScope } from './model/workspace-membership.js';
 export { loadAndResolveConfig } from './toolchain/config-resolver.js';
 export { clauseLabel, readClauseFacts } from './validator/rule-clauses.js';

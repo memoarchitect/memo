@@ -58,6 +58,7 @@
 import type { BuilderRegistries } from './complete-model.js';
 import type { KindRegistry } from './kind-registry.js';
 import type { MemoElement, MemoModel, MemoRelationship } from './semantic.js';
+import type { SystemHomes } from './system-home.js';
 
 /** The ontology kinds a workspace is rooted at: a System, a SystemOfSystems and a VirtualSystem. */
 const SYSTEM_KIND = 'System';
@@ -394,9 +395,13 @@ export interface WorkspaceMembershipDTO {
     /** A usage's id to the definition it is typed by, resolved by the closure (never by name in a client). */
     definitionOf: Record<string, string>;
     missingSystem: boolean;
+    /** Element id to the root of the one system it is listed under (system-home.ts); absent without a home. */
+    home?: Record<string, string>;
+    /** Declared package to the root it is at home in, for `homeOfView`. */
+    packageHome?: Record<string, string>;
 }
 
-export function workspaceMembershipToDTO(result: WorkspaceMembership, model: MemoModel): WorkspaceMembershipDTO {
+export function workspaceMembershipToDTO(result: WorkspaceMembership, model: MemoModel, homes?: SystemHomes): WorkspaceMembershipDTO {
     const membership: Record<string, string[]> = {};
     for (const workspace of result.workspaces) {
         for (const id of workspace.members) (membership[id] ??= []).push(workspace.root);
@@ -413,6 +418,7 @@ export function workspaceMembershipToDTO(result: WorkspaceMembership, model: Mem
         unassigned: [...result.unassigned],
         definitionOf: Object.fromEntries(result.definitionOf),
         missingSystem: result.missingSystem,
+        ...(homes ? { home: Object.fromEntries(homes.elements), packageHome: Object.fromEntries(homes.packages) } : {}),
     };
 }
 

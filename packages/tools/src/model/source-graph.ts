@@ -30,6 +30,8 @@ export interface SourceGraphPackage {
     files: Iterable<string>;
     /** The packages it imports from, by qualified name. */
     imports: Iterable<string>;
+    /** Those it imports publicly, which is what it offers on as its own (system-home.ts). */
+    publicImports?: Iterable<string>;
 }
 
 /**

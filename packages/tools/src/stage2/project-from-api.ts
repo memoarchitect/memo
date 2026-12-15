@@ -312,7 +312,9 @@ export function apiProjectSourcePackages(api: ApiModel, projectRoot: string): {
     const packages: SourceGraphPackage[] = [];
     for (const entry of apiPackageIndex(api, new Map(), fileOf).values()) {
         const files = [...entry.files].filter(inProject).map(file => relative(projectDir, file));
-        if (files.length > 0) packages.push({ qualifiedName: entry.qualifiedName, files, imports: entry.imports });
+        if (files.length > 0) packages.push({
+            qualifiedName: entry.qualifiedName, files, imports: entry.imports, publicImports: entry.publicImports,
+        });
     }
     // Every project document, a file declaring no package included: its root namespace.
     const files = [...new Set([...api.ofType('Namespace')]
