@@ -352,6 +352,8 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`PrecedesEndKindRule`](rules/ontology/ontology_invariants.md#precedesendkindrule) |
 | Foundations: Rules | [`ProjectDeclaresOneCurrencyRule`](rules/ontology/ontology_invariants.md#projectdeclaresonecurrencyrule) |
 | Foundations: Rules | [`RealizerOfLevelOneStepIsLevelTwoRule`](rules/ontology/ontology_invariants.md#realizeroflevelonestepisleveltworule) |
+| Foundations: Rules | [`ReleaseContainsSoupRule`](rules/closure/closure_rules.md#releasecontainssouprule) |
+| Foundations: Rules | [`ReleaseOneSoupVersionRule`](rules/closure/closure_rules.md#releaseonesoupversionrule) |
 | Foundations: Rules | [`ReleaseSelectionConsistentRule`](rules/ontology/ontology_invariants.md#releaseselectionconsistentrule) |
 | Foundations: Rules | [`ReleaseSelectsOneVariantRule`](rules/ontology/ontology_invariants.md#releaseselectsonevariantrule) |
 | Foundations: Rules | [`ReleaseSelectsProposedVariantRule`](rules/ontology/ontology_invariants.md#releaseselectsproposedvariantrule) |

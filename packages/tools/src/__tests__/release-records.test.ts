@@ -31,6 +31,8 @@ describe.runIf(compilerConfigured && examplesPresent)('release records (O2, O3, 
                 'relNavigation -> NavigationSystem:System',
                 'relPerception -> PerceptionSystem:System',
                 'relUs -> OutputStageSystem:System',
+                // A SOUP item is a part, so its version is a release of that part.
+                'rtos_4_2_1 -> rtos:SOUPSoftwareModule',
             ]);
         });
     }, 120_000);

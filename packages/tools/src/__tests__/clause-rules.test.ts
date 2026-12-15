@@ -27,6 +27,7 @@ const MODEL = `package org_lifecycle {
     private import memo_core_common::MemoIdentity;
     private import memo_architecture_implementation_software_structure::*;
     private import memo_artifacts_configuration_management::*;
+    private import memo::*;
 
     part itemWithoutUnits : SoftwareModule {
         @MemoIdentity { :>> providedId = "T-001"; :>> label = "ItemWithoutUnits"; }
@@ -54,9 +55,50 @@ const MODEL = `package org_lifecycle {
     part identifiedSoup : SOUPSoftwareModule {
         @MemoIdentity { :>> providedId = "T-007"; :>> label = "IdentifiedSoup"; }
         attribute :>> supplier = "vendor";
-        attribute :>> version = "1.2.3";
+    }
+    part v1 : ReleaseRecord {
+        @MemoIdentity { :>> providedId = "T-008"; :>> label = "IdentifiedSoupV1"; }
+        attribute :>> revision = "1.2.3";
         attribute :>> knownAnomalies = "none affecting the device";
     }
+    #ReleaseOf dependency from v1 to identifiedSoup;
+    part v2 : ReleaseRecord {
+        @MemoIdentity { :>> providedId = "T-009"; :>> label = "IdentifiedSoupV2"; }
+        attribute :>> revision = "1.3.0";
+        attribute :>> knownAnomalies = "none affecting the device";
+    }
+    #ReleaseOf dependency from v2 to identifiedSoup;
+    part ots1 : ReleaseRecord {
+        @MemoIdentity { :>> providedId = "T-010"; :>> label = "UnreviewedVersion"; }
+        attribute :>> revision = "1.0";
+    }
+    #ReleaseOf dependency from ots1 to bareOts;
+    part ots2 : ReleaseRecord {
+        @MemoIdentity { :>> providedId = "T-011"; :>> label = "UnusedVersion"; }
+        attribute :>> revision = "0.9";
+    }
+    #ReleaseOf dependency from ots2 to bareOts;
+    part def ProjectSoup specializes OTSSoftwareModule { @MemoIdentity { :>> label = "ProjectSoup"; } attribute projectKey : String[0..1]; }
+    part extendedSoup : ProjectSoup { @MemoIdentity { :>> providedId = "T-016"; :>> label = "ExtendedSoup"; } attribute :>> projectKey = "K-1"; }
+    part productSoftware : SoftwareSystem {
+        @MemoIdentity { :>> providedId = "T-012"; :>> label = "ProductSoftware"; }
+        part subsystem : SoftwareSystem { @MemoIdentity { :>> providedId = "T-013"; :>> label = "Subsystem"; } }
+    }
+    connection : DependsOnSoup connect component ::> productSoftware.subsystem to soupItem ::> bareOts;
+    part relA : ReleaseRecord {
+        @MemoIdentity { :>> providedId = "T-014"; :>> label = "CompleteRelease"; }
+        attribute :>> revision = "A";
+        attribute :>> status = ElementStatusKind::released;
+    }
+    #ReleaseOf dependency from relA to productSoftware;
+    #Contains dependency from relA to v1, ots1;
+    part relB : ReleaseRecord {
+        @MemoIdentity { :>> providedId = "T-015"; :>> label = "IncompleteRelease"; }
+        attribute :>> revision = "B";
+        attribute :>> status = ElementStatusKind::released;
+    }
+    #ReleaseOf dependency from relB to productSoftware;
+    #Contains dependency from relB to v1, v2;
     part unrecordedChange : ChangeRequest {
         @MemoIdentity { :>> providedId = "T-005"; :>> label = "UnrecordedChange"; }
         attribute :>> changeType = ChangeTypeKind::corrective;
@@ -86,11 +128,21 @@ function clauseRules(name: string, flags: string[], available: boolean): void {
                 expect(flagged('CR-MED-018', 'ItemWithoutUnits')).toBe(true);
                 expect(flagged('CR-MED-018', 'ItemWithUnits')).toBe(false);
                 // An OTS module is SOUP (IEC 62304 §3.29), so the SOUP rules reach it.
-                for (const rule of ['CR-MED-015', 'CR-MED-016', 'CR-MED-017']) {
-                    expect(flagged(rule, 'BareSoup')).toBe(true);
-                    expect(flagged(rule, 'BareOts')).toBe(true);
+                for (const label of ['BareSoup', 'BareOts']) expect(flagged('CR-MED-017', label)).toBe(true);
+                expect(flagged('CR-MED-016', 'BareSoup')).toBe(true);
+                // A project's own SOUP kind is not an item; the items typed by it are judged.
+                for (const rule of ['CR-MED-016', 'CR-MED-017', 'CR-MED-020', 'CR-MED-021']) {
+                    expect(flagged(rule, 'ProjectSoup')).toBe(false);
+                    expect(flagged(rule, 'ExtendedSoup')).toBe(true);
                 }
-                expect(flagged('CR-MED-015', 'IdentifiedSoup')).toBe(false);
+                // The anomaly list is judged per version, and only for a version a release contains.
+                expect(flagged('CR-MED-015', 'UnreviewedVersion')).toBe(true);
+                for (const label of ['UnusedVersion', 'IdentifiedSoupV1']) expect(flagged('CR-MED-015', label)).toBe(false);
+                // A release contains a version of each SOUP item its system depends on, and one version of each.
+                for (const rule of ['CR-MED-114', 'CR-MED-115']) {
+                    expect(flagged(rule, 'CompleteRelease')).toBe(false);
+                    expect(flagged(rule, 'IncompleteRelease')).toBe(true);
+                }
                 expect(flagged('CR-MED-016', 'IdentifiedSoup')).toBe(false);
                 for (const rule of ['CR-MED-019', 'CR-MED-025', 'CR-MED-026']) expect(flagged(rule, 'UnrecordedChange')).toBe(true);
                 // The temperature-alarm hazard reaches a hazardous situation now, so the rule is quiet about it.

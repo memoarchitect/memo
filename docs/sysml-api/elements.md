@@ -139,7 +139,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`SoftwareSubprogram`](architecture/implementation/software/structure/memo_software_structure.md#softwaresubprogram) | A callable sequential code unit (`AADL::Subprogram`), owned by the module that defines it. | `part def` |
 | [`SoftwareSystem`](architecture/implementation/software/structure/memo_software_structure.md#softwaresystem) | The top-level software item containing its software decomposition. | `part def` |
 | [`SoftwareThread`](architecture/implementation/software/runtime/memo_software_runtime.md#softwarethread) | A schedulable concurrent thread (`AADL::Thread`) with AADL timing and dispatch properties. | `part def` |
-| [`SOUPSoftwareModule`](architecture/implementation/software/structure/memo_software_structure.md#soupsoftwaremodule) | A software module of unknown provenance, with supplier, version, anomaly and risk information. | `part def` |
+| [`SOUPSoftwareModule`](architecture/implementation/software/structure/memo_software_structure.md#soupsoftwaremodule) | A software module of unknown provenance, with supplier and risk information. Its versions are release records. | `part def` |
 | [`ThermalComponent`](architecture/implementation/hardware/common/memo_hardware_common.md#thermalcomponent) | A component providing a thermal function. | `part def` |
 | [`UIAction`](architecture/implementation/ui/memo_ui.md#uiaction) | An operational action specialized for user-interface interaction. | `action def` |
 | [`UIElement`](architecture/implementation/ui/memo_ui.md#uielement) | A rendered screen, region or control, classified by its form. | `part def` |

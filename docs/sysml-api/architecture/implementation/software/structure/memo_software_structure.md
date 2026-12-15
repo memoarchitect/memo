@@ -399,7 +399,7 @@ abstract item def DataItem specializes MemoItem
 
 ## SOUPSoftwareModule
 
-A software module of unknown provenance, with supplier, version, anomaly and risk information.
+A software module of unknown provenance, with supplier and risk information. Its versions are release records.
 
 [How to use SOUPSoftwareModule](../../../../../ontology/implementation.md#soupsoftwaremodule)
 
@@ -420,8 +420,6 @@ part def SOUPSoftwareModule specializes SoftwareModule
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `supplier` | attribute | `String` | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
-| `version` | attribute | `String` | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
-| `knownAnomalies` | attribute | `String` | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
 | `riskAcceptance` | attribute | `String` | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
 | `soupClassification` | attribute | [`SOUPClassificationKind`](../../../../core/enumerations/memo_enumerations.md#soupclassificationkind) | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
 
@@ -477,11 +475,10 @@ part def OTSSoftwareModule specializes SOUPSoftwareModule
 | --- | --- | --- | --- | --- | --- |
 | `licenseExpression` | attribute | `String` | `1` | — | [`OTSSoftwareModule`](memo_software_structure.md#otssoftwaremodule) |
 | `packageUrl` | attribute | `String` | `1` | — | [`OTSSoftwareModule`](memo_software_structure.md#otssoftwaremodule) |
-| `checksum` | attribute | `String` | `1` | — | [`OTSSoftwareModule`](memo_software_structure.md#otssoftwaremodule) |
 
 ### Inherited MEMO features
 
-??? info "Show 24 inherited features"
+??? info "Show 22 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -505,8 +502,6 @@ part def OTSSoftwareModule specializes SOUPSoftwareModule
     | `internallyDeveloped` | attribute | `Boolean` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
     | `updateMechanism` | attribute | `String` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
     | `supplier` | attribute | `String` | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
-    | `version` | attribute | `String` | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
-    | `knownAnomalies` | attribute | `String` | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
     | `riskAcceptance` | attribute | `String` | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
     | `soupClassification` | attribute | [`SOUPClassificationKind`](../../../../core/enumerations/memo_enumerations.md#soupclassificationkind) | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
 
@@ -829,15 +824,16 @@ Public namespace: `memo::architecture::implementation::software::structure`. Dec
         // module-kind value; the CR-MED-015..017 closure rules apply to it and so
         // to OTS.
         //
-        // §8.1.2 (SOUP identification: supplier, version) and §7.1.3 (published
-        // anomaly lists) are SOUP obligations, so those attributes sit here; the
-        // acquisition identity of a bought or downloaded package sits on
-        // OTSSoftwareModule.
+        // A SOUP item carries what does not change from version to version: its
+        // supplier here, and the license and package location of a bought or
+        // downloaded package on OTSSoftwareModule. Version, checksum and the
+        // evaluated anomaly list (§8.1.2, §7.1.3) differ by version, so they sit on
+        // a `ReleaseRecord` that is `#ReleaseOf` the item, one per version. A
+        // product release `#Contains` the versions it ships, so one master list of
+        // items and versions serves every product.
         part def SOUPSoftwareModule specializes SoftwareModule {
             @MemoIdentity { :>> label = "SOUP software module"; }
             attribute supplier : String[0..1];
-            attribute version : String[0..1];
-            attribute knownAnomalies : String[0..1];
             attribute riskAcceptance : String[0..1];
             attribute soupClassification : SOUPClassificationKind[0..1];
         }
@@ -845,7 +841,6 @@ Public namespace: `memo::architecture::implementation::software::structure`. Dec
             @MemoIdentity { :>> label = "OTS software module"; }
             attribute licenseExpression : String;
             attribute packageUrl : String;
-            attribute checksum : String;
         }
 
         enum def SbomFormatKind {

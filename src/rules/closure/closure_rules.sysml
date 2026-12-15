@@ -117,7 +117,7 @@ package memo_rules_closure {
         attribute appliesTo = "SoftwareModule";
         attribute severity = RuleSeverityKind::error;
         attribute rationaleText = "IEC 62304 requires safety classification for all software items.";
-        attribute predicateExpression = "attributes.safetyClass != ''";
+        attribute predicateExpression = "(conformsTo(SOUPSoftwareModule) and isDefinition == 'true' and typedUsages->notEmpty()) or (attributes.safetyClass != '')";
         constraint { true }
     }
     #EnforcesClause dependency from SwComponentSafetyClassRule to iec62304::iec62304Clause4::iec62304Clause4_3;
@@ -130,7 +130,7 @@ package memo_rules_closure {
         attribute appliesTo = "SoftwareModule";
         attribute severity = RuleSeverityKind::warning;
         attribute rationaleText = "Software items shall be linked to their requirements per IEC 62304.";
-        attribute predicateExpression = "satisfiedBy->size() >= 1";
+        attribute predicateExpression = "(conformsTo(SOUPSoftwareModule) and isDefinition == 'true' and typedUsages->notEmpty()) or (satisfiedBy->size() >= 1)";
         constraint { true }
     }
 
@@ -477,15 +477,17 @@ package memo_rules_closure {
     }
     #EnforcesClause dependency from BenefitRiskWeighedRule to iso14971::iso14971Clause7::iso14971Clause7_4;
 
+    // A project extends a SOUP item or its release record with its own attributes by specializing the kind.
+    // The rules judge the items typed by that kind, not the kind itself.
     constraint def SoupAnomaliesRule :> MemoConsistencyRule {
         @MemoIdentity { :>> providedId = "CR-MED-015"; }
         attribute tailoring = RuleTailoringKind::assurance;
         attribute domain = RuleDomainKind::medicalDevice;
         attribute obligation = RuleObligationKind::required;
-        attribute appliesTo = "SOUPSoftwareModule";
+        attribute appliesTo = "ReleaseRecord";
         attribute severity = RuleSeverityKind::warning;
-        attribute rationaleText = "The published anomaly list of a SOUP item is evaluated for anomalies that could lead to a hazardous situation, and the result is recorded on the item.";
-        attribute predicateExpression = "attributes.knownAnomalies != ''";
+        attribute rationaleText = "The published anomaly list of a SOUP item is evaluated for anomalies that could lead to a hazardous situation. The list differs by version, so the result is recorded on the release record of each version that a release contains. A version that no release contains is not judged.";
+        attribute predicateExpression = "not(downstream(releaseOf)->exists(conformsTo(SOUPSoftwareModule)) and upstream(contains)->notEmpty()) or attributes.knownAnomalies != ''";
         constraint { true }
     }
     #EnforcesClause dependency from SoupAnomaliesRule to iec62304::iec62304Clause7::iec62304Clause7_1::iec62304Clause7_1_3;
@@ -497,8 +499,8 @@ package memo_rules_closure {
         attribute obligation = RuleObligationKind::required;
         attribute appliesTo = "SOUPSoftwareModule";
         attribute severity = RuleSeverityKind::warning;
-        attribute rationaleText = "A SOUP item is identified under configuration management by its title, manufacturer and version, so a SOUP item states a vendor and a version.";
-        attribute predicateExpression = "attributes.version != '' and attributes.supplier != ''";
+        attribute rationaleText = "A SOUP item is identified under configuration management by its title, manufacturer and version, so a SOUP item states a vendor and has at least one release record, each stating the version as its revision.";
+        attribute predicateExpression = "(isDefinition == 'true' and typedUsages->notEmpty()) or (attributes.supplier != '' and upstream(releaseOf)->notEmpty() and upstream(releaseOf)->forAll(attributes.revision != ''))";
         constraint { true }
     }
     #EnforcesClause dependency from SoupIdentifiedRule to iec62304::iec62304Clause8::iec62304Clause8_1::iec62304Clause8_1_2;
@@ -511,10 +513,39 @@ package memo_rules_closure {
         attribute appliesTo = "SOUPSoftwareModule";
         attribute severity = RuleSeverityKind::warning;
         attribute rationaleText = "The functional and performance a software item needs from a SOUP item are stated as requirements, so a SOUP item is the subject of at least one requirement.";
-        attribute predicateExpression = "satisfiedBy->size() >= 1";
+        attribute predicateExpression = "(isDefinition == 'true' and typedUsages->notEmpty()) or (satisfiedBy->size() >= 1)";
         constraint { true }
     }
     #EnforcesClause dependency from SoupRequirementRule to iec62304::iec62304Clause5::iec62304Clause5_3::iec62304Clause5_3_3;
+
+    // Judged on a released or approved record only, as CR-ONT-088 is: a draft release is allowed to be unfinished.
+    constraint def ReleaseContainsSoupRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-MED-114"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::medicalDevice;
+        attribute obligation = RuleObligationKind::required;
+        attribute appliesTo = "ReleaseRecord";
+        attribute severity = RuleSeverityKind::error;
+        attribute rationaleText = "A release of a system identifies every SOUP item its software depends on at a version, so it contains a release record of each SOUP item that the system, anything it is composed of, or the software that realizes either, depends on.";
+        attribute predicateExpression = "not(attributes.status == 'ElementStatusKind::approved' or attributes.status == 'ElementStatusKind::released') or downstream(releaseOf)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))) and downstream(composes)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id)))) and downstream(realizedBy)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))) and downstream(composes)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))))) and downstream(composes)->forAll(downstream(realizedBy)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))) and downstream(composes)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id)))))) and typedUsages->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))) and downstream(composes)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id)))) and downstream(realizedBy)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))) and downstream(composes)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))))) and downstream(composes)->forAll(downstream(realizedBy)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))) and downstream(composes)->forAll(downstream(dependsOnSoup)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))))))))";
+        constraint { true }
+    }
+    #EnforcesClause dependency from ReleaseContainsSoupRule to iec62304::iec62304Clause8::iec62304Clause8_1::iec62304Clause8_1_2;
+
+    // `contains` is one hop here, not `upstream`: a system of systems release contains system releases, and
+    // two systems may carry different versions.
+    constraint def ReleaseOneSoupVersionRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-MED-115"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::medicalDevice;
+        attribute obligation = RuleObligationKind::required;
+        attribute appliesTo = "ReleaseRecord";
+        attribute severity = RuleSeverityKind::error;
+        attribute rationaleText = "A release that contains two versions of one SOUP item does not say which one it is built with, so a release contains at most one release record of each SOUP item directly.";
+        attribute predicateExpression = "allOfKind(\"SOUPSoftwareModule\")->forAll(upstream(releaseOf)->select(contains->exists(id == subject.id))->size() <= 1)";
+        constraint { true }
+    }
+    #EnforcesClause dependency from ReleaseOneSoupVersionRule to iec62304::iec62304Clause8::iec62304Clause8_1::iec62304Clause8_1_2;
 
     constraint def UnitDecompositionRule :> MemoConsistencyRule {
         @MemoIdentity { :>> providedId = "CR-MED-018"; }

@@ -9,8 +9,6 @@ part soupInference : OTSSoftwareModule {
     attribute :>> supplier = "third-party OSS";
     attribute :>> soupClassification = SOUPClassificationKind::classB;
     attribute :>> safetyClass = SafetyClassKind::B;
-    attribute :>> version = "1.14.0";
-    attribute :>> knownAnomalies = "Illustrative: the supplier's published anomaly list was reviewed; none leads to a hazardous situation in this use.";
 }
 
 part svcGrading : CloudService {

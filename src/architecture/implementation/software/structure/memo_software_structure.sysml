@@ -110,15 +110,16 @@ package memo_architecture_implementation_software_structure {
     // module-kind value; the CR-MED-015..017 closure rules apply to it and so
     // to OTS.
     //
-    // §8.1.2 (SOUP identification: supplier, version) and §7.1.3 (published
-    // anomaly lists) are SOUP obligations, so those attributes sit here; the
-    // acquisition identity of a bought or downloaded package sits on
-    // OTSSoftwareModule.
+    // A SOUP item carries what does not change from version to version: its
+    // supplier here, and the license and package location of a bought or
+    // downloaded package on OTSSoftwareModule. Version, checksum and the
+    // evaluated anomaly list (§8.1.2, §7.1.3) differ by version, so they sit on
+    // a `ReleaseRecord` that is `#ReleaseOf` the item, one per version. A
+    // product release `#Contains` the versions it ships, so one master list of
+    // items and versions serves every product.
     part def SOUPSoftwareModule specializes SoftwareModule {
         @MemoIdentity { :>> label = "SOUP software module"; }
         attribute supplier : String[0..1];
-        attribute version : String[0..1];
-        attribute knownAnomalies : String[0..1];
         attribute riskAcceptance : String[0..1];
         attribute soupClassification : SOUPClassificationKind[0..1];
     }
@@ -126,7 +127,6 @@ package memo_architecture_implementation_software_structure {
         @MemoIdentity { :>> label = "OTS software module"; }
         attribute licenseExpression : String;
         attribute packageUrl : String;
-        attribute checksum : String;
     }
 
     enum def SbomFormatKind {
