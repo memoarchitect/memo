@@ -36,12 +36,11 @@ empty: "No SOUP components defined. Add SOUPSoftwareModule or OTSSoftwareModule 
 Each version is a release record of the SOUP component.
 
 ```memo-query
-select: relationships
-kind: releaseOf
-where: target.kind is SOUPSoftwareModule
+kind: [SOUPSoftwareModule, OTSSoftwareModule]
+traverse: incoming releaseOf
 display: table
-columns: target, source.revision, source.releaseDate, source.endOfSupport, source.status
-sort: target
+columns: name, revision, releaseDate, endOfSupport, status
+sort: name
 empty: "No SOUP version is recorded. Add a ReleaseRecord that is #ReleaseOf the component, one per version."
 ```
 
@@ -75,12 +74,11 @@ empty: "No SOUP components to evaluate."
 The result of evaluating the supplier's anomaly list, for each version:
 
 ```memo-query
-select: relationships
-kind: releaseOf
-where: target.kind is SOUPSoftwareModule
+kind: [SOUPSoftwareModule, OTSSoftwareModule]
+traverse: incoming releaseOf
 display: table
-columns: target, source.revision, source.knownAnomalies
-sort: target
+columns: name, revision, knownAnomalies
+sort: name
 empty: "No SOUP version is recorded."
 ```
 
