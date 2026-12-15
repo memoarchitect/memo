@@ -95,7 +95,7 @@ package layer_implementation {
         attribute :>> checksum = "sha256:3f2a9c";
         attribute :>> knownAnomalies = "The supplier's published anomaly list was reviewed; none affects the scheduling this firmware uses";
     }
-    #ReleaseOf dependency from rtosKernel_10_6_2 to firmware.rtosKernel;
+    #ReleaseOf dependency from rtosKernel_10_6_2 to firmware::rtosKernel;
     connection : DependsOnSoup connect firmware.spo2Item to firmware.rtosKernel;
     connection : DerivesFrom connect reqSpo2Reading to reqRtosScheduling;
     satisfy reqRtosScheduling by firmware.rtosKernel;

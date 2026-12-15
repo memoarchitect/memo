@@ -166,7 +166,7 @@ package memo_architecture_implementation_software_structure {
     // Moved out of memo_core_relationships: their ends are typed against
     // types declared here, and core must not depend on a domain package.
     connection def DependsOnSoup :> MemoRelationship {
-        @MemoIdentity { :>> label = "Depends on soup"; }
+        @MemoIdentity { :>> label = "Depends on SOUP"; }
         end component : MemoPart :>> source;
         end soupItem : SoftwareElement :>> target;
     }
