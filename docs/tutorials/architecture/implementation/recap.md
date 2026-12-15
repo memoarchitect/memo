@@ -79,7 +79,6 @@ package layer_implementation {
             attribute :>> moduleKind = ModuleKind::'library';
             attribute :>> safetyClass = SafetyClassKind::B;
             attribute :>> supplier = "Kernel supplier";
-            attribute :>> soupClassification = SOUPClassificationKind::classB;
             attribute :>> licenseExpression = "MIT";
             attribute :>> packageUrl = "pkg:generic/rtos-kernel";
         }

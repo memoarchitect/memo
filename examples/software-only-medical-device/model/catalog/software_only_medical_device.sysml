@@ -22,7 +22,6 @@ package memo_examples_software_only_medical_device {
     part soupInference : OTSSoftwareModule {
         @MemoIdentity { :>> providedId = "SMD-SOUP-001"; :>> label = "Inference runtime library"; }
         attribute :>> supplier = "third-party OSS";
-        attribute :>> soupClassification = SOUPClassificationKind::classB;
         attribute :>> safetyClass = SafetyClassKind::B;
     }
     part soupInference_1_14_0 : SOUPVersion {

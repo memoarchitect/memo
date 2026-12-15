@@ -65,7 +65,6 @@ Core · [Read the guide](../../../reference/areas/core.md)
 - [`ContextSideKind`](#contextsidekind)
 - [`ActorKind`](#actorkind)
 - [`ValidationMethodKind`](#validationmethodkind)
-- [`SOUPClassificationKind`](#soupclassificationkind)
 - [`OperationalEntityKind`](#operationalentitykind)
 - [`FunctionalFlowKind`](#functionalflowkind)
 - [`ProcessingNodeKind`](#processingnodekind)
@@ -1764,33 +1763,6 @@ enum def ValidationMethodKind
 
 
 
-## SOUPClassificationKind
-
-Controlled values for soupclassification: `classA`, `classB`, `classC`, `unclassified`.
-
-
-
-```sysml
-enum def SOUPClassificationKind
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `enum def` |
-| Abstract | No |
-| Specializes | — |
-
-### Allowed values
-
-- `classA`
-- `classB`
-- `classC`
-- `unclassified`
-
-
-
-
-
 ## OperationalEntityKind
 
 Controlled values for operational entity: `human`, `externalSystem`, `environmentalEntity`, `regulatoryBody`, `organization`, `device`, `informationArtifact`.
@@ -3072,12 +3044,6 @@ Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enum
             enum comparativeStudy;
             enum benchmarkTest;
             enum simulatedUse;
-        }
-        enum def SOUPClassificationKind {
-            enum classA;
-            enum classB;
-            enum classC;
-            enum unclassified;
         }
         enum def OperationalEntityKind {
             enum human;

@@ -51,6 +51,7 @@ package memo_architecture_implementation_software_structure {
         enum firmware;
     }
 
+    // A module holds no version: a `ReleaseRecord` that is `#ReleaseOf` it does.
     part def SoftwareModule specializes SoftwareElement {
         @MemoIdentity { :>> label = "Software module"; }
         attribute moduleKind : ModuleKind;
@@ -59,7 +60,6 @@ package memo_architecture_implementation_software_structure {
         attribute iec62304Role : String[0..1];
         attribute implementationLanguage : String[0..1];
         attribute namespacePath : String[0..1];
-        attribute libraryVersion : String[0..1];
         attribute internallyDeveloped : Boolean[0..1];
         attribute updateMechanism : String[0..1];
     }
@@ -118,6 +118,8 @@ package memo_architecture_implementation_software_structure {
     // product release `#Contains` the versions it ships, so one master list of
     // items and versions serves every product.
     //
+    // Its safety class is the `safetyClass` every software element has.
+    //
     // The label is the name people read; `libraryName` is the name code imports
     // and package managers use. Neither holds the version.
     //
@@ -137,7 +139,6 @@ package memo_architecture_implementation_software_structure {
         attribute libraryName : String[0..1];
         attribute supplier : String[0..1];
         attribute riskAcceptance : String[0..1];
-        attribute soupClassification : SOUPClassificationKind[0..1];
     }
     part def OTSSoftwareModule specializes SOUPSoftwareModule {
         @MemoIdentity { :>> label = "OTS software module"; }

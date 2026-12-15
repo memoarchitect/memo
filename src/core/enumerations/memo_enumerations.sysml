@@ -597,12 +597,6 @@ package memo_core_enumerations {
         enum benchmarkTest;
         enum simulatedUse;
     }
-    enum def SOUPClassificationKind {
-        enum classA;
-        enum classB;
-        enum classC;
-        enum unclassified;
-    }
     enum def OperationalEntityKind {
         enum human;
         enum externalSystem;

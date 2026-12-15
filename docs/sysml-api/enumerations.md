@@ -188,7 +188,6 @@ SysML `enum def` declarations in the base ontology and optional extensions.
 | [`SecurityNeedKind`](core/enumerations/memo_enumerations.md#securityneedkind) | How much an asset needs confidentiality, integrity or availability protection. A rating, not prose, so assets can be compared and a rule can select the ones whose integrity need is high. | `enum def` |
 | [`SeverityKind`](core/enumerations/memo_enumerations.md#severitykind) | Controlled values for severity: `negligible`, `minor`, `serious`, `critical`, `catastrophic`. | `enum def` |
 | [`SignalingKind`](core/enumerations/memo_enumerations.md#signalingkind) | Continuous value: the quantity IS the information (a 0.5-4.5 V sensor output, a 4-20 mA loop). Needs a range, accuracy and noise bound. | `enum def` |
-| [`SOUPClassificationKind`](core/enumerations/memo_enumerations.md#soupclassificationkind) | Controlled values for soupclassification: `classA`, `classB`, `classC`, `unclassified`. | `enum def` |
 | [`StateKind`](core/common/memo_common.md#statekind) | Controlled values for state: `mode`, `logical`. | `enum def` |
 | [`TestEnvironmentKind`](core/enumerations/memo_enumerations.md#testenvironmentkind) | Controlled values for test environment: `bench`, `inSilico`, `exVivo`, `cadaver`, `animal`, `clinical`. | `enum def` |
 | [`TestLevelKind`](core/enumerations/memo_enumerations.md#testlevelkind) | How much of the product a test exercises, and where it is carried out: the protocol of a verification case (FDA's recommended performance-testing information), not a record of a run. | `enum def` |
