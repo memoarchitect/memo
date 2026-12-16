@@ -1,6 +1,6 @@
 {
   "name": "@memoarchitect/tools",
-  "version": "0.26.3",
+  "version": "0.27.0",
   "description": "SysML v2 compilation, semantic model builder, rule validator, and CLI for MEMO",
   "type": "module",
   "main": "./lib/index.js",
