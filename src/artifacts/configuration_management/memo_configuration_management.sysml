@@ -103,11 +103,17 @@ package memo_artifacts_configuration_management {
         // What MEMO builds the document from: a document template, or a document written in the project. Left out
         // for a document that is written and held elsewhere.
         attribute templateId : String[0..1];
+        // Default author or owner of the document.
+        attribute author : String[0..1];
     }
     part def DocumentRevision :> ReleaseRecord {
         @MemoIdentity { :>> label = "Document revision"; }
         // Where the approved document is held.
         attribute uri : String[0..1];
+        // Author of this revision.
+        attribute author : String[0..1];
+        // Handling or confidentiality notice override for this revision.
+        attribute confidentiality : String[0..1];
     }
     metadata def InDesignHistoryOf :> MemoTypedDependency {
         doc /* `#InDesignHistoryOf dependency from <document definition> to <system>;` The design history of each release of this system has the document. One definition can be in the design history of several systems. */
