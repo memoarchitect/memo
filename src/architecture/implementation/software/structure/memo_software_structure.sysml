@@ -134,11 +134,36 @@ package memo_architecture_implementation_software_structure {
     // Software depends on the component it uses, or on the whole item. A
     // component is supplied and versioned with the item that holds it, unless it
     // has versions of its own.
+    // How software uses a SOUP item: as code in its own process, or as a program
+    // beside it, which a failure of the item is then contained in.
+    enum def SOUPIntegrationKind {
+        enum codeImport;
+        enum dynamicLink;
+        enum staticLink;
+        enum separateProcess;
+        enum operatingSystemService;
+    }
+
+    // The documentation level an FDA submission gives for the item.
+    enum def DocumentationLevelKind {
+        enum basic;
+        enum enhanced;
+    }
+
     part def SOUPSoftwareModule specializes SoftwareModule {
         @MemoIdentity { :>> label = "SOUP software module"; }
         attribute libraryName : String[0..1];
         attribute supplier : String[0..1];
+        attribute integrationKind : SOUPIntegrationKind[0..1];
+        attribute documentationLevel : DocumentationLevelKind[0..1];
+        // What a failure of the item could do, and why that is acceptable.
         attribute riskAcceptance : String[0..1];
+        // Whether the supplier's anomaly list has to be evaluated for each version. `false` needs
+        // `riskAcceptance` to say why (CR-MED-015); left out, it has to be.
+        attribute anomalyReviewRequired : Boolean[0..1];
+        attribute sourceCodeAvailable : Boolean[0..1];
+        // How the item is maintained, also after its supplier stops supporting it.
+        attribute supportPlan : String[0..1];
     }
     part def OTSSoftwareModule specializes SOUPSoftwareModule {
         @MemoIdentity { :>> label = "OTS software module"; }

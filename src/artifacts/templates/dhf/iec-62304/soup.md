@@ -26,7 +26,7 @@ The complete inventory of SOUP and third-party components in **{{project.product
 ```memo-query
 where: kind is SOUPSoftwareModule
 display: table
-columns: name, libraryName, supplier, licenseExpression, packageUrl, safetyClass
+columns: name, libraryName, supplier, licenseExpression, packageUrl, integrationKind, complexity, safetyClass, documentationLevel
 sort: name
 empty: "No SOUP components defined. Add SOUPSoftwareModule or OTSSoftwareModule elements to the model."
 ```
@@ -63,14 +63,14 @@ For each SOUP component, the potential impact on device safety must be evaluated
 ```memo-query
 where: kind is SOUPSoftwareModule
 display: table
-columns: name, doc
+columns: name, riskAcceptance, anomalyReviewRequired
 sort: name
 empty: "No SOUP components to evaluate."
 ```
 
 ### 3.1 Known Anomalies
 
-The result of evaluating the supplier's anomaly list, for each version:
+The result of evaluating the supplier's anomaly list, for each version. A component whose review is not required says why in its risk acceptance:
 
 ```memo-query
 kind: SOUPVersion
@@ -88,7 +88,17 @@ empty: "No SOUP version is recorded."
 
 _[TODO: Describe the process for monitoring SOUP components for security patches and updates]_
 
-### 4.2 Version Pinning
+### 4.2 Support
+
+```memo-query
+where: kind is SOUPSoftwareModule
+display: table
+columns: name, sourceCodeAvailable, supportPlan
+sort: name
+empty: "No SOUP components defined."
+```
+
+### 4.3 Version Pinning
 
 A product release contains each SOUP version it ships. A new version is a new record, so an earlier product release keeps the version it contained.
 

@@ -273,7 +273,22 @@ Hardware boundary ports, interfaces, and transfers also belong to Implementation
 
 <a id="soupsoftwaremodule"></a>
 
-`SOUPSoftwareModule` represents software of unknown provenance under IEC 62304. It can be software developed outside the manufacturer's process or legacy software without development records. It holds what does not change from version to version: supplier, risk acceptance and, for an `OTSSoftwareModule`, license and package location.
+`SOUPSoftwareModule` represents software of unknown provenance under IEC 62304. It can be software developed outside the manufacturer's process or legacy software without development records. It holds what does not change from version to version:
+
+| Attribute | What it says |
+| --- | --- |
+| `libraryName` | The name code imports and package managers use. |
+| `supplier` | Who makes it. |
+| `integrationKind` | How software uses it: imported or linked code, a separate process, or an operating system service. |
+| `documentationLevel` | The FDA documentation level, basic or enhanced. |
+| `riskAcceptance` | What its failure could do, and why that is acceptable. |
+| `anomalyReviewRequired` | Whether the supplier's anomaly list has to be evaluated for each version. |
+| `sourceCodeAvailable`, `supportPlan` | How it can be maintained, also after its supplier stops supporting it. |
+| `licenseExpression`, `packageUrl` | License and package location, on an `OTSSoftwareModule`. |
+
+`complexity`, `safetyClass` and the other attributes of a software module are inherited.
+
+Set `anomalyReviewRequired` to `false` only with a `riskAcceptance` that says why: CR-MED-015 then accepts a version that records no evaluation.
 
 The label is the name people read. `libraryName` is the name that code imports and package managers use. Leave the version out of both: it is the `revision` of each version.
 
@@ -288,7 +303,7 @@ part uiToolkit : OTSSoftwareModule {
 }
 ```
 
-A component is supplied and versioned with the item that holds it, so it needs no supplier, version or requirement of its own. Give it versions when its supplier releases it apart from the item.
+Nest the components your software uses, not everything the supplier ships. A component is supplied and versioned with the item that holds it, so it needs no supplier, version or requirement of its own. Give it versions when its supplier releases it apart from the item.
 
 <a id="soupversion"></a>
 
@@ -313,6 +328,10 @@ view soupVersions : MemoDiagramView {
     }
 }
 ```
+
+`knownAnomalies` is the result of the evaluation, in a sentence or two. Keep the list of anomalies itself as a document, a `DocumentRevision` that the version `#Contains`.
+
+What the item has to do is stated as requirements that it satisfies, and the criteria for passing are on the verification cases of those requirements.
 
 One list of modules and versions can serve several products. A released product contains a version of every SOUP module its software uses (CR-MED-114) and one version of each (CR-MED-115).
 

@@ -1279,8 +1279,8 @@ constraint def SoupAnomaliesRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::required` | [`SoupAnomaliesRule`](closure_rules.md#soupanomaliesrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"SOUPVersion"` | [`SoupAnomaliesRule`](closure_rules.md#soupanomaliesrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`SoupAnomaliesRule`](closure_rules.md#soupanomaliesrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"The published anomaly list of a SOUP item is evaluated for anomalies that could lead to a hazardous situation. The list differs by version, so the result is recorded on each version that a release contains. A version that no release contains is not judged."` | [`SoupAnomaliesRule`](closure_rules.md#soupanomaliesrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"upstream(contains)->isEmpty() or attributes.knownAnomalies != ''"` | [`SoupAnomaliesRule`](closure_rules.md#soupanomaliesrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"The published anomaly list of a SOUP item is evaluated for anomalies that could lead to a hazardous situation. The list differs by version, so the result is recorded on each version that a release contains. A version that no release contains is not judged, nor is a version of an item that states the review is not required and, in its risk acceptance, why."` | [`SoupAnomaliesRule`](closure_rules.md#soupanomaliesrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"upstream(contains)->isEmpty() or attributes.knownAnomalies != '' or (downstream(releaseOf)->notEmpty() and downstream(releaseOf)->forAll(attributes.anomalyReviewRequired == 'false' and attributes.riskAcceptance != ''))"` | [`SoupAnomaliesRule`](closure_rules.md#soupanomaliesrule) |
 
 ### Inherited MEMO features
 
@@ -2166,8 +2166,8 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
             attribute obligation = RuleObligationKind::required;
             attribute appliesTo = "SOUPVersion";
             attribute severity = RuleSeverityKind::warning;
-            attribute rationaleText = "The published anomaly list of a SOUP item is evaluated for anomalies that could lead to a hazardous situation. The list differs by version, so the result is recorded on each version that a release contains. A version that no release contains is not judged.";
-            attribute predicateExpression = "upstream(contains)->isEmpty() or attributes.knownAnomalies != ''";
+            attribute rationaleText = "The published anomaly list of a SOUP item is evaluated for anomalies that could lead to a hazardous situation. The list differs by version, so the result is recorded on each version that a release contains. A version that no release contains is not judged, nor is a version of an item that states the review is not required and, in its risk acceptance, why.";
+            attribute predicateExpression = "upstream(contains)->isEmpty() or attributes.knownAnomalies != '' or (downstream(releaseOf)->notEmpty() and downstream(releaseOf)->forAll(attributes.anomalyReviewRequired == 'false' and attributes.riskAcceptance != ''))";
             constraint { true }
         }
         #EnforcesClause dependency from SoupAnomaliesRule to iec62304::iec62304Clause7::iec62304Clause7_1::iec62304Clause7_1_3;

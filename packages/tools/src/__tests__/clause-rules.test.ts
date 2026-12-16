@@ -109,7 +109,20 @@ const MODEL = `package org_lifecycle {
         attribute :>> status = ElementStatusKind::released;
     }
     #ReleaseOf dependency from relB to productSoftware;
-    #Contains dependency from relB to v1, v2;
+    #Contains dependency from relB to v1, v2, waived1, waivedBlank1;
+    part waivedSoup : SOUPSoftwareModule {
+        @MemoIdentity { :>> providedId = "T-020"; :>> label = "WaivedSoup"; }
+        attribute :>> anomalyReviewRequired = false;
+        attribute :>> riskAcceptance = "Writes a log that nothing reads during use.";
+    }
+    part waived1 : SOUPVersion { @MemoIdentity { :>> providedId = "T-021"; :>> label = "WaivedVersion"; } attribute :>> revision = "1"; }
+    #ReleaseOf dependency from waived1 to waivedSoup;
+    part waivedBlank : SOUPSoftwareModule {
+        @MemoIdentity { :>> providedId = "T-022"; :>> label = "WaivedWithoutReason"; }
+        attribute :>> anomalyReviewRequired = false;
+    }
+    part waivedBlank1 : SOUPVersion { @MemoIdentity { :>> providedId = "T-023"; :>> label = "WaivedWithoutReasonVersion"; } attribute :>> revision = "1"; }
+    #ReleaseOf dependency from waivedBlank1 to waivedBlank;
     part unrecordedChange : ChangeRequest {
         @MemoIdentity { :>> providedId = "T-005"; :>> label = "UnrecordedChange"; }
         attribute :>> changeType = ChangeTypeKind::corrective;
@@ -146,6 +159,9 @@ function clauseRules(name: string, flags: string[], available: boolean): void {
                     expect(flagged(rule, 'ProjectSoup')).toBe(false);
                     expect(flagged(rule, 'ExtendedSoup')).toBe(true);
                 }
+                // An item can state that its anomaly list is not reviewed, if it says why.
+                expect(flagged('CR-MED-015', 'WaivedVersion')).toBe(false);
+                expect(flagged('CR-MED-015', 'WaivedWithoutReasonVersion')).toBe(true);
                 // A component is identified, classified and versioned with the SOUP item that holds it.
                 for (const rule of ['CR-MED-016', 'CR-MED-017', 'CR-MED-020', 'CR-MED-021', 'CR-ONT-114', 'CR-ONT-117']) expect(flagged(rule, 'OtsComponent')).toBe(false);
                 // The anomaly list is judged per version, and only for a version a release contains.
