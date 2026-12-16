@@ -36,6 +36,15 @@ describe('explicit renderer samples', () => {
         expect(diagram.elementKinds).toEqual(['LogicalComponent']);
     });
 
+    it('exposes a usage whose kind ends in Definition, and never a definition', () => {
+        const listed = element('docs::plan', 'DocumentDefinition', 'docs');
+        const definition = { ...element('docs::Plan', 'DocumentDefinition', 'docs'), isDefinition: true };
+        const view = element('listView', 'DiagramView', 'doc_views');
+        view.attributes = { autoPopulate: 'false', expose: 'docs::plan,docs::Plan' };
+        const model = { elements: toElementIndex([listed, definition, view]), packages: [], relationships: [], incoming: new Map() } as unknown as MemoModel;
+        expect(resolveExposeIds(view, model)).toEqual(['docs::plan']);
+    });
+
     it('places SysML views from the samples package in Model Viewpoint > Samples', () => {
         const part = element('partA', 'LogicalComponent', 'samples');
         const view = element('sampleInterconnectionView', 'DiagramView', 'samples');

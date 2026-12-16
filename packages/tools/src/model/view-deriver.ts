@@ -183,7 +183,8 @@ function resolveExposePath(path: string, model: MemoModel, fromPackage?: string)
     // never the definition itself. A usage, by contrast, IS a feature, so it
     // belongs in its own exposed set the same way `coffeeMachine::**`
     // includes `coffeeMachine`.
-    const ids: string[] = !element.kind.endsWith('Definition') ? [id] : [];
+    // Asked of the element and not of its kind's name: a part typed by `DocumentDefinition` is a usage.
+    const ids: string[] = element.isDefinition ? [] : [id];
     if (suffix) collectOwned(id, suffix === '**', model, ids);
     return ids;
 }
