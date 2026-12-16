@@ -116,6 +116,9 @@ SysML `constraint def` declarations in the base ontology and optional extensions
 | [`PrecedesEndKindRule`](rules/ontology/ontology_invariants.md#precedesendkindrule) | Constraint that checks precedes end kind rule. | `constraint def` |
 | [`ProjectDeclaresOneCurrencyRule`](rules/ontology/ontology_invariants.md#projectdeclaresonecurrencyrule) | Constraint that checks project declares one currency rule. | `constraint def` |
 | [`RealizerOfLevelOneStepIsLevelTwoRule`](rules/ontology/ontology_invariants.md#realizeroflevelonestepisleveltworule) | Constraint that checks realizer of level one step is level two rule. | `constraint def` |
+| [`ReleaseContainsDocumentsRule`](rules/closure/closure_rules.md#releasecontainsdocumentsrule) | Judged on a released or approved record only, as CR-ONT-088 is. | `constraint def` |
+| [`ReleaseContainsSoupRule`](rules/closure/closure_rules.md#releasecontainssouprule) | Judged on a released or approved record only, as CR-ONT-088 is: a draft release is allowed to be unfinished. | `constraint def` |
+| [`ReleaseOneSoupVersionRule`](rules/closure/closure_rules.md#releaseonesoupversionrule) | `contains` is one hop here, not `upstream`: a system of systems release contains system releases, and two systems may carry different versions. | `constraint def` |
 | [`ReleaseSelectionConsistentRule`](rules/ontology/ontology_invariants.md#releaseselectionconsistentrule) | Constraint that checks release selection consistent rule. | `constraint def` |
 | [`ReleaseSelectsOneVariantRule`](rules/ontology/ontology_invariants.md#releaseselectsonevariantrule) | Constraint that checks release selects one variant rule. | `constraint def` |
 | [`ReleaseSelectsProposedVariantRule`](rules/ontology/ontology_invariants.md#releaseselectsproposedvariantrule) | Constraint that checks release selects proposed variant rule. | `constraint def` |
@@ -142,7 +145,7 @@ SysML `constraint def` declarations in the base ontology and optional extensions
 | [`SoftwareModuleBuiltRule`](rules/ontology/ontology_invariants.md#softwaremodulebuiltrule) | Constraint that checks software module built rule. | `constraint def` |
 | [`SoftwareThreadExecutionWithinDeadlineRule`](rules/quantitative/quantitative_rules.md#softwarethreadexecutionwithindeadlinerule) | Constraint that checks software thread execution within deadline rule. | `constraint def` |
 | [`SosUseCaseIncludesSystemUseCaseRule`](rules/ontology/ontology_invariants.md#sosusecaseincludessystemusecaserule) | The level of a use case is its declared type (`ClinicalUseCase`, `OperationalUseCase`), and CR-ONT-093 keeps it in agreement with the subject (`hasSubject`). Rule 085 reads the subject for what it says about composition, not for the level.… | `constraint def` |
-| [`SoupAnomaliesRule`](rules/closure/closure_rules.md#soupanomaliesrule) | Constraint that checks soup anomalies rule. | `constraint def` |
+| [`SoupAnomaliesRule`](rules/closure/closure_rules.md#soupanomaliesrule) | A project extends a SOUP item or a SOUP version with its own attributes by specializing the kind. The rules judge the items typed by that kind, not the kind itself. | `constraint def` |
 | [`SoupIdentifiedRule`](rules/closure/closure_rules.md#soupidentifiedrule) | Constraint that checks soup identified rule. | `constraint def` |
 | [`SoupRequirementRule`](rules/closure/closure_rules.md#souprequirementrule) | Constraint that checks soup requirement rule. | `constraint def` |
 | [`SwComponentMaxInterfacesRule`](rules/quantitative/quantitative_rules.md#swcomponentmaxinterfacesrule) | Constraint that checks sw component max interfaces rule. | `constraint def` |

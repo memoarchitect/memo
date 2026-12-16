@@ -22,17 +22,21 @@ package memo_examples_software_only_medical_device {
     part soupInference : OTSSoftwareModule {
         @MemoIdentity { :>> providedId = "SMD-SOUP-001"; :>> label = "Inference runtime library"; }
         attribute :>> supplier = "third-party OSS";
-        attribute :>> soupClassification = SOUPClassificationKind::classB;
         attribute :>> safetyClass = SafetyClassKind::B;
-        attribute :>> version = "1.14.0";
+    }
+    part soupInference_1_14_0 : SOUPVersion {
+        @MemoIdentity { :>> providedId = "SMD-SOUP-001-1.14.0"; :>> label = "Inference runtime library 1.14.0"; }
+        attribute :>> revision = "1.14.0";
         attribute :>> knownAnomalies = "Illustrative: the supplier's published anomaly list was reviewed; none leads to a hazardous situation in this use.";
     }
+    #ReleaseOf dependency from soupInference_1_14_0 to soupInference;
     part swGradingModule : SoftwareModule {
         @MemoIdentity { :>> providedId = "SMD-SW-002"; :>> label = "Grading module"; }
         attribute :>> responsibility = "Wraps the grading model behind the service API; owns input validation and result structuring.";
         attribute :>> safetyClass = SafetyClassKind::B;
     }
     dependency swGradingModule to soupInference;
+    connection : DependsOnSoup connect component ::> swScreeningApp to soupItem ::> soupInference;
 
     part svcGrading : CloudService {
         @MemoIdentity { :>> providedId = "SMD-RT-001"; :>> label = "Grading service"; }

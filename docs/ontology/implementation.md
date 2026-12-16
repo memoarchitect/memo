@@ -60,7 +60,7 @@
 
 | Element | Description | Declaration |
 | --- | --- | --- |
-| [`SOUPSoftwareModule`](#soupsoftwaremodule) | A software module of unknown provenance, with supplier, version, anomaly and risk information. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#soupsoftwaremodule) |
+| [`SOUPSoftwareModule`](#soupsoftwaremodule) | A software module of unknown provenance, with supplier and risk information. Its versions are release records. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#soupsoftwaremodule) |
 | [`OTSSoftwareModule`](#otssoftwaremodule) | An off-the-shelf module with package, license and integrity descriptors. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#otssoftwaremodule) |
 | [`SoftwareBillOfMaterials`](#softwarebillofmaterials) | A versioned inventory identifying the software composition in scope. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#softwarebillofmaterials) |
 | [`SBOMEntry`](#sbomentry) | An inventory entry identifying one software element and its supplied version or package information. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#sbomentry) |
@@ -273,13 +273,79 @@ Hardware boundary ports, interfaces, and transfers also belong to Implementation
 
 <a id="soupsoftwaremodule"></a>
 
-`SOUPSoftwareModule` represents software of unknown provenance under IEC 62304. It can be software developed outside the manufacturer's process or legacy software without development records. Record the available supplier, version, anomaly and risk-acceptance information.
+`SOUPSoftwareModule` represents software of unknown provenance under IEC 62304. It can be software developed outside the manufacturer's process or legacy software without development records. It holds what does not change from version to version:
+
+| Attribute | What it says |
+| --- | --- |
+| `libraryName` | The name code imports and package managers use. |
+| `supplier` | Who makes it. |
+| `integrationKind` | How software uses it: imported or linked code, a separate process, or an operating system service. |
+| `documentationLevel` | The FDA documentation level, basic or enhanced. |
+| `riskAcceptance` | What its failure could do, and why that is acceptable. |
+| `anomalyReviewRequired` | Whether the supplier's anomaly list has to be evaluated for each version. |
+| `sourceCodeAvailable`, `supportPlan` | How it can be maintained, also after its supplier stops supporting it. |
+| `licenseExpression`, `packageUrl` | License and package location, on an `OTSSoftwareModule`. |
+
+`complexity`, `safetyClass` and the other attributes of a software module are inherited.
+
+Set `anomalyReviewRequired` to `false` only with a `riskAcceptance` that says why: CR-MED-015 then accepts a version that records no evaluation.
+
+The label is the name people read. `libraryName` is the name that code imports and package managers use. Leave the version out of both: it is the `revision` of each version.
+
+A SOUP item that is made of components nests them, as all software structure does. Software depends on the component it uses, or on the whole item:
+
+```sysml
+part uiToolkit : OTSSoftwareModule {
+    @MemoIdentity { :>> label = "UI toolkit"; }
+    attribute :>> libraryName = "uitk";
+    part widgets : OTSSoftwareModule { attribute :>> libraryName = "uitk.widgets"; }
+    part charts : OTSSoftwareModule { attribute :>> libraryName = "uitk.charts"; }
+}
+```
+
+Nest the components your software uses, not everything the supplier ships. A component is supplied and versioned with the item that holds it, so it needs no supplier, version or requirement of its own. Give it versions when its supplier releases it apart from the item.
+
+<a id="soupversion"></a>
+
+Each version is a `SOUPVersion`, a release record that is `#ReleaseOf` the module and holds what does change: the version (as `revision`), release date, end of support, checksum and the result of evaluating the supplier's anomaly list. The software that uses the module points at it with `DependsOnSoup`, and a product release `#Contains` the versions it ships:
+
+```sysml
+part tlsLibrary : OTSSoftwareModule { attribute :>> supplier = "Example project"; }
+part tlsLibrary_3_0 : SOUPVersion { attribute :>> revision = "3.0"; }
+#ReleaseOf dependency from tlsLibrary_3_0 to tlsLibrary;
+connection : DependsOnSoup connect component ::> pumpSoftware to soupItem ::> tlsLibrary;
+#Contains dependency from pumpRelease to tlsLibrary_3_0;
+```
+
+To read the list as two tables, declare a `grid` view for each kind. A grid view has a column for each attribute its rows carry and one for each relationship kind its query names. Name `Composes` to list components under the item that holds them:
+
+```sysml
+view soupVersions : MemoDiagramView {
+    attribute :>> viewKind = DiagramViewKind::grid;
+    part :>> selectionQuery {
+        attribute :>> includeElementKinds = ("SOUPVersion");
+        attribute :>> includeRelationshipKinds = ("Contains");
+    }
+}
+```
+
+`knownAnomalies` is the result of the evaluation, in a sentence or two. Keep the list of anomalies itself as a document, a `DocumentRevision` that the version `#Contains`.
+
+What the item has to do is stated as requirements that it satisfies, and the criteria for passing are on the verification cases of those requirements.
+
+One list of modules and versions can serve several products. A released product contains a version of every SOUP module its software uses (CR-MED-114) and one version of each (CR-MED-115).
+
+To record something MEMO has no attribute for, specialize the module or `SOUPVersion` and add it there. The rules judge the modules typed by that kind, not the kind itself:
+
+```sysml
+part def ReviewedSoupModule specializes OTSSoftwareModule { attribute legalReview : String[0..1]; }
+```
 
 <a id="otssoftwarecomponent"></a>
 
 <a id="otssoftwaremodule"></a>
 
-`OTSSoftwareModule` specializes the module record for off-the-shelf code and adds package, license and integrity information. `OTSSoftwareComponent` serves the runtime view of supplied software. A code package and its running component remain separate records.
+`OTSSoftwareModule` specializes the module record for off-the-shelf code and adds package and license information. `OTSSoftwareComponent` serves the runtime view of supplied software. A code package and its running component remain separate records.
 
 <a id="sbomentry"></a>
 

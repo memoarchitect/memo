@@ -1805,8 +1805,8 @@ constraint def SoftwareElementRealizesRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`SoftwareElementRealizesRule`](ontology_invariants.md#softwareelementrealizesrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"SoftwareElement"` | [`SoftwareElementRealizesRule`](ontology_invariants.md#softwareelementrealizesrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`SoftwareElementRealizesRule`](ontology_invariants.md#softwareelementrealizesrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"Each software item below its tree's root realizes a logical component: the architecture shows which part of the design every built item carries. One that realizes nothing is built for no stated reason."` | [`SoftwareElementRealizesRule`](ontology_invariants.md#softwareelementrealizesrule) |
-| `subjectCondition` | attribute | `inferred by SysML` | `1` | `"isDefinition != 'true' and construct == 'part' and not(conformsTo(UIElement)) and upstream(composes)->exists(conformsTo(SoftwareElement))"` | [`SoftwareElementRealizesRule`](ontology_invariants.md#softwareelementrealizesrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"Each software item below its tree's root realizes a logical component: the architecture shows which part of the design every built item carries. One that realizes nothing is built for no stated reason. A component of a SOUP item is its supplier's structure, not the architecture's, and is not judged."` | [`SoftwareElementRealizesRule`](ontology_invariants.md#softwareelementrealizesrule) |
+| `subjectCondition` | attribute | `inferred by SysML` | `1` | `"isDefinition != 'true' and construct == 'part' and not(conformsTo(UIElement)) and not(conformsTo(SOUPSoftwareModule) and upstream(composes)->exists(conformsTo(SOUPSoftwareModule))) and upstream(composes)->exists(conformsTo(SoftwareElement))"` | [`SoftwareElementRealizesRule`](ontology_invariants.md#softwareelementrealizesrule) |
 | `predicateExpression` | attribute | `inferred by SysML` | `1` | `"upstream(realizedBy)->exists(conformsTo(LogicalComponent))"` | [`SoftwareElementRealizesRule`](ontology_invariants.md#softwareelementrealizesrule) |
 | `fix` | attribute | `inferred by SysML` | `1` | `RuleFixKind::realizeBy` | [`SoftwareElementRealizesRule`](ontology_invariants.md#softwareelementrealizesrule) |
 
@@ -2096,7 +2096,8 @@ constraint def SoftwareModuleBuiltRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`SoftwareModuleBuiltRule`](ontology_invariants.md#softwaremodulebuiltrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"SoftwareModule"` | [`SoftwareModuleBuiltRule`](ontology_invariants.md#softwaremodulebuiltrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`SoftwareModuleBuiltRule`](ontology_invariants.md#softwaremodulebuiltrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"Each software module is built into a deployment unit, itself or through the module it is part of: building a module builds its parts. A module built into nothing is code no released unit contains."` | [`SoftwareModuleBuiltRule`](ontology_invariants.md#softwaremodulebuiltrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"Each software module is built into a deployment unit, itself or through the module it is part of: building a module builds its parts. A module built into nothing is code no released unit contains. A component of a SOUP item is judged with the item."` | [`SoftwareModuleBuiltRule`](ontology_invariants.md#softwaremodulebuiltrule) |
+| `subjectCondition` | attribute | `inferred by SysML` | `1` | `"not(conformsTo(SOUPSoftwareModule) and upstream(composes)->exists(conformsTo(SOUPSoftwareModule)))"` | [`SoftwareModuleBuiltRule`](ontology_invariants.md#softwaremodulebuiltrule) |
 | `predicateExpression` | attribute | `inferred by SysML` | `1` | `"isDefinition == 'true' or construct != 'part' or downstream(buildsInto)->notEmpty() or upstream(composes)->exists(conformsTo(SoftwareModule) and downstream(buildsInto)->notEmpty())"` | [`SoftwareModuleBuiltRule`](ontology_invariants.md#softwaremodulebuiltrule) |
 | `fix` | attribute | `inferred by SysML` | `1` | `RuleFixKind::allocateTo` | [`SoftwareModuleBuiltRule`](ontology_invariants.md#softwaremodulebuiltrule) |
 
@@ -3908,8 +3909,8 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "SoftwareElement";
             attribute severity = RuleSeverityKind::warning;
-            attribute rationaleText = "Each software item below its tree's root realizes a logical component: the architecture shows which part of the design every built item carries. One that realizes nothing is built for no stated reason.";
-            attribute subjectCondition = "isDefinition != 'true' and construct == 'part' and not(conformsTo(UIElement)) and upstream(composes)->exists(conformsTo(SoftwareElement))";
+            attribute rationaleText = "Each software item below its tree's root realizes a logical component: the architecture shows which part of the design every built item carries. One that realizes nothing is built for no stated reason. A component of a SOUP item is its supplier's structure, not the architecture's, and is not judged.";
+            attribute subjectCondition = "isDefinition != 'true' and construct == 'part' and not(conformsTo(UIElement)) and not(conformsTo(SOUPSoftwareModule) and upstream(composes)->exists(conformsTo(SOUPSoftwareModule))) and upstream(composes)->exists(conformsTo(SoftwareElement))";
             attribute predicateExpression = "upstream(realizedBy)->exists(conformsTo(LogicalComponent))";
             attribute fix = RuleFixKind::realizeBy;
             constraint { true }
@@ -4016,7 +4017,8 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "SoftwareModule";
             attribute severity = RuleSeverityKind::warning;
-            attribute rationaleText = "Each software module is built into a deployment unit, itself or through the module it is part of: building a module builds its parts. A module built into nothing is code no released unit contains.";
+            attribute rationaleText = "Each software module is built into a deployment unit, itself or through the module it is part of: building a module builds its parts. A module built into nothing is code no released unit contains. A component of a SOUP item is judged with the item.";
+            attribute subjectCondition = "not(conformsTo(SOUPSoftwareModule) and upstream(composes)->exists(conformsTo(SOUPSoftwareModule)))";
             attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or downstream(buildsInto)->notEmpty() or upstream(composes)->exists(conformsTo(SoftwareModule) and downstream(buildsInto)->notEmpty())";
             attribute fix = RuleFixKind::allocateTo;
             constraint { true }

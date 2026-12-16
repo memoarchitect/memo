@@ -16,6 +16,8 @@ Implementation · [Read the guide](../../../../../ontology/implementation.md)
 - [`DataModel`](#datamodel)
 - [`ConfigurationArtifact`](#configurationartifact)
 - [`DataItem`](#dataitem)
+- [`SOUPIntegrationKind`](#soupintegrationkind)
+- [`DocumentationLevelKind`](#documentationlevelkind)
 - [`SOUPSoftwareModule`](#soupsoftwaremodule)
 - [`OTSSoftwareModule`](#otssoftwaremodule)
 - [`SbomFormatKind`](#sbomformatkind)
@@ -163,7 +165,6 @@ part def SoftwareModule specializes SoftwareElement
 | `iec62304Role` | attribute | `String` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
 | `implementationLanguage` | attribute | `String` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
 | `namespacePath` | attribute | `String` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
-| `libraryVersion` | attribute | `String` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
 | `internallyDeveloped` | attribute | `Boolean` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
 | `updateMechanism` | attribute | `String` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
 
@@ -397,9 +398,62 @@ abstract item def DataItem specializes MemoItem
 
 
 
+## SOUPIntegrationKind
+
+Controlled values for soupintegration: `codeImport`, `dynamicLink`, `staticLink`, `separateProcess`, `operatingSystemService`.
+
+
+
+```sysml
+enum def SOUPIntegrationKind
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `enum def` |
+| Abstract | No |
+| Specializes | — |
+
+### Allowed values
+
+- `codeImport`
+- `dynamicLink`
+- `staticLink`
+- `separateProcess`
+- `operatingSystemService`
+
+
+
+
+
+## DocumentationLevelKind
+
+The documentation level an FDA submission gives for the item.
+
+
+
+```sysml
+enum def DocumentationLevelKind
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `enum def` |
+| Abstract | No |
+| Specializes | — |
+
+### Allowed values
+
+- `basic`
+- `enhanced`
+
+
+
+
+
 ## SOUPSoftwareModule
 
-A software module of unknown provenance, with supplier, version, anomaly and risk information.
+A software module of unknown provenance, with supplier and risk information. Its versions are release records.
 
 [How to use SOUPSoftwareModule](../../../../../ontology/implementation.md#soupsoftwaremodule)
 
@@ -419,15 +473,18 @@ part def SOUPSoftwareModule specializes SoftwareModule
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
+| `libraryName` | attribute | `String` | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
 | `supplier` | attribute | `String` | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
-| `version` | attribute | `String` | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
-| `knownAnomalies` | attribute | `String` | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
+| `integrationKind` | attribute | [`SOUPIntegrationKind`](memo_software_structure.md#soupintegrationkind) | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
+| `documentationLevel` | attribute | [`DocumentationLevelKind`](memo_software_structure.md#documentationlevelkind) | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
 | `riskAcceptance` | attribute | `String` | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
-| `soupClassification` | attribute | [`SOUPClassificationKind`](../../../../core/enumerations/memo_enumerations.md#soupclassificationkind) | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
+| `anomalyReviewRequired` | attribute | `Boolean` | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
+| `sourceCodeAvailable` | attribute | `Boolean` | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
+| `supportPlan` | attribute | `String` | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
 
 ### Inherited MEMO features
 
-??? info "Show 19 inherited features"
+??? info "Show 18 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -447,7 +504,6 @@ part def SOUPSoftwareModule specializes SoftwareModule
     | `iec62304Role` | attribute | `String` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
     | `implementationLanguage` | attribute | `String` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
     | `namespacePath` | attribute | `String` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
-    | `libraryVersion` | attribute | `String` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
     | `internallyDeveloped` | attribute | `Boolean` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
     | `updateMechanism` | attribute | `String` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
 
@@ -477,11 +533,10 @@ part def OTSSoftwareModule specializes SOUPSoftwareModule
 | --- | --- | --- | --- | --- | --- |
 | `licenseExpression` | attribute | `String` | `1` | — | [`OTSSoftwareModule`](memo_software_structure.md#otssoftwaremodule) |
 | `packageUrl` | attribute | `String` | `1` | — | [`OTSSoftwareModule`](memo_software_structure.md#otssoftwaremodule) |
-| `checksum` | attribute | `String` | `1` | — | [`OTSSoftwareModule`](memo_software_structure.md#otssoftwaremodule) |
 
 ### Inherited MEMO features
 
-??? info "Show 24 inherited features"
+??? info "Show 26 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -501,14 +556,16 @@ part def OTSSoftwareModule specializes SOUPSoftwareModule
     | `iec62304Role` | attribute | `String` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
     | `implementationLanguage` | attribute | `String` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
     | `namespacePath` | attribute | `String` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
-    | `libraryVersion` | attribute | `String` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
     | `internallyDeveloped` | attribute | `Boolean` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
     | `updateMechanism` | attribute | `String` | `0..1` | — | [`SoftwareModule`](memo_software_structure.md#softwaremodule) |
+    | `libraryName` | attribute | `String` | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
     | `supplier` | attribute | `String` | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
-    | `version` | attribute | `String` | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
-    | `knownAnomalies` | attribute | `String` | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
+    | `integrationKind` | attribute | [`SOUPIntegrationKind`](memo_software_structure.md#soupintegrationkind) | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
+    | `documentationLevel` | attribute | [`DocumentationLevelKind`](memo_software_structure.md#documentationlevelkind) | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
     | `riskAcceptance` | attribute | `String` | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
-    | `soupClassification` | attribute | [`SOUPClassificationKind`](../../../../core/enumerations/memo_enumerations.md#soupclassificationkind) | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
+    | `anomalyReviewRequired` | attribute | `Boolean` | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
+    | `sourceCodeAvailable` | attribute | `Boolean` | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
+    | `supportPlan` | attribute | `String` | `0..1` | — | [`SOUPSoftwareModule`](memo_software_structure.md#soupsoftwaremodule) |
 
 
 
@@ -770,6 +827,7 @@ Public namespace: `memo::architecture::implementation::software::structure`. Dec
             enum firmware;
         }
 
+        // A module holds no version: a `ReleaseRecord` that is `#ReleaseOf` it does.
         part def SoftwareModule specializes SoftwareElement {
             @MemoIdentity { :>> label = "Software module"; }
             attribute moduleKind : ModuleKind;
@@ -778,7 +836,6 @@ Public namespace: `memo::architecture::implementation::software::structure`. Dec
             attribute iec62304Role : String[0..1];
             attribute implementationLanguage : String[0..1];
             attribute namespacePath : String[0..1];
-            attribute libraryVersion : String[0..1];
             attribute internallyDeveloped : Boolean[0..1];
             attribute updateMechanism : String[0..1];
         }
@@ -829,23 +886,65 @@ Public namespace: `memo::architecture::implementation::software::structure`. Dec
         // module-kind value; the CR-MED-015..017 closure rules apply to it and so
         // to OTS.
         //
-        // §8.1.2 (SOUP identification: supplier, version) and §7.1.3 (published
-        // anomaly lists) are SOUP obligations, so those attributes sit here; the
-        // acquisition identity of a bought or downloaded package sits on
-        // OTSSoftwareModule.
+        // A SOUP item carries what does not change from version to version: its
+        // supplier here, and the license and package location of a bought or
+        // downloaded package on OTSSoftwareModule. Version, checksum and the
+        // evaluated anomaly list (§8.1.2, §7.1.3) differ by version, so they sit on
+        // a `SOUPVersion` that is `#ReleaseOf` the item, one per version. A
+        // product release `#Contains` the versions it ships, so one master list of
+        // items and versions serves every product.
+        //
+        // Its safety class is the `safetyClass` every software element has.
+        //
+        // The label is the name people read; `libraryName` is the name code imports
+        // and package managers use. Neither holds the version.
+        //
+        // A SOUP item made of components nests them, as all software structure does:
+        //
+        //   part uiToolkit : OTSSoftwareModule {
+        //       @MemoIdentity { :>> label = "UI toolkit"; }
+        //       attribute :>> libraryName = "uitk";
+        //       part widgets : OTSSoftwareModule { attribute :>> libraryName = "uitk.widgets"; }
+        //   }
+        //
+        // Software depends on the component it uses, or on the whole item. A
+        // component is supplied and versioned with the item that holds it, unless it
+        // has versions of its own.
+        // How software uses a SOUP item: as code in its own process, or as a program
+        // beside it, which a failure of the item is then contained in.
+        enum def SOUPIntegrationKind {
+            enum codeImport;
+            enum dynamicLink;
+            enum staticLink;
+            enum separateProcess;
+            enum operatingSystemService;
+        }
+
+        // The documentation level an FDA submission gives for the item.
+        enum def DocumentationLevelKind {
+            enum basic;
+            enum enhanced;
+        }
+
         part def SOUPSoftwareModule specializes SoftwareModule {
             @MemoIdentity { :>> label = "SOUP software module"; }
+            attribute libraryName : String[0..1];
             attribute supplier : String[0..1];
-            attribute version : String[0..1];
-            attribute knownAnomalies : String[0..1];
+            attribute integrationKind : SOUPIntegrationKind[0..1];
+            attribute documentationLevel : DocumentationLevelKind[0..1];
+            // What a failure of the item could do, and why that is acceptable.
             attribute riskAcceptance : String[0..1];
-            attribute soupClassification : SOUPClassificationKind[0..1];
+            // Whether the supplier's anomaly list has to be evaluated for each version. `false` needs
+            // `riskAcceptance` to say why (CR-MED-015); left out, it has to be.
+            attribute anomalyReviewRequired : Boolean[0..1];
+            attribute sourceCodeAvailable : Boolean[0..1];
+            // How the item is maintained, also after its supplier stops supporting it.
+            attribute supportPlan : String[0..1];
         }
         part def OTSSoftwareModule specializes SOUPSoftwareModule {
             @MemoIdentity { :>> label = "OTS software module"; }
             attribute licenseExpression : String;
             attribute packageUrl : String;
-            attribute checksum : String;
         }
 
         enum def SbomFormatKind {
@@ -885,7 +984,7 @@ Public namespace: `memo::architecture::implementation::software::structure`. Dec
         // Moved out of memo_core_relationships: their ends are typed against
         // types declared here, and core must not depend on a domain package.
         connection def DependsOnSoup :> MemoRelationship {
-            @MemoIdentity { :>> label = "Depends on soup"; }
+            @MemoIdentity { :>> label = "Depends on SOUP"; }
             end component : MemoPart :>> source;
             end soupItem : SoftwareElement :>> target;
         }

@@ -45,22 +45,87 @@ package memo_artifacts_configuration_management {
     // `#VerifiedByCase` names the verification cases that validated it.
     part def ReleaseRecord :> MemoPart {
         @MemoIdentity { :>> label = "Release record"; }
-        attribute :>> partNumber : String[1];
+        // Not given for a release the manufacturer did not make (`SOUPVersion`), or not numbered yet.
+        attribute :>> partNumber : String[0..1];
         attribute :>> revision : String[1];
         attribute softwareVersion : String[0..1];
         attribute codeTag : String[0..1];
+        // When the release was made, and when its supplier or manufacturer stops supporting it.
+        attribute releaseDate : String[0..1];
+        attribute endOfSupport : String[0..1];
         // The commit of the model this release was built from. A record cannot hold the hash of the
         // commit that adds it, so it is written after the commit it pins and is always found in a
-        // folder that is not itself pinned (`sos/`).
-        attribute modelCommit : String[1];
+        // folder that is not itself pinned (`sos/`). A planned release has none yet, and a `SOUPVersion` never has.
+        attribute modelCommit : String[0..1];
+    }
+
+    // One version of a SOUP item, as its supplier released it. `revision` is the supplier's version. It is a
+    // release record, so it is `#ReleaseOf` its item and a product release `#Contains` it like any other.
+    //
+    //   part tlsLibrary_3_0 : SOUPVersion { attribute :>> revision = "3.0"; }
+    //   #ReleaseOf dependency from tlsLibrary_3_0 to tlsLibrary;
+    //   #Contains dependency from pumpRelease to tlsLibrary_3_0;
+    //
+    // What does not change from version to version (supplier, license) is on the item, `SOUPSoftwareModule`.
+    part def SOUPVersion :> ReleaseRecord {
+        @MemoIdentity { :>> label = "SOUP version"; }
+        // The hash of the package as received.
+        attribute checksum : String[0..1];
+        // The result of evaluating the supplier's anomaly list for this version.
+        attribute knownAnomalies : String[0..1];
+    }
+
+    // ── Design history: the list of documents, and the documents ────
+    //
+    // A document is held as its definition and its revisions, as a SOUP item is. The definition says the document
+    // is expected: its number, title and kind. It names no revision and holds no content, so a design history lists
+    // a document whether or not MEMO holds it. Each revision is the document itself, as approved.
+    //
+    //   part docRiskPlan : DocumentDefinition {
+    //       @MemoIdentity { :>> label = "Risk management plan"; }
+    //       attribute :>> documentNumber = "DOC-1001";
+    //   }
+    //   #InDesignHistoryOf dependency from docRiskPlan to PumpSystem;
+    //
+    //   part docRiskPlan_B : DocumentRevision {
+    //       attribute :>> revision = "B"; attribute :>> uri = "https://plm.example/DOC-1001/B";
+    //   }
+    //   #ReleaseOf dependency from docRiskPlan_B to docRiskPlan;
+    //   #Contains dependency from relPumpD to docRiskPlan_B;
+    //
+    // The design history of relPumpD is then every document in the design history of PumpSystem, each at the
+    // revision relPumpD contains.
+    part def DocumentDefinition :> MemoPart {
+        @MemoIdentity { :>> label = "Document definition"; }
+        // The number the document is controlled under, in whichever system controls it.
+        attribute documentNumber : String[0..1];
+        attribute documentKind : ArtifactKind[0..1];
+        // What MEMO builds the document from: a document template, or a document written in the project. Left out
+        // for a document that is written and held elsewhere.
+        attribute templateId : String[0..1];
+        // Default author or owner of the document.
+        attribute author : String[0..1];
+    }
+    part def DocumentRevision :> ReleaseRecord {
+        @MemoIdentity { :>> label = "Document revision"; }
+        // Where the approved document is held.
+        attribute uri : String[0..1];
+        // Author of this revision.
+        attribute author : String[0..1];
+        // Handling or confidentiality notice override for this revision.
+        attribute confidentiality : String[0..1];
+    }
+    metadata def InDesignHistoryOf :> MemoTypedDependency {
+        doc /* `#InDesignHistoryOf dependency from <document definition> to <system>;` The design history of each release of this system has the document. One definition can be in the design history of several systems. */
+        @MemoIdentity { :>> label = "In design history of"; }
     }
 
     metadata def ReleaseOf :> MemoTypedDependency {
-        doc /* `#ReleaseOf dependency from <record> to <item definition>;` The record is a release of this item. One record, one item. */
+        doc /* `#ReleaseOf dependency from <record> to <item definition>;` The record is a release of this item. One record, one item. A SOUP item is a part, because the requirements and failure modes it carries cannot end at a definition, so a record of a SOUP version names that part. */
         @MemoIdentity { :>> label = "Release of"; }
     }
     metadata def Contains :> MemoTypedDependency {
-        doc /* `#Contains dependency from <record> to <record>, <record>;` The release pins these releases: a system of systems version its systems, a system release its components. */
+        doc /* `#Contains dependency from <record> to <record>, <record>;` The release pins these releases: a system of systems version its systems, a system release its components, SOUP versions and document revisions. */
         @MemoIdentity { :>> label = "Contains"; }
     }
     metadata def Implements :> MemoTypedDependency {
@@ -72,7 +137,7 @@ package memo_artifacts_configuration_management {
         @MemoIdentity { :>> label = "Verified by case"; }
     }
     metadata def AffectsRelease :> MemoTypedDependency {
-        doc /* `#AffectsRelease dependency from <change request> to <record>;` The release a change request is raised against. */
+        doc /* `#AffectsRelease dependency from <change request or defect> to <record>;` The release a change request is raised against, or a defect (a failure cause) is present in. */
         @MemoIdentity { :>> label = "Affects release"; }
     }
 

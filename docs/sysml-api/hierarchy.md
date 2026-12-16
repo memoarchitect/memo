@@ -352,6 +352,9 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`PrecedesEndKindRule`](rules/ontology/ontology_invariants.md#precedesendkindrule) |
 | Foundations: Rules | [`ProjectDeclaresOneCurrencyRule`](rules/ontology/ontology_invariants.md#projectdeclaresonecurrencyrule) |
 | Foundations: Rules | [`RealizerOfLevelOneStepIsLevelTwoRule`](rules/ontology/ontology_invariants.md#realizeroflevelonestepisleveltworule) |
+| Foundations: Rules | [`ReleaseContainsDocumentsRule`](rules/closure/closure_rules.md#releasecontainsdocumentsrule) |
+| Foundations: Rules | [`ReleaseContainsSoupRule`](rules/closure/closure_rules.md#releasecontainssouprule) |
+| Foundations: Rules | [`ReleaseOneSoupVersionRule`](rules/closure/closure_rules.md#releaseonesoupversionrule) |
 | Foundations: Rules | [`ReleaseSelectionConsistentRule`](rules/ontology/ontology_invariants.md#releaseselectionconsistentrule) |
 | Foundations: Rules | [`ReleaseSelectsOneVariantRule`](rules/ontology/ontology_invariants.md#releaseselectsonevariantrule) |
 | Foundations: Rules | [`ReleaseSelectsProposedVariantRule`](rules/ontology/ontology_invariants.md#releaseselectsproposedvariantrule) |
@@ -572,6 +575,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Artifacts | [`ArtifactKindDef`](artifacts/definitions/memo_artifact_definitions.md#artifactkinddef) |
 | Foundations: Artifacts | [`ChangeRequest`](artifacts/configuration_management/memo_configuration_management.md#changerequest) |
 | Foundations: Artifacts | [`ConfigurationItem`](artifacts/configuration_management/memo_configuration_management.md#configurationitem) |
+| Foundations: Artifacts | [`DocumentDefinition`](artifacts/configuration_management/memo_configuration_management.md#documentdefinition) |
 | Foundations: Artifacts | [`MemoArtifact`](artifacts/core/memo_controlled_artifacts.md#memoartifact) (abstract) |
 | Foundations: Artifacts | [`Project`](artifacts/configuration_management/memo_configuration_management.md#project) |
 | Foundations: Artifacts | [`RegulatedDevice`](artifacts/configuration_management/memo_configuration_management.md#regulateddevice) |
@@ -777,6 +781,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Artifacts | [`Covers`](artifacts/configuration_management/memo_configuration_management.md#covers) |
 | Foundations: Artifacts | [`Feeds`](artifacts/configuration_management/memo_configuration_management.md#feeds) |
 | Foundations: Artifacts | [`Implements`](artifacts/configuration_management/memo_configuration_management.md#implements) |
+| Foundations: Artifacts | [`InDesignHistoryOf`](artifacts/configuration_management/memo_configuration_management.md#indesignhistoryof) |
 | Foundations: Artifacts | [`IntendedUseOf`](artifacts/configuration_management/memo_configuration_management.md#intendeduseof) |
 | Foundations: Artifacts | [`IntroducedBy`](artifacts/configuration_management/memo_configuration_management.md#introducedby) |
 | Foundations: Artifacts | [`ReleaseOf`](artifacts/configuration_management/memo_configuration_management.md#releaseof) |
@@ -928,6 +933,13 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Layer or area | Direct specialization |
 | --- | --- |
 | Foundations: Core | [`ConditionalConsistencyRule`](core/consistency_rules/consistency_rules.md#conditionalconsistencyrule) |
+
+## ReleaseRecord
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Foundations: Artifacts | [`DocumentRevision`](artifacts/configuration_management/memo_configuration_management.md#documentrevision) |
+| Foundations: Artifacts | [`SOUPVersion`](artifacts/configuration_management/memo_configuration_management.md#soupversion) |
 
 ## Requirement
 

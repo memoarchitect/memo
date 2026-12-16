@@ -10,6 +10,10 @@ Artifacts · [Read the guide](../../../reference/areas/artifacts.md)
 - [`ChangeRequest`](#changerequest)
 - [`ConfigurationItem`](#configurationitem)
 - [`ReleaseRecord`](#releaserecord)
+- [`SOUPVersion`](#soupversion)
+- [`DocumentDefinition`](#documentdefinition)
+- [`DocumentRevision`](#documentrevision)
+- [`InDesignHistoryOf`](#indesignhistoryof)
 - [`ReleaseOf`](#releaseof)
 - [`Contains`](#contains)
 - [`Implements`](#implements)
@@ -134,11 +138,13 @@ part def ReleaseRecord :> MemoPart
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `partNumber` | attribute | `String` | `1` | — | [`ReleaseRecord`](memo_configuration_management.md#releaserecord) |
+| `partNumber` | attribute | `String` | `0..1` | — | [`ReleaseRecord`](memo_configuration_management.md#releaserecord) |
 | `revision` | attribute | `String` | `1` | — | [`ReleaseRecord`](memo_configuration_management.md#releaserecord) |
 | `softwareVersion` | attribute | `String` | `0..1` | — | [`ReleaseRecord`](memo_configuration_management.md#releaserecord) |
 | `codeTag` | attribute | `String` | `0..1` | — | [`ReleaseRecord`](memo_configuration_management.md#releaserecord) |
-| `modelCommit` | attribute | `String` | `1` | — | [`ReleaseRecord`](memo_configuration_management.md#releaserecord) |
+| `releaseDate` | attribute | `String` | `0..1` | — | [`ReleaseRecord`](memo_configuration_management.md#releaserecord) |
+| `endOfSupport` | attribute | `String` | `0..1` | — | [`ReleaseRecord`](memo_configuration_management.md#releaserecord) |
+| `modelCommit` | attribute | `String` | `0..1` | — | [`ReleaseRecord`](memo_configuration_management.md#releaserecord) |
 
 ### Inherited MEMO features
 
@@ -156,9 +162,173 @@ part def ReleaseRecord :> MemoPart
 
 
 
+## SOUPVersion
+
+Soupversion definition specializing `ReleaseRecord`.
+
+
+
+```sysml
+part def SOUPVersion :> ReleaseRecord
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`ReleaseRecord`](memo_configuration_management.md#releaserecord) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `checksum` | attribute | `String` | `0..1` | — | [`SOUPVersion`](memo_configuration_management.md#soupversion) |
+| `knownAnomalies` | attribute | `String` | `0..1` | — | [`SOUPVersion`](memo_configuration_management.md#soupversion) |
+
+### Inherited MEMO features
+
+??? info "Show 14 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`ReleaseRecord`](memo_configuration_management.md#releaserecord) |
+    | `revision` | attribute | `String` | `1` | — | [`ReleaseRecord`](memo_configuration_management.md#releaserecord) |
+    | `softwareVersion` | attribute | `String` | `0..1` | — | [`ReleaseRecord`](memo_configuration_management.md#releaserecord) |
+    | `codeTag` | attribute | `String` | `0..1` | — | [`ReleaseRecord`](memo_configuration_management.md#releaserecord) |
+    | `releaseDate` | attribute | `String` | `0..1` | — | [`ReleaseRecord`](memo_configuration_management.md#releaserecord) |
+    | `endOfSupport` | attribute | `String` | `0..1` | — | [`ReleaseRecord`](memo_configuration_management.md#releaserecord) |
+    | `modelCommit` | attribute | `String` | `0..1` | — | [`ReleaseRecord`](memo_configuration_management.md#releaserecord) |
+
+
+
+## DocumentDefinition
+
+Document definition definition specializing `MemoPart`.
+
+
+
+```sysml
+part def DocumentDefinition :> MemoPart
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `documentNumber` | attribute | `String` | `0..1` | — | [`DocumentDefinition`](memo_configuration_management.md#documentdefinition) |
+| `documentKind` | attribute | [`ArtifactKind`](../../core/enumerations/memo_enumerations.md#artifactkind) | `0..1` | — | [`DocumentDefinition`](memo_configuration_management.md#documentdefinition) |
+| `templateId` | attribute | `String` | `0..1` | — | [`DocumentDefinition`](memo_configuration_management.md#documentdefinition) |
+| `author` | attribute | `String` | `0..1` | — | [`DocumentDefinition`](memo_configuration_management.md#documentdefinition) |
+
+### Inherited MEMO features
+
+??? info "Show 9 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+
+
+
+## DocumentRevision
+
+Document revision definition specializing `ReleaseRecord`.
+
+
+
+```sysml
+part def DocumentRevision :> ReleaseRecord
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`ReleaseRecord`](memo_configuration_management.md#releaserecord) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `uri` | attribute | `String` | `0..1` | — | [`DocumentRevision`](memo_configuration_management.md#documentrevision) |
+| `author` | attribute | `String` | `0..1` | — | [`DocumentRevision`](memo_configuration_management.md#documentrevision) |
+| `confidentiality` | attribute | `String` | `0..1` | — | [`DocumentRevision`](memo_configuration_management.md#documentrevision) |
+
+### Inherited MEMO features
+
+??? info "Show 14 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`ReleaseRecord`](memo_configuration_management.md#releaserecord) |
+    | `revision` | attribute | `String` | `1` | — | [`ReleaseRecord`](memo_configuration_management.md#releaserecord) |
+    | `softwareVersion` | attribute | `String` | `0..1` | — | [`ReleaseRecord`](memo_configuration_management.md#releaserecord) |
+    | `codeTag` | attribute | `String` | `0..1` | — | [`ReleaseRecord`](memo_configuration_management.md#releaserecord) |
+    | `releaseDate` | attribute | `String` | `0..1` | — | [`ReleaseRecord`](memo_configuration_management.md#releaserecord) |
+    | `endOfSupport` | attribute | `String` | `0..1` | — | [`ReleaseRecord`](memo_configuration_management.md#releaserecord) |
+    | `modelCommit` | attribute | `String` | `0..1` | — | [`ReleaseRecord`](memo_configuration_management.md#releaserecord) |
+
+
+
+## InDesignHistoryOf
+
+`#InDesignHistoryOf dependency from <document definition> to <system>;` The design history of each release of this system has the document. One definition can be in the design history of several systems.
+
+
+
+```sysml
+metadata def InDesignHistoryOf :> MemoTypedDependency
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | [`MemoTypedDependency`](../../core/relationships/memo_relationships.md#memotypeddependency) |
+
+
+
+
+
+
+
 ## ReleaseOf
 
-`#ReleaseOf dependency from <record> to <item definition>;` The record is a release of this item. One record, one item.
+`#ReleaseOf dependency from <record> to <item definition>;` The record is a release of this item. One record, one item. A SOUP item is a part, because the requirements and failure modes it carries cannot end at a definition, so a record of a SOUP version names that part.
 
 
 
@@ -180,7 +350,7 @@ metadata def ReleaseOf :> MemoTypedDependency
 
 ## Contains
 
-`#Contains dependency from <record> to <record>, <record>;` The release pins these releases: a system of systems version its systems, a system release its components.
+`#Contains dependency from <record> to <record>, <record>;` The release pins these releases: a system of systems version its systems, a system release its components, SOUP versions and document revisions.
 
 
 
@@ -246,7 +416,7 @@ metadata def VerifiedByCase :> MemoTypedDependency
 
 ## AffectsRelease
 
-`#AffectsRelease dependency from <change request> to <record>;` The release a change request is raised against.
+`#AffectsRelease dependency from <change request or defect> to <record>;` The release a change request is raised against, or a defect (a failure cause) is present in.
 
 
 
@@ -591,22 +761,87 @@ Public namespace: `memo::artifacts::configuration_management`. Declared packages
         // `#VerifiedByCase` names the verification cases that validated it.
         part def ReleaseRecord :> MemoPart {
             @MemoIdentity { :>> label = "Release record"; }
-            attribute :>> partNumber : String[1];
+            // Not given for a release the manufacturer did not make (`SOUPVersion`), or not numbered yet.
+            attribute :>> partNumber : String[0..1];
             attribute :>> revision : String[1];
             attribute softwareVersion : String[0..1];
             attribute codeTag : String[0..1];
+            // When the release was made, and when its supplier or manufacturer stops supporting it.
+            attribute releaseDate : String[0..1];
+            attribute endOfSupport : String[0..1];
             // The commit of the model this release was built from. A record cannot hold the hash of the
             // commit that adds it, so it is written after the commit it pins and is always found in a
-            // folder that is not itself pinned (`sos/`).
-            attribute modelCommit : String[1];
+            // folder that is not itself pinned (`sos/`). A planned release has none yet, and a `SOUPVersion` never has.
+            attribute modelCommit : String[0..1];
+        }
+
+        // One version of a SOUP item, as its supplier released it. `revision` is the supplier's version. It is a
+        // release record, so it is `#ReleaseOf` its item and a product release `#Contains` it like any other.
+        //
+        //   part tlsLibrary_3_0 : SOUPVersion { attribute :>> revision = "3.0"; }
+        //   #ReleaseOf dependency from tlsLibrary_3_0 to tlsLibrary;
+        //   #Contains dependency from pumpRelease to tlsLibrary_3_0;
+        //
+        // What does not change from version to version (supplier, license) is on the item, `SOUPSoftwareModule`.
+        part def SOUPVersion :> ReleaseRecord {
+            @MemoIdentity { :>> label = "SOUP version"; }
+            // The hash of the package as received.
+            attribute checksum : String[0..1];
+            // The result of evaluating the supplier's anomaly list for this version.
+            attribute knownAnomalies : String[0..1];
+        }
+
+        // ── Design history: the list of documents, and the documents ────
+        //
+        // A document is held as its definition and its revisions, as a SOUP item is. The definition says the document
+        // is expected: its number, title and kind. It names no revision and holds no content, so a design history lists
+        // a document whether or not MEMO holds it. Each revision is the document itself, as approved.
+        //
+        //   part docRiskPlan : DocumentDefinition {
+        //       @MemoIdentity { :>> label = "Risk management plan"; }
+        //       attribute :>> documentNumber = "DOC-1001";
+        //   }
+        //   #InDesignHistoryOf dependency from docRiskPlan to PumpSystem;
+        //
+        //   part docRiskPlan_B : DocumentRevision {
+        //       attribute :>> revision = "B"; attribute :>> uri = "https://plm.example/DOC-1001/B";
+        //   }
+        //   #ReleaseOf dependency from docRiskPlan_B to docRiskPlan;
+        //   #Contains dependency from relPumpD to docRiskPlan_B;
+        //
+        // The design history of relPumpD is then every document in the design history of PumpSystem, each at the
+        // revision relPumpD contains.
+        part def DocumentDefinition :> MemoPart {
+            @MemoIdentity { :>> label = "Document definition"; }
+            // The number the document is controlled under, in whichever system controls it.
+            attribute documentNumber : String[0..1];
+            attribute documentKind : ArtifactKind[0..1];
+            // What MEMO builds the document from: a document template, or a document written in the project. Left out
+            // for a document that is written and held elsewhere.
+            attribute templateId : String[0..1];
+            // Default author or owner of the document.
+            attribute author : String[0..1];
+        }
+        part def DocumentRevision :> ReleaseRecord {
+            @MemoIdentity { :>> label = "Document revision"; }
+            // Where the approved document is held.
+            attribute uri : String[0..1];
+            // Author of this revision.
+            attribute author : String[0..1];
+            // Handling or confidentiality notice override for this revision.
+            attribute confidentiality : String[0..1];
+        }
+        metadata def InDesignHistoryOf :> MemoTypedDependency {
+            doc /* `#InDesignHistoryOf dependency from <document definition> to <system>;` The design history of each release of this system has the document. One definition can be in the design history of several systems. */
+            @MemoIdentity { :>> label = "In design history of"; }
         }
 
         metadata def ReleaseOf :> MemoTypedDependency {
-            doc /* `#ReleaseOf dependency from <record> to <item definition>;` The record is a release of this item. One record, one item. */
+            doc /* `#ReleaseOf dependency from <record> to <item definition>;` The record is a release of this item. One record, one item. A SOUP item is a part, because the requirements and failure modes it carries cannot end at a definition, so a record of a SOUP version names that part. */
             @MemoIdentity { :>> label = "Release of"; }
         }
         metadata def Contains :> MemoTypedDependency {
-            doc /* `#Contains dependency from <record> to <record>, <record>;` The release pins these releases: a system of systems version its systems, a system release its components. */
+            doc /* `#Contains dependency from <record> to <record>, <record>;` The release pins these releases: a system of systems version its systems, a system release its components, SOUP versions and document revisions. */
             @MemoIdentity { :>> label = "Contains"; }
         }
         metadata def Implements :> MemoTypedDependency {
@@ -618,7 +853,7 @@ Public namespace: `memo::artifacts::configuration_management`. Declared packages
             @MemoIdentity { :>> label = "Verified by case"; }
         }
         metadata def AffectsRelease :> MemoTypedDependency {
-            doc /* `#AffectsRelease dependency from <change request> to <record>;` The release a change request is raised against. */
+            doc /* `#AffectsRelease dependency from <change request or defect> to <record>;` The release a change request is raised against, or a defect (a failure cause) is present in. */
             @MemoIdentity { :>> label = "Affects release"; }
         }
 

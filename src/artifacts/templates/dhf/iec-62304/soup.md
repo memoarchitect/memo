@@ -24,11 +24,34 @@ This document lists all Software of Unknown Provenance (SOUP) components used in
 The complete inventory of SOUP and third-party components in **{{project.product}}**, generated from the model:
 
 ```memo-query
-kind: [SOUPSoftwareModule, OTSSoftwareModule]
+where: kind is SOUPSoftwareModule
 display: table
-columns: name, layer, doc
+columns: name, libraryName, supplier, licenseExpression, packageUrl, integrationKind, complexity, safetyClass, documentationLevel
 sort: name
 empty: "No SOUP components defined. Add SOUPSoftwareModule or OTSSoftwareModule elements to the model."
+```
+
+### 2.1 Versions
+
+Each version of a SOUP component:
+
+```memo-query
+kind: SOUPVersion
+display: table
+columns: name, revision, releaseDate, endOfSupport, status
+sort: name
+empty: "No SOUP version is recorded. Add a SOUPVersion that is #ReleaseOf the component, one per version."
+```
+
+### 2.2 Where It Is Used
+
+```memo-query
+select: relationships
+kind: dependsOnSoup
+display: table
+columns: target, source, source.kind
+sort: target
+empty: "No software item is linked to a SOUP component. Add a DependsOnSoup connection from the software item to the component."
 ```
 
 ---
@@ -38,16 +61,24 @@ empty: "No SOUP components defined. Add SOUPSoftwareModule or OTSSoftwareModule 
 For each SOUP component, the potential impact on device safety must be evaluated.
 
 ```memo-query
-kind: [SOUPSoftwareModule, OTSSoftwareModule]
+where: kind is SOUPSoftwareModule
 display: table
-columns: name, doc
+columns: name, riskAcceptance, anomalyReviewRequired
 sort: name
 empty: "No SOUP components to evaluate."
 ```
 
 ### 3.1 Known Anomalies
 
-_[TODO: For each SOUP component, list known anomalies and assess impact on safety]_
+The result of evaluating the supplier's anomaly list, for each version. A component whose review is not required says why in its risk acceptance:
+
+```memo-query
+kind: SOUPVersion
+display: table
+columns: name, revision, knownAnomalies
+sort: name
+empty: "No SOUP version is recorded."
+```
 
 ---
 
@@ -57,9 +88,19 @@ _[TODO: For each SOUP component, list known anomalies and assess impact on safet
 
 _[TODO: Describe the process for monitoring SOUP components for security patches and updates]_
 
-### 4.2 Version Pinning
+### 4.2 Support
 
-_[TODO: Describe how SOUP versions are pinned in configuration management]_
+```memo-query
+where: kind is SOUPSoftwareModule
+display: table
+columns: name, sourceCodeAvailable, supportPlan
+sort: name
+empty: "No SOUP components defined."
+```
+
+### 4.3 Version Pinning
+
+A product release contains each SOUP version it ships. A new version is a new record, so an earlier product release keeps the version it contained.
 
 ---
 

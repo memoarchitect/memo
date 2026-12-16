@@ -7,10 +7,7 @@ part swGradingModule : SoftwareModule {
 part soupInference : OTSSoftwareModule {
     @MemoIdentity { :>> providedId = "SMD-SOUP-001"; :>> label = "Inference runtime library"; }
     attribute :>> supplier = "third-party OSS";
-    attribute :>> soupClassification = SOUPClassificationKind::classB;
     attribute :>> safetyClass = SafetyClassKind::B;
-    attribute :>> version = "1.14.0";
-    attribute :>> knownAnomalies = "Illustrative: the supplier's published anomaly list was reviewed; none leads to a hazardous situation in this use.";
 }
 
 part svcGrading : CloudService {
@@ -54,6 +51,7 @@ part nodeCloud : ProcessingNode {
 }
 
 dependency swGradingModule to soupInference;
+connection : DependsOnSoup connect component ::> swScreeningApp to soupItem ::> soupInference;
 #refinement dependency svcGrading to swGradingModule;
 allocation : BuildsInto allocate swGradingModule to duContainerImage;
 allocation : DeployedOn allocate cloudContainerRuntime to nodeCloud;

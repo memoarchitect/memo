@@ -125,7 +125,9 @@ package memo_artifacts_standards_traceability {
              * is the existing controlled-artifact type — MEMO does not model a
              * separate Document/DocumentSection family, because
              * ControlledArtifact / ModelOwnedArtifact / MarkdownDocumentSource
-             * already carry version, owner and approval status. Section
+             * already carry version, owner and approval status. The list of
+             * documents a release needs is another matter: DocumentDefinition
+             * (memo_artifacts_configuration_management). Section
              * granularity rides on the link as a reference string rather than
              * as a duplicate element type. */
         attribute sectionReference : String[0..1];
