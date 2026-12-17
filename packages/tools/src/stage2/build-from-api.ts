@@ -783,7 +783,7 @@ class ElementBuilder {
         const documentation = this.api.ownedMembers(owner['@id']).find(m => m['@type'] === 'Documentation');
         const body = documentation?.body;
         if (typeof body !== 'string' || !body.trim()) return undefined;
-        return body.replace(/^\/\*\s*/, '').replace(/\s*\*\/$/, '').replace(/\n\s*\*\s?/g, ' ').replace(/\s*\n\s*/g, ' ').trim();
+        return documentationText(body);
     }
 
     private connectorEnds(connector: ApiElement): ApiElement[] {
@@ -1579,6 +1579,22 @@ class ElementBuilder {
         for (const { node, metaclass } of nodes) this.constraint(node, metaclass, counters);
     }
 
+    /** A constraint input may be a derived value such as the size of a collection. */
+    private constraintInput(member: ApiElement): string | undefined {
+        const value = this.api.ownedRelationships(member['@id']).find(r => r['@type'] === 'FeatureValue');
+        const id = (value?.ownedRelatedElement as { '@id': string }[] | undefined)?.[0]?.['@id'];
+        if (!id || this.api.element(id)?.['@type'] !== 'InvocationExpression') return this.expressionText(id);
+        const [fn] = this.api.related(id, ['Membership'], 'memberElement');
+        const name = fn && this.api.qualifiedName(fn['@id']);
+        const args = this.api.ownedRelationships(id).filter(r => r['@type'] === 'ParameterMembership').map(r => {
+            const arg = (r.ownedRelatedElement as { '@id': string }[] | undefined)?.[0]?.['@id'];
+            const parameter = arg && this.api.element(arg);
+            return parameter ? this.constraintInput(parameter) : undefined;
+        });
+        if (name && !args.includes(undefined)) return `${name}(${args.join(', ')})`;
+        return undefined;
+    }
+
     private constraint(node: ApiElement, metaclass: string, counters: Map<string, number>): void {
         // `assume X;` and `require X;` name a requirement that already exists: that is the `assumes` / `requires`
         // edge, not a second constraint, and the requirement it names is the element.
@@ -1604,11 +1620,24 @@ class ElementBuilder {
         const result = this.api.ownedRelationships(node['@id']).find(r => r['@type'] === 'ResultExpressionMembership');
         const expression = this.expressionText(((result?.ownedRelatedElement as { '@id': string }[] | undefined) ?? [])[0]?.['@id']);
         const attributes: Record<string, string> = { constraintRole: role };
+        // Keep the reference separate from an inline expression. The definition's
+        // formal parameters only acquire values in the context of this usage.
+        const types = this.api.types(node['@id']).filter(t => t['@type'] === 'ConstraintDefinition');
+        const typeId = types.length === 1 ? this.api.qualifiedName(types[0]['@id']) : undefined;
+        const inputs: Record<string, string> = {};
+        if (typeId) {
+            for (const member of this.api.ownedMembers(node['@id'])) {
+                const name = this.api.name(member['@id']);
+                const text = this.constraintInput(member);
+                if (name && text !== undefined) inputs[name] = text;
+            }
+        }
         if (expression !== undefined) attributes.expression = expression;
         if (!declared) attributes.positional = 'true';
         const owner = ownerId ? this.elements.get(ownerId) : undefined;
         this.define({
             id, shortName, name: displayNameOf(this.attributes(node), shortName), kind: metaclass, construct: 'constraint',
+            ...(typeId && { constraintDefinition: { id: typeId, inputs } }),
             layer: owner?.layer ?? resolveLayerFromPath(this.file(node)),
             file: this.file(node), package: packageName || undefined, attributes, doc: this.doc(node),
             isDefinition: metaclass === 'ConstraintDefinition' ? true : undefined, owner: ownerId,
@@ -1671,4 +1700,19 @@ function renderNumber(value: number, rational: boolean): string {
     if (rational && Number.isInteger(value)) return `${value}.0`;
     const plain = value.toLocaleString('en-US', { useGrouping: false, maximumFractionDigits: 20 });
     return plain;
+}
+
+/** Strip only comment delimiters and shared source indentation. Paragraphs,
+ * Markdown lists, code and section boundaries belong to the documentation. */
+export function documentationText(body: string): string {
+    const lines = body.replace(/^\s*\/\* ?/, '').replace(/\*\/\s*$/, '').replace(/\r\n?/g, '\n').split('\n');
+    const first = lines.shift()!.trim();
+    const content = lines.filter(line => line.trim());
+    const margin = content.reduce((n, line) => Math.min(n, line.search(/\S/)), Infinity);
+    const decorated = content.some(line => line.trim() === '*') &&
+        content.every(line => /^\s*\*(?:\s|$)/.test(line));
+    return [first, ...lines.map(line => {
+        const text = line.slice(margin);
+        return decorated ? text.replace(/^\* ?/, '') : text;
+    })].join('\n').trim();
 }

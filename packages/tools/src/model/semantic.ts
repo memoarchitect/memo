@@ -106,6 +106,8 @@ export interface MemoElement {
      * override, and from `id`, which is for identity alone.
      */
     shortName?: string;
+    /** Resolved type and authored input values of a typed SysML constraint usage. */
+    constraintDefinition?: { id: string; inputs: Record<string, string> };
     /** Stable short ID for deep-linking, e.g. "SW-REQ-4291" (set by builder) */
     shortId?: string;
     /**
