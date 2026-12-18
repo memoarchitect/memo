@@ -31,6 +31,7 @@ const SOURCE = `package seeded_flow {
         attribute :>> maxAgeMs = 50.0;
     }
     item def Threshold specializes DataItem;
+    item def Annotation specializes DataItem;
 
     item def PoseStampedMsg specializes MessagingMessage {
         attribute stampNs : Integer;
@@ -61,11 +62,25 @@ const SOURCE = `package seeded_flow {
     action alarm : Alarm;
     flow sampleTracking : FunctionalTransfer from acquire.sample.trackingData to compensate.trackingData;
 
+    // A decomposition tree: where a function sits in it has no bearing on the data flow.
+    action device : SystemFunction {
+        action sense : SystemFunction {
+            action annotate : SystemFunction { out item note : Annotation; }
+        }
+        action present : SystemFunction {
+            action show : SystemFunction { in item note : Annotation; }
+        }
+    }
+
     part host : LogicalComponent;
     part display : LogicalComponent;
     allocate acquire to host;
     allocate compensate to host;
     allocate draw to display;
+    // One box holds both ends, in another layer: it does not carry the hop between host and display.
+    part box : PhysicalComponent;
+    allocate compensate to box;
+    allocate draw to box;
 
     action backwards : FunctionalFlow {
         action measure : Acquire;
@@ -139,6 +154,8 @@ describe.runIf(compilerConfigured && examplesPresent)('the data flow of a compil
             expect(link('draw')).toEqual(['compensate.compensated']);
             // A route's steps are their own context: the step that compensates is fed by the route's own step.
             expect(link('backwards::correct')).toEqual(['measure.sample.trackingData']);
+            // Functions in different branches of a decomposition tree link like any others.
+            expect(link('device::present::show')).toEqual(['annotate.note']);
             expect(flow.pathsTo(`${P}SensorSample`, `${P}Pose`)).toEqual([['trackingData', 'tipPose']]);
             expect(flow.conforms(`${P}CompensatedTracking`, `${P}TrackingData`)).toBe(true);
             expect(flow.conforms(`${P}TrackingData`, `${P}CompensatedTracking`)).toBe(false);

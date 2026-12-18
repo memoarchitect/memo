@@ -41,16 +41,27 @@ export function validateDataFlow(model: MemoModel): Violation[] {
     }
 
     // CR-ONT-134: a link worked out from types crosses parts, and no link between those parts can carry it.
+    // Judged layer by layer: two functions allocated to one system and to two nodes of it cross between the nodes,
+    // and the shared system does not carry that.
     const allocations = allocationsOf(model);
+    const byLayer = (fn: string) => {
+        const layers = new Map<string, string[]>();
+        for (const part of allocations.get(fn) ?? []) {
+            const layer = model.elements.get(part)?.layer ?? 'unknown';
+            layers.set(layer, [...(layers.get(layer) ?? []), part]);
+        }
+        return layers;
+    };
     for (const link of flow.links) {
         if (link.relationship || !own(link.target.function)) continue;
-        const from = [...(allocations.get(link.source.function) ?? [])];
-        const to = [...(allocations.get(link.target.function) ?? [])];
-        if (!from.length || !to.length || from.some(part => to.includes(part))) continue;
-        const carried = from.some(a => to.some(b => linksBetween(model, a, b).length > 0));
-        if (carried) continue;
-        out.push(finding('CR-ONT-134', 'warning', model.elements.get(link.target.function), link.target.function,
-            `${name(link.source.function)} on ${from.map(name).join(', ')} gives ${typeName(link.target.type)} to ${name(link.target.function)} on ${to.map(name).join(', ')}, and no interface or connection between those parts carries it`));
+        const toLayers = byLayer(link.target.function);
+        for (const [layer, from] of byLayer(link.source.function)) {
+            const to = toLayers.get(layer);
+            if (!to || from.some(part => to.includes(part))) continue;
+            if (from.some(a => to.some(b => linksBetween(model, a, b).length > 0))) continue;
+            out.push(finding('CR-ONT-134', 'warning', model.elements.get(link.target.function), link.target.function,
+                `${name(link.source.function)} on ${from.map(name).join(', ')} gives ${typeName(link.target.type)} to ${name(link.target.function)} on ${to.map(name).join(', ')}, and no interface or connection between those parts carries it`));
+        }
     }
 
     // CR-ONT-135: a step ordered before the step that gives it its data.

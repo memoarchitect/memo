@@ -8,13 +8,17 @@
  * candidates and no written flow is ambiguous. A written flow always wins, and it may start or end inside a
  * part (`flow from acquire.sample.trackingData to compensate.trackingData`).
  *
- * Links are worked out among functions in one context: the steps of one action (a functional flow, or any
- * action that owns steps), or the functions declared outside any action. A route's steps are a closed world;
- * functions declared at package level are the model's data flow.
+ * Links are worked out among functions in one context: the steps of one route (a functional flow or an
+ * operative scenario), or every function outside any route. A route's steps are a closed world. How the other
+ * functions are organized has no bearing: a function nested deep in a decomposition tree feeds and is fed by
+ * any function anywhere else in the tree, or outside it.
  *
  * Read by the data-flow rules (CR-ONT-132..137) and by tools that show the data flow.
  */
 import type { MemoElement, MemoModel, MemoRelationship } from './semantic.js';
+
+/** Kinds whose steps are a closed world: their own context for working links out. */
+const ROUTE_KINDS = new Set(['FunctionalFlow', 'OperativeScenario']);
 
 /** One end of a data link: a function's parameter, and the path into it. */
 export interface FlowEnd {
@@ -138,7 +142,18 @@ export function dataFlow(model: MemoModel): DataFlow {
     };
     const functions = [...model.elements.values()].filter(el => el.construct === 'action' && !el.isDefinition);
     const params = new Map(functions.map(f => [f.id, paramsOf(f)]));
-    const contextOf = (f: MemoElement) => f.parentAction ?? '';
+    // The nearest route that holds a function; '' for a function in no route, whatever tree it sits in.
+    const isRoute = (action: MemoElement) => [action.kind, action.typedBy, ...(action.typedBy ? ancestorsOf(action.typedBy) : [])]
+        .some(id => id !== undefined && ROUTE_KINDS.has(id.split('::').pop()!));
+    const contextOf = (f: MemoElement): string => {
+        const seen = new Set<string>();
+        for (let id = f.parentAction; id && !seen.has(id); id = model.elements.get(id)?.parentAction) {
+            seen.add(id);
+            const parent = model.elements.get(id);
+            if (parent && isRoute(parent)) return id;
+        }
+        return '';
+    };
 
     // ─── Written flows ──────────────────────────────────────────────────────
     const links: DataLink[] = [];
