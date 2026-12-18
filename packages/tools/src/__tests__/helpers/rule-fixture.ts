@@ -2,35 +2,24 @@
 //
 // The temperature-alarm example copied to a temporary folder with one fixture
 // file added, validated through the CLI, so a rule can be shown to fire on what
-// the fixture breaks and on nothing it places. One entry per compiler that is
-// configured (`MEMO_SYSIDE_PYTHON`, or the pinned OpenSysML); none configured,
-// no entries, and the tests that use them are not declared.
+// the fixture breaks and on nothing it places.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { EXAMPLES, openSysMLFlags, openSysMLUnderTest } from '../../testing/compile-source.js';
-import { resolveSysmlToolkitWasmDir } from '../../toolchain/providers/sysml-toolkit.js';
+import { EXAMPLES } from '../../testing/compile-source.js';
 
 const example = join(EXAMPLES, 'temperature-alarm');
 const cli = resolve(__dirname, '../../../lib/bin/memo.js');
-const python = process.env.MEMO_SYSIDE_PYTHON;
 
 export interface RuleReport {
     violations: { ruleId: string; elementId: string }[];
     ruleResults?: Record<string, { subjects: number; failed: number }>;
 }
 
-const sysmlToolkitWasm = resolveSysmlToolkitWasmDir({ modelName: 'test' });
-
-/** The compilers configured for this run, each with the flags that select it. */
-export const rulesCompilers: { name: string; flags: string[] }[] = existsSync(example) ? [
-    ...(python ? [{ name: 'SysIDE', flags: ['--toolchain.compiler=syside', `--toolchain.syside.python=${python}`] }] : []),
-    ...(openSysMLUnderTest ? [{ name: 'OpenSysML', flags: openSysMLFlags(openSysMLUnderTest) }] : []),
-    ...(!python && !openSysMLUnderTest && sysmlToolkitWasm ? [{ name: 'sysml-toolkit', flags: ['--toolchain.compiler=sysml-toolkit'] }] : []),
-] : [];
+export const rulesCompilers = [{ name: process.env.MEMO_TOOLCHAIN_COMPILER!, flags: [`--toolchain.compiler=${process.env.MEMO_TOOLCHAIN_COMPILER}`] }];
 
 /** The example with `fixture` written as `model/catalog/<name>.sysml`, validated; the report's violations and rule counts. */
 export function validateWithFixture(name: string, fixture: string, flags: string[]): RuleReport {

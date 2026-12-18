@@ -1,17 +1,16 @@
 // ─── Which rules enforce which clauses ───────────────────────────────────────
 //
-// The coverage computation always runs. With a compiler configured
-// (`MEMO_SYSIDE_PYTHON`; `OPENSYSML_BINARY`, and `MEMO_OPENSYSML_CLIENT` only to override the pinned client) the
+// The coverage computation always runs. The
 // commands run on a copy of temperature-alarm and report what the ontology
 // states: 41 medical-device rules, 34 of them tracing to a clause
 // (plans/memo-rules-domain-trace-and-editor.md).
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { cpSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { EXAMPLES, openSysMLFlags, openSysMLUnderTest } from '../testing/compile-source.js';
+import { EXAMPLES } from '../testing/compile-source.js';
 import { describe, expect, it } from 'vitest';
 import { computeRuleClauseCoverage, clauseLabel, type ClauseFact } from '../validator/rule-clauses.js';
 
@@ -72,8 +71,6 @@ describe('clauseLabel', () => {
 
 const example = join(EXAMPLES, 'temperature-alarm');
 const cli = resolve(__dirname, '../../lib/bin/memo.js');
-const python = process.env.MEMO_SYSIDE_PYTHON;
-const opensysml = openSysMLUnderTest;
 
 function run(root: string, args: string[], flags: string[]): string {
     return execFileSync(process.execPath, [cli, ...args, ...flags], { cwd: root, encoding: 'utf8', env: process.env });
@@ -112,7 +109,4 @@ function integration(name: string, flags: string[]): void {
     });
 }
 
-if (python && existsSync(example)) integration('SysIDE', ['--toolchain.compiler=syside', `--toolchain.syside.python=${python}`]);
-if (opensysml && existsSync(example)) {
-    integration('OpenSysML', openSysMLFlags(opensysml));
-}
+integration(process.env.MEMO_TOOLCHAIN_COMPILER!, [`--toolchain.compiler=${process.env.MEMO_TOOLCHAIN_COMPILER}`]);

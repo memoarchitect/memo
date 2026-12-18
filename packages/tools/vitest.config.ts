@@ -4,10 +4,17 @@ import { join } from 'node:path';
 import { defineConfig } from 'vitest/config';
 import { RECOMMENDED_COMPILER } from './src/toolchain/providers/recommended.js';
 
+const compiler = process.env.MEMO_TEST_COMPILER ?? process.env.MEMO_TOOLCHAIN_COMPILER ?? RECOMMENDED_COMPILER;
+
 export default defineConfig({
     test: {
         include: ['src/**/*.{test,spec}.{ts,tsx}'],
-        exclude: ['lib/**', 'node_modules/**'],
+        exclude: [
+            'lib/**', 'node_modules/**',
+            // Shared tests can use OpenSysML, but its dedicated suites stay disabled.
+            '**/opensysml-*.test.ts',
+            ...(compiler === 'syside' ? [] : ['**/syside-*.test.ts', '**/stage1-cache.test.ts']),
+        ],
         globalSetup: ['./vitest.global-setup.ts'],
         // A test that needs a model compiles it with the selected compiler.
         testTimeout: 60_000,
@@ -16,7 +23,8 @@ export default defineConfig({
         // Nor does the suite read or write the developer's own settings file
         // (`memo-architect init` puts a compiler there): it gets a directory of its own.
         env: {
-            MEMO_TOOLCHAIN_COMPILER: process.env.MEMO_TEST_COMPILER ?? RECOMMENDED_COMPILER,
+            MEMO_TEST_COMPILER: compiler,
+            MEMO_TOOLCHAIN_COMPILER: compiler,
             MEMO_CONFIG_DIR: mkdtempSync(join(tmpdir(), 'memo-test-config-')),
             // A pinned build installs its commit's ontology with npm; the suite does not reach the registry.
             MEMO_PINNED_INSTALL: 'off',

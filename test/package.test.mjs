@@ -662,6 +662,21 @@ test('npm pack includes all content and no JavaScript', () => {
     env: { ...process.env, npm_config_cache: join(tmpdir(), 'memo-ontology-npm-cache') },
   }));
   const files = pack.files.map(({ path }) => path);
+  for (const example of readdirSync(join(root, 'examples'), { withFileTypes: true })) {
+    if (!example.isDirectory() || example.name.startsWith('.')) continue;
+    const base = `examples/${example.name}`;
+    const books = files.filter(path => path.startsWith(`${base}/dashboards/viewpoint-book-`) && path.endsWith('.md'));
+    assert.ok(books.length, `${base} needs a packaged book`);
+    for (const path of books) {
+      const book = JSON.parse(read(path).match(/^viewpoint-book: (.+)$/m)?.[1] ?? 'null');
+      assert.ok(book?.systemId && book.chapters?.length, `${path} needs a system and chapters`);
+      for (const chapter of book.chapters) {
+        const sections = book.sections[chapter];
+        assert.ok(sections?.length, `${path} has no sections for ${chapter}`);
+        assert.ok(sections.every(id => typeof id === 'string' && id.trim()), `${path} needs explicit view IDs`);
+      }
+    }
+  }
   for (const expected of [
     'memo.manifest.yaml',
     'ontology/memo.package.yaml',

@@ -3,13 +3,11 @@
 // The examples carry no ChangeRequest, no SOUP-with-gaps and no software item
 // without units, so a rule over them runs on nothing there. This puts one of
 // each, flawed and sound, in a copy of temperature-alarm and reads what
-// `memo validate` reports. With a compiler configured (`MEMO_SYSIDE_PYTHON`;
-// `OPENSYSML_BINARY`, and `MEMO_OPENSYSML_CLIENT` only to override the pinned client).
+// `memo validate` reports.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { openSysMLFlags, openSysMLUnderTest } from '../testing/compile-source.js';
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -17,8 +15,6 @@ import { describe, expect, it } from 'vitest';
 import { EXAMPLES } from '../testing/compile-source.js';
 const example = join(EXAMPLES, 'temperature-alarm');
 const cli = resolve(__dirname, '../../lib/bin/memo.js');
-const python = process.env.MEMO_SYSIDE_PYTHON;
-const opensysml = openSysMLUnderTest;
 
 const MODEL = `package org_lifecycle {
     private import ScalarValues::*;
@@ -138,9 +134,9 @@ function run(root: string, args: string[], flags: string[]): string {
     }
 }
 
-function clauseRules(name: string, flags: string[], available: boolean): void {
+function clauseRules(name: string, flags: string[]): void {
     // Always registered: without a configured compiler it reports as skipped, not as an empty file.
-    describe.runIf(available)(`the clause rules, through ${name}`, () => {
+    describe(`the clause rules, through ${name}`, () => {
         it('flag what is missing and not what is there', () => {
             const root = realpathSync(mkdtempSync(join(tmpdir(), 'memo-clause-rules-')));
             try {
@@ -184,5 +180,4 @@ function clauseRules(name: string, flags: string[], available: boolean): void {
     });
 }
 
-clauseRules('SysIDE', ['--toolchain.compiler=syside', `--toolchain.syside.python=${python}`], Boolean(python) && existsSync(example));
-clauseRules('OpenSysML', opensysml ? openSysMLFlags(opensysml) : [], Boolean(opensysml) && existsSync(example));
+clauseRules(process.env.MEMO_TOOLCHAIN_COMPILER!, [`--toolchain.compiler=${process.env.MEMO_TOOLCHAIN_COMPILER}`]);

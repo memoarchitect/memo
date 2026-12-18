@@ -6,9 +6,7 @@ describe('which validators fail `memo toolchain check` on a warning', () => {
         expect(warningsFail('syside')).toBe(true);
     });
 
-    // OpenSysML's `name-conflict` warning fires on every recursive `expose X::**` over a tree with repeated member
-    // names, which the sample views need; its own verdict is "no errors".
-    it('reports OpenSysML warnings without failing on them', () => {
-        expect(warningsFail('opensysml')).toBe(false);
+    it('reports SysML Toolkit warnings without failing on them', () => {
+        expect(warningsFail('sysml-toolkit')).toBe(false);
     });
 });

@@ -12,7 +12,7 @@
 // Two ✗ items of §1 have no rule, on purpose: gripperDrive created under the
 // wrong parent is a step to undo, not a state of the model, and a physical port
 // with no connector or pins waits on gap G7.
-// With a compiler configured (`MEMO_SYSIDE_PYTHON`, or the pinned OpenSysML).
+//
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { describe, expect, it } from 'vitest';

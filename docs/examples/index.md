@@ -6,6 +6,11 @@ In Architect, open the example project and choose **Books**. Each focused exampl
 
 Keep the example's `dashboards/` folder when copying it. The book records the system and selected view IDs. The definitions and diagrams remain in `model/`.
 
+For a quick check, open `examples/temperature-alarm` in Architect. Choose
+**Books → Temperature alarm overview**. The book's `systemId` selects the
+system, `chapters` orders the viewpoints, and `sections` lists each chapter's
+view IDs. If a section is missing, compare those IDs with the model declarations.
+
 | Example | What to study |
 | --- | --- |
 | [Temperature alarm](temperature-alarm.md) | An alarm task connected to its detection function, risk control and verification |

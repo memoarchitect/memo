@@ -46,7 +46,7 @@ describe('role resolution', () => {
         expect(() => effective.packager).toThrow(/Set toolchain\.packager/);
     });
 
-    it('defaults to sysml-toolkit where it is installed, else SysIDE Pro, else OpenSysML, unasked', () => {
+    it('selects the first available compiler in priority order', () => {
         const probed: string[] = [];
         const stub = (id: string, role: 'validator' | 'lowering', available: boolean) => ({
             id, role, capabilities: [],
@@ -79,9 +79,9 @@ describe('role resolution', () => {
 
     it('reads toolchain.compiler as the stage 1 compiler: validator and lowering together', () => {
         const registry = createDefaultRegistry();
-        const effective = resolveToolchain(config({ compiler: 'opensysml' }), registry);
-        expect(effective.validator).toBe('opensysml');
-        expect(effective.lowering).toBe('opensysml');
+        const effective = resolveToolchain(config({ compiler: 'sysml-toolkit' }), registry);
+        expect(effective.validator).toBe('sysml-toolkit');
+        expect(effective.lowering).toBe('sysml-toolkit');
         // It never meant packaging, so packaging is still unset.
         expect(() => effective.packager).toThrow(ToolchainNotConfiguredError);
         expect(effective.deprecations).toEqual([]);

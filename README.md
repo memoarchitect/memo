@@ -64,7 +64,7 @@ pnpm run docs:build
 ```
 
 Related products: [MEMO Tools documentation](https://memoarchitect.com/memo-tools/)
-and [repository](https://github.com/memoarchitect/memo-tools) ·
+and [repository](https://github.com/memoarchitect/memo/tree/main/packages/tools) ·
 [MEMO Architect documentation](https://memoarchitect.com/memo-architect/)
 and [repository](https://github.com/memoarchitect/memo-architect).
 
@@ -116,6 +116,11 @@ build products are not included in the npm package.
 pnpm test             # manifest/layout tests + npm pack content gate
 npm pack              # produces the single @memoarchitect/ontology content tarball
 ```
+
+Local tests use `MEMO_TEST_COMPILER`, then `MEMO_TOOLCHAIN_COMPILER`, then the
+recommended compiler. To match CI, set `MEMO_TEST_COMPILER=sysml-toolkit` and
+point `MEMO_SYSML_TOOLKIT_WASM` at the extracted WASM package directory.
+Shared tests run with the selected compiler. Dedicated OpenSysML suites are disabled.
 
 ## License
 

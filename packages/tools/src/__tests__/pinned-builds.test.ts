@@ -110,7 +110,7 @@ describe.runIf(compilerConfigured && examplesPresent)('pinned builds (T5)', () =
     }, 180_000);
 
     const memo = (args: string[]) => {
-        const run = spawnSync(process.execPath, [cli, ...args, `--toolchain.compiler=${process.env.MEMO_TEST_COMPILER ?? 'syside'}`], { cwd: repo.root, encoding: 'utf8', env: process.env });
+        const run = spawnSync(process.execPath, [cli, ...args, `--toolchain.compiler=${process.env.MEMO_TOOLCHAIN_COMPILER}`], { cwd: repo.root, encoding: 'utf8', env: process.env });
         return { code: run.status, out: `${run.stdout}${run.stderr}` };
     };
 

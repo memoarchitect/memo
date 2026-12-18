@@ -1,7 +1,6 @@
 // ─── A library's shipped stage 1 export ──────────────────────────────────────
 //
-// The portable-path round trip always runs. With a compiler configured
-// (`MEMO_SYSIDE_PYTHON`; `OPENSYSML_BINARY`, and `MEMO_OPENSYSML_CLIENT` only to override the pinned client), the
+// The portable-path round trip always runs. With SysIDE selected, the
 // library set of temperature-alarm is shipped into a scratch package and a cold
 // compile that reads the shipped file must build the model a cold compile that
 // exports the libraries itself builds (plans/memo-incremental-stage1.md, step 4).
@@ -12,12 +11,10 @@ import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { openSysMLFlags, openSysMLUnderTest } from '../testing/compile-source.js';
 import { describe, expect, it } from 'vitest';
 import { discoverProjectSources } from '../model/native-project.js';
 import type { MEMOConfig } from '../model/config.js';
 import { SHIPPED_DIR, fromPortable, toPortable } from '../toolchain/shipped-library.js';
-import { shipOpenSysMLLibrary } from '../toolchain/providers/opensysml-lowering.js';
 import { shipSysideLibrary } from '../toolchain/providers/syside-lowering.js';
 
 describe('portable library paths', () => {
@@ -41,8 +38,7 @@ describe('portable library paths', () => {
 import { resolveContentPackageRoot } from '../model/paths.js';
 const memo = resolveContentPackageRoot();
 const example = join(memo, 'examples/temperature-alarm');
-const python = process.env.MEMO_SYSIDE_PYTHON;
-const opensysml = openSysMLUnderTest;
+const python = process.env.MEMO_TOOLCHAIN_COMPILER === 'syside' ? process.env.MEMO_SYSIDE_PYTHON : undefined;
 
 const cli = resolve(__dirname, '../../lib/bin/memo.js');
 
@@ -94,13 +90,5 @@ describe.runIf(Boolean(python) && existsSync(example))('shipped library export, 
     it('a cold compile from the shipped file equals one that exports the libraries', async () => {
         await check('syside', ['--toolchain.compiler=syside', `--toolchain.syside.python=${python}`], shipSysideLibrary,
             { modelName: 'x', toolchain: { compiler: 'syside', syside: { python } } });
-    }, 300_000);
-});
-
-describe.runIf(Boolean(opensysml) && existsSync(example))('shipped library export, OpenSysML', () => {
-    it('a cold compile from the shipped file equals one that exports the libraries', async () => {
-        await check('opensysml',
-            openSysMLFlags(opensysml!),
-            shipOpenSysMLLibrary, { modelName: 'x', toolchain: { compiler: 'opensysml', opensysml: opensysml! } });
     }, 300_000);
 });

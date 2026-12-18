@@ -5,8 +5,7 @@
 // deliberate defect per rule; KEPT is the same model with every defect fixed.
 // A rule must flag exactly its defect in BROKEN and nothing in KEPT. Only the
 // fixture's own elements are read: the example the fixture is added to has
-// findings of its own. With a compiler configured (`MEMO_SYSIDE_PYTHON`, or
-// the pinned OpenSysML).
+// findings of its own.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { describe, expect, it } from 'vitest';
