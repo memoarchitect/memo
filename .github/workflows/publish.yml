@@ -3,11 +3,22 @@
 # both @memoarchitect/ontology and @memoarchitect/tools), so no npm token is stored here.
 name: Publish
 
-# The tests run on every merge. The publish job starts only when VERSION has changed since the last release, which is
+# The tests run on every merge that changes code or package content. The publish job starts only when VERSION has changed since the last release, which is
 # when npm does not have it yet, so a release whose tests failed is published by the merge that fixes them.
+# A merge that changes only the README or the documentation site neither tests nor publishes: docs.yml deploys it.
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "README.md"
+      - "packages/tools/README.md"
+      - "docs/**"
+      - "overrides/**"
+      - "mkdocs.yml"
+      - "sysml_highlight.py"
+      - "pyproject.toml"
+      - "pdm.lock"
+      - ".github/workflows/docs.yml"
   workflow_dispatch:
 
 permissions:

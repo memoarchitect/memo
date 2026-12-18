@@ -14,7 +14,28 @@ env:
   SYSML_TOOLKIT_VERSION: 0.13.1
 
 jobs:
+  # `test` is a required check, so the workflow must always run. A change to the README or to the documentation
+  # site only skips the job, and GitHub reports a job skipped by its condition as passed.
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: diff
+        run: |
+          docs_only='^(README\.md|packages/tools/README\.md|docs/|overrides/|mkdocs\.yml|sysml_highlight\.py|pyproject\.toml|pdm\.lock|\.github/workflows/docs\.yml)'
+          code=false
+          git diff --name-only "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}" \
+            | grep -Ev "$docs_only" | grep -q . && code=true
+          echo "Code or package files changed: $code"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+
   test:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
