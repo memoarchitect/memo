@@ -151,6 +151,9 @@ describe.runIf(compilerConfigured && examplesPresent)('the data flow of a compil
             const link = (target: string) => flow.links.filter(l => l.target.function === `${P}${target}`)
                 .map(l => `${l.source.function.split('::').pop()}.${[l.source.parameter, ...l.source.path].join('.')}${l.relationship ? ' (written)' : ''}`);
             expect(link('compensate')).toEqual(['acquire.sample.trackingData (written)']);
+            // A written flow out of a part still names the whole parameter it comes from.
+            const written = flow.links.find(l => l.target.function === `${P}compensate`)!;
+            expect(written.source).toMatchObject({ path: ['trackingData'], parameterType: `${P}SensorSample` });
             expect(link('draw')).toEqual(['compensate.compensated']);
             // A route's steps are their own context: the step that compensates is fed by the route's own step.
             expect(link('backwards::correct')).toEqual(['measure.sample.trackingData']);

@@ -29,6 +29,8 @@ export interface FlowEnd {
     path: string[];
     /** The definition the end carries, by qualified name when it resolves, else as written. */
     type: string;
+    /** The definition of the whole parameter, before the path: `type` itself when the path is empty. */
+    parameterType: string;
 }
 
 export interface DataLink {
@@ -165,7 +167,8 @@ export function dataFlow(model: MemoModel): DataFlow {
         if (!param) return undefined;
         let type = param.type;
         for (const name of steps.slice(1)) type = partsOf(type).find(p => p.name === name)?.type ?? type;
-        return { function: fn, parameter: param.name, path: steps.slice(1), type: rel.flowItem && steps.length === 1 ? resolve(rel.flowItem, fn) : type };
+        const carried = rel.flowItem && steps.length === 1 ? resolve(rel.flowItem, fn) : type;
+        return { function: fn, parameter: param.name, path: steps.slice(1), type: carried, parameterType: steps.length === 1 ? carried : param.type };
     };
     for (const rel of model.relationships) {
         if (rel.type !== 'flow' || !params.has(rel.sourceId) || !params.has(rel.targetId)) continue;
@@ -184,11 +187,11 @@ export function dataFlow(model: MemoModel): DataFlow {
         const outputs = members.flatMap(f => params.get(f.id)!.filter(p => p.direction === 'out').map(p => ({ f, p })));
         for (const consumer of members) for (const input of params.get(consumer.id)!.filter(p => p.direction === 'in')) {
             if (written.has(`${consumer.id}|${input.name}`)) continue;
-            const target: FlowEnd = { function: consumer.id, parameter: input.name, path: [], type: input.type };
+            const target: FlowEnd = { function: consumer.id, parameter: input.name, path: [], type: input.type, parameterType: input.type };
             const producers: FlowEnd[] = [];
             for (const { f, p } of outputs) {
                 if (f.id === consumer.id) continue;
-                for (const path of pathsTo(p.type, input.type)) producers.push({ function: f.id, parameter: p.name, path, type: input.type });
+                for (const path of pathsTo(p.type, input.type)) producers.push({ function: f.id, parameter: p.name, path, type: input.type, parameterType: p.type });
             }
             if (producers.length === 1) links.push({ source: producers[0], target });
             else if (producers.length > 1) ambiguous.push({ input: target, producers });
