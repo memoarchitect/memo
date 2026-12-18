@@ -54,6 +54,51 @@ describe('model constraints', () => {
     });
 });
 
+// An item's constraints are written once on the item, usually typed by a constraint definition whose inputs the
+// item binds; a function's constraints name its item parameters. Neither may read a declared-but-unvalued attribute
+// as a value, and neither may be skipped.
+describe('item and parameter constraints', () => {
+    const definition = element({ id: 'p::Positive', shortName: 'Positive', name: 'Positive', construct: 'constraint', isDefinition: true, package: 'p',
+        attributes: { constraintRole: 'constraint', expression: 'w > 0 and w <= 1920' } });
+    const frame = (columns: string) => element({ id: 'p::Frame', shortName: 'Frame', name: 'Frame', kind: 'DataItem', construct: 'item', isDefinition: true, package: 'p', attributes: { columns } });
+    const typed = element({ id: 'p::Frame::size', shortName: 'size', name: 'size', construct: 'constraint', package: 'p', owner: 'p::Frame',
+        attributes: { constraintRole: 'assert' }, constraintDefinition: { id: 'p::Positive', inputs: { w: 'columns' } } } as Partial<MemoElement>);
+
+    it('evaluates a constraint typed by a definition with the inputs its usage binds', () => {
+        expect(validateModelConstraints(model([definition, frame('640'), typed]))).toEqual([]);
+        const [v] = validateModelConstraints(model([definition, frame('0'), typed]));
+        expect(v).toMatchObject({ severity: 'error', elementId: 'p::Frame' });
+    });
+
+    it('reports an attribute declared without a value as not evaluated, never as failed', () => {
+        const [v] = validateModelConstraints(model([definition, frame('<Integer>'), typed]));
+        expect(v).toMatchObject({ severity: 'info' });
+        expect(v.description).toMatch(/not evaluated.*has no value/);
+    });
+
+    it('judges a form that gives its own value against the constraint its item asserts', () => {
+        const form = (columns?: string) => element({ id: 'p::WideFrame', shortName: 'WideFrame', name: 'WideFrame', kind: 'Frame', construct: 'item', isDefinition: true, package: 'p',
+            attributes: columns === undefined ? {} : { columns } });
+        // The form inherits the item's unvalued attribute: judged once, on the item, not again on the form.
+        expect(validateModelConstraints(model([definition, frame('<Integer>'), form(), typed])).map(v => v.elementId)).toEqual(['p::Frame']);
+        // The form redefines it out of range: the item's constraint fails against the form.
+        const found = validateModelConstraints(model([definition, frame('<Integer>'), form('4000'), typed]));
+        expect(found.find(v => v.elementId === 'p::WideFrame')).toMatchObject({ severity: 'error' });
+        expect(found.find(v => v.elementId === 'p::WideFrame')?.description).toContain('inherited from Frame');
+        expect(validateModelConstraints(model([definition, frame('<Integer>'), form('800'), typed])).map(v => v.elementId)).toEqual(['p::Frame']);
+    });
+
+    it('does not evaluate a function constraint over its parameters, which hold values only in a run', () => {
+        const step = element({ id: 'p::flow::shrink', shortName: 'shrink', name: 'shrink', construct: 'action', package: 'p',
+            parameters: [{ name: 'original', direction: 'in', type: 'Frame' }, { name: 'reduced', direction: 'out', type: 'Frame' }] } as Partial<MemoElement>);
+        const keeps = element({ id: 'p::flow::shrink::keeps', shortName: 'keeps', name: 'keeps', construct: 'constraint', package: 'p', owner: 'p::flow::shrink',
+            attributes: { constraintRole: 'assert', expression: 'reduced.columns <= original.columns' } });
+        const [v] = validateModelConstraints(model([frame('640'), step, keeps]));
+        expect(v).toMatchObject({ severity: 'info' });
+        expect(v.description).toMatch(/parameter of shrink: its values come from a run/);
+    });
+});
+
 // MC-001 is a rule the ontology declares, so a methodology that disables it loses it and one that changes its
 // severity changes the finding's; a caller that loaded no rules still gets the evaluation.
 describe('MC-001 is tailorable', () => {

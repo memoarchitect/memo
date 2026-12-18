@@ -878,6 +878,28 @@ package memo_rules_ontology {
         constraint { true }
     }
 
+    // An item that leaves one part and arrives at another crosses something: an
+    // interface, a topic, a bus, a cable. Allocating the exchange to that link is
+    // what lets a reader follow an item from source to sink across parts, and
+    // account its latency against what carries it. Asked only where both ends are
+    // allocated to parts and the parts differ, so an exchange inside one part, or
+    // a path not yet allocated, is not judged.
+    //
+    // `warning` and `assurance`: a method that allocates functions before it
+    // designs the links between parts tailors it.
+    constraint def CrossPartExchangeCarriedRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-130"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "FunctionalExchange";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "An exchange between functions allocated to different parts crosses a link between those parts, and is allocated to it. With no link named, the item's path from source to sink breaks at this exchange, and nothing carries its latency or integrity budget.";
+        attribute subjectCondition = "sourceEnd->exists(allocatedTo->notEmpty()) and targetEnd->exists(allocatedTo->notEmpty()) and not(subject.sourceEnd.allocatedTo->intersects(subject.targetEnd.allocatedTo))";
+        attribute predicateExpression = "allocatedTo->notEmpty()";
+        constraint { true }
+    }
+
     // The predicate here named three features that do not exist — `variantKind`,
     // `baseScenario`, `variationPoint` — so it could never fail, and a rule that
     // cannot fail is coverage on paper only. `baseScenario` is the one the

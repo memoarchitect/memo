@@ -860,15 +860,18 @@ function navigate(subject: MemoElement, relType: string, model: MemoModel): Memo
     // (e.g. "verifiedBy"), but nav segments arrive lowercased.
     const want = relType.toLowerCase();
     const matches = (rel: { type: string }) => rel.type.toLowerCase() === want;
+    // An end may be a named relationship — a transfer allocated to an interface — and that end is its projected
+    // subject, as in `relationshipEnds`; dropping it made `allocatedTo` from a flow read as empty.
+    const end = (id: string) => model.elements.get(id) ?? projectedSubjects(model).get(id);
     for (const rel of model.outgoing.get(subject.id) ?? []) {
         if (matches(rel)) {
-            const e = model.elements.get(rel.targetId);
+            const e = end(rel.targetId);
             if (e) out.push(e);
         }
     }
     for (const rel of model.incoming.get(subject.id) ?? []) {
         if (matches(rel)) {
-            const e = model.elements.get(rel.sourceId);
+            const e = end(rel.sourceId);
             if (e) out.push(e);
         }
     }
