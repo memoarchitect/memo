@@ -5,8 +5,7 @@
 // own belongs to no system (CR-ONT-110 for software, CR-ONT-111 for hardware),
 // and a logical component that nothing realizes is a responsibility nothing
 // built carries (CR-ONT-112). Each rule must fire on a deliberate defect and on
-// nothing placed. With a compiler configured (`MEMO_SYSIDE_PYTHON`, or the
-// pinned OpenSysML).
+// nothing placed.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { describe, expect, it } from 'vitest';

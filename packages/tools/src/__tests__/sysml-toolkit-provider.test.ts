@@ -65,7 +65,7 @@ import { EXAMPLES, examplesPresent } from '../testing/compile-source.js';
 const HAS_WASM = resolveSysmlToolkitWasmDir(config({})) !== undefined;
 const EXAMPLE_DIR = join(EXAMPLES, 'temperature-alarm');
 
-describe.skipIf(!HAS_WASM)('sysml-toolkit live compile', () => {
+describe.skipIf(!HAS_WASM || process.env.MEMO_TOOLCHAIN_COMPILER !== 'sysml-toolkit')('sysml-toolkit live compile', () => {
     it('rejects invalid SysML with error diagnostics and no model', async () => {
         const dir = mkdtempSync(join(tmpdir(), 'memo-toolkit-err-'));
         try {

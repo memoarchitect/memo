@@ -77,6 +77,10 @@ memo compile --probe              # which compiler is used, and its version
 `toolchain` can also be given as a flag for one run, without editing the
 project, for example `--toolchain.compiler <name>`.
 
+## View identity and workspaces
+
+`deriveModelViews` returns the view IDs and viewpoint bindings that Architect can select for a book. `computeWorkspaceMembership` resolves project classifiers against model definitions and recognizes ontology view definitions separately from element kinds. Book selections belong to Architect and have no effect on validation scope.
+
 ## Library
 
 ```ts
@@ -92,19 +96,19 @@ configuration, CI and the library.
 
 ## Develop
 
+Tools lives in `packages/tools/` in the ontology repository. From its root, run
+
 ```bash
-git clone https://github.com/memoarchitect/memo-tools.git
-cd memo-tools
-pnpm install && pnpm run build && pnpm run test
+pnpm install
+pnpm tools:build
+pnpm tools:test
 ```
 
-A standalone clone installs `@memoarchitect/ontology` from npm at the exact
-version `package.json` names. The test suite needs a compiler configured;
-without one, the tests that compile SysML are skipped, not failed.
-
-`VERSION` is the only place the version is set: run `pnpm version:sync` after
-changing it. Build the documentation locally with `pnpm run docs:build`
-(MkDocs Material).
+Local tests use `MEMO_TEST_COMPILER`, then `MEMO_TOOLCHAIN_COMPILER`, then the
+recommended compiler. To match CI, set `MEMO_TEST_COMPILER=sysml-toolkit` and
+point `MEMO_SYSML_TOOLKIT_WASM` at the extracted WASM package directory.
+Shared tests run with the selected compiler. Dedicated OpenSysML suites are disabled.
+The suite stops during setup if the selected compiler is unavailable.
 
 ## License
 

@@ -10,6 +10,18 @@ smallest existing package that owns that meaning. Reuse an existing MEMO term
 when it already expresses the distinction you need; do not introduce a
 parallel name for the same concept.
 
+## Test the examples
+
+Keep each example's book in its `dashboards/` folder. When changing a system,
+viewpoint or view ID, update the corresponding book links. Run `pnpm test` to
+check the packaged examples, then `pnpm tools:build` and `pnpm tools:test` for
+the compiler and validation tests.
+
+Local tests use `MEMO_TEST_COMPILER`, then `MEMO_TOOLCHAIN_COMPILER`, then the
+recommended compiler. To match CI, set `MEMO_TEST_COMPILER=sysml-toolkit` and
+point `MEMO_SYSML_TOOLKIT_WASM` at the extracted WASM package directory.
+Shared tests run with the selected compiler. Dedicated OpenSysML suites are disabled.
+
 ## Where a change belongs
 
 | You want to… | Put it in… |

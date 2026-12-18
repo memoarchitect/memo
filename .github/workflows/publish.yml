@@ -16,6 +16,9 @@ concurrency:
   cancel-in-progress: false
 
 env:
+  MEMO_TEST_COMPILER: sysml-toolkit
+  MEMO_TOOLCHAIN_COMPILER: sysml-toolkit
+  MEMO_VALIDATOR: sysml-toolkit
   SYSML_TOOLKIT_VERSION: 0.13.1
 
 jobs:
@@ -42,13 +45,8 @@ jobs:
           pnpm run tools:build
           pnpm run tools:type-check
       - name: Test @memoarchitect/tools with sysml-toolkit
-        env:
-          MEMO_TEST_COMPILER: sysml-toolkit
-          MEMO_TOOLCHAIN_COMPILER: sysml-toolkit
         run: pnpm run tools:test
       - name: Verify baselines with sysml-toolkit
-        env:
-          MEMO_TOOLCHAIN_COMPILER: sysml-toolkit
         run: pnpm run check:baselines
 
   publish:

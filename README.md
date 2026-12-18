@@ -27,7 +27,7 @@ pin an exact release; the package has no repository or runtime dependency on Mem
 Tools or Memo Architect.
 
 ```bash
-pnpm add @memoarchitect/ontology@0.27.0
+pnpm add @memoarchitect/ontology@0.27.1
 ```
 
 > **Pre-1.0 notice:** ontology names, relationships, and package layout may
@@ -64,9 +64,13 @@ pnpm run docs:build
 ```
 
 Related products: [MEMO Tools documentation](https://memoarchitect.com/memo-tools/)
-and [repository](https://github.com/memoarchitect/memo-tools) ·
+and [repository](https://github.com/memoarchitect/memo/tree/main/packages/tools) ·
 [MEMO Architect documentation](https://memoarchitect.com/memo-architect/)
 and [repository](https://github.com/memoarchitect/memo-architect).
+
+## Read an example in Architect
+
+Each [focused example](docs/examples/index.md) includes a book in `dashboards/`. Open the project root in Architect and choose **Books**. A viewpoint defines a perspective on the model. A book selects the views to read under it. Keep the book and model together when copying an example.
 
 ## Layout
 
@@ -112,6 +116,11 @@ build products are not included in the npm package.
 pnpm test             # manifest/layout tests + npm pack content gate
 npm pack              # produces the single @memoarchitect/ontology content tarball
 ```
+
+Local tests use `MEMO_TEST_COMPILER`, then `MEMO_TOOLCHAIN_COMPILER`, then the
+recommended compiler. To match CI, set `MEMO_TEST_COMPILER=sysml-toolkit` and
+point `MEMO_SYSML_TOOLKIT_WASM` at the extracted WASM package directory.
+Shared tests run with the selected compiler. Dedicated OpenSysML suites are disabled.
 
 ## License
 

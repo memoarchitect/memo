@@ -1,6 +1,6 @@
 # GPCA bolus-lockout example
 
-The GPCA example includes a lockout that prevents a patient bolus from starting while the lockout or maximum-bolus constraints are active. This page follows the model elements used to describe that control and its verification. The complete source is under [`examples/gpca-pump`](https://github.com/memoarchitect/memo/tree/main/examples/gpca-pump).
+The GPCA example includes a lockout that prevents a patient bolus from starting while the lockout or maximum-bolus constraints are active. This page follows the model elements used to describe that control and its verification. The complete source is under [the GPCA repository](https://github.com/memoarchitect/memo-gpca-example).
 
 <a id="the-scenario-in-plain-language"></a>
 

@@ -39,3 +39,7 @@ beside the ontology. This project is one of their consumers.
    has one request and one correlated response. An action has goal,
    acceptance, feedback, cancellation, result, and status features plus a
    native execution-state family.
+
+## Read in Architect
+
+Open **Books → ROS mobile robot overview**. Use **Tiles** to find a viewpoint and **Book** to read its sections.

@@ -4,7 +4,7 @@
 // to the system. One declared on its own belongs to no system, and the rule
 // (CR-ONT-109) says so. The rule must fire on a deliberate defect and on nothing
 // placed, and its subject count is what lets a page say satisfied, partly or not.
-// With a compiler configured (`MEMO_SYSIDE_PYTHON`, or the pinned OpenSysML).
+//
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { describe, expect, it } from 'vitest';

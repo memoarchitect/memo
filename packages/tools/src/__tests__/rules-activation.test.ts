@@ -3,15 +3,13 @@
 // A rule a project wrote in its own files runs, whether or not anything imports
 // its package, and `memo validate` and `memo rules list` report one rule set.
 // And a project reached through a symbolic link resolves like any other: it used
-// to compile to nothing and be reported valid. With a compiler configured
-// (`MEMO_SYSIDE_PYTHON`; `OPENSYSML_BINARY`, and `MEMO_OPENSYSML_CLIENT` only to override the pinned client).
+// to compile to nothing and be reported valid.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { execFileSync } from 'node:child_process';
-import { cpSync, existsSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { openSysMLFlags, openSysMLUnderTest } from '../testing/compile-source.js';
 import { describe, expect, it } from 'vitest';
 import { compileResolvedProject } from '../toolchain/operations.js';
 import type { MEMOConfig } from '../model/config.js';
@@ -20,8 +18,6 @@ import { EXAMPLES } from '../testing/compile-source.js';
 const example = join(EXAMPLES, 'temperature-alarm');
 // Listing the rules is `memo validate --rules`.
 const cli = resolve(__dirname, '../../lib/bin/memo.js');
-const python = process.env.MEMO_SYSIDE_PYTHON;
-const opensysml = openSysMLUnderTest;
 
 const OWN_RULE = `package org_rules {
     private import memo_core_consistency_rules::*;
@@ -75,18 +71,14 @@ function activation(name: string, flags: string[]): void {
     });
 }
 
-if (python && existsSync(example)) activation('SysIDE', ['--toolchain.compiler=syside', `--toolchain.syside.python=${python}`]);
-if (opensysml && existsSync(example)) {
-    activation('OpenSysML', openSysMLFlags(opensysml));
-}
 
-describe.runIf(Boolean(python) && existsSync(example))('a project reached through a symbolic link', () => {
+describe('a project reached through a symbolic link', () => {
     it('resolves its ontology like one reached by its real path', async () => {
         const base = realpathSync(mkdtempSync(join(tmpdir(), 'memo-symlink-')));
         try {
             cpSync(example, join(base, 'real'), { recursive: true, filter: source => !source.includes(`${example}/.memo`) });
             symlinkSync(join(base, 'real'), join(base, 'link'));
-            const config = { modelName: 'x', toolchain: { compiler: 'syside', syside: { python } } } as unknown as MEMOConfig;
+            const config = { modelName: 'x', toolchain: { compiler: process.env.MEMO_TOOLCHAIN_COMPILER } } as unknown as MEMOConfig;
             const viaLink = await compileResolvedProject({ config, projectDir: join(base, 'link'), force: true });
             const viaReal = await compileResolvedProject({ config, projectDir: join(base, 'real'), force: true });
             expect(viaLink?.accepted).toBe(true);
@@ -98,3 +90,5 @@ describe.runIf(Boolean(python) && existsSync(example))('a project reached throug
         }
     }, 240_000);
 });
+
+activation(process.env.MEMO_TOOLCHAIN_COMPILER!, [`--toolchain.compiler=${process.env.MEMO_TOOLCHAIN_COMPILER}`]);

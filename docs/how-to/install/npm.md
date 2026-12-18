@@ -12,7 +12,7 @@ This route installs the published 0.24.0 release. These development docs describ
 ## 1. Add the dependency
 
 ```bash
-npm install --save-exact @memoarchitect/ontology@0.24.0
+npm install --save-exact @memoarchitect/ontology@0.27.0
 ```
 
 For pnpm, use `pnpm add`.

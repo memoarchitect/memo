@@ -13,6 +13,7 @@
 // appear in the Diagrams browser with an auto-populated element selection.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { humanizeIdentifier } from './humanize.js';
 import { categoryViewpointId, viewpointCategory, type ViewpointCategoryDTO } from './viewpoint-identity.js';
 import type { MemoModel, MemoElement, ViewpointDTO, DiagramDTO, MatrixAxisDTO, MatrixDefinitionDTO, MatrixGroupDTO } from './semantic.js';
 import type { KindRegistry } from './kind-registry.js';
@@ -486,7 +487,7 @@ function readViewpoint(
     return {
         id: viewpointId(authored, ref),
         // Its `@MemoIdentity` label when it states one, else its declared name: the element's name.
-        label: authored?.name || nameOfRef(ref),
+        label: authored?.name || humanizeIdentifier(nameOfRef(ref), { sentenceCase: true }),
         group: authored?.attributes['group'],
         ...(authored ? withCategory(viewpointCategory(authored, model.elements)) : {}),
         // The viewpoint's own `includedLayers`, as authored. Distinct from

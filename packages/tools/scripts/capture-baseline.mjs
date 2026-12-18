@@ -25,7 +25,7 @@ import { RECOMMENDED_COMPILER } from '../lib/toolchain/providers/recommended.js'
 // compiler of their own, so the capture says which one it runs under (a caller
 // may still set another and expect a divergence). The recommended compiler is set in one
 // place, packages/tools/src/toolchain/providers/recommended.ts.
-process.env.MEMO_TOOLCHAIN_COMPILER ??= RECOMMENDED_COMPILER;
+process.env.MEMO_TOOLCHAIN_COMPILER = process.env.MEMO_TEST_COMPILER ?? process.env.MEMO_TOOLCHAIN_COMPILER ?? RECOMMENDED_COMPILER;
 
 // Re-frozen 2026-12-06 (AADL ontology integration), `gpca` and `robot-cell-family` only:
 // - `gpca` (705 -> 707 elements, 55 -> 56 violations): adds `mainControllerFlash` (`MemoryDevice`) and
@@ -91,6 +91,8 @@ const outDir = resolve(toolsRoot, 'src/__tests__/fixtures/baseline-s1');
 /**
  * The four reference projects named in design section 18.1.
  */
+// Re-frozen 2026-12-18 for nested-architecture-dsm only. Its book adds one
+// deliveryStructure view. Validation, edges and completeness are unchanged.
 export const FIXTURES = [
     { id: 'ui-regions', dir: resolve(memoRoot, 'examples/ui-screen-regions') },
     // The clinical extension is a package, not a project, and cannot be exported or validated on its own: its

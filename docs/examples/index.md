@@ -2,6 +2,15 @@
 
 These pages explain models included in the repository. Choose the modeling problem you want to study. Each example identifies the elements it uses and links to its source.
 
+In Architect, open the example project and choose **Books**. Each focused example includes a shared book. Use **Tiles** to choose a viewpoint, then open a section and compare its diagram with the corresponding SysML source. For a multi-chapter example, try the [diagram samples](sysml-diagram-samples.md).
+
+Keep the example's `dashboards/` folder when copying it. The book records the system and selected view IDs. The definitions and diagrams remain in `model/`.
+
+For a quick check, open `examples/temperature-alarm` in Architect. Choose
+**Books → Temperature alarm overview**. The book's `systemId` selects the
+system, `chapters` orders the viewpoints, and `sections` lists each chapter's
+view IDs. If a section is missing, compare those IDs with the model declarations.
+
 | Example | What to study |
 | --- | --- |
 | [Temperature alarm](temperature-alarm.md) | An alarm task connected to its detection function, risk control and verification |

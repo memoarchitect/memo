@@ -50,3 +50,7 @@ legacy `diagramType` to demonstrate one against (a document-backed view resolves
 `browser` by default; `geometry` has no legacy mapping at all — see
 memo-tools view-kinds.ts), so each needs its own small worked example rather than
 following this table's `diagramType` pattern directly.
+
+## Read in Architect
+
+Open **Books → SysML Diagram Gallery**. Use **Tiles** to find a viewpoint and **Book** to read its sections.
