@@ -737,28 +737,92 @@ class ElementBuilder {
         return attributes;
     }
 
-    /** A view's `expose` paths, comma-joined, as `resolveViewElementIds` reads them. */
+    /**
+     * A view's `expose` paths, comma-joined, as `resolveViewElementIds` reads them, with each one's filter.
+     *
+     * A filtered expose (`expose sub::*[@SysML::PortUsage]`) reaches the API as an expose of an unnamed package
+     * that the expose owns: the package imports the real target and holds the filter. A view's own `filter`
+     * statements are filter memberships of the view, and apply to everything it exposes. Each filter is kept by
+     * the metaclass it names; one MEMO cannot evaluate is reported, never dropped in silence.
+     */
     private exposes(view: ApiElement): Record<string, string> {
         const paths: string[] = [];
+        const out: Record<string, string> = {};
+        const viewFilters: string[] = [];
         for (const relationship of this.api.ownedRelationships(view['@id'])) {
-            if (relationship['@type'] !== 'NamespaceExpose' && relationship['@type'] !== 'MembershipExpose') continue;
-            let name: string | undefined;
-            if (relationship['@type'] === 'NamespaceExpose') {
-                const target = relationship.importedNamespace as { '@id': string } | undefined;
-                name = target ? this.api.qualifiedName(target['@id']) : undefined;
-                if (name) name += relationship.isRecursive ? '::**' : '::*';
-            } else {
-                // A membership expose names a membership; the element is its member.
-                const membership = relationship.importedMembership as { '@id': string } | undefined;
-                const member = membership ? this.api.element(membership['@id'])?.memberElement as { '@id': string } | undefined : undefined;
-                // Written by qualified name: a short name can be ambiguous (two
-                // views may each declare a `clinician`), a qualified name never is.
-                name = member ? this.api.qualifiedName(member['@id']) : undefined;
-                if (name && relationship.isRecursive) name += '::**';
+            if (relationship['@type'] === 'ElementFilterMembership') {
+                const filter = this.filterCondition(relationship, view);
+                if (filter) viewFilters.push(filter);
+                continue;
             }
-            if (name) paths.push(name);
+            if (relationship['@type'] !== 'NamespaceExpose' && relationship['@type'] !== 'MembershipExpose') continue;
+            const wrapper = this.filterPackage(relationship);
+            const filters: string[] = [];
+            let name: string | undefined;
+            if (wrapper) {
+                for (const inner of this.api.ownedRelationships(wrapper['@id'])) {
+                    if (inner['@type'] === 'ElementFilterMembership') {
+                        const filter = this.filterCondition(inner, view);
+                        if (filter) filters.push(filter);
+                    } else if (inner['@type'] === 'NamespaceImport' || inner['@type'] === 'MembershipImport') {
+                        name ??= this.importedPath(inner);
+                    }
+                }
+            } else {
+                name = this.importedPath(relationship);
+            }
+            if (!name) continue;
+            if (filters.length) out[`exposeFilter.${paths.length}`] = filters.join('&');
+            paths.push(name);
         }
-        return paths.length > 0 ? { expose: paths.join(',') } : {};
+        if (paths.length) out.expose = paths.join(',');
+        if (viewFilters.length) out.filter = viewFilters.join('&');
+        return out;
+    }
+
+    /** The unnamed package a filtered expose owns and exposes, if this expose is filtered. */
+    private filterPackage(relationship: ApiElement): ApiElement | undefined {
+        const target = relationship.importedNamespace as { '@id': string } | undefined;
+        const owned = (relationship.ownedRelatedElement as { '@id': string }[] | undefined) ?? [];
+        if (!target || !owned.some(element => element['@id'] === target['@id'])) return undefined;
+        const element = this.api.element(target['@id']);
+        return element?.['@type'] === 'Package' ? element : undefined;
+    }
+
+    /** What an import or expose names, by qualified name: `x::*` or `x::**` for a namespace, `x` for a member. */
+    private importedPath(relationship: ApiElement): string | undefined {
+        const recursive = Boolean(relationship.isRecursive);
+        if (relationship['@type'] === 'NamespaceExpose' || relationship['@type'] === 'NamespaceImport') {
+            const target = relationship.importedNamespace as { '@id': string } | undefined;
+            const name = target ? this.api.qualifiedName(target['@id']) : undefined;
+            return name ? name + (recursive ? '::**' : '::*') : undefined;
+        }
+        // A membership expose names a membership; the element is its member. Written by qualified name: a short
+        // name can be ambiguous (two views may each declare a `clinician`), a qualified name never is.
+        const membership = relationship.importedMembership as { '@id': string } | undefined;
+        const member = membership ? this.api.element(membership['@id'])?.memberElement as { '@id': string } | undefined : undefined;
+        const name = member ? this.api.qualifiedName(member['@id']) : undefined;
+        return name && recursive ? `${name}::**` : name;
+    }
+
+    /**
+     * The SysML metaclass a filter condition `@SysML::PortUsage` tests, by qualified name. Any other condition
+     * (a metadata test, a boolean expression) is reported, and the view shows what it exposes unfiltered.
+     */
+    private filterCondition(membership: ApiElement, view: ApiElement): string | undefined {
+        const conditionRef = (membership.ownedRelatedElement as { '@id': string }[] | undefined)?.[0];
+        const condition = conditionRef ? this.api.element(conditionRef['@id']) : undefined;
+        let metaclass: string | undefined;
+        if (condition?.['@type'] === 'OperatorExpression' && condition.operator === '@') {
+            const parameter = this.api.ownedRelationships(condition['@id']).find(r => r['@type'] === 'ParameterMembership');
+            const featureRef = parameter?.memberElement as { '@id': string } | undefined;
+            const typing = featureRef ? this.api.ownedRelationships(featureRef['@id']).find(r => r['@type'] === 'FeatureTyping') : undefined;
+            const type = typing?.type as { '@id': string } | undefined;
+            metaclass = type ? this.api.qualifiedName(type['@id']) : undefined;
+        }
+        if (metaclass?.startsWith('SysML::')) return metaclass;
+        this.diagnostics.push(`view '${this.api.name(view['@id']) ?? '(anonymous)'}' has a filter MEMO can only evaluate as a test of a SysML metaclass (\`@SysML::PartUsage\`); it shows what it exposes unfiltered`);
+        return undefined;
     }
 
     /** A value as MEMO's flat attribute map spells it. */

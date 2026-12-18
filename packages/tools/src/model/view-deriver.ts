@@ -169,12 +169,13 @@ function resolveExposePath(path: string, model: MemoModel, fromPackage?: string)
     if (!element) return [];
     let i = whole ? segments.length : 1;
     while (i < segments.length) {
-        const child = model.elements.get(`${element.id}::${segments[i]}`);
+        const child: MemoElement | undefined = model.elements.get(`${element.id}::${segments[i]}`);
         if (!child) break;
         element = child;
         i++;
     }
-    const id = element.id;
+    const found: MemoElement = element;
+    const id = found.id;
 
     // A SysML v2 compiler rejects a bare `expose SomeDefinition;` (it expects
     // a feature and finds a definition) because a definition is not
@@ -184,9 +185,16 @@ function resolveExposePath(path: string, model: MemoModel, fromPackage?: string)
     // belongs in its own exposed set the same way `coffeeMachine::**`
     // includes `coffeeMachine`.
     // Asked of the element and not of its kind's name: a part typed by `DocumentDefinition` is a usage.
-    const ids: string[] = element.isDefinition ? [] : [id];
-    if (suffix) collectOwned(id, suffix === '**', model, ids);
-    return ids;
+    const ids: string[] = found.isDefinition ? [] : [id];
+    if (suffix) {
+        collectOwned(id, suffix === '**', model, ids);
+        // A usage's members include the features of what it is typed by, as SysML membership does: `sub::*` on a
+        // `part sub : Sub` reaches the ports Sub declares, which are elements of Sub.
+        if (!found.isDefinition && found.typedBy && model.elements.has(found.typedBy)) {
+            collectOwned(found.typedBy, suffix === '**', model, ids);
+        }
+    }
+    return [...new Set(ids)];
 }
 
 /**
@@ -198,11 +206,14 @@ function resolveExposePath(path: string, model: MemoModel, fromPackage?: string)
  */
 export function resolveExposeIds(view: MemoElement, model: MemoModel): string[] {
     const ids = new Set<string>();
+    // A view's own `filter` statements apply to everything it exposes; an expose's filter to that expose. Each holds
+    // metaclasses joined by `&`, all of which an element must be.
+    const viewFilters = (view.attributes['filter'] ?? '').split('&').filter(Boolean);
     splitList(view.attributes['expose']).forEach((path, index) => {
-        const filter = view.attributes[`exposeFilter.${index}`];
+        const filters = [...viewFilters, ...(view.attributes[`exposeFilter.${index}`] ?? '').split('&').filter(Boolean)];
         for (const id of resolveExposePath(path, model, view.package)) {
             if (id === view.id) continue;
-            if (filter && !matchesMetaclass(model.elements.get(id), filter)) continue;
+            if (!filters.every(filter => matchesMetaclass(model.elements.get(id), filter))) continue;
             ids.add(id);
         }
     });
