@@ -91,6 +91,8 @@ const outDir = resolve(toolsRoot, 'src/__tests__/fixtures/baseline-s1');
 /**
  * The four reference projects named in design section 18.1.
  */
+// Re-frozen 2026-12-18 for nested-architecture-dsm only. Its book adds one
+// deliveryStructure view. Validation, edges and completeness are unchanged.
 export const FIXTURES = [
     { id: 'ui-regions', dir: resolve(memoRoot, 'examples/ui-screen-regions') },
     // The clinical extension is a package, not a project, and cannot be exported or validated on its own: its

@@ -129,6 +129,13 @@
         "package": "memo_examples_nested_architecture_dsm_architecture_functional_functions"
       },
       {
+        "id": "memo_examples_nested_architecture_dsm_architecture_logical_structure::deliveryStructure",
+        "kind": "MemoDiagramView",
+        "construct": "view",
+        "layer": "unknown",
+        "package": "memo_examples_nested_architecture_dsm_architecture_logical_structure"
+      },
+      {
         "id": "memo_examples_nested_architecture_dsm_architecture_logical_structure::sysTherapyDelivery",
         "kind": "System",
         "construct": "part",
@@ -1111,6 +1118,7 @@
     ],
     "kindCounts": {
       "LogicalComponent": 12,
+      "MemoDiagramView": 1,
       "MemoEvidence": 8,
       "ModelMethodBinding": 1,
       "Need": 4,
@@ -1129,6 +1137,7 @@
       "methodology": 1,
       "operational": 2,
       "requirements": 11,
+      "unknown": 1,
       "verification_validation": 8
     },
     "diagrams": []
@@ -1212,7 +1221,7 @@
   },
   "errors": [],
   "summary": {
-    "elements": 67,
+    "elements": 68,
     "completeness": 100
   }
 }
