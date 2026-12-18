@@ -900,12 +900,12 @@ package memo_rules_ontology {
         constraint { true }
     }
 
-    // An end-to-end budget is a property of the path one piece of information
+    // An end-to-end budget is a property of the path one piece of data
     // takes through the data flow, not of an order of functions: a functional
     // flow may include steps that exchange no data, and the same data path can be
     // walked by several functional flows. `endToEndLatencyBudgetMs` on a
     // FunctionalFlow is kept so existing models still read; this reports it so
-    // the budget moves to an `EndToEndFlow` that names the information.
+    // the budget moves to an `EndToEndFlow` that names the data.
     constraint def FunctionalFlowBudgetOnDataPathRule :> MemoConsistencyRule {
         @MemoIdentity { :>> providedId = "CR-ONT-131"; }
         attribute tailoring = RuleTailoringKind::assurance;
@@ -913,7 +913,7 @@ package memo_rules_ontology {
         attribute obligation = RuleObligationKind::recommended;
         attribute appliesTo = "FunctionalFlow";
         attribute severity = RuleSeverityKind::warning;
-        attribute rationaleText = "An end-to-end budget on a functional flow is deprecated. State it as latencyBudgetMs on an EndToEndFlow that names the information whose path it bounds, from the function that first produces it to the one that last consumes it.";
+        attribute rationaleText = "An end-to-end budget on a functional flow is deprecated. State it as latencyBudgetMs on an EndToEndFlow that names the data whose path it bounds, from the function that first produces it to the one that last consumes it.";
         attribute predicateExpression = "endToEndLatencyBudgetMs == ''";
         constraint { true }
     }
@@ -984,8 +984,8 @@ package memo_rules_ontology {
         constraint { true }
     }
 
-    // A message field a MessageMapping says nothing of.
-    constraint def MessageFieldMappedRule :> MemoConsistencyRule {
+    // A field of the carrying DataItem that a DataMapping says nothing of.
+    constraint def DataMappingFieldMappedRule :> MemoConsistencyRule {
         @MemoIdentity { :>> providedId = "CR-ONT-136"; }
         attribute tailoring = RuleTailoringKind::assurance;
         attribute domain = RuleDomainKind::modelling;
@@ -993,7 +993,7 @@ package memo_rules_ontology {
         attribute appliesTo = "Model";
         attribute evaluator = "dataflow";
         attribute severity = RuleSeverityKind::info;
-        attribute rationaleText = "A MessageMapping says which field holds which part of the information. A field it says nothing of is data on the wire whose meaning the model does not state.";
+        attribute rationaleText = "A DataMapping says which field of the carrying data holds which part of the data it carries. A field it says nothing of is on the wire with a meaning the model does not state.";
         attribute predicateExpression = "dataFlowHolds";
         constraint { true }
     }

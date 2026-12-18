@@ -648,7 +648,7 @@ class ElementBuilder {
                 attributes[name] = `<${type}>`;
                 continue;
             }
-            // A redefined item narrowed to a type (`ref item :>> information : TrackingData;`) says which item:
+            // A redefined item narrowed to a type (`ref item :>> data : TrackingData;`) says which item:
             // the type is the value. An attribute narrowed to a type stays unvalued.
             if (type && this.isItemFeature(member)) {
                 attributes[name] = type;
@@ -705,7 +705,7 @@ class ElementBuilder {
             && this.api.subsetted(member['@id']).length > 0 && this.api.redefined(member['@id']).length === 0;
     }
 
-    /** An item feature that redefines one it inherits, typed but not valued: `item :>> information : TrackingData;`. */
+    /** An item feature that redefines one it inherits, typed but not valued: `item :>> data : TrackingData;`. */
     private isRedefinedItem(member: ApiElement): boolean {
         return member['@type'] === 'ItemUsage' && this.api.redefined(member['@id']).length > 0;
     }
@@ -1160,7 +1160,7 @@ class ElementBuilder {
         let source = this.endpoint(this.endSteps(ends[0]), context);
         let target = this.endpoint(this.endSteps(ends[1]), context);
         // Inside a definition a binding may join two of the definition's own features (a message mapping's
-        // `bind information.tipPose.x = wire.px;`). Neither is an element; each end is the definition, with
+        // `bind data.tipPose.x = wire.px;`). Neither is an element; each end is the definition, with
         // the path into it as the end.
         const owner = this.nearestElement(node);
         if (owner && this.elements.get(owner)?.isDefinition) {

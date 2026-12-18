@@ -251,19 +251,19 @@ package memo_architecture_realization_deployment {
     // hardware binding it traverses. `latencyBudgetMs` and `analysisPurpose`
     // (latency | fault-propagation | security) drive the AADL-style analysis.
     //
-    // The budget is a property of a data path: the path one piece of
-    // information takes through the data flow, from the function that first
-    // produces it (`sourceFunction`) to the one that last consumes it
-    // (`sinkFunction`). `information` names that piece; the path is the chain of
-    // data flows of it, or of a part of it, between the two. The path is not a
-    // functional flow, which orders functions for a purpose and may include steps
-    // that exchange no data. What belongs to the information itself, such as its
-    // age when used, is a constraint asserted on the information.
+    // The budget is a property of a data path: the path one piece of data
+    // takes through the data flow, from the function that first produces it
+    // (`sourceFunction`) to the one that last consumes it (`sinkFunction`).
+    // `data` names that piece; the path is the chain of data flows of it, or of
+    // a part of it, between the two. The path is not a functional flow, which
+    // orders functions for a purpose and may include steps that exchange no
+    // data. What belongs to the data itself, such as its age when used, is a
+    // constraint asserted on the data.
     part def EndToEndFlow specializes MemoPart {
         @MemoIdentity { :>> label = "End to end flow"; }
         attribute latencyBudgetMs : DurationValue;
         attribute analysisPurpose : String;
-        ref item information : DataItem[0..1];
+        ref item data : DataItem[0..1];
         ref sourceFunction : MemoFunction[0..1];
         ref sinkFunction : MemoFunction[0..1];
         ref logicalSegments : LogicalComponent[0..*];

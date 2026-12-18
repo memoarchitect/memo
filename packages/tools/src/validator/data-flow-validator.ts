@@ -11,7 +11,7 @@ import type { Violation } from './types.js';
 
 export const DATA_FLOW_RULE_IDS = ['CR-ONT-132', 'CR-ONT-133', 'CR-ONT-134', 'CR-ONT-135', 'CR-ONT-136', 'CR-ONT-137'] as const;
 
-const MESSAGE_MAPPING = 'MessageMapping';
+const DATA_MAPPING = 'DataMapping';
 
 export function validateDataFlow(model: MemoModel): Violation[] {
     const flow = dataFlow(model);
@@ -83,40 +83,40 @@ export function validateDataFlow(model: MemoModel): Violation[] {
         }
     }
 
-    // CR-ONT-136: a field of the message a mapping maps that holds no stated part of the information.
+    // CR-ONT-136: a field of the carrying data a mapping maps that holds no stated part of the data it carries.
     for (const mapping of model.elements.values()) {
         if (!mapping.isDefinition || !own(mapping.id) || !isMapping(model, mapping)) continue;
         const wire = mapping.attributes.wire ? flow.resolve(mapping.attributes.wire, mapping.id) : undefined;
-        const message = wire ? model.elements.get(wire) : undefined;
-        if (!message) continue;
+        const carrier = wire ? model.elements.get(wire) : undefined;
+        if (!carrier) continue;
         const bound = new Set(model.relationships
             .filter(rel => rel.type === 'bind' && rel.sourceId === mapping.id && rel.targetId === mapping.id)
             .flatMap(rel => [rel.sourceEnd, rel.targetEnd])
             .filter((end): end is string => Boolean(end?.startsWith('wire.')))
             .map(end => end.slice('wire.'.length)));
-        const fields = Object.entries(message.attributes)
+        const fields = Object.entries(carrier.attributes)
             .filter(([, value]) => /^<[^<>]+>$/.test(value))
             .map(([field]) => field)
             .filter(field => ![...bound].some(b => b === field || b.startsWith(`${field}.`) || field.startsWith(`${b}.`)));
         if (fields.length) {
             out.push(finding('CR-ONT-136', 'info', mapping, mapping.id,
-                `${mapping.name} maps ${message.name} to ${typeName(flow.resolve(mapping.attributes.information ?? '', mapping.id))}, and says nothing of field${fields.length > 1 ? 's' : ''} ${fields.join(', ')}`));
+                `${mapping.name} maps ${carrier.name} to ${typeName(flow.resolve(mapping.attributes.data ?? '', mapping.id))}, and says nothing of field${fields.length > 1 ? 's' : ''} ${fields.join(', ')}`));
         }
     }
 
     // CR-ONT-137: an end-to-end budget smaller than the budgets of the hops on its data path.
     for (const e2e of model.elements.values()) {
-        if (e2e.isDefinition || !own(e2e.id) || !e2e.attributes.latencyBudgetMs || !e2e.attributes.information) continue;
+        if (e2e.isDefinition || !own(e2e.id) || !e2e.attributes.latencyBudgetMs || !e2e.attributes.data) continue;
         if (!e2e.attributes.sourceFunction || !e2e.attributes.sinkFunction) continue;
         const budget = seconds(e2e.attributes.latencyBudgetMs);
         if (budget === undefined) continue;
-        const info = flow.resolve(e2e.attributes.information, e2e.id);
+        const data = flow.resolve(e2e.attributes.data, e2e.id);
         const fn = (ref: string) => [...model.elements.values()].find(el => el.construct === 'action' && !el.isDefinition
             && (el.id === ref || el.shortName === ref.split('.').pop()))?.id;
         const source = fn(e2e.attributes.sourceFunction), sink = fn(e2e.attributes.sinkFunction);
         if (!source || !sink) continue;
-        const carries = (link: DataLink) => flow.conforms(link.target.type, info) || flow.pathsTo(info, link.target.type).length > 0
-            || flow.pathsTo(link.target.type, info).length > 0;
+        const carries = (link: DataLink) => flow.conforms(link.target.type, data) || flow.pathsTo(data, link.target.type).length > 0
+            || flow.pathsTo(link.target.type, data).length > 0;
         const path = shortestPath(flow.links.filter(carries), source, sink);
         if (!path) continue;
         const hops = path.map(link => link.relationship ? model.relationships.find(r => r.id === link.relationship)?.attributes?.latencyBudgetMs : undefined);
@@ -131,12 +131,12 @@ export function validateDataFlow(model: MemoModel): Violation[] {
 }
 
 function isMapping(model: MemoModel, el: MemoElement): boolean {
-    if (el.kind === MESSAGE_MAPPING) return true;
+    if (el.kind === DATA_MAPPING) return true;
     const seen = new Set<string>();
     const stack = [...(el.specializes ?? [])];
     while (stack.length) {
         const id = stack.pop()!;
-        if (id.split('::').pop() === MESSAGE_MAPPING) return true;
+        if (id.split('::').pop() === DATA_MAPPING) return true;
         if (seen.has(id)) continue;
         seen.add(id);
         stack.push(...(model.elements.get(id)?.specializes ?? []));

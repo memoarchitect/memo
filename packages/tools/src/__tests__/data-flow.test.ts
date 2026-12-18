@@ -38,12 +38,12 @@ const SOURCE = `package seeded_flow {
         attribute py : Real;
         attribute frameId : String;
     }
-    occurrence def TrackingInPoseStamped :> MessageMapping {
-        item :>> information : TrackingData;
+    occurrence def TrackingInPoseStamped :> DataMapping {
+        item :>> data : TrackingData;
         item :>> wire : PoseStampedMsg;
-        bind information.tipPose.x = wire.px;
-        bind information.tipPose.y = wire.py;
-        bind information.measuredNs = wire.stampNs;
+        bind data.tipPose.x = wire.px;
+        bind data.tipPose.y = wire.py;
+        bind data.measuredNs = wire.stampNs;
     }
 
     action def Acquire :> ComponentFunction { out item sample : SensorSample; }
@@ -83,7 +83,7 @@ const SOURCE = `package seeded_flow {
 
     part trackingToCorrection : EndToEndFlow {
         attribute :>> latencyBudgetMs = 50 [milli*s];
-        ref item :>> information : TrackingData;
+        ref item :>> data : TrackingData;
         ref :>> sourceFunction = budgeted.measureOnce;
         ref :>> sinkFunction = budgeted.correctOnce;
     }
@@ -106,18 +106,18 @@ describe.runIf(compilerConfigured && examplesPresent)('the data flow of a compil
     it('keeps a message mapping, the pair it maps and each field it binds', async () => {
         await compiled(model => {
             expect(model.elements.get(`${P}TrackingInPoseStamped`)).toMatchObject({
-                construct: 'occurrence', kind: 'MessageMapping', attributes: { information: 'TrackingData', wire: 'PoseStampedMsg' },
+                construct: 'occurrence', kind: 'DataMapping', attributes: { data: 'TrackingData', wire: 'PoseStampedMsg' },
             });
             const binds = model.relationships.filter(r => r.type === 'bind' && r.sourceId === `${P}TrackingInPoseStamped`);
             expect(binds.map(b => `${b.sourceEnd}=${b.targetEnd}`).sort()).toEqual([
-                'information.measuredNs=wire.stampNs', 'information.tipPose.x=wire.px', 'information.tipPose.y=wire.py',
+                'data.measuredNs=wire.stampNs', 'data.tipPose.x=wire.px', 'data.tipPose.y=wire.py',
             ]);
         });
     });
 
-    it('names the information whose path an end-to-end flow bounds', async () => {
+    it('names the data whose path an end-to-end flow bounds', async () => {
         await compiled(model => {
-            expect(model.elements.get(`${P}trackingToCorrection`)?.attributes.information).toBe('TrackingData');
+            expect(model.elements.get(`${P}trackingToCorrection`)?.attributes.data).toBe('TrackingData');
         });
     });
 

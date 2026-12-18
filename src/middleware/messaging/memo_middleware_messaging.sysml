@@ -25,20 +25,14 @@ package memo_middleware_messaging {
         enum exactlyOnce;
     }
 
-    // Message/payload definition: the wire format. A named topic is an item
-    // usage of a concrete message definition; the definition states the schema,
-    // while the usage supplies the deployed topic identity.
-    //
-    // A message is not information, so it does not specialize DataItem: it is
-    // a thing exchanged at a software boundary, an InterfaceItem. It carries no
-    // meaning of its own: which information a topic carries comes from the data
-    // flow allocated to it, and which field holds which part of that information
-    // from a `MessageMapping`.
-    item def MessagingMessage specializes InterfaceItem {
+    // Message/payload definition. A named topic is an item usage of a concrete
+    // message definition; the definition states the schema, while the usage
+    // supplies the deployed topic identity. A message is data like any other: a
+    // `DataMapping` says which of its fields holds which part of the data it
+    // carries.
+    item def MessagingMessage specializes DataItem {
         @MemoIdentity { :>> label = "Messaging message"; }
         attribute messageSchema : String;
-        attribute schemaIdentifier : String;
-        attribute schemaVersion : String;
     }
 
     // Endpoint roles. Direction is native on both the port's payload feature
@@ -67,30 +61,6 @@ package memo_middleware_messaging {
         end publisher : MessagingPublisher :>> source;
         end subscriber : MessagingSubscriber :>> target;
         flow messagingMessageFlow of MessagingMessage from publisher.payload to subscriber.payload;
-    }
-
-    // Which field of a message holds which part of some information. One
-    // mapping per pair of information type and message type: every topic of
-    // that message type that carries that information reuses it, so the
-    // meaning of a field is stated once and not per port, per topic or per hop.
-    //
-    // A field maps to whatever level it holds: a leaf value, a part, or the
-    // whole information. A message may hold only some of the information (the
-    // rest is visibly not on that wire), and one message may hold fields from
-    // several parts.
-    //
-    //     occurrence def TrackingInPoseMsg :> MessageMapping {
-    //         item :>> information : TrackingData;
-    //         item :>> wire : PoseStampedMsg;
-    //         bind information.tipPose.position.x = wire.pose.position.x;
-    //         bind information.tipPose.orientation = wire.pose.orientation;
-    //         bind information.measuredNs = wire.header.stampNs;
-    //     }
-    abstract occurrence def MessageMapping specializes MemoElement {
-        @MemoIdentity { :>> label = "Message mapping"; }
-        item information : DataItem;
-        // `wire`, not `message`: `message` is a reserved word in SysML v2.
-        item wire : MessagingMessage;
     }
 
     part def MessagingBroker specializes SoftwareComponent {
