@@ -3,6 +3,8 @@
 # both @memoarchitect/ontology and @memoarchitect/tools), so no npm token is stored here.
 name: Publish
 
+# The tests run on every merge. The publish job starts only when VERSION has changed since the last release, which is
+# when npm does not have it yet, so a release whose tests failed is published by the merge that fixes them.
 on:
   push:
     branches: [main]
@@ -24,6 +26,8 @@ env:
 jobs:
   ci:
     runs-on: ubuntu-latest
+    outputs:
+      new_version: ${{ steps.version.outputs.new }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -48,9 +52,20 @@ jobs:
         run: pnpm run tools:test
       - name: Verify baselines with sysml-toolkit
         run: pnpm run check:baselines
+      - name: Is this version new to npm?
+        id: version
+        run: |
+          version="$(cat VERSION)"
+          new=false
+          for name in ontology tools; do
+            npm view "@memoarchitect/$name@$version" version >/dev/null 2>&1 || new=true
+          done
+          echo "$version is new to npm: $new"
+          echo "new=$new" >> "$GITHUB_OUTPUT"
 
   publish:
     needs: ci
+    if: needs.ci.outputs.new_version == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write
