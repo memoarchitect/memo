@@ -204,8 +204,8 @@ export function computeWorkspaceMembership(
     const definitionNamed = (owner: MemoElement, type: string): string | undefined => {
         const { definition, candidates } = definitionNamedIn(elements, type);
         if (definition) return definition;
-        // An ontology kind is a type but not an element of the model: nothing to place.
-        if (candidates.length === 0 && kinds.has(type)) return undefined;
+        // Ontology kinds and view definitions have separate registries. Neither belongs to a workspace.
+        if (candidates.length === 0 && (kinds.has(type) || kinds.hasViewDefinition(type))) return undefined;
         unresolved.set(`${owner.id}|${type}`, { elementId: owner.id, type, candidates: [...candidates] });
         return undefined;
     };

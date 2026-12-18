@@ -4,9 +4,9 @@ A focused MEMO example for marking up a screenshot so that every functional
 area of the interface is traceable to a function, a specification, and a risk
 control — using the part tree MEMO already has, not a parallel one.
 
-- `model/ui_screen_regions.sysml` is the public parent package.
+- `model/methodology/project.sysml` selects the methodology and imports the model.
 - `model/catalog/` holds the canonical model elements.
-- `model/viewpoints/` holds the geometry view and a trace graph of that catalog.
+- `model/catalog/viewpoints/` holds the geometry view and a trace graph of that catalog.
 
 ## What it demonstrates
 
@@ -115,3 +115,7 @@ to which layout.
 The image files themselves are **not committed**; this example ships as model
 content only, and the `imageHash` values are illustrative. Drop your own
 screenshots at those paths to see the geometry view render.
+
+## Read in Architect
+
+Open **Books → UI Screen Design**. Use **Tiles** to find a viewpoint and **Book** to read its sections.

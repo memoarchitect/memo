@@ -47,3 +47,7 @@ In **Traceability**: rows `Requirement`, columns `SystemFunction`, trace via
 `satisfiedBy`. Turn on **Edit links** and click the empty `Status visibility` row
 to author the missing trace; it is written back to
 `model/catalog/traces.sysml`.
+
+## Read in Architect
+
+Open **Books → Therapy Delivery Structure**. Use **Tiles** to find a viewpoint and **Book** to read its sections.

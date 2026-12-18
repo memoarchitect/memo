@@ -68,6 +68,10 @@ and [repository](https://github.com/memoarchitect/memo-tools) ·
 [MEMO Architect documentation](https://memoarchitect.com/memo-architect/)
 and [repository](https://github.com/memoarchitect/memo-architect).
 
+## Read an example in Architect
+
+Each [focused example](docs/examples/index.md) includes a book in `dashboards/`. Open the project root in Architect and choose **Books**. A viewpoint defines a perspective on the model. A book selects the views to read under it. Keep the book and model together when copying an example.
+
 ## Layout
 
 The package exposes three logical MEMO packages through `memo.manifest.yaml`.

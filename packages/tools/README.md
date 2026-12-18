@@ -77,6 +77,10 @@ memo compile --probe              # which compiler is used, and its version
 `toolchain` can also be given as a flag for one run, without editing the
 project, for example `--toolchain.compiler <name>`.
 
+## View identity and workspaces
+
+`deriveModelViews` returns the view IDs and viewpoint bindings that Architect can select for a book. `computeWorkspaceMembership` resolves project classifiers against model definitions and recognizes ontology view definitions separately from element kinds. Book selections belong to Architect and have no effect on validation scope.
+
 ## Library
 
 ```ts

@@ -18,3 +18,7 @@ example with invented numbers, not a clinical protocol or a cost study.
   of `memo_architecture_operational_rollups`.
 
 `model/catalog/gastric_bypass_variants.sysml` holds the model; `model/catalog/viewpoints/` its flow views.
+
+## Read in Architect
+
+Open **Books → Surgical Workflow Variants**. Use **Tiles** to find a viewpoint and **Book** to read its sections.
