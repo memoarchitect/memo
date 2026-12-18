@@ -44,6 +44,19 @@ function definitionNamed(model: MemoModel, type: string, pkg: string | undefined
     return named.length === 1 ? named[0] : undefined;
 }
 
+/**
+ * The definition a definition specializes: the project supertype it names (`specializes`), else the one its
+ * kind names. `kind` keeps only the nearest MEMO kind, so a form of a project definition is reached through
+ * `specializes`.
+ */
+function parentOf(model: MemoModel, el: MemoElement): MemoElement | undefined {
+    for (const name of el.specializes ?? []) {
+        const parent = definitionNamed(model, name, el.package);
+        if (parent && parent.id !== el.id) return parent;
+    }
+    return definitionNamed(model, el.kind, el.package);
+}
+
 const byName = new WeakMap<MemoModel, Map<string, MemoElement[]>>();
 /** Definitions by declared name, built once per model. */
 function definitionsByName(model: MemoModel): Map<string, MemoElement[]> {
@@ -69,7 +82,7 @@ function directSpecializations(model: MemoModel): Map<string, MemoElement[]> {
         index = new Map();
         for (const e of model.elements.values()) {
             if (!e.isDefinition) continue;
-            const base = definitionNamed(model, e.kind, e.package);
+            const base = parentOf(model, e);
             if (!base || base.id === e.id) continue;
             const list = index.get(base.id);
             if (list) list.push(e); else index.set(base.id, [e]);
@@ -91,7 +104,7 @@ function valueOf(element: MemoElement, name: string, model?: MemoModel): string 
         if (attribute !== undefined) return attribute;
         const field = (el as unknown as Record<string, unknown>)[name];
         if (typeof field === 'string' || typeof field === 'number' || typeof field === 'boolean') return String(field);
-        el = model && el.isDefinition ? definitionNamed(model, el.kind, el.package) : undefined;
+        el = model && el.isDefinition ? parentOf(model, el) : undefined;
     }
     return undefined;
 }
@@ -218,7 +231,7 @@ function specializations(model: MemoModel, parent: MemoElement): MemoElement[] {
 /** Whether `form`, or a definition between it and `parent`, gives its own value to one of `names`. */
 function redefines(model: MemoModel, form: MemoElement, parent: MemoElement, names: Set<string>): boolean {
     const seen = new Set<string>();
-    for (let el: MemoElement | undefined = form; el && el.id !== parent.id && !seen.has(el.id); el = definitionNamed(model, el.kind, el.package)) {
+    for (let el: MemoElement | undefined = form; el && el.id !== parent.id && !seen.has(el.id); el = parentOf(model, el)) {
         seen.add(el.id);
         for (const name of names) {
             const value = el.attributes?.[name];

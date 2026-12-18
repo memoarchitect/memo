@@ -90,16 +90,20 @@ package memo_architecture_implementation_software_structure {
         attribute version : String;
     }
 
-    // Data content that may be stored or exchanged through ports. Named
-    // DataItem, not SoftwareItem: IEC 62304 uses "software item" for a
-    // structural part of a program (a SoftwareElement here), and the item
-    // family is the exchanged or stored value.
+    // Information: what data means, whatever carries it. Named DataItem, not
+    // SoftwareItem: IEC 62304 uses "software item" for a structural part of a
+    // program (a SoftwareElement here), and the item family is the value the
+    // software handles.
+    //
+    // A DataItem is the meaning, never the wire format. Its parts are features
+    // of it (`item trackingData : TrackingData;`), its stages are forms that
+    // specialize it, and what must hold for it is asserted on it once. How it is
+    // encoded on one wire is a message (`MessagingMessage`), which is not a
+    // DataItem: one message type can carry several kinds of information, and
+    // one kind of information can travel in several message types. A
+    // `MessageMapping` says which message field holds which part.
     abstract item def DataItem specializes MemoItem {
         @MemoIdentity { :>> label = "Data item"; }
-        attribute schemaIdentifier : String;
-        attribute schemaVersion : String;
-        attribute :>> encoding : String;
-        attribute :>> timestampRequired : Boolean;
     }
 
     // SOUP and OTS (IEC 62304 §3.29). The standard's SOUP definition covers

@@ -44,6 +44,7 @@ const DEFINITION_CONSTRUCTS: Record<string, MemoConstruct> = {
     AttributeDefinition: 'attribute',
     EnumerationDefinition: 'enumeration',
     UseCaseDefinition: 'use case',
+    OccurrenceDefinition: 'occurrence',
 };
 
 /** The usage metaclasses a package member becomes an element as, and its construct. */
@@ -315,6 +316,9 @@ class ElementBuilder {
             layer: known ? resolved!.layer! : resolveLayerFromPath(this.file(def)),
             file: this.file(def), package: packageName || undefined, attributes, doc: this.doc(def),
         }, def);
+        // Its parts: an item is made of items (`item trackingData : TrackingData;`), at any depth. A function or
+        // a flow may use one part alone, and a constraint on the part's definition holds wherever the part is.
+        this.nestedParts(def, packageName, qualifiedId(shortName, packageName, undefined));
     }
 
     private actionDefinition(def: ApiElement, packageName: string): void {
@@ -630,7 +634,7 @@ class ElementBuilder {
     private attributes(owner: ApiElement): Record<string, string> {
         const attributes: Record<string, string> = {};
         for (const member of this.api.ownedMembers(owner['@id'])) {
-            if (member['@type'] !== 'AttributeUsage' && member['@type'] !== 'ReferenceUsage') continue;
+            if (member['@type'] !== 'AttributeUsage' && member['@type'] !== 'ReferenceUsage' && !this.isRedefinedItem(member)) continue;
             if (this.direction(member) || this.isBinding(member)) continue;
             const name = this.api.name(member['@id']);
             if (!name) continue;
@@ -642,6 +646,12 @@ class ElementBuilder {
             const type = this.typeName(member);
             if (type && this.api.redefined(member['@id']).length === 0) {
                 attributes[name] = `<${type}>`;
+                continue;
+            }
+            // A redefined item narrowed to a type (`ref item :>> information : TrackingData;`) says which item:
+            // the type is the value. An attribute narrowed to a type stays unvalued.
+            if (type && this.isItemFeature(member)) {
+                attributes[name] = type;
                 continue;
             }
             for (const [key, nested] of Object.entries(this.attributes(member))) attributes[`${name}.${key}`] = nested;
@@ -693,6 +703,17 @@ class ElementBuilder {
     private isBinding(member: ApiElement): boolean {
         return (member['@type'] === 'PartUsage' || member['@type'] === 'ReferenceUsage')
             && this.api.subsetted(member['@id']).length > 0 && this.api.redefined(member['@id']).length === 0;
+    }
+
+    /** An item feature that redefines one it inherits, typed but not valued: `item :>> information : TrackingData;`. */
+    private isRedefinedItem(member: ApiElement): boolean {
+        return member['@type'] === 'ItemUsage' && this.api.redefined(member['@id']).length > 0;
+    }
+
+    /** A reference or item feature whose type names an item (`ref item x : T`, `item :>> x : T`). */
+    private isItemFeature(member: ApiElement): boolean {
+        return member['@type'] === 'ItemUsage' || (member['@type'] === 'ReferenceUsage' && member.isReference === true
+            && this.api.types(member['@id']).some(t => t['@type'] === 'ItemDefinition'));
     }
 
     /** View metadata members flattened onto the view: bindings and an untyped `part :>> x { … }` body. */
@@ -812,6 +833,17 @@ class ElementBuilder {
 
     private define(element: MemoElement, node: ApiElement): void {
         Object.assign(element, this.declaredShape(node));
+        // What it specializes, or what types it, by qualified name: a project definition
+        // (`item def Filtered specializes Sample`) is a supertype too, which `kind` does not keep,
+        // since `kind` names the nearest MEMO kind.
+        const named = (nodes: ApiElement[]) => nodes.map(n => this.api.qualifiedName(n['@id'])).filter((n): n is string => Boolean(n));
+        if (element.isDefinition) {
+            const supers = named(this.api.superclassifiers(node['@id']));
+            if (supers.length) element.specializes = supers;
+        } else {
+            const [type] = named(this.api.types(node['@id']));
+            if (type) element.typedBy = type;
+        }
         this.elements.define(element, node);
         this.idOf.set(node['@id'], element.id);
     }
@@ -873,7 +905,8 @@ class ElementBuilder {
         const isAction = ownerId !== undefined && this.elements.get(ownerId)?.construct === 'action';
         // A part definition or usage owns its connectors and allocations; the endpoints
         // are features it contains, which the element index names by qualified name.
-        const inStructure = owner?.['@type'] === 'PartDefinition' || owner?.['@type'] === 'PartUsage';
+        const inStructure = owner?.['@type'] === 'PartDefinition' || owner?.['@type'] === 'PartUsage'
+            || owner?.['@type'] === 'OccurrenceDefinition';
         return { packageName, parentActionId: isAction ? ownerId : undefined, inPackage: isPackage, inStructure };
     }
 
@@ -1060,8 +1093,17 @@ class ElementBuilder {
         const ends = this.connectorEnds(node);
         if (ends.length < 2) return;
         const context = { packageName };
-        const source = this.endpoint(this.endSteps(ends[0]), context);
-        const target = this.endpoint(this.endSteps(ends[1]), context);
+        let source = this.endpoint(this.endSteps(ends[0]), context);
+        let target = this.endpoint(this.endSteps(ends[1]), context);
+        // Inside a definition a binding may join two of the definition's own features (a message mapping's
+        // `bind information.tipPose.x = wire.px;`). Neither is an element; each end is the definition, with
+        // the path into it as the end.
+        const owner = this.nearestElement(node);
+        if (owner && this.elements.get(owner)?.isDefinition) {
+            const local = (end: ApiElement) => ({ id: owner, end: this.endSteps(end).map(s => this.api.name(s['@id']) ?? '').join('.') });
+            if (!source.id || !this.elements.has(source.id)) source = local(ends[0]);
+            if (!target.id || !this.elements.has(target.id)) target = local(ends[1]);
+        }
         if (!source.id || !target.id || !this.elements.has(source.id) || !this.elements.has(target.id)) {
             this.diagnostics.push(`binding '${this.api.name(node['@id']) ?? '(anonymous)'}' has an end naming no element`);
             return;

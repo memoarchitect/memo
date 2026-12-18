@@ -8,6 +8,7 @@ Each release has its own page. Select a version for its changes and migration in
 
 | Release | Notes |
 | --- | --- |
+| <a id="0280"></a>[0.28.0](0.28.0.md) | Breaking changes and migration |
 | <a id="0262"></a>[0.26.2](0.26.2.md) | Ontology additions |
 | <a id="0260"></a>[0.26.0](0.26.0.md) | Breaking changes and migration |
 | <a id="0240"></a>[0.24.0](0.24.0.md) | Breaking changes and migration |

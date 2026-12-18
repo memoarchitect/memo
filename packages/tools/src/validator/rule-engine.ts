@@ -8,6 +8,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { validateModelConstraints } from './model-constraints.js';
+import { validateDataFlow } from './data-flow-validator.js';
 import type { MemoModel } from '../model/semantic.js';
 import type { RuleResult, Violation, ValidationResult, ViolationRuleProvenance } from './types.js';
 import type { EffectiveRule } from '../model/methodology-resolver.js';
@@ -87,6 +88,15 @@ export function validateModel(
     const constraintViolations = modelConstraintRule || nativeConstraints.length === 0
         ? validateModelConstraints(model).map(v => (v.severity === 'error' && modelConstraintRule ? { ...v, severity: modelConstraintRule.severity } : v))
         : [];
+    // The data-flow rules (CR-ONT-132..137) are declared in the ontology with `evaluator = "dataflow"`, so a
+    // methodology can disable one or move its severity; one that is not loaded is not reported.
+    const dataFlowRules = new Map(nativeConstraints.filter(c => c.evaluator === 'dataflow').map(c => [c.id, c]));
+    const dataFlowViolations = dataFlowRules.size
+        ? validateDataFlow(model).flatMap(v => {
+            const rule = dataFlowRules.get(v.ruleId);
+            return rule ? [{ ...v, severity: rule.severity }] : [];
+        })
+        : [];
 
     // The built-in validators take no subject predicate, so a workspace keeps their findings by the
     // element they are about. A model-wide finding (`__model__`) belongs to no element and stays.
@@ -134,7 +144,7 @@ export function validateModel(
 
     const fixByRule = new Map(nativeConstraints.flatMap(c => c.fix ? [[c.id, c.fix] as const] : []));
     const violations = [
-        ...[...unresolvedViolations, ...behaviorViolations, ...architectureViolations, ...viewViolations, ...constraintViolations].filter(inWorkspace),
+        ...[...unresolvedViolations, ...behaviorViolations, ...architectureViolations, ...viewViolations, ...constraintViolations, ...dataFlowViolations].filter(inWorkspace),
         ...nativeViolations,
     ]
         .map(violation => ({
@@ -153,6 +163,7 @@ export function validateModel(
     // two different denominators as though they were one.
     const raisedByBuiltinValidators = new Set([
         ...unresolvedViolations, ...behaviorViolations, ...architectureViolations, ...viewViolations, ...constraintViolations,
+        ...dataFlowViolations,
     ].filter(inWorkspace).map(violation => violation.ruleId));
     const builtinPassed = BUILTIN_RULE_IDS.filter(id => !raisedByBuiltinValidators.has(id)).length;
     const delegatedPassed = delegated.filter(id => !raisedByBuiltinValidators.has(id)).length;

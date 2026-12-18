@@ -567,6 +567,7 @@ package memo_viewpoints_rendering {
     part kindInterfaceItemRendering : KindRendering { :>> kindName = "InterfaceItem"; :>> kindColor = "#DB2777"; }
     part kindLogicalExchangeItemRendering : KindRendering { :>> kindName = "LogicalExchangeItem"; :>> kindColor = "#DB2777"; }
     part kindDataItemRendering : KindRendering { :>> kindName = "DataItem"; :>> kindColor = "#DB2777"; }
+    part kindMessagingMessageRendering : KindRendering { :>> kindName = "MessagingMessage"; :>> kindColor = "#DB2777"; }
     // Software
     part kindSoftwareElementRendering : KindRendering { :>> kindName = "SoftwareElement"; :>> kindColor = "#D97706"; }
     part kindSoftwareProcessRendering : KindRendering { :>> kindName = "SoftwareProcess"; :>> kindColor = "#D97706"; }

@@ -58,8 +58,9 @@ describe.runIf(compilerConfigured && existsSync(ROS_PROJECT))('a project that im
         expect(kinds.getKind('RosMessage')).toMatchObject({
             superType: 'MessagingMessage', layer: 'implementation',
         });
+        // A message is the wire format, not information: it is not a DataItem.
         expect(kinds.getKind('MessagingMessage')).toMatchObject({
-            superType: 'DataItem', layer: 'implementation',
+            superType: 'InterfaceItem', layer: 'implementation',
         });
         expect(kinds.getKind('DataItem')).toMatchObject({
             superType: 'MemoItem', sysmlConstruct: 'item def',

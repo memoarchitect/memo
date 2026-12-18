@@ -44,6 +44,9 @@ export interface ActionParameter {
  */
 export const MEMO_CONSTRUCTS = [
     'part', 'item', 'port', 'interface', 'connection',
+    // An `occurrence def` that is none of the above: a statement about other
+    // definitions, such as a mapping between information and a message's fields.
+    'occurrence',
     // A `flow def` is a definition like any other and a named flow usage is
     // its instance. The usage reaches the model as a relationship, not an
     // element — an edge is not a part — so this value appears on the
@@ -160,6 +163,10 @@ export interface MemoElement {
     attributeMultiplicity?: Record<string, string>;
     /** An enumeration's members, in declared order. */
     enumMembers?: string[];
+    /** A definition's direct supertypes, by qualified name: project definitions as well as ontology kinds. */
+    specializes?: string[];
+    /** A usage's type, by qualified name. */
+    typedBy?: string;
     /** Action parameters (for ActionDefinition elements) */
     parameters?: ActionParameter[];
     /** Parent action ID (for nested action usages) */

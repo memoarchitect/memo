@@ -112,6 +112,95 @@ The transfer itself is the edge. It can carry a flow kind, latency budget, stale
 
 For example, connect the sensing output to the evaluation input using the same reading type. If evaluation also needs a quality verdict, declare that as a separate input and connect its producer. Ordering the functions alone does not specify these data transfers.
 
+### Model the information, what functions do to it, and how it moves
+
+Five things answer "how does this information get from the sensor to the screen?". Each says one thing, and
+they are linked through the functions' inputs and outputs.
+
+| What | Says | Written as |
+|---|---|---|
+| Information | What the data is: its parts, its forms, what must hold for it. | An item definition that specializes `DataItem`. |
+| Functions | What is done to the data. | `in` and `out` item parameters, each typed by exactly the information, part or form the function uses. |
+| Data flow | Which output feeds which input. | Worked out from the parameter types. A `FunctionalTransfer` is written only where it is ambiguous. |
+| Functional flow | Functions in an order, for a purpose. | A `FunctionalFlow`. It must respect the data flow and may add order of its own. |
+| Realization | Where each function runs, and what carries the data between parts. | Allocation of a function to a part, and of a data flow to the interface that carries it. The interface's message type is the wire format, and a `MessageMapping` says which field holds which part. |
+
+How functions are organized (their decomposition) has no bearing on either flow.
+
+**Information.** The item is the whole unit the receiving functions use. For example, a sensor sample is an
+item, not the position inside it and not the message that carries it. Parts are features of the item, at any
+depth:
+
+```sysml
+item def TrackingData { item tipPose : Pose; attribute measuredNs : Integer; }
+item def SensorSample specializes DataItem {
+    item trackingData : TrackingData;
+    item signalData : SignalData;
+}
+```
+
+A path addresses a subset, such as `sample.trackingData.tipPose`. The type at the end of the path says what the
+data is. A form is a stage of one unit, and it specializes the unit the function changes. A function that
+compensates only tracking gives a compensated `TrackingData`, not a compensated sample. A constraint sits on
+the unit it is about, once. It holds for every form, and wherever the unit travels, alone or inside a whole.
+MC-001 judges a form against it only where the form gives a value of its own. A leaf value such as
+`position.x` is read by functions, tested by constraints and mapped to message fields, but a flow never carries
+it on its own.
+
+**Functions operate on exactly what they use.**
+
+```sysml
+action def Acquire :> ComponentFunction { out item sample : SensorSample; }
+action def Compensate :> ComponentFunction { in item trackingData : TrackingData; out item compensated : CompensatedTracking; }
+action def Draw :> ComponentFunction { in item tracking : CompensatedTracking; }
+```
+
+**The data flow is worked out.** An output feeds an input when the output's type, or one of its parts at any
+depth, is the input's type or a form of it. Here `Acquire` feeds `Compensate` through the sample's tracking
+part, and `Compensate` feeds `Draw`. Write a flow only where two outputs could feed one input:
+
+```sysml
+flow sampleTracking : FunctionalTransfer from acquire.sample.trackingData to compensate.trackingData;
+```
+
+Links are worked out among the steps of one functional flow, or among the functions declared outside any flow.
+CR-ONT-132 reports an input that nothing feeds, and CR-ONT-133 an input that several outputs could feed with no
+flow saying which.
+
+**A functional flow orders functions.** Its steps reuse the functions, and successions put them in order. It
+does not redefine what the functions take or give. CR-ONT-135 reports a step ordered before the step that gives
+it its data.
+
+**Realization.** A function is allocated to the part that runs it. A data flow between functions on different
+parts is carried by an interface between those parts:
+- a written flow is allocated to that interface, and CR-ONT-130 reports one that is not;
+- a worked-out link needs an interface or connection between the parts, and CR-ONT-134 reports one with none.
+
+The topic and its message type belong to the interface. The data flow and the functions never name them.
+
+**Field mapping, once per pair.** A message is the wire format, not information: `MessagingMessage` is an
+`InterfaceItem`, not a `DataItem`. A `MessageMapping` pairs one information type with one message type, and
+binds each field to the part it holds, at whatever level the field sits:
+
+```sysml
+occurrence def TrackingInPoseStamped :> MessageMapping {
+    item :>> information : TrackingData;
+    item :>> wire : PoseStampedMsg;
+    bind information.tipPose.x = wire.px;
+    bind information.measuredNs = wire.stampNs;
+}
+```
+
+Every topic of that message type that carries that information reuses the mapping. A message may hold only some
+of the information, and one message may hold fields from several parts. CR-ONT-136 reports a field the mapping
+says nothing of.
+
+**End-to-end budgets are on the data path.** An `EndToEndFlow` names the information, the function that first
+produces it and the one that last consumes it, and the budget for the path of data flows between them.
+CR-ONT-137 reports a budget smaller than the sum of the hop budgets along that path. A budget written on a
+`FunctionalFlow` is deprecated, and CR-ONT-131 reports it. The age of the information when it is used is a
+constraint on the information itself.
+
 <a id="state"></a>
 
 ## State which behavior is available
