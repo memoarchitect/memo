@@ -12,6 +12,7 @@ examples:
   ui-screen-regions: ./examples/ui-screen-regions
   nested-architecture-dsm: ./examples/nested-architecture-dsm
   ros-mobile-robot: ./examples/ros-mobile-robot
+  infusion-system-ibd: ./examples/infusion-system-ibd
 # Extensions are a way to MODEL, not a thing to copy. They are reusable
 # ontology packages that specialize the base, selected by a methodology or a
 # project binding — so they sit beside the ontology, not under examples/.
