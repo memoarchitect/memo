@@ -27,7 +27,9 @@ package memo_middleware_messaging {
 
     // Message/payload definition. A named topic is an item usage of a concrete
     // message definition; the definition states the schema, while the usage
-    // supplies the deployed topic identity.
+    // supplies the deployed topic identity. A message is data like any other: a
+    // `DataMapping` says which of its fields holds which part of the data it
+    // carries.
     item def MessagingMessage specializes DataItem {
         @MemoIdentity { :>> label = "Messaging message"; }
         attribute messageSchema : String;

@@ -44,6 +44,7 @@ const DEFINITION_CONSTRUCTS: Record<string, MemoConstruct> = {
     AttributeDefinition: 'attribute',
     EnumerationDefinition: 'enumeration',
     UseCaseDefinition: 'use case',
+    OccurrenceDefinition: 'occurrence',
 };
 
 /** The usage metaclasses a package member becomes an element as, and its construct. */
@@ -315,6 +316,9 @@ class ElementBuilder {
             layer: known ? resolved!.layer! : resolveLayerFromPath(this.file(def)),
             file: this.file(def), package: packageName || undefined, attributes, doc: this.doc(def),
         }, def);
+        // Its parts: an item is made of items (`item trackingData : TrackingData;`), at any depth. A function or
+        // a flow may use one part alone, and a constraint on the part's definition holds wherever the part is.
+        this.nestedParts(def, packageName, qualifiedId(shortName, packageName, undefined));
     }
 
     private actionDefinition(def: ApiElement, packageName: string): void {
@@ -630,7 +634,7 @@ class ElementBuilder {
     private attributes(owner: ApiElement): Record<string, string> {
         const attributes: Record<string, string> = {};
         for (const member of this.api.ownedMembers(owner['@id'])) {
-            if (member['@type'] !== 'AttributeUsage' && member['@type'] !== 'ReferenceUsage') continue;
+            if (member['@type'] !== 'AttributeUsage' && member['@type'] !== 'ReferenceUsage' && !this.isRedefinedItem(member)) continue;
             if (this.direction(member) || this.isBinding(member)) continue;
             const name = this.api.name(member['@id']);
             if (!name) continue;
@@ -642,6 +646,12 @@ class ElementBuilder {
             const type = this.typeName(member);
             if (type && this.api.redefined(member['@id']).length === 0) {
                 attributes[name] = `<${type}>`;
+                continue;
+            }
+            // A redefined item narrowed to a type (`ref item :>> data : TrackingData;`) says which item:
+            // the type is the value. An attribute narrowed to a type stays unvalued.
+            if (type && this.isItemFeature(member)) {
+                attributes[name] = type;
                 continue;
             }
             for (const [key, nested] of Object.entries(this.attributes(member))) attributes[`${name}.${key}`] = nested;
@@ -695,6 +705,17 @@ class ElementBuilder {
             && this.api.subsetted(member['@id']).length > 0 && this.api.redefined(member['@id']).length === 0;
     }
 
+    /** An item feature that redefines one it inherits, typed but not valued: `item :>> data : TrackingData;`. */
+    private isRedefinedItem(member: ApiElement): boolean {
+        return member['@type'] === 'ItemUsage' && this.api.redefined(member['@id']).length > 0;
+    }
+
+    /** A reference or item feature whose type names an item (`ref item x : T`, `item :>> x : T`). */
+    private isItemFeature(member: ApiElement): boolean {
+        return member['@type'] === 'ItemUsage' || (member['@type'] === 'ReferenceUsage' && member.isReference === true
+            && this.api.types(member['@id']).some(t => t['@type'] === 'ItemDefinition'));
+    }
+
     /** View metadata members flattened onto the view: bindings and an untyped `part :>> x { … }` body. */
     private viewMetadata(owner: ApiElement): Record<string, string> {
         const attributes: Record<string, string> = {};
@@ -716,28 +737,92 @@ class ElementBuilder {
         return attributes;
     }
 
-    /** A view's `expose` paths, comma-joined, as `resolveViewElementIds` reads them. */
+    /**
+     * A view's `expose` paths, comma-joined, as `resolveViewElementIds` reads them, with each one's filter.
+     *
+     * A filtered expose (`expose sub::*[@SysML::PortUsage]`) reaches the API as an expose of an unnamed package
+     * that the expose owns: the package imports the real target and holds the filter. A view's own `filter`
+     * statements are filter memberships of the view, and apply to everything it exposes. Each filter is kept by
+     * the metaclass it names; one MEMO cannot evaluate is reported, never dropped in silence.
+     */
     private exposes(view: ApiElement): Record<string, string> {
         const paths: string[] = [];
+        const out: Record<string, string> = {};
+        const viewFilters: string[] = [];
         for (const relationship of this.api.ownedRelationships(view['@id'])) {
-            if (relationship['@type'] !== 'NamespaceExpose' && relationship['@type'] !== 'MembershipExpose') continue;
-            let name: string | undefined;
-            if (relationship['@type'] === 'NamespaceExpose') {
-                const target = relationship.importedNamespace as { '@id': string } | undefined;
-                name = target ? this.api.qualifiedName(target['@id']) : undefined;
-                if (name) name += relationship.isRecursive ? '::**' : '::*';
-            } else {
-                // A membership expose names a membership; the element is its member.
-                const membership = relationship.importedMembership as { '@id': string } | undefined;
-                const member = membership ? this.api.element(membership['@id'])?.memberElement as { '@id': string } | undefined : undefined;
-                // Written by qualified name: a short name can be ambiguous (two
-                // views may each declare a `clinician`), a qualified name never is.
-                name = member ? this.api.qualifiedName(member['@id']) : undefined;
-                if (name && relationship.isRecursive) name += '::**';
+            if (relationship['@type'] === 'ElementFilterMembership') {
+                const filter = this.filterCondition(relationship, view);
+                if (filter) viewFilters.push(filter);
+                continue;
             }
-            if (name) paths.push(name);
+            if (relationship['@type'] !== 'NamespaceExpose' && relationship['@type'] !== 'MembershipExpose') continue;
+            const wrapper = this.filterPackage(relationship);
+            const filters: string[] = [];
+            let name: string | undefined;
+            if (wrapper) {
+                for (const inner of this.api.ownedRelationships(wrapper['@id'])) {
+                    if (inner['@type'] === 'ElementFilterMembership') {
+                        const filter = this.filterCondition(inner, view);
+                        if (filter) filters.push(filter);
+                    } else if (inner['@type'] === 'NamespaceImport' || inner['@type'] === 'MembershipImport') {
+                        name ??= this.importedPath(inner);
+                    }
+                }
+            } else {
+                name = this.importedPath(relationship);
+            }
+            if (!name) continue;
+            if (filters.length) out[`exposeFilter.${paths.length}`] = filters.join('&');
+            paths.push(name);
         }
-        return paths.length > 0 ? { expose: paths.join(',') } : {};
+        if (paths.length) out.expose = paths.join(',');
+        if (viewFilters.length) out.filter = viewFilters.join('&');
+        return out;
+    }
+
+    /** The unnamed package a filtered expose owns and exposes, if this expose is filtered. */
+    private filterPackage(relationship: ApiElement): ApiElement | undefined {
+        const target = relationship.importedNamespace as { '@id': string } | undefined;
+        const owned = (relationship.ownedRelatedElement as { '@id': string }[] | undefined) ?? [];
+        if (!target || !owned.some(element => element['@id'] === target['@id'])) return undefined;
+        const element = this.api.element(target['@id']);
+        return element?.['@type'] === 'Package' ? element : undefined;
+    }
+
+    /** What an import or expose names, by qualified name: `x::*` or `x::**` for a namespace, `x` for a member. */
+    private importedPath(relationship: ApiElement): string | undefined {
+        const recursive = Boolean(relationship.isRecursive);
+        if (relationship['@type'] === 'NamespaceExpose' || relationship['@type'] === 'NamespaceImport') {
+            const target = relationship.importedNamespace as { '@id': string } | undefined;
+            const name = target ? this.api.qualifiedName(target['@id']) : undefined;
+            return name ? name + (recursive ? '::**' : '::*') : undefined;
+        }
+        // A membership expose names a membership; the element is its member. Written by qualified name: a short
+        // name can be ambiguous (two views may each declare a `clinician`), a qualified name never is.
+        const membership = relationship.importedMembership as { '@id': string } | undefined;
+        const member = membership ? this.api.element(membership['@id'])?.memberElement as { '@id': string } | undefined : undefined;
+        const name = member ? this.api.qualifiedName(member['@id']) : undefined;
+        return name && recursive ? `${name}::**` : name;
+    }
+
+    /**
+     * The SysML metaclass a filter condition `@SysML::PortUsage` tests, by qualified name. Any other condition
+     * (a metadata test, a boolean expression) is reported, and the view shows what it exposes unfiltered.
+     */
+    private filterCondition(membership: ApiElement, view: ApiElement): string | undefined {
+        const conditionRef = (membership.ownedRelatedElement as { '@id': string }[] | undefined)?.[0];
+        const condition = conditionRef ? this.api.element(conditionRef['@id']) : undefined;
+        let metaclass: string | undefined;
+        if (condition?.['@type'] === 'OperatorExpression' && condition.operator === '@') {
+            const parameter = this.api.ownedRelationships(condition['@id']).find(r => r['@type'] === 'ParameterMembership');
+            const featureRef = parameter?.memberElement as { '@id': string } | undefined;
+            const typing = featureRef ? this.api.ownedRelationships(featureRef['@id']).find(r => r['@type'] === 'FeatureTyping') : undefined;
+            const type = typing?.type as { '@id': string } | undefined;
+            metaclass = type ? this.api.qualifiedName(type['@id']) : undefined;
+        }
+        if (metaclass?.startsWith('SysML::')) return metaclass;
+        this.diagnostics.push(`view '${this.api.name(view['@id']) ?? '(anonymous)'}' has a filter MEMO can only evaluate as a test of a SysML metaclass (\`@SysML::PartUsage\`); it shows what it exposes unfiltered`);
+        return undefined;
     }
 
     /** A value as MEMO's flat attribute map spells it. */
@@ -783,7 +868,7 @@ class ElementBuilder {
         const documentation = this.api.ownedMembers(owner['@id']).find(m => m['@type'] === 'Documentation');
         const body = documentation?.body;
         if (typeof body !== 'string' || !body.trim()) return undefined;
-        return body.replace(/^\/\*\s*/, '').replace(/\s*\*\/$/, '').replace(/\n\s*\*\s?/g, ' ').replace(/\s*\n\s*/g, ' ').trim();
+        return documentationText(body);
     }
 
     private connectorEnds(connector: ApiElement): ApiElement[] {
@@ -812,6 +897,17 @@ class ElementBuilder {
 
     private define(element: MemoElement, node: ApiElement): void {
         Object.assign(element, this.declaredShape(node));
+        // What it specializes, or what types it, by qualified name: a project definition
+        // (`item def Filtered specializes Sample`) is a supertype too, which `kind` does not keep,
+        // since `kind` names the nearest MEMO kind.
+        const named = (nodes: ApiElement[]) => nodes.map(n => this.api.qualifiedName(n['@id'])).filter((n): n is string => Boolean(n));
+        if (element.isDefinition) {
+            const supers = named(this.api.superclassifiers(node['@id']));
+            if (supers.length) element.specializes = supers;
+        } else {
+            const [type] = named(this.api.types(node['@id']));
+            if (type) element.typedBy = type;
+        }
         this.elements.define(element, node);
         this.idOf.set(node['@id'], element.id);
     }
@@ -873,7 +969,8 @@ class ElementBuilder {
         const isAction = ownerId !== undefined && this.elements.get(ownerId)?.construct === 'action';
         // A part definition or usage owns its connectors and allocations; the endpoints
         // are features it contains, which the element index names by qualified name.
-        const inStructure = owner?.['@type'] === 'PartDefinition' || owner?.['@type'] === 'PartUsage';
+        const inStructure = owner?.['@type'] === 'PartDefinition' || owner?.['@type'] === 'PartUsage'
+            || owner?.['@type'] === 'OccurrenceDefinition';
         return { packageName, parentActionId: isAction ? ownerId : undefined, inPackage: isPackage, inStructure };
     }
 
@@ -1060,8 +1157,17 @@ class ElementBuilder {
         const ends = this.connectorEnds(node);
         if (ends.length < 2) return;
         const context = { packageName };
-        const source = this.endpoint(this.endSteps(ends[0]), context);
-        const target = this.endpoint(this.endSteps(ends[1]), context);
+        let source = this.endpoint(this.endSteps(ends[0]), context);
+        let target = this.endpoint(this.endSteps(ends[1]), context);
+        // Inside a definition a binding may join two of the definition's own features (a message mapping's
+        // `bind data.tipPose.x = wire.px;`). Neither is an element; each end is the definition, with
+        // the path into it as the end.
+        const owner = this.nearestElement(node);
+        if (owner && this.elements.get(owner)?.isDefinition) {
+            const local = (end: ApiElement) => ({ id: owner, end: this.endSteps(end).map(s => this.api.name(s['@id']) ?? '').join('.') });
+            if (!source.id || !this.elements.has(source.id)) source = local(ends[0]);
+            if (!target.id || !this.elements.has(target.id)) target = local(ends[1]);
+        }
         if (!source.id || !target.id || !this.elements.has(source.id) || !this.elements.has(target.id)) {
             this.diagnostics.push(`binding '${this.api.name(node['@id']) ?? '(anonymous)'}' has an end naming no element`);
             return;
@@ -1579,6 +1685,22 @@ class ElementBuilder {
         for (const { node, metaclass } of nodes) this.constraint(node, metaclass, counters);
     }
 
+    /** A constraint input may be a derived value such as the size of a collection. */
+    private constraintInput(member: ApiElement): string | undefined {
+        const value = this.api.ownedRelationships(member['@id']).find(r => r['@type'] === 'FeatureValue');
+        const id = (value?.ownedRelatedElement as { '@id': string }[] | undefined)?.[0]?.['@id'];
+        if (!id || this.api.element(id)?.['@type'] !== 'InvocationExpression') return this.expressionText(id);
+        const [fn] = this.api.related(id, ['Membership'], 'memberElement');
+        const name = fn && this.api.qualifiedName(fn['@id']);
+        const args = this.api.ownedRelationships(id).filter(r => r['@type'] === 'ParameterMembership').map(r => {
+            const arg = (r.ownedRelatedElement as { '@id': string }[] | undefined)?.[0]?.['@id'];
+            const parameter = arg && this.api.element(arg);
+            return parameter ? this.constraintInput(parameter) : undefined;
+        });
+        if (name && !args.includes(undefined)) return `${name}(${args.join(', ')})`;
+        return undefined;
+    }
+
     private constraint(node: ApiElement, metaclass: string, counters: Map<string, number>): void {
         // `assume X;` and `require X;` name a requirement that already exists: that is the `assumes` / `requires`
         // edge, not a second constraint, and the requirement it names is the element.
@@ -1604,11 +1726,24 @@ class ElementBuilder {
         const result = this.api.ownedRelationships(node['@id']).find(r => r['@type'] === 'ResultExpressionMembership');
         const expression = this.expressionText(((result?.ownedRelatedElement as { '@id': string }[] | undefined) ?? [])[0]?.['@id']);
         const attributes: Record<string, string> = { constraintRole: role };
+        // Keep the reference separate from an inline expression. The definition's
+        // formal parameters only acquire values in the context of this usage.
+        const types = this.api.types(node['@id']).filter(t => t['@type'] === 'ConstraintDefinition');
+        const typeId = types.length === 1 ? this.api.qualifiedName(types[0]['@id']) : undefined;
+        const inputs: Record<string, string> = {};
+        if (typeId) {
+            for (const member of this.api.ownedMembers(node['@id'])) {
+                const name = this.api.name(member['@id']);
+                const text = this.constraintInput(member);
+                if (name && text !== undefined) inputs[name] = text;
+            }
+        }
         if (expression !== undefined) attributes.expression = expression;
         if (!declared) attributes.positional = 'true';
         const owner = ownerId ? this.elements.get(ownerId) : undefined;
         this.define({
             id, shortName, name: displayNameOf(this.attributes(node), shortName), kind: metaclass, construct: 'constraint',
+            ...(typeId && { constraintDefinition: { id: typeId, inputs } }),
             layer: owner?.layer ?? resolveLayerFromPath(this.file(node)),
             file: this.file(node), package: packageName || undefined, attributes, doc: this.doc(node),
             isDefinition: metaclass === 'ConstraintDefinition' ? true : undefined, owner: ownerId,
@@ -1671,4 +1806,19 @@ function renderNumber(value: number, rational: boolean): string {
     if (rational && Number.isInteger(value)) return `${value}.0`;
     const plain = value.toLocaleString('en-US', { useGrouping: false, maximumFractionDigits: 20 });
     return plain;
+}
+
+/** Strip only comment delimiters and shared source indentation. Paragraphs,
+ * Markdown lists, code and section boundaries belong to the documentation. */
+export function documentationText(body: string): string {
+    const lines = body.replace(/^\s*\/\* ?/, '').replace(/\*\/\s*$/, '').replace(/\r\n?/g, '\n').split('\n');
+    const first = lines.shift()!.trim();
+    const content = lines.filter(line => line.trim());
+    const margin = content.reduce((n, line) => Math.min(n, line.search(/\S/)), Infinity);
+    const decorated = content.some(line => line.trim() === '*') &&
+        content.every(line => /^\s*\*(?:\s|$)/.test(line));
+    return [first, ...lines.map(line => {
+        const text = line.slice(margin);
+        return decorated ? text.replace(/^\* ?/, '') : text;
+    })].join('\n').trim();
 }

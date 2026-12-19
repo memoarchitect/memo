@@ -58,6 +58,7 @@ describe.runIf(compilerConfigured && existsSync(ROS_PROJECT))('a project that im
         expect(kinds.getKind('RosMessage')).toMatchObject({
             superType: 'MessagingMessage', layer: 'implementation',
         });
+        // A message is data like any other.
         expect(kinds.getKind('MessagingMessage')).toMatchObject({
             superType: 'DataItem', layer: 'implementation',
         });
