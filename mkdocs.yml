@@ -300,6 +300,9 @@ nav:
       - Adopt MEMO on a project: how-to/adopt.md
       - Choose an element: modeling/elements.md
       - Write a relationship: modeling/relationships.md
+      - Model hardware: modeling/hardware.md
+      - Model software: modeling/software.md
+      - Model ROS 2 software: modeling/ros.md
       - Model views and evidence: modeling/views-evidence.md
   - Tutorials:
       - tutorials/index.md

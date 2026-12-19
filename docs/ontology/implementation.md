@@ -174,7 +174,7 @@ A `SoftwareModule` does not describe when code runs. It can contribute to a `Sof
 
 <a id="dataitem"></a>
 
-`DataItem` is the abstract family for stored or exchanged software data. Specialize it for payloads used in native port features. Do not use it to represent a code module: it describes the content the software handles. To model information that moves between functions as one item with parts, forms and constraints, see [Model the information](functional.md#model-the-information-what-functions-do-to-it-and-how-it-moves). A message definition is not a `DataItem`: it is the wire format, an `InterfaceItem`.
+`DataItem` is the abstract family for stored or exchanged software data. Specialize it for payloads used in native port features. Do not use it to represent a code module: it describes the content the software handles. To model information that moves between functions as one item with parts, forms and constraints, see [Model the information](functional.md#model-the-data-what-functions-do-to-it-and-how-it-moves). A message definition is not a `DataItem`: it is the wire format, an `InterfaceItem`.
 
 ## Describe what runs
 

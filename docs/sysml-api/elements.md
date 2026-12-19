@@ -98,6 +98,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`CloudService`](architecture/implementation/software/runtime/memo_software_runtime.md#cloudservice) | A networked software service with an explicit service contract and discovery mechanism. | `part def` |
 | [`ConfigurationArtifact`](architecture/implementation/software/structure/memo_software_structure.md#configurationartifact) | A versioned configuration input used by the implementation. | `part def` |
 | [`DataItem`](architecture/implementation/software/structure/memo_software_structure.md#dataitem) (abstract) | The abstract item family for stored or exchanged software data. | `item def` |
+| [`DataMapping`](architecture/implementation/software/structure/memo_software_structure.md#datamapping) (abstract) | Data mapping definition specializing `MemoElement`. | `occurrence def` |
 | [`DataModel`](architecture/implementation/software/structure/memo_software_structure.md#datamodel) | A schema and its persistence scope. | `part def` |
 | [`ElectricalComponent`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#electricalcomponent) | A component whose electrical function and ratings need to be recorded. | `part def` |
 | [`ElectronicComponent`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#electroniccomponent) | An electronic component with implementation-specific hardware properties. | `part def` |

@@ -309,15 +309,22 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`ControlInvokesFunctionRule`](rules/closure/closure_rules.md#controlinvokesfunctionrule) |
 | Foundations: Rules | [`CriticalTaskValidatedRule`](rules/ontology/ontology_invariants.md#criticaltaskvalidatedrule) |
 | Foundations: Rules | [`CrossesTrustBoundaryEndKindRule`](rules/ontology/ontology_invariants.md#crossestrustboundaryendkindrule) |
+| Foundations: Rules | [`CrossPartExchangeCarriedRule`](rules/ontology/ontology_invariants.md#crosspartexchangecarriedrule) |
+| Foundations: Rules | [`DataCrossPartCarriedRule`](rules/ontology/ontology_invariants.md#datacrosspartcarriedrule) |
+| Foundations: Rules | [`DataInputFedRule`](rules/ontology/ontology_invariants.md#datainputfedrule) |
+| Foundations: Rules | [`DataMappingFieldMappedRule`](rules/ontology/ontology_invariants.md#datamappingfieldmappedrule) |
+| Foundations: Rules | [`DataProducerUnambiguousRule`](rules/ontology/ontology_invariants.md#dataproducerunambiguousrule) |
 | Foundations: Rules | [`DeployedOnSourceRule`](rules/ontology/ontology_invariants.md#deployedonsourcerule) |
 | Foundations: Rules | [`DeployedOnTargetRule`](rules/ontology/ontology_invariants.md#deployedontargetrule) |
 | Foundations: Rules | [`DeploymentUnitDeployedRule`](rules/ontology/ontology_invariants.md#deploymentunitdeployedrule) |
 | Foundations: Rules | [`DerivationGapRule`](rules/ontology/ontology_invariants.md#derivationgaprule) |
+| Foundations: Rules | [`EndToEndBudgetMetByHopsRule`](rules/ontology/ontology_invariants.md#endtoendbudgetmetbyhopsrule) |
 | Foundations: Rules | [`EvidenceProductionRule`](rules/closure/closure_rules.md#evidenceproductionrule) |
 | Foundations: Rules | [`ExchangeEndsInBehaviourRule`](rules/ontology/ontology_invariants.md#exchangeendsinbehaviourrule) |
 | Foundations: Rules | [`ExchangeHasFlowRule`](rules/ontology/ontology_invariants.md#exchangehasflowrule) |
 | Foundations: Rules | [`ExchangeLeavesOutEntersInRule`](rules/ontology/ontology_invariants.md#exchangeleavesoutentersinrule) |
 | Foundations: Rules | [`ExecutionPlatformPlacedRule`](rules/ontology/ontology_invariants.md#executionplatformplacedrule) |
+| Foundations: Rules | [`FunctionalFlowBudgetOnDataPathRule`](rules/ontology/ontology_invariants.md#functionalflowbudgetondatapathrule) |
 | Foundations: Rules | [`FunctionDecomposesIntoFunctionsRule`](rules/ontology/ontology_invariants.md#functiondecomposesintofunctionsrule) |
 | Foundations: Rules | [`FunctionInChainRule`](rules/closure/closure_rules.md#functioninchainrule) |
 | Foundations: Rules | [`FunctionIsNotPerformedFromLevelOneRule`](rules/ontology/ontology_invariants.md#functionisnotperformedfromlevelonerule) |
@@ -384,6 +391,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`SoupAnomaliesRule`](rules/closure/closure_rules.md#soupanomaliesrule) |
 | Foundations: Rules | [`SoupIdentifiedRule`](rules/closure/closure_rules.md#soupidentifiedrule) |
 | Foundations: Rules | [`SoupRequirementRule`](rules/closure/closure_rules.md#souprequirementrule) |
+| Foundations: Rules | [`StepOrderRespectsDataRule`](rules/ontology/ontology_invariants.md#steporderrespectsdatarule) |
 | Foundations: Rules | [`SwComponentMaxInterfacesRule`](rules/quantitative/quantitative_rules.md#swcomponentmaxinterfacesrule) |
 | Foundations: Rules | [`SwComponentReqRule`](rules/closure/closure_rules.md#swcomponentreqrule) |
 | Foundations: Rules | [`SwComponentSafetyClassRule`](rules/closure/closure_rules.md#swcomponentsafetyclassrule) |
@@ -451,6 +459,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
+| Architecture: Implementation | [`DataMapping`](architecture/implementation/software/structure/memo_software_structure.md#datamapping) (abstract) |
 | Foundations: Core | [`MemoAction`](core/common/memo_common.md#memoaction) |
 | Foundations: Core | [`MemoConstraint`](core/common/memo_common.md#memoconstraint) (abstract) |
 | Foundations: Core | [`MemoInterface`](core/common/memo_common.md#memointerface) (abstract) |
