@@ -41,6 +41,8 @@ const SOURCE = `package seeded_flow {
     }
     // An unrelated port named like the mapping's own feature: the mapping's binds must not reach it.
     port def UnrelatedPort { port data; }
+    // A bind between a definition's own ports still names those ports, which are elements.
+    part def Board { port outer; part chip { port inner; } bind outer = chip.inner; }
     occurrence def TrackingInPoseStamped :> DataMapping {
         item :>> data : TrackingData;
         item :>> wire : PoseStampedMsg;
@@ -117,6 +119,13 @@ describe.runIf(compilerConfigured && examplesPresent)('the data flow of a compil
             expect(model.elements.get(`${P}SensorSample::trackingData`)?.typedBy).toBe(`${P}TrackingData`);
             expect(model.elements.get(`${P}CompensatedTracking`)?.specializes).toEqual([`${P}TrackingData`]);
             expect(model.elements.get(`${P}acquire`)?.typedBy).toBe(`${P}Acquire`);
+        });
+    });
+
+    it('keeps a bind between a definition\'s own ports on the ports', async () => {
+        await compiled(model => {
+            const bind = model.relationships.find(r => r.type === 'bind' && r.sourceId === `${P}Board::outer`);
+            expect(bind?.targetId).toBe(`${P}Board::chip::inner`);
         });
     });
 
