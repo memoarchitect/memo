@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { documentationText } from '../stage2/build-from-api.js';
+import { documentationText } from '../stage2/documentation-text.js';
 
 describe('SysML documentation in the model', () => {
     it('preserves Markdown paragraphs, bullets, relative indentation and emphasis', () => {
