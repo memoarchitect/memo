@@ -62,6 +62,14 @@ Rules · [Read the guide](../../../reference/areas/rules.md)
 - [`PhysicalContainsPhysicalRule`](#physicalcontainsphysicalrule)
 - [`ExchangeHasFlowRule`](#exchangehasflowrule)
 - [`ExchangeEndsInBehaviourRule`](#exchangeendsinbehaviourrule)
+- [`CrossPartExchangeCarriedRule`](#crosspartexchangecarriedrule)
+- [`FunctionalFlowBudgetOnDataPathRule`](#functionalflowbudgetondatapathrule)
+- [`DataInputFedRule`](#datainputfedrule)
+- [`DataProducerUnambiguousRule`](#dataproducerunambiguousrule)
+- [`DataCrossPartCarriedRule`](#datacrosspartcarriedrule)
+- [`StepOrderRespectsDataRule`](#steporderrespectsdatarule)
+- [`DataMappingFieldMappedRule`](#datamappingfieldmappedrule)
+- [`EndToEndBudgetMetByHopsRule`](#endtoendbudgetmetbyhopsrule)
 - [`AlternateScenarioHasBaseRule`](#alternatescenariohasbaserule)
 - [`DerivationGapRule`](#derivationgaprule)
 - [`CausesCauseKindRule`](#causescausekindrule)
@@ -1201,8 +1209,8 @@ constraint def ComposesParentKindRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`ComposesParentKindRule`](ontology_invariants.md#composesparentkindrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`ComposesParentKindRule`](ontology_invariants.md#composesparentkindrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`ComposesParentKindRule`](ontology_invariants.md#composesparentkindrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A whole in a decomposition is a part, a behaviour, or a state machine. A requirement does not compose anything."` | [`ComposesParentKindRule`](ontology_invariants.md#composesparentkindrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"sourcesOf(composes)->forAll(conformsTo(MemoPart) or construct == 'action' or construct == 'state')"` | [`ComposesParentKindRule`](ontology_invariants.md#composesparentkindrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A whole in a decomposition is a part, a behaviour, a state machine, or an item made of items, as data is made of its parts. A requirement does not compose anything."` | [`ComposesParentKindRule`](ontology_invariants.md#composesparentkindrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"sourcesOf(composes)->forAll(conformsTo(MemoPart) or construct == 'action' or construct == 'state' or construct == 'item')"` | [`ComposesParentKindRule`](ontology_invariants.md#composesparentkindrule) |
 
 ### Inherited MEMO features
 
@@ -1241,8 +1249,8 @@ constraint def ComposesChildKindRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`ComposesChildKindRule`](ontology_invariants.md#composeschildkindrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`ComposesChildKindRule`](ontology_invariants.md#composeschildkindrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`ComposesChildKindRule`](ontology_invariants.md#composeschildkindrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A part in a decomposition is a part, a behaviour, a state, or a port — a component owns its ports, and a workflow owns its steps."` | [`ComposesChildKindRule`](ontology_invariants.md#composeschildkindrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"targetsOf(composes)->forAll(conformsTo(MemoPart) or construct == 'action' or construct == 'state' or construct == 'port')"` | [`ComposesChildKindRule`](ontology_invariants.md#composeschildkindrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A part in a decomposition is a part, a behaviour, a state, a port, or an item — a component owns its ports, a workflow owns its steps, and data owns its parts."` | [`ComposesChildKindRule`](ontology_invariants.md#composeschildkindrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"targetsOf(composes)->forAll(conformsTo(MemoPart) or construct == 'action' or construct == 'state' or construct == 'port' or construct == 'item')"` | [`ComposesChildKindRule`](ontology_invariants.md#composeschildkindrule) |
 
 ### Inherited MEMO features
 
@@ -2302,6 +2310,333 @@ constraint def ExchangeEndsInBehaviourRule :> MemoConsistencyRule
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`ExchangeEndsInBehaviourRule`](ontology_invariants.md#exchangeendsinbehaviourrule) |
 | `rationaleText` | attribute | `inferred by SysML` | `1` | `"Both ends of a functional exchange should be in a behaviour. An exchange with an end that no action performs or contains cannot be reached by walking one."` | [`ExchangeEndsInBehaviourRule`](ontology_invariants.md#exchangeendsinbehaviourrule) |
 | `predicateExpression` | attribute | `inferred by SysML` | `1` | `"sourceEnd->forAll(upstream(performs)->exists(construct == 'action') or upstream(composes)->exists(construct == 'action')) and targetEnd->forAll(upstream(performs)->exists(construct == 'action') or upstream(composes)->exists(construct == 'action'))"` | [`ExchangeEndsInBehaviourRule`](ontology_invariants.md#exchangeendsinbehaviourrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## CrossPartExchangeCarriedRule
+
+An item that leaves one part and arrives at another crosses something: an interface, a topic, a bus, a cable. Allocating the exchange to that link is what lets a reader follow an item from source to sink across parts, and account its latency against what carries it.…
+
+
+
+```sysml
+constraint def CrossPartExchangeCarriedRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`CrossPartExchangeCarriedRule`](ontology_invariants.md#crosspartexchangecarriedrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`CrossPartExchangeCarriedRule`](ontology_invariants.md#crosspartexchangecarriedrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`CrossPartExchangeCarriedRule`](ontology_invariants.md#crosspartexchangecarriedrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"FunctionalExchange"` | [`CrossPartExchangeCarriedRule`](ontology_invariants.md#crosspartexchangecarriedrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`CrossPartExchangeCarriedRule`](ontology_invariants.md#crosspartexchangecarriedrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"An exchange between functions allocated to different parts crosses a link between those parts, and is allocated to it. With no link named, the item's path from source to sink breaks at this exchange, and nothing carries its latency or integrity budget."` | [`CrossPartExchangeCarriedRule`](ontology_invariants.md#crosspartexchangecarriedrule) |
+| `subjectCondition` | attribute | `inferred by SysML` | `1` | `"sourceEnd->exists(allocatedTo->notEmpty()) and targetEnd->exists(allocatedTo->notEmpty()) and not(subject.sourceEnd.allocatedTo->intersects(subject.targetEnd.allocatedTo))"` | [`CrossPartExchangeCarriedRule`](ontology_invariants.md#crosspartexchangecarriedrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"allocatedTo->notEmpty()"` | [`CrossPartExchangeCarriedRule`](ontology_invariants.md#crosspartexchangecarriedrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## FunctionalFlowBudgetOnDataPathRule
+
+An end-to-end budget is a property of the path one piece of data takes through the data flow, not of an order of functions: a functional flow may include steps that exchange no data, and the same data path can be walked by several functional flows.…
+
+
+
+```sysml
+constraint def FunctionalFlowBudgetOnDataPathRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`FunctionalFlowBudgetOnDataPathRule`](ontology_invariants.md#functionalflowbudgetondatapathrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`FunctionalFlowBudgetOnDataPathRule`](ontology_invariants.md#functionalflowbudgetondatapathrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`FunctionalFlowBudgetOnDataPathRule`](ontology_invariants.md#functionalflowbudgetondatapathrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"FunctionalFlow"` | [`FunctionalFlowBudgetOnDataPathRule`](ontology_invariants.md#functionalflowbudgetondatapathrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`FunctionalFlowBudgetOnDataPathRule`](ontology_invariants.md#functionalflowbudgetondatapathrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"An end-to-end budget on a functional flow is deprecated. State it as latencyBudgetMs on an EndToEndFlow that names the data whose path it bounds, from the function that first produces it to the one that last consumes it."` | [`FunctionalFlowBudgetOnDataPathRule`](ontology_invariants.md#functionalflowbudgetondatapathrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"endToEndLatencyBudgetMs == ''"` | [`FunctionalFlowBudgetOnDataPathRule`](ontology_invariants.md#functionalflowbudgetondatapathrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## DataInputFedRule
+
+Constraint that checks data input fed rule.
+
+
+
+```sysml
+constraint def DataInputFedRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`DataInputFedRule`](ontology_invariants.md#datainputfedrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`DataInputFedRule`](ontology_invariants.md#datainputfedrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`DataInputFedRule`](ontology_invariants.md#datainputfedrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`DataInputFedRule`](ontology_invariants.md#datainputfedrule) |
+| `evaluator` | attribute | `inferred by SysML` | `1` | `"dataflow"` | [`DataInputFedRule`](ontology_invariants.md#datainputfedrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`DataInputFedRule`](ontology_invariants.md#datainputfedrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A function takes data in only if something gives it: an output of the same type, or of a type that contains it, or a flow into it. An input nothing feeds is a gap in the data flow, or data from outside the functions modelled."` | [`DataInputFedRule`](ontology_invariants.md#datainputfedrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"dataFlowHolds"` | [`DataInputFedRule`](ontology_invariants.md#datainputfedrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## DataProducerUnambiguousRule
+
+An input that two or more outputs could feed by type, with no written flow saying which.
+
+
+
+```sysml
+constraint def DataProducerUnambiguousRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`DataProducerUnambiguousRule`](ontology_invariants.md#dataproducerunambiguousrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`DataProducerUnambiguousRule`](ontology_invariants.md#dataproducerunambiguousrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`DataProducerUnambiguousRule`](ontology_invariants.md#dataproducerunambiguousrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`DataProducerUnambiguousRule`](ontology_invariants.md#dataproducerunambiguousrule) |
+| `evaluator` | attribute | `inferred by SysML` | `1` | `"dataflow"` | [`DataProducerUnambiguousRule`](ontology_invariants.md#dataproducerunambiguousrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`DataProducerUnambiguousRule`](ontology_invariants.md#dataproducerunambiguousrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"Where two outputs could each feed an input by type, the model does not say which one does. A flow into the input names it."` | [`DataProducerUnambiguousRule`](ontology_invariants.md#dataproducerunambiguousrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"dataFlowHolds"` | [`DataProducerUnambiguousRule`](ontology_invariants.md#dataproducerunambiguousrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## DataCrossPartCarriedRule
+
+A link worked out from types between functions on different parts, where no interface or connection joins those parts. CR-ONT-130 asks the same of a written flow, which can be allocated to what carries it.
+
+
+
+```sysml
+constraint def DataCrossPartCarriedRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`DataCrossPartCarriedRule`](ontology_invariants.md#datacrosspartcarriedrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`DataCrossPartCarriedRule`](ontology_invariants.md#datacrosspartcarriedrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`DataCrossPartCarriedRule`](ontology_invariants.md#datacrosspartcarriedrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`DataCrossPartCarriedRule`](ontology_invariants.md#datacrosspartcarriedrule) |
+| `evaluator` | attribute | `inferred by SysML` | `1` | `"dataflow"` | [`DataCrossPartCarriedRule`](ontology_invariants.md#datacrosspartcarriedrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`DataCrossPartCarriedRule`](ontology_invariants.md#datacrosspartcarriedrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A data link worked out between functions on different parts crosses something between those parts. With no interface or connection between them, nothing carries it."` | [`DataCrossPartCarriedRule`](ontology_invariants.md#datacrosspartcarriedrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"dataFlowHolds"` | [`DataCrossPartCarriedRule`](ontology_invariants.md#datacrosspartcarriedrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## StepOrderRespectsDataRule
+
+A functional flow orders functions; the data flow says what each needs. A step ordered before the step that gives it its data contradicts it.
+
+
+
+```sysml
+constraint def StepOrderRespectsDataRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`StepOrderRespectsDataRule`](ontology_invariants.md#steporderrespectsdatarule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`StepOrderRespectsDataRule`](ontology_invariants.md#steporderrespectsdatarule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`StepOrderRespectsDataRule`](ontology_invariants.md#steporderrespectsdatarule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`StepOrderRespectsDataRule`](ontology_invariants.md#steporderrespectsdatarule) |
+| `evaluator` | attribute | `inferred by SysML` | `1` | `"dataflow"` | [`StepOrderRespectsDataRule`](ontology_invariants.md#steporderrespectsdatarule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`StepOrderRespectsDataRule`](ontology_invariants.md#steporderrespectsdatarule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A step cannot run before the data it takes exists. A functional flow that orders a step before the step giving it its data contradicts the data flow."` | [`StepOrderRespectsDataRule`](ontology_invariants.md#steporderrespectsdatarule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"dataFlowHolds"` | [`StepOrderRespectsDataRule`](ontology_invariants.md#steporderrespectsdatarule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## DataMappingFieldMappedRule
+
+A field of the carrying DataItem that a DataMapping says nothing of.
+
+
+
+```sysml
+constraint def DataMappingFieldMappedRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`DataMappingFieldMappedRule`](ontology_invariants.md#datamappingfieldmappedrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`DataMappingFieldMappedRule`](ontology_invariants.md#datamappingfieldmappedrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`DataMappingFieldMappedRule`](ontology_invariants.md#datamappingfieldmappedrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`DataMappingFieldMappedRule`](ontology_invariants.md#datamappingfieldmappedrule) |
+| `evaluator` | attribute | `inferred by SysML` | `1` | `"dataflow"` | [`DataMappingFieldMappedRule`](ontology_invariants.md#datamappingfieldmappedrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::info` | [`DataMappingFieldMappedRule`](ontology_invariants.md#datamappingfieldmappedrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A DataMapping says which field of the carrying data holds which part of the data it carries. A field it says nothing of is on the wire with a meaning the model does not state."` | [`DataMappingFieldMappedRule`](ontology_invariants.md#datamappingfieldmappedrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"dataFlowHolds"` | [`DataMappingFieldMappedRule`](ontology_invariants.md#datamappingfieldmappedrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## EndToEndBudgetMetByHopsRule
+
+An end-to-end budget (EndToEndFlow) that is smaller than the sum of the budgets of the written hops on its data path, where every hop has one.
+
+
+
+```sysml
+constraint def EndToEndBudgetMetByHopsRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`EndToEndBudgetMetByHopsRule`](ontology_invariants.md#endtoendbudgetmetbyhopsrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`EndToEndBudgetMetByHopsRule`](ontology_invariants.md#endtoendbudgetmetbyhopsrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`EndToEndBudgetMetByHopsRule`](ontology_invariants.md#endtoendbudgetmetbyhopsrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`EndToEndBudgetMetByHopsRule`](ontology_invariants.md#endtoendbudgetmetbyhopsrule) |
+| `evaluator` | attribute | `inferred by SysML` | `1` | `"dataflow"` | [`EndToEndBudgetMetByHopsRule`](ontology_invariants.md#endtoendbudgetmetbyhopsrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`EndToEndBudgetMetByHopsRule`](ontology_invariants.md#endtoendbudgetmetbyhopsrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"The hops on a data path take their budgets one after another. An end-to-end budget smaller than their sum cannot be met by meeting each."` | [`EndToEndBudgetMetByHopsRule`](ontology_invariants.md#endtoendbudgetmetbyhopsrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"dataFlowHolds"` | [`EndToEndBudgetMetByHopsRule`](ontology_invariants.md#endtoendbudgetmetbyhopsrule) |
 
 ### Inherited MEMO features
 
@@ -3696,8 +4031,8 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "Model";
             attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "A whole in a decomposition is a part, a behaviour, or a state machine. A requirement does not compose anything.";
-            attribute predicateExpression = "sourcesOf(composes)->forAll(conformsTo(MemoPart) or construct == 'action' or construct == 'state')";
+            attribute rationaleText = "A whole in a decomposition is a part, a behaviour, a state machine, or an item made of items, as data is made of its parts. A requirement does not compose anything.";
+            attribute predicateExpression = "sourcesOf(composes)->forAll(conformsTo(MemoPart) or construct == 'action' or construct == 'state' or construct == 'item')";
             constraint { true }
         }
         constraint def ComposesChildKindRule :> MemoConsistencyRule {
@@ -3707,8 +4042,8 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "Model";
             attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "A part in a decomposition is a part, a behaviour, a state, or a port — a component owns its ports, and a workflow owns its steps.";
-            attribute predicateExpression = "targetsOf(composes)->forAll(conformsTo(MemoPart) or construct == 'action' or construct == 'state' or construct == 'port')";
+            attribute rationaleText = "A part in a decomposition is a part, a behaviour, a state, a port, or an item — a component owns its ports, a workflow owns its steps, and data owns its parts.";
+            attribute predicateExpression = "targetsOf(composes)->forAll(conformsTo(MemoPart) or construct == 'action' or construct == 'state' or construct == 'port' or construct == 'item')";
             constraint { true }
         }
         constraint def PrecedesEndKindRule :> MemoConsistencyRule {
@@ -4095,6 +4430,141 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute severity = RuleSeverityKind::warning;
             attribute rationaleText = "Both ends of a functional exchange should be in a behaviour. An exchange with an end that no action performs or contains cannot be reached by walking one.";
             attribute predicateExpression = "sourceEnd->forAll(upstream(performs)->exists(construct == 'action') or upstream(composes)->exists(construct == 'action')) and targetEnd->forAll(upstream(performs)->exists(construct == 'action') or upstream(composes)->exists(construct == 'action'))";
+            constraint { true }
+        }
+
+        // An item that leaves one part and arrives at another crosses something: an
+        // interface, a topic, a bus, a cable. Allocating the exchange to that link is
+        // what lets a reader follow an item from source to sink across parts, and
+        // account its latency against what carries it. Asked only where both ends are
+        // allocated to parts and the parts differ, so an exchange inside one part, or
+        // a path not yet allocated, is not judged.
+        //
+        // `warning` and `assurance`: a method that allocates functions before it
+        // designs the links between parts tailors it.
+        constraint def CrossPartExchangeCarriedRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-130"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "FunctionalExchange";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "An exchange between functions allocated to different parts crosses a link between those parts, and is allocated to it. With no link named, the item's path from source to sink breaks at this exchange, and nothing carries its latency or integrity budget.";
+            attribute subjectCondition = "sourceEnd->exists(allocatedTo->notEmpty()) and targetEnd->exists(allocatedTo->notEmpty()) and not(subject.sourceEnd.allocatedTo->intersects(subject.targetEnd.allocatedTo))";
+            attribute predicateExpression = "allocatedTo->notEmpty()";
+            constraint { true }
+        }
+
+        // An end-to-end budget is a property of the path one piece of data
+        // takes through the data flow, not of an order of functions: a functional
+        // flow may include steps that exchange no data, and the same data path can be
+        // walked by several functional flows. `endToEndLatencyBudgetMs` on a
+        // FunctionalFlow is kept so existing models still read; this reports it so
+        // the budget moves to an `EndToEndFlow` that names the data.
+        constraint def FunctionalFlowBudgetOnDataPathRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-131"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "FunctionalFlow";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "An end-to-end budget on a functional flow is deprecated. State it as latencyBudgetMs on an EndToEndFlow that names the data whose path it bounds, from the function that first produces it to the one that last consumes it.";
+            attribute predicateExpression = "endToEndLatencyBudgetMs == ''";
+            constraint { true }
+        }
+
+        // The data flow (packages/tools/src/model/data-flow.ts): a function says what it
+        // operates on through its `in` and `out` item parameters, and an output feeds an
+        // input when its type, or a part of it at any depth, is the input's type or a form
+        // of it. Links are worked out from the types; a written flow says which output
+        // where several could. The six rules below read that data flow.
+        //
+        // An input that no output feeds.
+        constraint def DataInputFedRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-132"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "Model";
+            attribute evaluator = "dataflow";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A function takes data in only if something gives it: an output of the same type, or of a type that contains it, or a flow into it. An input nothing feeds is a gap in the data flow, or data from outside the functions modelled.";
+            attribute predicateExpression = "dataFlowHolds";
+            constraint { true }
+        }
+
+        // An input that two or more outputs could feed by type, with no written flow
+        // saying which.
+        constraint def DataProducerUnambiguousRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-133"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "Model";
+            attribute evaluator = "dataflow";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "Where two outputs could each feed an input by type, the model does not say which one does. A flow into the input names it.";
+            attribute predicateExpression = "dataFlowHolds";
+            constraint { true }
+        }
+
+        // A link worked out from types between functions on different parts, where no
+        // interface or connection joins those parts. CR-ONT-130 asks the same of a
+        // written flow, which can be allocated to what carries it.
+        constraint def DataCrossPartCarriedRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-134"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "Model";
+            attribute evaluator = "dataflow";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A data link worked out between functions on different parts crosses something between those parts. With no interface or connection between them, nothing carries it.";
+            attribute predicateExpression = "dataFlowHolds";
+            constraint { true }
+        }
+
+        // A functional flow orders functions; the data flow says what each needs. A step
+        // ordered before the step that gives it its data contradicts it.
+        constraint def StepOrderRespectsDataRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-135"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "Model";
+            attribute evaluator = "dataflow";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A step cannot run before the data it takes exists. A functional flow that orders a step before the step giving it its data contradicts the data flow.";
+            attribute predicateExpression = "dataFlowHolds";
+            constraint { true }
+        }
+
+        // A field of the carrying DataItem that a DataMapping says nothing of.
+        constraint def DataMappingFieldMappedRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-136"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "Model";
+            attribute evaluator = "dataflow";
+            attribute severity = RuleSeverityKind::info;
+            attribute rationaleText = "A DataMapping says which field of the carrying data holds which part of the data it carries. A field it says nothing of is on the wire with a meaning the model does not state.";
+            attribute predicateExpression = "dataFlowHolds";
+            constraint { true }
+        }
+
+        // An end-to-end budget (EndToEndFlow) that is smaller than the sum of the
+        // budgets of the written hops on its data path, where every hop has one.
+        constraint def EndToEndBudgetMetByHopsRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-137"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "Model";
+            attribute evaluator = "dataflow";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "The hops on a data path take their budgets one after another. An end-to-end budget smaller than their sum cannot be met by meeting each.";
+            attribute predicateExpression = "dataFlowHolds";
             constraint { true }
         }
 

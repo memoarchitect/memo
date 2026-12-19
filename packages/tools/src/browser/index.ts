@@ -38,6 +38,9 @@ export type { UserToolchainStatus, UserSettingReport } from '../toolchain/user-s
 export * from '../model/variant-overlay.js';
 
 export { functionalStructure, functionTrees, treeMembers } from '../model/functional-structure.js';
+// The data flow worked out from functions' inputs and outputs: what the trace and the data-flow rules read.
+export { dataFlow, linksBetween } from '../model/data-flow.js';
+export type { DataFlow, DataLink, FlowEnd } from '../model/data-flow.js';
 export { functionalScope, functionalScopes, functionalDisplayIds } from '../model/functional-scope.js';
 export { completenessPercent, healthNumbers, healthTrend, idsInWorkspace, validationForWorkspace, workspaceElementIds, type HealthHistory, type HealthNumbers, type HealthPoint, type HealthTrend } from '../model/model-health.js';
 

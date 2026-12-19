@@ -108,7 +108,7 @@ package observation_ros {
 }
 ```
 
-This declares a concrete message type and a node. Ports and interfaces must be declared to describe communication between nodes. The repository’s [ROS worked example](https://github.com/memoarchitect/memo/tree/main/examples/ros-mobile-robot) shows the package in a complete compute-node deployment model.
+This declares a concrete message type and a node. Ports and interfaces must be declared to describe communication between nodes. [Model ROS 2 software](../../modeling/ros.md) works through a complete example, from the data and the functions to the topics that carry it. The repository’s [ROS worked example](https://github.com/memoarchitect/memo/tree/main/examples/ros-mobile-robot) shows the package in a complete compute-node deployment model.
 
 ## Represent execution and deployment
 

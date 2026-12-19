@@ -173,7 +173,8 @@ describe('ontology registries read from a stage 1 handoff', () => {
             label: 'Mitigates',
             sysmlConstruct: 'connection def',
             superType: 'Connections::BinaryConnection',
-            description: 'A control mitigates a hazard.',
+            // Documentation is kept as written: Markdown, where a single line break is a soft wrap.
+            description: 'A control mitigates\na hazard.',
             isReflexive: false,
             attributes: ['isReflexive'],
             layer: 'core',

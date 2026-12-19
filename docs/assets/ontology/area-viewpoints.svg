@@ -36,6 +36,7 @@
   <rect x="355.8" y="464" width="211.4" height="32" rx="8" fill="#ffffff" stroke="#7a8794" stroke-width="1.4"/><text x="461.5" y="485" text-anchor="middle" font-size="14.5" font-weight="700" fill="#2c3640">ExplorerClassification</text>
   <rect x="575.2" y="464" width="133.1" height="32" rx="8" fill="#ffffff" stroke="#7a8794" stroke-width="1.4"/><text x="641.75" y="485" text-anchor="middle" font-size="14.5" font-weight="700" fill="#2c3640">KindRendering</text>
   <rect x="206" y="504" width="133.1" height="32" rx="8" fill="#ffffff" stroke="#7a8794" stroke-width="1.4"/><text x="272.55" y="525" text-anchor="middle" font-size="14.5" font-weight="700" fill="#2c3640">EnumRendering</text>
+  <rect x="347.1" y="504" width="107" height="32" rx="8" fill="#ffffff" stroke="#7a8794" stroke-width="1.4"/><text x="400.6" y="525" text-anchor="middle" font-size="14.5" font-weight="700" fill="#2c3640">ColorStyle</text>
   <text x="38" y="569" font-size="12.5" font-weight="800" fill="#7a8794">Stakeholders concerns</text>
   <rect x="206" y="548" width="133.1" height="32" rx="8" fill="#ffffff" stroke="#7a8794" stroke-width="1.4"/><text x="272.55" y="569" text-anchor="middle" font-size="14.5" font-weight="700" fill="#2c3640">SafetyConcern</text>
   <rect x="347.1" y="548" width="159.2" height="32" rx="8" fill="#ffffff" stroke="#7a8794" stroke-width="1.4"/><text x="426.70000000000005" y="569" text-anchor="middle" font-size="14.5" font-weight="700" fill="#2c3640">UsabilityConcern</text>

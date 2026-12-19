@@ -101,7 +101,7 @@ function integration(name: string, flags: string[]): void {
                 expect(checked.ruleCoverage.untracedRules.some(r => r.domain === 'modelling')).toBe(true);
                 expect(checked.ruleCoverage.tracedRules).toBe(40);
                 expect(checked.ruleCoverage.unknownClauses).toEqual([]);
-                expect(checked.ruleCoverage.byDomain).toMatchObject({ medicalDevice: 45, modelling: 78 });
+                expect(checked.ruleCoverage.byDomain).toMatchObject({ medicalDevice: 45, modelling: 86 });
             } finally {
                 rmSync(root, { recursive: true, force: true });
             }

@@ -147,6 +147,10 @@ package memo_architecture_functional_functions {
     action def FunctionalFlow specializes MemoAction {
         @MemoIdentity { :>> label = "Functional flow"; }
         attribute flowCategory : FunctionalFlowKind;
+        // Deprecated: an end-to-end budget belongs to a data path, not to an
+        // order of functions. State it as `latencyBudgetMs` on an `EndToEndFlow`
+        // that names the data. Kept so existing models still read;
+        // CR-ONT-131 reports it.
         attribute endToEndLatencyBudgetMs : DurationValue;
         attribute safetyRelevant : Boolean;
         attribute securityRelevant : Boolean;

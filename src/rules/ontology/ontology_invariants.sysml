@@ -476,8 +476,8 @@ package memo_rules_ontology {
         attribute obligation = RuleObligationKind::recommended;
         attribute appliesTo = "Model";
         attribute severity = RuleSeverityKind::error;
-        attribute rationaleText = "A whole in a decomposition is a part, a behaviour, or a state machine. A requirement does not compose anything.";
-        attribute predicateExpression = "sourcesOf(composes)->forAll(conformsTo(MemoPart) or construct == 'action' or construct == 'state')";
+        attribute rationaleText = "A whole in a decomposition is a part, a behaviour, a state machine, or an item made of items, as data is made of its parts. A requirement does not compose anything.";
+        attribute predicateExpression = "sourcesOf(composes)->forAll(conformsTo(MemoPart) or construct == 'action' or construct == 'state' or construct == 'item')";
         constraint { true }
     }
     constraint def ComposesChildKindRule :> MemoConsistencyRule {
@@ -487,8 +487,8 @@ package memo_rules_ontology {
         attribute obligation = RuleObligationKind::recommended;
         attribute appliesTo = "Model";
         attribute severity = RuleSeverityKind::error;
-        attribute rationaleText = "A part in a decomposition is a part, a behaviour, a state, or a port — a component owns its ports, and a workflow owns its steps.";
-        attribute predicateExpression = "targetsOf(composes)->forAll(conformsTo(MemoPart) or construct == 'action' or construct == 'state' or construct == 'port')";
+        attribute rationaleText = "A part in a decomposition is a part, a behaviour, a state, a port, or an item — a component owns its ports, a workflow owns its steps, and data owns its parts.";
+        attribute predicateExpression = "targetsOf(composes)->forAll(conformsTo(MemoPart) or construct == 'action' or construct == 'state' or construct == 'port' or construct == 'item')";
         constraint { true }
     }
     constraint def PrecedesEndKindRule :> MemoConsistencyRule {
@@ -875,6 +875,141 @@ package memo_rules_ontology {
         attribute severity = RuleSeverityKind::warning;
         attribute rationaleText = "Both ends of a functional exchange should be in a behaviour. An exchange with an end that no action performs or contains cannot be reached by walking one.";
         attribute predicateExpression = "sourceEnd->forAll(upstream(performs)->exists(construct == 'action') or upstream(composes)->exists(construct == 'action')) and targetEnd->forAll(upstream(performs)->exists(construct == 'action') or upstream(composes)->exists(construct == 'action'))";
+        constraint { true }
+    }
+
+    // An item that leaves one part and arrives at another crosses something: an
+    // interface, a topic, a bus, a cable. Allocating the exchange to that link is
+    // what lets a reader follow an item from source to sink across parts, and
+    // account its latency against what carries it. Asked only where both ends are
+    // allocated to parts and the parts differ, so an exchange inside one part, or
+    // a path not yet allocated, is not judged.
+    //
+    // `warning` and `assurance`: a method that allocates functions before it
+    // designs the links between parts tailors it.
+    constraint def CrossPartExchangeCarriedRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-130"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "FunctionalExchange";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "An exchange between functions allocated to different parts crosses a link between those parts, and is allocated to it. With no link named, the item's path from source to sink breaks at this exchange, and nothing carries its latency or integrity budget.";
+        attribute subjectCondition = "sourceEnd->exists(allocatedTo->notEmpty()) and targetEnd->exists(allocatedTo->notEmpty()) and not(subject.sourceEnd.allocatedTo->intersects(subject.targetEnd.allocatedTo))";
+        attribute predicateExpression = "allocatedTo->notEmpty()";
+        constraint { true }
+    }
+
+    // An end-to-end budget is a property of the path one piece of data
+    // takes through the data flow, not of an order of functions: a functional
+    // flow may include steps that exchange no data, and the same data path can be
+    // walked by several functional flows. `endToEndLatencyBudgetMs` on a
+    // FunctionalFlow is kept so existing models still read; this reports it so
+    // the budget moves to an `EndToEndFlow` that names the data.
+    constraint def FunctionalFlowBudgetOnDataPathRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-131"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "FunctionalFlow";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "An end-to-end budget on a functional flow is deprecated. State it as latencyBudgetMs on an EndToEndFlow that names the data whose path it bounds, from the function that first produces it to the one that last consumes it.";
+        attribute predicateExpression = "endToEndLatencyBudgetMs == ''";
+        constraint { true }
+    }
+
+    // The data flow (packages/tools/src/model/data-flow.ts): a function says what it
+    // operates on through its `in` and `out` item parameters, and an output feeds an
+    // input when its type, or a part of it at any depth, is the input's type or a form
+    // of it. Links are worked out from the types; a written flow says which output
+    // where several could. The six rules below read that data flow.
+    //
+    // An input that no output feeds.
+    constraint def DataInputFedRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-132"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "Model";
+        attribute evaluator = "dataflow";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "A function takes data in only if something gives it: an output of the same type, or of a type that contains it, or a flow into it. An input nothing feeds is a gap in the data flow, or data from outside the functions modelled.";
+        attribute predicateExpression = "dataFlowHolds";
+        constraint { true }
+    }
+
+    // An input that two or more outputs could feed by type, with no written flow
+    // saying which.
+    constraint def DataProducerUnambiguousRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-133"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "Model";
+        attribute evaluator = "dataflow";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "Where two outputs could each feed an input by type, the model does not say which one does. A flow into the input names it.";
+        attribute predicateExpression = "dataFlowHolds";
+        constraint { true }
+    }
+
+    // A link worked out from types between functions on different parts, where no
+    // interface or connection joins those parts. CR-ONT-130 asks the same of a
+    // written flow, which can be allocated to what carries it.
+    constraint def DataCrossPartCarriedRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-134"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "Model";
+        attribute evaluator = "dataflow";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "A data link worked out between functions on different parts crosses something between those parts. With no interface or connection between them, nothing carries it.";
+        attribute predicateExpression = "dataFlowHolds";
+        constraint { true }
+    }
+
+    // A functional flow orders functions; the data flow says what each needs. A step
+    // ordered before the step that gives it its data contradicts it.
+    constraint def StepOrderRespectsDataRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-135"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "Model";
+        attribute evaluator = "dataflow";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "A step cannot run before the data it takes exists. A functional flow that orders a step before the step giving it its data contradicts the data flow.";
+        attribute predicateExpression = "dataFlowHolds";
+        constraint { true }
+    }
+
+    // A field of the carrying DataItem that a DataMapping says nothing of.
+    constraint def DataMappingFieldMappedRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-136"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "Model";
+        attribute evaluator = "dataflow";
+        attribute severity = RuleSeverityKind::info;
+        attribute rationaleText = "A DataMapping says which field of the carrying data holds which part of the data it carries. A field it says nothing of is on the wire with a meaning the model does not state.";
+        attribute predicateExpression = "dataFlowHolds";
+        constraint { true }
+    }
+
+    // An end-to-end budget (EndToEndFlow) that is smaller than the sum of the
+    // budgets of the written hops on its data path, where every hop has one.
+    constraint def EndToEndBudgetMetByHopsRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-137"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "Model";
+        attribute evaluator = "dataflow";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "The hops on a data path take their budgets one after another. An end-to-end budget smaller than their sum cannot be met by meeting each.";
+        attribute predicateExpression = "dataFlowHolds";
         constraint { true }
     }
 

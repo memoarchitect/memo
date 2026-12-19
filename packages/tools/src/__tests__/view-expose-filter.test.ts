@@ -1,7 +1,8 @@
 // ─── `expose x::*[@Metaclass]` narrows a view's membership ────────────────────
 
 import { describe, expect, it } from 'vitest';
-import { deriveModelViews } from '../model/view-deriver.js';
+import { deriveModelViews, resolveViewElementIds } from '../model/view-deriver.js';
+import { compileSources, compilerConfigured } from '../testing/compile-source.js';
 import type { MemoElement, MemoModel } from '../model/semantic.js';
 import { toElementIndex } from '../model/element-index.js';
 
@@ -55,5 +56,35 @@ describe('expose filter condition', () => {
             expose: 'subsystem::*,node::*',
             'exposeFilter.0': 'SysML::PortUsage',
         })).toEqual(['boundaryIn', 'boundaryOut', 'node', 'nodePort']);
+    });
+});
+
+// The same filters written in SysML and compiled: a filtered expose reaches the compiler's output as an expose of an
+// unnamed package that imports the target and holds the filter, and a `filter` statement as a member of the view.
+describe.runIf(compilerConfigured)('view filters on a compiled model', () => {
+    const SOURCE = `package vf {
+        port def P;
+        metadata def Reviewed;
+        part def Sub { port a : P; port b : P; part inner; }
+        part sub : Sub;
+        view portsOnly { expose sub::*[@SysML::PortUsage]; }
+        view partsOnly { expose sub::*; filter @SysML::PartUsage; }
+        view byMetadata { expose sub::*[@Reviewed]; }
+    }`;
+    const selected = async () => {
+        const { model } = await compileSources([{ source: SOURCE, filePath: 'vf.sysml' }]);
+        return (name: string) => resolveViewElementIds(model.elements.get(`vf::${name}`)!, model).sort();
+    };
+
+    it('keeps an expose that carries a filter, and applies the filter', async () => {
+        expect((await selected())('portsOnly')).toEqual(['vf::Sub::a', 'vf::Sub::b']);
+    });
+
+    it('applies a view\'s filter statement to what it exposes', async () => {
+        expect((await selected())('partsOnly')).toEqual(['vf::Sub::inner', 'vf::sub']);
+    });
+
+    it('shows a view whose filter is not a SysML metaclass test unfiltered, not empty', async () => {
+        expect((await selected())('byMetadata')).toEqual(['vf::Sub::a', 'vf::Sub::b', 'vf::Sub::inner', 'vf::sub']);
     });
 });

@@ -943,6 +943,7 @@ part def EndToEndFlow specializes MemoPart
 | --- | --- | --- | --- | --- | --- |
 | `latencyBudgetMs` | attribute | `DurationValue` | `1` | — | [`EndToEndFlow`](memo_deployment.md#endtoendflow) |
 | `analysisPurpose` | attribute | `String` | `1` | — | [`EndToEndFlow`](memo_deployment.md#endtoendflow) |
+| `data` | ref item | [`DataItem`](../../implementation/software/structure/memo_software_structure.md#dataitem) | `0..1` | — | [`EndToEndFlow`](memo_deployment.md#endtoendflow) |
 | `sourceFunction` | ref | [`MemoFunction`](../../functional/functions/memo_functions.md#memofunction) | `0..1` | — | [`EndToEndFlow`](memo_deployment.md#endtoendflow) |
 | `sinkFunction` | ref | [`MemoFunction`](../../functional/functions/memo_functions.md#memofunction) | `0..1` | — | [`EndToEndFlow`](memo_deployment.md#endtoendflow) |
 | `logicalSegments` | ref | [`LogicalComponent`](../../logical/structure/memo_logical_structure.md#logicalcomponent) | `0..*` | — | [`EndToEndFlow`](memo_deployment.md#endtoendflow) |
@@ -1376,10 +1377,20 @@ Public namespace: `memo::architecture::realization::deployment`. Declared packag
         // A complete source→sink flow traced across the layers and the software→
         // hardware binding it traverses. `latencyBudgetMs` and `analysisPurpose`
         // (latency | fault-propagation | security) drive the AADL-style analysis.
+        //
+        // The budget is a property of a data path: the path one piece of data
+        // takes through the data flow, from the function that first produces it
+        // (`sourceFunction`) to the one that last consumes it (`sinkFunction`).
+        // `data` names that piece; the path is the chain of data flows of it, or of
+        // a part of it, between the two. The path is not a functional flow, which
+        // orders functions for a purpose and may include steps that exchange no
+        // data. What belongs to the data itself, such as its age when used, is a
+        // constraint asserted on the data.
         part def EndToEndFlow specializes MemoPart {
             @MemoIdentity { :>> label = "End to end flow"; }
             attribute latencyBudgetMs : DurationValue;
             attribute analysisPurpose : String;
+            ref item data : DataItem[0..1];
             ref sourceFunction : MemoFunction[0..1];
             ref sinkFunction : MemoFunction[0..1];
             ref logicalSegments : LogicalComponent[0..*];

@@ -2,12 +2,13 @@
 
 Versioned under [semantic versioning](https://semver.org/). Before 1.0 a breaking change to the ontology raises the minor number; any other release raises the patch. Every release is tagged in the repository. These notes cover the ontology library, its examples and its documentation.
 
-**Documentation version: [0.27.1](0.27.1.md) (development)**
+**Documentation version: [0.30.0](0.30.0.md) (development)**
 
 Each release has its own page. Select a version for its changes and migration instructions.
 
 | Release | Notes |
 | --- | --- |
+| [0.30.0](0.30.0.md) | Data flow and data mapping; infusion system IBD example |
 | [0.27.1](0.27.1.md) | System books and view membership |
 | [0.27.0](0.27.0.md) | SOUP and design history changes |
 | <a id="0262"></a>[0.26.2](0.26.2.md) | Ontology additions |

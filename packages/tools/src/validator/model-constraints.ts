@@ -7,9 +7,15 @@
 //
 // A name is resolved from the constraint's own scope outward: an attribute of the element that owns the
 // constraint, then an element declared in its package, then an element whose short name is unique in the
-// model; what follows a dot is an attribute of that element. A constraint that names something this
-// cannot resolve, or that is not a boolean expression over such names, is reported as not evaluated, not
-// passed.
+// model; what follows a dot is an attribute of that element. In a function, a name may be one of its item
+// parameters, read as the item's definition. An attribute is read from the element or, on a definition, from
+// the definitions it specializes. A constraint that names something this cannot resolve, names an attribute
+// the model declares without a value (`<Integer>`), or is not a boolean expression over such names, is
+// reported as not evaluated, not passed.
+//
+// A constraint typed by a `constraint def` (`assert constraint dimensions : ValidSize { in w = columns; }`)
+// carries no expression of its own: it is the definition's, with each input replaced by what the usage binds it
+// to, read from the usage's scope. Item constraints are written this way, once on the item.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import type { MemoElement, MemoModel } from '../model/semantic.js';
@@ -23,18 +29,95 @@ const KEYWORDS = new Set(['and', 'or', 'not', 'xor', 'implies', 'true', 'false',
 
 const QUANTITY_LITERAL = /(?<![\w.])([-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)\s*\[([^\]]+)\]/g;
 
-/** An element's own value for a name: a field of the record, else an attribute. */
-function valueOf(element: MemoElement, name: string): string | undefined {
-    const attribute = element.attributes?.[name];
-    if (attribute !== undefined) return attribute;
-    const field = (element as unknown as Record<string, unknown>)[name];
-    return typeof field === 'string' || typeof field === 'number' || typeof field === 'boolean' ? String(field) : undefined;
+/** An attribute declared with a type and no value: the builder writes it as the type in angle brackets. */
+const UNBOUND = /^<[^<>]+>$/;
+const PLAIN_NUMBER = /^[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?$/;
+
+/** The definition a type name refers to, preferring one declared in `pkg`. */
+function definitionNamed(model: MemoModel, type: string, pkg: string | undefined): MemoElement | undefined {
+    const exact = model.elements.get(type);
+    if (exact?.isDefinition) return exact;
+    const short = type.split('::').pop()!;
+    const local = pkg ? model.elements.get(`${pkg}::${short}`) : undefined;
+    if (local?.isDefinition) return local;
+    const named = definitionsByName(model).get(short) ?? [];
+    return named.length === 1 ? named[0] : undefined;
 }
 
-function resolveFirst(model: MemoModel, constraint: MemoElement, name: string): MemoElement | string | undefined {
-    const owner = constraint.owner ? model.elements.get(constraint.owner) : undefined;
+/**
+ * The definition a definition specializes: the project supertype it names (`specializes`), else the one its
+ * kind names. `kind` keeps only the nearest MEMO kind, so a form of a project definition is reached through
+ * `specializes`.
+ */
+function parentOf(model: MemoModel, el: MemoElement): MemoElement | undefined {
+    for (const name of el.specializes ?? []) {
+        const parent = definitionNamed(model, name, el.package);
+        if (parent && parent.id !== el.id) return parent;
+    }
+    return definitionNamed(model, el.kind, el.package);
+}
+
+const byName = new WeakMap<MemoModel, Map<string, MemoElement[]>>();
+/** Definitions by declared name, built once per model. */
+function definitionsByName(model: MemoModel): Map<string, MemoElement[]> {
+    let index = byName.get(model);
+    if (!index) {
+        index = new Map();
+        for (const e of model.elements.values()) {
+            if (!e.isDefinition) continue;
+            const name = e.shortName ?? e.id.split('::').pop()!;
+            const list = index.get(name);
+            if (list) list.push(e); else index.set(name, [e]);
+        }
+        byName.set(model, index);
+    }
+    return index;
+}
+
+const children = new WeakMap<MemoModel, Map<string, MemoElement[]>>();
+/** Definition id → the definitions that directly specialize it, built once per model. */
+function directSpecializations(model: MemoModel): Map<string, MemoElement[]> {
+    let index = children.get(model);
+    if (!index) {
+        index = new Map();
+        for (const e of model.elements.values()) {
+            if (!e.isDefinition) continue;
+            const base = parentOf(model, e);
+            if (!base || base.id === e.id) continue;
+            const list = index.get(base.id);
+            if (list) list.push(e); else index.set(base.id, [e]);
+        }
+        children.set(model, index);
+    }
+    return index;
+}
+
+/**
+ * An element's value for a name: a field of the record, else an attribute, else, on a definition, the attribute
+ * of a definition it specializes (its `kind`), so an item's form reads what its parent item declares.
+ */
+function valueOf(element: MemoElement, name: string, model?: MemoModel): string | undefined {
+    const seen = new Set<string>();
+    for (let el: MemoElement | undefined = element; el && !seen.has(el.id); ) {
+        seen.add(el.id);
+        const attribute = el.attributes?.[name];
+        if (attribute !== undefined) return attribute;
+        const field = (el as unknown as Record<string, unknown>)[name];
+        if (typeof field === 'string' || typeof field === 'number' || typeof field === 'boolean') return String(field);
+        el = model && el.isDefinition ? parentOf(model, el) : undefined;
+    }
+    return undefined;
+}
+
+function resolveFirst(model: MemoModel, constraint: MemoElement, name: string, as?: MemoElement): MemoElement | string | undefined {
+    const owner = as ?? (constraint.owner ? model.elements.get(constraint.owner) : undefined);
     if (owner) {
-        const own = valueOf(owner, name);
+        // A parameter of the function the constraint is in relates the items of one run of it. The model holds no
+        // such values, and reading the item's definition instead would compare a default with itself and pass.
+        if (owner.parameters?.some(p => p.name === name)) {
+            throw new Error(`"${name}" is a parameter of ${owner.name}: its values come from a run, not from the model`);
+        }
+        const own = valueOf(owner, name, model);
         if (own !== undefined) return own;
     }
     const inPackage = constraint.package ? model.elements.get(`${constraint.package}::${name}`) : undefined;
@@ -44,7 +127,7 @@ function resolveFirst(model: MemoModel, constraint: MemoElement, name: string): 
 }
 
 /** The text of an expression with every name replaced by its value as a string literal. */
-function substitute(model: MemoModel, constraint: MemoElement, expression: string): string {
+function substitute(model: MemoModel, constraint: MemoElement, expression: string, as?: MemoElement): string {
     // String literals and quantity literals first, so what is inside them is not read as a name.
     const literals: string[] = [];
     const hold = (text: string) => { literals.push(text); return `\u0000${literals.length - 1}\u0000`; };
@@ -52,16 +135,32 @@ function substitute(model: MemoModel, constraint: MemoElement, expression: strin
     work = work.replace(/[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*/g, chain => {
         if (KEYWORDS.has(chain)) return chain;
         const [head, ...rest] = chain.split('.');
-        let current = resolveFirst(model, constraint, head);
+        let current = resolveFirst(model, constraint, head, as);
         for (const segment of rest) {
             if (current === undefined || typeof current === 'string') throw new Error(`"${chain}": "${segment}" follows a value, not an element`);
-            current = valueOf(current, segment);
+            current = valueOf(current, segment, model);
         }
         if (current === undefined) throw new Error(`"${chain}" names nothing the model declares`);
         if (typeof current !== 'string') throw new Error(`"${chain}" is an element, not a value`);
+        if (UNBOUND.test(current)) throw new Error(`"${chain}" has no value in the model`);
+        // A plain number is a number: as a string literal, 640 <= 1920 compares as text and fails.
+        if (PLAIN_NUMBER.test(current.trim())) return hold(current.trim());
         return hold(JSON.stringify(current));
     });
     return work.replace(/\u0000(\d+)\u0000/g, (_m, i: string) => literals[Number(i)]);
+}
+
+/**
+ * The expression of a constraint typed by a definition: the definition's, each input name replaced by the
+ * usage's binding for it. Undefined when the usage is not typed by a definition with an expression.
+ */
+function typedExpression(model: MemoModel, constraint: MemoElement): string | undefined {
+    const typed = constraint.constraintDefinition;
+    const body = typed ? model.elements.get(typed.id)?.attributes?.expression : undefined;
+    if (!typed || !body) return undefined;
+    // Names after a dot are features, not inputs; string literals are left alone.
+    return body.replace(/"[^"]*"|(?<![\w.])[A-Za-z_]\w*/g, token =>
+        Object.hasOwn(typed.inputs, token) ? `(${typed.inputs[token]})` : token);
 }
 
 /**
@@ -73,20 +172,71 @@ export function validateModelConstraints(model: MemoModel): Violation[] {
     for (const element of model.elements.values()) {
         if (element.construct !== 'constraint' || element.isDefinition) continue;
         if (element.provenance?.declaration.origin === 'dependency') continue;
-        const expression = element.attributes?.expression;
+        const expression = element.attributes?.expression ?? typedExpression(model, element);
         if (!expression) continue;
         const owner = (element.owner ? model.elements.get(element.owner) : undefined) ?? element;
         const finding = (severity: Violation['severity'], description: string): Violation => ({
             ruleId: MODEL_CONSTRAINT_RULE_ID, severity, description,
             elementId: owner.id, elementKind: owner.kind, elementName: owner.name, layer: owner.layer,
         });
+        const role = element.attributes.constraintRole ?? 'constraint';
         try {
             if (!evaluateClosedExpression(substitute(model, element, expression), model)) {
-                violations.push(finding('error', `${element.attributes.constraintRole ?? 'constraint'} ${element.name} does not hold: ${expression}`));
+                violations.push(finding('error', `${role} ${element.name} does not hold: ${expression}`));
             }
         } catch (e) {
-            violations.push(finding('info', `${element.attributes.constraintRole ?? 'constraint'} ${element.name} was not evaluated: ${e instanceof Error ? e.message : String(e)}`));
+            violations.push(finding('info', `${role} ${element.name} was not evaluated: ${e instanceof Error ? e.message : String(e)}`));
+        }
+        // What is asserted on a definition holds for every definition that specializes it. A form that gives a
+        // value of its own to a name the constraint reads is judged with that value, against the form.
+        if (!owner.isDefinition || owner === element) continue;
+        const names = namesRead(expression);
+        for (const form of specializations(model, owner)) {
+            if (!redefines(model, form, owner, names)) continue;
+            const against = (severity: Violation['severity'], description: string): Violation => ({
+                ruleId: MODEL_CONSTRAINT_RULE_ID, severity, description,
+                elementId: form.id, elementKind: form.kind, elementName: form.name, layer: form.layer,
+            });
+            try {
+                if (!evaluateClosedExpression(substitute(model, element, expression, form), model)) {
+                    violations.push(against('error', `${role} ${element.name}, inherited from ${owner.name}, does not hold: ${expression}`));
+                }
+            } catch (e) {
+                violations.push(against('info', `${role} ${element.name}, inherited from ${owner.name}, was not evaluated: ${e instanceof Error ? e.message : String(e)}`));
+            }
         }
     }
     return violations;
+}
+
+/** The names an expression starts a reference with: what it reads from its owner's scope. */
+function namesRead(expression: string): Set<string> {
+    const names = new Set<string>();
+    for (const m of expression.replace(/"[^"]*"/g, '').matchAll(/(?<![\w.])[A-Za-z_]\w*/g)) if (!KEYWORDS.has(m[0])) names.add(m[0]);
+    return names;
+}
+
+/** Every definition that specializes `parent`, directly or through others. */
+function specializations(model: MemoModel, parent: MemoElement): MemoElement[] {
+    const index = directSpecializations(model);
+    const found: MemoElement[] = [];
+    const seen = new Set([parent.id]);
+    for (let frontier = [parent]; frontier.length; ) {
+        frontier = frontier.flatMap(f => index.get(f.id) ?? []).filter(el => !seen.has(el.id) && seen.add(el.id));
+        found.push(...frontier);
+    }
+    return found;
+}
+
+/** Whether `form`, or a definition between it and `parent`, gives its own value to one of `names`. */
+function redefines(model: MemoModel, form: MemoElement, parent: MemoElement, names: Set<string>): boolean {
+    const seen = new Set<string>();
+    for (let el: MemoElement | undefined = form; el && el.id !== parent.id && !seen.has(el.id); el = parentOf(model, el)) {
+        seen.add(el.id);
+        for (const name of names) {
+            const value = el.attributes?.[name];
+            if (value !== undefined && !UNBOUND.test(value)) return true;
+        }
+    }
+    return false;
 }

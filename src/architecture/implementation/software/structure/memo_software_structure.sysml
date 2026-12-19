@@ -94,12 +94,42 @@ package memo_architecture_implementation_software_structure {
     // DataItem, not SoftwareItem: IEC 62304 uses "software item" for a
     // structural part of a program (a SoftwareElement here), and the item
     // family is the exchanged or stored value.
+    //
+    // Data has parts at any depth (`item trackingData : TrackingData;`), its
+    // stages are forms that specialize it, and what must hold for it is asserted
+    // on it once. Data that carries other data on a wire (a message, a stored
+    // record, a file) is a DataItem too; a `DataMapping` says which of its
+    // fields holds which part of the data it carries.
     abstract item def DataItem specializes MemoItem {
         @MemoIdentity { :>> label = "Data item"; }
         attribute schemaIdentifier : String;
         attribute schemaVersion : String;
         attribute :>> encoding : String;
         attribute :>> timestampRequired : Boolean;
+    }
+
+    // Which field of one DataItem holds which part of another: how data is
+    // carried in a message, a stored record or a file, which are DataItems
+    // themselves. One mapping per pair of types: every usage of the carrying
+    // type that carries that data reuses it, so the meaning of a field is
+    // stated once and not per port, per topic or per hop.
+    //
+    // A field maps to whatever level it holds: a leaf value, a part, or the
+    // whole data. A carrier may hold only some of the data (the rest is visibly
+    // not on that wire), and one carrier may hold fields from several parts.
+    //
+    //     occurrence def TrackingInPoseMsg :> DataMapping {
+    //         item :>> data : TrackingData;
+    //         item :>> wire : PoseStampedMsg;
+    //         bind data.tipPose.position.x = wire.pose.position.x;
+    //         bind data.tipPose.orientation = wire.pose.orientation;
+    //         bind data.measuredNs = wire.header.stampNs;
+    //     }
+    abstract occurrence def DataMapping specializes MemoElement {
+        @MemoIdentity { :>> label = "Data mapping"; }
+        item data : DataItem;
+        // `wire`, not `message`: `message` is a reserved word in SysML v2.
+        item wire : DataItem;
     }
 
     // SOUP and OTS (IEC 62304 §3.29). The standard's SOUP definition covers

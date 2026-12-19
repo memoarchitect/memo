@@ -25,6 +25,10 @@ const SRC = `package P {
     attribute def DoseMass :> MassValue { assert constraint { self >= 0 [kg] and self <= 5 [kg] } }
     requirement def Limit { subject d : Dose; require constraint { d.rate <= 10 } assume constraint lim { d.rate >= 0 } }
     constraint def Range { in x : Real; x >= 0 }
+    item def Reading {
+        attribute magnitude : Real;
+        assert constraint nonnegative : Range { in x = magnitude; }
+    }
 }`;
 
 const constraints = async () => {
@@ -42,6 +46,9 @@ describe.runIf(compilerConfigured)('native constraints', () => {
         expect(byId['P::Limit::lim']).toMatchObject({ owner: 'P::Limit', attributes: { constraintRole: 'assume', expression: 'd.rate >= 0' } });
         expect(byId['P::Limit::constraint1']).toMatchObject({ attributes: { constraintRole: 'require', expression: 'd.rate <= 10' } });
         expect(byId['P::Range']).toMatchObject({ isDefinition: true, owner: undefined, attributes: { expression: 'x >= 0' } });
+        expect(byId['P::Reading::nonnegative'].constraintDefinition).toEqual({
+            id: 'P::Range', inputs: { x: 'magnitude' },
+        });
     }, 120_000);
 
     it('number an owner\'s anonymous constraints in declaration order, and say they are positional', async () => {

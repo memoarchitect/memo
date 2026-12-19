@@ -25,4 +25,12 @@ These guides describe installation, project setup and specific modeling tasks. U
 | Decide which typed link states what you mean | [Write a relationship](../modeling/relationships.md) |
 | Present the model to a specific reviewer | [Model views and evidence](../modeling/views-evidence.md) |
 
+## Model a kind of design
+
+| Goal | Guide |
+| --- | --- |
+| Model boards, connectors with nested pins, cables and what flows over them | [Model hardware](../modeling/hardware.md) |
+| Model processes, threads, IPC, and where they run: OS, container runtime, container | [Model software](../modeling/software.md) |
+| Model ROS 2 nodes and topics from the data and functions they carry | [Model ROS 2 software](../modeling/ros.md) |
+
 The [reference](../reference/index.md) contains the source layout, native model format and declaration conventions used by these guides.

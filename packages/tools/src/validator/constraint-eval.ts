@@ -377,7 +377,7 @@ type Token = { t: string; v?: string };
 
 function tokenize(src: string): Token[] {
     const tokens: Token[] = [];
-    const re = /\s*(->|==|!=|>=|<=|"[^"]*"|'[^']*'|[<>()[\].+\-*/]|[A-Za-z_][A-Za-z0-9_]*|\d+)/y;
+    const re = /\s*(->|==|!=|>=|<=|"[^"]*"|'[^']*'|[<>()[\].+\-*/]|[A-Za-z_][A-Za-z0-9_]*|\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)/y;
     let m: RegExpExecArray | null;
     let pos = 0;
     while (pos < src.length) {
@@ -386,7 +386,8 @@ function tokenize(src: string): Token[] {
         if (!m) throw new Error(`Constraint parse error near: "${src.slice(pos)}"`);
         pos = re.lastIndex;
         const raw = m[1];
-        if (/^\d+$/.test(raw)) tokens.push({ t: 'int', v: raw });
+        // A number, whole or decimal (`90.0`, `1e-3`): a model value is often written with a fraction.
+        if (/^\d/.test(raw)) tokens.push({ t: 'int', v: raw });
         else if (raw[0] === '"' || raw[0] === "'") tokens.push({ t: 'str', v: raw.slice(1, -1) });
         else if (/^[A-Za-z_]/.test(raw)) tokens.push({ t: 'ident', v: raw });
         else tokens.push({ t: raw });
@@ -481,7 +482,7 @@ export function parseConstraintExpression(src: string): Node {
     function parsePrimary(): Node {
         const tok = peek();
         if (tok.t === '(') { next(); const e = parseOr(); expect(')'); return e; }
-        if (tok.t === 'int') { next(); return { kind: 'int', value: parseInt(tok.v!, 10) }; }
+        if (tok.t === 'int') { next(); return { kind: 'int', value: Number(tok.v!) }; }
         if (tok.t === 'str') { next(); return { kind: 'str', value: tok.v! }; }
         if (tok.t === 'ident') {
             if (tok.v === 'true' || tok.v === 'false') { next(); return { kind: 'bool', value: tok.v === 'true' }; }
@@ -860,15 +861,18 @@ function navigate(subject: MemoElement, relType: string, model: MemoModel): Memo
     // (e.g. "verifiedBy"), but nav segments arrive lowercased.
     const want = relType.toLowerCase();
     const matches = (rel: { type: string }) => rel.type.toLowerCase() === want;
+    // An end may be a named relationship — a transfer allocated to an interface — and that end is its projected
+    // subject, as in `relationshipEnds`; dropping it made `allocatedTo` from a flow read as empty.
+    const end = (id: string) => model.elements.get(id) ?? projectedSubjects(model).get(id);
     for (const rel of model.outgoing.get(subject.id) ?? []) {
         if (matches(rel)) {
-            const e = model.elements.get(rel.targetId);
+            const e = end(rel.targetId);
             if (e) out.push(e);
         }
     }
     for (const rel of model.incoming.get(subject.id) ?? []) {
         if (matches(rel)) {
-            const e = model.elements.get(rel.sourceId);
+            const e = end(rel.sourceId);
             if (e) out.push(e);
         }
     }

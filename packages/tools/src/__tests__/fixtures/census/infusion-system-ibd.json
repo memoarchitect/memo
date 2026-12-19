@@ -1,0 +1,57 @@
+{
+  "project": "infusion-system-ibd",
+  "totals": {
+    "files": 3,
+    "elements": 99,
+    "definitions": 1,
+    "relationships": 93,
+    "packages": 3,
+    "parseErrors": 0,
+    "builderFindings": 0
+  },
+  "files": {
+    "model/catalog/infusion_system.sysml": {
+      "elements": 97,
+      "definitions": 1,
+      "kinds": {
+        "InfusionSystem": 1,
+        "LogicalComponent": 23,
+        "LogicalPort": 72,
+        "System": 1
+      },
+      "relationships": 93,
+      "relationshipTypes": {
+        "composes": 21,
+        "flow": 36,
+        "interface": 36
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/views.sysml": {
+      "elements": 1,
+      "definitions": 0,
+      "kinds": {
+        "MemoDiagramView": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/methodology/project.sysml": {
+      "elements": 1,
+      "definitions": 0,
+      "kinds": {
+        "ModelMethodBinding": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    }
+  }
+}
