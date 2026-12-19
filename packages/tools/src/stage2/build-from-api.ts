@@ -815,10 +815,13 @@ class ElementBuilder {
         const condition = conditionRef ? this.api.element(conditionRef['@id']) : undefined;
         let metaclass: string | undefined;
         if (condition?.['@type'] === 'OperatorExpression' && condition.operator === '@') {
-            const parameter = this.api.ownedRelationships(condition['@id']).find(r => r['@type'] === 'ParameterMembership');
-            const featureRef = parameter?.memberElement as { '@id': string } | undefined;
-            const typing = featureRef ? this.api.ownedRelationships(featureRef['@id']).find(r => r['@type'] === 'FeatureTyping') : undefined;
-            const type = typing?.type as { '@id': string } | undefined;
+            // The metaclass is the parameter that is typed. A compiler may also list the element under test as
+            // the expression's first parameter, untyped.
+            const typings = this.api.ownedRelationships(condition['@id'])
+                .filter(r => r['@type'] === 'ParameterMembership')
+                .map(parameter => parameter.memberElement as { '@id': string } | undefined)
+                .flatMap(feature => feature ? this.api.ownedRelationships(feature['@id']).filter(r => r['@type'] === 'FeatureTyping') : []);
+            const type = typings[typings.length - 1]?.type as { '@id': string } | undefined;
             metaclass = type ? this.api.qualifiedName(type['@id']) : undefined;
         }
         if (metaclass?.startsWith('SysML::')) return metaclass;
