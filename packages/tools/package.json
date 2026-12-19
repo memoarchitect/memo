@@ -1,6 +1,6 @@
 {
   "name": "@memoarchitect/tools",
-  "version": "0.30.0",
+  "version": "0.30.1",
   "description": "SysML v2 compilation, semantic model builder, rule validator, and CLI for MEMO",
   "type": "module",
   "main": "./lib/index.js",
@@ -90,6 +90,7 @@
     "corpus/sysml-v2-release/bnf/SysML-graphical-bnf.kgbnf",
     "corpus/sysml-v2-release/sysml.library/Domain Libraries/Quantities and Units/SI.sysml",
     "corpus/sysml-v2-release/sysml.library/Domain Libraries/Quantities and Units/SIPrefixes.sysml",
+    "corpus/sysml-v2-release/sysml.library/Domain Libraries/Quantities and Units/ISQ*.sysml",
     "README.md",
     "LICENSE"
   ],

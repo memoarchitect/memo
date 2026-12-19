@@ -24,7 +24,7 @@ The visual workbench is in a different repository: [memo-architect](https://gith
 ## Install
 
 ```bash
-pnpm add @memoarchitect/ontology@0.30.0
+pnpm add @memoarchitect/ontology@0.30.1
 ```
 
 Use an exact version. Names, relationships, and the package layout can change before version 1.0.
