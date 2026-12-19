@@ -17,7 +17,7 @@ package memo_examples_ui_screen_regions_viewpoints_functional_views_ui_functiona
     private import memo_examples_ui_screen_regions_artifacts_reviews_notes::*;
     private import memo_examples_ui_screen_regions_traces::*;
 
-    view uiFunctionalTree : MemoDiagramView {
+    view uiFunctionalTree : MemoFunctionalTreeView {
         expose memo_examples_ui_screen_regions_architecture_implementation_ui::*;
         expose memo_examples_ui_screen_regions_architecture_functional_functions::*;
         expose memo_examples_ui_screen_regions_assurance_requirements::*;
@@ -32,8 +32,6 @@ package memo_examples_ui_screen_regions_viewpoints_functional_views_ui_functiona
         expose memo_examples_ui_screen_regions_traces::*;
         attribute depth = 3;
         @MemoIdentity { :>> providedId = "FUN-101"; :>> shortDescription = "Display-management functions, invoked actions, and UI allocation."; }
-        attribute :>> viewKind = DiagramViewKind::general;
-        attribute :>> diagramType = "bdd";
         attribute :>> autoPopulate = true;
         part :>> selectionQuery {
             @MemoIdentity { :>> providedId = "QRY-102"; :>> label = "UIFunctionalTreeQuery"; }

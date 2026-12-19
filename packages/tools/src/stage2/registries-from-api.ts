@@ -81,6 +81,7 @@ export function specializesByName(api: ApiModel, definition: ApiElement, name: s
 
 /** A view definition the kind registry records the defaults of. */
 export interface ApiViewDefinition {
+    qualifiedName: string;
     name: string;
     defaults: Record<string, string>;
     superType?: string;
@@ -318,7 +319,7 @@ export function apiKindEntries(
                     const key = api.name(attribute['@id']);
                     if (key && api.value(attribute['@id']) && facts[key] !== undefined) defaults[key] = facts[key];
                 }
-                views.push({ name: memberName, defaults, superType: superTypes(api, member)[0] });
+                views.push({ name: memberName, qualifiedName: [...here, memberName].join('::'), defaults, superType: superTypes(api, member)[0] });
                 continue;
             }
             if (type === 'PartUsage') {

@@ -25,9 +25,26 @@ package memo_examples_sysml_diagram_samples_samples_context_view {
     }
     part homeContext : UseContext {@MemoIdentity { :>> label = "Home Care Environment"; } }
 
-    connection connect clinician to infusionSystem;
-    connection connect patient to infusionSystem;
-    connection connect biomedTech to infusionSystem;
+    connection clinicianToInfusionSystem : InteractsInContext connect clinician to infusionSystem {
+        attribute :>> contextSide = ContextSideKind::'actor';
+        attribute :>> interactionLabel = "Programs therapy";
+    }
+    connection patientToInfusionSystem : InteractsInContext connect patient to infusionSystem {
+        attribute :>> contextSide = ContextSideKind::'actor';
+        attribute :>> interactionLabel = "Receives therapy";
+    }
+    connection biomedTechToInfusionSystem : InteractsInContext connect biomedTech to infusionSystem {
+        attribute :>> contextSide = ContextSideKind::'actor';
+        attribute :>> interactionLabel = "Services the pump";
+    }
+    connection pharmacySystemToInfusionSystem : InteractsInContext connect pharmacySystem to infusionSystem {
+        attribute :>> contextSide = ContextSideKind::externalSystem;
+        attribute :>> interactionLabel = "Supplies drug data";
+    }
+    connection homeContextToInfusionSystem : InteractsInContext connect homeContext to infusionSystem {
+        attribute :>> contextSide = ContextSideKind::environment;
+        attribute :>> interactionLabel = "Defines use conditions";
+    }
     // A flow end names a feature of its participant (`part.feature`): the black
     // boxes exchange across their boundary, at these ports.
     flow infusionSystemToPharmacySystem from infusionSystem.pPharmacyOut to pharmacySystem.pInfusionIn;

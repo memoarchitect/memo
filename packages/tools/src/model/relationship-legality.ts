@@ -46,6 +46,8 @@ export interface RelationshipEndDTO {
  * the web client uses to reason about legality without a parser.
  */
 export interface RelationshipDefinitionDTO {
+    /** Direct parent of a specialized connection definition. */
+    superType?: string;
     /** Normalized camelCase name used on MemoRelationship.type, e.g. "satisfiedBy". */
     name: string;
     /** PascalCase SysML name of the `connection def`, e.g. "SatisfiedBy". */
@@ -191,6 +193,7 @@ export interface DirectionWordsDTO { in?: string; out?: string; inout?: string }
 
 /** Both ontology registries in serializable form, as shipped to the client. */
 export interface OntologyRegistriesDTO {
+    diagramNotations?: import('./view-kinds.js').DiagramNotation[];
     relationships: RelationshipDefinitionDTO[];
     kinds: KindDefinitionDTO[];
     /**
@@ -208,6 +211,8 @@ export type RelationshipDirection = 'outgoing' | 'incoming';
 
 /** A request to create one model relationship. */
 export interface RelationshipCreateRequest {
+    contextSide?: import('./view-kinds.js').ContextSide;
+    interactionLabel?: string;
     /** Correlates the response with the pending UI row. */
     requestId: string;
     /** Relationship type — camelCase name or PascalCase sysmlName. */

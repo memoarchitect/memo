@@ -2,11 +2,9 @@ package memo_examples_reusable_instrument_viewpoints_logical_views_reusable_inst
     private import memo::*;
     private import memo_examples_reusable_instrument::*;
 
-    view reusableInstrumentOverview : MemoDiagramView {
+    view reusableInstrumentOverview : MemoOperationalFlowView {
         expose memo_examples_reusable_instrument::*;
         attribute depth = 2;
-        attribute :>> viewKind = DiagramViewKind::actionflow;
-        attribute :>> diagramType = "ofd";
         ref :>> viewpointDefinition = logicalArchitectureViewpoint;
     }
 }

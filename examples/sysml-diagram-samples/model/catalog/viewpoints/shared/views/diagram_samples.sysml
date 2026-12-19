@@ -66,29 +66,25 @@ package diagram_samples {
     // Child action-flow view — the process composite action's own steps. Its
     // subject is `sampleActionFlow.process`, so the parent action-flow shows a
     // "navigate to view" button on the Process node.
-    view processStepsDetail : MemoDiagramView {
+    view processStepsDetail : MemoActionFlowView {
         expose sampleActionFlow::process::**;
         attribute depth = 2;
         @MemoIdentity { :>> shortDescription = "Internal steps of the Process action — step A through C."; }
-        attribute :>> viewKind = DiagramViewKind::actionflow;
-        attribute :>> diagramType = "afd";
         ref :>> viewpointDefinition = functionalViewpoint;
     }
 
-    view therapySessionFlow : MemoDiagramView {
+    view therapySessionFlow : MemoActionFlowView {
         expose sampleActionFlow::**;
         expose laneA;
         expose laneB;
         attribute depth = 2;
         @MemoIdentity { :>> shortDescription = "Dummy actions, typed item flows, successions, and a composite action for renderer development."; }
-        attribute :>> viewKind = DiagramViewKind::actionflow;
-        attribute :>> diagramType = "afd";
         ref :>> viewpointDefinition = functionalViewpoint;
     }
 
     // ─── browser view ────────────────────────────────────────────────────
 
-    view operationalBrowserTree : MemoDiagramView {
+    view operationalBrowserTree : MemoBrowserView {
         expose memo_examples_sysml_diagram_samples_samples_browser_view::controlSystem::**;
         expose systemOperator;
         expose maintenanceEngineer;
@@ -97,7 +93,6 @@ package diagram_samples {
         expose runDiagnostics::**;
         expose monitorStatus::**;
         @MemoIdentity { :>> shortDescription = "Browser membership tree showing operational entities, actors, and use cases — demonstrates the browser view kind with mixed element types."; }
-        attribute :>> viewKind = DiagramViewKind::browser;
         ref :>> viewpointDefinition = operationalViewpoint;
         part :>> selectionQuery {
             attribute :>> includeElementKinds = ("OperationalEntity", "User", "UseCase");
@@ -107,8 +102,9 @@ package diagram_samples {
 
     // ─── context view ────────────────────────────────────────────────────
 
-    view systemContextDiagram : MemoDiagramView {
-        expose infusionSystem::**;
+    view systemContextDiagram : MemoContextView {
+        expose infusionSystem;
+        ref :>> subjectElement = infusionSystem;
         // Qualified because three samples each declare an actor called
         // `clinician` and two declare a `patient`: each sample is standalone,
         // which is the point of a gallery. A bare name would name all of them.
@@ -119,36 +115,30 @@ package diagram_samples {
         expose homeContext;
         attribute depth = 1;
         @MemoIdentity { :>> shortDescription = "Operational system context: one black-box system boundary, its external people, peer systems, operating environment, and named boundary-crossing interactions."; }
-        attribute :>> viewKind = DiagramViewKind::general;
-        attribute :>> diagramType = "context";
         ref :>> viewpointDefinition = contextViewpoint;
         part :>> selectionQuery {
-            attribute :>> includeRelationshipKinds = ("connect", "flow", "AppliesInContext");
+            attribute :>> includeRelationshipKinds = ("InteractsInContext");
         }
     }
 
     // ─── functional flow view ────────────────────────────────────────────
 
-    view medicationDeliveryFlow : MemoDiagramView {
+    view medicationDeliveryFlow : MemoFunctionalFlowView {
         expose fxDeliveryFlow::**;
         expose fxPumpSystem::**;
         attribute depth = 2;
         @MemoIdentity { :>> shortDescription = "Component behaviour: functions in swimlanes per realising component, typed data/energy/material flows, a fork/join for concurrent occlusion monitoring, and a composite 'Deliver Medication' valve sub-flow (double-click to drill in)."; }
-        attribute :>> viewKind = DiagramViewKind::actionflow;
-        attribute :>> diagramType = "ffd";
         ref :>> viewpointDefinition = functionalViewpoint;
     }
 
     // ─── grid view ───────────────────────────────────────────────────────
 
-    view failureModeGrid : MemoDiagramView {
+    view failureModeGrid : MemoFmeaView {
         expose fmMotorRunaway::**;
         expose fmAirSensorSilent::**;
         expose fmOcclusionDrift::**;
         attribute depth = 2;
         @MemoIdentity { :>> shortDescription = "Three FailureMode rows rendered as an FMEA worksheet table — one section, columns auto-derived from the attributes the rows carry."; }
-        attribute :>> viewKind = DiagramViewKind::grid;
-        attribute :>> diagramType = "fmea";
         ref :>> viewpointDefinition = logicalArchitectureViewpoint;
         part :>> selectionQuery {
             attribute :>> includeElementKinds = ("FailureMode");
@@ -160,12 +150,10 @@ package diagram_samples {
     // Child IBD view — the heater assembly's own internal wiring. Its subject
     // is `heaterAssembly`, so the parent IBD shows a "navigate to view" button
     // on the Thermal Control Assembly part.
-    view heaterAssemblyIBD : MemoDiagramView {
+    view heaterAssemblyIBD : MemoInternalBlockView {
         expose coffeeMachine::heaterAssembly::**;
         attribute depth = 2;
         @MemoIdentity { :>> shortDescription = "Internal wiring of the Thermal Control Assembly — heating element and its status output."; }
-        attribute :>> viewKind = DiagramViewKind::interconnection;
-        attribute :>> diagramType = "ibd";
         attribute :>> rendererProfile = "ibd";
         ref :>> viewpointDefinition = logicalArchitectureViewpoint;
         part :>> selectionQuery {
@@ -173,12 +161,10 @@ package diagram_samples {
         }
     }
 
-    view heatingElementIBD : MemoDiagramView {
+    view heatingElementIBD : MemoInternalBlockView {
         expose coffeeMachine::heaterAssembly::heatingElement::**;
         attribute depth = 2;
         @MemoIdentity { :>> shortDescription = "Third-level IBD — resistive coil and temperature sensor inside the heating element."; }
-        attribute :>> viewKind = DiagramViewKind::interconnection;
-        attribute :>> diagramType = "ibd";
         attribute :>> rendererProfile = "ibd";
         ref :>> viewpointDefinition = logicalArchitectureViewpoint;
         part :>> selectionQuery {
@@ -186,14 +172,12 @@ package diagram_samples {
         }
     }
 
-    view beverageMachineIBD : MemoDiagramView {
+    view beverageMachineIBD : MemoInternalBlockView {
         expose coffeeMachine::**;
         expose waterSupply::**;
         expose cup::**;
         attribute depth = 2;
         @MemoIdentity { :>> shortDescription = "Balanced internal architecture with readable boundary ports, nested service diagnostics, and external water and beverage interfaces."; }
-        attribute :>> viewKind = DiagramViewKind::interconnection;
-        attribute :>> diagramType = "ibd";
         // The dedicated IBD renderer (Base -> Ibd class hierarchy): square
         // wall ports, orange-in/green-out, solid grabbable nested-connector
         // housings, orthogonal crossing-bridge routing, monochrome shading.
@@ -206,26 +190,22 @@ package diagram_samples {
 
     // ─── operational behaviour view ──────────────────────────────────────
 
-    view clinicalSetupActivity : MemoDiagramView {
+    view clinicalSetupActivity : MemoOperationalFlowView {
         expose opSetupFlow::**;
         expose opCareSystem::**;
         attribute depth = 2;
         @MemoIdentity { :>> shortDescription = "Operational activity across clinical roles with concurrent preparation and a composite therapy step."; }
-        attribute :>> viewKind = DiagramViewKind::actionflow;
-        attribute :>> diagramType = "ofd";
         ref :>> viewpointDefinition = functionalViewpoint;
     }
 
     // ─── package view ────────────────────────────────────────────────────
 
-    view threeLayerPackages : MemoDiagramView {
+    view threeLayerPackages : MemoBrowserView {
         expose presentation::**;
         expose domain::**;
         expose infrastructure::**;
         attribute depth = 2;
         @MemoIdentity { :>> shortDescription = "Three-layer package overview — presentation, domain, infrastructure — rendered as a browser membership tree."; }
-        attribute :>> viewKind = DiagramViewKind::browser;
-        attribute :>> diagramType = "pkg";
         ref :>> viewpointDefinition = operationalViewpoint;
         part :>> selectionQuery {
             attribute :>> includeRelationshipKinds = ("Composes");
@@ -234,7 +214,7 @@ package diagram_samples {
 
     // ─── requirements view ───────────────────────────────────────────────
 
-    view needsToRequirements : MemoDiagramView {
+    view needsToRequirements : MemoRequirementsView {
         expose needSafeTherapy::**;
         expose needTimelyAlarms::**;
         expose reqDoseLimit;
@@ -242,8 +222,6 @@ package diagram_samples {
         expose reqAlarmLoudness;
         attribute depth = 1;
         @MemoIdentity { :>> shortDescription = "Stakeholder needs deriving into system requirements, wired by DerivesFrom trace edges."; }
-        attribute :>> viewKind = DiagramViewKind::general;
-        attribute :>> diagramType = "req";
         ref :>> viewpointDefinition = requirementsViewpoint;
         part :>> selectionQuery {
             attribute :>> includeRelationshipKinds = ("DerivesFrom");
@@ -252,7 +230,7 @@ package diagram_samples {
 
     // ─── sequence view ───────────────────────────────────────────────────
 
-    view startInfusionSequence : MemoDiagramView {
+    view startInfusionSequence : MemoSequenceView {
         expose startInfusion::**;
         expose memo_examples_sysml_diagram_samples_samples_sequence_view::clinician::**;
         expose pumpController::**;
@@ -261,8 +239,6 @@ package diagram_samples {
         expose errorHandling::**;
         attribute depth = 2;
         @MemoIdentity { :>> shortDescription = "Start-infusion sequence with combined fragments — loop for sensor monitoring and alt for error handling."; }
-        attribute :>> viewKind = DiagramViewKind::sequence;
-        attribute :>> diagramType = "seq";
         ref :>> viewpointDefinition = operationalViewpoint;
         part :>> selectionQuery {
             // No "User": each sample in this gallery declares its own actors,
@@ -275,35 +251,29 @@ package diagram_samples {
 
     // ─── standard activity view ──────────────────────────────────────────
 
-    view orderFulfillmentActivity : MemoDiagramView {
+    view orderFulfillmentActivity : MemoActionFlowView {
         expose FulfillOrder::**;
         attribute depth = 2;
         @MemoIdentity { :>> shortDescription = "Order fulfilment — accept, validate, decide, fork into parallel shipment and invoice, join, notify, send receipt, and terminate."; }
-        attribute :>> viewKind = DiagramViewKind::actionflow;
-        attribute :>> diagramType = "afd";
         ref :>> viewpointDefinition = functionalViewpoint;
     }
 
     // ─── state transition view ───────────────────────────────────────────
 
-    view pumpModeStateMachine : MemoDiagramView {
+    view pumpModeStateMachine : MemoStateTransitionView {
         expose pumpModes::**;
         attribute depth = 2;
         @MemoIdentity { :>> shortDescription = "A pump-mode state machine — Idle, Infusing, Paused, Alarm — where Infusing is a composite state nesting Priming, Delivering and Holding."; }
-        attribute :>> viewKind = DiagramViewKind::statetransition;
-        attribute :>> diagramType = "stm";
         ref :>> viewpointDefinition = functionalViewpoint;
         part :>> selectionQuery {
             attribute :>> includeElementKinds = ("StateMachine", "MemoState");
         }
     }
 
-    view infusingSubStates : MemoDiagramView {
+    view infusingSubStates : MemoStateTransitionView {
         expose pumpModes::infusing::**;
         attribute depth = 2;
         @MemoIdentity { :>> shortDescription = "Sub-states of the Infusing composite state — Priming, Delivering, and Holding with their internal transitions."; }
-        attribute :>> viewKind = DiagramViewKind::statetransition;
-        attribute :>> diagramType = "stm";
         ref :>> viewpointDefinition = functionalViewpoint;
         part :>> selectionQuery {
             attribute :>> includeElementKinds = ("MemoState");
@@ -312,12 +282,10 @@ package diagram_samples {
 
     // ─── tree view ───────────────────────────────────────────────────────
 
-    view blockDecomposition : MemoDiagramView {
+    view blockDecomposition : MemoBlockDefinitionView {
         expose rootA::**;
         attribute depth = 2;
         @MemoIdentity { :>> shortDescription = "Block decomposition tree — hardware assemblies with varied branch depths."; }
-        attribute :>> viewKind = DiagramViewKind::general;
-        attribute :>> diagramType = "bdd";
         ref :>> viewpointDefinition = logicalArchitectureViewpoint;
         attribute :>> layoutHint = "tree";
         attribute :>> styleHint = "expanded:rootA,rootB,branchA1,branchB1";
@@ -328,7 +296,7 @@ package diagram_samples {
 
     // ─── use case view ───────────────────────────────────────────────────
 
-    view deviceUseCases : MemoDiagramView {
+    view deviceUseCases : MemoUseCaseView {
         expose memo_examples_sysml_diagram_samples_samples_use_case_view::patient;
         expose memo_examples_sysml_diagram_samples_samples_use_case_view::clinician;
         expose serviceTechnician;
@@ -339,8 +307,6 @@ package diagram_samples {
         expose documentTreatment;
         expose validateTherapySettings;
         @MemoIdentity { :>> shortDescription = "Actors outside a device boundary with include, extend, generalization, hierarchy-level, and orthogonal-routing presentation."; }
-        attribute :>> viewKind = DiagramViewKind::general;
-        attribute :>> diagramType = "ucd";
         ref :>> viewpointDefinition = operationalViewpoint;
         part :>> selectionQuery {
             // No "User", for the reason the sequence view gives: the actors
@@ -353,46 +319,38 @@ package diagram_samples {
 
     // ─── drill-down samples: a usage typed by a definition ───────────────
 
-    view driveOverview : MemoDiagramView {
+    view driveOverview : MemoInternalBlockView {
         expose drive;
         expose drive::gearbox;
         expose drive::motor;
         expose drive::controller;
         @MemoIdentity { :>> shortDescription = "Parts typed by definitions: gearbox has its own authored view, motor drills into generated levels, controller has nothing to open."; }
-        attribute :>> viewKind = DiagramViewKind::interconnection;
-        attribute :>> diagramType = "ibd";
         attribute :>> rendererProfile = "ibd";
         ref :>> viewpointDefinition = logicalArchitectureViewpoint;
         part :>> selectionQuery {
-            attribute :>> includeRelationshipKinds = ("Composes", "flow", "bind");
+            attribute :>> includeRelationshipKinds = ("Composes", "LogicalConnector");
         }
     }
 
-    view gearboxInside : MemoDiagramView {
+    view gearboxInside : MemoInternalBlockView {
         expose DrillGearbox::**;
         @MemoIdentity { :>> shortDescription = "The authored view of the gearbox definition; every usage typed by it opens this one."; }
-        attribute :>> viewKind = DiagramViewKind::interconnection;
-        attribute :>> diagramType = "ibd";
         attribute :>> rendererProfile = "ibd";
         ref :>> viewpointDefinition = logicalArchitectureViewpoint;
         part :>> selectionQuery {
-            attribute :>> includeRelationshipKinds = ("Composes", "flow", "bind");
+            attribute :>> includeRelationshipKinds = ("Composes", "LogicalConnector");
         }
     }
 
-    view servicingFlow : MemoDiagramView {
+    view servicingFlow : MemoActionFlowView {
         expose servicing::**;
         @MemoIdentity { :>> shortDescription = "Two composite actions typed by definitions: calibrate has an authored view, confirm drills into generated steps."; }
-        attribute :>> viewKind = DiagramViewKind::actionflow;
-        attribute :>> diagramType = "afd";
         ref :>> viewpointDefinition = functionalViewpoint;
     }
 
-    view calibrateDetail : MemoDiagramView {
+    view calibrateDetail : MemoActionFlowView {
         expose DrillCalibrate::**;
         @MemoIdentity { :>> shortDescription = "The authored view of the calibrate definition."; }
-        attribute :>> viewKind = DiagramViewKind::actionflow;
-        attribute :>> diagramType = "afd";
         ref :>> viewpointDefinition = functionalViewpoint;
     }
 }

@@ -17,7 +17,7 @@ package memo_examples_ui_screen_regions_viewpoints_risk_views_ui_risk_chain {
     private import memo_examples_ui_screen_regions_artifacts_reviews_notes::*;
     private import memo_examples_ui_screen_regions_traces::*;
 
-    view uiRiskChain : MemoDiagramView {
+    view uiRiskChain : MemoRiskView {
         expose memo_examples_ui_screen_regions_architecture_implementation_ui::*;
         expose memo_examples_ui_screen_regions_architecture_functional_functions::*;
         expose memo_examples_ui_screen_regions_assurance_requirements::*;
@@ -32,8 +32,6 @@ package memo_examples_ui_screen_regions_viewpoints_risk_views_ui_risk_chain {
         expose memo_examples_ui_screen_regions_traces::*;
         attribute depth = 3;
         @MemoIdentity { :>> providedId = "RSK-101"; :>> shortDescription = "Use errors through UI hazards to implemented controls and requirements."; }
-        attribute :>> viewKind = DiagramViewKind::general;
-        attribute :>> diagramType = "risk";
         attribute :>> autoPopulate = true;
         part :>> selectionQuery {
             @MemoIdentity { :>> providedId = "QRY-103"; :>> label = "UIRiskChainQuery"; }

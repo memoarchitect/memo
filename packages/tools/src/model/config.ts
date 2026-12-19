@@ -31,9 +31,7 @@ export type SysMLConstruct =
     | 'enum def';
 
 /** Legacy diagram type keys — each maps to exactly one SysML v2 view kind (see view-kinds.ts) */
-export type DiagramType =
-    | 'bdd' | 'ibd' | 'req' | 'ucd' | 'act' | 'afd' | 'pkg' | 'par' | 'risk'
-    | 'stm' | 'seq' | 'fmea' | 'alloc' | 'threat-model';
+export type DiagramType = import('./view-kinds.js').DiagramKey;
 
 /**
  * Tool selection, one provider per role.

@@ -7,28 +7,22 @@ package memo_examples_gastric_bypass_variants_viewpoints_operational_views {
     private import ScalarValues::*;
 
 
-    view bypassFlowLaparoscopic : MemoDiagramView {
+    view bypassFlowLaparoscopic : MemoOperationalFlowView {
         @MemoIdentity { :>> label = "System workflow: laparoscopic"; }
         expose memo_examples_gastric_bypass_variants::wfRouxEnYLap::scLapNominal::**;
         attribute depth = 2;
-        attribute :>> viewKind = DiagramViewKind::actionflow;
-        attribute :>> diagramType = "ofd";
         ref :>> viewpointDefinition = operationalViewpoint;
     }
-    view bypassFlowOurRobot : MemoDiagramView {
+    view bypassFlowOurRobot : MemoOperationalFlowView {
         @MemoIdentity { :>> label = "System workflow: our robot"; }
         expose memo_examples_gastric_bypass_variants::wfRouxEnYOur::scOurNominal::**;
         attribute depth = 2;
-        attribute :>> viewKind = DiagramViewKind::actionflow;
-        attribute :>> diagramType = "ofd";
         ref :>> viewpointDefinition = operationalViewpoint;
     }
-    view bypassFlowCompetitorRobot : MemoDiagramView {
+    view bypassFlowCompetitorRobot : MemoOperationalFlowView {
         @MemoIdentity { :>> label = "System workflow: competitor robot"; }
         expose memo_examples_gastric_bypass_variants::wfRouxEnYCmp::scCmpNominal::**;
         attribute depth = 2;
-        attribute :>> viewKind = DiagramViewKind::actionflow;
-        attribute :>> diagramType = "ofd";
         ref :>> viewpointDefinition = operationalViewpoint;
     }
 }

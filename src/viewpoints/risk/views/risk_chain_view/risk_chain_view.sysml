@@ -6,14 +6,13 @@ package memo_viewpoints_risk_views_risk_chain_view {
     private import memo_viewpoints_risk_risk_viewpoint::*;
 
     private import memo_core_common::*;
-    view riskChainView : MemoDiagramView {
+    view riskChainView : MemoRiskView {
         expose memo_viewpoints_risk_views_risk_chain_view::*;
         attribute depth = 2;
         @MemoIdentity { :>> providedId = "VIEW-RISK-001"; :>> label = "RiskChainView"; }
         @MemoIdentity { :>> shortDescription = "Hazards through harms with controls and verification."; }
         attribute :>> outputKind = (ViewOutputKind::table);
         attribute :>> presentationKind = (PresentationKind::riskTable);
-        attribute :>> diagramType = "risk";
         attribute :>> autoPopulate = true;
         attribute :>> queryDescription = "Include the explicit ISO 14971 chain, risk controls, residual risks, benefits, and verification evidence.";
         part :>> selectionQuery {

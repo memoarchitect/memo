@@ -81,7 +81,7 @@ export function validateModel(
     // so the rule's reach is declared where the rule is declared.
     const ibdScope = nativeConstraints.find(c => c.id === 'AR-IBD-001')?.appliesToKind;
     const architectureViolations = validateArchitecture(model, ibdScope, kindRegistry, relationshipRegistry);
-    const viewViolations = validateViews(model);
+    const viewViolations = validateViews(model, kindRegistry, relationshipRegistry);
     // MC-001 is declared in the ontology like AR-IBD-001, so a methodology can disable it or move its severity;
     // a caller that loaded no rules at all still gets the evaluation, as it gets the built-in validators.
     const modelConstraintRule = nativeConstraints.find(c => c.evaluator === 'constraints');

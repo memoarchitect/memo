@@ -547,11 +547,24 @@ package memo_core_enumerations {
         enum documentSection;
         enum dashboard;
     }
+    // The drawing family is independent of the standard SysML view kind.
+    enum def MemoDiagramKind {
+        enum 'context';
+        enum 'activity';
+        enum 'tree';
+        enum internalBlock;
+        enum 'sequence';
+        enum stateMachine;
+        enum 'general';
+    }
+
     enum def PresentationKind {
         enum blockDiagram;
+        enum contextDiagram;
         enum internalDiagram;
         enum activityDiagram;
         enum stateDiagram;
+        enum sequenceDiagram;
         enum riskTable;
         enum traceMatrix;
         enum narrativeSection;

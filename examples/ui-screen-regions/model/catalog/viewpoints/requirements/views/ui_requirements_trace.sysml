@@ -17,7 +17,7 @@ package memo_examples_ui_screen_regions_viewpoints_requirements_views_ui_require
     private import memo_examples_ui_screen_regions_artifacts_reviews_notes::*;
     private import memo_examples_ui_screen_regions_traces::*;
 
-    view uiRequirementsTrace : MemoDiagramView {
+    view uiRequirementsTrace : MemoRequirementsTraceView {
         expose memo_examples_ui_screen_regions_architecture_implementation_ui::*;
         expose memo_examples_ui_screen_regions_architecture_functional_functions::*;
         expose memo_examples_ui_screen_regions_assurance_requirements::*;
@@ -32,8 +32,6 @@ package memo_examples_ui_screen_regions_viewpoints_requirements_views_ui_require
         expose memo_examples_ui_screen_regions_traces::*;
         attribute depth = 3;
         @MemoIdentity { :>> providedId = "REQ-101"; :>> shortDescription = "Clinical need through UI requirements to satisfying regions and functions."; }
-        attribute :>> viewKind = DiagramViewKind::grid;
-        attribute :>> diagramType = "req";
         attribute :>> autoPopulate = true;
         part :>> selectionQuery {
             @MemoIdentity { :>> providedId = "QRY-101"; :>> label = "UIRequirementsTraceQuery"; }

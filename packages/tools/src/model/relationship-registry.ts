@@ -529,6 +529,7 @@ export class RelationshipRegistry {
         return Array.from(this.relTypes.values()).map(entry => ({
             name: entry.name,
             sysmlName: entry.sysmlName,
+            ...(entry.superType ? { superType: entry.superType } : {}),
             label: entry.label,
             description: entry.description,
             layer: entry.layer,

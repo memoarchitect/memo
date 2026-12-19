@@ -458,6 +458,8 @@ export interface AxisQueryResult {
 
 /** Diagram definition (serializable for WebSocket transport) */
 export interface DiagramDTO {
+    /** Absent for non-graphical views such as grids and documents. */
+    diagramKind?: import('./view-kinds.js').DiagramKind;
     id: string;
     /** Compact, stable display identifier of the authored view, e.g. "GEN-3". */
     shortId?: string;
