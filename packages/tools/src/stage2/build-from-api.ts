@@ -1166,8 +1166,15 @@ class ElementBuilder {
         const owner = this.nearestElement(node);
         if (owner && this.elements.get(owner)?.isDefinition) {
             const local = (end: ApiElement) => ({ id: owner, end: this.endSteps(end).map(s => this.api.name(s['@id']) ?? '').join('.') });
-            if (!source.id || !this.elements.has(source.id)) source = local(ends[0]);
-            if (!target.id || !this.elements.has(target.id)) target = local(ends[1]);
+            // A path that starts at a feature of this definition stays local, even when an element elsewhere
+            // has the same short name: the name resolved to the definition's feature, not to that element.
+            const ownFeature = (end: ApiElement) => {
+                const first = this.endSteps(end)[0];
+                const at = first ? this.api.owner(first['@id']) : undefined;
+                return Boolean(at) && this.api.qualifiedName(at!['@id']) === owner;
+            };
+            if (!source.id || !this.elements.has(source.id) || ownFeature(ends[0])) source = local(ends[0]);
+            if (!target.id || !this.elements.has(target.id) || ownFeature(ends[1])) target = local(ends[1]);
         }
         if (!source.id || !target.id || !this.elements.has(source.id) || !this.elements.has(target.id)) {
             this.diagnostics.push(`binding '${this.api.name(node['@id']) ?? '(anonymous)'}' has an end naming no element`);

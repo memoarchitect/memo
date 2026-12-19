@@ -39,6 +39,8 @@ const SOURCE = `package seeded_flow {
         attribute py : Real;
         attribute frameId : String;
     }
+    // An unrelated port named like the mapping's own feature: the mapping's binds must not reach it.
+    port def UnrelatedPort { port data; }
     occurrence def TrackingInPoseStamped :> DataMapping {
         item :>> data : TrackingData;
         item :>> wire : PoseStampedMsg;
