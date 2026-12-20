@@ -11,7 +11,7 @@ Open it read-only in the Architect UI:
 memo-architect --example standard-sysml-diagrams
 ```
 
-Each view is a `MemoDiagramView` declared in
+Each view uses a specialized diagram definition declared in
 `model/catalog/viewpoints/shared/views/diagram_samples.sysml` (the samples trace to
 different viewpoints, so they are filed under `shared`), exposing its own dummy
 elements, which live in `model/catalog/samples/`. The Architect explorer groups each authored view by the layer
@@ -39,17 +39,11 @@ accepts its decision, merge, accept/send, termination and guard syntax, and
 | `sequence_view.sysml` | `seq` | sequence | Sequence — a functional flow's ordered steps, each allocated to its performing lifeline. |
 | `grid_view.sysml` | `fmea` | grid | FMEA worksheet — three FailureMode rows, one table section with columns auto-derived from their attributes. |
 
-SysML v2 standardizes the model semantics; a diagram is a presentation of those
-semantics. The Architect renderer selects the template from each view's
-`viewKind`, so the same model can be re-presented in any compatible kind.
-
-Six of the eight standard view kinds are covered above (general, interconnection,
-actionflow, statetransition, sequence, grid). `browser` and `geometry` still have
-no sample here — both are reached by an explicit `viewKind` declaration with no
-legacy `diagramType` to demonstrate one against (a document-backed view resolves to
-`browser` by default; `geometry` has no legacy mapping at all — see
-memo-tools view-kinds.ts), so each needs its own small worked example rather than
-following this table's `diagramType` pattern directly.
+The diagram type column gives the short code used for navigation. In SysML,
+declare a typed view such as `MemoBlockDefinitionView` or `MemoContextView`.
+Both use the general presentation, but only the context view selects a subject
+and its `InteractsInContext` relationships. The catalog also includes browser
+views for inspecting the selected elements.
 
 ## Read in Architect
 

@@ -6,14 +6,13 @@ package memo_viewpoints_functional_views_function_allocation_view {
     private import memo_viewpoints_functional_functional_viewpoint::*;
 
     private import memo_core_common::*;
-    view functionAllocationView : MemoDiagramView {
+    view functionAllocationView : MemoAllocationView {
         expose memo_viewpoints_functional_views_function_allocation_view::*;
         attribute depth = 2;
         @MemoIdentity { :>> providedId = "VIEW-FUNC-002"; :>> label = "FunctionAllocationView"; }
         @MemoIdentity { :>> shortDescription = "Functions allocated to logical components."; }
         attribute :>> outputKind = (ViewOutputKind::diagram);
-        attribute :>> presentationKind = (PresentationKind::blockDiagram);
-        attribute :>> diagramType = "bdd";
+        attribute :>> presentationKind = (PresentationKind::traceMatrix);
         attribute :>> autoPopulate = true;
         attribute :>> queryDescription = "Include functions and the logical components they are allocated to.";
         part :>> selectionQuery {

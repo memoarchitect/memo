@@ -3,7 +3,7 @@ import { deriveModelViews } from '../model/view-deriver.js';
 import { KindRegistry } from '../model/kind-registry.js';
 import { validateViews } from '../validator/view-validator.js';
 import {
-    VIEW_KINDS,
+    DiagramKind, diagramNotation, diagramNotations, VIEW_KINDS,
     DIAGRAM_TYPE_TO_VIEW_KIND,
     isViewKind,
     normalizeViewKind,
@@ -56,11 +56,8 @@ describe('KK-1: view-kind taxonomy', () => {
         expect(resolveViewKind(undefined, 'ffd')).toBe('actionflow');
     });
 
-    it('KK-9: geometry is reachable only by explicit declaration (ADR-1-19)', () => {
-        // No legacy diagramType may silently map to geometry: a geometry view
-        // needs authored bounds to draw, so it is only ever reached by an
-        // explicit `viewKind` declaration. Adding a mapping must be deliberate.
-        expect(Object.values(DIAGRAM_TYPE_TO_VIEW_KIND)).not.toContain('geometry');
+    it('reserves geometry for screen layouts', () => {
+        expect(Object.keys(DIAGRAM_TYPE_TO_VIEW_KIND).filter(key => DIAGRAM_TYPE_TO_VIEW_KIND[key] === 'geometry')).toEqual(['geometry']);
         expect(resolveViewKind('DiagramViewKind::geometry', undefined)).toBe('geometry');
         expect(resolveViewKind('DiagramViewKind::geometry', 'bdd')).toBe('geometry');
     });
@@ -173,7 +170,12 @@ describe.runIf(compilerConfigured && examplesPresent)('KK-1 acceptance: shipped 
             expect(d.viewKind, `view "${d.name}" must resolve to a spec view kind`).toBeDefined();
             expect(isViewKind(d.viewKind!), `"${d.viewKind}" is not a spec view kind`).toBe(true);
         }
-        expect(validateViews(project.model)).toHaveLength(0);
+        expect(validateViews(project.model, project.registries?.kindRegistry, project.registries?.relationshipRegistry)).toHaveLength(0);
+        for (const entry of diagramNotations().filter(entry => entry.diagramKind)) {
+            const defaults = project.registries?.kindRegistry?.getViewDefaults(entry.definition);
+            expect(defaults?.diagramKind?.split('::').pop()?.replaceAll("'", ''), entry.definition).toBe(entry.diagramKind);
+            expect(normalizeViewKind(defaults?.viewKind), entry.definition).toBe(entry.viewKind);
+        }
     });
 });
 
@@ -230,5 +232,86 @@ describe('KK-1: view validation', () => {
         const vw003 = violations.filter(v => v.ruleId === 'VW-003');
         expect(vw003).toHaveLength(1);
         expect(vw003[0].severity).toBe('error');
+    });
+});
+
+describe('MEMO diagram families', () => {
+    it('keeps every drawing family distinct and all built-in definitions unique', () => {
+        const all = diagramNotations();
+        expect(new Set(all.map(n => n.definition)).size).toBe(all.length);
+        expect(new Set(all.map(n => n.diagramKind).filter(Boolean))).toEqual(new Set(Object.values(DiagramKind)));
+        expect(diagramNotation('MemoSequenceView')?.diagramKind).toBe(DiagramKind.Sequence);
+        expect(diagramNotation('MemoStateTransitionView')?.diagramKind).toBe(DiagramKind.StateMachine);
+    });
+    it('inherits notation and checks overrides through a project view hierarchy', () => {
+        const kinds = new KindRegistry();
+        kinds.registerViewDefinition('UntypedView', {}, 'MemoDiagramView');
+        expect(validateViews(modelOf(el('graph', 'UntypedView', {}, 'view')), kinds)[0]?.ruleId).toBe('VW-004');
+        kinds.registerViewDefinition('ProcedureView', {}, 'MemoFunctionalFlowView');
+        kinds.registerViewDefinition('ReviewView', {}, 'ProcedureView');
+        const view = el('review', 'ReviewView', { viewpointDefinition: 'reviewPoint' }, 'view');
+        const model = modelOf(view);
+        expect(deriveModelViews(model, kinds).diagrams[0]).toMatchObject({
+            diagramType: 'ffd', diagramKind: DiagramKind.Activity, viewKind: 'actionflow', viewDefinition: 'ReviewView',
+        });
+        expect(validateViews(model, kinds)).toEqual([]);
+        view.attributes.diagramKind = 'MemoDiagramKind::stateMachine';
+        expect(validateViews(model, kinds)[0]?.ruleId).toBe('VW-004');
+    });
+    it('rejects relabelled graphs and unbound context views', () => {
+        for (const view of [el('fake', 'MemoGeneralView', { diagramType: 'context' }, 'view'),
+            el('graph', 'MemoGeneralView', { viewpointDefinition: 'contextViewpoint' }, 'view'),
+            el('sequence', 'MemoSequenceView', { presentationKind: 'PresentationKind::activityDiagram' }, 'view'),
+            el('empty', 'MemoContextView', {}, 'view')]) {
+            expect(validateViews(modelOf(view))[0]?.ruleId).toBe('VW-004');
+        }
+    });
+});
+
+describe('view selection rules', () => {
+    const selection = (definition: string, types: string, expose = '') => el('drawing', definition, {
+        viewpointDefinition: 'reviewPoint', expose, 'selectionQuery.includeRelationshipKinds': types,
+    }, 'view');
+
+    it.each([
+        ['MemoInternalBlockView', 'InteractsInContext'],
+        ['MemoBlockDefinitionView', 'Flow'],
+        ['MemoFunctionalFlowView', 'TracesRisk'],
+        ['MemoOperationalFlowView', 'HasSubject'],
+        ['MemoUseCaseView', 'LogicalConnector'],
+        ['MemoSequenceView', 'Mitigates'],
+        ['MemoThreatModelView', 'Composes'],
+        ['MemoRiskView', 'LogicalConnector'],
+        ['MemoRequirementsTraceView', 'InteractsInContext'],
+        ['MemoAllocationView', 'Succession'],
+        ['MemoStateTransitionView', 'AllocatedTo'],
+    ])('rejects incompatible relationships in %s', (kind, type) => {
+        expect(validateViews(modelOf(selection(kind, type))).map(v => v.ruleId)).toEqual(['VW-005']);
+    });
+    it('checks inherited selectors while leaving a free graph available', () => {
+        const registry = new KindRegistry();
+        registry.registerViewDefinition('ReviewDiagram', {}, 'MemoInternalBlockView');
+        expect(validateViews(modelOf(selection('ReviewDiagram', 'Succession')), registry)[0].ruleId).toBe('VW-005');
+        expect(validateViews(modelOf(selection('MemoGeneralView', 'Succession,Mitigates')))).toEqual([]);
+    });
+    it.each([
+        ['MemoFunctionalFlowView', 'OperativeAction'],
+        ['MemoOperationalFlowView', 'SystemFunction'],
+    ])('checks the semantic family of the ordered steps in %s', (definition, kind) => {
+        const first = el('first', kind, {}, 'action'), second = el('second', kind, {}, 'action');
+        const model = modelOf(first, second, selection(definition, '', 'first,second'));
+        model.relationships.push({ id: 'order', sourceId: first.id, targetId: second.id, type: 'succession' } as MemoModel['relationships'][number]);
+        expect(validateViews(model).map(v => v.ruleId)).toEqual(['VW-006']);
+    });
+    it('rejects a container without steps and a filter hiding the only connector', () => {
+        const chain = el('chain', 'FunctionalFlow', {}, 'action');
+        expect(validateViews(modelOf(chain, selection('MemoFunctionalFlowView', '', 'chain')))[0].ruleId).toBe('VW-006');
+        const first = el('input', 'LogicalComponent'), second = el('output', 'LogicalComponent');
+        const diagram = selection('MemoInternalBlockView', 'Flow', 'input,output');
+        const model = modelOf(first, second, diagram);
+        model.relationships.push({ id: 'link', sourceId: first.id, targetId: second.id, type: 'interface' } as MemoModel['relationships'][number]);
+        expect(validateViews(model)[0].ruleId).toBe('VW-006');
+        diagram.attributes['selectionQuery.includeRelationshipKinds'] = 'Interface';
+        expect(validateViews(model)).toEqual([]);
     });
 });

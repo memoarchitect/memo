@@ -49,7 +49,7 @@
       "elements": 1,
       "definitions": 0,
       "kinds": {
-        "MemoDiagramView": 1
+        "MemoOperationalFlowView": 1
       },
       "relationships": 0,
       "relationshipTypes": {},

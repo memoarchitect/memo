@@ -7,12 +7,12 @@ It contains no JavaScript to run.
 Use this route if your project has a Node toolchain.
 You can also use it when you need a dependency pinned to a version.
 
-This route installs the published 0.24.0 release. These development docs describe 0.26.0; use a [source checkout](source.md) to follow the current development tutorial. The published version was checked on 2026-12-04.
+The command below pins the verified npm release. For changes marked as development in the [release notes](../../release-notes/index.md), use a [source checkout](source.md) of the corresponding branch.
 
 ## 1. Add the dependency
 
 ```bash
-npm install --save-exact @memoarchitect/ontology@0.27.0
+npm install --save-exact @memoarchitect/ontology@0.30.1
 ```
 
 For pnpm, use `pnpm add`.

@@ -1,12 +1,13 @@
 # Standard SysML diagram samples
 
 The [standard SysML diagram sample project](https://github.com/memoarchitect/memo/tree/main/examples/sysml-diagram-samples)
-ships with the ontology package. It declares **one `MemoDiagramView` per
-standard SysML v2 view kind** under `model/samples/`, and nothing else — the
-views describe no product and no reference architecture.
+ships with the ontology package. Its views are in
+`model/catalog/viewpoints/shared/views/diagram_samples.sysml`. Each view selects
+elements from the sample files in `model/catalog/samples/`.
 
-Read it when you want to see how a `MemoDiagramView` is declared for each
-`DiagramViewKind` value, and what `diagramType` pairs with each.
+Use the [diagram definitions](../reference/areas/viewpoints.md#choosing-a-diagram-definition)
+to choose a family. The table lists the short codes Architect uses for navigation and
+the SysML presentation for each sample.
 
 !!! info "Rendering these views"
 
@@ -49,9 +50,9 @@ For an example containing device behavior, risk analyses and verification record
 | Requirements | `Need`, `Requirement` | [Requirements](../ontology/requirements.md) |
 | Safety and risk | `FailureMode` | [Safety and risk](../ontology/safety-risk.md) |
 | Core | `MemoItem`, `MemoPort`, `MemoState` | [Core](../reference/areas/core.md) |
-| Views and methodology | `MemoDiagramView`, `ModelMethodBinding` | [Views and methodology](../reference/areas/viewpoints.md) |
+| Views and methodology | `MemoActionFlowView`, `MemoBlockDefinitionView`, `MemoBrowserView`, `MemoContextView`, `MemoFmeaView`, `MemoFunctionalFlowView`, `MemoInternalBlockView`, `MemoOperationalFlowView`, `MemoRequirementsView`, `MemoSequenceView`, `MemoStateTransitionView`, `MemoUseCaseView`, `ModelMethodBinding` | [Views and methodology](../reference/areas/viewpoints.md) |
 
-**MEMO relationships it uses:** `AppliesInContext`, `DerivesFrom`, `LogicalConnector`, `MemoRelationship`. See [Relationships](../reference/building-blocks.md#relationships) for what each one claims and which ends are legal.
+**MEMO relationships it uses:** `AppliesInContext`, `DerivesFrom`, `InteractsInContext`, `LogicalConnector`, `MemoRelationship`. See [Relationships](../reference/building-blocks.md#relationships) for what each one claims and which ends are legal.
 
 **Native SysML relationships it uses:** `actor`, `subject`, `allocate`, `satisfy`, `dependency`, `flow`, `bind`, succession (`first … then`), `include`, `transition`, `expose`.
 

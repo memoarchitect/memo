@@ -2,16 +2,16 @@
   "project": "software-only-medical-device",
   "totals": {
     "files": 4,
-    "elements": 15,
+    "elements": 16,
     "definitions": 1,
-    "relationships": 12,
+    "relationships": 14,
     "packages": 4,
     "parseErrors": 0,
     "builderFindings": 0
   },
   "files": {
     "model/catalog/software_only_medical_device.sysml": {
-      "elements": 13,
+      "elements": 14,
       "definitions": 1,
       "kinds": {
         "Algorithm": 1,
@@ -25,16 +25,19 @@
         "Requirement": 2,
         "SoftwareModule": 1,
         "SoftwareSystem": 1,
+        "SOUPVersion": 1,
         "System": 1
       },
-      "relationships": 12,
+      "relationships": 14,
       "relationshipTypes": {
         "buildsInto": 1,
         "dependency": 2,
+        "dependsOnSoup": 1,
         "deployedOn": 3,
         "deploysTo": 1,
         "derivesFrom": 2,
         "realizes": 1,
+        "releaseOf": 1,
         "satisfiedBy": 2
       },
       "packages": 1,
@@ -55,7 +58,7 @@
       "elements": 1,
       "definitions": 0,
       "kinds": {
-        "MemoDiagramView": 1
+        "MemoBlockDefinitionView": 1
       },
       "relationships": 0,
       "relationshipTypes": {},

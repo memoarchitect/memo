@@ -5,12 +5,10 @@ package memo_examples_gastric_bypass_variants_viewpoints_clinical_workflow_views
     private import ScalarValues::*;
 
 
-    view bypassFlowClinical : MemoDiagramView {
+    view bypassFlowClinical : MemoOperationalFlowView {
         @MemoIdentity { :>> label = "Clinical workflow: Roux-en-Y gastric bypass"; }
         expose memo_examples_gastric_bypass_variants::wfRouxEnY::scNominal::**;
         attribute depth = 2;
-        attribute :>> viewKind = DiagramViewKind::actionflow;
-        attribute :>> diagramType = "ofd";
         ref :>> viewpointDefinition = clinicalWorkflowViewpoint;
     }
 }

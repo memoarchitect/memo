@@ -160,12 +160,10 @@ package memo_examples_nested_architecture_dsm_architecture_logical_structure {
         flow lcPowerRailMonitorToLcAlarmAnnunciator from subPower.lcPowerRailMonitor to subUserInterface.lcAlarmAnnunciator;
     }
 
-    view deliveryStructure : MemoDiagramView {
+    view deliveryStructure : MemoBlockDefinitionView {
         @MemoIdentity { :>> label = "Therapy delivery structure"; :>> shortDescription = "Follow the fluid path and control subsystems down to the components that form the matrix columns."; }
         expose sysTherapyDelivery;
         attribute depth = 4;
-        attribute :>> viewKind = DiagramViewKind::general;
-        attribute :>> diagramType = "bdd";
         ref :>> viewpointDefinition = logicalArchitectureViewpoint;
     }
 }

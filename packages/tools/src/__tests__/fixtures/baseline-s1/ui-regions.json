@@ -501,21 +501,21 @@
       },
       {
         "id": "memo_examples_ui_screen_regions_viewpoints_functional_views_ui_functional_tree::uiFunctionalTree",
-        "kind": "MemoDiagramView",
+        "kind": "MemoFunctionalTreeView",
         "construct": "view",
         "layer": "unknown",
         "package": "memo_examples_ui_screen_regions_viewpoints_functional_views_ui_functional_tree"
       },
       {
         "id": "memo_examples_ui_screen_regions_viewpoints_requirements_views_ui_requirements_trace::uiRequirementsTrace",
-        "kind": "MemoDiagramView",
+        "kind": "MemoRequirementsTraceView",
         "construct": "view",
         "layer": "unknown",
         "package": "memo_examples_ui_screen_regions_viewpoints_requirements_views_ui_requirements_trace"
       },
       {
         "id": "memo_examples_ui_screen_regions_viewpoints_risk_views_ui_risk_chain::uiRiskChain",
-        "kind": "MemoDiagramView",
+        "kind": "MemoRiskView",
         "construct": "view",
         "layer": "unknown",
         "package": "memo_examples_ui_screen_regions_viewpoints_risk_views_ui_risk_chain"
@@ -536,7 +536,7 @@
       },
       {
         "id": "memo_examples_ui_screen_regions_viewpoints_ui_layout_views_ui_region_trace::uiRegionTrace",
-        "kind": "MemoDiagramView",
+        "kind": "MemoGeneralView",
         "construct": "view",
         "layer": "unknown",
         "package": "memo_examples_ui_screen_regions_viewpoints_ui_layout_views_ui_region_trace"
@@ -1153,8 +1153,11 @@
       "Harm": 5,
       "Hazard": 5,
       "HazardousSituation": 5,
-      "MemoDiagramView": 4,
       "MemoEvidence": 3,
+      "MemoFunctionalTreeView": 1,
+      "MemoGeneralView": 1,
+      "MemoRequirementsTraceView": 1,
+      "MemoRiskView": 1,
       "MemoScreenLayoutView": 2,
       "ModelComment": 3,
       "ModelMethodBinding": 1,

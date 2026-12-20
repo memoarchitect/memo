@@ -39,7 +39,7 @@ records with the occurrence. Those record schemas are outside MEMO.
 | Operational | `ClinicalUseCase`, `ClinicalWorkflow`, `OperativeAction`, `OperativeScenario`, `User` | [Operational](../ontology/operational.md) |
 | Logical | `System` | [Logical](../ontology/logical.md) |
 | Verification and validation | `ValidationCase` | [Verification and validation](../ontology/verification-validation.md) |
-| Views and methodology | `MemoDiagramView`, `ModelMethodBinding` | [Views and methodology](../reference/areas/viewpoints.md) |
+| Views and methodology | `MemoOperationalFlowView`, `ModelMethodBinding` | [Views and methodology](../reference/areas/viewpoints.md) |
 
 **MEMO relationships it uses:** `RealizesUseCase`, `Validates`. See [Relationships](../reference/building-blocks.md#relationships) for what each one claims and which ends are legal.
 

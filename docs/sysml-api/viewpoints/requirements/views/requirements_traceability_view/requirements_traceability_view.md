@@ -38,14 +38,13 @@ Public namespace: `memo::viewpoints::requirements::views::requirements_traceabil
         private import memo_viewpoints_requirements_requirements_viewpoint::*;
 
         private import memo_core_common::*;
-        view requirementsTraceabilityView : MemoDiagramView {
+        view requirementsTraceabilityView : MemoRequirementsTraceView {
             expose memo_viewpoints_requirements_views_requirements_traceability_view::*;
             attribute depth = 2;
             @MemoIdentity { :>> providedId = "VIEW-REQ-001"; :>> label = "RequirementsTraceabilityView"; }
             @MemoIdentity { :>> shortDescription = "Stakeholder needs traced through system, software, and hardware requirements."; }
             attribute :>> outputKind = (ViewOutputKind::matrix);
             attribute :>> presentationKind = (PresentationKind::traceMatrix);
-            attribute :>> diagramType = "req";
             attribute :>> autoPopulate = true;
             attribute :>> queryDescription = "Include stakeholder needs and requirements with their derivation chain.";
             part :>> selectionQuery {

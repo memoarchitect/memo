@@ -27,8 +27,8 @@ const membersOf = (project: ProjectModel, result: WorkspaceMembership, rootName:
 describe.runIf(compilerConfigured && examplesPresent)('workspace membership on E0', () => {
     it('resolves ontology view definitions without requiring a project classifier', async () => {
         const project = await compiledExample('temperature-alarm');
-        expect([...project.model.elements.values()].some(e => e.kind === 'MemoDiagramView')).toBe(true);
-        expect(membership(project).unresolvedTypes.map(t => t.type)).not.toContain('MemoDiagramView');
+        expect([...project.model.elements.values()].some(e => e.kind === 'MemoBlockDefinitionView')).toBe(true);
+        expect(membership(project).unresolvedTypes.map(t => t.type)).not.toContain('MemoBlockDefinitionView');
     }, 120_000);
 
     it('places every element as the oracle expects', async () => {

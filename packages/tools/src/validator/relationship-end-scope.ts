@@ -51,7 +51,7 @@ function oneLinkModel(kind: string, construct: string | undefined, relationshipT
 }
 
 /** A kind and everything it specializes. */
-function kindAndAncestors(kind: string, kindRegistry: KindRegistry): string[] {
+export function kindAndAncestors(kind: string, kindRegistry: KindRegistry): string[] {
     const seen = new Set<string>();
     const pending = [kind];
     while (pending.length > 0) {

@@ -38,14 +38,13 @@ Public namespace: `memo::viewpoints::software::views::software_architecture_view
         private import memo_viewpoints_software_software_viewpoint::*;
 
         private import memo_core_common::*;
-        view softwareArchitectureView : MemoDiagramView {
+        view softwareArchitectureView : MemoBlockDefinitionView {
             expose memo_viewpoints_software_views_software_architecture_view::*;
             attribute depth = 2;
             @MemoIdentity { :>> providedId = "VIEW-SW-001"; :>> label = "SoftwareArchitectureView"; }
             @MemoIdentity { :>> shortDescription = "Software systems, components, and SOUP with their decomposition."; }
             attribute :>> outputKind = (ViewOutputKind::diagram);
             attribute :>> presentationKind = (PresentationKind::blockDiagram);
-            attribute :>> diagramType = "bdd";
             attribute :>> autoPopulate = true;
             attribute :>> queryDescription = "Include software systems, components, and SOUP components with their decomposition.";
             part :>> selectionQuery {

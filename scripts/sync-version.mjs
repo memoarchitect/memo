@@ -42,8 +42,8 @@ if (packageName === '@memoarchitect/ontology') {
   for (const path of [
     'src/methodology/profiles/memo_profiles.sysml',
   ]) replace(path, /^(\s+attribute :>> version = ")[^"]+(";)$/gm, `$1${version}$2`);
-  replace('README.md', /@memoarchitect\/ontology@\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?/g, `@memoarchitect/ontology@${version}`);
   const { publishedVersion } = JSON.parse(readFileSync('docs/release-status.json', 'utf8'));
+  replace('README.md', /@memoarchitect\/ontology@\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?/g, `@memoarchitect/ontology@${publishedVersion}`);
   const status = version === publishedVersion ? 'published' : 'development';
   replace('docs/index.md', /^\*\*(?:Current release|Documentation version): [^\n]+$/m,
     `**Documentation version: ${version} (${status})** · [Version notes](release-notes/${version}.md)`);

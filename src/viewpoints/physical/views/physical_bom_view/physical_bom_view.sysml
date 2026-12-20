@@ -6,14 +6,12 @@ package memo_viewpoints_physical_views_physical_bom_view {
     private import memo_viewpoints_physical_physical_viewpoint::*;
 
     private import memo_core_common::*;
-    view physicalBOMView : MemoDiagramView {
+    view physicalBOMView : MemoGridView {
         expose memo_viewpoints_physical_views_physical_bom_view::*;
         attribute depth = 2;
         @MemoIdentity { :>> providedId = "VIEW-PHY-001"; :>> label = "PhysicalBOMView"; }
         @MemoIdentity { :>> shortDescription = "Physical and hardware components with their decomposition."; }
         attribute :>> outputKind = (ViewOutputKind::diagram);
-        attribute :>> presentationKind = (PresentationKind::blockDiagram);
-        attribute :>> diagramType = "bdd";
         attribute :>> autoPopulate = true;
         attribute :>> queryDescription = "Include physical and hardware components and their assembly structure.";
         part :>> selectionQuery {

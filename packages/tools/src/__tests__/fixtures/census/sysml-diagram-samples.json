@@ -4,7 +4,7 @@
     "files": 20,
     "elements": 299,
     "definitions": 39,
-    "relationships": 325,
+    "relationships": 327,
     "packages": 23,
     "parseErrors": 0,
     "builderFindings": 0
@@ -60,11 +60,11 @@
         "UseContext": 1,
         "User": 3
       },
-      "relationships": 5,
+      "relationships": 7,
       "relationshipTypes": {
         "appliesInContext": 1,
-        "connect": 3,
-        "flow": 1
+        "flow": 1,
+        "interactsInContext": 5
       },
       "packages": 1,
       "parseErrors": 0,
@@ -340,7 +340,18 @@
       "elements": 22,
       "definitions": 0,
       "kinds": {
-        "MemoDiagramView": 22
+        "MemoActionFlowView": 5,
+        "MemoBlockDefinitionView": 1,
+        "MemoBrowserView": 2,
+        "MemoContextView": 1,
+        "MemoFmeaView": 1,
+        "MemoFunctionalFlowView": 1,
+        "MemoInternalBlockView": 5,
+        "MemoOperationalFlowView": 1,
+        "MemoRequirementsView": 1,
+        "MemoSequenceView": 1,
+        "MemoStateTransitionView": 2,
+        "MemoUseCaseView": 1
       },
       "relationships": 0,
       "relationshipTypes": {},

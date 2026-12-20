@@ -6,14 +6,13 @@ package memo_viewpoints_logical_views_logical_architecture_view {
     private import memo_viewpoints_logical_logical_viewpoint::*;
 
     private import memo_core_common::*;
-    view logicalArchitectureView : MemoDiagramView {
+    view logicalArchitectureView : MemoBlockDefinitionView {
         expose memo_viewpoints_logical_views_logical_architecture_view::*;
         attribute depth = 2;
         @MemoIdentity { :>> providedId = "VIEW-LOG-001"; :>> label = "LogicalArchitectureView"; }
         @MemoIdentity { :>> shortDescription = "Logical components and their interfaces."; }
         attribute :>> outputKind = (ViewOutputKind::diagram);
         attribute :>> presentationKind = (PresentationKind::blockDiagram);
-        attribute :>> diagramType = "bdd";
         attribute :>> autoPopulate = true;
         attribute :>> queryDescription = "Include logical components and the interfaces that connect them.";
         part :>> selectionQuery {

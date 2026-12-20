@@ -73,7 +73,7 @@ to inspect the full workflow and both scenario paths.
 | Logical | `System` | [Logical](../ontology/logical.md) |
 | Requirements | `Need` | [Requirements](../ontology/requirements.md) |
 | Verification and validation | `ValidationCase` | [Verification and validation](../ontology/verification-validation.md) |
-| Views and methodology | `MemoDiagramView`, `ModelMethodBinding` | [Views and methodology](../reference/areas/viewpoints.md) |
+| Views and methodology | `MemoOperationalFlowView`, `ModelMethodBinding` | [Views and methodology](../reference/areas/viewpoints.md) |
 
 **MEMO relationships it uses:** `HeldBy`, `Motivates`, `RealizesUseCase`, `Validates`. See [Relationships](../reference/building-blocks.md#relationships) for what each one claims and which ends are legal.
 

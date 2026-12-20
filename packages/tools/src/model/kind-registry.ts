@@ -145,6 +145,7 @@ export class KindRegistry {
      * Explorer and in kind counts where they do not belong.
      */
     private readonly viewDefaults = new Map<string, Record<string, string>>();
+    private readonly viewNames = new Map<string, string>();
     private readonly viewSuperTypes = new Map<string, string>();
     /** Library `viewpoint` usage name → the stakeholders it names (see `ApiViewpointUsage`). */
     private readonly viewpointStakeholders = new Map<string, string[]>();
@@ -181,7 +182,7 @@ export class KindRegistry {
             for (const [k, v] of Object.entries(this.viewDefaults.get(name) ?? {})) {
                 if (!(k in merged)) merged[k] = v;   // nearest declaration wins
             }
-            name = this.viewSuperTypes.get(name);
+            name = this.viewSuperTypes.get(name)?.split('::').pop();
         }
         return Object.keys(merged).length > 0 ? merged : undefined;
     }
@@ -255,6 +256,21 @@ export class KindRegistry {
         return this.viewDefaults.has(name);
     }
 
+    /** Nearest definition first, including the definition itself. */
+    viewLineage(name: string): string[] {
+        const path = new Set<string>();
+        while (name && !path.has(name)) {
+            path.add(name);
+            name = this.viewSuperTypes.get(name)?.split('::').pop() ?? '';
+        }
+        return [...path];
+    }
+
+    /** The writer may be outside the package declaring a project view. */
+    projectViewName(name: string): string | undefined {
+        return this.viewNames.get(name);
+    }
+
     /** Every declared `view def` name. */
     viewDefinitionNames(): string[] {
         return [...this.viewDefaults.keys()];
@@ -304,9 +320,13 @@ export class KindRegistry {
     withProjectExtensionsFromApi(api: ApiModel, fileOf: (element: ApiElement) => string): KindRegistry {
         const discovered = new KindRegistry();
         const { kinds, views, colors } = apiKindEntries(api, fileOf, 'project');
-        for (const view of views) discovered.registerViewDefinition(view.name, view.defaults, view.superType);
         for (const kind of kinds) discovered.register({ ...kind, origin: 'project' });
         const extended = this.extendedWith(discovered);
+        for (const view of views) {
+            if (extended.hasViewDefinition(view.name)) continue;
+            extended.registerViewDefinition(view.name, view.defaults, view.superType);
+            extended.viewNames.set(view.name, view.qualifiedName);
+        }
         // A project's `KindRendering` recolours a kind the ontology declares as well as its own.
         for (const [name, color] of colors) {
             const entry = extended.kinds.get(name);
@@ -325,6 +345,7 @@ export class KindRegistry {
                 derivedBy: entry.derivedBy ? [...entry.derivedBy] : undefined,
             });
         }
+        for (const [name, qualified] of this.viewNames) result.viewNames.set(name, qualified);
         for (const [name, defaults] of this.viewDefaults) {
             result.viewDefaults.set(name, { ...defaults });
         }

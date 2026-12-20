@@ -2,7 +2,7 @@
   "project": "nested-architecture-dsm",
   "totals": {
     "files": 9,
-    "elements": 67,
+    "elements": 68,
     "definitions": 1,
     "relationships": 127,
     "packages": 9,
@@ -27,10 +27,11 @@
       "builderFindings": 0
     },
     "model/catalog/architecture/logical/structure.sysml": {
-      "elements": 18,
+      "elements": 19,
       "definitions": 0,
       "kinds": {
         "LogicalComponent": 12,
+        "MemoBlockDefinitionView": 1,
         "Subsystem": 5,
         "System": 1
       },

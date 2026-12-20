@@ -101,6 +101,10 @@ elements:
   "memo_examples_nested_architecture_dsm_architecture_functional_functions::fnValidatePrescription":
     shortId: "SYS-18"
     uuid: "a8c04e09-7dfe-50ae-8b7e-184964772b59"
+  "memo_examples_nested_architecture_dsm_architecture_logical_structure::deliveryStructure":
+    shortId: "MMX-9"
+    uuid: "631ca18d-36fd-56e5-952b-a13e47b077c6"
+    viewShortId: "GEN-1"
   "memo_examples_nested_architecture_dsm_architecture_logical_structure::lcAlarmAnnunciator":
     shortId: "LGC-1"
     uuid: "4a3bc844-d379-53a5-bd07-45cfddbb306f"

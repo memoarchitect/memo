@@ -6,14 +6,12 @@ package memo_viewpoints_physical_views_network_topology_view {
     private import memo_viewpoints_physical_physical_viewpoint::*;
 
     private import memo_core_common::*;
-    view networkTopologyView : MemoDiagramView {
+    view networkTopologyView : MemoInternalBlockView {
         expose memo_viewpoints_physical_views_network_topology_view::*;
         attribute depth = 2;
         @MemoIdentity { :>> providedId = "VIEW-PHY-002"; :>> label = "NetworkTopologyView"; }
         @MemoIdentity { :>> shortDescription = "Physical interconnections and network ports between components."; }
         attribute :>> outputKind = (ViewOutputKind::diagram);
-        attribute :>> presentationKind = (PresentationKind::internalDiagram);
-        attribute :>> diagramType = "ibd";
         attribute :>> autoPopulate = true;
         attribute :>> queryDescription = "Include physical ports and connections that make up the device's network topology.";
         part :>> selectionQuery {

@@ -16,14 +16,15 @@
 import { humanizeIdentifier } from './humanize.js';
 import { categoryViewpointId, viewpointCategory, type ViewpointCategoryDTO } from './viewpoint-identity.js';
 import type { MemoModel, MemoElement, ViewpointDTO, DiagramDTO, MatrixAxisDTO, MatrixDefinitionDTO, MatrixGroupDTO } from './semantic.js';
+import type { RelationshipDefinitionDTO } from './relationship-legality.js';
 import type { KindRegistry } from './kind-registry.js';
-import { resolveViewKind, VIEW_KIND_SHORT_ID_PREFIX, type ViewKind } from './view-kinds.js';
+import { type DiagramNotation, diagramNotation, DiagramKind, CONTEXT_VIEW, ContextSide, resolveViewKind, VIEW_KIND_SHORT_ID_PREFIX, type ViewKind } from './view-kinds.js';
 import { assignSequentialShortIds } from './short-id.js';
 
 /** Kinds whose instances are treated as model-defined views. */
 function isViewElement(el: MemoElement, kindRegistry?: KindRegistry): boolean {
     if (el.kind === 'Viewpoint' || el.kind === 'ViewSelectionQuery' || el.kind === 'ViewInclusionRule') return false;
-    if (!el.kind.endsWith('View')) return false;
+    if (!el.kind.endsWith('View') && !diagramNotation(el.kind, kindRegistry)) return false;
     // Views are declared in the viewpoints group of the ontology; when the
     // registry knows the kind, require that so product kinds named *View
     // (unrelated to the view mechanism) are not swept in.
@@ -55,6 +56,8 @@ function diagramIdOf(el: MemoElement): string {
  * `view def` binds, and its own values win where it declares any.
  */
 function viewKindOf(el: MemoElement, kindRegistry?: KindRegistry): ViewKind {
+    const notation = diagramNotation(el.kind, kindRegistry);
+    if (notation) return notation.viewKind;
     const inherited = kindRegistry?.getViewDefaults(el.kind) ?? {};
     return resolveViewKind(el.attributes['viewKind'] || inherited['viewKind'], el.attributes['diagramType']);
 }
@@ -101,9 +104,169 @@ function expandKinds(kinds: Iterable<string>, kindRegistry?: KindRegistry): Set<
     return expanded;
 }
 
+/** The MEMO diagram notation is narrower than the SysML general view kind. */
+export function isContextViewpoint(id: string): boolean {
+    return id?.split('::').pop() === CONTEXT_VIEW.viewpoint;
+}
+
+const relationName = (name: string) => name.split('::').pop()!.toLowerCase();
+
+export function contextRelationTypes(definitions: readonly RelationshipDefinitionDTO[] = []): Set<string> {
+    const types = new Set([relationName(CONTEXT_VIEW.relation)]);
+    let size;
+    do {
+        size = types.size;
+        for (const definition of definitions) {
+            if (definition.superType && types.has(relationName(definition.superType))) {
+                types.add(relationName(definition.name));
+                types.add(relationName(definition.sysmlName));
+            }
+        }
+    } while (size !== types.size);
+    return types;
+}
+
+// A view may narrow its relationship selection. Project relationship definitions
+// inherit eligibility from their nearest permitted ancestor.
+const hierarchy = ['composes', 'composedOf', 'decomposedBy', 'aggregation', 'specialization', 'subsets'];
+const familyRelations: Partial<Record<DiagramKind, readonly string[]>> = {
+    [DiagramKind.Tree]: hierarchy,
+    [DiagramKind.Activity]: ['composes', 'performs', 'succession', 'flow', 'bind', 'subsets', 'allocatedTo'],
+    [DiagramKind.InternalBlock]: ['composes', 'interface', 'logicalConnector', 'flow', 'connect', 'connection', 'bind', 'binding', 'independentOf'],
+    [DiagramKind.StateMachine]: ['composes', 'transition', 'succession'],
+    [DiagramKind.Sequence]: ['message', 'flow', 'succession', 'dependency', 'realizes'],
+};
+const notationRelations: Partial<Record<import('./view-kinds.js').DiagramKey, readonly string[]>> = {
+    ftd: [...hierarchy, 'elementTriggersAction', 'performs', 'allocatedTo'],
+    ucd: ['participatesIn', 'hasSubject', 'includesStep', 'specialization', 'includes', 'extends'],
+    alloc: ['allocatedTo'],
+    trace: ['derivesFrom', 'satisfiedBy', 'verifiedBy', 'validates', 'testedByUsability', 'producesEvidence', 'refines', 'tracesTo'],
+    risk: ['tracesRisk', 'mitigates', 'causes', 'estimatedFor', 'reducedBy', 'evaluatedIn', 'assessedAgainst',
+        'errorAtElement', 'controlImplementedBy', 'derivesFrom', 'verifiedBy', 'producesEvidence', 'leadsTo', 'resultsIn'],
+    'threat-model': ['threatenedBy', 'exploits', 'realizedByScenario', 'crossesTrustBoundary', 'mitigates',
+        'derivesCyberRequirement', 'impactsSafety', 'verifiedBy'],
+};
+
+/** Shared by the writer and VW-005. General graphs can show any registered relationship. */
+export function diagramRelationshipError(
+    notation: DiagramNotation, selected: readonly string[], definitions?: readonly RelationshipDefinitionDTO[],
+): string | undefined {
+    if (!selected.length || notation.diagramKind === DiagramKind.Context) return;
+    const permitted = notationRelations[notation.diagramType]
+        ?? (notation.diagramKind && familyRelations[notation.diagramKind]);
+    const allowed = new Set(permitted?.map(relationName));
+    const byName = new Map<string, RelationshipDefinitionDTO>();
+    for (const entry of definitions ?? []) {
+        byName.set(relationName(entry.name), entry);
+        byName.set(relationName(entry.sysmlName), entry);
+    }
+    for (const selection of selected) {
+        let key = relationName(selection);
+        if (!permitted) {
+            if (definitions && !byName.has(key) && !['flow', 'connect', 'connection', 'specialization', 'dependency', 'message', 'transition'].includes(key))
+                return `Unknown relationship "${selection}" in ${notation.definition}.`;
+            continue;
+        }
+        const seen = new Set<string>();
+        while (!allowed.has(key) && !seen.has(key)) {
+            seen.add(key);
+            const entry = byName.get(key);
+            if (!entry) break;
+            if (allowed.has(relationName(entry.name))) { key = relationName(entry.name); break; }
+            if (!entry.superType) break;
+            key = relationName(entry.superType);
+        }
+        if (!allowed.has(key)) return `${notation.definition} cannot select "${selection}". Expected ${permitted.join(', ')} or a specialization.`;
+    }
+}
+
+const familyPresentation: Partial<Record<DiagramKind, string>> = {
+    [DiagramKind.Context]: CONTEXT_VIEW.presentation,
+    [DiagramKind.Activity]: 'activityDiagram',
+    [DiagramKind.Sequence]: 'sequenceDiagram',
+    [DiagramKind.StateMachine]: 'stateDiagram',
+    [DiagramKind.InternalBlock]: 'internalDiagram',
+};
+
+/** Shared by creation and validation. An empty canvas can start with the boundary alone. */
+export function diagramContractError(
+    view: Pick<DiagramDTO, 'viewDefinition' | 'diagramType' | 'viewKind' | 'viewpointId' | 'viewpointIds' | 'properties' | 'elementIds' | 'relationshipTypes'>,
+    element: (id: string) => MemoElement | undefined,
+    relationships: MemoModel['relationships'],
+    types: ReadonlySet<string>,
+    notation = diagramNotation(view.viewDefinition ?? ''),
+): string | undefined {
+    const kind = view.viewKind?.split('::').pop();
+    if (notation) {
+        if (view.diagramType !== notation.diagramType || (kind && kind !== notation.viewKind))
+            return `${notation.definition} requires ${notation.diagramType} and DiagramViewKind::${notation.viewKind}.`;
+        const base = view.properties?.diagramKind?.split('::').pop()?.replaceAll("'", '');
+        if (base && base !== notation.diagramKind) return `${notation.definition} cannot change its diagram family.`;
+        const presentation = view.properties?.presentationKind?.split('::').pop();
+        const expected = notation.diagramKind && familyPresentation[notation.diagramKind];
+        if (expected && presentation && presentation !== expected)
+            return `${notation.definition} requires PresentationKind::${expected}.`;
+        if (presentation && !expected && Object.values(familyPresentation).includes(presentation))
+            return `${notation.definition} cannot use PresentationKind::${presentation}.`;
+        const hint = view.properties?.layoutHint;
+        if (notation.diagramType === 'general' && hint && hint !== 'graph') return 'A general diagram uses a free-form graph.';
+        if (notation.diagramKind === DiagramKind.Tree && hint && !['tree', 'containment', 'table'].includes(hint))
+            return 'A tree diagram requires a hierarchical layout.';
+    } else if (view.viewDefinition === 'MemoDiagramView') {
+        return 'Choose a concrete view definition. Use MemoGeneralView for a free-form graph.';
+    }
+
+    if (view.diagramType !== CONTEXT_VIEW.diagramType) {
+        if (view.properties?.presentationKind?.split('::').pop() === CONTEXT_VIEW.presentation || view.viewDefinition === CONTEXT_VIEW.definition || [view.viewpointId, ...(view.viewpointIds ?? [])].some(isContextViewpoint))
+            return 'The context viewpoint requires diagramType "context".';
+        return;
+    }
+    if (notation?.diagramKind !== DiagramKind.Context) return 'Declare the context diagram as a MemoContextView.';
+    const subject = view.properties?.subjectElement;
+    const boundary = subject && !subject.includes(',') ? element(subject) : undefined;
+    if (!subject || !boundary || boundary.isDefinition || boundary.construct !== 'part' || !view.elementIds?.includes(subject))
+        return 'Expose exactly one system of interest and bind subjectElement to that part usage.';
+    const kinds = view.relationshipTypes ?? [];
+    if (!kinds.length || kinds.some(kind => !types.has(relationName(kind))))
+        return 'A context diagram must select only InteractsInContext or its specializations.';
+    const selected = new Set(kinds.map(relationName));
+    const participants = new Set<string>();
+    for (const edge of relationships) {
+        if (edge.targetId !== subject || !view.elementIds.includes(edge.sourceId)) continue;
+        const type = relationName(edge.type);
+        if (!types.has(type) || !(selected.has(relationName(CONTEXT_VIEW.relation)) || selected.has(type))) continue;
+        if (edge.sourceId === subject) return 'The system of interest cannot be its own context participant.';
+        const side = edge.attributes?.contextSide?.split('::').pop()?.replaceAll("'", '');
+        if (!side || !Object.values(ContextSide).some(value => value === side))
+            return 'Each context interaction needs a valid contextSide.';
+        participants.add(edge.sourceId);
+    }
+    const missing = view.elementIds.find(id => id !== subject && !participants.has(id));
+    if (missing) return `Context participant "${element(missing)?.name ?? missing}" needs an InteractsInContext relationship to the subject.`;
+    return;
+}
+
 function splitList(raw: string | undefined): string[] {
     if (!raw) return [];
     return raw.split(',').map(s => s.trim()).filter(Boolean);
+}
+
+/** Follow a feature chain through a usage or through the definition that types it.
+ * A missing step invalidates the whole reference, never just the suffix. */
+export function resolveViewReference(path: string, model: MemoModel, fromPackage?: string): MemoElement | undefined {
+    const [root, ...steps] = path.split('.');
+    let current = model.elements.lookup(root, { packageName: fromPackage });
+    if (!current && root.includes('::')) {
+        const [head, ...members] = root.split('::');
+        current = model.elements.lookup(head, { packageName: fromPackage });
+        steps.unshift(...members);
+    }
+    for (const step of steps) {
+        if (!current) return undefined;
+        current = model.elements.get(`${current.id}::${step}`)
+            ?? (current.typedBy ? model.elements.get(`${current.typedBy}::${step}`) : undefined);
+    }
+    return current;
 }
 
 /**
@@ -154,28 +317,8 @@ function resolveExposePath(path: string, model: MemoModel, fromPackage?: string)
         return ids;
     }
 
-    // The whole path may BE an element's qualified id — `expose
-    // someViews::clinician;`, which is how a view says which of several
-    // same-named elements it means. Tried first, because splitting it would
-    // start the walk at a package name and find nothing.
-    const whole = model.elements.lookup(base, { packageName: fromPackage });
-
-    // Otherwise `::` and `.` are the same walk — a qualified name and a
-    // feature path both descend the owner chain — so the path is resolved
-    // segment by segment against the index rather than by a global search per
-    // segment that then checks the owner it found.
-    const segments = base.split(/::|\./).filter(Boolean);
-    if (segments.length === 0) return [];
-    let element = whole ?? model.elements.lookup(segments[0], { packageName: fromPackage });
-    if (!element) return [];
-    let i = whole ? segments.length : 1;
-    while (i < segments.length) {
-        const child: MemoElement | undefined = model.elements.get(`${element.id}::${segments[i]}`);
-        if (!child) break;
-        element = child;
-        i++;
-    }
-    const found: MemoElement = element;
+    const found = resolveViewReference(base, model, fromPackage);
+    if (!found) return [];
     const id = found.id;
 
     // A SysML v2 compiler rejects a bare `expose SomeDefinition;` (it expects
@@ -676,6 +819,11 @@ export function deriveModelViews(model: MemoModel, kindRegistry?: KindRegistry):
             if (value) properties[hint] = value;
         }
 
+        const subject = attr('subjectElement');
+        if (subject) properties.subjectElement = resolveViewReference(subject, model, el.package)?.id ?? subject;
+        const notation = diagramNotation(el.kind, kindRegistry);
+        if (notation?.diagramKind === DiagramKind.Tree) properties.layoutHint ??= 'tree';
+        if (notation?.diagramType === 'general') properties.layoutHint = 'graph';
         const viewKind = viewKindOf(el, kindRegistry);
         const groups = groupsByView.get(el.id) ?? [];
         const matrix = readMatrixDefinition(el.attributes, groups);
@@ -689,7 +837,9 @@ export function deriveModelViews(model: MemoModel, kindRegistry?: KindRegistry):
             // `name` remains the user-facing title in the transport DTO; the
             // stable authored ID above owns routing and persistence.
             name: el.name,
-            diagramType: el.attributes['diagramType'] || 'bdd',
+            diagramType: notation?.diagramType ?? (el.kind === 'MemoDiagramView' ? 'general'
+                : el.attributes.diagramType ?? (viewKind === 'general' ? 'general' : viewKind)),
+            ...(notation?.diagramKind ? { diagramKind: notation.diagramKind } : {}),
             viewKind,
             viewpointId: vpId,
             viewpointIds: vpIds,

@@ -72,6 +72,21 @@ export const BUILTIN_RULES: readonly BuiltinRule[] = [
         description: 'A view declares enough presentation metadata to render.',
     },
     {
+        id: 'VW-004', name: 'DiagramNotationRule', validator: 'views', severity: 'error',
+        tailorable: false,
+        description: 'A view follows the diagram kind, membership and relationship rules of its definition.',
+    },
+    {
+        id: 'VW-005', name: 'ViewRelationshipSelectionRule', validator: 'views', severity: 'error',
+        tailorable: false,
+        description: 'The relationship selector must be compatible with the declared diagram notation.',
+    },
+    {
+        id: 'VW-006', name: 'ViewContentRule', validator: 'views', severity: 'error',
+        tailorable: false,
+        description: 'The selected elements must support the drawing, including ordered steps for a flow.',
+    },
+    {
         id: 'VW-003', name: 'ViewConformsToViewpointRule', validator: 'views', severity: 'error',
         tailorable: false,
         description: 'A view conforms to at least one viewpoint through viewpointDefinition.',

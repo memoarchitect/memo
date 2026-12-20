@@ -45,7 +45,7 @@
       "elements": 1,
       "definitions": 0,
       "kinds": {
-        "MemoDiagramView": 1
+        "MemoInternalBlockView": 1
       },
       "relationships": 0,
       "relationshipTypes": {},

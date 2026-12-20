@@ -73,7 +73,11 @@ describe('the family of a short id', () => {
     const build = (list: MemoElement[]) => {
         const elements = new ElementIndex();
         for (const el of list) elements.set(el.id, el);
-        const kindRegistry = { getKind: (k: string) => (k === 'System' ? { name: 'System' } : undefined), toDefinitionDTOs: () => [] };
+        const kindRegistry = {
+            getKind: (k: string) => (k === 'System' ? { name: 'System' } : undefined),
+            toDefinitionDTOs: () => [],
+            viewLineage: (name: string) => [name],
+        };
         return completeModel({ elements, relationships: [], errors: [], config: {} as never, registries: { kindRegistry: kindRegistry as never } });
     };
 
@@ -105,7 +109,11 @@ describe('the id of a usage', () => {
     const build = (list: MemoElement[], priorIdentities: Record<string, { shortId: string }> = {}) => {
         const elements = new ElementIndex();
         for (const el of list) elements.set(el.id, el);
-        const kindRegistry = { getKind: (k: string) => (k === 'System' ? { name: 'System' } : undefined), toDefinitionDTOs: () => [] };
+        const kindRegistry = {
+            getKind: (k: string) => (k === 'System' ? { name: 'System' } : undefined),
+            toDefinitionDTOs: () => [],
+            viewLineage: (name: string) => [name],
+        };
         return completeModel({ elements, relationships: [], errors: [], config: { priorIdentities } as never, registries: { kindRegistry: kindRegistry as never } });
     };
 

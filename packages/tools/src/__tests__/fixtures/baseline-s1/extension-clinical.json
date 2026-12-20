@@ -11,7 +11,7 @@
       },
       {
         "id": "memo_examples_surgical_closure_workflow_viewpoints_logical_views_surgical_closure_workflow_overview::surgicalClosureWorkflowOverview",
-        "kind": "MemoDiagramView",
+        "kind": "MemoOperationalFlowView",
         "construct": "view",
         "layer": "unknown",
         "package": "memo_examples_surgical_closure_workflow_viewpoints_logical_views_surgical_closure_workflow_overview"
@@ -463,7 +463,7 @@
       "ActionUsage": 4,
       "ClinicalProcedureWorkflow": 1,
       "ClinicalUseCase": 1,
-      "MemoDiagramView": 1,
+      "MemoOperationalFlowView": 1,
       "ModelMethodBinding": 1,
       "Need": 1,
       "OperativeAction": 13,

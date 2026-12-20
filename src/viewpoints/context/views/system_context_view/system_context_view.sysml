@@ -6,21 +6,14 @@ package memo_viewpoints_context_views_system_context_view {
     private import memo_viewpoints_context_context_viewpoint::*;
 
     private import memo_core_common::*;
-    view systemContextView : MemoDiagramView {
-        expose memo_viewpoints_context_views_system_context_view::*;
-        attribute depth = 2;
-        @MemoIdentity { :>> providedId = "VIEW-CTX-001"; :>> label = "SystemContextView"; }
-        @MemoIdentity { :>> shortDescription = "Actors, use context, and system boundary."; }
+    // Projects supply the subject and expose the participants of their own boundary.
+    view def SystemContextView :> MemoContextView {
+        @MemoIdentity { :>> providedId = "VIEW-CTX-001"; :>> label = "System context"; }
         attribute :>> outputKind = (ViewOutputKind::diagram);
-        attribute :>> presentationKind = (PresentationKind::blockDiagram);
-        attribute :>> diagramType = "bdd";
-        attribute :>> autoPopulate = true;
-        attribute :>> queryDescription = "Include actors, use contexts, and trust boundaries at the system boundary.";
+        attribute :>> autoPopulate = false;
         part :>> selectionQuery {
-            @MemoIdentity { :>> providedId = "QRY-CTX-001"; :>> label = "SystemContextQuery"; }
-            attribute :>> includeElementKinds = ("OperationalParticipant", "UseContext", "TrustBoundary");
-            attribute :>> includeLayers = ("context");
-            attribute :>> rationaleText = "Auto-populate the system context view from the context layer.";
+            @MemoIdentity { :>> providedId = "QRY-CTX-001"; :>> label = "System context query"; }
+            attribute :>> includeRelationshipKinds = ("InteractsInContext");
         }
         ref :>> viewpointDefinition = contextViewpoint;
     }

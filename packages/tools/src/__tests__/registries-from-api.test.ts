@@ -109,6 +109,9 @@ own(prjRoot, app, prj, 'project');
 const local = add({ '@type': 'PartDefinition', '@id': 'app__Pump', declaredName: 'Pump' }, prj, 'project', 'app::Pump');
 own(app, local, prj, 'project');
 relate(local, 'Subclassification', 'superclassifier', hazard['@id'], prj, 'project');
+const review = add({ '@type': 'ViewDefinition', '@id': 'app__Review', declaredName: 'Review' }, prj, 'project', 'app::Review');
+own(app, review, prj, 'project');
+relate(review, 'Subclassification', 'superclassifier', view['@id'], prj, 'project');
 const localLink = add({ '@type': 'ConnectionDefinition', '@id': 'app__Refines', declaredName: 'Refines' }, prj, 'project', 'app::Refines');
 own(app, localLink, prj, 'project');
 relate(localLink, 'Subclassification', 'superclassifier', 'std-binary', prj, 'project');
@@ -191,6 +194,10 @@ describe('ontology registries read from a stage 1 handoff', () => {
         const extended = kinds.withProjectExtensionsFromApi(api, fileOf);
         expect(extended.getKind('Pump')).toMatchObject({ superType: 'Hazard', layer: 'core', qualifiedName: 'app::Pump' });
         expect(kinds.has('Pump')).toBe(false);
+        expect(extended.viewLineage('Review')).toEqual(['Review', 'RiskView']);
+        expect(extended.projectViewName('Review')).toBe('app::Review');
+        expect(extended.getViewDefaults('Review')).toEqual({ generationRule: 'Include hazards.' });
+        expect(kinds.hasViewDefinition('Review')).toBe(false);
     });
 
     it('builds stage 2\'s registries from the handoff, keeping the base\'s provenance', () => {

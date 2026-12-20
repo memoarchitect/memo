@@ -168,7 +168,7 @@ package memo_viewpoints_definitions {
     view def MemoDiagramView :> MemoView {
         @MemoIdentity { :>> label = "Diagram view"; }
         attribute viewKind : DiagramViewKind;
-        attribute diagramType : String;
+        attribute diagramKind : MemoDiagramKind[0..1];
         attribute layoutHint : String;
         attribute styleHint : String;
         /**
@@ -201,6 +201,122 @@ package memo_viewpoints_definitions {
         attribute bypassBindings : Boolean[0..1];
         /** The renderer profile this view opts into, by id. */
         attribute rendererProfile : String[0..1];
+    }
+
+    // Specialize a drawing family for a new notation. The family is fixed by
+    // its base definition. Browser and tabular presentations do not draw graphs.
+    view def MemoGeneralView :> MemoDiagramView {
+        @MemoIdentity { :>> label = "General view"; }
+        attribute :>> diagramKind = MemoDiagramKind::'general';
+        attribute :>> viewKind = DiagramViewKind::general;
+    }
+
+    view def MemoTreeView :> MemoDiagramView {
+        @MemoIdentity { :>> label = "Tree view"; }
+        attribute :>> diagramKind = MemoDiagramKind::'tree';
+        attribute :>> viewKind = DiagramViewKind::general;
+    }
+
+    view def MemoActivityView :> MemoDiagramView {
+        @MemoIdentity { :>> label = "Activity view"; }
+        attribute :>> diagramKind = MemoDiagramKind::'activity';
+        attribute :>> viewKind = DiagramViewKind::actionflow;
+        attribute :>> presentationKind = PresentationKind::activityDiagram;
+    }
+
+    view def MemoInternalBlockView :> MemoDiagramView {
+        @MemoIdentity { :>> label = "Internal Block view"; }
+        attribute :>> diagramKind = MemoDiagramKind::internalBlock;
+        attribute :>> viewKind = DiagramViewKind::interconnection;
+        attribute :>> presentationKind = PresentationKind::internalDiagram;
+    }
+
+    view def MemoContextView :> MemoDiagramView {
+        @MemoIdentity { :>> label = "Context view"; }
+        attribute :>> diagramKind = MemoDiagramKind::'context';
+        attribute :>> viewKind = DiagramViewKind::general;
+        attribute :>> presentationKind = PresentationKind::contextDiagram;
+        ref :>> subjectElement[1];
+    }
+
+    view def MemoBlockDefinitionView :> MemoTreeView {
+        @MemoIdentity { :>> label = "Block Definition view"; }
+    }
+
+    view def MemoFunctionalTreeView :> MemoTreeView {
+        @MemoIdentity { :>> label = "Functional Tree view"; }
+    }
+
+    view def MemoPackageView :> MemoTreeView {
+        @MemoIdentity { :>> label = "Package view"; }
+    }
+
+    view def MemoActionFlowView :> MemoActivityView {
+        @MemoIdentity { :>> label = "Action Flow view"; }
+    }
+
+    view def MemoOperationalFlowView :> MemoActivityView {
+        @MemoIdentity { :>> label = "Operational Flow view"; }
+    }
+
+    view def MemoFunctionalFlowView :> MemoActivityView {
+        @MemoIdentity { :>> label = "Functional Flow view"; }
+    }
+
+    view def MemoParametricView :> MemoInternalBlockView {
+        @MemoIdentity { :>> label = "Parametric view"; }
+    }
+
+    view def MemoRequirementsView :> MemoGeneralView {
+        @MemoIdentity { :>> label = "Requirements view"; }
+    }
+
+    view def MemoUseCaseView :> MemoGeneralView {
+        @MemoIdentity { :>> label = "Use Case view"; }
+    }
+
+    view def MemoRiskView :> MemoGeneralView {
+        @MemoIdentity { :>> label = "Risk view"; }
+    }
+
+    view def MemoThreatModelView :> MemoGeneralView {
+        @MemoIdentity { :>> label = "Threat Model view"; }
+    }
+
+    view def MemoSequenceView :> MemoDiagramView {
+        attribute :>> diagramKind = MemoDiagramKind::'sequence';
+        @MemoIdentity { :>> label = "Sequence view"; }
+        attribute :>> viewKind = DiagramViewKind::sequence;
+        attribute :>> presentationKind = PresentationKind::sequenceDiagram;
+    }
+
+    view def MemoStateTransitionView :> MemoDiagramView {
+        attribute :>> diagramKind = MemoDiagramKind::stateMachine;
+        @MemoIdentity { :>> label = "State Transition view"; }
+        attribute :>> viewKind = DiagramViewKind::statetransition;
+        attribute :>> presentationKind = PresentationKind::stateDiagram;
+    }
+
+    view def MemoGridView :> MemoDiagramView {
+        @MemoIdentity { :>> label = "Grid view"; }
+        attribute :>> viewKind = DiagramViewKind::grid;
+    }
+
+    view def MemoRequirementsTraceView :> MemoGridView {
+        @MemoIdentity { :>> label = "Requirements Trace view"; }
+    }
+
+    view def MemoAllocationView :> MemoGridView {
+        @MemoIdentity { :>> label = "Allocation view"; }
+    }
+
+    view def MemoFmeaView :> MemoGridView {
+        @MemoIdentity { :>> label = "Fmea view"; }
+    }
+
+    view def MemoBrowserView :> MemoDiagramView {
+        @MemoIdentity { :>> label = "Browser view"; }
+        attribute :>> viewKind = DiagramViewKind::browser;
     }
 
     view def MemoDocumentBackedView :> MemoView {
