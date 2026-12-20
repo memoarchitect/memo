@@ -32,7 +32,7 @@ These excerpts are included from the repository model. They show selected declar
 | --- | --- | --- |
 | Logical | `LogicalComponent`, `LogicalExchangeItem`, `LogicalPort`, `System` | [Logical](../ontology/logical.md) |
 | Cybersecurity | `TrustBoundary` | [Cybersecurity](../ontology/cybersecurity.md) |
-| Views and methodology | `MemoDiagramView`, `ModelMethodBinding` | [Views and methodology](../reference/areas/viewpoints.md) |
+| Views and methodology | `MemoInternalBlockView`, `ModelMethodBinding` | [Views and methodology](../reference/areas/viewpoints.md) |
 
 **MEMO relationships it uses:** `CrossesTrustBoundary`, `LogicalConnector`, `LogicalTransfer`, `SoftwareInterface`. See [Relationships](../reference/building-blocks.md#relationships) for what each one claims and which ends are legal.
 

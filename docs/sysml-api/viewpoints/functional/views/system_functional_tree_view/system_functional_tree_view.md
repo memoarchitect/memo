@@ -38,14 +38,13 @@ Public namespace: `memo::viewpoints::functional::views::system_functional_tree_v
         private import memo_viewpoints_functional_functional_viewpoint::*;
 
         private import memo_core_common::*;
-        view systemFunctionalTreeView : MemoDiagramView {
+        view systemFunctionalTreeView : MemoFunctionalTreeView {
             expose memo_viewpoints_functional_views_system_functional_tree_view::*;
             attribute depth = 2;
             @MemoIdentity { :>> providedId = "VIEW-FUNC-001"; :>> label = "SystemFunctionalTreeView"; }
             @MemoIdentity { :>> shortDescription = "Hierarchical decomposition of system functions."; }
             attribute :>> outputKind = (ViewOutputKind::diagram);
-            attribute :>> presentationKind = (PresentationKind::activityDiagram);
-            attribute :>> diagramType = "act";
+            attribute :>> presentationKind = (PresentationKind::blockDiagram);
             attribute :>> autoPopulate = true;
             attribute :>> queryDescription = "Include functions and their decomposition into subfunctions.";
             part :>> selectionQuery {

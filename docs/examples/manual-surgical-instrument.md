@@ -33,7 +33,7 @@ These excerpts are included from the repository model. They show selected declar
 | Operational | `OperativeAction` | [Operational](../ontology/operational.md) |
 | Logical | `System` | [Logical](../ontology/logical.md) |
 | Implementation | `MechanicalPart`, `PhysicalAssembly` | [Implementation](../ontology/implementation.md) |
-| Views and methodology | `MemoDiagramView`, `ModelMethodBinding` | [Views and methodology](../reference/areas/viewpoints.md) |
+| Views and methodology | `MemoBlockDefinitionView`, `ModelMethodBinding` | [Views and methodology](../reference/areas/viewpoints.md) |
 
 **Native SysML relationships it uses:** `dependency`, `#refinement`, `expose`.
 

@@ -320,8 +320,7 @@ connection : DependsOnSoup connect component ::> pumpSoftware to soupItem ::> tl
 To read the list as two tables, declare a `grid` view for each kind. A grid view has a column for each attribute its rows carry and one for each relationship kind its query names. Name `Composes` to list components under the item that holds them:
 
 ```sysml
-view soupVersions : MemoDiagramView {
-    attribute :>> viewKind = DiagramViewKind::grid;
+view soupVersions : MemoGridView {
     part :>> selectionQuery {
         attribute :>> includeElementKinds = ("SOUPVersion");
         attribute :>> includeRelationshipKinds = ("Contains");

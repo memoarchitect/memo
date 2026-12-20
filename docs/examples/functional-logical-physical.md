@@ -37,7 +37,7 @@ These excerpts are included from the repository model. They show selected declar
 | Requirements | `Need`, `Requirement` | [Requirements](../ontology/requirements.md) |
 | Verification and validation | `ValidationCase`, `VerificationCase` | [Verification and validation](../ontology/verification-validation.md) |
 | Core | `MemoEvidence` | [Core](../reference/areas/core.md) |
-| Views and methodology | `MemoDiagramView`, `ModelMethodBinding` | [Views and methodology](../reference/areas/viewpoints.md) |
+| Views and methodology | `MemoBlockDefinitionView`, `ModelMethodBinding` | [Views and methodology](../reference/areas/viewpoints.md) |
 
 **MEMO relationships it uses:** `DerivesFrom`, `ProducesEvidence`, `RealizedBy`, `Validates`. See [Relationships](../reference/building-blocks.md#relationships) for what each one claims and which ends are legal.
 

@@ -35,7 +35,7 @@ These excerpts are included from the repository model. They show selected declar
 | Implementation | `FluidicComponent`, `OpticalComponent`, `PhysicalAssembly` | [Implementation](../ontology/implementation.md) |
 | Realization | `PhysicalPort` | [Realization](../ontology/realization.md) |
 | Verification and validation | `ValidationCase` | [Verification and validation](../ontology/verification-validation.md) |
-| Views and methodology | `MemoDiagramView`, `ModelMethodBinding` | [Views and methodology](../reference/areas/viewpoints.md) |
+| Views and methodology | `MemoInternalBlockView`, `ModelMethodBinding` | [Views and methodology](../reference/areas/viewpoints.md) |
 
 **MEMO relationships it uses:** `LogicalTransfer`, `Validates`. See [Relationships](../reference/building-blocks.md#relationships) for what each one claims and which ends are legal.
 

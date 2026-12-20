@@ -60,6 +60,7 @@ Core · [Read the guide](../../../reference/areas/core.md)
 - [`AssetKind`](#assetkind)
 - [`SecurityNeedKind`](#securityneedkind)
 - [`ViewOutputKind`](#viewoutputkind)
+- [`MemoDiagramKind`](#memodiagramkind)
 - [`PresentationKind`](#presentationkind)
 - [`DeploymentKind`](#deploymentkind)
 - [`ContextSideKind`](#contextsidekind)
@@ -1620,9 +1621,39 @@ enum def ViewOutputKind
 
 
 
+## MemoDiagramKind
+
+The drawing family is independent of the standard SysML view kind.
+
+
+
+```sysml
+enum def MemoDiagramKind
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `enum def` |
+| Abstract | No |
+| Specializes | — |
+
+### Allowed values
+
+- `context`
+- `activity`
+- `tree`
+- `internalBlock`
+- `sequence`
+- `stateMachine`
+- `general`
+
+
+
+
+
 ## PresentationKind
 
-Controlled values for presentation: `blockDiagram`, `internalDiagram`, `activityDiagram`, `stateDiagram`, `riskTable`, `traceMatrix`, `narrativeSection`, `screenLayout`, `custom`.
+Controlled values for presentation: `blockDiagram`, `contextDiagram`, `internalDiagram`, `activityDiagram`, `stateDiagram`, `sequenceDiagram`, `riskTable`, `traceMatrix`, `narrativeSection`, `screenLayout`, `custom`.
 
 
 
@@ -1639,9 +1670,11 @@ enum def PresentationKind
 ### Allowed values
 
 - `blockDiagram`
+- `contextDiagram`
 - `internalDiagram`
 - `activityDiagram`
 - `stateDiagram`
+- `sequenceDiagram`
 - `riskTable`
 - `traceMatrix`
 - `narrativeSection`
@@ -2995,11 +3028,24 @@ Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enum
             enum documentSection;
             enum dashboard;
         }
+        // The drawing family is independent of the standard SysML view kind.
+        enum def MemoDiagramKind {
+            enum 'context';
+            enum 'activity';
+            enum 'tree';
+            enum internalBlock;
+            enum 'sequence';
+            enum stateMachine;
+            enum 'general';
+        }
+
         enum def PresentationKind {
             enum blockDiagram;
+            enum contextDiagram;
             enum internalDiagram;
             enum activityDiagram;
             enum stateDiagram;
+            enum sequenceDiagram;
             enum riskTable;
             enum traceMatrix;
             enum narrativeSection;

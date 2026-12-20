@@ -38,14 +38,13 @@ Public namespace: `memo::viewpoints::verification::views::verification_coverage_
         private import memo_viewpoints_verification_verification_viewpoint::*;
 
         private import memo_core_common::*;
-        view verificationCoverageView : MemoDiagramView {
+        view verificationCoverageView : MemoRequirementsTraceView {
             expose memo_viewpoints_verification_views_verification_coverage_view::*;
             attribute depth = 2;
             @MemoIdentity { :>> providedId = "VIEW-VER-001"; :>> label = "VerificationCoverageView"; }
             @MemoIdentity { :>> shortDescription = "Requirements with their verification cases, validation cases, and evidence."; }
             attribute :>> outputKind = (ViewOutputKind::matrix);
             attribute :>> presentationKind = (PresentationKind::traceMatrix);
-            attribute :>> diagramType = "req";
             attribute :>> autoPopulate = true;
             attribute :>> queryDescription = "Include requirements and their linked verification/validation cases and evidence.";
             part :>> selectionQuery {

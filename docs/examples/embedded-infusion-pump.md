@@ -37,7 +37,7 @@ These excerpts are included from the repository model. They show selected declar
 | Safety and risk | `Hazard`, `RiskControlMeasure` | [Safety and risk](../ontology/safety-risk.md) |
 | Verification and validation | `TestRun`, `VerificationCase` | [Verification and validation](../ontology/verification-validation.md) |
 | Core | `MemoEvidence` | [Core](../reference/areas/core.md) |
-| Views and methodology | `MemoDiagramView`, `ModelMethodBinding` | [Views and methodology](../reference/areas/viewpoints.md) |
+| Views and methodology | `MemoBlockDefinitionView`, `ModelMethodBinding` | [Views and methodology](../reference/areas/viewpoints.md) |
 
 **MEMO relationships it uses:** `AllowedToUse`, `BuildsInto`, `ControlImplementedBy`, `DeployedOn`, `DeploysTo`, `DerivesFrom`, `InLayer`, `MemoryBinding`, `Mitigates`, `ProducesEvidence`. See [Relationships](../reference/building-blocks.md#relationships) for what each one claims and which ends are legal.
 

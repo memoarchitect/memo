@@ -33,7 +33,7 @@ These excerpts are included from the repository model. They show selected declar
 | Logical | `LogicalComponent`, `System` | [Logical](../ontology/logical.md) |
 | Implementation | `Actuator`, `MechanicalPart`, `OperatorInterfaceElement` | [Implementation](../ontology/implementation.md) |
 | Realization | `PhysicalPort` | [Realization](../ontology/realization.md) |
-| Views and methodology | `MemoDiagramView`, `ModelMethodBinding` | [Views and methodology](../reference/areas/viewpoints.md) |
+| Views and methodology | `MemoInternalBlockView`, `ModelMethodBinding` | [Views and methodology](../reference/areas/viewpoints.md) |
 
 **MEMO relationships it uses:** `IndependentOf`, `LogicalTransfer`. See [Relationships](../reference/building-blocks.md#relationships) for what each one claims and which ends are legal.
 

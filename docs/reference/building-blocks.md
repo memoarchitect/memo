@@ -49,6 +49,6 @@ Enumerations are SysML `enum def` declarations that define controlled values.
 | Functional and logical | `ActionKind`, `FunctionalFlowKind`, `TimingConstraintKind`, `InterfaceKind`, `DirectionKind`, `ComponentRoleKind` |
 | Implementation and realization | `ModuleKind`, `SafetyClassKind`, `UIElementFormKind`, `DeploymentKind`, `ProcessingNodeKind` |
 | Assurance | `RequirementTypeKind`, `SeverityKind`, `ProbabilityKind`, `RiskControlKind`, `ThreatCategoryKind`, `MemoVerificationMethodKind` |
-| Viewpoints and methodology | `PresentationKind`, `ViewOutputKind`, `DiagramViewKind`, `WorkflowStageKind`, `RuleStrengthKind` |
+| Viewpoints and methodology | `PresentationKind`, `ViewOutputKind`, `DiagramViewKind`, `MemoDiagramKind`, `WorkflowStageKind`, `RuleStrengthKind` |
 
 [Browse enumeration declarations by layer and discipline.](../sysml-api/enumerations.md)

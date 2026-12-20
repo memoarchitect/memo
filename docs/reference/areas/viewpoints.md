@@ -44,6 +44,59 @@ viewpoints/
 | `MemoDocumentBackedView`, `MemoDocumentView` | Describe controlled document-oriented presentation |
 | Catalog and concern-specific viewpoints | Provide reusable contracts for context, architecture, assurance, and evidence concerns |
 
+## Choosing a diagram definition
+
+Declare the view with the type that answers the review question. Its definition supplies the
+`MemoDiagramKind` family and the presentation. The family determines which relationships
+Tools accepts. A project can specialize a definition and inherit its rules.
+
+| Family | Definition | What to show |
+| --- | --- | --- |
+| Context | `MemoContextView` | A single system of interest and the participants that interact with it |
+| Activity | `MemoActionFlowView`, `MemoOperationalFlowView`, `MemoFunctionalFlowView` | Actions or functions in execution order |
+| Tree | `MemoBlockDefinitionView`, `MemoFunctionalTreeView`, `MemoPackageView` | A hierarchy of parts, functions or packages |
+| Internal block | `MemoInternalBlockView`, `MemoParametricView` | Internal parts, ports, connections or bindings |
+| General | `MemoGeneralView` | A free-form graph of selected elements and relationships |
+| Sequence | `MemoSequenceView` | Ordered interactions between lifelines |
+| State machine | `MemoStateTransitionView` | States and their transitions |
+
+A grid, browser or document has its own presentation. For example, use
+`MemoAllocationView` for an allocation table and `MemoBrowserView` for a list of functions.
+A functional tree follows decomposition. A functional flow follows the steps that execute.
+
+### A context view
+
+The [diagram samples](../../examples/sysml-diagram-samples.md) declare a connection
+from each participant to the subject. This excerpt shows one participant and its interaction.
+
+```sysml
+connection clinicianToInfusionSystem : InteractsInContext connect clinician to infusionSystem {
+    attribute :>> contextSide = ContextSideKind::'actor';
+    attribute :>> interactionLabel = "Programs therapy";
+}
+
+view systemContextDiagram : MemoContextView {
+    expose infusionSystem;
+    expose clinician;
+    ref :>> subjectElement = infusionSystem;
+    ref :>> viewpointDefinition = contextViewpoint;
+    part :>> selectionQuery {
+        attribute :>> includeRelationshipKinds = ("InteractsInContext");
+    }
+}
+```
+
+The view includes the subject and the participant. Only `InteractsInContext` and its
+specializations describe boundary interactions. Use an internal block view to inspect
+the ports and connections inside the system.
+
+### Migrating an existing diagram
+
+Replace the base `MemoDiagramView` declaration with the appropriate definition above.
+Remove the old string `diagramType` assignment and redundant presentation overrides.
+Keep the view identity and viewpoint binding. Check the exposed elements and the
+selection query against the chosen definition, then run `memo validate` in the project.
+
 ## Relationships
 
 A viewpoint's `framedConcerns` references concern definitions.
@@ -58,7 +111,7 @@ Selection does not change ownership of the selected element.
 Viewpoint definitions use controlled values for audience, concern,
 presentation, output, diagram kind, document kind, and workflow stage. Examples
 include `ConcernKind`, `PresentationKind`, `ViewOutputKind`,
-`DiagramViewKind`, and `DocumentViewKind`.
+`DiagramViewKind`, `MemoDiagramKind`, and `DocumentViewKind`.
 
 | Concern area | View definitions |
 | --- | --- |

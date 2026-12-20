@@ -60,7 +60,7 @@ view def MemoScreenLayoutView :> MemoDiagramView
     | `exposesElement` | ref | [`MemoPart`](../../../../core/common/memo_common.md#memopart) | `*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions.md#memoview) |
     | `exposesRelationship` | ref | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) | `*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions.md#memoview) |
     | `selectionQuery` | part | [`ViewSelectionQuery`](../../../definitions/memo_viewpoint_definitions.md#viewselectionquery) | `*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions.md#memoview) |
-    | `diagramType` | attribute | `String` | `1` | — | [`MemoDiagramView`](../../../definitions/memo_viewpoint_definitions.md#memodiagramview) |
+    | `diagramKind` | attribute | [`MemoDiagramKind`](../../../../core/enumerations/memo_enumerations.md#memodiagramkind) | `0..1` | — | [`MemoDiagramView`](../../../definitions/memo_viewpoint_definitions.md#memodiagramview) |
     | `styleHint` | attribute | `String` | `1` | — | [`MemoDiagramView`](../../../definitions/memo_viewpoint_definitions.md#memodiagramview) |
     | `legend` | ref | [`MemoLegend`](../../../definitions/memo_viewpoint_definitions.md#memolegend) | `0..1` | — | [`MemoDiagramView`](../../../definitions/memo_viewpoint_definitions.md#memodiagramview) |
     | `portDisplay` | attribute | [`PortDisplayKind`](../../../../core/enumerations/memo_enumerations.md#portdisplaykind) | `0..1` | — | [`MemoDiagramView`](../../../definitions/memo_viewpoint_definitions.md#memodiagramview) |

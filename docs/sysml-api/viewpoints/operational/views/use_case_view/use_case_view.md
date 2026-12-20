@@ -38,14 +38,13 @@ Public namespace: `memo::viewpoints::operational::views::use_case_view`. Declare
         private import memo_viewpoints_operational_operational_viewpoint::*;
 
         private import memo_core_common::*;
-        view useCaseView : MemoDiagramView {
+        view useCaseView : MemoUseCaseView {
             expose memo_viewpoints_operational_views_use_case_view::*;
             attribute depth = 2;
             @MemoIdentity { :>> providedId = "VIEW-OPS-001"; :>> label = "UseCaseView"; }
             @MemoIdentity { :>> shortDescription = "Actors connected to the operational scenarios and capabilities they invoke."; }
             attribute :>> outputKind = (ViewOutputKind::diagram);
             attribute :>> presentationKind = (PresentationKind::custom);
-            attribute :>> diagramType = "ucd";
             attribute :>> autoPopulate = true;
             attribute :>> queryDescription = "Include actors, use contexts, and the operational scenarios they participate in.";
             part :>> selectionQuery {

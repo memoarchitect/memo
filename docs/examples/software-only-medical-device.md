@@ -34,7 +34,7 @@ These excerpts are included from the repository model. They show selected declar
 | Implementation | `Algorithm`, `CloudService`, `OTSSoftwareModule`, `SoftwareModule`, `SoftwareSystem` | [Implementation](../ontology/implementation.md) |
 | Realization | `Container`, `ContainerImage`, `ContainerRuntime`, `ProcessingNode` | [Realization](../ontology/realization.md) |
 | Requirements | `Need`, `Requirement` | [Requirements](../ontology/requirements.md) |
-| Views and methodology | `MemoDiagramView`, `ModelMethodBinding` | [Views and methodology](../reference/areas/viewpoints.md) |
+| Views and methodology | `MemoBlockDefinitionView`, `ModelMethodBinding` | [Views and methodology](../reference/areas/viewpoints.md) |
 
 **MEMO relationships it uses:** `BuildsInto`, `DeployedOn`, `DeploysTo`, `DerivesFrom`. See [Relationships](../reference/building-blocks.md#relationships) for what each one claims and which ends are legal.
 

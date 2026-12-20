@@ -113,7 +113,7 @@ verification case, which these excerpts leave out.
 | Human factors | `UseError` | [Human factors](../ontology/human-factors.md) |
 | Verification and validation | `ValidationCase`, `VerificationCase` | [Verification and validation](../ontology/verification-validation.md) |
 | Core | `MemoEvidence` | [Core](../reference/areas/core.md) |
-| Views and methodology | `MemoDiagramView`, `ModelMethodBinding` | [Views and methodology](../reference/areas/viewpoints.md) |
+| Views and methodology | `MemoBlockDefinitionView`, `ModelMethodBinding` | [Views and methodology](../reference/areas/viewpoints.md) |
 
 **MEMO relationships it uses:** `Causes`, `CommitsUseError`, `ControlImplementedBy`, `DerivesFrom`, `ElementTriggersAction`, `IndependentOf`, `Mitigates`, `ProducesEvidence`, `TracesRisk`, `Validates`. See [Relationships](../reference/building-blocks.md#relationships) for what each one claims and which ends are legal.
 

@@ -47,7 +47,7 @@ Public namespace: `memo::viewpoints::context`. Declared packages: `memo_viewpoin
             attribute :>> stage = WorkflowStageKind::context;
             attribute :>> abstractionLevel = "system";
             attribute :>> outputKind = (ViewOutputKind::diagram);
-            attribute :>> presentationKind = (PresentationKind::blockDiagram);
+            attribute :>> presentationKind = (PresentationKind::contextDiagram);
             ref :>> framedConcerns = (safetyConcern, interoperabilityConcern);
             attribute :>> explorerLane = "architecture";
             attribute :>> explorerOrder = 0;
@@ -57,8 +57,7 @@ Public namespace: `memo::viewpoints::context`. Declared packages: `memo_viewpoin
             // InteractsInContext is the context relation: a context view draws it
             // and nothing else, so general-purpose model edges cannot leak into the
             // boundary picture. Projects derive their own verbs from it and are
-            // picked up through the specialization closure. The three older
-            // relations remain for models authored before it existed.
+            // picked up through the specialization closure.
             attribute :>> userExtensible = true;
         }
     }

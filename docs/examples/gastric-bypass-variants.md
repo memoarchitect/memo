@@ -19,7 +19,7 @@ The values are invented for this modeling example. Run `memo-architect evaluate`
 | Operational | `ClinicalUseCase`, `OperationalEntity`, `Workflow`, `OperativeAction`, `OperativeScenario`, `ProcedureCost`, `ProcedureDuration`, `ScenarioSuccess`, `OperationalUseCase`, `OperationalWorkflow`, `User`, `WorkflowResource` | [Operational](../ontology/operational.md) |
 | Functional | `FunctionalFlow`, `SystemFunction` | [Functional](../ontology/functional.md) |
 | Logical | `System` | [Logical](../ontology/logical.md) |
-| Views and methodology | `MemoDiagramView`, `ModelMethodBinding` | [Views and methodology](../reference/areas/viewpoints.md) |
+| Views and methodology | `MemoFunctionalFlowView`, `MemoOperationalFlowView`, `ModelMethodBinding` | [Views and methodology](../reference/areas/viewpoints.md) |
 
 **MEMO relationships it uses:** `RealizesUseCase`. See [Relationships](../reference/building-blocks.md#relationships) for what each one claims and which ends are legal.
 
