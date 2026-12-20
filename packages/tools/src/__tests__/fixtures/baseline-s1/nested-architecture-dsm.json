@@ -130,7 +130,7 @@
       },
       {
         "id": "memo_examples_nested_architecture_dsm_architecture_logical_structure::deliveryStructure",
-        "kind": "MemoDiagramView",
+        "kind": "MemoBlockDefinitionView",
         "construct": "view",
         "layer": "unknown",
         "package": "memo_examples_nested_architecture_dsm_architecture_logical_structure"
@@ -1118,7 +1118,7 @@
     ],
     "kindCounts": {
       "LogicalComponent": 12,
-      "MemoDiagramView": 1,
+      "MemoBlockDefinitionView": 1,
       "MemoEvidence": 8,
       "ModelMethodBinding": 1,
       "Need": 4,

@@ -211,7 +211,7 @@
       "elements": 1,
       "definitions": 0,
       "kinds": {
-        "MemoDiagramView": 1
+        "MemoFunctionalTreeView": 1
       },
       "relationships": 0,
       "relationshipTypes": {},
@@ -233,7 +233,7 @@
       "elements": 1,
       "definitions": 0,
       "kinds": {
-        "MemoDiagramView": 1
+        "MemoRequirementsTraceView": 1
       },
       "relationships": 0,
       "relationshipTypes": {},
@@ -255,7 +255,7 @@
       "elements": 1,
       "definitions": 0,
       "kinds": {
-        "MemoDiagramView": 1
+        "MemoRiskView": 1
       },
       "relationships": 0,
       "relationshipTypes": {},
@@ -301,7 +301,7 @@
       "elements": 1,
       "definitions": 0,
       "kinds": {
-        "MemoDiagramView": 1
+        "MemoGeneralView": 1
       },
       "relationships": 0,
       "relationshipTypes": {},
