@@ -87,12 +87,12 @@ function scanPackageContainer(container: string, results: LoadedMemoManifest[], 
     let entries;
     try { entries = readdirSync(container, { withFileTypes: true }); } catch { return; }
     for (const entry of entries) {
-        if (!entry.isDirectory()) continue;
+        if (!entry.isDirectory() && !entry.isSymbolicLink()) continue;
         const child = resolve(container, entry.name);
         if (entry.name.startsWith('@')) {
             let scoped;
             try { scoped = readdirSync(child, { withFileTypes: true }); } catch { continue; }
-            for (const pkg of scoped) if (pkg.isDirectory()) addManifestAt(resolve(child, pkg.name), results, seen);
+            for (const pkg of scoped) if (pkg.isDirectory() || pkg.isSymbolicLink()) addManifestAt(resolve(child, pkg.name), results, seen);
         } else {
             addManifestAt(child, results, seen);
         }

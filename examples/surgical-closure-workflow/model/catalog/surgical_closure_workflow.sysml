@@ -84,6 +84,16 @@ package memo_examples_surgical_closure_workflow {
     action actExtractSpecimenAndClose : OperativeAction { @MemoIdentity { :>> providedId = "LSG-ACT-006"; :>> label = "Extract specimen and close ports"; } }
     action actHandover : OperativeAction { @MemoIdentity { :>> providedId = "LSG-ACT-007"; :>> label = "Complete postoperative handover"; } }
 
+    // Independent choices for this example, reusable in other procedures.
+    part laparoscopicApproach : ClinicalStrategy {
+        @MemoIdentity { :>> label = "Laparoscopic approach"; }
+    }
+    part mechanicalClosure : TherapyModality {
+        @MemoIdentity { :>> label = "Mechanical closure"; }
+    }
+    connection : UsesProcedureOption connect wfSleeveGastrectomy to laparoscopicApproach;
+    connection : UsesProcedureOption connect wfSleeveGastrectomy to mechanicalClosure;
+
     // --8<-- [start:workflow]
     part wfSleeveGastrectomy : ClinicalProcedureWorkflow {
         @MemoIdentity { :>> providedId = "LSG-WF-001"; :>> label = "Laparoscopic sleeve gastrectomy workflow"; }
