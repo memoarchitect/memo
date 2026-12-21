@@ -225,6 +225,7 @@ function buildDocumentsAndIndex(
     projectDir: string,
     libraryRoots: readonly string[],
     allQualifiedToId: ReadonlyMap<string, string>,
+    sources?: ReadonlyMap<string, string>,
 ): { documents: NonNullable<Stage1Output['documents']>; index: Record<string, ApiIndexEntry> } {
     normalizeToolkitElements(elements, rows, allQualifiedToId);
 
@@ -262,8 +263,9 @@ function buildDocumentsAndIndex(
     const lineStartsCache = new Map<string, number[]>();
     const lineStartsFor = (filePath: string): number[] | undefined => {
         let starts = lineStartsCache.get(filePath);
-        if (!starts && existsSync(filePath)) {
-            starts = lineStartsOf(readFileSync(filePath));
+        const bytes = starts ? undefined : bytesOf(filePath, sources);
+        if (!starts && bytes) {
+            starts = lineStartsOf(bytes);
             lineStartsCache.set(filePath, starts);
         }
         return starts;
@@ -443,12 +445,20 @@ function handoffProducerKey(config: MEMOConfig): string {
     return `${producerKey}\0${runtime}`;
 }
 
-function inputCacheKey(config: MEMOConfig, files: readonly string[]): string {
+/** A file's bytes as this compile reads them: the text standing in for it, else the disk. */
+function bytesOf(file: string, sources: ReadonlyMap<string, string> | undefined): Buffer | undefined {
+    const text = sources?.get(file);
+    if (text !== undefined) return Buffer.from(text, 'utf8');
+    return existsSync(file) ? readFileSync(file) : undefined;
+}
+
+function inputCacheKey(config: MEMOConfig, files: readonly string[], sources?: ReadonlyMap<string, string>): string {
     const hash = createHash('sha256');
     hash.update(`${SYSML_TOOLKIT_PROVIDER_ID}\0${sysmlToolkitSettingsKey(config)}\0${handoffProducerKey(config)}\0`);
     for (const file of [...new Set(files)].sort()) {
         hash.update(`\0${file}\0`);
-        if (existsSync(file)) hash.update(readFileSync(file));
+        const bytes = bytesOf(file, sources);
+        if (bytes) hash.update(bytes);
     }
     return hash.digest('hex');
 }
@@ -491,7 +501,8 @@ export async function compileWithSysmlToolkit(options: CompileModelOptions): Pro
         .sort();
     const allFiles = [...new Set([...libraryFiles, ...ownFiles])];
 
-    const key = options.cacheDir ? inputCacheKey(options.config, allFiles) : undefined;
+    const sources = options.sources && new Map([...options.sources].map(([file, text]) => [resolve(file), text] as const));
+    const key = options.cacheDir ? inputCacheKey(options.config, allFiles, sources) : undefined;
     if (options.cacheDir && key && !options.force) {
         const cached = readCachedStage1(options.cacheDir, key);
         if (cached) {
@@ -531,7 +542,7 @@ export async function compileWithSysmlToolkit(options: CompileModelOptions): Pro
     const prepared = getPreparedLibrary(runtime, libraryKey, libraryFiles);
     const libExport = getOrExportLibraries(runtime, libraryKey, libraryFiles, projectDir, libraryRoots);
 
-    const projectUnits = ownFiles.map(file => ({ name: file, text: readFileSync(file, 'utf8') }));
+    const projectUnits = ownFiles.map(file => ({ name: file, text: sources?.get(file) ?? readFileSync(file, 'utf8') }));
     const sessionKey = `${sysmlToolkitSettingsKey(options.config)}\0${projectDir}`;
     const prevWarm = warmSessions.get(sessionKey);
 
@@ -580,7 +591,7 @@ export async function compileWithSysmlToolkit(options: CompileModelOptions): Pro
             if (typeof qn === 'string' && !qnMap.has(qn)) qnMap.set(qn, projElements[i]['@id']);
         }
 
-        const projExport = buildDocumentsAndIndex(projElements, projRows, ownFiles, projectDir, libraryRoots, qnMap);
+        const projExport = buildDocumentsAndIndex(projElements, projRows, ownFiles, projectDir, libraryRoots, qnMap, sources);
         const documents = [...libExport.documents, ...projExport.documents];
         const index: Record<string, ApiIndexEntry> = { ...libExport.index, ...projExport.index };
         resolveExternalReferences(session, documents, index);
@@ -632,6 +643,7 @@ export const sysmlToolkitLoweringDescriptor: LoweringDescriptor = {
     role: 'lowering',
     capabilities: ['lower'],
     compileModel: compileWithSysmlToolkit,
+    compilesSources: true,
     compileServesValidator(): boolean {
         return true;
     },

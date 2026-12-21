@@ -66,6 +66,8 @@ export interface LoadProjectModelOptions {
     /** Reuse and refresh `.memo/stage1`. Default true. */
     cache?: boolean;
     registry?: ProviderRegistry;
+    /** Text that stands in for project files, by absolute path (`CompileModelOptions.sources`). */
+    sources?: ReadonlyMap<string, string>;
 }
 
 /**
@@ -84,6 +86,7 @@ export async function loadProjectModel(options: LoadProjectModelOptions): Promis
         projectFiles: options.files ? new Set(options.files.map(file => relative(projectRoot, file))) : undefined,
         cacheDir: options.cache === false ? undefined : stage1CacheDir(projectRoot),
         registry,
+        sources: options.sources,
     });
     if (!stage1.accepted || !stage1.model || !stage1.api) throw new Stage1RejectedError(compiler, stage1.diagnostics);
     return {

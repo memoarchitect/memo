@@ -79,7 +79,11 @@ export async function compileModelWithSelected(
 ): Promise<CompileModelResult> {
     const registry = options.registry ?? defaultRegistry;
     const effective = resolveToolchain(options.config, registry);
-    const compile = registry.descriptor('lowering', effective.lowering).compileModel;
+    const descriptor = registry.descriptor('lowering', effective.lowering);
+    const compile = descriptor.compileModel;
+    if (options.sources && !descriptor.compilesSources) {
+        throw new Error(`The compiler "${effective.lowering}" reads its files from disk only, so it cannot compile text that is not written yet.`);
+    }
     if (!compile) {
         throw new Error(`The compiler "${effective.lowering}" does not build a model, so it cannot be selected as \`toolchain.compiler\`.`);
     }
@@ -136,6 +140,8 @@ export async function compileResolvedProject(options: {
     force?: boolean;
     provenance?: boolean;
     registry?: ProviderRegistry;
+    /** Text that stands in for project files (`CompileModelOptions.sources`). */
+    sources?: ReadonlyMap<string, string>;
 }): Promise<CompileModelResult> {
     const registry = options.registry ?? defaultRegistry;
     const projectDir = canonicalPath(options.projectDir);
@@ -151,6 +157,7 @@ export async function compileResolvedProject(options: {
         cacheDir: options.cacheDir,
         force: options.force,
         registry,
+        sources: options.sources,
     });
 }
 
