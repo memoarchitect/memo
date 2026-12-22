@@ -18,6 +18,8 @@ After the step definitions:
 ```sysml
 part wfSpotCheck : ClinicalWorkflow {
     @MemoIdentity { :>> providedId = "WF-1"; :>> label = "Spot-check oxygenation"; }
+    attribute :>> preCondition = "patient at rest, probe at hand";
+    attribute :>> postCondition = "saturation recorded";
     ref :>> useContext = generalWard;
 }
 connection : RealizesUseCase connect wfSpotCheck to ucCheckOxygenation;
@@ -31,7 +33,7 @@ part wfSpotCheck : ClinicalWorkflow {
 ```
 
 - **Notation.** A part usage.
-- **What it says.** There is a clinical workflow, the spot check. It has no pre- or postcondition: each of its scenarios says where its own path starts and ends (lesson 5).
+- **What it says.** There is a clinical workflow, the spot check.
 - **Why.** `ClinicalWorkflow` is the level-1 workflow, and it must realize a level-1 use case (CR-ONT-103 reports a clinical workflow that realizes an operational use case). A part because its scenarios are alternatives, as the idea above explains.
 
 ```sysml
@@ -40,6 +42,15 @@ part wfSpotCheck : ClinicalWorkflow {
 
 - [Identity notation](../hardware/00-reading-the-notation.md).
 - **What it says.** Its engineering id and the name people read.
+
+```sysml
+attribute :>> preCondition = "patient at rest, probe at hand";
+attribute :>> postCondition = "saturation recorded";
+```
+
+- **Notation.** Two text values.
+- **What it says.** What must hold before the work, and what holds after it.
+- **Why.** They are the workflow's, not a scenario's: every path through the work starts from the same place, so they are stated once. `trigger` (what starts the work) and `expectedResult` (what comes out of it) belong here too; this workflow leaves the trigger to its use case.
 
 ```sysml
 ref :>> useContext = generalWard;
@@ -117,6 +128,8 @@ package pulse_oximeter_use {
 
     part wfSpotCheck : ClinicalWorkflow {
         @MemoIdentity { :>> providedId = "WF-1"; :>> label = "Spot-check oxygenation"; }
+        attribute :>> preCondition = "patient at rest, probe at hand";
+        attribute :>> postCondition = "saturation recorded";
         ref :>> useContext = generalWard;
     }
     connection : RealizesUseCase connect wfSpotCheck to ucCheckOxygenation;

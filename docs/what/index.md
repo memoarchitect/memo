@@ -35,7 +35,7 @@ The relationships carry different information. Moving a function to another comp
 
 ## Scenario-driven modeling
 
-A scenario describes one path through operational work, with a trigger, conditions, actions and an expected outcome. It provides the context for analyzing system behavior and possible failures. A bolus request during an active lockout, for example, requires a different response from a request after the lockout expires.
+A scenario describes one path through operational work: a series of actions. Its workflow says what starts the work, what must hold before and after it and what should come out; an alternate path adds what makes it differ. It provides the context for analyzing system behavior and possible failures. A bolus request during an active lockout, for example, requires a different response from a request after the lockout expires.
 
 ![A use case has supporting workflows. A workflow has nominal and alternate scenario paths, including exceptions. Each scenario uses the functions needed for its path.](../assets/scenario-driven-modeling.png){ .memo-presentation-graphic }
 

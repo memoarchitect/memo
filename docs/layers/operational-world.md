@@ -23,8 +23,8 @@ The model uses separate elements for the use case, analysis of work and individu
 | Element | What it is | IEC 62366-1 |
 | --- | --- | --- |
 | **Use case** | What the user wants to achieve. | — |
-| **Workflow** | The analysis of one body of work that pursues the use case: who does it, where, with what equipment, between which entry and completion conditions, and what is needed and not yet met. It holds no steps. | The use specification (5.1) for that body of work, drawing on the user interface characteristics related to safety (5.2) and the known use-related hazards (5.3). |
-| **Scenario** | The stepwise actions that complete the workflow, with pre- and post-conditions. | The use scenario: a sequence of tasks by a user in a use environment, and the device's responses. |
+| **Workflow** | The analysis of one body of work that pursues the use case: who does it, where, with what equipment, what starts it, what holds before and after it, what comes out, and what is needed and not yet met. It holds no steps. | The use specification (5.1) for that body of work, drawing on the user interface characteristics related to safety (5.2) and the known use-related hazards (5.3). |
+| **Scenario** | The stepwise actions that complete the workflow. The nominal scenario starts and ends where the workflow does; an alternate states what differs for it, such as why the user leaves the nominal path. | The use scenario: a sequence of tasks by a user in a use environment, and the device's responses. |
 
 The standard has no "workflow"; MEMO's workflow is the use specification scoped to one body of work.
 
@@ -91,7 +91,7 @@ A `Need` names the workflow, or the step, it arises in (`arisesIn`) and sets `me
 ## A scenario is the steps
 
 A workflow analyses the work. A **scenario** is that work done, step by step,
-under stated conditions. An **occurrence** is one actual execution of a
+between the start and the end the workflow states. An **occurrence** is one actual execution of a
 scenario.
 
 [![Scenario-driven operational modeling](../assets/scenario-driven-modeling.png)](../assets/scenario-driven-modeling.png){ .memo-zoomable aria-label="Open the scenario-driven modeling diagram" }
@@ -107,8 +107,8 @@ The GPCA model has six scenarios:
 | `osEmptyReservoir` | Exception | The reservoir reaches its empty threshold |
 | `osPowerLoss` | Recovery | Mains power is lost and therapy transfers or recovers safely |
 
-Each is nested in its workflow and records its trigger, precondition, steps,
-postcondition and expected outcome. A step that occurs in several scenarios is
+Each is nested in its workflow and holds its own steps. One that leaves the nominal path
+also records what triggers it, the state it applies in and how it ends. A step that occurs in several scenarios is
 one action definition used in each, never a copy.
 
 ## The lockout path

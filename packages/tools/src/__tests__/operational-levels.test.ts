@@ -6,11 +6,11 @@ import { operationalLevels } from '../model/operational-level.js';
 import { compilerConfigured, examplesPresent, withExample } from '../testing/compile-source.js';
 
 // Operational levels (plan memo-operational-levels): a use case and a workflow are at a level by their
-// declared type, and the rules CR-ONT-093..103 judge what each level may say. Each rule has a passing and a failing
+// declared type, and the rules CR-ONT-093..103 and 138 judge what each level may say. Each rule has a passing and a failing
 // fixture, seeded into temperature-alarm, whose own model has no use case subject and no currency,
 // so the rules find nothing in it before the seed.
 
-const RULES = ['CR-ONT-093', 'CR-ONT-094', 'CR-ONT-095', 'CR-ONT-096', 'CR-ONT-097', 'CR-ONT-098', 'CR-ONT-099', 'CR-ONT-100', 'CR-ONT-101', 'CR-ONT-103'];
+const RULES = ['CR-ONT-093', 'CR-ONT-094', 'CR-ONT-095', 'CR-ONT-096', 'CR-ONT-097', 'CR-ONT-098', 'CR-ONT-099', 'CR-ONT-100', 'CR-ONT-101', 'CR-ONT-103', 'CR-ONT-138'];
 
 const IMPORTS = `
     private import ScalarValues::*;
@@ -207,6 +207,21 @@ describe.runIf(compilerConfigured && examplesPresent)('operational level rules (
     it('099 flags a level-1 scenario that carries a likelihood', async () => {
         const text = levels(t => t.replace('action scL1 : OperativeScenario { perform stepPouch; }', 'action scL1 : OperativeScenario { attribute :>> likelihood = 0.1 [one]; perform stepPouch; }'));
         await withExample(seeded(text), project => expect(findings(project)).toEqual(['CR-ONT-099:scL1']));
+    }, 180_000);
+
+    it('138 accepts conditions on the workflow, on an alternate and on a scenario outside a workflow', async () => {
+        const conditions = ['trigger', 'preCondition', 'expectedResult', 'postCondition'].map(key => `attribute :>> ${key} = "stated";`).join(' ');
+        const scenario = 'action scL1 : OperativeScenario { perform stepPouch; }';
+        const text = levels(t => t.replace(scenario, `${conditions}
+        ${scenario}
+        action scStop : OperativeScenario { attribute :>> scenarioKind = ScenarioKind::alternate; attribute :>> trigger = "the team stops"; attribute :>> postCondition = "patient safe"; perform stepPouch; }`)
+            .replace('part wfL1 :', `action scOutside : OperativeScenario { ${conditions} }\n    part wfL1 :`));
+        await withExample(seeded(text), project => expect(findings(project)).toEqual([]));
+    }, 180_000);
+
+    it('138 flags a condition on the nominal scenario of a workflow', async () => {
+        const nominal = levels(t => t.replace('action scL1 : OperativeScenario {', 'action scL1 : OperativeScenario { attribute :>> trigger = "the case begins";'));
+        await withExample(seeded(nominal), project => expect(findings(project)).toEqual(['CR-ONT-138:scL1']));
     }, 180_000);
 
     it('100 flags a level-1 workflow that carries a per-procedure cost', async () => {

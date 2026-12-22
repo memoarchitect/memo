@@ -67,10 +67,10 @@ package memo_examples_gastric_bypass_variants {
     }
     part wfRouxEnY : ClinicalWorkflow {
         @MemoIdentity { :>> label = "Clinical workflow: Roux-en-Y gastric bypass"; }
+        attribute :>> preCondition = "patient prepared; time-out complete";
+        attribute :>> postCondition = "pouch and anastomosis created and leak-tested";
         action scNominal : OperativeScenario {
             @MemoIdentity { :>> label = "Nominal path"; }
-            attribute :>> postCondition = "pouch and anastomosis created and leak-tested";
-            attribute :>> preCondition = "patient prepared; time-out complete";
             action establishAccess : EstablishPneumoperitoneumAndAccess {
                 @MemoIdentity { :>> label = "Establish access"; }
             }
@@ -194,6 +194,8 @@ package memo_examples_gastric_bypass_variants {
     }
     part wfRouxEnYLap : OperationalWorkflow {
         @MemoIdentity { :>> label = "System workflow: Roux-en-Y gastric bypass (laparoscopic)"; }
+        attribute :>> preCondition = "patient prepared; time-out complete";
+        attribute :>> postCondition = "pouch and anastomosis created and leak-tested";
         attribute :>> perProcedureCost = 450 [EUR];
         part staplerLap : ClinicalStapler {
             @MemoIdentity { :>> label = "Stapler (laparoscopic)"; }
@@ -202,8 +204,6 @@ package memo_examples_gastric_bypass_variants {
         }
         action scLapNominal : OperativeScenario {
             @MemoIdentity { :>> label = "Nominal path (laparoscopic)"; }
-            attribute :>> postCondition = "pouch and anastomosis created and leak-tested";
-            attribute :>> preCondition = "patient prepared; time-out complete";
             action establishAccess : EstablishPneumoperitoneumAndAccess {
                 @MemoIdentity { :>> label = "Establish access"; }
                 attribute :>> expectedDuration = 20 [min];
@@ -259,6 +259,8 @@ package memo_examples_gastric_bypass_variants {
     }
     part wfRouxEnYOur : OperationalWorkflow {
         @MemoIdentity { :>> label = "System workflow: Roux-en-Y gastric bypass (our robot)"; }
+        attribute :>> preCondition = "patient prepared; time-out complete";
+        attribute :>> postCondition = "pouch and anastomosis created and leak-tested";
         attribute :>> perProcedureCost = 900 [EUR];
         part staplerOur : ClinicalStapler {
             @MemoIdentity { :>> label = "Stapler (our robot)"; }
@@ -267,8 +269,6 @@ package memo_examples_gastric_bypass_variants {
         }
         action scOurNominal : OperativeScenario {
             @MemoIdentity { :>> label = "Nominal path (our robot)"; }
-            attribute :>> postCondition = "pouch and anastomosis created and leak-tested";
-            attribute :>> preCondition = "patient prepared; time-out complete";
             action establishAccess : EstablishPneumoperitoneumAndAccess {
                 @MemoIdentity { :>> label = "Establish access"; }
                 attribute :>> expectedDuration = 30 [min];
@@ -329,6 +329,8 @@ package memo_examples_gastric_bypass_variants {
     }
     part wfRouxEnYCmp : OperationalWorkflow {
         @MemoIdentity { :>> label = "System workflow: Roux-en-Y gastric bypass (competitor robot)"; }
+        attribute :>> preCondition = "patient prepared; time-out complete";
+        attribute :>> postCondition = "pouch and anastomosis created and leak-tested";
         attribute :>> perProcedureCost = 1100 [EUR];
         part staplerCmp : ClinicalStapler {
             @MemoIdentity { :>> label = "Stapler (competitor robot)"; }
@@ -337,8 +339,6 @@ package memo_examples_gastric_bypass_variants {
         }
         action scCmpNominal : OperativeScenario {
             @MemoIdentity { :>> label = "Nominal path (competitor robot)"; }
-            attribute :>> postCondition = "pouch and anastomosis created and leak-tested";
-            attribute :>> preCondition = "patient prepared; time-out complete";
             action establishAccess : EstablishPneumoperitoneumAndAccess {
                 @MemoIdentity { :>> label = "Establish access"; }
                 attribute :>> expectedDuration = 35 [min];

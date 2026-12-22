@@ -85,6 +85,7 @@ Rules · [Read the guide](../../../reference/areas/rules.md)
 - [`LevelOneWorkflowCarriesNoCostRule`](#leveloneworkflowcarriesnocostrule)
 - [`TradeStudyVariantRefinesEveryStepRule`](#tradestudyvariantrefineseverysteprule)
 - [`WorkflowOwnsNoStepsOutsideScenariosRule`](#workflowownsnostepsoutsidescenariosrule)
+- [`WorkflowStatesTheConditionsRule`](#workflowstatestheconditionsrule)
 - [`WorkflowRealizesUseCaseOfItsLevelRule`](#workflowrealizesusecaseofitslevelrule)
 - [`SafetyThreadDeployedOnProcessorRule`](#safetythreaddeployedonprocessorrule)
 - [`PeriodicThreadTimingBudgetRule`](#periodicthreadtimingbudgetrule)
@@ -3236,8 +3237,48 @@ constraint def WorkflowOwnsNoStepsOutsideScenariosRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`WorkflowOwnsNoStepsOutsideScenariosRule`](ontology_invariants.md#workflowownsnostepsoutsidescenariosrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"OperativeAction"` | [`WorkflowOwnsNoStepsOutsideScenariosRule`](ontology_invariants.md#workflowownsnostepsoutsidescenariosrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`WorkflowOwnsNoStepsOutsideScenariosRule`](ontology_invariants.md#workflowownsnostepsoutsidescenariosrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A workflow is the analysis of a use case (its equipment, environment and needs); the steps that carry it out are the tasks of a use scenario (IEC 62366-1 5.4). A step owned by the workflow itself belongs to no scenario, so it has no pre- or post-condition and no path it is on."` | [`WorkflowOwnsNoStepsOutsideScenariosRule`](ontology_invariants.md#workflowownsnostepsoutsidescenariosrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A workflow is the analysis of a use case (its equipment, environment and needs); the steps that carry it out are the tasks of a use scenario (IEC 62366-1 5.4). A step owned by the workflow itself belongs to no scenario, so it has no path it is on and no order among the others."` | [`WorkflowOwnsNoStepsOutsideScenariosRule`](ontology_invariants.md#workflowownsnostepsoutsidescenariosrule) |
 | `predicateExpression` | attribute | `inferred by SysML` | `1` | `"not(upstream(composes)->exists(conformsTo(Workflow))) or upstream(composes)->exists(conformsTo(OperativeScenario))"` | [`WorkflowOwnsNoStepsOutsideScenariosRule`](ontology_invariants.md#workflowownsnostepsoutsidescenariosrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## WorkflowStatesTheConditionsRule
+
+Constraint that checks workflow states the conditions rule.
+
+
+
+```sysml
+constraint def WorkflowStatesTheConditionsRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::methodology` | [`WorkflowStatesTheConditionsRule`](ontology_invariants.md#workflowstatestheconditionsrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`WorkflowStatesTheConditionsRule`](ontology_invariants.md#workflowstatestheconditionsrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`WorkflowStatesTheConditionsRule`](ontology_invariants.md#workflowstatestheconditionsrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"OperativeScenario"` | [`WorkflowStatesTheConditionsRule`](ontology_invariants.md#workflowstatestheconditionsrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`WorkflowStatesTheConditionsRule`](ontology_invariants.md#workflowstatestheconditionsrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"What starts the work, what must hold before and after it and what comes out are the workflow's, stated once for all its scenarios. The nominal scenario is the series of steps that leads from one to the other, so it states none of them: written twice, they can disagree. An alternate states only what differs for it, such as the trigger that makes the team leave the nominal path or another ending."` | [`WorkflowStatesTheConditionsRule`](ontology_invariants.md#workflowstatestheconditionsrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"scenarioKind == 'alternate' or not(upstream(composes)->exists(conformsTo(Workflow))) or (attributes.trigger == '' and attributes.preCondition == '' and attributes.expectedResult == '' and attributes.postCondition == '')"` | [`WorkflowStatesTheConditionsRule`](ontology_invariants.md#workflowstatestheconditionsrule) |
 
 ### Inherited MEMO features
 
@@ -4777,8 +4818,19 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "OperativeAction";
             attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "A workflow is the analysis of a use case (its equipment, environment and needs); the steps that carry it out are the tasks of a use scenario (IEC 62366-1 5.4). A step owned by the workflow itself belongs to no scenario, so it has no pre- or post-condition and no path it is on.";
+            attribute rationaleText = "A workflow is the analysis of a use case (its equipment, environment and needs); the steps that carry it out are the tasks of a use scenario (IEC 62366-1 5.4). A step owned by the workflow itself belongs to no scenario, so it has no path it is on and no order among the others.";
             attribute predicateExpression = "not(upstream(composes)->exists(conformsTo(Workflow))) or upstream(composes)->exists(conformsTo(OperativeScenario))";
+            constraint { true }
+        }
+        constraint def WorkflowStatesTheConditionsRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-138"; }
+            attribute tailoring = RuleTailoringKind::methodology;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "OperativeScenario";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "What starts the work, what must hold before and after it and what comes out are the workflow's, stated once for all its scenarios. The nominal scenario is the series of steps that leads from one to the other, so it states none of them: written twice, they can disagree. An alternate states only what differs for it, such as the trigger that makes the team leave the nominal path or another ending.";
+            attribute predicateExpression = "scenarioKind == 'alternate' or not(upstream(composes)->exists(conformsTo(Workflow))) or (attributes.trigger == '' and attributes.preCondition == '' and attributes.expectedResult == '' and attributes.postCondition == '')";
             constraint { true }
         }
         constraint def WorkflowRealizesUseCaseOfItsLevelRule :> MemoConsistencyRule {

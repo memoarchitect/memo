@@ -155,6 +155,10 @@ Public namespace: `memo::architecture::operational::scenarios`. Declared package
             @MemoIdentity { :>> label = "Operative scenario"; }
             attribute scenarioKind : ScenarioKind default ScenarioKind::nominal;
             attribute initialState : String;
+            // The nominal scenario of a workflow has the workflow's conditions and repeats none of them.
+            // An alternate states what differs for it: its `trigger` (why the team leaves the nominal
+            // path), the state it applies in, another ending. A scenario outside a workflow (an attack
+            // path, a test procedure) states all of them itself.
             attribute trigger : String;
             attribute preCondition : String;
             attribute expectedResult : String;

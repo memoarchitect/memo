@@ -432,12 +432,14 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`VirtualSystemHoldsSystemsRule`](rules/ontology/ontology_invariants.md#virtualsystemholdssystemsrule) |
 | Foundations: Rules | [`WorkflowOwnsNoStepsOutsideScenariosRule`](rules/ontology/ontology_invariants.md#workflowownsnostepsoutsidescenariosrule) |
 | Foundations: Rules | [`WorkflowRealizesUseCaseOfItsLevelRule`](rules/ontology/ontology_invariants.md#workflowrealizesusecaseofitslevelrule) |
+| Foundations: Rules | [`WorkflowStatesTheConditionsRule`](rules/ontology/ontology_invariants.md#workflowstatestheconditionsrule) |
 
 ## MemoConstrainedOccurrence
 
 | Layer or area | Direct specialization |
 | --- | --- |
 | Architecture: Operational | [`OperativeScenario`](architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
+| Architecture: Operational | [`Workflow`](architecture/operational/workflows/memo_workflows.md#workflow) (abstract) |
 | Architecture: Functional | [`MemoFunction`](architecture/functional/functions/memo_functions.md#memofunction) (abstract) |
 
 ## MemoConstraint

@@ -103,10 +103,10 @@ package memo_examples_surgical_closure_workflow {
     // --8<-- [start:workflow]
     part wfSleeveGastrectomy : ClinicalWorkflow {
         @MemoIdentity { :>> providedId = "LSG-WF-001"; :>> label = "Laparoscopic sleeve gastrectomy workflow"; }
+        attribute :>> preCondition = "patient prepared; time-out ready";
+        attribute :>> postCondition = "staple line assessed; postoperative handover complete";
         action scNominalSleeveProcedure : OperativeScenario {
             @MemoIdentity { :>> providedId = "LSG-SC-001"; :>> label = "Nominal sleeve gastrectomy"; }
-            attribute :>> postCondition = "staple line assessed; postoperative handover complete";
-            attribute :>> preCondition = "patient prepared; time-out ready";
             attribute :>> pathSummary = "Time-out, access, mobilisation, sleeve creation, staple-line assessment, closure, and handover complete without rework.";
 
             perform actTimeOutAndPosition;

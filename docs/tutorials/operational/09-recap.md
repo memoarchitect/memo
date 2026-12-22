@@ -19,6 +19,7 @@ The operational model answers these questions for the spot check:
 |---|---|---|
 | need (hardware series) | `Motivates` | clinical use case |
 | clinical workflow | `RealizesUseCase` | clinical use case |
+| clinical workflow | states | what holds before and after the work |
 | clinical workflow | owns | nominal and alternate scenarios |
 | scenario | owns, ordered by `first … then` | step usages, typed by step definitions |
 | clinician | `perform action … references` | each step usage |
@@ -41,6 +42,7 @@ validator reports it:
 | `likelihood` on a level-1 scenario | CR-ONT-099 |
 | step owned by the workflow instead of a scenario | CR-ONT-102 |
 | clinical workflow realizing an operational use case | CR-ONT-103 |
+| precondition or postcondition on the nominal scenario instead of the workflow | CR-ONT-138 |
 
 ## Where to go next
 
@@ -96,12 +98,12 @@ package pulse_oximeter_use {
 
     part wfSpotCheck : ClinicalWorkflow {
         @MemoIdentity { :>> providedId = "WF-1"; :>> label = "Spot-check oxygenation"; }
+        attribute :>> preCondition = "patient at rest, probe at hand";
+        attribute :>> postCondition = "saturation recorded";
         ref :>> useContext = generalWard;
 
         action scNominal : OperativeScenario {
             @MemoIdentity { :>> providedId = "SC-1"; :>> label = "Reading obtained first time"; }
-            attribute :>> preCondition = "patient at rest, probe at hand";
-            attribute :>> postCondition = "saturation recorded";
             action attach : AttachProbe;
             action read : ReadSaturation;
             action record : RecordReading;

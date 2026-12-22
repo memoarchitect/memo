@@ -118,12 +118,12 @@ package pulse_oximeter_use {
 
     part wfSpotCheck : ClinicalWorkflow {
         @MemoIdentity { :>> providedId = "WF-1"; :>> label = "Spot-check oxygenation"; }
+        attribute :>> preCondition = "patient at rest, probe at hand";
+        attribute :>> postCondition = "saturation recorded";
         ref :>> useContext = generalWard;
 
         action scNominal : OperativeScenario {
             @MemoIdentity { :>> providedId = "SC-1"; :>> label = "Reading obtained first time"; }
-            attribute :>> preCondition = "patient at rest, probe at hand";
-            attribute :>> postCondition = "saturation recorded";
             action attach : AttachProbe;
             action read : ReadSaturation;
             action record : RecordReading;

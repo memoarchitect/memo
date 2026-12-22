@@ -35,11 +35,20 @@ package memo_architecture_operational_workflows {
     private import memo_architecture_operational_activities::*;
     private import memo_architecture_operational_use_cases::*;
 
-    abstract part def Workflow specializes MemoPart {
+    // A workflow says what holds around a piece of work: what starts it, what must hold before and
+    // after, what comes out, and the context, equipment and cost of it. The work itself is the ordered
+    // steps of its scenarios. It is a `MemoConstrainedOccurrence`, so a condition that can be checked is
+    // the native `precondition` or `postcondition` constraint; the attributes below are the same in words.
+    abstract part def Workflow specializes MemoPart, MemoConstrainedOccurrence {
         @MemoIdentity { :>> label = "Workflow"; }
-        // A workflow has no pre- or postcondition: where a path starts and ends is its
-        // scenario's (`preCondition`, `postCondition`), because each path starts and ends
-        // on its own terms.
+        // Stated once here for every scenario of the workflow. The use case says why the work is
+        // done and what it achieves; these say where this way of doing it begins and ends. The
+        // nominal scenario repeats none of them, and an alternate states only what differs for it
+        // (CR-ONT-138).
+        attribute trigger : String;
+        attribute preCondition : String;
+        attribute expectedResult : String;
+        attribute postCondition : String;
         // What one procedure costs apart from its activities (set-up, capital per case); a number,
         // so it is set on a level-2 variant's workflow, never on level 1.
         attribute perProcedureCost : MoneyValue[0..1];
