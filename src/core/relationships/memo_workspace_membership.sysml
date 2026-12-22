@@ -230,6 +230,8 @@ package memo_core_relationships_workspace_membership {
     part membershipNavigatesTo : WorkspaceMembershipEntry { attribute :>> relation = "navigatesTo"; attribute :>> direction = WorkspaceMembershipKind::neither; }
     // Neither: a use case that includes others belongs to the system of systems; pulling it would put it in every system it includes.
     part membershipIncludesStep : WorkspaceMembershipEntry { attribute :>> relation = "includesStep"; attribute :>> direction = WorkspaceMembershipKind::neither; }
+    // Neither: a use case that is a kind of another belongs where its own subject and workflows put it.
+    part membershipSpecialization : WorkspaceMembershipEntry { attribute :>> relation = "specialization"; attribute :>> direction = WorkspaceMembershipKind::neither; }
     // Neither: a bare dependency says nothing about placement.
     part membershipDependency : WorkspaceMembershipEntry { attribute :>> relation = "dependency"; attribute :>> direction = WorkspaceMembershipKind::neither; }
     // An actor follows the use cases it takes part in.

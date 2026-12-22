@@ -76,6 +76,12 @@ export function includedUseCases(model: MemoModelDTO, id: string) {
     return model.relationships.filter(edge => edge.type === 'includesStep' && edge.sourceId === id)
         .flatMap(edge => operationalConforms(model, edge.targetId, 'UseCase') ? [model.elements[edge.targetId]] : []);
 }
+/** The use cases a list nests under one: those it includes, and those that are a kind of it. */
+export function useCasesUnder(model: MemoModelDTO, id: string) {
+    const kindsOfIt = model.relationships.filter(edge => edge.type === 'specialization' && edge.targetId === id)
+        .flatMap(edge => operationalConforms(model, edge.sourceId, 'UseCase') ? [model.elements[edge.sourceId]] : []);
+    return [...new Map([...includedUseCases(model, id), ...kindsOfIt].map(item => [item.id, item])).values()];
+}
 export function workflowCases(model: MemoModelDTO, id: string) {
     return model.relationships.filter(edge => edge.type === 'realizesUseCase' && edge.sourceId === id).map(edge => edge.targetId);
 }
@@ -87,7 +93,7 @@ export function wouldIncludeCycle(model: MemoModelDTO, parent: string, child: st
 
 // ─── The use-case tree ───────────────────────────────────────────────────────
 //
-// What a page lists of one level's operational work, and how it nests: a use case holds the use cases it includes
+// What a page lists of one level's operational work, and how it nests: a use case holds the use cases it includes, its kinds
 // and the workflows that realize it; a workflow holds its scenarios (nominal first); a step holds its sub-steps; and
 // clinical work holds the operational work that realizes it. Clinical work belongs to no system, so it is listed
 // whatever the workspace; operational work is listed when the chosen workspace holds it. `level` undefined lists the
@@ -98,7 +104,7 @@ export interface OperationalTreeKinds { subjectKind?: string; workflowKind?: str
 export interface OperationalTree {
     /** Each element's children, in order. */
     children: Map<string, string[]>;
-    /** The use cases nothing listed includes. */
+    /** The use cases nested under no listed one. */
     roots: string[];
     /** Workflows that realize no use case. */
     unlinked: string[];
@@ -131,7 +137,7 @@ export function operationalTree(model: MemoModelDTO, options: { level: Operation
     const children = new Map<string, string[]>();
     for (const element of Object.values(model.elements)) {
         let ids: string[] = [];
-        if (operationalConforms(model, element.id, 'UseCase')) ids = [...includedUseCases(model, element.id).map(child => child.id),
+        if (operationalConforms(model, element.id, 'UseCase')) ids = [...useCasesUnder(model, element.id).map(child => child.id),
             ...allWorkflows.filter(workflow => workflowCases(model, workflow.id).includes(element.id)).map(workflow => workflow.id)];
         else if (operationalConforms(model, element.id, 'Workflow')) ids = (owned.get(element.id) ?? [])
             .filter(child => operationalConforms(model, child.id, 'OperativeScenario')).map(child => child.id).sort(nominalFirst);
@@ -144,7 +150,7 @@ export function operationalTree(model: MemoModelDTO, options: { level: Operation
         children.set(element.id, [...new Set(ids)]);
     }
     const own = new Set(useCases.map(useCase => useCase.id));
-    const included = new Set(useCases.flatMap(useCase => includedUseCases(model, useCase.id).filter(child => own.has(child.id)).map(child => child.id)));
+    const included = new Set(useCases.flatMap(useCase => useCasesUnder(model, useCase.id).filter(child => own.has(child.id)).map(child => child.id)));
     const roots = useCases.filter(useCase => !included.has(useCase.id)).map(useCase => useCase.id);
     if (!roots.length && useCases.length) roots.push(...own);
     const unlinked = workflows.filter(workflow => !workflowCases(model, workflow.id).length).map(workflow => workflow.id);

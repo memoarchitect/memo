@@ -1572,6 +1572,13 @@ class ElementBuilder {
                 // And the step itself subsets it: a rule about a step reaches the function through this edge.
                 const step = this.api.qualifiedName(node['@id']);
                 if (step && target && this.elements.has(step)) this.native('subsets', step, target, file);
+            } else if (type === 'UseCaseUsage' && this.api.subsetted(node['@id']).length > 0) {
+                // `use case isolateVeins :> treatFibrillation;` is a kind of treatFibrillation.
+                const useCase = this.api.qualifiedName(node['@id']);
+                for (const feature of this.api.subsetted(node['@id'])) {
+                    const general = endpointOf(this.steps(feature), node);
+                    if (useCase && general && this.elements.has(useCase) && this.elements.get(general)?.construct === 'use case') this.native('specialization', useCase, general, file);
+                }
             } else if (type === 'SubjectMembership') {
                 const ownerNode = this.api.owner(node['@id']);
                 const ownerId = ownerNode ? this.api.qualifiedName(ownerNode['@id']) : undefined;

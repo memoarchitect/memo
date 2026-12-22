@@ -13,7 +13,7 @@
 import type { MemoElement, MemoModelDTO, DiagramDTO } from './semantic.js';
 import type { WorkspaceMembershipDTO } from './workspace-membership.js';
 import type { OperationalLevel } from './operational-level.js';
-import { operationalCatalog, operationalConforms, operationalTree, operationalWorkLevel } from './operational-work.js';
+import { operationalCatalog, operationalConforms, operationalTree, operationalWorkLevel, useCasesUnder } from './operational-work.js';
 
 export interface UseCaseEntry { id: string; depth: number }
 export interface UseCaseGroup {
@@ -123,7 +123,7 @@ const USE_CASE = 'UseCase';
 /**
  * The use cases to list for `workspace` (null: the whole model), in folders the ontology gives: one per kind of use
  * case it declares directly under UseCase (Clinical use case, Operational use case, and any an extension adds), named
- * by the kind's label, in the ontology's order. In a folder a use case nests under the one that includes it. With no
+ * by the kind's label, in the ontology's order. In a folder a use case nests under the one that includes it or that it is a kind of. With no
  * system chosen, a folder splits by the system that holds its cases; with one chosen, it does not repeat it. Each row
  * carries its workflows and their scenarios, nominal first, with their views. `search` keeps a use case when it, a
  * workflow or a scenario matches by name or kind, and drops a folder left empty.
@@ -162,7 +162,7 @@ export function useCaseListView(model: MemoModelDTO, options: { workspace: strin
     const countOf = (folder: Omit<UseCaseFolder, 'count'>): number => folder.rows.length + folder.folders.reduce((total, sub) => total + countOf(sub), 0);
     const folderOf = (id: string, label: string, members: readonly string[]): UseCaseFolder | undefined => {
         const inside = new Set(members);
-        const includes = model.relationships.filter(edge => edge.type === 'includesStep' && inside.has(edge.sourceId) && inside.has(edge.targetId));
+        const includes = members.flatMap(id => useCasesUnder(model, id).filter(child => inside.has(child.id)).map(child => ({ sourceId: id, targetId: child.id })));
         // A chosen system is not repeated as a folder: its cases are listed straight in the kind's folder.
         const groups = groupUseCases(members, includes, workspace ? undefined : model.workspaceMembership, nameOf);
         const split = groups.length > 1 || groups.some(group => group.label);

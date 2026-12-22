@@ -238,6 +238,18 @@ export const LANGUAGE_NATIVE_RELATIONS: Record<string, {
             { name: 'subsettedFunction' },
         ],
     },
+    specialization: {
+        keyword: ':>',
+        sysmlName: 'Specialization',
+        layer: 'operational',
+        description: 'A use case is a kind of a more general one. '
+            + 'Written natively as `use case <special> :> <general>;`. '
+            + 'Distinct from `includesStep`: a case that includes another always carries it out.',
+        ends: [
+            { name: 'specific', type: 'UseCase' },
+            { name: 'general', type: 'UseCase' },
+        ],
+    },
     dependency: {
         keyword: 'dependency',
         sysmlName: 'Dependency',

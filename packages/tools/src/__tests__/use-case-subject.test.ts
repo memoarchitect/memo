@@ -38,3 +38,20 @@ describe.runIf(compilerConfigured && examplesPresent)('a use case bound to its s
             .toEqual([]);
     });
 });
+
+const KINDS = `package t {
+    private import memo_architecture_operational_use_cases::*;
+    use case treat : UseCase { include assess[0..1]; }
+    use case assess : UseCase;
+    use case treatVein :> treat;
+}`;
+
+describe.runIf(compilerConfigured && examplesPresent)('a use case that is a kind of another', () => {
+    it('points at the general one, and does not repeat what that one includes', async () => {
+        const relationships = await withExample({ 'model/catalog/use_case_kinds.sysml': KINDS }, project => project.model.relationships
+            .filter(r => ['treat', 'treatVein', 'assess'].includes(shortNameOf(r.sourceId) ?? ''))
+            .map(r => [r.type, shortNameOf(r.sourceId), shortNameOf(r.targetId)]));
+        expect(relationships).toContainEqual(['specialization', 'treatVein', 'treat']);
+        expect(relationships.filter(([type]) => type === 'includesStep')).toEqual([['includesStep', 'treat', 'assess']]);
+    });
+});
