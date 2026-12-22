@@ -490,7 +490,7 @@ allocation def BuildsInto :> MemoRelationship, Allocations::Allocation
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -502,6 +502,7 @@ allocation def BuildsInto :> MemoRelationship, Allocations::Allocation
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -554,7 +555,7 @@ allocation def RealizedBy :> MemoRelationship, Allocations::Allocation
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -566,6 +567,7 @@ allocation def RealizedBy :> MemoRelationship, Allocations::Allocation
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -619,7 +621,7 @@ allocation def DeploysTo :> MemoRelationship, Allocations::Allocation
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -631,6 +633,7 @@ allocation def DeploysTo :> MemoRelationship, Allocations::Allocation
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -682,7 +685,7 @@ allocation def DeployedOn :> MemoRelationship, Deployment_Properties::Actual_Pro
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -694,6 +697,7 @@ allocation def DeployedOn :> MemoRelationship, Deployment_Properties::Actual_Pro
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -746,7 +750,7 @@ allocation def MemoryBinding :> MemoRelationship, Deployment_Properties::Actual_
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -758,6 +762,7 @@ allocation def MemoryBinding :> MemoRelationship, Deployment_Properties::Actual_
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -812,7 +817,7 @@ allocation def ConnectionBinding :> MemoRelationship, Allocations::Allocation
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -824,6 +829,7 @@ allocation def ConnectionBinding :> MemoRelationship, Allocations::Allocation
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -996,7 +1002,7 @@ connection def FlowComprisesSpec :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1008,6 +1014,7 @@ connection def FlowComprisesSpec :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1060,7 +1067,7 @@ allocation def FlowTraversesBinding :> MemoRelationship, Allocations::Allocation
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1072,6 +1079,7 @@ allocation def FlowTraversesBinding :> MemoRelationship, Allocations::Allocation
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 

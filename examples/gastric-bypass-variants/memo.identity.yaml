@@ -129,9 +129,9 @@ elements:
     shortId: "SYS-3"
     uuid: "70549144-ec4e-507e-8b2e-cf8ed07304ae"
   "memo_examples_gastric_bypass_variants::jejunum":
-    shortId: "JJN-1"
+    shortId: "ANT-1"
     uuid: "ae47a530-4180-5e62-8d45-26af4e5fbaf4"
-    retired: "MMX-1:1"
+    retired: "JJN-1,MMX-1:1"
   "memo_examples_gastric_bypass_variants::platform":
     shortId: "SYS-4:1"
     uuid: "61c0e9e4-17c0-5ad3-8bbe-76c51c85ab29"
@@ -144,9 +144,18 @@ elements:
   "memo_examples_gastric_bypass_variants::platform::ourRobot":
     shortId: "SYS-4:4"
     uuid: "febc2855-234e-5e55-a469-807db4dc62d5"
+  "memo_examples_gastric_bypass_variants::rouxEnYGastricBypass":
+    shortId: "CLN-2"
+    uuid: "0c9d3ca5-683a-5ca6-9534-861542134dcc"
+  "memo_examples_gastric_bypass_variants::rouxEnYGastricBypass::leakTight":
+    shortId: "CLN-3"
+    uuid: "c102ac80-b6e3-5540-89ab-709abe7d67ff"
   "memo_examples_gastric_bypass_variants::scrubNurse":
     shortId: "USR-2"
     uuid: "b705803e-4b9c-51e2-bcc7-319db8b9a977"
+  "memo_examples_gastric_bypass_variants::severeObesity":
+    shortId: "CLN-4"
+    uuid: "60d716f2-df8c-527a-a72e-d79bc1e8ad25"
   "memo_examples_gastric_bypass_variants::stepAccess":
     shortId: "OPR-16"
     uuid: "ac2b4106-a9e4-51db-9f80-a27d7b68502c"
@@ -163,9 +172,9 @@ elements:
     shortId: "OPR-20"
     uuid: "3e06597b-1d8e-5711-a51f-de766aab5abc"
   "memo_examples_gastric_bypass_variants::stomach":
-    shortId: "STM-1"
+    shortId: "ANT-2"
     uuid: "b87f86ce-63e1-5347-a702-c0fafb32535a"
-    retired: "MMX-1:2"
+    retired: "MMX-1:2,STM-1"
   "memo_examples_gastric_bypass_variants::successCmp":
     shortId: "FNC-7"
     uuid: "7d348a35-21b9-5710-af0a-0a1a24903b54"
@@ -194,9 +203,9 @@ elements:
     shortId: "USE-4"
     uuid: "8ee9055c-caf5-59c2-98f6-7ad4ce4ea491"
   "memo_examples_gastric_bypass_variants::wfRouxEnY":
-    shortId: "CLN-1"
+    shortId: "WFL-5"
     uuid: "053623f4-71b3-5e9e-bc05-6339e2da182e"
-    retired: "WFL-1"
+    retired: "CLN-1,WFL-1"
   "memo_examples_gastric_bypass_variants::wfRouxEnY::scConversion":
     shortId: "OPR-22"
     uuid: "d13cf94b-b047-581c-b1ff-0dd00a339fa6"
@@ -308,24 +317,29 @@ elements:
   "memo_examples_gastric_bypass_variants_viewpoints_clinical_workflow_views::bypassFlowClinical":
     shortId: "MMX-13"
     uuid: "ffa4edf9-165e-52e2-9bb6-2a755b8a5937"
+    viewShortId: "ACT-1"
   "memo_examples_gastric_bypass_variants_viewpoints_functional_views::bypassFlowFunctional":
     shortId: "MMX-12"
     uuid: "09fbcf2f-f707-5560-8891-a183c140459b"
+    viewShortId: "ACT-3"
   "memo_examples_gastric_bypass_variants_viewpoints_operational_views::bypassFlowClinical":
     shortId: "MMX-7"
     uuid: "725383b1-e31a-518f-8ecf-319f9c596e2d"
   "memo_examples_gastric_bypass_variants_viewpoints_operational_views::bypassFlowCompetitorRobot":
     shortId: "MMX-8"
     uuid: "64442dd5-39b9-5cb7-a226-f1ef87b1eb37"
+    viewShortId: "ACT-2"
   "memo_examples_gastric_bypass_variants_viewpoints_operational_views::bypassFlowFunctional":
     shortId: "MMX-9"
     uuid: "afd2e728-dbb4-592a-a420-160f7e35aa30"
   "memo_examples_gastric_bypass_variants_viewpoints_operational_views::bypassFlowLaparoscopic":
     shortId: "MMX-10"
     uuid: "128ddbd0-07fc-5f47-a78a-4eae34e582d9"
+    viewShortId: "ACT-4"
   "memo_examples_gastric_bypass_variants_viewpoints_operational_views::bypassFlowOurRobot":
     shortId: "MMX-11"
     uuid: "bc641fdb-2e36-5b7a-a009-1f96f23c6bde"
+    viewShortId: "ACT-5"
   "memo_examples_gastric_bypass_variants_viewpoints_operational_views_bypass_flow_baseline::bypassFlowBaseline":
     shortId: "MMX-2"
     uuid: "1e93fcd5-74df-52ca-8a40-f6e6ec218699"

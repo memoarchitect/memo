@@ -7,75 +7,38 @@ Clinical · [Read the guide](../../../../../ontology/extensions/clinical.md)
 
 [Table notation](../../../../index.md#how-to-read-a-definition)
 
-- [`ClinicalProcedureWorkflow`](#clinicalprocedureworkflow)
-- [`ProcedureOption`](#procedureoption)
-- [`ClinicalStrategy`](#clinicalstrategy)
-- [`TherapyModality`](#therapymodality)
-- [`UsesProcedureOption`](#usesprocedureoption)
-- [`ExcludesProcedureOption`](#excludesprocedureoption)
+- [`ClinicalProcedure`](#clinicalprocedure)
+- [`ClinicalIndication`](#clinicalindication)
+- [`ClinicalEndpoint`](#clinicalendpoint)
+- [`ClinicalInsight`](#clinicalinsight)
+- [`ClinicalChallenge`](#clinicalchallenge)
+- [`ClinicalOpportunity`](#clinicalopportunity)
+- [`ClinicalTreatsIndication`](#clinicaltreatsindication)
+- [`ClinicalTreatsIndicationMetadata`](#clinicaltreatsindicationmetadata)
+- [`ClinicalTargetsAnatomy`](#clinicaltargetsanatomy)
+- [`ClinicalTargetsAnatomyMetadata`](#clinicaltargetsanatomymetadata)
+- [`ClinicalHasWorkflow`](#clinicalhasworkflow)
+- [`ClinicalHasWorkflowMetadata`](#clinicalhasworkflowmetadata)
+- [`ClinicalChecksEndpoint`](#clinicalchecksendpoint)
+- [`ClinicalChecksEndpointMetadata`](#clinicalchecksendpointmetadata)
+- [`ClinicalLeadsToNeed`](#clinicalleadstoneed)
+- [`ClinicalLeadsToNeedMetadata`](#clinicalleadstoneedmetadata)
 
 
-## ClinicalProcedureWorkflow
+## ClinicalProcedure
 
-A clinical workflow that treats an indication. It realizes one or more clinical use cases, uses procedure options, and can record its objective, anesthesia requirement and procedure code. Its scenarios and actions use the base Operational types.
+One way to treat an indication. It has a clinical workflow, and states its indications, target anatomy, endpoints, challenges and opportunities. It names no product.
 
-[How to use ClinicalProcedureWorkflow](../../../../../ontology/extensions/clinical.md#clinicalprocedureworkflow)
+[How to use ClinicalProcedure](../../../../../ontology/extensions/clinical.md#clinicalprocedure)
 
 ```sysml
-part def ClinicalProcedureWorkflow specializes ClinicalWorkflow
+part def ClinicalProcedure specializes MemoPart
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`ClinicalWorkflow`](../../../../architecture/operational/workflows/memo_workflows.md#clinicalworkflow) |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `procedureCode` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..1` | — | [`ClinicalProcedureWorkflow`](memo_clinical_procedures.md#clinicalprocedureworkflow) |
-| `clinicalObjective` | attribute | `String` | `0..1` | — | [`ClinicalProcedureWorkflow`](memo_clinical_procedures.md#clinicalprocedureworkflow) |
-| `anesthesiaRequirement` | attribute | `String` | `0..1` | — | [`ClinicalProcedureWorkflow`](memo_clinical_procedures.md#clinicalprocedureworkflow) |
-
-### Inherited MEMO features
-
-??? info "Show 12 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `perProcedureCost` | attribute | [`MoneyValue`](../../../../core/stdlib/money/money.md#moneyvalue) | `0..1` | — | [`Workflow`](../../../../architecture/operational/workflows/memo_workflows.md#workflow) |
-    | `useContext` | ref | [`UseContext`](../../../../architecture/operational/context/use_context/memo_use_context.md#usecontext) | `0..1` | — | [`Workflow`](../../../../architecture/operational/workflows/memo_workflows.md#workflow) |
-    | `useEnvironment` | ref | [`UseEnvironment`](../../../../architecture/operational/context/use_context/memo_use_context.md#useenvironment) | `0..1` | — | [`Workflow`](../../../../architecture/operational/workflows/memo_workflows.md#workflow) |
-
-
-
-## ProcedureOption
-
-Abstract parent for a reusable choice a procedure makes, such as a strategy or a therapy modality.
-
-[How to use ProcedureOption](../../../../../ontology/extensions/clinical.md#procedureoption)
-
-```sysml
-abstract part def ProcedureOption specializes MemoPart
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `part def` |
-| Abstract | Yes |
 | Specializes | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
 
 
@@ -84,7 +47,9 @@ abstract part def ProcedureOption specializes MemoPart
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `applicability` | attribute | `String` | `0..1` | — | [`ProcedureOption`](memo_clinical_procedures.md#procedureoption) |
+| `indications` | ref | [`ClinicalIndication`](memo_clinical_procedures.md#clinicalindication) | `0..*` | — | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) |
+| `targetAnatomy` | ref | [`AnatomyEntity`](../../../anatomy/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) | `0..*` | — | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) |
+| `workflow` | ref | [`ClinicalWorkflow`](../../../../architecture/operational/workflows/memo_workflows.md#clinicalworkflow) | `0..1` | — | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) |
 
 ### Inherited MEMO features
 
@@ -104,28 +69,28 @@ abstract part def ProcedureOption specializes MemoPart
 
 
 
-## ClinicalStrategy
+## ClinicalIndication
 
-How the care team finds or reaches the treatment target, such as a mapping technique.
+The condition that is the reason for a procedure. The coded diagnosis goes in `codes`.
 
-[How to use ClinicalStrategy](../../../../../ontology/extensions/clinical.md#clinicalstrategy)
+[How to use ClinicalIndication](../../../../../ontology/extensions/clinical.md#clinicalindication)
 
 ```sysml
-part def ClinicalStrategy specializes ProcedureOption
+part def ClinicalIndication specializes MemoPart
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`ProcedureOption`](memo_clinical_procedures.md#procedureoption) |
+| Specializes | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
 
 
 
 
 ### Inherited MEMO features
 
-??? info "Show 10 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -138,32 +103,36 @@ part def ClinicalStrategy specializes ProcedureOption
     | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `applicability` | attribute | `String` | `0..1` | — | [`ProcedureOption`](memo_clinical_procedures.md#procedureoption) |
 
 
 
-## TherapyModality
+## ClinicalEndpoint
 
-The kind of therapy a procedure delivers, stated without naming a product.
+The result that says the treatment is complete, with the criterion it is judged by.
 
-[How to use TherapyModality](../../../../../ontology/extensions/clinical.md#therapymodality)
+[How to use ClinicalEndpoint](../../../../../ontology/extensions/clinical.md#clinicalendpoint)
 
 ```sysml
-part def TherapyModality specializes ProcedureOption
+part def ClinicalEndpoint specializes MemoPart
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`ProcedureOption`](memo_clinical_procedures.md#procedureoption) |
+| Specializes | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
 
 
 
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `criterion` | attribute | `String` | `0..1` | — | [`ClinicalEndpoint`](memo_clinical_procedures.md#clinicalendpoint) |
 
 ### Inherited MEMO features
 
-??? info "Show 10 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -176,18 +145,128 @@ part def TherapyModality specializes ProcedureOption
     | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `applicability` | attribute | `String` | `0..1` | — | [`ProcedureOption`](memo_clinical_procedures.md#procedureoption) |
 
 
 
-## UsesProcedureOption
+## ClinicalInsight
 
-Connects a clinical workflow to an option it uses.
+Abstract parent for what is said about a procedure as it is practised today.
 
-[How to use UsesProcedureOption](../../../../../ontology/extensions/clinical.md#usesprocedureoption)
+[How to use ClinicalInsight](../../../../../ontology/extensions/clinical.md#clinicalinsight)
 
 ```sysml
-connection def UsesProcedureOption :> MemoRelationship
+abstract part def ClinicalInsight specializes MemoPart
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | Yes |
+| Specializes | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+
+
+
+
+### Inherited MEMO features
+
+??? info "Show 9 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+
+
+
+## ClinicalChallenge
+
+Something that is hard, slow or risky about the procedure today.
+
+[How to use ClinicalChallenge](../../../../../ontology/extensions/clinical.md#clinicalchallenge)
+
+```sysml
+part def ClinicalChallenge specializes ClinicalInsight
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`ClinicalInsight`](memo_clinical_procedures.md#clinicalinsight) |
+
+
+
+
+### Inherited MEMO features
+
+??? info "Show 9 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+
+
+
+## ClinicalOpportunity
+
+Something about the procedure that could be better than it is today.
+
+[How to use ClinicalOpportunity](../../../../../ontology/extensions/clinical.md#clinicalopportunity)
+
+```sysml
+part def ClinicalOpportunity specializes ClinicalInsight
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`ClinicalInsight`](memo_clinical_procedures.md#clinicalinsight) |
+
+
+
+
+### Inherited MEMO features
+
+??? info "Show 9 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+
+
+
+## ClinicalTreatsIndication
+
+Links a procedure to an indication it treats. It is written as the procedure's `indications`.
+
+[How to use ClinicalTreatsIndication](../../../../../ontology/extensions/clinical.md#clinicaltreatsindication)
+
+```sysml
+connection def ClinicalTreatsIndication :> MemoRelationship
 ```
 
 | Property | Value |
@@ -202,8 +281,9 @@ connection def UsesProcedureOption :> MemoRelationship
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `procedureWorkflow` | end | [`ClinicalWorkflow`](../../../../architecture/operational/workflows/memo_workflows.md#clinicalworkflow) | `1` | — | [`UsesProcedureOption`](memo_clinical_procedures.md#usesprocedureoption) |
-| `selectedOption` | end | [`ProcedureOption`](memo_clinical_procedures.md#procedureoption) | `1` | — | [`UsesProcedureOption`](memo_clinical_procedures.md#usesprocedureoption) |
+| `statedBy` | attribute | `String` | `1` | `"indications"` | [`ClinicalTreatsIndication`](memo_clinical_procedures.md#clinicaltreatsindication) |
+| `treatingProcedure` | end | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) | `1` | — | [`ClinicalTreatsIndication`](memo_clinical_procedures.md#clinicaltreatsindication) |
+| `treatedIndication` | end | [`ClinicalIndication`](memo_clinical_procedures.md#clinicalindication) | `1` | — | [`ClinicalTreatsIndication`](memo_clinical_procedures.md#clinicaltreatsindication) |
 
 ### Inherited MEMO features
 
@@ -222,14 +302,36 @@ connection def UsesProcedureOption :> MemoRelationship
 
 
 
-## ExcludesProcedureOption
+## ClinicalTreatsIndicationMetadata
 
-Connects two options that cannot be used together.
+The keyword `#clinicalTreatsIndication` for a `ClinicalTreatsIndication` connection.
 
-[How to use ExcludesProcedureOption](../../../../../ontology/extensions/clinical.md#excludesprocedureoption)
+[How to use ClinicalTreatsIndicationMetadata](../../../../../ontology/extensions/clinical.md#clinicaltreatsindicationmetadata)
 
 ```sysml
-connection def ExcludesProcedureOption :> MemoRelationship
+metadata def <clinicalTreatsIndication> ClinicalTreatsIndicationMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+
+
+
+
+
+
+
+## ClinicalTargetsAnatomy
+
+Links a procedure to the anatomy it treats. It is written as the procedure's `targetAnatomy`.
+
+[How to use ClinicalTargetsAnatomy](../../../../../ontology/extensions/clinical.md#clinicaltargetsanatomy)
+
+```sysml
+connection def ClinicalTargetsAnatomy :> MemoRelationship
 ```
 
 | Property | Value |
@@ -244,8 +346,9 @@ connection def ExcludesProcedureOption :> MemoRelationship
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `firstOption` | end | [`ProcedureOption`](memo_clinical_procedures.md#procedureoption) | `1` | — | [`ExcludesProcedureOption`](memo_clinical_procedures.md#excludesprocedureoption) |
-| `incompatibleOption` | end | [`ProcedureOption`](memo_clinical_procedures.md#procedureoption) | `1` | — | [`ExcludesProcedureOption`](memo_clinical_procedures.md#excludesprocedureoption) |
+| `statedBy` | attribute | `String` | `1` | `"targetAnatomy"` | [`ClinicalTargetsAnatomy`](memo_clinical_procedures.md#clinicaltargetsanatomy) |
+| `targetingProcedure` | end | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) | `1` | — | [`ClinicalTargetsAnatomy`](memo_clinical_procedures.md#clinicaltargetsanatomy) |
+| `targetedAnatomy` | end | [`AnatomyEntity`](../../../anatomy/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) | `1` | — | [`ClinicalTargetsAnatomy`](memo_clinical_procedures.md#clinicaltargetsanatomy) |
 
 ### Inherited MEMO features
 
@@ -261,6 +364,223 @@ connection def ExcludesProcedureOption :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+## ClinicalTargetsAnatomyMetadata
+
+The keyword `#clinicalTargetsAnatomy` for a `ClinicalTargetsAnatomy` connection.
+
+[How to use ClinicalTargetsAnatomyMetadata](../../../../../ontology/extensions/clinical.md#clinicaltargetsanatomymetadata)
+
+```sysml
+metadata def <clinicalTargetsAnatomy> ClinicalTargetsAnatomyMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+
+
+
+
+
+
+
+## ClinicalHasWorkflow
+
+Links a procedure to its clinical workflow. It is written as the procedure's `workflow`.
+
+[How to use ClinicalHasWorkflow](../../../../../ontology/extensions/clinical.md#clinicalhasworkflow)
+
+```sysml
+connection def ClinicalHasWorkflow :> MemoRelationship
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `connection def` |
+| Abstract | No |
+| Specializes | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `statedBy` | attribute | `String` | `1` | `"workflow"` | [`ClinicalHasWorkflow`](memo_clinical_procedures.md#clinicalhasworkflow) |
+| `procedure` | end | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) | `1` | — | [`ClinicalHasWorkflow`](memo_clinical_procedures.md#clinicalhasworkflow) |
+| `procedureWorkflow` | end | [`ClinicalWorkflow`](../../../../architecture/operational/workflows/memo_workflows.md#clinicalworkflow) | `1` | — | [`ClinicalHasWorkflow`](memo_clinical_procedures.md#clinicalhasworkflow) |
+
+### Inherited MEMO features
+
+??? info "Show 8 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+## ClinicalHasWorkflowMetadata
+
+The keyword `#clinicalHasWorkflow` for a `ClinicalHasWorkflow` connection.
+
+[How to use ClinicalHasWorkflowMetadata](../../../../../ontology/extensions/clinical.md#clinicalhasworkflowmetadata)
+
+```sysml
+metadata def <clinicalHasWorkflow> ClinicalHasWorkflowMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+
+
+
+
+
+
+
+## ClinicalChecksEndpoint
+
+Connects the step that judges an endpoint to that endpoint.
+
+[How to use ClinicalChecksEndpoint](../../../../../ontology/extensions/clinical.md#clinicalchecksendpoint)
+
+```sysml
+connection def ClinicalChecksEndpoint :> MemoRelationship
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `connection def` |
+| Abstract | No |
+| Specializes | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `checkingStep` | end | [`OperativeAction`](../../../../architecture/operational/activities/memo_activities.md#operativeaction) | `1` | — | [`ClinicalChecksEndpoint`](memo_clinical_procedures.md#clinicalchecksendpoint) |
+| `checkedEndpoint` | end | [`ClinicalEndpoint`](memo_clinical_procedures.md#clinicalendpoint) | `1` | — | [`ClinicalChecksEndpoint`](memo_clinical_procedures.md#clinicalchecksendpoint) |
+
+### Inherited MEMO features
+
+??? info "Show 9 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+## ClinicalChecksEndpointMetadata
+
+The keyword `#clinicalChecksEndpoint` for a `ClinicalChecksEndpoint` connection.
+
+[How to use ClinicalChecksEndpointMetadata](../../../../../ontology/extensions/clinical.md#clinicalchecksendpointmetadata)
+
+```sysml
+metadata def <clinicalChecksEndpoint> ClinicalChecksEndpointMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+
+
+
+
+
+
+
+## ClinicalLeadsToNeed
+
+Connects a challenge or an opportunity to a need that answers it.
+
+[How to use ClinicalLeadsToNeed](../../../../../ontology/extensions/clinical.md#clinicalleadstoneed)
+
+```sysml
+connection def ClinicalLeadsToNeed :> MemoRelationship
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `connection def` |
+| Abstract | No |
+| Specializes | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `isTrace` | attribute | `Boolean` | `1` | `true` | [`ClinicalLeadsToNeed`](memo_clinical_procedures.md#clinicalleadstoneed) |
+| `insight` | end | [`ClinicalInsight`](memo_clinical_procedures.md#clinicalinsight) | `1` | — | [`ClinicalLeadsToNeed`](memo_clinical_procedures.md#clinicalleadstoneed) |
+| `resultingNeed` | end | [`Need`](../../../../assurance/requirements/needs/memo_needs.md#need) | `1` | — | [`ClinicalLeadsToNeed`](memo_clinical_procedures.md#clinicalleadstoneed) |
+
+### Inherited MEMO features
+
+??? info "Show 8 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+## ClinicalLeadsToNeedMetadata
+
+The keyword `#clinicalLeadsToNeed` for a `ClinicalLeadsToNeed` connection.
+
+[How to use ClinicalLeadsToNeedMetadata](../../../../../ontology/extensions/clinical.md#clinicalleadstoneedmetadata)
+
+```sysml
+metadata def <clinicalLeadsToNeed> ClinicalLeadsToNeedMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+
+
+
+
 
 
 
@@ -274,78 +594,158 @@ Public namespace: `memo_extension_clinical_procedures`. Declared packages: `memo
 
     | Visibility | Target |
     | --- | --- |
-    | private | `memo_core_stdlib_quantities::*` |
+    | private | `Metaobjects::SemanticMetadata` |
     | private | `ScalarValues::*` |
-    | private | `memo_core_terminology::*` |
+    | private | `memo_architecture_operational_activities::*` |
     | private | `memo_architecture_operational_workflows::*` |
+    | private | `memo_assurance_requirements_needs::*` |
     | private | `memo_viewpoints_rendering::*` |
-    | private | `memo_core_common::MemoIdentity` |
-    | private | `memo_core_common::MemoPart` |
-    | private | `memo_core_relationships::MemoRelationship` |
+    | private | `memo_core_common::*` |
+    | private | `memo_core_relationships::*` |
+    | private | `memo_extension_anatomy_vocabulary::*` |
 
 ??? code "extensions/clinical/src/procedures/memo_clinical_procedures.sysml"
 
     ```sysml
-    // A clinical procedure is a clinical workflow that treats something: it realizes the use cases of its
-    // indications and picks the strategies and therapy modalities it uses. Its scenarios hold the steps.
-    // Steps that several procedures share are written once, in a ClinicalWorkflow, and each procedure
-    // composes its scenario from them with `perform`. Activities, tasks, techniques, variants and
-    // resources use the base ontology.
+    // Clinical procedures. A procedure is one way to treat an indication. It is not a workflow: it HAS a
+    // workflow, and it also says what it treats, which anatomy it targets, how the team knows it is done,
+    // and what is hard or could be better about it today.
     //
-    // Where a procedure acts is not an attribute here. A step's `targets` (memo_architecture_operational_activities)
-    // reference the anatomy, the parts of the anatomy extension that a project generates from FMA, so
-    // the site is a typed part with its FMA code and not a second, coded string. How long a procedure
-    // takes is not an attribute either: a number is set on a level-2 activity, per variant, and rolled
-    // up (memo_architecture_operational_rollups); a typical duration on the level-1 workflow is a
-    // number entered where the principle says none belongs.
+    //   part leakRepair : ClinicalProcedure {
+    //       ref :>> indications = gastricLeak;
+    //       ref :>> targetAnatomy = stomach;
+    //       ref :>> workflow = wfLeakRepair;
+    //       part sealed : ClinicalEndpoint { doc /* No leak on the pressure test. */ }
+    //       part visibility : ClinicalChallenge { doc /* The leak is hard to see behind the stomach. */ }
+    //   }
+    //
+    // Endpoints, challenges and opportunities belong to one procedure, so they are its own parts. The
+    // workflow, the indications and the anatomy are referenced: they stand on their own, and several
+    // procedures can treat one indication. Each procedure has a workflow of its own, which performs the
+    // steps it shares with others, so the use case it realizes and the choices it makes are one
+    // procedure's.
+    //
+    // A family of procedures is native specialization: an abstract `part def` that specializes
+    // `ClinicalProcedure`, and a specialization or usage for each member.
+    //
+    // What is not here, because something else already says it:
+    //   how it is done       the steps of the workflow's scenarios, access and anesthesia included
+    //   what can vary        a native `variation` step with one `variant` for each alternative; the
+    //                        procedure's scenario performs the variant it uses
+    //   the code             `codes`, on every MEMO part, in any number of code systems
+    //   how long it takes    `expectedDuration` on the steps
+    //   the use case         the workflow realizes it (`RealizesUseCase`)
+    //   the system           an operational workflow refines the clinical one; a procedure names no product
     package memo_extension_clinical_procedures {
-        private import memo_core_stdlib_quantities::*;
+        private import Metaobjects::SemanticMetadata;
         private import ScalarValues::*;
 
-        private import memo_core_terminology::*;
+        private import memo_architecture_operational_activities::*;
         private import memo_architecture_operational_workflows::*;
+        private import memo_assurance_requirements_needs::*;
         private import memo_viewpoints_rendering::*;
-        private import memo_core_common::MemoIdentity;
-        private import memo_core_common::MemoPart;
-        private import memo_core_relationships::MemoRelationship;
+        private import memo_core_common::*;
+        private import memo_core_relationships::*;
+        private import memo_extension_anatomy_vocabulary::*;
 
-        part def ClinicalProcedureWorkflow specializes ClinicalWorkflow {
-            @MemoIdentity { :>> label = "Clinical procedure workflow"; }
-            attribute procedureCode : TerminologyCode[0..1];
-            // The use case the procedure realizes already states what it is for. State it here only when
-            // this procedure narrows it.
-            attribute clinicalObjective : String[0..1];
-            attribute anesthesiaRequirement : String[0..1];
+        part def ClinicalProcedure specializes MemoPart {
+            @MemoIdentity { :>> label = "Clinical procedure"; }
+            ref indications : ClinicalIndication[0..*];
+            ref targetAnatomy : AnatomyEntity[0..*];
+            ref workflow : ClinicalWorkflow[0..1];
         }
 
-        // A procedure realizes one or more clinical use cases through RealizesUseCase.
-        // Strategies and modalities are independent, reusable choices. They can
-        // vary without copying the scenario or naming a particular product.
-        abstract part def ProcedureOption specializes MemoPart {
-            @MemoIdentity { :>> label = "Procedure option"; }
-            attribute applicability : String[0..1];
-        }
-        part def ClinicalStrategy specializes ProcedureOption {
-            @MemoIdentity { :>> label = "Clinical strategy"; }
-        }
-        part def TherapyModality specializes ProcedureOption {
-            @MemoIdentity { :>> label = "Therapy modality"; }
+        // The condition that is the reason for a procedure. The coded diagnosis is in `codes`.
+        part def ClinicalIndication specializes MemoPart {
+            @MemoIdentity { :>> label = "Clinical indication"; }
         }
 
-        // Each link states a selection, never a list of all possible combinations.
-        connection def UsesProcedureOption :> MemoRelationship {
-            @MemoIdentity { :>> label = "Uses procedure option"; }
-            end procedureWorkflow : ClinicalWorkflow :>> source;
-            end selectedOption : ProcedureOption :>> target;
+        // The result that says the treatment is complete, checked by a step of the workflow. What the
+        // patient gains from it is the use case's `successOutcome`.
+        part def ClinicalEndpoint specializes MemoPart {
+            @MemoIdentity { :>> label = "Clinical endpoint"; }
+            // How it is judged: the measurement and the value that passes.
+            attribute criterion : String[0..1];
         }
-        connection def ExcludesProcedureOption :> MemoRelationship {
-            @MemoIdentity { :>> label = "Excludes procedure option"; }
-            end firstOption : ProcedureOption :>> source;
-            end incompatibleOption : ProcedureOption :>> target;
+
+        // What is said about a procedure as it is practised today. Either kind leads to the needs that
+        // answer it, and through them to requirements.
+        abstract part def ClinicalInsight specializes MemoPart {
+            @MemoIdentity { :>> label = "Clinical insight"; }
+        }
+        part def ClinicalChallenge specializes ClinicalInsight {
+            @MemoIdentity { :>> label = "Clinical challenge"; }
+        }
+        part def ClinicalOpportunity specializes ClinicalInsight {
+            @MemoIdentity { :>> label = "Clinical opportunity"; }
+        }
+
+        connection def ClinicalTreatsIndication :> MemoRelationship {
+            @MemoIdentity { :>> label = "Treats indication"; }
+            attribute :>> statedBy = "indications";
+            end treatingProcedure : ClinicalProcedure :>> source;
+            end treatedIndication : ClinicalIndication :>> target;
+        }
+        abstract connection clinicalTreatsIndicationLinks : ClinicalTreatsIndication[*];
+        metadata def <clinicalTreatsIndication> ClinicalTreatsIndicationMetadata :> SemanticMetadata {
+            :> annotatedElement : SysML::ConnectionDefinition;
+            :> annotatedElement : SysML::ConnectionUsage;
+            :>> baseType = clinicalTreatsIndicationLinks meta SysML::Usage;
+        }
+
+        connection def ClinicalTargetsAnatomy :> MemoRelationship {
+            @MemoIdentity { :>> label = "Targets anatomy"; }
+            attribute :>> statedBy = "targetAnatomy";
+            end targetingProcedure : ClinicalProcedure :>> source;
+            end targetedAnatomy : AnatomyEntity :>> target;
+        }
+        abstract connection clinicalTargetsAnatomyLinks : ClinicalTargetsAnatomy[*];
+        metadata def <clinicalTargetsAnatomy> ClinicalTargetsAnatomyMetadata :> SemanticMetadata {
+            :> annotatedElement : SysML::ConnectionDefinition;
+            :> annotatedElement : SysML::ConnectionUsage;
+            :>> baseType = clinicalTargetsAnatomyLinks meta SysML::Usage;
+        }
+
+        connection def ClinicalHasWorkflow :> MemoRelationship {
+            @MemoIdentity { :>> label = "Has workflow"; }
+            attribute :>> statedBy = "workflow";
+            end procedure : ClinicalProcedure :>> source;
+            end procedureWorkflow : ClinicalWorkflow :>> target;
+        }
+        abstract connection clinicalHasWorkflowLinks : ClinicalHasWorkflow[*];
+        metadata def <clinicalHasWorkflow> ClinicalHasWorkflowMetadata :> SemanticMetadata {
+            :> annotatedElement : SysML::ConnectionDefinition;
+            :> annotatedElement : SysML::ConnectionUsage;
+            :>> baseType = clinicalHasWorkflowLinks meta SysML::Usage;
+        }
+
+        connection def ClinicalChecksEndpoint :> MemoRelationship {
+            @MemoIdentity { :>> label = "Checks endpoint"; }
+            end checkingStep : OperativeAction :>> source;
+            end checkedEndpoint : ClinicalEndpoint :>> target;
+        }
+        abstract connection clinicalChecksEndpointLinks : ClinicalChecksEndpoint[*];
+        metadata def <clinicalChecksEndpoint> ClinicalChecksEndpointMetadata :> SemanticMetadata {
+            :> annotatedElement : SysML::ConnectionDefinition;
+            :> annotatedElement : SysML::ConnectionUsage;
+            :>> baseType = clinicalChecksEndpointLinks meta SysML::Usage;
+        }
+
+        connection def ClinicalLeadsToNeed :> MemoRelationship {
+            @MemoIdentity { :>> label = "Leads to need"; }
+            attribute :>> isTrace = true;
+            end insight : ClinicalInsight :>> source;
+            end resultingNeed : Need :>> target;
+        }
+        abstract connection clinicalLeadsToNeedLinks : ClinicalLeadsToNeed[*];
+        metadata def <clinicalLeadsToNeed> ClinicalLeadsToNeedMetadata :> SemanticMetadata {
+            :> annotatedElement : SysML::ConnectionDefinition;
+            :> annotatedElement : SysML::ConnectionUsage;
+            :>> baseType = clinicalLeadsToNeedLinks meta SysML::Usage;
         }
 
         // A package places its own kinds in the Model Explorer (the core ontology's classifications apply to the
-        // core's). Without this the procedure workflow is listed in no domain, outside the level it is declared at.
+        // core's). Without this a procedure is listed in no domain, outside the level it is declared at.
         part explorerProceduresClassification : ExplorerClassification {
             @MemoIdentity { :>> providedId = "EXPL-031"; :>> label = "proceduresExplorerClassification"; }
             attribute :>> sourceNamespace = "procedures";

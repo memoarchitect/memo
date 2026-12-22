@@ -110,11 +110,11 @@ test('reference sections cover every base and extension source once in reader or
 });
 
 test('extension reference preserves package identity, parents, fields and abstract types', async () => {
-  const clinical = byName.get('ClinicalProcedureWorkflow');
+  const clinical = byName.get('ClinicalProcedure');
   assert.equal(clinical.record.publicNamespace, 'memo_extension_clinical_procedures');
   assert.equal(clinical.record.sourcePath, 'extensions/clinical/src/procedures/memo_clinical_procedures.sysml');
   assert.equal(clinical.record.outputPath, clinical.record.sourcePath.replace('.sysml', '.md'));
-  assert.deepEqual(clinical.parentNames, ['ClinicalWorkflow']);
+  assert.deepEqual(clinical.parentNames, ['MemoPart']);
   assert.ok(effectiveFeatures('RosPublisher', byName).some((f) => f.name === 'deliverySemantics' && f.declaredBy === 'MessagingPublisher'));
   assert.equal(byName.get('RosMessage').abstract, true);
   assert.equal(byName.get('RosActionSucceeded').kind, 'state def');

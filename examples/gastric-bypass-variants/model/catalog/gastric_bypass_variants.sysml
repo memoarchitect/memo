@@ -65,7 +65,7 @@ package memo_examples_gastric_bypass_variants {
         attribute :>> goalStatement = "Create the gastric pouch and its anastomosis and confirm that it does not leak, whatever the platform.";
         subject :>> supportingSystem = surgicalTeam;
     }
-    part wfRouxEnY : ClinicalProcedureWorkflow {
+    part wfRouxEnY : ClinicalWorkflow {
         @MemoIdentity { :>> label = "Clinical workflow: Roux-en-Y gastric bypass"; }
         action scNominal : OperativeScenario {
             @MemoIdentity { :>> label = "Nominal path"; }
@@ -96,6 +96,23 @@ package memo_examples_gastric_bypass_variants {
         }
     }
     connection : RealizesUseCase connect wfRouxEnY to ucRouxEnY;
+
+    // The procedure has the workflow. It says what the workflow does not: what is treated, on which
+    // anatomy, and how the team knows it is done.
+    part severeObesity : ClinicalIndication {
+        @MemoIdentity { :>> label = "Severe obesity"; }
+    }
+    part rouxEnYGastricBypass : ClinicalProcedure {
+        @MemoIdentity { :>> label = "Roux-en-Y gastric bypass"; }
+        ref :>> indications = severeObesity;
+        ref :>> targetAnatomy = (stomach, jejunum);
+        ref :>> workflow = wfRouxEnY;
+        part leakTight : ClinicalEndpoint {
+            @MemoIdentity { :>> label = "Leak-tight anastomosis"; }
+            attribute :>> criterion = "no leak on the leak test";
+        }
+    }
+    connection : ClinicalChecksEndpoint connect wfRouxEnY.scNominal.performLeakTest to rouxEnYGastricBypass.leakTight;
 
     // ── Staff and functions ──────────────────────────────────────
     // Illustrative rates, authored for this example.

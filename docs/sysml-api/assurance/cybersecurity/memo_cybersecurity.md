@@ -1326,7 +1326,7 @@ connection def ThreatenedBy :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1338,6 +1338,7 @@ connection def ThreatenedBy :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1390,7 +1391,7 @@ connection def Exploits :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1402,6 +1403,7 @@ connection def Exploits :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1454,7 +1456,7 @@ connection def RealizedByScenario :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1466,6 +1468,7 @@ connection def RealizedByScenario :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1520,7 +1523,7 @@ connection def ImpactsSafety :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 7 inherited features"
+??? info "Show 8 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1531,6 +1534,7 @@ connection def ImpactsSafety :> MemoRelationship
     | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1583,7 +1587,7 @@ connection def HasSecurityProperty :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1595,6 +1599,7 @@ connection def HasSecurityProperty :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1647,7 +1652,7 @@ connection def ExposesAsset :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1659,6 +1664,7 @@ connection def ExposesAsset :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1711,7 +1717,7 @@ connection def AttributedToThreatActor :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1723,6 +1729,7 @@ connection def AttributedToThreatActor :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1775,7 +1782,7 @@ connection def UsesAttackTechnique :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1787,6 +1794,7 @@ connection def UsesAttackTechnique :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1839,7 +1847,7 @@ connection def IncludesAttackTechnique :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1851,6 +1859,7 @@ connection def IncludesAttackTechnique :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1903,7 +1912,7 @@ connection def RealizesCyberHazard :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1915,6 +1924,7 @@ connection def RealizesCyberHazard :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1967,7 +1977,7 @@ connection def AssessesCyberRisk :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1979,6 +1989,7 @@ connection def AssessesCyberRisk :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -2031,7 +2042,7 @@ connection def IdentifiesVulnerability :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -2043,6 +2054,7 @@ connection def IdentifiesVulnerability :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -2095,7 +2107,7 @@ connection def AffectsSBOMEntry :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -2107,6 +2119,7 @@ connection def AffectsSBOMEntry :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -2159,7 +2172,7 @@ connection def DemonstratesAttackPath :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -2171,6 +2184,7 @@ connection def DemonstratesAttackPath :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -2223,7 +2237,7 @@ connection def SupportsMitigationEffectiveness :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -2235,6 +2249,7 @@ connection def SupportsMitigationEffectiveness :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -2287,7 +2302,7 @@ connection def ConditionsCyberElement :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -2299,6 +2314,7 @@ connection def ConditionsCyberElement :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -2351,7 +2367,7 @@ connection def MonitorsSBOMEntry :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -2363,6 +2379,7 @@ connection def MonitorsSBOMEntry :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 

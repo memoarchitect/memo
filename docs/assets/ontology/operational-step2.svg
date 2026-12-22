@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 666" width="1520" height="666" font-family="Nunito, 'Segoe UI', Arial, sans-serif" role="img" aria-label="Operational layer, step 2: Who and why: the users, the need behind the goal, the intended use">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 666" width="1520" height="666" font-family="Nunito, 'Segoe UI', Arial, sans-serif" role="img" aria-label="Operational layer, step 2: Who and why: the users, the need behind the use case, the intended use">
 <defs>
   <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a37"/></marker>
   <marker id="diamond" viewBox="0 0 14 10" refX="13" refY="5" markerWidth="14" markerHeight="10" orient="auto-start-reverse"><path d="M1,5 L7,1 L13,5 L7,9 z" fill="#1f2a37"/></marker>
 </defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
-<text x="40" y="40" font-size="18" font-weight="800" fill="#123b6b">Step 2 of 4 · Who and why: the users, the need behind the goal, the intended use</text>
+<text x="40" y="40" font-size="18" font-weight="800" fill="#123b6b">Step 2 of 4 · Who and why: the users, the need behind the use case, the intended use</text>
 <g opacity="0.62">
   <line x1="965" y1="220" x2="965" y2="132" stroke="#1f2a37" stroke-width="1.6"  marker-end="url(#arrow)"/>
   <rect x="902.5" y="165" width="125" height="20" rx="10" fill="#ffffff" stroke="#1f2a37" stroke-width="0.8"/>

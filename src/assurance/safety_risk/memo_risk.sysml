@@ -6,9 +6,6 @@ package memo_assurance_safety_risk {
     private import memo_core_common::*;
     private import memo_core_enumerations::*;
     private import memo_assurance_requirements::*;
-    // For HazardRelatedScenario below. Assurance may depend on architecture;
-    // the reverse is not allowed.
-    private import memo_architecture_operational_scenarios::*;
 
     // ISO 14971 / IEC 62366-1 risk-analysis input. A model element so hazards,
     // scenarios, requirements, and DHF records can trace to the foreseeable
@@ -167,21 +164,22 @@ package memo_assurance_safety_risk {
         :> annotatedElement : SysML::ConnectionUsage;
         :>> baseType = leadsToHarmLinks meta SysML::Usage;
     }
-    // IEC 62366-1 3.9's hazard-related use scenario: the scenario a hazard can
-    // arise in. It is declared HERE because assurance may depend on
-    // architecture, and the scenario package cannot see `Hazard`. On this side
-    // both ends are visible.
-    connection def HazardRelatedScenario :> MemoRelationship {
-        @MemoIdentity { :>> label = "Hazard related scenario"; }
+    // Where in the work a hazard can arise: the step, or the scenario when it is
+    // the order of the steps that causes it (IEC 62366-1 3.9's hazard-related use
+    // scenario). The hazards of a scenario are its own and its steps'. The target
+    // is any action, so a step of a clinical, operational or functional flow. It is
+    // declared HERE because assurance may depend on architecture and not the reverse.
+    connection def HazardArisesIn :> MemoRelationship {
+        @MemoIdentity { :>> label = "Hazard arises in"; }
         attribute :>> isTrace = true;
         end hazard : RiskItem :>> source;
-        end scenario : OperativeScenario :>> target;
+        end hazardousAction : MemoAction :>> target;
     }
-    abstract connection hazardRelatedScenarioLinks : HazardRelatedScenario[*];
-    metadata def <hazardRelatedScenario> HazardRelatedScenarioMetadata :> SemanticMetadata {
+    abstract connection hazardArisesInLinks : HazardArisesIn[*];
+    metadata def <hazardArisesIn> HazardArisesInMetadata :> SemanticMetadata {
         :> annotatedElement : SysML::ConnectionDefinition;
         :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = hazardRelatedScenarioLinks meta SysML::Usage;
+        :>> baseType = hazardArisesInLinks meta SysML::Usage;
     }
     connection def AssessedAgainst :> MemoRelationship {
         @MemoIdentity { :>> label = "Assessed against"; }

@@ -57,6 +57,7 @@ abstract connection def MemoRelationship :> Connections::BinaryConnection
 | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
 | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
 | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
+| `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
 
 
 
@@ -110,7 +111,7 @@ connection def ScopedTo :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -122,6 +123,7 @@ connection def ScopedTo :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
 
 
 
@@ -175,7 +177,7 @@ connection def DerivesFrom :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 7 inherited features"
+??? info "Show 8 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -186,6 +188,7 @@ connection def DerivesFrom :> MemoRelationship
     | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
 
 
 
@@ -239,7 +242,7 @@ connection def ProducesEvidence :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 7 inherited features"
+??? info "Show 8 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -250,6 +253,7 @@ connection def ProducesEvidence :> MemoRelationship
     | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
 
 
 
@@ -303,7 +307,7 @@ connection def DerivesCyberRequirement :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 7 inherited features"
+??? info "Show 8 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -314,6 +318,7 @@ connection def DerivesCyberRequirement :> MemoRelationship
     | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
 
 
 
@@ -367,7 +372,7 @@ connection def CrossesTrustBoundary :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -379,6 +384,7 @@ connection def CrossesTrustBoundary :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
 
 
 
@@ -432,7 +438,7 @@ connection def Validates :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 7 inherited features"
+??? info "Show 8 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -443,6 +449,7 @@ connection def Validates :> MemoRelationship
     | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
 
 
 
@@ -495,7 +502,7 @@ allocation def HostedBy :> MemoRelationship, Allocations::Allocation
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -507,6 +514,7 @@ allocation def HostedBy :> MemoRelationship, Allocations::Allocation
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
 
 
 
@@ -559,7 +567,7 @@ connection def BindsToInterface :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -571,6 +579,7 @@ connection def BindsToInterface :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
 
 
 
@@ -687,6 +696,11 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
                  * surfaces offer these as traces, and a coverage report reads them as traceability. Structure,
                  * allocation, deployment and context links are not. Unset is read as false. */
             attribute isTrace : Boolean;
+            doc /* The reference feature that states this relation, by name. A step that lists its `instruments`
+                 * states a `Uses` link to each: the element that owns the feature is the source, and every
+                 * element listed there that conforms to the target end is a target. Unset means the relation
+                 * is written as a connection. */
+            attribute statedBy : String;
         }
 
         // ─── Typed dependencies ─────────────────────────────────────────────

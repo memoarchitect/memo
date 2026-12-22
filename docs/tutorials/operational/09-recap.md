@@ -7,7 +7,7 @@
 The operational model answers these questions for the spot check:
 
 - Who performs it? The clinician acts for the ward team.
-- What is the goal? Learn the patient's oxygenation.
+- What is the use case? Learn the patient's oxygenation.
 - Where does it occur? In the general ward.
 - Which path applies? The first attempt, or another attempt after the clinician repositions the probe.
 - With the oximeter, how long does each step take?
@@ -35,7 +35,7 @@ validator reports it:
 | Mistake | Rule |
 |---|---|
 | clinical use case whose subject is the system | CR-ONT-093 |
-| number on a level-1 step | CR-ONT-094 |
+| `plannedSuccessProbability` on a level-1 step | CR-ONT-094 |
 | system-performed activity that performs no function | CR-ONT-096 |
 | function performed from a level-1 step | CR-ONT-097 |
 | `likelihood` on a level-1 scenario | CR-ONT-099 |

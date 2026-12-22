@@ -75,7 +75,7 @@ one review question.
 
 ### 1. One use case, realized by several workflows
 
-The use case is the goal. It is not duplicated as a separate "user goal"
+The use case says what the user wants to achieve. It is not duplicated as a separate "user goal"
 element. Its actors are native SysML `actor` features, and the system that
 supports it is its `subject`.
 

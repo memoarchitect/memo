@@ -1,6 +1,6 @@
 # Operational: complete example
 
-The example describes a clinical goal, spot-check workflow, nominal and poor-signal paths, their participants and use conditions. A product-specific workflow refines the clinical work and connects device-performed activities to functions.
+The example describes a clinical use case, spot-check workflow, nominal and poor-signal paths, their participants and use conditions. A product-specific workflow refines the clinical work and connects device-performed activities to functions.
 
 ```sysml
 package layer_operational {

@@ -11,26 +11,46 @@
 <!-- element-reference:start -->
 ## Element reference
 
-### Procedure workflows
+### Procedures
 
 | Element | Description | Declaration |
 | --- | --- | --- |
-| <span id="clinicalprocedureworkflow"></span>[`ClinicalProcedureWorkflow`](#clinicalprocedureworkflow) | A clinical workflow that treats an indication. It realizes one or more clinical use cases, uses procedure options, and can record its objective, anesthesia requirement and procedure code. Its scenarios and actions use the base Operational types. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalprocedureworkflow) |
+| <span id="clinicalprocedure"></span>[`ClinicalProcedure`](#clinicalprocedure) | One way to treat an indication. It has a clinical workflow, and states its indications, target anatomy, endpoints, challenges and opportunities. It names no product. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalprocedure) |
+| <span id="clinicalindication"></span>[`ClinicalIndication`](#clinicalindication) | The condition that is the reason for a procedure. The coded diagnosis goes in `codes`. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalindication) |
+| <span id="clinicalendpoint"></span>[`ClinicalEndpoint`](#clinicalendpoint) | The result that says the treatment is complete, with the criterion it is judged by. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalendpoint) |
 
-### Procedure options
+### Challenges and opportunities
 
 | Element | Description | Declaration |
 | --- | --- | --- |
-| <span id="procedureoption"></span>[`ProcedureOption`](#procedureoption) | Abstract parent for a reusable choice a procedure makes, such as a strategy or a therapy modality. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#procedureoption) |
-| <span id="clinicalstrategy"></span>[`ClinicalStrategy`](#clinicalstrategy) | How the care team finds or reaches the treatment target, such as a mapping technique. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalstrategy) |
-| <span id="therapymodality"></span>[`TherapyModality`](#therapymodality) | The kind of therapy a procedure delivers, stated without naming a product. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#therapymodality) |
-| <span id="usesprocedureoption"></span>[`UsesProcedureOption`](#usesprocedureoption) | Connects a clinical workflow to an option it uses. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#usesprocedureoption) |
-| <span id="excludesprocedureoption"></span>[`ExcludesProcedureOption`](#excludesprocedureoption) | Connects two options that cannot be used together. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#excludesprocedureoption) |
+| <span id="clinicalinsight"></span>[`ClinicalInsight`](#clinicalinsight) | Abstract parent for what is said about a procedure as it is practised today. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalinsight) |
+| <span id="clinicalchallenge"></span>[`ClinicalChallenge`](#clinicalchallenge) | Something that is hard, slow or risky about the procedure today. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalchallenge) |
+| <span id="clinicalopportunity"></span>[`ClinicalOpportunity`](#clinicalopportunity) | Something about the procedure that could be better than it is today. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalopportunity) |
+
+### Relationships
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| <span id="clinicaltreatsindication"></span>[`ClinicalTreatsIndication`](#clinicaltreatsindication) | Links a procedure to an indication it treats. It is written as the procedure's `indications`. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltreatsindication) |
+| <span id="clinicaltargetsanatomy"></span>[`ClinicalTargetsAnatomy`](#clinicaltargetsanatomy) | Links a procedure to the anatomy it treats. It is written as the procedure's `targetAnatomy`. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltargetsanatomy) |
+| <span id="clinicalhasworkflow"></span>[`ClinicalHasWorkflow`](#clinicalhasworkflow) | Links a procedure to its clinical workflow. It is written as the procedure's `workflow`. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalhasworkflow) |
+| <span id="clinicalchecksendpoint"></span>[`ClinicalChecksEndpoint`](#clinicalchecksendpoint) | Connects the step that judges an endpoint to that endpoint. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalchecksendpoint) |
+| <span id="clinicalleadstoneed"></span>[`ClinicalLeadsToNeed`](#clinicalleadstoneed) | Connects a challenge or an opportunity to a need that answers it. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalleadstoneed) |
+
+### Relationship keywords
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| <span id="clinicaltreatsindicationmetadata"></span>[`ClinicalTreatsIndicationMetadata`](#clinicaltreatsindicationmetadata) | The keyword `#clinicalTreatsIndication` for a `ClinicalTreatsIndication` connection. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltreatsindicationmetadata) |
+| <span id="clinicaltargetsanatomymetadata"></span>[`ClinicalTargetsAnatomyMetadata`](#clinicaltargetsanatomymetadata) | The keyword `#clinicalTargetsAnatomy` for a `ClinicalTargetsAnatomy` connection. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltargetsanatomymetadata) |
+| <span id="clinicalhasworkflowmetadata"></span>[`ClinicalHasWorkflowMetadata`](#clinicalhasworkflowmetadata) | The keyword `#clinicalHasWorkflow` for a `ClinicalHasWorkflow` connection. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalhasworkflowmetadata) |
+| <span id="clinicalchecksendpointmetadata"></span>[`ClinicalChecksEndpointMetadata`](#clinicalchecksendpointmetadata) | The keyword `#clinicalChecksEndpoint` for a `ClinicalChecksEndpoint` connection. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalchecksendpointmetadata) |
+| <span id="clinicalleadstoneedmetadata"></span>[`ClinicalLeadsToNeedMetadata`](#clinicalleadstoneedmetadata) | The keyword `#clinicalLeadsToNeed` for a `ClinicalLeadsToNeed` connection. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalleadstoneedmetadata) |
 
 The [SysML reference](../../sysml-api/index.md) lists each definition’s direct and inherited features, including its parent types.
 <!-- element-reference:end -->
 
-Use the Clinical extension to say how an indication is treated. A procedure can also record a clinical objective, an anesthesia requirement and a controlled procedure code. Use cases, participants, scenarios, actions and resources already belong to the base Operational layer. The extension adds `ClinicalProcedureWorkflow`, with the strategies and therapy modalities a procedure can use. It also imports Anatomy so that procedure steps can refer to anatomical structures.
+Use the Clinical extension to describe a procedure: one way to treat an indication. Use cases, workflows, steps, participants and resources already belong to the base Operational layer. The extension adds `ClinicalProcedure`, which has a clinical workflow and says what the workflow alone does not: the indication, the target anatomy, the endpoint, and what is hard or could be better today. It imports Anatomy, so that a procedure and its steps can refer to anatomical structures.
 
 ## Import the extension
 
@@ -38,54 +58,81 @@ Use the public package `memo_extension_clinical`. Its source is in `extensions/c
 
 ## Describe the procedure
 
-Declare a `ClinicalProcedureWorkflow` for the procedure. Set `clinicalObjective` when it adds something to the use case, `anesthesiaRequirement` when it is known, and `procedureCode` when a controlled terminology applies. These are procedure details, not steps.
+A procedure is not a workflow. It *has* one. Declare a `ClinicalProcedure` and fill in what you know.
 
-Place an `OperativeScenario` inside the workflow for each path through the procedure. Declare its steps as `OperativeAction` usages and order them with native SysML succession. Use `ClinicalUseCase` for the indication being treated and `RealizesUseCase` to connect the procedure to it. One procedure can realize several use cases. These four types come from the [Operational layer](../operational.md).
+| Question | Write |
+| --- | --- |
+| What does it treat? | `indications`, each a `ClinicalIndication` |
+| Where in the body? | `targetAnatomy`, parts typed by your anatomy library |
+| How is it done? | `workflow`, a `ClinicalWorkflow` |
+| How does the team know it is done? | an owned `ClinicalEndpoint`, with its `criterion` |
+| What is hard today, and what could be better? | owned `ClinicalChallenge` and `ClinicalOpportunity` parts |
 
 ```sysml
-package clinical_assessment {
-    private import memo::*;
-    public import memo_extension_clinical::*;
+part reflux : ClinicalIndication;
 
-    part assessment : ClinicalProcedureWorkflow {
-        attribute :>> clinicalObjective = "Assess the patient's condition";
-        attribute :>> anesthesiaRequirement = "None";
-        action nominal : OperativeScenario {
-            action acquireReading : OperativeAction;
-            action assessReading : OperativeAction;
-            first acquireReading then assessReading;
-        }
+part assessment : ClinicalProcedure {
+    ref :>> indications = reflux;
+    ref :>> targetAnatomy = stomach;
+    ref :>> workflow = wfAssessment;
+    part acidMeasured : ClinicalEndpoint {
+        attribute :>> criterion = "Acid exposure is recorded for the planned time";
     }
 }
 ```
 
-The workflow stores the procedure information. The scenario stores the ordered actions. A different path through the same procedure can be another scenario in that workflow.
+Procedure and diagnosis codes go in `codes`, which every MEMO part has. Access and anesthesia are steps of the workflow. The use case is the one the workflow realizes.
+
+A challenge or an opportunity can lead to a need with `ClinicalLeadsToNeed`. The need then leads to requirements in the usual way.
 
 ## Reuse steps by composition
 
-Procedures often share most of their steps. Describe the shared steps once, in a `ClinicalWorkflow`, and let each procedure's scenario perform them with native `perform`. The procedure then adds only what differs. Do not copy the steps, and do not specialize one procedure from another.
+Procedures often share most of their steps. Write the shared steps once, in a `ClinicalWorkflow`. Give each procedure a workflow of its own whose scenario performs them with native `perform`, and add only what differs. Do not copy the steps, and do not specialize one procedure from another.
 
 ```sysml
-part sharedAssessment : ClinicalWorkflow {
-    action common : OperativeScenario {
+part shared : ClinicalWorkflow {
+    action steps : OperativeScenario {
         action prepare : OperativeAction;
         action assess : OperativeAction;
-        first prepare then assess;
     }
 }
 
-part screening : ClinicalProcedureWorkflow {
+part wfAssessment : ClinicalWorkflow {
     action nominal : OperativeScenario {
-        perform sharedAssessment.common.prepare;
-        perform sharedAssessment.common.assess;
+        perform shared.steps.prepare;
+        perform shared.steps.assess;
+        first prepare then assess;
     }
 }
 ```
 
+## State the alternatives of a step
+
+When a step can be done in ways that exclude each other, nest a native `variation` in it, with one `variant` for each way. The procedure's scenario performs the step and the variant it uses.
+
+```sysml
+action treat : OperativeAction {
+    variation action energy : OperativeAction {
+        variant action heat : OperativeAction;
+        variant action cold : OperativeAction;
+    }
+}
+```
+
+Techniques that can be used together are not alternatives. Write them as ordinary nested steps, and perform the ones the procedure uses.
+
+## Check the endpoint and go back
+
+Connect the step that judges the endpoint to it with `ClinicalChecksEndpoint`. Write what happens next with a native decision: end the case when the endpoint is met, and go back to an earlier step when it is not. A path that stops the case early is a scenario of its own, with `scenarioKind` set to `alternate`.
+
+## Open a step into a system's flow
+
+A clinical workflow names no system. An operational step that a system takes part in points up to the clinical step it details, with `#refinement`. The operational steps that refine one clinical step, in the order of their workflow, are that system's flow for it. An operational step the system performs opens in turn into a `FunctionalFlow`, or one function, with `perform`.
+
 ## Add resources and anatomy
 
-Use workflow-owned `WorkflowResource` parts for equipment, materials, information or space. An action's `instruments` references the resources used by that action. Use the base `User` type for people and native `perform` to assign an action to a participant.
+Use workflow-owned `WorkflowResource` parts for equipment, materials, information or space. An action's `instruments` lists the resources it uses, each a `Uses` link. In a clinical workflow these are generic kinds, such as a mapping catheter, and never a named product. Use the base `User` type for people and native `perform` to assign an action to a participant.
 
-The [Anatomy extension](anatomy.md) supplies the types used for anatomical targets. An action's `targets` references the relevant anatomical part. Selecting an anatomy library and assigning a target are separate steps: a selector is not itself an anatomical target.
+The [Anatomy extension](anatomy.md) supplies the types used for anatomical targets. A step's `targets` names the anatomy it acts on when it is the same for every procedure. A step shared by several procedures leaves it out, because the target is the procedure's `targetAnatomy`.
 
 Clinical evidence is a separate concern. The base `ClinicalEvaluation` type belongs to [Verification and validation](../verification-validation.md).

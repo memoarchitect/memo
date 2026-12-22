@@ -1,6 +1,6 @@
 # Lesson 1 · The setting
 
-[Series overview](index.md) · Next: [The goal](02-the-goal.md)
+[Series overview](index.md) · Next: [The use case](02-the-use-case.md)
 
 ## The idea
 
@@ -163,4 +163,4 @@ package pulse_oximeter_use {
 }
 ```
 
-Next: [Lesson 2 · The goal](02-the-goal.md)
+Next: [Lesson 2 · The use case](02-the-use-case.md)

@@ -37,7 +37,7 @@ The [SysML reference](../sysml-api/index.md) also lists relationship definitions
 
 Use the verification and validation model to specify an assessment and record its results. Define the target, method and acceptance criteria in a case. Record each execution separately so its observations and verdict remain associated with the tested item and configuration.
 
-Verification asks whether the specified obligations are met. Validation asks whether the user's goal is achieved in its intended context. Both need traceable evidence, but they can involve different targets, methods and participants.
+Verification asks whether the specified obligations are met. Validation asks whether the user achieves what they set out to do in its intended context. Both need traceable evidence, but they can involve different targets, methods and participants.
 
 
 ## Define the checking plan

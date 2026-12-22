@@ -26,10 +26,10 @@ package clinical_procedure_model {
     private import memo::*;
     public import memo_extension_clinical::*;
 
-    part closureWorkflow : ClinicalProcedureWorkflow;
+    part closure : ClinicalProcedure;
 }
 ```
 
-The example declares a clinical procedure workflow using the extension type. A public import also makes the imported members available to packages that import this package. In a MEMO project, the package that declares the model-method binding publicly imports the extensions selected for that model. A private import makes names visible only within the importing package.
+The example declares a clinical procedure using the extension type. A public import also makes the imported members available to packages that import this package. In a MEMO project, the package that declares the model-method binding publicly imports the extensions selected for that model. A private import makes names visible only within the importing package.
 
 The [SysML reference](../../sysml-api/index.md) includes extension definitions, direct features and inherited MEMO features. The source template is for authors who need to [create an extension](authoring.md); it adds no modeling definitions.

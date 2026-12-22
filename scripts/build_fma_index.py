@@ -2,12 +2,15 @@
 
     python3 -I scripts/build_fma_index.py <fma.owl>
 
+It adds the classes of extensions/anatomy/data/additions.json: structures FMA has no class
+for, each with an id of MEMO's own.
+
 fma.owl comes from the University of Washington's mirror of the release, not GitHub's
 large-file storage: http://purl.org/sig/ont/fma.owl, or fma.zip (11 MB) under
 http://sig.biostr.washington.edu/share/downloads/fma/release/5.1.0/.
 
 FMA 5.1.0 (University of Washington Structural Informatics Group, CC BY 4.0) is a
-frozen release, so this runs once per FMA version, not per build. It writes:
+frozen release, so this runs once per FMA version or change of the additions, not per build. It writes:
 
     extensions/anatomy/data/fma-index.json.gz
         every class under Anatomical entity: its SysML name, parent, home file,
@@ -63,6 +66,7 @@ transition true until use variant variation verification verify via view viewpoi
 """.split())
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+ADDITIONS = ROOT_DIR / "extensions/anatomy/data/additions.json"
 OUT_INDEX = ROOT_DIR / "extensions/anatomy/data/fma-index.json.gz"
 OUT_VOCAB = ROOT_DIR / "extensions/anatomy/src/vocabulary/memo_extension_anatomy_vocabulary.sysml"
 
@@ -132,8 +136,22 @@ def read_owl(path):
     return classes, props, version
 
 
+def read_additions(C, P):
+    """MEMO's own classes, in the shape read_owl gives. Every id they name must be FMA's or an addition's."""
+    added = json.loads(ADDITIONS.read_text())["classes"]
+    for c, a in added.items():
+        assert re.fullmatch(r"memo\d{4}", c), f"{c}: an addition's id is memo and four digits"
+        for t in [a["specializes"]] + [t for _, t in a["relations"]]:
+            assert t in C or t in added, f"{c} names {t}, which is no class"
+        for p, _ in a["relations"]:
+            assert p in P, f"{c} names relation {p}, which FMA does not have"
+    return {c: {"label": a["name"], "parents": [a["specializes"]], "rels": [tuple(r) for r in a["relations"]],
+                "def": a["definition"]} for c, a in added.items()}
+
+
 def main(owl_path):
     C, P, version = read_owl(owl_path)
+    C.update(read_additions(C, P))
 
     def p_ancestors(p):
         out, todo = [], list(P.get(p, {}).get("super", []))
@@ -262,7 +280,8 @@ def main(owl_path):
             "publisher": "University of Washington Structural Informatics Group",
             "iri": "http://purl.org/sig/ont/fma.owl",
             "licence": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/",
-            "modification": "Converted from OWL to SysML v2 by MEMO's anatomy extension.",
+            "modification": "Converted from OWL to SysML v2 by MEMO's anatomy extension. "
+                            "A class whose id starts with memo is MEMO's addition, not FMA's.",
         },
         "root": ROOT,
         # relation -> the abstract feature it subsets, whether it is composition, and the words a
@@ -299,6 +318,7 @@ def main(owl_path):
         "    private import memo_core_common::*;",
         "",
         "    abstract part def AnatomyEntity specializes MemoPart {",
+        '        @MemoIdentity { :>> label = "Anatomy entity"; }',
     ]
     for p in kept:
         sup = [q for q in P[p]["super"] if q in kept]

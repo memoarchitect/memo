@@ -566,7 +566,7 @@ action def UIAction specializes OperativeAction
 
 ### Inherited MEMO features
 
-??? info "Show 16 inherited features"
+??? info "Show 17 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -577,6 +577,7 @@ action def UIAction specializes OperativeAction
     | `criticality` | attribute | [`CriticalityKind`](../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`OperativeAction`](../../operational/activities/memo_activities.md#operativeaction) |
     | `taskGoal` | attribute | `String` | `1` | — | [`OperativeAction`](../../operational/activities/memo_activities.md#operativeaction) |
     | `expectedDuration` | attribute | `DurationValue` | `1` | — | [`OperativeAction`](../../operational/activities/memo_activities.md#operativeaction) |
+    | `expectedDifficulty` | attribute | [`DemandLevelKind`](../../operational/activities/memo_activities.md#demandlevelkind) | `0..1` | — | [`OperativeAction`](../../operational/activities/memo_activities.md#operativeaction) |
     | `plannedSuccessProbability` | attribute | [`ProbabilityValue`](../../operational/activities/memo_activities.md#probabilityvalue) | `0..1` | — | [`OperativeAction`](../../operational/activities/memo_activities.md#operativeaction) |
     | `instruments` | ref | [`MemoResource`](../../../core/common/memo_common.md#memoresource) | `0..*` | — | [`OperativeAction`](../../operational/activities/memo_activities.md#operativeaction) |
     | `targets` | ref | [`MemoPart`](../../../core/common/memo_common.md#memopart) | `0..*` | — | [`OperativeAction`](../../operational/activities/memo_activities.md#operativeaction) |
@@ -651,7 +652,7 @@ connection def CapturesScreen :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -663,6 +664,7 @@ connection def CapturesScreen :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -715,7 +717,7 @@ connection def NavigatesTo :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -727,6 +729,7 @@ connection def NavigatesTo :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -779,7 +782,7 @@ connection def ElementTriggersAction :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -791,6 +794,7 @@ connection def ElementTriggersAction :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -843,7 +847,7 @@ connection def FlowServesUseCase :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -855,6 +859,7 @@ connection def FlowServesUseCase :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -908,7 +913,7 @@ connection def ErrorAtElement :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 7 inherited features"
+??? info "Show 8 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -919,6 +924,7 @@ connection def ErrorAtElement :> MemoRelationship
     | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -972,7 +978,7 @@ connection def ControlImplementedBy :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 7 inherited features"
+??? info "Show 8 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -983,6 +989,7 @@ connection def ControlImplementedBy :> MemoRelationship
     | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 

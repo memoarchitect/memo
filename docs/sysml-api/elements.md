@@ -40,7 +40,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`ScenarioSuccess`](architecture/operational/rollups/memo_rollups.md#scenariosuccess) | Calculates planned scenario success by multiplying its actions' success probabilities. | `calc def` |
 | [`ScenarioWeight`](architecture/operational/rollups/memo_rollups.md#scenarioweight) | Returns one for a nominal scenario or the recorded likelihood for an alternate scenario. | `calc def` |
 | [`TaskDifficultyAssessment`](architecture/operational/activities/memo_activities.md#taskdifficultyassessment) | An assessment of how hard a task is for particular users in a stated environment. | `part def` |
-| [`UseCase`](architecture/operational/use_cases/memo_use_cases.md#usecase) (abstract) | The abstract base for a goal that a user or other participant wants to achieve. | `use case def` |
+| [`UseCase`](architecture/operational/use_cases/memo_use_cases.md#usecase) (abstract) | The abstract base for what a user or other participant wants to achieve. | `use case def` |
 | [`UseContext`](architecture/operational/context/use_context/memo_use_context.md#usecontext) | Where the device is used, which jurisdiction applies, and whether it connects to other systems. | `part def` |
 | [`UseEnvironment`](architecture/operational/context/use_context/memo_use_context.md#useenvironment) | Physical conditions during use, such as lighting, noise, temperature and movement. | `part def` |
 | [`User`](architecture/operational/context/actors/memo_actors.md#user) | A person who uses the device, with their role, training and user characteristics. | `part def` |
@@ -535,10 +535,12 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
-| [`ClinicalProcedureWorkflow`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalprocedureworkflow) | A clinical workflow that treats an indication. It realizes one or more clinical use cases, uses procedure options, and can record its objective, anesthesia requirement and procedure code. Its scenarios and actions use the base Operational types. | `part def` |
-| [`ClinicalStrategy`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalstrategy) | How the care team finds or reaches the treatment target, such as a mapping technique. | `part def` |
-| [`ProcedureOption`](extensions/clinical/src/procedures/memo_clinical_procedures.md#procedureoption) (abstract) | Abstract parent for a reusable choice a procedure makes, such as a strategy or a therapy modality. | `part def` |
-| [`TherapyModality`](extensions/clinical/src/procedures/memo_clinical_procedures.md#therapymodality) | The kind of therapy a procedure delivers, stated without naming a product. | `part def` |
+| [`ClinicalChallenge`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalchallenge) | Something that is hard, slow or risky about the procedure today. | `part def` |
+| [`ClinicalEndpoint`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalendpoint) | The result that says the treatment is complete, with the criterion it is judged by. | `part def` |
+| [`ClinicalIndication`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalindication) | The condition that is the reason for a procedure. The coded diagnosis goes in `codes`. | `part def` |
+| [`ClinicalInsight`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalinsight) (abstract) | Abstract parent for what is said about a procedure as it is practised today. | `part def` |
+| [`ClinicalOpportunity`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalopportunity) | Something about the procedure that could be better than it is today. | `part def` |
+| [`ClinicalProcedure`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalprocedure) | One way to treat an indication. It has a clinical workflow, and states its indications, target anatomy, endpoints, challenges and opportunities. It names no product. | `part def` |
 
 
 ### Anatomy

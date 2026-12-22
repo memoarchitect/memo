@@ -14,7 +14,6 @@ package memo_assurance_requirements_needs {
     // elements. Assurance may depend on architecture; the reverse may not.
     private import memo_architecture_operational_context_actors::*;
     private import memo_architecture_operational_context_use_context::*;
-    private import memo_architecture_operational_workflows::*;
 
     // The kind of need. Was a subclass branch (StakeholderNeed / UserNeed /
     // ClinicalUserNeed / PatientUserNeed / BusinessNeed / ServiceNeed /
@@ -51,15 +50,30 @@ package memo_assurance_requirements_needs {
         // carries the care setting, environment and jurisdiction that an
         // `operationalContextReference` string could only describe.
         ref useContext : UseContext[0..1];
-        // The body of work the need arises in: its workflow, the analysis of
-        // that work (IEC 62366-1 5.1). The need points at the workflow, never
-        // the reverse, so a workflow's needs are found upstream of it.
-        ref workflow : Workflow[0..1];
+        // Where in the work the need arises: the step when it is about one step,
+        // the scenario or the workflow (IEC 62366-1 5.1) when it is about the
+        // whole of it. The need points at the work, never the reverse, so the
+        // needs of a step or a workflow are found upstream of it.
+        ref arisesIn : MemoElement[0..*];
         // Whether current practice meets the need. False is an unmet need, the
         // gap a device is for; unset is not yet assessed.
         attribute metByCurrentPractice : Boolean[0..1];
         // design-control need (ISO 13485 design input)
         attribute sourceFolder : String;
+    }
+
+    connection def ArisesIn :> MemoRelationship {
+        @MemoIdentity { :>> label = "Arises in"; }
+        attribute :>> isTrace = true;
+        attribute :>> statedBy = "arisesIn";
+        end arisingNeed : Need :>> source;
+        end work : MemoElement :>> target;
+    }
+    abstract connection arisesInLinks : ArisesIn[*];
+    metadata def <arisesIn> ArisesInMetadata :> SemanticMetadata {
+        :> annotatedElement : SysML::ConnectionDefinition;
+        :> annotatedElement : SysML::ConnectionUsage;
+        :>> baseType = arisesInLinks meta SysML::Usage;
     }
 
     // Whose need this is. The holder is a modelled participant — a User, with

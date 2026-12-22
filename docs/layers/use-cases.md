@@ -9,7 +9,7 @@
 
 *What are those people trying to achieve?*
 
-The use case states the therapy goal and its success conditions. The workflows and scenarios describe how that goal is pursued under nominal, alternate and recovery conditions.
+The use case states what the therapy must achieve and its success conditions. The workflows and scenarios describe how that use case is pursued under nominal, alternate and recovery conditions.
 
 ## Starting information
 
@@ -36,10 +36,10 @@ boluses, but the therapy is programmed, started, and supervised clinically.
 Later layers may therefore assume a trained operator for configuration, and may
 not assume one for bolus requests.
 
-**The goal statement bounds success.** `UC-001` succeeds when the patient
+**The statement bounds success.** `UC-001` succeeds when the patient
 receives prescribed analgesia *without exceeding dose, lockout, or safety
 limits*. Pain relief alone does not establish success.
-The primary goal includes safe dose limits, so lockout logic is part of that goal rather than an extra safety feature.
+The primary use case includes safe dose limits, so lockout logic is part of it rather than an extra safety feature.
 
 ## Records in the model
 
@@ -73,16 +73,16 @@ something to attach to.
 
 ## Why one use case and not twelve
 
-GPCA groups programming, reservoir changes, alarm response and log review within the therapy work. Its workflows and scenarios describe those activities in context. The case study uses one therapy goal to examine the relationships between them.
+GPCA groups programming, reservoir changes, alarm response and log review within the therapy work. Its workflows and scenarios describe those activities in context. The case study uses one therapy use case to examine the relationships between them.
 
-This is a scope choice for the example. Another project may define separate goals for therapy, servicing or other work. Use a distinct use case when the goal and success conditions warrant separate analysis; do not derive the choice from the number of UI interactions.
+This is a scope choice for the example. Another project may define separate use cases for therapy, servicing or other work. Use a distinct use case when the purpose and success conditions warrant separate analysis; do not derive the choice from the number of UI interactions.
 
 ## Links to the next chapter
 
-The workflow-and-scenario chapter takes `UC-001` and asks how the goal is
+The workflow-and-scenario chapter takes `UC-001` and asks how the use case is
 actually pursued, including the ways it goes wrong. It inherits:
 
-- the goal statement, as the criterion for a nominal path;
+- the use case's statement, as the criterion for a nominal path;
 - the success outcome, as the condition an exception path fails to reach;
 - `actorNurse` as operator and `actorPatient` as bolus requester, which
   determines who acts at each step;

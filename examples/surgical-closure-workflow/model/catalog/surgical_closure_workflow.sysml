@@ -84,20 +84,25 @@ package memo_examples_surgical_closure_workflow {
     action actExtractSpecimenAndClose : OperativeAction { @MemoIdentity { :>> providedId = "LSG-ACT-006"; :>> label = "Extract specimen and close ports"; } }
     action actHandover : OperativeAction { @MemoIdentity { :>> providedId = "LSG-ACT-007"; :>> label = "Complete postoperative handover"; } }
 
-    // Independent choices for this example, reusable in other procedures.
-    part laparoscopicApproach : ClinicalStrategy {
-        @MemoIdentity { :>> label = "Laparoscopic approach"; }
+    // --8<-- [start:procedure]
+    part severeObesity : ClinicalIndication {
+        @MemoIdentity { :>> label = "Severe obesity"; }
     }
-    part mechanicalClosure : TherapyModality {
-        @MemoIdentity { :>> label = "Mechanical closure"; }
+    part laparoscopicSleeveGastrectomy : ClinicalProcedure {
+        @MemoIdentity { :>> label = "Laparoscopic sleeve gastrectomy"; }
+        ref :>> indications = severeObesity;
+        ref :>> workflow = wfSleeveGastrectomy;
+        part intactStapleLine : ClinicalEndpoint {
+            @MemoIdentity { :>> label = "Intact staple line"; }
+            attribute :>> criterion = "no bleeding and no leak along the staple line";
+        }
     }
-    connection : UsesProcedureOption connect wfSleeveGastrectomy to laparoscopicApproach;
-    connection : UsesProcedureOption connect wfSleeveGastrectomy to mechanicalClosure;
+    connection : ClinicalChecksEndpoint connect actAssessStapleLine to laparoscopicSleeveGastrectomy.intactStapleLine;
+    // --8<-- [end:procedure]
 
     // --8<-- [start:workflow]
-    part wfSleeveGastrectomy : ClinicalProcedureWorkflow {
+    part wfSleeveGastrectomy : ClinicalWorkflow {
         @MemoIdentity { :>> providedId = "LSG-WF-001"; :>> label = "Laparoscopic sleeve gastrectomy workflow"; }
-        attribute :>> clinicalObjective = "create a gastric sleeve after controlled mobilisation and staple-line assessment";
         action scNominalSleeveProcedure : OperativeScenario {
             @MemoIdentity { :>> providedId = "LSG-SC-001"; :>> label = "Nominal sleeve gastrectomy"; }
             attribute :>> postCondition = "staple line assessed; postoperative handover complete";

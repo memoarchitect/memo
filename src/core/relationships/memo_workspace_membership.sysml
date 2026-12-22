@@ -63,6 +63,10 @@ package memo_core_relationships_workspace_membership {
     part membershipInLayer : WorkspaceMembershipEntry { attribute :>> relation = "inLayer"; attribute :>> direction = WorkspaceMembershipKind::targetFollowsSource; }
     // Neither: allowed-to-use is a layering contract between peer layers.
     part membershipAllowedToUse : WorkspaceMembershipEntry { attribute :>> relation = "allowedToUse"; attribute :>> direction = WorkspaceMembershipKind::neither; }
+    // Neither: an instrument is shared by the steps that use it, and says nothing about where they are placed.
+    part membershipUses : WorkspaceMembershipEntry { attribute :>> relation = "uses"; attribute :>> direction = WorkspaceMembershipKind::neither; }
+    // Neither: what a step acts on, the patient's anatomy included, is shared by the steps that act on it.
+    part membershipActsOn : WorkspaceMembershipEntry { attribute :>> relation = "actsOn"; attribute :>> direction = WorkspaceMembershipKind::neither; }
     // A difficulty assessment follows its task.
     part membershipAssessesDifficulty : WorkspaceMembershipEntry { attribute :>> relation = "assessesDifficulty"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
     // Neither: a governing rule or standard applies to many elements and is placed by none.
@@ -147,6 +151,8 @@ package memo_core_relationships_workspace_membership {
     part membershipEvaluatesTask : WorkspaceMembershipEntry { attribute :>> relation = "evaluatesTask"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
     // A usability test follows the element or task it tests.
     part membershipTestedByUsability : WorkspaceMembershipEntry { attribute :>> relation = "testedByUsability"; attribute :>> direction = WorkspaceMembershipKind::targetFollowsSource; }
+    // Neither: a need of the care team arises in work that several systems share.
+    part membershipArisesIn : WorkspaceMembershipEntry { attribute :>> relation = "arisesIn"; attribute :>> direction = WorkspaceMembershipKind::neither; }
     // Neither: a need and its holder are each placed on their own.
     part membershipHeldBy : WorkspaceMembershipEntry { attribute :>> relation = "heldBy"; attribute :>> direction = WorkspaceMembershipKind::neither; }
     // An effect follows its cause.
@@ -173,8 +179,8 @@ package memo_core_relationships_workspace_membership {
     part membershipScopedTo : WorkspaceMembershipEntry { attribute :>> relation = "scopedTo"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
     // A harm follows the hazardous situation that leads to it.
     part membershipLeadsToHarm : WorkspaceMembershipEntry { attribute :>> relation = "leadsToHarm"; attribute :>> direction = WorkspaceMembershipKind::targetFollowsSource; }
-    // Neither: a scenario illustrates a hazard without being part of it.
-    part membershipHazardRelatedScenario : WorkspaceMembershipEntry { attribute :>> relation = "hazardRelatedScenario"; attribute :>> direction = WorkspaceMembershipKind::neither; }
+    // Neither: a step or scenario shows where a hazard arises without being part of it.
+    part membershipHazardArisesIn : WorkspaceMembershipEntry { attribute :>> relation = "hazardArisesIn"; attribute :>> direction = WorkspaceMembershipKind::neither; }
     // Neither: a risk matrix is shared by every risk assessed against it.
     part membershipAssessedAgainst : WorkspaceMembershipEntry { attribute :>> relation = "assessedAgainst"; attribute :>> direction = WorkspaceMembershipKind::neither; }
     // A risk estimate follows the risk element it is for.

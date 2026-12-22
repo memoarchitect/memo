@@ -25,8 +25,8 @@ Safety and risk · [Read the guide](../../../ontology/safety-risk.md)
 - [`TracesRiskMetadata`](#tracesriskmetadata)
 - [`LeadsToHarm`](#leadstoharm)
 - [`LeadsToHarmMetadata`](#leadstoharmmetadata)
-- [`HazardRelatedScenario`](#hazardrelatedscenario)
-- [`HazardRelatedScenarioMetadata`](#hazardrelatedscenariometadata)
+- [`HazardArisesIn`](#hazardarisesin)
+- [`HazardArisesInMetadata`](#hazardarisesinmetadata)
 - [`AssessedAgainst`](#assessedagainst)
 - [`AssessedAgainstMetadata`](#assessedagainstmetadata)
 - [`EstimatedFor`](#estimatedfor)
@@ -678,7 +678,7 @@ connection def TracesRisk :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 7 inherited features"
+??? info "Show 8 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -689,6 +689,7 @@ connection def TracesRisk :> MemoRelationship
     | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -742,7 +743,7 @@ connection def LeadsToHarm :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -754,6 +755,7 @@ connection def LeadsToHarm :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -779,14 +781,14 @@ metadata def <leadsToHarm> LeadsToHarmMetadata :> SemanticMetadata
 
 
 
-## HazardRelatedScenario
+## HazardArisesIn
 
-Typed relationship from `RiskItem` to `OperativeScenario`.
+Typed relationship from `RiskItem` to `MemoAction`.
 
 
 
 ```sysml
-connection def HazardRelatedScenario :> MemoRelationship
+connection def HazardArisesIn :> MemoRelationship
 ```
 
 | Property | Value |
@@ -801,13 +803,13 @@ connection def HazardRelatedScenario :> MemoRelationship
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `isTrace` | attribute | `Boolean` | `1` | `true` | [`HazardRelatedScenario`](memo_risk.md#hazardrelatedscenario) |
-| `hazard` | end | [`RiskItem`](memo_risk.md#riskitem) | `1` | — | [`HazardRelatedScenario`](memo_risk.md#hazardrelatedscenario) |
-| `scenario` | end | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) | `1` | — | [`HazardRelatedScenario`](memo_risk.md#hazardrelatedscenario) |
+| `isTrace` | attribute | `Boolean` | `1` | `true` | [`HazardArisesIn`](memo_risk.md#hazardarisesin) |
+| `hazard` | end | [`RiskItem`](memo_risk.md#riskitem) | `1` | — | [`HazardArisesIn`](memo_risk.md#hazardarisesin) |
+| `hazardousAction` | end | [`MemoAction`](../../core/common/memo_common.md#memoaction) | `1` | — | [`HazardArisesIn`](memo_risk.md#hazardarisesin) |
 
 ### Inherited MEMO features
 
-??? info "Show 7 inherited features"
+??? info "Show 8 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -818,17 +820,18 @@ connection def HazardRelatedScenario :> MemoRelationship
     | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
-## HazardRelatedScenarioMetadata
+## HazardArisesInMetadata
 
-Hazard related scenario metadata definition specializing `SemanticMetadata`.
+Hazard arises in metadata definition specializing `SemanticMetadata`.
 
 
 
 ```sysml
-metadata def <hazardRelatedScenario> HazardRelatedScenarioMetadata :> SemanticMetadata
+metadata def <hazardArisesIn> HazardArisesInMetadata :> SemanticMetadata
 ```
 
 | Property | Value |
@@ -870,7 +873,7 @@ connection def AssessedAgainst :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -882,6 +885,7 @@ connection def AssessedAgainst :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -934,7 +938,7 @@ connection def EstimatedFor :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -946,6 +950,7 @@ connection def EstimatedFor :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -998,7 +1003,7 @@ connection def ReducedBy :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1010,6 +1015,7 @@ connection def ReducedBy :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1062,7 +1068,7 @@ connection def EvaluatedIn :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1074,6 +1080,7 @@ connection def EvaluatedIn :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1156,7 +1163,7 @@ connection def Mitigates :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 7 inherited features"
+??? info "Show 8 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1167,6 +1174,7 @@ connection def Mitigates :> MemoRelationship
     | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1219,7 +1227,7 @@ connection def WeighedAgainst :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1231,6 +1239,7 @@ connection def WeighedAgainst :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1272,7 +1281,6 @@ Public namespace: `memo::assurance::safety_risk`. Declared packages: `memo_assur
     | private | `memo_core_common::*` |
     | private | `memo_core_enumerations::*` |
     | private | `memo_assurance_requirements::*` |
-    | private | `memo_architecture_operational_scenarios::*` |
 
 ??? code "assurance/safety_risk/memo_risk.sysml"
 
@@ -1285,9 +1293,6 @@ Public namespace: `memo::assurance::safety_risk`. Declared packages: `memo_assur
         private import memo_core_common::*;
         private import memo_core_enumerations::*;
         private import memo_assurance_requirements::*;
-        // For HazardRelatedScenario below. Assurance may depend on architecture;
-        // the reverse is not allowed.
-        private import memo_architecture_operational_scenarios::*;
 
         // ISO 14971 / IEC 62366-1 risk-analysis input. A model element so hazards,
         // scenarios, requirements, and DHF records can trace to the foreseeable
@@ -1446,21 +1451,22 @@ Public namespace: `memo::assurance::safety_risk`. Declared packages: `memo_assur
             :> annotatedElement : SysML::ConnectionUsage;
             :>> baseType = leadsToHarmLinks meta SysML::Usage;
         }
-        // IEC 62366-1 3.9's hazard-related use scenario: the scenario a hazard can
-        // arise in. It is declared HERE because assurance may depend on
-        // architecture, and the scenario package cannot see `Hazard`. On this side
-        // both ends are visible.
-        connection def HazardRelatedScenario :> MemoRelationship {
-            @MemoIdentity { :>> label = "Hazard related scenario"; }
+        // Where in the work a hazard can arise: the step, or the scenario when it is
+        // the order of the steps that causes it (IEC 62366-1 3.9's hazard-related use
+        // scenario). The hazards of a scenario are its own and its steps'. The target
+        // is any action, so a step of a clinical, operational or functional flow. It is
+        // declared HERE because assurance may depend on architecture and not the reverse.
+        connection def HazardArisesIn :> MemoRelationship {
+            @MemoIdentity { :>> label = "Hazard arises in"; }
             attribute :>> isTrace = true;
             end hazard : RiskItem :>> source;
-            end scenario : OperativeScenario :>> target;
+            end hazardousAction : MemoAction :>> target;
         }
-        abstract connection hazardRelatedScenarioLinks : HazardRelatedScenario[*];
-        metadata def <hazardRelatedScenario> HazardRelatedScenarioMetadata :> SemanticMetadata {
+        abstract connection hazardArisesInLinks : HazardArisesIn[*];
+        metadata def <hazardArisesIn> HazardArisesInMetadata :> SemanticMetadata {
             :> annotatedElement : SysML::ConnectionDefinition;
             :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = hazardRelatedScenarioLinks meta SysML::Usage;
+            :>> baseType = hazardArisesInLinks meta SysML::Usage;
         }
         connection def AssessedAgainst :> MemoRelationship {
             @MemoIdentity { :>> label = "Assessed against"; }

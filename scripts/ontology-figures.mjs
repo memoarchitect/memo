@@ -108,7 +108,7 @@ export const LAYER_FIGURES = [
     title: 'Operational layer',
     steps: [
       {
-        title: 'The work: a goal, the workflow that realises it, its scenarios, their actions',
+        title: 'The work: a use case, the workflow that realises it, its scenarios, their actions',
         nodes: [
           { id: 'uc', type: 'UseCase', col: 2, row: 0 },
           { id: 'wf', type: 'Workflow', col: 2, row: 1 },
@@ -122,7 +122,7 @@ export const LAYER_FIGURES = [
         ],
       },
       {
-        title: 'Who and why: the users, the need behind the goal, the intended use',
+        title: 'Who and why: the users, the need behind the use case, the intended use',
         nodes: [
           { id: 'user', type: 'User', col: 3, row: 2 },
           { id: 'need', type: 'Need', col: 3, row: 0 },
@@ -628,7 +628,7 @@ export const LAYER_FIGURES = [
     title: 'Assurance disciplines',
     steps: [
       {
-        title: 'Requirements: a need motivates the goal and drives the requirements the design satisfies',
+        title: 'Requirements: a need motivates the use case and drives the requirements the design satisfies',
         nodes: [
           { id: 'uc', type: 'UseCase', col: 0, row: 0 },
           { id: 'fn', type: 'SystemFunction', col: 1, row: 0 },

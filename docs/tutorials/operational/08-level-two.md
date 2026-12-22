@@ -104,7 +104,7 @@ use case ucSpotCheckWithOximeter : OperationalUseCase {
 ```
 
 - **Notation.** A use case usage, as in lesson 2.
-- **What it says.** The same goal, pursued with the oximeter.
+- **What it says.** The same use case, pursued with the oximeter.
 - **Why.** `OperationalUseCase` is level 2. It names a product, so it may carry numbers.
 
 ```sysml

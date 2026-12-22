@@ -138,6 +138,15 @@ export function apiDefinitionFacts(api: ApiModel, definition: ApiElement): { att
     return { attributes: builder.attributesOf(definition), doc: builder.docOf(definition) };
 }
 
+/** The elements a value names, each as its path of features: one for a reference or a chain, several for a sequence. */
+function valueSteps(api: ApiModel, value: ApiValue | undefined): ApiElement[][] {
+    if (!value) return [];
+    if (value.kind === 'reference') return [[api.resolve(value.qualifiedName)].filter(Boolean) as ApiElement[]];
+    if (value.kind === 'chain') return [value.steps.map(q => api.resolve(q)).filter(Boolean) as ApiElement[]];
+    if (value.kind === 'sequence') return value.items.flatMap(item => valueSteps(api, item));
+    return [];
+}
+
 class ElementBuilder {
     readonly elements = new ElementIndex();
     readonly relationships: MemoRelationship[] = [];
@@ -347,7 +356,7 @@ class ElementBuilder {
         const shortName = this.api.name(usage['@id'])!;
         const id = qualifiedId(shortName, packageName, ownerId);
         const typeName = this.typeName(usage);
-        const resolved = typeName ? this.resolveKind(typeName) : undefined;
+        const resolved = typeName ? this.resolveKind(this.libraryKindOf(usage) ?? typeName) : undefined;
         const attributes = this.attributes(usage);
         if (typeName) attributes.usageType = typeName;
         // Read from the handoff's own flag: SysIDE also sets `isAbstract` on a variation and OpenSysML does not.
@@ -943,6 +952,7 @@ class ElementBuilder {
         }
         for (const c of scoped(['AllocationUsage'], 'package')) this.allocation(c.node, c.packageName);
         this.nativeTraces(project);
+        this.statedByFeature(project);
         this.composition();
         this.settleAnonymousIds();
     }
@@ -1452,6 +1462,41 @@ class ElementBuilder {
     }
 
     /**
+     * Relations a reference feature states (`statedBy` on the connection def): `ref :>> instruments =
+     * (catheter, sheath);` in a step is one `uses` edge to each. The ends are the ontology's, so a listed
+     * element that does not conform to the target end (a person listed for the cost) makes no edge.
+     */
+    private statedByFeature(project: ApiElement[]): void {
+        const relations = (this.registries?.relationshipRegistry?.entries() ?? []).filter(relation => relation.statedBy);
+        if (relations.length === 0) return;
+        const conforms = (feature: ApiElement, type: string | undefined, seen = new Set<string>()): boolean => {
+            if (!type) return true;
+            if (seen.has(feature['@id'])) return false;
+            seen.add(feature['@id']);
+            return specializesByName(this.api, feature, type)
+                || this.api.types(feature['@id']).some(t => this.api.name(t['@id']) === type || specializesByName(this.api, t, type))
+                || [...this.api.redefined(feature['@id']), ...this.api.subsetted(feature['@id'])].some(general => conforms(general, type, seen));
+        };
+        for (const node of project) {
+            const name = this.api.name(node['@id']);
+            const relation = name ? relations.find(candidate => candidate.statedBy === name) : undefined;
+            const [sourceEnd, targetEnd] = relation?.ends ?? [];
+            const owner = relation ? this.api.owner(node['@id']) : undefined;
+            const sourceId = owner ? this.nearestElement(node) : undefined;
+            if (!relation || !sourceEnd || !targetEnd || !owner || !sourceId || !conforms(owner, sourceEnd.type)) continue;
+            for (const steps of valueSteps(this.api, this.api.value(node['@id']))) {
+                const last = steps.at(-1);
+                if (!last || !conforms(last, targetEnd.type)) continue;
+                const targetId = this.endpoint(steps, { packageName: this.packageOf(node) }, { throughTypes: true }).id;
+                if (targetId) this.relationships.push({
+                    id: this.nextId(), type: relation.name, sourceId, sourceEnd: sourceEnd.name,
+                    targetId, targetEnd: targetEnd.name, file: this.file(node),
+                });
+            }
+        }
+    }
+
+    /**
      * The action a `perform` declares in place. `perform action n : T;` has no
      * reference subsetting (SysML-textual-bnf.kebnf:952-955, the second
      * alternative of PerformActionUsageDeclaration), so the usage is itself the
@@ -1476,13 +1521,7 @@ class ElementBuilder {
     /** `satisfy`, `verify`, `perform`, subjects, actors, dependencies, variants, constraints. */
     private nativeTraces(project: ApiElement[]): void {
         const endpointOf = (steps: ApiElement[], node: ApiElement) => this.endpoint(steps, { packageName: this.packageOf(node) }, { throughTypes: true }).id;
-        const valueSteps = (value: ApiValue | undefined): ApiElement[][] => {
-            if (!value) return [];
-            if (value.kind === 'reference') return [[this.api.resolve(value.qualifiedName)].filter(Boolean) as ApiElement[]];
-            if (value.kind === 'chain') return [value.steps.map(q => this.api.resolve(q)).filter(Boolean) as ApiElement[]];
-            if (value.kind === 'sequence') return value.items.flatMap(valueSteps);
-            return [];
-        };
+        const valuesOf = (value: ApiValue | undefined) => valueSteps(this.api, value);
         for (const node of project) {
             const type = node['@type'];
             const file = this.file(node);
@@ -1491,7 +1530,7 @@ class ElementBuilder {
                 const requirement = endpointOf(this.steps(this.api.referenced(node['@id'])[0] && this.api.related(node['@id'], ['ReferenceSubsetting'], 'referencedFeature')[0]), node);
                 const subject = this.api.ownedRelationships(node['@id']).find(r => r['@type'] === 'SubjectMembership');
                 const subjectFeature = subject ? this.api.element(((subject.ownedRelatedElement as { '@id': string }[] | undefined) ?? [])[0]?.['@id'] ?? '') : undefined;
-                const by = subjectFeature ? valueSteps(this.api.value(subjectFeature['@id']))[0] : undefined;
+                const by = subjectFeature ? valuesOf(this.api.value(subjectFeature['@id']))[0] : undefined;
                 const satisfying = by ? endpointOf(by, node) : undefined;
                 if (requirement && satisfying) this.native('satisfiedBy', requirement, satisfying, file, this.metadata(node), node);
             } else if (type === 'RequirementVerificationMembership') {
@@ -1539,7 +1578,7 @@ class ElementBuilder {
                 if (!ownerNode || !ownerId || !this.elements.has(ownerId)) continue; // a satisfy's subject, say
                 const subject = this.api.element(((node.ownedRelatedElement as { '@id': string }[] | undefined) ?? [])[0]?.['@id'] ?? '');
                 if (!subject) continue;
-                const bound = [...valueSteps(this.api.value(subject['@id'])),
+                const bound = [...valuesOf(this.api.value(subject['@id'])),
                     ...this.api.subsetted(subject['@id']).map(f => this.steps(f)),
                     ...this.api.related(subject['@id'], ['ReferenceSubsetting'], 'referencedFeature').map(f => this.steps(f))];
                 // A requirement and a use case are ABOUT their subject; a
@@ -1569,7 +1608,7 @@ class ElementBuilder {
                 }
             } else if (type === 'ActorMembership') {
                 const actor = this.api.element(((node.ownedRelatedElement as { '@id': string }[] | undefined) ?? [])[0]?.['@id'] ?? '');
-                const bound = actor ? valueSteps(this.api.value(actor['@id']))[0] : undefined;
+                const bound = actor ? valuesOf(this.api.value(actor['@id']))[0] : undefined;
                 const owner = this.nearestElement(node);
                 const source = bound ? endpointOf(bound, node) : undefined;
                 if (source && owner) this.native('participatesIn', source, owner, file);
@@ -1767,6 +1806,26 @@ class ElementBuilder {
     private packageNameOf(node: ApiElement): string | undefined {
         for (let current = this.api.owner(node['@id']); current; current = this.api.owner(current['@id'])) {
             if (current['@type'] === 'Package' || current['@type'] === 'LibraryPackage') return this.api.qualifiedName(current['@id']);
+        }
+        return undefined;
+    }
+
+    /**
+     * The ontology kind of a usage typed by a definition of a library that is no part of the ontology (an anatomy
+     * generated from FMA): the nearest kind that definition specializes, as for a definition of the project's own.
+     */
+    private libraryKindOf(usage: ApiElement): string | undefined {
+        const registry = this.registries?.kindRegistry;
+        const type = this.api.types(usage['@id'])[0];
+        const name = type ? this.api.name(type['@id']) : undefined;
+        if (!registry || !type || !name || registry.getKind(name) || this.api.source(type['@id'])?.role !== 'library') return undefined;
+        const seen = new Set<string>();
+        for (let level = [type]; level.length > 0; level = level.flatMap(at => this.api.superclassifiers(at['@id']))) {
+            for (const at of level) {
+                const kind = this.api.name(at['@id']);
+                if (kind && registry.getKind(kind)) return kind;
+            }
+            level = level.filter(at => !seen.has(at['@id']) && seen.add(at['@id']));
         }
         return undefined;
     }

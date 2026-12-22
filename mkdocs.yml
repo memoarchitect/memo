@@ -328,7 +328,7 @@ nav:
           - Model the use, step by step:
               - tutorials/operational/index.md
               - "1 · The setting": tutorials/operational/01-the-setting.md
-              - "2 · The goal": tutorials/operational/02-the-goal.md
+              - "2 · The use case": tutorials/operational/02-the-use-case.md
               - "3 · The steps, defined once": tutorials/operational/03-the-steps.md
               - "4 · The workflow": tutorials/operational/04-the-workflow.md
               - "5 · The nominal scenario": tutorials/operational/05-the-nominal-scenario.md

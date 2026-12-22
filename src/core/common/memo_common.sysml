@@ -23,7 +23,7 @@
 // resource: what an hour of its capacity costs (staff pay, or an instrument's purchase,
 // service and practical capacity) and what one use costs (a consumable). The activity
 // that uses the resource supplies the time. Both are money in the project's one currency
-// (memo_core_stdlib_money) and, by the principle that level 1 carries no numbers, are set
+// (memo_core_stdlib_money) and, because a cost belongs to one variant, are set
 // per variant on level 2.
 //
 // What remains on a base is domain semantics — `status`, and whatever that
@@ -285,7 +285,7 @@ package memo_core_common {
         attribute codes : TerminologyCode[0..*];
     }
 
-    // Use-case foundation. The domain UseCase adds its goal and actor
+    // Use-case foundation. The domain UseCase adds its statement and actor
     // references; identity is `@MemoIdentity`, as everywhere else.
     abstract use case def MemoUseCase specializes MemoElement {
         @MemoIdentity { :>> label = "MEMO use case"; }
@@ -317,7 +317,7 @@ package memo_core_common {
         attribute acceptanceCriteria : String;
     }
 
-    // Top-level goal a system or operation exists to fulfil, with its success
+    // Top-level purpose a system or operation exists to fulfil, with its success
     // criteria and context. Domain layers specialize it; the medical-device
     // intended use (memo_architecture_operational_structure::IntendedUse) is a
     // MemoMission. It is a `requirement def` because a mission is the top

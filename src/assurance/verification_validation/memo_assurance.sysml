@@ -75,7 +75,7 @@ package memo_assurance_verification_validation {
         attribute acceptanceCriteria : String;
         attribute clinicalContext : String;
     }
-    // Operational validation confirms the user's goal is achieved in the use
+    // Operational validation confirms that what the user wants to do is achieved in the use
     // environment: ValidationCase validates a UseCase. Safety-critical
     // functions must trace to verification (rules/coverage). `ExecutesScenario`
     // is native `perform`: OperativeScenario is an `action def`, so write

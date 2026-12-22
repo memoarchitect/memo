@@ -207,7 +207,7 @@ connection def PerformsStep :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -219,6 +219,7 @@ connection def PerformsStep :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -382,7 +383,7 @@ Public namespace: `memo::assurance::verification_validation`. Declared packages:
             attribute acceptanceCriteria : String;
             attribute clinicalContext : String;
         }
-        // Operational validation confirms the user's goal is achieved in the use
+        // Operational validation confirms that what the user wants to do is achieved in the use
         // environment: ValidationCase validates a UseCase. Safety-critical
         // functions must trace to verification (rules/coverage). `ExecutesScenario`
         // is native `perform`: OperativeScenario is an `action def`, so write

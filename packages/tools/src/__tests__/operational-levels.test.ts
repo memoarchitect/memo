@@ -139,9 +139,30 @@ describe.runIf(compilerConfigured && examplesPresent)('operational level rules (
         await withExample(seeded(text), project => expect(findings(project)).toContain('CR-ONT-103:wfL1'));
     }, 180_000);
 
-    it('094 flags a level-1 step that carries a planned number', async () => {
-        const text = levels(t => t.replace('action stepPouch : OperativeAction;', 'action stepPouch : OperativeAction { attribute :>> expectedDuration = 30 [min]; }'));
-        await withExample(seeded(text), project => expect(findings(project)).toEqual(['CR-ONT-094:stepPouch']));
+    it('094 flags a level-1 step that carries a success probability, and lets it state time and difficulty', async () => {
+        const step = (body: string) => levels(t => t.replace('action stepPouch : OperativeAction;', `action stepPouch : OperativeAction { ${body} }`));
+        await withExample(seeded(step('attribute :>> plannedSuccessProbability = 0.9 [one];')), project =>
+            expect(findings(project)).toEqual(['CR-ONT-094:stepPouch']));
+        await withExample(seeded(step('attribute :>> expectedDuration = 30 [min]; attribute :>> expectedDifficulty = DemandLevelKind::high;')), project => {
+            expect(findings(project)).toEqual([]);
+            const found = [...project.model.elements.values()].find(e => e.name === 'stepPouch')!;
+            expect(found.attributes.expectedDifficulty).toBe('DemandLevelKind::high');
+        });
+    }, 180_000);
+
+    it('reads what a step uses from its `instruments`: resources, not the people and systems that perform it', async () => {
+        const text = levels(t => t.replace('action stepPouch : OperativeAction;', `part surgeon : User;
+    part def Stapler :> WorkflowResource;
+    part stapler : Stapler;
+    part trocar : WorkflowResource;
+    action stepPouch : OperativeAction { ref :>> instruments = (surgeon, platformX, stapler, trocar); }`));
+        await withExample(seeded(text), project => {
+            const uses = project.model.relationships.filter(r => r.type === 'uses' && r.sourceId.endsWith('::stepPouch'));
+            expect(uses.map(r => [r.sourceEnd, r.targetId.split('::').pop(), r.targetEnd]).sort()).toEqual([
+                ['usingStep', 'stapler', 'usedResource'], ['usingStep', 'trocar', 'usedResource'],
+            ]);
+            expect(findings(project)).toEqual([]);
+        });
     }, 180_000);
 
     it('095 flags a level-1 step refined by something that is not level 2', async () => {
@@ -162,6 +183,19 @@ describe.runIf(compilerConfigured && examplesPresent)('operational level rules (
 
     it('097 flags a function performed from a level-1 step', async () => {
         const text = levels(t => t.replace('action stepPouch : OperativeAction;', 'action stepPouch : OperativeAction { perform fnStaple; }'));
+        await withExample(seeded(text), project => expect(findings(project)).toEqual(['CR-ONT-097:fnStaple']));
+    }, 180_000);
+
+    it('096 accepts a functional flow, and 097 flags one performed from a level-1 step', async () => {
+        const flow = '    action flowStaple : FunctionalFlow { perform fnStaple; }\n    attribute <EUR> euro : CurrencyUnit;';
+        const withFlow = (t: string) => t.replace('    attribute <EUR> euro : CurrencyUnit;', flow).replace('        perform fnStaple;\n', '        perform flowStaple;\n');
+        await withExample(seeded(levels(withFlow)), project => expect(findings(project)).toEqual([]));
+        const fromClinical = levels(t => withFlow(t).replace('action stepPouch : OperativeAction;', 'action stepPouch : OperativeAction { perform flowStaple; }'));
+        await withExample(seeded(fromClinical), project => expect(findings(project)).toEqual(['CR-ONT-097:flowStaple', 'CR-ONT-097:fnStaple']));
+    }, 180_000);
+
+    it('097 sees a variant of a level-1 step as part of the step', async () => {
+        const text = levels(t => t.replace('action stepPouch : OperativeAction;', 'action stepPouch : OperativeAction { variation action how : OperativeAction { variant action stapled : OperativeAction { perform fnStaple; } } }'));
         await withExample(seeded(text), project => expect(findings(project)).toEqual(['CR-ONT-097:fnStaple']));
     }, 180_000);
 

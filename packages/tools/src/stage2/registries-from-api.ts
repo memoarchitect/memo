@@ -422,6 +422,7 @@ export function apiRelationshipEntries(
             let isUnique: boolean | undefined;
             let isConnector: boolean | undefined;
             let isTrace: boolean | undefined;
+            let statedBy: string | undefined;
             for (const owned of api.ownedMembers(member['@id'])) {
                 if (owned.isEnd === true) {
                     // `end consumerPort : ~LogicalPort` is typed by the conjugate of LogicalPort, which `types` does not return.
@@ -442,6 +443,7 @@ export function apiRelationshipEntries(
                     else if (name === 'isUnique') isUnique = flag ?? isUnique;
                     else if (name === 'isConnector') isConnector = flag ?? isConnector;
                     else if (name === 'isTrace') isTrace = flag ?? isTrace;
+                    else if (name === 'statedBy' && value?.kind === 'string') statedBy = value.value;
                 }
             }
             if (ends.length === 0) ends.push(...(DEFAULT_ENDS[construct] ?? []));
@@ -459,6 +461,7 @@ export function apiRelationshipEntries(
                 isUnique,
                 isConnector,
                 isTrace,
+                ...(statedBy ? { statedBy } : {}),
                 ends,
                 attributes,
             });

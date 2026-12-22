@@ -11,6 +11,8 @@ Operational · [Read the guide](../../../../ontology/operational.md)
 - [`ProbabilityValue`](#probabilityvalue)
 - [`OperativeAction`](#operativeaction)
 - [`TaskDifficultyAssessment`](#taskdifficultyassessment)
+- [`ActsOn`](#actson)
+- [`ActsOnMetadata`](#actsonmetadata)
 - [`AssessesDifficulty`](#assessesdifficulty)
 - [`AssessesDifficultyMetadata`](#assessesdifficultymetadata)
 
@@ -93,6 +95,7 @@ action def OperativeAction specializes MemoAction
 | `criticality` | attribute | [`CriticalityKind`](../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`OperativeAction`](memo_activities.md#operativeaction) |
 | `taskGoal` | attribute | `String` | `1` | — | [`OperativeAction`](memo_activities.md#operativeaction) |
 | `expectedDuration` | attribute | `DurationValue` | `1` | — | [`OperativeAction`](memo_activities.md#operativeaction) |
+| `expectedDifficulty` | attribute | [`DemandLevelKind`](memo_activities.md#demandlevelkind) | `0..1` | — | [`OperativeAction`](memo_activities.md#operativeaction) |
 | `plannedSuccessProbability` | attribute | [`ProbabilityValue`](memo_activities.md#probabilityvalue) | `0..1` | — | [`OperativeAction`](memo_activities.md#operativeaction) |
 | `instruments` | ref | [`MemoResource`](../../../core/common/memo_common.md#memoresource) | `0..*` | — | [`OperativeAction`](memo_activities.md#operativeaction) |
 | `targets` | ref | [`MemoPart`](../../../core/common/memo_common.md#memopart) | `0..*` | — | [`OperativeAction`](memo_activities.md#operativeaction) |
@@ -170,6 +173,71 @@ part def TaskDifficultyAssessment specializes MemoPart
 
 
 
+## ActsOn
+
+What a step acts on. Written once, on the step, as `ref :>> targets = stomach;`.
+
+
+
+```sysml
+connection def ActsOn :> MemoRelationship
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `connection def` |
+| Abstract | No |
+| Specializes | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `statedBy` | attribute | `String` | `1` | `"targets"` | [`ActsOn`](memo_activities.md#actson) |
+| `actingStep` | end | [`OperativeAction`](memo_activities.md#operativeaction) | `1` | — | [`ActsOn`](memo_activities.md#actson) |
+| `actedOnPart` | end | [`MemoPart`](../../../core/common/memo_common.md#memopart) | `1` | — | [`ActsOn`](memo_activities.md#actson) |
+
+### Inherited MEMO features
+
+??? info "Show 8 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+## ActsOnMetadata
+
+Acts on metadata definition specializing `SemanticMetadata`.
+
+
+
+```sysml
+metadata def <actsOn> ActsOnMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+
+
+
+
+
+
+
 ## AssessesDifficulty
 
 Typed relationship from `TaskDifficultyAssessment` to `OperativeAction`.
@@ -197,7 +265,7 @@ connection def AssessesDifficulty :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -209,6 +277,7 @@ connection def AssessesDifficulty :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -261,18 +330,42 @@ Public namespace: `memo::architecture::operational::activities`. Declared packag
     // performs it is a native `perform` relationship, not a subtype.
     // A critical task is an OperativeAction with high/catastrophic criticality that
     // a User performs — its failure could cause serious harm (IEC 62366-1 / FDA HF
-    // guidance) and it must trace to usability validation. Task difficulty belongs
-    // to an action performed in a context (TaskDifficultyAssessment), never to an
-    // instrument.
+    // guidance) and it must trace to usability validation. Difficulty belongs to the
+    // action, never to an instrument: `expectedDifficulty` is the planned value, and a
+    // TaskDifficultyAssessment is the evidence for given users in a given context.
     //
     // An `OperativeAction` is a step at level 1 or an activity at level 2, by the use case whose
-    // scenario it is in (memo_architecture_operational_use_cases). A level-1 step is structure: what
-    // must happen to the patient, with `targets` at most, and no number. A level-2 activity is the
-    // tuple surgical process modelling attaches to an activity: who (native `perform` from a role or
-    // system part), what (the action), with what (`instruments`), on what (`targets`), and when
-    // (`expectedDuration`, `plannedSuccessProbability`). What the system does to carry out an
-    // activity is the `SystemFunction` it `perform`s. Measured values are evidence, not attributes
-    // here. The roll-ups of these numbers are in memo_architecture_operational_rollups.
+    // scenario it is in (memo_architecture_operational_use_cases). Both are described the same way:
+    // who (native `perform` from a role or system part), what (the action), with what (`instruments`,
+    // which is the `Uses` relation), on what (`targets`), how long (`expectedDuration`) and how demanding
+    // (`expectedDifficulty`). At level 1 the instruments are generic kinds (a mapping catheter, never a
+    // product), and time and difficulty are what is typical whatever system is used. At level 2 they are
+    // the plan for one system, and only those are rolled up (memo_architecture_operational_rollups).
+    // `plannedSuccessProbability` differs by system, so it is level 2 only. Measured values are
+    // evidence, not attributes here.
+    //
+    // ─── A step opens into a flow ────────────────────────────────────────────
+    //
+    // The three levels have one shape: steps in order, each with who does it. A step at one level can
+    // open into a flow at the next, and what it opens into is always an ordered set of actions:
+    //
+    //   clinical step      the level-2 activities that refine it (`#refinement`), in their order. Each
+    //                      system's workflow has its own, so there is one flow for each system. The link
+    //                      is on the activity, because a clinical step names no product.
+    //   level-2 activity   when the system performs it, it `perform`s the `FunctionalFlow` that carries
+    //                      it out, or the one `SystemFunction` when a single function is enough. A flow
+    //                      is performed and not owned, so several activities can share it.
+    //
+    // The functions a flow performs, or an activity performs directly, are the first level of the
+    // function tree. The flow gives their order and the tree breaks them down.
+    //
+    // Alternatives for a step, of which a scenario uses one, are a native `variation action` nested in
+    // it, with one `variant action` for each: a variation point holds nothing but its variants, so the
+    // step around it keeps the performers, the time and the criticality. A scenario that reuses the step
+    // performs the step and, beside it, the variant or the nested steps it uses:
+    //
+    //   perform shared.closeWound;
+    //   perform shared.closeWound.method.staples;
     package memo_architecture_operational_activities {
         private import memo_core_stdlib_quantities::*;
         private import Metaobjects::SemanticMetadata;
@@ -312,11 +405,16 @@ Public namespace: `memo::architecture::operational::activities`. Declared packag
             attribute postCondition : String;
             attribute criticality : CriticalityKind;
             attribute taskGoal : String;
+            // How long the step should take and how demanding it should be. Typical at level 1, planned
+            // for one system at level 2.
             attribute expectedDuration : DurationValue;
+            attribute expectedDifficulty : DemandLevelKind[0..1];
             // The planned chance the step succeeds; a number, so level 2 only.
             attribute plannedSuccessProbability : ProbabilityValue[0..1];
             // With what, and on what: the resources the step uses and the parts it acts on, whatever
-            // they are (anatomy, a needle, a specimen, the instrument itself).
+            // they are (anatomy, a needle, a specimen, the instrument itself). A `WorkflowResource` listed
+            // in `instruments` is a passive thing the step `Uses` (memo_architecture_operational_workflows).
+            // People and systems are listed only for their cost: they `perform` the step.
             ref instruments : MemoResource[0..*];
             ref targets : MemoPart[0..*];
             attribute frequencyOfUse : String;
@@ -348,6 +446,20 @@ Public namespace: `memo::architecture::operational::activities`. Declared packag
             ref useEnvironment : UseEnvironment[0..1];
             ref instrument : MemoPart[0..1];
             ref scenario : MemoPart[0..1];
+        }
+
+        // What a step acts on. Written once, on the step, as `ref :>> targets = stomach;`.
+        connection def ActsOn :> MemoRelationship {
+            @MemoIdentity { :>> label = "Acts on"; }
+            attribute :>> statedBy = "targets";
+            end actingStep : OperativeAction :>> source;
+            end actedOnPart : MemoPart :>> target;
+        }
+        abstract connection actsOnLinks : ActsOn[*];
+        metadata def <actsOn> ActsOnMetadata :> SemanticMetadata {
+            :> annotatedElement : SysML::ConnectionDefinition;
+            :> annotatedElement : SysML::ConnectionUsage;
+            :>> baseType = actsOnLinks meta SysML::Usage;
         }
 
         connection def AssessesDifficulty :> MemoRelationship {

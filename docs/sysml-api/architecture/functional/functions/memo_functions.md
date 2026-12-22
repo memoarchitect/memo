@@ -66,6 +66,8 @@ abstract action def MemoFunction specializes MemoAction, MemoConstrainedOccurren
 | `outputDescription` | attribute | `String` | `1` | — | [`MemoFunction`](memo_functions.md#memofunction) |
 | `concernKind` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `1` | — | [`MemoFunction`](memo_functions.md#memofunction) |
 | `criticality` | attribute | [`CriticalityKind`](../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`MemoFunction`](memo_functions.md#memofunction) |
+| `expectedDuration` | attribute | `DurationValue` | `1` | — | [`MemoFunction`](memo_functions.md#memofunction) |
+| `expectedDifficulty` | attribute | [`DemandLevelKind`](../../operational/activities/memo_activities.md#demandlevelkind) | `0..1` | — | [`MemoFunction`](memo_functions.md#memofunction) |
 
 ### Inherited MEMO features
 
@@ -100,7 +102,7 @@ action def SystemFunction specializes MemoFunction
 
 ### Inherited MEMO features
 
-??? info "Show 9 inherited features"
+??? info "Show 11 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -113,6 +115,8 @@ action def SystemFunction specializes MemoFunction
     | `outputDescription` | attribute | `String` | `1` | — | [`MemoFunction`](memo_functions.md#memofunction) |
     | `concernKind` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `1` | — | [`MemoFunction`](memo_functions.md#memofunction) |
     | `criticality` | attribute | [`CriticalityKind`](../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`MemoFunction`](memo_functions.md#memofunction) |
+    | `expectedDuration` | attribute | `DurationValue` | `1` | — | [`MemoFunction`](memo_functions.md#memofunction) |
+    | `expectedDifficulty` | attribute | [`DemandLevelKind`](../../operational/activities/memo_activities.md#demandlevelkind) | `0..1` | — | [`MemoFunction`](memo_functions.md#memofunction) |
 
 
 
@@ -137,7 +141,7 @@ action def ComponentFunction specializes MemoFunction
 
 ### Inherited MEMO features
 
-??? info "Show 9 inherited features"
+??? info "Show 11 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -150,6 +154,8 @@ action def ComponentFunction specializes MemoFunction
     | `outputDescription` | attribute | `String` | `1` | — | [`MemoFunction`](memo_functions.md#memofunction) |
     | `concernKind` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `1` | — | [`MemoFunction`](memo_functions.md#memofunction) |
     | `criticality` | attribute | [`CriticalityKind`](../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`MemoFunction`](memo_functions.md#memofunction) |
+    | `expectedDuration` | attribute | `DurationValue` | `1` | — | [`MemoFunction`](memo_functions.md#memofunction) |
+    | `expectedDifficulty` | attribute | [`DemandLevelKind`](../../operational/activities/memo_activities.md#demandlevelkind) | `0..1` | — | [`MemoFunction`](memo_functions.md#memofunction) |
 
 
 
@@ -298,9 +304,10 @@ Public namespace: `memo::architecture::functional::functions`. Declared packages
     // `OperativeAction` is NOT in the function family. It is a separate `action
     // def` in the operational layer (memo_architecture_operational_activities): a
     // step of the work, which a person or the system performs. The two are joined
-    // by native `perform`, not by a type: a system-performed level-2 activity
-    // `perform`s the `SystemFunction` that carries it out, and a function is
-    // performed only from such an activity or from a `FunctionalFlow` step.
+    // by native `perform`, not by a type: a system-performed operational step
+    // `perform`s the `SystemFunction` that carries it out, or the `FunctionalFlow`
+    // it opens into, and a function is performed only from such a step or from a
+    // `FunctionalFlow`.
     //
     // `functionCategory` and `actionKind` are NOT two spellings of one axis, and
     // merging them would lose information. `actionKind` is the verb — sense,
@@ -374,6 +381,9 @@ Public namespace: `memo::architecture::functional::functions`. Declared packages
             attribute outputDescription : String;
             attribute concernKind : ConcernKind;
             attribute criticality : CriticalityKind;
+            // The same two values a step of the work carries (`OperativeAction`), planned for this function.
+            attribute expectedDuration : DurationValue;
+            attribute expectedDifficulty : DemandLevelKind[0..1];
         }
 
         // A responsibility of the system as a whole. Allocation is optional: a

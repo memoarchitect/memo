@@ -110,11 +110,12 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Assurance: Safety and risk | [`FMEAWorksheet`](assurance/safety_risk/analysis/memo_fmea.md#fmeaworksheet) |
 | Assurance: Safety and risk | [`HAZOPStudy`](assurance/safety_risk/analysis/memo_fmea.md#hazopstudy) |
 
-## ClinicalWorkflow
+## ClinicalInsight
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Extensions: Clinical | [`ClinicalProcedureWorkflow`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalprocedureworkflow) |
+| Extensions: Clinical | [`ClinicalChallenge`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalchallenge) |
+| Extensions: Clinical | [`ClinicalOpportunity`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalopportunity) |
 
 ## Connections::BinaryConnection
 
@@ -346,7 +347,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`InLayerMemberKindRule`](rules/ontology/ontology_invariants.md#inlayermemberkindrule) |
 | Foundations: Rules | [`InternalSystemActivityPerformsAFunctionRule`](rules/ontology/ontology_invariants.md#internalsystemactivityperformsafunctionrule) |
 | Foundations: Rules | [`LevelOneScenarioCarriesNoLikelihoodRule`](rules/ontology/ontology_invariants.md#levelonescenariocarriesnolikelihoodrule) |
-| Foundations: Rules | [`LevelOneStepCarriesNoNumberRule`](rules/ontology/ontology_invariants.md#levelonestepcarriesnonumberrule) |
+| Foundations: Rules | [`LevelOneStepCarriesNoSuccessProbabilityRule`](rules/ontology/ontology_invariants.md#levelonestepcarriesnosuccessprobabilityrule) |
 | Foundations: Rules | [`LevelOneWorkflowCarriesNoCostRule`](rules/ontology/ontology_invariants.md#leveloneworkflowcarriesnocostrule) |
 | Foundations: Rules | [`LogicalComponentPlacedRule`](rules/ontology/ontology_invariants.md#logicalcomponentplacedrule) |
 | Foundations: Rules | [`LogicalComponentRealizedRule`](rules/ontology/ontology_invariants.md#logicalcomponentrealizedrule) |
@@ -661,7 +662,10 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Methodology | [`ResolvedMethodology`](methodology/core/memo_core.md#resolvedmethodology) |
 | Foundations: Methodology | [`RoleView`](methodology/core/memo_core.md#roleview) |
 | Foundations: Methodology | [`RulePolicy`](methodology/core/memo_core.md#rulepolicy) |
-| Extensions: Clinical | [`ProcedureOption`](extensions/clinical/src/procedures/memo_clinical_procedures.md#procedureoption) (abstract) |
+| Extensions: Clinical | [`ClinicalEndpoint`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalendpoint) |
+| Extensions: Clinical | [`ClinicalIndication`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalindication) |
+| Extensions: Clinical | [`ClinicalInsight`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalinsight) (abstract) |
+| Extensions: Clinical | [`ClinicalProcedure`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalprocedure) |
 | Extensions: Anatomy | [`AnatomyEntity`](extensions/anatomy/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) (abstract) |
 | Extensions: Anatomy | [`AnatomySelector`](extensions/anatomy/src/selector/memo_extension_anatomy_selector.md#anatomyselector) |
 
@@ -689,6 +693,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
+| Architecture: Operational | [`ActsOn`](architecture/operational/activities/memo_activities.md#actson) |
 | Architecture: Operational | [`AppliesInContext`](architecture/operational/context/use_context/memo_use_context.md#appliesincontext) |
 | Architecture: Operational | [`AssessesDifficulty`](architecture/operational/activities/memo_activities.md#assessesdifficulty) |
 | Architecture: Operational | [`EnablesUseCase`](architecture/operational/structure/memo_operational.md#enablesusecase) |
@@ -698,6 +703,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Operational | [`RealizesUseCase`](architecture/operational/workflows/memo_workflows.md#realizesusecase) |
 | Architecture: Operational | [`RequiresCapability`](architecture/operational/structure/memo_operational.md#requirescapability) |
 | Architecture: Operational | [`SituatedIn`](architecture/operational/context/use_context/memo_use_context.md#situatedin) |
+| Architecture: Operational | [`Uses`](architecture/operational/workflows/memo_workflows.md#uses) |
 | Architecture: Logical | [`AllowedToUse`](architecture/logical/structure/memo_logical_structure.md#allowedtouse) |
 | Architecture: Logical | [`IndependentOf`](architecture/logical/structure/memo_logical_structure.md#independentof) |
 | Architecture: Logical | [`InLayer`](architecture/logical/structure/memo_logical_structure.md#inlayer) |
@@ -721,6 +727,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Design decisions | [`DecisionRecordedInADR`](architecture/decisions/memo_decisions.md#decisionrecordedinadr) |
 | Architecture: Variability | [`ExcludesFeature`](architecture/variability/memo_variability.md#excludesfeature) |
 | Architecture: Variability | [`RequiresFeature`](architecture/variability/memo_variability.md#requiresfeature) |
+| Assurance: Requirements | [`ArisesIn`](assurance/requirements/needs/memo_needs.md#arisesin) |
 | Assurance: Requirements | [`HeldBy`](assurance/requirements/needs/memo_needs.md#heldby) |
 | Assurance: Safety and risk | [`AssessedAgainst`](assurance/safety_risk/memo_risk.md#assessedagainst) |
 | Assurance: Safety and risk | [`Causes`](assurance/safety_risk/analysis/memo_fmea.md#causes) |
@@ -730,7 +737,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Assurance: Safety and risk | [`EvaluatedIn`](assurance/safety_risk/memo_risk.md#evaluatedin) |
 | Assurance: Safety and risk | [`FeedsBackTo`](assurance/safety_risk/postmarket_surveillance/memo_postmarket_surveillance.md#feedsbackto) |
 | Assurance: Safety and risk | [`HasFailureMode`](assurance/safety_risk/analysis/memo_fmea.md#hasfailuremode) |
-| Assurance: Safety and risk | [`HazardRelatedScenario`](assurance/safety_risk/memo_risk.md#hazardrelatedscenario) |
+| Assurance: Safety and risk | [`HazardArisesIn`](assurance/safety_risk/memo_risk.md#hazardarisesin) |
 | Assurance: Safety and risk | [`IdentifiesHazard`](assurance/safety_risk/analysis/memo_fmea.md#identifieshazard) |
 | Assurance: Safety and risk | [`InputToGate`](assurance/safety_risk/analysis/memo_fmea.md#inputtogate) |
 | Assurance: Safety and risk | [`LeadsToHarm`](assurance/safety_risk/memo_risk.md#leadstoharm) |
@@ -774,8 +781,11 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Artifacts | [`Changes`](artifacts/configuration_management/memo_configuration_management.md#changes) |
 | Foundations: Artifacts | [`ConformsTo`](artifacts/standards/memo_artifacts_standards_traceability.md#conformsto) |
 | Foundations: Artifacts | [`TracesToDocument`](artifacts/standards/memo_artifacts_standards_traceability.md#tracestodocument) |
-| Extensions: Clinical | [`ExcludesProcedureOption`](extensions/clinical/src/procedures/memo_clinical_procedures.md#excludesprocedureoption) |
-| Extensions: Clinical | [`UsesProcedureOption`](extensions/clinical/src/procedures/memo_clinical_procedures.md#usesprocedureoption) |
+| Extensions: Clinical | [`ClinicalChecksEndpoint`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalchecksendpoint) |
+| Extensions: Clinical | [`ClinicalHasWorkflow`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalhasworkflow) |
+| Extensions: Clinical | [`ClinicalLeadsToNeed`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalleadstoneed) |
+| Extensions: Clinical | [`ClinicalTargetsAnatomy`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltargetsanatomy) |
+| Extensions: Clinical | [`ClinicalTreatsIndication`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltreatsindication) |
 
 ## MemoRequirement
 
@@ -994,13 +1004,6 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | --- | --- |
 | Architecture: Implementation | [`PhysicalTransfer`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#physicaltransfer) |
 
-## ProcedureOption
-
-| Layer or area | Direct specialization |
-| --- | --- |
-| Extensions: Clinical | [`ClinicalStrategy`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalstrategy) |
-| Extensions: Clinical | [`TherapyModality`](extensions/clinical/src/procedures/memo_clinical_procedures.md#therapymodality) |
-
 ## RelationshipConsistencyRule
 
 | Layer or area | Direct specialization |
@@ -1108,6 +1111,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
+| Architecture: Operational | [`ActsOnMetadata`](architecture/operational/activities/memo_activities.md#actsonmetadata) |
 | Architecture: Operational | [`AppliesInContextMetadata`](architecture/operational/context/use_context/memo_use_context.md#appliesincontextmetadata) |
 | Architecture: Operational | [`AssessesDifficultyMetadata`](architecture/operational/activities/memo_activities.md#assessesdifficultymetadata) |
 | Architecture: Operational | [`EnablesUseCaseMetadata`](architecture/operational/structure/memo_operational.md#enablesusecasemetadata) |
@@ -1117,6 +1121,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Operational | [`RealizesUseCaseMetadata`](architecture/operational/workflows/memo_workflows.md#realizesusecasemetadata) |
 | Architecture: Operational | [`RequiresCapabilityMetadata`](architecture/operational/structure/memo_operational.md#requirescapabilitymetadata) |
 | Architecture: Operational | [`SituatedInMetadata`](architecture/operational/context/use_context/memo_use_context.md#situatedinmetadata) |
+| Architecture: Operational | [`UsesMetadata`](architecture/operational/workflows/memo_workflows.md#usesmetadata) |
 | Architecture: Logical | [`AllowedToUseMetadata`](architecture/logical/structure/memo_logical_structure.md#allowedtousemetadata) |
 | Architecture: Logical | [`IndependentOfMetadata`](architecture/logical/structure/memo_logical_structure.md#independentofmetadata) |
 | Architecture: Logical | [`InLayerMetadata`](architecture/logical/structure/memo_logical_structure.md#inlayermetadata) |
@@ -1140,6 +1145,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Design decisions | [`DecisionRecordedInADRMetadata`](architecture/decisions/memo_decisions.md#decisionrecordedinadrmetadata) |
 | Architecture: Variability | [`ExcludesFeatureMetadata`](architecture/variability/memo_variability.md#excludesfeaturemetadata) |
 | Architecture: Variability | [`RequiresFeatureMetadata`](architecture/variability/memo_variability.md#requiresfeaturemetadata) |
+| Assurance: Requirements | [`ArisesInMetadata`](assurance/requirements/needs/memo_needs.md#arisesinmetadata) |
 | Assurance: Requirements | [`HeldByMetadata`](assurance/requirements/needs/memo_needs.md#heldbymetadata) |
 | Assurance: Safety and risk | [`AssessedAgainstMetadata`](assurance/safety_risk/memo_risk.md#assessedagainstmetadata) |
 | Assurance: Safety and risk | [`CausesMetadata`](assurance/safety_risk/analysis/memo_fmea.md#causesmetadata) |
@@ -1149,7 +1155,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Assurance: Safety and risk | [`EvaluatedInMetadata`](assurance/safety_risk/memo_risk.md#evaluatedinmetadata) |
 | Assurance: Safety and risk | [`FeedsBackToMetadata`](assurance/safety_risk/postmarket_surveillance/memo_postmarket_surveillance.md#feedsbacktometadata) |
 | Assurance: Safety and risk | [`HasFailureModeMetadata`](assurance/safety_risk/analysis/memo_fmea.md#hasfailuremodemetadata) |
-| Assurance: Safety and risk | [`HazardRelatedScenarioMetadata`](assurance/safety_risk/memo_risk.md#hazardrelatedscenariometadata) |
+| Assurance: Safety and risk | [`HazardArisesInMetadata`](assurance/safety_risk/memo_risk.md#hazardarisesinmetadata) |
 | Assurance: Safety and risk | [`IdentifiesHazardMetadata`](assurance/safety_risk/analysis/memo_fmea.md#identifieshazardmetadata) |
 | Assurance: Safety and risk | [`InputToGateMetadata`](assurance/safety_risk/analysis/memo_fmea.md#inputtogatemetadata) |
 | Assurance: Safety and risk | [`LeadsToHarmMetadata`](assurance/safety_risk/memo_risk.md#leadstoharmmetadata) |
@@ -1193,6 +1199,11 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Artifacts | [`ChangesMetadata`](artifacts/configuration_management/memo_configuration_management.md#changesmetadata) |
 | Foundations: Artifacts | [`ConformsToMetadata`](artifacts/standards/memo_artifacts_standards_traceability.md#conformstometadata) |
 | Foundations: Artifacts | [`TracesToDocumentMetadata`](artifacts/standards/memo_artifacts_standards_traceability.md#tracestodocumentmetadata) |
+| Extensions: Clinical | [`ClinicalChecksEndpointMetadata`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalchecksendpointmetadata) |
+| Extensions: Clinical | [`ClinicalHasWorkflowMetadata`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalhasworkflowmetadata) |
+| Extensions: Clinical | [`ClinicalLeadsToNeedMetadata`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalleadstoneedmetadata) |
+| Extensions: Clinical | [`ClinicalTargetsAnatomyMetadata`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltargetsanatomymetadata) |
+| Extensions: Clinical | [`ClinicalTreatsIndicationMetadata`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltreatsindicationmetadata) |
 
 ## SimpleUnit
 

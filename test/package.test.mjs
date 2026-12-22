@@ -422,6 +422,11 @@ test('the anatomy extension ships a whole, attributed FMA index and no anatomy c
   const names = Object.values(index.classes).map(([name]) => name);
   assert.equal(new Set(names).size, names.length, 'class names are unique');
 
+  // What MEMO adds is in the index, told apart from FMA's by its id, and names nothing FMA already does.
+  const additions = JSON.parse(read('extensions', 'anatomy', 'data', 'additions.json')).classes;
+  assert.deepEqual(Object.keys(index.classes).filter((id) => !id.startsWith('fma')).sort(), Object.keys(additions).sort());
+  assert.match(index.source.modification, /MEMO's addition, not FMA's/);
+
   // Every relation the index uses has its feature on AnatomyEntity.
   const vocabulary = read('extensions', 'anatomy', 'src', 'vocabulary', 'memo_extension_anatomy_vocabulary.sysml');
   assert.match(vocabulary, /CC BY 4\.0/);
@@ -448,8 +453,9 @@ test('every extension carries an identity-only descriptor and its facade package
   }
   // The clinical extension is the worked example of specializing the base.
   const clinical = read('extensions', 'clinical', 'src', 'procedures', 'memo_clinical_procedures.sysml');
-  assert.match(clinical, /part def ClinicalProcedureWorkflow specializes ClinicalWorkflow/);
-  assert.doesNotMatch(clinical, /\b(?:ClinicalProcedure|ClinicalTechnique|ProcedureVariant|InstrumentSet)\b/);
+  assert.match(clinical, /part def ClinicalProcedure specializes MemoPart/);
+  // A procedure has a workflow and is not one, and a choice in it is a native variation, not a type.
+  assert.doesNotMatch(clinical, /\b(?:ClinicalProcedureWorkflow|ClinicalTechnique|ProcedureOption|ProcedureVariant|InstrumentSet)\b/);
   assert.equal(existsSync(join(root, 'extensions', 'medical-products')), false);
 });
 
@@ -485,7 +491,7 @@ test('an extension facade publicly imports every package it ships, and the exten
   // A project never retypes an extension's package names, and an example that
   // uses an extension's definitions brings the extension in: its entrypoint
   // publicly imports the facade, or one whose facade imports it.
-  // surgical-closure-workflow used ClinicalProcedureWorkflow with no selection
+  // surgical-closure-workflow used the clinical extension with no selection
   // for it, and nothing said so.
   const dependsOn = new Map(extensionDirs().map((dir) => [dir, facadeImports(dir).public
     .map((pkg) => pkg.match(/^memo_extension_([a-z]+)$/)?.[1]).filter((other) => other && other !== dir)]));

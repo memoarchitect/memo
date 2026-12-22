@@ -7,10 +7,10 @@
 
 ## Scope
 
-*How is the goal pursued, and what paths can the work take?*
+*How is the use case pursued, and what paths can the work take?*
 
-The use case established the goal: deliver patient-controlled analgesia within
-prescribed limits. It did not describe the work required to achieve that goal
+The use case established what to achieve: deliver patient-controlled analgesia within
+prescribed limits. It did not describe the work required to achieve it
 or what happens when conditions depart from the nominal path.
 
 This chapter describes those paths without assigning responsibility to
@@ -18,12 +18,12 @@ software, hardware, or mechanics yet.
 
 ## Use case, workflow, scenario
 
-The model uses separate elements for the goal, analysis of work and individual paths:
+The model uses separate elements for the use case, analysis of work and individual paths:
 
 | Element | What it is | IEC 62366-1 |
 | --- | --- | --- |
-| **Use case** | The user's goal. | — |
-| **Workflow** | The analysis of one body of work that pursues the goal: who does it, where, with what equipment, between which entry and completion conditions, and what is needed and not yet met. It holds no steps. | The use specification (5.1) for that body of work, drawing on the user interface characteristics related to safety (5.2) and the known use-related hazards (5.3). |
+| **Use case** | What the user wants to achieve. | — |
+| **Workflow** | The analysis of one body of work that pursues the use case: who does it, where, with what equipment, between which entry and completion conditions, and what is needed and not yet met. It holds no steps. | The use specification (5.1) for that body of work, drawing on the user interface characteristics related to safety (5.2) and the known use-related hazards (5.3). |
 | **Scenario** | The stepwise actions that complete the workflow, with pre- and post-conditions. | The use scenario: a sequence of tasks by a user in a use environment, and the device's responses. |
 
 The standard has no "workflow"; MEMO's workflow is the use specification scoped to one body of work.
@@ -47,18 +47,18 @@ The type and the subject must agree (`CR-ONT-093`), and a workflow realizes a us
 level (`CR-ONT-103`). A reusable action definition can be used in both clinical and product-specific scenarios. Each scenario owns its own action usage, so product-specific estimates remain attached to the relevant usage.
 
 Level 1 defines the shared structure for comparison.
-Every number belongs to a variant's level 2.
-On a laparoscopic tower and a robot, the same step can have different durations, instruments and success rates. A number on a level-1 step would
-belong to no variant. A level-2 activity uses upward `#refinement` to name the level-1 step it carries out.
+A level-1 step can name the generic instruments it uses and state its typical time and difficulty.
+On a laparoscopic tower and a robot, the same step can have different durations, instruments and success rates. The planned values of a variant,
+and every success rate, likelihood and cost, belong to its level 2, and only those are rolled up. A level-2 activity uses upward `#refinement` to name the level-1 step it carries out.
 The level-1 use case provides the shared baseline for comparing variants.
 
 A product-specific activity records its performer, resources and estimates:
 
 - Native `perform` identifies the performer.
 - The activity definition states the work.
-- `instruments` names the resources used.
+- `instruments` names the resources used; each one is a `Uses` link.
 - `targets` names what the activity acts on.
-- `expectedDuration` records planned duration.
+- `expectedDuration` records planned duration, and `expectedDifficulty` how demanding the step is.
 - `plannedSuccessProbability` records planned success probability. A `MemoResource` records the cost of an hour of capacity and the cost of one use.
 Staff are resources because `User` specializes `MemoResource`.
 The platform can also be a resource. Money is a quantity, in the one currency a project
@@ -86,7 +86,7 @@ criteria. Combining them into one large flow would hide those boundaries.
 Each workflow is a `Workflow` part. The analysis is modeled through references and owned elements.
 `UseContext` and `UseEnvironment` references identify the setting.
 The workflow owns its `WorkflowResource` equipment parts.
-A `Need` names its workflow and sets `metByCurrentPractice` to false when current practice does not meet it. The users are whoever performs its scenarios' steps.
+A `Need` names the workflow, or the step, it arises in (`arisesIn`) and sets `metByCurrentPractice` to false when current practice does not meet it. The users are whoever performs its scenarios' steps.
 
 ## A scenario is the steps
 

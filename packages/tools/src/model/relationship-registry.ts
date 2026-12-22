@@ -79,6 +79,11 @@ export interface RelationshipRegistryEntry {
     isConnector?: boolean;
     /** Whether the relation is a trace, from the `isTrace` attribute. Undefined when the ontology does not say. */
     isTrace?: boolean;
+    /**
+     * The reference feature that states this relation, from the `statedBy` attribute: an element that binds
+     * the feature is linked to each value that conforms to the target end.
+     */
+    statedBy?: string;
     /** Supertype connection definition, when the relationship specializes one */
     superType?: string;
     /**

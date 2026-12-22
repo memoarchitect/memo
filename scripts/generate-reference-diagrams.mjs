@@ -202,8 +202,8 @@ const write = (name, spec) => writeFileSync(join(output, `${name}.svg`), diagram
     'Mission', 'OperationalEntity', 'OperationalCapability', 'OperationalInteraction',
   ]);
 
-  // Goals and work — what a use case, activity, or task sets out to do.
-  rowGroup('Goals and work — use_cases, activities', accent, y + 90, [
+  // Use cases and work — what a use case, activity, or task sets out to do.
+  rowGroup('Use cases and work — use_cases, activities', accent, y + 90, [
     'UseCase', 'OperationalActivity', 'UserTask', 'TaskStep', 'TaskDifficultyAssessment',
   ]);
 

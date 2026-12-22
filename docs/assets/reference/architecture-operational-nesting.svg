@@ -45,7 +45,7 @@
   <rect x="40" y="872" width="1520" height="184" rx="24" fill="#f7fafc" stroke="#6f42c1" stroke-width="2"/>
   <rect x="40" y="872" width="1520" height="58" rx="24" fill="#6f42c1"/>
   <rect x="40" y="906" width="1520" height="24" fill="#6f42c1"/>
-  <text x="64" y="910" text-anchor="start" font-family="Nunito, Arial, sans-serif" font-size="22" font-weight="850" fill="#ffffff"><tspan x="64" dy="0">Goals and work — use_cases, activities</tspan></text>
+  <text x="64" y="910" text-anchor="start" font-family="Nunito, Arial, sans-serif" font-size="22" font-weight="850" fill="#ffffff"><tspan x="64" dy="0">Use cases and work — use_cases, activities</tspan></text>
   <rect x="70" y="962" width="120" height="64" rx="14" fill="#ffffff" stroke="#6f42c1" stroke-width="2"/>
   <text x="130" y="1001" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="19" font-weight="750" fill="#0b2b49"><tspan x="130" dy="0">UseCase</tspan></text>
   <rect x="212" y="962" width="246" height="64" rx="14" fill="#ffffff" stroke="#6f42c1" stroke-width="2"/>

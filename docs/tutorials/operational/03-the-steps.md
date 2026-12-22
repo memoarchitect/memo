@@ -1,6 +1,6 @@
 # Lesson 3 · The steps, defined once
 
-[Series overview](index.md) · Previous: [The goal](02-the-goal.md) · Next: [The workflow](04-the-workflow.md)
+[Series overview](index.md) · Previous: [The use case](02-the-use-case.md) · Next: [The workflow](04-the-workflow.md)
 
 ## The idea
 
@@ -101,10 +101,11 @@ action def RepositionProbe specializes OperativeAction {
 
 ## Good to know
 
-A step carries no number at level 1: no `expectedDuration`, no
-`plannedSuccessProbability`. How long attaching a probe takes depends on the
-product, so the number belongs on the level-2 activity (lesson 8). A level-1
-step with a number is reported (CR-ONT-094).
+A level-1 step may state how long it typically takes (`expectedDuration`) and
+how demanding it is (`expectedDifficulty`), whatever product is used. It may
+list the generic instruments it uses. It states no `plannedSuccessProbability`:
+how likely a step is to succeed depends on the product, so it belongs on the
+level-2 activity (lesson 8) and is reported on a level-1 step (CR-ONT-094).
 
 ## The operational file so far
 

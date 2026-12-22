@@ -1,13 +1,14 @@
-// Use cases. A UseCase is a goal a person or organization wants to achieve with
-// system support — there is no separate Goal class. Clinical, service,
+// Use cases. A UseCase is what a person or organization wants to achieve with
+// system support. Clinical, service,
 // manufacturing, and development use cases specialize the same base.
 //
 // A use case is at one of two levels, and the level is its own type (`ClinicalUseCase` or
 // `OperationalUseCase`), kept in agreement with its subject by CR-ONT-093.
 // Level 1 is clinical: the subject is an `OperationalEntity` (the care team, the setting), the
-// use case names no product, and nothing on its workflow, scenarios or steps carries a number.
+// use case names no product, and nothing under it carries a likelihood, a success probability or a
+// cost.
 // Level 2 is a black box: the subject is a `System` or `SystemOfSystems`, one variant of a
-// platform, and its procedure flow carries every number (time, cost, success, likelihood) for
+// platform, and its procedure flow carries the planned numbers (time, cost, success, likelihood) for
 // that variant. A level-2 activity refines the level-1 step it carries out by upward
 // `#refinement`, so one level-1 use case is the shared baseline of every variant. Reusable
 // services of the system (dock, teleoperate) are level-2 use cases that a procedure flow
@@ -39,7 +40,7 @@ package memo_architecture_operational_use_cases {
     // lifecycle status; identity comes from `@MemoIdentity`.
     abstract use case def UseCase :> MemoUseCase, UseCases::UseCase {
         @MemoIdentity { :>> label = "Use case"; }
-        // Text of this use case's goal; this is not a separate Goal element.
+        // What the use case achieves, in one sentence.
         attribute goalStatement : String;
         attribute trigger : String;
         attribute preCondition : String;
@@ -49,7 +50,7 @@ package memo_architecture_operational_use_cases {
         // clinical / service / manufacturing / development
         attribute useCaseKind : UseCaseKind;
 
-        // The device or system under consideration supports the goal. Native
+        // The device or system under consideration supports the use case. Native
         // `subject`, not `ref`: a use case needs an explicit subject before it
         // can declare `actor` (the subject parameter comes first), and "the
         // device/system under consideration" is exactly what a case's subject
@@ -62,8 +63,7 @@ package memo_architecture_operational_use_cases {
     }
 
     // The two levels are types, declared and not derived. A clinical use case has an
-    // `OperationalEntity` (the care team, the setting) as its subject, names no product and carries
-    // no number; an operational use case has a `System` or `SystemOfSystems`, one variant of a platform.
+    // `OperationalEntity` (the care team, the setting) as its subject, names no product; an operational use case has a `System` or `SystemOfSystems`, one variant of a platform.
     // CR-ONT-093 keeps the declared type and the subject in agreement. `UseCase` is abstract: a
     // project states which level each use case is at.
     use case def ClinicalUseCase :> UseCase {

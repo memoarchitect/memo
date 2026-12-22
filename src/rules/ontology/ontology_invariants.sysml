@@ -6,9 +6,9 @@
 //
 // Operational levels (CR-ONT-093..103). A use case and a workflow are each
 // declared at a level by their type: `ClinicalUseCase` and `ClinicalWorkflow`
-// are level 1 (clinical, no product, no number), `OperationalUseCase` and
-// `OperationalWorkflow` level 2 (one variant of a platform, which carries every
-// number). 093 keeps a use case's type and subject in agreement, 103 a
+// are level 1 (clinical, no product, no likelihood, success probability or cost), `OperationalUseCase` and
+// `OperationalWorkflow` level 2 (one variant of a platform, which carries
+// those numbers). 093 keeps a use case's type and subject in agreement, 103 a
 // workflow's type and the use case it `realizesUseCase`. The level of a step is
 // the type of the workflow it sits in, reached from the step by `composes` (a
 // step nested in a scenario) or through the scenario that `performs` it (a step
@@ -1125,15 +1125,15 @@ package memo_rules_ontology {
         attribute predicateExpression = "(conformsTo(ClinicalUseCase) and downstream(hasSubject)->forAll(conformsTo(OperationalEntity))) or (conformsTo(OperationalUseCase) and downstream(hasSubject)->forAll(conformsTo(System) or conformsTo(SystemOfSystems)))";
         constraint { true }
     }
-    constraint def LevelOneStepCarriesNoNumberRule :> MemoConsistencyRule {
+    constraint def LevelOneStepCarriesNoSuccessProbabilityRule :> MemoConsistencyRule {
         @MemoIdentity { :>> providedId = "CR-ONT-094"; }
         attribute tailoring = RuleTailoringKind::invariant;
         attribute domain = RuleDomainKind::modelling;
         attribute obligation = RuleObligationKind::recommended;
         attribute appliesTo = "OperativeAction";
         attribute severity = RuleSeverityKind::error;
-        attribute rationaleText = "A step of a level-1 workflow is the shared baseline of every variant and carries no planned number: a gastric pouch takes a different time and succeeds at a different rate on each platform, so a number on the step would belong to no variant. Time and success are set on the level-2 activity that refines it.";
-        attribute predicateExpression = "(attributes.expectedDuration == '' and attributes.plannedSuccessProbability == '') or not((upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))))))";
+        attribute rationaleText = "How likely a step is to succeed depends on the system it is done with, so a step of a level-1 workflow carries no success probability; it is set on the level-2 activity that refines it. A level-1 step may state its typical time and difficulty: those describe the work, and only the level-2 values are rolled up.";
+        attribute predicateExpression = "attributes.plannedSuccessProbability == '' or not((upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)))) or upstream(variant)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)))))))";
         constraint { true }
     }
     constraint def RealizerOfLevelOneStepIsLevelTwoRule :> MemoConsistencyRule {
@@ -1144,7 +1144,7 @@ package memo_rules_ontology {
         attribute appliesTo = "OperativeAction";
         attribute severity = RuleSeverityKind::error;
         attribute rationaleText = "Whatever refines a level-1 step is itself at level 2: a level-1 step refined by another level-1 step, or by an activity of no workflow at all, skips the level that names the variant.";
-        attribute predicateExpression = "not(downstream(realizes)->exists((upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))))))) or (upstream(composes)->exists(conformsTo(OperationalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(OperationalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(OperationalWorkflow)))))";
+        attribute predicateExpression = "not(downstream(realizes)->exists((upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)))) or upstream(variant)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)))))))) or (upstream(composes)->exists(conformsTo(OperationalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(OperationalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(OperationalWorkflow)))) or upstream(variant)->exists(upstream(composes)->exists(conformsTo(OperationalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(OperationalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(OperationalWorkflow))))))";
         constraint { true }
     }
     constraint def InternalSystemActivityPerformsAFunctionRule :> MemoConsistencyRule {
@@ -1154,8 +1154,8 @@ package memo_rules_ontology {
         attribute obligation = RuleObligationKind::recommended;
         attribute appliesTo = "OperativeAction";
         attribute severity = RuleSeverityKind::warning;
-        attribute rationaleText = "An activity that a system built by this organisation performs reaches level 3 by performing the system function that carries it out. An external system, a competitor's or a legacy platform, has no level 3 here and is not asked.";
-        attribute predicateExpression = "not(upstream(performs)->exists((conformsTo(System) or conformsTo(SystemOfSystems)) and attributes.origin != 'SystemOriginKind::external')) or downstream(performs)->exists(conformsTo(SystemFunction))";
+        attribute rationaleText = "An activity that a system built by this organisation performs reaches level 3 by performing what carries it out: a functional flow, or one system function when one is enough. An external system, a competitor's or a legacy platform, has no level 3 here and is not asked.";
+        attribute predicateExpression = "not(upstream(performs)->exists((conformsTo(System) or conformsTo(SystemOfSystems)) and attributes.origin != 'SystemOriginKind::external')) or downstream(performs)->exists(conformsTo(SystemFunction) or conformsTo(FunctionalFlow))";
         constraint { true }
     }
     constraint def FunctionIsNotPerformedFromLevelOneRule :> MemoConsistencyRule {
@@ -1163,10 +1163,11 @@ package memo_rules_ontology {
         attribute tailoring = RuleTailoringKind::methodology;
         attribute domain = RuleDomainKind::modelling;
         attribute obligation = RuleObligationKind::recommended;
-        attribute appliesTo = "SystemFunction";
+        attribute appliesTo = "MemoAction";
+        attribute subjectCondition = "conformsTo(SystemFunction) or conformsTo(FunctionalFlow)";
         attribute severity = RuleSeverityKind::error;
-        attribute rationaleText = "A system function is performed from a level-2 activity or from a step of a functional flow, never from a level-1 step: level 1 names no product, and a function is what a product does.";
-        attribute predicateExpression = "upstream(performs)->forAll(not(conformsTo(OperativeAction) and (upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)))))))";
+        attribute rationaleText = "A system function or a functional flow is performed from a level-2 activity or from a step of a functional flow, never from a level-1 step: level 1 names no product, and a function is what a product does.";
+        attribute predicateExpression = "upstream(performs)->forAll(not(conformsTo(OperativeAction) and (upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)))) or upstream(variant)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))))))))";
         constraint { true }
     }
     constraint def ProjectDeclaresOneCurrencyRule :> MemoConsistencyRule {

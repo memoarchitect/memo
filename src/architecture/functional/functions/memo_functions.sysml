@@ -16,9 +16,10 @@
 // `OperativeAction` is NOT in the function family. It is a separate `action
 // def` in the operational layer (memo_architecture_operational_activities): a
 // step of the work, which a person or the system performs. The two are joined
-// by native `perform`, not by a type: a system-performed level-2 activity
-// `perform`s the `SystemFunction` that carries it out, and a function is
-// performed only from such an activity or from a `FunctionalFlow` step.
+// by native `perform`, not by a type: a system-performed operational step
+// `perform`s the `SystemFunction` that carries it out, or the `FunctionalFlow`
+// it opens into, and a function is performed only from such a step or from a
+// `FunctionalFlow`.
 //
 // `functionCategory` and `actionKind` are NOT two spellings of one axis, and
 // merging them would lose information. `actionKind` is the verb — sense,
@@ -92,6 +93,9 @@ package memo_architecture_functional_functions {
         attribute outputDescription : String;
         attribute concernKind : ConcernKind;
         attribute criticality : CriticalityKind;
+        // The same two values a step of the work carries (`OperativeAction`), planned for this function.
+        attribute expectedDuration : DurationValue;
+        attribute expectedDifficulty : DemandLevelKind[0..1];
     }
 
     // A responsibility of the system as a whole. Allocation is optional: a

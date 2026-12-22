@@ -492,7 +492,7 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
             attribute :>> level = MethodLevelKind::system;
             ref :>> role = systemArchitect;
             ref :>> guideViewpoint = vpFunctionalFlow;
-            attribute :>> objectiveDescription = "A functional chain is the end-to-end path one goal needs; it sets the latency and safety budget.";
+            attribute :>> objectiveDescription = "A functional chain is the end-to-end path one use case needs; it sets the latency and safety budget.";
             attribute :>> entryCriteria = "Functions exist.";
             attribute :>> exitCriteria = "Each function is in a chain.";
         }

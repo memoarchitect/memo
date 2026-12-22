@@ -49,7 +49,7 @@ package memo_architecture_operational_structure {
     }
 
     // An operational capability enables a use case (the ability the actor draws
-    // on to accomplish the goal). Capability is tied to the use case, not to
+    // on to carry it out). Capability is tied to the use case, not to
     // individual activities.
     connection def EnablesUseCase :> MemoRelationship {
         @MemoIdentity { :>> label = "Enables use case"; }

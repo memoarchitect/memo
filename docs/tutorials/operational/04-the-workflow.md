@@ -4,7 +4,7 @@
 
 ## The idea
 
-A workflow is the analysis of one body of work toward the goal: where it starts
+A workflow is the analysis of one body of work toward the use case: where it starts
 and ends, in which context, with what equipment. It is IEC 62366-1's use
 specification scoped to one piece of work. Its paths, the scenarios, come in
 the next two lessons.
@@ -59,10 +59,10 @@ connection : RealizesUseCase connect wfSpotCheck to ucCheckOxygenation;
 ```
 
 - **Notation.** A typed connection.
-- **What it says.** The spot-check workflow realizes the oxygenation goal.
-- **Why.** Workflow first, use case second. The link points from the workflow to the goal.
-Several workflows, such as spot checking and continuous monitoring, can realize one goal.
-The goal does not own them.
+- **What it says.** The spot-check workflow realizes the oxygenation use case.
+- **Why.** Workflow first, use case second. The link points from the workflow to the use case.
+Several workflows, such as spot checking and continuous monitoring, can realize one use case.
+The use case does not own them.
 
 ## Good to know
 

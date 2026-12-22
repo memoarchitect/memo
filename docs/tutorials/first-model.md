@@ -96,7 +96,7 @@ Add this snippet above the closing `}`.
     connection : RealizesUseCase connect temperatureCare to keepTemperatureSafe;
 ```
 
-The use case identifies the clinician's goal and names the clinician as its actor. The workflow groups the work supporting that goal. Its scenario orders two clinical actions: observe the temperature and respond to the alert. `RealizesUseCase` links the workflow to the use case, while `Motivates` identifies the need that led to the goal.
+The use case states what the clinician wants to achieve and names the clinician as its actor. The workflow groups the work supporting that use case. Its scenario orders two clinical actions: observe the temperature and respond to the alert. `RealizesUseCase` links the workflow to the use case, while `Motivates` identifies the need that led to the use case.
 
 ## 3. Functions
 

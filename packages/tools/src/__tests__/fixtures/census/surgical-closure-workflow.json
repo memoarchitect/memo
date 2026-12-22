@@ -2,21 +2,24 @@
   "project": "surgical-closure-workflow",
   "totals": {
     "files": 4,
-    "elements": 32,
+    "elements": 35,
     "definitions": 1,
-    "relationships": 46,
+    "relationships": 50,
     "packages": 4,
     "parseErrors": 0,
     "builderFindings": 0
   },
   "files": {
     "model/catalog/surgical_closure_workflow.sysml": {
-      "elements": 30,
+      "elements": 33,
       "definitions": 1,
       "kinds": {
         "ActionUsage": 4,
-        "ClinicalProcedureWorkflow": 1,
+        "ClinicalEndpoint": 1,
+        "ClinicalIndication": 1,
+        "ClinicalProcedure": 1,
         "ClinicalUseCase": 1,
+        "ClinicalWorkflow": 1,
         "Need": 1,
         "OperativeAction": 13,
         "OperativeScenario": 2,
@@ -25,9 +28,12 @@
         "User": 3,
         "ValidationCase": 3
       },
-      "relationships": 46,
+      "relationships": 50,
       "relationshipTypes": {
-        "composes": 12,
+        "clinicalChecksEndpoint": 1,
+        "clinicalHasWorkflow": 1,
+        "clinicalTreatsIndication": 1,
+        "composes": 13,
         "dependency": 2,
         "heldBy": 1,
         "motivates": 1,

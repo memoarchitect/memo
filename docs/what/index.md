@@ -43,9 +43,9 @@ A scenario describes one path through operational work, with a trigger, conditio
 
 For a new operational model, the following order introduces the required context before the device behavior:
 
-1. **Use case** — the goal of the work being modeled.
+1. **Use case** — what the work being modeled must achieve.
 2. **Workflow** — the analysis of the clinical or operational work that supports
-   that goal: its context, resources and alternative paths.
+   that use case: its context, resources and alternative paths.
 3. **Operative scenario** — one concrete nominal or alternate path through
    the workflow, including exception and recovery paths.
 4. **Functions** — what the system has to do on that path, reached through its

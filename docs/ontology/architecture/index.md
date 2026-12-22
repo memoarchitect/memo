@@ -6,7 +6,7 @@ The same device appears in all five layers. The model relates the descriptions t
 
 ## What each layer describes
 
-The [Operational layer](../operational.md) describes use cases, participants, use conditions and work. A use case states a goal. A workflow analyzes the work needed to achieve it. Scenarios describe individual paths through that work, including alternate paths. For a monitor, this includes the clinician attaching a probe, obtaining a reading and responding to an abnormal result.
+The [Operational layer](../operational.md) describes use cases, participants, use conditions and work. A use case states what someone wants to achieve. A workflow analyzes the work needed to achieve it. Scenarios describe individual paths through that work, including alternate paths. For a monitor, this includes the clinician attaching a probe, obtaining a reading and responding to an abnormal result.
 
 The [Functional layer](../functional.md) describes the behavior required of the system. Functions decompose into smaller functions. Inputs, outputs and flows describe what those functions exchange. For the monitor, acquiring a reading, evaluating its limit and producing an indication are functions. This description can be written before selecting their hardware or software implementation.
 

@@ -38,9 +38,9 @@ For example, a clinician may need to recognize an abnormal reading in time to re
 
 <a id="need"></a>
 
-`Need` records a problem-space expectation in stakeholder language. It specializes `MemoNeed`, which provides source and priority. Its `needKind` distinguishes stakeholder, user, clinical, regulatory and other need categories. Reference the workflow and use context that make the expectation meaningful.
+`Need` records a problem-space expectation in stakeholder language. It specializes `MemoNeed`, which provides source and priority. Its `needKind` distinguishes stakeholder, user, clinical, regulatory and other need categories. Its `arisesIn` names the workflow or the step where the need shows, and `useContext` the conditions that make the expectation meaningful.
 
-A need can exist before a product is selected. Its `metByCurrentPractice` value can state whether existing practice meets it. `HeldBy` identifies whose need it is, while `Motivates` connects it to a use case. The need does not replace the user's goal or the analysis of the workflow.
+A need can exist before a product is selected. Its `metByCurrentPractice` value can state whether existing practice meets it. `HeldBy` identifies whose need it is, while `Motivates` connects it to a use case. The need does not replace the use case or the analysis of the workflow.
 
 <a id="riskdriver"></a>
 

@@ -900,12 +900,13 @@ export function capture(fixture) {
  */
 
 /*
- * BASELINE RE-FROZEN 2026-12-22 — extension-clinical only, for the procedure options. The other fixtures did not
- * move. Compared by leaf name: two elements added, none removed.
+ * BASELINE RE-FROZEN 2026-12-22 — extension-clinical only, for the procedure as an element that has a workflow.
+ * The other fixtures did not move. Compared by leaf name: three elements added, none removed.
  *
  * | Fixture | Difference | Why |
  * | --- | --- | --- |
- * | extension-clinical | +`laparoscopicApproach` (`ClinicalStrategy`), +`mechanicalClosure` (`TherapyModality`), +2 `usesProcedureOption` | The example's procedure names the strategy and the modality it uses. |
+ * | extension-clinical | +`laparoscopicSleeveGastrectomy` (`ClinicalProcedure`), +`severeObesity`, +`intactStapleLine`, `wfSleeveGastrectomy` is a `ClinicalWorkflow` | A procedure has a workflow and is not one; it states its indication and endpoint. |
+ * | extension-clinical | +`clinicalTreatsIndication`, +`clinicalHasWorkflow`, +`clinicalChecksEndpoint`, +`composes` | The links those three elements state. |
  */
 
 if (import.meta.url === `file://${process.argv[1]}`) {

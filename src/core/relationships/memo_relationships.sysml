@@ -69,6 +69,11 @@ package memo_core_relationships {
              * surfaces offer these as traces, and a coverage report reads them as traceability. Structure,
              * allocation, deployment and context links are not. Unset is read as false. */
         attribute isTrace : Boolean;
+        doc /* The reference feature that states this relation, by name. A step that lists its `instruments`
+             * states a `Uses` link to each: the element that owns the feature is the source, and every
+             * element listed there that conforms to the target end is a target. Unset means the relation
+             * is written as a connection. */
+        attribute statedBy : String;
     }
 
     // ─── Typed dependencies ─────────────────────────────────────────────

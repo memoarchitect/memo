@@ -1,12 +1,12 @@
 # Model the use, step by step
 
 The hardware series modeled what the pulse oximeter **is**. This series models
-the work it is used in: who uses it, for what goal, in which setting, and the
+the work it is used in: who uses it, for what use case, in which setting, and the
 steps of that work. It follows IEC 62366-1, which builds usability engineering
 on exactly these things, and it keeps MEMO's two levels apart:
 
 - **Level 1, clinical:** the work as the care team does it, with no product
-  named and no numbers. It is the baseline any device is judged against.
+  named. It is the baseline any device is judged against.
 - **Level 2, system:** the same work done with one product, where times and
   probabilities belong, and where steps reach the functions the device performs.
 
@@ -28,7 +28,7 @@ folder, as its own package. Lesson 1 shows how to tell the project about it.
 | # | Lesson | You add |
 |---|---|---|
 | 1 | [The setting](01-the-setting.md) | `OperationalEntity`, `UseContext`, a second file |
-| 2 | [The goal](02-the-goal.md) | `ClinicalUseCase`, `subject`, `actor`, `Motivates` |
+| 2 | [The use case](02-the-use-case.md) | `ClinicalUseCase`, `subject`, `actor`, `Motivates` |
 | 3 | [The steps](03-the-steps.md) | `action def … specializes OperativeAction` |
 | 4 | [The workflow](04-the-workflow.md) | `ClinicalWorkflow`, `RealizesUseCase` |
 | 5 | [The nominal scenario](05-the-nominal-scenario.md) | `OperativeScenario`, step usages, `first … then` |

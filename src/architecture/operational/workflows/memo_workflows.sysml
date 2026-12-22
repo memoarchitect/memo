@@ -1,4 +1,4 @@
-// First-class workflows. A use case is the user's goal; a
+// First-class workflows. A use case is what the user wants to achieve; a
 // Workflow is the ANALYSIS of one body of work that pursues it: who
 // does it, where, with what equipment, and
 // conditions, and (from the needs that point at it) what is needed and what
@@ -50,14 +50,14 @@ package memo_architecture_operational_workflows {
         ref useEnvironment : UseEnvironment[0..1];
         // The equipment and other resources the work needs are the workflow's
         // own `WorkflowResource` parts. Users are not listed: they are who
-        // `perform`s its scenarios' steps. Needs point here (Need.workflow);
+        // `perform`s its scenarios' steps. Needs point here (`Need.arisesIn`);
         // the workflow does not list them, because assurance may depend on
         // architecture and not the reverse.
     }
 
     // A workflow is at the level of the use case it realizes, and says so by its type: a
-    // `ClinicalWorkflow` realizes a `ClinicalUseCase` (no product, no number); an `OperationalWorkflow`
-    // realizes an `OperationalUseCase` (one variant, every number). CR-ONT-103 keeps the two in step.
+    // `ClinicalWorkflow` realizes a `ClinicalUseCase` (no product, no cost); an `OperationalWorkflow`
+    // realizes an `OperationalUseCase` (one variant, its planned numbers). CR-ONT-103 keeps the two in step.
     part def ClinicalWorkflow specializes Workflow {
         @MemoIdentity { :>> label = "Clinical workflow"; }
     }
@@ -98,6 +98,22 @@ package memo_architecture_operational_workflows {
         attribute resourceKind : ResourceKind;
         attribute quantity : Natural;
         attribute reprocessingDuration : DurationValue[0..1];
+    }
+
+    // What a step uses to do its work: the passive counterpart of `perform`. A person or a system
+    // performs a step; an instrument, equipment, a consumable or a room is used by it. Written once, on
+    // the step, as `ref :>> instruments = (mappingCatheter, sheath);`.
+    connection def Uses :> MemoRelationship {
+        @MemoIdentity { :>> label = "Uses"; }
+        attribute :>> statedBy = "instruments";
+        end usingStep : OperativeAction :>> source;
+        end usedResource : WorkflowResource :>> target;
+    }
+    abstract connection usesLinks : Uses[*];
+    metadata def <uses> UsesMetadata :> SemanticMetadata {
+        :> annotatedElement : SysML::ConnectionDefinition;
+        :> annotatedElement : SysML::ConnectionUsage;
+        :>> baseType = usesLinks meta SysML::Usage;
     }
 
     // ── Workflow-level relationships ─────────────────────────────

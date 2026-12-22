@@ -13,15 +13,17 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
+| [`ActsOn`](architecture/operational/activities/memo_activities.md#actson) | What a step acts on. Written once, on the step, as `ref :>> targets = stomach;`. | `connection def` |
 | [`AppliesInContext`](architecture/operational/context/use_context/memo_use_context.md#appliesincontext) | An interaction between participants, or a physical connection, is native `connect`: write `connection connect <a> to <b>;`, the ordinary untyped binary connection. | `connection def` |
 | [`AssessesDifficulty`](architecture/operational/activities/memo_activities.md#assessesdifficulty) | Typed relationship from `TaskDifficultyAssessment` to `OperativeAction`. | `connection def` |
-| [`EnablesUseCase`](architecture/operational/structure/memo_operational.md#enablesusecase) | An operational capability enables a use case (the ability the actor draws on to accomplish the goal). Capability is tied to the use case, not to individual activities. | `connection def` |
+| [`EnablesUseCase`](architecture/operational/structure/memo_operational.md#enablesusecase) | An operational capability enables a use case (the ability the actor draws on to carry it out). Capability is tied to the use case, not to individual activities. | `connection def` |
 | [`Governs`](architecture/operational/context/stakeholders/memo_stakeholders.md#governs) | Typed relationship from `any element` to `MemoPart`. | `connection def` |
 | [`InteractsInContext`](architecture/operational/context/use_context/memo_use_context.md#interactsincontext) | The single relation a system context view draws. A context diagram labels its edges with open-ended verbs — "directs procedure", "electrical power", "fluid supply", "environmental conditions".… | `connection def` |
 | [`Motivates`](architecture/operational/use_cases/memo_use_cases.md#motivates) | Typed relationship from `Need` to `UseCase`. | `connection def` |
 | [`RealizesUseCase`](architecture/operational/workflows/memo_workflows.md#realizesusecase) | The use case a workflow realizes. Many workflows may trace to one use case; the use case does not own its workflows (the trace points upward, workflow → use case). | `connection def` |
 | [`RequiresCapability`](architecture/operational/structure/memo_operational.md#requirescapability) | The intended use requires these operational capabilities (ARCADIA: Mission Requires Capability). | `connection def` |
 | [`SituatedIn`](architecture/operational/context/use_context/memo_use_context.md#situatedin) | Typed relationship from `UseContext` to `UseEnvironment`. | `connection def` |
+| [`Uses`](architecture/operational/workflows/memo_workflows.md#uses) | What a step uses to do its work: the passive counterpart of `perform`. A person or a system performs a step; an instrument, equipment, a consumable or a room is used by it. Written once, on the step, as `ref :>> instruments = (mappingCatheter, sheath);`. | `connection def` |
 
 
 ### Functional
@@ -114,6 +116,7 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
+| [`ArisesIn`](assurance/requirements/needs/memo_needs.md#arisesin) | Typed relationship from `Need` to `MemoElement`. | `connection def` |
 | [`HeldBy`](assurance/requirements/needs/memo_needs.md#heldby) | Whose need this is. The holder is a modelled participant — a User, with the profile IEC 62366-1 asks for, or another operational participant — so "which users does this need serve" is a question the model answers rather than a sentence a reader interprets. | `connection def` |
 
 
@@ -131,7 +134,7 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 | [`EvaluatedIn`](assurance/safety_risk/memo_risk.md#evaluatedin) | Typed relationship from `ResidualRisk` to `OverallResidualRiskEvaluation`. | `connection def` |
 | [`FeedsBackTo`](assurance/safety_risk/postmarket_surveillance/memo_postmarket_surveillance.md#feedsbackto) | Typed relationship from `PostMarketSurveillance` to `MemoPart`. | `connection def` |
 | [`HasFailureMode`](assurance/safety_risk/analysis/memo_fmea.md#hasfailuremode) | Typed relationship from `MemoPart` to `FailureMode`. | `connection def` |
-| [`HazardRelatedScenario`](assurance/safety_risk/memo_risk.md#hazardrelatedscenario) | Typed relationship from `RiskItem` to `OperativeScenario`. | `connection def` |
+| [`HazardArisesIn`](assurance/safety_risk/memo_risk.md#hazardarisesin) | Typed relationship from `RiskItem` to `MemoAction`. | `connection def` |
 | [`IdentifiesHazard`](assurance/safety_risk/analysis/memo_fmea.md#identifieshazard) | Typed relationship from `HAZOPDeviation` to `Hazard`. | `connection def` |
 | [`InputToGate`](assurance/safety_risk/analysis/memo_fmea.md#inputtogate) | Typed relationship from `FaultTreeNode` to `FaultTreeNode`. | `connection def` |
 | [`LeadsToHarm`](assurance/safety_risk/memo_risk.md#leadstoharm) | The final ISO 14971 chain edge. P2 is the conditional probability that the hazardous situation results in the harm. | `connection def` |
@@ -256,5 +259,8 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
-| [`ExcludesProcedureOption`](extensions/clinical/src/procedures/memo_clinical_procedures.md#excludesprocedureoption) | Connects two options that cannot be used together. | `connection def` |
-| [`UsesProcedureOption`](extensions/clinical/src/procedures/memo_clinical_procedures.md#usesprocedureoption) | Connects a clinical workflow to an option it uses. | `connection def` |
+| [`ClinicalChecksEndpoint`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalchecksendpoint) | Connects the step that judges an endpoint to that endpoint. | `connection def` |
+| [`ClinicalHasWorkflow`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalhasworkflow) | Links a procedure to its clinical workflow. It is written as the procedure's `workflow`. | `connection def` |
+| [`ClinicalLeadsToNeed`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalleadstoneed) | Connects a challenge or an opportunity to a need that answers it. | `connection def` |
+| [`ClinicalTargetsAnatomy`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltargetsanatomy) | Links a procedure to the anatomy it treats. It is written as the procedure's `targetAnatomy`. | `connection def` |
+| [`ClinicalTreatsIndication`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltreatsindication) | Links a procedure to an indication it treats. It is written as the procedure's `indications`. | `connection def` |

@@ -5,7 +5,7 @@ sleeve gastrectomy. It is a modeling example, not a clinical protocol. It descri
 
 ```mermaid
 flowchart LR
-    U["Clinical use case\nPerform sleeve gastrectomy"] --> W["Clinical procedure workflow\nTime-out → access → mobilise → create sleeve → assess → handover"]
+    U["Clinical use case\nPerform sleeve gastrectomy"] --> W["Clinical workflow\nTime-out → access → mobilise → create sleeve → assess → handover"]
     W --> N["Nominal scenario\nPerforms the seven activities in order"]
     W --> R["Alternate scenario\nStaple-line bleeding"]
     R --> RA["Own operational activity\nRecognize → control → reassess → escalate"]
@@ -16,7 +16,7 @@ compiles.
 
 ## The clinical use case and setting
 
-The use case records the operation's goal, people, and operating-room context.
+The use case records what the operation must achieve, the people involved and the operating-room context.
 It is one `ClinicalUseCase`: its actors are native `actor` features, its
 setting is the `useContext` it references, and a need `Motivates` it.
 
@@ -27,7 +27,7 @@ setting is the `useContext` it references, and a need `Motivates` it.
 ## A critical task inside the operation
 
 The sleeve-creation activity contains the safety-relevant task, `taskCreateStapleLine`.
-That task is an `OperativeAction` with high `criticality`, which makes it a critical task. It states its goal, possible harm and the harm's severity.
+That task is an `OperativeAction` with high `criticality`, which makes it a critical task. It states its purpose, possible harm and the harm's severity.
 Native `first … then` successions order its four steps: confirm anatomy, create the staple line, inspect for bleeding and assess integrity.
 
 ```sysml
@@ -36,8 +36,7 @@ Native `first … then` successions order its four steps: confirm anatomy, creat
 
 ## The workflow and its scenarios
 
-`wfSleeveGastrectomy` is a `ClinicalProcedureWorkflow`, from the clinical
-extension. It owns two scenarios. The nominal scenario performs the seven
+`wfSleeveGastrectomy` is a `ClinicalWorkflow`. It owns two scenarios. The nominal scenario performs the seven
 procedure activities and orders them with successions. The recovery scenario is
 an `alternate` path for staple-line bleeding, and it owns its own activity:
 recognize, control, reassess, then escalate if needed. It is not a copy of the
@@ -52,6 +51,16 @@ it:
 
 ```sysml
 --8<-- "examples/surgical-closure-workflow/model/catalog/surgical_closure_workflow.sysml:refines"
+```
+
+## The procedure
+
+The procedure is a separate element, a `ClinicalProcedure` from the clinical
+extension. It has the workflow, and says what it treats, where, and how the team
+knows it is done.
+
+```sysml
+--8<-- "examples/surgical-closure-workflow/model/catalog/surgical_closure_workflow.sysml:procedure"
 ```
 
 ## What this example deliberately does not model

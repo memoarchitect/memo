@@ -13,6 +13,7 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
+| [`ActsOnMetadata`](architecture/operational/activities/memo_activities.md#actsonmetadata) | Acts on metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`AppliesInContextMetadata`](architecture/operational/context/use_context/memo_use_context.md#appliesincontextmetadata) | Applies in context metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`AssessesDifficultyMetadata`](architecture/operational/activities/memo_activities.md#assessesdifficultymetadata) | Assesses difficulty metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`EnablesUseCaseMetadata`](architecture/operational/structure/memo_operational.md#enablesusecasemetadata) | Enables use case metadata definition specializing `SemanticMetadata`. | `metadata def` |
@@ -22,6 +23,7 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | [`RealizesUseCaseMetadata`](architecture/operational/workflows/memo_workflows.md#realizesusecasemetadata) | Realizes use case metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`RequiresCapabilityMetadata`](architecture/operational/structure/memo_operational.md#requirescapabilitymetadata) | Requires capability metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`SituatedInMetadata`](architecture/operational/context/use_context/memo_use_context.md#situatedinmetadata) | Situated in metadata definition specializing `SemanticMetadata`. | `metadata def` |
+| [`UsesMetadata`](architecture/operational/workflows/memo_workflows.md#usesmetadata) | Uses metadata definition specializing `SemanticMetadata`. | `metadata def` |
 
 
 ### Functional
@@ -110,6 +112,7 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
+| [`ArisesInMetadata`](assurance/requirements/needs/memo_needs.md#arisesinmetadata) | Arises in metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`HeldByMetadata`](assurance/requirements/needs/memo_needs.md#heldbymetadata) | Held by metadata definition specializing `SemanticMetadata`. | `metadata def` |
 
 
@@ -127,7 +130,7 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | [`EvaluatedInMetadata`](assurance/safety_risk/memo_risk.md#evaluatedinmetadata) | Evaluated in metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`FeedsBackToMetadata`](assurance/safety_risk/postmarket_surveillance/memo_postmarket_surveillance.md#feedsbacktometadata) | Feeds back to metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`HasFailureModeMetadata`](assurance/safety_risk/analysis/memo_fmea.md#hasfailuremodemetadata) | Has failure mode metadata definition specializing `SemanticMetadata`. | `metadata def` |
-| [`HazardRelatedScenarioMetadata`](assurance/safety_risk/memo_risk.md#hazardrelatedscenariometadata) | Hazard related scenario metadata definition specializing `SemanticMetadata`. | `metadata def` |
+| [`HazardArisesInMetadata`](assurance/safety_risk/memo_risk.md#hazardarisesinmetadata) | Hazard arises in metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`IdentifiesHazardMetadata`](assurance/safety_risk/analysis/memo_fmea.md#identifieshazardmetadata) | Identifies hazard metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`InputToGateMetadata`](assurance/safety_risk/analysis/memo_fmea.md#inputtogatemetadata) | Input to gate metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`LeadsToHarmMetadata`](assurance/safety_risk/memo_risk.md#leadstoharmmetadata) | Leads to harm metadata definition specializing `SemanticMetadata`. | `metadata def` |
@@ -262,3 +265,22 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | --- | --- | --- |
 | [`DoneWhen`](methodology/workflow/memo_workflow.md#donewhen) | `#DoneWhen dependency from <step> to <rule>, <rule>;` The step's own work is done when each of these rules has a subject in the workspace and no finding on it. | `metadata def` |
 | [`LinkedWhen`](methodology/workflow/memo_workflow.md#linkedwhen) | `#LinkedWhen dependency from <step> to <rule>, <rule>;` Each rule is a link from this step's work to another layer's. The links are made when each rule has no finding; a rule with no subject yet is waiting for the step that produces them. | `metadata def` |
+
+
+
+
+
+
+## Extensions
+
+### Clinical
+
+[Clinical guide](../ontology/extensions/clinical.md)
+
+| Definition | Description | SysML kind |
+| --- | --- | --- |
+| [`ClinicalChecksEndpointMetadata`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalchecksendpointmetadata) | The keyword `#clinicalChecksEndpoint` for a `ClinicalChecksEndpoint` connection. | `metadata def` |
+| [`ClinicalHasWorkflowMetadata`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalhasworkflowmetadata) | The keyword `#clinicalHasWorkflow` for a `ClinicalHasWorkflow` connection. | `metadata def` |
+| [`ClinicalLeadsToNeedMetadata`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalleadstoneedmetadata) | The keyword `#clinicalLeadsToNeed` for a `ClinicalLeadsToNeed` connection. | `metadata def` |
+| [`ClinicalTargetsAnatomyMetadata`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltargetsanatomymetadata) | The keyword `#clinicalTargetsAnatomy` for a `ClinicalTargetsAnatomy` connection. | `metadata def` |
+| [`ClinicalTreatsIndicationMetadata`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltreatsindicationmetadata) | The keyword `#clinicalTreatsIndication` for a `ClinicalTreatsIndication` connection. | `metadata def` |

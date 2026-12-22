@@ -102,7 +102,7 @@ SysML `constraint def` declarations in the base ontology and optional extensions
 | [`InLayerMemberKindRule`](rules/ontology/ontology_invariants.md#inlayermemberkindrule) | Constraint that checks in layer member kind rule. | `constraint def` |
 | [`InternalSystemActivityPerformsAFunctionRule`](rules/ontology/ontology_invariants.md#internalsystemactivityperformsafunctionrule) | Constraint that checks internal system activity performs afunction rule. | `constraint def` |
 | [`LevelOneScenarioCarriesNoLikelihoodRule`](rules/ontology/ontology_invariants.md#levelonescenariocarriesnolikelihoodrule) | Constraint that checks level one scenario carries no likelihood rule. | `constraint def` |
-| [`LevelOneStepCarriesNoNumberRule`](rules/ontology/ontology_invariants.md#levelonestepcarriesnonumberrule) | Constraint that checks level one step carries no number rule. | `constraint def` |
+| [`LevelOneStepCarriesNoSuccessProbabilityRule`](rules/ontology/ontology_invariants.md#levelonestepcarriesnosuccessprobabilityrule) | Constraint that checks level one step carries no success probability rule. | `constraint def` |
 | [`LevelOneWorkflowCarriesNoCostRule`](rules/ontology/ontology_invariants.md#leveloneworkflowcarriesnocostrule) | Constraint that checks level one workflow carries no cost rule. | `constraint def` |
 | [`LogicalComponentPlacedRule`](rules/ontology/ontology_invariants.md#logicalcomponentplacedrule) | Constraint that checks logical component placed rule. | `constraint def` |
 | [`LogicalComponentRealizedRule`](rules/ontology/ontology_invariants.md#logicalcomponentrealizedrule) | Constraint that checks logical component realized rule. | `constraint def` |

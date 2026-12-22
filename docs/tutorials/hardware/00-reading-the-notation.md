@@ -64,8 +64,8 @@ table of bases is in
 | `satisfy r by x;` | `x` meets requirement `r` |
 | `objective { verify r; }` | inside a verification case: the requirement it verifies |
 | `subject s : T = (…);` | inside a verification case: what is under test |
-| `use case u : T { … }` | a goal pursued with a subject, by actors |
-| `subject :>> supportingSystem = x;` | inside a use case: what the goal is pursued with |
+| `use case u : T { … }` | what someone wants to achieve, with a subject and actors |
+| `subject :>> supportingSystem = x;` | inside a use case: what it is carried out with |
 | `actor a = x;` | inside a use case: who takes part |
 | `action def D specializes OperativeAction { … }` | a step, defined once, used in several scenarios |
 | `perform x;` | the owner carries out action `x` |

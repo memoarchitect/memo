@@ -40,7 +40,7 @@ export function operationalLevels(model: MemoModel, kindRegistry: KindRegistry):
         const queue = [root];
         while (queue.length > 0) {
             const id = queue.pop()!;
-            for (const child of targets(id, 'composes')) if (!seen.has(child)) { seen.add(child); queue.push(child); }
+            for (const child of [...targets(id, 'composes'), ...targets(id, 'variant')]) if (!seen.has(child)) { seen.add(child); queue.push(child); }
         }
         return seen;
     };

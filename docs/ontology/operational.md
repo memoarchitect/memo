@@ -15,7 +15,7 @@
 
 | Element | What it is | Declaration |
 | --- | --- | --- |
-| [`UseCase`](#usecase) | The abstract base for a goal that a user or other participant wants to achieve. | [API](../sysml-api/architecture/operational/use_cases/memo_use_cases.md#usecase) |
+| [`UseCase`](#usecase) | The abstract base for what a user or other participant wants to achieve. | [API](../sysml-api/architecture/operational/use_cases/memo_use_cases.md#usecase) |
 | [`ClinicalUseCase`](#clinicalusecase) | A use case of the care team, described without choosing a device. | [API](../sysml-api/architecture/operational/use_cases/memo_use_cases.md#clinicalusecase) |
 | [`OperationalUseCase`](#operationalusecase) | A use case carried out with a particular system, such as taking a reading with a monitor. | [API](../sysml-api/architecture/operational/use_cases/memo_use_cases.md#operationalusecase) |
 
@@ -91,9 +91,9 @@ The operational layer describes how a device is used. It covers the people invol
 
 ## How the model is organized
 
-A goal can be reached through different paths. A task might succeed on the first attempt, or the user might need to correct a problem and try again. The model describes these paths separately so their steps, conditions and assessments can be examined.
+A use case can be carried out through different paths. A task might succeed on the first attempt, or the user might need to correct a problem and try again. The model describes these paths separately so their steps, conditions and assessments can be examined.
 
-MEMO uses a **use case** for the goal and a **workflow** to describe the work supporting it. The workflow contains **scenarios**, each describing one path. A scenario contains the individual **steps**. Users, equipment and assessments are connected to the steps they concern.
+MEMO uses a **use case** for what someone wants to achieve and a **workflow** to describe the work supporting it. The workflow contains **scenarios**, each describing one path. A scenario contains the individual **steps**. Users, equipment and assessments are connected to the steps they concern.
 
 ## Example: a bedside spot check
 
@@ -108,7 +108,7 @@ The sections below explain the MEMO definitions used to build this model.
 
 
 
-## Use cases: the goal
+## Use cases: what someone wants to achieve
 
 
 ### UseCase
@@ -117,16 +117,16 @@ The sections below explain the MEMO definitions used to build this model.
 
 ### ClinicalUseCase
 
-Use this for a goal defined without selecting a device. For example, “assess the patient's oxygenation” belongs to the care team. Its subject is an `OperationalEntity`.
+Use this for a use case defined without selecting a device. For example, “assess the patient's oxygenation” belongs to the care team. Its subject is an `OperationalEntity`.
 
 ### OperationalUseCase
 
-Use this when the goal concerns a selected system, such as obtaining a saturation reading with a particular oximeter. Its subject is a `System` or `SystemOfSystems` usage.
+Use this when the use case concerns a selected system, such as obtaining a saturation reading with a particular oximeter. Its subject is a `System` or `SystemOfSystems` usage.
 
-<a id="separate-goals-analyses-and-paths"></a>
+<a id="separate-use-cases-analyses-and-paths"></a>
 <a id="write-a-small-operational-model"></a>
 
-## Workflows and scenarios: the paths to the goal
+## Workflows and scenarios: the paths through the use case
 
 
 ### Workflow
@@ -154,13 +154,15 @@ Place each path inside its workflow. A nominal spot-check scenario contains atta
 
 ### OperativeAction
 
-Use this for a step such as attaching the probe. Define the action once and create a usage in each scenario that needs it. Native `perform` identifies who performs the step. `instruments` identifies the resources used; `targets` identifies what the step acts on.
+Use this for a step such as attaching the probe. Define the action once and create a usage in each scenario that needs it. Native `perform` identifies who performs the step. `instruments` identifies the resources used; `targets` identifies what the step acts on. `expectedDuration` and `expectedDifficulty` state how long the step takes and how demanding it is. A function carries the same two values.
 
 ### WorkflowResource
 
-Declare equipment, materials, information or space as resources owned by the workflow. The probe used by the attach step is one example. The step references that resource through `instruments`. A person is a `User`, which also carries resource-cost properties.
+Declare equipment, materials, information or space as resources owned by the workflow. The probe used by the attach step is one example. The step lists that resource in `instruments`, which states a `Uses` link from the step to it. `Uses` is the passive counterpart of `perform`: a person or a system performs a step, and an instrument is used by it. A person is a `User`, which also carries resource-cost properties.
 
 ### TaskDifficultyAssessment
+
+Use this for the evidence behind a step's `expectedDifficulty`.
 
 Associate the assessment with the step it assesses using `AssessesDifficulty`: the assessment is the source and the `OperativeAction` usage is the target. For example, an assessment can concern attaching the probe on the poor-signal path.
 

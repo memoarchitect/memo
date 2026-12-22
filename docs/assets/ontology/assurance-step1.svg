@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1930 816" width="1930" height="816" font-family="Nunito, 'Segoe UI', Arial, sans-serif" role="img" aria-label="Assurance disciplines, step 1: Requirements: a need motivates the goal and drives the requirements the design satisfies">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1930 816" width="1930" height="816" font-family="Nunito, 'Segoe UI', Arial, sans-serif" role="img" aria-label="Assurance disciplines, step 1: Requirements: a need motivates the use case and drives the requirements the design satisfies">
 <defs>
   <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a37"/></marker>
   <marker id="diamond" viewBox="0 0 14 10" refX="13" refY="5" markerWidth="14" markerHeight="10" orient="auto-start-reverse"><path d="M1,5 L7,1 L13,5 L7,9 z" fill="#1f2a37"/></marker>
 </defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
-<text x="40" y="40" font-size="18" font-weight="800" fill="#123b6b">Step 1 of 4 · Requirements: a need motivates the goal and drives the requirements the design satisfies</text>
+<text x="40" y="40" font-size="18" font-weight="800" fill="#123b6b">Step 1 of 4 · Requirements: a need motivates the use case and drives the requirements the design satisfies</text>
 <g opacity="1">
   <line x1="145" y1="220" x2="145" y2="132" stroke="#1f2a37" stroke-width="2.4"  marker-end="url(#arrow)"/>
   <rect x="104.69999999999999" y="165" width="80.60000000000001" height="20" rx="10" fill="#ffffff" stroke="#1f2a37" stroke-width="0.8"/>

@@ -22,9 +22,11 @@ medical-device argument needs. The [layer and discipline pages](../ontology/inde
 
 | Write | From | To | Use it to say… |
 |---|---|---|---|
-| `actor` (native) | User | UseCase | This user pursues the goal |
-| `Motivates` | Need | UseCase | This need is why the goal exists |
-| `RealizesUseCase` | Workflow | UseCase | This organized work realizes the goal |
+| `actor` (native) | User | UseCase | This user pursues the use case |
+| `Motivates` | Need | UseCase | This need is why the use case exists |
+| `RealizesUseCase` | Workflow | UseCase | This organized work realizes the use case |
+| `perform` (native) | User or system | Step | This person or system does this step |
+| `Uses` (written as `instruments` on the step) | Step | Instrument or other resource | This step uses this thing |
 | `perform` (native) | Action or UI action | Function or scenario | This action carries out that behavior |
 | `allocate` (native) | Function | Component | This component is responsible for this behavior |
 | `allocation … : RealizedBy` | Logical component | Hardware or software | This implementation realizes that logical block |
