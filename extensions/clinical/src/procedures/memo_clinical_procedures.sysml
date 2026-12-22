@@ -40,14 +40,6 @@ package memo_extension_clinical_procedures {
         @MemoIdentity { :>> label = "Therapy modality"; }
     }
 
-    // Clinical work that runs alongside the steps of a procedure rather than at
-    // one point in it: monitoring, acquisition, recording. It realizes the same
-    // clinical goal as the procedure it accompanies, so one such workflow is
-    // reused by every procedure that realizes that goal.
-    part def CrossCuttingClinicalWorkflow specializes ClinicalWorkflow {
-        @MemoIdentity { :>> label = "Cross-cutting clinical workflow"; }
-    }
-
     // Each link states a selection, never a list of all possible combinations.
     connection def UsesProcedureOption :> MemoRelationship {
         @MemoIdentity { :>> label = "Uses procedure option"; }
