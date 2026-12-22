@@ -22,7 +22,7 @@
 // Design reference: sections 5.1, 5.3, 6.2, 9.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { existsSync, readdirSync, realpathSync, lstatSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, realpathSync, statSync } from 'node:fs';
 import { dirname, extname, join, relative, resolve, sep } from 'node:path';
 import { readPackageManifest } from './package-manifest.js';
 import { satisfiesRange } from './version-range.js';
@@ -242,10 +242,6 @@ export function findProjectRoot(startDir: string): string | undefined {
  * `/tmp` and `/var`, a linked home) would otherwise never match them, and
  * resolve to nothing.
  */
-function isSymlink(path: string): boolean {
-    try { return lstatSync(path).isSymbolicLink(); } catch { return false; }
-}
-
 export function canonicalPath(path: string): string {
     try {
         return realpathSync.native(resolve(path));
@@ -271,10 +267,10 @@ export function discoverLibraryRoots(
     const sameFolder = (a: LibraryRoot, b: LibraryRoot) => canonicalPath(a.dir) === canonicalPath(b.dir);
 
     const add = (dir: string) => {
-        // The real path: a package installed by symlink (`memo install <path>`) is
-        // reported by the compiler at the directory the link points to, and the
-        // root must be known by that name for its files to be matched to it.
-        const abs = isSymlink(dir) ? canonicalPath(dir) : resolve(dir);
+        // The real path: a package reached through a link, on its own folder or on one
+        // above it, is reported by the compiler at the directory the link points to, and
+        // the root must be known by that name for its files to be matched to it.
+        const abs = canonicalPath(dir);
         if (roots.has(abs)) return;
         const { path, manifest } = readPackageManifest(abs);
         if (!path) return;
@@ -315,7 +311,7 @@ export function discoverLibraryRoots(
         // External upstream libraries (e.g. sysmlv2-aadl) keep their upstream layout with no
         // MEMO package descriptor, so register their resolved source folder directly.
         for (const [name, subpath] of Object.entries(found.manifest.externals ?? {})) {
-            const abs = resolveManifestPath(found, subpath);
+            const abs = canonicalPath(resolveManifestPath(found, subpath));
             if (!existsSync(abs) || roots.has(abs)) continue;
             const root: LibraryRoot = { dir: abs, sysmlDir: abs, packageName: name };
             const kept = [...roots.values()].find(candidate => candidate.packageName === root.packageName);
