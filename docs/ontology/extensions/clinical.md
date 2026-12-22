@@ -19,6 +19,14 @@
 | <span id="clinicalindication"></span>[`ClinicalIndication`](#clinicalindication) | The condition that is the reason for a procedure. The coded diagnosis goes in `codes`. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalindication) |
 | <span id="clinicalendpoint"></span>[`ClinicalEndpoint`](#clinicalendpoint) | The result that says the treatment is complete, with the criterion it is judged by. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalendpoint) |
 
+### Instruments
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| <span id="clinicalinstrument"></span>[`ClinicalInstrument`](#clinicalinstrument) | A passive thing a step uses. Specialize it for each type of instrument. | [API](../../sysml-api/extensions/clinical/src/instruments/memo_clinical_instruments.md#clinicalinstrument) |
+| <span id="clinicalcatheter"></span>[`ClinicalCatheter`](#clinicalcatheter) | A tube placed in a vessel, duct or cavity. | [API](../../sysml-api/extensions/clinical/src/instruments/memo_clinical_instruments.md#clinicalcatheter) |
+| <span id="clinicalstapler"></span>[`ClinicalStapler`](#clinicalstapler) | An instrument that joins or closes tissue with staples. | [API](../../sysml-api/extensions/clinical/src/instruments/memo_clinical_instruments.md#clinicalstapler) |
+
 ### Challenges and opportunities
 
 | Element | Description | Declaration |
@@ -129,9 +137,28 @@ Connect the step that judges the endpoint to it with `ClinicalChecksEndpoint`. W
 
 A clinical workflow names no system. An operational step that a system takes part in points up to the clinical step it details, with `#refinement`. The operational steps that refine one clinical step, in the order of their workflow, are that system's flow for it. An operational step the system performs opens in turn into a `FunctionalFlow`, or one function, with `perform`.
 
+## Add instruments and subtype them
+
+An instrument is a passive thing a step uses. A person or a system performs the step, and the step lists its instruments. `ClinicalInstrument` is the base type, and `ClinicalCatheter` and `ClinicalStapler` are two families of it. Declare the types your field needs by specializing the nearest one, as deep as you need.
+
+```sysml
+part def AblationCatheter specializes ClinicalCatheter;
+part def IrrigatedAblationCatheter specializes AblationCatheter;
+part def Sheath specializes ClinicalInstrument;
+
+part ablationCatheter : AblationCatheter;
+part sheath : Sheath;
+
+action ablate : OperativeAction {
+    ref :>> instruments = (ablationCatheter, sheath);
+}
+```
+
+A clinical step uses a generic type and names no product. When a product is such an instrument, say so where the product is defined: `part def OurCatheter specializes System, AblationCatheter`. An operational step can then use the product itself.
+
 ## Add resources and anatomy
 
-Use workflow-owned `WorkflowResource` parts for equipment, materials, information or space. An action's `instruments` lists the resources it uses, each a `Uses` link. In a clinical workflow these are generic kinds, such as a mapping catheter, and never a named product. Use the base `User` type for people and native `perform` to assign an action to a participant.
+Use workflow-owned `WorkflowResource` parts for equipment, materials, information or space. An action's `instruments` lists them with its instruments, each a `Uses` link. Use the base `User` type for people and native `perform` to assign an action to a participant.
 
 The [Anatomy extension](anatomy.md) supplies the types used for anatomical targets. A step's `targets` names the anatomy it acts on when it is the same for every procedure. A step shared by several procedures leaves it out, because the target is the procedure's `targetAnatomy`.
 

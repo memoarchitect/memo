@@ -117,6 +117,13 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Extensions: Clinical | [`ClinicalChallenge`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalchallenge) |
 | Extensions: Clinical | [`ClinicalOpportunity`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalopportunity) |
 
+## ClinicalInstrument
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Extensions: Clinical | [`ClinicalCatheter`](extensions/clinical/src/instruments/memo_clinical_instruments.md#clinicalcatheter) |
+| Extensions: Clinical | [`ClinicalStapler`](extensions/clinical/src/instruments/memo_clinical_instruments.md#clinicalstapler) |
+
 ## Connections::BinaryConnection
 
 | Layer or area | Direct specialization |
@@ -1330,3 +1337,9 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | --- | --- |
 | Architecture: Operational | [`ClinicalWorkflow`](architecture/operational/workflows/memo_workflows.md#clinicalworkflow) |
 | Architecture: Operational | [`OperationalWorkflow`](architecture/operational/workflows/memo_workflows.md#operationalworkflow) |
+
+## WorkflowResource
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Extensions: Clinical | [`ClinicalInstrument`](extensions/clinical/src/instruments/memo_clinical_instruments.md#clinicalinstrument) |

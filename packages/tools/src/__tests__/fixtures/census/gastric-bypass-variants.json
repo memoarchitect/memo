@@ -2,8 +2,8 @@
   "project": "gastric-bypass-variants",
   "totals": {
     "files": 8,
-    "elements": 86,
-    "definitions": 7,
+    "elements": 85,
+    "definitions": 6,
     "relationships": 139,
     "packages": 8,
     "parseErrors": 0,
@@ -11,14 +11,15 @@
   },
   "files": {
     "model/catalog/gastric_bypass_variants.sysml": {
-      "elements": 79,
-      "definitions": 7,
+      "elements": 78,
+      "definitions": 6,
       "kinds": {
         "ActionUsage": 4,
         "AnatomyEntity": 2,
         "ClinicalEndpoint": 1,
         "ClinicalIndication": 1,
         "ClinicalProcedure": 1,
+        "ClinicalStapler": 3,
         "ClinicalUseCase": 1,
         "ClinicalWorkflow": 1,
         "ConvertToOpenSurgery": 4,
@@ -34,12 +35,10 @@
         "OperativeAction": 5,
         "OperativeScenario": 8,
         "PerformLeakTest": 4,
-        "Stapler": 3,
         "SurgicalPlatform": 4,
         "System": 1,
         "SystemFunction": 3,
-        "User": 3,
-        "WorkflowResource": 1
+        "User": 3
       },
       "relationships": 139,
       "relationshipTypes": {

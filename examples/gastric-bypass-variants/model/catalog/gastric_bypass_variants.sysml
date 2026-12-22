@@ -153,7 +153,6 @@ package memo_examples_gastric_bypass_variants {
 
     // ── The platforms: variants of one variation ─────────────────
     abstract part def SurgicalPlatform specializes System, MemoResource;
-    part def Stapler specializes WorkflowResource;
     variation part platform : SurgicalPlatform {
         @MemoIdentity { :>> label = "Surgical platform"; }
         variant part laparoscopicTower {
@@ -196,7 +195,7 @@ package memo_examples_gastric_bypass_variants {
     part wfRouxEnYLap : OperationalWorkflow {
         @MemoIdentity { :>> label = "System workflow: Roux-en-Y gastric bypass (laparoscopic)"; }
         attribute :>> perProcedureCost = 450 [EUR];
-        part staplerLap : Stapler {
+        part staplerLap : ClinicalStapler {
             @MemoIdentity { :>> label = "Stapler (laparoscopic)"; }
             attribute :>> resourceKind = ResourceKind::consumable;
             attribute :>> unitCost = 180 [EUR];
@@ -261,7 +260,7 @@ package memo_examples_gastric_bypass_variants {
     part wfRouxEnYOur : OperationalWorkflow {
         @MemoIdentity { :>> label = "System workflow: Roux-en-Y gastric bypass (our robot)"; }
         attribute :>> perProcedureCost = 900 [EUR];
-        part staplerOur : Stapler {
+        part staplerOur : ClinicalStapler {
             @MemoIdentity { :>> label = "Stapler (our robot)"; }
             attribute :>> resourceKind = ResourceKind::consumable;
             attribute :>> unitCost = 310 [EUR];
@@ -331,7 +330,7 @@ package memo_examples_gastric_bypass_variants {
     part wfRouxEnYCmp : OperationalWorkflow {
         @MemoIdentity { :>> label = "System workflow: Roux-en-Y gastric bypass (competitor robot)"; }
         attribute :>> perProcedureCost = 1100 [EUR];
-        part staplerCmp : Stapler {
+        part staplerCmp : ClinicalStapler {
             @MemoIdentity { :>> label = "Stapler (competitor robot)"; }
             attribute :>> resourceKind = ResourceKind::consumable;
             attribute :>> unitCost = 340 [EUR];

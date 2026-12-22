@@ -1,6 +1,9 @@
 {
   "ClinicalProcedure": "One way to treat an indication. It has a clinical workflow, and states its indications, target anatomy, endpoints, challenges and opportunities. It names no product.",
   "ClinicalIndication": "The condition that is the reason for a procedure. The coded diagnosis goes in `codes`.",
+  "ClinicalInstrument": "A passive thing a step uses. Specialize it for each type of instrument.",
+  "ClinicalCatheter": "A tube placed in a vessel, duct or cavity.",
+  "ClinicalStapler": "An instrument that joins or closes tissue with staples.",
   "ClinicalEndpoint": "The result that says the treatment is complete, with the criterion it is judged by.",
   "ClinicalInsight": "Abstract parent for what is said about a procedure as it is practised today.",
   "ClinicalChallenge": "Something that is hard, slow or risky about the procedure today.",

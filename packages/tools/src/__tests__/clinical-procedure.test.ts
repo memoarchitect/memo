@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { compilerConfigured, examplesPresent, withExample } from '../testing/compile-source.js';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { compilerConfigured, examplesPresent, EXAMPLES, withExample } from '../testing/compile-source.js';
+import { modelToDTO } from '../model/semantic.js';
+import { usableKinds } from '../model/operational-work.js';
 import type { ProjectModel } from '../toolchain/project-model.js';
 
 // A clinical procedure has a workflow, and a step opens into a flow at the next level. The seed adds a second
@@ -15,6 +19,7 @@ const SEED = `package seeded_procedure {
         action scSeed : OperativeScenario {
             action divide : OperativeAction {
                 attribute :>> criticality = CriticalityKind::high;
+                ref :>> instruments = (seedStapler, seedProduct);
                 variation action divideMethod : OperativeAction {
                     variant action divideByStapler : OperativeAction;
                     variant action divideByEnergy : OperativeAction;
@@ -36,6 +41,11 @@ const SEED = `package seeded_procedure {
             perform wfSeed.scSeed.check;
         }
     }
+    part def SeedLinearStapler specializes ClinicalStapler;
+    part def SeedPoweredStapler specializes SeedLinearStapler;
+    part def SeedProductSystem specializes System, SeedPoweredStapler;
+    part seedStapler : SeedPoweredStapler;
+    part seedProduct : SeedProductSystem;
     part seedCondition : ClinicalIndication;
     part seedProcedure : ClinicalProcedure {
         ref :>> indications = seedCondition;
@@ -73,7 +83,11 @@ const edges = (project: ProjectModel, ...types: string[]) => {
 
 describe.runIf(compilerConfigured && examplesPresent)('a clinical procedure and the flows its steps open into', () => {
     it('builds every link from the references and connections the model states', async () => {
-        await withExample({ 'model/catalog/seeded_procedure.sysml': SEED }, project => {
+        // Imported from the entrypoint, so its own types are kinds of the project.
+        const entrypoint = 'model/methodology/project.sysml';
+        const project = readFileSync(join(EXAMPLES, 'gastric-bypass-variants', entrypoint), 'utf8')
+            .replace('    private import memo::*;', '    private import memo::*;\n    private import seeded_procedure::*;');
+        await withExample({ 'model/catalog/seeded_procedure.sysml': SEED, [entrypoint]: project }, project => {
             expect(edges(project, 'clinicalTreatsIndication', 'clinicalTargetsAnatomy', 'clinicalHasWorkflow')).toEqual([
                 'clinicalHasWorkflow: seedProcedure -> wfSeedOwn', 'clinicalTargetsAnatomy: seedProcedure -> stomach', 'clinicalTreatsIndication: seedProcedure -> seedCondition']);
             expect(edges(project, 'clinicalChecksEndpoint', 'clinicalLeadsToNeed')).toEqual(['clinicalChecksEndpoint: check -> seedEndpoint', 'clinicalLeadsToNeed: seedChallenge -> seedNeed']);
@@ -81,6 +95,9 @@ describe.runIf(compilerConfigured && examplesPresent)('a clinical procedure and 
             const procedure = project.registries?.kindRegistry?.getKind('ClinicalProcedure');
             expect(procedure?.items?.map(item => item.name)).toEqual(['indications', 'targetAnatomy', 'workflow']);
             expect(procedure?.parts).toEqual([{ name: 'endpoints', type: 'ClinicalEndpoint' }, { name: 'challenges', type: 'ClinicalChallenge' }, { name: 'opportunities', type: 'ClinicalOpportunity' }]);
+            expect(edges(project, 'uses').filter(text => /: divide /.test(text))).toEqual(['uses: divide -> seedProduct', 'uses: divide -> seedStapler']);
+            const offered = usableKinds(modelToDTO(project.model, { registries: { kinds: project.registries!.kindRegistry!.toDefinitionDTOs(), relationships: [] } })).filter(({ kind }) => /Instrument|Stapler|^SeedProduct/.test(kind.name));
+            expect(offered.map(({ kind, depth }) => `${depth} ${kind.name}`)).toEqual(['1 ClinicalInstrument', '2 ClinicalStapler', '3 SeedLinearStapler', '4 SeedPoweredStapler']);
             expect(edges(project, 'variant')).toEqual(['variant: divideMethod -> divideByEnergy', 'variant: divideMethod -> divideByStapler']);
             expect(edges(project, 'realizes')).toEqual(['realizes: divideWithSystem -> divide']);
             expect(edges(project, 'performs').filter(text => /: (scSeedOwn|fire) /.test(text))).toEqual([

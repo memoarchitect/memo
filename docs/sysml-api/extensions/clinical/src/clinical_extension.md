@@ -22,6 +22,7 @@ Public namespace: `memo_extension_clinical`. Declared packages: `memo_extension_
     | Visibility | Target |
     | --- | --- |
     | public | `memo_extension_clinical_procedures::*` |
+    | public | `memo_extension_clinical_instruments::*` |
     | public | `memo_extension_anatomy::*` |
 
 ??? code "extensions/clinical/src/clinical_extension.sysml"
@@ -35,6 +36,7 @@ Public namespace: `memo_extension_clinical`. Declared packages: `memo_extension_
         @memo_core_common::MemoIdentity { :>> label = "Clinical"; }
 
         public import memo_extension_clinical_procedures::*;
+        public import memo_extension_clinical_instruments::*;
         public import memo_extension_anatomy::*;
     }
 

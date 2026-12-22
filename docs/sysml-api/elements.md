@@ -535,12 +535,15 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
+| [`ClinicalCatheter`](extensions/clinical/src/instruments/memo_clinical_instruments.md#clinicalcatheter) | A tube placed in a vessel, duct or cavity. | `part def` |
 | [`ClinicalChallenge`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalchallenge) | Something that is hard, slow or risky about the procedure today. | `part def` |
 | [`ClinicalEndpoint`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalendpoint) | The result that says the treatment is complete, with the criterion it is judged by. | `part def` |
 | [`ClinicalIndication`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalindication) | The condition that is the reason for a procedure. The coded diagnosis goes in `codes`. | `part def` |
 | [`ClinicalInsight`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalinsight) (abstract) | Abstract parent for what is said about a procedure as it is practised today. | `part def` |
+| [`ClinicalInstrument`](extensions/clinical/src/instruments/memo_clinical_instruments.md#clinicalinstrument) | A passive thing a step uses. Specialize it for each type of instrument. | `part def` |
 | [`ClinicalOpportunity`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalopportunity) | Something about the procedure that could be better than it is today. | `part def` |
 | [`ClinicalProcedure`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalprocedure) | One way to treat an indication. It has a clinical workflow, and states its indications, target anatomy, endpoints, challenges and opportunities. It names no product. | `part def` |
+| [`ClinicalStapler`](extensions/clinical/src/instruments/memo_clinical_instruments.md#clinicalstapler) | An instrument that joins or closes tissue with staples. | `part def` |
 
 
 ### Anatomy

@@ -1,5 +1,5 @@
 import type { MemoModelDTO } from './semantic.js';
-import { indexKinds, kindConformsTo } from './relationship-legality.js';
+import { indexKinds, kindConformsTo, type KindDefinitionDTO } from './relationship-legality.js';
 export type OperationalWorkLevel = 'clinical' | 'operational';
 export interface OperationalWriteContext {
     operation: 'context' | 'use-case' | 'workflow' | 'scenario' | 'step' | 'reuse-step' | 'sequence' | 'include' | 'link-workflow' | 'refine' | 'realize-flow' | 'perform-function' | 'performer' | 'fields' | 'actor' | 'unlink' | 'resource' | 'uses';
@@ -16,6 +16,8 @@ export interface OperationalWriteContext {
     performerId?: string;
     scenarioKind?: 'nominal' | 'alternate';
     fields?: Record<string, string>;
+    /** For `resource`: the kind to create, one of `usableKinds`. A plain workflow resource when it is not given. */
+    resourceType?: string;
     stepIds?: string[];
     /** For `unlink`: which link to remove, a use case's actor or included use case, or a resource a step uses. */
     relation?: 'participatesIn' | 'includesStep' | 'uses';
@@ -25,6 +27,30 @@ const kindIndexes = new WeakMap<MemoModelDTO, ReturnType<typeof indexKinds>>();
 function kindsOf(model: MemoModelDTO) { let index = kindIndexes.get(model); if (!index) { index = indexKinds(model.registries?.kinds ?? []); kindIndexes.set(model, index); } return index; }
 export function operationalConforms(model: MemoModelDTO, id: string, kind: string): boolean {
     return !!model.elements[id] && kindConformsTo(model.elements[id].kind, kind, kindsOf(model));
+}
+/**
+ * The types a step can use, each under the type it specializes: the ontology's workflow resource and everything
+ * the extensions and the project specialize from it. A product that is also a system is created in the
+ * architecture, so it is not one of them.
+ */
+export function usableKinds(model: MemoModelDTO): { kind: KindDefinitionDTO; depth: number }[] {
+    const index = kindsOf(model);
+    const offered = new Map((model.registries?.kinds ?? []).filter(kind => !kind.isAbstract
+        && kindConformsTo(kind.name, 'WorkflowResource', index) && !kindConformsTo(kind.name, 'System', index)).map(kind => [kind.name, kind]));
+    const parentOf = (kind: KindDefinitionDTO) => [kind.superType, ...kind.additionalSuperTypes ?? []].find(name => name && offered.has(name));
+    const under = (parent: string | undefined, depth: number): { kind: KindDefinitionDTO; depth: number }[] => [...offered.values()]
+        .filter(kind => parentOf(kind) === parent).sort((a, b) => a.label.localeCompare(b.label))
+        .flatMap(kind => [{ kind, depth }, ...under(kind.name, depth + 1)]);
+    return under(undefined, 0);
+}
+/**
+ * Whether a step can list an element in its `instruments`: a workflow resource, where it is declared rather than
+ * where another part refers to it. A clinical step names no product, so it cannot list one that is a system.
+ */
+export function usableByStep(model: MemoModelDTO, stepId: string, id: string): boolean {
+    const element = model.elements[id];
+    return !!element && !element.isDefinition && element.attributes?.isReference !== 'true' && operationalConforms(model, id, 'WorkflowResource')
+        && !(operationalConforms(model, id, 'System') && operationalWorkLevel(model, stepId) === 'clinical');
 }
 export function operationalWorkLevel(model: MemoModelDTO, id: string): OperationalWorkLevel | undefined {
     const declared = model.operationalLevels?.[id]; if (declared) return declared;

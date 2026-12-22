@@ -105,7 +105,7 @@ export { enumLiteralOf, enumLiteralValue } from './model/kind-attributes.js';
 export { type DiffElement, type DiffInput, type DiffRelationship, type ModelDiff, type ModelDiffSummary, computeModelDiff, diffInputOf, summarizeDiff } from './model/model-diff.js';
 export { definitionNameFor, toModelType, usageNameFor } from './model/naming.js';
 export { operationalLevels } from './model/operational-level.js';
-export { type OperationalWriteContext, operationalConforms, operationalWorkLevel, wouldIncludeCycle } from './model/operational-work.js';
+export { type OperationalWriteContext, operationalConforms, operationalWorkLevel, usableByStep, usableKinds, wouldIncludeCycle } from './model/operational-work.js';
 export { readPackageManifest } from './model/package-manifest.js';
 export { type BuildOptions, buildAt, buildForRecord, installLockedPackages, isAncestor, ontologyDrift, ontologyRootAt, pinWorktree, previousRelease, refInfo, releasesInOrder, resolveCommit } from './model/pinned.js';
 export { convertQuantity, looksLikeQuantity } from './model/quantity-core.js';

@@ -282,6 +282,7 @@ nav:
                   - "memo_middleware_ros": sysml-api/middleware/ros/memo_middleware_ros.md
               - "Extensions — Clinical":
                   - "memo_extension_clinical": sysml-api/extensions/clinical/src/clinical_extension.md
+                  - "memo_extension_clinical_instruments": sysml-api/extensions/clinical/src/instruments/memo_clinical_instruments.md
                   - "memo_extension_clinical_procedures": sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md
               - "Extensions — Anatomy":
                   - "memo_extension_anatomy": sysml-api/extensions/anatomy/src/anatomy_extension.md
