@@ -1,3 +1,0 @@
-name: lock-test
-entrypoint: model/methodology/project.sysml
-include: [model]
