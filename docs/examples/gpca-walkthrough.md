@@ -12,7 +12,7 @@ supported by three workflows and several scenarios:
 
 | Model element | GPCA content | Why it is present |
 | --- | --- | --- |
-| Use case | `ucDeliverPcaTherapy` | States the clinical goal once. |
+| Use case | `ucDeliverPcaTherapy` | States the clinical use case once. |
 | Workflow | `wfPrepareAndStartTherapy` | Covers programming and starting a prescription. |
 | Workflow | `wfManageActiveTherapy` | Covers therapy while the patient can request boluses. |
 | Workflow | `wfRespondToTherapyAlarm` | Covers degraded conditions and recovery to a safe state. |
@@ -95,7 +95,7 @@ use case ucDeliverPcaTherapy : OperationalUseCase {
 }
 ```
 
-Three workflows realize that one goal, each with `RealizesUseCase`:
+Three workflows realize that one use case, each with `RealizesUseCase`:
 
 ```sysml
 connection : RealizesUseCase connect wfPrepareAndStartTherapy to ucDeliverPcaTherapy;

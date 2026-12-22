@@ -246,3 +246,15 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 | [`RosActionInterface`](middleware/ros/memo_middleware_ros.md#rosactioninterface) | An interface carrying the six action message families between a client and server. | `interface def` |
 | [`RosServiceInterface`](middleware/ros/memo_middleware_ros.md#rosserviceinterface) | An interface carrying the request and response between a service client and server. | `interface def` |
 | [`RosTopicInterface`](middleware/ros/memo_middleware_ros.md#rostopicinterface) | A topic connection between a ROS publisher and subscriber. | `interface def` |
+
+
+## Extensions
+
+### Clinical
+
+[Clinical guide](../ontology/extensions/clinical.md)
+
+| Definition | Description | SysML kind |
+| --- | --- | --- |
+| [`ExcludesProcedureOption`](extensions/clinical/src/procedures/memo_clinical_procedures.md#excludesprocedureoption) | Connects two options that cannot be used together. | `connection def` |
+| [`UsesProcedureOption`](extensions/clinical/src/procedures/memo_clinical_procedures.md#usesprocedureoption) | Connects a clinical workflow to an option it uses. | `connection def` |

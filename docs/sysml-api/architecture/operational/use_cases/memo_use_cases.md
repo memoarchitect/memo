@@ -86,7 +86,7 @@ abstract use case def UseCase :> MemoUseCase, UseCases::UseCase
 
 ## ClinicalUseCase
 
-A clinical goal defined without choosing a device.
+A use case of the care team, described without choosing a device.
 
 [How to use ClinicalUseCase](../../../../ontology/operational.md#clinicalusecase)
 
@@ -124,7 +124,7 @@ use case def ClinicalUseCase :> UseCase
 
 ## OperationalUseCase
 
-A goal pursued using a particular system, such as taking a reading with a monitor.
+A use case carried out with a particular system, such as taking a reading with a monitor.
 
 [How to use OperationalUseCase](../../../../ontology/operational.md#operationalusecase)
 

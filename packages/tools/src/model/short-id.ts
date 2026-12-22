@@ -19,12 +19,13 @@ const KIND_PREFIX_OVERRIDES: Record<string, string> = {
     // Renaming the kind must not re-mint every model's binding (short ids are
     // never reassigned), so ModelMethodBinding keeps the family it had.
     ModelMethodBinding: 'PRJ',
-    // The two operational levels are kinds of use case and of workflow. Typing a use case by its
-    // level must not re-mint its short id (USE-1 would become CLN-2), so each keeps its family.
+    // The operational levels and a clinical procedure are kinds of use case and of workflow. Typing one
+    // more precisely must not re-mint its short id (USE-1 would become CLN-2), so each keeps its family.
     ClinicalUseCase: 'USE',
     OperationalUseCase: 'USE',
     ClinicalWorkflow: 'WFL',
     OperationalWorkflow: 'WFL',
+    ClinicalProcedureWorkflow: 'WFL',
     // Risk
     Hazard: 'HZD',
     HazardousEvent: 'HZD-EVT',

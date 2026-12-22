@@ -45,7 +45,7 @@ test('API preserves qualified multiple parents and inherited field contracts', (
   assert.deepEqual(byName.get('UseCase').parentNames, ['MemoUseCase', 'UseCases::UseCase']);
   const features = effectiveFeatures('LogicalComponent', byName);
   assert.equal(features.find((field) => field.name === 'realizationStage').multiplicity, '0..1');
-  assert.equal(features.find((field) => field.name === 'status').declaredBy, 'MemoPart');
+  assert.equal(features.find((field) => field.name === 'status').declaredBy, 'MemoElement');
   assert.ok(features.some((field) => field.name === 'responsibility'));
 });
 
@@ -71,10 +71,10 @@ test('version synchronization updates development and published Home labels toge
   const { root } = await import('../scripts/lib/sysml-source.mjs');
   const directory = mkdtempSync(join(tmpdir(), 'memo-doc-version-'));
   try {
-    const files = ['VERSION', 'package.json', 'pyproject.toml', 'README.md',
+    const files = ['VERSION', 'package.json', 'packages/tools/package.json', 'pyproject.toml', 'README.md',
       'ontology/memo.package.yaml', 'profile/memo.package.yaml',
       'methodologies/default/memo.package.yaml',
-      ...['aadl','anatomy','clinical','cloud','container','messaging','ros'].map((name) => `extensions/${name}/memo.package.yaml`),
+      ...['anatomy','clinical'].map((name) => `extensions/${name}/memo.package.yaml`),
       'src/methodology/profiles/memo_profiles.sysml', 'docs/index.md', 'docs/release-status.json',
       'docs/how-to/install/npm.md', 'docs/release-notes/index.md'];
     for (const file of files) { mkdirSync(dirname(join(directory, file)), { recursive: true }); writeFileSync(join(directory, file), readFileSync(join(root, file))); }
@@ -105,7 +105,7 @@ test('reference sections cover every base and extension source once in reader or
     assert.equal(referenceSections.filter(({prefix}) => record.relativeSource.startsWith(prefix)).length, 1, record.sourcePath);
     assert.ok(sectionFor(record).guide);
   }
-  assert.deepEqual([...new Set(referenceSections.map((section) => section.area))], ['Architecture', 'Assurance', 'Foundations', 'Extensions']);
+  assert.deepEqual([...new Set(referenceSections.map((section) => section.area))], ['Architecture', 'Assurance', 'Foundations', 'Middleware', 'Extensions']);
   assert.deepEqual(referenceSections.slice(0,5).map((section) => section.title), ['Operational', 'Functional', 'Logical', 'Implementation', 'Realization']);
 });
 

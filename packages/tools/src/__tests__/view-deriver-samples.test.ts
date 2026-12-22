@@ -34,6 +34,7 @@ describe('explicit renderer samples', () => {
         const diagram = deriveModelViews(model).diagrams[0];
         expect(diagram.elementIds).toEqual(['plant::host']);
         expect(diagram.elementKinds).toEqual(['LogicalComponent']);
+        expect(diagram.properties?.autoPopulate).toBe('false');
     });
 
     it('exposes a usage whose kind ends in Definition, and never a definition', () => {

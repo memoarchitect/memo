@@ -26,7 +26,7 @@ flowchart LR
 
 ## Clinical purpose and human work
 
-The use case states the clinical goal once, and the nurse is its `actor`, the
+The clinical use case is stated once, and the nurse is its `actor`, the
 native SysML way to say who pursues a use case. The acknowledgement activity contains the safety-relevant task.
 `taskAckAlarm` is an `OperativeAction` with high `criticality`.
 It states its goal, possible harm on failure and the harm's severity. A critical task is an operative action marked that way,

@@ -899,6 +899,15 @@ export function capture(fixture) {
  * | gpca | −48 warnings (CR-ONT-111 −15, 091 −14, 117 −8, 112 −5, 118 −3, 114 −2, 104 −1) | All cleared by the rows above; 8 MC-001 infos remain. |
  */
 
+/*
+ * BASELINE RE-FROZEN 2026-12-22 — extension-clinical only, for the procedure options. The other fixtures did not
+ * move. Compared by leaf name: two elements added, none removed.
+ *
+ * | Fixture | Difference | Why |
+ * | --- | --- | --- |
+ * | extension-clinical | +`laparoscopicApproach` (`ClinicalStrategy`), +`mechanicalClosure` (`TherapyModality`), +2 `usesProcedureOption` | The example's procedure names the strategy and the modality it uses. |
+ */
+
 if (import.meta.url === `file://${process.argv[1]}`) {
     if (!existsSync(cli)) {
         console.error(`CLI not built: ${cli}\nRun: pnpm build`);

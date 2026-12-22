@@ -16,7 +16,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`ActivitiesOf`](architecture/operational/rollups/memo_rollups.md#activitiesof) | Lists operational actions within a behavior. Stops at system functions. | `calc def` |
 | [`ActivityCost`](architecture/operational/rollups/memo_rollups.md#activitycost) | Calculates an action's cost from duration, resource cost rates and per-use costs. | `calc def` |
 | [`ArchitectureDescription`](architecture/operational/context/stakeholders/memo_stakeholders.md#architecturedescription) | Records what an architecture description covers and who it is for. | `part def` |
-| [`ClinicalUseCase`](architecture/operational/use_cases/memo_use_cases.md#clinicalusecase) | A clinical goal defined without choosing a device. | `use case def` |
+| [`ClinicalUseCase`](architecture/operational/use_cases/memo_use_cases.md#clinicalusecase) | A use case of the care team, described without choosing a device. | `use case def` |
 | [`ClinicalWorkflow`](architecture/operational/workflows/memo_workflows.md#clinicalworkflow) | Clinical work described without selecting a device or assigning product-specific estimates. | `part def` |
 | [`CorrespondenceRule`](architecture/operational/context/stakeholders/memo_stakeholders.md#correspondencerule) | States what must agree between models or views. | `part def` |
 | [`FinishTime`](architecture/operational/rollups/memo_rollups.md#finishtime) | Calculates when an action finishes, using its duration and the finish times of preceding actions. | `calc def` |
@@ -28,7 +28,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`OperationalCapability`](architecture/operational/structure/memo_operational.md#operationalcapability) | An ability the device or care team needs to provide, such as detecting a change in patient condition. | `part def` |
 | [`OperationalEntity`](architecture/operational/structure/memo_operational.md#operationalentity) | An organization, team, external system or device represented in the operational model. | `part def` |
 | [`OperationalParticipant`](architecture/operational/context/actors/memo_actors.md#operationalparticipant) (abstract) | The abstract base for people and non-human participants in a use case. | `part def` |
-| [`OperationalUseCase`](architecture/operational/use_cases/memo_use_cases.md#operationalusecase) | A goal pursued using a particular system, such as taking a reading with a monitor. | `use case def` |
+| [`OperationalUseCase`](architecture/operational/use_cases/memo_use_cases.md#operationalusecase) | A use case carried out with a particular system, such as taking a reading with a monitor. | `use case def` |
 | [`OperationalWorkflow`](architecture/operational/workflows/memo_workflows.md#operationalworkflow) | How work is done using a selected system, including its resources, duration and success estimates. | `part def` |
 | [`OperativeAction`](architecture/operational/activities/memo_activities.md#operativeaction) | An action used as a step in a scenario, such as attaching a probe. | `action def` |
 | [`OperativeScenario`](architecture/operational/scenarios/memo_scenarios.md#operativescenario) | One path through a workflow, with start conditions, ordered steps and an expected result. | `action def` |
@@ -535,7 +535,10 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
-| [`ClinicalProcedureWorkflow`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalprocedureworkflow) | A clinical procedure workflow with its objective, anesthesia requirement and optional procedure code. Its scenarios and actions use the base Operational types. | `part def` |
+| [`ClinicalProcedureWorkflow`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalprocedureworkflow) | A clinical workflow that treats an indication. It realizes one or more clinical use cases, uses procedure options, and can record its objective, anesthesia requirement and procedure code. Its scenarios and actions use the base Operational types. | `part def` |
+| [`ClinicalStrategy`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalstrategy) | How the care team finds or reaches the treatment target, such as a mapping technique. | `part def` |
+| [`ProcedureOption`](extensions/clinical/src/procedures/memo_clinical_procedures.md#procedureoption) (abstract) | Abstract parent for a reusable choice a procedure makes, such as a strategy or a therapy modality. | `part def` |
+| [`TherapyModality`](extensions/clinical/src/procedures/memo_clinical_procedures.md#therapymodality) | The kind of therapy a procedure delivers, stated without naming a product. | `part def` |
 
 
 ### Anatomy

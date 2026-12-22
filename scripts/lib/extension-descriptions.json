@@ -1,5 +1,10 @@
 {
-  "ClinicalProcedureWorkflow": "A clinical procedure workflow with its objective, anesthesia requirement and optional procedure code. Its scenarios and actions use the base Operational types.",
+  "ClinicalProcedureWorkflow": "A clinical workflow that treats an indication. It realizes one or more clinical use cases, uses procedure options, and can record its objective, anesthesia requirement and procedure code. Its scenarios and actions use the base Operational types.",
+  "ProcedureOption": "Abstract parent for a reusable choice a procedure makes, such as a strategy or a therapy modality.",
+  "ClinicalStrategy": "How the care team finds or reaches the treatment target, such as a mapping technique.",
+  "TherapyModality": "The kind of therapy a procedure delivers, stated without naming a product.",
+  "UsesProcedureOption": "Connects a clinical workflow to an option it uses.",
+  "ExcludesProcedureOption": "Connects two options that cannot be used together.",
   "AnatomyEntity": "Abstract parent for anatomical structures in a generated anatomy library. It supplies the common anatomical part and reference features.",
   "AnatomySelector": "A selection of FMA identifiers and a depth for including their anatomical parts in a project library.",
   "MessagingDeliveryKind": "Delivery guarantees: atMostOnce, atLeastOnce or exactlyOnce.",

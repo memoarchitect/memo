@@ -3,8 +3,8 @@ import { join } from 'node:path';
 import { byName, root } from './lib/sysml-source.mjs';
 const rows = [
   ['A person / a non-human participant', ['User', 'MemoActor', 'OperationalEntity']],
-  ['A clinical goal / a goal using a selected system', ['ClinicalUseCase', 'OperationalUseCase']],
-  ['The work supporting a goal / one path through it', ['ClinicalWorkflow', 'OperationalWorkflow', 'OperativeScenario']],
+  ['A clinical use case / a use case with a selected system', ['ClinicalUseCase', 'OperationalUseCase']],
+  ['The work that carries out a use case / one path through it', ['ClinicalWorkflow', 'OperationalWorkflow', 'OperativeScenario']],
   ['A step in that path', ['OperativeAction']],
   ['A stakeholder expectation / a design obligation', ['Need', 'Requirement']],
   ['Required system behavior / behavior assigned to a component', ['SystemFunction', 'ComponentFunction']],

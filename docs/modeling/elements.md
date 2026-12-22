@@ -12,8 +12,8 @@ Select a definition according to the information the element must contain and th
 | A non-human participant in a use case | `MemoActor` | Using a human user type for another system |
 | A team, organization or device in the operational setting | `OperationalEntity` | Confusing the entity with a specific participant role |
 | A stakeholder expectation or problem | `Need` | A design choice stated as a need |
-| A clinical goal / a goal using a selected system | `ClinicalUseCase` / `OperationalUseCase` | Treating the goal as a task list |
-| The work supporting that goal | `ClinicalWorkflow` / `OperationalWorkflow` | A component structure |
+| A clinical use case / a use case with a selected system | `ClinicalUseCase` / `OperationalUseCase` | Treating the use case as a task list |
+| The work that carries out the use case | `ClinicalWorkflow` / `OperationalWorkflow` | A component structure |
 | One path through the work | `OperativeScenario` | Combining nominal and alternate paths into one sequence |
 | One step in that path | `OperativeAction` | A separate task definition for every occurrence |
 | A measurable system obligation | `Requirement` (`requirementType = RequirementTypeKind::system`) | A vague function name |

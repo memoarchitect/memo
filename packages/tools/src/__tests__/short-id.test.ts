@@ -160,5 +160,6 @@ describe('the id of a usage', () => {
         expect(kindToPrefix('OperationalUseCase')).toBe(kindToPrefix('UseCase'));
         expect(kindToPrefix('ClinicalWorkflow')).toBe(kindToPrefix('Workflow'));
         expect(kindToPrefix('OperationalWorkflow')).toBe(kindToPrefix('Workflow'));
+        expect(kindToPrefix('ClinicalProcedureWorkflow')).toBe(kindToPrefix('Workflow'));
     });
 });

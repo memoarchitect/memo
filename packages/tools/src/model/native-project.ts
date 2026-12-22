@@ -268,6 +268,7 @@ export function discoverLibraryRoots(
     onShadowed?: (kept: LibraryRoot, ignored: LibraryRoot) => void,
 ): LibraryRoot[] {
     const roots = new Map<string, LibraryRoot>();
+    const sameFolder = (a: LibraryRoot, b: LibraryRoot) => canonicalPath(a.dir) === canonicalPath(b.dir);
 
     const add = (dir: string) => {
         // The real path: a package installed by symlink (`memo install <path>`) is
@@ -287,9 +288,10 @@ export function discoverLibraryRoots(
         };
         // A package name resolves to one root. Two copies of one package declare every package in it twice,
         // so the first found keeps the name: an explicit override, then the nearest repository, then the
-        // installation. The ones passed over are reported, never merged.
+        // installation. The ones passed over are reported, never merged. One folder reached by two paths, as
+        // when an installation links to a checkout, is one copy, so there is nothing to report.
         const kept = [...roots.values()].find(candidate => candidate.packageName === root.packageName);
-        if (kept) { onShadowed?.(kept, root); return; }
+        if (kept) { if (!sameFolder(kept, root)) onShadowed?.(kept, root); return; }
         roots.set(abs, root);
     };
 
@@ -317,7 +319,7 @@ export function discoverLibraryRoots(
             if (!existsSync(abs) || roots.has(abs)) continue;
             const root: LibraryRoot = { dir: abs, sysmlDir: abs, packageName: name };
             const kept = [...roots.values()].find(candidate => candidate.packageName === root.packageName);
-            if (kept) { onShadowed?.(kept, root); continue; }
+            if (kept) { if (!sameFolder(kept, root)) onShadowed?.(kept, root); continue; }
             roots.set(abs, root);
         }
     }

@@ -818,6 +818,8 @@ export function deriveModelViews(model: MemoModel, kindRegistry?: KindRegistry):
             const value = attr(hint);
             if (value) properties[hint] = value;
         }
+        // A view that lists its own elements says so, or a canvas that fills a view from the model draws all of them.
+        if (attr('autoPopulate') === 'false') properties.autoPopulate = 'false';
 
         const subject = attr('subjectElement');
         if (subject) properties.subjectElement = resolveViewReference(subject, model, el.package)?.id ?? subject;

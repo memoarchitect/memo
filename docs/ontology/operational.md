@@ -16,8 +16,8 @@
 | Element | What it is | Declaration |
 | --- | --- | --- |
 | [`UseCase`](#usecase) | The abstract base for a goal that a user or other participant wants to achieve. | [API](../sysml-api/architecture/operational/use_cases/memo_use_cases.md#usecase) |
-| [`ClinicalUseCase`](#clinicalusecase) | A clinical goal defined without choosing a device. | [API](../sysml-api/architecture/operational/use_cases/memo_use_cases.md#clinicalusecase) |
-| [`OperationalUseCase`](#operationalusecase) | A goal pursued using a particular system, such as taking a reading with a monitor. | [API](../sysml-api/architecture/operational/use_cases/memo_use_cases.md#operationalusecase) |
+| [`ClinicalUseCase`](#clinicalusecase) | A use case of the care team, described without choosing a device. | [API](../sysml-api/architecture/operational/use_cases/memo_use_cases.md#clinicalusecase) |
+| [`OperationalUseCase`](#operationalusecase) | A use case carried out with a particular system, such as taking a reading with a monitor. | [API](../sysml-api/architecture/operational/use_cases/memo_use_cases.md#operationalusecase) |
 
 ### Workflows and scenarios
 
@@ -101,7 +101,7 @@ A clinician wants to assess a patient's oxygenation. In the normal path, the cli
 
 [![A workflow realizes a use case and contains nominal and alternate scenarios, each with its own steps.](../assets/ontology/operational-structure-example.svg){ .memo-presentation-graphic }](../assets/ontology/operational-structure-example.svg)
 
-The outer box is the workflow. Inside it are two scenarios, each with its own steps. The arrow to the use case is `RealizesUseCase`: it identifies the goal that the workflow supports.
+The outer box is the workflow. Inside it are two scenarios, each with its own steps. The arrow to the use case is `RealizesUseCase`: it identifies the use case that the workflow supports.
 
 The sections below explain the MEMO definitions used to build this model.
 
@@ -216,7 +216,7 @@ Record the device's medical purpose, intended patient population, indication and
 
 ### OperationalCapability
 
-Use this for an ability needed to support the intended use. `EnablesUseCase` identifies the use cases it supports. A capability can support several goals; the workflows and scenarios describe how those goals are pursued.
+Use this for an ability needed to support the intended use. `EnablesUseCase` identifies the use cases it supports. A capability can support several use cases; the workflows and scenarios describe how they are carried out.
 
 ## Supporting definitions
 

@@ -158,8 +158,8 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
             attribute :>> taskScenarioKind = "OperativeScenario";
             attribute :>> taskStepKind = "OperativeAction";
             attribute :>> taskRelationshipKind = "realizesUseCase";
-            attribute :>> objectiveDescription = "Describe clinical goals and the workflows, scenarios and steps that achieve them, independently of a product.";
-            attribute :>> reviewDescription = "Review each goal, its workflows, nominal and alternate paths, and the steps in each path.";
+            attribute :>> objectiveDescription = "Describe clinical use cases and the workflows, scenarios and steps that carry them out, independently of a product.";
+            attribute :>> reviewDescription = "Review each use case, its workflows, nominal and alternate paths, and the steps in each path.";
             ref :>> taskViewpoint = vpScenario;
         }
         part taskOperationalWork : MethodWorkTask {
@@ -172,8 +172,8 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
             attribute :>> taskScenarioKind = "OperativeScenario";
             attribute :>> taskStepKind = "OperativeAction";
             attribute :>> taskRelationshipKind = "realizesUseCase";
-            attribute :>> objectiveDescription = "Describe how the work is done with this system: its goals, workflows, scenarios and activities. Each activity realizes a clinical step and is realized by functions.";
-            attribute :>> reviewDescription = "Review each goal, its workflows, nominal and alternate paths, and the steps in each path.";
+            attribute :>> objectiveDescription = "Describe how the work is done with this system: its use cases, workflows, scenarios and activities. Each activity realizes a clinical step and is realized by functions.";
+            attribute :>> reviewDescription = "Review each use case, its workflows, nominal and alternate paths, and the steps in each path.";
             ref :>> taskViewpoint = vpScenario;
         }
         part layerOperational : MethodLayer {
@@ -338,13 +338,13 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
         }
 
         action stepSosUseCases : MethodologyWorkflowStep {
-            @MemoIdentity { :>> providedId = "STEP-SOS-03"; :>> label = "State the clinical goals"; }
+            @MemoIdentity { :>> providedId = "STEP-SOS-03"; :>> label = "State the clinical use cases"; }
             attribute :>> stage = WorkflowStageKind::operational;
             attribute :>> level = MethodLevelKind::systemOfSystems;
             ref :>> role = systemArchitect;
             ref :>> guideViewpoint = vpUseCase;
             attribute :>> outputKinds = ("UseCase");
-            attribute :>> objectiveDescription = "State the clinical indications and procedures the systems serve together, each as one goal.";
+            attribute :>> objectiveDescription = "State the clinical indications and procedures the systems serve together, each as one use case.";
             attribute :>> entryCriteria = "Nothing: start here if you know the procedures.";
             attribute :>> exitCriteria = "Each clinical procedure is a use case.";
         }
@@ -357,7 +357,7 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
             ref :>> guideViewpoint = vpClinicalWorkflow;
             attribute :>> outputKinds = ("Workflow");
             attribute :>> objectiveDescription = "For each procedure, say who takes part, where, with what, and what they need.";
-            attribute :>> entryCriteria = "A clinical goal helps; a workflow may come first.";
+            attribute :>> entryCriteria = "A clinical use case helps; a workflow may come first.";
             attribute :>> exitCriteria = "Each clinical procedure has a workflow.";
         }
 
@@ -433,7 +433,7 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
             ref :>> role = systemArchitect;
             ref :>> guideViewpoint = vpUseCase;
             attribute :>> outputKinds = ("UseCase");
-            attribute :>> objectiveDescription = "State each use of the system as one goal. Group goals by including smaller ones; a goal is never a step.";
+            attribute :>> objectiveDescription = "State each use of the system as one use case. Group use cases by including smaller ones; a use case is never a step.";
             attribute :>> entryCriteria = "Nothing: start here.";
             attribute :>> exitCriteria = "Each use of the system is a use case.";
         }

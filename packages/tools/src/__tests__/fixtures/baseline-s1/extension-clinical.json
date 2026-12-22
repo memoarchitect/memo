@@ -122,6 +122,20 @@
         "package": "memo_examples_surgical_closure_workflow"
       },
       {
+        "id": "memo_examples_surgical_closure_workflow::laparoscopicApproach",
+        "kind": "ClinicalStrategy",
+        "construct": "part",
+        "layer": "core",
+        "package": "memo_examples_surgical_closure_workflow"
+      },
+      {
+        "id": "memo_examples_surgical_closure_workflow::mechanicalClosure",
+        "kind": "TherapyModality",
+        "construct": "part",
+        "layer": "core",
+        "package": "memo_examples_surgical_closure_workflow"
+      },
+      {
         "id": "memo_examples_surgical_closure_workflow::needControlledGastricResection",
         "kind": "Need",
         "construct": "requirement",
@@ -444,6 +458,16 @@
         "targetId": "memo_examples_surgical_closure_workflow::wfSleeveGastrectomy::scStapleLineBleeding::oaControlStapleLineBleeding::controlBleeding"
       },
       {
+        "type": "usesProcedureOption",
+        "sourceId": "memo_examples_surgical_closure_workflow::wfSleeveGastrectomy",
+        "targetId": "memo_examples_surgical_closure_workflow::laparoscopicApproach"
+      },
+      {
+        "type": "usesProcedureOption",
+        "sourceId": "memo_examples_surgical_closure_workflow::wfSleeveGastrectomy",
+        "targetId": "memo_examples_surgical_closure_workflow::mechanicalClosure"
+      },
+      {
         "type": "validates",
         "sourceId": "memo_examples_surgical_closure_workflow::actAssessStapleLine",
         "targetId": "memo_examples_surgical_closure_workflow::valAuthoredActAssessStapleLine"
@@ -462,6 +486,7 @@
     "kindCounts": {
       "ActionUsage": 4,
       "ClinicalProcedureWorkflow": 1,
+      "ClinicalStrategy": 1,
       "ClinicalUseCase": 1,
       "MemoOperationalFlowView": 1,
       "ModelMethodBinding": 1,
@@ -469,11 +494,13 @@
       "OperativeAction": 13,
       "OperativeScenario": 2,
       "System": 1,
+      "TherapyModality": 1,
       "UseContext": 1,
       "User": 3,
       "ValidationCase": 3
     },
     "layerCounts": {
+      "core": 2,
       "logical": 1,
       "methodology": 1,
       "operational": 21,
@@ -489,7 +516,7 @@
   },
   "errors": [],
   "summary": {
-    "elements": 32,
+    "elements": 34,
     "completeness": 100
   }
 }

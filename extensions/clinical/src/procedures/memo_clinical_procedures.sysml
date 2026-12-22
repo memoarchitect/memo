@@ -1,6 +1,8 @@
-// Clinical data added to the base operational workflow, the analysis of a
-// procedure: what it treats. Its scenarios hold the steps. Activities,
-// tasks, techniques, variants, and resources continue to use the base ontology.
+// A clinical procedure is a clinical workflow that treats something: it realizes the use cases of its
+// indications and picks the strategies and therapy modalities it uses. Its scenarios hold the steps.
+// Steps that several procedures share are written once, in a ClinicalWorkflow, and each procedure
+// composes its scenario from them with `perform`. Activities, tasks, techniques, variants and
+// resources use the base ontology.
 //
 // Where a procedure acts is not an attribute here. A step's `targets` (memo_architecture_operational_activities)
 // reference the anatomy, the parts of the anatomy extension that a project generates from FMA, so
@@ -22,11 +24,13 @@ package memo_extension_clinical_procedures {
     part def ClinicalProcedureWorkflow specializes ClinicalWorkflow {
         @MemoIdentity { :>> label = "Clinical procedure workflow"; }
         attribute procedureCode : TerminologyCode[0..1];
-        attribute clinicalObjective : String;
-        attribute anesthesiaRequirement : String;
+        // The use case the procedure realizes already states what it is for. State it here only when
+        // this procedure narrows it.
+        attribute clinicalObjective : String[0..1];
+        attribute anesthesiaRequirement : String[0..1];
     }
 
-    // A procedure realizes one or more clinical goals through RealizesUseCase.
+    // A procedure realizes one or more clinical use cases through RealizesUseCase.
     // Strategies and modalities are independent, reusable choices. They can
     // vary without copying the scenario or naming a particular product.
     abstract part def ProcedureOption specializes MemoPart {

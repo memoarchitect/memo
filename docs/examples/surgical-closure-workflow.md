@@ -14,7 +14,7 @@ flowchart LR
 The code below is included from the example's source, so it is the model as it
 compiles.
 
-## The clinical goal and setting
+## The clinical use case and setting
 
 The use case records the operation's goal, people, and operating-room context.
 It is one `ClinicalUseCase`: its actors are native `actor` features, its

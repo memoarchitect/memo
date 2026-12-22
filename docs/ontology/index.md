@@ -12,7 +12,7 @@ MEMO is implemented as a SysML v2 library. A project imports the library and use
 
 [Foundations](foundations/index.md) explains the shared SysML constructs, identity properties and notation used in both areas. Read it first if the distinction between a definition, a usage and a relationship is unfamiliar. It also covers the viewpoints, artifacts and methodology used to organize engineering work.
 
-The [Clinical extension](extensions/clinical.md) adds procedure-specific fields to the base clinical workflow. It uses the common operational model for goals, workflows and scenarios.
+The [Clinical extension](extensions/clinical.md) adds procedure-specific fields to the base clinical workflow. It uses the common operational model for use cases, workflows and scenarios.
 
 ## Example: an abnormal-reading indication
 

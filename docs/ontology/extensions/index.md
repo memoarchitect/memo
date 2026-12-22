@@ -15,7 +15,7 @@ For publish/subscribe topics and ROS 2 robotics stacks, see the opt-in [Messagin
 
 AADL (SAE AS5506) execution categories (`SoftwareProcess`, `SoftwareThread`, `SoftwareSubprogram`, `ProcessingNode`, `MemoryDevice`, `RuntimeEnvironment`, `OperatingSystem`, `OperatingSystemKernel`, `RTOSPartition`, `Hypervisor`, `Container`, `ContainerRuntime`, `ContainerImage`, `NetworkMedium`, `NetworkInterface`, `CloudService`, `CloudDataStore`, software ports, and `DeployedOn` / `MemoryBinding`) are built directly into the base MEMO ontology rather than shipped as separate extensions.
 
-Clinical procedure goals, actions, scenarios and resources are already part of the [Operational layer](../operational.md). Clinical evaluation records are part of [Verification and validation](../verification-validation.md). They do not require the Clinical extension.
+Clinical use cases, actions, scenarios and resources are already part of the [Operational layer](../operational.md). Clinical evaluation records are part of [Verification and validation](../verification-validation.md). They do not require the Clinical extension.
 
 ## Add an extension to a model
 

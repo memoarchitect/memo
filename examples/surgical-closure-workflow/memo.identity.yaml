@@ -53,6 +53,12 @@ elements:
   "memo_examples_surgical_closure_workflow::bariatricSurgeon":
     shortId: "USR-2"
     uuid: "275de143-6644-56ac-89e3-eb2c3fec0f87"
+  "memo_examples_surgical_closure_workflow::laparoscopicApproach":
+    shortId: "CLN-2"
+    uuid: "04dd6245-cff3-507e-b95a-b7440f618790"
+  "memo_examples_surgical_closure_workflow::mechanicalClosure":
+    shortId: "THR-1"
+    uuid: "89616ca8-c92c-5ec0-8059-3e8d6924995f"
   "memo_examples_surgical_closure_workflow::needControlledGastricResection":
     shortId: "NDX-1"
     uuid: "4207eb84-d3c5-5744-9a7e-827bed8f4abd"
@@ -72,8 +78,9 @@ elements:
     shortId: "VLD-3"
     uuid: "c78b1ecf-7354-5045-baeb-3ee5c07ea3e1"
   "memo_examples_surgical_closure_workflow::wfSleeveGastrectomy":
-    shortId: "CLN-1"
+    shortId: "WFL-1"
     uuid: "22a89baf-8e40-5d19-a64c-3629e6f38b23"
+    retired: "CLN-1"
   "memo_examples_surgical_closure_workflow::wfSleeveGastrectomy::scNominalSleeveProcedure":
     shortId: "OPR-13"
     uuid: "0e2ce892-b3cd-592f-9c3a-c8b2b290edaf"

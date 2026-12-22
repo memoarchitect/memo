@@ -661,6 +661,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Methodology | [`ResolvedMethodology`](methodology/core/memo_core.md#resolvedmethodology) |
 | Foundations: Methodology | [`RoleView`](methodology/core/memo_core.md#roleview) |
 | Foundations: Methodology | [`RulePolicy`](methodology/core/memo_core.md#rulepolicy) |
+| Extensions: Clinical | [`ProcedureOption`](extensions/clinical/src/procedures/memo_clinical_procedures.md#procedureoption) (abstract) |
 | Extensions: Anatomy | [`AnatomyEntity`](extensions/anatomy/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) (abstract) |
 | Extensions: Anatomy | [`AnatomySelector`](extensions/anatomy/src/selector/memo_extension_anatomy_selector.md#anatomyselector) |
 
@@ -773,6 +774,8 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Artifacts | [`Changes`](artifacts/configuration_management/memo_configuration_management.md#changes) |
 | Foundations: Artifacts | [`ConformsTo`](artifacts/standards/memo_artifacts_standards_traceability.md#conformsto) |
 | Foundations: Artifacts | [`TracesToDocument`](artifacts/standards/memo_artifacts_standards_traceability.md#tracestodocument) |
+| Extensions: Clinical | [`ExcludesProcedureOption`](extensions/clinical/src/procedures/memo_clinical_procedures.md#excludesprocedureoption) |
+| Extensions: Clinical | [`UsesProcedureOption`](extensions/clinical/src/procedures/memo_clinical_procedures.md#usesprocedureoption) |
 
 ## MemoRequirement
 
@@ -990,6 +993,13 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Layer or area | Direct specialization |
 | --- | --- |
 | Architecture: Implementation | [`PhysicalTransfer`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#physicaltransfer) |
+
+## ProcedureOption
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Extensions: Clinical | [`ClinicalStrategy`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalstrategy) |
+| Extensions: Clinical | [`TherapyModality`](extensions/clinical/src/procedures/memo_clinical_procedures.md#therapymodality) |
 
 ## RelationshipConsistencyRule
 

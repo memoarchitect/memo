@@ -68,7 +68,7 @@ A `TradeStudy` compares the resulting values across variants.
 
 Current, proposed and competitor are `variant`s, not a state on the workflow.
 
-## From one goal to several workflows
+## From one use case to several workflows
 
 A use case can be supported by more than one workflow. The GPCA model separates
 the therapy into three bodies of work:
