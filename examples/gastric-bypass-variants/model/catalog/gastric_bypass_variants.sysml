@@ -107,7 +107,7 @@ package memo_examples_gastric_bypass_variants {
         ref :>> indications = severeObesity;
         ref :>> targetAnatomy = (stomach, jejunum);
         ref :>> workflow = wfRouxEnY;
-        part leakTight : ClinicalEndpoint {
+        part leakTight : ClinicalEndpoint :> endpoints {
             @MemoIdentity { :>> label = "Leak-tight anastomosis"; }
             attribute :>> criterion = "no leak on the leak test";
         }

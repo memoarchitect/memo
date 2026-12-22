@@ -241,6 +241,17 @@ function itemSchema(api: ApiModel, definition: ApiElement): KindItemDTO[] {
     return items;
 }
 
+/** The part features a definition body declares, in declaration order. A redefinition declares nothing new. */
+function partSchema(api: ApiModel, definition: ApiElement): { name: string; type?: string }[] {
+    return api.ownedMembers(definition['@id']).filter(member => member['@type'] === 'PartUsage').flatMap(member => {
+        const name = api.declaredName(member['@id']);
+        if (!name || api.redefined(member['@id']).length) return [];
+        const type = api.types(member['@id'])[0];
+        const typeName = type ? api.declaredName(type['@id']) : undefined;
+        return [{ name, ...(typeName ? { type: typeName } : {}) }];
+    });
+}
+
 /** A definition's own `@MemoDirectionWords`, from its flattened facts. */
 function directionWordsOf(facts: Record<string, string>): DirectionWordsDTO | undefined {
     const words: DirectionWordsDTO = {
@@ -347,6 +358,7 @@ export function apiKindEntries(
             const [superType, ...additional] = superTypes(api, member);
             const schema = attributeMembers(api, member).flatMap(attribute => attributeSchema(api, attribute));
             const items = itemSchema(api, member);
+            const parts = partSchema(api, member);
             const directionWords = directionWordsOf(apiDefinitionFacts(api, member).attributes);
             kinds.push({
                 name: memberName,
@@ -367,6 +379,7 @@ export function apiKindEntries(
                 attributeNames: declared.length ? declared : undefined,
                 attributes: schema.length ? schema : undefined,
                 ...(items.length ? { items } : {}),
+                ...(parts.length ? { parts } : {}),
                 ...(directionWords ? { directionWords } : {}),
                 ...(extension ? { extension } : {}),
             });

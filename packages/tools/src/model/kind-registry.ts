@@ -107,6 +107,8 @@ export interface KindRegistryEntry {
     attributeNames?: string[];
     /** The item features the definition's own body declares (see KindDefinitionDTO.items). */
     items?: KindItemDTO[];
+    /** The parts the definition's own body says it is made of (see KindDefinitionDTO.parts). */
+    parts?: { name: string; type?: string }[];
     /** Its own `@MemoDirectionWords` (see KindDefinitionDTO.directionWords). */
     directionWords?: DirectionWordsDTO;
 }
@@ -450,6 +452,7 @@ export class KindRegistry {
             ...(this.colorOf(entry.name) ? { color: this.colorOf(entry.name) } : {}),
             ...(entry.attributes?.length ? { attributes: entry.attributes } : {}),
             ...(entry.items?.length ? { items: entry.items } : {}),
+            ...(entry.parts?.length ? { parts: entry.parts } : {}),
             ...(entry.directionWords ? { directionWords: entry.directionWords } : {}),
         }));
     }

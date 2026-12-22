@@ -92,7 +92,7 @@ package memo_examples_surgical_closure_workflow {
         @MemoIdentity { :>> label = "Laparoscopic sleeve gastrectomy"; }
         ref :>> indications = severeObesity;
         ref :>> workflow = wfSleeveGastrectomy;
-        part intactStapleLine : ClinicalEndpoint {
+        part intactStapleLine : ClinicalEndpoint :> endpoints {
             @MemoIdentity { :>> label = "Intact staple line"; }
             attribute :>> criterion = "no bleeding and no leak along the staple line";
         }

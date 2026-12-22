@@ -20,9 +20,9 @@ import { relationshipsOfType } from './relation-selection.js';
 /** One variant's version of a base step. */
 export interface VariantStepRow {
     variantId: string;
-    /** The refining step in the variant's workflow. */
+    /** The refining step in the variant's workflow, the first of them when there are several. */
     stepId: string;
-    /** `expectedDuration` as the model writes it, e.g. `30 [minute]`. */
+    /** `expectedDuration` as the model writes it, e.g. `30 [minute]`, when one step refines the base step. */
     duration?: string;
 }
 
@@ -76,6 +76,9 @@ export function variantOverlay(model: MemoModelDTO, baseStepIds: Iterable<string
             });
         }
         const list = rows.get(r.targetId) ?? [];
+        const row = list.find(item => item.variantId === variantId);
+        // Several steps of one variant refine this one: none of their durations is the whole step's.
+        if (row) { delete row.duration; continue; }
         list.push({ variantId, stepId: r.sourceId, duration: model.elements[r.sourceId]?.attributes.expectedDuration });
         rows.set(r.targetId, list);
     }

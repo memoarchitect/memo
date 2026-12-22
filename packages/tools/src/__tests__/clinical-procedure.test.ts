@@ -41,9 +41,9 @@ const SEED = `package seeded_procedure {
         ref :>> indications = seedCondition;
         ref :>> targetAnatomy = stomach;
         ref :>> workflow = wfSeedOwn;
-        part seedEndpoint : ClinicalEndpoint { attribute :>> criterion = "checked"; }
-        part seedChallenge : ClinicalChallenge;
-        part seedOpportunity : ClinicalOpportunity;
+        part seedEndpoint : ClinicalEndpoint :> endpoints { attribute :>> criterion = "checked"; }
+        part seedChallenge : ClinicalChallenge :> challenges;
+        part seedOpportunity : ClinicalOpportunity :> opportunities;
     }
     connection : ClinicalChecksEndpoint connect wfSeed.scSeed.check to seedProcedure.seedEndpoint;
     requirement seedNeed : Need { ref :>> arisesIn = wfSeed.scSeed.divide; }
@@ -78,6 +78,9 @@ describe.runIf(compilerConfigured && examplesPresent)('a clinical procedure and 
                 'clinicalHasWorkflow: seedProcedure -> wfSeedOwn', 'clinicalTargetsAnatomy: seedProcedure -> stomach', 'clinicalTreatsIndication: seedProcedure -> seedCondition']);
             expect(edges(project, 'clinicalChecksEndpoint', 'clinicalLeadsToNeed')).toEqual(['clinicalChecksEndpoint: check -> seedEndpoint', 'clinicalLeadsToNeed: seedChallenge -> seedNeed']);
             expect(edges(project, 'arisesIn', 'hazardArisesIn')).toEqual(['arisesIn: seedNeed -> divide', 'hazardArisesIn: seedHazard -> divideByEnergy']);
+            const procedure = project.registries?.kindRegistry?.getKind('ClinicalProcedure');
+            expect(procedure?.items?.map(item => item.name)).toEqual(['indications', 'targetAnatomy', 'workflow']);
+            expect(procedure?.parts).toEqual([{ name: 'endpoints', type: 'ClinicalEndpoint' }, { name: 'challenges', type: 'ClinicalChallenge' }, { name: 'opportunities', type: 'ClinicalOpportunity' }]);
             expect(edges(project, 'variant')).toEqual(['variant: divideMethod -> divideByEnergy', 'variant: divideMethod -> divideByStapler']);
             expect(edges(project, 'realizes')).toEqual(['realizes: divideWithSystem -> divide']);
             expect(edges(project, 'performs').filter(text => /: (scSeedOwn|fire) /.test(text))).toEqual([

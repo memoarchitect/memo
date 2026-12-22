@@ -28,6 +28,13 @@ describe('variantOverlay', () => {
         expect(overlay.rows.get('b')).toEqual([{ variantId: 'robot', stepId: 't', duration: '30 [minute]' }]);
     });
 
+    it('keeps one row for a variant that refines the step with several of its own', () => {
+        const model = sample();
+        model.elements.t2 = el('t2', { expectedDuration: '10 [minute]' });
+        model.relationships.push(rel('composes', 's', 't2') as never, rel('realizes', 't2', 'b') as never);
+        expect(variantOverlay(model, ['b']).rows.get('b')).toEqual([{ variantId: 'robot', stepId: 't' }]);
+    });
+
     it('is empty when no step in the flow is refined', () => {
         const overlay = variantOverlay(sample(), ['elsewhere']);
         expect(overlay.variants).toEqual([]);

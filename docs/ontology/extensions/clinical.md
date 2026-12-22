@@ -75,7 +75,7 @@ part assessment : ClinicalProcedure {
     ref :>> indications = reflux;
     ref :>> targetAnatomy = stomach;
     ref :>> workflow = wfAssessment;
-    part acidMeasured : ClinicalEndpoint {
+    part acidMeasured : ClinicalEndpoint :> endpoints {
         attribute :>> criterion = "Acid exposure is recorded for the planned time";
     }
 }

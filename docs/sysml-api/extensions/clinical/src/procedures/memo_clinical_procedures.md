@@ -50,6 +50,9 @@ part def ClinicalProcedure specializes MemoPart
 | `indications` | ref | [`ClinicalIndication`](memo_clinical_procedures.md#clinicalindication) | `0..*` | — | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) |
 | `targetAnatomy` | ref | [`AnatomyEntity`](../../../anatomy/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) | `0..*` | — | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) |
 | `workflow` | ref | [`ClinicalWorkflow`](../../../../architecture/operational/workflows/memo_workflows.md#clinicalworkflow) | `0..1` | — | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) |
+| `endpoints` | part | [`ClinicalEndpoint`](memo_clinical_procedures.md#clinicalendpoint) | `0..*` | — | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) |
+| `challenges` | part | [`ClinicalChallenge`](memo_clinical_procedures.md#clinicalchallenge) | `0..*` | — | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) |
+| `opportunities` | part | [`ClinicalOpportunity`](memo_clinical_procedures.md#clinicalopportunity) | `0..*` | — | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) |
 
 ### Inherited MEMO features
 
@@ -615,8 +618,8 @@ Public namespace: `memo_extension_clinical_procedures`. Declared packages: `memo
     //       ref :>> indications = gastricLeak;
     //       ref :>> targetAnatomy = stomach;
     //       ref :>> workflow = wfLeakRepair;
-    //       part sealed : ClinicalEndpoint { doc /* No leak on the pressure test. */ }
-    //       part visibility : ClinicalChallenge { doc /* The leak is hard to see behind the stomach. */ }
+    //       part sealed : ClinicalEndpoint :> endpoints { doc /* No leak on the pressure test. */ }
+    //       part visibility : ClinicalChallenge :> challenges { doc /* The leak is hard to see behind the stomach. */ }
     //   }
     //
     // Endpoints, challenges and opportunities belong to one procedure, so they are its own parts. The
@@ -653,6 +656,9 @@ Public namespace: `memo_extension_clinical_procedures`. Declared packages: `memo
             ref indications : ClinicalIndication[0..*];
             ref targetAnatomy : AnatomyEntity[0..*];
             ref workflow : ClinicalWorkflow[0..1];
+            part endpoints : ClinicalEndpoint[0..*];
+            part challenges : ClinicalChallenge[0..*];
+            part opportunities : ClinicalOpportunity[0..*];
         }
 
         // The condition that is the reason for a procedure. The coded diagnosis is in `codes`.

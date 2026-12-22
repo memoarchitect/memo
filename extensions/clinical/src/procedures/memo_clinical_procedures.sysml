@@ -6,8 +6,8 @@
 //       ref :>> indications = gastricLeak;
 //       ref :>> targetAnatomy = stomach;
 //       ref :>> workflow = wfLeakRepair;
-//       part sealed : ClinicalEndpoint { doc /* No leak on the pressure test. */ }
-//       part visibility : ClinicalChallenge { doc /* The leak is hard to see behind the stomach. */ }
+//       part sealed : ClinicalEndpoint :> endpoints { doc /* No leak on the pressure test. */ }
+//       part visibility : ClinicalChallenge :> challenges { doc /* The leak is hard to see behind the stomach. */ }
 //   }
 //
 // Endpoints, challenges and opportunities belong to one procedure, so they are its own parts. The
@@ -44,6 +44,9 @@ package memo_extension_clinical_procedures {
         ref indications : ClinicalIndication[0..*];
         ref targetAnatomy : AnatomyEntity[0..*];
         ref workflow : ClinicalWorkflow[0..1];
+        part endpoints : ClinicalEndpoint[0..*];
+        part challenges : ClinicalChallenge[0..*];
+        part opportunities : ClinicalOpportunity[0..*];
     }
 
     // The condition that is the reason for a procedure. The coded diagnosis is in `codes`.

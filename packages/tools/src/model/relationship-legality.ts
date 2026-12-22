@@ -170,6 +170,8 @@ export interface KindDefinitionDTO {
      * source order; a supertype's are on the supertype. What a port of the kind carries is read from these.
      */
     items?: KindItemDTO[];
+    /** The parts the definition's own body says it is made of, in declaration order: `part endpoints : ClinicalEndpoint[0..*]`. */
+    parts?: { name: string; type?: string }[];
     /**
      * How the kind's own `@MemoDirectionWords` reads each direction (`out` → "publishes"); a word it does not state
      * comes from its supertypes.
