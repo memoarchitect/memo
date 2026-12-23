@@ -81,6 +81,7 @@ package memo {
 
     public import memo_artifacts_definitions::*;
     public import memo_artifacts_core::*;
+    public import memo_artifacts_glossary::*;
     public import memo_artifacts_configuration_management::*;
     public import memo_artifacts_documents_risk_management::*;
     public import memo_artifacts_standards_traceability::*;
@@ -279,6 +280,7 @@ package memo_namespace_architecture {
 package memo_namespace_artifacts {
     alias definitions for memo_namespace_artifacts_definitions;
     alias core for memo_namespace_artifacts_core;
+    alias glossary for memo_namespace_artifacts_glossary;
     alias configuration_management for memo_namespace_artifacts_configuration_management;
     alias documents for memo_namespace_artifacts_documents;
     alias standards for memo_namespace_artifacts_standards;
@@ -399,6 +401,10 @@ package memo_namespace_artifacts_definitions {
 
 package memo_namespace_artifacts_core {
     public import memo_artifacts_core::*;
+}
+
+package memo_namespace_artifacts_glossary {
+    public import memo_artifacts_glossary::*;
 }
 
 package memo_namespace_artifacts_configuration_management {
