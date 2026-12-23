@@ -110,6 +110,10 @@ package memo_viewpoints_definitions {
         attribute label : String;
         /** `#RRGGBB`. */
         attribute color : String;
+        /** Optional explanation shown beside this entry in the diagram legend key. */
+        attribute description : String[0..1];
+        /** Optional connector stroke style (`solid`, `dashed`, `dotted`) when colouring connectors. */
+        attribute lineStyle : String[0..1];
     }
 
     part def MemoLegend specializes MemoPart {
