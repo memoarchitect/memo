@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { MemoModelDTO } from '../model/semantic.js';
 import { functionalScope, functionalDisplayIds } from '../model/functional-scope.js';
+import { exchangeItemDefinitions } from '../model/functional-work.js';
 import { functionalStructure } from '../model/functional-structure.js';
 
 function model(): MemoModelDTO {
@@ -64,5 +65,15 @@ describe('allocation boundaries in a functional decomposition', () => {
         const structure = functionalStructure(source, 'A');
         expect(structure.candidates).toEqual([]);
         expect(structure.adoptable).toBeUndefined(); expect(structure.root?.id).toBe('sharedRoot');
+    });
+});
+
+describe('the items a flow can carry', () => {
+    it('come from the project, whatever its packages are called, and never from a library', () => {
+        const item = (id: string, origin?: 'project' | 'dependency') => ({ id, name: id, kind: 'InterfaceItem', construct: 'item', isDefinition: true, file: 'model.sysml', attributes: {},
+            ...(origin ? { provenance: { declaration: { origin } } } : {}) });
+        const source = { elements: Object.fromEntries([item('memo_project::Reading', 'project'), item('library::Signal', 'dependency'), item('memo_core::Item'), item('pump::Dose')].map(each => [each.id, each])),
+            registries: { kinds: [{ name: 'InterfaceItem' }], relationships: [] }, relationships: [] } as unknown as MemoModelDTO;
+        expect(exchangeItemDefinitions(source).map(element => element.id)).toEqual(['memo_project::Reading', 'pump::Dose']);
     });
 });

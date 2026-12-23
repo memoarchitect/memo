@@ -160,7 +160,9 @@ export function itemDefinitionId(model: MemoModelDTO, type: string): string | un
 export function exchangeItemDefinitions(model: MemoModelDTO, kind = 'InterfaceItem') {
     const registry = indexKinds(model.registries?.kinds ?? []);
     return Object.values(model.elements).filter(element => element.isDefinition && element.construct === 'item'
-        && !element.id.startsWith('memo_') && kindConformsTo(element.kind, kind, registry))
+        // A project may name its own packages `memo_…`, so where a definition comes from decides, not its name.
+        && (element.provenance ? element.provenance.declaration.origin !== 'dependency' : !element.id.startsWith('memo_'))
+        && kindConformsTo(element.kind, kind, registry))
         .sort((a, b) => a.name.localeCompare(b.name));
 }
 
