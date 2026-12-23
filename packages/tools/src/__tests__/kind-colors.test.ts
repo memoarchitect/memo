@@ -27,6 +27,8 @@ describe.runIf(compilerConfigured && declared.length > 0)('kind colours', () => 
         expect(kinds.colorOf('Subsystem')).toBe(kinds.colorOf('LogicalComponent'));
         expect(kinds.colorOf('RosNode')).toBe(kinds.colorOf('SoftwareElement'));
         expect(kinds.colorOf('Hazard')).toBe(kinds.colorOf('RiskItem'));
+        // A risk descends from a requirement driver, but is drawn as what it is: a risk item.
+        expect(kinds.colorOf('Risk')).toBe(kinds.colorOf('RiskItem'));
         // A component function has its own colour; a system function keeps the functional one.
         expect(kinds.colorOf('SystemFunction')).toBe(kinds.colorOf('MemoFunction'));
         expect(kinds.colorOf('ComponentFunction')).not.toBe(kinds.colorOf('SystemFunction'));
