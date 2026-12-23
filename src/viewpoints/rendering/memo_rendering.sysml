@@ -632,6 +632,13 @@ package memo_viewpoints_rendering {
     part kindFunctionalExchangeRendering : KindRendering { :>> kindName = "FunctionalExchange"; :>> kindColor = "#1B8CF5"; }
     part kindStateMachineRendering : KindRendering { :>> kindName = "StateMachine"; :>> kindColor = "#008EDB"; }
     part kindModeConfigurationRendering : KindRendering { :>> kindName = "ModeConfiguration"; :>> kindColor = "#008EDB"; }
+    part kindBehaviorTreeRendering : KindRendering { :>> kindName = "BehaviorTree"; :>> kindColor = "#008EDB"; }
+    part kindBehaviorTreeNodeRendering : KindRendering { :>> kindName = "BehaviorTreeNode"; :>> kindColor = "#008EDB"; }
+    part kindBehaviorTreeControlNodeRendering : KindRendering { :>> kindName = "BehaviorTreeControlNode"; :>> kindColor = "#008EDB"; }
+    part kindBehaviorTreeDecoratorNodeRendering : KindRendering { :>> kindName = "BehaviorTreeDecoratorNode"; :>> kindColor = "#008EDB"; }
+    part kindBehaviorTreeActionNodeRendering : KindRendering { :>> kindName = "BehaviorTreeActionNode"; :>> kindColor = "#008EDB"; }
+    part kindBehaviorTreeConditionNodeRendering : KindRendering { :>> kindName = "BehaviorTreeConditionNode"; :>> kindColor = "#008EDB"; }
+    part kindBehaviorTreeSubTreeRendering : KindRendering { :>> kindName = "BehaviorTreeSubTree"; :>> kindColor = "#008EDB"; }
     // A component function is a function one component owns: a deeper shade of the functional colour, so a reader
     // tells it from a system function at a glance in every list and diagram.
     part kindComponentFunctionRendering : KindRendering { :>> kindName = "ComponentFunction"; :>> kindColor = "#0563A6"; }

@@ -141,7 +141,7 @@ package memo_core_relationships {
     }
 
     connection def DerivesFrom :> MemoRelationship {
-        @MemoIdentity { :>> label = "Derives from"; }
+        @MemoIdentity { :>> label = "Derives"; }
         attribute :>> isTrace = true;
         // Drivers span metaclasses — a need is a requirement def, a hazard an
         // item, a threat an item — so the source end stays untyped. The target
@@ -217,19 +217,21 @@ package memo_core_relationships {
     // An enabling system or function enabling a workflow or activity is a
     // native `dependency`: write `dependency from <enabling> to <enabled>;`.
 
-    // A processing node hosted by an assembly is allocated to it. The builder
-    // binds ends by position, so write them in this order. See the
-    // reversed-end-name lint in memo-tools.
-    allocation def HostedBy :> MemoRelationship, Allocations::Allocation {
-        @MemoIdentity { :>> label = "Hosted by"; }
-        end processingNode : MemoPart :>> source;
-        end hostAssembly : MemoPart :>> target;
+    // Explicit containment between parts when native SysML nesting (`composes`)
+    // is not used — e.g., a physical board or enclosure containing a processing
+    // node, or an isolation boundary / fault containment region enclosing parts.
+    // Deployment of software or runtimes onto execution hardware uses
+    // `DeploysTo` / `DeployedOn`, not containment.
+    connection def Contains :> MemoRelationship {
+        @MemoIdentity { :>> label = "Contains"; }
+        end container : MemoPart :>> source;
+        end contained : MemoPart :>> target;
     }
-    abstract connection hostedByLinks : HostedBy[*];
-    metadata def <hostedBy> HostedByMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::AllocationDefinition;
-        :> annotatedElement : SysML::AllocationUsage;
-        :>> baseType = hostedByLinks meta SysML::Usage;
+    abstract connection containsLinks : Contains[*];
+    metadata def <contains> ContainsMetadata :> SemanticMetadata {
+        :> annotatedElement : SysML::ConnectionDefinition;
+        :> annotatedElement : SysML::ConnectionUsage;
+        :>> baseType = containsLinks meta SysML::Usage;
     }
 
 

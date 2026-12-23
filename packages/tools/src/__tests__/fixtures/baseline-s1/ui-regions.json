@@ -844,6 +844,31 @@
         "targetId": "memo_examples_ui_screen_regions_architecture_implementation_ui::elMainScreen::elDrugSelectorRegion"
       },
       {
+        "type": "leadsToHarm",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::hsAuthoredHzIncorrectDeliveredVolumeAssessment",
+        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::harmAuthoredHzIncorrectDeliveredVolumeAssessment"
+      },
+      {
+        "type": "leadsToHarm",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::hsAuthoredHzIncorrectEventChronology",
+        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::harmAuthoredHzIncorrectEventChronology"
+      },
+      {
+        "type": "leadsToHarm",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::hsAuthoredHzUnexpectedPowerLoss",
+        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::harmAuthoredHzUnexpectedPowerLoss"
+      },
+      {
+        "type": "leadsToHarm",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::hsAuthoredHzWrongDrug",
+        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::harmAuthoredHzWrongDrug"
+      },
+      {
+        "type": "leadsToHarm",
+        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::hsAuthoredHzWrongRate",
+        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::harmAuthoredHzWrongRate"
+      },
+      {
         "type": "mitigates",
         "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::rcClockFreshnessCheck",
         "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::hzIncorrectEventChronology"
@@ -1007,31 +1032,6 @@
         "type": "succession",
         "sourceId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnPresentLocalTime",
         "targetId": "memo_examples_ui_screen_regions_architecture_functional_functions::fnManageInfusionDisplay::fnPresentBatteryStatus"
-      },
-      {
-        "type": "tracesRisk",
-        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::hsAuthoredHzIncorrectDeliveredVolumeAssessment",
-        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::harmAuthoredHzIncorrectDeliveredVolumeAssessment"
-      },
-      {
-        "type": "tracesRisk",
-        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::hsAuthoredHzIncorrectEventChronology",
-        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::harmAuthoredHzIncorrectEventChronology"
-      },
-      {
-        "type": "tracesRisk",
-        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::hsAuthoredHzUnexpectedPowerLoss",
-        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::harmAuthoredHzUnexpectedPowerLoss"
-      },
-      {
-        "type": "tracesRisk",
-        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::hsAuthoredHzWrongDrug",
-        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::harmAuthoredHzWrongDrug"
-      },
-      {
-        "type": "tracesRisk",
-        "sourceId": "memo_examples_ui_screen_regions_assurance_safety_risk::hsAuthoredHzWrongRate",
-        "targetId": "memo_examples_ui_screen_regions_assurance_safety_risk::harmAuthoredHzWrongRate"
       },
       {
         "type": "tracesRisk",

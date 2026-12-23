@@ -15,11 +15,13 @@
 // own type, the SysML-native answer is `metadata def` +
 // `Metaobjects::SemanticMetadata`, which is what every MEMO relation carries.
 package memo_architecture_functional_behavior {
+    private import Metaobjects::SemanticMetadata;
     private import memo_core_stdlib_quantities::*;
     private import ScalarValues::*;
 
     private import memo_core_common::*;
     private import memo_core_enumerations::*;
+    private import memo_core_relationships::*;
 
     // State machines and their mode states are SysML v2 states (behaviours), so
     // they derive from the MemoState foundation, not the part-based
@@ -37,12 +39,10 @@ package memo_architecture_functional_behavior {
     // The reference is typed to the shared native state family so a consumer
     // can navigate from the selected configuration to its governing mode.
     //
-    // What is available in a mode is not listed here. A state performs the
-    // functions available in it (`do fnX;` or `perform fnX;` inside the state),
-    // which is SysML's own way and is checked by the compiler; a second list of
-    // active elements on the configuration said the same thing again. ARCADIA's
-    // Configuration, the set of items available in an active mode or state, is
-    // that performing.
+    // What is available in a mode is not listed here. Structural components
+    // `perform` functions (CR-ONT-068); a state or state machine is an abstract
+    // behavioral specification and links to the functions it invokes or enables
+    // through `InvokesFunction`.
     part def ModeConfiguration specializes MemoPart {
         @MemoIdentity { :>> label = "Mode configuration"; }
         ref activeMode : MemoState[1];
@@ -111,5 +111,122 @@ package memo_architecture_functional_behavior {
         // by design, so spanning them means naming none.
         ref referenceElement[1];
         attribute verificationMethod : MemoVerificationMethodKind;
+    }
+
+    // ─── State / Behavior-to-Function Invocation ─────────────────────────
+    //
+    // Connects an abstract behavioral element (a `MemoState`, `StateMachine`,
+    // or `BehaviorTreeNode`) to the function/action it invokes or enables.
+    // Distinct from SysML `perform`, which is done by a structural component
+    // or actor that executes the function (CR-ONT-068).
+    connection def InvokesFunction :> MemoRelationship {
+        @MemoIdentity { :>> label = "Invokes function"; }
+        end invokingBehavior :>> source;
+        end invokedFunction : MemoAction :>> target;
+    }
+    abstract connection invokesFunctionLinks : InvokesFunction[*];
+    metadata def <invokesFunction> InvokesFunctionMetadata :> SemanticMetadata {
+        :> annotatedElement : SysML::ConnectionDefinition;
+        :> annotatedElement : SysML::ConnectionUsage;
+        :>> baseType = invokesFunctionLinks meta SysML::Usage;
+    }
+
+    // ─── Behavior Trees (BehaviorTree.CPP) ───────────────────────────────
+    //
+    // Native action-based representation of BehaviorTree.CPP (v4) trees:
+    // hierarchical control, decorator, leaf (action/condition), and subtree
+    // nodes. Behavior trees may be owned inside a `LogicalComponent`
+    // (CR-ONT-078) alongside state machines, and leaf nodes connect to
+    // functions through `InvokesFunction`.
+    enum def BehaviorTreeNodeStatusKind {
+        enum idle;
+        enum running;
+        enum success;
+        enum failure;
+        enum skipped;
+    }
+
+    enum def BehaviorTreeControlKind {
+        enum sequence;
+        enum reactiveSequence;
+        enum sequenceWithMemory;
+        enum fallback;
+        enum reactiveFallback;
+        enum parallelNode;
+        enum parallelAll;
+        enum ifThenElse;
+        enum whileDoElse;
+        enum switchNode;
+    }
+
+    enum def BehaviorTreeDecoratorKind {
+        enum inverter;
+        enum forceSuccess;
+        enum forceFailure;
+        enum repeat;
+        enum retryUntilSuccessful;
+        enum keepRunningUntilFailure;
+        enum timeout;
+        enum delay;
+        enum runOnce;
+        enum precondition;
+        enum scriptCondition;
+        enum consumeQueue;
+        enum loopNode;
+    }
+
+    enum def BehaviorTreePortDirectionKind {
+        enum input;
+        enum output;
+        enum inOut;
+    }
+
+    action def BehaviorTree :> MemoAction {
+        @MemoIdentity { :>> label = "Behavior tree"; }
+        attribute treeId : String;
+        attribute tickRateHz : Real[0..1];
+        attribute blackboardKeys : String[0..*];
+    }
+
+    abstract action def BehaviorTreeNode :> MemoAction {
+        @MemoIdentity { :>> label = "Behavior tree node"; }
+        attribute registrationName : String;
+        attribute tickStatus : BehaviorTreeNodeStatusKind[0..1];
+    }
+
+    action def BehaviorTreeControlNode :> BehaviorTreeNode {
+        @MemoIdentity { :>> label = "BT control node"; }
+        attribute controlKind : BehaviorTreeControlKind;
+        attribute successThreshold : Integer[0..1];
+        attribute failureThreshold : Integer[0..1];
+    }
+
+    action def BehaviorTreeDecoratorNode :> BehaviorTreeNode {
+        @MemoIdentity { :>> label = "BT decorator node"; }
+        attribute decoratorKind : BehaviorTreeDecoratorKind;
+        attribute numCycles : Integer[0..1];
+        attribute numAttempts : Integer[0..1];
+        attribute timeoutMs : DurationValue[0..1];
+        attribute delayMs : DurationValue[0..1];
+        attribute conditionScript : String[0..1];
+    }
+
+    action def BehaviorTreeActionNode :> BehaviorTreeNode {
+        @MemoIdentity { :>> label = "BT action node"; }
+        attribute isAsync : Boolean[0..1];
+        attribute isStateful : Boolean[0..1];
+        attribute isCoro : Boolean[0..1];
+    }
+
+    action def BehaviorTreeConditionNode :> BehaviorTreeNode {
+        @MemoIdentity { :>> label = "BT condition node"; }
+        attribute conditionExpression : String[0..1];
+    }
+
+    action def BehaviorTreeSubTree :> BehaviorTreeNode {
+        @MemoIdentity { :>> label = "BT subtree"; }
+        attribute subTreeId : String;
+        attribute autoRemap : Boolean[0..1];
+        ref targetTree : BehaviorTree[0..1];
     }
 }

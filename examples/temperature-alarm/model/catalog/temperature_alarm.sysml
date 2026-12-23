@@ -188,7 +188,7 @@ package memo_examples_temperature_alarm {
         @MemoIdentity { :>> providedId = "TA-HM-A01"; :>> label = "Hz undetected deviation harm"; }
         attribute :>> clinicalImpact = "Illustrative: injury to the patient that needs clinical intervention.";
     }
-    connection : TracesRisk connect hsAuthoredHzUndetectedDeviation to harmAuthoredHzUndetectedDeviation;
+    connection : LeadsToHarm connect hsAuthoredHzUndetectedDeviation to harmAuthoredHzUndetectedDeviation;
     // Illustrative: authored for this example.
     requirement reqAuthoredDetectDeviation : Requirement {
         attribute :>> requirementType = RequirementTypeKind::system;

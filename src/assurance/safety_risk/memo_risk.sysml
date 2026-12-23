@@ -237,6 +237,7 @@ package memo_assurance_safety_risk {
     // control/action; mitigatedElement is the hazard/vulnerability/failure/cut set.
     enum def MitigationKind {
         enum hazard;
+        enum threat;
         enum vulnerability;
         enum failureMode;
         enum cutSet;
@@ -246,9 +247,10 @@ package memo_assurance_safety_risk {
         @MemoIdentity { :>> label = "Mitigates"; }
         attribute :>> isTrace = true;
         attribute mitigationKind : MitigationKind;
-        // Untyped: controls/hazards may be item defs (RiskControlMeasure, Hazard, …).
+        // Untyped: controls/hazards may be item defs (RiskControlMeasure, Hazard, …)
+        // or part-based threats (Threat specializes RiskDriver).
         end control :>> source;
-        end mitigatedElement : RiskItem :>> target;
+        end mitigatedElement :>> target;
     }
     abstract connection mitigatesLinks : Mitigates[*];
     metadata def <mitigates> MitigatesMetadata :> SemanticMetadata {

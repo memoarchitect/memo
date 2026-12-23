@@ -247,8 +247,8 @@ package memo_rules_closure {
         // To confirm: inferred from the section scope; confirm.
         attribute appliesTo = "Threat";
         attribute severity = RuleSeverityKind::error;
-        attribute rationaleText = "FDA cybersecurity guidance requires threat mitigation.";
-        attribute predicateExpression = "derivesCyberRequirement->size() >= 1";
+        attribute rationaleText = "FDA cybersecurity guidance requires every threat to derive a security requirement and have a mitigation.";
+        attribute predicateExpression = "derivesCyberRequirement->size() >= 1 and upstream(mitigates)->size() >= 1";
         constraint { true }
     }
     #EnforcesClause dependency from ThreatMitigationRule to fdaCybersecurity2023::fdaCyberSection5::fdaCyberSection5A;
@@ -378,7 +378,7 @@ package memo_rules_closure {
         attribute appliesTo = "HazardousSituation";
         attribute severity = RuleSeverityKind::warning;
         attribute rationaleText = "A hazardous situation is described by the harm it can cause; one that reaches no harm leaves the severity of the risk unestimated.";
-        attribute predicateExpression = "downstream(tracesRisk)->exists(conformsTo(Harm))";
+        attribute predicateExpression = "downstream(leadsToHarm)->exists(conformsTo(Harm))";
         constraint { true }
     }
     #EnforcesClause dependency from SituationLeadsToHarmRule to iso14971::iso14971Clause5::iso14971Clause5_4;

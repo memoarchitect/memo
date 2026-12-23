@@ -112,8 +112,10 @@ package memo_architecture_implementation_software_structure {
         @MemoIdentity { :>> label = "Data item"; }
         attribute schemaIdentifier : String;
         attribute schemaVersion : String;
-        attribute :>> encoding : String;
-        attribute :>> timestampRequired : Boolean;
+        attribute semantics : String;
+        attribute unit : String;
+        attribute encoding : String;
+        attribute timestampRequired : Boolean;
     }
 
     // Which field of one DataItem holds which part of another: how data is

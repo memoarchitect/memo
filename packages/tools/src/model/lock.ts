@@ -29,11 +29,22 @@ export interface LockDependencyEntry {
     checksum: string;
 }
 
+/** The compiler recorded when the lock was written, so pinned builds can reproduce it or report drift. */
+export interface LockCompilerEntry {
+    id: string;
+    version: string;
+}
+
 /** The full lock file structure */
 export interface OntologyLock {
     ontology: string;
     version: string;
     lockedAt: string;
+    /**
+     * The compiler (provider id and version) that built the project when the lock was written.
+     * Absent in locks that predate compiler recording.
+     */
+    compiler?: LockCompilerEntry;
     packages: LockPackageEntry[];
     /**
      * The project's `dependencies` as resolved when the lock was written. Absent in a lock that
@@ -78,6 +89,16 @@ function parseLock(content: string): OntologyLock {
         return m ? m[1].trim() : '';
     };
 
+    // Optional compiler block (id + version) before packages or after dependencies.
+    let compiler: LockCompilerEntry | undefined;
+    const compilerMatch = content.match(/^compiler:\s*\n((?:[ \t]+[^\n]+\n?)*)/m);
+    if (compilerMatch) {
+        const block = compilerMatch[1];
+        const id = block.match(/id:\s*"?([^"\n]+)"?/)?.[1]?.trim() ?? '';
+        const version = block.match(/version:\s*"?([^"\n]+)"?/)?.[1]?.trim() ?? '';
+        if (id) compiler = { id, version };
+    }
+
     // The dependencies section follows the packages and has its own entry key, so the two are read apart.
     const split = content.search(/^dependencies:/m);
     const packagesText = split === -1 ? content : content.slice(0, split);
@@ -109,6 +130,7 @@ function parseLock(content: string): OntologyLock {
         ontology: getString('ontology'),
         version: getString('version'),
         lockedAt: getString('lockedAt'),
+        ...(compiler ? { compiler } : {}),
         packages,
         ...(dependencies ? { dependencies } : {}),
     };

@@ -205,6 +205,10 @@ package memo_architecture_logical_structure {
     item def LogicalExchangeItem specializes MemoItem {
         @MemoIdentity { :>> label = "Logical exchange item"; }
         attribute contentKind : FlowContentKind;
+        attribute semantics : String;
+        attribute unit : String;
+        attribute encoding : String;
+        attribute timestampRequired : Boolean;
     }
 
     // A typed logical connection between two components' ports.

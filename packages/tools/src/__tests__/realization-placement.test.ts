@@ -33,7 +33,7 @@ const FIXTURE = `package fixture_realization {
     part looseUnit : SoftwareDeploymentUnit;
     allocation : BuildsInto allocate swRoot.built to deployedUnit;
     allocation : DeploysTo allocate deployedUnit to hostedNode;
-    allocation : HostedBy allocate hostedNode to board;
+    connection : Contains connect board to hostedNode;
 }
 `;
 

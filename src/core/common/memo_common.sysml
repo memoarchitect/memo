@@ -268,20 +268,12 @@ package memo_core_common {
     // Single item foundation. Standards, hazards, stored software data, and
     // message payloads are all item-native concepts. Whether an item is
     // exchanged is expressed by its use in a port or flow, not by a second
-    // ontology root.
+    // ontology root. Data-carrying attributes (`semantics`, `unit`, `encoding`,
+    // `timestampRequired`) live on data-bearing item kinds (`DataItem`,
+    // `InterfaceItem`, `LogicalExchangeItem`), not on non-data items such as
+    // hazards.
     abstract item def MemoItem specializes MemoElement {
         @MemoIdentity { :>> label = "Item"; }
-        // What the item CARRIES, as distinct from what it is called. Removed
-        // by `595bfac` while modelling native wrappers; nothing replaced them,
-        // and every exchange item in the examples went on setting them. A
-        // measured value without its unit, its range, or its terminology code
-        // is not a regulated data item — an IVD result is "5.5 mg/dL, LOINC
-        // 2345-7", not "5.5".
-        attribute semantics : String;
-        // A range is not a field here: it is a constraint on the type of the attribute holding the value.
-        attribute unit : String;
-        attribute encoding : String;
-        attribute timestampRequired : Boolean;
         attribute codes : TerminologyCode[0..*];
     }
 

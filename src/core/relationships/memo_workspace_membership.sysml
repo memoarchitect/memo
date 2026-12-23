@@ -212,7 +212,6 @@ package memo_core_relationships_workspace_membership {
     // A validation case follows what it validates.
     part membershipValidates : WorkspaceMembershipEntry { attribute :>> relation = "validates"; attribute :>> direction = WorkspaceMembershipKind::targetFollowsSource; }
     // A processing node follows the assembly that hosts it.
-    part membershipHostedBy : WorkspaceMembershipEntry { attribute :>> relation = "hostedBy"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
     // Neither: an interface definition is owned by the system of systems.
     part membershipBindsToInterface : WorkspaceMembershipEntry { attribute :>> relation = "bindsToInterface"; attribute :>> direction = WorkspaceMembershipKind::neither; }
     // A requirement follows what satisfies it.
@@ -284,6 +283,7 @@ package memo_core_relationships_workspace_membership {
     part membershipInDesignHistoryOf : WorkspaceMembershipEntry { attribute :>> relation = "inDesignHistoryOf"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
     // Neither: a system of systems version contains system releases that belong to their systems.
     part membershipContains : WorkspaceMembershipEntry { attribute :>> relation = "contains"; attribute :>> direction = WorkspaceMembershipKind::neither; }
+    part membershipInvokesFunction : WorkspaceMembershipEntry { attribute :>> relation = "invokesFunction"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
     // Neither: grouping components into a ComponentContainer does not change their parent-child workspace ownership.
     part membershipGroupedIn : WorkspaceMembershipEntry { attribute :>> relation = "groupedIn"; attribute :>> direction = WorkspaceMembershipKind::neither; }
     // Neither: a capability may be realized by several systems without changing workspace ownership.

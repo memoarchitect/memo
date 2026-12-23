@@ -172,7 +172,7 @@ package memo_methodology_profiles {
     part layerFunctional : MethodLayer {
         attribute :>> workbench = "functional";
         ref :>> workTasks = (taskFunctionalTree, taskFunctionalFlows, taskFunctionRealization);
-        attribute :>> elementKinds = ("StateMachine", "ModeConfiguration", "BehaviorProperty", "Contract", "TimingConstraint", "MemoFunction", "SystemFunction", "ComponentFunction", "FunctionalExchange", "FunctionalTransfer", "FunctionalFlow", "FunctionalScenario", "FunctionalStep");
+        attribute :>> elementKinds = ("StateMachine", "ModeConfiguration", "BehaviorTree", "BehaviorTreeNode", "BehaviorTreeControlNode", "BehaviorTreeDecoratorNode", "BehaviorTreeActionNode", "BehaviorTreeConditionNode", "BehaviorTreeSubTree", "BehaviorProperty", "Contract", "TimingConstraint", "MemoFunction", "SystemFunction", "ComponentFunction", "FunctionalExchange", "FunctionalTransfer", "FunctionalFlow", "FunctionalScenario", "FunctionalStep");
         @MemoIdentity { :>> providedId = "ROW-ARC-2"; :>> label = "Functional"; }
         doc /* What the system has to accomplish. */
         attribute :>> axis = MethodAxisKind::architecture;
@@ -205,7 +205,7 @@ package memo_methodology_profiles {
         attribute :>> axis = MethodAxisKind::architecture;
         attribute :>> stages = (WorkflowStageKind::realization);
         attribute :>> workbench = "architecture";
-        attribute :>> placedBy = ("hostedBy", "deploysTo", "buildsInto", "deployedOn");
+        attribute :>> placedBy = ("deploysTo", "buildsInto", "deployedOn");
         ref :>> layerViewpoints = (vpPhysicalArchitecture, vpNetworkDeployment, physicalViewpoint);
     }
     part disciplineRequirements : MethodLayer {

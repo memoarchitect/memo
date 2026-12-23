@@ -812,8 +812,8 @@ package memo_rules_ontology {
         attribute appliesTo = "MemoPart";
         attribute subjectCondition = "conformsTo(ProcessingNode) or conformsTo(MemoryDevice) or conformsTo(RuntimeEnvironment)";
         attribute severity = RuleSeverityKind::warning;
-        attribute rationaleText = "A processing node or memory device is part of a physical element or hosted by one (except a cloud server); a runtime environment is deployed on a processing node or another runtime environment via DeployedOn. One that is neither is execution platform the product never says where it runs.";
-        attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or (conformsTo(RuntimeEnvironment) and downstream(deployedOn)->exists(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))) or ((conformsTo(ProcessingNode) or conformsTo(MemoryDevice)) and (attributes.nodeKind == 'ProcessingNodeKind::cloudServer' or upstream(composes)->exists(conformsTo(PhysicalElement)) or downstream(hostedBy)->exists(conformsTo(PhysicalElement))))";
+        attribute rationaleText = "A processing node or memory device is part of a physical element or contained by one (except a cloud server); a runtime environment is deployed on a processing node or another runtime environment via DeployedOn. One that is neither is execution platform the product never says where it runs.";
+        attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or (conformsTo(RuntimeEnvironment) and downstream(deployedOn)->exists(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))) or ((conformsTo(ProcessingNode) or conformsTo(MemoryDevice)) and (attributes.nodeKind == 'ProcessingNodeKind::cloudServer' or upstream(composes)->exists(conformsTo(PhysicalElement)) or upstream(contains)->exists(conformsTo(PhysicalElement))))";
         attribute fix = RuleFixKind::allocateTo;
         constraint { true }
     }
@@ -824,8 +824,8 @@ package memo_rules_ontology {
         attribute obligation = RuleObligationKind::recommended;
         attribute appliesTo = "LogicalComponent";
         attribute severity = RuleSeverityKind::error;
-        attribute rationaleText = "The logical hierarchy decomposes into logical components. A logical component containing a software module or a physical part is realization — the implementation element refines the logical one, it is not part of it.";
-        attribute predicateExpression = "downstream(composes)->forAll(construct == 'port' or construct == 'package' or conformsTo(LogicalComponent))";
+        attribute rationaleText = "The logical hierarchy decomposes into logical components, their states and behavior trees, and isolation or fault-containment boundaries. A logical component containing a software module or a physical part is realization — the implementation element refines the logical one, it is not part of it.";
+        attribute predicateExpression = "downstream(composes)->forAll(construct == 'port' or construct == 'package' or construct == 'state' or conformsTo(LogicalComponent) or conformsTo(BehaviorTree) or conformsTo(BehaviorTreeNode) or conformsTo(IsolationBoundary) or conformsTo(FaultContainmentRegion))";
         constraint { true }
     }
     constraint def PhysicalContainsPhysicalRule :> MemoConsistencyRule {
