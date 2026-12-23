@@ -10,6 +10,10 @@ package memo_assurance_safety_risk_postmarket_surveillance {
         attribute surveillanceKind : String;
         attribute dataSource : String;
         attribute reportingObligation : String;
+        attribute dateDetected : String[0..1];
+        attribute trendSummary : String[0..1];
+        attribute riskFileImpact : String[0..1];
+        attribute followUpAction : String[0..1];
     }
 
     // ── Relations owned by this package ─────────────────────────────

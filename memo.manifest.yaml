@@ -21,6 +21,7 @@ extensions:
   template: ./extensions/template
   clinical: ./extensions/clinical
   anatomy: ./extensions/anatomy
+  risk_analysis: ./extensions/risk_analysis
 # External upstream SysML v2 libraries kept separate from `src/` (own KPAR and licence).
 externals:
   sysmlv2-aadl: ./externals/sysmlv2-aadl/aadl.library

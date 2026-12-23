@@ -24,9 +24,28 @@ package memo_assurance_safety_risk_analysis {
     // `traverse: incoming mitigates`. MEMO deliberately does not add a second
     // failure-mode-to-control relation; one whole/part and one mitigation
     // relation is the lean shape the rest of the ontology already uses.
+    // Software failure taxonomy (IEC/TR 80002-1 / software dFMEA).
+    enum def SoftwareFailureCategoryKind {
+        enum data;
+        enum exceptionHandling;
+        enum algorithm;
+        enum logic;
+        enum comparison;
+        enum sequencingAndTiming;
+        enum memoryAndResources;
+        enum interfaceAndMessages;
+        enum functionality;
+        enum userInterface;
+        enum configurationAndUpdate;
+        enum security;
+    }
+
     item def FailureMode specializes RiskItem {
         @MemoIdentity { :>> label = "Failure mode"; }
         attribute failureModeKind : FailureModeKind;
+        attribute softwareFailureCategory : SoftwareFailureCategoryKind[0..1];
+        attribute faultCondition : FaultConditionKind[0..1];
+        attribute triggerContext : String[0..1];
         doc /* One-line statement of what this failure does, for the worksheet
              * row. The structured form is a FailureEffect. */
         attribute effect : String[0..1];
@@ -39,6 +58,10 @@ package memo_assurance_safety_risk_analysis {
         attribute detectionRating : Integer;
         attribute rpn : Integer;
         attribute criticality : CriticalityKind;
+        // ISO 14971 §7.5 / IEC 62304 §7.3: confirm whether controls introduce new failure modes.
+        attribute assessedForNewFailureModes : Boolean[0..1];
+        attribute securityRelated : Boolean[0..1];
+        attribute applicableVersions : String[0..*];
     }
     item def FailureEffect specializes RiskItem {
         @MemoIdentity { :>> label = "Failure effect"; }
@@ -79,6 +102,7 @@ package memo_assurance_safety_risk_analysis {
     part def FaultTreeNode specializes MemoPart {
         @MemoIdentity { :>> label = "Fault tree node"; }
         attribute eventKind : FaultTreeEventKind;
+        attribute causeBranch : String[0..1];
         attribute probability : Real;
         attribute failureRate : Real;
         attribute exposureTime : Real;
