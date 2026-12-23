@@ -112,8 +112,8 @@ export const LAYER_FIGURES = [
         nodes: [
           { id: 'uc', type: 'UseCase', col: 2, row: 0 },
           { id: 'wf', type: 'Workflow', col: 2, row: 1 },
-          { id: 'sc', type: 'OperativeScenario', col: 2, row: 2 },
-          { id: 'ac', type: 'OperativeAction', col: 2, row: 3 },
+          { id: 'sc', type: 'Scenario', col: 2, row: 2 },
+          { id: 'ac', type: 'ScenarioStep', col: 2, row: 3 },
         ],
         edges: [
           { from: 'wf', to: 'uc', rel: 'RealizesUseCase' },
@@ -558,9 +558,9 @@ export const LAYER_FIGURES = [
     title: 'Human factors',
     steps: [
       {
-        title: 'The core: an operative action is where a use error is committed',
+        title: 'The core: a step is where a use error is committed',
         nodes: [
-          { id: 'ac', type: 'OperativeAction', col: 1, row: 0 },
+          { id: 'ac', type: 'ScenarioStep', col: 1, row: 0 },
           { id: 'ue', type: 'UseError', col: 1, row: 1 },
         ],
         edges: [{ from: 'ac', to: 'ue', rel: 'CommitsUseError' }],
@@ -613,7 +613,7 @@ export const LAYER_FIGURES = [
       {
         title: 'Validation: a case validates the use, and produces evidence too',
         nodes: [
-          { id: 'ac', type: 'OperativeAction', col: 0, row: 0 },
+          { id: 'ac', type: 'ScenarioStep', col: 0, row: 0 },
           { id: 'val', type: 'ValidationCase', col: 1, row: 0 },
         ],
         edges: [
@@ -644,7 +644,7 @@ export const LAYER_FIGURES = [
       {
         title: 'Human factors and safety: a use error causes a hazard, a control mitigates it',
         nodes: [
-          { id: 'ac', type: 'OperativeAction', col: 2, row: 0 },
+          { id: 'ac', type: 'ScenarioStep', col: 2, row: 0 },
           { id: 'sm', type: 'SoftwareModule', col: 3, row: 0 },
           { id: 'ue', type: 'UseError', col: 2, row: 1 },
           { id: 'hz', type: 'Hazard', col: 2, row: 2 },
@@ -731,7 +731,7 @@ export const FIGURES = [
       { id: 'need', type: 'Need', col: 0, row: 0 },
       { id: 'uc', type: 'UseCase', col: 1, row: 0 },
       { id: 'wf', type: 'Workflow', col: 2, row: 0 },
-      { id: 'sc', type: 'OperativeScenario', col: 3, row: 0 },
+      { id: 'sc', type: 'Scenario', col: 3, row: 0 },
       { id: 'req', type: 'Requirement', col: 0, row: 1 },
       { id: 'sf', type: 'SystemFunction', col: 1, row: 1 },
       { id: 'ff', type: 'FunctionalFlow', col: 2, row: 1 },
@@ -792,7 +792,7 @@ export const FIGURES = [
       { id: 'sc', type: 'SoftwareComponent', col: 2, row: 2 },
       { id: 'val', type: 'ValidationCase', col: 0, row: 3 },
       { id: 'uev', type: 'MemoEvidence', col: 1, row: 3 },
-      { id: 'act', type: 'OperativeAction', col: 2, row: 3 },
+      { id: 'act', type: 'ScenarioStep', col: 2, row: 3 },
       { id: 'vc', type: 'VerificationCase', col: 0, row: 4 },
       { id: 'sf', type: 'SystemFunction', col: 2, row: 4 },
     ],

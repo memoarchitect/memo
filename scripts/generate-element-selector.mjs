@@ -4,8 +4,9 @@ import { byName, root } from './lib/sysml-source.mjs';
 const rows = [
   ['A person / a non-human participant', ['User', 'MemoActor', 'OperationalEntity']],
   ['A clinical use case / a use case with a selected system', ['ClinicalUseCase', 'OperationalUseCase']],
-  ['The work that carries out a use case / one path through it', ['ClinicalWorkflow', 'OperationalWorkflow', 'OperativeScenario']],
-  ['A step in that path', ['OperativeAction']],
+  ['The work that carries out a use case', ['ClinicalWorkflow', 'OperationalWorkflow']],
+  ['One path through that work', ['ClinicalScenario', 'OperativeScenario']],
+  ['A step in that path', ['ClinicalStep', 'OperativeAction']],
   ['A stakeholder expectation / a design obligation', ['Need', 'Requirement']],
   ['Required system behavior / behavior assigned to a component', ['SystemFunction', 'ComponentFunction']],
   ['A solution block and its responsibility', ['LogicalComponent']],

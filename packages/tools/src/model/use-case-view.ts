@@ -147,7 +147,7 @@ export function useCaseListView(model: MemoModelDTO, options: { workspace: strin
             if (!useCase) continue;
             const workflows = ofKind(tree.children.get(useCase.id) ?? [], 'Workflow').map(workflow => ({
                 workflow,
-                scenarios: ofKind(tree.children.get(workflow.id) ?? [], 'OperativeScenario').map(scenario => ({
+                scenarios: ofKind(tree.children.get(workflow.id) ?? [], 'Scenario').map(scenario => ({
                     scenario,
                     // A view shows a scenario when it names it: an authored reference, never inferred.
                     views: (model.diagrams ?? []).filter(diagram => diagram.scenarioIds?.includes(scenario.id)),

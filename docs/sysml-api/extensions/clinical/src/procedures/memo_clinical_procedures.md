@@ -479,7 +479,7 @@ connection def ClinicalChecksEndpoint :> MemoRelationship
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `checkingStep` | end | [`OperativeAction`](../../../../architecture/operational/activities/memo_activities.md#operativeaction) | `1` | — | [`ClinicalChecksEndpoint`](memo_clinical_procedures.md#clinicalchecksendpoint) |
+| `checkingStep` | end | [`ScenarioStep`](../../../../architecture/operational/activities/memo_activities.md#scenariostep) | `1` | — | [`ClinicalChecksEndpoint`](memo_clinical_procedures.md#clinicalchecksendpoint) |
 | `checkedEndpoint` | end | [`ClinicalEndpoint`](memo_clinical_procedures.md#clinicalendpoint) | `1` | — | [`ClinicalChecksEndpoint`](memo_clinical_procedures.md#clinicalchecksendpoint) |
 
 ### Inherited MEMO features
@@ -727,7 +727,7 @@ Public namespace: `memo_extension_clinical_procedures`. Declared packages: `memo
 
         connection def ClinicalChecksEndpoint :> MemoRelationship {
             @MemoIdentity { :>> label = "Checks endpoint"; }
-            end checkingStep : OperativeAction :>> source;
+            end checkingStep : ScenarioStep :>> source;
             end checkedEndpoint : ClinicalEndpoint :>> target;
         }
         abstract connection clinicalChecksEndpointLinks : ClinicalChecksEndpoint[*];

@@ -2,15 +2,18 @@ import { describe, expect, it } from 'vitest';
 import { validateModel } from '../validator/rule-engine.js';
 import { collectApiConstraints } from '../validator/constraint-loader-api.js';
 import type { ProjectModel } from '../toolchain/project-model.js';
+import { modelToDTO } from '../model/semantic.js';
+import { functionalFlowSteps, functionalScenarios } from '../model/functional-work.js';
+import { operationalTree } from '../model/operational-work.js';
 import { operationalLevels } from '../model/operational-level.js';
 import { compilerConfigured, examplesPresent, withExample } from '../testing/compile-source.js';
 
 // Operational levels (plan memo-operational-levels): a use case and a workflow are at a level by their
-// declared type, and the rules CR-ONT-093..103 and 138 judge what each level may say. Each rule has a passing and a failing
+// declared type, and the rules CR-ONT-093..103 and 138..141 judge what each level may say. Each rule has a passing and a failing
 // fixture, seeded into temperature-alarm, whose own model has no use case subject and no currency,
 // so the rules find nothing in it before the seed.
 
-const RULES = ['CR-ONT-093', 'CR-ONT-094', 'CR-ONT-095', 'CR-ONT-096', 'CR-ONT-097', 'CR-ONT-098', 'CR-ONT-099', 'CR-ONT-100', 'CR-ONT-101', 'CR-ONT-103', 'CR-ONT-138'];
+const RULES = ['CR-ONT-075', 'CR-ONT-093', 'CR-ONT-094', 'CR-ONT-095', 'CR-ONT-096', 'CR-ONT-097', 'CR-ONT-098', 'CR-ONT-099', 'CR-ONT-100', 'CR-ONT-101', 'CR-ONT-103', 'CR-ONT-138', 'CR-ONT-139', 'CR-ONT-140', 'CR-ONT-141'];
 
 const IMPORTS = `
     private import ScalarValues::*;
@@ -43,7 +46,7 @@ const levels = (edit: (text: string) => string = text => text): string => edit(`
     }
     action fnStaple : SystemFunction;
 
-    action stepPouch : OperativeAction;
+    action stepPouch : ClinicalStep;
     action actPouchX : OperativeAction {
         attribute :>> expectedDuration = 30 [min];
         attribute :>> plannedSuccessProbability = 0.9 [one];
@@ -57,7 +60,7 @@ const levels = (edit: (text: string) => string = text => text): string => edit(`
         subject :>> supportingSystem = platformX;
     }
     part wfL1 : ClinicalWorkflow {
-        action scL1 : OperativeScenario { perform stepPouch; }
+        action scL1 : ClinicalScenario { perform stepPouch; }
     }
     part wfL2 : OperationalWorkflow {
         action scL2 : OperativeScenario { perform actPouchX; }
@@ -104,8 +107,8 @@ describe.runIf(compilerConfigured && examplesPresent)('operational level rules (
     }, 180_000);
 
     it('puts a step definition at the level of the scenario that uses it', async () => {
-        const text = levels(t => t.replace('action scL1 : OperativeScenario { perform stepPouch; }', 'action scL1 : OperativeScenario { perform stepPouch; action typedStep : TypedStepDef; }')
-            .replace('action stepPouch : OperativeAction;', 'action stepPouch : OperativeAction;\n    action def TypedStepDef :> OperativeAction;'));
+        const text = levels(t => t.replace('action scL1 : ClinicalScenario { perform stepPouch; }', 'action scL1 : ClinicalScenario { perform stepPouch; action typedStep : TypedStepDef; }')
+            .replace('action stepPouch : ClinicalStep;', 'action stepPouch : ClinicalStep;\n    action def TypedStepDef :> ClinicalStep;'));
         await withExample(seeded(text), project => {
             const byName = (name: string) => [...project.model.elements.values()].find(e => e.name === name)!.id;
             const found = operationalLevels(project.model, project.registries!.kindRegistry!);
@@ -140,9 +143,10 @@ describe.runIf(compilerConfigured && examplesPresent)('operational level rules (
     }, 180_000);
 
     it('094 flags a level-1 step that carries a success probability, and lets it state time and difficulty', async () => {
-        const step = (body: string) => levels(t => t.replace('action stepPouch : OperativeAction;', `action stepPouch : OperativeAction { ${body} }`));
-        await withExample(seeded(step('attribute :>> plannedSuccessProbability = 0.9 [one];')), project =>
-            expect(findings(project)).toEqual(['CR-ONT-094:stepPouch']));
+        const step = (body: string) => levels(t => t.replace('action stepPouch : ClinicalStep;', `action stepPouch : ClinicalStep { ${body} }`));
+        const measured = levels(t => t.replace('action stepPouch : ClinicalStep;', 'action stepPouch : OperativeAction { attribute :>> plannedSuccessProbability = 0.9 [one]; }'));
+        await withExample(seeded(measured), project =>
+            expect(findings(project)).toEqual(['CR-ONT-094:stepPouch', 'CR-ONT-139:stepPouch']));
         await withExample(seeded(step('attribute :>> expectedDuration = 30 [min]; attribute :>> expectedDifficulty = DemandLevelKind::high;')), project => {
             expect(findings(project)).toEqual([]);
             const found = [...project.model.elements.values()].find(e => e.name === 'stepPouch')!;
@@ -151,11 +155,11 @@ describe.runIf(compilerConfigured && examplesPresent)('operational level rules (
     }, 180_000);
 
     it('reads what a step uses from its `instruments`: resources, not the people and systems that perform it', async () => {
-        const text = levels(t => t.replace('action stepPouch : OperativeAction;', `part surgeon : User;
+        const text = levels(t => t.replace('action stepPouch : ClinicalStep;', `part surgeon : User;
     part def Stapler :> WorkflowResource;
     part stapler : Stapler;
     part trocar : WorkflowResource;
-    action stepPouch : OperativeAction { ref :>> instruments = (surgeon, platformX, stapler, trocar); }`));
+    action stepPouch : ClinicalStep { ref :>> instruments = (surgeon, platformX, stapler, trocar); }`));
         await withExample(seeded(text), project => {
             const uses = project.model.relationships.filter(r => r.type === 'uses' && r.sourceId.endsWith('::stepPouch'));
             expect(uses.map(r => [r.sourceEnd, r.targetId.split('::').pop(), r.targetEnd]).sort()).toEqual([
@@ -182,7 +186,7 @@ describe.runIf(compilerConfigured && examplesPresent)('operational level rules (
     }, 180_000);
 
     it('097 flags a function performed from a level-1 step', async () => {
-        const text = levels(t => t.replace('action stepPouch : OperativeAction;', 'action stepPouch : OperativeAction { perform fnStaple; }'));
+        const text = levels(t => t.replace('action stepPouch : ClinicalStep;', 'action stepPouch : ClinicalStep { perform fnStaple; }'));
         await withExample(seeded(text), project => expect(findings(project)).toEqual(['CR-ONT-097:fnStaple']));
     }, 180_000);
 
@@ -190,12 +194,12 @@ describe.runIf(compilerConfigured && examplesPresent)('operational level rules (
         const flow = '    action flowStaple : FunctionalFlow { perform fnStaple; }\n    attribute <EUR> euro : CurrencyUnit;';
         const withFlow = (t: string) => t.replace('    attribute <EUR> euro : CurrencyUnit;', flow).replace('        perform fnStaple;\n', '        perform flowStaple;\n');
         await withExample(seeded(levels(withFlow)), project => expect(findings(project)).toEqual([]));
-        const fromClinical = levels(t => withFlow(t).replace('action stepPouch : OperativeAction;', 'action stepPouch : OperativeAction { perform flowStaple; }'));
+        const fromClinical = levels(t => withFlow(t).replace('action stepPouch : ClinicalStep;', 'action stepPouch : ClinicalStep { perform flowStaple; }'));
         await withExample(seeded(fromClinical), project => expect(findings(project)).toEqual(['CR-ONT-097:flowStaple', 'CR-ONT-097:fnStaple']));
     }, 180_000);
 
     it('097 sees a variant of a level-1 step as part of the step', async () => {
-        const text = levels(t => t.replace('action stepPouch : OperativeAction;', 'action stepPouch : OperativeAction { variation action how : OperativeAction { variant action stapled : OperativeAction { perform fnStaple; } } }'));
+        const text = levels(t => t.replace('action stepPouch : ClinicalStep;', 'action stepPouch : ClinicalStep { variation action how : ClinicalStep { variant action stapled : ClinicalStep { perform fnStaple; } } }'));
         await withExample(seeded(text), project => expect(findings(project)).toEqual(['CR-ONT-097:fnStaple']));
     }, 180_000);
 
@@ -205,22 +209,57 @@ describe.runIf(compilerConfigured && examplesPresent)('operational level rules (
     }, 180_000);
 
     it('099 flags a level-1 scenario that carries a likelihood', async () => {
-        const text = levels(t => t.replace('action scL1 : OperativeScenario { perform stepPouch; }', 'action scL1 : OperativeScenario { attribute :>> likelihood = 0.1 [one]; perform stepPouch; }'));
-        await withExample(seeded(text), project => expect(findings(project)).toEqual(['CR-ONT-099:scL1']));
+        const text = levels(t => t.replace('action scL1 : ClinicalScenario { perform stepPouch; }', 'action scL1 : OperativeScenario { attribute :>> likelihood = 0.1 [one]; perform stepPouch; }'));
+        await withExample(seeded(text), project => expect(findings(project)).toEqual(['CR-ONT-099:scL1', 'CR-ONT-139:scL1', 'CR-ONT-139:stepPouch']));
+    }, 180_000);
+
+    it('139 flags a scenario or a step in work of the other level', async () => {
+        const operative = levels(t => t.replace('action scL2 : OperativeScenario { perform actPouchX; }', 'action scL2 : OperativeScenario { perform actPouchX; action owned : ClinicalStep; }'));
+        await withExample(seeded(operative), project => expect(findings(project)).toEqual(['CR-ONT-139:owned']));
+        const clinical = levels(t => t.replace('action scL1 : ClinicalScenario { perform stepPouch; }', 'action scL1 : ClinicalScenario { perform stepPouch; }\n        action scWrong : OperativeScenario;'));
+        await withExample(seeded(clinical), project => expect(findings(project)).toEqual(['CR-ONT-139:scWrong']));
+        const operational = levels(t => t.replace('action scL2 : OperativeScenario { perform actPouchX; }', 'action scL2 : OperativeScenario { perform actPouchX; }\n        action scWrong : ClinicalScenario;'));
+        await withExample(seeded(operational), project => expect(findings(project)).toEqual(['CR-ONT-139:scWrong']));
+    }, 180_000);
+
+    it('140 accepts an operational workflow that refines a clinical step, and flags one that refines a clinical workflow', async () => {
+        const refines = (target: string) => levels(t => t.replace('#refinement dependency actPouchX to stepPouch;', `#refinement dependency wfL2 to ${target};`));
+        await withExample(seeded(refines('stepPouch')), project => {
+            expect(findings(project)).toEqual([]);
+            const byName = (name: string) => [...project.model.elements.values()].find(e => e.name === name)!.id;
+            const dto = modelToDTO(project.model, { registries: { kinds: project.registries!.kindRegistry!.toDefinitionDTOs(), relationships: [] } });
+            expect(operationalTree(dto, { level: 'clinical', workspace: null }).children.get(byName('stepPouch'))).toEqual([byName('wfL2')]);
+        });
+        await withExample(seeded(refines('wfL1')), project => expect(findings(project)).toEqual(['CR-ONT-140:wfL2']));
+    }, 180_000);
+
+    it('141 reads the steps of a functional flow from its nominal scenario, and flags a functional step the flow owns itself', async () => {
+        const steps = 'action check : FunctionalStep { perform fnStaple; } action fire : FunctionalStep { perform fnStaple; } first check then fire;';
+        const flow = (body: string) => levels(t => t.replace('    attribute <EUR> euro : CurrencyUnit;', `    action flowStaple : FunctionalFlow { ${body} }\n    attribute <EUR> euro : CurrencyUnit;`));
+        const nominal = `action stopped[0..1] : FunctionalScenario { attribute :>> scenarioKind = ScenarioKind::alternate; action halt : FunctionalStep { perform fnStaple; } } action nominal[0..1] : FunctionalScenario { ${steps} action log : ComponentFunction; first fire then log; }`;
+        await withExample(seeded(flow(nominal)), project => {
+            expect(findings(project)).toEqual([]);
+            const byName = (name: string) => [...project.model.elements.values()].find(e => e.name === name)!.id;
+            const dto = modelToDTO(project.model, { registries: { kinds: project.registries!.kindRegistry!.toDefinitionDTOs(), relationships: [] } });
+            expect(functionalScenarios(dto, byName('flowStaple')).map(scenario => scenario.name)).toEqual(['nominal', 'stopped']);
+            expect(functionalFlowSteps(dto, byName('flowStaple')).steps.map(({ step }) => step.id)).toEqual([byName('check'), byName('fire'), byName('log')]);
+            expect(functionalFlowSteps(dto, byName('stopped')).steps.map(({ step }) => step.id)).toEqual([byName('halt')]);
+        });
+        await withExample(seeded(flow(steps)), project => expect(findings(project)).toEqual(['CR-ONT-141:check', 'CR-ONT-141:fire']));
     }, 180_000);
 
     it('138 accepts conditions on the workflow, on an alternate and on a scenario outside a workflow', async () => {
         const conditions = ['trigger', 'preCondition', 'expectedResult', 'postCondition'].map(key => `attribute :>> ${key} = "stated";`).join(' ');
-        const scenario = 'action scL1 : OperativeScenario { perform stepPouch; }';
+        const scenario = 'action scL1 : ClinicalScenario { perform stepPouch; }';
         const text = levels(t => t.replace(scenario, `${conditions}
         ${scenario}
-        action scStop : OperativeScenario { attribute :>> scenarioKind = ScenarioKind::alternate; attribute :>> trigger = "the team stops"; attribute :>> postCondition = "patient safe"; perform stepPouch; }`)
+        action scStop : ClinicalScenario { attribute :>> scenarioKind = ScenarioKind::alternate; attribute :>> trigger = "the team stops"; attribute :>> postCondition = "patient safe"; perform stepPouch; }`)
             .replace('part wfL1 :', `action scOutside : OperativeScenario { ${conditions} }\n    part wfL1 :`));
         await withExample(seeded(text), project => expect(findings(project)).toEqual([]));
     }, 180_000);
 
     it('138 flags a condition on the nominal scenario of a workflow', async () => {
-        const nominal = levels(t => t.replace('action scL1 : OperativeScenario {', 'action scL1 : OperativeScenario { attribute :>> trigger = "the case begins";'));
+        const nominal = levels(t => t.replace('action scL1 : ClinicalScenario {', 'action scL1 : ClinicalScenario { attribute :>> trigger = "the case begins";'));
         await withExample(seeded(nominal), project => expect(findings(project)).toEqual(['CR-ONT-138:scL1']));
     }, 180_000);
 

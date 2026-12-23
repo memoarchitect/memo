@@ -27,7 +27,7 @@ setting is the `useContext` it references, and a need `Motivates` it.
 ## A critical task inside the operation
 
 The sleeve-creation activity contains the safety-relevant task, `taskCreateStapleLine`.
-That task is an `OperativeAction` with high `criticality`, which makes it a critical task. It states its purpose, possible harm and the harm's severity.
+That task is a `ClinicalStep` with high `criticality`, which makes it a critical task. It states its purpose, possible harm and the harm's severity.
 Native `first … then` successions order its four steps: confirm anatomy, create the staple line, inspect for bleeding and assess integrity.
 
 ```sysml
@@ -78,7 +78,7 @@ to inspect the full workflow and both scenario paths.
 
 | Part of the ontology | Definitions it uses | Reference |
 | --- | --- | --- |
-| Operational | `ClinicalUseCase`, `OperativeAction`, `OperativeScenario`, `UseContext`, `User` | [Operational](../ontology/operational.md) |
+| Operational | `ClinicalUseCase`, `ClinicalStep`, `ClinicalScenario`, `UseContext`, `User` | [Operational](../ontology/operational.md) |
 | Logical | `System` | [Logical](../ontology/logical.md) |
 | Requirements | `Need` | [Requirements](../ontology/requirements.md) |
 | Verification and validation | `ValidationCase` | [Verification and validation](../ontology/verification-validation.md) |

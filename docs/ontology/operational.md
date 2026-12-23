@@ -26,13 +26,17 @@
 | [`Workflow`](#workflow) | The abstract base for clinical and operational workflows, grouping their setting, resources and scenarios. | [API](../sysml-api/architecture/operational/workflows/memo_workflows.md#workflow) |
 | [`ClinicalWorkflow`](#clinicalworkflow) | Clinical work described without selecting a device or assigning product-specific estimates. | [API](../sysml-api/architecture/operational/workflows/memo_workflows.md#clinicalworkflow) |
 | [`OperationalWorkflow`](#operationalworkflow) | How work is done using a selected system, including its resources, duration and success estimates. | [API](../sysml-api/architecture/operational/workflows/memo_workflows.md#operationalworkflow) |
-| [`OperativeScenario`](#operativescenario) | One path through a workflow, with start conditions, ordered steps and an expected result. | [API](../sysml-api/architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
+| [`Scenario`](#scenario-base) | The abstract base for one path through a workflow, with its ordered steps. | [API](../sysml-api/architecture/operational/scenarios/memo_scenarios.md#scenario) |
+| [`ClinicalScenario`](#clinicalscenario) | One path through a clinical workflow, made of clinical steps. | [API](../sysml-api/architecture/operational/scenarios/memo_scenarios.md#clinicalscenario) |
+| [`OperativeScenario`](#operativescenario) | One path through an operational workflow, made of operative actions. | [API](../sysml-api/architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
 
 ### Steps, resources and assessments
 
 | Element | What it is | Declaration |
 | --- | --- | --- |
-| [`OperativeAction`](#operativeaction) | An action used as a step in a scenario, such as attaching a probe. | [API](../sysml-api/architecture/operational/activities/memo_activities.md#operativeaction) |
+| [`ScenarioStep`](#scenariostep) | The abstract base for a step of a scenario. | [API](../sysml-api/architecture/operational/activities/memo_activities.md#scenariostep) |
+| [`ClinicalStep`](#clinicalstep) | A step of a clinical scenario, the same whatever system is used. | [API](../sysml-api/architecture/operational/activities/memo_activities.md#clinicalstep) |
+| [`OperativeAction`](#operativeaction) | A step of an operative scenario, done with a system, such as attaching a probe. | [API](../sysml-api/architecture/operational/activities/memo_activities.md#operativeaction) |
 | [`WorkflowResource`](#workflowresource) | Equipment, materials, information or space used by a workflow's actions. | [API](../sysml-api/architecture/operational/workflows/memo_workflows.md#workflowresource) |
 | [`TaskDifficultyAssessment`](#taskdifficultyassessment) | An assessment of how hard a task is for particular users in a stated environment. | [API](../sysml-api/architecture/operational/activities/memo_activities.md#taskdifficultyassessment) |
 | [`ProbabilityValue`](#probabilityvalue) | A probability between zero and one. | [API](../sysml-api/architecture/operational/activities/memo_activities.md#probabilityvalue) |
@@ -142,19 +146,38 @@ Pair this with a `ClinicalUseCase`. For the oxygenation example, it describes th
 Pair this with an `OperationalUseCase`. It describes the work using the selected oximeter. Its activities can carry duration, resource and success estimates for that product and refine the corresponding clinical steps.
 
 <a id="scenario"></a>
+<a id="scenario-base"></a>
+
+### Scenario
+
+Place each path inside its workflow, and use the type of the workflow's level. A nominal spot-check scenario contains attaching the probe, reading the result and recording it. An alternate scenario adds repositioning the probe after a poor signal. Set `scenarioKind` to `nominal` or `alternate`, record its conditions and expected result, and order its steps with native successions.
+
+### ClinicalScenario
+
+A path of a `ClinicalWorkflow`. Its steps are `ClinicalStep` usages, and it names no product.
 
 ### OperativeScenario
 
-Place each path inside its workflow. A nominal spot-check scenario contains attaching the probe, reading the result and recording it. An alternate scenario adds repositioning the probe after a poor signal. Set `scenarioKind` to `nominal` or `alternate`, record its conditions and expected result, and order its steps with native successions.
+A path of an `OperationalWorkflow`. Its steps are `OperativeAction` usages, and it can state how likely the path is with the selected system.
+
+`CR-ONT-139` reports a scenario or a step in a workflow of the other level.
 
 <a id="add-resources-estimates-and-assessments"></a>
 
 ## Steps and their resources and assessments
 
 
+### ScenarioStep
+
+The base for a step such as attaching the probe. Define the action once and create a usage in each scenario that needs it. Native `perform` identifies who performs the step. `instruments` identifies the resources used; `targets` identifies what the step acts on. `expectedDuration` and `expectedDifficulty` state how long the step takes and how demanding it is. A function carries the same two values.
+
+### ClinicalStep
+
+Keep a clinical step high level and independent of any system. Where a system takes part, an `OperationalWorkflow` refines the step with a native `#refinement`. A clinical step with no operational workflow is complete.
+
 ### OperativeAction
 
-Use this for a step such as attaching the probe. Define the action once and create a usage in each scenario that needs it. Native `perform` identifies who performs the step. `instruments` identifies the resources used; `targets` identifies what the step acts on. `expectedDuration` and `expectedDifficulty` state how long the step takes and how demanding it is. A function carries the same two values.
+A step of the work done with a system. A user, the system or both perform it. When the system performs it, it performs a `FunctionalFlow`, or one `SystemFunction` when that is enough.
 
 ### WorkflowResource
 
@@ -164,7 +187,7 @@ Declare equipment, materials, information or space as resources owned by the wor
 
 Use this for the evidence behind a step's `expectedDifficulty`.
 
-Associate the assessment with the step it assesses using `AssessesDifficulty`: the assessment is the source and the `OperativeAction` usage is the target. For example, an assessment can concern attaching the probe on the poor-signal path.
+Associate the assessment with the step it assesses using `AssessesDifficulty`: the assessment is the source and the step is the target. For example, an assessment can concern attaching the probe on the poor-signal path.
 
 Record the physical, cognitive, perceptual and other demands, together with the assessor and method. `userPopulation` and `useEnvironment` identify the users and conditions assessed. A different user population or environment can require another assessment of the same step.
 

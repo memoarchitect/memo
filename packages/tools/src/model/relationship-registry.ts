@@ -149,6 +149,7 @@ export const LANGUAGE_NATIVE_RELATIONS: Record<string, {
     satisfiedBy: {
         keyword: 'satisfy',
         sysmlName: 'SatisfiedBy',
+        label: 'Satisfied by',
         layer: 'core',
         isTrace: true,
         description: 'A requirement is satisfied by an architecture element. '
@@ -161,6 +162,7 @@ export const LANGUAGE_NATIVE_RELATIONS: Record<string, {
     verifiedBy: {
         keyword: 'verify',
         sysmlName: 'VerifiedBy',
+        label: 'Verified by',
         layer: 'core',
         isTrace: true,
         description: 'An element is verified by a verification case. '
@@ -173,6 +175,7 @@ export const LANGUAGE_NATIVE_RELATIONS: Record<string, {
     allocatedTo: {
         keyword: 'allocate',
         sysmlName: 'AllocatedTo',
+        label: 'Allocated to',
         layer: 'core',
         description: 'A function is allocated to an architecture element. '
             + 'Written natively as `allocate <source> to <target>;`.',
@@ -205,6 +208,7 @@ export const LANGUAGE_NATIVE_RELATIONS: Record<string, {
     includesStep: {
         keyword: 'include',
         sysmlName: 'IncludesStep',
+        label: 'Includes',
         layer: 'functional',
         description: 'A flow or case includes a step or sub-case. '
             + 'Written natively as `include <step>;` inside the including element.',
@@ -241,6 +245,7 @@ export const LANGUAGE_NATIVE_RELATIONS: Record<string, {
     specialization: {
         keyword: ':>',
         sysmlName: 'Specialization',
+        label: 'Specializes',
         layer: 'operational',
         description: 'A use case is a kind of a more general one. '
             + 'Written natively as `use case <special> :> <general>;`. '
@@ -268,6 +273,7 @@ export const LANGUAGE_NATIVE_RELATIONS: Record<string, {
     participatesIn: {
         keyword: 'actor',
         sysmlName: 'ParticipatesIn',
+        label: 'Participates in',
         layer: 'operational',
         description: 'An actor participates in a use case (R10-S6). Collapses '
             + 'MEMO\'s former `ParticipatesIn`/`Initiates` split, which native '
@@ -281,6 +287,7 @@ export const LANGUAGE_NATIVE_RELATIONS: Record<string, {
     exhibitsMode: {
         keyword: 'exhibit',
         sysmlName: 'ExhibitsMode',
+        label: 'Exhibits mode',
         layer: 'logical',
         description: 'A component exhibits a mode or state. '
             + 'Written natively as `exhibit <state>;` inside the component.',
@@ -292,6 +299,7 @@ export const LANGUAGE_NATIVE_RELATIONS: Record<string, {
     framesConcern: {
         keyword: 'frame',
         sysmlName: 'FramesConcern',
+        label: 'Frames concern',
         layer: 'operational',
         description: 'A viewpoint frames a stakeholder concern (ISO 42010). '
             + 'Written natively as `frame <concern>;` inside the viewpoint.',
@@ -314,6 +322,7 @@ export const LANGUAGE_NATIVE_RELATIONS: Record<string, {
     hasSubject: {
         keyword: 'subject',
         sysmlName: 'HasSubject',
+        label: 'Has subject',
         layer: 'core',
         description: 'A requirement or a use case is about a subject — for a contract, the component it '
             + 'constrains; for a use case, the system or system of systems it is carried out with. '

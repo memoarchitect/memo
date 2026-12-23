@@ -71,7 +71,7 @@ export function validateViews(model: MemoModel, kinds?: KindRegistry, registry?:
                         const lineage = kinds ? kindAndAncestors(action.kind, kinds) : [action.kind];
                         return lineage.some(kind => expected.includes(kind));
                     });
-                    const functional = () => hasAction('FunctionalFlow', 'MemoFunction', 'SystemFunction', 'ComponentFunction');
+                    const functional = () => hasAction('FunctionalFlow', 'FunctionalScenario', 'FunctionalStep', 'MemoFunction', 'SystemFunction', 'ComponentFunction');
                     const visible = (type: string) => !filters.size || filters.has(type.toLowerCase());
                     if (notation.diagramKind === DiagramKind.Activity) {
                         const hasOrder = model.relationships.some(edge => selected.has(edge.sourceId) && selected.has(edge.targetId)
@@ -80,7 +80,7 @@ export function validateViews(model: MemoModel, kinds?: KindRegistry, registry?:
                             issue('VW-006', 'Expose the actions and the successions or flows linking their steps.');
                         else if (notation.diagramType === 'ffd' && !functional())
                             issue('VW-006', 'A functional flow must expose a functional flow or its functions.');
-                        else if (notation.diagramType === 'ofd' && !hasAction('OperativeScenario', 'OperativeAction', 'OperationalWorkflow'))
+                        else if (notation.diagramType === 'ofd' && !hasAction('Scenario', 'ScenarioStep', 'OperationalWorkflow'))
                             issue('VW-006', 'An operational flow must expose a scenario or its operative actions.');
                     } else if (notation.diagramKind === DiagramKind.InternalBlock) {
                         const connectors = model.relationships.filter(edge => selected.has(edge.sourceId) && selected.has(edge.targetId)

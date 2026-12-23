@@ -15,7 +15,7 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 | --- | --- | --- |
 | [`ActsOn`](architecture/operational/activities/memo_activities.md#actson) | What a step acts on. Written once, on the step, as `ref :>> targets = stomach;`. | `connection def` |
 | [`AppliesInContext`](architecture/operational/context/use_context/memo_use_context.md#appliesincontext) | An interaction between participants, or a physical connection, is native `connect`: write `connection connect <a> to <b>;`, the ordinary untyped binary connection. | `connection def` |
-| [`AssessesDifficulty`](architecture/operational/activities/memo_activities.md#assessesdifficulty) | Typed relationship from `TaskDifficultyAssessment` to `OperativeAction`. | `connection def` |
+| [`AssessesDifficulty`](architecture/operational/activities/memo_activities.md#assessesdifficulty) | Typed relationship from `TaskDifficultyAssessment` to `ScenarioStep`. | `connection def` |
 | [`EnablesUseCase`](architecture/operational/structure/memo_operational.md#enablesusecase) | An operational capability enables a use case (the ability the actor draws on to carry it out). Capability is tied to the use case, not to individual activities. | `connection def` |
 | [`Governs`](architecture/operational/context/stakeholders/memo_stakeholders.md#governs) | Typed relationship from `any element` to `MemoPart`. | `connection def` |
 | [`InteractsInContext`](architecture/operational/context/use_context/memo_use_context.md#interactsincontext) | The single relation a system context view draws. A context diagram labels its edges with open-ended verbs — "directs procedure", "electrical power", "fluid supply", "environmental conditions".… | `connection def` |
@@ -176,8 +176,8 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
-| [`CommitsUseError`](assurance/human_factors/memo_human_factors.md#commitsuseerror) | Typed relationship from `OperativeAction` to `UseError`. | `connection def` |
-| [`EvaluatesTask`](assurance/human_factors/memo_human_factors.md#evaluatestask) | Typed relationship from `MemoEvidence` to `OperativeAction`. | `connection def` |
+| [`CommitsUseError`](assurance/human_factors/memo_human_factors.md#commitsuseerror) | Typed relationship from `ScenarioStep` to `UseError`. | `connection def` |
+| [`EvaluatesTask`](assurance/human_factors/memo_human_factors.md#evaluatestask) | Typed relationship from `MemoEvidence` to `ScenarioStep`. | `connection def` |
 | [`TestedByUsability`](assurance/human_factors/memo_human_factors.md#testedbyusability) | Typed relationship from `any element` to `MemoVerificationCase`. | `connection def` |
 
 

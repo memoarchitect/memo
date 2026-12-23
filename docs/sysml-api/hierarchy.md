@@ -252,9 +252,11 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Architecture: Operational | [`OperativeAction`](architecture/operational/activities/memo_activities.md#operativeaction) |
-| Architecture: Operational | [`OperativeScenario`](architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
+| Architecture: Operational | [`Scenario`](architecture/operational/scenarios/memo_scenarios.md#scenario) (abstract) |
+| Architecture: Operational | [`ScenarioStep`](architecture/operational/activities/memo_activities.md#scenariostep) (abstract) |
 | Architecture: Functional | [`FunctionalFlow`](architecture/functional/functions/memo_functions.md#functionalflow) |
+| Architecture: Functional | [`FunctionalScenario`](architecture/functional/functions/memo_functions.md#functionalscenario) |
+| Architecture: Functional | [`FunctionalStep`](architecture/functional/functions/memo_functions.md#functionalstep) |
 | Architecture: Functional | [`MemoFunction`](architecture/functional/functions/memo_functions.md#memofunction) (abstract) |
 | Architecture: Implementation | [`InteractionFlow`](architecture/implementation/ui/memo_ui.md#interactionflow) |
 | Assurance: Cybersecurity | [`PostmarketProcess`](assurance/cybersecurity/memo_cybersecurity.md#postmarketprocess) |
@@ -341,6 +343,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`ExchangeLeavesOutEntersInRule`](rules/ontology/ontology_invariants.md#exchangeleavesoutentersinrule) |
 | Foundations: Rules | [`ExecutionPlatformPlacedRule`](rules/ontology/ontology_invariants.md#executionplatformplacedrule) |
 | Foundations: Rules | [`FunctionalFlowBudgetOnDataPathRule`](rules/ontology/ontology_invariants.md#functionalflowbudgetondatapathrule) |
+| Foundations: Rules | [`FunctionalFlowOwnsItsStepsInScenariosRule`](rules/ontology/ontology_invariants.md#functionalflowownsitsstepsinscenariosrule) |
 | Foundations: Rules | [`FunctionDecomposesIntoFunctionsRule`](rules/ontology/ontology_invariants.md#functiondecomposesintofunctionsrule) |
 | Foundations: Rules | [`FunctionInChainRule`](rules/closure/closure_rules.md#functioninchainrule) |
 | Foundations: Rules | [`FunctionIsNotPerformedFromLevelOneRule`](rules/ontology/ontology_invariants.md#functionisnotperformedfromlevelonerule) |
@@ -365,6 +368,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`ModelConstraintHoldsRule`](rules/quantitative/quantitative_rules.md#modelconstraintholdsrule) |
 | Foundations: Rules | [`ModelDeclaresSystemRule`](rules/ontology/ontology_invariants.md#modeldeclaressystemrule) |
 | Foundations: Rules | [`NestedPartConnectedRule`](rules/ontology/ontology_invariants.md#nestedpartconnectedrule) |
+| Foundations: Rules | [`OperationalWorkflowRefinesAClinicalStepRule`](rules/ontology/ontology_invariants.md#operationalworkflowrefinesaclinicalsteprule) |
 | Foundations: Rules | [`PatientContactCharacterizedRule`](rules/ontology/ontology_invariants.md#patientcontactcharacterizedrule) |
 | Foundations: Rules | [`PatientContactStatedRule`](rules/ontology/ontology_invariants.md#patientcontactstatedrule) |
 | Foundations: Rules | [`PerformsPerformerKindRule`](rules/ontology/ontology_invariants.md#performsperformerkindrule) |
@@ -395,6 +399,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`SafetyThreadDeployedOnProcessorRule`](rules/ontology/ontology_invariants.md#safetythreaddeployedonprocessorrule) |
 | Foundations: Rules | [`SatisfiedBySourceKindRule`](rules/ontology/ontology_invariants.md#satisfiedbysourcekindrule) |
 | Foundations: Rules | [`SatisfiedByTargetKindRule`](rules/ontology/ontology_invariants.md#satisfiedbytargetkindrule) |
+| Foundations: Rules | [`ScenarioAndStepAreAtTheirLevelRule`](rules/ontology/ontology_invariants.md#scenarioandstepareattheirlevelrule) |
 | Foundations: Rules | [`ScreenCaptureProvenanceRule`](rules/closure/closure_rules.md#screencaptureprovenancerule) |
 | Foundations: Rules | [`SituationLeadsToHarmRule`](rules/closure/closure_rules.md#situationleadstoharmrule) |
 | Foundations: Rules | [`SoftwareComponentCategoryRule`](rules/ontology/ontology_invariants.md#softwarecomponentcategoryrule) |
@@ -438,8 +443,9 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Architecture: Operational | [`OperativeScenario`](architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
+| Architecture: Operational | [`Scenario`](architecture/operational/scenarios/memo_scenarios.md#scenario) (abstract) |
 | Architecture: Operational | [`Workflow`](architecture/operational/workflows/memo_workflows.md#workflow) (abstract) |
+| Architecture: Functional | [`FunctionalScenario`](architecture/functional/functions/memo_functions.md#functionalscenario) |
 | Architecture: Functional | [`MemoFunction`](architecture/functional/functions/memo_functions.md#memofunction) (abstract) |
 
 ## MemoConstraint
@@ -1115,6 +1121,20 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | --- | --- |
 | Foundations: Core | [`CostRateValue`](core/stdlib/money/money.md#costratevalue) |
 | Foundations: Core | [`MoneyValue`](core/stdlib/money/money.md#moneyvalue) |
+
+## Scenario
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Operational | [`ClinicalScenario`](architecture/operational/scenarios/memo_scenarios.md#clinicalscenario) |
+| Architecture: Operational | [`OperativeScenario`](architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
+
+## ScenarioStep
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Operational | [`ClinicalStep`](architecture/operational/activities/memo_activities.md#clinicalstep) |
+| Architecture: Operational | [`OperativeAction`](architecture/operational/activities/memo_activities.md#operativeaction) |
 
 ## SemanticMetadata
 

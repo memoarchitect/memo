@@ -9,7 +9,8 @@
 // are level 1 (clinical, no product, no likelihood, success probability or cost), `OperationalUseCase` and
 // `OperationalWorkflow` level 2 (one variant of a platform, which carries
 // those numbers). 093 keeps a use case's type and subject in agreement, 103 a
-// workflow's type and the use case it `realizesUseCase`. The level of a step is
+// workflow's type and the use case it `realizesUseCase`, 139 the type of a scenario
+// and of a step with what holds it. The level of a step is
 // the type of the workflow it sits in, reached from the step by `composes` (a
 // step nested in a scenario) or through the scenario that `performs` it (a step
 // declared once and used in several); a step outside any workflow has no level
@@ -371,7 +372,7 @@ package memo_rules_ontology {
         // test lives in the predicate alone, so catastrophic tasks are in
         // scope. `testedByUsability` is the relation the human-factors package
         // declares for exactly this link.
-        attribute appliesTo = "OperativeAction";
+        attribute appliesTo = "ScenarioStep";
         attribute severity = RuleSeverityKind::error;
         attribute rationaleText = "Critical tasks (criticality high or catastrophic) must trace to usability validation (FDA HF guidance; IEC 62366-1 summative evaluation).";
         attribute predicateExpression = "not(criticality == 'high' or criticality == 'catastrophic') or testedByUsability->size() >= 1 or validates->size() >= 1";
@@ -587,8 +588,8 @@ package memo_rules_ontology {
         attribute obligation = RuleObligationKind::recommended;
         attribute appliesTo = "MemoFunction";
         attribute severity = RuleSeverityKind::error;
-        attribute rationaleText = "The functional chain decomposes functions into functions. A function composed of a component, or owned by one, is confusing allocation with decomposition — the component is named by AllocatedTo, never by Composes. A functional flow is a behaviour, not a component: a function step inside one is decomposition.";
-        attribute predicateExpression = "composes->forAll(conformsTo(MemoFunction) or conformsTo(FunctionalFlow) or kind == 'ForkNode' or kind == 'JoinNode' or kind == 'DecisionNode' or kind == 'MergeNode')";
+        attribute rationaleText = "The functional chain decomposes functions into functions. A function composed of a component, or owned by one, is confusing allocation with decomposition — the component is named by AllocatedTo, never by Composes. A functional flow and its scenarios are behaviour, not components: a function step inside one is decomposition.";
+        attribute predicateExpression = "composes->forAll(conformsTo(MemoFunction) or conformsTo(FunctionalFlow) or conformsTo(FunctionalScenario) or conformsTo(FunctionalStep) or kind == 'ForkNode' or kind == 'JoinNode' or kind == 'DecisionNode' or kind == 'MergeNode')";
         constraint { true }
     }
 
@@ -1025,7 +1026,7 @@ package memo_rules_ontology {
         attribute tailoring = RuleTailoringKind::invariant;
         attribute domain = RuleDomainKind::modelling;
         attribute obligation = RuleObligationKind::recommended;
-        attribute appliesTo = "OperativeScenario";
+        attribute appliesTo = "Scenario";
         attribute severity = RuleSeverityKind::error;
         attribute rationaleText = "An alternate scenario is a variation of a nominal path, so it belongs to a workflow that has one. An alternate with no nominal sibling is either a workflow with no happy path or a scenario filed under the wrong parent.";
         // A nominal scenario usually says nothing: `nominal` is the default on
@@ -1040,7 +1041,7 @@ package memo_rules_ontology {
         // (gpca-pump files its alarm responses in a workflow of their own). A
         // scenario with no workflow at all has its package as its parent, so
         // its siblings are the package's other workflow-less scenarios.
-        attribute predicateExpression = "not(scenarioKind == 'alternate') or composes.composes->exists(conformsTo(OperativeScenario) and scenarioKind != 'alternate') or downstream(realizes).realizes->exists(conformsTo(OperativeScenario) and scenarioKind != 'alternate') or (upstream(composes)->isEmpty() and allOfKind('OperativeScenario')->exists(package == subject.package and scenarioKind != 'alternate' and upstream(composes)->isEmpty()))";
+        attribute predicateExpression = "not(scenarioKind == 'alternate') or composes.composes->exists(conformsTo(Scenario) and scenarioKind != 'alternate') or downstream(realizes).realizes->exists(conformsTo(Scenario) and scenarioKind != 'alternate') or (upstream(composes)->isEmpty() and allOfKind('Scenario')->exists(package == subject.package and scenarioKind != 'alternate' and upstream(composes)->isEmpty()))";
         constraint { true }
     }
 
@@ -1130,7 +1131,7 @@ package memo_rules_ontology {
         attribute tailoring = RuleTailoringKind::invariant;
         attribute domain = RuleDomainKind::modelling;
         attribute obligation = RuleObligationKind::recommended;
-        attribute appliesTo = "OperativeAction";
+        attribute appliesTo = "ScenarioStep";
         attribute severity = RuleSeverityKind::error;
         attribute rationaleText = "How likely a step is to succeed depends on the system it is done with, so a step of a level-1 workflow carries no success probability; it is set on the level-2 activity that refines it. A level-1 step may state its typical time and difficulty: those describe the work, and only the level-2 values are rolled up.";
         attribute predicateExpression = "attributes.plannedSuccessProbability == '' or not((upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)))) or upstream(variant)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)))))))";
@@ -1141,7 +1142,7 @@ package memo_rules_ontology {
         attribute tailoring = RuleTailoringKind::methodology;
         attribute domain = RuleDomainKind::modelling;
         attribute obligation = RuleObligationKind::recommended;
-        attribute appliesTo = "OperativeAction";
+        attribute appliesTo = "ScenarioStep";
         attribute severity = RuleSeverityKind::error;
         attribute rationaleText = "Whatever refines a level-1 step is itself at level 2: a level-1 step refined by another level-1 step, or by an activity of no workflow at all, skips the level that names the variant.";
         attribute predicateExpression = "not(downstream(realizes)->exists((upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)))) or upstream(variant)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)))))))) or (upstream(composes)->exists(conformsTo(OperationalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(OperationalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(OperationalWorkflow)))) or upstream(variant)->exists(upstream(composes)->exists(conformsTo(OperationalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(OperationalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(OperationalWorkflow))))))";
@@ -1152,7 +1153,7 @@ package memo_rules_ontology {
         attribute tailoring = RuleTailoringKind::methodology;
         attribute domain = RuleDomainKind::modelling;
         attribute obligation = RuleObligationKind::recommended;
-        attribute appliesTo = "OperativeAction";
+        attribute appliesTo = "ScenarioStep";
         attribute severity = RuleSeverityKind::warning;
         attribute rationaleText = "An activity that a system built by this organisation performs reaches level 3 by performing what carries it out: a functional flow, or one system function when one is enough. An external system, a competitor's or a legacy platform, has no level 3 here and is not asked.";
         attribute predicateExpression = "not(upstream(performs)->exists((conformsTo(System) or conformsTo(SystemOfSystems)) and attributes.origin != 'SystemOriginKind::external')) or downstream(performs)->exists(conformsTo(SystemFunction) or conformsTo(FunctionalFlow))";
@@ -1167,7 +1168,7 @@ package memo_rules_ontology {
         attribute subjectCondition = "conformsTo(SystemFunction) or conformsTo(FunctionalFlow)";
         attribute severity = RuleSeverityKind::error;
         attribute rationaleText = "A system function or a functional flow is performed from a level-2 activity or from a step of a functional flow, never from a level-1 step: level 1 names no product, and a function is what a product does.";
-        attribute predicateExpression = "upstream(performs)->forAll(not(conformsTo(OperativeAction) and (upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)))) or upstream(variant)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))))))))";
+        attribute predicateExpression = "upstream(performs)->forAll(not(conformsTo(ScenarioStep) and (upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)))) or upstream(variant)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))))))))";
         constraint { true }
     }
     constraint def ProjectDeclaresOneCurrencyRule :> MemoConsistencyRule {
@@ -1186,7 +1187,7 @@ package memo_rules_ontology {
         attribute tailoring = RuleTailoringKind::invariant;
         attribute domain = RuleDomainKind::modelling;
         attribute obligation = RuleObligationKind::recommended;
-        attribute appliesTo = "OperativeScenario";
+        attribute appliesTo = "Scenario";
         attribute severity = RuleSeverityKind::error;
         attribute rationaleText = "How likely a path is differs by platform (a robot and a laparoscopic tower do not convert to open at the same rate), so a scenario of a level-1 workflow carries no likelihood; it is set on the level-2 scenario of each variant.";
         attribute predicateExpression = "attributes.likelihood == '' or not(upstream(composes)->exists(conformsTo(ClinicalWorkflow)))";
@@ -1219,10 +1220,10 @@ package memo_rules_ontology {
         attribute tailoring = RuleTailoringKind::methodology;
         attribute domain = RuleDomainKind::modelling;
         attribute obligation = RuleObligationKind::recommended;
-        attribute appliesTo = "OperativeAction";
+        attribute appliesTo = "ScenarioStep";
         attribute severity = RuleSeverityKind::error;
         attribute rationaleText = "A workflow is the analysis of a use case (its equipment, environment and needs); the steps that carry it out are the tasks of a use scenario (IEC 62366-1 5.4). A step owned by the workflow itself belongs to no scenario, so it has no path it is on and no order among the others.";
-        attribute predicateExpression = "not(upstream(composes)->exists(conformsTo(Workflow))) or upstream(composes)->exists(conformsTo(OperativeScenario))";
+        attribute predicateExpression = "not(upstream(composes)->exists(conformsTo(Workflow))) or upstream(composes)->exists(conformsTo(Scenario))";
         constraint { true }
     }
     constraint def WorkflowStatesTheConditionsRule :> MemoConsistencyRule {
@@ -1230,7 +1231,7 @@ package memo_rules_ontology {
         attribute tailoring = RuleTailoringKind::methodology;
         attribute domain = RuleDomainKind::modelling;
         attribute obligation = RuleObligationKind::recommended;
-        attribute appliesTo = "OperativeScenario";
+        attribute appliesTo = "Scenario";
         attribute severity = RuleSeverityKind::warning;
         attribute rationaleText = "What starts the work, what must hold before and after it and what comes out are the workflow's, stated once for all its scenarios. The nominal scenario is the series of steps that leads from one to the other, so it states none of them: written twice, they can disagree. An alternate states only what differs for it, such as the trigger that makes the team leave the nominal path or another ending.";
         attribute predicateExpression = "scenarioKind == 'alternate' or not(upstream(composes)->exists(conformsTo(Workflow))) or (attributes.trigger == '' and attributes.preCondition == '' and attributes.expectedResult == '' and attributes.postCondition == '')";
@@ -1245,6 +1246,40 @@ package memo_rules_ontology {
         attribute severity = RuleSeverityKind::error;
         attribute rationaleText = "A workflow is the analysis of a use case and is at its level: a clinical workflow realizes a clinical use case, an operational workflow an operational use case. A workflow of the wrong level would carry a number the use case it serves may not, or hide a product from the baseline every variant is compared against.";
         attribute predicateExpression = "(conformsTo(ClinicalWorkflow) and downstream(realizesUseCase)->forAll(conformsTo(ClinicalUseCase))) or (conformsTo(OperationalWorkflow) and downstream(realizesUseCase)->forAll(conformsTo(OperationalUseCase)))";
+        constraint { true }
+    }
+    constraint def ScenarioAndStepAreAtTheirLevelRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-139"; }
+        attribute tailoring = RuleTailoringKind::methodology;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "MemoAction";
+        attribute subjectCondition = "conformsTo(Scenario) or conformsTo(ScenarioStep)";
+        attribute severity = RuleSeverityKind::error;
+        attribute rationaleText = "A clinical workflow has clinical scenarios, and those have clinical steps. An operational workflow has operative scenarios, and those have operative actions. The only way from the clinical level to the operational one is a clinical step that an operational workflow refines, so an operative scenario in a clinical workflow, or a clinical step in an operative scenario, joins two levels where there is no link.";
+        attribute predicateExpression = "not(conformsTo(ClinicalScenario) and upstream(composes)->exists(conformsTo(OperationalWorkflow))) and not(conformsTo(OperativeScenario) and upstream(composes)->exists(conformsTo(ClinicalWorkflow))) and not(conformsTo(ClinicalStep) and (upstream(composes)->exists(conformsTo(OperativeScenario) or conformsTo(OperativeAction)) or upstream(performs)->exists(conformsTo(OperativeScenario)))) and not(conformsTo(OperativeAction) and (upstream(composes)->exists(conformsTo(ClinicalScenario) or conformsTo(ClinicalStep)) or upstream(performs)->exists(conformsTo(ClinicalScenario))))";
+        constraint { true }
+    }
+    constraint def OperationalWorkflowRefinesAClinicalStepRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-140"; }
+        attribute tailoring = RuleTailoringKind::methodology;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "OperationalWorkflow";
+        attribute severity = RuleSeverityKind::error;
+        attribute rationaleText = "An operational workflow is how one clinical step is done with a system, so what it refines is a clinical step. A workflow that refines a whole clinical workflow or a clinical scenario skips the step, and hides which steps the system takes part in. A clinical step that no operational workflow refines is complete: no system takes part in it.";
+        attribute predicateExpression = "downstream(realizes)->forAll(not(conformsTo(ClinicalWorkflow) or conformsTo(ClinicalScenario) or conformsTo(ClinicalUseCase)))";
+        constraint { true }
+    }
+    constraint def FunctionalFlowOwnsItsStepsInScenariosRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-141"; }
+        attribute tailoring = RuleTailoringKind::methodology;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "FunctionalStep";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "A functional flow has functional scenarios, and the steps are theirs, as they are at the clinical and operational levels. A functional step owned by the flow itself is on no named path, so an alternate has nothing to differ from.";
+        attribute predicateExpression = "not(upstream(composes)->exists(conformsTo(FunctionalFlow))) or upstream(composes)->exists(conformsTo(FunctionalScenario))";
         constraint { true }
     }
     #EnforcesClause dependency from WorkflowOwnsNoStepsOutsideScenariosRule to iec62366_1::iec62366_1Clause5::iec62366_1Clause5_4;

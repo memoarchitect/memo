@@ -49,7 +49,7 @@ Public namespace: `memo::viewpoints::operational::views::use_case_view`. Declare
             attribute :>> queryDescription = "Include actors, use contexts, and the operational scenarios they participate in.";
             part :>> selectionQuery {
                 @MemoIdentity { :>> providedId = "QRY-OPS-001"; :>> label = "UseCaseQuery"; }
-                attribute :>> includeElementKinds = ("OperationalParticipant", "UseContext", "OperativeScenario");
+                attribute :>> includeElementKinds = ("OperationalParticipant", "UseContext", "Scenario");
                 attribute :>> includeLayers = ("context", "operational");
                 attribute :>> rationaleText = "Auto-populate the use case view from the context and operational layers.";
             }

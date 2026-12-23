@@ -10,25 +10,25 @@ in more than one path through the work.
 
 Define each step **once**, as an action definition, and use it wherever it
 happens. You wrote your own `System` definition earlier.
-Now you write step definitions that specialize MEMO's `OperativeAction`.
+Now you write step definitions that specialize MEMO's `ClinicalStep`.
 
 ## Write it
 
 After the `Motivates` connection:
 
 ```sysml
-action def AttachProbe specializes OperativeAction {
+action def AttachProbe specializes ClinicalStep {
     @MemoIdentity { :>> label = "Attach the probe"; }
     doc /* Place the probe on a finger with good perfusion. */
 }
-action def ReadSaturation specializes OperativeAction {
+action def ReadSaturation specializes ClinicalStep {
     @MemoIdentity { :>> label = "Read the saturation"; }
     doc /* Wait for a stable value and read it. */
 }
-action def RecordReading specializes OperativeAction {
+action def RecordReading specializes ClinicalStep {
     @MemoIdentity { :>> label = "Record the reading"; }
 }
-action def RepositionProbe specializes OperativeAction {
+action def RepositionProbe specializes ClinicalStep {
     @MemoIdentity { :>> label = "Reposition the probe"; }
     doc /* Move the probe to another finger, warm the hand if it is cold. */
 }
@@ -38,10 +38,10 @@ action def RepositionProbe specializes OperativeAction {
 
 
 ```sysml
-action def AttachProbe specializes OperativeAction {
+action def AttachProbe specializes ClinicalStep {
 ```
 
-- **Notation.** `action def` declares an action **definition**. `specializes` makes it a kind of `OperativeAction`. Definitions are PascalCase.
+- **Notation.** `action def` declares an action **definition**. `specializes` makes it a kind of `ClinicalStep`. Definitions are PascalCase.
 - **What it says.** "Attach the probe" is a kind of operational step.
 - **Why.** A definition, not a usage, because the step will occur in several scenarios. Each occurrence uses the same definition but has its own usage.
 Evidence, timing and performer can differ by occurrence.
@@ -71,7 +71,7 @@ doc /* Place the probe on a finger with good perfusion. */
 - **Notation.** Closes the definition.
 
 ```sysml
-action def ReadSaturation specializes OperativeAction {
+action def ReadSaturation specializes ClinicalStep {
     @MemoIdentity { :>> label = "Read the saturation"; }
     doc /* Wait for a stable value and read it. */
 }
@@ -81,7 +81,7 @@ action def ReadSaturation specializes OperativeAction {
 - **What it says.** The reading step.
 
 ```sysml
-action def RecordReading specializes OperativeAction {
+action def RecordReading specializes ClinicalStep {
     @MemoIdentity { :>> label = "Record the reading"; }
 }
 ```
@@ -90,7 +90,7 @@ action def RecordReading specializes OperativeAction {
 - **What it says.** The recording step.
 
 ```sysml
-action def RepositionProbe specializes OperativeAction {
+action def RepositionProbe specializes ClinicalStep {
     @MemoIdentity { :>> label = "Reposition the probe"; }
     doc /* Move the probe to another finger, warm the hand if it is cold. */
 }
@@ -137,18 +137,18 @@ package pulse_oximeter_use {
     }
     connection : Motivates connect needTrustworthyReading to ucCheckOxygenation;
 
-    action def AttachProbe specializes OperativeAction {
+    action def AttachProbe specializes ClinicalStep {
         @MemoIdentity { :>> label = "Attach the probe"; }
         doc /* Place the probe on a finger with good perfusion. */
     }
-    action def ReadSaturation specializes OperativeAction {
+    action def ReadSaturation specializes ClinicalStep {
         @MemoIdentity { :>> label = "Read the saturation"; }
         doc /* Wait for a stable value and read it. */
     }
-    action def RecordReading specializes OperativeAction {
+    action def RecordReading specializes ClinicalStep {
         @MemoIdentity { :>> label = "Record the reading"; }
     }
-    action def RepositionProbe specializes OperativeAction {
+    action def RepositionProbe specializes ClinicalStep {
         @MemoIdentity { :>> label = "Reposition the probe"; }
         doc /* Move the probe to another finger, warm the hand if it is cold. */
     }

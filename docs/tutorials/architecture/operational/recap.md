@@ -20,20 +20,20 @@ package layer_operational {
         ref :>> useContext = generalWard;
     }
 
-    action def AttachProbe specializes OperativeAction;
-    action def ReadSaturation specializes OperativeAction;
-    action def RepositionProbe specializes OperativeAction;
+    action def AttachProbe specializes ClinicalStep;
+    action def ReadSaturation specializes ClinicalStep;
+    action def RepositionProbe specializes ClinicalStep;
 
     part wfSpotCheck : ClinicalWorkflow {
         @MemoIdentity { :>> providedId = "WF-1"; :>> label = "Spot-check oxygenation"; }
         ref :>> useContext = generalWard;
-        action scNominal : OperativeScenario {
+        action scNominal : ClinicalScenario {
             @MemoIdentity { :>> label = "Reading obtained first time"; }
             action attach : AttachProbe;
             action read : ReadSaturation;
             first attach then read;
         }
-        action scPoorSignal : OperativeScenario {
+        action scPoorSignal : ClinicalScenario {
             @MemoIdentity { :>> label = "Poor signal, probe repositioned"; }
             attribute :>> scenarioKind = ScenarioKind::alternate;
             action attach : AttachProbe;
@@ -108,10 +108,12 @@ package layer_operational {
     part wfWithOximeter : OperationalWorkflow {
         @MemoIdentity { :>> providedId = "WF-2"; :>> label = "Spot-check with the oximeter"; }
         action scNominal : OperativeScenario {
-            action attach : AttachProbe {
+            action attach : OperativeAction {
+                @MemoIdentity { :>> label = "Attach the probe"; }
                 attribute :>> expectedDuration = 10 [s];
             }
-            action read : ReadSaturation {
+            action read : OperativeAction {
+                @MemoIdentity { :>> label = "Read the saturation"; }
                 attribute :>> expectedDuration = 15 [s];
                 perform fnMeasureSpO2;
             }

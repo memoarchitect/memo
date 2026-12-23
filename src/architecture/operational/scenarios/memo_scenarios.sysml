@@ -36,8 +36,12 @@ package memo_architecture_operational_scenarios {
     // (`constraint :>> precondition { level >= 0 }`). `preCondition` and `postCondition` below are the
     // same two conditions in words, for what no expression says ("patient assessed"); the constraint
     // is for one that can be checked.
-    action def OperativeScenario specializes MemoAction, MemoConstrainedOccurrence {
-        @MemoIdentity { :>> label = "Operative scenario"; }
+    //
+    // A scenario is at the level of the workflow it is nested in, and says so by its type, as the use case
+    // and the workflow do: a `ClinicalScenario` is a path of a `ClinicalWorkflow`, an `OperativeScenario` a
+    // path of an `OperationalWorkflow`. CR-ONT-139 keeps them in step.
+    abstract action def Scenario specializes MemoAction, MemoConstrainedOccurrence {
+        @MemoIdentity { :>> label = "Scenario"; }
         attribute scenarioKind : ScenarioKind default ScenarioKind::nominal;
         attribute initialState : String;
         // The nominal scenario of a workflow has the workflow's conditions and repeats none of them.
@@ -49,15 +53,24 @@ package memo_architecture_operational_scenarios {
         attribute expectedResult : String;
         attribute postCondition : String;
         attribute pathSummary : String;
-        // How likely this path is, among the workflow's scenarios, for the variant it belongs to
-        // (a robot and a laparoscopic tower do not convert to open at the same rate); level 2 only.
-        attribute likelihood : ProbabilityValue[0..1];
-
         // The workflow this scenario belongs to is the one it is nested in; a
         // nominal/alternate pair are scenarios of the same workflow,
         // distinguished by scenarioKind — no baseScenario back-ref. Actors are
         // derived from `perform` on the nested steps, not listed.
         ref useContext : UseContext[0..1];
+    }
+    // The clinical procedure as one ordered path of clinical steps, whatever system is used. It names no
+    // product, so it carries no likelihood.
+    action def ClinicalScenario specializes Scenario {
+        @MemoIdentity { :>> label = "Clinical scenario"; }
+    }
+    // One path of the work done with a system. A threat, verification or hazard-related use scenario is about
+    // a product, so it is one of these.
+    action def OperativeScenario specializes Scenario {
+        @MemoIdentity { :>> label = "Operative scenario"; }
+        // How likely this path is, among the workflow's scenarios, for the variant it belongs to
+        // (a robot and a laparoscopic tower do not convert to open at the same rate); level 2 only.
+        attribute likelihood : ProbabilityValue[0..1];
         // threat scenario
         attribute actorDescription : String;
         attribute assumptionSummary : String;

@@ -48,10 +48,10 @@ describe.runIf(compilerConfigured && examplesPresent)('the steps of a method, fr
                 { kind: 'realization', primary: false, implementationKind: 'ComponentFunction', allocationKinds: ['SoftwareComponent', 'HardwareComponent'], relationshipKind: 'realizes' },
             ] });
             expect(layers.find(l => l.name === 'layerOperational')).toMatchObject({ workbench: 'operational', tasks: [
-                { level: 'clinical', subjectKind: 'ClinicalUseCase', workflowKind: 'ClinicalWorkflow', scenarioKind: 'OperativeScenario', stepKind: 'OperativeAction' },
+                { level: 'clinical', subjectKind: 'ClinicalUseCase', workflowKind: 'ClinicalWorkflow', scenarioKind: 'ClinicalScenario', stepKind: 'ClinicalStep' },
                 { level: 'operational', subjectKind: 'OperationalUseCase', workflowKind: 'OperationalWorkflow', scenarioKind: 'OperativeScenario', stepKind: 'OperativeAction' },
             ] });
-            expect(layers.find(l => l.name === 'layerOperational')!.elementKinds).toEqual(expect.arrayContaining(['ClinicalUseCase', 'OperationalUseCase', 'ClinicalWorkflow', 'OperationalWorkflow', 'OperativeScenario']));
+            expect(layers.find(l => l.name === 'layerOperational')!.elementKinds).toEqual(expect.arrayContaining(['ClinicalUseCase', 'OperationalUseCase', 'ClinicalWorkflow', 'OperationalWorkflow', 'ClinicalScenario', 'OperativeScenario']));
             expect(layers.find(l => l.name === 'layerLogical')).toMatchObject({
                 purpose: 'How the system will work.', stages: ['logical'], workbench: 'architecture', treeKinds: [],
             });

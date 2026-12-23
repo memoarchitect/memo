@@ -19,6 +19,8 @@
 | [`SystemFunction`](#systemfunction) | Behavior required of the system as a whole, before assigning it to one responsible component. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#systemfunction) |
 | [`ComponentFunction`](#componentfunction) | Behavior assigned to exactly one responsible component. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#componentfunction) |
 | [`FunctionalFlow`](#functionalflow) | A reusable ordered route through usages of existing functions. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#functionalflow) |
+| [`FunctionalScenario`](#functionalscenario) | One ordered path through a functional flow, nominal or alternate. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#functionalscenario) |
+| [`FunctionalStep`](#functionalstep) | One step of a functional scenario, performed by a function. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#functionalstep) |
 | [`FunctionalRoot`](#functionalroot) | Metadata marking the dependency from a system to its top-level system function. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#functionalroot) |
 
 ### Exchanges
@@ -101,6 +103,24 @@ The nested action belongs to the functional breakdown. The allocation connects i
 <a id="functionalflow"></a>
 
 A functional decomposition identifies the functions, but a particular scenario also needs an order in which they occur. Use `FunctionalFlow` for that route. Each step subsets an existing function, for example `action evaluate :> monitorCondition.evaluateReading;`. Native succession orders the steps. A different route can reuse the function at another named position.
+
+<a id="functionalscenario"></a>
+
+A flow has scenarios, as a workflow does. A `FunctionalScenario` is one ordered path: the nominal path, or an alternate for what the system does when something differs. Nest it in the flow with multiplicity `[0..1]`, because one run of the flow follows one of its scenarios.
+
+<a id="functionalstep"></a>
+
+The steps belong to the scenario. A `FunctionalStep` performs the function that carries it out, and a step that is one function at one position can subset the function instead. `CR-ONT-141` reports a functional step that the flow itself owns.
+
+```sysml
+action flowTakeReading : FunctionalFlow {
+    action nominal[0..1] : FunctionalScenario {
+        action sense : FunctionalStep { perform fnSense; }
+        action evaluate : FunctionalStep { perform fnEvaluate; }
+        first sense then evaluate;
+    }
+}
+```
 
 <a id="functionalexchange"></a>
 

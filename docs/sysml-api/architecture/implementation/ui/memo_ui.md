@@ -571,22 +571,22 @@ action def UIAction specializes OperativeAction
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `trigger` | attribute | `String` | `1` | — | [`OperativeAction`](../../operational/activities/memo_activities.md#operativeaction) |
-    | `preCondition` | attribute | `String` | `1` | — | [`OperativeAction`](../../operational/activities/memo_activities.md#operativeaction) |
-    | `postCondition` | attribute | `String` | `1` | — | [`OperativeAction`](../../operational/activities/memo_activities.md#operativeaction) |
-    | `criticality` | attribute | [`CriticalityKind`](../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`OperativeAction`](../../operational/activities/memo_activities.md#operativeaction) |
-    | `taskGoal` | attribute | `String` | `1` | — | [`OperativeAction`](../../operational/activities/memo_activities.md#operativeaction) |
-    | `expectedDuration` | attribute | `DurationValue` | `1` | — | [`OperativeAction`](../../operational/activities/memo_activities.md#operativeaction) |
-    | `expectedDifficulty` | attribute | [`DemandLevelKind`](../../operational/activities/memo_activities.md#demandlevelkind) | `0..1` | — | [`OperativeAction`](../../operational/activities/memo_activities.md#operativeaction) |
+    | `trigger` | attribute | `String` | `1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
+    | `preCondition` | attribute | `String` | `1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
+    | `postCondition` | attribute | `String` | `1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
+    | `criticality` | attribute | [`CriticalityKind`](../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
+    | `taskGoal` | attribute | `String` | `1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
+    | `expectedDuration` | attribute | `DurationValue` | `1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
+    | `expectedDifficulty` | attribute | [`DemandLevelKind`](../../operational/activities/memo_activities.md#demandlevelkind) | `0..1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
+    | `instruments` | ref | [`MemoResource`](../../../core/common/memo_common.md#memoresource) | `0..*` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
+    | `targets` | ref | [`MemoPart`](../../../core/common/memo_common.md#memopart) | `0..*` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
+    | `frequencyOfUse` | attribute | `String` | `1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
+    | `potentialHarm` | attribute | `String` | `0..1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
+    | `severityIfFailed` | attribute | [`SeverityKind`](../../../core/enumerations/memo_enumerations.md#severitykind) | `0..1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
+    | `automated` | attribute | `Boolean` | `1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
+    | `perceptualCue` | attribute | `String` | `1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
+    | `feedbackExpected` | attribute | `String` | `1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
     | `plannedSuccessProbability` | attribute | [`ProbabilityValue`](../../operational/activities/memo_activities.md#probabilityvalue) | `0..1` | — | [`OperativeAction`](../../operational/activities/memo_activities.md#operativeaction) |
-    | `instruments` | ref | [`MemoResource`](../../../core/common/memo_common.md#memoresource) | `0..*` | — | [`OperativeAction`](../../operational/activities/memo_activities.md#operativeaction) |
-    | `targets` | ref | [`MemoPart`](../../../core/common/memo_common.md#memopart) | `0..*` | — | [`OperativeAction`](../../operational/activities/memo_activities.md#operativeaction) |
-    | `frequencyOfUse` | attribute | `String` | `1` | — | [`OperativeAction`](../../operational/activities/memo_activities.md#operativeaction) |
-    | `potentialHarm` | attribute | `String` | `0..1` | — | [`OperativeAction`](../../operational/activities/memo_activities.md#operativeaction) |
-    | `severityIfFailed` | attribute | [`SeverityKind`](../../../core/enumerations/memo_enumerations.md#severitykind) | `0..1` | — | [`OperativeAction`](../../operational/activities/memo_activities.md#operativeaction) |
-    | `automated` | attribute | `Boolean` | `1` | — | [`OperativeAction`](../../operational/activities/memo_activities.md#operativeaction) |
-    | `perceptualCue` | attribute | `String` | `1` | — | [`OperativeAction`](../../operational/activities/memo_activities.md#operativeaction) |
-    | `feedbackExpected` | attribute | `String` | `1` | — | [`OperativeAction`](../../operational/activities/memo_activities.md#operativeaction) |
 
 
 

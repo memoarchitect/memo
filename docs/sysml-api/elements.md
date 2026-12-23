@@ -16,6 +16,8 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`ActivitiesOf`](architecture/operational/rollups/memo_rollups.md#activitiesof) | Lists operational actions within a behavior. Stops at system functions. | `calc def` |
 | [`ActivityCost`](architecture/operational/rollups/memo_rollups.md#activitycost) | Calculates an action's cost from duration, resource cost rates and per-use costs. | `calc def` |
 | [`ArchitectureDescription`](architecture/operational/context/stakeholders/memo_stakeholders.md#architecturedescription) | Records what an architecture description covers and who it is for. | `part def` |
+| [`ClinicalScenario`](architecture/operational/scenarios/memo_scenarios.md#clinicalscenario) | One path through a clinical workflow, made of clinical steps. | `action def` |
+| [`ClinicalStep`](architecture/operational/activities/memo_activities.md#clinicalstep) | A step of a clinical scenario, the same whatever system is used. | `action def` |
 | [`ClinicalUseCase`](architecture/operational/use_cases/memo_use_cases.md#clinicalusecase) | A use case of the care team, described without choosing a device. | `use case def` |
 | [`ClinicalWorkflow`](architecture/operational/workflows/memo_workflows.md#clinicalworkflow) | Clinical work described without selecting a device or assigning product-specific estimates. | `part def` |
 | [`CorrespondenceRule`](architecture/operational/context/stakeholders/memo_stakeholders.md#correspondencerule) | States what must agree between models or views. | `part def` |
@@ -30,13 +32,15 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`OperationalParticipant`](architecture/operational/context/actors/memo_actors.md#operationalparticipant) (abstract) | The abstract base for people and non-human participants in a use case. | `part def` |
 | [`OperationalUseCase`](architecture/operational/use_cases/memo_use_cases.md#operationalusecase) | A use case carried out with a particular system, such as taking a reading with a monitor. | `use case def` |
 | [`OperationalWorkflow`](architecture/operational/workflows/memo_workflows.md#operationalworkflow) | How work is done using a selected system, including its resources, duration and success estimates. | `part def` |
-| [`OperativeAction`](architecture/operational/activities/memo_activities.md#operativeaction) | An action used as a step in a scenario, such as attaching a probe. | `action def` |
-| [`OperativeScenario`](architecture/operational/scenarios/memo_scenarios.md#operativescenario) | One path through a workflow, with start conditions, ordered steps and an expected result. | `action def` |
+| [`OperativeAction`](architecture/operational/activities/memo_activities.md#operativeaction) | A step of an operative scenario, done with a system, such as attaching a probe. | `action def` |
+| [`OperativeScenario`](architecture/operational/scenarios/memo_scenarios.md#operativescenario) | One path through an operational workflow, made of operative actions. | `action def` |
 | [`ProbabilityValue`](architecture/operational/activities/memo_activities.md#probabilityvalue) | A probability between zero and one. | `attribute def` |
 | [`ProcedureCost`](architecture/operational/rollups/memo_rollups.md#procedurecost) | Adds weighted scenario costs and any per-procedure cost. | `calc def` |
 | [`ProcedureDuration`](architecture/operational/rollups/memo_rollups.md#procedureduration) | Adds scenario durations multiplied by their scenario weights. | `calc def` |
+| [`Scenario`](architecture/operational/scenarios/memo_scenarios.md#scenario) (abstract) | The abstract base for one path through a workflow, with its ordered steps. | `action def` |
 | [`ScenarioCost`](architecture/operational/rollups/memo_rollups.md#scenariocost) | Adds the costs of a scenario's actions. | `calc def` |
 | [`ScenarioDuration`](architecture/operational/rollups/memo_rollups.md#scenarioduration) | Calculates how long a scenario takes, accounting for parallel actions. | `calc def` |
+| [`ScenarioStep`](architecture/operational/activities/memo_activities.md#scenariostep) (abstract) | The abstract base for a step of a scenario. | `action def` |
 | [`ScenarioSuccess`](architecture/operational/rollups/memo_rollups.md#scenariosuccess) | Calculates planned scenario success by multiplying its actions' success probabilities. | `calc def` |
 | [`ScenarioWeight`](architecture/operational/rollups/memo_rollups.md#scenarioweight) | Returns one for a nominal scenario or the recorded likelihood for an alternate scenario. | `calc def` |
 | [`TaskDifficultyAssessment`](architecture/operational/activities/memo_activities.md#taskdifficultyassessment) | An assessment of how hard a task is for particular users in a stated environment. | `part def` |
@@ -58,6 +62,8 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`ComponentFunction`](architecture/functional/functions/memo_functions.md#componentfunction) | Behavior assigned to exactly one responsible component. | `action def` |
 | [`Contract`](architecture/functional/behavior/memo_behavior.md#contract) | A requirement grouping assumptions and guarantees for its subject component. | `requirement def` |
 | [`FunctionalFlow`](architecture/functional/functions/memo_functions.md#functionalflow) | A reusable ordered route through usages of existing functions. | `action def` |
+| [`FunctionalScenario`](architecture/functional/functions/memo_functions.md#functionalscenario) | One ordered path through a functional flow, nominal or alternate. | `action def` |
+| [`FunctionalStep`](architecture/functional/functions/memo_functions.md#functionalstep) | One step of a functional scenario, performed by a function. | `action def` |
 | [`MemoFunction`](architecture/functional/functions/memo_functions.md#memofunction) (abstract) | The abstract action family carrying functional classification, trigger and criticality information. | `action def` |
 | [`ModeConfiguration`](architecture/functional/behavior/memo_behavior.md#modeconfiguration) | A selectable configuration referring to its active mode state. | `part def` |
 | [`StateMachine`](architecture/functional/behavior/memo_behavior.md#statemachine) | A native state hierarchy describing modes and transitions with recorded execution semantics. | `state def` |

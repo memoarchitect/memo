@@ -99,14 +99,14 @@ Procedures often share most of their steps. Write the shared steps once, in a `C
 
 ```sysml
 part shared : ClinicalWorkflow {
-    action steps : OperativeScenario {
-        action prepare : OperativeAction;
-        action assess : OperativeAction;
+    action steps : ClinicalScenario {
+        action prepare : ClinicalStep;
+        action assess : ClinicalStep;
     }
 }
 
 part wfAssessment : ClinicalWorkflow {
-    action nominal : OperativeScenario {
+    action nominal : ClinicalScenario {
         perform shared.steps.prepare;
         perform shared.steps.assess;
         first prepare then assess;
@@ -119,10 +119,10 @@ part wfAssessment : ClinicalWorkflow {
 When a step can be done in ways that exclude each other, nest a native `variation` in it, with one `variant` for each way. The procedure's scenario performs the step and the variant it uses.
 
 ```sysml
-action treat : OperativeAction {
-    variation action energy : OperativeAction {
-        variant action heat : OperativeAction;
-        variant action cold : OperativeAction;
+action treat : ClinicalStep {
+    variation action energy : ClinicalStep {
+        variant action heat : ClinicalStep;
+        variant action cold : ClinicalStep;
     }
 }
 ```
@@ -149,7 +149,7 @@ part def Sheath specializes ClinicalInstrument;
 part ablationCatheter : AblationCatheter;
 part sheath : Sheath;
 
-action ablate : OperativeAction {
+action ablate : ClinicalStep {
     ref :>> instruments = (ablationCatheter, sheath);
 }
 ```

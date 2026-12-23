@@ -67,7 +67,7 @@ table of bases is in
 | `use case u : T { … }` | what someone wants to achieve, with a subject and actors |
 | `subject :>> supportingSystem = x;` | inside a use case: what it is carried out with |
 | `actor a = x;` | inside a use case: who takes part |
-| `action def D specializes OperativeAction { … }` | a step, defined once, used in several scenarios |
+| `action def D specializes ClinicalStep { … }` | a step, defined once, used in several scenarios |
 | `perform x;` | the owner carries out action `x` |
 | `perform action n references x;` | the same, with its own name `n`, needed when one owner performs two actions with the same name |
 | `in item p : T;`, `out item p : T;` | inside an action: an input or output parameter of item type `T` |

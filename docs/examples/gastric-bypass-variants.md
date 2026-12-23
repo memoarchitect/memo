@@ -16,7 +16,7 @@ The values are invented for this modeling example. Run `memo-architect evaluate`
 
 | Part of the ontology | Definitions it uses | Reference |
 | --- | --- | --- |
-| Operational | `ClinicalUseCase`, `OperationalEntity`, `Workflow`, `OperativeAction`, `OperativeScenario`, `ProcedureCost`, `ProcedureDuration`, `ScenarioSuccess`, `OperationalUseCase`, `OperationalWorkflow`, `User`, `WorkflowResource` | [Operational](../ontology/operational.md) |
+| Operational | `ClinicalUseCase`, `OperationalEntity`, `Workflow`, `ClinicalStep`, `ClinicalScenario`, `OperativeAction`, `OperativeScenario`, `ProcedureCost`, `ProcedureDuration`, `ScenarioSuccess`, `OperationalUseCase`, `OperationalWorkflow`, `User`, `WorkflowResource` | [Operational](../ontology/operational.md) |
 | Functional | `FunctionalFlow`, `SystemFunction` | [Functional](../ontology/functional.md) |
 | Logical | `System` | [Logical](../ontology/logical.md) |
 | Views and methodology | `MemoFunctionalFlowView`, `MemoOperationalFlowView`, `ModelMethodBinding` | [Views and methodology](../reference/areas/viewpoints.md) |

@@ -68,7 +68,7 @@ const declaredParents = (element) => (element.signature.match(/(?:specializes|:>
   .split(',').map((name) => name.trim()).filter(Boolean);
 const assessmentLink = byName.get('AssessesDifficulty');
 if (assessmentLink?.relationEnds.map((end) => `${end.role}:${end.type}`).join(',')
-    !== 'source:TaskDifficultyAssessment,target:OperativeAction') {
+    !== 'source:TaskDifficultyAssessment,target:ScenarioStep') {
   throw new Error('AssessesDifficulty source or target changed; review the explanatory map.');
 }
 const abstractFill = '#fff2cc', abstractStroke = '#946200';
@@ -97,7 +97,7 @@ for (const page of pages) {
       visiting.add(node.element.name);
       const parentNames = node.reference ? [] : declaredParents(node.element);
       // Place the assessed action below the assessment, without implying inheritance.
-      if (slug === 'operational' && node.element.name === 'OperativeAction') parentNames.push('TaskDifficultyAssessment');
+      if (slug === 'operational' && node.element.name === 'ScenarioStep') parentNames.push('TaskDifficultyAssessment');
       const parents = parentNames.filter((name) => byNodeName.has(name)).map((name) => byNodeName.get(name));
       node.depth = parents.length ? 1 + Math.max(...parents.map((parent) => depthOf(parent, new Set(visiting)))) : 0;
       return node.depth;
@@ -111,7 +111,7 @@ for (const page of pages) {
       }
     }
     if (slug === 'operational' && byNodeName.has('TaskDifficultyAssessment')) {
-      connected.add('TaskDifficultyAssessment'); connected.add('OperativeAction');
+      connected.add('TaskDifficultyAssessment'); connected.add('ScenarioStep');
     }
     // Keep unrelated cards below each family, so arrows do not detour around them.
     if (connected.size) {
@@ -141,7 +141,7 @@ for (const page of pages) {
     const edges = cards.filter((card) => !card.reference).flatMap((child) => declaredParents(child.element)
       .filter((name) => cardByName.has(name)).map((name) => ({ child, parent: cardByName.get(name) })));
     if (slug === 'operational' && cardByName.has('TaskDifficultyAssessment')) {
-      edges.push({ child: cardByName.get('TaskDifficultyAssessment'), parent: cardByName.get('OperativeAction'), relation: 'AssessesDifficulty' });
+      edges.push({ child: cardByName.get('TaskDifficultyAssessment'), parent: cardByName.get('ScenarioStep'), relation: 'AssessesDifficulty' });
     }
     const height = cursor - y;
     cursor += 22;

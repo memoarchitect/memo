@@ -155,8 +155,8 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
             attribute :>> taskLevel = "clinical";
             attribute :>> taskSubjectKind = "ClinicalUseCase";
             attribute :>> taskWorkflowKind = "ClinicalWorkflow";
-            attribute :>> taskScenarioKind = "OperativeScenario";
-            attribute :>> taskStepKind = "OperativeAction";
+            attribute :>> taskScenarioKind = "ClinicalScenario";
+            attribute :>> taskStepKind = "ClinicalStep";
             attribute :>> taskRelationshipKind = "realizesUseCase";
             attribute :>> objectiveDescription = "Describe the clinical procedures: their use cases and the workflows, scenarios and steps that carry them out, independently of a product.";
             attribute :>> reviewDescription = "Review each use case, its workflows, nominal and alternate paths, and the steps in each path.";
@@ -172,14 +172,14 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
             attribute :>> taskScenarioKind = "OperativeScenario";
             attribute :>> taskStepKind = "OperativeAction";
             attribute :>> taskRelationshipKind = "realizesUseCase";
-            attribute :>> objectiveDescription = "Describe how the work is done with this system: its use cases, workflows, scenarios and activities. Each activity realizes a clinical step and is realized by functions.";
+            attribute :>> objectiveDescription = "Describe how the work is done with this system: its use cases, workflows, scenarios and activities. Each workflow refines a clinical step, and its steps are carried out by functions.";
             attribute :>> reviewDescription = "Review each use case, its workflows, nominal and alternate paths, and the steps in each path.";
             ref :>> taskViewpoint = vpScenario;
         }
         part layerOperational : MethodLayer {
             attribute :>> workbench = "operational";
             ref :>> workTasks = (taskClinicalWork, taskOperationalWork);
-            attribute :>> elementKinds = ("OperativeAction", "TaskDifficultyAssessment", "OperationalParticipant", "User", "MemoActor", "ArchitectureDescription", "ModelKind", "CorrespondenceRule", "UseContext", "UseEnvironment", "OperativeScenario", "IntendedUse", "OperationalEntity", "OperationalCapability", "UseCase", "ClinicalUseCase", "OperationalUseCase", "Workflow", "ClinicalWorkflow", "OperationalWorkflow", "WorkflowResource");
+            attribute :>> elementKinds = ("ScenarioStep", "ClinicalStep", "OperativeAction", "TaskDifficultyAssessment", "OperationalParticipant", "User", "MemoActor", "ArchitectureDescription", "ModelKind", "CorrespondenceRule", "UseContext", "UseEnvironment", "Scenario", "ClinicalScenario", "OperativeScenario", "IntendedUse", "OperationalEntity", "OperationalCapability", "UseCase", "ClinicalUseCase", "OperationalUseCase", "Workflow", "ClinicalWorkflow", "OperationalWorkflow", "WorkflowResource");
             @MemoIdentity { :>> providedId = "ROW-ARC-1"; :>> label = "Operational"; }
             doc /* What users need to accomplish. */
             attribute :>> axis = MethodAxisKind::architecture;
@@ -222,7 +222,7 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
         part layerFunctional : MethodLayer {
             attribute :>> workbench = "functional";
             ref :>> workTasks = (taskFunctionalTree, taskFunctionalFlows, taskFunctionRealization);
-            attribute :>> elementKinds = ("StateMachine", "ModeConfiguration", "BehaviorProperty", "Contract", "TimingConstraint", "MemoFunction", "SystemFunction", "ComponentFunction", "FunctionalExchange", "FunctionalTransfer", "FunctionalFlow");
+            attribute :>> elementKinds = ("StateMachine", "ModeConfiguration", "BehaviorProperty", "Contract", "TimingConstraint", "MemoFunction", "SystemFunction", "ComponentFunction", "FunctionalExchange", "FunctionalTransfer", "FunctionalFlow", "FunctionalScenario", "FunctionalStep");
             @MemoIdentity { :>> providedId = "ROW-ARC-2"; :>> label = "Functional"; }
             doc /* What the system has to accomplish. */
             attribute :>> axis = MethodAxisKind::architecture;

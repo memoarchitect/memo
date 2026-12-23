@@ -18,6 +18,8 @@
   <rect x="355.8" y="168" width="167.9" height="32" rx="8" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.4"/><text x="439.75" y="189" text-anchor="middle" font-size="14.5" font-weight="700" fill="#123b6b">ComponentFunction</text>
   <rect x="531.7" y="168" width="176.6" height="32" rx="8" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.4"/><text x="620" y="189" text-anchor="middle" font-size="14.5" font-weight="700" fill="#123b6b">FunctionalTransfer</text>
   <rect x="206" y="208" width="141.8" height="32" rx="8" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.4"/><text x="276.9" y="229" text-anchor="middle" font-size="14.5" font-weight="700" fill="#123b6b">FunctionalFlow</text>
+  <rect x="355.8" y="208" width="176.6" height="32" rx="8" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.4"/><text x="444.1" y="229" text-anchor="middle" font-size="14.5" font-weight="700" fill="#123b6b">FunctionalScenario</text>
+  <rect x="540.4" y="208" width="141.8" height="32" rx="8" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.4"/><text x="611.3" y="229" text-anchor="middle" font-size="14.5" font-weight="700" fill="#123b6b">FunctionalStep</text>
   <line x1="38" y1="254" x2="822" y2="254" stroke="#c7433f" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
   <text x="38" y="275" font-size="13" font-weight="800" fill="#a12e2a">ASSURANCE</text>
   <text x="138" y="275" font-size="14" fill="#1f2a37">Requirement  <tspan font-style="italic" font-weight="700" fill="#a12e2a">satisfy</tspan>  SystemFunction</text>

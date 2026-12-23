@@ -64,8 +64,8 @@ The same operational description can be used when comparing mechanical, electron
 |---|---|---|
 | Use case | `UseCase` | `use_cases` |
 | Workflow | `Workflow` | `workflows` |
-| Scenario | `OperativeScenario` | `scenarios` |
-| Activity on a path | `OperativeAction` | `activities` |
+| Scenario | `ClinicalScenario`, `OperativeScenario` | `scenarios` |
+| Step on a path | `ClinicalStep`, `OperativeAction` | `activities` |
 
 ## Architecture and assurance
 

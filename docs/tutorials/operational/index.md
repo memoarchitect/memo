@@ -29,9 +29,9 @@ folder, as its own package. Lesson 1 shows how to tell the project about it.
 |---|---|---|
 | 1 | [The setting](01-the-setting.md) | `OperationalEntity`, `UseContext`, a second file |
 | 2 | [The use case](02-the-use-case.md) | `ClinicalUseCase`, `subject`, `actor`, `Motivates` |
-| 3 | [The steps](03-the-steps.md) | `action def … specializes OperativeAction` |
+| 3 | [The steps](03-the-steps.md) | `action def … specializes ClinicalStep` |
 | 4 | [The workflow](04-the-workflow.md) | `ClinicalWorkflow`, `RealizesUseCase` |
-| 5 | [The nominal scenario](05-the-nominal-scenario.md) | `OperativeScenario`, step usages, `first … then` |
+| 5 | [The nominal scenario](05-the-nominal-scenario.md) | `ClinicalScenario`, step usages, `first … then` |
 | 6 | [An alternate scenario](06-an-alternate-scenario.md) | `scenarioKind = alternate`, reused steps |
 | 7 | [Who does each step](07-who-does-each-step.md) | `perform action … references …`, in the hardware file |
 | 8 | [Level 2: with the oximeter](08-level-two.md) | `OperationalUseCase`, `OperationalWorkflow`, `#refinement`, numbers, `perform` of a function |

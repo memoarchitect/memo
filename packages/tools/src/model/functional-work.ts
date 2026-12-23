@@ -42,7 +42,7 @@ export function functionalCatalog(model: MemoModelDTO, workspace: string | null,
         let owner = model.elements[id]?.parentAction ?? model.elements[id]?.owner;
         while (owner && !seen.has(owner)) {
             seen.add(owner); const parent = model.elements[owner]; if (!parent) break;
-            if (kindConformsTo(parent.kind, 'FunctionalFlow', registry) || kindConformsTo(parent.kind, 'OperativeScenario', registry)) return true;
+            if (kindConformsTo(parent.kind, 'FunctionalFlow', registry) || kindConformsTo(parent.kind, 'Scenario', registry)) return true;
             owner = parent.parentAction ?? parent.owner;
         }
         return false;
@@ -77,7 +77,19 @@ export interface FunctionalStep {
     passes?: { flowId: string; item?: string; itemId?: string };
 }
 
-export function functionalFlowSteps(model: MemoModelDTO, flowId: string): { branching: boolean; steps: FunctionalStep[] } {
+/** The functional scenarios of a flow, the nominal one first. */
+export function functionalScenarios(model: MemoModelDTO, flowId: string) {
+    const registry = indexKinds(model.registries?.kinds ?? []);
+    const alternate = (element: MemoModelDTO['elements'][string]) => element.attributes?.scenarioKind?.split('::').at(-1) === 'alternate';
+    return Object.values(model.elements).filter(element => (element.parentAction ?? element.owner) === flowId
+        && kindConformsTo(element.kind, 'FunctionalScenario', registry)).sort((a, b) => Number(alternate(a)) - Number(alternate(b)));
+}
+/** What holds a flow's steps: its nominal scenario, or the flow itself when it has no scenario. */
+export const functionalPath = (model: MemoModelDTO, flowId: string) => functionalScenarios(model, flowId)[0]?.id ?? flowId;
+
+/** The steps of an action in their order. Those of a functional flow are its nominal scenario's. */
+export function functionalFlowSteps(model: MemoModelDTO, id: string): { branching: boolean; steps: FunctionalStep[] } {
+    const flowId = functionalPath(model, id);
     const steps = Object.values(model.elements).filter(element => (element.parentAction ?? element.owner) === flowId && element.construct === 'action'
         && !['InitialNodeUsage', 'ActionFinalNodeUsage', 'ForkNode', 'JoinNode', 'DecisionNode', 'MergeNode'].includes(element.kind));
     const ids = new Set(steps.map(step => step.id));

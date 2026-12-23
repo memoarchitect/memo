@@ -1,13 +1,12 @@
 // ─── The operational level of an element ─────────────────────────────────────
 //
-// A use case and a workflow are declared at a level by their type (`ClinicalUseCase`,
-// `OperationalUseCase`, `ClinicalWorkflow`, `OperationalWorkflow`). A scenario, a step or a resource has no
-// type of its own for it: it is at the level of the workflow it sits in, reached the way the
-// level rules reach it (CR-ONT-094..097), by `composes` and by what a composed scenario
-// `performs`. This is the one place that walk is written; the rules state it in their predicates
-// and every client reads the answer from the model DTO.
+// A use case, a workflow, a scenario and a step are each declared at a level by their type
+// (`LEVEL_TYPES`). A resource, or a step typed by neither, has no type of its own for it: it is at
+// the level of the workflow it sits in, reached the way the level rules reach it (CR-ONT-094..097),
+// by `composes` and by what a composed scenario `performs`. This is the one place that walk is
+// written; the rules state it in their predicates and every client reads the answer from the model DTO.
 //
-// Nothing here is a kind list beyond the four level types, which are the ontology's own: the
+// Nothing here is a kind list beyond the level types, which are the ontology's own: the
 // types are read through the kind registry, so a project's specialization of one is at its level.
 // A definition is at the level its usages are. An element reached from both levels is at neither, and an element reachable from no workflow
 // (a user, an operational entity, a platform part) has no level.
@@ -15,14 +14,10 @@
 
 import type { MemoModel } from './semantic.js';
 import type { KindRegistry } from './kind-registry.js';
+import { LEVEL_TYPES } from './operational-work.js';
 import { withSpecializationExtents } from './kind-extents.js';
 
 export type OperationalLevel = 'clinical' | 'operational';
-
-const LEVEL_TYPES: readonly [string, OperationalLevel][] = [
-    ['ClinicalUseCase', 'clinical'], ['ClinicalWorkflow', 'clinical'],
-    ['OperationalUseCase', 'operational'], ['OperationalWorkflow', 'operational'],
-];
 
 export function operationalLevels(model: MemoModel, kindRegistry: KindRegistry): Record<string, OperationalLevel> {
     const extended = withSpecializationExtents(model, kindRegistry);

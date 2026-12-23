@@ -1001,15 +1001,15 @@ action def AttackPath specializes OperativeScenario
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
     | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../core/common/memo_common.md#memoconstrainedoccurrence) |
     | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../core/common/memo_common.md#memoconstrainedoccurrence) |
-    | `scenarioKind` | attribute | [`ScenarioKind`](../../architecture/operational/scenarios/memo_scenarios.md#scenariokind) | `1` | `ScenarioKind::nominal` | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `initialState` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `trigger` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `preCondition` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `expectedResult` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `postCondition` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `pathSummary` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
+    | `scenarioKind` | attribute | [`ScenarioKind`](../../architecture/operational/scenarios/memo_scenarios.md#scenariokind) | `1` | `ScenarioKind::nominal` | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
+    | `initialState` | attribute | `String` | `1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
+    | `trigger` | attribute | `String` | `1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
+    | `preCondition` | attribute | `String` | `1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
+    | `expectedResult` | attribute | `String` | `1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
+    | `postCondition` | attribute | `String` | `1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
+    | `pathSummary` | attribute | `String` | `1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
+    | `useContext` | ref | [`UseContext`](../../architecture/operational/context/use_context/memo_use_context.md#usecontext) | `0..1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
     | `likelihood` | attribute | [`ProbabilityValue`](../../architecture/operational/activities/memo_activities.md#probabilityvalue) | `0..1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `useContext` | ref | [`UseContext`](../../architecture/operational/context/use_context/memo_use_context.md#usecontext) | `0..1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
     | `actorDescription` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
     | `assumptionSummary` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
     | `guaranteeSummary` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |

@@ -24,11 +24,11 @@ Documents task analysis for **{{project.product}}** per IEC 62366-1:2015+AMD1:20
 This section is generated from the system model. The table below lists the user tasks and task steps currently defined:
 
 ```memo-query
-kind: [OperativeAction]
+kind: [ClinicalStep, OperativeAction]
 display: table
 columns: name, layer, doc
 sort: name
-empty: "No OperativeAction elements defined."
+empty: "No steps defined."
 ```
 
 ### 2.1 Task Boundary — What Each Task Acts Through
@@ -36,12 +36,12 @@ empty: "No OperativeAction elements defined."
 A task is cyber-physical when the element it is allocated to is a user interface, an operator interface element, or a port. The set below is derived by traversing `allocatedTo` from the tasks above, so it follows the model rather than the wording of a task name.
 
 ```memo-query
-kind: [OperativeAction]
+kind: [ClinicalStep, OperativeAction]
 traverse: outgoing allocatedTo
 display: table
 columns: name, kind, layer, doc
 sort: name
-empty: "No tasks are allocated to an interface element. Add AllocatedTo links from the OperativeAction to the UI, operator interface, or port the task acts through."
+empty: "No tasks are allocated to an interface element. Add AllocatedTo links from the step to the UI, operator interface, or port the task acts through."
 ```
 
 ### 2.2 Operator-Facing Boundary Elements
@@ -63,12 +63,12 @@ empty: "No user interface or operator interface elements defined."
 A task is critical when incorrect performance can lead to a hazardous situation. The table below is derived by traversing `causes` from the task set — the `useErrorLeadsToHazard` edge of IEC 62366-1 §5.4:
 
 ```memo-query
-kind: [OperativeAction]
+kind: [ClinicalStep, OperativeAction]
 traverse: outgoing causes
 display: table
 columns: name, kind, layer, doc
 sort: name
-empty: "No hazardous situations linked to user tasks. Add Causes links (causeKind = useErrorLeadsToHazard) from the OperativeAction to HazardousSituation."
+empty: "No hazardous situations linked to user tasks. Add Causes links (causeKind = useErrorLeadsToHazard) from the step to HazardousSituation."
 ```
 
 Complete this section for **{{project.product}}** using the guidance below.

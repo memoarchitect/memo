@@ -102,7 +102,7 @@ describe('the use-case list view', () => {
         relationships: [edge('realizesUseCase', 'mineFlow', 'mineCase')],
         diagrams: [{ id: 'seq', name: 'seq', viewpointId: 'v', diagramType: 'sd', elementIds: [], auto: false, scenarioIds: ['nominal'] }],
         registries: { kinds: [{ name: 'UseCase', label: 'Use case' }, { name: 'ClinicalUseCase', label: 'Clinical use case', superType: 'UseCase' }, { name: 'OperationalUseCase', label: 'Operational use case', superType: 'UseCase' },
-            { name: 'Workflow' }, { name: 'OperationalWorkflow', superType: 'Workflow' }, { name: 'OperativeScenario' }], relationships: [] },
+            { name: 'Workflow' }, { name: 'OperationalWorkflow', superType: 'Workflow' }, { name: 'Scenario' }, { name: 'OperativeScenario', superType: 'Scenario' }], relationships: [] },
         workspaceMembership: { workspaces: [{ root: 'SYS', scope: 'system', name: 'The system' }, { root: 'OTHER', scope: 'system', name: 'Other' }], definitionOf: {}, unassigned: [],
             membership: { mineCase: ['SYS'], mineFlow: ['SYS'], alt: ['SYS'], nominal: ['SYS'], otherCase: ['OTHER'] } },
     } as unknown as MemoModelDTO;

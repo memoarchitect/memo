@@ -16,17 +16,17 @@ const SEED = `package seeded_procedure {
     private import memo_examples_gastric_bypass_variants::*;
 
     part wfSeed : ClinicalWorkflow {
-        action scSeed : OperativeScenario {
-            action divide : OperativeAction {
+        action scSeed : ClinicalScenario {
+            action divide : ClinicalStep {
                 attribute :>> criticality = CriticalityKind::high;
                 ref :>> instruments = (seedStapler, seedProduct);
-                variation action divideMethod : OperativeAction {
-                    variant action divideByStapler : OperativeAction;
-                    variant action divideByEnergy : OperativeAction;
+                variation action divideMethod : ClinicalStep {
+                    variant action divideByStapler : ClinicalStep;
+                    variant action divideByEnergy : ClinicalStep;
                 }
             }
-            action check : OperativeAction;
-            action seedClose : OperativeAction;
+            action check : ClinicalStep;
+            action seedClose : ClinicalStep;
             decide seedMet;
             first divide then check;
             first check then seedMet;
@@ -35,7 +35,7 @@ const SEED = `package seeded_procedure {
         }
     }
     part wfSeedOwn : ClinicalWorkflow {
-        action scSeedOwn : OperativeScenario {
+        action scSeedOwn : ClinicalScenario {
             perform wfSeed.scSeed.divide;
             perform wfSeed.scSeed.divide.divideMethod.divideByStapler;
             perform wfSeed.scSeed.check;

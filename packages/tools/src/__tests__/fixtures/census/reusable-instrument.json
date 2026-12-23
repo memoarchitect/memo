@@ -14,10 +14,10 @@
       "elements": 11,
       "definitions": 1,
       "kinds": {
+        "ClinicalScenario": 1,
+        "ClinicalStep": 3,
         "ClinicalUseCase": 1,
         "ClinicalWorkflow": 1,
-        "OperativeAction": 3,
-        "OperativeScenario": 1,
         "System": 1,
         "User": 1,
         "ValidationCase": 3

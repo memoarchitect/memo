@@ -28,7 +28,7 @@ The [Operational layer](operational.md) supplies the task, participant and scena
 
 ## Locate the task and its possible use error
 
-An `OperativeAction` performed by a `User` is a user task. Its purpose, expected feedback, criticality and possible harm help explain the interaction. `TaskDifficultyAssessment` records the physical, cognitive and other demands for a stated population and environment.
+A step (`ScenarioStep`) performed by a `User` is a user task. Its purpose, expected feedback, criticality and possible harm help explain the interaction. `TaskDifficultyAssessment` records the physical, cognitive and other demands for a stated population and environment.
 
 <a id="useerror"></a>
 

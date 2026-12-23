@@ -171,7 +171,7 @@ Public namespace: `memo_extension_clinical_instruments`. Declared packages: `mem
     //   part def IrrigatedAblationCatheter specializes AblationCatheter;
     //   part ablationCatheter : AblationCatheter;
     //
-    //   action ablate : OperativeAction { ref :>> instruments = (ablationCatheter, sheath); }
+    //   action ablate : ClinicalStep { ref :>> instruments = (ablationCatheter, sheath); }
     //
     // A clinical step uses a generic type and names no product. A product that is such an instrument says so
     // where it is defined, by specializing the type as well: `part def OurCatheter specializes System,

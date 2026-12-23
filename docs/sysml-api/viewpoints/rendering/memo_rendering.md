@@ -847,7 +847,11 @@ Public namespace: `memo::viewpoints::rendering`. Declared packages: `memo_viewpo
         part kindOperationalCapabilityRendering : KindRendering { :>> kindName = "OperationalCapability"; :>> kindColor = "#0F766E"; }
         part kindMemoUseCaseRendering : KindRendering { :>> kindName = "MemoUseCase"; :>> kindColor = "#0F766E"; }
         part kindWorkflowRendering : KindRendering { :>> kindName = "Workflow"; :>> kindColor = "#0F766E"; }
+        part kindScenarioStepRendering : KindRendering { :>> kindName = "ScenarioStep"; :>> kindColor = "#0F766E"; }
+        part kindClinicalStepRendering : KindRendering { :>> kindName = "ClinicalStep"; :>> kindColor = "#0F766E"; }
         part kindOperativeActionRendering : KindRendering { :>> kindName = "OperativeAction"; :>> kindColor = "#0F766E"; }
+        part kindScenarioRendering : KindRendering { :>> kindName = "Scenario"; :>> kindColor = "#0F766E"; }
+        part kindClinicalScenarioRendering : KindRendering { :>> kindName = "ClinicalScenario"; :>> kindColor = "#0F766E"; }
         part kindOperativeScenarioRendering : KindRendering { :>> kindName = "OperativeScenario"; :>> kindColor = "#0F766E"; }
         part kindUseContextRendering : KindRendering { :>> kindName = "UseContext"; :>> kindColor = "#0F766E"; }
         part kindUseEnvironmentRendering : KindRendering { :>> kindName = "UseEnvironment"; :>> kindColor = "#0F766E"; }
@@ -863,6 +867,8 @@ Public namespace: `memo::viewpoints::rendering`. Declared packages: `memo_viewpo
         // A component function is a function one component owns: a darker shade of the functional colour, so a reader
         // tells it from a system function at a glance in every list and diagram.
         part kindComponentFunctionRendering : KindRendering { :>> kindName = "ComponentFunction"; :>> kindColor = "#9A3412"; }
+        part kindFunctionalScenarioRendering : KindRendering { :>> kindName = "FunctionalScenario"; :>> kindColor = "#EA580C"; }
+        part kindFunctionalStepRendering : KindRendering { :>> kindName = "FunctionalStep"; :>> kindColor = "#EA580C"; }
         part kindFunctionalFlowRendering : KindRendering { :>> kindName = "FunctionalFlow"; :>> kindColor = "#EA580C"; }
         part kindFunctionalExchangeRendering : KindRendering { :>> kindName = "FunctionalExchange"; :>> kindColor = "#EA580C"; }
         part kindStateMachineRendering : KindRendering { :>> kindName = "StateMachine"; :>> kindColor = "#EA580C"; }

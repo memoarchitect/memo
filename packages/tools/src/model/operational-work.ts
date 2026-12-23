@@ -52,13 +52,17 @@ export function usableByStep(model: MemoModelDTO, stepId: string, id: string): b
     return !!element && !element.isDefinition && element.attributes?.isReference !== 'true' && operationalConforms(model, id, 'WorkflowResource')
         && !(operationalConforms(model, id, 'System') && operationalWorkLevel(model, stepId) === 'clinical');
 }
+/** The types that declare a level, as the ontology names them. A project's specialization of one is at its level. */
+export const LEVEL_TYPES: readonly [string, OperationalWorkLevel][] = [
+    ['ClinicalUseCase', 'clinical'], ['ClinicalWorkflow', 'clinical'], ['ClinicalScenario', 'clinical'], ['ClinicalStep', 'clinical'],
+    ['OperationalUseCase', 'operational'], ['OperationalWorkflow', 'operational'], ['OperativeScenario', 'operational'], ['OperativeAction', 'operational'],
+];
 export function operationalWorkLevel(model: MemoModelDTO, id: string): OperationalWorkLevel | undefined {
     const declared = model.operationalLevels?.[id]; if (declared) return declared;
     const seen = new Set<string>(); let at: string | undefined = id;
     while (at && !seen.has(at)) {
         seen.add(at);
-        if (operationalConforms(model, at, 'ClinicalUseCase') || operationalConforms(model, at, 'ClinicalWorkflow')) return 'clinical';
-        if (operationalConforms(model, at, 'OperationalUseCase') || operationalConforms(model, at, 'OperationalWorkflow')) return 'operational';
+        for (const [type, level] of LEVEL_TYPES) if (operationalConforms(model, at, type)) return level;
         const element: MemoModelDTO['elements'][string] | undefined = model.elements[at];
         at = element?.owner ?? element?.parentAction;
     }
@@ -140,12 +144,13 @@ export function operationalTree(model: MemoModelDTO, options: { level: Operation
         if (operationalConforms(model, element.id, 'UseCase')) ids = [...useCasesUnder(model, element.id).map(child => child.id),
             ...allWorkflows.filter(workflow => workflowCases(model, workflow.id).includes(element.id)).map(workflow => workflow.id)];
         else if (operationalConforms(model, element.id, 'Workflow')) ids = (owned.get(element.id) ?? [])
-            .filter(child => operationalConforms(model, child.id, 'OperativeScenario')).map(child => child.id).sort(nominalFirst);
+            .filter(child => operationalConforms(model, child.id, 'Scenario')).map(child => child.id).sort(nominalFirst);
         else if (element.construct === 'action') ids = (owned.get(element.id) ?? [])
             .filter(child => child.construct === 'action' && !CONTROL_NODE.test(child.kind)).map(child => child.id);
         if (operationalWorkLevel(model, element.id) === 'clinical') ids.push(...model.relationships.filter(edge => edge.type === 'realizes'
             && edge.targetId === element.id && operationalWorkLevel(model, edge.sourceId) === 'operational'
-            && ['UseCase', 'Workflow', 'OperativeScenario', 'OperativeAction'].some(kind => operationalConforms(model, element.id, kind) && operationalConforms(model, edge.sourceId, kind)))
+            // The levels join at the use case and at the step: a clinical step holds the operational workflows that refine it.
+            && [['UseCase', 'UseCase'], ['ScenarioStep', 'Workflow'], ['ScenarioStep', 'ScenarioStep']].some(([to, from]) => operationalConforms(model, element.id, to) && operationalConforms(model, edge.sourceId, from)))
             .map(edge => edge.sourceId));
         children.set(element.id, [...new Set(ids)]);
     }
@@ -154,7 +159,7 @@ export function operationalTree(model: MemoModelDTO, options: { level: Operation
     const roots = useCases.filter(useCase => !included.has(useCase.id)).map(useCase => useCase.id);
     if (!roots.length && useCases.length) roots.push(...own);
     const unlinked = workflows.filter(workflow => !workflowCases(model, workflow.id).length).map(workflow => workflow.id);
-    const unplaced = operationalCatalog(model, kinds.scenarioKind ?? 'OperativeScenario', scope)
+    const unplaced = operationalCatalog(model, kinds.scenarioKind ?? 'Scenario', scope)
         .filter(scenario => !operationalConforms(model, scenario.owner ?? scenario.parentAction ?? '', 'Workflow'))
         .filter(scenario => level === undefined ? !operationalWorkLevel(model, scenario.id) : !operationalWorkLevel(model, scenario.id) || atLevel(scenario.id))
         .map(scenario => scenario.id);

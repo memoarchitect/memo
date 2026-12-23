@@ -18,7 +18,7 @@
 import type { MemoElement, MemoModel, MemoRelationship } from './semantic.js';
 
 /** Kinds whose steps are a closed world: their own context for working links out. */
-const ROUTE_KINDS = new Set(['FunctionalFlow', 'OperativeScenario']);
+const ROUTE_KINDS = new Set(['FunctionalFlow', 'FunctionalScenario', 'Scenario']);
 
 /** One end of a data link: a function's parameter, and the path into it. */
 export interface FlowEnd {

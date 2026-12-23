@@ -23,7 +23,7 @@ package memo_assurance_human_factors {
     connection def CommitsUseError :> MemoRelationship {
         @MemoIdentity { :>> label = "Commits use error"; }
         attribute :>> isTrace = true;
-        end task : OperativeAction :>> source;
+        end task : ScenarioStep :>> source;
         end useError : UseError :>> target;
     }
     abstract connection commitsUseErrorLinks : CommitsUseError[*];
@@ -36,7 +36,7 @@ package memo_assurance_human_factors {
         @MemoIdentity { :>> label = "Evaluates task"; }
         attribute :>> isTrace = true;
         end evaluation : MemoEvidence :>> source;
-        end task : OperativeAction :>> target;
+        end task : ScenarioStep :>> target;
     }
     abstract connection evaluatesTaskLinks : EvaluatesTask[*];
     metadata def <evaluatesTask> EvaluatesTaskMetadata :> SemanticMetadata {

@@ -14,9 +14,10 @@ Select a definition according to the information the element must contain and th
 | A stakeholder expectation or problem | `Need` | A design choice stated as a need |
 | A clinical use case / a use case with a selected system | `ClinicalUseCase` / `OperationalUseCase` | Treating the use case as a task list |
 | The work that carries out the use case | `ClinicalWorkflow` / `OperationalWorkflow` | A component structure |
-| One path through the work | `OperativeScenario` | Combining nominal and alternate paths into one sequence |
-| One step in that path | `OperativeAction` | A separate task definition for every occurrence |
+| One path through the work | `ClinicalScenario` / `OperativeScenario` | Combining nominal and alternate paths into one sequence |
+| One step in that path | `ClinicalStep` / `OperativeAction` | A separate task definition for every occurrence |
 | A measurable system obligation | `Requirement` (`requirementType = RequirementTypeKind::system`) | A vague function name |
+| One path through a functional flow / one step in it | `FunctionalScenario` / `FunctionalStep` | Repeating the function instead of performing it |
 | A transformation | `SystemFunction` | A component unless responsibility is the point |
 | A solution-independent responsibility | `LogicalComponent` | A vendor-specific hardware part |
 | Code structure | `SoftwareModule` | Treating the module as the running task |

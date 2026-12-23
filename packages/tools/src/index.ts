@@ -99,7 +99,7 @@ export { type DefinitionVersion, type HistoryPoint, definitionHistory } from './
 export { edgeAttachment } from './model/edge-attachment.js';
 export { functionalDisplayIds, functionalScope } from './model/functional-scope.js';
 export { functionTrees, functionalStructure } from './model/functional-structure.js';
-export { type FunctionalWriteContext, canonicalFunctionId, functionalCatalog, functionalFlowFunctions, functionalFlowSteps, functionalFlowsInScope, functionalLinks, realizingFunctions } from './model/functional-work.js';
+export { type FunctionalWriteContext, canonicalFunctionId, functionalCatalog, functionalFlowFunctions, functionalFlowSteps, functionalPath, functionalScenarios, functionalFlowsInScope, functionalLinks, realizingFunctions } from './model/functional-work.js';
 export { persistIdentities, persistRekeyedIdentities } from './model/identity-registry.js';
 export { enumLiteralOf, enumLiteralValue } from './model/kind-attributes.js';
 export { type DiffElement, type DiffInput, type DiffRelationship, type ModelDiff, type ModelDiffSummary, computeModelDiff, diffInputOf, summarizeDiff } from './model/model-diff.js';

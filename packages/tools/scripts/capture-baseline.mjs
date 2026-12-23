@@ -909,6 +909,15 @@ export function capture(fixture) {
  * | extension-clinical | +`clinicalTreatsIndication`, +`clinicalHasWorkflow`, +`clinicalChecksEndpoint`, +`composes` | The links those three elements state. |
  */
 
+/**
+ * BASELINE RE-FROZEN 2026-12-22 — extension-clinical, for scenarios and steps typed by level. Compared by leaf
+ * name; elements, edges, violations and completeness are unchanged.
+ *
+ * | Difference | Why |
+ * | --- | --- |
+ * | 2 elements `OperativeScenario` → `ClinicalScenario`, 13 `OperativeAction` → `ClinicalStep` | They are the scenarios and steps of a `ClinicalWorkflow`. An operative scenario belongs to an operational workflow (CR-ONT-139). |
+ */
+
 if (import.meta.url === `file://${process.argv[1]}`) {
     if (!existsSync(cli)) {
         console.error(`CLI not built: ${cli}\nRun: pnpm build`);

@@ -71,7 +71,7 @@ package memo_architecture_operational_workflows {
         @MemoIdentity { :>> label = "Clinical workflow"; }
     }
     part def OperationalWorkflow specializes Workflow {
-        @MemoIdentity { :>> label = "Operational workflow"; }
+        @MemoIdentity { :>> label = "Operative workflow"; }
     }
 
     // The use case a workflow realizes. Many workflows may trace to one use
@@ -115,7 +115,7 @@ package memo_architecture_operational_workflows {
     connection def Uses :> MemoRelationship {
         @MemoIdentity { :>> label = "Uses"; }
         attribute :>> statedBy = "instruments";
-        end usingStep : OperativeAction :>> source;
+        end usingStep : ScenarioStep :>> source;
         end usedResource : WorkflowResource :>> target;
     }
     abstract connection usesLinks : Uses[*];
@@ -128,7 +128,7 @@ package memo_architecture_operational_workflows {
     // ── Workflow-level relationships ─────────────────────────────
     // An element supports (affords, enables) an action — e.g. a UI element that
     // affords a user task. Use-case and capability tracing are direct refs
-    // (Workflow.useCase, OperativeAction.contributesToCapabilities),
+    // (Workflow.useCase, ScenarioStep.contributesToCapabilities),
     // so this is one plain relation.
 
 }

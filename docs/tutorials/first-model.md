@@ -82,10 +82,10 @@ Add this snippet above the closing `}`.
     }
     connection : Motivates connect maintainSafePatientTemperature to keepTemperatureSafe;
 
-    action monitorTemperatureStatus : OperativeAction;
-    action respondToTemperatureAlert : OperativeAction;
+    action monitorTemperatureStatus : ClinicalStep;
+    action respondToTemperatureAlert : ClinicalStep;
     part temperatureCare : ClinicalWorkflow {
-        action highTemperatureScenario : OperativeScenario {
+        action highTemperatureScenario : ClinicalScenario {
             attribute :>> scenarioKind = ScenarioKind::nominal;
             attribute :>> pathSummary = "The clinician observes status and responds to a high-temperature alert.";
             perform monitorTemperatureStatus;
@@ -248,10 +248,10 @@ package temperature_alarm {
     }
     connection : Motivates connect maintainSafePatientTemperature to keepTemperatureSafe;
 
-    action monitorTemperatureStatus : OperativeAction;
-    action respondToTemperatureAlert : OperativeAction;
+    action monitorTemperatureStatus : ClinicalStep;
+    action respondToTemperatureAlert : ClinicalStep;
     part temperatureCare : ClinicalWorkflow {
-        action highTemperatureScenario : OperativeScenario {
+        action highTemperatureScenario : ClinicalScenario {
             attribute :>> scenarioKind = ScenarioKind::nominal;
             attribute :>> pathSummary = "The clinician observes status and responds to a high-temperature alert.";
             perform monitorTemperatureStatus;

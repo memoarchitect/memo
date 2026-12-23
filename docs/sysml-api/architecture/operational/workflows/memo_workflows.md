@@ -323,7 +323,7 @@ connection def Uses :> MemoRelationship
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `statedBy` | attribute | `String` | `1` | `"instruments"` | [`Uses`](memo_workflows.md#uses) |
-| `usingStep` | end | [`OperativeAction`](../activities/memo_activities.md#operativeaction) | `1` | — | [`Uses`](memo_workflows.md#uses) |
+| `usingStep` | end | [`ScenarioStep`](../activities/memo_activities.md#scenariostep) | `1` | — | [`Uses`](memo_workflows.md#uses) |
 | `usedResource` | end | [`WorkflowResource`](memo_workflows.md#workflowresource) | `1` | — | [`Uses`](memo_workflows.md#uses) |
 
 ### Inherited MEMO features
@@ -463,7 +463,7 @@ Public namespace: `memo::architecture::operational::workflows`. Declared package
             @MemoIdentity { :>> label = "Clinical workflow"; }
         }
         part def OperationalWorkflow specializes Workflow {
-            @MemoIdentity { :>> label = "Operational workflow"; }
+            @MemoIdentity { :>> label = "Operative workflow"; }
         }
 
         // The use case a workflow realizes. Many workflows may trace to one use
@@ -507,7 +507,7 @@ Public namespace: `memo::architecture::operational::workflows`. Declared package
         connection def Uses :> MemoRelationship {
             @MemoIdentity { :>> label = "Uses"; }
             attribute :>> statedBy = "instruments";
-            end usingStep : OperativeAction :>> source;
+            end usingStep : ScenarioStep :>> source;
             end usedResource : WorkflowResource :>> target;
         }
         abstract connection usesLinks : Uses[*];
@@ -520,7 +520,7 @@ Public namespace: `memo::architecture::operational::workflows`. Declared package
         // ── Workflow-level relationships ─────────────────────────────
         // An element supports (affords, enables) an action — e.g. a UI element that
         // affords a user task. Use-case and capability tracing are direct refs
-        // (Workflow.useCase, OperativeAction.contributesToCapabilities),
+        // (Workflow.useCase, ScenarioStep.contributesToCapabilities),
         // so this is one plain relation.
 
     }

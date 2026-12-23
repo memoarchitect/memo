@@ -38,13 +38,25 @@ one is at.
 | --- | --- | --- |
 | Question | What must happen to the patient? | Who and what does it, with what, how long, at what cost? |
 | Use case and workflow | `ClinicalUseCase`, `ClinicalWorkflow` | `OperationalUseCase`, `OperationalWorkflow` |
+| Scenario and step | `ClinicalScenario`, `ClinicalStep` | `OperativeScenario`, `OperativeAction` |
 | Subject | An `OperationalEntity`: the care team, the setting | A `System` or `SystemOfSystems`: one variant of a platform |
 | Names a product? | Never | Yes, the variant's |
 | Numbers | None | Time, cost, success and likelihood, per variant |
 | Varies by | Clinical technique only | Platform: current, ours, a competitor's |
 
 The type and the subject must agree (`CR-ONT-093`), and a workflow realizes a use case of its own
-level (`CR-ONT-103`). A reusable action definition can be used in both clinical and product-specific scenarios. Each scenario owns its own action usage, so product-specific estimates remain attached to the relevant usage.
+level (`CR-ONT-103`). A scenario and a step are at the level of the workflow that holds them, and say so by
+their type (`CR-ONT-139`).
+
+The levels join at the step, and nowhere else:
+
+- A clinical procedure has a clinical workflow, the workflow has clinical scenarios, and a scenario has
+  clinical steps.
+- A clinical step where a system takes part has an operational workflow. The workflow has operative
+  scenarios, and a scenario has operative actions. A clinical step without one is complete.
+- An operative action that the system performs has a functional flow. The flow has functional scenarios,
+  and a scenario has functional steps, each performed by a function.
+
 
 Level 1 defines the shared structure for comparison.
 A level-1 step can name the generic instruments it uses and state its typical time and difficulty.

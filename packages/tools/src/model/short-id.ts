@@ -25,6 +25,9 @@ const KIND_PREFIX_OVERRIDES: Record<string, string> = {
     OperationalUseCase: 'USE',
     ClinicalWorkflow: 'WFL',
     OperationalWorkflow: 'WFL',
+    // So are the scenarios and steps of the two levels, which were one kind each.
+    ClinicalScenario: 'OPR',
+    ClinicalStep: 'OPR',
     // Risk
     Hazard: 'HZD',
     HazardousEvent: 'HZD-EVT',

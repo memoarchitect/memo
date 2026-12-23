@@ -44,7 +44,7 @@ export type { DataFlow, DataLink, FlowEnd } from '../model/data-flow.js';
 export { functionalScope, functionalScopes, functionalDisplayIds } from '../model/functional-scope.js';
 export { completenessPercent, healthNumbers, healthTrend, idsInWorkspace, validationForWorkspace, workspaceElementIds, type HealthHistory, type HealthNumbers, type HealthPoint, type HealthTrend } from '../model/model-health.js';
 
-export { canonicalFunctionId, exchangeItem, exchangeItemDefinitions, functionalCatalog, functionalFlowFunctions, functionalFlowsInScope, functionalFlowSteps, functionalLinks, itemDefinitionId, realizingFunctions, type FunctionalLink, type FunctionalStep, type FunctionalWriteContext, type FunctionalStepInput, type StepPasses } from '../model/functional-work.js';
+export { canonicalFunctionId, exchangeItem, exchangeItemDefinitions, functionalCatalog, functionalFlowFunctions, functionalFlowsInScope, functionalFlowSteps, functionalPath, functionalScenarios, functionalLinks, itemDefinitionId, realizingFunctions, type FunctionalLink, type FunctionalStep, type FunctionalWriteContext, type FunctionalStepInput, type StepPasses } from '../model/functional-work.js';
 export { operationalCatalog, operationalChildren, operationalConforms, operationalTree, operationalWorkLevel, includedUseCases, useCasesUnder, usableByStep, usableKinds, workflowCases, wouldIncludeCycle } from '../model/operational-work.js';
 export type { OperationalTree, OperationalTreeKinds, OperationalWriteContext, OperationalWorkLevel } from '../model/operational-work.js';
 export { groupUseCases, useCaseListView } from '../model/use-case-view.js';

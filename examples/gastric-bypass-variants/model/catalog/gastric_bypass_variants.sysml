@@ -69,29 +69,34 @@ package memo_examples_gastric_bypass_variants {
         @MemoIdentity { :>> label = "Clinical workflow: Roux-en-Y gastric bypass"; }
         attribute :>> preCondition = "patient prepared; time-out complete";
         attribute :>> postCondition = "pouch and anastomosis created and leak-tested";
-        action scNominal : OperativeScenario {
+        action scNominal : ClinicalScenario {
             @MemoIdentity { :>> label = "Nominal path"; }
-            action establishAccess : EstablishPneumoperitoneumAndAccess {
+            action establishAccess : ClinicalStep {
                 @MemoIdentity { :>> label = "Establish access"; }
+                ref :>> targets = stomach;
             }
-            action createPouch : CreateGastricPouch {
+            action createPouch : ClinicalStep {
                 @MemoIdentity { :>> label = "Create pouch"; }
+                ref :>> targets = stomach;
             }
-            action createGastrojejunostomy : CreateGastrojejunostomy {
+            action createGastrojejunostomy : ClinicalStep {
                 @MemoIdentity { :>> label = "Gastrojejunostomy"; }
+                ref :>> targets = jejunum;
             }
-            action performLeakTest : PerformLeakTest {
+            action performLeakTest : ClinicalStep {
                 @MemoIdentity { :>> label = "Leak test"; }
+                ref :>> targets = stomach;
             }
             first establishAccess then createPouch;
             first createPouch then createGastrojejunostomy;
             first createGastrojejunostomy then performLeakTest;
         }
-        action scConversion : OperativeScenario {
+        action scConversion : ClinicalScenario {
             attribute :>> scenarioKind = ScenarioKind::alternate;
             @MemoIdentity { :>> label = "Conversion to open"; }
-            action convertToOpen : ConvertToOpenSurgery {
+            action convertToOpen : ClinicalStep {
                 @MemoIdentity { :>> label = "Convert to open"; }
+                ref :>> targets = stomach;
             }
         }
     }

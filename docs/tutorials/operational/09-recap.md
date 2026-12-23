@@ -80,18 +80,18 @@ package pulse_oximeter_use {
     }
     connection : Motivates connect needTrustworthyReading to ucCheckOxygenation;
 
-    action def AttachProbe specializes OperativeAction {
+    action def AttachProbe specializes ClinicalStep {
         @MemoIdentity { :>> label = "Attach the probe"; }
         doc /* Place the probe on a finger with good perfusion. */
     }
-    action def ReadSaturation specializes OperativeAction {
+    action def ReadSaturation specializes ClinicalStep {
         @MemoIdentity { :>> label = "Read the saturation"; }
         doc /* Wait for a stable value and read it. */
     }
-    action def RecordReading specializes OperativeAction {
+    action def RecordReading specializes ClinicalStep {
         @MemoIdentity { :>> label = "Record the reading"; }
     }
-    action def RepositionProbe specializes OperativeAction {
+    action def RepositionProbe specializes ClinicalStep {
         @MemoIdentity { :>> label = "Reposition the probe"; }
         doc /* Move the probe to another finger, warm the hand if it is cold. */
     }
@@ -102,7 +102,7 @@ package pulse_oximeter_use {
         attribute :>> postCondition = "saturation recorded";
         ref :>> useContext = generalWard;
 
-        action scNominal : OperativeScenario {
+        action scNominal : ClinicalScenario {
             @MemoIdentity { :>> providedId = "SC-1"; :>> label = "Reading obtained first time"; }
             action attach : AttachProbe;
             action read : ReadSaturation;
@@ -111,7 +111,7 @@ package pulse_oximeter_use {
             first read then record;
         }
 
-        action scPoorSignal : OperativeScenario {
+        action scPoorSignal : ClinicalScenario {
             @MemoIdentity { :>> providedId = "SC-2"; :>> label = "Poor signal, probe repositioned"; }
             attribute :>> scenarioKind = ScenarioKind::alternate;
             attribute :>> trigger = "the oximeter shows poor signal";
@@ -141,14 +141,17 @@ package pulse_oximeter_use {
         @MemoIdentity { :>> providedId = "WF-2"; :>> label = "Spot-check with the oximeter"; }
         action scNominal : OperativeScenario {
             @MemoIdentity { :>> label = "Reading obtained first time, with the oximeter"; }
-            action attach : AttachProbe {
+            action attach : OperativeAction {
+                @MemoIdentity { :>> label = "Attach the probe"; }
                 attribute :>> expectedDuration = 10 [s];
             }
-            action read : ReadSaturation {
+            action read : OperativeAction {
+                @MemoIdentity { :>> label = "Read the saturation"; }
                 attribute :>> expectedDuration = 15 [s];
                 perform fnMeasureSpO2;
             }
-            action record : RecordReading {
+            action record : OperativeAction {
+                @MemoIdentity { :>> label = "Record the reading"; }
                 attribute :>> expectedDuration = 20 [s];
             }
             first attach then read;

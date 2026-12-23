@@ -14,6 +14,8 @@ Functional · [Read the guide](../../../../ontology/functional.md)
 - [`FunctionalExchange`](#functionalexchange)
 - [`FunctionalTransfer`](#functionaltransfer)
 - [`FunctionalFlow`](#functionalflow)
+- [`FunctionalScenario`](#functionalscenario)
+- [`FunctionalStep`](#functionalstep)
 
 
 ## FunctionalRoot
@@ -264,6 +266,73 @@ action def FunctionalFlow specializes MemoAction
 
 
 
+## FunctionalScenario
+
+One ordered path through a functional flow, nominal or alternate.
+
+[How to use FunctionalScenario](../../../../ontology/functional.md#functionalscenario)
+
+```sysml
+action def FunctionalScenario specializes MemoAction, MemoConstrainedOccurrence
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `action def` |
+| Abstract | No |
+| Specializes | [`MemoAction`](../../../core/common/memo_common.md#memoaction), [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `scenarioKind` | attribute | [`ScenarioKind`](../../operational/scenarios/memo_scenarios.md#scenariokind) | `1` | `ScenarioKind::nominal` | [`FunctionalScenario`](memo_functions.md#functionalscenario) |
+| `trigger` | attribute | `String` | `1` | — | [`FunctionalScenario`](memo_functions.md#functionalscenario) |
+| `pathSummary` | attribute | `String` | `1` | — | [`FunctionalScenario`](memo_functions.md#functionalscenario) |
+
+### Inherited MEMO features
+
+??? info "Show 3 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
+    | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
+
+
+
+## FunctionalStep
+
+One step of a functional scenario, performed by a function.
+
+[How to use FunctionalStep](../../../../ontology/functional.md#functionalstep)
+
+```sysml
+action def FunctionalStep specializes MemoAction
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `action def` |
+| Abstract | No |
+| Specializes | [`MemoAction`](../../../core/common/memo_common.md#memoaction) |
+
+
+
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+
+
+
 ## Package and source details
 
 Public namespace: `memo::architecture::functional::functions`. Declared packages: `memo_architecture_functional_functions`.
@@ -447,17 +516,41 @@ Public namespace: `memo::architecture::functional::functions`. Declared packages
             attribute safetyRelevant : Boolean;
             attribute securityRelevant : Boolean;
         }
-        // A step is not a definition. `action def FunctionalFlowStep` stood here
-        // with `ref function`, `ref exchange` and `ref item exchangedItem`: a
-        // wrapper that pointed at the function it stood for. A step is that
-        // function performed at one position in the flow, which SysML says
-        // directly as an action usage nested in the flow that subsets it:
+
+        // One ordered path through a functional flow: the nominal path, or an alternate for what the system does
+        // when something differs. The flow says what the work is for; its scenarios are the paths, as a
+        // workflow's are. Each is written with multiplicity [0..1], because one run of the flow follows one of
+        // them:
+        //
+        //   action flowStartCase : FunctionalFlow {
+        //       action nominal[0..1] : FunctionalScenario {
+        //           action checkReady : FunctionalStep { perform fnCheckReady; }
+        //           action openRecord : FunctionalStep { perform fnOpenRecord; }
+        //           first checkReady then openRecord;
+        //       }
+        //   }
+        action def FunctionalScenario specializes MemoAction, MemoConstrainedOccurrence {
+            @MemoIdentity { :>> label = "Functional scenario"; }
+            attribute scenarioKind : ScenarioKind default ScenarioKind::nominal;
+            // Why the system leaves the nominal path, on an alternate.
+            attribute trigger : String;
+            attribute pathSummary : String;
+        }
+        // One step of a functional scenario. It `perform`s the function that carries it out. A step that is
+        // nothing more than one function performed at this position can be a usage of that function instead.
+        action def FunctionalStep specializes MemoAction {
+            @MemoIdentity { :>> label = "Functional step"; }
+        }
+        // A step that is one function performed at one position is an action usage,
+        // nested in the scenario, that subsets the function:
         //
         //   action fcPatientBolus : FunctionalFlow {
-        //       action fcsBolusCommand :> fnManageInfusion { out item flowCommand :> cdFlowCommand; }
-        //       action fcsBolusActuate :> fnCommandPump { in item flowCommand :> cdFlowCommand; }
-        //       first fcsBolusCommand then fcsBolusActuate;
-        //       flow from fcsBolusCommand.flowCommand to fcsBolusActuate.flowCommand;
+        //       action nominal[0..1] : FunctionalScenario {
+        //           action fcsBolusCommand :> fnManageInfusion { out item flowCommand :> cdFlowCommand; }
+        //           action fcsBolusActuate :> fnCommandPump { in item flowCommand :> cdFlowCommand; }
+        //           first fcsBolusCommand then fcsBolusActuate;
+        //           flow from fcsBolusCommand.flowCommand to fcsBolusActuate.flowCommand;
+        //       }
         //   }
         //
         // Each position keeps its own identity and evidence scope. The exchanged

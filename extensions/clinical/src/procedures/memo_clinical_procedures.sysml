@@ -115,7 +115,7 @@ package memo_extension_clinical_procedures {
 
     connection def ClinicalChecksEndpoint :> MemoRelationship {
         @MemoIdentity { :>> label = "Checks endpoint"; }
-        end checkingStep : OperativeAction :>> source;
+        end checkingStep : ScenarioStep :>> source;
         end checkedEndpoint : ClinicalEndpoint :>> target;
     }
     abstract connection clinicalChecksEndpointLinks : ClinicalChecksEndpoint[*];

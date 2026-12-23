@@ -210,23 +210,28 @@ elements:
     shortId: "OPR-22"
     uuid: "d13cf94b-b047-581c-b1ff-0dd00a339fa6"
   "memo_examples_gastric_bypass_variants::wfRouxEnY::scConversion::convertToOpen":
-    shortId: "OPR-30:1"
+    shortId: "OPR-35"
     uuid: "edd29498-4261-5faa-b689-d51efba4fc74"
+    retired: "OPR-30:1"
   "memo_examples_gastric_bypass_variants::wfRouxEnY::scNominal":
     shortId: "OPR-23"
     uuid: "1258bf37-36f4-5a2c-886a-14e7e1eeb743"
   "memo_examples_gastric_bypass_variants::wfRouxEnY::scNominal::createGastrojejunostomy":
-    shortId: "OPR-32:1"
+    shortId: "OPR-36"
     uuid: "d935694e-9f47-538e-b575-717ae83bbe15"
+    retired: "OPR-32:1"
   "memo_examples_gastric_bypass_variants::wfRouxEnY::scNominal::createPouch":
-    shortId: "OPR-31:1"
+    shortId: "OPR-37"
     uuid: "ccd79bab-9346-55e7-9d1f-f24b583be1da"
+    retired: "OPR-31:1"
   "memo_examples_gastric_bypass_variants::wfRouxEnY::scNominal::establishAccess":
-    shortId: "OPR-33:1"
+    shortId: "OPR-38"
     uuid: "e79cf232-426f-5dbb-a42e-ac3c783e856b"
+    retired: "OPR-33:1"
   "memo_examples_gastric_bypass_variants::wfRouxEnY::scNominal::performLeakTest":
-    shortId: "OPR-34:1"
+    shortId: "OPR-39"
     uuid: "142db2c9-5904-50b9-9eef-b919eb697e41"
+    retired: "OPR-34:1"
   "memo_examples_gastric_bypass_variants::wfRouxEnYCmp":
     shortId: "WFL-2"
     uuid: "9f6dbd36-d2a9-577b-a67c-6b8cff572cfd"
@@ -252,8 +257,9 @@ elements:
     shortId: "OPR-34:2"
     uuid: "736797ab-375a-5f57-8868-12ff935ecabf"
   "memo_examples_gastric_bypass_variants::wfRouxEnYCmp::staplerCmp":
-    shortId: "WRK-1:1"
+    shortId: "CLN-5"
     uuid: "445dc884-1a78-5450-84b6-7047c7217d79"
+    retired: "WRK-1:1"
   "memo_examples_gastric_bypass_variants::wfRouxEnYLap":
     shortId: "WFL-3"
     uuid: "2102fada-1e2f-5698-8989-51fa362fe277"
@@ -279,8 +285,9 @@ elements:
     shortId: "OPR-34:3"
     uuid: "22f21948-0eae-542c-b9ad-e0b571acf6dd"
   "memo_examples_gastric_bypass_variants::wfRouxEnYLap::staplerLap":
-    shortId: "WRK-1:2"
+    shortId: "CLN-6"
     uuid: "7d1e6a36-244b-5219-ad2f-a5606334988f"
+    retired: "WRK-1:2"
   "memo_examples_gastric_bypass_variants::wfRouxEnYOur":
     shortId: "WFL-4"
     uuid: "6043c04e-aa40-5514-842a-7581fb728cc4"
@@ -306,8 +313,9 @@ elements:
     shortId: "OPR-34:4"
     uuid: "f8bd102c-2768-583d-93ae-9b72dcf35780"
   "memo_examples_gastric_bypass_variants::wfRouxEnYOur::staplerOur":
-    shortId: "WRK-1:3"
+    shortId: "CLN-7"
     uuid: "6902e717-d8cf-5943-955e-5c3e4f1903a9"
+    retired: "WRK-1:3"
   "memo_examples_gastric_bypass_variants_project::projectBinding":
     shortId: "PRJ-1"
     uuid: "c138a616-f09d-53fd-9b46-0edd47b60e91"
