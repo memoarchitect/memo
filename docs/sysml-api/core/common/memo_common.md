@@ -691,6 +691,11 @@ abstract use case def MemoUseCase specializes MemoElement
 
 
 
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `codes` | attribute | [`TerminologyCode`](../terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoUseCase`](memo_common.md#memousecase) |
 
 ### Inherited MEMO features
 
@@ -1313,6 +1318,7 @@ Public namespace: `memo::core::common`. Declared packages: `memo_core_common`.
         // references; identity is `@MemoIdentity`, as everywhere else.
         abstract use case def MemoUseCase specializes MemoElement {
             @MemoIdentity { :>> label = "MEMO use case"; }
+            attribute codes : TerminologyCode[0..*];
         }
 
         // General constraint foundation. Executable consistency rules and

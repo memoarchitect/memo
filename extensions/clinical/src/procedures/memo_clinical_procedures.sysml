@@ -1,8 +1,10 @@
-// Clinical procedures. A procedure is one way to treat an indication. It is not a workflow: it HAS a
-// workflow, and it also says what it treats, which anatomy it targets, how the team knows it is done,
+// Clinical procedures. A procedure is a clinical use case: what the care team sets out to do for an
+// indication, with its goal, trigger, outcome and the people who take part. It is not a workflow: it HAS
+// a workflow, and it also says what it treats, which anatomy it targets, how the team knows it is done,
 // and what is hard or could be better about it today.
 //
-//   part leakRepair : ClinicalProcedure {
+//   use case leakRepair : ClinicalProcedure {
+//       attribute :>> goalStatement = "Close a gastric leak.";
 //       ref :>> indications = gastricLeak;
 //       ref :>> targetAnatomy = stomach;
 //       ref :>> workflow = wfLeakRepair;
@@ -13,33 +15,36 @@
 // Endpoints, challenges and opportunities belong to one procedure, so they are its own parts. The
 // workflow, the indications and the anatomy are referenced: they stand on their own, and several
 // procedures can treat one indication. Each procedure has a workflow of its own, which performs the
-// steps it shares with others, so the use case it realizes and the choices it makes are one
-// procedure's.
+// steps it shares with others, so the choices it makes are one procedure's.
 //
-// A family of procedures is native specialization: an abstract `part def` that specializes
-// `ClinicalProcedure`, and a specialization or usage for each member.
+// Procedures are grouped and reused as use cases are. A specific procedure subsets the general one
+// (`use case leakRepair : ClinicalProcedure :> gastricRevision`), and a general one that others
+// specialize has no workflow of its own. What a procedure can carry out on the way is another
+// procedure it includes (`include assessPerfusion[0..1];`).
 //
 // What is not here, because something else already says it:
+//   the goal             `goalStatement`, `trigger` and `successOutcome`, on every use case
+//   who takes part       native `actor`, as in any use case
 //   how it is done       the steps of the workflow's scenarios, access and anesthesia included
 //   what can vary        a native `variation` step with one `variant` for each alternative; the
 //                        procedure's scenario performs the variant it uses
-//   the code             `codes`, on every MEMO part, in any number of code systems
+//   the code             `codes`, on every MEMO part and use case, in any number of code systems
 //   how long it takes    `expectedDuration` on the steps
-//   the use case         the workflow realizes it (`RealizesUseCase`)
-//   the system           an operational workflow refines the clinical one; a procedure names no product
+//   the system           an operational workflow refines a clinical step; a procedure names no product
 package memo_extension_clinical_procedures {
     private import Metaobjects::SemanticMetadata;
     private import ScalarValues::*;
 
     private import memo_architecture_operational_activities::*;
     private import memo_architecture_operational_workflows::*;
+    private import memo_architecture_operational_use_cases::*;
     private import memo_assurance_requirements_needs::*;
     private import memo_viewpoints_rendering::*;
     private import memo_core_common::*;
     private import memo_core_relationships::*;
     private import memo_extension_anatomy_vocabulary::*;
 
-    part def ClinicalProcedure specializes MemoPart {
+    use case def ClinicalProcedure :> ClinicalUseCase {
         @MemoIdentity { :>> label = "Clinical procedure"; }
         ref indications : ClinicalIndication[0..*];
         ref targetAnatomy : AnatomyEntity[0..*];
@@ -55,7 +60,7 @@ package memo_extension_clinical_procedures {
     }
 
     // The result that says the treatment is complete, checked by a step of the workflow. What the
-    // patient gains from it is the use case's `successOutcome`.
+    // patient gains from it is the procedure's `successOutcome`.
     part def ClinicalEndpoint specializes MemoPart {
         @MemoIdentity { :>> label = "Clinical endpoint"; }
         // How it is judged: the measurement and the value that passes.

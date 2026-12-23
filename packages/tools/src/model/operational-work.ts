@@ -86,8 +86,30 @@ export function useCasesUnder(model: MemoModelDTO, id: string) {
         .flatMap(edge => operationalConforms(model, edge.sourceId, 'UseCase') ? [model.elements[edge.sourceId]] : []);
     return [...new Map([...includedUseCases(model, id), ...kindsOfIt].map(item => [item.id, item])).values()];
 }
+const caseRelations = new WeakMap<object, ReadonlySet<string>>();
+/** The relations that lead from a use case to its workflow, such as the one a clinical procedure states: any whose ends the ontology declares so. */
+function hasWorkflowRelations(model: MemoModelDTO): ReadonlySet<string> {
+    const declared = model.registries?.relationships;
+    if (!declared) return new Set();
+    let found = caseRelations.get(declared);
+    if (!found) {
+        const index = kindsOf(model), ends = (type: string | undefined, kind: string) => !!type && kindConformsTo(type, kind, index);
+        found = new Set(declared.filter(item => ends(item.sourceEnd?.type, 'UseCase') && ends(item.targetEnd?.type, 'Workflow')).map(item => item.name));
+        caseRelations.set(declared, found);
+    }
+    return found;
+}
+/**
+ * Each workflow with a use case it carries out. The model says so on the workflow (`RealizesUseCase`), or on a use
+ * case whose kind has a workflow of its own.
+ */
+export function workflowCaseLinks(model: MemoModelDTO): { workflowId: string; useCaseId: string }[] {
+    const has = hasWorkflowRelations(model);
+    return model.relationships.flatMap(({ type, sourceId, targetId }) => type === 'realizesUseCase' ? [{ workflowId: sourceId, useCaseId: targetId }]
+        : has.has(type) ? [{ workflowId: targetId, useCaseId: sourceId }] : []);
+}
 export function workflowCases(model: MemoModelDTO, id: string) {
-    return model.relationships.filter(edge => edge.type === 'realizesUseCase' && edge.sourceId === id).map(edge => edge.targetId);
+    return [...new Set(workflowCaseLinks(model).filter(link => link.workflowId === id).map(link => link.useCaseId))];
 }
 export function wouldIncludeCycle(model: MemoModelDTO, parent: string, child: string): boolean {
     const seen = new Set<string>(); const queue = [child];

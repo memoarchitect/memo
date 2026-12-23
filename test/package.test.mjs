@@ -453,7 +453,7 @@ test('every extension carries an identity-only descriptor and its facade package
   }
   // The clinical extension is the worked example of specializing the base.
   const clinical = read('extensions', 'clinical', 'src', 'procedures', 'memo_clinical_procedures.sysml');
-  assert.match(clinical, /part def ClinicalProcedure specializes MemoPart/);
+  assert.match(clinical, /use case def ClinicalProcedure :> ClinicalUseCase/);
   // A procedure has a workflow and is not one, and a choice in it is a native variation, not a type.
   assert.doesNotMatch(clinical, /\b(?:ClinicalProcedureWorkflow|ClinicalTechnique|ProcedureOption|ProcedureVariant|InstrumentSet)\b/);
   assert.equal(existsSync(join(root, 'extensions', 'medical-products')), false);

@@ -15,20 +15,26 @@
 <rect x="28" y="164" width="1084" height="322" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
 <path d="M29 170Q29 165 35 165H1105Q1111 165 1111 170V198H29Z" fill="#e8f0fc"/>
 <text x="46" y="188" font-size="17" font-weight="700">Procedures (3)</text>
-<path data-child="ClinicalProcedure" data-parent="MemoPart" d="M214 372 L214 340 L570 340 L570 308" class="edge"/>
-<path data-child="ClinicalIndication" data-parent="MemoPart" d="M570 372 L570 340 L570 340 L570 308" class="edge"/>
-<path data-child="ClinicalEndpoint" data-parent="MemoPart" d="M926 372 L926 340 L570 340 L570 308" class="edge"/>
+<path data-child="ClinicalProcedure" data-parent="ClinicalUseCase" d="M214 372 L214 340 L392 340 L392 308" class="edge"/>
+<path data-child="ClinicalIndication" data-parent="MemoPart" d="M570 372 L570 340 L748 340 L748 308" class="edge"/>
+<path data-child="ClinicalEndpoint" data-parent="MemoPart" d="M926 372 L926 340 L748 340 L748 308" class="edge"/>
+<g data-element="ClinicalUseCase" data-reference="true" data-abstract="false"><title>Reference to ClinicalUseCase in Operational</title>
+<rect x="232" y="218" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="246" y="241" class="kind">«use case def»</text>
+<text x="246" y="267" class="name">ClinicalUseCase</text>
+<text x="246" y="290" class="parent">Reference · Operational</text>
+</g>
 <g data-element="MemoPart" data-reference="true" data-abstract="true"><title>Reference to MemoPart in Core</title>
-<rect x="410" y="218" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="424" y="241" class="kind">«abstract part def»</text>
-<text x="424" y="267" class="name">MemoPart</text>
-<text x="424" y="290" class="parent">Reference · Core</text>
+<rect x="588" y="218" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="602" y="241" class="kind">«abstract part def»</text>
+<text x="602" y="267" class="name">MemoPart</text>
+<text x="602" y="290" class="parent">Reference · Core</text>
 </g>
 <g data-element="ClinicalProcedure" data-reference="false" data-abstract="false"><title>ClinicalProcedure</title>
 <rect x="54" y="372" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="68" y="395" class="kind">«part def»</text>
+<text x="68" y="395" class="kind">«use case def»</text>
 <text x="68" y="421" class="name">ClinicalProcedure</text>
-<text x="68" y="444" class="parent">Extends: MemoPart</text>
+<text x="68" y="444" class="parent">Extends: ClinicalUseCase</text>
 </g>
 <g data-element="ClinicalIndication" data-reference="false" data-abstract="false"><title>ClinicalIndication</title>
 <rect x="410" y="372" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>

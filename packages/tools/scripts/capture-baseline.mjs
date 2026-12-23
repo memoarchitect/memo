@@ -918,6 +918,16 @@ export function capture(fixture) {
  * | 2 elements `OperativeScenario` → `ClinicalScenario`, 13 `OperativeAction` → `ClinicalStep` | They are the scenarios and steps of a `ClinicalWorkflow`. An operative scenario belongs to an operational workflow (CR-ONT-139). |
  */
 
+/**
+ * BASELINE RE-FROZEN 2026-12-23 — extension-clinical, for a clinical procedure that is a kind of clinical use case.
+ * Compared by leaf name; the violations are unchanged.
+ *
+ * | Difference | Why |
+ * | --- | --- |
+ * | −`ucPerformSleeveGastrectomy`; `laparoscopicSleeveGastrectomy` is a `use case` | One element, not two: the procedure states the goal, trigger, outcome and actors itself. |
+ * | The links to the use case name the procedure; −1 `realizesUseCase` | The procedure's `workflow` is the one link to its workflow. |
+ */
+
 if (import.meta.url === `file://${process.argv[1]}`) {
     if (!existsSync(cli)) {
         console.error(`CLI not built: ${cli}\nRun: pnpm build`);

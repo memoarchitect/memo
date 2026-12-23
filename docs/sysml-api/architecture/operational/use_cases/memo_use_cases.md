@@ -76,11 +76,12 @@ abstract use case def UseCase :> MemoUseCase, UseCases::UseCase
 
 ### Inherited MEMO features
 
-??? info "Show 1 inherited features"
+??? info "Show 2 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoUseCase`](../../../core/common/memo_common.md#memousecase) |
 
 
 
@@ -105,11 +106,12 @@ use case def ClinicalUseCase :> UseCase
 
 ### Inherited MEMO features
 
-??? info "Show 10 inherited features"
+??? info "Show 11 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoUseCase`](../../../core/common/memo_common.md#memousecase) |
     | `goalStatement` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
     | `trigger` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
     | `preCondition` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
@@ -143,11 +145,12 @@ use case def OperationalUseCase :> UseCase
 
 ### Inherited MEMO features
 
-??? info "Show 10 inherited features"
+??? info "Show 11 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoUseCase`](../../../core/common/memo_common.md#memousecase) |
     | `goalStatement` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
     | `trigger` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
     | `preCondition` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |

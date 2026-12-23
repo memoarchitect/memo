@@ -59,11 +59,23 @@ package memo_examples_gastric_bypass_variants {
     }
 
     // ── Tier 1: the clinical workflow ───────────────────────────
-    use case ucRouxEnY : ClinicalUseCase {
+    // The procedure is the use case. It says what the team sets out to do, what is treated, on which
+    // anatomy, and how the team knows it is done. The workflow says how.
+    part severeObesity : ClinicalIndication {
+        @MemoIdentity { :>> label = "Severe obesity"; }
+    }
+    use case rouxEnYGastricBypass : ClinicalProcedure {
         attribute :>> useCaseKind = UseCaseKind::care;
-        @MemoIdentity { :>> label = "Perform Roux-en-Y gastric bypass"; }
+        @MemoIdentity { :>> label = "Roux-en-Y gastric bypass"; }
         attribute :>> goalStatement = "Create the gastric pouch and its anastomosis and confirm that it does not leak, whatever the platform.";
         subject :>> supportingSystem = surgicalTeam;
+        ref :>> indications = severeObesity;
+        ref :>> targetAnatomy = (stomach, jejunum);
+        ref :>> workflow = wfRouxEnY;
+        part leakTight : ClinicalEndpoint :> endpoints {
+            @MemoIdentity { :>> label = "Leak-tight anastomosis"; }
+            attribute :>> criterion = "no leak on the leak test";
+        }
     }
     part wfRouxEnY : ClinicalWorkflow {
         @MemoIdentity { :>> label = "Clinical workflow: Roux-en-Y gastric bypass"; }
@@ -98,23 +110,6 @@ package memo_examples_gastric_bypass_variants {
                 @MemoIdentity { :>> label = "Convert to open"; }
                 ref :>> targets = stomach;
             }
-        }
-    }
-    connection : RealizesUseCase connect wfRouxEnY to ucRouxEnY;
-
-    // The procedure has the workflow. It says what the workflow does not: what is treated, on which
-    // anatomy, and how the team knows it is done.
-    part severeObesity : ClinicalIndication {
-        @MemoIdentity { :>> label = "Severe obesity"; }
-    }
-    part rouxEnYGastricBypass : ClinicalProcedure {
-        @MemoIdentity { :>> label = "Roux-en-Y gastric bypass"; }
-        ref :>> indications = severeObesity;
-        ref :>> targetAnatomy = (stomach, jejunum);
-        ref :>> workflow = wfRouxEnY;
-        part leakTight : ClinicalEndpoint :> endpoints {
-            @MemoIdentity { :>> label = "Leak-tight anastomosis"; }
-            attribute :>> criterion = "no leak on the leak test";
         }
     }
     connection : ClinicalChecksEndpoint connect wfRouxEnY.scNominal.performLeakTest to rouxEnYGastricBypass.leakTight;

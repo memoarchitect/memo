@@ -289,6 +289,7 @@ package memo_core_common {
     // references; identity is `@MemoIdentity`, as everywhere else.
     abstract use case def MemoUseCase specializes MemoElement {
         @MemoIdentity { :>> label = "MEMO use case"; }
+        attribute codes : TerminologyCode[0..*];
     }
 
     // General constraint foundation. Executable consistency rules and

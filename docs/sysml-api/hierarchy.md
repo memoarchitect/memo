@@ -124,6 +124,12 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Extensions: Clinical | [`ClinicalCatheter`](extensions/clinical/src/instruments/memo_clinical_instruments.md#clinicalcatheter) |
 | Extensions: Clinical | [`ClinicalStapler`](extensions/clinical/src/instruments/memo_clinical_instruments.md#clinicalstapler) |
 
+## ClinicalUseCase
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Extensions: Clinical | [`ClinicalProcedure`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalprocedure) |
+
 ## Connections::BinaryConnection
 
 | Layer or area | Direct specialization |
@@ -680,7 +686,6 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Extensions: Clinical | [`ClinicalEndpoint`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalendpoint) |
 | Extensions: Clinical | [`ClinicalIndication`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalindication) |
 | Extensions: Clinical | [`ClinicalInsight`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalinsight) (abstract) |
-| Extensions: Clinical | [`ClinicalProcedure`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalprocedure) |
 | Extensions: Anatomy | [`AnatomyEntity`](extensions/anatomy/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) (abstract) |
 | Extensions: Anatomy | [`AnatomySelector`](extensions/anatomy/src/selector/memo_extension_anatomy_selector.md#anatomyselector) |
 

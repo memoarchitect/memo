@@ -124,8 +124,8 @@
       {
         "id": "memo_examples_surgical_closure_workflow::laparoscopicSleeveGastrectomy",
         "kind": "ClinicalProcedure",
-        "construct": "part",
-        "layer": "core",
+        "construct": "use case",
+        "layer": "operational",
         "package": "memo_examples_surgical_closure_workflow"
       },
       {
@@ -161,13 +161,6 @@
         "kind": "System",
         "construct": "part",
         "layer": "logical",
-        "package": "memo_examples_surgical_closure_workflow"
-      },
-      {
-        "id": "memo_examples_surgical_closure_workflow::ucPerformSleeveGastrectomy",
-        "kind": "ClinicalUseCase",
-        "construct": "use case",
-        "layer": "operational",
         "package": "memo_examples_surgical_closure_workflow"
       },
       {
@@ -332,12 +325,12 @@
       {
         "type": "dependency",
         "sourceId": "memo_examples_surgical_closure_workflow::wfSleeveGastrectomy::scNominalSleeveProcedure",
-        "targetId": "memo_examples_surgical_closure_workflow::ucPerformSleeveGastrectomy"
+        "targetId": "memo_examples_surgical_closure_workflow::laparoscopicSleeveGastrectomy"
       },
       {
         "type": "dependency",
         "sourceId": "memo_examples_surgical_closure_workflow::wfSleeveGastrectomy::scStapleLineBleeding",
-        "targetId": "memo_examples_surgical_closure_workflow::ucPerformSleeveGastrectomy"
+        "targetId": "memo_examples_surgical_closure_workflow::laparoscopicSleeveGastrectomy"
       },
       {
         "type": "heldBy",
@@ -347,22 +340,22 @@
       {
         "type": "motivates",
         "sourceId": "memo_examples_surgical_closure_workflow::needControlledGastricResection",
-        "targetId": "memo_examples_surgical_closure_workflow::ucPerformSleeveGastrectomy"
+        "targetId": "memo_examples_surgical_closure_workflow::laparoscopicSleeveGastrectomy"
       },
       {
         "type": "participatesIn",
         "sourceId": "memo_examples_surgical_closure_workflow::anesthetist",
-        "targetId": "memo_examples_surgical_closure_workflow::ucPerformSleeveGastrectomy"
+        "targetId": "memo_examples_surgical_closure_workflow::laparoscopicSleeveGastrectomy"
       },
       {
         "type": "participatesIn",
         "sourceId": "memo_examples_surgical_closure_workflow::bariatricSurgeon",
-        "targetId": "memo_examples_surgical_closure_workflow::ucPerformSleeveGastrectomy"
+        "targetId": "memo_examples_surgical_closure_workflow::laparoscopicSleeveGastrectomy"
       },
       {
         "type": "participatesIn",
         "sourceId": "memo_examples_surgical_closure_workflow::scrubNurse",
-        "targetId": "memo_examples_surgical_closure_workflow::ucPerformSleeveGastrectomy"
+        "targetId": "memo_examples_surgical_closure_workflow::laparoscopicSleeveGastrectomy"
       },
       {
         "type": "performs",
@@ -402,17 +395,12 @@
       {
         "type": "realizes",
         "sourceId": "memo_examples_surgical_closure_workflow::wfSleeveGastrectomy::scNominalSleeveProcedure",
-        "targetId": "memo_examples_surgical_closure_workflow::ucPerformSleeveGastrectomy"
+        "targetId": "memo_examples_surgical_closure_workflow::laparoscopicSleeveGastrectomy"
       },
       {
         "type": "realizes",
         "sourceId": "memo_examples_surgical_closure_workflow::wfSleeveGastrectomy::scStapleLineBleeding",
-        "targetId": "memo_examples_surgical_closure_workflow::ucPerformSleeveGastrectomy"
-      },
-      {
-        "type": "realizesUseCase",
-        "sourceId": "memo_examples_surgical_closure_workflow::wfSleeveGastrectomy",
-        "targetId": "memo_examples_surgical_closure_workflow::ucPerformSleeveGastrectomy"
+        "targetId": "memo_examples_surgical_closure_workflow::laparoscopicSleeveGastrectomy"
       },
       {
         "type": "succession",
@@ -507,7 +495,6 @@
       "ClinicalProcedure": 1,
       "ClinicalScenario": 2,
       "ClinicalStep": 13,
-      "ClinicalUseCase": 1,
       "ClinicalWorkflow": 1,
       "MemoOperationalFlowView": 1,
       "ModelMethodBinding": 1,
@@ -518,7 +505,7 @@
       "ValidationCase": 3
     },
     "layerCounts": {
-      "core": 3,
+      "core": 2,
       "logical": 1,
       "methodology": 1,
       "operational": 21,
@@ -534,7 +521,7 @@
   },
   "errors": [],
   "summary": {
-    "elements": 35,
+    "elements": 34,
     "completeness": 100
   }
 }

@@ -37,7 +37,7 @@ one is at.
 | | Level 1: Clinical Procedures | Level 2: black box |
 | --- | --- | --- |
 | Question | What must happen to the patient? | Who and what does it, with what, how long, at what cost? |
-| Use case and workflow | `ClinicalUseCase`, `ClinicalWorkflow` | `OperationalUseCase`, `OperationalWorkflow` |
+| Use case and workflow | `ClinicalUseCase` or, with the Clinical extension, `ClinicalProcedure`; `ClinicalWorkflow` | `OperationalUseCase`, `OperationalWorkflow` |
 | Scenario and step | `ClinicalScenario`, `ClinicalStep` | `OperativeScenario`, `OperativeAction` |
 | Subject | An `OperationalEntity`: the care team, the setting | A `System` or `SystemOfSystems`: one variant of a platform |
 | Names a product? | Never | Yes, the variant's |

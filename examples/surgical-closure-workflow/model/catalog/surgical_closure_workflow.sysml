@@ -39,9 +39,12 @@ package memo_examples_surgical_closure_workflow {
         doc /* The surgical team needs to perform gastric resection with controlled anatomy, haemostasis, and a checked staple line. */
     }
     // --8<-- [start:use-case]
-    use case ucPerformSleeveGastrectomy : ClinicalUseCase {
+    part severeObesity : ClinicalIndication {
+        @MemoIdentity { :>> label = "Severe obesity"; }
+    }
+    use case laparoscopicSleeveGastrectomy : ClinicalProcedure {
         attribute :>> useCaseKind = UseCaseKind::care;
-        @MemoIdentity { :>> providedId = "LSG-UC-001"; :>> label = "Perform laparoscopic sleeve gastrectomy"; }
+        @MemoIdentity { :>> providedId = "LSG-UC-001"; :>> label = "Laparoscopic sleeve gastrectomy"; }
         attribute :>> goalStatement = "Complete the planned laparoscopic sleeve gastrectomy and transfer the patient with the staple line assessed.";
         attribute :>> trigger = "patient prepared and surgical time-out complete";
         attribute :>> successOutcome = "gastric sleeve created, haemostasis and integrity assessed, patient handed over";
@@ -51,9 +54,15 @@ package memo_examples_surgical_closure_workflow {
         actor bariatricSurgeonInitiator = bariatricSurgeon;
         actor scrubNurseActor = scrubNurse;
         actor anesthetistActor = anesthetist;
+        ref :>> indications = severeObesity;
+        ref :>> workflow = wfSleeveGastrectomy;
+        part intactStapleLine : ClinicalEndpoint :> endpoints {
+            @MemoIdentity { :>> label = "Intact staple line"; }
+            attribute :>> criterion = "no bleeding and no leak along the staple line";
+        }
     }
     // --8<-- [end:use-case]
-    connection : Motivates connect needControlledGastricResection to ucPerformSleeveGastrectomy;
+    connection : Motivates connect needControlledGastricResection to laparoscopicSleeveGastrectomy;
 
     // ── Procedure workflow ──────────────────────────────────────
     action actTimeOutAndPosition : ClinicalStep { @MemoIdentity { :>> providedId = "LSG-ACT-001"; :>> label = "Confirm time out and position"; } }
@@ -84,21 +93,7 @@ package memo_examples_surgical_closure_workflow {
     action actExtractSpecimenAndClose : ClinicalStep { @MemoIdentity { :>> providedId = "LSG-ACT-006"; :>> label = "Extract specimen and close ports"; } }
     action actHandover : ClinicalStep { @MemoIdentity { :>> providedId = "LSG-ACT-007"; :>> label = "Complete postoperative handover"; } }
 
-    // --8<-- [start:procedure]
-    part severeObesity : ClinicalIndication {
-        @MemoIdentity { :>> label = "Severe obesity"; }
-    }
-    part laparoscopicSleeveGastrectomy : ClinicalProcedure {
-        @MemoIdentity { :>> label = "Laparoscopic sleeve gastrectomy"; }
-        ref :>> indications = severeObesity;
-        ref :>> workflow = wfSleeveGastrectomy;
-        part intactStapleLine : ClinicalEndpoint :> endpoints {
-            @MemoIdentity { :>> label = "Intact staple line"; }
-            attribute :>> criterion = "no bleeding and no leak along the staple line";
-        }
-    }
     connection : ClinicalChecksEndpoint connect actAssessStapleLine to laparoscopicSleeveGastrectomy.intactStapleLine;
-    // --8<-- [end:procedure]
 
     // --8<-- [start:workflow]
     part wfSleeveGastrectomy : ClinicalWorkflow {
@@ -139,10 +134,9 @@ package memo_examples_surgical_closure_workflow {
 
     // ── Scenario paths, each with its own activity/action flow ──
     // --8<-- [start:refines]
-    #refinement dependency wfSleeveGastrectomy::scNominalSleeveProcedure to ucPerformSleeveGastrectomy;
-    #refinement dependency wfSleeveGastrectomy::scStapleLineBleeding to ucPerformSleeveGastrectomy;
+    #refinement dependency wfSleeveGastrectomy::scNominalSleeveProcedure to laparoscopicSleeveGastrectomy;
+    #refinement dependency wfSleeveGastrectomy::scStapleLineBleeding to laparoscopicSleeveGastrectomy;
 
-    connection : RealizesUseCase connect wfSleeveGastrectomy to ucPerformSleeveGastrectomy;
     // --8<-- [end:refines]
 
 

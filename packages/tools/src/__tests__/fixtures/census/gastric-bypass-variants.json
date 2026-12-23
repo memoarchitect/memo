@@ -2,16 +2,16 @@
   "project": "gastric-bypass-variants",
   "totals": {
     "files": 8,
-    "elements": 85,
+    "elements": 84,
     "definitions": 6,
-    "relationships": 144,
+    "relationships": 143,
     "packages": 8,
     "parseErrors": 0,
     "builderFindings": 0
   },
   "files": {
     "model/catalog/gastric_bypass_variants.sysml": {
-      "elements": 78,
+      "elements": 77,
       "definitions": 6,
       "kinds": {
         "ActionUsage": 4,
@@ -22,7 +22,6 @@
         "ClinicalScenario": 2,
         "ClinicalStapler": 3,
         "ClinicalStep": 5,
-        "ClinicalUseCase": 1,
         "ClinicalWorkflow": 1,
         "ConvertToOpenSurgery": 3,
         "CreateGastricPouch": 3,
@@ -42,7 +41,7 @@
         "SystemFunction": 3,
         "User": 3
       },
-      "relationships": 144,
+      "relationships": 143,
       "relationshipTypes": {
         "actsOn": 10,
         "allocatedTo": 3,
@@ -55,7 +54,7 @@
         "hasSubject": 7,
         "performs": 19,
         "realizes": 15,
-        "realizesUseCase": 4,
+        "realizesUseCase": 3,
         "subsets": 3,
         "succession": 14,
         "uses": 6,

@@ -26,7 +26,7 @@ package clinical_procedure_model {
     private import memo::*;
     public import memo_extension_clinical::*;
 
-    part closure : ClinicalProcedure;
+    use case closure : ClinicalProcedure;
 }
 ```
 

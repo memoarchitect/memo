@@ -1,5 +1,5 @@
 {
-  "ClinicalProcedure": "One way to treat an indication. It has a clinical workflow, and states its indications, target anatomy, endpoints, challenges and opportunities. It names no product.",
+  "ClinicalProcedure": "One way to treat an indication: a clinical use case that has a clinical workflow and states its indications, target anatomy, endpoints, challenges and opportunities. It names no product.",
   "ClinicalIndication": "The condition that is the reason for a procedure. The coded diagnosis goes in `codes`.",
   "ClinicalInstrument": "A passive thing a step uses. Specialize it for each type of instrument.",
   "ClinicalCatheter": "A tube placed in a vessel, duct or cavity.",

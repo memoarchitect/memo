@@ -47,7 +47,8 @@ const SEED = `package seeded_procedure {
     part seedStapler : SeedPoweredStapler;
     part seedProduct : SeedProductSystem;
     part seedCondition : ClinicalIndication;
-    part seedProcedure : ClinicalProcedure {
+    use case seedGeneral : ClinicalProcedure;
+    use case seedProcedure : ClinicalProcedure :> seedGeneral {
         ref :>> indications = seedCondition;
         ref :>> targetAnatomy = stomach;
         ref :>> workflow = wfSeedOwn;

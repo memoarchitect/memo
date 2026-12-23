@@ -58,7 +58,7 @@
 The [SysML reference](../../sysml-api/index.md) lists each definition’s direct and inherited features, including its parent types.
 <!-- element-reference:end -->
 
-Use the Clinical extension to describe a procedure: one way to treat an indication. Use cases, workflows, steps, participants and resources already belong to the base Operational layer. The extension adds `ClinicalProcedure`, which has a clinical workflow and says what the workflow alone does not: the indication, the target anatomy, the endpoint, and what is hard or could be better today. It imports Anatomy, so that a procedure and its steps can refer to anatomical structures.
+Use the Clinical extension to describe a procedure: one way to treat an indication. Use cases, workflows, steps, participants and resources already belong to the base Operational layer. The extension adds `ClinicalProcedure`, a kind of clinical use case. It has a clinical workflow, and says what a use case alone does not: the indication, the target anatomy, the endpoint, and what is hard or could be better today. It imports Anatomy, so that a procedure and its steps can refer to anatomical structures.
 
 ## Import the extension
 
@@ -66,10 +66,12 @@ Use the public package `memo_extension_clinical`. Its source is in `extensions/c
 
 ## Describe the procedure
 
-A procedure is not a workflow. It *has* one. Declare a `ClinicalProcedure` and fill in what you know.
+A procedure is a use case: one element, with one name. It is not a workflow. It *has* one. Declare a `use case` typed by `ClinicalProcedure` and fill in what you know.
 
 | Question | Write |
 | --- | --- |
+| What does the team set out to do? | `goalStatement`, `trigger` and `successOutcome`, as in every use case |
+| Who takes part? | native `actor` |
 | What does it treat? | `indications`, each a `ClinicalIndication` |
 | Where in the body? | `targetAnatomy`, parts typed by your anatomy library |
 | How is it done? | `workflow`, a `ClinicalWorkflow` |
@@ -79,7 +81,8 @@ A procedure is not a workflow. It *has* one. Declare a `ClinicalProcedure` and f
 ```sysml
 part reflux : ClinicalIndication;
 
-part assessment : ClinicalProcedure {
+use case assessment : ClinicalProcedure {
+    attribute :>> goalStatement = "Find out whether acid reaches the esophagus.";
     ref :>> indications = reflux;
     ref :>> targetAnatomy = stomach;
     ref :>> workflow = wfAssessment;
@@ -89,13 +92,15 @@ part assessment : ClinicalProcedure {
 }
 ```
 
-Procedure and diagnosis codes go in `codes`, which every MEMO part has. Access and anesthesia are steps of the workflow. The use case is the one the workflow realizes.
+Procedure and diagnosis codes go in `codes`, which every MEMO part and use case has. Access and anesthesia are steps of the workflow. The `workflow` reference is the only link between a procedure and its workflow: do not add a `RealizesUseCase` connection.
 
 A challenge or an opportunity can lead to a need with `ClinicalLeadsToNeed`. The need then leads to requirements in the usual way.
 
 ## Reuse steps by composition
 
-Procedures often share most of their steps. Write the shared steps once, in a `ClinicalWorkflow`. Give each procedure a workflow of its own whose scenario performs them with native `perform`, and add only what differs. Do not copy the steps, and do not specialize one procedure from another.
+Procedures often share most of their steps. Write the shared steps once, in a `ClinicalWorkflow`. Give each procedure a workflow of its own whose scenario performs them with native `perform`, and add only what differs. Do not copy the steps.
+
+Group procedures as use cases are grouped: `use case assessment : ClinicalProcedure :> refluxProcedures` is a kind of `refluxProcedures`, which needs no workflow of its own. A procedure that is sometimes carried out during another is included by it, with `include`.
 
 ```sysml
 part shared : ClinicalWorkflow {

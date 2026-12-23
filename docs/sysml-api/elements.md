@@ -548,7 +548,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`ClinicalInsight`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalinsight) (abstract) | Abstract parent for what is said about a procedure as it is practised today. | `part def` |
 | [`ClinicalInstrument`](extensions/clinical/src/instruments/memo_clinical_instruments.md#clinicalinstrument) | A passive thing a step uses. Specialize it for each type of instrument. | `part def` |
 | [`ClinicalOpportunity`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalopportunity) | Something about the procedure that could be better than it is today. | `part def` |
-| [`ClinicalProcedure`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalprocedure) | One way to treat an indication. It has a clinical workflow, and states its indications, target anatomy, endpoints, challenges and opportunities. It names no product. | `part def` |
+| [`ClinicalProcedure`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalprocedure) | One way to treat an indication: a clinical use case that has a clinical workflow and states its indications, target anatomy, endpoints, challenges and opportunities. It names no product. | `use case def` |
 | [`ClinicalStapler`](extensions/clinical/src/instruments/memo_clinical_instruments.md#clinicalstapler) | An instrument that joins or closes tissue with staples. | `part def` |
 
 
