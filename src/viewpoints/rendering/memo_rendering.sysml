@@ -720,6 +720,7 @@ package memo_viewpoints_rendering {
     part kindDetectionMethodRendering : KindRendering { :>> kindName = "DetectionMethod"; :>> kindColor = "#E73F3E"; }
     part kindRiskControlMeasureRendering : KindRendering { :>> kindName = "RiskControlMeasure"; :>> kindColor = "#D1262C"; }
     // Cybersecurity
+    part kindSecurityAssessmentScopeRendering : KindRendering { :>> kindName = "SecurityAssessmentScope"; :>> kindColor = "#904EF4"; }
     part kindCybersecurityAssetRendering : KindRendering { :>> kindName = "CybersecurityAsset"; :>> kindColor = "#904EF4"; }
     part kindAttackSurfaceRendering : KindRendering { :>> kindName = "AttackSurface"; :>> kindColor = "#904EF4"; }
     part kindAttackTechniqueRendering : KindRendering { :>> kindName = "AttackTechnique"; :>> kindColor = "#904EF4"; }

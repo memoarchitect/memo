@@ -30,8 +30,33 @@ package memo_assurance_cybersecurity {
         attribute safetyRelevant : Boolean;
         attribute assetOwner : String;
         attribute classification : String;
+        attribute informationDomain : InformationDomainKind[0..1];
         // The architecture elements that store, process or are this asset.
         ref holder : MemoPart[0..*];
+        // The items this asset stands for, where it is information: the same
+        // items the flows between ports carry.
+        ref protectedItem : MemoItem[0..*];
+    }
+
+    // What the information is for, which decides who may read or change it.
+    // Carrier information is what a protocol adds to move the rest.
+    enum def InformationDomainKind {
+        enum application;
+        enum security;
+        enum maintenance;
+        enum carrier;
+    }
+
+    // Where one assessment draws its line. The architecture is not marked, so
+    // two assessments of the same system can draw it differently. An assessed
+    // unit is judged as a whole: what is inside it is not an entry point of its
+    // own. Everything not inside the assessed system is outside; an element
+    // that is modeled inside it but not assessed is named in `outsideElement`.
+    part def SecurityAssessmentScope specializes MemoPart {
+        @MemoIdentity { :>> label = "Security assessment scope"; }
+        ref assessedSystem : MemoPart[1..*];
+        ref assessedUnit : MemoPart[0..*];
+        ref outsideElement : MemoPart[0..*];
     }
 
     part def AttackSurface specializes MemoPart {
@@ -40,11 +65,19 @@ package memo_assurance_cybersecurity {
         attribute exposureLevel : String;
         attribute reachableFrom : String;
         attribute authenticationExpected : Boolean;
+        // Left unset while not known: unset is not the same as no.
+        attribute wireless : Boolean[0..1];
+        attribute encrypted : Boolean[0..1];
+        // The ports or interfaces of the architecture this entry point is.
+        ref exposedElement : MemoElement[0..*];
     }
 
     part def Threat specializes RiskDriver {
         @MemoIdentity { :>> label = "Threat"; }
-        attribute threatCategory : ThreatCategoryKind;
+        // The STRIDE categories, and the two MEMO adds to them. One threat can
+        // be in several: unsigned firmware is tampering, and elevation of
+        // privilege when it then runs with more rights.
+        attribute threatCategory : ThreatCategoryKind[1..*];
         attribute attackVector : String;
         attribute threatSource : String;
         attribute precondition : String;
@@ -92,6 +125,13 @@ package memo_assurance_cybersecurity {
         attribute securityMechanism : String;
         attribute verificationExpectation : String;
         attribute hardeningScope : String;
+        // The control of a published catalog this mitigation corresponds to:
+        // the catalog with its edition, and the identifiers in it.
+        attribute controlCatalog : String[0..1];
+        attribute controlReference : String[0..*];
+        // The elements this mitigation protects. The element that carries it
+        // out is linked by `ControlImplementedBy`, and is often another one.
+        ref protectedElement : MemoPart[0..*];
     }
 
     requirement def SecurityRequirement :> Requirement {
@@ -235,7 +275,7 @@ package memo_assurance_cybersecurity {
     verification def SecurityAssessmentCase :> VerificationCase {
         @MemoIdentity { :>> label = "Security assessment case"; }
         attribute assessmentMethod : SecurityAssessmentMethodKind;
-        attribute assessmentScope : String;
+        ref assessmentScope : SecurityAssessmentScope[0..1];
         attribute toolName : String;
         attribute toolVersion : String;
     }

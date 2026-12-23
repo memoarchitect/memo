@@ -229,6 +229,9 @@ package memo_architecture_implementation_software_structure {
         attribute licenseExpression : String;
         attribute checksum : String;
         attribute packageUrl : String;
+        // The Common Platform Enumeration name, which vulnerability databases
+        // are searched by.
+        attribute cpe : String[0..1];
         attribute bomReference : String;
         ref inventoriedElement : SoftwareElement[0..1];
     }
