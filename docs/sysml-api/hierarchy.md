@@ -986,6 +986,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Layer or area | Direct specialization |
 | --- | --- |
 | Architecture: Implementation | [`HardwareAssembly`](architecture/implementation/hardware/common/memo_hardware_common.md#hardwareassembly) |
+| Architecture: Implementation | [`HardwareSystem`](architecture/implementation/hardware/common/memo_hardware_common.md#hardwaresystem) |
 | Architecture: Implementation | [`PhysicalSubassembly`](architecture/implementation/hardware/common/memo_hardware_common.md#physicalsubassembly) |
 
 ## PhysicalComponent

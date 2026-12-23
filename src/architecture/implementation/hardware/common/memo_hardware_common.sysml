@@ -40,6 +40,12 @@ package memo_architecture_implementation_hardware_common {
     part def HardwareAssembly specializes PhysicalAssembly {
         @MemoIdentity { :>> label = "Hardware assembly"; }
     }
+    // The top of one system's hardware tree, as SoftwareSystem is of its software.
+    // The system itself is defined once, in the logical architecture, and is joined
+    // to this part by RealizedBy.
+    part def HardwareSystem specializes PhysicalAssembly {
+        @MemoIdentity { :>> label = "Hardware system"; }
+    }
 
     part def PhysicalComponent specializes PhysicalElement {
         @MemoIdentity { :>> label = "Physical component"; }

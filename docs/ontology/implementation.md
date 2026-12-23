@@ -72,6 +72,7 @@
 | [`PhysicalElement`](#physicalelement) | The abstract family for physical implementation elements. | [API](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#physicalelement) |
 | [`PhysicalAssembly`](#physicalassembly) | Parts built and assessed as a unit, with unit-level protection and reliability properties. | [API](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#physicalassembly) |
 | [`PhysicalSubassembly`](#physicalsubassembly) | A physical assembly forming part of a larger assembly. | [API](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#physicalsubassembly) |
+| [`HardwareSystem`](#hardwaresystem) | The top-level hardware item containing one system's hardware. | [API](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#hardwaresystem) |
 | [`HardwareAssembly`](#hardwareassembly) | A physical assembly classified as hardware. | [API](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#hardwareassembly) |
 | [`PhysicalComponent`](#physicalcomponent) | A physical implementation component carrying material and patient-contact information. | [API](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#physicalcomponent) |
 | [`HardwareComponent`](#hardwarecomponent) | A general hardware component, specialized further when a more specific physical role applies. | [API](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#hardwarecomponent) |
@@ -362,7 +363,18 @@ part def ReviewedSoupModule specializes OTSSoftwareModule { attribute legalRevie
 
 <a id="hardwareassembly"></a>
 
+<a id="hardwaresystem"></a>
+
 The physical structure describes the units and components built into the product. `PhysicalElement` is its abstract base. Use `PhysicalAssembly` when recording unit-level properties such as protection and reliability. `PhysicalSubassembly` describes an assembly within a larger unit, and `HardwareAssembly` provides the hardware-specific classification.
+
+`HardwareSystem` is the top hardware item of one system, as `SoftwareSystem` is for its software. Define the system once, in the logical architecture, and join it to its hardware system and software system with `RealizedBy`:
+
+```sysml
+part pumpHardware : HardwareSystem {
+    part controlBoard : HardwareAssembly;
+}
+allocation : RealizedBy allocate pumpSystem to pumpHardware;
+```
 
 <a id="physicalcomponent"></a>
 

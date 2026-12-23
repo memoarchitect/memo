@@ -113,6 +113,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`FluidicComponent`](architecture/implementation/hardware/fluidic/memo_hardware_fluidic.md#fluidiccomponent) | A component handling fluid movement or containment. | `part def` |
 | [`HardwareAssembly`](architecture/implementation/hardware/common/memo_hardware_common.md#hardwareassembly) | A physical assembly classified as hardware. | `part def` |
 | [`HardwareComponent`](architecture/implementation/hardware/common/memo_hardware_common.md#hardwarecomponent) | A general hardware component, specialized further when a more specific physical role applies. | `part def` |
+| [`HardwareSystem`](architecture/implementation/hardware/common/memo_hardware_common.md#hardwaresystem) | The top-level hardware item containing one system's hardware. | `part def` |
 | [`InteractionFlow`](architecture/implementation/ui/memo_ui.md#interactionflow) | A reusable ordered interaction sequence associated with a use case. | `action def` |
 | [`InterfaceItem`](architecture/implementation/software/interfaces/memo_software_interfaces.md#interfaceitem) | Reusable boundary content with classification and command-related properties. | `item def` |
 | [`MechanicalPart`](architecture/implementation/hardware/mechanical/memo_hardware_mechanical.md#mechanicalpart) | A component providing mechanical structure or function. | `part def` |
