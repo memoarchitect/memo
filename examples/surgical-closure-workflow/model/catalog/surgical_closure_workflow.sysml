@@ -45,7 +45,7 @@ package memo_examples_surgical_closure_workflow {
     use case laparoscopicSleeveGastrectomy : ClinicalProcedure {
         attribute :>> useCaseKind = UseCaseKind::care;
         @MemoIdentity { :>> providedId = "LSG-UC-001"; :>> label = "Laparoscopic sleeve gastrectomy"; }
-        attribute :>> goalStatement = "Complete the planned laparoscopic sleeve gastrectomy and transfer the patient with the staple line assessed.";
+        attribute :>> useCaseStatement = "Complete the planned laparoscopic sleeve gastrectomy and transfer the patient with the staple line assessed.";
         attribute :>> trigger = "patient prepared and surgical time-out complete";
         attribute :>> successOutcome = "gastric sleeve created, haemostasis and integrity assessed, patient handed over";
         attribute :>> failureOutcome = "uncontrolled bleeding, suspected staple-line issue, or conversion/escalation";

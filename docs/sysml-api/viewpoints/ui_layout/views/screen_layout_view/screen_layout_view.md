@@ -56,7 +56,7 @@ view def MemoScreenLayoutView :> MemoDiagramView
     | `dataSourceDescription` | attribute | `String` | `1` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions.md#memoview) |
     | `viewpointDefinition` | ref | [`MemoViewpoint`](../../../definitions/memo_viewpoint_definitions.md#memoviewpoint) | `1..*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions.md#memoview) |
     | `group` | attribute | `String` | `1` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions.md#memoview) |
-    | `subjectElement` | ref | [`MemoPart`](../../../../core/common/memo_common.md#memopart) | `*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions.md#memoview) |
+    | `subjectElement` | ref | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) | `*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions.md#memoview) |
     | `exposesElement` | ref | [`MemoPart`](../../../../core/common/memo_common.md#memopart) | `*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions.md#memoview) |
     | `exposesRelationship` | ref | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) | `*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions.md#memoview) |
     | `selectionQuery` | part | [`ViewSelectionQuery`](../../../definitions/memo_viewpoint_definitions.md#viewselectionquery) | `*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions.md#memoview) |

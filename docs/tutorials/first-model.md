@@ -76,7 +76,7 @@ Add this snippet above the closing `}`.
 ```sysml
     use case keepTemperatureSafe : ClinicalUseCase {
         attribute :>> useCaseKind = UseCaseKind::care;
-        attribute :>> goalStatement = "Keep the monitored patient's temperature within a safe range.";
+        attribute :>> useCaseStatement = "Keep the monitored patient's temperature within a safe range.";
         subject supportingSystem;
         actor clinicianActor = clinician;
     }
@@ -242,7 +242,7 @@ package temperature_alarm {
 
     use case keepTemperatureSafe : ClinicalUseCase {
         attribute :>> useCaseKind = UseCaseKind::care;
-        attribute :>> goalStatement = "Keep the monitored patient's temperature within a safe range.";
+        attribute :>> useCaseStatement = "Keep the monitored patient's temperature within a safe range.";
         subject supportingSystem;
         actor clinicianActor = clinician;
     }

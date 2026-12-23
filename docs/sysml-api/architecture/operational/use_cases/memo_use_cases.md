@@ -64,7 +64,7 @@ abstract use case def UseCase :> MemoUseCase, UseCases::UseCase
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `goalStatement` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
+| `useCaseStatement` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
 | `trigger` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
 | `preCondition` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
 | `successOutcome` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
@@ -112,7 +112,7 @@ use case def ClinicalUseCase :> UseCase
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoUseCase`](../../../core/common/memo_common.md#memousecase) |
-    | `goalStatement` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
+    | `useCaseStatement` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
     | `trigger` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
     | `preCondition` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
     | `successOutcome` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
@@ -151,7 +151,7 @@ use case def OperationalUseCase :> UseCase
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoUseCase`](../../../core/common/memo_common.md#memousecase) |
-    | `goalStatement` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
+    | `useCaseStatement` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
     | `trigger` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
     | `preCondition` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
     | `successOutcome` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
@@ -293,7 +293,7 @@ Public namespace: `memo::architecture::operational::use_cases`. Declared package
         abstract use case def UseCase :> MemoUseCase, UseCases::UseCase {
             @MemoIdentity { :>> label = "Use case"; }
             // What the use case achieves, in one sentence.
-            attribute goalStatement : String;
+            attribute useCaseStatement : String;
             attribute trigger : String;
             attribute preCondition : String;
             attribute successOutcome : String;

@@ -69,7 +69,7 @@ view def SystemContextView :> MemoContextView
     | `diagramKind` | attribute | [`MemoDiagramKind`](../../../../core/enumerations/memo_enumerations.md#memodiagramkind) | `0..1` | `MemoDiagramKind::'context'` | [`MemoContextView`](../../../definitions/memo_viewpoint_definitions.md#memocontextview) |
     | `viewKind` | attribute | [`DiagramViewKind`](../../../../core/enumerations/memo_enumerations.md#diagramviewkind) | `1` | `DiagramViewKind::general` | [`MemoContextView`](../../../definitions/memo_viewpoint_definitions.md#memocontextview) |
     | `presentationKind` | attribute | [`PresentationKind`](../../../../core/enumerations/memo_enumerations.md#presentationkind) | `*` | `PresentationKind::contextDiagram` | [`MemoContextView`](../../../definitions/memo_viewpoint_definitions.md#memocontextview) |
-    | `subjectElement` | ref | [`MemoPart`](../../../../core/common/memo_common.md#memopart) | `1` | — | [`MemoContextView`](../../../definitions/memo_viewpoint_definitions.md#memocontextview) |
+    | `subjectElement` | ref | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) | `1` | — | [`MemoContextView`](../../../definitions/memo_viewpoint_definitions.md#memocontextview) |
 
 
 

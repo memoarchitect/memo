@@ -9,6 +9,7 @@ Implementation · [Read the guide](../../../../../ontology/implementation.md)
 
 - [`SoftwareElement`](#softwareelement)
 - [`SoftwareSystem`](#softwaresystem)
+- [`SoftwareSubsystem`](#softwaresubsystem)
 - [`ModuleKind`](#modulekind)
 - [`SoftwareModule`](#softwaremodule)
 - [`SoftwareSubprogram`](#softwaresubprogram)
@@ -89,6 +90,57 @@ part def SoftwareSystem specializes SoftwareElement
 
 
 
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `subsystem` | part | [`SoftwareSubsystem`](memo_software_structure.md#softwaresubsystem) | `0..*` | — | [`SoftwareSystem`](memo_software_structure.md#softwaresystem) |
+| `element` | part | [`SoftwareElement`](memo_software_structure.md#softwareelement) | `0..*` | — | [`SoftwareSystem`](memo_software_structure.md#softwaresystem) |
+
+### Inherited MEMO features
+
+??? info "Show 11 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `safetyClass` | attribute | [`SafetyClassKind`](../../../../core/enumerations/memo_enumerations.md#safetyclasskind) | `1` | — | [`SoftwareElement`](memo_software_structure.md#softwareelement) |
+    | `complexity` | attribute | [`ComplexityKind`](../../../../core/enumerations/memo_enumerations.md#complexitykind) | `1` | — | [`SoftwareElement`](memo_software_structure.md#softwareelement) |
+
+
+
+## SoftwareSubsystem
+
+Software subsystem definition specializing `SoftwareElement`.
+
+
+
+```sysml
+part def SoftwareSubsystem specializes SoftwareElement
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`SoftwareElement`](memo_software_structure.md#softwareelement) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `subsystem` | part | [`SoftwareSubsystem`](memo_software_structure.md#softwaresubsystem) | `0..*` | — | [`SoftwareSubsystem`](memo_software_structure.md#softwaresubsystem) |
+| `element` | part | [`SoftwareElement`](memo_software_structure.md#softwareelement) | `0..*` | — | [`SoftwareSubsystem`](memo_software_structure.md#softwaresubsystem) |
 
 ### Inherited MEMO features
 
@@ -848,6 +900,14 @@ Public namespace: `memo::architecture::implementation::software::structure`. Dec
 
         part def SoftwareSystem specializes SoftwareElement {
             @MemoIdentity { :>> label = "Software system"; }
+            part subsystem : SoftwareSubsystem[0..*];
+            part element : SoftwareElement[0..*];
+        }
+
+        part def SoftwareSubsystem specializes SoftwareElement {
+            @MemoIdentity { :>> label = "Software subsystem"; }
+            part subsystem : SoftwareSubsystem[0..*];
+            part element : SoftwareElement[0..*];
         }
 
         // Module-view element (design responsibility). Runtime properties

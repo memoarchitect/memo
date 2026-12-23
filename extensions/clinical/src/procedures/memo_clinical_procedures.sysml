@@ -1,10 +1,10 @@
 // Clinical procedures. A procedure is a clinical use case: what the care team sets out to do for an
-// indication, with its goal, trigger, outcome and the people who take part. It is not a workflow: it HAS
+// indication, with its statement, trigger, outcome and the people who take part. It is not a workflow: it HAS
 // a workflow, and it also says what it treats, which anatomy it targets, how the team knows it is done,
 // and what is hard or could be better about it today.
 //
 //   use case leakRepair : ClinicalProcedure {
-//       attribute :>> goalStatement = "Close a gastric leak.";
+//       attribute :>> useCaseStatement = "Close a gastric leak.";
 //       ref :>> indications = gastricLeak;
 //       ref :>> targetAnatomy = stomach;
 //       ref :>> workflow = wfLeakRepair;
@@ -23,7 +23,7 @@
 // procedure it includes (`include assessPerfusion[0..1];`).
 //
 // What is not here, because something else already says it:
-//   the goal             `goalStatement`, `trigger` and `successOutcome`, on every use case
+//   what it achieves     `useCaseStatement`, `trigger` and `successOutcome`, on every use case
 //   who takes part       native `actor`, as in any use case
 //   how it is done       the steps of the workflow's scenarios, access and anesthesia included
 //   what can vary        a native `variation` step with one `variant` for each alternative; the

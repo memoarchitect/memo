@@ -356,6 +356,10 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
         part membershipInDesignHistoryOf : WorkspaceMembershipEntry { attribute :>> relation = "inDesignHistoryOf"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
         // Neither: a system of systems version contains system releases that belong to their systems.
         part membershipContains : WorkspaceMembershipEntry { attribute :>> relation = "contains"; attribute :>> direction = WorkspaceMembershipKind::neither; }
+        // Neither: grouping components into a ComponentContainer does not change their parent-child workspace ownership.
+        part membershipGroupedIn : WorkspaceMembershipEntry { attribute :>> relation = "groupedIn"; attribute :>> direction = WorkspaceMembershipKind::neither; }
+        // Neither: a capability may be realized by several systems without changing workspace ownership.
+        part membershipRealizesCapability : WorkspaceMembershipEntry { attribute :>> relation = "realizesCapability"; attribute :>> direction = WorkspaceMembershipKind::neither; }
         // Neither: an interface revision belongs to the system of systems, and the systems that implement it are peers.
         part membershipImplements : WorkspaceMembershipEntry { attribute :>> relation = "implements"; attribute :>> direction = WorkspaceMembershipKind::neither; }
         // Neither: a verification case is placed by what it verifies, not by the release that cites it.

@@ -159,7 +159,8 @@ package memo_viewpoints_definitions {
         ref viewpointDefinition : MemoViewpoint[1..*];
         // Optional grouping within each viewpoint, interpreted by Architect.
         attribute group : String;
-        ref subjectElement : MemoPart[*];
+        // What the view is about: a part, or a use case.
+        ref subjectElement : MemoElement[*];
         ref exposesElement : MemoPart[*];
         ref exposesRelationship : MemoRelationship[*];
         part selectionQuery : ViewSelectionQuery[*];

@@ -70,7 +70,7 @@ A procedure is a use case: one element, with one name. It is not a workflow. It 
 
 | Question | Write |
 | --- | --- |
-| What does the team set out to do? | `goalStatement`, `trigger` and `successOutcome`, as in every use case |
+| What does the team set out to do? | `useCaseStatement`, `trigger` and `successOutcome`, as in every use case |
 | Who takes part? | native `actor` |
 | What does it treat? | `indications`, each a `ClinicalIndication` |
 | Where in the body? | `targetAnatomy`, parts typed by your anatomy library |
@@ -82,7 +82,7 @@ A procedure is a use case: one element, with one name. It is not a workflow. It 
 part reflux : ClinicalIndication;
 
 use case assessment : ClinicalProcedure {
-    attribute :>> goalStatement = "Find out whether acid reaches the esophagus.";
+    attribute :>> useCaseStatement = "Find out whether acid reaches the esophagus.";
     ref :>> indications = reflux;
     ref :>> targetAnatomy = stomach;
     ref :>> workflow = wfAssessment;

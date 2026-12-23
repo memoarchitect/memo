@@ -67,7 +67,7 @@ package memo_examples_gastric_bypass_variants {
     use case rouxEnYGastricBypass : ClinicalProcedure {
         attribute :>> useCaseKind = UseCaseKind::care;
         @MemoIdentity { :>> label = "Roux-en-Y gastric bypass"; }
-        attribute :>> goalStatement = "Create the gastric pouch and its anastomosis and confirm that it does not leak, whatever the platform.";
+        attribute :>> useCaseStatement = "Create the gastric pouch and its anastomosis and confirm that it does not leak, whatever the platform.";
         subject :>> supportingSystem = surgicalTeam;
         ref :>> indications = severeObesity;
         ref :>> targetAnatomy = (stomach, jejunum);

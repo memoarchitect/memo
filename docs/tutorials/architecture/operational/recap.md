@@ -14,7 +14,7 @@ package layer_operational {
     }
     use case ucCheckOxygenation : ClinicalUseCase {
         @MemoIdentity { :>> providedId = "UC-1"; :>> label = "Check a patient's oxygenation"; }
-        attribute :>> goalStatement = "Know whether the patient is adequately oxygenated.";
+        attribute :>> useCaseStatement = "Know whether the patient is adequately oxygenated.";
         subject :>> supportingSystem = careTeam;
         actor clinicianActor = clinician;
         ref :>> useContext = generalWard;

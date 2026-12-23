@@ -41,7 +41,7 @@ package memo_architecture_operational_use_cases {
     abstract use case def UseCase :> MemoUseCase, UseCases::UseCase {
         @MemoIdentity { :>> label = "Use case"; }
         // What the use case achieves, in one sentence.
-        attribute goalStatement : String;
+        attribute useCaseStatement : String;
         attribute trigger : String;
         attribute preCondition : String;
         attribute successOutcome : String;

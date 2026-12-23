@@ -62,7 +62,7 @@ use case def ClinicalProcedure :> ClinicalUseCase
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
     | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoUseCase`](../../../../core/common/memo_common.md#memousecase) |
-    | `goalStatement` | attribute | `String` | `1` | — | [`UseCase`](../../../../architecture/operational/use_cases/memo_use_cases.md#usecase) |
+    | `useCaseStatement` | attribute | `String` | `1` | — | [`UseCase`](../../../../architecture/operational/use_cases/memo_use_cases.md#usecase) |
     | `trigger` | attribute | `String` | `1` | — | [`UseCase`](../../../../architecture/operational/use_cases/memo_use_cases.md#usecase) |
     | `preCondition` | attribute | `String` | `1` | — | [`UseCase`](../../../../architecture/operational/use_cases/memo_use_cases.md#usecase) |
     | `successOutcome` | attribute | `String` | `1` | — | [`UseCase`](../../../../architecture/operational/use_cases/memo_use_cases.md#usecase) |
@@ -614,12 +614,12 @@ Public namespace: `memo_extension_clinical_procedures`. Declared packages: `memo
 
     ```sysml
     // Clinical procedures. A procedure is a clinical use case: what the care team sets out to do for an
-    // indication, with its goal, trigger, outcome and the people who take part. It is not a workflow: it HAS
+    // indication, with its statement, trigger, outcome and the people who take part. It is not a workflow: it HAS
     // a workflow, and it also says what it treats, which anatomy it targets, how the team knows it is done,
     // and what is hard or could be better about it today.
     //
     //   use case leakRepair : ClinicalProcedure {
-    //       attribute :>> goalStatement = "Close a gastric leak.";
+    //       attribute :>> useCaseStatement = "Close a gastric leak.";
     //       ref :>> indications = gastricLeak;
     //       ref :>> targetAnatomy = stomach;
     //       ref :>> workflow = wfLeakRepair;
@@ -638,7 +638,7 @@ Public namespace: `memo_extension_clinical_procedures`. Declared packages: `memo
     // procedure it includes (`include assessPerfusion[0..1];`).
     //
     // What is not here, because something else already says it:
-    //   the goal             `goalStatement`, `trigger` and `successOutcome`, on every use case
+    //   what it achieves     `useCaseStatement`, `trigger` and `successOutcome`, on every use case
     //   who takes part       native `actor`, as in any use case
     //   how it is done       the steps of the workflow's scenarios, access and anesthesia included
     //   what can vary        a native `variation` step with one `variant` for each alternative; the

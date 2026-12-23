@@ -83,7 +83,7 @@ supports it is its `subject`.
 use case ucDeliverPcaTherapy : OperationalUseCase {
     attribute :>> useCaseKind = UseCaseKind::care;
     @MemoIdentity { :>> providedId = "UC-001"; :>> label = "Deliver patient controlled analgesia"; }
-    attribute :>> goalStatement = "Deliver prescribed analgesia safely while allowing patient-controlled bolus requests within configured limits.";
+    attribute :>> useCaseStatement = "Deliver prescribed analgesia safely while allowing patient-controlled bolus requests within configured limits.";
     attribute :>> trigger = "A clinician starts prescribed patient-controlled analgesia therapy.";
     attribute :>> successOutcome = "The patient receives prescribed analgesia without exceeding dose, lockout, or safety limits.";
     ref :>> useContext = hospitalWardContext;

@@ -474,6 +474,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | --- | --- |
 | Foundations: Viewpoints | [`MemoActivityView`](viewpoints/definitions/memo_viewpoint_definitions.md#memoactivityview) |
 | Foundations: Viewpoints | [`MemoBrowserView`](viewpoints/definitions/memo_viewpoint_definitions.md#memobrowserview) |
+| Foundations: Viewpoints | [`MemoContainmentView`](viewpoints/definitions/memo_viewpoint_definitions.md#memocontainmentview) |
 | Foundations: Viewpoints | [`MemoContextView`](viewpoints/definitions/memo_viewpoint_definitions.md#memocontextview) |
 | Foundations: Viewpoints | [`MemoDependencyMatrixView`](viewpoints/matrix/memo_matrix_views.md#memodependencymatrixview) |
 | Foundations: Viewpoints | [`MemoGeneralView`](viewpoints/definitions/memo_viewpoint_definitions.md#memogeneralview) |
@@ -599,6 +600,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Operational | [`UseEnvironment`](architecture/operational/context/use_context/memo_use_context.md#useenvironment) |
 | Architecture: Operational | [`Workflow`](architecture/operational/workflows/memo_workflows.md#workflow) (abstract) |
 | Architecture: Functional | [`ModeConfiguration`](architecture/functional/behavior/memo_behavior.md#modeconfiguration) |
+| Architecture: Logical | [`ComponentContainer`](architecture/logical/structure/memo_logical_structure.md#componentcontainer) |
 | Architecture: Logical | [`FaultContainmentRegion`](architecture/logical/structure/memo_logical_structure.md#faultcontainmentregion) |
 | Architecture: Logical | [`IsolationBoundary`](architecture/logical/structure/memo_logical_structure.md#isolationboundary) |
 | Architecture: Logical | [`Layer`](architecture/logical/structure/memo_logical_structure.md#layer) |
@@ -866,7 +868,9 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
+| Architecture: Operational | [`RealizesCapability`](architecture/operational/structure/memo_operational.md#realizescapability) |
 | Architecture: Functional | [`FunctionalRoot`](architecture/functional/functions/memo_functions.md#functionalroot) |
+| Architecture: Logical | [`GroupedIn`](architecture/logical/structure/memo_logical_structure.md#groupedin) |
 | Architecture: Design decisions | [`Alternative`](architecture/decisions/memo_decisions.md#alternative) |
 | Architecture: Design decisions | [`Selected`](architecture/decisions/memo_decisions.md#selected) |
 | Architecture: Variability | [`RealizesFeature`](architecture/variability/memo_variability.md#realizesfeature) |
@@ -986,6 +990,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Layer or area | Direct specialization |
 | --- | --- |
 | Architecture: Implementation | [`HardwareAssembly`](architecture/implementation/hardware/common/memo_hardware_common.md#hardwareassembly) |
+| Architecture: Implementation | [`HardwareSubsystem`](architecture/implementation/hardware/common/memo_hardware_common.md#hardwaresubsystem) |
 | Architecture: Implementation | [`HardwareSystem`](architecture/implementation/hardware/common/memo_hardware_common.md#hardwaresystem) |
 | Architecture: Implementation | [`PhysicalSubassembly`](architecture/implementation/hardware/common/memo_hardware_common.md#physicalsubassembly) |
 
@@ -1272,6 +1277,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Implementation | [`SoftwareComponent`](architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
 | Architecture: Implementation | [`SoftwareModule`](architecture/implementation/software/structure/memo_software_structure.md#softwaremodule) |
 | Architecture: Implementation | [`SoftwareSubprogram`](architecture/implementation/software/structure/memo_software_structure.md#softwaresubprogram) |
+| Architecture: Implementation | [`SoftwareSubsystem`](architecture/implementation/software/structure/memo_software_structure.md#softwaresubsystem) |
 | Architecture: Implementation | [`SoftwareSystem`](architecture/implementation/software/structure/memo_software_structure.md#softwaresystem) |
 | Architecture: Implementation | [`UIElement`](architecture/implementation/ui/memo_ui.md#uielement) |
 

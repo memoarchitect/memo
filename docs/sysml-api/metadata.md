@@ -20,6 +20,7 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | [`GovernsMetadata`](architecture/operational/context/stakeholders/memo_stakeholders.md#governsmetadata) | Governs metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`InteractsInContextMetadata`](architecture/operational/context/use_context/memo_use_context.md#interactsincontextmetadata) | Interacts in context metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`MotivatesMetadata`](architecture/operational/use_cases/memo_use_cases.md#motivatesmetadata) | Motivates metadata definition specializing `SemanticMetadata`. | `metadata def` |
+| [`RealizesCapability`](architecture/operational/structure/memo_operational.md#realizescapability) | `#RealizesCapability dependency from <system\|component> to <capability>;` The system or component provides/implements this operational capability. | `metadata def` |
 | [`RealizesUseCaseMetadata`](architecture/operational/workflows/memo_workflows.md#realizesusecasemetadata) | Realizes use case metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`RequiresCapabilityMetadata`](architecture/operational/structure/memo_operational.md#requirescapabilitymetadata) | Requires capability metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`SituatedInMetadata`](architecture/operational/context/use_context/memo_use_context.md#situatedinmetadata) | Situated in metadata definition specializing `SemanticMetadata`. | `metadata def` |
@@ -43,6 +44,7 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | Definition | Description | SysML kind |
 | --- | --- | --- |
 | [`AllowedToUseMetadata`](architecture/logical/structure/memo_logical_structure.md#allowedtousemetadata) | Allowed to use metadata definition specializing `SemanticMetadata`. | `metadata def` |
+| [`GroupedIn`](architecture/logical/structure/memo_logical_structure.md#groupedin) | `#GroupedIn dependency from <component> to <container>;` Associates a component with a ComponentContainer that groups it and exposes container-level interfaces, separate from parent-child composition (`Composes`). | `metadata def` |
 | [`IndependentOfMetadata`](architecture/logical/structure/memo_logical_structure.md#independentofmetadata) | Independent of metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`InLayerMetadata`](architecture/logical/structure/memo_logical_structure.md#inlayermetadata) | In layer metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`LogicalConnectorMetadata`](architecture/logical/structure/memo_logical_structure.md#logicalconnectormetadata) | Logical connector metadata definition specializing `SemanticMetadata`. | `metadata def` |
@@ -98,7 +100,7 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | Definition | Description | SysML kind |
 | --- | --- | --- |
 | [`ExcludesFeatureMetadata`](architecture/variability/memo_variability.md#excludesfeaturemetadata) | Excludes feature metadata definition specializing `SemanticMetadata`. | `metadata def` |
-| [`RealizesFeature`](architecture/variability/memo_variability.md#realizesfeature) | `#RealizesFeature dependency from <variant> to <feature>;` The variant exists to give the family this feature. | `metadata def` |
+| [`RealizesFeature`](architecture/variability/memo_variability.md#realizesfeature) | `#RealizesFeature dependency from <system\|component\|variant> to <feature>;` The system, component, or variant implements this feature. | `metadata def` |
 | [`RequiresFeatureMetadata`](architecture/variability/memo_variability.md#requiresfeaturemetadata) | Requires feature metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`SelectsFeature`](architecture/variability/memo_variability.md#selectsfeature) | `#SelectsFeature dependency from <release> to <feature>, <feature>;` The release contains the variants that realize these features. | `metadata def` |
 | [`ShowsView`](architecture/variability/memo_variability.md#showsview) | `#ShowsView dependency from <feature> to <view>, <view>;` The views the feature's viewpoint lists: chosen for what the feature demonstrates, not found by a rule. | `metadata def` |

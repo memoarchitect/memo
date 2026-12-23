@@ -77,6 +77,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
+| [`ComponentContainer`](architecture/logical/structure/memo_logical_structure.md#componentcontainer) | Component container definition specializing `MemoPart`. | `part def` |
 | [`FaultContainmentRegion`](architecture/logical/structure/memo_logical_structure.md#faultcontainmentregion) | A record of the intended limit of fault propagation and its rationale. | `part def` |
 | [`IsolationBoundary`](architecture/logical/structure/memo_logical_structure.md#isolationboundary) | A record of a separation mechanism between design regions. | `part def` |
 | [`Layer`](architecture/logical/structure/memo_logical_structure.md#layer) | A logical architectural tier (SEI Layered Style) grouping logical, software, or hardware elements via `InLayer` without taking ownership. | `part def` |
@@ -113,6 +114,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`FluidicComponent`](architecture/implementation/hardware/fluidic/memo_hardware_fluidic.md#fluidiccomponent) | A component handling fluid movement or containment. | `part def` |
 | [`HardwareAssembly`](architecture/implementation/hardware/common/memo_hardware_common.md#hardwareassembly) | A physical assembly classified as hardware. | `part def` |
 | [`HardwareComponent`](architecture/implementation/hardware/common/memo_hardware_common.md#hardwarecomponent) | A general hardware component, specialized further when a more specific physical role applies. | `part def` |
+| [`HardwareSubsystem`](architecture/implementation/hardware/common/memo_hardware_common.md#hardwaresubsystem) | Hardware subsystem definition specializing `PhysicalAssembly`. | `part def` |
 | [`HardwareSystem`](architecture/implementation/hardware/common/memo_hardware_common.md#hardwaresystem) | The top-level hardware item containing one system's hardware. | `part def` |
 | [`InteractionFlow`](architecture/implementation/ui/memo_ui.md#interactionflow) | A reusable ordered interaction sequence associated with a use case. | `action def` |
 | [`InterfaceItem`](architecture/implementation/software/interfaces/memo_software_interfaces.md#interfaceitem) | Reusable boundary content with classification and command-related properties. | `item def` |
@@ -145,6 +147,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`SoftwarePort`](architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareport) | A software boundary port (`AADL::Feature`) specialized by delivery semantics. | `port def` |
 | [`SoftwareProcess`](architecture/implementation/software/runtime/memo_software_runtime.md#softwareprocess) | A protected address space (`AADL::Process`) containing threads. | `part def` |
 | [`SoftwareSubprogram`](architecture/implementation/software/structure/memo_software_structure.md#softwaresubprogram) | A callable sequential code unit (`AADL::Subprogram`), owned by the module that defines it. | `part def` |
+| [`SoftwareSubsystem`](architecture/implementation/software/structure/memo_software_structure.md#softwaresubsystem) | Software subsystem definition specializing `SoftwareElement`. | `part def` |
 | [`SoftwareSystem`](architecture/implementation/software/structure/memo_software_structure.md#softwaresystem) | The top-level software item containing its software decomposition. | `part def` |
 | [`SoftwareThread`](architecture/implementation/software/runtime/memo_software_runtime.md#softwarethread) | A schedulable concurrent thread (`AADL::Thread`) with AADL timing and dispatch properties. | `part def` |
 | [`SOUPSoftwareModule`](architecture/implementation/software/structure/memo_software_structure.md#soupsoftwaremodule) | A software module of unknown provenance, with supplier and risk information. Its versions are release records. | `part def` |
@@ -398,6 +401,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`MemoBrowserView`](viewpoints/definitions/memo_viewpoint_definitions.md#memobrowserview) | Memo browser view definition specializing `MemoDiagramView`. | `view def` |
 | [`MemoClinicalEvidenceView`](viewpoints/clinical/views/clinical_evidence_view/clinical_evidence_view.md#memoclinicalevidenceview) | Memo clinical evidence view definition specializing `MemoDocumentView`. | `view def` |
 | [`MemoConcern`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#memoconcern) (abstract) | A concern is an interest in the system held by one or more stakeholders. `concern def` is the native SysML construct for it; a viewpoint frames the concerns it addresses.… | `concern def` |
+| [`MemoContainmentView`](viewpoints/definitions/memo_viewpoint_definitions.md#memocontainmentview) | Memo containment view definition specializing `MemoDiagramView`. | `view def` |
 | [`MemoContextView`](viewpoints/definitions/memo_viewpoint_definitions.md#memocontextview) | Memo context view definition specializing `MemoDiagramView`. | `view def` |
 | [`MemoCybersecurityAssessmentView`](viewpoints/cybersecurity/views/cybersecurity_assessment_view/cybersecurity_assessment_view.md#memocybersecurityassessmentview) | Memo cybersecurity assessment view definition specializing `MemoDocumentView`. | `view def` |
 | [`MemoCybersecurityThreatModelView`](viewpoints/cybersecurity/views/threat_model_view/threat_model_view.md#memocybersecuritythreatmodelview) | Memo cybersecurity threat model view definition specializing `MemoDocumentView`. | `view def` |

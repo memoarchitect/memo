@@ -120,7 +120,6 @@ package memo_architecture_logical_structure {
         attribute origin : SystemOriginKind[0..1];
         part system : System[0..*];
         part subsystem : Subsystem[0..*];
-        part component : LogicalComponent[0..*];
     }
 
     // A group of systems that belong together for a reason the model states
@@ -147,7 +146,6 @@ package memo_architecture_logical_structure {
         @MemoIdentity { :>> label = "Subsystem"; }
         attribute systemBoundaryDescription : String;
         part subsystem : Subsystem[0..*];
-        part component : LogicalComponent[0..*];
     }
 
     // One logical component. `componentRole` selects what it is, `systemType`

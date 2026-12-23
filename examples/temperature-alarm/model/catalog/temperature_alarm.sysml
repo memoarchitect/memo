@@ -21,7 +21,7 @@ package memo_examples_temperature_alarm {
     use case ucMonitorTemp : OperationalUseCase {
         attribute :>> useCaseKind = UseCaseKind::care;
         @MemoIdentity { :>> providedId = "TA-UC-001"; :>> label = "Monitor patient temperature"; }
-        attribute :>> goalStatement = "Continuously monitor core temperature and be alerted when it leaves the safe range.";
+        attribute :>> useCaseStatement = "Continuously monitor core temperature and be alerted when it leaves the safe range.";
         subject supportingSystem;
         actor icuNurseInitiator = icuNurse;
     }

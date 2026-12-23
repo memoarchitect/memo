@@ -20,7 +20,7 @@ After `generalWard`:
 use case ucCheckOxygenation : ClinicalUseCase {
     @MemoIdentity { :>> providedId = "UC-1"; :>> label = "Check a patient's oxygenation"; }
     attribute :>> useCaseKind = UseCaseKind::care;
-    attribute :>> goalStatement = "Know whether the patient is adequately oxygenated.";
+    attribute :>> useCaseStatement = "Know whether the patient is adequately oxygenated.";
     attribute :>> trigger = "routine observation round, or the patient looks unwell";
     attribute :>> successOutcome = "a trustworthy saturation value is recorded";
     attribute :>> failureOutcome = "no reliable value, so the clinician escalates";
@@ -58,7 +58,7 @@ attribute :>> useCaseKind = UseCaseKind::care;
 - **Why.** A device is also used by service technicians and in manufacturing; the kind keeps those use cases apart from clinical ones.
 
 ```sysml
-attribute :>> goalStatement = "Know whether the patient is adequately oxygenated.";
+attribute :>> useCaseStatement = "Know whether the patient is adequately oxygenated.";
 ```
 
 - **Notation.** A text value.
@@ -140,7 +140,7 @@ package pulse_oximeter_use {
     use case ucCheckOxygenation : ClinicalUseCase {
         @MemoIdentity { :>> providedId = "UC-1"; :>> label = "Check a patient's oxygenation"; }
         attribute :>> useCaseKind = UseCaseKind::care;
-        attribute :>> goalStatement = "Know whether the patient is adequately oxygenated.";
+        attribute :>> useCaseStatement = "Know whether the patient is adequately oxygenated.";
         attribute :>> trigger = "routine observation round, or the patient looks unwell";
         attribute :>> successOutcome = "a trustworthy saturation value is recorded";
         attribute :>> failureOutcome = "no reliable value, so the clinician escalates";

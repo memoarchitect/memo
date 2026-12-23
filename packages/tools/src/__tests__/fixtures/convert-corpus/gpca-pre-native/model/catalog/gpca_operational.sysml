@@ -147,7 +147,7 @@ package memo_examples_gpca_pump_model_catalog_gpca_operational {
         attribute :>> useCaseKind = UseCaseKind::care;
         attribute :>> id = "UC-001";
         attribute :>> name = "DeliverPatientControlledAnalgesia";
-        attribute :>> goalStatement = "Deliver prescribed analgesia safely while allowing patient-controlled bolus requests within configured limits.";
+        attribute :>> useCaseStatement = "Deliver prescribed analgesia safely while allowing patient-controlled bolus requests within configured limits.";
         attribute :>> trigger = "A clinician starts prescribed patient-controlled analgesia therapy.";
         attribute :>> successOutcome = "The patient receives prescribed analgesia without exceeding dose, lockout, or safety limits.";
         ref :>> primaryUser = actorNurse;

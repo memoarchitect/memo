@@ -14,6 +14,7 @@ Operational · [Read the guide](../../../../ontology/operational.md)
 - [`RequiresCapabilityMetadata`](#requirescapabilitymetadata)
 - [`EnablesUseCase`](#enablesusecase)
 - [`EnablesUseCaseMetadata`](#enablesusecasemetadata)
+- [`RealizesCapability`](#realizescapability)
 
 
 ## IntendedUse
@@ -275,6 +276,28 @@ metadata def <enablesUseCase> EnablesUseCaseMetadata :> SemanticMetadata
 
 
 
+## RealizesCapability
+
+`#RealizesCapability dependency from <system\|component> to <capability>;` The system or component provides/implements this operational capability.
+
+
+
+```sysml
+metadata def RealizesCapability :> MemoTypedDependency
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | [`MemoTypedDependency`](../../../core/relationships/memo_relationships.md#memotypeddependency) |
+
+
+
+
+
+
+
 ## Package and source details
 
 Public namespace: `memo::architecture::operational::structure`. Declared packages: `memo_architecture_operational_structure`.
@@ -358,6 +381,12 @@ Public namespace: `memo::architecture::operational::structure`. Declared package
             :> annotatedElement : SysML::ConnectionDefinition;
             :> annotatedElement : SysML::ConnectionUsage;
             :>> baseType = enablesUseCaseLinks meta SysML::Usage;
+        }
+
+        // A system or component realizes/implements an operational capability.
+        metadata def RealizesCapability :> MemoTypedDependency {
+            doc /* `#RealizesCapability dependency from <system|component> to <capability>;` The system or component provides/implements this operational capability. */
+            @MemoIdentity { :>> label = "Realizes capability"; }
         }
 
     }
