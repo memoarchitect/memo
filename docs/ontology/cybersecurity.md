@@ -27,7 +27,7 @@
 | Element | Description | Declaration |
 | --- | --- | --- |
 | [`Threat`](#threat) | A potential adverse action or circumstance, with its source, vector and preconditions. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#threat) |
-| [`Vulnerability`](#vulnerability) | An exploitable weakness, with affected elements, discovery information and disposition. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#vulnerability) |
+| [`Vulnerability`](#vulnerability) | An exploitable weakness, with the elements and software versions it is in, its published identifiers and its CVSS rating. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#vulnerability) |
 | [`ThreatActor`](#threatactor) | An actor's capabilities and motivation relevant to an attack. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#threatactor) |
 | [`AttackTechnique`](#attacktechnique) | A reusable attack technique or reference to an external technique catalog. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#attacktechnique) |
 | [`AttackPath`](#attackpath) | An ordered operational scenario describing how an attack can proceed. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#attackpath) |
@@ -46,6 +46,7 @@
 | Element | Description | Declaration |
 | --- | --- | --- |
 | [`CyberRiskAssessment`](#cyberriskassessment) | The scope and stage of an assessment relating assets, threats, weaknesses and risk evaluations. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cyberriskassessment) |
+| [`VulnerabilityAssessment`](#vulnerabilityassessment) | One decision on whether a vulnerability can be exploited in one software version and system. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#vulnerabilityassessment) |
 | [`SecurityAssessmentCase`](#securityassessmentcase) | A planned assessment of a security claim, including its method and acceptance criteria. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityassessmentcase) |
 | [`SecurityFinding`](#securityfinding) | An assessment observation with an affected weakness and status or disposition. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityfinding) |
 | [`SecurityAssessmentReport`](#securityassessmentreport) | A report of assessment scope and conclusions supported by cases and findings. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityassessmentreport) |
@@ -100,7 +101,7 @@ This list is a proposal and is never saved. An entry point is confirmed when an 
 
 <a id="vulnerability"></a>
 
-For an update mechanism, distinguish substitution of an unauthorized package from the weakness that permits it. The substitution is a `Threat`; a missing origin check can be a `Vulnerability`. Record the threat's vector and preconditions, and identify the implementation affected by the weakness. Discovery information, CWE/CVE references and disposition belong to the vulnerability record. A CVSS score describes security severity, not the complete patient-safety consequence.
+For an update mechanism, distinguish substitution of an unauthorized package from the weakness that permits it. The substitution is a `Threat`; a missing origin check can be a `Vulnerability`. Record the threat's vector and preconditions, and identify the implementation affected by the weakness. Discovery information and the CWE and CVE references belong to the vulnerability record. A weakness in the product's own code has no CVE. A CVSS score describes security severity, not the complete patient-safety consequence.
 
 `Threat.threatCategory` holds one or more categories. The first six are those of STRIDE, and MEMO adds two:
 
@@ -169,6 +170,43 @@ Do not treat a security score as a patient-safety risk estimate. [Safety and ris
 
 `CyberRiskAssessment` scopes the assessment and its stage. It relates the assets, threats, weaknesses and evaluations being considered. Keep the configuration and assumptions explicit so the assessment can be repeated for another release.
 
+<a id="vulnerabilityassessment"></a>
+
+`VulnerabilityAssessment` answers one question: can this vulnerability be exploited in this software, in this system? `AssessesVulnerability` and `AssessesSoftware` name the first two, and `ScopedTo` the system. The vulnerability stays one element, however many systems it is judged for. Its `exploitabilityStatus` is one of the four statuses of VEX (Vulnerability Exploitability eXchange):
+
+| Status | State with it |
+| --- | --- |
+| `underInvestigation` | Who is looking at it, in `assessor` |
+| `notAffected` | A `notAffectedReason`, or why in `decisionStatement` |
+| `affected` | What is done about it, in `decisionStatement` |
+| `fixed` | The version with the fix, in `fixedInVersion` |
+
+A decision is kept as it was made. When it changes, add an assessment that names the previous one in `earlierAssessment`.
+
+```sysml
+package condition_monitor_triage {
+    private import memo::*;
+
+    part tlsLibraryV1 : SOUPVersion {
+        attribute :>> revision = "1.0.2";
+    }
+    item certificateCheckBypass : Vulnerability {
+        attribute :>> cveReference = "CVE-0000-0001";
+        attribute :>> cweReference = "CWE-295";
+        ref :>> affectedElement = tlsLibraryV1;
+    }
+    part notReachable : VulnerabilityAssessment {
+        attribute :>> exploitabilityStatus = ExploitabilityStatusKind::notAffected;
+        attribute :>> notAffectedReason = NotAffectedReasonKind::vulnerableCodeNotInExecutePath;
+        attribute :>> assessor = "Security engineer";
+        attribute :>> assessmentDate = "2026-03-02";
+    }
+
+    connection : AssessesVulnerability connect notReachable to certificateCheckBypass;
+    connection : AssessesSoftware connect notReachable to tlsLibraryV1;
+}
+```
+
 <a id="securityassessmentcase"></a>
 
 <a id="securityfinding"></a>
@@ -177,7 +215,7 @@ Do not treat a security score as a patient-safety risk estimate. [Safety and ris
 
 `SecurityAssessmentCase` specifies how a security claim will be assessed and its acceptance criteria. It is a plan, not the result. `SecurityFinding` records an observation, its affected weakness and its status or disposition. `SecurityAssessmentReport` records the scope and conclusion supported by the findings and cases.
 
-The software inventory belongs to [Implementation](implementation.md#record-supplied-software-and-composition). Link a vulnerability or finding to the relevant `SBOMEntry` so its component and version remain identifiable. The entry's presence does not determine whether the weakness is exploitable in this design.
+The software inventory belongs to [Implementation](implementation.md#record-supplied-software-and-composition). Name the relevant `SBOMEntry` or `SOUPVersion` in the vulnerability's `affectedElement` so its component and version remain identifiable. The entry's presence does not determine whether the weakness is exploitable in this design.
 
 <a id="postmarketprocess"></a>
 

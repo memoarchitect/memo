@@ -280,7 +280,7 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
             attribute :>> importable = true;
         }
         part disciplineCybersecurity : MethodLayer {
-            attribute :>> elementKinds = ("SecurityAssessmentScope", "CybersecurityAsset", "AttackSurface", "Threat", "Vulnerability", "CyberHazard", "CyberRisk", "CyberMitigation", "SecurityRequirement", "TrustBoundary", "ThreatActor", "AttackTechnique", "SecurityProperty", "CybersecurityAssumption", "AttackPath", "SecurityAssessmentCase", "SecurityFinding", "SecurityAssessmentReport", "PostmarketProcess", "CyberRiskAssessment");
+            attribute :>> elementKinds = ("SecurityAssessmentScope", "CybersecurityAsset", "AttackSurface", "Threat", "Vulnerability", "CyberHazard", "CyberRisk", "CyberMitigation", "SecurityRequirement", "TrustBoundary", "ThreatActor", "AttackTechnique", "SecurityProperty", "CybersecurityAssumption", "AttackPath", "SecurityAssessmentCase", "SecurityFinding", "SecurityAssessmentReport", "PostmarketProcess", "CyberRiskAssessment", "VulnerabilityAssessment");
             @MemoIdentity { :>> providedId = "ROW-ASR-3"; :>> label = "Cybersecurity"; }
             doc /* What can be attacked, and how it is mitigated. */
             attribute :>> axis = MethodAxisKind::assurance;
@@ -752,7 +752,7 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
             attribute :>> entryCriteria = "Assets help.";
             attribute :>> exitCriteria = "Each asset has its threats.";
         }
-        #DoneWhen dependency from stepSysSecurity to memo_rules_closure::AssetThreatLinkRule;
+        #DoneWhen dependency from stepSysSecurity to memo_rules_closure::AssetThreatLinkRule, memo_rules_closure::VulnerabilityAssessedRule, memo_rules_closure::VulnerabilityDecisionReasonRule;
 
         action stepSysThreatMitigation : MethodologyWorkflowStep {
             @MemoIdentity { :>> providedId = "STEP-SYS-28"; :>> label = "Mitigate the threats"; }

@@ -77,7 +77,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
-| [`ComponentContainer`](architecture/logical/structure/memo_logical_structure.md#componentcontainer) | Component container definition specializing `MemoPart`. | `part def` |
+| [`ComponentContainer`](architecture/logical/structure/memo_logical_structure.md#componentcontainer) | A group of components with its own boundary and interfaces. It leaves each component's parent as it is. | `part def` |
 | [`FaultContainmentRegion`](architecture/logical/structure/memo_logical_structure.md#faultcontainmentregion) | A record of the intended limit of fault propagation and its rationale. | `part def` |
 | [`IsolationBoundary`](architecture/logical/structure/memo_logical_structure.md#isolationboundary) | A record of a separation mechanism between design regions. | `part def` |
 | [`Layer`](architecture/logical/structure/memo_logical_structure.md#layer) | A logical architectural tier (SEI Layered Style) grouping logical, software, or hardware elements via `InLayer` without taking ownership. | `part def` |
@@ -114,7 +114,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`FluidicComponent`](architecture/implementation/hardware/fluidic/memo_hardware_fluidic.md#fluidiccomponent) | A component handling fluid movement or containment. | `part def` |
 | [`HardwareAssembly`](architecture/implementation/hardware/common/memo_hardware_common.md#hardwareassembly) | A physical assembly classified as hardware. | `part def` |
 | [`HardwareComponent`](architecture/implementation/hardware/common/memo_hardware_common.md#hardwarecomponent) | A general hardware component, specialized further when a more specific physical role applies. | `part def` |
-| [`HardwareSubsystem`](architecture/implementation/hardware/common/memo_hardware_common.md#hardwaresubsystem) | Hardware subsystem definition specializing `PhysicalAssembly`. | `part def` |
+| [`HardwareSubsystem`](architecture/implementation/hardware/common/memo_hardware_common.md#hardwaresubsystem) | A part of a hardware system that groups its hardware and may hold further subsystems. | `part def` |
 | [`HardwareSystem`](architecture/implementation/hardware/common/memo_hardware_common.md#hardwaresystem) | The top-level hardware item containing one system's hardware. | `part def` |
 | [`InteractionFlow`](architecture/implementation/ui/memo_ui.md#interactionflow) | A reusable ordered interaction sequence associated with a use case. | `action def` |
 | [`InterfaceItem`](architecture/implementation/software/interfaces/memo_software_interfaces.md#interfaceitem) | Reusable boundary content with classification and command-related properties. | `item def` |
@@ -147,7 +147,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`SoftwarePort`](architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareport) | A software boundary port (`AADL::Feature`) specialized by delivery semantics. | `port def` |
 | [`SoftwareProcess`](architecture/implementation/software/runtime/memo_software_runtime.md#softwareprocess) | A protected address space (`AADL::Process`) containing threads. | `part def` |
 | [`SoftwareSubprogram`](architecture/implementation/software/structure/memo_software_structure.md#softwaresubprogram) | A callable sequential code unit (`AADL::Subprogram`), owned by the module that defines it. | `part def` |
-| [`SoftwareSubsystem`](architecture/implementation/software/structure/memo_software_structure.md#softwaresubsystem) | Software subsystem definition specializing `SoftwareElement`. | `part def` |
+| [`SoftwareSubsystem`](architecture/implementation/software/structure/memo_software_structure.md#softwaresubsystem) | A part of a software system that groups its software and may hold further subsystems. | `part def` |
 | [`SoftwareSystem`](architecture/implementation/software/structure/memo_software_structure.md#softwaresystem) | The top-level software item containing its software decomposition. | `part def` |
 | [`SoftwareThread`](architecture/implementation/software/runtime/memo_software_runtime.md#softwarethread) | A schedulable concurrent thread (`AADL::Thread`) with AADL timing and dispatch properties. | `part def` |
 | [`SOUPSoftwareModule`](architecture/implementation/software/structure/memo_software_structure.md#soupsoftwaremodule) | A software module of unknown provenance, with supplier and risk information. Its versions are release records. | `part def` |
@@ -273,7 +273,8 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`Threat`](assurance/cybersecurity/memo_cybersecurity.md#threat) | A potential adverse action or circumstance, with its source, vector and preconditions. | `part def` |
 | [`ThreatActor`](assurance/cybersecurity/memo_cybersecurity.md#threatactor) | An actor's capabilities and motivation relevant to an attack. | `part def` |
 | [`TrustBoundary`](assurance/cybersecurity/memo_cybersecurity.md#trustboundary) | A boundary across which trust assumptions or access constraints change. | `part def` |
-| [`Vulnerability`](assurance/cybersecurity/memo_cybersecurity.md#vulnerability) | An exploitable weakness, with affected elements, discovery information and disposition. | `item def` |
+| [`Vulnerability`](assurance/cybersecurity/memo_cybersecurity.md#vulnerability) | An exploitable weakness, with the elements and software versions it is in, its published identifiers and its CVSS rating. | `item def` |
+| [`VulnerabilityAssessment`](assurance/cybersecurity/memo_cybersecurity.md#vulnerabilityassessment) | One decision on whether a vulnerability can be exploited in one software version and system. | `part def` |
 
 
 ### Human factors

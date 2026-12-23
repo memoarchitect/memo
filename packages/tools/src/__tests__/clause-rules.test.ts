@@ -1,7 +1,7 @@
-// ─── Rules written for clauses of ISO 14971 and IEC 62304 ────────────────────
+// ─── Rules written for clauses of ISO 14971, IEC 62304 and FDA guidance ──────
 //
-// The examples carry no ChangeRequest, no SOUP-with-gaps and no software item
-// without units, so a rule over them runs on nothing there. This puts one of
+// The examples carry no ChangeRequest, no SOUP-with-gaps, no vulnerability
+// assessment and no software item without units, so a rule over them runs on nothing there. This puts one of
 // each, flawed and sound, in a copy of temperature-alarm and reads what
 // `memo validate` reports.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -119,6 +119,15 @@ const MODEL = `package org_lifecycle {
     }
     part waivedBlank1 : SOUPVersion { @MemoIdentity { :>> providedId = "T-023"; :>> label = "WaivedWithoutReasonVersion"; } attribute :>> revision = "1"; }
     #ReleaseOf dependency from waivedBlank1 to waivedBlank;
+    item judged : Vulnerability { @MemoIdentity { :>> providedId = "T-024"; :>> label = "JudgedVulnerability"; } attribute :>> cveReference = "CVE-0000-0001"; ref :>> affectedElement = v1; }
+    item unjudged : Vulnerability { @MemoIdentity { :>> providedId = "T-025"; :>> label = "UnjudgedVulnerability"; } }
+    connection : AssessesVulnerability connect absentCode to judged;
+    connection : AssessesSoftware connect absentCode to v1;
+    part absentCode : VulnerabilityAssessment { @MemoIdentity { :>> providedId = "T-026"; :>> label = "ReasonGiven"; } attribute :>> exploitabilityStatus = ExploitabilityStatusKind::notAffected; attribute :>> notAffectedReason = NotAffectedReasonKind::vulnerableCodeNotPresent; }
+    part looking : VulnerabilityAssessment { @MemoIdentity { :>> providedId = "T-027"; :>> label = "StillInvestigating"; } attribute :>> exploitabilityStatus = ExploitabilityStatusKind::underInvestigation; }
+    part noReason : VulnerabilityAssessment { @MemoIdentity { :>> providedId = "T-028"; :>> label = "NoReasonGiven"; } attribute :>> exploitabilityStatus = ExploitabilityStatusKind::notAffected; }
+    part noAction : VulnerabilityAssessment { @MemoIdentity { :>> providedId = "T-029"; :>> label = "NoActionGiven"; } attribute :>> exploitabilityStatus = ExploitabilityStatusKind::affected; }
+    part fixedIn : VulnerabilityAssessment { @MemoIdentity { :>> providedId = "T-030"; :>> label = "FixedVersionGiven"; } attribute :>> exploitabilityStatus = ExploitabilityStatusKind::fixed; attribute :>> fixedInVersion = "1.3.0"; }
     part unrecordedChange : ChangeRequest {
         @MemoIdentity { :>> providedId = "T-005"; :>> label = "UnrecordedChange"; }
         attribute :>> changeType = ChangeTypeKind::corrective;
@@ -171,6 +180,11 @@ function clauseRules(name: string, flags: string[]): void {
                 }
                 expect(flagged('CR-MED-016', 'IdentifiedSoup')).toBe(false);
                 for (const rule of ['CR-MED-019', 'CR-MED-025', 'CR-MED-026']) expect(flagged(rule, 'UnrecordedChange')).toBe(true);
+                // A vulnerability is judged, and a judgement says why.
+                expect(flagged('CR-MED-042', 'UnjudgedVulnerability')).toBe(true);
+                expect(flagged('CR-MED-042', 'JudgedVulnerability')).toBe(false);
+                for (const label of ['NoReasonGiven', 'NoActionGiven']) expect(flagged('CR-MED-043', label)).toBe(true);
+                for (const label of ['ReasonGiven', 'StillInvestigating', 'FixedVersionGiven']) expect(flagged('CR-MED-043', label)).toBe(false);
                 // The temperature-alarm hazard reaches a hazardous situation now, so the rule is quiet about it.
                 expect(report).not.toMatch(/\[CR-MED-005\] Hazard\/Undetected temperature deviation/);
             } finally {

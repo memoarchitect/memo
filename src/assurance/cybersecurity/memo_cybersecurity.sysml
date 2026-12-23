@@ -87,18 +87,19 @@ package memo_assurance_cybersecurity {
     item def Vulnerability specializes RiskItem {
         @MemoIdentity { :>> label = "Vulnerability"; }
         attribute weakness : String;
-        attribute exploitability : String;
-        attribute discoveryMethod : String;
-        attribute cweReference : String;
-        attribute cveReference : String;
-        attribute remediable : Boolean;
-        attribute vulnerabilityDisposition : VulnerabilityDispositionKind;
-        // CVSS v3.1 quantitative rating — the core output of a vulnerability
-        // analysis (e.g. RSK-00058). `cvssBaseScore` is the 0.0-10.0 numeric
-        // score; `cvssVector` the source vector string (AV:.../AC:.../...).
-        attribute cvssBaseScore : Real;
-        attribute cvssVector : String;
-        // The architecture elements the weakness is in.
+        attribute exploitability : String[0..1];
+        attribute discoveryMethod : String[0..1];
+        // The published identifiers: `CWE-347` for the kind of weakness, `CVE-2024-12345`
+        // for the record. A weakness found in the product's own code has no CVE.
+        attribute cweReference : String[0..*];
+        attribute cveReference : String[0..1];
+        attribute remediable : Boolean[0..1];
+        // The CVSS rating: `cvssBaseScore` is the 0.0-10.0 numeric score and
+        // `cvssVector` the vector string, which starts with the CVSS version.
+        attribute cvssBaseScore : Real[0..1];
+        attribute cvssVector : String[0..1];
+        // The architecture elements and software versions the weakness is in.
+        // Whether it can be exploited there is a `VulnerabilityAssessment`.
         ref affectedElement : MemoPart[0..*];
     }
 
@@ -189,11 +190,22 @@ package memo_assurance_cybersecurity {
         enum invalid;
         enum retired;
     }
-    enum def VulnerabilityDispositionKind {
-        enum open;
-        enum mitigated;
-        enum accepted;
-        enum closed;
+    // The answer to: can this vulnerability be exploited in this software, in
+    // this system? The four statuses of VEX (Vulnerability Exploitability
+    // eXchange).
+    enum def ExploitabilityStatusKind {
+        enum underInvestigation;
+        enum notAffected;
+        enum affected;
+        enum fixed;
+    }
+    // Why a product is not affected: the five reasons VEX accepts.
+    enum def NotAffectedReasonKind {
+        enum componentNotPresent;
+        enum vulnerableCodeNotPresent;
+        enum vulnerableCodeNotInExecutePath;
+        enum vulnerableCodeNotControllableByAdversary;
+        enum inlineMitigationsExist;
     }
     enum def SecurityFindingStatusKind {
         enum open;
@@ -321,6 +333,22 @@ package memo_assurance_cybersecurity {
         attribute assessmentDate : String;
         attribute assessor : String;
         attribute approver : String;
+    }
+
+    // One decision about a vulnerability, for one software version and system.
+    // The Vulnerability stays one element however many it is judged for. A
+    // decision is not edited: a later one names it in `earlierAssessment`.
+    part def VulnerabilityAssessment specializes MemoPart {
+        @MemoIdentity { :>> label = "Vulnerability assessment"; }
+        attribute exploitabilityStatus : ExploitabilityStatusKind;
+        attribute notAffectedReason : NotAffectedReasonKind[0..1];
+        // Why the product is not affected, what is done about it where it is,
+        // or what is being looked at.
+        attribute decisionStatement : String[0..1];
+        attribute fixedInVersion : String[0..1];
+        attribute assessor : String[0..1];
+        attribute assessmentDate : String[0..1];
+        ref earlierAssessment : VulnerabilityAssessment[0..1];
     }
 
     // ── Relations owned by this package ─────────────────────────────
@@ -456,6 +484,32 @@ package memo_assurance_cybersecurity {
         :> annotatedElement : SysML::ConnectionDefinition;
         :> annotatedElement : SysML::ConnectionUsage;
         :>> baseType = assessesCyberRiskLinks meta SysML::Usage;
+    }
+
+    connection def AssessesVulnerability :> MemoRelationship {
+        @MemoIdentity { :>> label = "Assesses vulnerability"; }
+        attribute :>> isTrace = true;
+        end vulnerabilityAssessment : VulnerabilityAssessment :>> source;
+        end assessedVulnerability : Vulnerability :>> target;
+    }
+    abstract connection assessesVulnerabilityLinks : AssessesVulnerability[*];
+    metadata def <assessesVulnerability> AssessesVulnerabilityMetadata :> SemanticMetadata {
+        :> annotatedElement : SysML::ConnectionDefinition;
+        :> annotatedElement : SysML::ConnectionUsage;
+        :>> baseType = assessesVulnerabilityLinks meta SysML::Usage;
+    }
+    // The software, software version or bill of materials entry it is judged in.
+    connection def AssessesSoftware :> MemoRelationship {
+        @MemoIdentity { :>> label = "Assesses software"; }
+        attribute :>> isTrace = true;
+        end vulnerabilityAssessment : VulnerabilityAssessment :>> source;
+        end assessedSoftware : MemoPart :>> target;
+    }
+    abstract connection assessesSoftwareLinks : AssessesSoftware[*];
+    metadata def <assessesSoftware> AssessesSoftwareMetadata :> SemanticMetadata {
+        :> annotatedElement : SysML::ConnectionDefinition;
+        :> annotatedElement : SysML::ConnectionUsage;
+        :>> baseType = assessesSoftwareLinks meta SysML::Usage;
     }
 
     connection def IdentifiesVulnerability :> MemoRelationship {

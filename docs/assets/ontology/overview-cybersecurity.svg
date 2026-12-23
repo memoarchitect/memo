@@ -27,4 +27,5 @@
   <rect x="415.9" y="204" width="228.79999999999998" height="32" rx="8" fill="#ffffff" stroke="#c7433f" stroke-width="1.4"/><text x="530.3" y="225" text-anchor="middle" font-size="14.5" font-weight="700" fill="#6b1916">SecurityAssessmentReport</text>
   <rect x="652.6999999999999" y="204" width="167.9" height="32" rx="8" fill="#ffffff" stroke="#c7433f" stroke-width="1.4"/><text x="736.65" y="225" text-anchor="middle" font-size="14.5" font-weight="700" fill="#6b1916">PostmarketProcess</text>
   <rect x="38" y="244" width="185.29999999999998" height="32" rx="8" fill="#ffffff" stroke="#c7433f" stroke-width="1.4"/><text x="130.64999999999998" y="265" text-anchor="middle" font-size="14.5" font-weight="700" fill="#6b1916">CyberRiskAssessment</text>
+  <rect x="231.29999999999998" y="244" width="220.1" height="32" rx="8" fill="#ffffff" stroke="#c7433f" stroke-width="1.4"/><text x="341.34999999999997" y="265" text-anchor="middle" font-size="14.5" font-weight="700" fill="#6b1916">VulnerabilityAssessment</text>
 </svg>

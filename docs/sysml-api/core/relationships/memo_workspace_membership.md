@@ -205,6 +205,10 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
         part membershipRealizesCyberHazard : WorkspaceMembershipEntry { attribute :>> relation = "realizesCyberHazard"; attribute :>> direction = WorkspaceMembershipKind::targetFollowsSource; }
         // A cyber risk assessment follows the risk it assesses.
         part membershipAssessesCyberRisk : WorkspaceMembershipEntry { attribute :>> relation = "assessesCyberRisk"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
+        // Neither: one vulnerability is assessed for several systems, and one software version is used in several. The
+        // assessment names its system with `scopedTo`.
+        part membershipAssessesVulnerability : WorkspaceMembershipEntry { attribute :>> relation = "assessesVulnerability"; attribute :>> direction = WorkspaceMembershipKind::neither; }
+        part membershipAssessesSoftware : WorkspaceMembershipEntry { attribute :>> relation = "assessesSoftware"; attribute :>> direction = WorkspaceMembershipKind::neither; }
         // A security finding follows the vulnerability it identifies.
         part membershipIdentifiesVulnerability : WorkspaceMembershipEntry { attribute :>> relation = "identifiesVulnerability"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
         // A vulnerability follows the SBOM entry it affects.

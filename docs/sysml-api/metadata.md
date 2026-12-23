@@ -151,6 +151,8 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | --- | --- | --- |
 | [`AffectsSBOMEntryMetadata`](assurance/cybersecurity/memo_cybersecurity.md#affectssbomentrymetadata) | Affects sbomentry metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`AssessesCyberRiskMetadata`](assurance/cybersecurity/memo_cybersecurity.md#assessescyberriskmetadata) | Assesses cyber risk metadata definition specializing `SemanticMetadata`. | `metadata def` |
+| [`AssessesSoftwareMetadata`](assurance/cybersecurity/memo_cybersecurity.md#assessessoftwaremetadata) | Assesses software metadata definition specializing `SemanticMetadata`. | `metadata def` |
+| [`AssessesVulnerabilityMetadata`](assurance/cybersecurity/memo_cybersecurity.md#assessesvulnerabilitymetadata) | Assesses vulnerability metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`AttributedToThreatActorMetadata`](assurance/cybersecurity/memo_cybersecurity.md#attributedtothreatactormetadata) | Attributed to threat actor metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`ConditionsCyberElementMetadata`](assurance/cybersecurity/memo_cybersecurity.md#conditionscyberelementmetadata) | Conditions cyber element metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`DemonstratesAttackPathMetadata`](assurance/cybersecurity/memo_cybersecurity.md#demonstratesattackpathmetadata) | Demonstrates attack path metadata definition specializing `SemanticMetadata`. | `metadata def` |

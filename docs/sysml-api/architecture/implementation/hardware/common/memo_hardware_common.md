@@ -236,9 +236,9 @@ part def HardwareSystem specializes PhysicalAssembly
 
 ## HardwareSubsystem
 
-Hardware subsystem definition specializing `PhysicalAssembly`.
+A part of a hardware system that groups its hardware and may hold further subsystems.
 
-
+[How to use HardwareSubsystem](../../../../../ontology/implementation.md#hardwaresubsystem)
 
 ```sysml
 part def HardwareSubsystem specializes PhysicalAssembly

@@ -441,6 +441,8 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`VerifiedByTargetKindRule`](rules/ontology/ontology_invariants.md#verifiedbytargetkindrule) |
 | Foundations: Rules | [`ViewTracesToViewpointRule`](rules/ontology/ontology_invariants.md#viewtracestoviewpointrule) |
 | Foundations: Rules | [`VirtualSystemHoldsSystemsRule`](rules/ontology/ontology_invariants.md#virtualsystemholdssystemsrule) |
+| Foundations: Rules | [`VulnerabilityAssessedRule`](rules/closure/closure_rules.md#vulnerabilityassessedrule) |
+| Foundations: Rules | [`VulnerabilityDecisionReasonRule`](rules/closure/closure_rules.md#vulnerabilitydecisionreasonrule) |
 | Foundations: Rules | [`WorkflowOwnsNoStepsOutsideScenariosRule`](rules/ontology/ontology_invariants.md#workflowownsnostepsoutsidescenariosrule) |
 | Foundations: Rules | [`WorkflowRealizesUseCaseOfItsLevelRule`](rules/ontology/ontology_invariants.md#workflowrealizesusecaseofitslevelrule) |
 | Foundations: Rules | [`WorkflowStatesTheConditionsRule`](rules/ontology/ontology_invariants.md#workflowstatestheconditionsrule) |
@@ -639,6 +641,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Assurance: Cybersecurity | [`CybersecurityAssumption`](assurance/cybersecurity/memo_cybersecurity.md#cybersecurityassumption) |
 | Assurance: Cybersecurity | [`SecurityAssessmentScope`](assurance/cybersecurity/memo_cybersecurity.md#securityassessmentscope) |
 | Assurance: Cybersecurity | [`SecurityProperty`](assurance/cybersecurity/memo_cybersecurity.md#securityproperty) |
+| Assurance: Cybersecurity | [`VulnerabilityAssessment`](assurance/cybersecurity/memo_cybersecurity.md#vulnerabilityassessment) |
 | Assurance: Human factors | [`UseError`](assurance/human_factors/memo_human_factors.md#useerror) |
 | Assurance: Verification and validation | [`ClinicalEvaluation`](assurance/verification_validation/clinical_evaluation/memo_clinical_evaluation.md#clinicalevaluation) |
 | Foundations: Core | [`AnalysisArtifact`](core/common/memo_common.md#analysisartifact) (abstract) |
@@ -771,6 +774,8 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Assurance: Safety and risk | [`WeighedAgainst`](assurance/safety_risk/memo_risk.md#weighedagainst) |
 | Assurance: Cybersecurity | [`AffectsSBOMEntry`](assurance/cybersecurity/memo_cybersecurity.md#affectssbomentry) |
 | Assurance: Cybersecurity | [`AssessesCyberRisk`](assurance/cybersecurity/memo_cybersecurity.md#assessescyberrisk) |
+| Assurance: Cybersecurity | [`AssessesSoftware`](assurance/cybersecurity/memo_cybersecurity.md#assessessoftware) |
+| Assurance: Cybersecurity | [`AssessesVulnerability`](assurance/cybersecurity/memo_cybersecurity.md#assessesvulnerability) |
 | Assurance: Cybersecurity | [`AttributedToThreatActor`](assurance/cybersecurity/memo_cybersecurity.md#attributedtothreatactor) |
 | Assurance: Cybersecurity | [`ConditionsCyberElement`](assurance/cybersecurity/memo_cybersecurity.md#conditionscyberelement) |
 | Assurance: Cybersecurity | [`DemonstratesAttackPath`](assurance/cybersecurity/memo_cybersecurity.md#demonstratesattackpath) |
@@ -1207,6 +1212,8 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Assurance: Safety and risk | [`WeighedAgainstMetadata`](assurance/safety_risk/memo_risk.md#weighedagainstmetadata) |
 | Assurance: Cybersecurity | [`AffectsSBOMEntryMetadata`](assurance/cybersecurity/memo_cybersecurity.md#affectssbomentrymetadata) |
 | Assurance: Cybersecurity | [`AssessesCyberRiskMetadata`](assurance/cybersecurity/memo_cybersecurity.md#assessescyberriskmetadata) |
+| Assurance: Cybersecurity | [`AssessesSoftwareMetadata`](assurance/cybersecurity/memo_cybersecurity.md#assessessoftwaremetadata) |
+| Assurance: Cybersecurity | [`AssessesVulnerabilityMetadata`](assurance/cybersecurity/memo_cybersecurity.md#assessesvulnerabilitymetadata) |
 | Assurance: Cybersecurity | [`AttributedToThreatActorMetadata`](assurance/cybersecurity/memo_cybersecurity.md#attributedtothreatactormetadata) |
 | Assurance: Cybersecurity | [`ConditionsCyberElementMetadata`](assurance/cybersecurity/memo_cybersecurity.md#conditionscyberelementmetadata) |
 | Assurance: Cybersecurity | [`DemonstratesAttackPathMetadata`](assurance/cybersecurity/memo_cybersecurity.md#demonstratesattackpathmetadata) |

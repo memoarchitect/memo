@@ -726,6 +726,7 @@ package memo_viewpoints_rendering {
     part kindAttackTechniqueRendering : KindRendering { :>> kindName = "AttackTechnique"; :>> kindColor = "#904EF4"; }
     part kindAttackPathRendering : KindRendering { :>> kindName = "AttackPath"; :>> kindColor = "#904EF4"; }
     part kindCyberRiskAssessmentRendering : KindRendering { :>> kindName = "CyberRiskAssessment"; :>> kindColor = "#904EF4"; }
+    part kindVulnerabilityAssessmentRendering : KindRendering { :>> kindName = "VulnerabilityAssessment"; :>> kindColor = "#904EF4"; }
     part kindCybersecurityAssumptionRendering : KindRendering { :>> kindName = "CybersecurityAssumption"; :>> kindColor = "#904EF4"; }
     part kindSecurityPropertyRendering : KindRendering { :>> kindName = "SecurityProperty"; :>> kindColor = "#904EF4"; }
     part kindThreatActorRendering : KindRendering { :>> kindName = "ThreatActor"; :>> kindColor = "#904EF4"; }

@@ -23,6 +23,8 @@ Rules · [Read the guide](../../../reference/areas/rules.md)
 - [`EvidenceProductionRule`](#evidenceproductionrule)
 - [`ThreatMitigationRule`](#threatmitigationrule)
 - [`AssetThreatLinkRule`](#assetthreatlinkrule)
+- [`VulnerabilityAssessedRule`](#vulnerabilityassessedrule)
+- [`VulnerabilityDecisionReasonRule`](#vulnerabilitydecisionreasonrule)
 - [`SafetyClassCVerificationRule`](#safetyclasscverificationrule)
 - [`UiElementDesignRecordRule`](#uielementdesignrecordrule)
 - [`ControlInvokesFunctionRule`](#controlinvokesfunctionrule)
@@ -681,6 +683,86 @@ constraint def AssetThreatLinkRule :> MemoConsistencyRule
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`AssetThreatLinkRule`](closure_rules.md#assetthreatlinkrule) |
 | `rationaleText` | attribute | `inferred by SysML` | `1` | `"Assets should have threat analysis per FDA cybersecurity guidance."` | [`AssetThreatLinkRule`](closure_rules.md#assetthreatlinkrule) |
 | `predicateExpression` | attribute | `inferred by SysML` | `1` | `"threatenedBy->size() >= 1"` | [`AssetThreatLinkRule`](closure_rules.md#assetthreatlinkrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## VulnerabilityAssessedRule
+
+Constraint that checks vulnerability assessed rule.
+
+
+
+```sysml
+constraint def VulnerabilityAssessedRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`VulnerabilityAssessedRule`](closure_rules.md#vulnerabilityassessedrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::medicalDevice` | [`VulnerabilityAssessedRule`](closure_rules.md#vulnerabilityassessedrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::required` | [`VulnerabilityAssessedRule`](closure_rules.md#vulnerabilityassessedrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Vulnerability"` | [`VulnerabilityAssessedRule`](closure_rules.md#vulnerabilityassessedrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`VulnerabilityAssessedRule`](closure_rules.md#vulnerabilityassessedrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A known vulnerability is assessed for the software and system it is in, so that its effect on the device is decided and not left open."` | [`VulnerabilityAssessedRule`](closure_rules.md#vulnerabilityassessedrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"upstream(assessesVulnerability)->notEmpty()"` | [`VulnerabilityAssessedRule`](closure_rules.md#vulnerabilityassessedrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## VulnerabilityDecisionReasonRule
+
+Constraint that checks vulnerability decision reason rule.
+
+
+
+```sysml
+constraint def VulnerabilityDecisionReasonRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`VulnerabilityDecisionReasonRule`](closure_rules.md#vulnerabilitydecisionreasonrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::medicalDevice` | [`VulnerabilityDecisionReasonRule`](closure_rules.md#vulnerabilitydecisionreasonrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::required` | [`VulnerabilityDecisionReasonRule`](closure_rules.md#vulnerabilitydecisionreasonrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"VulnerabilityAssessment"` | [`VulnerabilityDecisionReasonRule`](closure_rules.md#vulnerabilitydecisionreasonrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`VulnerabilityDecisionReasonRule`](closure_rules.md#vulnerabilitydecisionreasonrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A decision can be reviewed only with its reason: why the device is not affected, what is done where it is, or the version that fixes it."` | [`VulnerabilityDecisionReasonRule`](closure_rules.md#vulnerabilitydecisionreasonrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"attributes.exploitabilityStatus == 'underInvestigation' or (attributes.exploitabilityStatus == 'notAffected' and (attributes.notAffectedReason != '' or attributes.decisionStatement != '')) or (attributes.exploitabilityStatus == 'affected' and attributes.decisionStatement != '') or (attributes.exploitabilityStatus == 'fixed' and attributes.fixedInVersion != '')"` | [`VulnerabilityDecisionReasonRule`](closure_rules.md#vulnerabilitydecisionreasonrule) |
 
 ### Inherited MEMO features
 
@@ -1945,6 +2027,32 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
             constraint { true }
         }
         #EnforcesClause dependency from AssetThreatLinkRule to fdaCybersecurity2023::fdaCyberSection5::fdaCyberSection5A;
+
+        constraint def VulnerabilityAssessedRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-MED-042"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::medicalDevice;
+            attribute obligation = RuleObligationKind::required;
+            attribute appliesTo = "Vulnerability";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A known vulnerability is assessed for the software and system it is in, so that its effect on the device is decided and not left open.";
+            attribute predicateExpression = "upstream(assessesVulnerability)->notEmpty()";
+            constraint { true }
+        }
+        #EnforcesClause dependency from VulnerabilityAssessedRule to fdaCybersecurity2023::fdaCyberSection6;
+
+        constraint def VulnerabilityDecisionReasonRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-MED-043"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::medicalDevice;
+            attribute obligation = RuleObligationKind::required;
+            attribute appliesTo = "VulnerabilityAssessment";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A decision can be reviewed only with its reason: why the device is not affected, what is done where it is, or the version that fixes it.";
+            attribute predicateExpression = "attributes.exploitabilityStatus == 'underInvestigation' or (attributes.exploitabilityStatus == 'notAffected' and (attributes.notAffectedReason != '' or attributes.decisionStatement != '')) or (attributes.exploitabilityStatus == 'affected' and attributes.decisionStatement != '') or (attributes.exploitabilityStatus == 'fixed' and attributes.fixedInVersion != '')";
+            constraint { true }
+        }
+        #EnforcesClause dependency from VulnerabilityDecisionReasonRule to fdaCybersecurity2023::fdaCyberSection5::fdaCyberSection5A;
 
         // ─── Conditional Rules ───────────────────────────────────────────────
 

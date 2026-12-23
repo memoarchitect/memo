@@ -119,9 +119,9 @@ part def SoftwareSystem specializes SoftwareElement
 
 ## SoftwareSubsystem
 
-Software subsystem definition specializing `SoftwareElement`.
+A part of a software system that groups its software and may hold further subsystems.
 
-
+[How to use SoftwareSubsystem](../../../../../ontology/implementation.md#softwaresubsystem)
 
 ```sysml
 part def SoftwareSubsystem specializes SoftwareElement

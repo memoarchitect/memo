@@ -153,6 +153,8 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 | --- | --- | --- |
 | [`AffectsSBOMEntry`](assurance/cybersecurity/memo_cybersecurity.md#affectssbomentry) | Typed relationship from `Vulnerability` to `SBOMEntry`. | `connection def` |
 | [`AssessesCyberRisk`](assurance/cybersecurity/memo_cybersecurity.md#assessescyberrisk) | Typed relationship from `CyberRiskAssessment` to `CyberRisk`. | `connection def` |
+| [`AssessesSoftware`](assurance/cybersecurity/memo_cybersecurity.md#assessessoftware) | The software, software version or bill of materials entry it is judged in. | `connection def` |
+| [`AssessesVulnerability`](assurance/cybersecurity/memo_cybersecurity.md#assessesvulnerability) | Typed relationship from `VulnerabilityAssessment` to `Vulnerability`. | `connection def` |
 | [`AttributedToThreatActor`](assurance/cybersecurity/memo_cybersecurity.md#attributedtothreatactor) | Typed relationship from `Threat` to `ThreatActor`. | `connection def` |
 | [`ConditionsCyberElement`](assurance/cybersecurity/memo_cybersecurity.md#conditionscyberelement) | Typed relationship from `CybersecurityAssumption` to `any element`. | `connection def` |
 | [`DemonstratesAttackPath`](assurance/cybersecurity/memo_cybersecurity.md#demonstratesattackpath) | Typed relationship from `SecurityFinding` to `AttackPath`. | `connection def` |

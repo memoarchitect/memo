@@ -267,6 +267,32 @@ package memo_rules_closure {
     }
     #EnforcesClause dependency from AssetThreatLinkRule to fdaCybersecurity2023::fdaCyberSection5::fdaCyberSection5A;
 
+    constraint def VulnerabilityAssessedRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-MED-042"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::medicalDevice;
+        attribute obligation = RuleObligationKind::required;
+        attribute appliesTo = "Vulnerability";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "A known vulnerability is assessed for the software and system it is in, so that its effect on the device is decided and not left open.";
+        attribute predicateExpression = "upstream(assessesVulnerability)->notEmpty()";
+        constraint { true }
+    }
+    #EnforcesClause dependency from VulnerabilityAssessedRule to fdaCybersecurity2023::fdaCyberSection6;
+
+    constraint def VulnerabilityDecisionReasonRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-MED-043"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::medicalDevice;
+        attribute obligation = RuleObligationKind::required;
+        attribute appliesTo = "VulnerabilityAssessment";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "A decision can be reviewed only with its reason: why the device is not affected, what is done where it is, or the version that fixes it.";
+        attribute predicateExpression = "attributes.exploitabilityStatus == 'underInvestigation' or (attributes.exploitabilityStatus == 'notAffected' and (attributes.notAffectedReason != '' or attributes.decisionStatement != '')) or (attributes.exploitabilityStatus == 'affected' and attributes.decisionStatement != '') or (attributes.exploitabilityStatus == 'fixed' and attributes.fixedInVersion != '')";
+        constraint { true }
+    }
+    #EnforcesClause dependency from VulnerabilityDecisionReasonRule to fdaCybersecurity2023::fdaCyberSection5::fdaCyberSection5A;
+
     // ─── Conditional Rules ───────────────────────────────────────────────
 
     constraint def SafetyClassCVerificationRule :> MemoConsistencyRule {

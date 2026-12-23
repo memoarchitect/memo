@@ -94,7 +94,9 @@ SysML `enum def` declarations in the base ontology and optional extensions.
 | [`AttackTechniqueFrameworkKind`](assurance/cybersecurity/memo_cybersecurity.md#attacktechniqueframeworkkind) | Controlled values for attack technique framework: `mitreAttackIcs`, `mitreEmb3d`, `capec`, `other`. | `enum def` |
 | [`CyberAssumptionValidityKind`](assurance/cybersecurity/memo_cybersecurity.md#cyberassumptionvaliditykind) | Controlled values for cyber assumption validity: `valid`, `reviewDue`, `invalid`, `retired`. | `enum def` |
 | [`CyberRiskAssessmentStageKind`](assurance/cybersecurity/memo_cybersecurity.md#cyberriskassessmentstagekind) | Controlled values for cyber risk assessment stage: `inherent`, `residual`. | `enum def` |
+| [`ExploitabilityStatusKind`](assurance/cybersecurity/memo_cybersecurity.md#exploitabilitystatuskind) | Controlled values for exploitability status: `underInvestigation`, `notAffected`, `affected`, `fixed`. | `enum def` |
 | [`InformationDomainKind`](assurance/cybersecurity/memo_cybersecurity.md#informationdomainkind) | What the information is for, which decides who may read or change it. Carrier information is what a protocol adds to move the rest. | `enum def` |
+| [`NotAffectedReasonKind`](assurance/cybersecurity/memo_cybersecurity.md#notaffectedreasonkind) | Why a product is not affected: the five reasons VEX accepts. | `enum def` |
 | [`PostmarketProcessKind`](assurance/cybersecurity/memo_cybersecurity.md#postmarketprocesskind) | Controlled values for postmarket process: `monitoring`, `vulnerabilityDisclosure`, `patching`, `incidentResponse`. | `enum def` |
 | [`SecurityAssessmentMethodKind`](assurance/cybersecurity/memo_cybersecurity.md#securityassessmentmethodkind) | Controlled values for security assessment method: `penetrationTest`, `sast`, `dast`, `sca`. | `enum def` |
 | [`SecurityFindingStatusKind`](assurance/cybersecurity/memo_cybersecurity.md#securityfindingstatuskind) | Controlled values for security finding status: `open`, `inRemediation`, `accepted`, `closed`. | `enum def` |
@@ -102,7 +104,6 @@ SysML `enum def` declarations in the base ontology and optional extensions.
 | [`ThreatAccessKind`](assurance/cybersecurity/memo_cybersecurity.md#threataccesskind) | Controlled values for threat access: `physical`, `local`, `network`, `remote`, `supplyChain`. | `enum def` |
 | [`ThreatActorKind`](assurance/cybersecurity/memo_cybersecurity.md#threatactorkind) | Controlled values for threat actor: `insider`, `serviceTechnician`, `opportunistic`, `cybercriminal`, `nationState`, `supplyChain`. | `enum def` |
 | [`ThreatCapabilityKind`](assurance/cybersecurity/memo_cybersecurity.md#threatcapabilitykind) | Controlled values for threat capability: `low`, `moderate`, `high`, `advanced`. | `enum def` |
-| [`VulnerabilityDispositionKind`](assurance/cybersecurity/memo_cybersecurity.md#vulnerabilitydispositionkind) | Controlled values for vulnerability disposition: `open`, `mitigated`, `accepted`, `closed`. | `enum def` |
 
 
 

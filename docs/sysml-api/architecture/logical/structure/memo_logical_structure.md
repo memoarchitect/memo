@@ -474,9 +474,9 @@ part def LogicalComponent specializes MemoPart
 
 ## ComponentContainer
 
-Component container definition specializing `MemoPart`.
+A group of components with its own boundary and interfaces. It leaves each component's parent as it is.
 
-
+[How to use ComponentContainer](../../../../ontology/logical.md#componentcontainer)
 
 ```sysml
 part def ComponentContainer specializes MemoPart

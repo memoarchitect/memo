@@ -24,7 +24,8 @@ Cybersecurity · [Read the guide](../../../ontology/cybersecurity.md)
 - [`AttackTechniqueFrameworkKind`](#attacktechniqueframeworkkind)
 - [`SecurityObjectiveKind`](#securityobjectivekind)
 - [`CyberAssumptionValidityKind`](#cyberassumptionvaliditykind)
-- [`VulnerabilityDispositionKind`](#vulnerabilitydispositionkind)
+- [`ExploitabilityStatusKind`](#exploitabilitystatuskind)
+- [`NotAffectedReasonKind`](#notaffectedreasonkind)
 - [`SecurityFindingStatusKind`](#securityfindingstatuskind)
 - [`PostmarketProcessKind`](#postmarketprocesskind)
 - [`CyberRiskAssessmentStageKind`](#cyberriskassessmentstagekind)
@@ -39,6 +40,7 @@ Cybersecurity · [Read the guide](../../../ontology/cybersecurity.md)
 - [`SecurityAssessmentReport`](#securityassessmentreport)
 - [`PostmarketProcess`](#postmarketprocess)
 - [`CyberRiskAssessment`](#cyberriskassessment)
+- [`VulnerabilityAssessment`](#vulnerabilityassessment)
 - [`ThreatenedBy`](#threatenedby)
 - [`ThreatenedByMetadata`](#threatenedbymetadata)
 - [`Exploits`](#exploits)
@@ -61,6 +63,10 @@ Cybersecurity · [Read the guide](../../../ontology/cybersecurity.md)
 - [`RealizesCyberHazardMetadata`](#realizescyberhazardmetadata)
 - [`AssessesCyberRisk`](#assessescyberrisk)
 - [`AssessesCyberRiskMetadata`](#assessescyberriskmetadata)
+- [`AssessesVulnerability`](#assessesvulnerability)
+- [`AssessesVulnerabilityMetadata`](#assessesvulnerabilitymetadata)
+- [`AssessesSoftware`](#assessessoftware)
+- [`AssessesSoftwareMetadata`](#assessessoftwaremetadata)
 - [`IdentifiesVulnerability`](#identifiesvulnerability)
 - [`IdentifiesVulnerabilityMetadata`](#identifiesvulnerabilitymetadata)
 - [`AffectsSBOMEntry`](#affectssbomentry)
@@ -295,7 +301,7 @@ part def Threat specializes RiskDriver
 
 ## Vulnerability
 
-An exploitable weakness, with affected elements, discovery information and disposition.
+An exploitable weakness, with the elements and software versions it is in, its published identifiers and its CVSS rating.
 
 [How to use Vulnerability](../../../ontology/cybersecurity.md#vulnerability)
 
@@ -316,14 +322,13 @@ item def Vulnerability specializes RiskItem
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `weakness` | attribute | `String` | `1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
-| `exploitability` | attribute | `String` | `1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
-| `discoveryMethod` | attribute | `String` | `1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
-| `cweReference` | attribute | `String` | `1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
-| `cveReference` | attribute | `String` | `1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
-| `remediable` | attribute | `Boolean` | `1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
-| `vulnerabilityDisposition` | attribute | [`VulnerabilityDispositionKind`](memo_cybersecurity.md#vulnerabilitydispositionkind) | `1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
-| `cvssBaseScore` | attribute | `Real` | `1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
-| `cvssVector` | attribute | `String` | `1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
+| `exploitability` | attribute | `String` | `0..1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
+| `discoveryMethod` | attribute | `String` | `0..1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
+| `cweReference` | attribute | `String` | `0..*` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
+| `cveReference` | attribute | `String` | `0..1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
+| `remediable` | attribute | `Boolean` | `0..1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
+| `cvssBaseScore` | attribute | `Real` | `0..1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
+| `cvssVector` | attribute | `String` | `0..1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
 | `affectedElement` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `0..*` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
 
 ### Inherited MEMO features
@@ -757,14 +762,14 @@ enum def CyberAssumptionValidityKind
 
 
 
-## VulnerabilityDispositionKind
+## ExploitabilityStatusKind
 
-Controlled values for vulnerability disposition: `open`, `mitigated`, `accepted`, `closed`.
+Controlled values for exploitability status: `underInvestigation`, `notAffected`, `affected`, `fixed`.
 
 
 
 ```sysml
-enum def VulnerabilityDispositionKind
+enum def ExploitabilityStatusKind
 ```
 
 | Property | Value |
@@ -775,10 +780,38 @@ enum def VulnerabilityDispositionKind
 
 ### Allowed values
 
-- `open`
-- `mitigated`
-- `accepted`
-- `closed`
+- `underInvestigation`
+- `notAffected`
+- `affected`
+- `fixed`
+
+
+
+
+
+## NotAffectedReasonKind
+
+Why a product is not affected: the five reasons VEX accepts.
+
+
+
+```sysml
+enum def NotAffectedReasonKind
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `enum def` |
+| Abstract | No |
+| Specializes | — |
+
+### Allowed values
+
+- `componentNotPresent`
+- `vulnerableCodeNotPresent`
+- `vulnerableCodeNotInExecutePath`
+- `vulnerableCodeNotControllableByAdversary`
+- `inlineMitigationsExist`
 
 
 
@@ -1360,6 +1393,54 @@ part def CyberRiskAssessment specializes MemoPart
 | `assessmentDate` | attribute | `String` | `1` | — | [`CyberRiskAssessment`](memo_cybersecurity.md#cyberriskassessment) |
 | `assessor` | attribute | `String` | `1` | — | [`CyberRiskAssessment`](memo_cybersecurity.md#cyberriskassessment) |
 | `approver` | attribute | `String` | `1` | — | [`CyberRiskAssessment`](memo_cybersecurity.md#cyberriskassessment) |
+
+### Inherited MEMO features
+
+??? info "Show 9 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+
+
+
+## VulnerabilityAssessment
+
+One decision on whether a vulnerability can be exploited in one software version and system.
+
+[How to use VulnerabilityAssessment](../../../ontology/cybersecurity.md#vulnerabilityassessment)
+
+```sysml
+part def VulnerabilityAssessment specializes MemoPart
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `exploitabilityStatus` | attribute | [`ExploitabilityStatusKind`](memo_cybersecurity.md#exploitabilitystatuskind) | `1` | — | [`VulnerabilityAssessment`](memo_cybersecurity.md#vulnerabilityassessment) |
+| `notAffectedReason` | attribute | [`NotAffectedReasonKind`](memo_cybersecurity.md#notaffectedreasonkind) | `0..1` | — | [`VulnerabilityAssessment`](memo_cybersecurity.md#vulnerabilityassessment) |
+| `decisionStatement` | attribute | `String` | `0..1` | — | [`VulnerabilityAssessment`](memo_cybersecurity.md#vulnerabilityassessment) |
+| `fixedInVersion` | attribute | `String` | `0..1` | — | [`VulnerabilityAssessment`](memo_cybersecurity.md#vulnerabilityassessment) |
+| `assessor` | attribute | `String` | `0..1` | — | [`VulnerabilityAssessment`](memo_cybersecurity.md#vulnerabilityassessment) |
+| `assessmentDate` | attribute | `String` | `0..1` | — | [`VulnerabilityAssessment`](memo_cybersecurity.md#vulnerabilityassessment) |
+| `earlierAssessment` | ref | [`VulnerabilityAssessment`](memo_cybersecurity.md#vulnerabilityassessment) | `0..1` | — | [`VulnerabilityAssessment`](memo_cybersecurity.md#vulnerabilityassessment) |
 
 ### Inherited MEMO features
 
@@ -2096,6 +2177,136 @@ metadata def <assessesCyberRisk> AssessesCyberRiskMetadata :> SemanticMetadata
 
 
 
+## AssessesVulnerability
+
+Typed relationship from `VulnerabilityAssessment` to `Vulnerability`.
+
+
+
+```sysml
+connection def AssessesVulnerability :> MemoRelationship
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `connection def` |
+| Abstract | No |
+| Specializes | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `isTrace` | attribute | `Boolean` | `1` | `true` | [`AssessesVulnerability`](memo_cybersecurity.md#assessesvulnerability) |
+| `vulnerabilityAssessment` | end | [`VulnerabilityAssessment`](memo_cybersecurity.md#vulnerabilityassessment) | `1` | — | [`AssessesVulnerability`](memo_cybersecurity.md#assessesvulnerability) |
+| `assessedVulnerability` | end | [`Vulnerability`](memo_cybersecurity.md#vulnerability) | `1` | — | [`AssessesVulnerability`](memo_cybersecurity.md#assessesvulnerability) |
+
+### Inherited MEMO features
+
+??? info "Show 8 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+## AssessesVulnerabilityMetadata
+
+Assesses vulnerability metadata definition specializing `SemanticMetadata`.
+
+
+
+```sysml
+metadata def <assessesVulnerability> AssessesVulnerabilityMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+
+
+
+
+
+
+
+## AssessesSoftware
+
+The software, software version or bill of materials entry it is judged in.
+
+
+
+```sysml
+connection def AssessesSoftware :> MemoRelationship
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `connection def` |
+| Abstract | No |
+| Specializes | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `isTrace` | attribute | `Boolean` | `1` | `true` | [`AssessesSoftware`](memo_cybersecurity.md#assessessoftware) |
+| `vulnerabilityAssessment` | end | [`VulnerabilityAssessment`](memo_cybersecurity.md#vulnerabilityassessment) | `1` | — | [`AssessesSoftware`](memo_cybersecurity.md#assessessoftware) |
+| `assessedSoftware` | end | [`MemoPart`](../../core/common/memo_common.md#memopart) | `1` | — | [`AssessesSoftware`](memo_cybersecurity.md#assessessoftware) |
+
+### Inherited MEMO features
+
+??? info "Show 8 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+## AssessesSoftwareMetadata
+
+Assesses software metadata definition specializing `SemanticMetadata`.
+
+
+
+```sysml
+metadata def <assessesSoftware> AssessesSoftwareMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+
+
+
+
+
+
+
 ## IdentifiesVulnerability
 
 Typed relationship from `SecurityFinding` to `Vulnerability`.
@@ -2600,18 +2811,19 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
         item def Vulnerability specializes RiskItem {
             @MemoIdentity { :>> label = "Vulnerability"; }
             attribute weakness : String;
-            attribute exploitability : String;
-            attribute discoveryMethod : String;
-            attribute cweReference : String;
-            attribute cveReference : String;
-            attribute remediable : Boolean;
-            attribute vulnerabilityDisposition : VulnerabilityDispositionKind;
-            // CVSS v3.1 quantitative rating — the core output of a vulnerability
-            // analysis (e.g. RSK-00058). `cvssBaseScore` is the 0.0-10.0 numeric
-            // score; `cvssVector` the source vector string (AV:.../AC:.../...).
-            attribute cvssBaseScore : Real;
-            attribute cvssVector : String;
-            // The architecture elements the weakness is in.
+            attribute exploitability : String[0..1];
+            attribute discoveryMethod : String[0..1];
+            // The published identifiers: `CWE-347` for the kind of weakness, `CVE-2024-12345`
+            // for the record. A weakness found in the product's own code has no CVE.
+            attribute cweReference : String[0..*];
+            attribute cveReference : String[0..1];
+            attribute remediable : Boolean[0..1];
+            // The CVSS rating: `cvssBaseScore` is the 0.0-10.0 numeric score and
+            // `cvssVector` the vector string, which starts with the CVSS version.
+            attribute cvssBaseScore : Real[0..1];
+            attribute cvssVector : String[0..1];
+            // The architecture elements and software versions the weakness is in.
+            // Whether it can be exploited there is a `VulnerabilityAssessment`.
             ref affectedElement : MemoPart[0..*];
         }
 
@@ -2702,11 +2914,22 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
             enum invalid;
             enum retired;
         }
-        enum def VulnerabilityDispositionKind {
-            enum open;
-            enum mitigated;
-            enum accepted;
-            enum closed;
+        // The answer to: can this vulnerability be exploited in this software, in
+        // this system? The four statuses of VEX (Vulnerability Exploitability
+        // eXchange).
+        enum def ExploitabilityStatusKind {
+            enum underInvestigation;
+            enum notAffected;
+            enum affected;
+            enum fixed;
+        }
+        // Why a product is not affected: the five reasons VEX accepts.
+        enum def NotAffectedReasonKind {
+            enum componentNotPresent;
+            enum vulnerableCodeNotPresent;
+            enum vulnerableCodeNotInExecutePath;
+            enum vulnerableCodeNotControllableByAdversary;
+            enum inlineMitigationsExist;
         }
         enum def SecurityFindingStatusKind {
             enum open;
@@ -2834,6 +3057,22 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
             attribute assessmentDate : String;
             attribute assessor : String;
             attribute approver : String;
+        }
+
+        // One decision about a vulnerability, for one software version and system.
+        // The Vulnerability stays one element however many it is judged for. A
+        // decision is not edited: a later one names it in `earlierAssessment`.
+        part def VulnerabilityAssessment specializes MemoPart {
+            @MemoIdentity { :>> label = "Vulnerability assessment"; }
+            attribute exploitabilityStatus : ExploitabilityStatusKind;
+            attribute notAffectedReason : NotAffectedReasonKind[0..1];
+            // Why the product is not affected, what is done about it where it is,
+            // or what is being looked at.
+            attribute decisionStatement : String[0..1];
+            attribute fixedInVersion : String[0..1];
+            attribute assessor : String[0..1];
+            attribute assessmentDate : String[0..1];
+            ref earlierAssessment : VulnerabilityAssessment[0..1];
         }
 
         // ── Relations owned by this package ─────────────────────────────
@@ -2969,6 +3208,32 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
             :> annotatedElement : SysML::ConnectionDefinition;
             :> annotatedElement : SysML::ConnectionUsage;
             :>> baseType = assessesCyberRiskLinks meta SysML::Usage;
+        }
+
+        connection def AssessesVulnerability :> MemoRelationship {
+            @MemoIdentity { :>> label = "Assesses vulnerability"; }
+            attribute :>> isTrace = true;
+            end vulnerabilityAssessment : VulnerabilityAssessment :>> source;
+            end assessedVulnerability : Vulnerability :>> target;
+        }
+        abstract connection assessesVulnerabilityLinks : AssessesVulnerability[*];
+        metadata def <assessesVulnerability> AssessesVulnerabilityMetadata :> SemanticMetadata {
+            :> annotatedElement : SysML::ConnectionDefinition;
+            :> annotatedElement : SysML::ConnectionUsage;
+            :>> baseType = assessesVulnerabilityLinks meta SysML::Usage;
+        }
+        // The software, software version or bill of materials entry it is judged in.
+        connection def AssessesSoftware :> MemoRelationship {
+            @MemoIdentity { :>> label = "Assesses software"; }
+            attribute :>> isTrace = true;
+            end vulnerabilityAssessment : VulnerabilityAssessment :>> source;
+            end assessedSoftware : MemoPart :>> target;
+        }
+        abstract connection assessesSoftwareLinks : AssessesSoftware[*];
+        metadata def <assessesSoftware> AssessesSoftwareMetadata :> SemanticMetadata {
+            :> annotatedElement : SysML::ConnectionDefinition;
+            :> annotatedElement : SysML::ConnectionUsage;
+            :>> baseType = assessesSoftwareLinks meta SysML::Usage;
         }
 
         connection def IdentifiesVulnerability :> MemoRelationship {
