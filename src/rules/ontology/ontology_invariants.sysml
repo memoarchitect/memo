@@ -477,8 +477,8 @@ package memo_rules_ontology {
         attribute obligation = RuleObligationKind::recommended;
         attribute appliesTo = "Model";
         attribute severity = RuleSeverityKind::error;
-        attribute rationaleText = "A whole in a decomposition is a part, a behaviour, a state machine, or an item made of items, as data is made of its parts. A requirement does not compose anything.";
-        attribute predicateExpression = "sourcesOf(composes)->forAll(conformsTo(MemoPart) or construct == 'action' or construct == 'state' or construct == 'item')";
+        attribute rationaleText = "A whole in a decomposition is a part, a behaviour, a state machine, a use case with what belongs to it alone, or an item made of items, as data is made of its parts. A requirement does not compose anything.";
+        attribute predicateExpression = "sourcesOf(composes)->forAll(conformsTo(MemoPart) or construct == 'action' or construct == 'state' or construct == 'item' or construct == 'use case')";
         constraint { true }
     }
     constraint def ComposesChildKindRule :> MemoConsistencyRule {

@@ -307,10 +307,8 @@ class ElementBuilder {
             construct, layer: resolved?.layer || 'unknown', file: this.file(def), package: packageName || undefined,
             attributes, doc: this.doc(def), isDefinition: true, owner: ownerId,
         }, def);
-        if (['part', 'port', 'interface', 'connection'].includes(construct)) {
-            this.ports(def, packageName, id);
-            this.nestedParts(def, packageName, id);
-        }
+        if (['part', 'port', 'interface', 'connection'].includes(construct)) this.ports(def, packageName, id);
+        if (['part', 'port', 'interface', 'connection', 'use case'].includes(construct)) this.nestedParts(def, packageName, id);
         if (construct === 'part') this.nestedStates(def, packageName, id);
     }
 
@@ -394,7 +392,8 @@ class ElementBuilder {
         if (construct === 'port') this.ports(usage, packageName, id);
         // A view contains the typed parts it declares too: a matrix's named groups are `part g : MemoMatrixGroup`
         // members of the view (ViewBodyItem takes any DefinitionBodyItem, SysML-textual-bnf.kebnf:1618-1622).
-        if (construct === 'part' || construct === 'item' || construct === 'view') this.nestedParts(usage, packageName, id);
+        // A use case contains the parts it declares in the same way, such as the endpoints it is judged by.
+        if (construct === 'part' || construct === 'item' || construct === 'view' || construct === 'use case') this.nestedParts(usage, packageName, id);
         if (construct === 'part') this.ports(usage, packageName, id);
         for (const member of this.api.ownedMembers(usage['@id'])) {
             if (member['@type'] === 'TransitionUsage') this.transition(member, packageName, id);
@@ -573,6 +572,9 @@ class ElementBuilder {
             if (!isPart && !isItem) continue;
             // A connection definition's `end part source : T` is an end, not a part it contains.
             if (member.isEnd === true) continue;
+            // An actor or a stakeholder is a role in the case, bound to somebody who is an element elsewhere.
+            const membership = (member.owningRelationship as { '@id': string } | undefined)?.['@id'];
+            if (membership && ['ActorMembership', 'StakeholderMembership'].includes(this.api.element(membership)?.['@type'] ?? '')) continue;
             if (!this.api.name(member['@id'])) continue;
             // An untyped part inside a part is containment like any other (`part u { port m : Pd; }`). Inside a view it
             // is metadata, flattened onto the view; an item needs a type to say what it is.
@@ -1688,12 +1690,12 @@ class ElementBuilder {
         return undefined;
     }
 
-    /** `composes` edges from native nesting: parts, items and states by owner, a `ref` usage excepted; actions by
+    /** `composes` edges from native nesting: parts, items and states by owner, a use case included and a `ref` usage excepted; actions by
      *  parent action, or by the part whose own body declares them. */
     private composition(): void {
-        const containing = new Set(['part', 'item', 'state']);
+        const contained = new Set(['part', 'item', 'state']), containing = new Set([...contained, 'use case']);
         for (const element of this.elements.values()) {
-            if (!containing.has(element.construct) || !element.owner) continue;
+            if (!contained.has(element.construct) || !element.owner) continue;
             // A reference names something held elsewhere: its owner does not contain it.
             if (element.attributes.isReference === 'true') continue;
             const parent = this.elements.get(element.owner);

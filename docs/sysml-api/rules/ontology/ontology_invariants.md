@@ -1213,8 +1213,8 @@ constraint def ComposesParentKindRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`ComposesParentKindRule`](ontology_invariants.md#composesparentkindrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`ComposesParentKindRule`](ontology_invariants.md#composesparentkindrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`ComposesParentKindRule`](ontology_invariants.md#composesparentkindrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A whole in a decomposition is a part, a behaviour, a state machine, or an item made of items, as data is made of its parts. A requirement does not compose anything."` | [`ComposesParentKindRule`](ontology_invariants.md#composesparentkindrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"sourcesOf(composes)->forAll(conformsTo(MemoPart) or construct == 'action' or construct == 'state' or construct == 'item')"` | [`ComposesParentKindRule`](ontology_invariants.md#composesparentkindrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A whole in a decomposition is a part, a behaviour, a state machine, a use case with what belongs to it alone, or an item made of items, as data is made of its parts. A requirement does not compose anything."` | [`ComposesParentKindRule`](ontology_invariants.md#composesparentkindrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"sourcesOf(composes)->forAll(conformsTo(MemoPart) or construct == 'action' or construct == 'state' or construct == 'item' or construct == 'use case')"` | [`ComposesParentKindRule`](ontology_invariants.md#composesparentkindrule) |
 
 ### Inherited MEMO features
 
@@ -4198,8 +4198,8 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "Model";
             attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "A whole in a decomposition is a part, a behaviour, a state machine, or an item made of items, as data is made of its parts. A requirement does not compose anything.";
-            attribute predicateExpression = "sourcesOf(composes)->forAll(conformsTo(MemoPart) or construct == 'action' or construct == 'state' or construct == 'item')";
+            attribute rationaleText = "A whole in a decomposition is a part, a behaviour, a state machine, a use case with what belongs to it alone, or an item made of items, as data is made of its parts. A requirement does not compose anything.";
+            attribute predicateExpression = "sourcesOf(composes)->forAll(conformsTo(MemoPart) or construct == 'action' or construct == 'state' or construct == 'item' or construct == 'use case')";
             constraint { true }
         }
         constraint def ComposesChildKindRule :> MemoConsistencyRule {
