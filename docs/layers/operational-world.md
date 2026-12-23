@@ -34,7 +34,7 @@ A use case and a workflow are each declared at a level by their type, and the le
 they may say. `UseCase` and `Workflow` are abstract: a project states which level each
 one is at.
 
-| | Level 1: clinical | Level 2: black box |
+| | Level 1: Clinical Procedures | Level 2: black box |
 | --- | --- | --- |
 | Question | What must happen to the patient? | Who and what does it, with what, how long, at what cost? |
 | Use case and workflow | `ClinicalUseCase`, `ClinicalWorkflow` | `OperationalUseCase`, `OperationalWorkflow` |

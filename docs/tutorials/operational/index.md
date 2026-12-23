@@ -5,7 +5,7 @@ the work it is used in: who uses it, for what use case, in which setting, and th
 steps of that work. It follows IEC 62366-1, which builds usability engineering
 on exactly these things, and it keeps MEMO's two levels apart:
 
-- **Level 1, clinical:** the work as the care team does it, with no product
+- **Level 1, Clinical Procedures:** the work as the care team does it, with no product
   named. It is the baseline any device is judged against.
 - **Level 2, system:** the same work done with one product, where times and
   probabilities belong, and where steps reach the functions the device performs.

@@ -39,7 +39,7 @@ use case ucCheckOxygenation : ClinicalUseCase {
 ```
 
 - **Notation.** `use case` declares a use case usage, SysML's own construct for something achieved with a subject.
-- **What it says.** There is a use case, checking a patient's oxygenation, at the clinical level.
+- **What it says.** There is a use case, checking a patient's oxygenation, at the Clinical Procedures level.
 - **Why.** `ClinicalUseCase` is level 1: no product, no likelihood or cost. Its type is the declaration of its level, and the validator checks that its subject agrees (rule CR-ONT-093).
 
 ```sysml

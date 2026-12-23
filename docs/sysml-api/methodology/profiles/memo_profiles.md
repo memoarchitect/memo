@@ -149,7 +149,7 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
             ref :>> layerViewpoints = (vpSystemContext, contextViewpoint);
         }
         part taskClinicalWork : MethodWorkTask {
-            @MemoIdentity { :>> label = "Clinical"; }
+            @MemoIdentity { :>> label = "Clinical Procedures"; }
             attribute :>> taskKind = MethodTaskKind::decomposition;
             attribute :>> primary = true;
             attribute :>> taskLevel = "clinical";
@@ -158,7 +158,7 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
             attribute :>> taskScenarioKind = "OperativeScenario";
             attribute :>> taskStepKind = "OperativeAction";
             attribute :>> taskRelationshipKind = "realizesUseCase";
-            attribute :>> objectiveDescription = "Describe clinical use cases and the workflows, scenarios and steps that carry them out, independently of a product.";
+            attribute :>> objectiveDescription = "Describe the clinical procedures: their use cases and the workflows, scenarios and steps that carry them out, independently of a product.";
             attribute :>> reviewDescription = "Review each use case, its workflows, nominal and alternate paths, and the steps in each path.";
             ref :>> taskViewpoint = vpScenario;
         }
