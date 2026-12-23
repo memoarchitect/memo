@@ -89,12 +89,17 @@ package memo {
     public import memo_artifacts_standards_iec_60601_1::*;
     public import memo_artifacts_standards_iec_60601_1_2::*;
     public import memo_artifacts_standards_iec_60812::*;
+    public import memo_artifacts_standards_iec_61025::*;
     public import memo_artifacts_standards_iec_62304::*;
     public import memo_artifacts_standards_iec_62366_1::*;
     public import memo_artifacts_standards_iec_81001_5_1::*;
+    public import memo_artifacts_standards_iec_tr_80002_1::*;
     public import memo_artifacts_standards_iso_13485::*;
+    public import memo_artifacts_standards_iso_14155::*;
     public import memo_artifacts_standards_iso_14971::*;
     public import memo_artifacts_standards_iso_iec_ieee_42010::*;
+    public import memo_artifacts_standards_iso_tr_20416::*;
+    public import memo_artifacts_standards_iso_tr_24971::*;
 
     public import memo_methodology_core::*;
     public import memo_methodology_rules::*;
@@ -417,12 +422,17 @@ package memo_namespace_artifacts_standards {
     public import memo_artifacts_standards_iec_60601_1::*;
     public import memo_artifacts_standards_iec_60601_1_2::*;
     public import memo_artifacts_standards_iec_60812::*;
+    public import memo_artifacts_standards_iec_61025::*;
     public import memo_artifacts_standards_iec_62304::*;
     public import memo_artifacts_standards_iec_62366_1::*;
     public import memo_artifacts_standards_iec_81001_5_1::*;
+    public import memo_artifacts_standards_iec_tr_80002_1::*;
     public import memo_artifacts_standards_iso_13485::*;
+    public import memo_artifacts_standards_iso_14155::*;
     public import memo_artifacts_standards_iso_14971::*;
     public import memo_artifacts_standards_iso_iec_ieee_42010::*;
+    public import memo_artifacts_standards_iso_tr_20416::*;
+    public import memo_artifacts_standards_iso_tr_24971::*;
 }
 
 package memo_namespace_assurance_verification_validation_clinical_evaluation {

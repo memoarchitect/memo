@@ -52,7 +52,15 @@ describe('the regulatory regime axis', () => {
             .filter(s => s.regimes.length === 0)
             .map(s => s.designation)
             .sort();
-        expect(regimeFree).toEqual(['IEC 60812:2018', 'ISO/IEC/IEEE 42010:2022']);
+        expect(regimeFree).toEqual([
+            'IEC 60812:2018',
+            'IEC 61025:2006',
+            'IEC/TR 80002-1:2009',
+            'ISO 14155:2026',
+            'ISO/IEC/IEEE 42010:2022',
+            'ISO/TR 20416:2020',
+            'ISO/TR 24971:2020',
+        ]);
     });
 
     it('cites only members the enum declares', () => {
