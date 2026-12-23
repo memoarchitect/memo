@@ -20,6 +20,7 @@
 | [`VirtualSystem`](#virtualsystem) | A group of systems that belong together, such as every catheter used with a system. It names its systems by reference and owns nothing. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#virtualsystem) |
 | [`Subsystem`](#subsystem) | An internal boundary grouping related subsystems and components. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#subsystem) |
 | [`LogicalComponent`](#logicalcomponent) | A solution block with an assigned responsibility and a logical role. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalcomponent) |
+| [`ComponentContainer`](#componentcontainer) | A group of components with its own boundary and interfaces. It leaves each component's parent as it is. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#componentcontainer) |
 | [`Layer`](#layer) | A logical architectural tier (SEI Layered Style) grouping logical, software, or hardware elements via `InLayer` without taking ownership. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#layer) |
 
 ### Ports
@@ -69,6 +70,10 @@ The monitor example separates sensing from evaluation. An interface connects the
 <a id="logicalcomponent"></a>
 
 `LogicalComponent` is the general block. State its `responsibility` and choose `componentRole` when a channel, data store, control element, user interface or external-system role applies. The role does not create a new hierarchy level.
+
+<a id="componentcontainer"></a>
+
+`ComponentContainer` groups components that share a boundary, such as those of one enclosure. State why in `groupingBasis` and place each component with a `#GroupedIn` dependency. The component keeps its parent.
 
 <a id="system"></a>
 

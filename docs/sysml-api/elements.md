@@ -266,6 +266,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`PostmarketProcess`](assurance/cybersecurity/memo_cybersecurity.md#postmarketprocess) | A reusable process for monitoring and responding to post-release security findings. | `action def` |
 | [`SecurityAssessmentCase`](assurance/cybersecurity/memo_cybersecurity.md#securityassessmentcase) | A planned assessment of a security claim, including its method and acceptance criteria. | `verification def` |
 | [`SecurityAssessmentReport`](assurance/cybersecurity/memo_cybersecurity.md#securityassessmentreport) | A report of assessment scope and conclusions supported by cases and findings. | `part def` |
+| [`SecurityAssessmentScope`](assurance/cybersecurity/memo_cybersecurity.md#securityassessmentscope) | The system an assessment covers, the units it looks at and what it leaves outside. | `part def` |
 | [`SecurityFinding`](assurance/cybersecurity/memo_cybersecurity.md#securityfinding) | An assessment observation with an affected weakness and status or disposition. | `part def` |
 | [`SecurityProperty`](assurance/cybersecurity/memo_cybersecurity.md#securityproperty) | A property the security design is intended to preserve. | `part def` |
 | [`SecurityRequirement`](assurance/cybersecurity/memo_cybersecurity.md#securityrequirement) | A testable design obligation with a security objective. | `requirement def` |

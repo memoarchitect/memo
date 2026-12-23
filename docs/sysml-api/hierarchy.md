@@ -637,6 +637,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Assurance: Cybersecurity | [`CyberRiskAssessment`](assurance/cybersecurity/memo_cybersecurity.md#cyberriskassessment) |
 | Assurance: Cybersecurity | [`CybersecurityAsset`](assurance/cybersecurity/memo_cybersecurity.md#cybersecurityasset) |
 | Assurance: Cybersecurity | [`CybersecurityAssumption`](assurance/cybersecurity/memo_cybersecurity.md#cybersecurityassumption) |
+| Assurance: Cybersecurity | [`SecurityAssessmentScope`](assurance/cybersecurity/memo_cybersecurity.md#securityassessmentscope) |
 | Assurance: Cybersecurity | [`SecurityProperty`](assurance/cybersecurity/memo_cybersecurity.md#securityproperty) |
 | Assurance: Human factors | [`UseError`](assurance/human_factors/memo_human_factors.md#useerror) |
 | Assurance: Verification and validation | [`ClinicalEvaluation`](assurance/verification_validation/clinical_evaluation/memo_clinical_evaluation.md#clinicalevaluation) |

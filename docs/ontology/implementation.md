@@ -24,6 +24,7 @@
 | --- | --- | --- |
 | [`SoftwareElement`](#softwareelement) | The abstract software-item family carrying properties shared by software implementation records. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#softwareelement) |
 | [`SoftwareSystem`](#softwaresystem) | The top-level software item containing its software decomposition. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#softwaresystem) |
+| [`SoftwareSubsystem`](#softwaresubsystem) | A part of a software system that groups its software and may hold further subsystems. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#softwaresubsystem) |
 | [`SoftwareModule`](#softwaremodule) | A code item or unit, classified as a module, package, library, firmware or other module kind. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#softwaremodule) |
 | [`SoftwareSubprogram`](#softwaresubprogram) | A callable sequential code unit (`AADL::Subprogram`), owned by the module that defines it. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#softwaresubprogram) |
 | [`Algorithm`](#algorithm) | A descriptive record of a computation, its inputs, outputs and performance claims. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#algorithm) |
@@ -73,6 +74,7 @@
 | [`PhysicalAssembly`](#physicalassembly) | Parts built and assessed as a unit, with unit-level protection and reliability properties. | [API](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#physicalassembly) |
 | [`PhysicalSubassembly`](#physicalsubassembly) | A physical assembly forming part of a larger assembly. | [API](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#physicalsubassembly) |
 | [`HardwareSystem`](#hardwaresystem) | The top-level hardware item containing one system's hardware. | [API](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#hardwaresystem) |
+| [`HardwareSubsystem`](#hardwaresubsystem) | A part of a hardware system that groups its hardware and may hold further subsystems. | [API](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#hardwaresubsystem) |
 | [`HardwareAssembly`](#hardwareassembly) | A physical assembly classified as hardware. | [API](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#hardwareassembly) |
 | [`PhysicalComponent`](#physicalcomponent) | A physical implementation component carrying material and patient-contact information. | [API](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#physicalcomponent) |
 | [`HardwareComponent`](#hardwarecomponent) | A general hardware component, specialized further when a more specific physical role applies. | [API](../sysml-api/architecture/implementation/hardware/common/memo_hardware_common.md#hardwarecomponent) |
@@ -161,7 +163,9 @@ For example, an evaluation component can be realized by a software library and a
 
 <a id="softwaremodule"></a>
 
-`SoftwareSystem` is the top software item. Decompose its code through `SoftwareModule` elements. A module records design responsibility and `moduleKind`, such as item, unit, package, library, code or firmware. Set the properties relevant to that kind, such as implementation language or namespace path.
+<a id="softwaresubsystem"></a>
+
+`SoftwareSystem` is the top software item. Group it into `SoftwareSubsystem` elements where that helps, and decompose its code through `SoftwareModule` elements. A module records design responsibility and `moduleKind`, such as item, unit, package, library, code or firmware. Set the properties relevant to that kind, such as implementation language or namespace path.
 
 A `SoftwareModule` does not describe when code runs. It can contribute to a `SoftwareDeploymentUnit` through `BuildsInto`. The built unit and its physical deployment are explained in [Realization](realization.md).
 
@@ -367,7 +371,9 @@ part def ReviewedSoupModule specializes OTSSoftwareModule { attribute legalRevie
 
 The physical structure describes the units and components built into the product. `PhysicalElement` is its abstract base. Use `PhysicalAssembly` when recording unit-level properties such as protection and reliability. `PhysicalSubassembly` describes an assembly within a larger unit, and `HardwareAssembly` provides the hardware-specific classification.
 
-`HardwareSystem` is the top hardware item of one system, as `SoftwareSystem` is for its software. Define the system once, in the logical architecture, and join it to its hardware system and software system with `RealizedBy`:
+<a id="hardwaresubsystem"></a>
+
+`HardwareSystem` is the top hardware item of one system, as `SoftwareSystem` is for its software. `HardwareSubsystem` groups hardware inside it. Define the system once, in the logical architecture, and join it to its hardware system and software system with `RealizedBy`:
 
 ```sysml
 part pumpHardware : HardwareSystem {

@@ -711,6 +711,7 @@ part def SBOMEntry specializes MemoPart
 | `licenseExpression` | attribute | `String` | `1` | — | [`SBOMEntry`](memo_software_structure.md#sbomentry) |
 | `checksum` | attribute | `String` | `1` | — | [`SBOMEntry`](memo_software_structure.md#sbomentry) |
 | `packageUrl` | attribute | `String` | `1` | — | [`SBOMEntry`](memo_software_structure.md#sbomentry) |
+| `cpe` | attribute | `String` | `0..1` | — | [`SBOMEntry`](memo_software_structure.md#sbomentry) |
 | `bomReference` | attribute | `String` | `1` | — | [`SBOMEntry`](memo_software_structure.md#sbomentry) |
 | `inventoriedElement` | ref | [`SoftwareElement`](memo_software_structure.md#softwareelement) | `0..1` | — | [`SBOMEntry`](memo_software_structure.md#sbomentry) |
 
@@ -1092,6 +1093,9 @@ Public namespace: `memo::architecture::implementation::software::structure`. Dec
             attribute licenseExpression : String;
             attribute checksum : String;
             attribute packageUrl : String;
+            // The Common Platform Enumeration name, which vulnerability databases
+            // are searched by.
+            attribute cpe : String[0..1];
             attribute bomReference : String;
             ref inventoriedElement : SoftwareElement[0..1];
         }

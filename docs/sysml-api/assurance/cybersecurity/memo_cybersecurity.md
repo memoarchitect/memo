@@ -8,6 +8,8 @@ Cybersecurity · [Read the guide](../../../ontology/cybersecurity.md)
 [Table notation](../../index.md#how-to-read-a-definition)
 
 - [`CybersecurityAsset`](#cybersecurityasset)
+- [`InformationDomainKind`](#informationdomainkind)
+- [`SecurityAssessmentScope`](#securityassessmentscope)
 - [`AttackSurface`](#attacksurface)
 - [`Threat`](#threat)
 - [`Vulnerability`](#vulnerability)
@@ -103,7 +105,80 @@ part def CybersecurityAsset specializes MemoPart
 | `safetyRelevant` | attribute | `Boolean` | `1` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
 | `assetOwner` | attribute | `String` | `1` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
 | `classification` | attribute | `String` | `1` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
+| `informationDomain` | attribute | [`InformationDomainKind`](memo_cybersecurity.md#informationdomainkind) | `0..1` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
 | `holder` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `0..*` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
+| `protectedItem` | ref | [`MemoItem`](../../core/common/memo_common.md#memoitem) | `0..*` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
+
+### Inherited MEMO features
+
+??? info "Show 9 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+
+
+
+## InformationDomainKind
+
+What the information is for, which decides who may read or change it. Carrier information is what a protocol adds to move the rest.
+
+
+
+```sysml
+enum def InformationDomainKind
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `enum def` |
+| Abstract | No |
+| Specializes | — |
+
+### Allowed values
+
+- `application`
+- `security`
+- `maintenance`
+- `carrier`
+
+
+
+
+
+## SecurityAssessmentScope
+
+The system an assessment covers, the units it looks at and what it leaves outside.
+
+[How to use SecurityAssessmentScope](../../../ontology/cybersecurity.md#securityassessmentscope)
+
+```sysml
+part def SecurityAssessmentScope specializes MemoPart
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `assessedSystem` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `1..*` | — | [`SecurityAssessmentScope`](memo_cybersecurity.md#securityassessmentscope) |
+| `assessedUnit` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `0..*` | — | [`SecurityAssessmentScope`](memo_cybersecurity.md#securityassessmentscope) |
+| `outsideElement` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `0..*` | — | [`SecurityAssessmentScope`](memo_cybersecurity.md#securityassessmentscope) |
 
 ### Inherited MEMO features
 
@@ -149,6 +224,9 @@ part def AttackSurface specializes MemoPart
 | `exposureLevel` | attribute | `String` | `1` | — | [`AttackSurface`](memo_cybersecurity.md#attacksurface) |
 | `reachableFrom` | attribute | `String` | `1` | — | [`AttackSurface`](memo_cybersecurity.md#attacksurface) |
 | `authenticationExpected` | attribute | `Boolean` | `1` | — | [`AttackSurface`](memo_cybersecurity.md#attacksurface) |
+| `wireless` | attribute | `Boolean` | `0..1` | — | [`AttackSurface`](memo_cybersecurity.md#attacksurface) |
+| `encrypted` | attribute | `Boolean` | `0..1` | — | [`AttackSurface`](memo_cybersecurity.md#attacksurface) |
+| `exposedElement` | ref | [`MemoElement`](../../core/common/memo_common.md#memoelement) | `0..*` | — | [`AttackSurface`](memo_cybersecurity.md#attacksurface) |
 
 ### Inherited MEMO features
 
@@ -190,7 +268,7 @@ part def Threat specializes RiskDriver
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `threatCategory` | attribute | [`ThreatCategoryKind`](../../core/enumerations/memo_enumerations.md#threatcategorykind) | `1` | — | [`Threat`](memo_cybersecurity.md#threat) |
+| `threatCategory` | attribute | [`ThreatCategoryKind`](../../core/enumerations/memo_enumerations.md#threatcategorykind) | `1..*` | — | [`Threat`](memo_cybersecurity.md#threat) |
 | `attackVector` | attribute | `String` | `1` | — | [`Threat`](memo_cybersecurity.md#threat) |
 | `threatSource` | attribute | `String` | `1` | — | [`Threat`](memo_cybersecurity.md#threat) |
 | `precondition` | attribute | `String` | `1` | — | [`Threat`](memo_cybersecurity.md#threat) |
@@ -391,6 +469,9 @@ part def CyberMitigation specializes RiskControlMeasure
 | `securityMechanism` | attribute | `String` | `1` | — | [`CyberMitigation`](memo_cybersecurity.md#cybermitigation) |
 | `verificationExpectation` | attribute | `String` | `1` | — | [`CyberMitigation`](memo_cybersecurity.md#cybermitigation) |
 | `hardeningScope` | attribute | `String` | `1` | — | [`CyberMitigation`](memo_cybersecurity.md#cybermitigation) |
+| `controlCatalog` | attribute | `String` | `0..1` | — | [`CyberMitigation`](memo_cybersecurity.md#cybermitigation) |
+| `controlReference` | attribute | `String` | `0..*` | — | [`CyberMitigation`](memo_cybersecurity.md#cybermitigation) |
+| `protectedElement` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `0..*` | — | [`CyberMitigation`](memo_cybersecurity.md#cybermitigation) |
 
 ### Inherited MEMO features
 
@@ -1072,7 +1153,7 @@ verification def SecurityAssessmentCase :> VerificationCase
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `assessmentMethod` | attribute | [`SecurityAssessmentMethodKind`](memo_cybersecurity.md#securityassessmentmethodkind) | `1` | — | [`SecurityAssessmentCase`](memo_cybersecurity.md#securityassessmentcase) |
-| `assessmentScope` | attribute | `String` | `1` | — | [`SecurityAssessmentCase`](memo_cybersecurity.md#securityassessmentcase) |
+| `assessmentScope` | ref | [`SecurityAssessmentScope`](memo_cybersecurity.md#securityassessmentscope) | `0..1` | — | [`SecurityAssessmentCase`](memo_cybersecurity.md#securityassessmentcase) |
 | `toolName` | attribute | `String` | `1` | — | [`SecurityAssessmentCase`](memo_cybersecurity.md#securityassessmentcase) |
 | `toolVersion` | attribute | `String` | `1` | — | [`SecurityAssessmentCase`](memo_cybersecurity.md#securityassessmentcase) |
 
@@ -2462,8 +2543,33 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
             attribute safetyRelevant : Boolean;
             attribute assetOwner : String;
             attribute classification : String;
+            attribute informationDomain : InformationDomainKind[0..1];
             // The architecture elements that store, process or are this asset.
             ref holder : MemoPart[0..*];
+            // The items this asset stands for, where it is information: the same
+            // items the flows between ports carry.
+            ref protectedItem : MemoItem[0..*];
+        }
+
+        // What the information is for, which decides who may read or change it.
+        // Carrier information is what a protocol adds to move the rest.
+        enum def InformationDomainKind {
+            enum application;
+            enum security;
+            enum maintenance;
+            enum carrier;
+        }
+
+        // Where one assessment draws its line. The architecture is not marked, so
+        // two assessments of the same system can draw it differently. An assessed
+        // unit is judged as a whole: what is inside it is not an entry point of its
+        // own. Everything not inside the assessed system is outside; an element
+        // that is modeled inside it but not assessed is named in `outsideElement`.
+        part def SecurityAssessmentScope specializes MemoPart {
+            @MemoIdentity { :>> label = "Security assessment scope"; }
+            ref assessedSystem : MemoPart[1..*];
+            ref assessedUnit : MemoPart[0..*];
+            ref outsideElement : MemoPart[0..*];
         }
 
         part def AttackSurface specializes MemoPart {
@@ -2472,11 +2578,19 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
             attribute exposureLevel : String;
             attribute reachableFrom : String;
             attribute authenticationExpected : Boolean;
+            // Left unset while not known: unset is not the same as no.
+            attribute wireless : Boolean[0..1];
+            attribute encrypted : Boolean[0..1];
+            // The ports or interfaces of the architecture this entry point is.
+            ref exposedElement : MemoElement[0..*];
         }
 
         part def Threat specializes RiskDriver {
             @MemoIdentity { :>> label = "Threat"; }
-            attribute threatCategory : ThreatCategoryKind;
+            // The STRIDE categories, and the two MEMO adds to them. One threat can
+            // be in several: unsigned firmware is tampering, and elevation of
+            // privilege when it then runs with more rights.
+            attribute threatCategory : ThreatCategoryKind[1..*];
             attribute attackVector : String;
             attribute threatSource : String;
             attribute precondition : String;
@@ -2524,6 +2638,13 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
             attribute securityMechanism : String;
             attribute verificationExpectation : String;
             attribute hardeningScope : String;
+            // The control of a published catalog this mitigation corresponds to:
+            // the catalog with its edition, and the identifiers in it.
+            attribute controlCatalog : String[0..1];
+            attribute controlReference : String[0..*];
+            // The elements this mitigation protects. The element that carries it
+            // out is linked by `ControlImplementedBy`, and is often another one.
+            ref protectedElement : MemoPart[0..*];
         }
 
         requirement def SecurityRequirement :> Requirement {
@@ -2667,7 +2788,7 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
         verification def SecurityAssessmentCase :> VerificationCase {
             @MemoIdentity { :>> label = "Security assessment case"; }
             attribute assessmentMethod : SecurityAssessmentMethodKind;
-            attribute assessmentScope : String;
+            ref assessmentScope : SecurityAssessmentScope[0..1];
             attribute toolName : String;
             attribute toolVersion : String;
         }

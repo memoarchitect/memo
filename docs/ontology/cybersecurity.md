@@ -16,6 +16,7 @@
 | Element | Description | Declaration |
 | --- | --- | --- |
 | [`CybersecurityAsset`](#cybersecurityasset) | Information or a capability needing protection, with ownership and confidentiality, integrity and availability needs. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cybersecurityasset) |
+| [`SecurityAssessmentScope`](#securityassessmentscope) | The system an assessment covers, the units it looks at and what it leaves outside. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityassessmentscope) |
 | [`AttackSurface`](#attacksurface) | An exposed entry point, its reachability and the expected authentication. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#attacksurface) |
 | [`TrustBoundary`](#trustboundary) | A boundary across which trust assumptions or access constraints change. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#trustboundary) |
 | [`SecurityProperty`](#securityproperty) | A property the security design is intended to preserve. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityproperty) |
@@ -60,21 +61,38 @@ For a connected monitor, protection can concern a stored reading, an update pack
 
 ## Identify what is protected and exposed
 
+<a id="securityassessmentscope"></a>
+
+`SecurityAssessmentScope` sets the boundary of an assessment. It names the system assessed, the units inside it that are looked at, and any part of the system the assessment leaves outside. A `SecurityAssessmentCase` refers to the scope it is planned for, so two cases on the same boundary share one element.
+
 <a id="cybersecurityasset"></a>
 
-`CybersecurityAsset` records the protected information or capability, its owner and its confidentiality, integrity and availability needs. Its `holder` references the architecture elements that store, process or embody it. The asset is not a duplicate software component.
+`CybersecurityAsset` records the protected information or capability, its owner and its confidentiality, integrity and availability needs. Its `holder` references the architecture elements that store, process or embody it. The asset is not a duplicate software component. For protected information, `protectedItem` refers to the item the architecture already exchanges or stores, and `informationDomain` says whether it is application, security, maintenance or carrier information.
 
 <a id="attacksurface"></a>
 
 <a id="trustboundary"></a>
 
-`AttackSurface` records an exposed entry point, who can reach it and the authentication expected. It explains the opportunity for interaction. `TrustBoundary` records where trust assumptions change, including crossing constraints. A boundary drawn around a diagram does not identify the actual crossing interfaces or protected assets.
+`AttackSurface` records an exposed entry point, who can reach it and the authentication expected. It explains the opportunity for interaction. `exposedElement` names the ports or interfaces it is about, and `wireless` and `encrypted` record two facts an assessor asks first. `TrustBoundary` records where trust assumptions change, including crossing constraints. A boundary drawn around a diagram does not identify the actual crossing interfaces or protected assets.
 
 <a id="securityproperty"></a>
 
 <a id="cybersecurityassumption"></a>
 
 `SecurityProperty` names a property the security design seeks to preserve. `CybersecurityAssumption` records a premise and its validity context. Connect both to the affected assessment. An assumption about network isolation, for example, must be revisited if the deployment changes.
+
+### Find the attack surface in the architecture
+
+The entry points of a system can be worked out from the architecture. MEMO Architect does so for a chosen system or for a `SecurityAssessmentScope`, and shows them on its Cybersecurity page:
+
+- A port joined to a part outside the boundary is an entry point. The page names what it reaches.
+- A port on an outer part with nothing joined to it is listed apart. It is a real opening, or a link the model does not have yet.
+- A person or system in the context with no modeled interface is listed as a gap.
+- A link to a part no system holds is listed as a link whose side is not known.
+
+Ports joined by a binding are one way in, so they appear once. A functional exchange is not an entry point, because it does not say where the system is reached.
+
+This list is a proposal and is never saved. An entry point is confirmed when an `AttackSurface` in the model names its port in `exposedElement`.
 
 ## Distinguish the threat from the weakness
 
@@ -83,6 +101,21 @@ For a connected monitor, protection can concern a stored reading, an update pack
 <a id="vulnerability"></a>
 
 For an update mechanism, distinguish substitution of an unauthorized package from the weakness that permits it. The substitution is a `Threat`; a missing origin check can be a `Vulnerability`. Record the threat's vector and preconditions, and identify the implementation affected by the weakness. Discovery information, CWE/CVE references and disposition belong to the vulnerability record. A CVSS score describes security severity, not the complete patient-safety consequence.
+
+`Threat.threatCategory` holds one or more categories. The first six are those of STRIDE, and MEMO adds two:
+
+| Category | The threat |
+| --- | --- |
+| `spoofing` | Someone or something passes for another. |
+| `tampering` | Data, software or hardware is changed without permission. |
+| `repudiation` | An action cannot be traced to who did it. |
+| `informationDisclosure` | Information reaches someone who should not have it. |
+| `denialOfService` | A service is not available when it is needed. |
+| `elevationOfPrivilege` | Someone gains rights they were not given. |
+| `privacyLoss` | A person's private data is exposed or misused. |
+| `supplyChain` | The threat arrives with a supplied part, tool or service. |
+
+Give a threat every category it belongs to, such as `(ThreatCategoryKind::spoofing, ThreatCategoryKind::tampering)`.
 
 <a id="threatactor"></a>
 
@@ -126,7 +159,7 @@ The threat uses the weakness and drives a requirement. The architecture still ne
 
 <a id="securityrequirement"></a>
 
-`SecurityRequirement` is a testable requirement with a security objective. `DerivesCyberRequirement` connects its threat or risk driver. `CyberMitigation` specializes `RiskControlMeasure` for the security mechanism, hardening scope and verification expectation. Connect the mitigation to the actual implementation and assessment evidence.
+`SecurityRequirement` is a testable requirement with a security objective. `DerivesCyberRequirement` connects its threat or risk driver. `CyberMitigation` specializes `RiskControlMeasure` for the security mechanism, hardening scope and verification expectation. `protectedElement` names the parts it protects, and `controlCatalog` with `controlReference` identifies the control in a published catalog. Connect the mitigation to the actual implementation and assessment evidence.
 
 Do not treat a security score as a patient-safety risk estimate. [Safety and risk](safety-risk.md) provides the causal and evaluation records for that argument. `ImpactsSafety` connects relevant security facts to it.
 
@@ -149,5 +182,18 @@ The software inventory belongs to [Implementation](implementation.md#record-supp
 <a id="postmarketprocess"></a>
 
 `PostmarketProcess` describes ongoing monitoring and response work. Its triggers and outputs connect post-release findings back to the affected assets and risks. Keep execution evidence separate from the reusable process definition.
+
+## How this layer relates to SPECTRA
+
+SPECTRA is an Object Management Group specification for describing, in a system model, what a cybersecurity assessment starts from. This layer is based on its ideas. SPECTRA describes the system and leaves threats, weaknesses and risks to the assessment; MEMO models both, so its threat and risk elements have no counterpart there.
+
+| What an assessment needs to know | Where MEMO records it |
+| --- | --- |
+| What is assessed, and what is outside | `SecurityAssessmentScope` |
+| Functions, components, ports and exchanges | The architecture layers, unchanged |
+| Information and its protection needs | `CybersecurityAsset`, with `protectedItem` and `informationDomain` |
+| Supplied software and its identifiers | `SBOMEntry`, with `cpe` |
+| Controls already in place | `CyberMitigation`, with its catalog reference and `protectedElement` |
+| Where the system can be reached | `AttackSurface`, and the entry points worked out from the ports |
 
 The [cybersecurity API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md) gives exact properties, enum values and relationship ends. [Verification and validation](verification-validation.md) explains the distinction between an assessment plan and its execution evidence.

@@ -1471,7 +1471,7 @@ enum def MethodAxisKind
 
 ## ThreatCategoryKind
 
-Controlled values for threat category: `spoofing`, `tampering`, `repudiation`, `informationDisclosure`, `denialOfService`, `elevationOfPrivilege`, `privacyLoss`, `supplyChain`.
+The first six are STRIDE. `privacyLoss` and `supplyChain` are MEMO's own.
 
 
 
@@ -2978,6 +2978,7 @@ Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enum
             enum architecture;
             enum assurance;
         }
+        // The first six are STRIDE. `privacyLoss` and `supplyChain` are MEMO's own.
         enum def ThreatCategoryKind {
             enum spoofing;
             enum tampering;
