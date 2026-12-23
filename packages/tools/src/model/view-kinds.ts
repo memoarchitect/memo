@@ -84,6 +84,7 @@ const builtins = [
     { diagramType: 'tree', definition: 'MemoTreeView', viewKind: 'general', diagramKind: DiagramKind.Tree },
     { diagramType: 'act', definition: 'MemoActivityView', viewKind: 'actionflow', diagramKind: DiagramKind.Activity },
     { diagramType: 'ibd', definition: 'MemoInternalBlockView', viewKind: 'interconnection', diagramKind: DiagramKind.InternalBlock },
+    { diagramType: 'containment', definition: 'MemoContainmentView', viewKind: 'interconnection', diagramKind: DiagramKind.InternalBlock },
     { diagramType: 'context', definition: 'MemoContextView', viewKind: 'general', diagramKind: DiagramKind.Context },
     { diagramType: 'bdd', definition: 'MemoBlockDefinitionView', viewKind: 'general', diagramKind: DiagramKind.Tree },
     { diagramType: 'ftd', definition: 'MemoFunctionalTreeView', viewKind: 'general', diagramKind: DiagramKind.Tree },
