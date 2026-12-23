@@ -251,6 +251,13 @@ package memo_viewpoints_definitions {
         @MemoIdentity { :>> label = "Package view"; }
     }
 
+    view def MemoContainmentView :> MemoDiagramView {
+        @MemoIdentity { :>> label = "Containment view"; }
+        doc /* Groups components into ComponentContainers via GroupedIn and shows container-level interfaces, distinct from parent-child composition (Composes). */
+        attribute :>> viewKind = DiagramViewKind::general;
+        attribute :>> presentationKind = PresentationKind::internalDiagram;
+    }
+
     view def MemoActionFlowView :> MemoActivityView {
         @MemoIdentity { :>> label = "Action Flow view"; }
     }

@@ -175,6 +175,23 @@ package memo_architecture_logical_structure {
         attribute interactionSummary : String;
         // external system
         attribute externalOwner : String;
+        // Recursive parent-child decomposition: a logical component may be
+        // broken down into child logical components.
+        part component : LogicalComponent[0..*];
+    }
+
+    // A grouping container for components that exposes its own boundary and
+    // interfaces without changing parent-child ownership (`Composes`).
+    // Components are associated with a container via `#GroupedIn`.
+    part def ComponentContainer specializes MemoPart {
+        @MemoIdentity { :>> label = "Component container"; }
+        /** Why these components are grouped into this container. */
+        attribute groupingBasis : String;
+    }
+
+    metadata def GroupedIn :> MemoTypedDependency {
+        doc /* `#GroupedIn dependency from <component> to <container>;` Associates a component with a ComponentContainer that groups it and exposes container-level interfaces, separate from parent-child composition (`Composes`). */
+        @MemoIdentity { :>> label = "Grouped in"; }
     }
 
     // Boundary features and contracts.

@@ -35,6 +35,14 @@ package memo_architecture_implementation_software_structure {
 
     part def SoftwareSystem specializes SoftwareElement {
         @MemoIdentity { :>> label = "Software system"; }
+        part subsystem : SoftwareSubsystem[0..*];
+        part element : SoftwareElement[0..*];
+    }
+
+    part def SoftwareSubsystem specializes SoftwareElement {
+        @MemoIdentity { :>> label = "Software subsystem"; }
+        part subsystem : SoftwareSubsystem[0..*];
+        part element : SoftwareElement[0..*];
     }
 
     // Module-view element (design responsibility). Runtime properties

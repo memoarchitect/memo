@@ -45,6 +45,14 @@ package memo_architecture_implementation_hardware_common {
     // to this part by RealizedBy.
     part def HardwareSystem specializes PhysicalAssembly {
         @MemoIdentity { :>> label = "Hardware system"; }
+        part subsystem : HardwareSubsystem[0..*];
+        part element : PhysicalElement[0..*];
+    }
+
+    part def HardwareSubsystem specializes PhysicalAssembly {
+        @MemoIdentity { :>> label = "Hardware subsystem"; }
+        part subsystem : HardwareSubsystem[0..*];
+        part element : PhysicalElement[0..*];
     }
 
     part def PhysicalComponent specializes PhysicalElement {
