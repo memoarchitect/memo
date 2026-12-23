@@ -287,6 +287,7 @@ package memo_core_relationships_workspace_membership {
     part membershipInDesignHistoryOf : WorkspaceMembershipEntry { attribute :>> relation = "inDesignHistoryOf"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
     // Neither: a system of systems version contains system releases that belong to their systems.
     part membershipContains : WorkspaceMembershipEntry { attribute :>> relation = "contains"; attribute :>> direction = WorkspaceMembershipKind::neither; }
+    part membershipContainsPart : WorkspaceMembershipEntry { attribute :>> relation = "containsPart"; attribute :>> direction = WorkspaceMembershipKind::targetFollowsSource; }
     part membershipInvokesFunction : WorkspaceMembershipEntry { attribute :>> relation = "invokesFunction"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
     // Neither: grouping components into a ComponentContainer does not change their parent-child workspace ownership.
     part membershipGroupedIn : WorkspaceMembershipEntry { attribute :>> relation = "groupedIn"; attribute :>> direction = WorkspaceMembershipKind::neither; }

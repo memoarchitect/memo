@@ -222,16 +222,18 @@ package memo_core_relationships {
     // node, or an isolation boundary / fault containment region enclosing parts.
     // Deployment of software or runtimes onto execution hardware uses
     // `DeploysTo` / `DeployedOn`, not containment.
-    connection def Contains :> MemoRelationship {
-        @MemoIdentity { :>> label = "Contains"; }
+    // Named `ContainsPart` so it does not collide with `#Contains`
+    // (`metadata def Contains` in `memo_configuration_management`).
+    connection def ContainsPart :> MemoRelationship {
+        @MemoIdentity { :>> label = "Contains part"; }
         end container : MemoPart :>> source;
         end contained : MemoPart :>> target;
     }
-    abstract connection containsLinks : Contains[*];
-    metadata def <contains> ContainsMetadata :> SemanticMetadata {
+    abstract connection containsPartLinks : ContainsPart[*];
+    metadata def <containsPart> ContainsPartMetadata :> SemanticMetadata {
         :> annotatedElement : SysML::ConnectionDefinition;
         :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = containsLinks meta SysML::Usage;
+        :>> baseType = containsPartLinks meta SysML::Usage;
     }
 
 

@@ -61,7 +61,7 @@ const FIXTURE = `package fixture_open_decisions {
     connection : InvokesFunction connect sysComp.smMode.delivering to fnDeliver;
     connection : InvokesFunction connect sysComp.btControl.rootSeq.actDeliver to fnDeliver;
     connection : InvokesFunction connect sysComp.btControl.rootSeq.retryCheck.condBattery to fnCheckBattery;
-    connection : Contains connect sysComp.isoBound to sysComp.innerComp;
+    connection : ContainsPart connect sysComp.isoBound to sysComp.innerComp;
 
     // 3. HazardousSituation -> Harm via LeadsToHarm (CR-MED-006).
     item hz1 : Hazard;
