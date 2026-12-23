@@ -940,12 +940,13 @@ view def MemoContainmentView :> MemoDiagramView
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
+| `diagramKind` | attribute | [`MemoDiagramKind`](../../core/enumerations/memo_enumerations.md#memodiagramkind) | `0..1` | `MemoDiagramKind::internalBlock` | [`MemoContainmentView`](memo_viewpoint_definitions.md#memocontainmentview) |
 | `viewKind` | attribute | [`DiagramViewKind`](../../core/enumerations/memo_enumerations.md#diagramviewkind) | `1` | `DiagramViewKind::interconnection` | [`MemoContainmentView`](memo_viewpoint_definitions.md#memocontainmentview) |
 | `presentationKind` | attribute | [`PresentationKind`](../../core/enumerations/memo_enumerations.md#presentationkind) | `*` | `PresentationKind::internalDiagram` | [`MemoContainmentView`](memo_viewpoint_definitions.md#memocontainmentview) |
 
 ### Inherited MEMO features
 
-??? info "Show 29 inherited features"
+??? info "Show 28 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -967,7 +968,6 @@ view def MemoContainmentView :> MemoDiagramView
     | `exposesElement` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
     | `exposesRelationship` | ref | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) | `*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
     | `selectionQuery` | part | [`ViewSelectionQuery`](memo_viewpoint_definitions.md#viewselectionquery) | `*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
-    | `diagramKind` | attribute | [`MemoDiagramKind`](../../core/enumerations/memo_enumerations.md#memodiagramkind) | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `layoutHint` | attribute | `String` | `1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `styleHint` | attribute | `String` | `1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `legend` | ref | [`MemoLegend`](memo_viewpoint_definitions.md#memolegend) | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
@@ -2317,6 +2317,7 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
         view def MemoContainmentView :> MemoDiagramView {
             @MemoIdentity { :>> label = "Containment view"; }
             doc /* Groups components into ComponentContainers via GroupedIn and shows container-level interfaces, distinct from parent-child composition (Composes). */
+            attribute :>> diagramKind = MemoDiagramKind::internalBlock;
             attribute :>> viewKind = DiagramViewKind::interconnection;
             attribute :>> presentationKind = PresentationKind::internalDiagram;
         }

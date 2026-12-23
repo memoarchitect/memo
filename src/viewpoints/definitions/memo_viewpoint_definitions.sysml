@@ -255,6 +255,7 @@ package memo_viewpoints_definitions {
     view def MemoContainmentView :> MemoDiagramView {
         @MemoIdentity { :>> label = "Containment view"; }
         doc /* Groups components into ComponentContainers via GroupedIn and shows container-level interfaces, distinct from parent-child composition (Composes). */
+        attribute :>> diagramKind = MemoDiagramKind::internalBlock;
         attribute :>> viewKind = DiagramViewKind::interconnection;
         attribute :>> presentationKind = PresentationKind::internalDiagram;
     }
