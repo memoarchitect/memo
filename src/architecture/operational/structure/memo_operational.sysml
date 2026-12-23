@@ -63,4 +63,10 @@ package memo_architecture_operational_structure {
         :>> baseType = enablesUseCaseLinks meta SysML::Usage;
     }
 
+    // A system or component realizes/implements an operational capability.
+    metadata def RealizesCapability :> MemoTypedDependency {
+        doc /* `#RealizesCapability dependency from <system|component> to <capability>;` The system or component provides/implements this operational capability. */
+        @MemoIdentity { :>> label = "Realizes capability"; }
+    }
+
 }

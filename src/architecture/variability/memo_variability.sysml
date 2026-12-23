@@ -76,10 +76,10 @@ package memo_architecture_variability {
         :>> baseType = excludesFeatureLinks meta SysML::Usage;
     }
 
-    // Typed dependencies (memo_core_relationships::MemoTypedDependency): the variant
-    // is nested in its variation, so it is a dependency's client by qualified name.
+    // Typed dependencies (memo_core_relationships::MemoTypedDependency): a system,
+    // component, or variant realizes a feature by qualified name.
     metadata def RealizesFeature :> MemoTypedDependency {
-        doc /* `#RealizesFeature dependency from <variant> to <feature>;` The variant exists to give the family this feature. */
+        doc /* `#RealizesFeature dependency from <system|component|variant> to <feature>;` The system, component, or variant implements this feature. */
         @MemoIdentity { :>> label = "Realizes feature"; }
     }
     metadata def SelectsFeature :> MemoTypedDependency {
