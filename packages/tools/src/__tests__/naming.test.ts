@@ -4,6 +4,7 @@ import {
     toDefinitionName,
     toModelType,
     toModelTypeSet,
+    usageNameFor,
 } from '../model/naming.js';
 
 describe('source-name → model-type normalization', () => {
@@ -53,5 +54,10 @@ describe('source-name → model-type normalization', () => {
         expect(set.has('flow')).toBe(true);
         expect(set.has('bind')).toBe(true);
         expect(set.has('Composes')).toBe(false);
+    });
+
+    it('reads a word with an apostrophe as one word', () => {
+        expect(usageNameFor("Handle parts within arm's reach")).toBe('handlePartsWithinArmsReach');
+        expect(usageNameFor('Operator\u2019s console')).toBe('operatorsConsole');
     });
 });

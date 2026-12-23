@@ -92,7 +92,8 @@ export function definitionNameFor(label: string, isTaken: (name: string) => bool
 
 /** The words of a label; a word in capitals is an initialism and reads as one word (`RTOS` → `Rtos`). */
 function nameWords(label: string): string[] | undefined {
-    const words = label.match(/[A-Za-z0-9]+/g);
+    // An apostrophe belongs to its word: "arm's reach" is two words.
+    const words = label.replace(/([A-Za-z0-9])['\u2019](?=[A-Za-z0-9])/g, '$1').match(/[A-Za-z0-9]+/g);
     return words?.map(word => word.length > 1 && word === word.toUpperCase() && /[A-Z]/.test(word)
         ? word.charAt(0) + word.slice(1).toLowerCase() : word);
 }
