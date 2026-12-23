@@ -734,6 +734,7 @@
       "whichExecutable",
       "withContentPackageRoot",
       "withToolchainOverrides",
+      "workflowCaseLinks",
       "workspaceHolds",
       "workspaceMembershipToDTO",
       "wouldIncludeCycle"
@@ -977,6 +978,7 @@
       "variationPoints",
       "viewpointRoles",
       "viewpointsForRole",
+      "workflowCaseLinks",
       "workflowCases",
       "workspaceElementIds",
       "wouldIncludeCycle"
