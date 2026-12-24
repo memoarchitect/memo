@@ -1,141 +1,113 @@
 # Model hardware
 
-Hardware is parts with ports. A port is a connector, and a port can own ports: a connector holds
-groups of pins, each with its own direction. Two ports are joined by an interface, which is the
-contract of the link. What crosses the link is a flow of an item. The cable or harness that carries
-the link is a part of its own.
+A controller board has one serial connector for a service tool. The board sends log records on one line and receives requests on another. In SysML, the connector is a **port**. Its transmit and receive lines are **nested ports**.
 
-This page shows each of those steps on one example: a motion unit whose controller board drives a
-motor drive over EtherCAT and talks to a service tool over a serial line. To learn the notation one
-line at a time, follow [Model hardware, step by step](../tutorials/hardware/index.md). The
-[Implementation layer](../ontology/implementation.md) lists every hardware definition.
+The example starts with this connector. It then adds the electronics inside the board, the service tool and a motor drive. [Download the motion unit model](../assets/modeling/motion-unit.sysml) to see all the declarations together.
 
-## 1. Say what crosses the connectors
+<a id="1-say-what-crosses-the-connectors"></a>
 
-An item definition names what a link carries. Here it is a frame on the serial line and a frame on
-the fieldbus.
+## 1. Describe one connector
+
+The board has a DB-9 connector. The name `service` identifies its role on the board. The type `SerialPort` describes the connector wherever the model uses it.
+
+[![The controller board exposes one service port of type SerialPort.](../assets/modeling/hardware-one-port.svg){ .memo-presentation-graphic }](../assets/modeling/hardware-one-port.svg)
 
 ```sysml
-item def SerialFrame specializes MemoItem;
-item def EtherCatFrame specializes MemoItem;
+--8<-- "docs/assets/modeling/motion-unit.sysml:port"
 ```
 
-## 2. Make a port type for each kind of connector
+This line belongs inside the controller. To see what the port carries, open its definition.
 
-`PhysicalPort` is the base. Specialize it once for each connector the product uses (USB, serial,
-Ethernet, EtherCAT, a power inlet) and set what does not change from one use to the next:
-`connectorType`, and `portKind` (data, power, network and so on).
+<a id="2-make-a-port-type-for-each-kind-of-connector"></a>
 
-A port that owns ports describes a connector with pin groups. The serial port holds a transmit line
-and a receive line, each with a direction:
+## 2. Show the nested ports
+
+The connector has two lines. From the controller’s perspective, a frame leaves through `tx` and arrives through `rx`. Both lines use the same type, `SerialLine`. The direction belongs to each use of that type.
+
+[![Inside service, the tx port sends SerialFrame items and the rx port receives them. Each line references its own payload.](../assets/modeling/hardware-nested.svg){ .memo-presentation-graphic }](../assets/modeling/hardware-nested.svg)
 
 ```sysml
-port def SerialLine specializes PhysicalPort { ref item payload : SerialFrame; }
-port def SerialPort specializes PhysicalPort {
-    attribute :>> connectorType = "RS-232, DB-9";
-    attribute :>> portKind = InterfaceKind::data;
-    out port tx : SerialLine;
-    in port rx : SerialLine;
-}
-port def UsbCPort specializes PhysicalPort {
-    attribute :>> connectorType = "USB-C";
-    attribute :>> portKind = InterfaceKind::data;
-    out port vbus : PhysicalPort;
-    inout port dataPair : PhysicalPort;
-}
-port def EthernetPort specializes PhysicalPort {
-    attribute :>> connectorType = "RJ45";
-    attribute :>> portKind = InterfaceKind::network;
-}
-// EtherCAT is Ethernet with its own frames: one goes out, one comes back.
-port def EtherCatPort specializes EthernetPort {
-    out item outbound : EtherCatFrame;
-    in item inbound : EtherCatFrame;
-}
+--8<-- "docs/assets/modeling/motion-unit.sysml:serial"
 ```
 
-A specialization can specialize another: `EtherCatPort` is an `EthernetPort`, so a rule or a view
-that asks for Ethernet ports finds it.
+Read `controller.service.tx.payload` from left to right.
 
-!!! note "Names that are keywords"
-    `frame`, `state`, `message` and `status` are reserved or already taken. Name a feature
-    `payload`, `outbound` or `robotState` instead.
+| Name | What it identifies |
+| --- | --- |
+| `controller` | The board in the motion unit |
+| `service` | The connector on that board |
+| `tx` | The transmit line inside the connector |
+| `payload` | The frame carried by the line |
 
-## 3. Make an interface type for each kind of link
+The receive path ends in `service.rx.payload`. A second connector on the board would have its own pair of lines.
 
-`PhysicalInterface` is the contract between two ports. Specialize it per link and set how the link
-signals: `signalingKind`, `mediumKind`, `electricalStandard`, `connectorStandard`, and the bit rate,
-voltage or current where they apply.
+## 3. Connect the port to the electronics
+
+The board contains a microcontroller, `mcu`. Its serial interface is a UART. The binding makes the board’s external port and the UART port refer to the same connection. Other parts can use `service` without depending on the internal name `mcu.uart`.
+
+[![The service port at the controller boundary binds to the UART port on the enclosed microcontroller.](../assets/modeling/hardware-binding.svg){ .memo-presentation-graphic }](../assets/modeling/hardware-binding.svg)
 
 ```sysml
-interface def SerialLink specializes PhysicalInterface {
-    attribute :>> signalingKind = SignalingKind::digital;
-    attribute :>> mediumKind = PhysicalMediumKind::electrical;
-    attribute :>> electricalStandard = "TIA-232-F";
-}
-interface def EtherCatLink specializes PhysicalInterface {
-    attribute :>> signalingKind = SignalingKind::digital;
-    attribute :>> mediumKind = PhysicalMediumKind::electrical;
-    attribute :>> electricalStandard = "100BASE-TX";
-    attribute :>> connectorStandard = "IEC 61076-3-106";
-}
+--8<-- "docs/assets/modeling/motion-unit.sysml:controller"
 ```
 
-## 4. Build the parts, connect the ports, and say what flows
+<a id="3-make-an-interface-type-for-each-kind-of-link"></a>
+
+## 4. Connect the service tool
+
+The service tool receives what the board transmits. Its port has the conjugate type `~SerialPort`. The tilde reverses the directions of the nested ports. The feature names stay the same.
+
+[![The controller sends on tx. The conjugate service tool receives on tx. The rx line supports the opposite direction.](../assets/modeling/hardware-service.svg){ .memo-presentation-graphic }](../assets/modeling/hardware-service.svg)
 
 ```sysml
-part def ControllerBoard specializes HardwareAssembly;
-part def DriveModule specializes HardwareComponent;
-
-part motionUnit : HardwareAssembly {
-    part controller : ControllerBoard {
-        port service : SerialPort;
-        port fieldbus : EtherCatPort;
-        part mcu : ElectronicComponent {
-            port uart : SerialPort;
-        }
-        bind service = mcu.uart;
-    }
-    part drive : DriveModule {
-        port fieldbus : ~EtherCatPort;
-    }
-    part serviceTool : HardwareComponent {
-        port service : ~SerialPort;
-    }
-    part fieldbusCable : Cable;
-
-    interface fieldbusLink : EtherCatLink connect controller.fieldbus to drive.fieldbus;
-    flow driveCommands : PhysicalTransfer
-        from controller.fieldbus.outbound to drive.fieldbus.outbound {
-        attribute :>> quantity = "EtherCAT process data";
-    }
-    flow driveFeedback : PhysicalTransfer
-        from drive.fieldbus.inbound to controller.fieldbus.inbound {
-        attribute :>> quantity = "EtherCAT process data";
-    }
-    allocation : ConnectionBinding allocate fieldbusLink to fieldbusCable;
-
-    interface serviceLink : SerialLink connect controller.service to serviceTool.service;
-    flow serviceLog : PhysicalTransfer from controller.service.tx.payload to serviceTool.service.tx.payload;
-}
+--8<-- "docs/assets/modeling/motion-unit.sysml:serial-link"
 ```
 
-What each piece says:
+The interface joins the outer ports. The `serviceLog` flow specifies which nested line carries a log record.
 
-- **Nesting.** A part inside a part is a part of it. `mcu` is on the controller board.
-- **Connections go through the parent.** Nothing outside the board connects to `mcu` directly. The
-  board has its own `service` port, and `bind service = mcu.uart` says the two are the same
-  connection. The link from the service tool ends at the board's port.
-- **The matching socket is the conjugate.** `~EtherCatPort` is the same port with every direction
-  reversed, so the drive's `outbound` is an input. You declare a connector once and use its
-  conjugate on the other side, with no mirror-image definition.
-- **The interface joins two ports.** `fieldbusLink` is the contract for this one link, and it takes
-  the signalling values from `EtherCatLink`.
-- **A flow says what travels.** A flow runs from an `out` end to an `in` end, so it can start and end
-  at a nested port's item (`controller.service.tx.payload`). A connector that carries traffic both
-  ways has one flow for each direction.
-- **The cable is a part.** `ConnectionBinding` allocates the interface to the cable that carries it.
-  Two links on one harness are two allocations to the same cable.
+```sysml
+--8<-- "docs/assets/modeling/motion-unit.sysml:service"
+```
+
+Both ends of this flow use `tx.payload`. On the controller, `tx` is an output. On the tool, it is an input. The connector also supports the reverse direction. This model specifies only the log transfer.
+
+## 5. Compare other connectors
+
+A USB-C port can group a power output and a bidirectional data pair. Each nested port has its own direction, just as the serial lines do.
+
+[![SerialPort contains tx and rx ports. UsbCPort contains vbus and dataPair ports. EtherCatPort declares directed items.](../assets/modeling/hardware-ports.svg){ .memo-presentation-graphic }](../assets/modeling/hardware-ports.svg)
+
+```sysml
+--8<-- "docs/assets/modeling/motion-unit.sysml:usb"
+```
+
+The motor drive uses EtherCAT. Here the model describes the frames that cross the connector. It uses `out item` and `in item` because the design needs the two payloads. Use nested ports when you need to identify the individual lines or pin groups.
+
+[![SerialLink and EtherCatLink both use digital electrical signaling. Each interface specifies its own electrical standard.](../assets/modeling/hardware-contracts.svg){ .memo-presentation-graphic }](../assets/modeling/hardware-contracts.svg)
+
+```sysml
+--8<-- "docs/assets/modeling/motion-unit.sysml:bus"
+```
+
+`EtherCatPort` specializes `EthernetPort`. A rule or view that selects Ethernet ports also finds the EtherCAT port.
+
+<a id="4-build-the-parts-connect-the-ports-and-say-what-flows"></a>
+
+## 6. Assemble the motion unit
+
+The controller now has two connectors. The service tool receives the log. The motor drive receives commands and returns feedback. A `ConnectionBinding` identifies the cable that carries the fieldbus interface.
+
+[![The controller sends commands to the drive and receives feedback on the same cable. A separate link carries the service log.](../assets/modeling/hardware-assembly.svg){ .memo-presentation-graphic }](../assets/modeling/hardware-assembly.svg)
+
+```sysml
+--8<-- "docs/assets/modeling/motion-unit.sysml:assembly"
+```
+
+The drive uses `~EtherCatPort`. The controller’s `outbound` item is an output, and the drive’s `outbound` item is an input. The feedback flow follows `inbound` in the opposite direction.
+
+The cable has its own identity in the assembly. If two links share a harness, allocate both interfaces to that harness.
+
+For another example, see [A nested port on an oximeter](../tutorials/hardware/03-a-nested-port.md).
 
 ## What validation asks next
 

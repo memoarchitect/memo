@@ -59,7 +59,7 @@ CR-ONT-079 applies to `part x : HardwareAssembly`, not a part typed by `MemoPart
 
 ## How to read the figures
 
-In the element maps at the top of each layer page, amber cards identify abstract types and white cards identify concrete types. Hollow-triangle arrows point from a child to its direct parent. A dashed card refers to a parent defined in another group. Parents outside the page are named on the cards.
+In the element maps in each element reference, amber cards identify abstract types and white cards identify concrete types. Hollow-triangle arrows point from a child to its direct parent. A dashed card refers to a parent defined in another group. Parents outside the page are named on the cards.
 
 Example diagrams identify MEMO types and element names. Definition diagrams show the type hierarchy.
 

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 278" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">With immediate execution, the thread runs from 0 to 4 ms and from 20 to 24 ms. Its deadlines are 12 and 32 ms.</title>
+<rect width="800" height="278" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">When must the evaluator finish?</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">Periodic thread</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="60" y="120" width="204" height="50" rx="0" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<rect x="60" y="120" width="68" height="50" rx="0" fill="#205ba7" stroke="none" stroke-width="1.4"/>
+<text x="94" y="151" font-size="16" fill="#fff" font-weight="600" text-anchor="middle">4 ms</text>
+<text x="196" y="151" font-size="16" fill="#087563" font-weight="600" text-anchor="middle">8 ms left</text>
+<path d="M264 109v74" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<text x="264" y="98" font-size="16" fill="#087563" font-weight="600" text-anchor="middle">Deadline</text>
+<rect x="400" y="120" width="204" height="50" rx="0" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<rect x="400" y="120" width="68" height="50" rx="0" fill="#205ba7" stroke="none" stroke-width="1.4"/>
+<text x="434" y="151" font-size="16" fill="#fff" font-weight="600" text-anchor="middle">4 ms</text>
+<text x="536" y="151" font-size="16" fill="#087563" font-weight="600" text-anchor="middle">8 ms left</text>
+<path d="M604 109v74" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<text x="604" y="98" font-size="16" fill="#087563" font-weight="600" text-anchor="middle">Deadline</text>
+<path d="M60 181H740" stroke="#123451" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<path d="M60 181v8" stroke="#123451" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="60" y="210" font-size="15" fill="#203d56" font-weight="600" text-anchor="middle">0 ms</text>
+<path d="M128 181v8" stroke="#123451" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="128" y="210" font-size="15" fill="#203d56" font-weight="600" text-anchor="middle">4 ms</text>
+<path d="M264 181v8" stroke="#123451" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="264" y="210" font-size="15" fill="#203d56" font-weight="600" text-anchor="middle">12 ms</text>
+<path d="M400 181v8" stroke="#123451" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="400" y="210" font-size="15" fill="#203d56" font-weight="600" text-anchor="middle">20 ms</text>
+<path d="M468 181v8" stroke="#123451" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="468" y="210" font-size="15" fill="#203d56" font-weight="600" text-anchor="middle">24 ms</text>
+<path d="M604 181v8" stroke="#123451" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="604" y="210" font-size="15" fill="#203d56" font-weight="600" text-anchor="middle">32 ms</text>
+<path d="M740 181v8" stroke="#123451" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="740" y="210" font-size="15" fill="#203d56" font-weight="600" text-anchor="middle">40 ms</text>
+<text x="400" y="251" font-size="17" fill="#123451" font-weight="600" text-anchor="middle">Each release starts a new 12 ms deadline. Releases are 20 ms apart.</text>
+</svg>

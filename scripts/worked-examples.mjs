@@ -125,14 +125,14 @@ export const WORKED_EXAMPLES = [
         "id": "swGradingModule",
         "name": "swGradingModule",
         "type": "SoftwareModule",
-        "col": 0,
+        "col": 1,
         "row": 0
       },
       {
         "id": "soupInference",
         "name": "soupInference",
         "type": "OTSSoftwareModule",
-        "col": 1,
+        "col": 0,
         "row": 0
       },
       {
@@ -146,7 +146,7 @@ export const WORKED_EXAMPLES = [
         "id": "svcGrading",
         "name": "svcGrading",
         "type": "CloudService",
-        "col": 0,
+        "col": 1,
         "row": 1
       },
       {
@@ -154,19 +154,19 @@ export const WORKED_EXAMPLES = [
         "name": "gradingContainer",
         "type": "Container",
         "col": 1,
+        "row": 2
+      },
+      {
+        "id": "nodeCloud",
+        "name": "nodeCloud",
+        "type": "ProcessingNode",
+        "col": 2,
         "row": 1
       },
       {
         "id": "cloudContainerRuntime",
         "name": "cloudContainerRuntime",
         "type": "ContainerRuntime",
-        "col": 2,
-        "row": 1
-      },
-      {
-        "id": "nodeCloud",
-        "name": "nodeCloud",
-        "type": "ProcessingNode",
         "col": 2,
         "row": 2
       }

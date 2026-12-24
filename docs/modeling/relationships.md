@@ -56,6 +56,8 @@ the corpus-first rule, the native-construct lookup table, and the
 
 Write the relationship so its endpoint roles read as a sentence:
 
+[![The risk control measure is the source of Mitigates. The hazard is its target.](../assets/modeling/mitigation-direction.svg){ .memo-presentation-graphic }](../assets/modeling/mitigation-direction.svg)
+
 ```sysml
 connection : Mitigates
     connect rcReAnnunciate to hzUndetectedDeviation;

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 293" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">Release 1.0.0 passes at 80 ms.</title>
+<rect width="800" height="293" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">One test run on release 1.0.0</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">deliveryTest</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<path d="M188 107V213" stroke="#b9cbd9" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="188" y="237" font-size="15" fill="#506a80" font-weight="400" text-anchor="middle">0</text>
+<path d="M258 107V213" stroke="#b9cbd9" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="258" y="237" font-size="15" fill="#506a80" font-weight="400" text-anchor="middle">20</text>
+<path d="M328 107V213" stroke="#b9cbd9" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="328" y="237" font-size="15" fill="#506a80" font-weight="400" text-anchor="middle">40</text>
+<path d="M398 107V213" stroke="#b9cbd9" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="398" y="237" font-size="15" fill="#506a80" font-weight="400" text-anchor="middle">60</text>
+<path d="M468 107V213" stroke="#b9cbd9" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="468" y="237" font-size="15" fill="#506a80" font-weight="400" text-anchor="middle">80</text>
+<path d="M538 107V213" stroke="#b9cbd9" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="538" y="237" font-size="15" fill="#506a80" font-weight="400" text-anchor="middle">100</text>
+<path d="M608 107V213" stroke="#b9cbd9" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="608" y="237" font-size="15" fill="#506a80" font-weight="400" text-anchor="middle">120</text>
+<path d="M678 107V213" stroke="#b9cbd9" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="678" y="237" font-size="15" fill="#506a80" font-weight="400" text-anchor="middle">140</text>
+<path d="M538 98V213" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<text x="538" y="88" font-size="16" fill="#123451" font-weight="600" text-anchor="middle">Limit · 100 ms</text>
+<text x="27" y="147" font-size="18" fill="#123451" font-weight="700" text-anchor="start">firstRun</text>
+<text x="27" y="169" font-size="16" fill="#506a80" font-weight="400" text-anchor="start">1.0.0</text>
+<rect x="188" y="126" width="280" height="52" rx="3" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="452" y="159" font-size="19" fill="#087563" font-weight="700" text-anchor="end">80 ms</text>
+<text x="696" y="158" font-size="18" fill="#087563" font-weight="700" text-anchor="start">Pass</text>
+<text x="433" y="269" font-size="16" fill="#506a80" font-weight="400" text-anchor="middle">Alarm delivery delay (ms)</text>
+</svg>

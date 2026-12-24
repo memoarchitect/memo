@@ -84,6 +84,20 @@ nav:
       - Move to 0.26: reference/migration-0.26.md
   - The Ontology:
       - Overview: ontology/index.md
+      - Worked examples:
+          - examples/index.md
+          - Temperature Alarm: examples/temperature-alarm.md
+          - Manual Surgical Instrument: examples/manual-surgical-instrument.md
+          - Reusable Instrument: examples/reusable-instrument.md
+          - Gastric Bypass Variants: examples/gastric-bypass-variants.md
+          - Functional, Logical, Physical: examples/functional-logical-physical.md
+          - Software-Only Medical Device: examples/software-only-medical-device.md
+          - Embedded Infusion Pump: examples/embedded-infusion-pump.md
+          - Connected Patient Monitor: examples/connected-patient-monitor.md
+          - IVD Laboratory System: examples/ivd-laboratory-system.md
+          - Surgical Robot: examples/surgical-robot.md
+          - Multidimensional Layers: examples/multidimensional-layers.md
+          - Standard SysML Diagram Samples: examples/sysml-diagram-samples.md
       - Architecture:
           - ontology/architecture/index.md
           - Operational: ontology/operational.md
@@ -106,14 +120,13 @@ nav:
           - Viewpoints: reference/areas/viewpoints.md
           - Methodology: reference/areas/methodology.md
           - Rules: reference/areas/rules.md
-      - Middleware:
-          - Messaging: ontology/middleware/messaging.md
-          - ROS 2: ontology/middleware/ros.md
       - Extensions:
           - ontology/extensions/index.md
           - Clinical: ontology/extensions/clinical.md
           - Anatomy: ontology/extensions/anatomy.md
           - Risk analysis: ontology/extensions/risk-analysis.md
+          - Messaging: ontology/middleware/messaging.md
+          - ROS 2: ontology/middleware/ros.md
           - Create an extension: ontology/extensions/authoring.md
   - Reference:
       - Source layout: reference/index.md
@@ -393,20 +406,6 @@ nav:
               - "Step 3 · End to end": tutorials/architecture/realization/03.md
               - "Step 4 · The physical boundary": tutorials/architecture/realization/04.md
               - Complete example: tutorials/architecture/realization/recap.md
-      - Worked examples:
-          - examples/index.md
-          - Temperature Alarm: examples/temperature-alarm.md
-          - Manual Surgical Instrument: examples/manual-surgical-instrument.md
-          - Reusable Instrument: examples/reusable-instrument.md
-          - Gastric Bypass Variants: examples/gastric-bypass-variants.md
-          - Functional, Logical, Physical: examples/functional-logical-physical.md
-          - Software-Only Medical Device: examples/software-only-medical-device.md
-          - Embedded Infusion Pump: examples/embedded-infusion-pump.md
-          - Connected Patient Monitor: examples/connected-patient-monitor.md
-          - IVD Laboratory System: examples/ivd-laboratory-system.md
-          - Surgical Robot: examples/surgical-robot.md
-          - Multidimensional Layers: examples/multidimensional-layers.md
-          - Standard SysML Diagram Samples: examples/sysml-diagram-samples.md
   - Case Studies:
       - case-studies/index.md
       - GPCA Pump:
@@ -424,6 +423,7 @@ nav:
           - Viewpoints: case-studies/gpca/viewpoints.md
           - Views: case-studies/gpca/views.md
           - Correspondences: case-studies/gpca/correspondences.md
+      - Surgical Robot: case-studies/surgical-robot/index.md
   - Contribute:
       - contributing.md
   - MEMO Family:

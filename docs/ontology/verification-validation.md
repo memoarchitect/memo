@@ -1,44 +1,10 @@
 # Verification and validation
 
-<!-- layer-element-overview:start -->
-[![All elements in the verification and validation, grouped by purpose, with their SysML kinds and parent types.](../assets/ontology/elements-verification-validation.svg){ .memo-presentation-graphic }](../assets/ontology/elements-verification-validation.svg)
-
-[How to read the diagrams](foundations/index.md#how-to-read-the-figures).
-
-[Open the diagram](../assets/ontology/elements-verification-validation.svg) · [Download the editable diagrams](../assets/ontology/layer-element-overviews.drawio)
-<!-- layer-element-overview:end -->
-
-<!-- element-reference:start -->
-## Element reference
-
-### Assessment plans and protocol steps
-
-| Element | Description | Declaration |
-| --- | --- | --- |
-| [`VerificationCase`](#verificationcase) | A planned check of specified requirements or design properties, with method and acceptance criteria. | [API](../sysml-api/assurance/verification_validation/memo_assurance.md#verificationcase) |
-| [`ValidationCase`](#validationcase) | A planned assessment of user needs or intended use in a stated clinical context. | [API](../sysml-api/assurance/verification_validation/memo_assurance.md#validationcase) |
-| [`TestStep`](#teststep) | A reusable protocol action with an expected result and referenced test item. | [API](../sysml-api/assurance/verification_validation/memo_assurance.md#teststep) |
-
-### Execution results
-
-| Element | Description | Declaration |
-| --- | --- | --- |
-| [`TestRun`](#testrun) | Evidence from one verification execution, including verdict, tested item, configuration and observations. | [API](../sysml-api/assurance/verification_validation/memo_assurance.md#testrun) |
-| [`MeasuredValue`](#measuredvalue) | A measured quantity paired with the criterion it assesses. | [API](../sysml-api/assurance/verification_validation/memo_assurance.md#measuredvalue) |
-
-### Clinical evaluation
-
-| Element | Description | Declaration |
-| --- | --- | --- |
-| [`ClinicalEvaluation`](#clinicalevaluation) | A record of evaluation stage, clinical data source and conclusion; its current base is MemoPart rather than MemoEvidence. | [API](../sysml-api/assurance/verification_validation/clinical_evaluation/memo_clinical_evaluation.md#clinicalevaluation) |
-
-The [SysML reference](../sysml-api/index.md) also lists relationship definitions and enumeration values.
-<!-- element-reference:end -->
-
 Use the verification and validation model to specify an assessment and record its results. Define the target, method and acceptance criteria in a case. Record each execution separately so its observations and verdict remain associated with the tested item and configuration.
 
 Verification asks whether the specified obligations are met. Validation asks whether the user achieves what they set out to do in its intended context. Both need traceable evidence, but they can involve different targets, methods and participants.
 
+[Element reference and diagram](#element-reference)
 
 ## Define the checking plan
 
@@ -62,6 +28,8 @@ Verification asks whether the specified obligations are met. Validation asks whe
 
 `ProducesEvidence` connects the case to the evidence it produced. One case can have several runs, including runs against different versions. Keep them separate so later results do not overwrite the basis of an earlier review.
 
+[![The test checks alertResponse. The run exercises indicateCondition and records the verdict.](../assets/modeling/monitor-run.svg){ .memo-presentation-graphic }](../assets/modeling/monitor-run.svg)
+
 ```sysml
 package condition_monitor_verification {
     private import memo::*;
@@ -69,6 +37,8 @@ package condition_monitor_verification {
     requirement alertResponse : Requirement {
         doc /* The indication shall start within one second. */
     }
+    action indicateCondition : ComponentFunction;
+    satisfy alertResponse by indicateCondition;
     verification responseTest : VerificationCase {
         subject verified : Base::Anything = alertResponse;
         attribute :>> methodKind = MemoVerificationMethodKind::test;
@@ -77,7 +47,7 @@ package condition_monitor_verification {
     part responseRun : TestRun {
         attribute :>> verdict = VerificationCases::VerdictKind::pass;
         attribute :>> resultSummary = "The example execution met the response criterion";
-        ref :>> testedItem = alertResponse;
+        ref :>> testedItem = indicateCondition;
     }
 
     connection : ProducesEvidence
@@ -111,6 +81,8 @@ A design history is a list of documents, and the document a release has for each
 
 `DocumentRevision` is the document itself, as approved. It is a release record of its definition, with its `revision`, `status` and the `uri` where it is held. A release `#Contains` the revisions it was made with:
 
+[![The release contains revision B. The document definition links to the system design history.](../assets/modeling/plan-revision.svg){ .memo-presentation-graphic }](../assets/modeling/plan-revision.svg)
+
 ```sysml
 part docRiskPlan : DocumentDefinition {
     @MemoIdentity { :>> label = "Risk management plan"; }
@@ -139,3 +111,38 @@ Review the target, method, exercised scenario, acceptance criterion and configur
 ### MeasuredValue
 
 Each `MeasuredValue` pairs a named `criterion` with a quantity in `value`. Store it on the test run's `measuredValues` list. Keep the unit with the quantity, so a measured response time cannot be confused with a unitless number or the procedure's allowed limit.
+
+<!-- element-reference:start -->
+## Element reference
+
+<!-- layer-element-overview:start -->
+[![All elements in the verification and validation, grouped by purpose, with their SysML kinds and parent types.](../assets/ontology/elements-verification-validation.svg){ .memo-presentation-graphic }](../assets/ontology/elements-verification-validation.svg)
+
+[How to read the diagrams](foundations/index.md#how-to-read-the-figures).
+
+[Open the diagram](../assets/ontology/elements-verification-validation.svg) · [Download the editable diagrams](../assets/ontology/layer-element-overviews.drawio)
+<!-- layer-element-overview:end -->
+
+### Assessment plans and protocol steps
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`VerificationCase`](#verificationcase) | A planned check of specified requirements or design properties, with method and acceptance criteria. | [API](../sysml-api/assurance/verification_validation/memo_assurance.md#verificationcase) |
+| [`ValidationCase`](#validationcase) | A planned assessment of user needs or intended use in a stated clinical context. | [API](../sysml-api/assurance/verification_validation/memo_assurance.md#validationcase) |
+| [`TestStep`](#teststep) | A reusable protocol action with an expected result and referenced test item. | [API](../sysml-api/assurance/verification_validation/memo_assurance.md#teststep) |
+
+### Execution results
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`TestRun`](#testrun) | Evidence from one verification execution, including verdict, tested item, configuration and observations. | [API](../sysml-api/assurance/verification_validation/memo_assurance.md#testrun) |
+| [`MeasuredValue`](#measuredvalue) | A measured quantity paired with the criterion it assesses. | [API](../sysml-api/assurance/verification_validation/memo_assurance.md#measuredvalue) |
+
+### Clinical evaluation
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`ClinicalEvaluation`](#clinicalevaluation) | A record of evaluation stage, clinical data source and conclusion; its current base is MemoPart rather than MemoEvidence. | [API](../sysml-api/assurance/verification_validation/clinical_evaluation/memo_clinical_evaluation.md#clinicalevaluation) |
+
+The [SysML reference](../sysml-api/index.md) also lists relationship definitions and enumeration values.
+<!-- element-reference:end -->

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">Two containers run on robotRuntime. The recorder and supervisor run directly on Linux. All four nodes share robotCpu.</title>
+<defs>
+<marker id="a123451" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#123451"/></marker>
+<marker id="a087563" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087563"/></marker>
+<marker id="a205ba7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#205ba7"/></marker>
+</defs>
+<rect width="800" height="500" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">Four ROS nodes share one processor</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">DeployedOn</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="82" width="180" height="62" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="116" y="120" font-size="17" fill="#205ba7" font-weight="600" text-anchor="middle">sensingContainer</text>
+<path d="M116 144V187" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<rect x="215" y="82" width="180" height="62" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="305" y="120" font-size="17" fill="#205ba7" font-weight="600" text-anchor="middle">navigationContainer</text>
+<path d="M305 144V187" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<rect x="404" y="82" width="180" height="62" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="494" y="120" font-size="17" fill="#087563" font-weight="600" text-anchor="middle">recorder</text>
+<path d="M494 144V292" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a087563)"/>
+<rect x="593" y="82" width="180" height="62" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="683" y="120" font-size="17" fill="#087563" font-weight="600" text-anchor="middle">supervisor</text>
+<path d="M683 144V292" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a087563)"/>
+<rect x="26" y="189" width="369" height="63" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="211" y="227" font-size="18" fill="#203d56" font-weight="600" text-anchor="middle">robotRuntime · ROS domain 7</text>
+<path d="M211 252V292" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<rect x="26" y="294" width="747" height="65" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="400" y="334" font-size="19" fill="#203d56" font-weight="600" text-anchor="middle">robotOs · Linux</text>
+<path d="M400 359V405" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<rect x="26" y="407" width="747" height="70" rx="8" fill="#eaf2fc" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="400" y="450" font-size="19" fill="#205ba7" font-weight="600" text-anchor="middle">robotCpu · CPU on controlBoard</text>
+</svg>

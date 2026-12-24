@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">Both seeds use a depth of two. The number of parts shown is illustrative.</title>
+<rect width="800" height="300" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">Anatomical selection by depth</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">selectedStructures</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="216" y="104" font-size="19" fill="#123451" font-weight="600" text-anchor="middle">fma7148</text>
+<path d="M216 116v27h-70v24m70 -24h70v24" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<circle cx="146" cy="168" r="7" fill="#205ba7"/>
+<path d="M146 168v36h-30v26m30 -26h30v26" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<circle cx="116" cy="230" r="5" fill="#205ba7"/>
+<circle cx="176" cy="230" r="5" fill="#205ba7"/>
+<circle cx="286" cy="168" r="7" fill="#205ba7"/>
+<path d="M286 168v36h-30v26m30 -26h30v26" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<circle cx="256" cy="230" r="5" fill="#205ba7"/>
+<circle cx="316" cy="230" r="5" fill="#205ba7"/>
+<text x="572" y="104" font-size="19" fill="#123451" font-weight="600" text-anchor="middle">fma7206</text>
+<path d="M572 116v27h-70v24m70 -24h70v24" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<circle cx="502" cy="168" r="7" fill="#205ba7"/>
+<path d="M502 168v36h-30v26m30 -26h30v26" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<circle cx="472" cy="230" r="5" fill="#205ba7"/>
+<circle cx="532" cy="230" r="5" fill="#205ba7"/>
+<circle cx="642" cy="168" r="7" fill="#205ba7"/>
+<path d="M642 168v36h-30v26m30 -26h30v26" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<circle cx="612" cy="230" r="5" fill="#205ba7"/>
+<circle cx="672" cy="230" r="5" fill="#205ba7"/>
+<text x="26" y="104" font-size="16" fill="#203d56" font-weight="400" text-anchor="start">Seed</text>
+<text x="26" y="172" font-size="16" fill="#203d56" font-weight="400" text-anchor="start">Depth 1</text>
+<text x="26" y="235" font-size="16" fill="#203d56" font-weight="400" text-anchor="start">Depth 2</text>
+<text x="26" y="276" font-size="16" fill="#506a80" font-weight="400" text-anchor="start">The branches illustrate the depth limit. The anatomy library supplies the actual parts.</text>
+</svg>

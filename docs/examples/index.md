@@ -11,20 +11,7 @@ For a quick check, open `examples/temperature-alarm` in Architect. Choose
 system, `chapters` orders the viewpoints, and `sections` lists each chapter's
 view IDs. If a section is missing, compare those IDs with the model declarations.
 
-| Example | What to study |
-| --- | --- |
-| [Temperature alarm](temperature-alarm.md) | An alarm task connected to its detection function, risk control and verification |
-| [Manual surgical instrument](manual-surgical-instrument.md) | Mechanical decomposition and patient contact |
-| [Reusable instrument](reusable-instrument.md) | Cleaning, inspection and reprocessing |
-| [Gastric bypass variants](gastric-bypass-variants.md) | Comparing platforms, procedure estimates and trade studies |
-| [Functional, logical, physical](functional-logical-physical.md) | A logical component realized by software and mechanics |
-| [Software-only medical device](software-only-medical-device.md) | Software architecture and its execution context |
-| [Embedded infusion pump](embedded-infusion-pump.md) | Software modules, runtime components and deployment |
-| [Connected patient monitor](connected-patient-monitor.md) | Interfaces, trust boundaries and cybersecurity |
-| [IVD laboratory system](ivd-laboratory-system.md) | Material, fluid and coded-measurement flows |
-| [Surgical robot](surgical-robot.md) | Independent channels and interlocks |
-| [Multidimensional layers](multidimensional-layers.md) | Presenting the same component in different views |
-| [Standard SysML diagram samples](sysml-diagram-samples.md) | Selecting a standard SysML v2 view kind |
+--8<-- "docs/_snippets/worked-examples.md"
 
 For instructions on building a model, use the [tutorials](../tutorials/index.md).
 Each example here explains one concept. Complete, end-to-end models live in their own repositories:

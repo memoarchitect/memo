@@ -1,38 +1,10 @@
 # Requirements
 
-<!-- layer-element-overview:start -->
-[![All elements in the requirements, grouped by purpose, with their SysML kinds and parent types.](../assets/ontology/elements-requirements.svg){ .memo-presentation-graphic }](../assets/ontology/elements-requirements.svg)
-
-[How to read the diagrams](foundations/index.md#how-to-read-the-figures).
-
-[Open the diagram](../assets/ontology/elements-requirements.svg) · [Download the editable diagrams](../assets/ontology/layer-element-overviews.drawio)
-<!-- layer-element-overview:end -->
-
-<!-- element-reference:start -->
-## Element reference
-
-### Needs and design obligations
-
-| Element | Description | Declaration |
-| --- | --- | --- |
-| [`Need`](#need) | A stakeholder expectation or problem, with its source, holder and need category. | [API](../sysml-api/assurance/requirements/needs/memo_needs.md#need) |
-| [`Requirement`](#requirement) | A specified design obligation with source information and acceptance criteria. | [API](../sysml-api/assurance/requirements/memo_requirements.md#requirement) |
-| [`RiskDriver`](#riskdriver) | A requirement-source family specialized by risk-related elements such as risks and threats. | [API](../sysml-api/assurance/requirements/memo_requirements.md#riskdriver) |
-
-### Supporting specification records
-
-| Element | Description | Declaration |
-| --- | --- | --- |
-| [`SystemConstant`](#systemconstant) | A named design value shared by requirements or calculations. | [API](../sysml-api/assurance/requirements/memo_requirements.md#systemconstant) |
-| [`NotificationSpec`](#notificationspec) | A specification entry describing a notification's conditions and response properties. | [API](../sysml-api/assurance/requirements/memo_requirements.md#notificationspec) |
-
-The [SysML reference](../sysml-api/index.md) also lists relationship definitions and enumeration values.
-<!-- element-reference:end -->
-
 Requirements specify the behavior, performance and other conditions that a design must meet. In MEMO, a requirement is recorded separately from the need or other source that led to it. This allows the project to preserve the original expectation while developing the detailed specification used for design and verification.
 
 For example, a clinician may need to recognize an abnormal reading in time to respond. Developing a device requirement from that need requires decisions about the indication, its timing and the operating conditions. The sections below explain how to record the need, develop the requirement and connect it to the proposed design and assessment.
 
+[Element reference and diagram](#element-reference)
 
 ## Start with the need and its source
 
@@ -72,6 +44,8 @@ Store the requirement text in native `doc`. `acceptanceCriteria` records the bas
 
 `DerivesFrom` points from the source driver to the resulting requirement. Native `satisfy` identifies the design intended to meet the requirement. A verification case specifies the assessment target, method and acceptance criteria. These relationships distinguish the reason for the requirement from its proposed implementation and assessment.
 
+[![The user need motivates a timed response. The design identifies indicateCondition as the function intended to meet the requirement.](../assets/modeling/monitor-requirement.svg){ .memo-presentation-graphic }](../assets/modeling/monitor-requirement.svg)
+
 ```sysml
 package condition_monitor_requirements {
     private import memo::*;
@@ -107,3 +81,32 @@ The requirement and function remain different elements. A future design can chan
 `IntendedUse` provides a top-level operational obligation, while `ReasonablyForeseeableMisuse` supplies human-factors risk context. Their source packages remain [Operational](operational.md) and [Human factors](human-factors.md). Their role as requirement inputs does not move them into the requirements package.
 
 The [verification and validation page](verification-validation.md) explains how to keep the checking plan separate from its result. The [requirements API](../sysml-api/assurance/requirements/memo_requirements.md) gives exact property types.
+
+<!-- element-reference:start -->
+## Element reference
+
+<!-- layer-element-overview:start -->
+[![All elements in the requirements, grouped by purpose, with their SysML kinds and parent types.](../assets/ontology/elements-requirements.svg){ .memo-presentation-graphic }](../assets/ontology/elements-requirements.svg)
+
+[How to read the diagrams](foundations/index.md#how-to-read-the-figures).
+
+[Open the diagram](../assets/ontology/elements-requirements.svg) · [Download the editable diagrams](../assets/ontology/layer-element-overviews.drawio)
+<!-- layer-element-overview:end -->
+
+### Needs and design obligations
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`Need`](#need) | A stakeholder expectation or problem, with its source, holder and need category. | [API](../sysml-api/assurance/requirements/needs/memo_needs.md#need) |
+| [`Requirement`](#requirement) | A specified design obligation with source information and acceptance criteria. | [API](../sysml-api/assurance/requirements/memo_requirements.md#requirement) |
+| [`RiskDriver`](#riskdriver) | A requirement-source family specialized by risk-related elements such as risks and threats. | [API](../sysml-api/assurance/requirements/memo_requirements.md#riskdriver) |
+
+### Supporting specification records
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`SystemConstant`](#systemconstant) | A named design value shared by requirements or calculations. | [API](../sysml-api/assurance/requirements/memo_requirements.md#systemconstant) |
+| [`NotificationSpec`](#notificationspec) | A specification entry describing a notification's conditions and response properties. | [API](../sysml-api/assurance/requirements/memo_requirements.md#notificationspec) |
+
+The [SysML reference](../sysml-api/index.md) also lists relationship definitions and enumeration values.
+<!-- element-reference:end -->

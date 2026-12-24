@@ -148,6 +148,7 @@ function legend(y, areasShown, complete, width) {
   parts.push(line('stroke-dasharray="7 5"', '<tspan font-style="italic">native SysML</tspan>'));
   parts.push(line('', 'contains', 'marker-start="url(#diamond)"'));
   parts.push(line('stroke-dasharray="2 4"', 'reference'));
+  if (!complete) reserve(170);
   if (!complete) parts.push(`<rect x="${x}" y="${y - 1}" width="40" height="18" rx="9" fill="#2f6fc4"/><text x="${x + 20}" y="${y + 12}" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">NEW</text><text x="${x + 48}" y="${y + 13}" font-size="13" fill="#2c3640">added in this step</text>`);
   return { markup: parts.join('\n  '), height: y - top + 20 };
 }

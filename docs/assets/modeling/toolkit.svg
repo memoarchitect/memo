@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 312" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The toolkit owns two components, widgets and charts, each with its own import name.</title>
+<rect width="800" height="312" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">The toolkit and its imported packages</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">OTSSoftwareModule</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="77" width="748" height="211" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="46" y="110" font-size="19" fill="#123451" font-weight="700" text-anchor="start">uiToolkit   ·   UI toolkit</text>
+<rect x="47" y="129" width="703" height="136" rx="8" fill="#fff" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="66" y="159" font-size="18" fill="#123451" font-weight="700" text-anchor="start">libraryName = uitk</text>
+<rect x="66" y="177" width="316" height="68" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="224" y="208" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">widgets</text>
+<text x="224" y="231" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">uitk.widgets</text>
+<rect x="391" y="177" width="316" height="68" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="549" y="208" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">charts</text>
+<text x="549" y="231" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">uitk.charts</text>
+</svg>

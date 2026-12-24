@@ -57,6 +57,8 @@ Compiler compatibility adaptations belong to the Tools providers; do not edit th
 | Where does runtime software execute? | `DeployedOn`, runtime environments and processing nodes |
 | What physically hosts a node? | `HostedBy` |
 
+For version 0.30.2 and later, replace `HostedBy` with containment. Nest the processor in the board or use `ContainsPart` from board to processor. See the [migration example](../release-notes/0.30.2.md#containment-replaces-hostedby).
+
 `BuildsInto` now accepts any `SoftwareElement` as its source.
 Its source end is `softwareItem`, replacing `module`.
 Rename an explicit redefinition of that end in your model.

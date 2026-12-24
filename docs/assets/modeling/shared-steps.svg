@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 322" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The nominal scenario performs the two shared steps and specifies their order.</title>
+<defs>
+<marker id="a123451" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#123451"/></marker>
+<marker id="a087563" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087563"/></marker>
+</defs>
+<rect width="800" height="322" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">Reuse the two steps in a new scenario</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">ClinicalWorkflow</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="80" width="748" height="82" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="46" y="127" font-size="17" fill="#123451" font-weight="600" text-anchor="start">shared.steps</text>
+<text x="383" y="127" font-size="17" fill="#203d56" font-weight="600" text-anchor="middle">prepare</text>
+<text x="650" y="127" font-size="17" fill="#203d56" font-weight="600" text-anchor="middle">assess</text>
+<rect x="26" y="216" width="748" height="82" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="46" y="263" font-size="17" fill="#123451" font-weight="600" text-anchor="start">wfAssessment.nominal</text>
+<text x="383" y="263" font-size="17" fill="#203d56" font-weight="600" text-anchor="middle">perform prepare</text>
+<text x="650" y="263" font-size="17" fill="#203d56" font-weight="600" text-anchor="middle">perform assess</text>
+<path d="M383 216V164" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<path d="M650 216V164" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<path d="M467 257H565" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a087563)"/>
+<text x="516" y="244" font-size="15" fill="#087563" font-weight="600" text-anchor="middle">then</text>
+</svg>

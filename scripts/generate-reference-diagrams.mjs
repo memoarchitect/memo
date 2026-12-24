@@ -293,14 +293,14 @@ write('architecture-functional-elements', {
   body: `
     ${group(40, 120, 1520, 390, 'Functions, exchanges, flows, and scenarios', '#1769d2')}
     ${node(85, 205, 200, 68, 'SystemFunction', '#1769d2')}${node(695, 205, 200, 68, 'SystemFunction', '#1769d2')}
-    ${edge(285, 239, 695, 239, 'flow : FunctionalExchange (out → in)')}
-    ${node(85, 330, 200, 68, 'SystemAction', '#1769d2')}${edge(185, 330, 185, 273, 'performedFunction ref', { labelX: 295, labelY: 305 })}
+    ${edge(285, 239, 695, 239, 'flow : FunctionalTransfer (out → in)')}
+    ${node(85, 330, 200, 68, 'FunctionalStep', '#1769d2')}${edge(185, 330, 185, 273, 'perform', { labelX: 295, labelY: 305 })}
     ${node(970, 205, 200, 68, 'FunctionalFlow', '#1769d2')}${node(1270, 205, 250, 68, 'step :> SystemFunction', '#1769d2')}${edge(1170, 239, 1270, 239, 'nested action')}
-    ${node(970, 330, 220, 68, 'MemoScenario (functional)', '#1769d2')}${edge(1080, 330, 1080, 273, 'selectedFlow ref', { labelX: 1170, labelY: 305 })}
+    ${node(970, 330, 220, 68, 'FunctionalScenario', '#1769d2')}${edge(1080, 273, 1080, 330, 'contains', { labelX: 1170, labelY: 305 })}
 
     ${group(40, 550, 1520, 260, 'Behavior and verifiable properties', '#1769d2')}
-    ${node(85, 650, 190, 68, 'StateMachine', '#1769d2')}${node(355, 650, 170, 68, 'ModeState', '#1769d2')}${node(605, 650, 170, 68, 'Transition', '#1769d2')}${node(855, 650, 210, 68, 'BehaviorProperty', '#1769d2')}${node(1145, 650, 160, 68, 'Contract', '#1769d2')}${node(1385, 650, 140, 68, 'TimingConstraint', '#1769d2')}
-    ${edge(525, 684, 605, 684, 'source / target state')}
+    ${node(85, 650, 190, 68, 'StateMachine', '#1769d2')}${node(355, 650, 170, 68, 'MemoState', '#1769d2')}${node(605, 650, 170, 68, 'TransitionRecord', '#1769d2')}${node(855, 650, 210, 68, 'BehaviorProperty', '#1769d2')}${node(1145, 650, 160, 68, 'Contract', '#1769d2')}${node(1385, 650, 140, 68, 'TimingConstraint', '#1769d2')}
+    ${edge(525, 684, 605, 684, 'source / target state', { labelY: 632 })}
   `,
 });
 
@@ -312,8 +312,8 @@ write('architecture-logical-elements', {
     ${edge(305, 255, 400, 255)}${edge(610, 255, 705, 255)}
     ${node(85, 350, 190, 68, 'LogicalPort', '#008a8a')}${node(360, 350, 210, 68, 'LogicalInterface', '#008a8a')}${node(655, 350, 190, 68, 'LogicalPort', '#008a8a')}
     ${edge(275, 384, 360, 384, 'providerPort')}${edge(570, 384, 655, 384, 'consumerPort')}
-    ${node(1010, 220, 200, 70, 'LogicalExchange', '#008a8a')}${node(1305, 220, 210, 70, 'LogicalExchangeItem', '#008a8a')}${edge(1210, 255, 1305, 255, 'exchangedItem ref')}
-    ${node(1010, 350, 200, 68, 'LogicalMode', '#008a8a')}${edge(925, 255, 1010, 384, 'ExhibitsMode', { labelX: 1015, labelY: 315 })}
+    ${node(1010, 220, 200, 70, 'LogicalExchange', '#008a8a')}${node(1305, 220, 210, 70, 'LogicalExchangeItem', '#008a8a')}${edge(1210, 255, 1305, 255, 'flow of', { labelY: 201 })}
+    ${node(1010, 350, 200, 68, 'MemoState', '#008a8a')}${edge(925, 255, 1010, 384, 'exhibit', { labelX: 1015, labelY: 315 })}
 
     ${group(40, 550, 930, 300, 'Logical transfers and contracts', '#008a8a')}
     ${node(85, 650, 190, 66, 'MemoInterface', '#008a8a')}${node(355, 620, 175, 66, 'Interface', '#008a8a')}${node(355, 730, 195, 66, 'LogicalInterface', '#008a8a')}
@@ -386,12 +386,12 @@ write('assurance-elements', {
     ${edge(260, 254, 340, 254, 'DerivesFrom')}
 
     ${group(820, 120, 740, 250, 'Verification and validation', '#7657b7')}
-    ${node(860, 220, 210, 68, 'VerificationCase', '#7657b7')}${node(1130, 220, 190, 68, 'ValidationCase', '#7657b7')}${node(1380, 220, 140, 68, 'Evidence', '#7657b7')}
-    ${edge(1070, 254, 1130, 254, 'complements')}${edge(1320, 254, 1380, 254, 'ProducesEvidence')}
+    ${node(860, 220, 210, 68, 'VerificationCase', '#7657b7')}${node(1130, 220, 190, 68, 'ValidationCase', '#7657b7')}${node(1380, 220, 140, 68, 'MemoEvidence', '#7657b7')}
+    ${edge(1070, 254, 1130, 254, 'complements')}${edge(1320, 254, 1380, 254, 'ProducesEvidence', { labelY: 198 })}
 
     ${group(40, 420, 1520, 330, 'Safety and risk', '#7657b7')}
     ${node(70, 535, 160, 68, 'HazardCause', '#7657b7')}${node(280, 535, 140, 68, 'Hazard', '#7657b7')}${node(470, 535, 205, 68, 'SequenceOfEvents', '#7657b7')}${node(725, 535, 220, 68, 'HazardousSituation', '#7657b7')}${node(995, 535, 120, 68, 'Harm', '#7657b7')}${node(1165, 535, 120, 68, 'Risk', '#7657b7')}${node(1335, 535, 190, 68, 'RiskControlMeasure', '#7657b7')}
-    ${edge(230, 569, 280, 569)}${edge(420, 569, 470, 569)}${edge(675, 569, 725, 569)}${edge(945, 569, 995, 569)}${edge(1115, 569, 1165, 569)}${edge(1285, 569, 1335, 569, 'Mitigates')}
+    ${edge(230, 569, 280, 569)}${edge(420, 569, 470, 569)}${edge(675, 569, 725, 569)}${edge(945, 569, 995, 569)}${edge(1115, 569, 1165, 569)}${edge(1335, 569, 1285, 569, 'Mitigates', { labelY: 512 })}
     ${node(280, 650, 170, 60, 'ResidualRisk', '#7657b7')}${node(520, 650, 130, 60, 'Benefit', '#7657b7')}${node(720, 650, 300, 60, 'OverallResidualRiskEvaluation', '#7657b7')}
 
     ${group(40, 800, 730, 290, 'Cybersecurity and human factors', '#7657b7')}

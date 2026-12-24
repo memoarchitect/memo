@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 368" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">Successive writes replace samples A and B with C in one shared slot.</title>
+<defs>
+<marker id="a123451" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#123451"/></marker>
+</defs>
+<rect width="800" height="368" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">The latest sample replaces the previous one</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">sampleChannel</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="88" width="215" height="96" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="133.5" y="133" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">acquisition</text>
+<text x="133.5" y="156" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">samplerThread</text>
+<rect x="559" y="88" width="215" height="96" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="666.5" y="133" font-size="19" fill="#087563" font-weight="700" text-anchor="middle">alarmManager</text>
+<text x="666.5" y="156" font-size="16" fill="#087563" font-weight="400" text-anchor="middle">evaluatorThread</text>
+<path d="M248 136H550" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<rect x="234" y="129" width="14" height="14" rx="1" fill="#fff" stroke="#205ba7" stroke-width="1.4"/>
+<rect x="552" y="129" width="14" height="14" rx="1" fill="#fff" stroke="#087563" stroke-width="1.4"/>
+<text x="400" y="121" font-size="17" fill="#203d56" font-weight="600" text-anchor="middle">sampleFlow</text>
+<text x="400" y="165" font-size="16" fill="#506a80" font-weight="400" text-anchor="middle">VitalSample</text>
+<text x="148" y="234" font-size="16" fill="#506a80" font-weight="600" text-anchor="middle">Write 1</text>
+<rect x="64" y="250" width="168" height="56" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="148" y="285" font-size="18" fill="#123451" font-weight="600" text-anchor="middle">Sample A</text>
+<text x="395" y="234" font-size="16" fill="#506a80" font-weight="600" text-anchor="middle">Write 2</text>
+<rect x="311" y="250" width="168" height="56" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="395" y="285" font-size="18" fill="#123451" font-weight="600" text-anchor="middle">Sample B</text>
+<path d="M233 278h75" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<text x="642" y="234" font-size="16" fill="#506a80" font-weight="600" text-anchor="middle">Write 3</text>
+<rect x="558" y="250" width="168" height="56" rx="8" fill="#e4f6f1" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="642" y="285" font-size="18" fill="#087563" font-weight="600" text-anchor="middle">Sample C</text>
+<path d="M480 278h75" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<text x="400" y="343" font-size="17" fill="#123451" font-weight="400" text-anchor="middle">If the first read occurs after write 3, the reader gets C.</text>
+</svg>

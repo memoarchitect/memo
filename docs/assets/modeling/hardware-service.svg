@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 383" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">Conjugation reverses tx and rx on the service tool. The serviceLog flow follows tx from the board to the tool.</title>
+<defs>
+<marker id="a087563" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087563"/></marker>
+<marker id="a205ba7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#205ba7"/></marker>
+</defs>
+<rect width="800" height="383" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">The same port type at both ends</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">SerialLink</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="81" width="270" height="242" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="44" y="116" font-size="20" fill="#123451" font-weight="700" text-anchor="start">controller</text>
+<text x="44" y="145" font-size="17" fill="#203d56" font-weight="400" text-anchor="start">service : SerialPort</text>
+<rect x="40" y="176" width="242" height="50" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="161" y="207" font-size="17" fill="#205ba7" font-weight="600" text-anchor="middle">out port tx : SerialLine</text>
+<rect x="289" y="194" width="14" height="14" rx="1" fill="#fff" stroke="#205ba7" stroke-width="1.4"/>
+<rect x="40" y="255" width="242" height="50" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="161" y="286" font-size="17" fill="#087563" font-weight="600" text-anchor="middle">in port rx : SerialLine</text>
+<rect x="289" y="273" width="14" height="14" rx="1" fill="#fff" stroke="#087563" stroke-width="1.4"/>
+<rect x="504" y="81" width="270" height="242" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="522" y="116" font-size="20" fill="#123451" font-weight="700" text-anchor="start">serviceTool</text>
+<text x="522" y="145" font-size="17" fill="#203d56" font-weight="400" text-anchor="start">service : ~SerialPort</text>
+<rect x="518" y="176" width="242" height="50" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="639" y="207" font-size="17" fill="#205ba7" font-weight="600" text-anchor="middle">in port tx : SerialLine</text>
+<rect x="497" y="194" width="14" height="14" rx="1" fill="#fff" stroke="#205ba7" stroke-width="1.4"/>
+<rect x="518" y="255" width="242" height="50" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="639" y="286" font-size="17" fill="#087563" font-weight="600" text-anchor="middle">out port rx : SerialLine</text>
+<rect x="497" y="273" width="14" height="14" rx="1" fill="#fff" stroke="#087563" stroke-width="1.4"/>
+<path d="M303 201H495" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<text x="400" y="185" font-size="17" fill="#205ba7" font-weight="600" text-anchor="middle">serviceLog</text>
+<path d="M497 280H305" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#a087563)"/>
+<text x="400" y="263" font-size="16" fill="#087563" font-weight="600" text-anchor="middle">Return path</text>
+<text x="26" y="358" font-size="16" fill="#203d56" font-weight="400" text-anchor="start">The dashed arrow shows the available direction. Only serviceLog has a declared flow.</text>
+</svg>

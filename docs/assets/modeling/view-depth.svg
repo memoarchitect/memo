@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 307" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">Expanding alarmManager reveals its two existing threads. Both views refer to the same process.</title>
+<defs>
+<marker id="a123451" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#123451"/></marker>
+</defs>
+<rect width="800" height="307" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">The same process at two levels of detail</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">processStructure</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="122" width="253" height="119" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="152.5" y="178.5" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">alarmManager</text>
+<text x="152.5" y="201.5" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">Collapsed process</text>
+<path d="M279 181H385" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<text x="332" y="165" font-size="16" fill="#203d56" font-weight="600" text-anchor="middle">Expand</text>
+<rect x="387" y="80" width="387" height="202" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="580" y="117" font-size="19" fill="#123451" font-weight="600" text-anchor="middle">alarmManager</text>
+<rect x="408" y="136" width="345" height="50" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="580" y="168" font-size="17" fill="#205ba7" font-weight="600" text-anchor="middle">evaluatorThread</text>
+<rect x="408" y="201" width="345" height="50" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="580" y="233" font-size="17" fill="#205ba7" font-weight="600" text-anchor="middle">notifierThread</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 404" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">RobotState contains pose, battery and a timestamp. SmoothedPose specializes Pose. VelocityCommand is a separate output.</title>
+<rect width="800" height="404" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">What the localizer estimates</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">RobotState</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="78" width="465" height="244" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="47" y="110" font-size="20" fill="#123451" font-weight="700" text-anchor="start">RobotState</text>
+<text x="468" y="109" font-size="16" fill="#506a80" font-weight="400" text-anchor="end">DataItem</text>
+<rect x="46" y="127" width="425" height="62" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="62" y="153" font-size="18" fill="#205ba7" font-weight="700" text-anchor="start">pose : Pose</text>
+<text x="62" y="176" font-size="16" fill="#205ba7" font-weight="400" text-anchor="start">x, y, heading</text>
+<rect x="46" y="201" width="425" height="62" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="62" y="227" font-size="18" fill="#087563" font-weight="700" text-anchor="start">battery : BatteryLevel</text>
+<text x="62" y="250" font-size="16" fill="#087563" font-weight="400" text-anchor="start">chargePercent</text>
+<text x="62" y="298" font-size="17" fill="#203d56" font-weight="400" text-anchor="start">measuredNs : Integer</text>
+<path d="M471 158H525V139H547" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<circle cx="471" cy="158" r="4" fill="#205ba7"/>
+<text x="561" y="144" font-size="19" fill="#205ba7" font-weight="700" text-anchor="start">SmoothedPose</text>
+<text x="561" y="169" font-size="17" fill="#203d56" font-weight="400" text-anchor="start">specializes Pose</text>
+<text x="561" y="202" font-size="16" fill="#506a80" font-weight="400" text-anchor="start">It retains x, y and heading</text>
+<text x="561" y="224" font-size="16" fill="#506a80" font-weight="400" text-anchor="start">after smoothing.</text>
+<path d="M26 346H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="28" y="381" font-size="19" fill="#123451" font-weight="700" text-anchor="start">VelocityCommand</text>
+<text x="258" y="381" font-size="17" fill="#203d56" font-weight="400" text-anchor="start">linear, angular</text>
+<text x="772" y="381" font-size="16" fill="#506a80" font-weight="400" text-anchor="end">Output of motion planning</text>
+</svg>

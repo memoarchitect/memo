@@ -45,6 +45,8 @@ A rule enforces zero or more clauses of a standard or guidance. The trace is a
 SysML `dependency` marked `#EnforcesClause`, written beside the rule, with the
 rule as client and the clauses as suppliers:
 
+[![The rule points to ISO 14971 clause 7.1 through the EnforcesClause dependency.](../../assets/modeling/clause-trace.svg){ .memo-presentation-graphic }](../../assets/modeling/clause-trace.svg)
+
 ```sysml
 constraint def HazardMitigationRule :> MemoConsistencyRule { ... }
 #EnforcesClause dependency from HazardMitigationRule

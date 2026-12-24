@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 446" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">SerialPort has transmit and receive lines. UsbCPort supplies power and exchanges data in both directions. EtherCatPort sends and receives frames.</title>
+<defs>
+<marker id="a087563" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087563"/></marker>
+<marker id="a205ba7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#205ba7"/></marker>
+</defs>
+<rect width="800" height="446" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">Direction at the connector boundary</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">PhysicalPort</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="81" width="445" height="100" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="44" y="124" font-size="20" fill="#123451" font-weight="700" text-anchor="start">SerialPort</text>
+<text x="44" y="150" font-size="16" fill="#506a80" font-weight="400" text-anchor="start">RS-232 · DB-9</text>
+<text x="452" y="117" font-size="17" fill="#205ba7" font-weight="600" text-anchor="end">tx</text>
+<path d="M479 111H579" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<rect x="464" y="104" width="14" height="14" rx="1" fill="#fff" stroke="#205ba7" stroke-width="1.4"/>
+<text x="595" y="117" font-size="16" fill="#205ba7" font-weight="400" text-anchor="start">SerialLine</text>
+<text x="452" y="157" font-size="17" fill="#087563" font-weight="600" text-anchor="end">rx</text>
+<path d="M579 151H479" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a087563)"/>
+<rect x="464" y="144" width="14" height="14" rx="1" fill="#fff" stroke="#087563" stroke-width="1.4"/>
+<text x="595" y="157" font-size="16" fill="#087563" font-weight="400" text-anchor="start">SerialLine</text>
+<rect x="26" y="201" width="445" height="100" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="44" y="244" font-size="20" fill="#123451" font-weight="700" text-anchor="start">UsbCPort</text>
+<text x="44" y="270" font-size="16" fill="#506a80" font-weight="400" text-anchor="start">USB-C</text>
+<text x="452" y="237" font-size="17" fill="#205ba7" font-weight="600" text-anchor="end">vbus</text>
+<path d="M479 231H579" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<rect x="464" y="224" width="14" height="14" rx="1" fill="#fff" stroke="#205ba7" stroke-width="1.4"/>
+<text x="595" y="237" font-size="16" fill="#205ba7" font-weight="400" text-anchor="start">Power</text>
+<text x="452" y="277" font-size="17" fill="#087563" font-weight="600" text-anchor="end">dataPair</text>
+<path d="M579 271H479" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a087563)"/>
+<path d="M479 271H579" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a087563)"/>
+<rect x="464" y="264" width="14" height="14" rx="1" fill="#fff" stroke="#087563" stroke-width="1.4"/>
+<text x="595" y="277" font-size="16" fill="#087563" font-weight="400" text-anchor="start">Bidirectional data</text>
+<rect x="26" y="321" width="445" height="100" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="44" y="364" font-size="20" fill="#123451" font-weight="700" text-anchor="start">EtherCatPort</text>
+<text x="44" y="390" font-size="16" fill="#506a80" font-weight="400" text-anchor="start">RJ45 · EthernetPort</text>
+<text x="452" y="357" font-size="17" fill="#205ba7" font-weight="600" text-anchor="end">outbound</text>
+<path d="M479 351H579" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<rect x="464" y="344" width="14" height="14" rx="1" fill="#fff" stroke="#205ba7" stroke-width="1.4"/>
+<text x="595" y="357" font-size="16" fill="#205ba7" font-weight="400" text-anchor="start">EtherCatFrame</text>
+<text x="452" y="397" font-size="17" fill="#087563" font-weight="600" text-anchor="end">inbound</text>
+<path d="M579 391H479" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a087563)"/>
+<rect x="464" y="384" width="14" height="14" rx="1" fill="#fff" stroke="#087563" stroke-width="1.4"/>
+<text x="595" y="397" font-size="16" fill="#087563" font-weight="400" text-anchor="start">EtherCatFrame</text>
+</svg>

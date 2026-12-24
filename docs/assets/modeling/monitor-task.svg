@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The task belongs to the clinician. The use error identifies a possible omission during that task.</title>
+<defs>
+<marker id="a123451" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#123451"/></marker>
+<marker id="aa04432" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a04432"/></marker>
+</defs>
+<rect width="800" height="340" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">Where a use error can occur</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">User task</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="82" width="243" height="83" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="147.5" y="120.5" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">clinician</text>
+<text x="147.5" y="143.5" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">User</text>
+<rect x="456" y="82" width="318" height="83" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="615" y="120.5" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">acknowledgeIndication</text>
+<text x="615" y="143.5" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">OperativeAction</text>
+<path d="M269 124H454" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<text x="362" y="110" font-size="17" fill="#203d56" font-weight="600" text-anchor="middle">perform</text>
+<path d="M615 165V235" stroke="#a04432" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#aa04432)"/>
+<text x="446" y="205" font-size="16" fill="#a04432" font-weight="600" text-anchor="start">CommitsUseError</text>
+<rect x="456" y="237" width="318" height="83" rx="8" fill="#fff1eb" stroke="none" stroke-width="1.4"/>
+<text x="615" y="275.5" font-size="19" fill="#a04432" font-weight="700" text-anchor="middle">acknowledgeWithoutAssessment</text>
+<text x="615" y="298.5" font-size="16" fill="#a04432" font-weight="400" text-anchor="middle">UseError</text>
+<text x="26" y="253" font-size="18" fill="#a04432" font-weight="700" text-anchor="start">Possible error</text>
+<text x="26" y="280" font-size="16" fill="#203d56" font-weight="400" text-anchor="start">The clinician acknowledges the indication</text>
+<text x="26" y="303" font-size="16" fill="#203d56" font-weight="400" text-anchor="start">before assessing the condition.</text>
+</svg>

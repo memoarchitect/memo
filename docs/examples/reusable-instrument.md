@@ -11,6 +11,8 @@ The model separates three operational concepts:
   three activities and orders them with native `first … then` successions.
 - An actual or hypothetical execution of a scenario is a native usage of it, not a separate element.
 
+[![The nominal scenario orders cleaning, inspection and sterilization within one workflow.](../assets/modeling/reprocess.svg){ .memo-presentation-graphic }](../assets/modeling/reprocess.svg)
+
 The code is included from the example's source.
 
 ```sysml

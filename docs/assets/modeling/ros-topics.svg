@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 566" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The localizer publishes StateMsg to the recorder, PoseMsg to the navigator and BatteryMsg to the supervisor through separate ports and topic interfaces.</title>
+<defs>
+<marker id="a123451" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#123451"/></marker>
+<marker id="a087563" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087563"/></marker>
+<marker id="a205ba7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#205ba7"/></marker>
+</defs>
+<rect width="800" height="566" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">Three topics leave the localizer</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">robotSoftware</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="81" width="222" height="425" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="45" y="115" font-size="21" fill="#123451" font-weight="700" text-anchor="start">localizer</text>
+<text x="45" y="140" font-size="16" fill="#506a80" font-weight="400" text-anchor="start">/robot/localization</text>
+<rect x="548" y="81" width="226" height="123" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="566" y="113" font-size="20" fill="#205ba7" font-weight="700" text-anchor="start">navigator</text>
+<text x="566" y="137" font-size="16" fill="#506a80" font-weight="400" text-anchor="start">/robot/navigation</text>
+<text x="225" y="180" font-size="17" fill="#205ba7" font-weight="600" text-anchor="end">posePub</text>
+<text x="566" y="180" font-size="17" fill="#205ba7" font-weight="600" text-anchor="start">poseSub</text>
+<path d="M255 174H539" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<rect x="241" y="167" width="14" height="14" rx="1" fill="#fff" stroke="#205ba7" stroke-width="1.4"/>
+<rect x="541" y="167" width="14" height="14" rx="1" fill="#fff" stroke="#205ba7" stroke-width="1.4"/>
+<text x="398" y="135" font-size="18" fill="#205ba7" font-weight="700" text-anchor="middle">poseTopic</text>
+<text x="398" y="159" font-size="16" fill="#203d56" font-weight="400" text-anchor="middle">topicPose : PoseMsg</text>
+<rect x="548" y="232" width="226" height="123" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="566" y="264" font-size="20" fill="#087563" font-weight="700" text-anchor="start">supervisor</text>
+<text x="566" y="288" font-size="16" fill="#506a80" font-weight="400" text-anchor="start">/robot/supervision</text>
+<text x="225" y="331" font-size="17" fill="#087563" font-weight="600" text-anchor="end">batteryPub</text>
+<text x="566" y="331" font-size="17" fill="#087563" font-weight="600" text-anchor="start">batterySub</text>
+<path d="M255 325H539" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a087563)"/>
+<rect x="241" y="318" width="14" height="14" rx="1" fill="#fff" stroke="#087563" stroke-width="1.4"/>
+<rect x="541" y="318" width="14" height="14" rx="1" fill="#fff" stroke="#087563" stroke-width="1.4"/>
+<text x="398" y="286" font-size="18" fill="#087563" font-weight="700" text-anchor="middle">batteryTopic</text>
+<text x="398" y="310" font-size="16" fill="#203d56" font-weight="400" text-anchor="middle">topicBattery : BatteryMsg</text>
+<rect x="548" y="383" width="226" height="123" rx="8" fill="#f3f6f9" stroke="none" stroke-width="1.4"/>
+<text x="566" y="415" font-size="20" fill="#123451" font-weight="700" text-anchor="start">recorder</text>
+<text x="566" y="439" font-size="16" fill="#506a80" font-weight="400" text-anchor="start">/robot/recording</text>
+<text x="225" y="482" font-size="17" fill="#123451" font-weight="600" text-anchor="end">statePub</text>
+<text x="566" y="482" font-size="17" fill="#123451" font-weight="600" text-anchor="start">stateSub</text>
+<path d="M255 476H539" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<rect x="241" y="469" width="14" height="14" rx="1" fill="#fff" stroke="#123451" stroke-width="1.4"/>
+<rect x="541" y="469" width="14" height="14" rx="1" fill="#fff" stroke="#123451" stroke-width="1.4"/>
+<text x="398" y="437" font-size="18" fill="#123451" font-weight="700" text-anchor="middle">stateTopic</text>
+<text x="398" y="461" font-size="16" fill="#203d56" font-weight="400" text-anchor="middle">topicState : StateMsg</text>
+<text x="27" y="541" font-size="16" fill="#506a80" font-weight="400" text-anchor="start">Publisher ports</text>
+<text x="398" y="541" font-size="16" fill="#506a80" font-weight="600" text-anchor="middle">RosTopicInterface</text>
+<text x="773" y="541" font-size="16" fill="#506a80" font-weight="400" text-anchor="end">Subscriber ports</text>
+</svg>

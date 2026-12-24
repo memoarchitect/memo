@@ -236,7 +236,7 @@ export const LAYER_FIGURES = [
         edges: [
           { from: 'lc', to: 'lp', contains: true },
           { from: 'lc2', to: 'lp2', contains: true },
-          { from: 'lp', to: 'lp2', rel: 'ComponentExchange', label: 'ceSignal : ComponentExchange' },
+          { from: 'lp', to: 'lp2', rel: 'LogicalInterface', label: 'ceSignal : LogicalInterface' },
         ],
       },
       {
@@ -344,8 +344,8 @@ export const LAYER_FIGURES = [
         title: 'Where runtime executes: a runtime environment and thread deployed on the node, and memory bound to the thread',
         nodes: [
           { id: 're', name: 'kernelRuntime', type: 'RuntimeEnvironment', col: 0, row: 2 },
-          { id: 'mem', name: 'sram', type: 'MemoryDevice', col: 0, row: 3 },
-          { id: 'task', name: 'measurementTask', type: 'SoftwareThread', col: 0, row: 4 },
+          { id: 'mem', name: 'sram', type: 'MemoryDevice', col: 0, row: 4 },
+          { id: 'task', name: 'measurementTask', type: 'SoftwareThread', col: 0, row: 3 },
         ],
         edges: [
           { from: 're', to: 'pn', rel: 'DeployedOn' },

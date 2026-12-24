@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 378" role="img" aria-labelledby="title desc" font-family="Arial, sans-serif">
+  <title id="title">Measuring the delay from detection to indication</title>
+  <desc id="desc">A reading crosses the limit before the monitor detects the abnormal condition. Detection starts the timer. The indication begins 0.8 seconds later, 0.2 seconds before the deadline. Times illustrate one test run.</desc>
+  <rect width="760" height="378" fill="#fff"/>
+  <g fill="#123b6b">
+    <text x="26" y="36" font-size="21" font-weight="700">Response time of the monitor</text>
+    <text x="734" y="35" text-anchor="end" font-size="15">Illustrative test run</text>
+  </g>
+  <path d="M24 54H736" stroke="#d4dfea"/>
+  <path d="M310 104H582V278H310Z" fill="#e1f4ef"/>
+  <path d="M582 104H650V278H582Z" fill="#f2f5f9"/>
+  <g stroke="#cad6e0" fill="none">
+    <path d="M161 158H722M161 218H722M161 278H722"/>
+    <path d="M161 125H722" stroke-dasharray="4 4" stroke="#778c9d"/>
+  </g>
+  <g fill="#24394d" font-size="15" font-weight="bold">
+    <text x="26" y="145">Sensor reading</text>
+    <text x="26" y="205">Abnormal flag</text>
+    <text x="26" y="265">Indication</text>
+  </g>
+  <g fill="none" stroke="#2365ae" stroke-width="3" stroke-linejoin="round">
+    <path d="M161 146L179 144 198 149 218 140 234 143 254 125 269 116 291 119 310 111 339 116 364 111 391 117 416 114 450 118 482 112 512 117 535 111 559 115 582 112 611 118 633 110 663 116 692 113 722 117"/>
+    <path d="M161 218H310V187H722"/>
+    <path d="M161 278H582V247H722" stroke="#00796c"/>
+  </g>
+  <g font-size="14" fill="#496377">
+    <text x="163" y="120">Limit</text>
+    <text x="310" y="78" text-anchor="middle">Detected</text>
+    <text x="566" y="78" text-anchor="end">Indication starts</text>
+    <text x="650" y="78" text-anchor="middle" fill="#a23732">Deadline</text>
+  </g>
+  <path d="M310 87V285M582 87V285" stroke="#00796c" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="M650 87V285" stroke="#b8443c" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <g stroke="white" stroke-width="2">
+    <circle cx="310" cy="187" r="6" fill="#2365ae"/>
+    <circle cx="582" cy="247" r="6" fill="#00796c"/>
+  </g>
+  <g fill="#24394d" font-size="15" text-anchor="middle">
+    <text x="310" y="305">0 s</text>
+    <text x="582" y="305">0.8 s</text>
+    <text x="650" y="305" fill="#a23732">1.0 s</text>
+  </g>
+  <path d="M310 326v12h272v-12" fill="none" stroke="#00796c" stroke-width="2"/>
+  <text x="446" y="361" text-anchor="middle" fill="#006454" font-weight="bold" font-size="16">Measured delay · 0.8 s</text>
+</svg>

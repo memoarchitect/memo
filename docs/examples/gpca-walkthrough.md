@@ -279,7 +279,7 @@ elements. The views select and present those elements for a review question.
 - `FunctionalTransfer`
 - `Governs`
 - `HasFailureMode`
-- `HostedBy`
+- `ContainsPart` (board to processor, when declared separately)
 - `ImpactsSafety`
 - `InputToGate`
 - `Interface`

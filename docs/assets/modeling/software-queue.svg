@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 278" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">Three equal-priority alarms occupy three queue slots. The display receives the oldest event first.</title>
+<defs>
+<marker id="a123451" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#123451"/></marker>
+</defs>
+<rect width="800" height="278" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">Alarm events wait for the display</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">alarmQueue</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="106" width="200" height="107" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="126" y="156.5" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">alarmManager</text>
+<text x="126" y="179.5" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">alarmsOut</text>
+<rect x="574" y="106" width="200" height="107" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="674" y="156.5" font-size="19" fill="#087563" font-weight="700" text-anchor="middle">display</text>
+<text x="674" y="179.5" font-size="16" fill="#087563" font-weight="400" text-anchor="middle">alarmsIn</text>
+<path d="M226 159H287" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<path d="M511 159H574" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<rect x="289" y="120" width="221" height="79" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<rect x="299" y="130" width="62" height="59" rx="8" fill="#fff" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="330" y="166" font-size="20" fill="#123451" font-weight="600" text-anchor="middle">C</text>
+<rect x="368" y="130" width="62" height="59" rx="8" fill="#fff" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="399" y="166" font-size="20" fill="#123451" font-weight="600" text-anchor="middle">B</text>
+<rect x="437" y="130" width="62" height="59" rx="8" fill="#e4f6f1" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="468" y="166" font-size="20" fill="#087563" font-weight="600" text-anchor="middle">A</text>
+<text x="400" y="98" font-size="16" fill="#506a80" font-weight="600" text-anchor="middle">3 of 16 slots in use</text>
+<text x="400" y="249" font-size="17" fill="#203d56" font-weight="400" text-anchor="middle">With equal priority, A arrives first and leaves first. B and C remain queued.</text>
+</svg>

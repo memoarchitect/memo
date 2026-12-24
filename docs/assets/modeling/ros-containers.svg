@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 405" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The localizer publishes the pose from sensingContainer. The navigator subscribes in navigationContainer.</title>
+<defs>
+<marker id="a087563" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087563"/></marker>
+<marker id="a205ba7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#205ba7"/></marker>
+</defs>
+<rect width="800" height="405" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">The pose crosses two container boundaries</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">poseTopic</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="86" width="273" height="163" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="162" y="119" font-size="19" fill="#123451" font-weight="600" text-anchor="middle">sensingContainer</text>
+<rect x="40" y="141" width="245" height="84" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="162.5" y="180" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">localizer</text>
+<text x="162.5" y="203" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">posePub</text>
+<path d="M162 249v56" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="4 4" marker-end="url(#a087563)"/>
+<text x="174" y="284" font-size="16" fill="#087563" font-weight="400" text-anchor="start">image</text>
+<rect x="26" y="308" width="273" height="72" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="162.5" y="341" font-size="19" fill="#087563" font-weight="700" text-anchor="middle">sensingImage</text>
+<text x="162.5" y="364" font-size="16" fill="#087563" font-weight="400" text-anchor="middle">RosContainerImage</text>
+<rect x="501" y="86" width="273" height="163" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="637" y="119" font-size="19" fill="#123451" font-weight="600" text-anchor="middle">navigationContainer</text>
+<rect x="515" y="141" width="245" height="84" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="637.5" y="180" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">navigator</text>
+<text x="637.5" y="203" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">poseSub</text>
+<path d="M637 249v56" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="4 4" marker-end="url(#a087563)"/>
+<text x="649" y="284" font-size="16" fill="#087563" font-weight="400" text-anchor="start">image</text>
+<rect x="501" y="308" width="273" height="72" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="637.5" y="341" font-size="19" fill="#087563" font-weight="700" text-anchor="middle">navigationImage</text>
+<text x="637.5" y="364" font-size="16" fill="#087563" font-weight="400" text-anchor="middle">RosContainerImage</text>
+<path d="M285 183H513" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<text x="400" y="164" font-size="18" fill="#205ba7" font-weight="600" text-anchor="middle">topicPose</text>
+<text x="400" y="210" font-size="16" fill="#506a80" font-weight="600" text-anchor="middle">PoseMsg</text>
+</svg>

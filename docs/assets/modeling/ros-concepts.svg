@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 485" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The localizer publishes PoseMsg messages on topicPose. The navigator subscribes to that topic. The heading of 1.18 radians travels in the theta field.</title>
+<defs>
+<marker id="a123451" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#123451"/></marker>
+<marker id="a087563" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087563"/></marker>
+<marker id="a205ba7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#205ba7"/></marker>
+</defs>
+<rect width="800" height="485" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">How the navigator gets the robot’s heading</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">ROS 2</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="24" y="87" width="214" height="207" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="131" y="119" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">ROS node</text>
+<text x="131" y="150" font-size="23" fill="#205ba7" font-weight="700" text-anchor="middle">localizer</text>
+<text x="131" y="177" font-size="17" fill="#203d56" font-weight="400" text-anchor="middle">Smooths the pose</text>
+<rect x="38" y="198" width="186" height="80" rx="8" fill="#fff" stroke="none" stroke-width="1.4"/>
+<text x="131" y="229" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">Publisher</text>
+<text x="131" y="256" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">posePub</text>
+<rect x="562" y="87" width="214" height="207" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="669" y="119" font-size="16" fill="#087563" font-weight="400" text-anchor="middle">ROS node</text>
+<text x="669" y="150" font-size="23" fill="#087563" font-weight="700" text-anchor="middle">navigator</text>
+<text x="669" y="177" font-size="17" fill="#203d56" font-weight="400" text-anchor="middle">Plans the motion</text>
+<rect x="576" y="198" width="186" height="80" rx="8" fill="#fff" stroke="none" stroke-width="1.4"/>
+<text x="669" y="229" font-size="16" fill="#087563" font-weight="400" text-anchor="middle">Subscriber</text>
+<text x="669" y="256" font-size="19" fill="#087563" font-weight="700" text-anchor="middle">poseSub</text>
+<text x="400" y="119" font-size="16" fill="#506a80" font-weight="400" text-anchor="middle">Topic</text>
+<text x="400" y="150" font-size="22" fill="#123451" font-weight="700" text-anchor="middle">topicPose</text>
+<text x="400" y="177" font-size="16" fill="#203d56" font-weight="400" text-anchor="middle">Messages of type PoseMsg</text>
+<path d="M224 238H567" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<rect x="217" y="231" width="14" height="14" rx="1" fill="#fff" stroke="#205ba7" stroke-width="1.4"/>
+<rect x="569" y="231" width="14" height="14" rx="1" fill="#fff" stroke="#087563" stroke-width="1.4"/>
+<rect x="298" y="206" width="204" height="64" rx="6" fill="#fff" stroke="#123451" stroke-width="1.4"/>
+<text x="400" y="231" font-size="15" fill="#506a80" font-weight="400" text-anchor="middle">One message</text>
+<text x="400" y="255" font-size="19" fill="#123451" font-weight="600" text-anchor="middle">px  ·  py  ·  theta</text>
+<text x="26" y="346" font-size="20" fill="#123451" font-weight="700" text-anchor="start">Follow one value</text>
+<path d="M211 340H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="24" y="371" width="214" height="88" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="131" y="412" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">SmoothedPose</text>
+<text x="131" y="435" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">heading = 1.18 rad</text>
+<rect x="293" y="371" width="214" height="88" rx="8" fill="#f3f6f9" stroke="none" stroke-width="1.4"/>
+<text x="400" y="412" font-size="19" fill="#123451" font-weight="700" text-anchor="middle">PoseMsg</text>
+<text x="400" y="435" font-size="16" fill="#123451" font-weight="400" text-anchor="middle">theta = 1.18 rad</text>
+<rect x="562" y="371" width="214" height="88" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="669" y="412" font-size="19" fill="#087563" font-weight="700" text-anchor="middle">Motion planner</text>
+<text x="669" y="435" font-size="16" fill="#087563" font-weight="400" text-anchor="middle">Heading of 1.18 rad</text>
+<path d="M238 415H291" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<path d="M507 415H560" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a087563)"/>
+</svg>

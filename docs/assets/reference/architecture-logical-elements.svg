@@ -49,12 +49,12 @@
   <rect x="1305" y="220" width="210" height="70" rx="14" fill="#ffffff" stroke="#008a8a" stroke-width="2"/>
   <text x="1410" y="262" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="19" font-weight="750" fill="#0b2b49"><tspan x="1410" dy="0">LogicalExchangeItem</tspan></text>
   <path d="M 1210 255 L 1305 255" fill="none" stroke="#536b7a" stroke-width="2.4"  marker-end="url(#arrow)"/>
-  <rect x="1168.3" y="237" width="178.39999999999998" height="28" rx="14" fill="#ffffff" stroke="#d8e2e9"/><text x="1257.5" y="257" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="650" fill="#395467">exchangedItem ref</text>
+  <rect x="1214.3" y="183" width="86.39999999999999" height="28" rx="14" fill="#ffffff" stroke="#d8e2e9"/><text x="1257.5" y="203" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="650" fill="#395467">flow of</text>
     
   <rect x="1010" y="350" width="200" height="68" rx="14" fill="#ffffff" stroke="#008a8a" stroke-width="2"/>
-  <text x="1110" y="391" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="19" font-weight="750" fill="#0b2b49"><tspan x="1110" dy="0">LogicalMode</tspan></text>
+  <text x="1110" y="391" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="19" font-weight="750" fill="#0b2b49"><tspan x="1110" dy="0">MemoState</tspan></text>
   <path d="M 925 255 L 1010 384" fill="none" stroke="#536b7a" stroke-width="2.4"  marker-end="url(#arrow)"/>
-  <rect x="948.8" y="297" width="132.39999999999998" height="28" rx="14" fill="#ffffff" stroke="#d8e2e9"/><text x="1015" y="317" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="650" fill="#395467">ExhibitsMode</text>
+  <rect x="971.8" y="297" width="86.39999999999999" height="28" rx="14" fill="#ffffff" stroke="#d8e2e9"/><text x="1015" y="317" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="650" fill="#395467">exhibit</text>
 
     
   <rect x="40" y="550" width="930" height="300" rx="24" fill="#f7fafc" stroke="#008a8a" stroke-width="2"/>
