@@ -141,7 +141,8 @@
       },
       "relationships": 10,
       "relationshipTypes": {
-        "tracesRisk": 10
+        "leadsToHarm": 5,
+        "tracesRisk": 5
       },
       "packages": 1,
       "parseErrors": 0,
