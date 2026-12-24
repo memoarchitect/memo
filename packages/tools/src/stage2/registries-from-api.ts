@@ -231,8 +231,9 @@ function itemSchema(api: ApiModel, definition: ApiElement): KindItemDTO[] {
         if (!name || api.redefined(member['@id']).length) continue;
         const type = api.types(member['@id'])[0];
         const typeName = type ? api.declaredName(type['@id']) : undefined;
-        // A ReferenceUsage typed by an attribute definition is an attribute reference, not an item.
-        if (member['@type'] === 'ReferenceUsage' && type && type['@type'] !== 'ItemDefinition' && type['@type'] !== 'PartDefinition') continue;
+        // A ReferenceUsage typed by an attribute definition is an attribute reference, not an item. One typed by an
+        // occurrence definition can name any element (`ref exposedElement : MemoElement`).
+        if (member['@type'] === 'ReferenceUsage' && type && !['ItemDefinition', 'PartDefinition', 'OccurrenceDefinition'].includes(type['@type'])) continue;
         const direction = typeof member.direction === 'string' ? member.direction as KindItemDTO['direction'] : undefined;
         // `ref item` is a non-composite item usage; SysIDE leaves `isComposite` out on one rather than writing false.
         const isReference = member['@type'] === 'ReferenceUsage' || member.isReference === true || member.isComposite !== true;

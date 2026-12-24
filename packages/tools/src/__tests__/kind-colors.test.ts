@@ -65,6 +65,8 @@ describe.runIf(compilerConfigured && declared.length > 0)('kind colours', () => 
             return feature ? !states(kind, feature) : !kinds.getKind(kind) && !relations.some(relation => relation.sysmlName === kind || relation.name.toLowerCase() === kind.toLowerCase());
         })).toEqual([]);
         expect(fields.filter(field => Boolean(field.blankReason) === Boolean(field.sources.length || field.derivation))).toEqual([]);
+        // A reference that can name any element is a reference like the others.
+        expect(kinds.getKind('AttackSurface')?.items).toContainEqual(expect.objectContaining({ name: 'exposedElement', isReference: true }));
         // A word that several kinds share says at most once which of them an import makes of it.
         const words = kinds.toDefinitionDTOs().flatMap(kind => kind.exchangeTerms ?? []).filter(term => term.importDefault).map(term => `${term.column} ${term.value}`);
         expect(words.length).toBeGreaterThan(0);

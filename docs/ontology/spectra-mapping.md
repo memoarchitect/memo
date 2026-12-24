@@ -22,7 +22,7 @@ The import reads a ZIP file or a folder of CSV files, or a JSON file that MEMO w
 
 After an import, read the report:
 
-- **Already in the model.** An element with the same name is referred to, and not declared again.
+- **Already in the model.** An element with the same name is referred to, and not declared again. What the file says about it is neither compared with the model nor imported.
 - **Not imported.** Rows and values that have no place in MEMO, or that contradict each other.
 - **Not part of the format.** Files and columns that the mapping does not know.
 
