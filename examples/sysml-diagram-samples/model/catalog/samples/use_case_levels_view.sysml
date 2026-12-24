@@ -1,6 +1,6 @@
 package memo_examples_sysml_diagram_samples_samples_use_case_levels_view {
     private import memo::*;
-    // Use case level sample. More top-level cases than fit in one column, and a
+    // Use case level sample. Several top-level cases, and a
     // shared case below them, so the level and the line style can be compared.
     private import ScalarValues::*;
 

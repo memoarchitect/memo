@@ -438,7 +438,7 @@ package diagram_samples {
         expose KettleBody::**;
         expose travelKettle::**;
         attribute depth = 3;
-        @MemoIdentity { :>> shortDescription = "Block definitions with ports and attributes, a specialization, a part used three times, and a usage of the whole."; }
+        @MemoIdentity { :>> shortDescription = "A definition and the parts it is made of, one of them used three times."; }
         ref :>> viewpointDefinition = logicalArchitectureViewpoint;
         part :>> selectionQuery { attribute :>> includeElementIds = ("memo_examples_sysml_diagram_samples_samples_structure_view::Kettle", "memo_examples_sysml_diagram_samples_samples_structure_view::KettleHeater", "memo_examples_sysml_diagram_samples_samples_structure_view::KettleFastHeater", "memo_examples_sysml_diagram_samples_samples_structure_view::KettleBody"); }
     }
@@ -694,7 +694,7 @@ package diagram_samples {
     view doorStateMachine : MemoStateTransitionView {
         expose doorModes::**;
         attribute depth = 3;
-        @MemoIdentity { :>> shortDescription = "Triggers, guards and effects on transitions, a transition to the same state, states three levels deep, and a transition with no label."; }
+        @MemoIdentity { :>> shortDescription = "Triggers and guards on transitions, a transition to the same state, states three levels deep, and a transition with nothing but its name."; }
         ref :>> viewpointDefinition = functionalViewpoint;
     }
 
@@ -729,9 +729,9 @@ package diagram_samples {
         expose librarian;
         expose libraryService;
         attribute depth = 3;
-        @MemoIdentity { :>> shortDescription = "Five top-level cases in columns, with the shared case below them hidden and straight lines."; }
+        @MemoIdentity { :>> shortDescription = "The five top-level cases only, with straight lines. The case two of them include is hidden."; }
         ref :>> viewpointDefinition = operationalViewpoint;
-        attribute :>> layoutHint = "usecase:level=1;edge=straight";
+        attribute :>> layoutHint = "usecase:level=0;edge=straight";
         attribute :>> autoPopulate = false;
         part :>> selectionQuery {
             attribute :>> includeRelationshipKinds = ("ParticipatesIn", "IncludesStep");

@@ -2,7 +2,7 @@ package memo_examples_sysml_diagram_samples_samples_state_labels_view {
     private import memo::*;
     // State label sample. Transitions that carry a trigger, a guard and an
     // effect, one that returns to its own state, one that crosses into a nested
-    // state, and one with nothing written on it.
+    // state, and one with only a name.
     private import ScalarValues::*;
 
 
@@ -46,7 +46,7 @@ package memo_examples_sysml_diagram_samples_samples_state_labels_view {
             @MemoIdentity { :>> label = "close"; }
             @TransitionRecord { :>> trigger = "holdTimeElapsed"; :>> guardSummary = "doorway clear and no emergency release is active"; }
         }
-        // Nothing written on it.
+        // No trigger, guard or effect: only its name.
         transition tClosed first doorMoving then doorClosed;
     }
 }
