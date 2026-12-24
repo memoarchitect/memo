@@ -168,6 +168,7 @@ A coverage report lists these clauses for a device in the CE and MDR regimes, or
 - New planning, regulatory and quality templates: design and development plan, EU MDR Annex I checklist, EU declaration of conformity form, post-market surveillance plan, periodic safety update report, and nonconformance and CAPA record.
 - The system architecture, software architecture and software detailed design templates are rewritten. Their ids do not change. Each says what belongs in the document and what belongs elsewhere.
 - The design control templates (user needs, inputs, outputs, reviews, verification, validation, transfer, changes, index) are rewritten with the same ids. They now show which requirement each design element satisfies and which test verifies it, and list the test runs.
+- The risk management templates are rewritten with the same ids. They show risks before and after control, the chain from hazard to harm, and what each control mitigates. The interface section of the FMEA now lists the failure modes of interfaces and ports; it was always empty.
 - The new and rewritten templates cite 21 CFR 820.10(c) and ISO 13485 clause 7.3 for design and development. Section 820.30 was removed from 21 CFR Part 820 on February 2, 2026.
 
 ## Examples and documentation

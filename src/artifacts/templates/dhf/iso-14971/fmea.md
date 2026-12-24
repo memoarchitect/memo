@@ -3,7 +3,7 @@ id: fmea
 title: Failure Mode and Effects Analysis
 category: Risk & Safety
 standard: IEC 60812:2018
-clauses: ["5", "6", "7", "ISO 14971:2019 §7"]
+clauses: ["5", "6", "7", "ISO 14971:2019 §5.4", "ISO 14971:2019 §7"]
 required_for: ["CE", "FDA_510k", "FDA_PMA"]
 ---
 
@@ -13,15 +13,36 @@ required_for: ["CE", "FDA_510k", "FDA_PMA"]
 
 ---
 
-## 1. Purpose and Scope
+## 1. Purpose and Document Scope
 
-This FMEA documents failure modes for **{{project.product}}** components, their effects, severity, and mitigations, across the hardware layer, the software layer, and the boundary between them. IEC 60812 is the analysis method; the results feed the ISO 14971 risk management process.
+This FMEA asks, for each part of **{{project.product}}**: how can it fail, what happens then, and what prevents or detects it? It covers hardware, software and the boundary between them. IEC 60812 gives the method; the results feed the ISO 14971 risk file.
+
+### 1.1 What Belongs in This Document
+- The parts and interfaces analyzed, and the level of detail.
+- The failure modes, with cause, effect and how they are found.
+- The ratings, the actions, and the ratings after the action.
+
+### 1.2 Explicitly Out of Scope (Where It Lives)
+- **Hazards with no failure, such as normal use of energy** → *Hazard Analysis Report* (`iso-14971/har`).
+- **Combinations of failures** → *Fault Tree Analysis* (`iso-14971/fta`).
+- **Use errors** → *Use-Related Risk Analysis* (`iec-62366/urra`).
+- **Failures of the production process** → the process FMEA in the quality system.
 
 ---
 
-## 2. Component Inventory
+## 2. Method
 
-This section is generated from the system model. The table below lists the components in scope of this analysis:
+| Item | Decision |
+| --- | --- |
+| **Lowest level analyzed** | _Component, module or function, with the reason_ |
+| **Operating modes covered** | _TBD_ |
+| **Scales for severity, occurrence and detection** | _TBD_ |
+| **What needs an action** | _TBD_ |
+| **Team and dates** | _TBD_ |
+
+> **Authoring guidance:** A risk priority number (RPN) ranks work on the design. It is not the risk of ISO 14971, which has no detection rating. Use the severity of the harm and the criteria of the Risk Management Plan to accept a risk, and act on a high severity even when the RPN is low.
+
+### 2.1 Component Inventory
 
 ```memo-query
 kind: [PhysicalAssembly, HardwareAssembly, PhysicalComponent, HardwareComponent, SoftwareSystem, SoftwareComponent, SoftwareModule]
@@ -35,50 +56,44 @@ empty: "No components defined. Add hardware or software architecture elements."
 
 ## 3. FMEA Worksheet
 
-Each subsection traverses `hasFailureMode` from a set of architecture elements, so a failure mode appears under hardware, software, or the interface according to **what it is attached to in the model** — not according to what it is called.
+A failure mode is listed under hardware, software or interface by **what it is attached to in the model**, not by its name.
 
 ### 3.1 Hardware Failure Modes
-
-Physical component failures: electrical shorts, mechanical wear, sensor drift, power loss.
 
 ```memo-query
 kind: [PhysicalAssembly, HardwareAssembly, PhysicalSubassembly, PhysicalComponent, HardwareComponent, ElectricalComponent, ElectronicComponent, ThermalComponent, FluidicComponent]
 traverse: outgoing hasFailureMode
 display: table
-columns: name, effect, severityRating, probability, doc
+columns: name, effect, severityRating, probability, occurrenceRating, detectionRating, rpn, doc
 sort: name
 empty: "No hardware failure modes defined. Link FailureMode elements to hardware components with HasFailureMode."
 ```
 
 ### 3.2 Software Failure Modes
 
-Software failures: logic errors, memory exhaustion, data corruption, timing violations.
+The probability of a software fault is seldom known. If it cannot be estimated, assume that the fault occurs and judge the severity.
 
 ```memo-query
 kind: [SoftwareSystem, SoftwareComponent, SoftwareModule]
 traverse: outgoing hasFailureMode
 display: table
-columns: name, effect, severityRating, probability, doc
+columns: name, softwareFailureCategory, effect, severityRating, probability, detectionRating, doc
 sort: name
 empty: "No software failure modes defined. Link FailureMode elements to software items with HasFailureMode."
 ```
 
-### 3.3 Hardware-Software Interface Failure Modes
-
-Failures at the boundary between hardware and software — sensor data misinterpreted, actuator commands lost, protocol desynchronisation. The boundary is queried through the interface and port types, never by matching a name.
+### 3.3 Interface Failure Modes
 
 ```memo-query
 kind: [InterfaceElement, MemoPort]
-traverse: incoming hasFailureMode
+traverse: outgoing hasFailureMode
 display: table
-columns: name, effect, severityRating, probability, doc
+columns: name, effect, severityRating, probability, detectionRating, doc
 sort: name
 empty: "No interface failure modes defined. Link FailureMode elements to interfaces or ports with HasFailureMode."
 ```
 
 ### 3.4 Interface Inventory
-
-The boundary elements the section above analyses:
 
 ```memo-query
 kind: [InterfaceElement, MemoPort]
@@ -88,30 +103,90 @@ sort: name
 empty: "No interfaces or ports defined."
 ```
 
+### 3.5 Which Element Has Which Failure Mode
+
+```memo-query
+select: relationships
+kind: hasFailureMode
+display: table
+columns: source, source.kind, target
+sort: source
+empty: "No HasFailureMode link defined."
+```
+
+### 3.6 Causes and Effects
+
+```memo-query
+select: relationships
+kind: causes
+display: table
+columns: source, source.kind, target, target.kind
+sort: source
+empty: "No Causes link defined."
+```
+
+### 3.7 Detection
+
+```memo-query
+select: relationships
+kind: detectedBy
+display: table
+columns: source, target
+sort: source
+empty: "No failure mode is linked to a detection method."
+```
+
 ---
 
-## 4. Risk Controls for FMEA Items
+## 4. Controls and Actions
 
-Risk control measures defined for **{{project.product}}**. A failure mode with no risk control belongs in §5.
+### 4.1 Risk Controls
 
 ```memo-query
 kind: RiskControlMeasure
 display: table
-columns: name, layer, doc
+columns: name, controlKind, implementationKind, implementationStatus, verificationStatus, effectivenessStatus, layer, doc
 sort: name
 empty: "No risk controls defined."
+```
+
+### 4.2 What Each Control Mitigates
+
+```memo-query
+select: relationships
+kind: mitigates
+display: table
+columns: source, target, target.kind
+sort: source
+empty: "No risk control is linked to what it mitigates."
+```
+
+### 4.3 Actions
+
+```memo-query
+kind: FMEAAction
+display: table
+columns: name, actionKind, responsible, targetCompletionDate, revisedRpn, doc
+sort: name
+empty: "No FMEAAction defined."
 ```
 
 ---
 
 ## 5. Unmitigated Failures
 
-Complete this section for **{{project.product}}** using the guidance below.
+List each failure mode of Section 3 that is not a target in Section 4.2.
 
-_[TODO: List any failure modes without risk controls and justify residual risk per ISO 14971:2019 §7.4 and §8]_
+| Failure mode | Why it has no control | Risk after evaluation |
+| --- | --- | --- |
+| _TBD_ | _TBD_ | _Ref: Hazard Analysis Report_ |
 
 ---
 
 {{include:shared/snippets/revision-history-table.md}}
 
 {{include:shared/snippets/approval-block.md}}
+
+{{include:shared/snippets/references-section.md}}
+
+{{include:shared/snippets/attributions.md}}
