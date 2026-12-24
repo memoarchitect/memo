@@ -109,5 +109,5 @@ The exception in `CR-ONT-106` supports that release structure.
 6. Check authored views and generated documents against the model.
 7. Commit the source changes and regenerated dependency locks together.
 
-If your team supports both SysIDE and OpenSysML, check the model with each compiler.
+If your team supports more than one compiler (SysIDE, OpenSysML or SysML Toolkit), check the model with each.
 The OMG specification remains the authority when compiler diagnostics disagree.

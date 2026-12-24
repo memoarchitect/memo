@@ -134,6 +134,7 @@ nav:
       - Naming and native constructs: reference/naming-and-native-constructs.md
       - Definition, usage, and context: reference/definition-usage-and-context.md
       - Building blocks: reference/building-blocks.md
+      - External references: reference/external-references.md
       - SysML reference:
           - sysml-api/index.md
           - Elements: sysml-api/elements.md

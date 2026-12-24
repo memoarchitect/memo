@@ -81,6 +81,11 @@ Nothing here is required: use it only with the compiler you chose.
   [`syside.toml`](https://github.com/memoarchitect/memo/blob/main/syside.toml)
   tells it that `src/` is the library source tree, so its editor and
   `syside check` resolve the ontology without further setup.
+- **OpenSysML:** it is installed with MEMO Tools. Select it with
+  `MEMO_TOOLCHAIN_COMPILER=opensysml`. See the [OpenSysML guide](https://memoarchitect.com/memo-tools/start/opensysml/).
+- **SysML Toolkit:** install its WASM package and set `MEMO_SYSML_TOOLKIT_WASM`
+  to the extracted directory. Select it with `MEMO_TOOLCHAIN_COMPILER=sysml-toolkit`.
+  CI uses this compiler. See the [SysML Toolkit guide](https://memoarchitect.com/memo-tools/start/sysml-toolkit/).
 
 ## Documentation rule
 

@@ -25,6 +25,9 @@ repository's own `syside.toml` demonstrates the library-side setting:
 include = ["src"]
 ```
 
+`syside.toml` is specific to SysIDE. To compile with OpenSysML or SysML Toolkit
+through MEMO Tools, see [Choose a compiler](https://memoarchitect.com/memo-tools/start/compilers/).
+
 For a product model, keep your product source separate and configure the
 project so it can resolve the MEMO source directory as a library.
 

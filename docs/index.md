@@ -63,6 +63,7 @@ Install MEMO and build your first model.
 - [MEMO Tools documentation](https://memoarchitect.com/memo-tools/) · [GitHub repository](https://github.com/memoarchitect/memo-tools)
 - [MEMO Architect documentation](https://memoarchitect.com/memo-architect/) · [GitHub repository](https://github.com/memoarchitect/memo-architect)
 - [MEMO product website](https://memoarchitect.com/)
+- [External references](reference/external-references.md): the languages, methods, standards and projects MEMO draws on
 
 ---
 
