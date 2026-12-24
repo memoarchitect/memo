@@ -88,7 +88,7 @@ The build fails on a compiler error. It also fails on a validator finding that `
 To select the compiler for the tests and match CI, read [Contribute SysML content](https://memoarchitect.com/memo/contributing/).
 To select the compiler for `memo`, read [Choose a compiler](docs/how-to/install/compilers.md).
 
-To build the documentation site, install MkDocs and then run the docs build:
+To build the documentation site, install Zensical and then run the docs build:
 
 ```bash
 python3 -m pip install "zensical==0.1.8"
