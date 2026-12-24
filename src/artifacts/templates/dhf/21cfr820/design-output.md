@@ -3,7 +3,7 @@ id: design-output
 title: Design Output Plan
 category: Project Management & Planning
 standard: 21 CFR Part 820
-clauses: ["820.10(c)", "ISO 13485:2016 §7.3.4"]
+clauses: ["820.10(c)", "ISO 13485:2016 §7.3.4", "ISO 13485:2016 §4.2.3"]
 required_for: ["FDA_510k", "FDA_PMA"]
 ---
 
@@ -13,15 +13,29 @@ required_for: ["FDA_510k", "FDA_PMA"]
 
 ---
 
-## 1. Purpose
+## 1. Purpose and Document Scope
 
-Defines design outputs for **{{project.product}}** per 21 CFR 820.10(c) and ISO 13485:2016 §7.3.4. Design outputs are the results of the design process, forming the basis for manufacturing.
+This document lists the design outputs of **{{project.product}}**: the results of design that are used to buy, make, inspect, install and service the device. It shows that each output meets its inputs.
+
+### 1.1 What Belongs in This Document
+- The hardware and software items that make up the design.
+- The specifications, drawings, code and procedures that define them.
+- The acceptance criteria, or where to find them.
+- The characteristics that safe and proper use depends on.
+
+### 1.2 Explicitly Out of Scope (Where It Lives)
+- **The requirements** → *Design Input Plan* (`21cfr820/design-input`).
+- **How the design works** → the architecture and detailed design descriptions.
+- **Proof that outputs meet inputs** → *Design Verification Records* (`21cfr820/design-verification`).
+- **Release to production** → *Design Transfer Plan* (`21cfr820/transfer-plan`).
+
+> **Regulatory basis:** 21 CFR 820.10(c) applies ISO 13485 clause 7.3; this document covers clause 7.3.4, design and development outputs. The outputs feed the medical device file (clause 4.2.3). The former 21 CFR 820.30 was removed on February 2, 2026.
 
 ---
 
 ## 2. Design Outputs
 
-### 2.1 Hardware Design Outputs
+### 2.1 Hardware and Software in the Implementation Layer
 
 ```memo-query
 kind: [HardwareComponent, HardwareAssembly, SoftwareComponent, SoftwareSystem]
@@ -48,34 +62,63 @@ empty: "No software design outputs defined."
 ```memo-query
 kind: [HardwareComponent, HardwareAssembly, SoftwareSystem, SoftwareComponent, SoftwareModule]
 display: table
-columns: name, layer, doc
+columns: name, kind, layer, doc
 sort: name
-empty: "No DesignOutput elements defined. Add DesignOutput elements."
+empty: "No design outputs defined."
 ```
 
 ---
 
-## 3. Design Output → Input Traceability
+## 3. Outputs Traced to Inputs
 
-Traceability from design outputs back to design inputs, generated live from the model:
+Each row is a requirement and the design element that satisfies it.
 
-_[TODO: Demonstrate that each design output meets a design input requirement]_
+```memo-query
+select: relationships
+kind: satisfiedBy
+display: table
+columns: source, target, target.kind
+sort: source
+empty: "No requirement is linked to a design element that satisfies it."
+```
 
 ---
 
-## 4. Essential Design Output Documents
+## 4. Characteristics Essential for Safe and Proper Use
 
-List the documents constituting the essential design outputs for the DHF.
+```memo-query
+kind: SafetyRelatedCharacteristic
+display: table
+columns: name, doc
+sort: name
+empty: "No SafetyRelatedCharacteristic defined."
+```
 
-| Document | Description | Status |
-| --- | --- | --- |
-| Engineering drawings | Physical design specifications | |
-| Software architecture | Software design specifications | |
-| Manufacturing specs | Production procedures | |
-| Labeling | Device labels and IFU | |
+| Characteristic | Output that defines it | Limit | How it is controlled in production |
+| --- | --- | --- | --- |
+| _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+
+---
+
+## 5. Output Documents
+
+| Document | What it defines | Acceptance criteria | Revision | Status |
+| --- | --- | --- | --- | --- |
+| Engineering drawings | _Form, dimensions, materials_ | _TBD_ | _TBD_ | _TBD_ |
+| Software architecture and source code | _Software design and build_ | _TBD_ | _TBD_ | _TBD_ |
+| Manufacturing specifications | _Production steps and settings_ | _TBD_ | _TBD_ | _TBD_ |
+| Purchasing specifications | _Bought parts and services_ | _TBD_ | _TBD_ | _TBD_ |
+| Labeling | _Labels and instructions for use_ | _TBD_ | _TBD_ | _TBD_ |
+| Service instructions | _Installation and maintenance_ | _TBD_ | _TBD_ | _TBD_ |
+
+Outputs are approved before release.
 
 ---
 
 {{include:shared/snippets/revision-history-table.md}}
 
 {{include:shared/snippets/approval-block.md}}
+
+{{include:shared/snippets/references-section.md}}
+
+{{include:shared/snippets/attributions.md}}

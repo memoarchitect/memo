@@ -9,50 +9,108 @@ required_for: ["FDA_510k", "FDA_PMA"]
 
 {{include:shared/snippets/document-control-header.md}}
 
----
-
-## 1. Purpose
-
-Documents design verification that design outputs meet design inputs for **{{project.product}}** per 21 CFR 820.10(c) and ISO 13485:2016 §7.3.6.
+{{toc}}
 
 ---
 
-## 2. Verification Matrix
+## 1. Purpose and Document Scope
 
-The verification traceability below is generated live from the model — every requirement should be covered by at least one verification activity:
+These records show that the design outputs of **{{project.product}}** meet the design inputs. Verification asks: _did we build the device as specified?_
+
+### 1.1 What Belongs in This Document
+- The verification cases, with method and acceptance criteria.
+- The reason for each sample size, where statistics are used.
+- The results, with the version tested.
+- Which requirement each case verifies, and which have none.
+
+### 1.2 Explicitly Out of Scope (Where It Lives)
+- **Strategy, environment and schedule** → *V&V Plan* (`21cfr820/vv-plan`).
+- **Test steps** → *Test Protocol* (`system/test-protocol`).
+- **Whether the device meets user needs** → *Design Validation Records* (`21cfr820/design-validation`).
+
+> **Regulatory basis:** 21 CFR 820.10(c) applies ISO 13485 clause 7.3; this document covers clause 7.3.6, design and development verification. The former 21 CFR 820.30 was removed on February 2, 2026.
+
+---
+
+## 2. Verification Cases
 
 ```memo-query
 kind: VerificationCase
 display: table
-columns: name, layer, doc
+columns: name, methodKind, testLevel, acceptanceCriteria, layer, doc
 sort: name
 empty: "No verification activities defined."
 ```
 
----
-
-## 3. Test Results
-
-Test executions and their outcomes are summarized below from the model:
+### 2.1 Sample Sizes
 
 ```memo-query
 kind: VerificationCase
 display: table
-columns: name, layer, doc
+columns: name, sampleSize, sampleSizeRationale, worstCaseCondition
 sort: name
 empty: "No test cases defined."
 ```
 
 ---
 
+## 3. Test Results
+
+```memo-query
+kind: TestRun
+display: table
+columns: name, verdict, executedAt, softwareVersion, resultSummary
+sort: name
+empty: "No TestRun defined."
+```
+
+A result counts only for the version it was run on. For a failed run, record the cause, the correction and the repeat run.
+
+| Failed run | Cause | Correction | Repeat run |
+| --- | --- | --- | --- |
+| _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+
+---
+
 ## 4. Design Input Coverage
 
-Coverage of design inputs by verification activities, computed live from the model:
+Each row is a requirement and a case that verifies it. A requirement that is missing here has no verification.
 
-_[TODO: Demonstrate that all design inputs are verified by at least one test]_
+```memo-query
+select: relationships
+kind: verifiedBy
+display: table
+columns: source, source.kind, target, target.kind
+sort: source
+empty: "No requirement is linked to a verification case."
+```
+
+| Requirement without a case | Reason, or other evidence |
+| --- | --- |
+| _TBD_ | _Inspection, analysis, or validated instead_ |
+
+---
+
+## 5. Connected Devices and Interfaces
+
+If the device must connect to other devices, verify it while connected.
+
+| Interface | Other device and version | Case | Result |
+| --- | --- | --- | --- |
+| _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+
+---
+
+## 6. Conclusion
+
+_State whether every design output meets its inputs, with each exception and why it is acceptable._
 
 ---
 
 {{include:shared/snippets/revision-history-table.md}}
 
 {{include:shared/snippets/approval-block.md}}
+
+{{include:shared/snippets/references-section.md}}
+
+{{include:shared/snippets/attributions.md}}
