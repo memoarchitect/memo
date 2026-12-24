@@ -28,6 +28,8 @@ describe.runIf(examplesPresent && compilerConfigured)('the SOUP trace example', 
                 'testMatrixOperations performs testMatmul',
                 'testMatrixOperations performs testInverse',
             ]));
+            const misfits = project.model.errors.filter(e => e.code === 'relationship-end-kind').map(e => e.message);
+            expect(misfits).toEqual([]);
             const { violations } = validateModel(project.model, collectApiConstraints(project.api), project.registries!.kindRegistry);
             // What the example leaves out (who uses the function, the item's risk) is reported; the chain itself is not.
             const chain = ['CR-MED-017', 'CR-MED-030', 'CR-MED-031', 'CR-MED-117', 'CR-ONT-061', 'CR-ONT-062', 'CR-ONT-063', 'CR-ONT-064', 'CR-ONT-068', 'CR-ONT-074'];

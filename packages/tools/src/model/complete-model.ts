@@ -184,6 +184,10 @@ export function completeModel(input: CompleteModelInput): MemoModel {
                 // A native action usage with no MEMO type (`action step :> fnX`, a chain step) is an action: SysML
                 // lets it be performed, and it has no kind to conform with. An end typed with an action kind takes it.
                 if (el.construct === 'action' && el.kind === 'ActionUsage' && conformsTo(end.type, 'MemoAction')) continue;
+                // SysML's verification case is an action, so a test case may perform the unit tests it relies on. MEMO's
+                // `VerificationCase` specializes the library's case, not `MemoAction`, and only an end that takes any
+                // action takes it: a test is not a `SystemFunction`.
+                if (el.construct === 'verification' && end.type === 'MemoAction') continue;
                 if (!conformsTo(el.kind, end.type)) {
                     errors.push({
                         code: RELATIONSHIP_END_KIND,
