@@ -61,7 +61,7 @@ package memo_architecture_implementation_hardware_common {
         // ISO 10993-1 contact characterization; required when true.
         attribute patientContact : Boolean;
         attribute contactNature : String;
-        attribute contactDuration : String;
+        attribute contactDuration : DurationValue[0..1];
     }
 
     part def HardwareComponent specializes PhysicalComponent {

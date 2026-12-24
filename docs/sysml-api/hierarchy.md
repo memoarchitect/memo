@@ -399,8 +399,6 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`DataInputFedRule`](rules/ontology/ontology_invariants.md#datainputfedrule) |
 | Foundations: Rules | [`DataMappingFieldMappedRule`](rules/ontology/ontology_invariants.md#datamappingfieldmappedrule) |
 | Foundations: Rules | [`DataProducerUnambiguousRule`](rules/ontology/ontology_invariants.md#dataproducerunambiguousrule) |
-| Foundations: Rules | [`DeployedOnSourceRule`](rules/ontology/ontology_invariants.md#deployedonsourcerule) |
-| Foundations: Rules | [`DeployedOnTargetRule`](rules/ontology/ontology_invariants.md#deployedontargetrule) |
 | Foundations: Rules | [`DeploymentUnitDeployedRule`](rules/ontology/ontology_invariants.md#deploymentunitdeployedrule) |
 | Foundations: Rules | [`DerivationGapRule`](rules/ontology/ontology_invariants.md#derivationgaprule) |
 | Foundations: Rules | [`EndToEndBudgetMetByHopsRule`](rules/ontology/ontology_invariants.md#endtoendbudgetmetbyhopsrule) |
@@ -466,6 +464,8 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`RiskControlVerificationRule`](rules/closure/closure_rules.md#riskcontrolverificationrule) |
 | Foundations: Rules | [`RiskEstimateRule`](rules/closure/closure_rules.md#riskestimaterule) |
 | Foundations: Rules | [`RiskToReqTraceRule`](rules/crosslayer/cross_layer_rules.md#risktoreqtracerule) |
+| Foundations: Rules | [`RunsOnSourceRule`](rules/ontology/ontology_invariants.md#runsonsourcerule) |
+| Foundations: Rules | [`RunsOnTargetRule`](rules/ontology/ontology_invariants.md#runsontargetrule) |
 | Foundations: Rules | [`RuntimeTracesToModuleRule`](rules/ontology/ontology_invariants.md#runtimetracestomodulerule) |
 | Foundations: Rules | [`SafetyClassCVerificationRule`](rules/closure/closure_rules.md#safetyclasscverificationrule) |
 | Foundations: Rules | [`SafetyCriticalFunctionVerifiedRule`](rules/ontology/ontology_invariants.md#safetycriticalfunctionverifiedrule) |
@@ -528,8 +528,6 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Architecture: Functional | [`LockoutIntervalConstraint`](architecture/functional/constraints/memo_constraints.md#lockoutintervalconstraint) |
-| Architecture: Functional | [`MaxResponseTimeConstraint`](architecture/functional/constraints/memo_constraints.md#maxresponsetimeconstraint) |
 | Foundations: Core | [`MemoConsistencyRule`](core/consistency_rules/consistency_rules.md#memoconsistencyrule) (abstract) |
 
 ## MemoContextView
@@ -578,16 +576,16 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Layer or area | Direct specialization |
 | --- | --- |
 | Architecture: Implementation | [`DataMapping`](architecture/implementation/software/structure/memo_software_structure.md#datamapping) (abstract) |
-| Foundations: Core | [`MemoAction`](core/common/memo_common.md#memoaction) |
+| Foundations: Core | [`MemoAction`](core/common/memo_common.md#memoaction) (abstract) |
 | Foundations: Core | [`MemoConstraint`](core/common/memo_common.md#memoconstraint) (abstract) |
 | Foundations: Core | [`MemoInterface`](core/common/memo_common.md#memointerface) (abstract) |
 | Foundations: Core | [`MemoItem`](core/common/memo_common.md#memoitem) (abstract) |
 | Foundations: Core | [`MemoPart`](core/common/memo_common.md#memopart) (abstract) |
-| Foundations: Core | [`MemoPort`](core/common/memo_common.md#memoport) |
+| Foundations: Core | [`MemoPort`](core/common/memo_common.md#memoport) (abstract) |
 | Foundations: Core | [`MemoRequirementElement`](core/common/memo_common.md#memorequirementelement) (abstract) |
 | Foundations: Core | [`MemoState`](core/common/memo_common.md#memostate) |
 | Foundations: Core | [`MemoUseCase`](core/common/memo_common.md#memousecase) (abstract) |
-| Foundations: Core | [`MemoVerificationCase`](core/common/memo_common.md#memoverificationcase) |
+| Foundations: Core | [`MemoVerificationCase`](core/common/memo_common.md#memoverificationcase) (abstract) |
 
 ## MemoEvidence
 
@@ -1029,12 +1027,6 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Core | [`ModelComment`](core/annotations/memo_annotations.md#modelcomment) |
 | Foundations: Core | [`ModelNote`](core/annotations/memo_annotations.md#modelnote) |
 | Foundations: Core | [`ModelRationale`](core/annotations/memo_annotations.md#modelrationale) |
-
-## ModelMethodBinding
-
-| Layer or area | Direct specialization |
-| --- | --- |
-| Foundations: Methodology | [`ProjectMethodBinding`](methodology/core/memo_core.md#projectmethodbinding) |
 
 ## ModelOwnedArtifact
 

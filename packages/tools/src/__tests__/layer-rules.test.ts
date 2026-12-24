@@ -101,7 +101,7 @@ const fixture = (kept: boolean) => `package fixture_p14 {
         part probe : HardwareComponent {
             port tip : P14HwPort;
             attribute :>> patientContact = true;
-            ${kept ? 'attribute :>> contactNature = "intact skin"; attribute :>> contactDuration = "limited";' : ''}
+            ${kept ? 'attribute :>> contactNature = "intact skin"; attribute :>> contactDuration = 3600 [s];' : ''}
         }
         part board : HardwareComponent ${kept ? '{ attribute :>> patientContact = false; }' : ';'}
         part hand : P14Hand;

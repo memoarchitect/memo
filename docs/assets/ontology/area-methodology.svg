@@ -14,9 +14,8 @@
   <rect x="716.3" y="84" width="89.6" height="32" rx="8" fill="#ffffff" stroke="#2f8a4a" stroke-width="1.4"/><text x="761.0999999999999" y="105" text-anchor="middle" font-size="14.5" font-weight="700" fill="#14462a">RoleView</text>
   <rect x="206" y="124" width="185.29999999999998" height="32" rx="8" fill="#ffffff" stroke="#2f8a4a" stroke-width="1.4"/><text x="298.65" y="145" text-anchor="middle" font-size="14.5" font-weight="700" fill="#14462a">ResolvedMethodology</text>
   <rect x="399.29999999999995" y="124" width="176.6" height="32" rx="8" fill="#ffffff" stroke="#2f8a4a" stroke-width="1.4"/><text x="487.59999999999997" y="145" text-anchor="middle" font-size="14.5" font-weight="700" fill="#14462a">ModelMethodBinding</text>
-  <rect x="583.9" y="124" width="194" height="32" rx="8" fill="#ffffff" stroke="#2f8a4a" stroke-width="1.4"/><text x="680.9" y="145" text-anchor="middle" font-size="14.5" font-weight="700" fill="#14462a">ProjectMethodBinding</text>
-  <rect x="206" y="164" width="176.6" height="32" rx="8" fill="#ffffff" stroke="#2f8a4a" stroke-width="1.4"/><text x="294.3" y="185" text-anchor="middle" font-size="14.5" font-weight="700" fill="#14462a">DhfDocumentBinding</text>
-  <rect x="390.6" y="164" width="98.3" height="32" rx="8" fill="#ffffff" stroke="#2f8a4a" stroke-width="1.4"/><text x="439.75" y="185" text-anchor="middle" font-size="14.5" font-weight="700" fill="#14462a">Archetype</text>
+  <rect x="583.9" y="124" width="176.6" height="32" rx="8" fill="#ffffff" stroke="#2f8a4a" stroke-width="1.4"/><text x="672.1999999999999" y="145" text-anchor="middle" font-size="14.5" font-weight="700" fill="#14462a">DhfDocumentBinding</text>
+  <rect x="206" y="164" width="98.3" height="32" rx="8" fill="#ffffff" stroke="#2f8a4a" stroke-width="1.4"/><text x="255.15" y="185" text-anchor="middle" font-size="14.5" font-weight="700" fill="#14462a">Archetype</text>
   <text x="38" y="229" font-size="12.5" font-weight="800" fill="#2f8a4a">Gates</text>
   <rect x="206" y="208" width="115.7" height="32" rx="8" fill="#ffffff" stroke="#2f8a4a" stroke-width="1.4"/><text x="263.85" y="229" text-anchor="middle" font-size="14.5" font-weight="700" fill="#14462a">QualityGate</text>
   <text x="38" y="273" font-size="12.5" font-weight="800" fill="#2f8a4a">Patterns</text>

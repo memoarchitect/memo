@@ -52,6 +52,7 @@ package memo_architecture_operational_activities {
     private import memo_core_relationships::*;
     private import memo_architecture_operational_context_actors::*;
     private import memo_architecture_operational_context_use_context::*;
+    private import memo_architecture_operational_scenarios::Scenario;
 
     enum def DemandLevelKind {
         enum minimal;
@@ -133,7 +134,7 @@ package memo_architecture_operational_activities {
         ref userPopulation : User[0..1];
         ref useEnvironment : UseEnvironment[0..1];
         ref instrument : MemoPart[0..1];
-        ref scenario : MemoPart[0..1];
+        ref scenario : Scenario[0..1];
     }
 
     // What a step acts on. Written once, on the step, as `ref :>> targets = stomach;`.

@@ -388,7 +388,7 @@ part def OperatorInterfaceElement specializes PhysicalComponent
     | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](../hardware/common/memo_hardware_common.md#physicalcomponent) |
     | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](../hardware/common/memo_hardware_common.md#physicalcomponent) |
     | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](../hardware/common/memo_hardware_common.md#physicalcomponent) |
-    | `contactDuration` | attribute | `String` | `1` | — | [`PhysicalComponent`](../hardware/common/memo_hardware_common.md#physicalcomponent) |
+    | `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](../hardware/common/memo_hardware_common.md#physicalcomponent) |
 
 
 

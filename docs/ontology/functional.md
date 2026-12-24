@@ -246,12 +246,5 @@ Follow the [functional walkthrough](../tutorials/architecture/functional/index.m
 | [`Contract`](#contract) | A requirement grouping assumptions and guarantees for its subject component. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#contract) |
 | [`TimingConstraint`](#timingconstraint) | A time budget and verification method associated with a referenced behavior or feature. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#timingconstraint) |
 
-### Quantitative constraint definitions
-
-| Element | Description | Declaration |
-| --- | --- | --- |
-| [`MaxResponseTimeConstraint`](#maxresponsetimeconstraint) | A constraint definition carrying response duration and allowed maximum; the current declaration has no comparison expression. | [API](../sysml-api/architecture/functional/constraints/memo_constraints.md#maxresponsetimeconstraint) |
-| [`LockoutIntervalConstraint`](#lockoutintervalconstraint) | A constraint definition carrying elapsed and lockout durations; the current declaration has no comparison expression. | [API](../sysml-api/architecture/functional/constraints/memo_constraints.md#lockoutintervalconstraint) |
-
 The [SysML reference](../sysml-api/index.md) also lists relationship definitions and enumeration values.
 <!-- element-reference:end -->

@@ -376,7 +376,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`ElementKindAlias`](core/methodology_scope/methodology_scope.md#elementkindalias) | Element kind alias definition specializing `MemoPart`. | `part def` |
 | [`ExternalReference`](core/terminology/terminology.md#externalreference) | A reference into an external registry or document (regulatory listing, standard clause, catalog page) with enough context to resolve it.… | `attribute def` |
 | [`InterfaceElement`](core/common/memo_common.md#interfaceelement) | Interface element definition specializing `MemoPart`. | `part def` |
-| [`MemoAction`](core/common/memo_common.md#memoaction) | Behavioral foundation: operational activities, tasks, system actions, and interaction steps specialize MemoAction. | `action def` |
+| [`MemoAction`](core/common/memo_common.md#memoaction) (abstract) | Behavioral foundation: operational activities, tasks, system actions, and interaction steps specialize MemoAction. | `action def` |
 | [`MemoConstrainedOccurrence`](core/common/memo_common.md#memoconstrainedoccurrence) (abstract) | An occurrence whose start is guarded by a precondition and whose end by a postcondition: it starts only once the precondition holds and is done only once the postcondition does.… | `occurrence def` |
 | [`MemoElement`](core/common/memo_common.md#memoelement) (abstract) | Memo element definition. | `occurrence def` |
 | [`MemoEvidence`](core/common/memo_common.md#memoevidence) | Memo evidence definition specializing `MemoPart`. | `part def` |
@@ -384,13 +384,13 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`MemoMission`](core/common/memo_common.md#memomission) (abstract) | Memo mission definition specializing `MemoRequirementElement`. | `requirement def` |
 | [`MemoNeed`](core/common/memo_common.md#memoneed) | Memo need definition specializing `MemoRequirementElement`. | `requirement def` |
 | [`MemoPart`](core/common/memo_common.md#memopart) (abstract) | Memo part definition specializing `MemoElement`. | `part def` |
-| [`MemoPort`](core/common/memo_common.md#memoport) | Boundary feature foundation for typed ports. | `port def` |
+| [`MemoPort`](core/common/memo_common.md#memoport) (abstract) | Boundary feature foundation for typed ports. | `port def` |
 | [`MemoRequirement`](core/common/memo_common.md#memorequirement) | Memo requirement definition specializing `MemoRequirementElement`. | `requirement def` |
 | [`MemoRequirementElement`](core/common/memo_common.md#memorequirementelement) (abstract) | Memo requirement element definition specializing `MemoElement`. | `requirement def` |
 | [`MemoResource`](core/common/memo_common.md#memoresource) (abstract) | A resource a body of work spends: an instrument, a person, a consumable or the platform. It carries what an hour of its capacity costs and what one use of it costs. | `part def` |
 | [`MemoState`](core/common/memo_common.md#memostate) | Memo state definition specializing `MemoElement`. | `state def` |
 | [`MemoUseCase`](core/common/memo_common.md#memousecase) (abstract) | Memo use case definition specializing `MemoElement`. | `use case def` |
-| [`MemoVerificationCase`](core/common/memo_common.md#memoverificationcase) | Memo verification case definition specializing `MemoElement`. | `verification def` |
+| [`MemoVerificationCase`](core/common/memo_common.md#memoverificationcase) (abstract) | Memo verification case definition specializing `MemoElement`. | `verification def` |
 | [`ModelAnnotation`](core/annotations/memo_annotations.md#modelannotation) (abstract) | Model annotation definition specializing `MemoPart`. | `part def` |
 | [`ModelComment`](core/annotations/memo_annotations.md#modelcomment) | Model comment definition specializing `ModelAnnotation`. | `part def` |
 | [`ModelNote`](core/annotations/memo_annotations.md#modelnote) | Model note definition specializing `ModelAnnotation`. | `part def` |
@@ -544,7 +544,6 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`MethodWorkTask`](methodology/workflow/memo_workflow.md#methodworktask) | Method work task definition specializing `MemoPart`. | `part def` |
 | [`ModelingPattern`](methodology/patterns/memo_patterns.md#modelingpattern) | Modeling pattern definition specializing `MemoPart`. | `part def` |
 | [`ModelMethodBinding`](methodology/core/memo_core.md#modelmethodbinding) | What a model is bound to: its name, the methodology it is governed by, and the rule policies it adds. "Model" is what Architect opens, one repository and one compile; "project" means a change set in an iteration. | `part def` |
-| [`ProjectMethodBinding`](methodology/core/memo_core.md#projectmethodbinding) | Project method binding definition specializing `ModelMethodBinding`. | `part def` |
 | [`QualityGate`](methodology/gates/memo_gates.md#qualitygate) | Quality gate definition specializing `MemoPart`. | `part def` |
 | [`RelationUsageRule`](methodology/rules/memo_rules.md#relationusagerule) | Relation usage rule definition specializing `ConsistencyRule`. | `part def` |
 | [`ResolvedMethodology`](methodology/core/memo_core.md#resolvedmethodology) | Derived, never authored. The resolver projects this from a binding and its methodology chain. If it is serialized for review it is generated output that records its input hashes; it does not compete with the authored methodology and binding, and ontology source declares no ins… | `part def` |

@@ -442,13 +442,13 @@ Behavioral foundation: operational activities, tasks, system actions, and intera
 
 
 ```sysml
-action def MemoAction specializes MemoElement
+abstract action def MemoAction specializes MemoElement
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `action def` |
-| Abstract | No |
+| Abstract | Yes |
 | Specializes | [`MemoElement`](memo_common.md#memoelement) |
 
 
@@ -528,13 +528,13 @@ Boundary feature foundation for typed ports.
 
 
 ```sysml
-port def MemoPort specializes MemoElement
+abstract port def MemoPort specializes MemoElement
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `port def` |
-| Abstract | No |
+| Abstract | Yes |
 | Specializes | [`MemoElement`](memo_common.md#memoelement) |
 
 
@@ -873,13 +873,13 @@ Memo verification case definition specializing `MemoElement`.
 
 
 ```sysml
-verification def MemoVerificationCase specializes MemoElement
+abstract verification def MemoVerificationCase specializes MemoElement
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `verification def` |
-| Abstract | No |
+| Abstract | Yes |
 | Specializes | [`MemoElement`](memo_common.md#memoelement) |
 
 
@@ -1219,7 +1219,7 @@ Public namespace: `memo::core::common`. Declared packages: `memo_core_common`.
 
         // Behavioral foundation: operational activities, tasks, system actions,
         // and interaction steps specialize MemoAction.
-        action def MemoAction specializes MemoElement {
+        abstract action def MemoAction specializes MemoElement {
             @MemoIdentity { :>> label = "Action"; }
         }
 
@@ -1254,7 +1254,7 @@ Public namespace: `memo::core::common`. Declared packages: `memo_core_common`.
         }
 
         // Boundary feature foundation for typed ports.
-        port def MemoPort specializes MemoElement {
+        abstract port def MemoPort specializes MemoElement {
             @MemoIdentity { :>> label = "Port"; }
             @MemoDirectionWords { :>> inWord = "receives"; :>> outWord = "sends"; :>> inoutWord = "exchanges"; }
         }
@@ -1353,7 +1353,7 @@ Public namespace: `memo::core::common`. Declared packages: `memo_core_common`.
         // (it checks requirements), and KerML forbids a behaviour from specializing
         // the part-based MemoPart — so, like MemoAction, it stands on its own and
         // takes its identity from `@MemoIdentity`.
-        verification def MemoVerificationCase specializes MemoElement {
+        abstract verification def MemoVerificationCase specializes MemoElement {
             @MemoIdentity { :>> label = "MEMO verification case"; }
         }
 

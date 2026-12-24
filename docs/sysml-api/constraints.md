@@ -6,17 +6,6 @@
 SysML `constraint def` declarations in the base ontology and optional extensions.
 
 
-## Architecture
-
-### Functional
-
-[Functional guide](../ontology/functional.md)
-
-| Definition | Description | SysML kind |
-| --- | --- | --- |
-| [`LockoutIntervalConstraint`](architecture/functional/constraints/memo_constraints.md#lockoutintervalconstraint) | A constraint definition carrying elapsed and lockout durations; the current declaration has no comparison expression. | `constraint def` |
-| [`MaxResponseTimeConstraint`](architecture/functional/constraints/memo_constraints.md#maxresponsetimeconstraint) | A constraint definition carrying response duration and allowed maximum; the current declaration has no comparison expression. | `constraint def` |
-
 
 
 
@@ -82,8 +71,6 @@ SysML `constraint def` declarations in the base ontology and optional extensions
 | [`DataInputFedRule`](rules/ontology/ontology_invariants.md#datainputfedrule) | Constraint that checks data input fed rule. | `constraint def` |
 | [`DataMappingFieldMappedRule`](rules/ontology/ontology_invariants.md#datamappingfieldmappedrule) | A field of the carrying DataItem that a DataMapping says nothing of. | `constraint def` |
 | [`DataProducerUnambiguousRule`](rules/ontology/ontology_invariants.md#dataproducerunambiguousrule) | An input that two or more outputs could feed by type, with no written flow saying which. | `constraint def` |
-| [`DeployedOnSourceRule`](rules/ontology/ontology_invariants.md#deployedonsourcerule) | Constraint that checks deployed on source rule. | `constraint def` |
-| [`DeployedOnTargetRule`](rules/ontology/ontology_invariants.md#deployedontargetrule) | Constraint that checks deployed on target rule. | `constraint def` |
 | [`DeploymentUnitDeployedRule`](rules/ontology/ontology_invariants.md#deploymentunitdeployedrule) | Constraint that checks deployment unit deployed rule. | `constraint def` |
 | [`DerivationGapRule`](rules/ontology/ontology_invariants.md#derivationgaprule) | A WARNING, not an error: it describes a trace graph that is suspicious rather than invalid, and a regulated model has legitimate exceptions. It reads `upstream` / `downstream` because the bare relation name is bidirectional.… | `constraint def` |
 | [`EndToEndBudgetMetByHopsRule`](rules/ontology/ontology_invariants.md#endtoendbudgetmetbyhopsrule) | An end-to-end budget (EndToEndFlow) that is smaller than the sum of the budgets of the written hops on its data path, where every hop has one. | `constraint def` |
@@ -149,6 +136,8 @@ SysML `constraint def` declarations in the base ontology and optional extensions
 | [`RiskControlVerificationRule`](rules/closure/closure_rules.md#riskcontrolverificationrule) | Constraint that checks risk control verification rule. | `constraint def` |
 | [`RiskEstimateRule`](rules/closure/closure_rules.md#riskestimaterule) | Constraint that checks risk estimate rule. | `constraint def` |
 | [`RiskToReqTraceRule`](rules/crosslayer/cross_layer_rules.md#risktoreqtracerule) | Constraint that checks risk to req trace rule. | `constraint def` |
+| [`RunsOnSourceRule`](rules/ontology/ontology_invariants.md#runsonsourcerule) | Constraint that checks runs on source rule. | `constraint def` |
+| [`RunsOnTargetRule`](rules/ontology/ontology_invariants.md#runsontargetrule) | Constraint that checks runs on target rule. | `constraint def` |
 | [`RuntimeTracesToModuleRule`](rules/ontology/ontology_invariants.md#runtimetracestomodulerule) | Constraint that checks runtime traces to module rule. | `constraint def` |
 | [`SafetyClassCVerificationRule`](rules/closure/closure_rules.md#safetyclasscverificationrule) | Constraint that checks safety class cverification rule. | `constraint def` |
 | [`SafetyCriticalFunctionVerifiedRule`](rules/ontology/ontology_invariants.md#safetycriticalfunctionverifiedrule) | Constraint that checks safety critical function verified rule. | `constraint def` |

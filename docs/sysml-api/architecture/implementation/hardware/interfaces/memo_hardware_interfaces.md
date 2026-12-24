@@ -1752,9 +1752,7 @@ abstract flow def PhysicalFlow
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `quantity` | attribute | `String` | `1` | — | [`PhysicalFlow`](memo_hardware_interfaces.md#physicalflow) |
-| `unit` | attribute | `String` | `1` | — | [`PhysicalFlow`](memo_hardware_interfaces.md#physicalflow) |
-| `nominalValue` | attribute | `String` | `1` | — | [`PhysicalFlow`](memo_hardware_interfaces.md#physicalflow) |
+| `nominalValue` | attribute | `Quantities::ScalarQuantityValue` | `0..1` | — | [`PhysicalFlow`](memo_hardware_interfaces.md#physicalflow) |
 
 
 
@@ -1786,13 +1784,11 @@ flow def PhysicalTransfer specializes PhysicalFlow
 
 ### Inherited MEMO features
 
-??? info "Show 3 inherited features"
+??? info "Show 1 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `quantity` | attribute | `String` | `1` | — | [`PhysicalFlow`](memo_hardware_interfaces.md#physicalflow) |
-    | `unit` | attribute | `String` | `1` | — | [`PhysicalFlow`](memo_hardware_interfaces.md#physicalflow) |
-    | `nominalValue` | attribute | `String` | `1` | — | [`PhysicalFlow`](memo_hardware_interfaces.md#physicalflow) |
+    | `nominalValue` | attribute | `Quantities::ScalarQuantityValue` | `0..1` | — | [`PhysicalFlow`](memo_hardware_interfaces.md#physicalflow) |
 
 
 
@@ -2181,9 +2177,7 @@ Public namespace: `memo::architecture::implementation::hardware::interfaces`. De
         // current, a pressure, a force, a flow of fluid.
         abstract flow def PhysicalFlow {
             @MemoIdentity { :>> label = "Physical flow"; }
-            attribute quantity : String;
-            attribute unit : String;
-            attribute nominalValue : String;
+            attribute nominalValue : Quantities::ScalarQuantityValue[0..1];
         }
 
         // The concrete flow a model types its physical flows by; a concrete `flow def` declares its two ends.

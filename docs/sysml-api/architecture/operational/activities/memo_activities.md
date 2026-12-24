@@ -247,7 +247,7 @@ part def TaskDifficultyAssessment specializes MemoPart
 | `userPopulation` | ref | [`User`](../context/actors/memo_actors.md#user) | `0..1` | — | [`TaskDifficultyAssessment`](memo_activities.md#taskdifficultyassessment) |
 | `useEnvironment` | ref | [`UseEnvironment`](../context/use_context/memo_use_context.md#useenvironment) | `0..1` | — | [`TaskDifficultyAssessment`](memo_activities.md#taskdifficultyassessment) |
 | `instrument` | ref | [`MemoPart`](../../../core/common/memo_common.md#memopart) | `0..1` | — | [`TaskDifficultyAssessment`](memo_activities.md#taskdifficultyassessment) |
-| `scenario` | ref | [`MemoPart`](../../../core/common/memo_common.md#memopart) | `0..1` | — | [`TaskDifficultyAssessment`](memo_activities.md#taskdifficultyassessment) |
+| `scenario` | ref | [`Scenario`](../scenarios/memo_scenarios.md#scenario) | `0..1` | — | [`TaskDifficultyAssessment`](memo_activities.md#taskdifficultyassessment) |
 
 ### Inherited MEMO features
 
@@ -415,6 +415,7 @@ Public namespace: `memo::architecture::operational::activities`. Declared packag
     | private | `memo_core_relationships::*` |
     | private | `memo_architecture_operational_context_actors::*` |
     | private | `memo_architecture_operational_context_use_context::*` |
+    | private | `memo_architecture_operational_scenarios::Scenario` |
 
 ??? code "architecture/operational/activities/memo_activities.sysml"
 
@@ -473,6 +474,7 @@ Public namespace: `memo::architecture::operational::activities`. Declared packag
         private import memo_core_relationships::*;
         private import memo_architecture_operational_context_actors::*;
         private import memo_architecture_operational_context_use_context::*;
+        private import memo_architecture_operational_scenarios::Scenario;
 
         enum def DemandLevelKind {
             enum minimal;
@@ -554,7 +556,7 @@ Public namespace: `memo::architecture::operational::activities`. Declared packag
             ref userPopulation : User[0..1];
             ref useEnvironment : UseEnvironment[0..1];
             ref instrument : MemoPart[0..1];
-            ref scenario : MemoPart[0..1];
+            ref scenario : Scenario[0..1];
         }
 
         // What a step acts on. Written once, on the step, as `ref :>> targets = stomach;`.

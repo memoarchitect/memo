@@ -1408,7 +1408,7 @@ package memo_rules_ontology {
         constraint { true }
     }
 
-    constraint def DeployedOnSourceRule :> MemoConsistencyRule {
+    constraint def RunsOnSourceRule :> MemoConsistencyRule {
         @MemoIdentity { :>> providedId = "CR-ONT-127"; }
         attribute tailoring = RuleTailoringKind::invariant;
         attribute domain = RuleDomainKind::modelling;
@@ -1420,7 +1420,7 @@ package memo_rules_ontology {
         constraint { true }
     }
 
-    constraint def DeployedOnTargetRule :> MemoConsistencyRule {
+    constraint def RunsOnTargetRule :> MemoConsistencyRule {
         @MemoIdentity { :>> providedId = "CR-ONT-128"; }
         attribute tailoring = RuleTailoringKind::invariant;
         attribute domain = RuleDomainKind::modelling;
