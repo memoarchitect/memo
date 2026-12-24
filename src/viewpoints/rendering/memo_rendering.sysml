@@ -52,6 +52,9 @@ package memo_viewpoints_rendering {
     // A term for `kindName` also covers the kinds that specialize it, until one
     // has a term of its own in the same column. With `attributeValue`, the term
     // applies only to an element that states that value.
+    //
+    // Where several kinds share a word, `importDefault` marks the one an import
+    // makes of it. Where none is marked, the import reports the word instead.
     part def ExchangeTerm :> MemoPart {
         @MemoIdentity { :>> label = "Exchange term"; }
         attribute exchangeFormat : String;
@@ -59,6 +62,7 @@ package memo_viewpoints_rendering {
         attribute kindName : String;
         attribute attributeValue : String[0..1];
         attribute exchangeValue : String;
+        attribute importDefault : Boolean[0..1];
     }
 
     // Where one field of another format comes from: the mapping between MEMO and
@@ -72,7 +76,8 @@ package memo_viewpoints_rendering {
     // are its `ExchangeTerm`s for the same column. A field that is not filled
     // says why in `blankReason`, so nothing is guessed. `importedKind`, on the
     // field that names a row, is what an import makes of a row whose own words
-    // do not say more. `addedColumn` marks a column the format does not have.
+    // do not say more. `addedColumn` marks a column, or every
+    // column of a table, that the format does not have.
     part def ExchangeField :> MemoPart {
         @MemoIdentity { :>> label = "Exchange field"; }
         attribute exchangeFormat : String;
@@ -789,7 +794,7 @@ package memo_viewpoints_rendering {
     // ── SPECTRA CSV 1.0 beta 1 (OMG ptc/25-07-01) ───────────────────────
     // The literals its columns accept, for the MEMO kinds that say the same. A
     // kind that only comes close has no term: the export then leaves the value out.
-    part spectraArtifactsCategoryHardwareComponent : ExchangeTerm { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Artifacts.Category"; :>> kindName = "HardwareComponent"; :>> exchangeValue = "Hardware"; }
+    part spectraArtifactsCategoryHardwareComponent : ExchangeTerm { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Artifacts.Category"; :>> kindName = "HardwareComponent"; :>> exchangeValue = "Hardware"; :>> importDefault = true; }
     part spectraArtifactsCategoryHardwareAssembly : ExchangeTerm { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Artifacts.Category"; :>> kindName = "HardwareAssembly"; :>> exchangeValue = "Hardware"; }
     part spectraArtifactsCategoryFirmwareComponent : ExchangeTerm { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Artifacts.Category"; :>> kindName = "FirmwareComponent"; :>> exchangeValue = "Firmware"; }
     part spectraArtifactsCategoryProcessingNode : ExchangeTerm { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Artifacts.Category"; :>> kindName = "ProcessingNode"; :>> exchangeValue = "Hardware"; }
@@ -807,7 +812,7 @@ package memo_viewpoints_rendering {
     part spectraUnitsTraitsActuator : ExchangeTerm { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Units.Traits"; :>> kindName = "Actuator"; :>> exchangeValue = "Actuator"; }
     part spectraUnitsTraitsUserInterface : ExchangeTerm { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Units.Traits"; :>> kindName = "UserInterface"; :>> exchangeValue = "UI"; }
     part spectraUnitsTraitsProcessingNode : ExchangeTerm { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Units.Traits"; :>> kindName = "ProcessingNode"; :>> exchangeValue = "ProcessingElement"; }
-    part spectraUnitsTraitsLogicalComponentUserInterface : ExchangeTerm { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Units.Traits"; :>> kindName = "LogicalComponent"; :>> attributeValue = "ComponentRoleKind::userInterface"; :>> exchangeValue = "UI"; }
+    part spectraUnitsTraitsLogicalComponentUserInterface : ExchangeTerm { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Units.Traits"; :>> kindName = "LogicalComponent"; :>> attributeValue = "ComponentRoleKind::userInterface"; :>> exchangeValue = "UI"; :>> importDefault = true; }
     part spectraUnitsTraitsLogicalComponentControlElement : ExchangeTerm { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Units.Traits"; :>> kindName = "LogicalComponent"; :>> attributeValue = "ComponentRoleKind::controlElement"; :>> exchangeValue = "Controller"; }
     part spectraUnitsTraitsCyberMitigationAuthentication : ExchangeTerm { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Units.Traits"; :>> kindName = "CyberMitigation"; :>> attributeValue = "CyberControlKind::authentication"; :>> exchangeValue = "IdentificationAuthentication"; }
     part spectraUnitsTraitsCyberMitigationAuthorization : ExchangeTerm { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Units.Traits"; :>> kindName = "CyberMitigation"; :>> attributeValue = "CyberControlKind::authorization"; :>> exchangeValue = "AccessControl"; }
@@ -824,11 +829,11 @@ package memo_viewpoints_rendering {
     part spectraDatatypesCategoryLogicalExchangeItemMechanicalForce : ExchangeTerm { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Datatypes.Category"; :>> kindName = "LogicalExchangeItem"; :>> attributeValue = "FlowContentKind::mechanicalForce"; :>> exchangeValue = "Resource"; }
     part spectraDatatypesCategoryInterfaceItemMechanicalForce : ExchangeTerm { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Datatypes.Category"; :>> kindName = "InterfaceItem"; :>> attributeValue = "InterfaceItemKind::mechanicalForce"; :>> exchangeValue = "Resource"; }
     part spectraDatatypesCategoryInterfaceItemSignal : ExchangeTerm { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Datatypes.Category"; :>> kindName = "InterfaceItem"; :>> attributeValue = "InterfaceItemKind::signal"; :>> exchangeValue = "Signal"; }
-    part spectraDatatypesTraitsLogicalExchangeItemCommand : ExchangeTerm { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Datatypes.Traits"; :>> kindName = "LogicalExchangeItem"; :>> attributeValue = "FlowContentKind::command"; :>> exchangeValue = "Command"; }
+    part spectraDatatypesTraitsLogicalExchangeItemCommand : ExchangeTerm { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Datatypes.Traits"; :>> kindName = "LogicalExchangeItem"; :>> attributeValue = "FlowContentKind::command"; :>> exchangeValue = "Command"; :>> importDefault = true; }
     part spectraDatatypesTraitsLogicalExchangeItemStatus : ExchangeTerm { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Datatypes.Traits"; :>> kindName = "LogicalExchangeItem"; :>> attributeValue = "FlowContentKind::status"; :>> exchangeValue = "Status"; }
     part spectraDatatypesTraitsLogicalExchangeItemMeasurement : ExchangeTerm { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Datatypes.Traits"; :>> kindName = "LogicalExchangeItem"; :>> attributeValue = "FlowContentKind::measurement"; :>> exchangeValue = "SensorData"; }
     part spectraDatatypesTraitsLogicalExchangeItemAlarm : ExchangeTerm { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Datatypes.Traits"; :>> kindName = "LogicalExchangeItem"; :>> attributeValue = "FlowContentKind::alarm"; :>> exchangeValue = "Alert"; }
-    part spectraDatatypesTraitsLogicalExchangeItemConfiguration : ExchangeTerm { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Datatypes.Traits"; :>> kindName = "LogicalExchangeItem"; :>> attributeValue = "FlowContentKind::configuration"; :>> exchangeValue = "Configuration"; }
+    part spectraDatatypesTraitsLogicalExchangeItemConfiguration : ExchangeTerm { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Datatypes.Traits"; :>> kindName = "LogicalExchangeItem"; :>> attributeValue = "FlowContentKind::configuration"; :>> exchangeValue = "Configuration"; :>> importDefault = true; }
     part spectraDatatypesTraitsInterfaceItemCommand : ExchangeTerm { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Datatypes.Traits"; :>> kindName = "InterfaceItem"; :>> attributeValue = "InterfaceItemKind::command"; :>> exchangeValue = "Command"; }
     part spectraDatatypesTraitsCybersecurityAssetCredential : ExchangeTerm { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Datatypes.Traits"; :>> kindName = "CybersecurityAsset"; :>> attributeValue = "AssetKind::credential"; :>> exchangeValue = "Credential"; }
     part spectraDatatypesTraitsCybersecurityAssetConfiguration : ExchangeTerm { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Datatypes.Traits"; :>> kindName = "CybersecurityAsset"; :>> attributeValue = "AssetKind::configuration"; :>> exchangeValue = "Configuration"; }
@@ -876,6 +881,7 @@ package memo_viewpoints_rendering {
     part spectraFieldUnitsCharacteristics : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Units.Characteristics"; :>> blankReason = "MEMO has no element that states physical characteristics in these words."; }
     part spectraFieldUnitsTraits : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Units.Traits"; :>> sourceFeature = ("MemoPart", "CyberMitigation.cyberControlKind", "ControlImplementedBy"); :>> derivation = "The word for the unit's kind or role, and for each control the unit carries out."; }
     part spectraFieldUnitsNotes : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Units.Notes"; :>> blankReason = "Nothing to add."; }
+    part spectraFieldUnitsMEMOKind : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Units.MEMO kind"; :>> derivation = "The MEMO kind of the element, so that a file read back becomes the same kind."; :>> addedColumn = true; }
     // Assemblies
     part spectraFieldAssembliesName : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Assemblies.Name"; :>> sourceFeature = "TrustBoundary"; :>> derivation = "A trust boundary that encloses an exported unit."; :>> importedKind = "TrustBoundary"; }
     part spectraFieldAssembliesPurpose : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Assemblies.Purpose"; :>> sourceFeature = "MemoIdentity.shortDescription"; :>> derivation = "The element's documentation, else its short description."; }
@@ -895,6 +901,7 @@ package memo_viewpoints_rendering {
     part spectraFieldArtifactsCPE : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Artifacts.CPE"; :>> sourceFeature = "SBOMEntry.cpe"; :>> derivation = "From the bill of materials entry that names the element."; }
     part spectraFieldArtifactsIsVirtualized : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Artifacts.isVirtualized"; :>> blankReason = "MEMO does not state it."; }
     part spectraFieldArtifactsHost : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Artifacts.Host"; :>> blankReason = "Not read yet. MEMO states it with its deployment relations."; }
+    part spectraFieldArtifactsMEMOKind : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Artifacts.MEMO kind"; :>> derivation = "The MEMO kind of the element, so that a file read back becomes the same kind."; :>> addedColumn = true; }
     // Datatypes
     part spectraFieldDatatypesName : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Datatypes.Name"; :>> sourceFeature = ("MemoItem", "CybersecurityAsset.protectedItem"); :>> derivation = "An item that a link carries, a part stores or an asset stands for."; :>> importedKind = "LogicalExchangeItem"; }
     part spectraFieldDatatypesPurpose : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Datatypes.Purpose"; :>> sourceFeature = "MemoIdentity.shortDescription"; :>> derivation = "The element's documentation, else its short description."; }
@@ -915,6 +922,7 @@ package memo_viewpoints_rendering {
     part spectraFieldDatatypesIsProcessed : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Datatypes.isProcessed"; :>> blankReason = "The export does not work out which unit processes an item."; }
     part spectraFieldDatatypesIsStored : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Datatypes.isStored"; :>> derivation = "Yes when a unit stores it."; }
     part spectraFieldDatatypesNotes : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Datatypes.Notes"; :>> derivation = "Says which value of the row the model does not state."; }
+    part spectraFieldDatatypesMEMOKind : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Datatypes.MEMO kind"; :>> derivation = "The MEMO kind of the element, so that a file read back becomes the same kind."; :>> addedColumn = true; }
     // Datastores
     part spectraFieldDatastoresName : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Datastores.Name"; :>> sourceFeature = "StoredInformation"; :>> derivation = "One row for each item in each unit that keeps it."; :>> importedKind = "StoredInformation"; }
     part spectraFieldDatastoresPurpose : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Datastores.Purpose"; :>> sourceFeature = "MemoIdentity.shortDescription"; :>> derivation = "The element's documentation, else its short description."; }
@@ -930,7 +938,7 @@ package memo_viewpoints_rendering {
     part spectraFieldChannelsDomain : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Channels.Domain"; :>> blankReason = "MEMO states a domain for information, not for this."; }
     part spectraFieldChannelsCharacteristics : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Channels.Characteristics"; :>> blankReason = "MEMO has no element that states physical characteristics in these words."; }
     part spectraFieldChannelsIsBoundary : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Channels.isBoundary"; :>> derivation = "Yes when it joins a unit inside the system to one outside it."; }
-    part spectraFieldChannelsIsWireless : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Channels.isWireless"; :>> sourceFeature = "AttackSurface.wireless"; :>> derivation = "From the attack surface that names the interface or one of its ports."; }
+    part spectraFieldChannelsIsWireless : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Channels.isWireless"; :>> sourceFeature = ("AttackSurface.wireless", "WirelessPort"); :>> derivation = "What the attack surface that names the interface or one of its ports says, else yes when a port of the link is a wireless port."; }
     part spectraFieldChannelsUnits : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Channels.Units"; :>> derivation = "The units the link or network joins."; }
     part spectraFieldChannelsTransport : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Channels.Transport"; :>> blankReason = "MEMO states one protocol for a link, not one for each layer. It is in the Protocol column."; }
     part spectraFieldChannelsNetwork : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Channels.Network"; :>> blankReason = "MEMO states one protocol for a link, not one for each layer. It is in the Protocol column."; }
@@ -952,6 +960,7 @@ package memo_viewpoints_rendering {
     part spectraFieldExchangesNotes : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Exchanges.Notes"; :>> derivation = "Says which value of the row the model does not state."; }
     part spectraFieldExchangesIsAuthenticated : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Exchanges.isAuthenticated"; :>> sourceFeature = "SpectraFlowAssertion.authenticated"; :>> derivation = "What the flow states, else its link."; :>> addedColumn = true; }
     part spectraFieldExchangesDataClassification : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Exchanges.Data classification"; :>> sourceFeature = "SpectraFlowAssertion.dataClassification"; :>> derivation = "What the flow states, else its link."; :>> addedColumn = true; }
+    part spectraFieldExchangesFlow : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Exchanges.Flow"; :>> sourceFeature = "LogicalTransfer"; :>> derivation = "The name of the flow, where one is drawn."; :>> addedColumn = true; }
     // Capabilities
     part spectraFieldCapabilitiesName : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Capabilities.Name"; :>> sourceFeature = "OperationalCapability"; :>> derivation = "A capability inside the assessed system."; :>> importedKind = "OperationalCapability"; }
     part spectraFieldCapabilitiesPurpose : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Capabilities.Purpose"; :>> sourceFeature = "MemoIdentity.shortDescription"; :>> derivation = "The element's documentation, else its short description."; }
@@ -991,6 +1000,7 @@ package memo_viewpoints_rendering {
     part spectraFieldFunctionsIsSystem : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Functions.isSystem"; :>> sourceFeature = "SystemFunction"; :>> derivation = "Yes for a system function."; }
     part spectraFieldFunctionsIsCollaborative : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Functions.isCollaborative"; :>> blankReason = "MEMO does not state it."; }
     part spectraFieldFunctionsNotes : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Functions.Notes"; :>> blankReason = "Nothing to add."; }
+    part spectraFieldFunctionsMEMOKind : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Functions.MEMO kind"; :>> derivation = "The MEMO kind of the element, so that a file read back becomes the same kind."; :>> addedColumn = true; }
     // Missions
     part spectraFieldMissionsName : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Missions.Name"; :>> blankReason = "Not exported yet. The mission part of the format is optional, and MEMO states it with workflows, scenarios and steps."; }
     part spectraFieldMissionsPurpose : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Missions.Purpose"; :>> blankReason = "Not exported yet. The mission part of the format is optional, and MEMO states it with workflows, scenarios and steps."; }
@@ -1031,4 +1041,38 @@ package memo_viewpoints_rendering {
     part spectraFieldMitigationsKind : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Mitigations.Kind"; :>> derivation = "Always a unit: MEMO names the parts a mitigation protects."; }
     part spectraFieldMitigationsMitigatedElement : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Mitigations.Mitigated Element"; :>> sourceFeature = "CyberMitigation.protectedElement"; :>> derivation = "The unit the protected part is in."; }
     part spectraFieldMitigationsNotes : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Mitigations.Notes"; :>> sourceFeature = "CyberMitigation.controlCatalog"; :>> derivation = "Says which value of the row the model does not state."; }
+    // Assets
+    part spectraFieldAssetsName : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Assets.Name"; :>> sourceFeature = "CybersecurityAsset"; :>> importedKind = "CybersecurityAsset"; :>> addedColumn = true; }
+    part spectraFieldAssetsPurpose : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Assets.Purpose"; :>> sourceFeature = "MemoIdentity.shortDescription"; :>> derivation = "The element's documentation, else its short description."; :>> addedColumn = true; }
+    part spectraFieldAssetsAssetKind : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Assets.Asset kind"; :>> sourceFeature = "CybersecurityAsset.assetKind"; :>> addedColumn = true; }
+    part spectraFieldAssetsInformation : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Assets.Information"; :>> sourceFeature = "CybersecurityAsset.protectedItem"; :>> addedColumn = true; }
+    part spectraFieldAssetsHeldBy : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Assets.Held by"; :>> sourceFeature = "CybersecurityAsset.holder"; :>> addedColumn = true; }
+    part spectraFieldAssetsComponentKind : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Assets.Component kind"; :>> sourceFeature = ("CybersecurityAsset.holder", "CybersecurityAsset.protectedItem"); :>> derivation = "The kinds of the elements that hold the asset and of the information it is."; :>> addedColumn = true; }
+    part spectraFieldAssetsTrustZone : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Assets.Trust zone"; :>> sourceFeature = "TrustBoundary.enclosedElement"; :>> derivation = "The trust boundaries that enclose what holds the asset."; :>> addedColumn = true; }
+    part spectraFieldAssetsDomain : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Assets.Domain"; :>> sourceFeature = "CybersecurityAsset.informationDomain"; :>> addedColumn = true; }
+    part spectraFieldAssetsConfidentiality : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Assets.Confidentiality"; :>> sourceFeature = "CybersecurityAsset.confidentialityNeed"; :>> addedColumn = true; }
+    part spectraFieldAssetsIntegrity : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Assets.Integrity"; :>> sourceFeature = "CybersecurityAsset.integrityNeed"; :>> addedColumn = true; }
+    part spectraFieldAssetsAvailability : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Assets.Availability"; :>> sourceFeature = "CybersecurityAsset.availabilityNeed"; :>> addedColumn = true; }
+    // EntryPoints
+    part spectraFieldEntryPointsName : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "EntryPoints.Name"; :>> sourceFeature = "AttackSurface"; :>> importedKind = "AttackSurface"; :>> addedColumn = true; }
+    part spectraFieldEntryPointsPurpose : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "EntryPoints.Purpose"; :>> sourceFeature = "MemoIdentity.shortDescription"; :>> derivation = "The element's documentation, else its short description."; :>> addedColumn = true; }
+    part spectraFieldEntryPointsChannels : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "EntryPoints.Channels"; :>> sourceFeature = "AttackSurface.exposedElement"; :>> derivation = "The links that it names, or that run over a port it names."; :>> addedColumn = true; }
+    part spectraFieldEntryPointsExposure : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "EntryPoints.Exposure"; :>> sourceFeature = "AttackSurface.exposureLevel"; :>> addedColumn = true; }
+    part spectraFieldEntryPointsReachedBy : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "EntryPoints.Reached by"; :>> sourceFeature = "AttackSurface.reachableBy"; :>> addedColumn = true; }
+    part spectraFieldEntryPointsWireless : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "EntryPoints.Wireless"; :>> sourceFeature = "AttackSurface.wireless"; :>> addedColumn = true; }
+    part spectraFieldEntryPointsEncrypted : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "EntryPoints.Encrypted"; :>> sourceFeature = "AttackSurface.encrypted"; :>> addedColumn = true; }
+    // Threats
+    part spectraFieldThreatsName : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Threats.Name"; :>> sourceFeature = "Threat"; :>> importedKind = "Threat"; :>> addedColumn = true; }
+    part spectraFieldThreatsPurpose : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Threats.Purpose"; :>> sourceFeature = "MemoIdentity.shortDescription"; :>> derivation = "The element's documentation, else its short description."; :>> addedColumn = true; }
+    part spectraFieldThreatsCategories : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Threats.Categories"; :>> sourceFeature = "Threat.threatCategory"; :>> addedColumn = true; }
+    part spectraFieldThreatsAttacker : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Threats.Attacker"; :>> sourceFeature = "AttributedToThreatActor"; :>> addedColumn = true; }
+    part spectraFieldThreatsMitigatedBy : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Threats.Mitigated by"; :>> sourceFeature = "Mitigates"; :>> addedColumn = true; }
+    // Vulnerabilities
+    part spectraFieldVulnerabilitiesName : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Vulnerabilities.Name"; :>> sourceFeature = "Vulnerability"; :>> importedKind = "Vulnerability"; :>> addedColumn = true; }
+    part spectraFieldVulnerabilitiesPurpose : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Vulnerabilities.Purpose"; :>> sourceFeature = "MemoIdentity.shortDescription"; :>> derivation = "The element's documentation, else its short description."; :>> addedColumn = true; }
+    part spectraFieldVulnerabilitiesCVE : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Vulnerabilities.CVE"; :>> sourceFeature = "Vulnerability.cveReference"; :>> addedColumn = true; }
+    part spectraFieldVulnerabilitiesCWE : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Vulnerabilities.CWE"; :>> sourceFeature = "Vulnerability.cweReference"; :>> addedColumn = true; }
+    part spectraFieldVulnerabilitiesCVSSScore : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Vulnerabilities.CVSS score"; :>> sourceFeature = "Vulnerability.cvssBaseScore"; :>> addedColumn = true; }
+    part spectraFieldVulnerabilitiesCVSSVector : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Vulnerabilities.CVSS vector"; :>> sourceFeature = "Vulnerability.cvssVector"; :>> addedColumn = true; }
+    part spectraFieldVulnerabilitiesDecisions : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Vulnerabilities.Decisions"; :>> sourceFeature = "VulnerabilityAssessment"; :>> derivation = "The software and the status of each decision."; :>> addedColumn = true; }
 }

@@ -183,7 +183,7 @@ export interface KindDefinitionDTO {
      * What other formats call the kind, from the ontology's `ExchangeTerm`s: its own, not its supertypes'. With `when`,
      * the word is for an element that states that value.
      */
-    exchangeTerms?: { format: string; column: string; value: string; when?: string }[];
+    exchangeTerms?: { format: string; column: string; value: string; when?: string; importDefault?: boolean }[];
     /**
      * On the `ExchangeField` kind: the fields of other formats the ontology declares, in the order it lists them, with
      * what in MEMO states each one or why it stays blank.

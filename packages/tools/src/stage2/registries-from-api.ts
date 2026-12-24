@@ -344,8 +344,8 @@ export function apiKindEntries(
                 const typeElement = api.types(member['@id'])[0];
                 const typeName = typeElement && api.name(typeElement['@id']);
                 if (typeName === 'ExchangeTerm') {
-                    const { exchangeFormat: format, exchangeColumn: column, kindName, attributeValue: when, exchangeValue: value } = apiDefinitionFacts(api, member).attributes;
-                    if (format && column && kindName && value) terms.set(kindName, [...(terms.get(kindName) ?? []), { format, column, value, ...(when ? { when } : {}) }]);
+                    const { exchangeFormat: format, exchangeColumn: column, kindName, attributeValue: when, exchangeValue: value, importDefault } = apiDefinitionFacts(api, member).attributes;
+                    if (format && column && kindName && value) terms.set(kindName, [...(terms.get(kindName) ?? []), { format, column, value, ...(when ? { when } : {}), ...(importDefault === 'true' ? { importDefault: true } : {}) }]);
                 }
                 if (typeName === 'ExchangeField') {
                     const { exchangeFormat: format, exchangeColumn, sourceFeature = '', derivation, importedKind, blankReason, addedColumn } = apiDefinitionFacts(api, member).attributes;

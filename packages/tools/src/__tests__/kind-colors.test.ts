@@ -65,6 +65,10 @@ describe.runIf(compilerConfigured && declared.length > 0)('kind colours', () => 
             return feature ? !states(kind, feature) : !kinds.getKind(kind) && !relations.some(relation => relation.sysmlName === kind || relation.name.toLowerCase() === kind.toLowerCase());
         })).toEqual([]);
         expect(fields.filter(field => Boolean(field.blankReason) === Boolean(field.sources.length || field.derivation))).toEqual([]);
+        // A word that several kinds share says at most once which of them an import makes of it.
+        const words = kinds.toDefinitionDTOs().flatMap(kind => kind.exchangeTerms ?? []).filter(term => term.importDefault).map(term => `${term.column} ${term.value}`);
+        expect(words.length).toBeGreaterThan(0);
+        expect(new Set(words).size).toBe(words.length);
         // Every word of a format is for a column the format has, and that the mapping fills.
         const columns = new Set(fields.filter(field => !field.blankReason).map(field => `${field.table}.${field.column}`));
         for (const need of ['Confidentiality', 'Integrity', 'Availability']) expect(columns).toContain(`Datatypes.${need}`);
