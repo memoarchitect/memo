@@ -13,7 +13,7 @@ import { KindRegistry, type KindRegistryEntry } from '../model/kind-registry.js'
 import { resolveLayerFromPath, resolveNamespaceFromPath, resolveStandardFromPath } from '../model/layer-resolver.js';
 import type { RelationshipEnd, RelationshipRegistryEntry } from '../model/relationship-registry.js';
 import { pascalToCamelCase, RelationshipRegistry } from '../model/relationship-registry.js';
-import type { DirectionWordsDTO, KindAttributeDTO, KindItemDTO, MultiplicityDTO } from '../model/relationship-legality.js';
+import type { DirectionWordsDTO, ExchangeTermDTO, KindAttributeDTO, KindItemDTO, MultiplicityDTO } from '../model/relationship-legality.js';
 import { quantityValueTypes } from '../model/quantity.js';
 import { humanizeIdentifier } from '../model/humanize.js';
 import type { ApiElement, ApiModel } from './api-model.js';
@@ -310,6 +310,7 @@ export function apiKindEntries(
 } {
     const kinds: KindRegistryEntry[] = [];
     const colors = new Map<string, string>();
+    const terms = new Map<string, ExchangeTermDTO[]>();
     const views: ApiViewDefinition[] = [];
     const viewpoints: ApiViewpointUsage[] = [];
     const walk = (pkg: ApiElement, path: string[], file: string, extension?: KindRegistryEntry['extension']) => {
@@ -335,7 +336,12 @@ export function apiKindEntries(
             }
             if (type === 'PartUsage') {
                 const typeElement = api.types(member['@id'])[0];
-                if (typeElement && api.name(typeElement['@id']) === 'KindRendering') {
+                const typeName = typeElement && api.name(typeElement['@id']);
+                if (typeName === 'ExchangeTerm') {
+                    const { exchangeFormat: format, exchangeColumn: column, kindName, attributeValue: when, exchangeValue: value } = apiDefinitionFacts(api, member).attributes;
+                    if (format && column && kindName && value) terms.set(kindName, [...(terms.get(kindName) ?? []), { format, column, value, ...(when ? { when } : {}) }]);
+                }
+                if (typeName === 'KindRendering') {
                     const facts = apiDefinitionFacts(api, member).attributes;
                     if (facts.kindName && facts.kindColor) colors.set(facts.kindName, facts.kindColor);
                 }
@@ -391,6 +397,8 @@ export function apiKindEntries(
     for (const kind of kinds) {
         const color = colors.get(kind.name);
         if (color) kind.color = color;
+        const named = terms.get(kind.name);
+        if (named) kind.exchangeTerms = named;
     }
     return { kinds, views, viewpoints, colors };
 }

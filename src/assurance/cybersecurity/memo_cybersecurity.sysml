@@ -38,6 +38,17 @@ package memo_assurance_cybersecurity {
         ref protectedItem : MemoItem[0..*];
     }
 
+    // Information at rest: which items an element keeps, and whether they are
+    // encrypted there. An asset's `holder` can also process the information or
+    // be the asset, so it does not say that something is stored.
+    part def StoredInformation specializes MemoPart {
+        @MemoIdentity { :>> label = "Stored information"; }
+        ref storedItem : MemoItem[1..*];
+        ref storedIn : MemoPart[1..*];
+        // Left unset while not known: unset is not the same as no.
+        attribute encryptedAtRest : Boolean[0..1];
+    }
+
     // What the information is for, which decides who may read or change it.
     // Carrier information is what a protocol adds to move the rest.
     enum def InformationDomainKind {
@@ -64,6 +75,8 @@ package memo_assurance_cybersecurity {
         attribute entryPointKind : InterfaceKind;
         attribute exposureLevel : String;
         attribute reachableFrom : String;
+        // The people, systems and threat actors that can reach it.
+        ref reachableBy : MemoPart[0..*];
         attribute authenticationExpected : Boolean;
         // Left unset while not known: unset is not the same as no.
         attribute wireless : Boolean[0..1];
@@ -156,6 +169,9 @@ package memo_assurance_cybersecurity {
         attribute boundaryType : String;
         attribute crossingConstraint : String;
         attribute trustAssumption : String;
+        // The elements inside the boundary: those that share its controls. One
+        // element can be inside several, such as a network and a room.
+        ref enclosedElement : MemoPart[0..*];
     }
 
     // ── Product-security and threat-intelligence extensions ─────────

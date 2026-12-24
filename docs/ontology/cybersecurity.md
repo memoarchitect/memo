@@ -16,11 +16,15 @@ For a connected monitor, protection can concern a stored reading, an update pack
 
 `CybersecurityAsset` records the protected information or capability, its owner and its confidentiality, integrity and availability needs. Its `holder` references the architecture elements that store, process or embody it. The asset is not a duplicate software component. For protected information, `protectedItem` refers to the item the architecture already exchanges or stores, and `informationDomain` says whether it is application, security, maintenance or carrier information.
 
+<a id="storedinformation"></a>
+
+`StoredInformation` says that information is kept somewhere: `storedItem` names the item, `storedIn` names the part that keeps it, and `encryptedAtRest` says whether it is encrypted there. Leave `encryptedAtRest` unset while it is not known, because unset is not the same as no. An asset's `holder` may only process the information, so it does not say that something is stored.
+
 <a id="attacksurface"></a>
 
 <a id="trustboundary"></a>
 
-`AttackSurface` records an exposed entry point, who can reach it and the authentication expected. It explains the opportunity for interaction. `exposedElement` names the ports or interfaces it is about, and `wireless` and `encrypted` record two facts an assessor asks first. `TrustBoundary` records where trust assumptions change, including crossing constraints. A boundary drawn around a diagram does not identify the actual crossing interfaces or protected assets.
+`AttackSurface` records an exposed entry point, who can reach it and the authentication expected. It explains the opportunity for interaction. `exposedElement` names the ports or interfaces it is about, and `wireless` and `encrypted` record two facts an assessor asks first. `reachableBy` names the people, systems and threat actors that can reach it, and `reachableFrom` describes the place in words. `TrustBoundary` records where trust assumptions change, including crossing constraints. `enclosedElement` names the parts inside it, which share its controls; one part can be inside several boundaries. A boundary drawn around a diagram does not identify the actual crossing interfaces or protected assets.
 
 <a id="securityproperty"></a>
 
@@ -44,6 +48,12 @@ This list is a proposal and is never saved. What is saved is the decision on eac
 <a id="attacksurfaceexclusion"></a>
 
 An `AttackSurfaceExclusion` dismisses it: `excludedElement` names one port or several, and `exclusionReason` says why they are not a way in, for example because a passive cable end carries no data. Where both name the same port, it is confirmed.
+
+### Hand the assessment to another tool
+
+MEMO Architect writes the units, links, information and controls of a scope as CSV tables, from the attack surface view of its Cybersecurity page. The tables are a draft based on SPECTRA 1.0 beta 1, and make no claim of conformance. What the model does not state is left empty and listed with the export.
+
+What the format calls a kind or a value is data in this ontology: an `ExchangeTerm` in the rendering package names the format, the column, the MEMO kind and the word to write. Another word is another `ExchangeTerm`, not a change to the application.
 
 ## Distinguish the threat from the weakness
 
@@ -207,6 +217,7 @@ The [cybersecurity API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.
 | --- | --- | --- |
 | [`CybersecurityAsset`](#cybersecurityasset) | Information or a capability needing protection, with ownership and confidentiality, integrity and availability needs. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cybersecurityasset) |
 | [`SecurityAssessmentScope`](#securityassessmentscope) | The system an assessment covers, the units it looks at and what it leaves outside. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityassessmentscope) |
+| [`StoredInformation`](#storedinformation) | Information kept in a part of the system, and whether it is encrypted there. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#storedinformation) |
 | [`AttackSurface`](#attacksurface) | An exposed entry point, its reachability and the expected authentication. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#attacksurface) |
 | [`AttackSurfaceExclusion`](#attacksurfaceexclusion) | A place left open that is not a way in, with the reason. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#attacksurfaceexclusion) |
 | [`TrustBoundary`](#trustboundary) | A boundary across which trust assumptions or access constraints change. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#trustboundary) |

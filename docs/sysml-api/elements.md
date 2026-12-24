@@ -278,6 +278,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`SecurityFinding`](assurance/cybersecurity/memo_cybersecurity.md#securityfinding) | An assessment observation with an affected weakness and status or disposition. | `part def` |
 | [`SecurityProperty`](assurance/cybersecurity/memo_cybersecurity.md#securityproperty) | A property the security design is intended to preserve. | `part def` |
 | [`SecurityRequirement`](assurance/cybersecurity/memo_cybersecurity.md#securityrequirement) | A testable design obligation with a security objective. | `requirement def` |
+| [`StoredInformation`](assurance/cybersecurity/memo_cybersecurity.md#storedinformation) | Information kept in a part of the system, and whether it is encrypted there. | `part def` |
 | [`Threat`](assurance/cybersecurity/memo_cybersecurity.md#threat) | A potential adverse action or circumstance, with its source, vector and preconditions. | `part def` |
 | [`ThreatActor`](assurance/cybersecurity/memo_cybersecurity.md#threatactor) | An actor's capabilities and motivation relevant to an attack. | `part def` |
 | [`TrustBoundary`](assurance/cybersecurity/memo_cybersecurity.md#trustboundary) | A boundary across which trust assumptions or access constraints change. | `part def` |
@@ -400,6 +401,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`CybersecurityConcern`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#cybersecurityconcern) | Resistance to compromise of the device, its data, or the network it participates in. | `concern def` |
 | [`DiagramIntentMapping`](viewpoints/catalog/memo_viewpoint_catalog.md#diagramintentmapping) | Diagram intent mapping definition specializing `MemoPart`. | `part def` |
 | [`EnumRendering`](viewpoints/rendering/memo_rendering.md#enumrendering) | The display identity of one enumeration value. `enumValue` is the FULLY QUALIFIED value as the model stores it ("StatusKind::tbd"), which is the only spelling that identifies a member unambiguously.… | `part def` |
+| [`ExchangeTerm`](viewpoints/rendering/memo_rendering.md#exchangeterm) | What another format calls one kind of element, so an export reads its vocabulary here and holds no list of its own. A term for `kindName` also covers the kinds that specialize it, until one has a term of its own in the same column.… | `part def` |
 | [`ExplorerClassification`](viewpoints/rendering/memo_rendering.md#explorerclassification) | Where a source namespace's kinds appear in the Model Explorer tree. `sourceNamespace` names the ontology namespace or kind group the classification applies to; `explorerDomain` and `explorerGroup` name its place in MEMO's V-model taxonomy. | `part def` |
 | [`HardwareEngineer`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#hardwareengineer) | Hardware engineer definition specializing `MemoStakeholder`. | `part def` |
 | [`Interoperability`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#interoperability) | Interoperability definition specializing `MemoQualityAttribute`. | `part def` |

@@ -36,7 +36,7 @@ export interface KindDefinition {
 }
 import type { ApiElement, ApiModel } from '../stage2/api-model.js';
 import { apiKindEntries } from '../stage2/registries-from-api.js';
-import type { DirectionWordsDTO, KindAttributeDTO, KindDefinitionDTO, KindItemDTO } from './relationship-legality.js';
+import type { DirectionWordsDTO, ExchangeTermDTO, KindAttributeDTO, KindDefinitionDTO, KindItemDTO } from './relationship-legality.js';
 
 /** Entry in the KindRegistry, matching KindDefinition shape */
 export interface KindRegistryEntry {
@@ -95,6 +95,8 @@ export interface KindRegistryEntry {
     extension?: { name: string; label: string };
     /** The colour a `KindRendering` gives this kind itself; `colorOf` resolves the one it is drawn in. */
     color?: string;
+    /** What other formats call this kind: its own `ExchangeTerm`s (see KindDefinitionDTO.exchangeTerms). */
+    exchangeTerms?: ExchangeTermDTO[];
     /**
      * Names of the attributes the definition's own body declares.
      *
@@ -450,6 +452,7 @@ export class KindRegistry {
             origin: entry.origin ?? 'ontology',
             ...(this.extensionOf(entry.name) ? { extension: this.extensionOf(entry.name) } : {}),
             ...(this.colorOf(entry.name) ? { color: this.colorOf(entry.name) } : {}),
+            ...(entry.exchangeTerms?.length ? { exchangeTerms: entry.exchangeTerms } : {}),
             ...(entry.attributes?.length ? { attributes: entry.attributes } : {}),
             ...(entry.items?.length ? { items: entry.items } : {}),
             ...(entry.parts?.length ? { parts: entry.parts } : {}),

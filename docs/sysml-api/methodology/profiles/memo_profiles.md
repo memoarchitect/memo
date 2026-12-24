@@ -280,7 +280,7 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
             attribute :>> importable = true;
         }
         part disciplineCybersecurity : MethodLayer {
-            attribute :>> elementKinds = ("SecurityAssessmentScope", "CybersecurityAsset", "AttackSurface", "AttackSurfaceExclusion", "Threat", "Vulnerability", "CyberHazard", "CyberRisk", "CyberMitigation", "SecurityRequirement", "TrustBoundary", "ThreatActor", "AttackTechnique", "SecurityProperty", "CybersecurityAssumption", "AttackPath", "SecurityAssessmentCase", "SecurityFinding", "SecurityAssessmentReport", "PostmarketProcess", "CyberRiskAssessment", "VulnerabilityAssessment");
+            attribute :>> elementKinds = ("SecurityAssessmentScope", "CybersecurityAsset", "StoredInformation", "AttackSurface", "AttackSurfaceExclusion", "Threat", "Vulnerability", "CyberHazard", "CyberRisk", "CyberMitigation", "SecurityRequirement", "TrustBoundary", "ThreatActor", "AttackTechnique", "SecurityProperty", "CybersecurityAssumption", "AttackPath", "SecurityAssessmentCase", "SecurityFinding", "SecurityAssessmentReport", "PostmarketProcess", "CyberRiskAssessment", "VulnerabilityAssessment");
             @MemoIdentity { :>> providedId = "ROW-ASR-3"; :>> label = "Cybersecurity"; }
             doc /* What can be attacked, and how it is mitigated. */
             attribute :>> axis = MethodAxisKind::assurance;

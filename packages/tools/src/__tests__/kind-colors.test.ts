@@ -35,5 +35,12 @@ describe.runIf(compilerConfigured && declared.length > 0)('kind colours', () => 
         // The client receives the resolved colour on every kind that has one.
         const dto = kinds.toDefinitionDTOs().find(kind => kind.name === 'Subsystem');
         expect(dto?.color).toBe(kinds.colorOf('LogicalComponent'));
+
+        // What another format calls a kind names a declared kind too, and reaches the client on that kind.
+        const terms = [...readFileSync(RENDERING, 'utf8').matchAll(/: ExchangeTerm \{.*kindName = "([^"]+)"/g)].map(([, name]) => name);
+        expect(terms.filter(name => !kinds.getKind(name))).toEqual([]);
+        expect(kinds.toDefinitionDTOs().flatMap(kind => kind.exchangeTerms ?? [])).toHaveLength(terms.length);
+        expect(kinds.toDefinitionDTOs().find(kind => kind.name === 'ProcessingNode')?.exchangeTerms)
+            .toContainEqual({ format: 'SPECTRA CSV 1.0 beta 1', column: 'Artifacts.Category', value: 'DSP', when: 'ProcessingNodeKind::DSP' });
     }, 240_000);
 });

@@ -657,6 +657,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Assurance: Cybersecurity | [`CybersecurityAssumption`](assurance/cybersecurity/memo_cybersecurity.md#cybersecurityassumption) |
 | Assurance: Cybersecurity | [`SecurityAssessmentScope`](assurance/cybersecurity/memo_cybersecurity.md#securityassessmentscope) |
 | Assurance: Cybersecurity | [`SecurityProperty`](assurance/cybersecurity/memo_cybersecurity.md#securityproperty) |
+| Assurance: Cybersecurity | [`StoredInformation`](assurance/cybersecurity/memo_cybersecurity.md#storedinformation) |
 | Assurance: Cybersecurity | [`VulnerabilityAssessment`](assurance/cybersecurity/memo_cybersecurity.md#vulnerabilityassessment) |
 | Assurance: Human factors | [`UseError`](assurance/human_factors/memo_human_factors.md#useerror) |
 | Assurance: Verification and validation | [`ClinicalEvaluation`](assurance/verification_validation/clinical_evaluation/memo_clinical_evaluation.md#clinicalevaluation) |
@@ -682,6 +683,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Viewpoints | [`ColorStyle`](viewpoints/rendering/memo_rendering.md#colorstyle) |
 | Foundations: Viewpoints | [`DiagramIntentMapping`](viewpoints/catalog/memo_viewpoint_catalog.md#diagramintentmapping) |
 | Foundations: Viewpoints | [`EnumRendering`](viewpoints/rendering/memo_rendering.md#enumrendering) |
+| Foundations: Viewpoints | [`ExchangeTerm`](viewpoints/rendering/memo_rendering.md#exchangeterm) |
 | Foundations: Viewpoints | [`ExplorerClassification`](viewpoints/rendering/memo_rendering.md#explorerclassification) |
 | Foundations: Viewpoints | [`KindRendering`](viewpoints/rendering/memo_rendering.md#kindrendering) |
 | Foundations: Viewpoints | [`LayerRendering`](viewpoints/rendering/memo_rendering.md#layerrendering) |

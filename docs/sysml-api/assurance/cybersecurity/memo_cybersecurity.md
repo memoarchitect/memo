@@ -8,6 +8,7 @@ Cybersecurity · [Read the guide](../../../ontology/cybersecurity.md)
 [Table notation](../../index.md#how-to-read-a-definition)
 
 - [`CybersecurityAsset`](#cybersecurityasset)
+- [`StoredInformation`](#storedinformation)
 - [`InformationDomainKind`](#informationdomainkind)
 - [`SecurityAssessmentScope`](#securityassessmentscope)
 - [`AttackSurface`](#attacksurface)
@@ -134,6 +135,50 @@ part def CybersecurityAsset specializes MemoPart
 
 
 
+## StoredInformation
+
+Information kept in a part of the system, and whether it is encrypted there.
+
+[How to use StoredInformation](../../../ontology/cybersecurity.md#storedinformation)
+
+```sysml
+part def StoredInformation specializes MemoPart
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `storedItem` | ref | [`MemoItem`](../../core/common/memo_common.md#memoitem) | `1..*` | — | [`StoredInformation`](memo_cybersecurity.md#storedinformation) |
+| `storedIn` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `1..*` | — | [`StoredInformation`](memo_cybersecurity.md#storedinformation) |
+| `encryptedAtRest` | attribute | `Boolean` | `0..1` | — | [`StoredInformation`](memo_cybersecurity.md#storedinformation) |
+
+### Inherited MEMO features
+
+??? info "Show 9 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+
+
+
 ## InformationDomainKind
 
 What the information is for, which decides who may read or change it. Carrier information is what a protocol adds to move the rest.
@@ -230,6 +275,7 @@ part def AttackSurface specializes MemoPart
 | `entryPointKind` | attribute | [`InterfaceKind`](../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | — | [`AttackSurface`](memo_cybersecurity.md#attacksurface) |
 | `exposureLevel` | attribute | `String` | `1` | — | [`AttackSurface`](memo_cybersecurity.md#attacksurface) |
 | `reachableFrom` | attribute | `String` | `1` | — | [`AttackSurface`](memo_cybersecurity.md#attacksurface) |
+| `reachableBy` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `0..*` | — | [`AttackSurface`](memo_cybersecurity.md#attacksurface) |
 | `authenticationExpected` | attribute | `Boolean` | `1` | — | [`AttackSurface`](memo_cybersecurity.md#attacksurface) |
 | `wireless` | attribute | `Boolean` | `0..1` | — | [`AttackSurface`](memo_cybersecurity.md#attacksurface) |
 | `encrypted` | attribute | `Boolean` | `0..1` | — | [`AttackSurface`](memo_cybersecurity.md#attacksurface) |
@@ -628,6 +674,7 @@ part def TrustBoundary specializes InterfaceElement
 | `boundaryType` | attribute | `String` | `1` | — | [`TrustBoundary`](memo_cybersecurity.md#trustboundary) |
 | `crossingConstraint` | attribute | `String` | `1` | — | [`TrustBoundary`](memo_cybersecurity.md#trustboundary) |
 | `trustAssumption` | attribute | `String` | `1` | — | [`TrustBoundary`](memo_cybersecurity.md#trustboundary) |
+| `enclosedElement` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `0..*` | — | [`TrustBoundary`](memo_cybersecurity.md#trustboundary) |
 
 ### Inherited MEMO features
 
@@ -2815,6 +2862,17 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
             ref protectedItem : MemoItem[0..*];
         }
 
+        // Information at rest: which items an element keeps, and whether they are
+        // encrypted there. An asset's `holder` can also process the information or
+        // be the asset, so it does not say that something is stored.
+        part def StoredInformation specializes MemoPart {
+            @MemoIdentity { :>> label = "Stored information"; }
+            ref storedItem : MemoItem[1..*];
+            ref storedIn : MemoPart[1..*];
+            // Left unset while not known: unset is not the same as no.
+            attribute encryptedAtRest : Boolean[0..1];
+        }
+
         // What the information is for, which decides who may read or change it.
         // Carrier information is what a protocol adds to move the rest.
         enum def InformationDomainKind {
@@ -2841,6 +2899,8 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
             attribute entryPointKind : InterfaceKind;
             attribute exposureLevel : String;
             attribute reachableFrom : String;
+            // The people, systems and threat actors that can reach it.
+            ref reachableBy : MemoPart[0..*];
             attribute authenticationExpected : Boolean;
             // Left unset while not known: unset is not the same as no.
             attribute wireless : Boolean[0..1];
@@ -2933,6 +2993,9 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
             attribute boundaryType : String;
             attribute crossingConstraint : String;
             attribute trustAssumption : String;
+            // The elements inside the boundary: those that share its controls. One
+            // element can be inside several, such as a network and a room.
+            ref enclosedElement : MemoPart[0..*];
         }
 
         // ── Product-security and threat-intelligence extensions ─────────
