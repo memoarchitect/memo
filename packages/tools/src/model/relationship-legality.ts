@@ -177,8 +177,11 @@ export interface KindDefinitionDTO {
      * comes from its supertypes.
      */
     directionWords?: DirectionWordsDTO;
-    /** What other formats call the kind, from the ontology's `ExchangeTerm`s: its own, not its supertypes'. */
-    exchangeTerms?: ExchangeTermDTO[];
+    /**
+     * What other formats call the kind, from the ontology's `ExchangeTerm`s: its own, not its supertypes'. With `when`,
+     * the word is for an element that states that value.
+     */
+    exchangeTerms?: { format: string; column: string; value: string; when?: string }[];
 }
 
 /** An item feature a kind declares: what a port of the kind sends, receives, or names. */
@@ -190,16 +193,6 @@ export interface KindItemDTO {
     isReference?: boolean;
     /** The item definition it is typed by, by name. */
     type?: string;
-}
-
-/** One word of another format for a kind: the literal its column takes, for every element or for those that state `when`. */
-export interface ExchangeTermDTO {
-    format: string;
-    /** The table and column, `Artifacts.Category`. */
-    column: string;
-    value: string;
-    /** The attribute value an element has to state, `CyberControlKind::audit`. */
-    when?: string;
 }
 
 /** The verb for each direction of a port, as the ontology words it. */

@@ -13,7 +13,7 @@ import { KindRegistry, type KindRegistryEntry } from '../model/kind-registry.js'
 import { resolveLayerFromPath, resolveNamespaceFromPath, resolveStandardFromPath } from '../model/layer-resolver.js';
 import type { RelationshipEnd, RelationshipRegistryEntry } from '../model/relationship-registry.js';
 import { pascalToCamelCase, RelationshipRegistry } from '../model/relationship-registry.js';
-import type { DirectionWordsDTO, ExchangeTermDTO, KindAttributeDTO, KindItemDTO, MultiplicityDTO } from '../model/relationship-legality.js';
+import type { DirectionWordsDTO, KindAttributeDTO, KindDefinitionDTO, KindItemDTO, MultiplicityDTO } from '../model/relationship-legality.js';
 import { quantityValueTypes } from '../model/quantity.js';
 import { humanizeIdentifier } from '../model/humanize.js';
 import type { ApiElement, ApiModel } from './api-model.js';
@@ -310,7 +310,7 @@ export function apiKindEntries(
 } {
     const kinds: KindRegistryEntry[] = [];
     const colors = new Map<string, string>();
-    const terms = new Map<string, ExchangeTermDTO[]>();
+    const terms = new Map<string, NonNullable<KindDefinitionDTO['exchangeTerms']>>();
     const views: ApiViewDefinition[] = [];
     const viewpoints: ApiViewpointUsage[] = [];
     const walk = (pkg: ApiElement, path: string[], file: string, extension?: KindRegistryEntry['extension']) => {
