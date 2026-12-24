@@ -3,7 +3,7 @@ id: icd-data
 title: Data Interface Control Document
 category: Architecture & Design
 standard: ISO/IEC/IEEE 42010:2022
-clauses: ["5", "6", "IEC 62304:2006+AMD1:2015 §5.3.2", "IEC 62304:2006+AMD1:2015 §5.4.2", "21 CFR 820.30(d)"]
+clauses: ["5", "6", "IEC 62304:2006+AMD1:2015 §5.3.2", "IEC 62304:2006+AMD1:2015 §5.4.3", "21 CFR 820.10(c)", "ISO 13485:2016 §7.3.4"]
 required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]
 ---
 
@@ -65,7 +65,7 @@ empty: "No DataModel elements defined in the model."
 ### 3.1 Reference Conventions (Units, Coordinate Frames, and Time)
 
 Explicitly define conventions shared across messages so producers and consumers cannot silently disagree:
-- **Units of Measure:** SI base/derived units (e.g., `mm`, `mL/h`, `kPa`, `rad`, `ms`) — never implicit.
+- **Units of Measure:** SI units, or units accepted for use with SI (e.g., `mm`, `mL/h`, `kPa`, `rad`, `ms`) — never implicit.
 - **Coordinate Reference Frames:** Origin, axis orientation (right-handed/left-handed), quaternion convention (`[w, x, y, z]` vs. `[x, y, z, w]`), and transformation hierarchy (e.g., patient frame, camera/endoscope frame, robot base frame).
 - **Time & Clock Synchronization:** Epoch (UTC vs. monotonic boot time), resolution (ms/µs/ns), clock-sync mechanism (PTP/NTP/hardware sync), and maximum tolerable clock skew.
 - **Missing / Invalid Value Representation:** Explicit sentinel/validity flags (never silent zero-substitution for missing sensor data).

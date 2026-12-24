@@ -3,7 +3,7 @@ id: bench-test-report
 title: Non-Clinical Bench Performance Test Report
 category: Reports & Studies
 standard: 21 CFR Part 820
-clauses: ["820.30(f)", "ISO 13485:2016 §7.3.6", "EU MDR Annex II §6.1"]
+clauses: ["820.10(c)", "ISO 13485:2016 §7.3.6", "EU MDR Annex II §6.1"]
 required_for: ["FDA_510k", "FDA_PMA", "CE", "MDR"]
 ---
 
@@ -15,7 +15,7 @@ required_for: ["FDA_510k", "FDA_PMA", "CE", "MDR"]
 
 ## 1. Purpose and Regulatory Alignment
 
-This Non-Clinical Bench Performance Test Report documents pre-clinical bench testing performed on **{{project.product}}** to demonstrate conformance with design inputs, consensus standards, and essential performance criteria. Its structure aligns with 21 CFR 820.30(f), EU MDR Annex II §6.1, and the public-domain FDA Guidance *Recommended Content and Format of Non-Clinical Bench Performance Testing Information in Premarket Submissions* (2019).
+This Non-Clinical Bench Performance Test Report documents pre-clinical bench testing performed on **{{project.product}}** to demonstrate conformance with design inputs, consensus standards, and essential performance criteria. Its structure aligns with ISO 13485:2016 §7.3.6 (required by 21 CFR 820.10(c)), EU MDR Annex II §6.1, and the public-domain FDA Guidance *Recommended Content and Format of Non-Clinical Bench Performance Testing Information in Premarket Submissions* (2019).
 
 ### 1.1 What Belongs in This Document
 - Bench test summary table (test performed, purpose, sample size, acceptance criteria, results, and pass/fail conclusion).

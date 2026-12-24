@@ -3,7 +3,7 @@ id: icd-interface
 title: System-to-System / Inter-Component Interface Control Document
 category: Architecture & Design
 standard: ISO/IEC/IEEE 42010:2022
-clauses: ["5", "6", "IEC 60601-1:2005+AMD1:2012+AMD2:2020 §16", "IEC 62304:2006+AMD1:2015 §5.3.2", "21 CFR 820.30(d)"]
+clauses: ["5", "6", "IEC 60601-1:2005+AMD1:2012+AMD2:2020 §16", "IEC 62304:2006+AMD1:2015 §5.3.2", "21 CFR 820.10(c)", "ISO 13485:2016 §7.3.4"]
 required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]
 ---
 
@@ -96,7 +96,7 @@ empty: "No power ports or isolation boundaries defined."
 | **Power Transfer (Source / Sink)** | _e.g., Sink 24 VDC max 2 A_ | _e.g., Source 24 VDC current-limited_ | _Overcurrent & short-circuit protected_ |
 | **Isolation Barrier (MOOP / MOPP)** | _e.g., BF Applied Part_ | _e.g., Class I Host_ | _2x MOPP / IEC 60601-1 §8.5 & §16_ |
 | **Leakage Current Allocation** | _≤ XX µA_ | _≤ YY µA_ | _Combined ME System ≤ IEC 60601-1 §8.7 limit_ |
-| **EMC / Shield Grounding** | _360° backshell shield_ | _Chassis ground / star point_ | _No ground loops; IEC 60601-1-2 §7_ |
+| **EMC / Shield Grounding** | _360° backshell shield_ | _Chassis ground / star point_ | _No ground loops; IEC 60601-1-2 §7 and §8_ |
 
 ### 3.4 Optical, Video, Fluidic, Pneumatic, and Thermal Coupling *(If Applicable)*
 

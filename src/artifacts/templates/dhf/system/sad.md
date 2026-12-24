@@ -3,7 +3,7 @@ id: sad-system
 title: System Architecture Description
 category: Architecture & Design
 standard: ISO/IEC/IEEE 42010:2022
-clauses: ["5", "6", "IEC 62304:2006+AMD1:2015 §5.3", "IEC 60601-1:2005+AMD1:2012+AMD2:2020 §4.2", "21 CFR 820.30(d)"]
+clauses: ["5", "6", "IEC 62304:2006+AMD1:2015 §5.3", "IEC 60601-1:2005+AMD1:2012+AMD2:2020 §4.2", "21 CFR 820.10(c)", "ISO 13485:2016 §7.3.4"]
 required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]
 ---
 
@@ -15,7 +15,7 @@ required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]
 
 ## 1. Purpose and Document Scope
 
-This System Architecture Description (SAD) defines the cyber-physical architecture of the **{{project.product}}** medical device in accordance with ISO/IEC/IEEE 42010:2022 and 21 CFR 820.30(d). It establishes the authoritative bridge between system requirements (*SyRS*) and the discipline-specific hardware and software architectures.
+This System Architecture Description (SAD) defines the cyber-physical architecture of the **{{project.product}}** medical device in accordance with ISO/IEC/IEEE 42010:2022. It is part of the design output that 21 CFR 820.10(c) requires through ISO 13485:2016 §7.3.4. It establishes the authoritative bridge between system requirements (*SyRS*) and the discipline-specific hardware and software architectures.
 
 ### 1.1 What Belongs in This Document
 - Logical decomposition of the single device into subsystems and logical components.

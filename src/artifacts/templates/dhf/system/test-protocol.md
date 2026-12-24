@@ -3,7 +3,7 @@ id: test-protocol
 title: Verification and Bench Test Protocol
 category: Verification & Validation
 standard: 21 CFR Part 820
-clauses: ["820.30(f)", "ISO 13485:2016 §7.3.6", "EU MDR Annex II §6.1"]
+clauses: ["820.10(c)", "ISO 13485:2016 §7.3.6", "EU MDR Annex II §6.1"]
 required_for: ["FDA_510k", "FDA_PMA", "CE", "MDR"]
 ---
 
@@ -15,7 +15,7 @@ required_for: ["FDA_510k", "FDA_PMA", "CE", "MDR"]
 
 ## 1. Purpose and Scope
 
-This Verification and Bench Test Protocol defines the pre-approved test setup, sample conditioning, step-by-step execution procedure, and objective pass/fail acceptance criteria for testing **{{project.product}}** (or a scoped subsystem/component) in accordance with 21 CFR 820.30(f) and ISO 13485 §7.3.6.
+This Verification and Bench Test Protocol defines the pre-approved test setup, sample conditioning, step-by-step execution procedure, and objective pass/fail acceptance criteria for testing **{{project.product}}** (or a scoped subsystem/component) in accordance with ISO 13485:2016 §7.3.6 (required by 21 CFR 820.10(c)).
 
 ### 1.1 What Belongs in This Document
 - Pre-execution test objectives, traced requirements/risk controls, and worst-case configuration justification.
@@ -69,7 +69,7 @@ empty: "No RiskControlMeasure elements defined."
 | Parameter | Specification |
 | --- | --- |
 | **Test Article Identification** | _Model, Part Number(s), Hardware/Firmware Revision, Production-Equivalent Status_ |
-| **Sample Size ($n$) & Statistical Basis** | _e.g., n = 29 for 95% confidence / 95% reliability (0 failures allowed), or standard-specified_ |
+| **Sample Size ($n$) & Statistical Basis** | _e.g., n = 59 for 95% confidence / 95% reliability with 0 failures allowed (n = 29 gives 95% / 90%), or standard-specified_ |
 | **Worst-Case Configuration Rationale** | _Justify why selected sizes/variants represent worst-case stress_ |
 | **Preconditioning** | _Sterilization cycles, accelerated/real-time aging, transit conditioning (ASTM D4169), simulated use_ |
 | **Test Environment** | _Temperature, relative humidity, barometric pressure, mains voltage/frequency tolerances_ |

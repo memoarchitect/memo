@@ -3,7 +3,7 @@ id: model-health-report
 title: Model Health and Completeness Report
 category: Reports & Studies
 standard: ISO 13485:2016
-clauses: ["4.2.4", "7.3.5", "7.3.10", "21 CFR 820.30(e)", "21 CFR 820.30(j)"]
+clauses: ["4.2.4", "7.3.5", "7.3.10", "21 CFR 820.10(c)"]
 required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]
 ---
 
@@ -15,7 +15,7 @@ required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]
 
 ## 1. Purpose and Scope
 
-This Model Health and Completeness Report summarizes the structural integrity, traceability coverage, and regulatory readiness of the **{{project.product}}** MEMO model prior to a formal Design Review (21 CFR 820.30(e), ISO 13485 §7.3.5) or DHF baseline freeze.
+This Model Health and Completeness Report summarizes the structural integrity, traceability coverage, and regulatory readiness of the **{{project.product}}** MEMO model prior to a formal Design Review (ISO 13485 §7.3.5, required by 21 CFR 820.10(c)) or DHF baseline freeze.
 
 ### 1.1 What Belongs in This Document
 - Live inventory counts across architecture, requirements, risk management, SOUP, and verification model elements.

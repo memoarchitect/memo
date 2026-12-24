@@ -128,6 +128,12 @@ Existing ports and links stay valid. A model that already declares a port type w
 - `RequirementTypeKind` adds user need, SOUP, firmware, security, usability, labeling and regulatory requirements.
 - `GlossaryTerm` and `Abbreviation` record the terms that documents use.
 
+## Document templates
+
+- New templates: system-of-systems, hardware architecture and hardware design descriptions, three interface control documents, a test protocol, bench test and technical reports, a clinical study protocol and report, and a model health report.
+- The system architecture, software architecture and software detailed design templates are rewritten. Their ids do not change. Each says what belongs in the document and what belongs elsewhere.
+- The new and rewritten templates cite 21 CFR 820.10(c) and ISO 13485 clause 7.3 for design and development. Section 820.30 was removed from 21 CFR Part 820 on February 2, 2026.
+
 ## Examples and documentation
 
 - [SysML diagram samples](../examples/sysml-diagram-samples.md) has one sample for each kind of diagram.

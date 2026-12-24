@@ -219,10 +219,10 @@ empty: "No DesignDecision elements defined."
 
 ### 8.2 Architecture Verification Checklist (IEC 62304 §5.3.6)
 
-- [ ] Architecture implements all system and software requirements, including risk control measures.
-- [ ] Architecture supports all required interfaces between software items and between software and hardware.
-- [ ] Required hardware, operating system, and SOUP resources are specified and feasible.
-- [ ] Segregation boundaries are sufficient to justify any reduced safety classification.
+- [ ] Each software requirement, and each risk control assigned to software, can be traced to at least one software item.
+- [ ] Every connection in Section 4.2 names both of its ends and has an owner.
+- [ ] The processor, memory and operating system each SOUP item needs are available on the node it runs on.
+- [ ] Any item with a lower safety class than the software system has a segregation argument in Section 7.
 
 ---
 

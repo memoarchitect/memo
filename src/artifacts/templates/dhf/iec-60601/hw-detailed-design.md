@@ -3,7 +3,7 @@ id: hw-detailed-design
 title: Hardware Component and Sub-system Design Specification
 category: Architecture & Design
 standard: IEC 60601-1:2005+AMD1:2012+AMD2:2020
-clauses: ["8", "9", "11", "15", "IEC 60601-1-2:2014+AMD1:2020 §7", "21 CFR 820.30(d)"]
+clauses: ["8", "9", "11", "15", "IEC 60601-1-2:2014+AMD1:2020 §7", "IEC 60601-1-2:2014+AMD1:2020 §8", "21 CFR 820.10(c)", "ISO 13485:2016 §7.3.4"]
 required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]
 ---
 
@@ -15,7 +15,7 @@ required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]
 
 ## 1. Purpose and Document Scope
 
-This Hardware Component and Sub-system Design Specification defines the implementation-ready engineering design for a hardware subsystem or subassembly of **{{project.product}}** in accordance with 21 CFR 820.30(d) and applicable clauses of IEC 60601-1 and IEC 60601-1-2.
+This Hardware Component and Sub-system Design Specification defines the implementation-ready engineering design for a hardware subsystem or subassembly of **{{project.product}}** in accordance with ISO 13485:2016 §7.3.4 (required by 21 CFR 820.10(c)) and applicable clauses of IEC 60601-1 and IEC 60601-1-2.
 
 > **Authoring guidance:** Create one specification per hardware subsystem or PCBA/mechanical subassembly (e.g., Main Controller PCBA, Power & Battery Module, Fluidic/Pneumatic Manifold, Optical/Sensor Head) so design outputs, drawings, and BOMs stay modular and auditable.
 
@@ -70,7 +70,7 @@ sort: name
 empty: "No ElectricalComponent ratings defined."
 ```
 
-> **Authoring guidance:** Reference controlled schematic drawing numbers, PCB layout revisions, Gerber/ODB++ packages, and component derating/worst-case circuit analysis (WCCA) files in the DMR.
+> **Authoring guidance:** Reference controlled schematic drawing numbers, PCB layout revisions, Gerber/ODB++ packages, and component derating/worst-case circuit analysis (WCCA) files in the medical device file (ISO 13485 §4.2.3).
 
 ---
 
@@ -174,11 +174,11 @@ empty: "No hardware ports defined."
 
 ---
 
-## 8. Hardware Design Output & Verification Criteria (21 CFR 820.30(d))
+## 8. Hardware Design Output & Verification Criteria (ISO 13485 §7.3.4)
 
 - [ ] All hardware design outputs (schematics, PCB layout, CAD drawings, BOM, approved vendor list) are under configuration control.
 - [ ] Every component traces to *HRS* requirements and allocated risk control measures.
-- [ ] Single-fault safety (IEC 60601-1 §4.7), electrical isolation (§8), mechanical safety (§9), thermal limits (§11), and EMC (§7 of IEC 60601-1-2) margins are analyzed and verifiable.
+- [ ] Single-fault safety (IEC 60601-1 §4.7), electrical isolation (§8), mechanical safety (§9), thermal limits (§11), and EMC (§7 and §8 of IEC 60601-1-2) margins are analyzed and verifiable.
 - [ ] Patient-contacting materials are identified for biocompatibility evaluation.
 - [ ] Critical-to-quality (CTQ) tolerances and incoming inspection criteria are defined for design transfer.
 

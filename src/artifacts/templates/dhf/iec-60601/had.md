@@ -3,7 +3,7 @@ id: had
 title: Hardware Architecture Description
 category: Architecture & Design
 standard: IEC 60601-1:2005+AMD1:2012+AMD2:2020
-clauses: ["4.2", "8", "9", "11", "15", "IEC 60601-1-2:2014+AMD1:2020 §7", "ISO/IEC/IEEE 42010:2022 §5", "21 CFR 820.30(d)"]
+clauses: ["4.2", "8", "9", "11", "15", "IEC 60601-1-2:2014+AMD1:2020 §7", "IEC 60601-1-2:2014+AMD1:2020 §8", "ISO/IEC/IEEE 42010:2022 §5", "21 CFR 820.10(c)", "ISO 13485:2016 §7.3.4"]
 required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]
 ---
 
@@ -15,7 +15,7 @@ required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]
 
 ## 1. Purpose and Document Scope
 
-This Hardware Architecture Description (HAD) defines the top-level physical, electrical, electronic, and mechanical architecture of **{{project.product}}** in accordance with IEC 60601-1, IEC 60601-1-2, ISO/IEC/IEEE 42010:2022, and 21 CFR 820.30(d).
+This Hardware Architecture Description (HAD) defines the top-level physical, electrical, electronic, and mechanical architecture of **{{project.product}}** in accordance with IEC 60601-1, IEC 60601-1-2, ISO/IEC/IEEE 42010:2022, and ISO 13485:2016 §7.3.4 (required by 21 CFR 820.10(c)).
 
 ### 1.1 What Belongs in This Document
 - Top-level hardware systems, assemblies, and major hardware subsystems.

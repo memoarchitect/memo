@@ -3,7 +3,7 @@ id: sos-arch
 title: System-of-Systems Architecture Description
 category: Architecture & Design
 standard: ISO/IEC/IEEE 42010:2022
-clauses: ["5", "6", "21 CFR 820.30(d)", "EU MDR Annex II §1.1"]
+clauses: ["5", "6", "21 CFR 820.10(c)", "ISO 13485:2016 §7.3.4", "EU MDR Annex II §1.1"]
 required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]
 ---
 
@@ -15,7 +15,7 @@ required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]
 
 ## 1. Purpose and Document Scope
 
-This System-of-Systems (SoS) Architecture Description defines the multi-system operational ecosystem in which **{{project.product}}** participates, in accordance with ISO/IEC/IEEE 42010:2022, 21 CFR 820.30(d), and EU MDR Annex II.
+This System-of-Systems (SoS) Architecture Description defines the multi-system operational ecosystem in which **{{project.product}}** participates, in accordance with ISO/IEC/IEEE 42010:2022, ISO 13485:2016 §7.3.4 (required by 21 CFR 820.10(c)), and EU MDR Annex II.
 
 ### 1.1 What Belongs in This Document
 - The overall System-of-Systems boundary, constituent systems (medical devices, hospital IT/EHR, cloud services, external accessories), and ownership boundaries.
