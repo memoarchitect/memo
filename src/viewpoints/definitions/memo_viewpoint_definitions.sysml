@@ -244,6 +244,33 @@ package memo_viewpoints_definitions {
         ref part :>> subjectElement : MemoPart[1];
     }
 
+    /**
+     * A system or part opened level by level: the parts it holds, their ports
+     * and connections, and the way down into each part. The levels follow
+     * containment and `RealizedBy`, so a system leads to the hardware and
+     * software that realize it.
+     *
+     * The view states the part and, when wanted, one structure. The drawing is
+     * worked out from the model each time, so the view exposes nothing else
+     * and keeps no layout. Use `MemoInternalBlockView` for a drawing that is
+     * arranged by hand.
+     */
+    view def MemoNestedSystemView :> MemoDiagramView {
+        @MemoIdentity { :>> label = "Nested System view"; }
+        attribute :>> diagramKind = MemoDiagramKind::internalBlock;
+        attribute :>> viewKind = DiagramViewKind::interconnection;
+        attribute :>> presentationKind = PresentationKind::internalDiagram;
+        /**
+         * The system or part at the top. Every nested system view has exactly
+         * one: `ref :>> subjectElement = pump;`. To start at a part
+         * definition, expose that definition and nothing beside it
+         * (CR-ONT-150).
+         */
+        ref part :>> subjectElement : MemoPart[1];
+        /** The one structure to show. All of them when unstated. */
+        attribute nestedStructure : NestedStructureKind[0..1];
+    }
+
     view def MemoContextView :> MemoDiagramView {
         @MemoIdentity { :>> label = "Context view"; }
         attribute :>> diagramKind = MemoDiagramKind::'context';

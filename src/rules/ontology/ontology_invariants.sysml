@@ -1123,7 +1123,7 @@ package memo_rules_ontology {
     // second link. A view that states none and exposes one part, with or without
     // that part's contents, is linked to that part. A part is a usage or a
     // definition. A package is not a link: what it holds changes, and a reader
-    // who opens the part cannot find the diagram. Each of the two rules judges the views whose closest notation
+    // who opens the part cannot find the diagram. Each of these rules judges the views whose closest notation
     // is its `appliesTo`, so a parametric view is judged by neither.
     constraint def InternalBlockViewHasOnePartRule :> MemoConsistencyRule {
         @MemoIdentity { :>> providedId = "CR-ONT-147"; }
@@ -1146,6 +1146,18 @@ package memo_rules_ontology {
         attribute evaluator = "views";
         attribute severity = RuleSeverityKind::warning;
         attribute rationaleText = "A block definition diagram shows what one part is made of. A diagram linked to no part floats: nobody who opens the part finds it. A tree of functions is a functional tree view.";
+        attribute predicateExpression = "linkedToOnePart";
+        constraint { true }
+    }
+    constraint def NestedSystemViewHasOnePartRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-150"; }
+        attribute tailoring = RuleTailoringKind::methodology;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "MemoNestedSystemView";
+        attribute evaluator = "views";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "A nested system view opens one system or part level by level. A view linked to no part has no top level to open, so it draws nothing.";
         attribute predicateExpression = "linkedToOnePart";
         constraint { true }
     }

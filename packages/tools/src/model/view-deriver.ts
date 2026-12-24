@@ -20,6 +20,7 @@ import type { RelationshipDefinitionDTO } from './relationship-legality.js';
 import type { KindRegistry } from './kind-registry.js';
 import { type DiagramNotation, diagramNotation, DiagramKind, CONTEXT_VIEW, ContextSide, resolveViewKind, VIEW_KIND_SHORT_ID_PREFIX, type ViewKind } from './view-kinds.js';
 import { assignSequentialShortIds } from './short-id.js';
+import { blockViewSubject, nestedStructure } from './view-subject.js';
 
 /** Kinds whose instances are treated as model-defined views. */
 function isViewElement(el: MemoElement, kindRegistry?: KindRegistry): boolean {
@@ -826,6 +827,11 @@ export function deriveModelViews(model: MemoModel, kindRegistry?: KindRegistry):
         const subject = attr('subjectElement');
         if (subject) properties.subjectElement = resolveViewReference(subject, model, el.package)?.id ?? subject;
         const notation = diagramNotation(el.kind, kindRegistry);
+        // A nested system view is drawn from its part and its structure alone, so both are resolved here for every canvas.
+        const nested = notation?.diagramType === 'nested' ? blockViewSubject(el, model, kindRegistry) : undefined;
+        const structure = nested && nestedStructure(el, kindRegistry);
+        if (nested && 'part' in nested) properties.subjectElement = nested.part.id;
+        if (structure) properties.nestedStructure = structure;
         if (notation?.diagramKind === DiagramKind.Tree) properties.layoutHint ??= 'tree';
         if (notation?.diagramType === 'general') properties.layoutHint = 'graph';
         const viewKind = viewKindOf(el, kindRegistry);
@@ -852,7 +858,7 @@ export function deriveModelViews(model: MemoModel, kindRegistry?: KindRegistry):
             auto: true,
             description: el.attributes['shortDescription'] || el.doc,
             ...(Object.keys(properties).length > 0 ? { properties } : {}),
-            elementIds: resolveViewElementIds(el, model, kindRegistry),
+            elementIds: nested ? ('part' in nested ? [nested.part.id] : []) : resolveViewElementIds(el, model, kindRegistry),
             relationshipTypes: queryRels,
             // This view's own admitted kinds, not the viewpoint's. A viewpoint
             // accumulates the kinds of every view under it, so an IBD sharing the

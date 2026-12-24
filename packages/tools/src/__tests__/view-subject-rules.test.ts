@@ -1,4 +1,4 @@
-// ─── A block diagram is linked to one part (CR-ONT-147, CR-ONT-148) ─────────────────
+// ─── A block diagram is linked to one part (CR-ONT-147, 148, 150) ────────────
 
 import { describe, expect, it } from 'vitest';
 import type { CompiledConstraint } from '../validator/constraint-eval.js';
@@ -41,6 +41,12 @@ const FIXTURE = `package ${NAME} {
     + view('driveTwoLevels', 'expose drive; attribute depth = 2; ref :>> subjectElement = drive;', 'MemoBlockDefinitionView')
     + view('driveOpened', 'expose drive::**; ref :>> subjectElement = drive;')
     + view('driveAgain', 'expose drive::**; ref :>> subjectElement = drive;')
+    // Nested system views: linked by a definition, linked to none, and one per structure.
+    + view('nestedDefinition', 'expose Drive::**;', 'MemoNestedSystemView')
+    + view('nestedNothing', '', 'MemoNestedSystemView')
+    + view('nestedAll', 'ref :>> subjectElement = supply;', 'MemoNestedSystemView')
+    + view('nestedSoftware', 'ref :>> subjectElement = supply; attribute :>> nestedStructure = NestedStructureKind::software;', 'MemoNestedSystemView')
+    + view('nestedHardware', 'ref :>> subjectElement = supply; attribute :>> nestedStructure = NestedStructureKind::hardware;', 'MemoNestedSystemView')
     + '}\n';
 
 
@@ -54,6 +60,9 @@ for (const { name, flags } of rulesCompilers) {
         }, 240_000);
         it('report a block definition diagram of a package or of an action', () => {
             expect(flagged('CR-ONT-148')).toEqual(['ofAction', 'wholePackage']);
+        }, 240_000);
+        it('report a nested system view that names no part', () => {
+            expect(flagged('CR-ONT-150')).toEqual(['nestedNothing']);
         }, 240_000);
     });
 }

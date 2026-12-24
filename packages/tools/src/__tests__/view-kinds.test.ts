@@ -111,6 +111,26 @@ describe('KK-1: deriveModelViews view kinds', () => {
         expect(deriveModelViews(model, registry).diagrams[0].viewKind).toBe('geometry');
     });
 
+    it('derives a nested system view as its part and the one structure it keeps', () => {
+        const registry = new KindRegistry();
+        registry.registerViewDefinition('MemoNestedSystemView', {}, 'MemoDiagramView');
+        registry.registerViewDefinition('HardwareTour', { nestedStructure: 'NestedStructureKind::hardware' }, 'MemoNestedSystemView');
+        const model = modelOf(
+            el('Kiln', 'System'), el('kiln', 'System'),
+            el('stated', 'MemoNestedSystemView', { subjectElement: 'kiln', nestedStructure: 'NestedStructureKind::software' }),
+            el('exposed', 'HardwareTour', { expose: 'Kiln::**' }),
+            el('floating', 'MemoNestedSystemView'),
+        );
+        const drawn = new Map(deriveModelViews(model, registry).diagrams.map(d => [d.name, d]));
+
+        expect(drawn.get('stated')).toMatchObject({ diagramType: 'nested', viewKind: 'interconnection', elementIds: ['TestViews::kiln'],
+            properties: { subjectElement: 'TestViews::kiln', nestedStructure: 'software' } });
+        expect(drawn.get('exposed')).toMatchObject({ diagramType: 'nested', elementIds: ['TestViews::Kiln'],
+            properties: { subjectElement: 'TestViews::Kiln', nestedStructure: 'hardware' } });
+        expect(drawn.get('floating')).toMatchObject({ diagramType: 'nested', elementIds: [] });
+        expect(drawn.get('floating')?.properties?.subjectElement).toBeUndefined();
+    });
+
     it.runIf(compilerConfigured && examplesPresent)('derives the shipped UI screen-region views as geometry', async () => {
         const project = await compiledExample('ui-screen-regions');
         const diagrams = deriveModelViews(project.model, project.registries?.kindRegistry).diagrams;

@@ -176,3 +176,9 @@ See [The part a block diagram belongs to](../reference/areas/viewpoints.md#the-p
 ## A part is declared once
 
 `CR-ONT-149`, a warning, finds the same part declared twice: two parts with one name and one type, in the same whole or with one of them in none. Usages of one shared definition, parts that a relationship joins, and parts in different wholes are not reported.
+
+## Nested system view
+
+`MemoNestedSystemView` opens one system or part level by level, down through the hardware and software that realize it. It states the part in `subjectElement` and, when wanted, one structure in `nestedStructure`: logical, hardware or software. The drawing is worked out from the model, so it has no layout to save. `CR-ONT-150` warns when the view is linked to no single part.
+
+See [A nested system view](../reference/areas/viewpoints.md#a-nested-system-view).

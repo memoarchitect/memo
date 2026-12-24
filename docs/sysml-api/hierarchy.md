@@ -439,6 +439,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`ModelConstraintHoldsRule`](rules/quantitative/quantitative_rules.md#modelconstraintholdsrule) |
 | Foundations: Rules | [`ModelDeclaresSystemRule`](rules/ontology/ontology_invariants.md#modeldeclaressystemrule) |
 | Foundations: Rules | [`NestedPartConnectedRule`](rules/ontology/ontology_invariants.md#nestedpartconnectedrule) |
+| Foundations: Rules | [`NestedSystemViewHasOnePartRule`](rules/ontology/ontology_invariants.md#nestedsystemviewhasonepartrule) |
 | Foundations: Rules | [`OperationalWorkflowRefinesAClinicalStepRule`](rules/ontology/ontology_invariants.md#operationalworkflowrefinesaclinicalsteprule) |
 | Foundations: Rules | [`PartIsDeclaredOnceRule`](rules/ontology/ontology_invariants.md#partisdeclaredoncerule) |
 | Foundations: Rules | [`PatientContactCharacterizedRule`](rules/ontology/ontology_invariants.md#patientcontactcharacterizedrule) |
@@ -548,6 +549,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Viewpoints | [`MemoGeneralView`](viewpoints/definitions/memo_viewpoint_definitions.md#memogeneralview) |
 | Foundations: Viewpoints | [`MemoGridView`](viewpoints/definitions/memo_viewpoint_definitions.md#memogridview) |
 | Foundations: Viewpoints | [`MemoInternalBlockView`](viewpoints/definitions/memo_viewpoint_definitions.md#memointernalblockview) |
+| Foundations: Viewpoints | [`MemoNestedSystemView`](viewpoints/definitions/memo_viewpoint_definitions.md#memonestedsystemview) |
 | Foundations: Viewpoints | [`MemoScreenLayoutView`](viewpoints/ui_layout/views/screen_layout_view/screen_layout_view.md#memoscreenlayoutview) |
 | Foundations: Viewpoints | [`MemoSequenceView`](viewpoints/definitions/memo_viewpoint_definitions.md#memosequenceview) |
 | Foundations: Viewpoints | [`MemoStateTransitionView`](viewpoints/definitions/memo_viewpoint_definitions.md#memostatetransitionview) |

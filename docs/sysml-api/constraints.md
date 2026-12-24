@@ -122,6 +122,7 @@ SysML `constraint def` declarations in the base ontology and optional extensions
 | [`ModelConstraintHoldsRule`](rules/quantitative/quantitative_rules.md#modelconstraintholdsrule) | Constraint that checks model constraint holds rule. | `constraint def` |
 | [`ModelDeclaresSystemRule`](rules/ontology/ontology_invariants.md#modeldeclaressystemrule) | Constraint that checks model declares system rule. | `constraint def` |
 | [`NestedPartConnectedRule`](rules/ontology/ontology_invariants.md#nestedpartconnectedrule) | Constraint that checks nested part connected rule. | `constraint def` |
+| [`NestedSystemViewHasOnePartRule`](rules/ontology/ontology_invariants.md#nestedsystemviewhasonepartrule) | Constraint that checks nested system view has one part rule. | `constraint def` |
 | [`OperationalWorkflowRefinesAClinicalStepRule`](rules/ontology/ontology_invariants.md#operationalworkflowrefinesaclinicalsteprule) | Constraint that checks operational workflow refines aclinical step rule. | `constraint def` |
 | [`PartIsDeclaredOnceRule`](rules/ontology/ontology_invariants.md#partisdeclaredoncerule) | Two parts with one name and one type are the same part declared twice when they sit in the same whole, or when one of them sits in none.… | `constraint def` |
 | [`PatientContactCharacterizedRule`](rules/ontology/ontology_invariants.md#patientcontactcharacterizedrule) | Constraint that checks patient contact characterized rule. | `constraint def` |

@@ -60,6 +60,7 @@ Core · [Read the guide](../../../reference/areas/core.md)
 - [`AssetKind`](#assetkind)
 - [`SecurityNeedKind`](#securityneedkind)
 - [`ViewOutputKind`](#viewoutputkind)
+- [`NestedStructureKind`](#nestedstructurekind)
 - [`MemoDiagramKind`](#memodiagramkind)
 - [`PresentationKind`](#presentationkind)
 - [`DeploymentKind`](#deploymentkind)
@@ -1621,6 +1622,32 @@ enum def ViewOutputKind
 
 
 
+## NestedStructureKind
+
+Which parts a nested system view keeps, with the parts that lead down to them. A view that states none keeps all three.
+
+
+
+```sysml
+enum def NestedStructureKind
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `enum def` |
+| Abstract | No |
+| Specializes | — |
+
+### Allowed values
+
+- `logical`
+- `hardware`
+- `software`
+
+
+
+
+
 ## MemoDiagramKind
 
 The drawing family is independent of the standard SysML view kind.
@@ -3029,6 +3056,17 @@ Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enum
             enum documentSection;
             enum dashboard;
         }
+        // Which parts a nested system view keeps, with the parts that lead down to
+        // them. A view that states none keeps all three.
+        enum def NestedStructureKind {
+            // `LogicalComponent` and its specializations.
+            enum logical;
+            // `PhysicalElement` and its specializations.
+            enum hardware;
+            // `SoftwareElement` and its specializations.
+            enum software;
+        }
+
         // The drawing family is independent of the standard SysML view kind.
         enum def MemoDiagramKind {
             enum 'context';

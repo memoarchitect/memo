@@ -548,6 +548,17 @@ package memo_core_enumerations {
         enum documentSection;
         enum dashboard;
     }
+    // Which parts a nested system view keeps, with the parts that lead down to
+    // them. A view that states none keeps all three.
+    enum def NestedStructureKind {
+        // `LogicalComponent` and its specializations.
+        enum logical;
+        // `PhysicalElement` and its specializations.
+        enum hardware;
+        // `SoftwareElement` and its specializations.
+        enum software;
+    }
+
     // The drawing family is independent of the standard SysML view kind.
     enum def MemoDiagramKind {
         enum 'context';

@@ -56,6 +56,7 @@ Tools accepts. A project can specialize a definition and inherit its rules.
 | Activity | `MemoActionFlowView`, `MemoOperationalFlowView`, `MemoFunctionalFlowView` | Actions or functions in execution order |
 | Tree | `MemoBlockDefinitionView`, `MemoFunctionalTreeView`, `MemoPackageView` | A hierarchy of parts, functions or packages |
 | Internal block | `MemoInternalBlockView`, `MemoParametricView` | Internal parts, ports, connections or bindings |
+| Internal block | `MemoNestedSystemView` | One system or part, opened level by level |
 | General | `MemoGeneralView` | A free-form graph of selected elements and relationships |
 | Sequence | `MemoSequenceView` | Ordered interactions between lifelines |
 | State machine | `MemoStateTransitionView` | States and their transitions |
@@ -141,10 +142,53 @@ A package is not a link: `expose plant::*;` alone does not say which part the di
 | --- | --- |
 | `CR-ONT-147` | an internal block diagram linked to no single part |
 | `CR-ONT-148` | a block definition diagram linked to no single part |
+| `CR-ONT-150` | a nested system view linked to no single part |
 
 One part can have many diagrams, and a diagram can show content that a bigger diagram also shows.
 
 A methodology can change the severity of these rules or disable them.
+
+### A nested system view
+
+A nested system view opens one system or part level by level. Each level shows the parts
+inside, their ports and connections, and the way down into each part. The levels follow
+containment and `RealizedBy`, so a system leads to the hardware and software that realize it.
+
+Write the part and the viewpoint. The view needs nothing else:
+
+```sysml
+view kilnNested : MemoNestedSystemView {
+    ref :>> subjectElement = kiln;
+    ref :>> viewpointDefinition = logicalArchitectureViewpoint;
+}
+```
+
+To show one structure alone, add `nestedStructure`. The parts that lead down to it stay, so
+the hardware of a system is still reached from the system:
+
+```sysml
+attribute :>> nestedStructure = NestedStructureKind::hardware;
+```
+
+| Value | Shows |
+| --- | --- |
+| not stated | every structure |
+| `logical` | logical components |
+| `hardware` | physical elements |
+| `software` | software elements |
+
+To start at a part definition, expose that definition and leave `subjectElement` out:
+
+```sysml
+view driveNested : MemoNestedSystemView {
+    expose DrillDrive::**;
+    ref :>> viewpointDefinition = logicalArchitectureViewpoint;
+}
+```
+
+The drawing is worked out from the model each time, so a part added to the system appears
+without a change to the view, and there is no layout to save. Use `MemoInternalBlockView`
+for one level that you arrange by hand.
 
 ### Migrating an existing diagram
 

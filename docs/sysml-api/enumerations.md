@@ -168,6 +168,7 @@ SysML `enum def` declarations in the base ontology and optional extensions.
 | [`MessageKind`](core/enumerations/memo_enumerations.md#messagekind) | Controlled values for message: `synchronous`, `asynchronous`, `reply`, `create`, `destroy`, `timeout`. | `enum def` |
 | [`MethodAxisKind`](core/enumerations/memo_enumerations.md#methodaxiskind) | The two sides of the method map: the architecture, from intent to realization, and the assurance disciplines that work across every layer of it. | `enum def` |
 | [`MethodLevelKind`](core/enumerations/memo_enumerations.md#methodlevelkind) | The level a method step is worked at: the system of systems, or one system. | `enum def` |
+| [`NestedStructureKind`](core/enumerations/memo_enumerations.md#nestedstructurekind) | Which parts a nested system view keeps, with the parts that lead down to them. A view that states none keeps all three. | `enum def` |
 | [`NotificationPriorityKind`](core/enumerations/memo_enumerations.md#notificationprioritykind) | Notification/alarm priority as used by source requirement documents (e.g. CriSys GPCA REQ 59 action table: High/Med/Low). | `enum def` |
 | [`ObligationKind`](core/enumerations/memo_enumerations.md#obligationkind) | Controlled values for obligation: `shall`, `should`, `will`. | `enum def` |
 | [`OperationalEntityKind`](core/enumerations/memo_enumerations.md#operationalentitykind) | Controlled values for operational entity: `human`, `externalSystem`, `environmentalEntity`, `regulatoryBody`, `organization`, `device`, `informationArtifact`. | `enum def` |

@@ -77,6 +77,7 @@ Rules · [Read the guide](../../../reference/areas/rules.md)
 - [`ViewTracesToViewpointRule`](#viewtracestoviewpointrule)
 - [`InternalBlockViewHasOnePartRule`](#internalblockviewhasonepartrule)
 - [`BlockDefinitionViewHasOnePartRule`](#blockdefinitionviewhasonepartrule)
+- [`NestedSystemViewHasOnePartRule`](#nestedsystemviewhasonepartrule)
 - [`PartIsDeclaredOnceRule`](#partisdeclaredoncerule)
 - [`UseCaseSubjectIsAtALevelRule`](#usecasesubjectisatalevelrule)
 - [`LevelOneStepCarriesNoSuccessProbabilityRule`](#levelonestepcarriesnosuccessprobabilityrule)
@@ -2942,6 +2943,47 @@ constraint def BlockDefinitionViewHasOnePartRule :> MemoConsistencyRule
 
 
 
+## NestedSystemViewHasOnePartRule
+
+Constraint that checks nested system view has one part rule.
+
+
+
+```sysml
+constraint def NestedSystemViewHasOnePartRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::methodology` | [`NestedSystemViewHasOnePartRule`](ontology_invariants.md#nestedsystemviewhasonepartrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`NestedSystemViewHasOnePartRule`](ontology_invariants.md#nestedsystemviewhasonepartrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`NestedSystemViewHasOnePartRule`](ontology_invariants.md#nestedsystemviewhasonepartrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"MemoNestedSystemView"` | [`NestedSystemViewHasOnePartRule`](ontology_invariants.md#nestedsystemviewhasonepartrule) |
+| `evaluator` | attribute | `inferred by SysML` | `1` | `"views"` | [`NestedSystemViewHasOnePartRule`](ontology_invariants.md#nestedsystemviewhasonepartrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`NestedSystemViewHasOnePartRule`](ontology_invariants.md#nestedsystemviewhasonepartrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A nested system view opens one system or part level by level. A view linked to no part has no top level to open, so it draws nothing."` | [`NestedSystemViewHasOnePartRule`](ontology_invariants.md#nestedsystemviewhasonepartrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"linkedToOnePart"` | [`NestedSystemViewHasOnePartRule`](ontology_invariants.md#nestedsystemviewhasonepartrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
 ## PartIsDeclaredOnceRule
 
 Two parts with one name and one type are the same part declared twice when they sit in the same whole, or when one of them sits in none.…
@@ -5176,7 +5218,7 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
         // second link. A view that states none and exposes one part, with or without
         // that part's contents, is linked to that part. A part is a usage or a
         // definition. A package is not a link: what it holds changes, and a reader
-        // who opens the part cannot find the diagram. Each of the two rules judges the views whose closest notation
+        // who opens the part cannot find the diagram. Each of these rules judges the views whose closest notation
         // is its `appliesTo`, so a parametric view is judged by neither.
         constraint def InternalBlockViewHasOnePartRule :> MemoConsistencyRule {
             @MemoIdentity { :>> providedId = "CR-ONT-147"; }
@@ -5199,6 +5241,18 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute evaluator = "views";
             attribute severity = RuleSeverityKind::warning;
             attribute rationaleText = "A block definition diagram shows what one part is made of. A diagram linked to no part floats: nobody who opens the part finds it. A tree of functions is a functional tree view.";
+            attribute predicateExpression = "linkedToOnePart";
+            constraint { true }
+        }
+        constraint def NestedSystemViewHasOnePartRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-150"; }
+            attribute tailoring = RuleTailoringKind::methodology;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "MemoNestedSystemView";
+            attribute evaluator = "views";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A nested system view opens one system or part level by level. A view linked to no part has no top level to open, so it draws nothing.";
             attribute predicateExpression = "linkedToOnePart";
             constraint { true }
         }

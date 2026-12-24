@@ -481,6 +481,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`MemoLegendSwatch`](viewpoints/definitions/memo_viewpoint_definitions.md#memolegendswatch) | A legend maps values of one attribute or enumeration to colours. A view selects one legend to define how those colours are interpreted. Each MemoLegendSwatch records a value, label and colour within that key. The name avoids the reserved SysML keyword entry. | `part def` |
 | [`MemoMatrixAxis`](viewpoints/matrix/memo_matrix_views.md#memomatrixaxis) | Memo matrix axis definition specializing `ViewSelectionQuery`. | `part def` |
 | [`MemoMatrixGroup`](viewpoints/matrix/memo_matrix_views.md#memomatrixgroup) | Memo matrix group definition specializing `MemoPart`. | `part def` |
+| [`MemoNestedSystemView`](viewpoints/definitions/memo_viewpoint_definitions.md#memonestedsystemview) | Memo nested system view definition specializing `MemoDiagramView`. | `view def` |
 | [`MemoOperationalFlowView`](viewpoints/definitions/memo_viewpoint_definitions.md#memooperationalflowview) | Memo operational flow view definition specializing `MemoActivityView`. | `view def` |
 | [`MemoPackageView`](viewpoints/definitions/memo_viewpoint_definitions.md#memopackageview) | Memo package view definition specializing `MemoTreeView`. | `view def` |
 | [`MemoParametricView`](viewpoints/definitions/memo_viewpoint_definitions.md#memoparametricview) | Memo parametric view definition specializing `MemoInternalBlockView`. | `view def` |

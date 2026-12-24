@@ -19,6 +19,7 @@ Viewpoints · [Read the guide](../../../reference/areas/viewpoints.md)
 - [`MemoTreeView`](#memotreeview)
 - [`MemoActivityView`](#memoactivityview)
 - [`MemoInternalBlockView`](#memointernalblockview)
+- [`MemoNestedSystemView`](#memonestedsystemview)
 - [`MemoContextView`](#memocontextview)
 - [`MemoBlockDefinitionView`](#memoblockdefinitionview)
 - [`MemoFunctionalTreeView`](#memofunctionaltreeview)
@@ -643,6 +644,70 @@ view def MemoInternalBlockView :> MemoDiagramView
 | `viewKind` | attribute | [`DiagramViewKind`](../../core/enumerations/memo_enumerations.md#diagramviewkind) | `1` | `DiagramViewKind::interconnection` | [`MemoInternalBlockView`](memo_viewpoint_definitions.md#memointernalblockview) |
 | `presentationKind` | attribute | [`PresentationKind`](../../core/enumerations/memo_enumerations.md#presentationkind) | `*` | `PresentationKind::internalDiagram` | [`MemoInternalBlockView`](memo_viewpoint_definitions.md#memointernalblockview) |
 | `subjectElement` | ref part | [`MemoPart`](../../core/common/memo_common.md#memopart) | `1` | — | [`MemoInternalBlockView`](memo_viewpoint_definitions.md#memointernalblockview) |
+
+### Inherited MEMO features
+
+??? info "Show 27 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `outputKind` | attribute | [`ViewOutputKind`](../../core/enumerations/memo_enumerations.md#viewoutputkind) | `*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `filterExpression` | attribute | `String` | `1` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `queryDescription` | attribute | `String` | `1` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `dataSourceDescription` | attribute | `String` | `1` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `autoPopulate` | attribute | `Boolean` | `1` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `viewpointDefinition` | ref | [`MemoViewpoint`](memo_viewpoint_definitions.md#memoviewpoint) | `1..*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `group` | attribute | `String` | `1` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `exposesElement` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `exposesRelationship` | ref | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) | `*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `selectionQuery` | part | [`ViewSelectionQuery`](memo_viewpoint_definitions.md#viewselectionquery) | `*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `layoutHint` | attribute | `String` | `1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `styleHint` | attribute | `String` | `1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `legend` | ref | [`MemoLegend`](memo_viewpoint_definitions.md#memolegend) | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `portDisplay` | attribute | [`PortDisplayKind`](../../core/enumerations/memo_enumerations.md#portdisplaykind) | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `connectionDisplay` | attribute | [`ConnectionDisplayKind`](../../core/enumerations/memo_enumerations.md#connectiondisplaykind) | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `showPortText` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `showConnectionText` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+
+
+
+## MemoNestedSystemView
+
+Memo nested system view definition specializing `MemoDiagramView`.
+
+
+
+```sysml
+view def MemoNestedSystemView :> MemoDiagramView
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `view def` |
+| Abstract | No |
+| Specializes | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `diagramKind` | attribute | [`MemoDiagramKind`](../../core/enumerations/memo_enumerations.md#memodiagramkind) | `0..1` | `MemoDiagramKind::internalBlock` | [`MemoNestedSystemView`](memo_viewpoint_definitions.md#memonestedsystemview) |
+| `viewKind` | attribute | [`DiagramViewKind`](../../core/enumerations/memo_enumerations.md#diagramviewkind) | `1` | `DiagramViewKind::interconnection` | [`MemoNestedSystemView`](memo_viewpoint_definitions.md#memonestedsystemview) |
+| `presentationKind` | attribute | [`PresentationKind`](../../core/enumerations/memo_enumerations.md#presentationkind) | `*` | `PresentationKind::internalDiagram` | [`MemoNestedSystemView`](memo_viewpoint_definitions.md#memonestedsystemview) |
+| `subjectElement` | ref part | [`MemoPart`](../../core/common/memo_common.md#memopart) | `1` | — | [`MemoNestedSystemView`](memo_viewpoint_definitions.md#memonestedsystemview) |
+| `nestedStructure` | attribute | [`NestedStructureKind`](../../core/enumerations/memo_enumerations.md#nestedstructurekind) | `0..1` | — | [`MemoNestedSystemView`](memo_viewpoint_definitions.md#memonestedsystemview) |
 
 ### Inherited MEMO features
 
@@ -2310,6 +2375,33 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
              * nothing beside it is read as a diagram of that part (CR-ONT-147).
              */
             ref part :>> subjectElement : MemoPart[1];
+        }
+
+        /**
+         * A system or part opened level by level: the parts it holds, their ports
+         * and connections, and the way down into each part. The levels follow
+         * containment and `RealizedBy`, so a system leads to the hardware and
+         * software that realize it.
+         *
+         * The view states the part and, when wanted, one structure. The drawing is
+         * worked out from the model each time, so the view exposes nothing else
+         * and keeps no layout. Use `MemoInternalBlockView` for a drawing that is
+         * arranged by hand.
+         */
+        view def MemoNestedSystemView :> MemoDiagramView {
+            @MemoIdentity { :>> label = "Nested System view"; }
+            attribute :>> diagramKind = MemoDiagramKind::internalBlock;
+            attribute :>> viewKind = DiagramViewKind::interconnection;
+            attribute :>> presentationKind = PresentationKind::internalDiagram;
+            /**
+             * The system or part at the top. Every nested system view has exactly
+             * one: `ref :>> subjectElement = pump;`. To start at a part
+             * definition, expose that definition and nothing beside it
+             * (CR-ONT-150).
+             */
+            ref part :>> subjectElement : MemoPart[1];
+            /** The one structure to show. All of them when unstated. */
+            attribute nestedStructure : NestedStructureKind[0..1];
         }
 
         view def MemoContextView :> MemoDiagramView {

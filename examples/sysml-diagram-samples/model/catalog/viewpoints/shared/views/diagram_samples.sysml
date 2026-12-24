@@ -74,6 +74,7 @@ package diagram_samples {
     private import memo_examples_sysml_diagram_samples_samples_containment_view::controlCabinet;
     private import memo_examples_sysml_diagram_samples_samples_containment_view::greenhouse;
     private import memo_examples_sysml_diagram_samples_samples_containment_view::growingArea;
+    private import memo_examples_sysml_diagram_samples_samples_nested_system_view::kiln;
     private import memo_examples_sysml_diagram_samples_samples_parametric_view::leakGuard;
     private import memo_examples_sysml_diagram_samples_samples_activity_lanes_view::checker;
     private import memo_examples_sysml_diagram_samples_samples_activity_lanes_view::labelPrinter;
@@ -616,6 +617,21 @@ package diagram_samples {
     }
 
     // ─── containment and parametric ──────────────────────────────────────────
+
+    // A nested system view states its part, and one structure when it shows only
+    // that. It exposes nothing else and keeps no layout.
+    view kilnNested : MemoNestedSystemView {
+        @MemoIdentity { :>> shortDescription = "A system opened level by level: its logical parts, and the hardware and software that realize it."; }
+        ref :>> subjectElement = kiln;
+        ref :>> viewpointDefinition = logicalArchitectureViewpoint;
+    }
+
+    view kilnNestedHardware : MemoNestedSystemView {
+        @MemoIdentity { :>> shortDescription = "The same system with its hardware alone."; }
+        ref :>> subjectElement = kiln;
+        attribute :>> nestedStructure = NestedStructureKind::hardware;
+        ref :>> viewpointDefinition = logicalArchitectureViewpoint;
+    }
 
     view greenhouseContainers : MemoContainmentView {
         expose greenhouse::climateController::**;
