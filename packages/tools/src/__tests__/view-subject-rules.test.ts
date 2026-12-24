@@ -1,4 +1,4 @@
-// ─── A block diagram is linked to one part (CR-ONT-147, 148, 150) ────────────
+// ─── A block diagram is linked to one part, a behavior tree view to one tree (CR-ONT-147, 148, 150, 151) ───
 
 import { describe, expect, it } from 'vitest';
 import type { CompiledConstraint } from '../validator/constraint-eval.js';
@@ -22,6 +22,8 @@ const FIXTURE = `package ${NAME} {
     part load : LogicalComponent;
     part lamp : LogicalComponent;
     action spin : SystemFunction;
+    action def Recover :> BehaviorTree { action retry : BehaviorTreeActionNode; }
+    part planner : LogicalComponent { action recover : BehaviorTree { action wait : BehaviorTreeActionNode; } action again : Recover; }
 `
     // Linked: stated (a nested part, a wider selection), or the one part exposed.
     + view('statedNested', 'expose drive::**; ref :>> subjectElement = drive.gearbox;')
@@ -47,6 +49,12 @@ const FIXTURE = `package ${NAME} {
     + view('nestedAll', 'ref :>> subjectElement = supply;', 'MemoNestedSystemView')
     + view('nestedSoftware', 'ref :>> subjectElement = supply; attribute :>> nestedStructure = NestedStructureKind::software;', 'MemoNestedSystemView')
     + view('nestedHardware', 'ref :>> subjectElement = supply; attribute :>> nestedStructure = NestedStructureKind::hardware;', 'MemoNestedSystemView')
+    // Behavior tree views: of a tree in a component, of a tree a project definition types, of a definition, and of none.
+    + view('treeStated', 'ref :>> subjectElement = planner.recover;', 'MemoBehaviorTreeView')
+    + view('treeTyped', 'ref :>> subjectElement = planner.again;', 'MemoBehaviorTreeView')
+    + view('treeDefinition', 'expose Recover::**;', 'MemoBehaviorTreeView')
+    + view('treeNothing', '', 'MemoBehaviorTreeView')
+    + view('treeOfFunction', 'ref :>> subjectElement = spin;', 'MemoBehaviorTreeView')
     + '}\n';
 
 
@@ -63,6 +71,9 @@ for (const { name, flags } of rulesCompilers) {
         }, 240_000);
         it('report a nested system view that names no part', () => {
             expect(flagged('CR-ONT-150')).toEqual(['nestedNothing']);
+        }, 240_000);
+        it('report a behavior tree view that names no tree', () => {
+            expect(flagged('CR-ONT-151')).toEqual(['treeNothing', 'treeOfFunction']);
         }, 240_000);
     });
 }

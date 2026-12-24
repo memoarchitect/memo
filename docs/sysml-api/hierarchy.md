@@ -372,6 +372,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`ApiCallTracedRule`](rules/closure/closure_rules.md#apicalltracedrule) |
 | Foundations: Rules | [`AssetThreatLinkRule`](rules/closure/closure_rules.md#assetthreatlinkrule) |
 | Foundations: Rules | [`BehaviorTreeChildrenRule`](rules/ontology/ontology_invariants.md#behaviortreechildrenrule) |
+| Foundations: Rules | [`BehaviorTreeViewHasOneTreeRule`](rules/ontology/ontology_invariants.md#behaviortreeviewhasonetreerule) |
 | Foundations: Rules | [`BenefitRiskWeighedRule`](rules/closure/closure_rules.md#benefitriskweighedrule) |
 | Foundations: Rules | [`BindingEndsAgreeInDirectionRule`](rules/ontology/ontology_invariants.md#bindingendsagreeindirectionrule) |
 | Foundations: Rules | [`BindsToInterfaceEndKindRule`](rules/ontology/ontology_invariants.md#bindstointerfaceendkindrule) |
@@ -542,6 +543,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Layer or area | Direct specialization |
 | --- | --- |
 | Foundations: Viewpoints | [`MemoActivityView`](viewpoints/definitions/memo_viewpoint_definitions.md#memoactivityview) |
+| Foundations: Viewpoints | [`MemoBehaviorTreeView`](viewpoints/definitions/memo_viewpoint_definitions.md#memobehaviortreeview) |
 | Foundations: Viewpoints | [`MemoBrowserView`](viewpoints/definitions/memo_viewpoint_definitions.md#memobrowserview) |
 | Foundations: Viewpoints | [`MemoContainmentView`](viewpoints/definitions/memo_viewpoint_definitions.md#memocontainmentview) |
 | Foundations: Viewpoints | [`MemoContextView`](viewpoints/definitions/memo_viewpoint_definitions.md#memocontextview) |

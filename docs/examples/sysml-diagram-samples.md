@@ -40,6 +40,7 @@ the SysML presentation for each sample.
 | `threat_model_view.sysml` | `threat-model` | general | An asset, its entry point, the threat, the attacker, the weakness and the mitigation (`updateThreatModel`). |
 | `trace_view.sysml` | `grid`, `trace`, `alloc` | grid | A plain grid (`requirementGrid`), a requirements trace (`fanRequirementsTrace`), an allocation table (`fanAllocation`), a traceability matrix (`fanVerificationMatrix`) and a dependency matrix (`fanDependencyMatrix`). |
 | `screen_view.sysml` | `geometry` | geometry | A captured screen with its regions drawn over it, one of which opens another screen (`timerScreenLayout`). |
+| `behavior_tree_view.sysml` | `btree` | general | A behavior tree with fallback, retry decorator, sequence, blackboard bindings, invoked functions and a subtree (`returnToDockBT`, `callForHelpBT`). |
 
 ## Read an IBD as a connected structure
 

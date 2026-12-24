@@ -55,6 +55,7 @@ Tools accepts. A project can specialize a definition and inherit its rules.
 | Context | `MemoContextView` | A single system of interest and the participants that interact with it |
 | Activity | `MemoActionFlowView`, `MemoOperationalFlowView`, `MemoFunctionalFlowView` | Actions or functions in execution order |
 | Tree | `MemoBlockDefinitionView`, `MemoFunctionalTreeView`, `MemoPackageView` | A hierarchy of parts, functions or packages |
+| Behavior tree | `MemoBehaviorTreeView` | One behavior tree, its nodes in tick order, and the subtrees and functions it invokes |
 | Internal block | `MemoInternalBlockView`, `MemoParametricView` | Internal parts, ports, connections or bindings |
 | Internal block | `MemoNestedSystemView` | One system or part, opened level by level |
 | General | `MemoGeneralView` | A free-form graph of selected elements and relationships |

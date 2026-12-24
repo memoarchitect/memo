@@ -77,6 +77,8 @@ export interface DiagramNotation {
     qualifiedName?: string;
     viewKind: ViewKind;
     diagramKind?: DiagramKind;
+    /** Drawn from the element the view names, each time: the view exposes nothing else and stores no layout. */
+    fromSubject?: boolean;
 }
 
 const builtins = [
@@ -84,7 +86,7 @@ const builtins = [
     { diagramType: 'tree', definition: 'MemoTreeView', viewKind: 'general', diagramKind: DiagramKind.Tree },
     { diagramType: 'act', definition: 'MemoActivityView', viewKind: 'actionflow', diagramKind: DiagramKind.Activity },
     { diagramType: 'ibd', definition: 'MemoInternalBlockView', viewKind: 'interconnection', diagramKind: DiagramKind.InternalBlock },
-    { diagramType: 'nested', definition: 'MemoNestedSystemView', viewKind: 'interconnection', diagramKind: DiagramKind.InternalBlock },
+    { diagramType: 'nested', definition: 'MemoNestedSystemView', viewKind: 'interconnection', diagramKind: DiagramKind.InternalBlock, fromSubject: true },
     { diagramType: 'containment', definition: 'MemoContainmentView', viewKind: 'interconnection', diagramKind: DiagramKind.InternalBlock },
     { diagramType: 'context', definition: 'MemoContextView', viewKind: 'general', diagramKind: DiagramKind.Context },
     { diagramType: 'bdd', definition: 'MemoBlockDefinitionView', viewKind: 'general', diagramKind: DiagramKind.Tree },
@@ -100,6 +102,7 @@ const builtins = [
     { diagramType: 'threat-model', definition: 'MemoThreatModelView', viewKind: 'general', diagramKind: DiagramKind.General },
     { diagramType: 'seq', definition: 'MemoSequenceView', viewKind: 'sequence', diagramKind: DiagramKind.Sequence },
     { diagramType: 'stm', definition: 'MemoStateTransitionView', viewKind: 'statetransition', diagramKind: DiagramKind.StateMachine },
+    { diagramType: 'btree', definition: 'MemoBehaviorTreeView', viewKind: 'general', diagramKind: DiagramKind.Tree, fromSubject: true },
     { diagramType: 'geometry', definition: 'MemoScreenLayoutView', viewKind: 'geometry' },
     { diagramType: 'grid', definition: 'MemoGridView', viewKind: 'grid' },
     { diagramType: 'trace', definition: 'MemoRequirementsTraceView', viewKind: 'grid' },

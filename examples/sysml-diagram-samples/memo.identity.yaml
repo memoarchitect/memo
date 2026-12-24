@@ -207,177 +207,262 @@ elements:
   "diagram_samples::beverageMachineIBD":
     shortId: "MMX-21"
     uuid: "9b04429d-1689-543f-be10-639808c40569"
+    viewShortId: "INT-1"
   "diagram_samples::blockContainment":
     shortId: "MMX-55"
     uuid: "1de0ffe6-5559-5434-8954-11c8494130c8"
+    viewShortId: "GEN-1"
   "diagram_samples::blockDecomposition":
     shortId: "MMX-22"
     uuid: "95eec9ee-6d27-54a0-95fd-30497788a33d"
+    viewShortId: "GEN-2"
   "diagram_samples::blockTable":
     shortId: "MMX-56"
     uuid: "5341bebc-359f-50a8-8b6c-0dc96aa65e7d"
+    viewShortId: "GEN-3"
   "diagram_samples::calibrateDetail":
     shortId: "MMX-49"
     uuid: "c763920a-f517-52f7-856d-5f30fdc3b608"
+    viewShortId: "ACT-1"
+  "diagram_samples::callForHelpBT":
+    shortId: "MMX-105"
+    uuid: "40aab1b3-d94e-5eea-9c6f-f9a855685d5f"
+    viewShortId: "GEN-4"
   "diagram_samples::chargingStationConnectorLegend":
     shortId: "MMX-57"
     uuid: "6f57e5b0-e926-527e-af54-913fcbc26f79"
+    viewShortId: "INT-2"
   "diagram_samples::chargingStationDirect":
     shortId: "MMX-58"
     uuid: "8f49491b-df7a-561c-b7d0-e6712196c30a"
+    viewShortId: "INT-3"
   "diagram_samples::chargingStationIBD":
     shortId: "MMX-59"
     uuid: "28fe552b-838c-59a0-8c66-97512978d442"
+    viewShortId: "INT-4"
   "diagram_samples::chargingStationParts":
     shortId: "MMX-60"
     uuid: "5bd3b3cc-23df-5e36-a200-3786b8e341c4"
+    viewShortId: "INT-5"
   "diagram_samples::chargingStationPorts":
     shortId: "MMX-61"
     uuid: "9e2c72ff-adb5-5361-867e-2666a0a71384"
+    viewShortId: "INT-6"
   "diagram_samples::chargingStationSummary":
     shortId: "MMX-62"
     uuid: "a990b8d2-9f2e-5c60-b248-522dbb453d0b"
+    viewShortId: "INT-7"
   "diagram_samples::clinicalSetupActivity":
     shortId: "MMX-24"
     uuid: "d0acc030-ef99-5cd6-9c85-db68096d5b53"
+    viewShortId: "ACT-2"
   "diagram_samples::customerPurchase":
     shortId: "MMX-63"
     uuid: "20ec0406-c384-5b1a-952d-6377feaa88bd"
+    viewShortId: "ACT-3"
   "diagram_samples::deviceUseCases":
     shortId: "MMX-26"
     uuid: "d30e6814-8618-549e-acaa-1625370837c9"
+    viewShortId: "GEN-5"
   "diagram_samples::doorStateMachine":
     shortId: "MMX-64"
     uuid: "768ace2e-d0ca-5e58-86cc-05cbad93a6d8"
+    viewShortId: "STM-1"
   "diagram_samples::driveOverview":
     shortId: "MMX-50"
     uuid: "084a41da-916d-572e-84af-825fdcc661ea"
+    viewShortId: "INT-8"
   "diagram_samples::failureModeGrid":
     shortId: "MMX-27"
     uuid: "b80be7c3-fb3e-5ffc-a4b9-c54bd417b840"
+    viewShortId: "GRID-1"
   "diagram_samples::fanAllocation":
     shortId: "MMX-65"
     uuid: "e4d04184-a203-5dbe-84a3-6e3ff07c7c44"
+    viewShortId: "GRID-2"
   "diagram_samples::fanDependencyMatrix":
     shortId: "MMX-66"
     uuid: "a5f5a870-5c6d-5e59-9d3a-474eff488690"
+    viewShortId: "GRID-3"
   "diagram_samples::fanDependencyMatrix::fanGroup":
     shortId: "MMX-67"
     uuid: "d5167921-4e0d-5366-93ca-c5c66478c699"
   "diagram_samples::fanRequirementsTrace":
     shortId: "MMX-68"
     uuid: "a37b4a58-44c9-5109-94f2-08ea0ff7d642"
+    viewShortId: "GRID-4"
   "diagram_samples::fanVerificationMatrix":
     shortId: "MMX-69"
     uuid: "b88b5fd0-7785-566f-ba25-5c8b48cfe48b"
+    viewShortId: "GRID-5"
+  "diagram_samples::firingControlIBD":
+    shortId: "MMX-106"
+    uuid: "6d9d9be4-bc79-500a-a188-86109787244a"
+    viewShortId: "INT-9"
   "diagram_samples::functionTree":
     shortId: "MMX-70"
     uuid: "a3e9f477-2c50-5441-b18f-609c70633dc2"
+    viewShortId: "GEN-6"
   "diagram_samples::gearboxInside":
     shortId: "MMX-51"
     uuid: "8b5928a8-013e-5113-8f81-62c0c1bb2b78"
+    viewShortId: "INT-10"
   "diagram_samples::greenhouseArranged":
     shortId: "MMX-71"
     uuid: "363e18d5-f7f9-5a4c-bc96-3120734aa140"
+    viewShortId: "INT-11"
   "diagram_samples::greenhouseContainers":
     shortId: "MMX-72"
     uuid: "5f2ad3b6-e1a4-5607-9824-bf6371785620"
+    viewShortId: "INT-12"
   "diagram_samples::heaterAssemblyIBD":
     shortId: "MMX-29"
     uuid: "5d162475-4af5-59b2-a393-7fa0481b3b6e"
+    viewShortId: "INT-13"
   "diagram_samples::heatingElementIBD":
     shortId: "MMX-30"
     uuid: "4f5e81f9-d47f-5452-8f0a-3a1c4c024448"
+    viewShortId: "INT-14"
   "diagram_samples::hotPlateRisk":
     shortId: "MMX-73"
     uuid: "55f096e3-0e72-5f85-9f98-204fe187d5de"
+    viewShortId: "GEN-7"
   "diagram_samples::infusingSubStates":
     shortId: "MMX-32"
     uuid: "e9404af9-a001-55a6-83b0-355b681c0449"
+    viewShortId: "STM-2"
   "diagram_samples::kettleDefinitions":
     shortId: "MMX-74"
     uuid: "63be296f-ba14-5cea-b6b7-384a684fbcb5"
+    viewShortId: "GEN-8"
   "diagram_samples::kettleOverview":
     shortId: "MMX-75"
     uuid: "3955c5bb-6e2b-5bb5-8b54-5381eb85cf21"
+    viewShortId: "GEN-9"
+  "diagram_samples::kilnIBD":
+    shortId: "MMX-107"
+    uuid: "c2e7edc4-e3cd-507e-a161-0723c11fc6a2"
+    viewShortId: "INT-15"
+  "diagram_samples::kilnIBD::chamberDetail":
+    shortId: "MMX-108"
+    uuid: "7a60eaa7-500c-5f45-aab5-3c6f8a2e3ff0"
+    viewShortId: "INT-19"
+  "diagram_samples::kilnNested":
+    shortId: "MMX-109"
+    uuid: "71e807ba-c45f-5431-a93d-2f46770c21db"
+    viewShortId: "INT-16"
+  "diagram_samples::kilnNestedHardware":
+    shortId: "MMX-110"
+    uuid: "a9499884-7047-5040-9e6d-dc11fae98c1e"
+    viewShortId: "INT-17"
   "diagram_samples::layerPackageTree":
     shortId: "MMX-76"
     uuid: "01801c7b-c3f9-55c8-9b6d-0e12c77c32e1"
+    viewShortId: "GEN-10"
   "diagram_samples::leakGuardBudget":
     shortId: "MMX-77"
     uuid: "039989c5-12b1-54b0-9ccd-d8deaea6bc0d"
+    viewShortId: "INT-18"
   "diagram_samples::libraryUseCases":
     shortId: "MMX-78"
     uuid: "d96611c9-0476-53d9-9732-3a1c1d91799d"
+    viewShortId: "GEN-11"
   "diagram_samples::libraryUseCasesArc":
     shortId: "MMX-79"
     uuid: "9b4318fb-5dda-5d2a-8c53-08b3541eb9a7"
+    viewShortId: "GEN-12"
   "diagram_samples::libraryUseCasesCurved":
     shortId: "MMX-80"
     uuid: "19946a57-b726-5bd0-9623-eb5d368105c5"
+    viewShortId: "GEN-13"
   "diagram_samples::libraryUseCasesOrthogonal":
     shortId: "MMX-81"
     uuid: "82a112b6-d4b1-5527-b5cd-1d9701a3cf3f"
+    viewShortId: "GEN-14"
   "diagram_samples::medicationDeliveryFlow":
     shortId: "MMX-33"
     uuid: "c5fb29bf-fc9c-5cae-8864-720dafcdd40d"
+    viewShortId: "ACT-4"
   "diagram_samples::needsToRequirements":
     shortId: "MMX-34"
     uuid: "bbe12d65-e273-568f-992a-9e2c7bac650c"
+    viewShortId: "GEN-15"
   "diagram_samples::operationalBrowserTree":
     shortId: "MMX-35"
     uuid: "2e2942cd-6ce6-59ef-8794-55525bf5f1a7"
+    viewShortId: "BRW-1"
   "diagram_samples::orderFulfillmentActivity":
     shortId: "MMX-36"
     uuid: "ea444e28-cc50-5e38-91aa-af0e5f5d3253"
+    viewShortId: "ACT-5"
   "diagram_samples::packParcelFlow":
     shortId: "MMX-82"
     uuid: "76351488-0f86-5bed-b023-8def95f57967"
+    viewShortId: "ACT-6"
   "diagram_samples::packParcelTable":
     shortId: "MMX-83"
     uuid: "c50cd40f-1f4d-52d1-8758-b5600e29f1f7"
+    viewShortId: "ACT-7"
   "diagram_samples::partsTree":
     shortId: "MMX-84"
     uuid: "0e7de70f-638c-5eff-9773-6a24465815af"
+    viewShortId: "GEN-16"
   "diagram_samples::processStepsDetail":
     shortId: "MMX-37"
     uuid: "4435b2f8-f8e3-590d-9966-edae94d96784"
+    viewShortId: "ACT-8"
   "diagram_samples::pumpModeStateMachine":
     shortId: "MMX-38"
     uuid: "06a88341-f717-5b9c-a49a-31963c5d1f03"
+    viewShortId: "STM-3"
   "diagram_samples::requirementGrid":
     shortId: "MMX-85"
     uuid: "4ee9eb35-a5eb-56a8-8c32-cccfc54c5cf7"
+    viewShortId: "GRID-6"
+  "diagram_samples::returnToDockBT":
+    shortId: "MMX-111"
+    uuid: "a4dc7e03-a8b3-5fee-8bd0-34f676643311"
+    viewShortId: "GEN-17"
   "diagram_samples::servicingFlow":
     shortId: "MMX-52"
     uuid: "0cab2452-6e1b-5ece-a0b6-aa155f78a51e"
+    viewShortId: "ACT-9"
   "diagram_samples::startInfusionSequence":
     shortId: "MMX-42"
     uuid: "b056c317-6716-5be4-b1b6-364881dc0dd5"
+    viewShortId: "SEQ-1"
   "diagram_samples::systemContextDiagram":
     shortId: "MMX-44"
     uuid: "324d59e9-f170-5d4e-9ded-09b39fbcf675"
+    viewShortId: "GEN-18"
   "diagram_samples::therapySessionFlow":
     shortId: "MMX-45"
     uuid: "e19229d3-036e-5719-b542-806a824f906b"
+    viewShortId: "ACT-10"
   "diagram_samples::threeLayerPackages":
     shortId: "MMX-46"
     uuid: "d4c1fa45-d4f8-5fcd-b176-2c3b39515e3e"
+    viewShortId: "BRW-2"
   "diagram_samples::ticketSequence":
     shortId: "MMX-86"
     uuid: "05521d77-9469-5599-bdf7-fd62ac8290ad"
+    viewShortId: "SEQ-2"
   "diagram_samples::timerScreenLayout":
     shortId: "MMX-87"
     uuid: "c8be4d1b-b04f-5711-8e9e-f3e1e9363700"
+    viewShortId: "GEO-1"
   "diagram_samples::updateThreatModel":
     shortId: "MMX-88"
     uuid: "89bbce6e-bfcb-5f4d-ace2-f0d00ddb6180"
+    viewShortId: "GEN-19"
   "diagram_samples::weatherStationContext":
     shortId: "MMX-89"
     uuid: "1cf0649c-4db8-5dd3-ab80-1ba5ffc01379"
+    viewShortId: "GEN-20"
   "diagram_samples::weatherStationPeople":
     shortId: "PPL-1"
     uuid: "97b75c7d-b668-5fa3-9d41-b83269d7d3ae"
+    viewShortId: "GEN-21"
   "memo_examples_sysml_diagram_samples_project::projectBinding":
     shortId: "PRJ-1"
     uuid: "252c5053-0e68-5faa-a399-8ae269bd8bdd"
@@ -505,6 +590,57 @@ elements:
   "memo_examples_sysml_diagram_samples_samples_activity_lanes_view::packer":
     shortId: "USR-19"
     uuid: "e9685e7b-e3b7-5cf3-afa6-f232c3b35d12"
+  "memo_examples_sysml_diagram_samples_samples_behavior_tree_view::fnDrive":
+    shortId: "SYS-43"
+    uuid: "f61ea406-59c9-5e66-992c-070440778a85"
+  "memo_examples_sysml_diagram_samples_samples_behavior_tree_view::fnPlanRoute":
+    shortId: "SYS-44"
+    uuid: "f4f7ae15-63b5-5fa8-9ed0-26e273968593"
+  "memo_examples_sysml_diagram_samples_samples_behavior_tree_view::fnStop":
+    shortId: "SYS-45"
+    uuid: "f2299083-3bc7-51f4-8a1a-1bf6234a7ca0"
+  "memo_examples_sysml_diagram_samples_samples_behavior_tree_view::robotPlanner":
+    shortId: "LGC-107"
+    uuid: "56dc0e27-15d6-5113-962a-6f192a925d32"
+  "memo_examples_sysml_diagram_samples_samples_behavior_tree_view::robotPlanner::callForHelp":
+    shortId: "BHV-1"
+    uuid: "7b4b141c-0acb-5bf9-8436-189ca2e8e15c"
+  "memo_examples_sysml_diagram_samples_samples_behavior_tree_view::robotPlanner::callForHelp::stopThenCall":
+    shortId: "BHV-2"
+    uuid: "42b0955e-e1be-5c49-96f3-093f946ea453"
+  "memo_examples_sysml_diagram_samples_samples_behavior_tree_view::robotPlanner::callForHelp::stopThenCall::stopWheels":
+    shortId: "BHV-3"
+    uuid: "5d2646c2-b002-561c-bfcc-50b626842b7d"
+  "memo_examples_sysml_diagram_samples_samples_behavior_tree_view::robotPlanner::callForHelp::stopThenCall::waitAMoment":
+    shortId: "BHV-4"
+    uuid: "74b1e3eb-1e8e-5859-ab89-286a6d3ffcde"
+  "memo_examples_sysml_diagram_samples_samples_behavior_tree_view::robotPlanner::callForHelp::stopThenCall::waitAMoment::playSound":
+    shortId: "BHV-5"
+    uuid: "d06e85b0-c229-54cf-9281-bfb8a6407f8d"
+  "memo_examples_sysml_diagram_samples_samples_behavior_tree_view::robotPlanner::returnToDock":
+    shortId: "BHV-6"
+    uuid: "e50d4723-a8eb-5e45-8fa4-e3e1e20cefda"
+  "memo_examples_sysml_diagram_samples_samples_behavior_tree_view::robotPlanner::returnToDock::chooseWay":
+    shortId: "BHV-7"
+    uuid: "b938626a-51a1-5a98-920a-6a6bcf2020b8"
+  "memo_examples_sysml_diagram_samples_samples_behavior_tree_view::robotPlanner::returnToDock::chooseWay::askForHelp":
+    shortId: "BHV-8"
+    uuid: "271ddad9-7f60-5d52-825d-afa9f066a097"
+  "memo_examples_sysml_diagram_samples_samples_behavior_tree_view::robotPlanner::returnToDock::chooseWay::isDocked":
+    shortId: "BHV-9"
+    uuid: "06041c6f-bdc6-5a30-a38b-8338b100abb4"
+  "memo_examples_sysml_diagram_samples_samples_behavior_tree_view::robotPlanner::returnToDock::chooseWay::tryThreeTimes":
+    shortId: "BHV-10"
+    uuid: "05205e15-49a8-57da-9412-f949633ea0a8"
+  "memo_examples_sysml_diagram_samples_samples_behavior_tree_view::robotPlanner::returnToDock::chooseWay::tryThreeTimes::driveHome":
+    shortId: "BHV-11"
+    uuid: "ccad0564-fc1c-5dd7-8708-a82a5e17327a"
+  "memo_examples_sysml_diagram_samples_samples_behavior_tree_view::robotPlanner::returnToDock::chooseWay::tryThreeTimes::driveHome::followRoute":
+    shortId: "BHV-12"
+    uuid: "36f84033-2dcc-5076-8934-a4f19ba2b081"
+  "memo_examples_sysml_diagram_samples_samples_behavior_tree_view::robotPlanner::returnToDock::chooseWay::tryThreeTimes::driveHome::planRoute":
+    shortId: "BHV-13"
+    uuid: "e1357e2d-50b3-539a-b6e4-5e88f37fef75"
   "memo_examples_sysml_diagram_samples_samples_browser_view::communicationModule":
     shortId: "OPR-17"
     uuid: "7389cfce-38e6-58d2-b357-6674b5949e0c"
@@ -788,11 +924,13 @@ elements:
     shortId: "LGC-31"
     uuid: "847cfaec-e999-5be8-91da-7739b273d03a"
   "memo_examples_sysml_diagram_samples_samples_drill_down_view::DrillController::commandIn":
-    shortId: "DTX-30"
+    shortId: "SFT-1"
     uuid: "fb90e818-7072-594b-ad00-bed66e1fd8b5"
+    retired: "DTX-30"
   "memo_examples_sysml_diagram_samples_samples_drill_down_view::DrillController::powerOut":
-    shortId: "DTX-31"
+    shortId: "SFT-2"
     uuid: "a6ab2550-7adf-51a4-bd66-252a8fd1ae6c"
+    retired: "DTX-31"
   "memo_examples_sysml_diagram_samples_samples_drill_down_view::DrillDrive":
     shortId: "LGC-32"
     uuid: "1a8fdf7d-c0fd-5a6b-ae55-529200ef256e"
@@ -812,53 +950,64 @@ elements:
     shortId: "LGC-34"
     uuid: "eb47c0de-950a-5f13-bd4d-44c8906174f2"
   "memo_examples_sysml_diagram_samples_samples_drill_down_view::DrillGearbox::inputStage::torqueIn":
-    shortId: "DTX-32"
+    shortId: "SFT-3"
     uuid: "0b6ca4f2-2c2e-5196-9578-eb0df90fdd82"
+    retired: "DTX-32"
   "memo_examples_sysml_diagram_samples_samples_drill_down_view::DrillGearbox::inputStage::torqueOut":
-    shortId: "DTX-33"
+    shortId: "SFT-4"
     uuid: "d7342eb8-78b0-54ff-b836-0e6278789346"
+    retired: "DTX-33"
   "memo_examples_sysml_diagram_samples_samples_drill_down_view::DrillGearbox::outputStage":
     shortId: "LGC-35"
     uuid: "2a0341ad-0bb0-50dc-b216-20daa2ba7211"
   "memo_examples_sysml_diagram_samples_samples_drill_down_view::DrillGearbox::outputStage::torqueIn":
-    shortId: "DTX-34"
+    shortId: "SFT-5"
     uuid: "f5c10f8e-736a-57d6-9430-3b29e1f18c13"
+    retired: "DTX-34"
   "memo_examples_sysml_diagram_samples_samples_drill_down_view::DrillGearbox::outputStage::torqueOut":
-    shortId: "DTX-35"
+    shortId: "SFT-6"
     uuid: "4a076829-27f7-56da-a8a1-b3e19a3d9222"
+    retired: "DTX-35"
   "memo_examples_sysml_diagram_samples_samples_drill_down_view::DrillGearbox::shaftIn":
-    shortId: "DTX-36"
+    shortId: "SFT-7"
     uuid: "26602ad7-f0af-5747-bc49-a9916fafb7a5"
+    retired: "DTX-36"
   "memo_examples_sysml_diagram_samples_samples_drill_down_view::DrillGearbox::shaftOut":
-    shortId: "DTX-37"
+    shortId: "SFT-8"
     uuid: "3a4e1dd5-9765-5dc3-bb4a-10df2ca85542"
+    retired: "DTX-37"
   "memo_examples_sysml_diagram_samples_samples_drill_down_view::DrillMotor":
     shortId: "LGC-36"
     uuid: "968b9543-3610-54b5-8392-2aa38daa8fe8"
   "memo_examples_sysml_diagram_samples_samples_drill_down_view::DrillMotor::powerIn":
-    shortId: "DTX-38"
+    shortId: "SFT-9"
     uuid: "724ef3b0-bca1-53b0-90fa-07916691cb6d"
+    retired: "DTX-38"
   "memo_examples_sysml_diagram_samples_samples_drill_down_view::DrillMotor::rotor":
     shortId: "LGC-37"
     uuid: "6f523704-e7f1-5a9b-bd1d-791cde91ced7"
   "memo_examples_sysml_diagram_samples_samples_drill_down_view::DrillMotor::rotor::torqueOut":
-    shortId: "DTX-39"
+    shortId: "SFT-10"
     uuid: "3ab32ebe-e57a-5801-963f-0572f827a243"
+    retired: "DTX-39"
   "memo_examples_sysml_diagram_samples_samples_drill_down_view::DrillMotor::stator":
     shortId: "LGC-38"
     uuid: "87016c7c-10a9-5c26-bf34-16f6acc99420"
   "memo_examples_sysml_diagram_samples_samples_drill_down_view::DrillMotor::stator::powerIn":
-    shortId: "DTX-40"
+    shortId: "SFT-11"
     uuid: "e44f3f06-f89b-5f50-bf21-48a346f1bb75"
+    retired: "DTX-40"
   "memo_examples_sysml_diagram_samples_samples_drill_down_view::DrillMotor::stator::windings":
     shortId: "LGC-39"
     uuid: "7354115c-cc2c-58fd-9998-641501bdc751"
   "memo_examples_sysml_diagram_samples_samples_drill_down_view::DrillMotor::stator::windings::currentIn":
-    shortId: "DTX-41"
+    shortId: "SFT-12"
     uuid: "49efee5f-4ebb-5033-be9d-269481fcc1a3"
+    retired: "DTX-41"
   "memo_examples_sysml_diagram_samples_samples_drill_down_view::DrillMotor::torqueOut":
-    shortId: "DTX-42"
+    shortId: "SFT-13"
     uuid: "fa9ed245-df75-5ca6-92f5-4989eaa64243"
+    retired: "DTX-42"
   "memo_examples_sysml_diagram_samples_samples_drill_down_view::DrillVerify":
     shortId: "SYS-22"
     uuid: "7c28d9b9-57d7-5214-b4ec-e3bc0601ff07"
@@ -1086,80 +1235,98 @@ elements:
     shortId: "LGC-2"
     uuid: "6ceb9503-7dc7-5b2b-8986-32a04789f386"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::coffeeMachine::beverageOut":
-    shortId: "DTX-1"
+    shortId: "SFT-14"
     uuid: "951f5317-6e4f-55e9-bc14-0c4a545b9f54"
+    retired: "DTX-1"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::coffeeMachine::brewGroup":
     shortId: "LGC-1"
     uuid: "df84e117-1447-5406-9e0e-bcae8e6e8f02"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::coffeeMachine::brewGroup::brewWaterIn":
-    shortId: "DTX-3"
+    shortId: "SFT-16"
     uuid: "b21b7f01-02ff-56d8-bd2b-e842263e202f"
+    retired: "DTX-3"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::coffeeMachine::brewGroup::brewedCoffeeOut":
-    shortId: "DTX-2"
+    shortId: "SFT-15"
     uuid: "22ca756d-752d-5259-a40e-746ffd2c0b7e"
+    retired: "DTX-2"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::coffeeMachine::heaterAssembly":
     shortId: "LGC-13"
     uuid: "4e60fd27-11d7-5969-adfb-bd9214a6480e"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::coffeeMachine::heaterAssembly::heatedWaterOut":
-    shortId: "DTX-6"
+    shortId: "SFT-17"
     uuid: "520cb86b-f99f-59c5-b3ac-e0aa0c55a2ce"
+    retired: "DTX-6"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::coffeeMachine::heaterAssembly::heaterWaterIn":
-    shortId: "DTX-8"
+    shortId: "SFT-18"
     uuid: "e931b2ea-db5a-54d4-9214-bf41620cd5ae"
+    retired: "DTX-8"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::coffeeMachine::heaterAssembly::heatingElement":
     shortId: "LGC-14"
     uuid: "243d4e45-f6d1-5b0c-a98f-cd1e362f0213"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::coffeeMachine::heaterAssembly::heatingElement::heaterStatusOut":
-    shortId: "DTX-7"
+    shortId: "SFT-19"
     uuid: "45e9abfe-3251-5b97-bdbc-4795e2bb4132"
+    retired: "DTX-7"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::coffeeMachine::heaterAssembly::heatingElement::powerIn":
-    shortId: "DTX-23"
+    shortId: "SFT-20"
     uuid: "0226a677-58d3-589b-a666-ab6cc9d88aa3"
+    retired: "DTX-23"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::coffeeMachine::heaterAssembly::heatingElement::resistiveCoil":
     shortId: "LGC-26"
     uuid: "024907bc-e2bb-5159-9953-19cf64f23591"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::coffeeMachine::heaterAssembly::heatingElement::resistiveCoil::coilPowerIn":
-    shortId: "DTX-15"
+    shortId: "SFT-21"
     uuid: "521ce96f-6c85-5a16-956d-7c6040768c07"
+    retired: "DTX-15"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::coffeeMachine::heaterAssembly::heatingElement::resistiveCoil::heatOut":
-    shortId: "DTX-19"
+    shortId: "SFT-22"
     uuid: "de53c0ed-3fb6-510b-bce7-edcc7fb1defe"
+    retired: "DTX-19"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::coffeeMachine::heaterAssembly::heatingElement::temperatureSensor":
     shortId: "LGC-28"
     uuid: "5ab7225e-2550-5005-913f-8e5c9d5ebfc5"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::coffeeMachine::heaterAssembly::heatingElement::temperatureSensor::heatIn":
-    shortId: "DTX-18"
+    shortId: "SFT-23"
     uuid: "fabe87d7-3b9b-5ede-b88c-dc11d083ec91"
+    retired: "DTX-18"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::coffeeMachine::heaterAssembly::heatingElement::temperatureSensor::sensorReadingOut":
-    shortId: "DTX-25"
+    shortId: "SFT-24"
     uuid: "45def7ed-ca6f-5b8c-b000-d73852b3f77a"
+    retired: "DTX-25"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::coffeeMachine::heaterAssembly::thermostat":
     shortId: "LGC-30"
     uuid: "1866075d-1565-5d89-92fd-87f635c351a5"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::coffeeMachine::heaterAssembly::thermostat::powerCommandOut":
-    shortId: "DTX-22"
+    shortId: "SFT-25"
     uuid: "c5bcb853-b580-570a-86a0-dc9d0f84d530"
+    retired: "DTX-22"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::coffeeMachine::heaterAssembly::thermostat::tempReadingIn":
-    shortId: "DTX-27"
+    shortId: "SFT-26"
     uuid: "2710e6e9-db8f-5f3e-9cc9-b2628c6f226a"
+    retired: "DTX-27"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::coffeeMachine::mainsWaterIn":
-    shortId: "DTX-9"
+    shortId: "SFT-27"
     uuid: "71792f71-e07d-586f-9925-476b07bea924"
+    retired: "DTX-9"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::coffeeMachine::serviceInterface":
-    shortId: "DTX-10"
+    shortId: "SFT-28"
     uuid: "d148d4fa-f15a-5fb5-8b39-dd6efbf4979f"
+    retired: "DTX-10"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::coffeeMachine::serviceInterface::diagnostics":
-    shortId: "DTX-5"
+    shortId: "SFT-29"
     uuid: "caeab6b4-e0ba-56f2-bb5d-1227215e5c28"
+    retired: "DTX-5"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::coffeeMachine::waterTank":
     shortId: "LGC-20"
     uuid: "bd47e3c2-22ff-5efe-bb40-e01495a6baf6"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::coffeeMachine::waterTank::tankWaterIn":
-    shortId: "DTX-12"
+    shortId: "SFT-30"
     uuid: "01daca49-9c96-576b-97c9-2b8c9ab15a50"
+    retired: "DTX-12"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::coffeeMachine::waterTank::tankWaterOut":
-    shortId: "DTX-13"
+    shortId: "SFT-31"
     uuid: "20a06a57-3671-53c0-9595-7d4f21cf964a"
+    retired: "DTX-13"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::coilPowerIn":
     shortId: "DTX-15"
     uuid: "521ce96f-6c85-5a16-956d-7c6040768c07"
@@ -1167,8 +1334,9 @@ elements:
     shortId: "LGC-3"
     uuid: "dd7c0c89-beef-5b22-919b-9c1398130a06"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::cup::cupBeverageIn":
-    shortId: "DTX-4"
+    shortId: "SFT-32"
     uuid: "5a3adf3d-f182-5958-bd24-af98a5c0c66f"
+    retired: "DTX-4"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::cupBeverageIn":
     shortId: "DTX-4"
     uuid: "5a3adf3d-f182-5958-bd24-af98a5c0c66f"
@@ -1239,11 +1407,69 @@ elements:
     shortId: "LGC-19"
     uuid: "241fecf6-53ca-5f86-89eb-6cad9eb071f2"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::waterSupply::supplyWaterOut":
-    shortId: "DTX-11"
+    shortId: "SFT-33"
     uuid: "5d6a5eaf-0bfb-505c-9da6-9e9267ca58de"
+    retired: "DTX-11"
   "memo_examples_sysml_diagram_samples_samples_interconnection_view::waterTank":
     shortId: "LGC-20"
     uuid: "bd47e3c2-22ff-5efe-bb40-e01495a6baf6"
+  "memo_examples_sysml_diagram_samples_samples_nested_system_view::kiln":
+    shortId: "SYS-46"
+    uuid: "ef100b5e-8171-5f83-81ca-108d97a1d5d3"
+  "memo_examples_sysml_diagram_samples_samples_nested_system_view::kiln::chamber":
+    shortId: "LGC-108"
+    uuid: "be9085a2-7aad-565d-b6c4-cc3fa9b13b36"
+  "memo_examples_sysml_diagram_samples_samples_nested_system_view::kiln::chamber::heatCommandIn":
+    shortId: "LGC-109"
+    uuid: "17a6b77c-1516-5acd-ad79-940fdbb4624c"
+  "memo_examples_sysml_diagram_samples_samples_nested_system_view::kiln::chamber::temperatureOut":
+    shortId: "LGC-110"
+    uuid: "0914494d-94c9-5023-a11c-7481c50c2889"
+  "memo_examples_sysml_diagram_samples_samples_nested_system_view::kiln::firingControl":
+    shortId: "LGC-111"
+    uuid: "4662eefd-5450-5abb-8e28-42989a8fb384"
+  "memo_examples_sysml_diagram_samples_samples_nested_system_view::kiln::firingControl::heatCommandOut":
+    shortId: "LGC-112"
+    uuid: "4545bfab-bc9b-5d7c-83d1-62d6e57dcb1f"
+  "memo_examples_sysml_diagram_samples_samples_nested_system_view::kiln::firingControl::regulator":
+    shortId: "LGC-113"
+    uuid: "40cd3ef9-59ff-584b-bd3d-7d0ec48dce19"
+  "memo_examples_sysml_diagram_samples_samples_nested_system_view::kiln::firingControl::regulator::targetIn":
+    shortId: "LGC-114"
+    uuid: "78c16c93-c08d-53b9-aac2-12e6c335fe31"
+  "memo_examples_sysml_diagram_samples_samples_nested_system_view::kiln::firingControl::schedule":
+    shortId: "LGC-115"
+    uuid: "c773a8e7-b50b-5363-8847-8c2ac30ab784"
+  "memo_examples_sysml_diagram_samples_samples_nested_system_view::kiln::firingControl::schedule::targetOut":
+    shortId: "LGC-116"
+    uuid: "5bf1768e-14ce-5ec3-b124-a7a11b165d9e"
+  "memo_examples_sysml_diagram_samples_samples_nested_system_view::kiln::firingControl::temperatureIn":
+    shortId: "LGC-117"
+    uuid: "e85b8ff2-bdcb-5037-aab1-9f793e3b9d90"
+  "memo_examples_sysml_diagram_samples_samples_nested_system_view::kilnHardware":
+    shortId: "HRD-10"
+    uuid: "49609818-c176-5bfe-a194-48f262fe1c98"
+  "memo_examples_sysml_diagram_samples_samples_nested_system_view::kilnHardware::controlBox":
+    shortId: "HRD-11"
+    uuid: "b7e60941-ad72-5a2b-abf7-7bc4aec619e1"
+  "memo_examples_sysml_diagram_samples_samples_nested_system_view::kilnHardware::controlBox::relay":
+    shortId: "PHY-1"
+    uuid: "1bf7d945-87f4-54c6-bcea-297f6410874a"
+  "memo_examples_sysml_diagram_samples_samples_nested_system_view::kilnHardware::controlBox::thermocouple":
+    shortId: "PHY-2"
+    uuid: "40815565-3e57-5ae3-81bc-d51aaa43a4b3"
+  "memo_examples_sysml_diagram_samples_samples_nested_system_view::kilnHardware::heater":
+    shortId: "PHY-3"
+    uuid: "b164191a-7a29-5c71-985a-801c39a021f6"
+  "memo_examples_sysml_diagram_samples_samples_nested_system_view::kilnSoftware":
+    shortId: "SFT-34"
+    uuid: "a493c6eb-6eab-51df-84e9-f05a7d474b02"
+  "memo_examples_sysml_diagram_samples_samples_nested_system_view::kilnSoftware::controlLoop":
+    shortId: "SFT-35"
+    uuid: "7e235edb-7d1f-57fc-b6eb-fde61148a002"
+  "memo_examples_sysml_diagram_samples_samples_nested_system_view::kilnSoftware::scheduleStore":
+    shortId: "SFT-36"
+    uuid: "91ee8baa-3a33-5135-953a-78d6422c0b54"
   "memo_examples_sysml_diagram_samples_samples_operational_behaviour_view::OpBolusRequest":
     shortId: "INT-9"
     uuid: "d72efec9-2a86-56eb-b87d-08ed2401795d"
@@ -1399,8 +1625,9 @@ elements:
     shortId: "LGC-21"
     uuid: "5f8a5369-d48e-53cf-b342-2ad7892758ac"
   "memo_examples_sysml_diagram_samples_samples_package_view::domain::alarmManager::trigger":
-    shortId: "DTX-28"
+    shortId: "SFT-37"
     uuid: "c3a16c11-a576-5a6e-922b-1f3c381c411f"
+    retired: "DTX-28"
   "memo_examples_sysml_diagram_samples_samples_package_view::domain::configIn":
     shortId: "DTX-16"
     uuid: "f95f8523-5c3d-5e71-965f-08b44d1cba3c"
@@ -1408,8 +1635,9 @@ elements:
     shortId: "LGC-22"
     uuid: "3ad3d28c-9e5a-5fb6-bf41-3af958ca6af1"
   "memo_examples_sysml_diagram_samples_samples_package_view::domain::configService::configIn":
-    shortId: "DTX-16"
+    shortId: "SFT-38"
     uuid: "f95f8523-5c3d-5e71-965f-08b44d1cba3c"
+    retired: "DTX-16"
   "memo_examples_sysml_diagram_samples_samples_package_view::domain::incomingRequest":
     shortId: "DTX-20"
     uuid: "1b150495-4310-5edf-8e24-55749b267331"
@@ -1420,11 +1648,13 @@ elements:
     shortId: "LGC-29"
     uuid: "e417d913-af21-59fc-8748-3602d035229a"
   "memo_examples_sysml_diagram_samples_samples_package_view::domain::therapyEngine::incomingRequest":
-    shortId: "DTX-20"
+    shortId: "SFT-39"
     uuid: "1b150495-4310-5edf-8e24-55749b267331"
+    retired: "DTX-20"
   "memo_examples_sysml_diagram_samples_samples_package_view::domain::therapyEngine::statusUpdate":
-    shortId: "DTX-26"
+    shortId: "SFT-40"
     uuid: "fbe8fa54-a6fc-5ee3-9333-e486829fbb00"
+    retired: "DTX-26"
   "memo_examples_sysml_diagram_samples_samples_package_view::domain::trigger":
     shortId: "DTX-28"
     uuid: "c3a16c11-a576-5a6e-922b-1f3c381c411f"
@@ -1432,11 +1662,13 @@ elements:
     shortId: "LGC-24"
     uuid: "4ad09454-07e5-59f9-b2f2-e94ac998ee55"
   "memo_examples_sysml_diagram_samples_samples_package_view::infrastructure::dataStore::readPort":
-    shortId: "DTX-24"
+    shortId: "SFT-41"
     uuid: "86b58aee-00eb-5414-812f-802ce303a78f"
+    retired: "DTX-24"
   "memo_examples_sysml_diagram_samples_samples_package_view::infrastructure::dataStore::writePort":
-    shortId: "DTX-29"
+    shortId: "SFT-42"
     uuid: "1685bfe3-0113-5aec-87c2-0806fc6a757d"
+    retired: "DTX-29"
   "memo_examples_sysml_diagram_samples_samples_package_view::infrastructure::netIO":
     shortId: "DTX-21"
     uuid: "37a9f80e-3a87-5898-8b42-39562e0a2327"
@@ -1444,8 +1676,9 @@ elements:
     shortId: "LGC-25"
     uuid: "831f8941-3e9e-5987-a4a7-d2a674dae624"
   "memo_examples_sysml_diagram_samples_samples_package_view::infrastructure::networkAdapter::netIO":
-    shortId: "DTX-21"
+    shortId: "SFT-43"
     uuid: "37a9f80e-3a87-5898-8b42-39562e0a2327"
+    retired: "DTX-21"
   "memo_examples_sysml_diagram_samples_samples_package_view::infrastructure::readPort":
     shortId: "DTX-24"
     uuid: "86b58aee-00eb-5414-812f-802ce303a78f"
@@ -1462,14 +1695,16 @@ elements:
     shortId: "LGC-23"
     uuid: "c6ba0ca8-c023-5282-98f9-c8c97109b044"
   "memo_examples_sysml_diagram_samples_samples_package_view::presentation::dashboardUI::apiCall":
-    shortId: "DTX-14"
+    shortId: "SFT-44"
     uuid: "7c811007-e719-517f-b06f-de02e8a74ad1"
+    retired: "DTX-14"
   "memo_examples_sysml_diagram_samples_samples_package_view::presentation::settingsUI":
     shortId: "LGC-27"
     uuid: "ccc2f0b7-10ca-57f3-a8c7-07dbe04e3c96"
   "memo_examples_sysml_diagram_samples_samples_package_view::presentation::settingsUI::configRequest":
-    shortId: "DTX-17"
+    shortId: "SFT-45"
     uuid: "c7cb1fa0-57a1-585f-81c1-2944a29e365d"
+    retired: "DTX-17"
   "memo_examples_sysml_diagram_samples_samples_parametric_view::ResponseBudget":
     shortId: "CNS-1"
     uuid: "4f86575d-8fe1-5c02-9b53-b902b8017057"

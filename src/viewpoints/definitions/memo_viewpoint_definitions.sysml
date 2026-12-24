@@ -355,6 +355,28 @@ package memo_viewpoints_definitions {
         attribute :>> presentationKind = PresentationKind::stateDiagram;
     }
 
+    /**
+     * One behavior tree: its root at the top, the children of each node from
+     * left to right in the order they are ticked, and the functions its
+     * leaves invoke.
+     *
+     * The view states the tree. The drawing is worked out from the model each
+     * time, so the view exposes nothing else and keeps no layout.
+     */
+    view def MemoBehaviorTreeView :> MemoDiagramView {
+        @MemoIdentity { :>> label = "Behavior Tree view"; }
+        attribute :>> diagramKind = MemoDiagramKind::'tree';
+        attribute :>> viewKind = DiagramViewKind::general;
+        attribute :>> presentationKind = PresentationKind::behaviorTree;
+        /**
+         * The `BehaviorTree` the view draws. Every behavior tree view has
+         * exactly one: `ref :>> subjectElement = pump.recover;`. To draw a
+         * tree definition, expose that definition and nothing beside it
+         * (CR-ONT-151).
+         */
+        ref action :>> subjectElement : MemoAction[1];
+    }
+
     view def MemoGridView :> MemoDiagramView {
         @MemoIdentity { :>> label = "Grid view"; }
         attribute :>> viewKind = DiagramViewKind::grid;

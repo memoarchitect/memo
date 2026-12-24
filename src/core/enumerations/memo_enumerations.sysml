@@ -576,6 +576,7 @@ package memo_core_enumerations {
         enum internalDiagram;
         enum activityDiagram;
         enum stateDiagram;
+        enum behaviorTree;
         enum sequenceDiagram;
         enum riskTable;
         enum traceMatrix;

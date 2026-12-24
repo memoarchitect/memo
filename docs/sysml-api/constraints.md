@@ -55,6 +55,7 @@ SysML `constraint def` declarations in the base ontology and optional extensions
 | [`ApiCallTracedRule`](rules/closure/closure_rules.md#apicalltracedrule) | Constraint that checks api call traced rule. | `constraint def` |
 | [`AssetThreatLinkRule`](rules/closure/closure_rules.md#assetthreatlinkrule) | Constraint that checks asset threat link rule. | `constraint def` |
 | [`BehaviorTreeChildrenRule`](rules/ontology/ontology_invariants.md#behaviortreechildrenrule) | `downstream` reaches every level below, so the nodes directly inside are the ones `composes` joins to the subject that have it above them.… | `constraint def` |
+| [`BehaviorTreeViewHasOneTreeRule`](rules/ontology/ontology_invariants.md#behaviortreeviewhasonetreerule) | Constraint that checks behavior tree view has one tree rule. | `constraint def` |
 | [`BenefitRiskWeighedRule`](rules/closure/closure_rules.md#benefitriskweighedrule) | Constraint that checks benefit risk weighed rule. | `constraint def` |
 | [`BindingEndsAgreeInDirectionRule`](rules/ontology/ontology_invariants.md#bindingendsagreeindirectionrule) | A port says `in` or `out` (or `inout`), and a `~` conjugates it. That is the only place direction is written. These two rules check the exchange against its ports, so a contradiction cannot be written.… | `constraint def` |
 | [`BindsToInterfaceEndKindRule`](rules/ontology/ontology_invariants.md#bindstointerfaceendkindrule) | Constraint that checks binds to interface end kind rule. | `constraint def` |
