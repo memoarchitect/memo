@@ -3,8 +3,6 @@ package memo_examples_sysml_diagram_samples_samples_parametric_view {
     // Parametric sample. Quantities of a part are bound to the parameters of a
     // constraint, so the drawing shows what limits what.
     private import ScalarValues::*;
-    private import SI::*;
-    private import SIPrefixes::*;
 
 
     constraint def ResponseBudget specializes MemoConstraint {
