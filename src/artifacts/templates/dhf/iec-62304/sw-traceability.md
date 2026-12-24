@@ -62,10 +62,10 @@ label: Verification cases
 ```memo-query
 select: relationships
 kind: derivesFrom
-where: source.requirementType == "RequirementTypeKind::software"
+where: target.requirementType == "RequirementTypeKind::software"
 display: table
-columns: source, target, target.kind
-sort: source
+columns: target, source, source.kind
+sort: target
 empty: "No software requirement is linked to its source. Add DerivesFrom links."
 ```
 

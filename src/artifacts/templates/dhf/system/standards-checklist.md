@@ -13,29 +13,38 @@ required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]
 
 ---
 
-## 1. Purpose
+## 1. Purpose and Document Scope
 
-This checklist is the clause-by-clause conformance record for **{{project.product}}**. It lists every clause the project's declared regulatory regimes require, states whether the project claims it, and — where it does — names the element that carries the claim and the evidence behind it.
+This checklist lists every clause that the declared regulations of **{{project.product}}** require, and says whether the project claims it and has evidence for it.
 
-It replaces a hand-maintained conformance matrix. The difference that matters is that this one **cannot silently go empty**: it is generated from the clause library, so a clause nobody has claimed appears as a row marked *Gap*, not as an absent line.
+### 1.1 What Belongs in This Document
+- Coverage of each standard.
+- Each required clause, also when nothing claims it.
+- Clauses claimed outside the required standards.
+- The open gaps, and who closes them.
 
-**How to read this document.**
+### 1.2 Explicitly Out of Scope (Where It Lives)
+- **Which element claims which clause** → *Standards Traceability Matrix* (`system/standards-traceability`).
+- **EU safety and performance requirements** → *General Safety and Performance Requirements Checklist* (`eu-mdr/gspr-checklist`).
+- **The state of the model** → *Model Health and Completeness Report* (`system/model-health-report`).
 
-| Status | Meaning |
-| --- | --- |
-| ✅ Evidenced | Something claims the clause, and that claim reaches verification, a risk control, or an approved controlled document. |
-| 🟡 Claimed | Something claims the clause, but no evidence is linked to it yet. |
-| ❌ Gap | Nothing in the project claims the clause. |
-
-A **Gap** is not a defect in the model. Coverage is profile-dependent — that is why it is a report and not a consistency rule, and why `memo_rules_coverage` is deliberately empty. A gap says the project has not claimed that clause *yet*, which is the normal state of a project in flight.
-
-**Scope.** The clauses below are those of the standards the project's regulated devices (their jurisdictions) pull in. Method and reference standards that no regime mandates — the FMEA method, the architecture-description standard — are listed separately in §4; their clauses are claimable but not required, so they have no gap count.
-
-`memo validate --standards` prints the same numbers at the command line, from the same computation.
+> **Regulatory basis:** ISO 13485 §4.2 and §7.3.10 ask for documents and design files that show conformity. The checklist is an aid for that work. It is not a declaration of conformity.
 
 ---
 
-## 2. Coverage Summary
+## 2. How to Read This Checklist
+
+| Status | Meaning |
+| --- | --- |
+| ✅ Evidenced | Something claims the clause, and the claim reaches a verification, a risk control or an approved document. |
+| 🟡 Claimed | Something claims the clause, but no evidence is linked yet. |
+| ❌ Gap | Nothing in the project claims the clause. |
+
+A gap is not an error in the model. It means that the project has not claimed that clause yet. The standards come from the jurisdictions of the regulated devices in the model. `memo validate --standards` prints the same numbers.
+
+---
+
+## 3. Coverage Summary
 
 ```memo-standards
 display: summary
@@ -44,9 +53,7 @@ empty: "No standards are in scope. Declare a `RegulatedDevice` with a jurisdicti
 
 ---
 
-## 3. Clause-by-Clause Record
-
-Every required clause, including the ones nothing claims. The unclaimed rows are the point of the document.
+## 4. Clause-by-Clause Record
 
 ```memo-standards
 display: checklist
@@ -56,9 +63,9 @@ empty: "No standards are in scope for the declared regimes."
 
 ---
 
-## 4. Standards Not Required by the Declared Regimes
+## 5. Standards Not Required by the Declared Regimes
 
-Method and reference standards, and packs outside this project's submission targets. A clause claimed here is real traceability; it is simply not something a regime obliges this project to claim, so nothing here is counted as a gap.
+These clauses are claimed, but no declared regulation asks for them. They are not counted as gaps.
 
 ```memo-standards
 display: checklist
@@ -69,15 +76,21 @@ empty: "No clauses are claimed outside the required standards."
 
 ---
 
-## 5. Open Gaps
-
-The working list. Each row is a clause a declared regime requires and nothing in the project claims.
+## 6. Open Gaps
 
 ```memo-standards
 display: checklist
 status: gaps
-empty: "No open gaps — every required clause is claimed."
+empty: "No open gaps: every required clause is claimed."
 ```
+
+### 6.1 Plan for the Gaps
+
+| Clause | Applicable? If not, why | Action | Owner | Date |
+| --- | --- | --- | --- | --- |
+| _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+
+> **Authoring guidance:** The clause library covers selected clauses, not every clause of each standard. Check the standard itself before you state that the device conforms to it.
 
 ---
 
@@ -86,3 +99,5 @@ empty: "No open gaps — every required clause is claimed."
 {{include:shared/snippets/approval-block.md}}
 
 {{include:shared/snippets/references-section.md}}
+
+{{include:shared/snippets/attributions.md}}
