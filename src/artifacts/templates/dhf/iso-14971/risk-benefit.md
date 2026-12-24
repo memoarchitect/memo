@@ -2,6 +2,7 @@
 id: risk-benefit
 title: Risk-Benefit Analysis
 category: Risk & Safety
+disciplines: ["disciplineSafetyRisk"]
 standard: ISO 14971:2019
 clauses: ["7.4", "8"]
 required_for: ["CE", "MDR"]

@@ -2,6 +2,7 @@
 id: soup-anomaly-evaluation
 title: SOUP Anomaly Evaluation
 category: Risk & Safety
+disciplines: ["disciplineSafetyRisk"]
 standard: IEC 62304:2006+AMD1:2015
 clauses: ["6.1", "7.1.3", "7.1.4"]
 required_for: []

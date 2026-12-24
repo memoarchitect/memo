@@ -2,6 +2,7 @@
 id: rmp
 title: Risk Management Plan
 category: Project Management & Planning
+disciplines: ["disciplineSafetyRisk"]
 standard: ISO 14971:2019
 clauses: ["4.4", "4.1", "4.2", "4.3", "7.4", "8", "10"]
 required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]

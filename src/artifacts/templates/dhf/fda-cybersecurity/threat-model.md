@@ -2,6 +2,8 @@
 id: threat-model
 title: Cybersecurity Threat Model
 category: Cybersecurity & Post-Market
+disciplines: ["disciplineSafetyRisk", "disciplineCybersecurity"]
+document_kind: threatModel
 standard: FDA Cybersecurity Guidance
 clauses: ["V.A", "V.B"]
 required_for: ["FDA_510k", "FDA_PMA"]

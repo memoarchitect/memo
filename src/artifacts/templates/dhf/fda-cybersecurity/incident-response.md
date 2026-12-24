@@ -2,6 +2,7 @@
 id: incident-response
 title: Cybersecurity Incident Response Plan
 category: Cybersecurity & Post-Market
+disciplines: ["disciplineCybersecurity"]
 standard: FDA Cybersecurity Guidance
 clauses: ["VI"]
 required_for: ["FDA_510k", "FDA_PMA"]

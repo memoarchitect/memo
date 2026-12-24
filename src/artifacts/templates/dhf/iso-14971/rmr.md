@@ -2,6 +2,7 @@
 id: rmr
 title: Risk Management Report
 category: Risk & Safety
+disciplines: ["disciplineSafetyRisk"]
 standard: ISO 14971:2019
 clauses: ["9", "7.6", "8"]
 required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]

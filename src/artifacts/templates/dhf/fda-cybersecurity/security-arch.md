@@ -2,6 +2,7 @@
 id: security-arch
 title: Cybersecurity Architecture Description
 category: Architecture & Design
+disciplines: ["disciplineCybersecurity"]
 standard: FDA Cybersecurity Guidance
 clauses: ["V.B", "IEC 81001-5-1:2021 §5.3"]
 required_for: ["FDA_510k", "FDA_PMA"]
