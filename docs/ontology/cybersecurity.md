@@ -1,64 +1,10 @@
 # Cybersecurity
 
-<!-- layer-element-overview:start -->
-[![All elements in the cybersecurity, grouped by purpose, with their SysML kinds and parent types.](../assets/ontology/elements-cybersecurity.svg){ .memo-presentation-graphic }](../assets/ontology/elements-cybersecurity.svg)
-
-[How to read the diagrams](foundations/index.md#how-to-read-the-figures).
-
-[Open the diagram](../assets/ontology/elements-cybersecurity.svg) · [Download the editable diagrams](../assets/ontology/layer-element-overviews.drawio)
-<!-- layer-element-overview:end -->
-
-<!-- element-reference:start -->
-## Element reference
-
-### Assets, exposure and trust
-
-| Element | Description | Declaration |
-| --- | --- | --- |
-| [`CybersecurityAsset`](#cybersecurityasset) | Information or a capability needing protection, with ownership and confidentiality, integrity and availability needs. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cybersecurityasset) |
-| [`SecurityAssessmentScope`](#securityassessmentscope) | The system an assessment covers, the units it looks at and what it leaves outside. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityassessmentscope) |
-| [`AttackSurface`](#attacksurface) | An exposed entry point, its reachability and the expected authentication. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#attacksurface) |
-| [`TrustBoundary`](#trustboundary) | A boundary across which trust assumptions or access constraints change. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#trustboundary) |
-| [`SecurityProperty`](#securityproperty) | A property the security design is intended to preserve. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityproperty) |
-| [`CybersecurityAssumption`](#cybersecurityassumption) | A security premise with the context in which it is considered valid. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cybersecurityassumption) |
-
-### Threats and attack paths
-
-| Element | Description | Declaration |
-| --- | --- | --- |
-| [`Threat`](#threat) | A potential adverse action or circumstance, with its source, vector and preconditions. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#threat) |
-| [`Vulnerability`](#vulnerability) | An exploitable weakness, with the elements and software versions it is in, its published identifiers and its CVSS rating. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#vulnerability) |
-| [`ThreatActor`](#threatactor) | An actor's capabilities and motivation relevant to an attack. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#threatactor) |
-| [`AttackTechnique`](#attacktechnique) | A reusable attack technique or reference to an external technique catalog. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#attacktechnique) |
-| [`AttackPath`](#attackpath) | An ordered operational scenario describing how an attack can proceed. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#attackpath) |
-
-### Consequences, requirements and controls
-
-| Element | Description | Declaration |
-| --- | --- | --- |
-| [`CyberHazard`](#cyberhazard) | A hazard with security-related safety, privacy or operational consequences. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cyberhazard) |
-| [`CyberRisk`](#cyberrisk) | A risk evaluation carrying security-specific estimation information such as exploitability and attack complexity. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cyberrisk) |
-| [`SecurityRequirement`](#securityrequirement) | A testable design obligation with a security objective. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityrequirement) |
-| [`CyberMitigation`](#cybermitigation) | A risk control specialized for a security mechanism, hardening scope and verification expectation. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cybermitigation) |
-
-### Assessment and ongoing response
-
-| Element | Description | Declaration |
-| --- | --- | --- |
-| [`CyberRiskAssessment`](#cyberriskassessment) | The scope and stage of an assessment relating assets, threats, weaknesses and risk evaluations. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cyberriskassessment) |
-| [`VulnerabilityAssessment`](#vulnerabilityassessment) | One decision on whether a vulnerability can be exploited in one software version and system. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#vulnerabilityassessment) |
-| [`SecurityAssessmentCase`](#securityassessmentcase) | A planned assessment of a security claim, including its method and acceptance criteria. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityassessmentcase) |
-| [`SecurityFinding`](#securityfinding) | An assessment observation with an affected weakness and status or disposition. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityfinding) |
-| [`SecurityAssessmentReport`](#securityassessmentreport) | A report of assessment scope and conclusions supported by cases and findings. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityassessmentreport) |
-| [`PostmarketProcess`](#postmarketprocess) | A reusable process for monitoring and responding to post-release security findings. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#postmarketprocess) |
-
-The [SysML reference](../sysml-api/index.md) also lists relationship definitions and enumeration values.
-<!-- element-reference:end -->
-
 The cybersecurity model identifies protected assets, exposed interfaces, threats, vulnerabilities and security controls. Each assessment needs a defined system scope, configuration and operating context. For example, a vulnerability in an update package matters only if the affected version is present and the attack conditions are possible in that deployment.
 
 For a connected monitor, protection can concern a stored reading, an update package or availability of an alerting service. A security event can also affect patient safety. Keep the security analysis connected to that consequence without merging the two claims into one record.
 
+[Element reference and diagram](#element-reference)
 
 ## Identify what is protected and exposed
 
@@ -126,6 +72,8 @@ Give a threat every category it belongs to, such as `(ThreatCategoryKind::spoofi
 
 `ThreatActor` describes the actor's capability and motivation. `AttackTechnique` represents a reusable technique or external framework entry. `AttackPath` is an operative scenario describing the ordered steps by which the attack can proceed. It can reuse techniques while preserving the context of this particular path.
 
+[![The substitution threat exploits the missing origin check and drives the authenticated update requirement.](../assets/modeling/update-threat.svg){ .memo-presentation-graphic }](../assets/modeling/update-threat.svg)
+
 ```sysml
 package condition_monitor_security {
     private import memo::*;
@@ -183,6 +131,8 @@ Do not treat a security score as a patient-safety risk estimate. [Safety and ris
 
 A decision is kept as it was made. When it changes, add an assessment that names the previous one in `earlierAssessment`.
 
+[![The assessment concerns one weakness and revision 1.0.2 of the library. Its verdict applies to that combination.](../assets/modeling/vulnerability-scope.svg){ .memo-presentation-graphic }](../assets/modeling/vulnerability-scope.svg)
+
 ```sysml
 package condition_monitor_triage {
     private import memo::*;
@@ -235,3 +185,58 @@ SPECTRA is an Object Management Group specification for describing, in a system 
 | Where the system can be reached | `AttackSurface`, and the entry points worked out from the ports |
 
 The [cybersecurity API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md) gives exact properties, enum values and relationship ends. [Verification and validation](verification-validation.md) explains the distinction between an assessment plan and its execution evidence.
+
+<!-- element-reference:start -->
+## Element reference
+
+<!-- layer-element-overview:start -->
+[![All elements in the cybersecurity, grouped by purpose, with their SysML kinds and parent types.](../assets/ontology/elements-cybersecurity.svg){ .memo-presentation-graphic }](../assets/ontology/elements-cybersecurity.svg)
+
+[How to read the diagrams](foundations/index.md#how-to-read-the-figures).
+
+[Open the diagram](../assets/ontology/elements-cybersecurity.svg) · [Download the editable diagrams](../assets/ontology/layer-element-overviews.drawio)
+<!-- layer-element-overview:end -->
+
+### Assets, exposure and trust
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`CybersecurityAsset`](#cybersecurityasset) | Information or a capability needing protection, with ownership and confidentiality, integrity and availability needs. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cybersecurityasset) |
+| [`SecurityAssessmentScope`](#securityassessmentscope) | The system an assessment covers, the units it looks at and what it leaves outside. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityassessmentscope) |
+| [`AttackSurface`](#attacksurface) | An exposed entry point, its reachability and the expected authentication. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#attacksurface) |
+| [`TrustBoundary`](#trustboundary) | A boundary across which trust assumptions or access constraints change. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#trustboundary) |
+| [`SecurityProperty`](#securityproperty) | A property the security design is intended to preserve. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityproperty) |
+| [`CybersecurityAssumption`](#cybersecurityassumption) | A security premise with the context in which it is considered valid. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cybersecurityassumption) |
+
+### Threats and attack paths
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`Threat`](#threat) | A potential adverse action or circumstance, with its source, vector and preconditions. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#threat) |
+| [`Vulnerability`](#vulnerability) | An exploitable weakness, with the elements and software versions it is in, its published identifiers and its CVSS rating. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#vulnerability) |
+| [`ThreatActor`](#threatactor) | An actor's capabilities and motivation relevant to an attack. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#threatactor) |
+| [`AttackTechnique`](#attacktechnique) | A reusable attack technique or reference to an external technique catalog. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#attacktechnique) |
+| [`AttackPath`](#attackpath) | An ordered operational scenario describing how an attack can proceed. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#attackpath) |
+
+### Consequences, requirements and controls
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`CyberHazard`](#cyberhazard) | A hazard with security-related safety, privacy or operational consequences. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cyberhazard) |
+| [`CyberRisk`](#cyberrisk) | A risk evaluation carrying security-specific estimation information such as exploitability and attack complexity. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cyberrisk) |
+| [`SecurityRequirement`](#securityrequirement) | A testable design obligation with a security objective. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityrequirement) |
+| [`CyberMitigation`](#cybermitigation) | A risk control specialized for a security mechanism, hardening scope and verification expectation. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cybermitigation) |
+
+### Assessment and ongoing response
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`CyberRiskAssessment`](#cyberriskassessment) | The scope and stage of an assessment relating assets, threats, weaknesses and risk evaluations. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cyberriskassessment) |
+| [`VulnerabilityAssessment`](#vulnerabilityassessment) | One decision on whether a vulnerability can be exploited in one software version and system. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#vulnerabilityassessment) |
+| [`SecurityAssessmentCase`](#securityassessmentcase) | A planned assessment of a security claim, including its method and acceptance criteria. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityassessmentcase) |
+| [`SecurityFinding`](#securityfinding) | An assessment observation with an affected weakness and status or disposition. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityfinding) |
+| [`SecurityAssessmentReport`](#securityassessmentreport) | A report of assessment scope and conclusions supported by cases and findings. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityassessmentreport) |
+| [`PostmarketProcess`](#postmarketprocess) | A reusable process for monitoring and responding to post-release security findings. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#postmarketprocess) |
+
+The [SysML reference](../sysml-api/index.md) also lists relationship definitions and enumeration values.
+<!-- element-reference:end -->

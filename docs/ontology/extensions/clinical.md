@@ -1,5 +1,129 @@
 # Clinical extension
 
+Use the Clinical extension to describe a procedure: one way to treat an indication. Use cases, workflows, steps, participants and resources already belong to the base Operational layer. The extension adds `ClinicalProcedure`, a kind of clinical use case. It has a clinical workflow, and says what a use case alone does not: the indication, the target anatomy, the endpoint, and what is hard or could be better today. It imports Anatomy, so that a procedure and its steps can refer to anatomical structures.
+
+[Element reference and diagram](#element-reference)
+
+## Import the extension
+
+Use the public package `memo_extension_clinical`. Its source is in `extensions/clinical/src/`. Make the base ontology and this source available to your SysML compiler. The Clinical package publicly imports Anatomy.
+
+## Describe the procedure
+
+A procedure is a use case: one element, with one name. It is not a workflow. It *has* one. Declare a `use case` typed by `ClinicalProcedure` and fill in what you know.
+
+| Question | Write |
+| --- | --- |
+| What does the team set out to do? | `useCaseStatement`, `trigger` and `successOutcome`, as in every use case |
+| Who takes part? | native `actor` |
+| What does it treat? | `indications`, each a `ClinicalIndication` |
+| Where in the body? | `targetAnatomy`, parts typed by your anatomy library |
+| How is it done? | `workflow`, a `ClinicalWorkflow` |
+| How does the team know it is done? | an owned `ClinicalEndpoint`, with its `criterion` |
+| What is hard today, and what could be better? | owned `ClinicalChallenge` and `ClinicalOpportunity` parts |
+
+[![The procedure links reflux to the target anatomy, workflow and endpoint.](../../assets/modeling/clinical-endpoint.svg){ .memo-presentation-graphic }](../../assets/modeling/clinical-endpoint.svg)
+
+```sysml
+part reflux : ClinicalIndication;
+
+use case assessment : ClinicalProcedure {
+    attribute :>> useCaseStatement = "Find out whether acid reaches the esophagus.";
+    ref :>> indications = reflux;
+    ref :>> targetAnatomy = stomach;
+    ref :>> workflow = wfAssessment;
+    part acidMeasured : ClinicalEndpoint :> endpoints {
+        attribute :>> criterion = "Acid exposure is recorded for the planned time";
+    }
+}
+```
+
+Procedure and diagnosis codes go in `codes`, which every MEMO part and use case has. Access and anesthesia are steps of the workflow. The `workflow` reference is the only link between a procedure and its workflow: do not add a `RealizesUseCase` connection.
+
+A challenge or an opportunity can lead to a need with `ClinicalLeadsToNeed`. The need then leads to requirements in the usual way.
+
+## Reuse steps by composition
+
+Procedures often share most of their steps. Write the shared steps once, in a `ClinicalWorkflow`. Give each procedure a workflow of its own whose scenario performs them with native `perform`, and add only what differs. Do not copy the steps.
+
+Group procedures as use cases are grouped: `use case assessment : ClinicalProcedure :> refluxProcedures` is a kind of `refluxProcedures`, which needs no workflow of its own. A procedure that is sometimes carried out during another is included by it, with `include`.
+
+[![The nominal scenario performs the two shared steps and specifies their order.](../../assets/modeling/shared-steps.svg){ .memo-presentation-graphic }](../../assets/modeling/shared-steps.svg)
+
+```sysml
+part shared : ClinicalWorkflow {
+    action steps : ClinicalScenario {
+        action prepare : ClinicalStep;
+        action assess : ClinicalStep;
+    }
+}
+
+part wfAssessment : ClinicalWorkflow {
+    action nominal : ClinicalScenario {
+        perform shared.steps.prepare;
+        perform shared.steps.assess;
+        first prepare then assess;
+    }
+}
+```
+
+## State the alternatives of a step
+
+When a step can be done in ways that exclude each other, nest a native `variation` in it, with one `variant` for each way. The procedure's scenario performs the step and the variant it uses.
+
+[![The treat step offers two mutually exclusive variants of energy, heat and cold.](../../assets/modeling/step-variants.svg){ .memo-presentation-graphic }](../../assets/modeling/step-variants.svg)
+
+```sysml
+action treat : ClinicalStep {
+    variation action energy : ClinicalStep {
+        variant action heat : ClinicalStep;
+        variant action cold : ClinicalStep;
+    }
+}
+```
+
+Techniques that can be used together are not alternatives. Write them as ordinary nested steps, and perform the ones the procedure uses.
+
+## Check the endpoint and go back
+
+Connect the step that judges the endpoint to it with `ClinicalChecksEndpoint`. Write what happens next with a native decision: end the case when the endpoint is met, and go back to an earlier step when it is not. A path that stops the case early is a scenario of its own, with `scenarioKind` set to `alternate`.
+
+## Open a step into a system's flow
+
+A clinical workflow names no system. An operational step that a system takes part in points up to the clinical step it details, with `#refinement`. The operational steps that refine one clinical step, in the order of their workflow, are that system's flow for it. An operational step the system performs opens in turn into a `FunctionalFlow`, or one function, with `perform`.
+
+## Add instruments and subtype them
+
+An instrument is a passive thing a step uses. A person or a system performs the step, and the step lists its instruments. `ClinicalInstrument` is the base type, and `ClinicalCatheter` and `ClinicalStapler` are two families of it. Declare the types your field needs by specializing the nearest one, as deep as you need.
+
+[![The catheter and sheath have distinct types and share one clinical step.](../../assets/modeling/instruments.svg){ .memo-presentation-graphic }](../../assets/modeling/instruments.svg)
+
+```sysml
+part def AblationCatheter specializes ClinicalCatheter;
+part def IrrigatedAblationCatheter specializes AblationCatheter;
+part def Sheath specializes ClinicalInstrument;
+
+part ablationCatheter : AblationCatheter;
+part sheath : Sheath;
+
+action ablate : ClinicalStep {
+    ref :>> instruments = (ablationCatheter, sheath);
+}
+```
+
+A clinical step uses a generic type and names no product. When a product is such an instrument, say so where the product is defined: `part def OurCatheter specializes System, AblationCatheter`. An operational step can then use the product itself.
+
+## Add resources and anatomy
+
+Use workflow-owned `WorkflowResource` parts for equipment, materials, information or space. An action's `instruments` lists them with its instruments, each a `Uses` link. Use the base `User` type for people and native `perform` to assign an action to a participant.
+
+The [Anatomy extension](anatomy.md) supplies the types used for anatomical targets. A step's `targets` names the anatomy it acts on when it is the same for every procedure. A step shared by several procedures leaves it out, because the target is the procedure's `targetAnatomy`.
+
+Clinical evidence is a separate concern. The base `ClinicalEvaluation` type belongs to [Verification and validation](../verification-validation.md).
+
+<!-- element-reference:start -->
+## Element reference
+
 <!-- layer-element-overview:start -->
 [![All definitions in the clinical extension, grouped by purpose, with their SysML kinds and parent types.](../../assets/ontology/elements-extension-clinical.svg){ .memo-presentation-graphic }](../../assets/ontology/elements-extension-clinical.svg)
 
@@ -7,9 +131,6 @@
 
 [Open the diagram](../../assets/ontology/elements-extension-clinical.svg) · [Download the editable diagrams](../../assets/ontology/extension-element-overviews.drawio)
 <!-- layer-element-overview:end -->
-
-<!-- element-reference:start -->
-## Element reference
 
 ### Procedures
 
@@ -57,114 +178,3 @@
 
 The [SysML reference](../../sysml-api/index.md) lists each definition’s direct and inherited features, including its parent types.
 <!-- element-reference:end -->
-
-Use the Clinical extension to describe a procedure: one way to treat an indication. Use cases, workflows, steps, participants and resources already belong to the base Operational layer. The extension adds `ClinicalProcedure`, a kind of clinical use case. It has a clinical workflow, and says what a use case alone does not: the indication, the target anatomy, the endpoint, and what is hard or could be better today. It imports Anatomy, so that a procedure and its steps can refer to anatomical structures.
-
-## Import the extension
-
-Use the public package `memo_extension_clinical`. Its source is in `extensions/clinical/src/`. Make the base ontology and this source available to your SysML compiler. The Clinical package publicly imports Anatomy.
-
-## Describe the procedure
-
-A procedure is a use case: one element, with one name. It is not a workflow. It *has* one. Declare a `use case` typed by `ClinicalProcedure` and fill in what you know.
-
-| Question | Write |
-| --- | --- |
-| What does the team set out to do? | `useCaseStatement`, `trigger` and `successOutcome`, as in every use case |
-| Who takes part? | native `actor` |
-| What does it treat? | `indications`, each a `ClinicalIndication` |
-| Where in the body? | `targetAnatomy`, parts typed by your anatomy library |
-| How is it done? | `workflow`, a `ClinicalWorkflow` |
-| How does the team know it is done? | an owned `ClinicalEndpoint`, with its `criterion` |
-| What is hard today, and what could be better? | owned `ClinicalChallenge` and `ClinicalOpportunity` parts |
-
-```sysml
-part reflux : ClinicalIndication;
-
-use case assessment : ClinicalProcedure {
-    attribute :>> useCaseStatement = "Find out whether acid reaches the esophagus.";
-    ref :>> indications = reflux;
-    ref :>> targetAnatomy = stomach;
-    ref :>> workflow = wfAssessment;
-    part acidMeasured : ClinicalEndpoint :> endpoints {
-        attribute :>> criterion = "Acid exposure is recorded for the planned time";
-    }
-}
-```
-
-Procedure and diagnosis codes go in `codes`, which every MEMO part and use case has. Access and anesthesia are steps of the workflow. The `workflow` reference is the only link between a procedure and its workflow: do not add a `RealizesUseCase` connection.
-
-A challenge or an opportunity can lead to a need with `ClinicalLeadsToNeed`. The need then leads to requirements in the usual way.
-
-## Reuse steps by composition
-
-Procedures often share most of their steps. Write the shared steps once, in a `ClinicalWorkflow`. Give each procedure a workflow of its own whose scenario performs them with native `perform`, and add only what differs. Do not copy the steps.
-
-Group procedures as use cases are grouped: `use case assessment : ClinicalProcedure :> refluxProcedures` is a kind of `refluxProcedures`, which needs no workflow of its own. A procedure that is sometimes carried out during another is included by it, with `include`.
-
-```sysml
-part shared : ClinicalWorkflow {
-    action steps : ClinicalScenario {
-        action prepare : ClinicalStep;
-        action assess : ClinicalStep;
-    }
-}
-
-part wfAssessment : ClinicalWorkflow {
-    action nominal : ClinicalScenario {
-        perform shared.steps.prepare;
-        perform shared.steps.assess;
-        first prepare then assess;
-    }
-}
-```
-
-## State the alternatives of a step
-
-When a step can be done in ways that exclude each other, nest a native `variation` in it, with one `variant` for each way. The procedure's scenario performs the step and the variant it uses.
-
-```sysml
-action treat : ClinicalStep {
-    variation action energy : ClinicalStep {
-        variant action heat : ClinicalStep;
-        variant action cold : ClinicalStep;
-    }
-}
-```
-
-Techniques that can be used together are not alternatives. Write them as ordinary nested steps, and perform the ones the procedure uses.
-
-## Check the endpoint and go back
-
-Connect the step that judges the endpoint to it with `ClinicalChecksEndpoint`. Write what happens next with a native decision: end the case when the endpoint is met, and go back to an earlier step when it is not. A path that stops the case early is a scenario of its own, with `scenarioKind` set to `alternate`.
-
-## Open a step into a system's flow
-
-A clinical workflow names no system. An operational step that a system takes part in points up to the clinical step it details, with `#refinement`. The operational steps that refine one clinical step, in the order of their workflow, are that system's flow for it. An operational step the system performs opens in turn into a `FunctionalFlow`, or one function, with `perform`.
-
-## Add instruments and subtype them
-
-An instrument is a passive thing a step uses. A person or a system performs the step, and the step lists its instruments. `ClinicalInstrument` is the base type, and `ClinicalCatheter` and `ClinicalStapler` are two families of it. Declare the types your field needs by specializing the nearest one, as deep as you need.
-
-```sysml
-part def AblationCatheter specializes ClinicalCatheter;
-part def IrrigatedAblationCatheter specializes AblationCatheter;
-part def Sheath specializes ClinicalInstrument;
-
-part ablationCatheter : AblationCatheter;
-part sheath : Sheath;
-
-action ablate : ClinicalStep {
-    ref :>> instruments = (ablationCatheter, sheath);
-}
-```
-
-A clinical step uses a generic type and names no product. When a product is such an instrument, say so where the product is defined: `part def OurCatheter specializes System, AblationCatheter`. An operational step can then use the product itself.
-
-## Add resources and anatomy
-
-Use workflow-owned `WorkflowResource` parts for equipment, materials, information or space. An action's `instruments` lists them with its instruments, each a `Uses` link. Use the base `User` type for people and native `perform` to assign an action to a participant.
-
-The [Anatomy extension](anatomy.md) supplies the types used for anatomical targets. A step's `targets` names the anatomy it acts on when it is the same for every procedure. A step shared by several procedures leaves it out, because the target is the procedure's `targetAnatomy`.
-
-Clinical evidence is a separate concern. The base `ClinicalEvaluation` type belongs to [Verification and validation](../verification-validation.md).

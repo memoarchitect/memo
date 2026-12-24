@@ -8,7 +8,7 @@ Follow the build and deployment allocations to relate these structures. Requirem
 
 ## Follow the control software into the device
 
-The module is the code structure. `BuildsInto` records its contribution to `duControlImage`, and `DeploysTo` records where the image is installed. `rtControlLoop` describes the running task and is hosted on the same processing node. Its refinement link identifies the module it implements.
+The module is the code structure. `BuildsInto` records its contribution to `duControlImage`, and `DeploysTo` records where the image is installed. The `rtControlLoop` thread runs in the `rteBareMetal` partition. Follow both `DeployedOn` links to reach the same processor, `mcuSafety`. Its refinement link identifies the module it implements.
 
 The runtime record states a 10 ms period and deadline and a 2.5 ms execution-time budget. Those are design values. `reqControlLoopDeadline` states the deadline as a requirement and includes a native constraint. The verification case defines the check; `runControlLoopDeadline1` records one illustrative execution.
 

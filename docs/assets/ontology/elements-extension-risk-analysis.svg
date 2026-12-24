@@ -34,7 +34,7 @@
 <g data-element="RiskAnalysisEssentialPerformance" data-reference="false" data-abstract="false"><title>RiskAnalysisEssentialPerformance</title>
 <rect x="54" y="372" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
 <text x="68" y="395" class="kind">«part def»</text>
-<text x="68" y="421" class="name">RiskAnalysisEssentialPerformance</text>
+<text x="68" y="421" class="name" textLength="292" lengthAdjust="spacingAndGlyphs">RiskAnalysisEssentialPerformance</text>
 <text x="68" y="444" class="parent">Extends: MemoPart</text>
 </g>
 <g data-element="RiskAnalysisAdverseEvent" data-reference="false" data-abstract="false"><title>RiskAnalysisAdverseEvent</title>
@@ -46,13 +46,13 @@
 <g data-element="RiskAnalysisClinicalStudyHazard" data-reference="false" data-abstract="false"><title>RiskAnalysisClinicalStudyHazard</title>
 <rect x="766" y="372" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
 <text x="780" y="395" class="kind">«part def»</text>
-<text x="780" y="421" class="name">RiskAnalysisClinicalStudyHazard</text>
+<text x="780" y="421" class="name" textLength="292" lengthAdjust="spacingAndGlyphs">RiskAnalysisClinicalStudyHazard</text>
 <text x="780" y="444" class="parent">Extends: MemoPart</text>
 </g>
 <g data-element="RiskAnalysisPostMarketSignal" data-reference="false" data-abstract="false"><title>RiskAnalysisPostMarketSignal</title>
 <rect x="410" y="526" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
 <text x="424" y="549" class="kind">«part def»</text>
-<text x="424" y="575" class="name">RiskAnalysisPostMarketSignal</text>
+<text x="424" y="575" class="name" textLength="292" lengthAdjust="spacingAndGlyphs">RiskAnalysisPostMarketSignal</text>
 <text x="424" y="598" class="parent">Extends: PostMarketSurveillance</text>
 </g>
 <rect x="28" y="662" width="1084" height="476" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
@@ -70,13 +70,13 @@
 <g data-element="RiskAnalysisMapsAdverseEvent" data-reference="false" data-abstract="false"><title>RiskAnalysisMapsAdverseEvent</title>
 <rect x="54" y="870" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
 <text x="68" y="893" class="kind">«connection def»</text>
-<text x="68" y="919" class="name">RiskAnalysisMapsAdverseEvent</text>
+<text x="68" y="919" class="name" textLength="292" lengthAdjust="spacingAndGlyphs">RiskAnalysisMapsAdverseEvent</text>
 <text x="68" y="942" class="parent">Extends: MemoRelationship</text>
 </g>
 <g data-element="RiskAnalysisCorrespondsToHarm" data-reference="false" data-abstract="false"><title>RiskAnalysisCorrespondsToHarm</title>
 <rect x="410" y="870" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
 <text x="424" y="893" class="kind">«connection def»</text>
-<text x="424" y="919" class="name">RiskAnalysisCorrespondsToHarm</text>
+<text x="424" y="919" class="name" textLength="292" lengthAdjust="spacingAndGlyphs">RiskAnalysisCorrespondsToHarm</text>
 <text x="424" y="942" class="parent">Extends: MemoRelationship</text>
 </g>
 <g data-element="RiskAnalysisIntroducesRisk" data-reference="false" data-abstract="false"><title>RiskAnalysisIntroducesRisk</title>
@@ -88,19 +88,19 @@
 <g data-element="RiskAnalysisMapsAdverseEventMetadata" data-reference="false" data-abstract="false"><title>RiskAnalysisMapsAdverseEventMetadata</title>
 <rect x="54" y="1024" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
 <text x="68" y="1047" class="kind">«metadata def»</text>
-<text x="68" y="1073" class="name">RiskAnalysisMapsAdverseEventMetadata</text>
+<text x="68" y="1073" class="name" textLength="292" lengthAdjust="spacingAndGlyphs">RiskAnalysisMapsAdverseEventMetadata</text>
 <text x="68" y="1096" class="parent">Extends: SemanticMetadata</text>
 </g>
 <g data-element="RiskAnalysisCorrespondsToHarmMetadata" data-reference="false" data-abstract="false"><title>RiskAnalysisCorrespondsToHarmMetadata</title>
 <rect x="410" y="1024" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
 <text x="424" y="1047" class="kind">«metadata def»</text>
-<text x="424" y="1073" class="name">RiskAnalysisCorrespondsToHarmMetadata</text>
+<text x="424" y="1073" class="name" textLength="292" lengthAdjust="spacingAndGlyphs">RiskAnalysisCorrespondsToHarmMetadata</text>
 <text x="424" y="1096" class="parent">Extends: SemanticMetadata</text>
 </g>
 <g data-element="RiskAnalysisIntroducesRiskMetadata" data-reference="false" data-abstract="false"><title>RiskAnalysisIntroducesRiskMetadata</title>
 <rect x="766" y="1024" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
 <text x="780" y="1047" class="kind">«metadata def»</text>
-<text x="780" y="1073" class="name">RiskAnalysisIntroducesRiskMetadata</text>
+<text x="780" y="1073" class="name" textLength="292" lengthAdjust="spacingAndGlyphs">RiskAnalysisIntroducesRiskMetadata</text>
 <text x="780" y="1096" class="parent">Extends: SemanticMetadata</text>
 </g>
 <rect x="28" y="1160" width="1084" height="168" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
@@ -115,7 +115,7 @@
 <g data-element="RiskAnalysisSignalSourceKind" data-reference="false" data-abstract="false"><title>RiskAnalysisSignalSourceKind</title>
 <rect x="588" y="1214" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
 <text x="602" y="1237" class="kind">«enum def»</text>
-<text x="602" y="1263" class="name">RiskAnalysisSignalSourceKind</text>
+<text x="602" y="1263" class="name" textLength="292" lengthAdjust="spacingAndGlyphs">RiskAnalysisSignalSourceKind</text>
 <text x="602" y="1286" class="parent">No explicit parent</text>
 </g>
 </svg>

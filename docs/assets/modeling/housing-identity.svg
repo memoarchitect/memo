@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 233" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The display label and the provided ID belong to the same monitorHousing part.</title>
+<rect width="800" height="233" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">Identity of a hardware component</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">MemoIdentity</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="78" width="252" height="130" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="152" y="140" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">monitorHousing</text>
+<text x="152" y="166" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">HardwareComponent</text>
+<path d="M278 143H303M303 116V169" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M303 116H325" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<circle cx="325" cy="116" r="4" fill="#205ba7"/>
+<text x="341" y="122" font-size="16" fill="#506a80" font-weight="400" text-anchor="start">label</text>
+<text x="762" y="122" font-size="17" fill="#123451" font-weight="600" text-anchor="end">Monitor housing</text>
+<path d="M303 169H325" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<circle cx="325" cy="169" r="4" fill="#205ba7"/>
+<text x="341" y="175" font-size="16" fill="#506a80" font-weight="400" text-anchor="start">providedId</text>
+<text x="762" y="175" font-size="17" fill="#123451" font-weight="600" text-anchor="end">PART-101</text>
+<path d="M342 143H762" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+</svg>

@@ -99,7 +99,7 @@
 <g data-element="OverallResidualRiskEvaluation" data-reference="false" data-abstract="false"><title>OverallResidualRiskEvaluation</title>
 <rect x="766" y="1178" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
 <text x="780" y="1201" class="kind">«part def»</text>
-<text x="780" y="1227" class="name">OverallResidualRiskEvaluation</text>
+<text x="780" y="1227" class="name" textLength="292" lengthAdjust="spacingAndGlyphs">OverallResidualRiskEvaluation</text>
 <text x="780" y="1250" class="parent">Extends: MemoPart</text>
 </g>
 <rect x="28" y="1314" width="1084" height="168" rx="6" fill="#f8fafc" stroke="#c0ccda"/>

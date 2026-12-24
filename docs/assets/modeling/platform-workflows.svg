@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 386" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">Three platform workflows supply estimates for one trade study.</title>
+<defs>
+<marker id="a123451" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#123451"/></marker>
+</defs>
+<rect width="800" height="386" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">One clinical workflow, three operational workflows</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">wfRouxEnY</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="104" width="240" height="94" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="146" y="148" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">laparoscopicTower</text>
+<text x="146" y="171" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">wfRouxEnYLap</text>
+<path d="M146 198V238" stroke="#123451" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<rect x="280" y="104" width="240" height="94" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="400" y="148" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">ourRobot</text>
+<text x="400" y="171" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">wfRouxEnYOur</text>
+<path d="M400 198V238" stroke="#123451" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<rect x="534" y="104" width="240" height="94" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="654" y="148" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">competitorRobot</text>
+<text x="654" y="171" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">wfRouxEnYCmp</text>
+<path d="M654 198V238" stroke="#123451" stroke-width="1.8" fill="none" stroke-linejoin="round"/>
+<path d="M146 238H654" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M400 238V278" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<rect x="223" y="280" width="354" height="80" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="400" y="317" font-size="19" fill="#087563" font-weight="700" text-anchor="middle">bypassTradeStudy</text>
+<text x="400" y="340" font-size="16" fill="#087563" font-weight="400" text-anchor="middle">Compare the platform estimates</text>
+</svg>

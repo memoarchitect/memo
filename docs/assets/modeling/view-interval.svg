@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 291" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The test starts at alarmsOut and stops at alarmsIn. It excludes processing before sending and screen refresh after receipt.</title>
+<defs>
+<marker id="a123451" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#123451"/></marker>
+</defs>
+<rect width="800" height="291" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">The delivery test measures one interface</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">alarmDelivery</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="99" y="111" font-size="17" fill="#506a80" font-weight="600" text-anchor="middle">Sample arrives</text>
+<path d="M99 126V202" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<circle cx="99" cy="154" r="5" fill="#506a80"/>
+<text x="301" y="111" font-size="17" fill="#205ba7" font-weight="600" text-anchor="middle">alarmsOut sends</text>
+<path d="M301 126V202" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<circle cx="301" cy="154" r="5" fill="#205ba7"/>
+<text x="503" y="111" font-size="17" fill="#205ba7" font-weight="600" text-anchor="middle">alarmsIn receives</text>
+<path d="M503 126V202" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<circle cx="503" cy="154" r="5" fill="#205ba7"/>
+<text x="705" y="111" font-size="17" fill="#506a80" font-weight="600" text-anchor="middle">Screen updates</text>
+<path d="M705 126V202" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<circle cx="705" cy="154" r="5" fill="#506a80"/>
+<path d="M40 154H755" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<path d="M301 154H503" stroke="#205ba7" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path d="M301 186V201H503V186" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<text x="402" y="230" font-size="18" fill="#205ba7" font-weight="600" text-anchor="middle">At most 100 ms</text>
+<text x="400" y="268" font-size="17" fill="#506a80" font-weight="400" text-anchor="middle">Sample processing and screen refresh fall outside the measured interval.</text>
+</svg>

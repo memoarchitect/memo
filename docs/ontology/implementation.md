@@ -1,11 +1,346 @@
 # Implementation layer
 
-> **Implementation is the design:** what you build or buy, authored as nested trees of software, hardware, and UI definitions and usages.
->
-> **Three placement questions** (see [Implementation or Realization?](implementation-vs-realization.md)):
-> 1. *Is it part of the design you build or buy (code, runtime processes/threads, boards, sensors, cables, ports, interfaces)?* → **Implementation**.
-> 2. *Is it a built artifact, execution host, or binding saying what is packaged into what and where it runs (`BuildsInto`, `DeploysTo`, `DeployedOn`, `MemoryBinding`)?* → **Realization**.
-> 3. *Does it nest inside a software or hardware tree?* → **Implementation** (nothing nests across Realization links).
+The implementation layer describes how the logical design is built. It records software modules, runtime components, physical parts and the user interface, related to logical components through `RealizedBy`.
+
+These structures serve different purposes. In the monitor, a library contains limit-evaluation code, a scheduled task calls it, and a sensor board acquires the input. Model each structure so code organization, scheduling and physical composition can be examined separately.
+
+[Implementation or Realization?](implementation-vs-realization.md) · [Element reference and diagram](#element-reference)
+
+## Connect implementation to logical responsibility
+
+Keep logical and implementation structures separate. Use `RealizedBy` from a `LogicalComponent` to the hardware or software that realizes it. Do not place implementation parts inside the logical block merely to show that connection.
+
+For example, an evaluation component can be realized by a software library and a controller assembly. The library belongs to the software decomposition; the assembly belongs to the physical decomposition. Link each realization to the logical component. Its allocated functions then remain identifiable if either implementation changes.
+
+## Describe the software code structure
+
+<a id="softwareelement"></a>
+
+`SoftwareElement` is the abstract software-item family. It carries properties such as safety class and complexity that apply across software views. In this family, “software item” means a structural part of a program, not exchanged data.
+
+<a id="softwaresystem"></a>
+
+<a id="softwaremodule"></a>
+
+<a id="softwaresubsystem"></a>
+
+`SoftwareSystem` is the top software item. Group it into `SoftwareSubsystem` elements where that helps, and decompose its code through `SoftwareModule` elements. A module records design responsibility and `moduleKind`, such as item, unit, package, library, code or firmware. Set the properties relevant to that kind, such as implementation language or namespace path.
+
+A `SoftwareModule` does not describe when code runs. It can contribute to a `SoftwareDeploymentUnit` through `BuildsInto`. The built unit and its physical deployment are explained in [Realization](realization.md).
+
+<a id="algorithm"></a>
+
+<a id="datamodel"></a>
+
+<a id="configurationartifact"></a>
+
+`Algorithm` describes a computation, its inputs, outputs and any clinical performance claim. `DataModel` identifies a schema and persistence scope. `ConfigurationArtifact` identifies a versioned configuration input. These records explain implementation content but are not executable functions. All three specialize `MemoPart`, so CR-ONT-077 rejects them as contained children of a software module. Keep these records alongside the software structure. Their ownership is recorded for ontology review.
+
+<a id="dataitem"></a>
+
+`DataItem` is the abstract family for stored or exchanged software data. Specialize it for payloads used in native port features. Do not use it to represent a code module: it describes the content the software handles. To model information that moves between functions as one item with parts, forms and constraints, see [Model the information](functional.md#model-the-data-what-functions-do-to-it-and-how-it-moves). A message definition is not a `DataItem`: it is the wire format, an `InterfaceItem`.
+
+## Describe what runs
+
+<a id="softwarecomponent"></a>
+
+<a id="softwareprocess"></a>
+
+<a id="softwarethread"></a>
+
+<a id="softwaresubprogram"></a>
+
+<a id="firmwarecomponent"></a>
+
+<a id="cloudservice"></a>
+
+<a id="clouddatastore"></a>
+
+`SoftwareComponent` specializes `SoftwareElement` and `AADL::Component` as the root of the SEI Component-and-Connector (runtime) view. Choose its concrete subtype for the execution role:
+
+- `SoftwareProcess` (`:> AADL::Process`) is a protected address space containing threads — the fault-containment boundary cited in IEC 62304 and ISO 14971 safety arguments.
+- `SoftwareThread` (`:> AADL::Thread`) is a schedulable unit of concurrent execution carrying AADL `Timing_Properties` and `Thread_Properties` (`Period`, `Deadline`, `Execution_Time`, `Compute_Execution_Time`, `Priority`, `Dispatch_Protocol`). A thread names the module-owned `SoftwareSubprogram`s it invokes via `ref part calledSubprograms`.
+- `FirmwareComponent` models bare-metal, bootloader, or supervisor firmware executing directly on a `ProcessingNode`.
+- `CloudService` and `CloudDataStore` model networked back-end services (contract, discovery mechanism) and managed stores (storage category, regulated retention policy).
+- `SoftwareSubprogram` (`:> SoftwareElement, AADL::Subprogram`) belongs to the Module view, owned by the `SoftwareModule` that defines it.
+
+A code module can support several runtime components, and a runtime component can execute code from several modules (`#refinement dependency`). CR-ONT-077 keeps the Module tree and the C&C tree strictly separate: modules contain modules and subprograms; processes contain threads; neither tree contains the other.
+
+[![The evaluation thread calls evaluateReading in the evaluation module. The process refines that module.](../assets/modeling/thread-call.svg){ .memo-presentation-graphic }](../assets/modeling/thread-call.svg)
+
+```sysml
+package condition_monitor_implementation {
+    private import memo::*;
+    private import ModelingMetadata::*;
+
+    part evaluationModule : SoftwareModule {
+        attribute :>> moduleKind = ModuleKind::'library';
+        attribute :>> responsibility = "Implement limit evaluation";
+        part evaluateReading : SoftwareSubprogram;
+    }
+
+    part evaluationProcess : SoftwareProcess {
+        attribute :>> addressSpaceIsolated = true;
+        part evaluationThread : SoftwareThread {
+            attribute :>> responsibility = "Evaluate each acquired reading";
+            attribute :>> Dispatch_Protocol = AADL_Project::Supported_Dispatch_Protocols::Periodic as Thread_Properties::Dispatch_Protocol;
+            attribute :>> Period = 20 [milli*s];
+            attribute :>> Deadline = 20 [milli*s];
+            attribute :>> Execution_Time = 4 [milli*s];
+            ref :>> calledSubprograms = (evaluationModule.evaluateReading);
+        }
+    }
+
+    #refinement dependency from evaluationProcess to evaluationModule;
+}
+```
+
+This distinguishes the code unit from the executing process and thread. [Realization](realization.md) connects the built software to the execution platform (`BuildsInto`, `DeploysTo`, `DeployedOn`, `MemoryBinding`).
+
+## Connect software and hardware boundaries
+
+<a id="softwareinterface"></a>
+
+<a id="datainterface"></a>
+
+<a id="componentexchange"></a>
+
+<a id="interfaceitem"></a>
+
+<a id="softwareport"></a>
+
+<a id="softwaredataport"></a>
+
+<a id="softwareeventport"></a>
+
+<a id="softwareeventdataport"></a>
+
+Software boundary ports and interfaces belong to Implementation (`memo_architecture_implementation_software_interfaces`):
+
+- `SoftwarePort` (`:> MemoPort, AADL::Feature`) is the software port base. Its subtypes replace `portCategory`: `SoftwareDataPort` (`:> AADL::DataPort`, alias `DataPort`, sampled latest value), `SoftwareEventPort` (`:> AADL::EventPort`, alias `EventPort`, queued signal), and `SoftwareEventDataPort` (`:> AADL::EventDataPort`, alias `EventDataPort`, queued payload).
+- `ComponentExchange` (`:> MemoInterface, AADL::PortConnection`) joins component ports with AADL connection timing semantics.
+- `SoftwareInterface` and `DataInterface` are abstract contract families specializing core `Interface`; `InterfaceItem` describes reusable exchanged payloads.
+
+<a id="physicalport"></a>
+
+<a id="physicalinterface"></a>
+
+<a id="physicalflow"></a>
+
+<a id="physicaltransfer"></a>
+
+Hardware boundary ports, interfaces, and transfers also belong to Implementation (`memo_architecture_implementation_hardware_interfaces`):
+
+- `PhysicalPort` (`:> MemoPort, AADL::Feature`) is a physical boundary feature with native direction and typed content.
+- `PhysicalInterface` joins physical ports and states signaling, medium, voltage/current, and bit-rate contracts.
+- `PhysicalFlow` and `PhysicalTransfer` state the physical quantities crossing a `PhysicalInterface`. Use `ConnectionBinding` in Realization to bind an interface to the `Cable`, `PhysicalConnectorPart`, or `NetworkMedium` (`:> AADL::Bus`) that carries it.
+
+## Record supplied software and composition
+
+<a id="soupsoftwaremodule"></a>
+
+`SOUPSoftwareModule` represents software of unknown provenance under IEC 62304. It can be software developed outside the manufacturer's process or legacy software without development records. It holds what does not change from version to version:
+
+| Attribute | What it says |
+| --- | --- |
+| `libraryName` | The name code imports and package managers use. |
+| `supplier` | Who makes it. |
+| `integrationKind` | How software uses it: imported or linked code, a separate process, or an operating system service. |
+| `documentationLevel` | The FDA documentation level, basic or enhanced. |
+| `riskAcceptance` | What its failure could do, and why that is acceptable. |
+| `anomalyReviewRequired` | Whether the supplier's anomaly list has to be evaluated for each version. |
+| `sourceCodeAvailable`, `supportPlan` | How it can be maintained, also after its supplier stops supporting it. |
+| `licenseExpression`, `packageUrl` | License and package location, on an `OTSSoftwareModule`. |
+
+`complexity`, `safetyClass` and the other attributes of a software module are inherited.
+
+Set `anomalyReviewRequired` to `false` only with a `riskAcceptance` that says why: CR-MED-015 then accepts a version that records no evaluation.
+
+The label is the name people read. `libraryName` is the name that code imports and package managers use. Leave the version out of both: it is the `revision` of each version.
+
+A SOUP item that is made of components nests them, as all software structure does. Software depends on the component it uses, or on the whole item:
+
+[![The toolkit owns two components, widgets and charts, each with its own import name.](../assets/modeling/toolkit.svg){ .memo-presentation-graphic }](../assets/modeling/toolkit.svg)
+
+```sysml
+part uiToolkit : OTSSoftwareModule {
+    @MemoIdentity { :>> label = "UI toolkit"; }
+    attribute :>> libraryName = "uitk";
+    part widgets : OTSSoftwareModule { attribute :>> libraryName = "uitk.widgets"; }
+    part charts : OTSSoftwareModule { attribute :>> libraryName = "uitk.charts"; }
+}
+```
+
+Nest the components your software uses, not everything the supplier ships. A component is supplied and versioned with the item that holds it, so it needs no supplier, version or requirement of its own. Give it versions when its supplier releases it apart from the item.
+
+<a id="soupversion"></a>
+
+Each version is a `SOUPVersion`, a release record that is `#ReleaseOf` the module and holds what does change: the version (as `revision`), release date, end of support, checksum and the result of evaluating the supplier's anomaly list. The software that uses the module points at it with `DependsOnSoup`, and a product release `#Contains` the versions it ships:
+
+[![The software depends on a library. A product release contains a particular version of that library.](../assets/modeling/library-version.svg){ .memo-presentation-graphic }](../assets/modeling/library-version.svg)
+
+```sysml
+part tlsLibrary : OTSSoftwareModule { attribute :>> supplier = "Example project"; }
+part tlsLibrary_3_0 : SOUPVersion { attribute :>> revision = "3.0"; }
+#ReleaseOf dependency from tlsLibrary_3_0 to tlsLibrary;
+connection : DependsOnSoup connect component ::> pumpSoftware to soupItem ::> tlsLibrary;
+#Contains dependency from pumpRelease to tlsLibrary_3_0;
+```
+
+To read the list as two tables, declare a `grid` view for each kind. A grid view has a column for each attribute its rows carry and one for each relationship kind its query names. Name `Composes` to list components under the item that holds them:
+
+[![The grid selects version records and the Contains relationships that refer to them.](../assets/modeling/inventory-grid.svg){ .memo-presentation-graphic }](../assets/modeling/inventory-grid.svg)
+
+```sysml
+view soupVersions : MemoGridView {
+    part :>> selectionQuery {
+        attribute :>> includeElementKinds = ("SOUPVersion");
+        attribute :>> includeRelationshipKinds = ("Contains");
+    }
+}
+```
+
+`knownAnomalies` is the result of the evaluation, in a sentence or two. Keep the list of anomalies itself as a document, a `DocumentRevision` that the version `#Contains`.
+
+What the item has to do is stated as requirements that it satisfies, and the criteria for passing are on the verification cases of those requirements.
+
+One list of modules and versions can serve several products. A released product contains a version of every SOUP module its software uses (CR-MED-114) and one version of each (CR-MED-115).
+
+To record something MEMO has no attribute for, specialize the module or `SOUPVersion` and add it there. The rules judge the modules typed by that kind, not the kind itself:
+
+[![ReviewedSoupModule inherits the existing module fields and adds an optional review string.](../assets/modeling/library-review.svg){ .memo-presentation-graphic }](../assets/modeling/library-review.svg)
+
+```sysml
+part def ReviewedSoupModule specializes OTSSoftwareModule { attribute legalReview : String[0..1]; }
+```
+
+<a id="otssoftwarecomponent"></a>
+
+<a id="otssoftwaremodule"></a>
+
+`OTSSoftwareModule` specializes the module record for off-the-shelf code and adds package and license information. `OTSSoftwareComponent` serves the runtime view of supplied software. A code package and its running component remain separate records.
+
+<a id="sbomentry"></a>
+
+<a id="softwarebillofmaterials"></a>
+
+`SoftwareBillOfMaterials` scopes and versions an inventory. Each `SBOMEntry` identifies a component in that inventory. Connect findings to the actual entry and implementation version. An inventory records composition; it does not replace vulnerability assessment or verification.
+
+## Build the physical product structure
+
+<a id="physicalelement"></a>
+
+<a id="physicalassembly"></a>
+
+<a id="physicalsubassembly"></a>
+
+<a id="hardwareassembly"></a>
+
+<a id="hardwaresystem"></a>
+
+The physical structure describes the units and components built into the product. `PhysicalElement` is its abstract base. Use `PhysicalAssembly` when recording unit-level properties such as protection and reliability. `PhysicalSubassembly` describes an assembly within a larger unit, and `HardwareAssembly` provides the hardware-specific classification.
+
+<a id="hardwaresubsystem"></a>
+
+`HardwareSystem` is the top hardware item of one system, as `SoftwareSystem` is for its software. `HardwareSubsystem` groups hardware inside it. Define the system once, in the logical architecture, and join it to its hardware system and software system with `RealizedBy`:
+
+[![The hardware realizes the pump system. The board belongs to the hardware assembly structure.](../assets/modeling/pump-board.svg){ .memo-presentation-graphic }](../assets/modeling/pump-board.svg)
+
+```sysml
+part pumpHardware : HardwareSystem {
+    part controlBoard : HardwareAssembly;
+}
+allocation : RealizedBy allocate pumpSystem to pumpHardware;
+```
+
+<a id="physicalcomponent"></a>
+
+<a id="hardwarecomponent"></a>
+
+Use `PhysicalComponent` for component-level information such as material and patient contact. A component can still contain smaller parts; the assembly/component distinction determines the available properties, not whether nesting is possible. `HardwareComponent` is the general hardware type. More specific types add descriptors for the physical function.
+
+<a id="electricalcomponent"></a>
+
+<a id="electroniccomponent"></a>
+
+<a id="powersupply"></a>
+
+<a id="battery"></a>
+
+`ElectricalComponent` and `ElectronicComponent` distinguish electrical and electronic hardware. `PowerSupply` supplies or converts power. `Battery` stores electrical energy. These parts can have separate identities, interfaces and safety obligations even when supplied within one assembly.
+
+<a id="acousticcomponent"></a>
+
+<a id="thermalcomponent"></a>
+
+<a id="fluidiccomponent"></a>
+
+<a id="pneumaticcomponent"></a>
+
+<a id="opticalcomponent"></a>
+
+<a id="mechanicalpart"></a>
+
+<a id="enclosure"></a>
+
+`MechanicalPart` describes mechanical structure, while `Enclosure` describes a housing. `FluidicComponent` handles fluid and `PneumaticComponent` specializes the gas-pressure or gas-flow concern. `OpticalComponent`, `AcousticComponent` and `ThermalComponent` represent light, sound and thermal responsibilities. Their types help state the implementation concern; linked requirements and evidence support performance claims.
+
+<a id="sensor"></a>
+
+<a id="actuator"></a>
+
+`Sensor` is the hardware that acquires a quantity or condition. `Actuator` produces physical action. Keep these parts connected to the functions they realize. A sensing function is a responsibility; the sensor is a chosen physical realization.
+
+## Distinguish the connection from its carrier
+
+<a id="cable"></a>
+
+<a id="physicalconnectorpart"></a>
+
+<a id="networkmedium"></a>
+
+<a id="networkinterface"></a>
+
+`Cable`, `PhysicalConnectorPart`, `NetworkMedium` (`:> AADL::Bus`), and `NetworkInterface` (`:> AADL::Device`, such as an Ethernet NIC or CAN controller) represent physical carriers, network hardware, and connectors. A connector part or NIC has a physical hardware identity; a port is the boundary feature exposed by its owner. The two are not interchangeable.
+
+The physical interface contract and its transfer are declared alongside hardware in [Connect software and hardware boundaries](#connect-software-and-hardware-boundaries). Use `ConnectionBinding` to record the carrier of a particular interface. This preserves the difference between an agreement, the content transferred and the physical means of transfer.
+
+## Explain the user interface in its use context
+
+<a id="userinterface"></a>
+
+<a id="uielement"></a>
+
+`UserInterface` represents the implemented interaction surface and states its modality and technology. `UIElement` represents a rendered control or region. Its `formKind` can select a screen, dialog, button, field or other visual form. A screen can own child UI elements through ordinary part structure.
+
+<a id="operatorinterfaceelement"></a>
+
+`OperatorInterfaceElement` represents a physical operator control or indication, such as a molded button. Choose it when physical identity and hardware properties matter. A rendered screen button instead belongs to the software UI structure.
+
+<a id="uiaction"></a>
+
+<a id="interactionflow"></a>
+
+`UIAction` is an operative action specialized for interface work. Use `ElementTriggersAction` to connect a control to the action it triggers. `InteractionFlow` orders a reusable interaction sequence and can connect to its use case through `FlowServesUseCase`.
+
+<a id="uistate"></a>
+
+<a id="uievent"></a>
+
+`UIState` and `UIEvent` are descriptive UI records. They do not replace native state-machine execution semantics. Use [Functional behavior](functional.md#state-which-behavior-is-available) when the design needs an executable state and transition model.
+
+<a id="screencapture"></a>
+
+`ScreenCapture` is evidence of an interface version. `CapturesScreen` connects it to the relevant UI. A screenshot can show appearance; assessment or test evidence is still needed for a claim about safe and effective use. Link the applicable user tasks, use errors, controls and validation to explain the interface's role.
+
+The [implementation walkthrough](../tutorials/architecture/implementation/index.md) combines these views in a progressive example. The [implementation API](../sysml-api/index.md#architecture) records the exact declarations.
+
+### RegionBounds
+
+`RegionBounds` stores a region's `x`, `y`, `width` and `height` values. Keep the coordinate system consistent with the screen or capture to which the region belongs; these four numbers alone do not identify a software version or establish that the region is usable.
+
+<!-- element-reference:start -->
+## Element reference
 
 <!-- layer-element-overview:start -->
 [![All elements in the implementation layer, grouped by purpose, with their SysML kinds and parent types.](../assets/ontology/elements-implementation.svg){ .memo-presentation-graphic }](../assets/ontology/elements-implementation.svg)
@@ -14,9 +349,6 @@
 
 [Open the diagram](../assets/ontology/elements-implementation.svg) · [Download the editable diagrams](../assets/ontology/layer-element-overviews.drawio)
 <!-- layer-element-overview:end -->
-
-<!-- element-reference:start -->
-## Element reference
 
 ### Software structure and content
 
@@ -141,329 +473,3 @@
 
 The [SysML reference](../sysml-api/index.md) also lists relationship definitions and enumeration values.
 <!-- element-reference:end -->
-
-The implementation layer describes how the logical design is built. It records software modules, runtime components, physical parts and the user interface, related to logical components through `RealizedBy`.
-
-These structures serve different purposes. In the monitor, a library contains limit-evaluation code, a scheduled task calls it, and a sensor board acquires the input. Model each structure so code organization, scheduling and physical composition can be examined separately.
-
-
-## Connect implementation to logical responsibility
-
-Keep logical and implementation structures separate. Use `RealizedBy` from a `LogicalComponent` to the hardware or software that realizes it. Do not place implementation parts inside the logical block merely to show that connection.
-
-For example, an evaluation component can be realized by a software library and a controller assembly. The library belongs to the software decomposition; the assembly belongs to the physical decomposition. Link each realization to the logical component. Its allocated functions then remain identifiable if either implementation changes.
-
-## Describe the software code structure
-
-<a id="softwareelement"></a>
-
-`SoftwareElement` is the abstract software-item family. It carries properties such as safety class and complexity that apply across software views. In this family, “software item” means a structural part of a program, not exchanged data.
-
-<a id="softwaresystem"></a>
-
-<a id="softwaremodule"></a>
-
-<a id="softwaresubsystem"></a>
-
-`SoftwareSystem` is the top software item. Group it into `SoftwareSubsystem` elements where that helps, and decompose its code through `SoftwareModule` elements. A module records design responsibility and `moduleKind`, such as item, unit, package, library, code or firmware. Set the properties relevant to that kind, such as implementation language or namespace path.
-
-A `SoftwareModule` does not describe when code runs. It can contribute to a `SoftwareDeploymentUnit` through `BuildsInto`. The built unit and its physical deployment are explained in [Realization](realization.md).
-
-<a id="algorithm"></a>
-
-<a id="datamodel"></a>
-
-<a id="configurationartifact"></a>
-
-`Algorithm` describes a computation, its inputs, outputs and any clinical performance claim. `DataModel` identifies a schema and persistence scope. `ConfigurationArtifact` identifies a versioned configuration input. These records explain implementation content but are not executable functions. All three specialize `MemoPart`, so CR-ONT-077 rejects them as contained children of a software module. Keep these records alongside the software structure. Their ownership is recorded for ontology review.
-
-<a id="dataitem"></a>
-
-`DataItem` is the abstract family for stored or exchanged software data. Specialize it for payloads used in native port features. Do not use it to represent a code module: it describes the content the software handles. To model information that moves between functions as one item with parts, forms and constraints, see [Model the information](functional.md#model-the-data-what-functions-do-to-it-and-how-it-moves). A message definition is not a `DataItem`: it is the wire format, an `InterfaceItem`.
-
-## Describe what runs
-
-<a id="softwarecomponent"></a>
-
-<a id="softwareprocess"></a>
-
-<a id="softwarethread"></a>
-
-<a id="softwaresubprogram"></a>
-
-<a id="firmwarecomponent"></a>
-
-<a id="cloudservice"></a>
-
-<a id="clouddatastore"></a>
-
-`SoftwareComponent` specializes `SoftwareElement` and `AADL::Component` as the root of the SEI Component-and-Connector (runtime) view. Choose its concrete subtype for the execution role:
-
-- `SoftwareProcess` (`:> AADL::Process`) is a protected address space containing threads — the fault-containment boundary cited in IEC 62304 and ISO 14971 safety arguments.
-- `SoftwareThread` (`:> AADL::Thread`) is a schedulable unit of concurrent execution carrying AADL `Timing_Properties` and `Thread_Properties` (`Period`, `Deadline`, `Execution_Time`, `Compute_Execution_Time`, `Priority`, `Dispatch_Protocol`). A thread names the module-owned `SoftwareSubprogram`s it invokes via `ref part calledSubprograms`.
-- `FirmwareComponent` models bare-metal, bootloader, or supervisor firmware executing directly on a `ProcessingNode`.
-- `CloudService` and `CloudDataStore` model networked back-end services (contract, discovery mechanism) and managed stores (storage category, regulated retention policy).
-- `SoftwareSubprogram` (`:> SoftwareElement, AADL::Subprogram`) belongs to the Module view, owned by the `SoftwareModule` that defines it.
-
-A code module can support several runtime components, and a runtime component can execute code from several modules (`#refinement dependency`). CR-ONT-077 keeps the Module tree and the C&C tree strictly separate: modules contain modules and subprograms; processes contain threads; neither tree contains the other.
-
-```sysml
-package condition_monitor_implementation {
-    private import memo::*;
-    private import ModelingMetadata::*;
-
-    part evaluationModule : SoftwareModule {
-        attribute :>> moduleKind = ModuleKind::'library';
-        attribute :>> responsibility = "Implement limit evaluation";
-        part evaluateReading : SoftwareSubprogram;
-    }
-
-    part evaluationProcess : SoftwareProcess {
-        attribute :>> addressSpaceIsolated = true;
-        part evaluationThread : SoftwareThread {
-            attribute :>> responsibility = "Evaluate each acquired reading";
-            attribute :>> Dispatch_Protocol = AADL_Project::Supported_Dispatch_Protocols::Periodic as Thread_Properties::Dispatch_Protocol;
-            attribute :>> Period = 20 [milli*s];
-            attribute :>> Deadline = 20 [milli*s];
-            attribute :>> Execution_Time = 4 [milli*s];
-            ref :>> calledSubprograms = (evaluationModule.evaluateReading);
-        }
-    }
-
-    #refinement dependency from evaluationProcess to evaluationModule;
-}
-```
-
-This distinguishes the code unit from the executing process and thread. [Realization](realization.md) connects the built software to the execution platform (`BuildsInto`, `DeploysTo`, `DeployedOn`, `MemoryBinding`).
-
-## Connect software and hardware boundaries
-
-<a id="softwareinterface"></a>
-
-<a id="datainterface"></a>
-
-<a id="componentexchange"></a>
-
-<a id="interfaceitem"></a>
-
-<a id="softwareport"></a>
-
-<a id="softwaredataport"></a>
-
-<a id="softwareeventport"></a>
-
-<a id="softwareeventdataport"></a>
-
-Software boundary ports and interfaces belong to Implementation (`memo_architecture_implementation_software_interfaces`):
-
-- `SoftwarePort` (`:> MemoPort, AADL::Feature`) is the software port base. Its subtypes replace `portCategory`: `SoftwareDataPort` (`:> AADL::DataPort`, alias `DataPort`, sampled latest value), `SoftwareEventPort` (`:> AADL::EventPort`, alias `EventPort`, queued signal), and `SoftwareEventDataPort` (`:> AADL::EventDataPort`, alias `EventDataPort`, queued payload).
-- `ComponentExchange` (`:> MemoInterface, AADL::PortConnection`) joins component ports with AADL connection timing semantics.
-- `SoftwareInterface` and `DataInterface` are abstract contract families specializing core `Interface`; `InterfaceItem` describes reusable exchanged payloads.
-
-<a id="physicalport"></a>
-
-<a id="physicalinterface"></a>
-
-<a id="physicalflow"></a>
-
-<a id="physicaltransfer"></a>
-
-Hardware boundary ports, interfaces, and transfers also belong to Implementation (`memo_architecture_implementation_hardware_interfaces`):
-
-- `PhysicalPort` (`:> MemoPort, AADL::Feature`) is a physical boundary feature with native direction and typed content.
-- `PhysicalInterface` joins physical ports and states signaling, medium, voltage/current, and bit-rate contracts.
-- `PhysicalFlow` and `PhysicalTransfer` state the physical quantities crossing a `PhysicalInterface`. Use `ConnectionBinding` in Realization to bind an interface to the `Cable`, `PhysicalConnectorPart`, or `NetworkMedium` (`:> AADL::Bus`) that carries it.
-
-## Record supplied software and composition
-
-<a id="soupsoftwaremodule"></a>
-
-`SOUPSoftwareModule` represents software of unknown provenance under IEC 62304. It can be software developed outside the manufacturer's process or legacy software without development records. It holds what does not change from version to version:
-
-| Attribute | What it says |
-| --- | --- |
-| `libraryName` | The name code imports and package managers use. |
-| `supplier` | Who makes it. |
-| `integrationKind` | How software uses it: imported or linked code, a separate process, or an operating system service. |
-| `documentationLevel` | The FDA documentation level, basic or enhanced. |
-| `riskAcceptance` | What its failure could do, and why that is acceptable. |
-| `anomalyReviewRequired` | Whether the supplier's anomaly list has to be evaluated for each version. |
-| `sourceCodeAvailable`, `supportPlan` | How it can be maintained, also after its supplier stops supporting it. |
-| `licenseExpression`, `packageUrl` | License and package location, on an `OTSSoftwareModule`. |
-
-`complexity`, `safetyClass` and the other attributes of a software module are inherited.
-
-Set `anomalyReviewRequired` to `false` only with a `riskAcceptance` that says why: CR-MED-015 then accepts a version that records no evaluation.
-
-The label is the name people read. `libraryName` is the name that code imports and package managers use. Leave the version out of both: it is the `revision` of each version.
-
-A SOUP item that is made of components nests them, as all software structure does. Software depends on the component it uses, or on the whole item:
-
-```sysml
-part uiToolkit : OTSSoftwareModule {
-    @MemoIdentity { :>> label = "UI toolkit"; }
-    attribute :>> libraryName = "uitk";
-    part widgets : OTSSoftwareModule { attribute :>> libraryName = "uitk.widgets"; }
-    part charts : OTSSoftwareModule { attribute :>> libraryName = "uitk.charts"; }
-}
-```
-
-Nest the components your software uses, not everything the supplier ships. A component is supplied and versioned with the item that holds it, so it needs no supplier, version or requirement of its own. Give it versions when its supplier releases it apart from the item.
-
-<a id="soupversion"></a>
-
-Each version is a `SOUPVersion`, a release record that is `#ReleaseOf` the module and holds what does change: the version (as `revision`), release date, end of support, checksum and the result of evaluating the supplier's anomaly list. The software that uses the module points at it with `DependsOnSoup`, and a product release `#Contains` the versions it ships:
-
-```sysml
-part tlsLibrary : OTSSoftwareModule { attribute :>> supplier = "Example project"; }
-part tlsLibrary_3_0 : SOUPVersion { attribute :>> revision = "3.0"; }
-#ReleaseOf dependency from tlsLibrary_3_0 to tlsLibrary;
-connection : DependsOnSoup connect component ::> pumpSoftware to soupItem ::> tlsLibrary;
-#Contains dependency from pumpRelease to tlsLibrary_3_0;
-```
-
-To read the list as two tables, declare a `grid` view for each kind. A grid view has a column for each attribute its rows carry and one for each relationship kind its query names. Name `Composes` to list components under the item that holds them:
-
-```sysml
-view soupVersions : MemoGridView {
-    part :>> selectionQuery {
-        attribute :>> includeElementKinds = ("SOUPVersion");
-        attribute :>> includeRelationshipKinds = ("Contains");
-    }
-}
-```
-
-`knownAnomalies` is the result of the evaluation, in a sentence or two. Keep the list of anomalies itself as a document, a `DocumentRevision` that the version `#Contains`.
-
-What the item has to do is stated as requirements that it satisfies, and the criteria for passing are on the verification cases of those requirements.
-
-One list of modules and versions can serve several products. A released product contains a version of every SOUP module its software uses (CR-MED-114) and one version of each (CR-MED-115).
-
-To record something MEMO has no attribute for, specialize the module or `SOUPVersion` and add it there. The rules judge the modules typed by that kind, not the kind itself:
-
-```sysml
-part def ReviewedSoupModule specializes OTSSoftwareModule { attribute legalReview : String[0..1]; }
-```
-
-<a id="otssoftwarecomponent"></a>
-
-<a id="otssoftwaremodule"></a>
-
-`OTSSoftwareModule` specializes the module record for off-the-shelf code and adds package and license information. `OTSSoftwareComponent` serves the runtime view of supplied software. A code package and its running component remain separate records.
-
-<a id="sbomentry"></a>
-
-<a id="softwarebillofmaterials"></a>
-
-`SoftwareBillOfMaterials` scopes and versions an inventory. Each `SBOMEntry` identifies a component in that inventory. Connect findings to the actual entry and implementation version. An inventory records composition; it does not replace vulnerability assessment or verification.
-
-## Build the physical product structure
-
-<a id="physicalelement"></a>
-
-<a id="physicalassembly"></a>
-
-<a id="physicalsubassembly"></a>
-
-<a id="hardwareassembly"></a>
-
-<a id="hardwaresystem"></a>
-
-The physical structure describes the units and components built into the product. `PhysicalElement` is its abstract base. Use `PhysicalAssembly` when recording unit-level properties such as protection and reliability. `PhysicalSubassembly` describes an assembly within a larger unit, and `HardwareAssembly` provides the hardware-specific classification.
-
-<a id="hardwaresubsystem"></a>
-
-`HardwareSystem` is the top hardware item of one system, as `SoftwareSystem` is for its software. `HardwareSubsystem` groups hardware inside it. Define the system once, in the logical architecture, and join it to its hardware system and software system with `RealizedBy`:
-
-```sysml
-part pumpHardware : HardwareSystem {
-    part controlBoard : HardwareAssembly;
-}
-allocation : RealizedBy allocate pumpSystem to pumpHardware;
-```
-
-<a id="physicalcomponent"></a>
-
-<a id="hardwarecomponent"></a>
-
-Use `PhysicalComponent` for component-level information such as material and patient contact. A component can still contain smaller parts; the assembly/component distinction determines the available properties, not whether nesting is possible. `HardwareComponent` is the general hardware type. More specific types add descriptors for the physical function.
-
-<a id="electricalcomponent"></a>
-
-<a id="electroniccomponent"></a>
-
-<a id="powersupply"></a>
-
-<a id="battery"></a>
-
-`ElectricalComponent` and `ElectronicComponent` distinguish electrical and electronic hardware. `PowerSupply` supplies or converts power. `Battery` stores electrical energy. These parts can have separate identities, interfaces and safety obligations even when supplied within one assembly.
-
-<a id="acousticcomponent"></a>
-
-<a id="thermalcomponent"></a>
-
-<a id="fluidiccomponent"></a>
-
-<a id="pneumaticcomponent"></a>
-
-<a id="opticalcomponent"></a>
-
-<a id="mechanicalpart"></a>
-
-<a id="enclosure"></a>
-
-`MechanicalPart` describes mechanical structure, while `Enclosure` describes a housing. `FluidicComponent` handles fluid and `PneumaticComponent` specializes the gas-pressure or gas-flow concern. `OpticalComponent`, `AcousticComponent` and `ThermalComponent` represent light, sound and thermal responsibilities. Their types help state the implementation concern; linked requirements and evidence support performance claims.
-
-<a id="sensor"></a>
-
-<a id="actuator"></a>
-
-`Sensor` is the hardware that acquires a quantity or condition. `Actuator` produces physical action. Keep these parts connected to the functions they realize. A sensing function is a responsibility; the sensor is a chosen physical realization.
-
-## Distinguish the connection from its carrier
-
-<a id="cable"></a>
-
-<a id="physicalconnectorpart"></a>
-
-<a id="networkmedium"></a>
-
-<a id="networkinterface"></a>
-
-`Cable`, `PhysicalConnectorPart`, `NetworkMedium` (`:> AADL::Bus`), and `NetworkInterface` (`:> AADL::Device`, such as an Ethernet NIC or CAN controller) represent physical carriers, network hardware, and connectors. A connector part or NIC has a physical hardware identity; a port is the boundary feature exposed by its owner. The two are not interchangeable.
-
-The physical interface contract and its transfer are declared alongside hardware in [Connect software and hardware boundaries](#connect-software-and-hardware-boundaries). Use `ConnectionBinding` to record the carrier of a particular interface. This preserves the difference between an agreement, the content transferred and the physical means of transfer.
-
-## Explain the user interface in its use context
-
-<a id="userinterface"></a>
-
-<a id="uielement"></a>
-
-`UserInterface` represents the implemented interaction surface and states its modality and technology. `UIElement` represents a rendered control or region. Its `formKind` can select a screen, dialog, button, field or other visual form. A screen can own child UI elements through ordinary part structure.
-
-<a id="operatorinterfaceelement"></a>
-
-`OperatorInterfaceElement` represents a physical operator control or indication, such as a molded button. Choose it when physical identity and hardware properties matter. A rendered screen button instead belongs to the software UI structure.
-
-<a id="uiaction"></a>
-
-<a id="interactionflow"></a>
-
-`UIAction` is an operative action specialized for interface work. Use `ElementTriggersAction` to connect a control to the action it triggers. `InteractionFlow` orders a reusable interaction sequence and can connect to its use case through `FlowServesUseCase`.
-
-<a id="uistate"></a>
-
-<a id="uievent"></a>
-
-`UIState` and `UIEvent` are descriptive UI records. They do not replace native state-machine execution semantics. Use [Functional behavior](functional.md#state-which-behavior-is-available) when the design needs an executable state and transition model.
-
-<a id="screencapture"></a>
-
-`ScreenCapture` is evidence of an interface version. `CapturesScreen` connects it to the relevant UI. A screenshot can show appearance; assessment or test evidence is still needed for a claim about safe and effective use. Link the applicable user tasks, use errors, controls and validation to explain the interface's role.
-
-The [implementation walkthrough](../tutorials/architecture/implementation/index.md) combines these views in a progressive example. The [implementation API](../sysml-api/index.md#architecture) records the exact declarations.
-
-### RegionBounds
-
-`RegionBounds` stores a region's `x`, `y`, `width` and `height` values. Keep the coordinate system consistent with the screen or capture to which the region belongs; these four numbers alone do not identify a software version or establish that the region is usable.

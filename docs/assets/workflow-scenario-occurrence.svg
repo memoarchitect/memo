@@ -58,7 +58,7 @@
     <text x="72" y="554" font-size="11.5" fill="#5c7188">Usability test runs, simulated-use sessions, and postmarket incident reconstructions are occurrences of a scenario.</text>
     <g>
       <rect x="72" y="566" width="560" height="32" rx="8" fill="#ffffff" stroke="#2dd4a8" stroke-width="1.6"/>
-      <text x="88" y="587" font-size="11.5" font-weight="800" fill="#07604f">SCW-OCC-113 · 2026-07-15T14:02Z · executedScenario = SutureBreakRecovery · outcome: recovered, closure verified</text>
+      <text x="88" y="587" font-size="11.5" font-weight="800" fill="#07604f">SCW-OCC-113 · SutureBreakRecovery · Closure verified after recovery</text>
     </g>
     <g font-size="10.5" font-weight="700" fill="#07604f">
       <text x="668" y="586">evidence and postmarket records attach here — never to the workflow definition</text>

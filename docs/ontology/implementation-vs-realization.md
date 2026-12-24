@@ -38,7 +38,9 @@ When deciding where a new element or relationship belongs, ask:
 
 ## Worked pump example
 
-The canonical embedded pump example (`examples/embedded-infusion-pump/model/catalog/embedded_infusion_pump.sysml`, compiled cleanly under both SysIDE and OpenSysML) exercises both layers side by side across an MCU, an application CPU, and an FPGA:
+The [embedded infusion pump](../examples/embedded-infusion-pump.md) has three execution targets. Follow each source module to its deployment unit and then to its target. The excerpt also shows how `rtControlLoop` runs on `mcuSafety` through the `rteBareMetal` partition.
+
+[![Each source module builds into an image that deploys to a specific execution resource.](../assets/modeling/pump-images.svg){ .memo-presentation-graphic }](../assets/modeling/pump-images.svg)
 
 ```sysml
 package infusion_pump_layers_excerpt {
@@ -96,7 +98,7 @@ package infusion_pump_layers_excerpt {
     part cpuHost : ProcessingNode { attribute :>> nodeKind = ProcessingNodeKind::CPU; }
     part fpgaSafety : ProcessingNode { attribute :>> nodeKind = ProcessingNodeKind::FPGA; }
 
-    part rteRtosPartition : RTOSPartition { attribute :>> timeWindowMs = 10 [milli*s]; }
+    part rteBareMetal : RTOSPartition { attribute :>> timeWindowMs = 10 [milli*s]; }
     part rteLinux : OperatingSystem {
         attribute :>> osFamily = "Linux";
         attribute :>> osVersion = "6.6 LTS";
@@ -116,8 +118,8 @@ package infusion_pump_layers_excerpt {
     allocation : DeploysTo allocate duFpgaBitstream to fpgaSafety;
 
     // Recursive execution bindings (AADL Actual_Processor_Binding / Actual_Memory_Binding)
-    allocation : DeployedOn allocate rteRtosPartition to mcuSafety;
-    allocation : DeployedOn allocate rtControlLoop to rteRtosPartition;
+    allocation : DeployedOn allocate rteBareMetal to mcuSafety;
+    allocation : DeployedOn allocate rtControlLoop to rteBareMetal;
     allocation : DeployedOn allocate fwBootloader to mcuSafety;
     allocation : DeployedOn allocate rteLinux to cpuHost;
     allocation : DeployedOn allocate rteUiContainer to rteLinux;

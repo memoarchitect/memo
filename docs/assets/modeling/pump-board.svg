@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 301" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The hardware realizes the pump system. The board belongs to the hardware assembly structure.</title>
+<defs>
+<marker id="a123451" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#123451"/></marker>
+</defs>
+<rect width="800" height="301" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">A system, its hardware and a board</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">RealizedBy</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="143" width="221" height="84" rx="8" fill="#f3f6f9" stroke="none" stroke-width="1.4"/>
+<text x="136.5" y="182" font-size="19" fill="#123451" font-weight="700" text-anchor="middle">pumpSystem</text>
+<text x="136.5" y="205" font-size="16" fill="#123451" font-weight="400" text-anchor="middle">System</text>
+<rect x="439" y="81" width="335" height="198" rx="8" fill="#eaf2fc" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="606" y="120" font-size="19" fill="#205ba7" font-weight="600" text-anchor="middle">pumpHardware</text>
+<text x="606" y="146" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">HardwareSystem</text>
+<rect x="464" y="170" width="285" height="83" rx="8" fill="#fff" stroke="none" stroke-width="1.4"/>
+<text x="606.5" y="208.5" font-size="19" fill="#123451" font-weight="700" text-anchor="middle">controlBoard</text>
+<text x="606.5" y="231.5" font-size="16" fill="#123451" font-weight="400" text-anchor="middle">HardwareAssembly</text>
+<path d="M247 186H437" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<text x="342" y="169" font-size="17" fill="#203d56" font-weight="600" text-anchor="middle">RealizedBy</text>
+</svg>

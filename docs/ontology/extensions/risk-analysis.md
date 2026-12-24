@@ -1,10 +1,37 @@
 # Risk analysis extension
 
-<!-- layer-element-overview:start -->
-<!-- layer-element-overview:end -->
+Use the Risk analysis extension when a project records essential performance, clinical adverse events, clinical study hazards or post-market signals beside its product risks. Hazards, harms, risks, controls and failure modes are already part of [Safety and risk](../safety-risk.md) and do not require it.
+
+[Element reference and diagram](#element-reference)
+
+## Import the extension
+
+Use the public package `memo_extension_risk_analysis`. Its source is in `extensions/risk_analysis/src/`. Make the base ontology and this source available to your SysML compiler. It declares no dependency on another extension.
+
+[![The skin irritation event maps to the product risk through RiskAnalysisMapsAdverseEvent.](../../assets/modeling/adverse-event.svg){ .memo-presentation-graphic }](../../assets/modeling/adverse-event.svg)
+
+```sysml
+package project_risk_analysis {
+    private import memo::*;
+    public import memo_extension_risk_analysis::*;
+
+    part skinIrritation : RiskAnalysisAdverseEvent {
+        attribute :>> relatedness = RiskAnalysisRelatednessKind::device;
+        attribute :>> evidenceSource = "Clinical literature review";
+    }
+    part irritationRisk : Risk;
+    connection : RiskAnalysisMapsAdverseEvent connect skinIrritation to irritationRisk;
+}
+```
 
 <!-- element-reference:start -->
 ## Element reference
+
+<!-- layer-element-overview:start -->
+[![Risk analysis records, relationships and classification values](../../assets/ontology/elements-extension-risk-analysis.svg){ .memo-presentation-graphic }](../../assets/ontology/elements-extension-risk-analysis.svg)
+
+[Open the diagram](../../assets/ontology/elements-extension-risk-analysis.svg) · [Download the editable diagrams](../../assets/ontology/extension-element-overviews.drawio)
+<!-- layer-element-overview:end -->
 
 ### Risk analysis records
 
@@ -35,23 +62,3 @@
 
 The [SysML reference](../../sysml-api/index.md) lists each definition’s direct and inherited features, including its parent types.
 <!-- element-reference:end -->
-
-Use the Risk analysis extension when a project records essential performance, clinical adverse events, clinical study hazards or post-market signals beside its product risks. Hazards, harms, risks, controls and failure modes are already part of [Safety and risk](../safety-risk.md) and do not require it.
-
-## Import the extension
-
-Use the public package `memo_extension_risk_analysis`. Its source is in `extensions/risk_analysis/src/`. Make the base ontology and this source available to your SysML compiler. It declares no dependency on another extension.
-
-```sysml
-package project_risk_analysis {
-    private import memo::*;
-    public import memo_extension_risk_analysis::*;
-
-    part skinIrritation : RiskAnalysisAdverseEvent {
-        attribute :>> relatedness = RiskAnalysisRelatednessKind::device;
-        attribute :>> evidenceSource = "Clinical literature review";
-    }
-    part irritationRisk : Risk;
-    connection : RiskAnalysisMapsAdverseEvent connect skinIrritation to irritationRisk;
-}
-```

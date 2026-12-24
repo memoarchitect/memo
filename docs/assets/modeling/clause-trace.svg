@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 181" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The rule points to ISO 14971 clause 7.1 through the EnforcesClause dependency.</title>
+<defs>
+<marker id="a123451" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#123451"/></marker>
+</defs>
+<rect width="800" height="181" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">Trace a check to its source</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">SysML dependency</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="78" width="250" height="78" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="151" y="114" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">HazardMitigationRule</text>
+<text x="151" y="137" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">MemoConsistencyRule</text>
+<rect x="524" y="78" width="250" height="78" rx="8" fill="#f3f6f9" stroke="none" stroke-width="1.4"/>
+<text x="649" y="114" font-size="19" fill="#123451" font-weight="700" text-anchor="middle">ISO 14971</text>
+<text x="649" y="137" font-size="16" fill="#123451" font-weight="400" text-anchor="middle">Clause 7.1</text>
+<path d="M276 124H522" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<text x="400" y="111" font-size="17" fill="#506a80" font-weight="600" text-anchor="middle">EnforcesClause</text>
+</svg>

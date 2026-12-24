@@ -16,13 +16,14 @@ To explore it:
 | Case study | Device | Coverage | Model |
 |---|---|---|---|
 | [GPCA Pump](gpca/index.md) | Generic Patient-Controlled Analgesia infusion pump | Complete — every layer populated | [memo-gpca-example](https://github.com/memoarchitect/memo-gpca-example) |
+| [Surgical robot](surgical-robot/index.md) | Teleoperated surgical robot | Joint position monitoring, risk control and verification | [Robot in Architect](https://memoarchitect.com/memo-surgical-robotics-example/models/surgical-robotic-system/architect/) |
 
 GPCA is the reference model. The model covers the operational, functional, logical and implementation layers and every assurance discipline.
 Use it to study relationships and views relevant to your project; its scope does not define the required scope of every device model.
 
 ## How a case study is organized
 
-Each case study documents stakeholders and concerns, viewpoints, views and correspondences on separate pages. Read them in that order to examine whether the selected views address the identified concerns:
+The GPCA case study documents stakeholders and concerns, viewpoints, views and correspondences on separate pages. Read them in that order to examine whether the selected views address the identified concerns:
 
 | Page | 42010 concept | Answers |
 |---|---|---|
@@ -54,5 +55,4 @@ A contributed case study should include:
 3. views carrying an explicit `viewpointDefinition`;
 4. `documentUsage` on views that feed a regulatory document.
 
-Add the model under `examples/<name>/`, then a `docs/case-studies/<name>/`
-folder with the four pages above, and register the pages in `mkdocs.yml`.
+Keep the complete model in its own repository. Add a guide under `docs/case-studies/<name>/` and register it in `mkdocs.yml`. Link the guide to the source model and the views under review.

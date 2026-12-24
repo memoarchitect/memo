@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 306" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The grid selects the case, the two runs and their ProducesEvidence links. Each result stays on its own run.</title>
+<rect width="800" height="306" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">From the verification case to the review</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">deliveryReview</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="127" width="209" height="97" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="130.5" y="172.5" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">deliveryTest</text>
+<text x="130.5" y="195.5" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">VerificationCase</text>
+<path d="M235 175H316V122H396M316 175V239H396" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="396" y="82" width="167" height="81" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="479.5" y="119.5" font-size="19" fill="#087563" font-weight="700" text-anchor="middle">firstRun</text>
+<text x="479.5" y="142.5" font-size="16" fill="#087563" font-weight="400" text-anchor="middle">80 ms · pass</text>
+<rect x="396" y="199" width="167" height="81" rx="8" fill="#fff1eb" stroke="none" stroke-width="1.4"/>
+<text x="479.5" y="236.5" font-size="19" fill="#a04432" font-weight="700" text-anchor="middle">secondRun</text>
+<text x="479.5" y="259.5" font-size="16" fill="#a04432" font-weight="400" text-anchor="middle">120 ms · fail</text>
+<text x="315" y="190" font-size="15" fill="#203d56" font-weight="600" text-anchor="middle"></text>
+<text x="311" y="99" font-size="15" fill="#506a80" font-weight="600" text-anchor="middle">ProducesEvidence</text>
+<rect x="620" y="83" width="154" height="197" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="697" y="114" font-size="17" fill="#203d56" font-weight="600" text-anchor="middle">Grid view</text>
+<path d="M633 133H760M633 184H760M633 235H760M697 134V235" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="664" y="164" font-size="15" fill="#203d56" font-weight="600" text-anchor="middle">1.0.0</text>
+<text x="731" y="164" font-size="15" fill="#087563" font-weight="600" text-anchor="middle">Pass</text>
+<text x="664" y="216" font-size="15" fill="#203d56" font-weight="600" text-anchor="middle">1.1.0</text>
+<text x="731" y="216" font-size="15" fill="#a04432" font-weight="600" text-anchor="middle">Fail</text>
+<path d="M563 122L619 156M563 239L619 211" stroke="#506a80" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-dasharray="4 4"/>
+</svg>

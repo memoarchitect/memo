@@ -33,6 +33,8 @@ Select a definition according to the information the element must contain and th
 
 MEMO provides definitions such as `Requirement`, `Hazard` and `LogicalComponent`. A project declares usages typed by these definitions. In the following example, `reqOcclusionAlarm` is the usage name and `Requirement` supplies its properties. The `requirementType` value classifies it as a system requirement:
 
+[![The SysML name, provided ID and display label all identify the same system requirement.](../assets/modeling/requirement-identity.svg){ .memo-presentation-graphic }](../assets/modeling/requirement-identity.svg)
+
 ```sysml
 requirement reqOcclusionAlarm : Requirement {
     @MemoIdentity {

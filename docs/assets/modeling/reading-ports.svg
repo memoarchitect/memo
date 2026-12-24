@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 265" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The interface readingLink joins the sensing output readingOut to the evaluation input readingIn.</title>
+<defs>
+<marker id="a123451" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#123451"/></marker>
+</defs>
+<rect width="800" height="265" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">The reading crosses a component boundary</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">monitor</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="86" width="226" height="124" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="139" y="145" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">sensing</text>
+<text x="139" y="168" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">Acquire reading</text>
+<rect x="548" y="86" width="226" height="124" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="661" y="145" font-size="19" fill="#087563" font-weight="700" text-anchor="middle">evaluation</text>
+<text x="661" y="168" font-size="16" fill="#087563" font-weight="400" text-anchor="middle">Evaluate reading</text>
+<path d="M259 148H539" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<rect x="245" y="141" width="14" height="14" rx="1" fill="#fff" stroke="#205ba7" stroke-width="1.4"/>
+<rect x="541" y="141" width="14" height="14" rx="1" fill="#fff" stroke="#087563" stroke-width="1.4"/>
+<text x="400" y="129" font-size="18" fill="#203d56" font-weight="600" text-anchor="middle">readingLink</text>
+<text x="400" y="176" font-size="16" fill="#506a80" font-weight="400" text-anchor="middle">LogicalInterface</text>
+<text x="187" y="239" font-size="16" fill="#205ba7" font-weight="600" text-anchor="middle">out readingOut</text>
+<text x="615" y="239" font-size="16" fill="#087563" font-weight="600" text-anchor="middle">in readingIn</text>
+</svg>

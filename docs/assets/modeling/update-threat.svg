@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 373" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The substitution threat exploits the missing origin check and drives the authenticated update requirement.</title>
+<defs>
+<marker id="a123451" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#123451"/></marker>
+<marker id="a087563" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087563"/></marker>
+<marker id="aa04432" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a04432"/></marker>
+</defs>
+<rect width="800" height="373" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">An update from an unverified source</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">Security assessment</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="83" width="286" height="81" rx="8" fill="#f3f6f9" stroke="none" stroke-width="1.4"/>
+<text x="169" y="120.5" font-size="19" fill="#123451" font-weight="700" text-anchor="middle">updateIntegrity</text>
+<text x="169" y="143.5" font-size="16" fill="#123451" font-weight="400" text-anchor="middle">CybersecurityAsset</text>
+<rect x="488" y="83" width="286" height="81" rx="8" fill="#fff1eb" stroke="none" stroke-width="1.4"/>
+<text x="631" y="120.5" font-size="19" fill="#a04432" font-weight="700" text-anchor="middle">substituteUpdate</text>
+<text x="631" y="143.5" font-size="16" fill="#a04432" font-weight="400" text-anchor="middle">Threat</text>
+<path d="M312 124H486" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<text x="400" y="109" font-size="16" fill="#203d56" font-weight="600" text-anchor="middle">ThreatenedBy</text>
+<rect x="488" y="267" width="286" height="81" rx="8" fill="#fff1eb" stroke="none" stroke-width="1.4"/>
+<text x="631" y="304.5" font-size="19" fill="#a04432" font-weight="700" text-anchor="middle">missingOriginCheck</text>
+<text x="631" y="327.5" font-size="16" fill="#a04432" font-weight="400" text-anchor="middle">Vulnerability</text>
+<path d="M631 164V265" stroke="#a04432" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#aa04432)"/>
+<text x="643" y="221" font-size="17" fill="#a04432" font-weight="600" text-anchor="start">Exploits</text>
+<rect x="26" y="267" width="286" height="81" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="169" y="304.5" font-size="19" fill="#087563" font-weight="700" text-anchor="middle">authenticatedUpdate</text>
+<text x="169" y="327.5" font-size="16" fill="#087563" font-weight="400" text-anchor="middle">SecurityRequirement</text>
+<path d="M533 164V191H168V265" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a087563)"/>
+<text x="351" y="216" font-size="16" fill="#087563" font-weight="600" text-anchor="middle">DerivesCyberRequirement</text>
+</svg>

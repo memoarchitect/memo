@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The risk control measure is the source of Mitigates. The hazard is its target.</title>
+<defs>
+<marker id="a123451" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#123451"/></marker>
+</defs>
+<rect width="800" height="240" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">Direction of the mitigation claim</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">Mitigates</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="86" width="259" height="94" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="155.5" y="130" font-size="19" fill="#087563" font-weight="700" text-anchor="middle">rcReAnnunciate</text>
+<text x="155.5" y="153" font-size="16" fill="#087563" font-weight="400" text-anchor="middle">Risk control measure</text>
+<rect x="515" y="86" width="259" height="94" rx="8" fill="#fff1eb" stroke="none" stroke-width="1.4"/>
+<text x="644.5" y="130" font-size="19" fill="#a04432" font-weight="700" text-anchor="middle">hzUndetectedDeviation</text>
+<text x="644.5" y="153" font-size="16" fill="#a04432" font-weight="400" text-anchor="middle">Hazard</text>
+<path d="M285 133H513" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<text x="400" y="118" font-size="18" fill="#203d56" font-weight="600" text-anchor="middle">Mitigates</text>
+<text x="156" y="211" font-size="16" fill="#506a80" font-weight="400" text-anchor="middle">First end · source</text>
+<text x="645" y="211" font-size="16" fill="#506a80" font-weight="400" text-anchor="middle">Second end · target</text>
+</svg>

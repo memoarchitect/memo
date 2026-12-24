@@ -1,5 +1,76 @@
 # ROS 2
 
+A mobile robot needs its position and heading to plan its next move. One ROS 2 **node**, the localizer, estimates the robot’s pose. A second node, the navigator, uses that pose to plan the motion. How does the estimate get from one node to the other?
+
+## From one node to another
+
+The localizer publishes a **message** each time it has a new pose. A **topic** is the named channel for those messages. The navigator subscribes to that topic so it can receive updates.
+
+[![The localizer publishes PoseMsg messages on topicPose. The navigator subscribes to that topic. The heading of 1.18 radians travels in the theta field.](../../assets/modeling/ros-concepts.svg){ .memo-presentation-graphic }](../../assets/modeling/ros-concepts.svg)
+
+Read the top row from left to right. The arrow shows the direction of data flow. The lower row follows one value through the same exchange.
+
+1. **Produce the data.** The localizer smooths the pose estimate. In this example, the resulting `heading` is 1.18 radians.
+2. **Publish a message.** The `posePub` publisher sends a `PoseMsg` on `topicPose`. The message carries the position in `px` and `py` and the heading in `theta`.
+3. **Use the data.** The navigator receives the message through its `poseSub` subscriber. The motion planner uses the heading of 1.18 radians.
+
+### How MEMO represents the exchange
+
+| Concept | In the robot model |
+| --- | --- |
+| Node | `localizer` and `navigator` are parts of type `RosNode`. |
+| Message type | `PoseMsg` specializes `RosMessage` and defines the three fields. |
+| Topic | Both ports refer to the same item, `topicPose : PoseMsg`. |
+| Endpoints | The localizer owns `posePub : RosPublisher`. The navigator owns `poseSub : RosSubscriber`. |
+| Data flow | `poseTopic : RosTopicInterface` connects the ports. It inherits the flow from the publisher’s payload to the subscriber’s payload. |
+
+The model uses two similar names. `topicPose` identifies **what the ports share**. `poseTopic` identifies **which ports connect**. A second subscriber can refer to the same topic through another connection.
+
+[See the SysML for the nodes and topics](../../modeling/ros.md#5-the-nodes-and-the-topics-between-them) · [Trace the same reading to three nodes](../../modeling/ros.md#7-trace-a-reading-through-the-system) · [Element reference](#element-reference)
+
+## Import the package
+
+The optional ROS 2 package extends [Messaging](messaging.md). It describes the design in SysML v2. It does not generate ROS code or configure a running system.
+
+Import `memo_middleware_ros` or `memo::middleware::ros` explicitly. The base import `memo::*` alone does not include ROS. The ROS package publicly imports `memo_middleware_messaging`.
+
+## Choose the communication pattern
+
+Use a **topic** for publication and subscription: `RosPublisher`, `RosSubscriber` and `RosTopicInterface`. The publisher records `offeredQos`; the subscriber records `requestedQos`. Both use `RosQosProfile`, which holds durability, deadline, liveliness lease and history depth. Durations use typed units despite the `Ms` suffix in their field names.
+
+Use a **service** for a request and response: specialize `RosServiceRequest` and `RosServiceResponse`, then use client and server ports connected through `RosServiceInterface`.
+
+Use an **action** for a goal with feedback, cancellation and a result. Specialize the six action payload families and connect `RosActionClient` and `RosActionServer` through `RosActionInterface`. Its native flows carry goals, acceptance, feedback, cancellation, results and status.
+
+[![The sample defines a message schema and a node. It declares no communication path yet.](../../assets/modeling/observation-message.svg){ .memo-presentation-graphic }](../../assets/modeling/observation-message.svg)
+
+```sysml
+package observation_ros {
+    private import memo::*;
+    public import memo_middleware_ros::*;
+    item def ObservationMessage specializes RosMessage {
+        attribute :>> rosTypeName = "example_msgs/msg/Observation";
+        attribute :>> messageSchema = "observation-v1";
+    }
+    part observationNode : RosNode, SoftwareThread {
+        attribute :>> nodeNamespace = "/observations";
+        attribute :>> lifecycleManaged = true;
+        attribute :>> executorModel = "Single-threaded";
+    }
+}
+```
+
+This declares a concrete message type and a node. Ports and interfaces must be declared to describe communication between nodes. [Model ROS 2 software](../../modeling/ros.md) works through a complete example, from the data and the functions to the topics that carry it. The repository’s [ROS worked example](https://github.com/memoarchitect/memo/tree/main/examples/ros-mobile-robot) shows the package in a complete compute-node deployment model.
+
+## Represent execution and deployment
+
+The action execution state family supplies accepted, executing, canceling, succeeded, canceled and aborted state definitions. Use native SysML transitions to connect state usages; these definitions alone do not declare a transition sequence.
+
+Use `RosContainerImage` for a built ROS image and `RosContainerRuntime` for its execution environment. They specialize core `ContainerImage` and `ContainerRuntime`, adding `rosDistribution`, `workspaceOverlay`, `rmwImplementation` and `rosDomainId`. Deployment uses the base [Realization relationships](../realization.md) (`BuildsInto`, `DeploysTo`, `DeployedOn`).
+
+<!-- element-reference:start -->
+## Element reference
+
 <!-- layer-element-overview:start -->
 [![All definitions in the ros package, grouped by purpose, with their SysML kinds and parent types.](../../assets/ontology/elements-middleware-ros.svg){ .memo-presentation-graphic }](../../assets/ontology/elements-middleware-ros.svg)
 
@@ -7,9 +78,6 @@
 
 [Open the diagram](../../assets/ontology/elements-middleware-ros.svg) · [Download the editable diagrams](../../assets/ontology/extension-element-overviews.drawio)
 <!-- layer-element-overview:end -->
-
-<!-- element-reference:start -->
-## Element reference
 
 ### Nodes and messages
 
@@ -78,40 +146,3 @@
 
 The [SysML reference](../../sysml-api/index.md) lists each definition’s direct and inherited features, including its parent types.
 <!-- element-reference:end -->
-
-Use the opt-in ROS 2 package when the software design needs ROS nodes, topics, services, actions or ROS deployment settings. It lives in `src/middleware/ros/` as a separate package inside the MEMO ontology, specializing the base ontology (including core `ContainerImage` and `ContainerRuntime`) and publicly importing [Messaging](messaging.md). It describes these elements in SysML; it does not generate ROS code or configure a running system.
-
-## Import the package
-
-Import `memo_middleware_ros` (or `memo::middleware::ros`). It is not pulled in by `memo::*`, so non-ROS medical devices stay unaffected. Importing `memo_middleware_ros` publicly brings in `memo_middleware_messaging` as well.
-
-## Choose the communication pattern
-
-Use a **topic** for publication and subscription: `RosPublisher`, `RosSubscriber` and `RosTopicInterface`. The publisher records `offeredQos`; the subscriber records `requestedQos`. Both use `RosQosProfile`, which holds durability, deadline, liveliness lease and history depth. Durations use typed units despite the `Ms` suffix in their field names.
-
-Use a **service** for a request and response: specialize `RosServiceRequest` and `RosServiceResponse`, then use client and server ports connected through `RosServiceInterface`.
-
-Use an **action** for a goal with feedback, cancellation and a result. Specialize the six action payload families and connect `RosActionClient` and `RosActionServer` through `RosActionInterface`. Its native flows carry goals, acceptance, feedback, cancellation, results and status.
-
-```sysml
-package observation_ros {
-    public import memo_middleware_ros::*;
-    item def ObservationMessage specializes RosMessage {
-        attribute :>> rosTypeName = "example_msgs/msg/Observation";
-        attribute :>> messageSchema = "observation-v1";
-    }
-    part observationNode : RosNode, SoftwareThread {
-        attribute :>> nodeNamespace = "/observations";
-        attribute :>> lifecycleManaged = true;
-        attribute :>> executorModel = "Single-threaded";
-    }
-}
-```
-
-This declares a concrete message type and a node. Ports and interfaces must be declared to describe communication between nodes. [Model ROS 2 software](../../modeling/ros.md) works through a complete example, from the data and the functions to the topics that carry it. The repository’s [ROS worked example](https://github.com/memoarchitect/memo/tree/main/examples/ros-mobile-robot) shows the package in a complete compute-node deployment model.
-
-## Represent execution and deployment
-
-The action execution state family supplies accepted, executing, canceling, succeeded, canceled and aborted state definitions. Use native SysML transitions to connect state usages; these definitions alone do not declare a transition sequence.
-
-Use `RosContainerImage` for a built ROS image and `RosContainerRuntime` for its execution environment. They specialize core `ContainerImage` and `ContainerRuntime`, adding `rosDistribution`, `workspaceOverlay`, `rmwImplementation` and `rosDomainId`. Deployment uses the base [Realization relationships](../realization.md) (`BuildsInto`, `DeploysTo`, `DeployedOn`).

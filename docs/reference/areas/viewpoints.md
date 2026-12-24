@@ -69,6 +69,8 @@ A functional tree follows decomposition. A functional flow follows the steps tha
 The [diagram samples](../../examples/sysml-diagram-samples.md) declare a connection
 from each participant to the subject. This excerpt shows one participant and its interaction.
 
+[![The clinician programs therapy on the infusion system. The view shows only the external interaction.](../../assets/modeling/context-view.svg){ .memo-presentation-graphic }](../../assets/modeling/context-view.svg)
+
 ```sysml
 connection clinicianToInfusionSystem : InteractsInContext connect clinician to infusionSystem {
     attribute :>> contextSide = ContextSideKind::'actor';

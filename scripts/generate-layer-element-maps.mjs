@@ -203,7 +203,7 @@ for (const page of pages) {
       svg.push(`<g data-element="${xml(element.name)}" data-reference="${reference}" data-abstract="${element.abstract}"><title>${xml(reference ? `Reference to ${element.name} in ${groupOf.get(element.name) ?? sectionFor(element.record).title}` : element.name)}</title>`,
         `<rect x="${x}" y="${y}" width="${cardWidth}" height="${h}" rx="6" fill="${cardFill}" stroke="${cardStroke}" stroke-width="1.5"${reference ? ' stroke-dasharray="6 4"' : ''}/>`,
         `<text x="${x + 14}" y="${y + 23}" class="kind">${xml(kind)}</text>`,
-        `<text x="${x + 14}" y="${y + 49}" class="name">${xml(element.name)}</text>`);
+        `<text x="${x + 14}" y="${y + 49}" class="name"${element.name.length > 27 ? ` textLength="${cardWidth - 28}" lengthAdjust="spacingAndGlyphs"` : ''}>${xml(element.name)}</text>`);
       parentLines.forEach((line, l) => svg.push(`<text x="${x + 14}" y="${y + 72 + l * 17}" class="parent">${xml(line)}</text>`));
       svg.push('</g>');
       const label = `<span style="font-size:14px">${xml(kind)}</span><br><b>${xml(element.name)}</b><br><span style="font-size:13px">${parentLines.map(xml).join('<br>')}</span>`;

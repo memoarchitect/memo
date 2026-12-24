@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 505" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">Acquisition and alarmManager run in a container on containerd. Display runs directly on Linux. Both paths reach monitorNode.</title>
+<defs>
+<marker id="a087563" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087563"/></marker>
+<marker id="a205ba7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#205ba7"/></marker>
+</defs>
+<rect width="800" height="505" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">Two execution paths on the same processor</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">DeployedOn</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="80" width="443" height="52" rx="8" fill="#eaf2fc" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="42" y="113" font-size="18" fill="#123451" font-weight="700" text-anchor="start">acquisition  +  alarmManager</text>
+<text x="452" y="112" font-size="15" fill="#506a80" font-weight="400" text-anchor="end">Software processes</text>
+<rect x="26" y="157" width="443" height="52" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="42" y="190" font-size="18" fill="#123451" font-weight="700" text-anchor="start">alarmContainer</text>
+<text x="452" y="189" font-size="15" fill="#506a80" font-weight="400" text-anchor="end">Container</text>
+<path d="M248 132v23" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<rect x="26" y="234" width="443" height="52" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="42" y="267" font-size="18" fill="#123451" font-weight="700" text-anchor="start">containerEngine</text>
+<text x="452" y="266" font-size="15" fill="#506a80" font-weight="400" text-anchor="end">containerd</text>
+<path d="M248 209v23" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<rect x="26" y="311" width="443" height="52" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="42" y="344" font-size="18" fill="#123451" font-weight="700" text-anchor="start">hostOs</text>
+<text x="452" y="343" font-size="15" fill="#506a80" font-weight="400" text-anchor="end">Linux</text>
+<path d="M248 286v23" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<rect x="26" y="388" width="443" height="52" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="42" y="421" font-size="18" fill="#123451" font-weight="700" text-anchor="start">monitorNode</text>
+<text x="452" y="420" font-size="15" fill="#506a80" font-weight="400" text-anchor="end">CPU</text>
+<path d="M248 363v23" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<rect x="536" y="80" width="238" height="70" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="655" y="112" font-size="19" fill="#087563" font-weight="700" text-anchor="middle">display</text>
+<text x="655" y="135" font-size="16" fill="#087563" font-weight="400" text-anchor="middle">Software process</text>
+<path d="M655 150V337H471" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a087563)"/>
+<rect x="548" y="206" width="215" height="57" rx="8" fill="#fff" stroke="none" stroke-width="1.4"/>
+<text x="655" y="226" font-size="16" fill="#087563" font-weight="600" text-anchor="middle">Runs directly on Linux</text>
+<text x="655" y="249" font-size="16" fill="#087563" font-weight="400" text-anchor="middle">outside the container</text>
+<text x="26" y="480" font-size="17" fill="#203d56" font-weight="400" text-anchor="start">The arrows show execution hosts. The image installed on the CPU is alarmImage.</text>
+</svg>

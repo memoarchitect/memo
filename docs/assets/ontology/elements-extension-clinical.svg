@@ -158,13 +158,13 @@
 <g data-element="ClinicalTreatsIndicationMetadata" data-reference="false" data-abstract="false"><title>ClinicalTreatsIndicationMetadata</title>
 <rect x="54" y="2056" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
 <text x="68" y="2079" class="kind">«metadata def»</text>
-<text x="68" y="2105" class="name">ClinicalTreatsIndicationMetadata</text>
+<text x="68" y="2105" class="name" textLength="292" lengthAdjust="spacingAndGlyphs">ClinicalTreatsIndicationMetadata</text>
 <text x="68" y="2128" class="parent">Extends: SemanticMetadata</text>
 </g>
 <g data-element="ClinicalTargetsAnatomyMetadata" data-reference="false" data-abstract="false"><title>ClinicalTargetsAnatomyMetadata</title>
 <rect x="410" y="2056" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
 <text x="424" y="2079" class="kind">«metadata def»</text>
-<text x="424" y="2105" class="name">ClinicalTargetsAnatomyMetadata</text>
+<text x="424" y="2105" class="name" textLength="292" lengthAdjust="spacingAndGlyphs">ClinicalTargetsAnatomyMetadata</text>
 <text x="424" y="2128" class="parent">Extends: SemanticMetadata</text>
 </g>
 <g data-element="ClinicalHasWorkflowMetadata" data-reference="false" data-abstract="false"><title>ClinicalHasWorkflowMetadata</title>
@@ -176,7 +176,7 @@
 <g data-element="ClinicalChecksEndpointMetadata" data-reference="false" data-abstract="false"><title>ClinicalChecksEndpointMetadata</title>
 <rect x="232" y="2210" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
 <text x="246" y="2233" class="kind">«metadata def»</text>
-<text x="246" y="2259" class="name">ClinicalChecksEndpointMetadata</text>
+<text x="246" y="2259" class="name" textLength="292" lengthAdjust="spacingAndGlyphs">ClinicalChecksEndpointMetadata</text>
 <text x="246" y="2282" class="parent">Extends: SemanticMetadata</text>
 </g>
 <g data-element="ClinicalLeadsToNeedMetadata" data-reference="false" data-abstract="false"><title>ClinicalLeadsToNeedMetadata</title>

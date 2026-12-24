@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 327" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">Each source module builds into an image that deploys to a specific execution resource.</title>
+<defs>
+<marker id="a205ba7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#205ba7"/></marker>
+</defs>
+<rect width="800" height="327" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">Three build paths in the pump</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">BuildsInto · DeploysTo</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="148" y="94" font-size="16" fill="#506a80" font-weight="600" text-anchor="middle">Source module</text>
+<text x="400" y="94" font-size="16" fill="#506a80" font-weight="600" text-anchor="middle">Deployment unit</text>
+<text x="652" y="94" font-size="16" fill="#506a80" font-weight="600" text-anchor="middle">Execution target</text>
+<rect x="26" y="111" width="748" height="56" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="148" y="145" font-size="17" fill="#123451" font-weight="600" text-anchor="middle">swInfusionControl</text>
+<path d="M264 139h23" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<text x="400" y="145" font-size="17" fill="#205ba7" font-weight="600" text-anchor="middle">duControlImage</text>
+<path d="M513 139h23" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<text x="652" y="145" font-size="17" fill="#123451" font-weight="600" text-anchor="middle">mcuSafety</text>
+<rect x="26" y="180" width="748" height="56" rx="8" fill="#f3f6f9" stroke="none" stroke-width="1.4"/>
+<text x="148" y="214" font-size="17" fill="#123451" font-weight="600" text-anchor="middle">swUiApplication</text>
+<path d="M264 208h23" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<text x="400" y="214" font-size="17" fill="#205ba7" font-weight="600" text-anchor="middle">duUiContainerImage</text>
+<path d="M513 208h23" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<text x="652" y="214" font-size="17" fill="#123451" font-weight="600" text-anchor="middle">cpuHost</text>
+<rect x="26" y="249" width="748" height="56" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="148" y="283" font-size="17" fill="#123451" font-weight="600" text-anchor="middle">swFpgaInterlock</text>
+<path d="M264 277h23" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<text x="400" y="283" font-size="17" fill="#205ba7" font-weight="600" text-anchor="middle">duFpgaBitstream</text>
+<path d="M513 277h23" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<text x="652" y="283" font-size="17" fill="#123451" font-weight="600" text-anchor="middle">fpgaSafety</text>
+</svg>

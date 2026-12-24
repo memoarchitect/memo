@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 513" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The localizer runs estimate and smooth. The state, smoothed pose and battery level cross node boundaries.</title>
+<defs>
+<marker id="a123451" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#123451"/></marker>
+<marker id="a087563" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087563"/></marker>
+<marker id="a205ba7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#205ba7"/></marker>
+</defs>
+<rect width="800" height="513" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">Where the data crosses a node boundary</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">Function allocation</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="82" width="318" height="404" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="46" y="113" font-size="20" fill="#123451" font-weight="700" text-anchor="start">localizer</text>
+<rect x="46" y="135" width="120" height="54" rx="8" fill="#fff" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="106" y="168" font-size="18" fill="#203d56" font-weight="600" text-anchor="middle">estimate</text>
+<rect x="205" y="135" width="118" height="54" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="264" y="168" font-size="18" fill="#205ba7" font-weight="600" text-anchor="middle">smooth</text>
+<path d="M166 162H203" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<path d="M107 189V293H344" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<text x="208" y="279" font-size="16" fill="#087563" font-weight="600" text-anchor="middle">BatteryLevel</text>
+<text x="220" y="218" font-size="16" fill="#506a80" font-weight="400" text-anchor="middle">Pose stays local</text>
+<rect x="579" y="92" width="195" height="121" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="598" y="122" font-size="19" fill="#123451" font-weight="700" text-anchor="start">navigator</text>
+<rect x="600" y="138" width="153" height="48" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="676" y="168" font-size="18" fill="#205ba7" font-weight="600" text-anchor="middle">plan</text>
+<path d="M323 162H599" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<rect x="337" y="155" width="14" height="14" rx="1" fill="#fff" stroke="#205ba7" stroke-width="1.4"/>
+<rect x="572" y="155" width="14" height="14" rx="1" fill="#fff" stroke="#205ba7" stroke-width="1.4"/>
+<text x="462" y="149" font-size="18" fill="#205ba7" font-weight="600" text-anchor="middle">poseTopic</text>
+<text x="462" y="189" font-size="16" fill="#506a80" font-weight="400" text-anchor="middle">SmoothedPose</text>
+<rect x="579" y="223" width="195" height="121" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="598" y="253" font-size="19" fill="#123451" font-weight="700" text-anchor="start">supervisor</text>
+<rect x="600" y="269" width="153" height="48" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="676" y="299" font-size="18" fill="#087563" font-weight="600" text-anchor="middle">watch</text>
+<path d="M344 293H599" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a087563)"/>
+<rect x="337" y="286" width="14" height="14" rx="1" fill="#fff" stroke="#087563" stroke-width="1.4"/>
+<rect x="572" y="286" width="14" height="14" rx="1" fill="#fff" stroke="#087563" stroke-width="1.4"/>
+<text x="462" y="280" font-size="18" fill="#087563" font-weight="600" text-anchor="middle">batteryTopic</text>
+<text x="462" y="320" font-size="16" fill="#506a80" font-weight="400" text-anchor="middle">BatteryLevel</text>
+<rect x="579" y="354" width="195" height="121" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="598" y="384" font-size="19" fill="#123451" font-weight="700" text-anchor="start">recorder</text>
+<rect x="600" y="400" width="153" height="48" rx="8" fill="#f3f6f9" stroke="none" stroke-width="1.4"/>
+<text x="676" y="430" font-size="18" fill="#123451" font-weight="600" text-anchor="middle">logState</text>
+<path d="M344 424H599" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<rect x="337" y="417" width="14" height="14" rx="1" fill="#fff" stroke="#123451" stroke-width="1.4"/>
+<rect x="572" y="417" width="14" height="14" rx="1" fill="#fff" stroke="#123451" stroke-width="1.4"/>
+<text x="462" y="411" font-size="18" fill="#123451" font-weight="600" text-anchor="middle">stateTopic</text>
+<text x="462" y="451" font-size="16" fill="#506a80" font-weight="400" text-anchor="middle">RobotState</text>
+<path d="M66 189V424H337" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<text x="204" y="408" font-size="16" fill="#123451" font-weight="600" text-anchor="middle">Complete estimate</text>
+</svg>

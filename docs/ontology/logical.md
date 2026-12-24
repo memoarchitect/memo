@@ -1,69 +1,10 @@
 # Logical layer
 
-<!-- layer-element-overview:start -->
-[![All elements in the logical layer, grouped by purpose, with their SysML kinds and parent types.](../assets/ontology/elements-logical.svg){ .memo-presentation-graphic }](../assets/ontology/elements-logical.svg)
-
-[How to read the diagrams](foundations/index.md#how-to-read-the-figures).
-
-[Open the diagram](../assets/ontology/elements-logical.svg) · [Download the editable diagrams](../assets/ontology/layer-element-overviews.drawio)
-<!-- layer-element-overview:end -->
-
-<!-- element-reference:start -->
-## Element reference
-
-### Systems and components
-
-| Element | Description | Declaration |
-| --- | --- | --- |
-| [`SystemOfSystems`](#systemofsystems) | A collaboration of independently operated and managed constituent systems. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#systemofsystems) |
-| [`System`](#system) | A system boundary containing the subsystems and components that make up the solution. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#system) |
-| [`VirtualSystem`](#virtualsystem) | A group of systems that belong together, such as every catheter used with a system. It names its systems by reference and owns nothing. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#virtualsystem) |
-| [`Subsystem`](#subsystem) | An internal boundary grouping related subsystems and components. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#subsystem) |
-| [`LogicalComponent`](#logicalcomponent) | A solution block with an assigned responsibility and a logical role. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalcomponent) |
-| [`ComponentContainer`](#componentcontainer) | A group of components with its own boundary and interfaces. It leaves each component's parent as it is. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#componentcontainer) |
-| [`Layer`](#layer) | A logical architectural tier (SEI Layered Style) grouping logical, software, or hardware elements via `InLayer` without taking ownership. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#layer) |
-
-### Ports
-
-| Element | Description | Declaration |
-| --- | --- | --- |
-| [`LogicalPort`](#logicalport) | A logical component's boundary feature for typed inputs, outputs or interactions. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalport) |
-
-### Interface contracts
-
-| Element | Description | Declaration |
-| --- | --- | --- |
-| [`LogicalInterface`](#logicalinterface) | A logical interface contract between participating ports. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalinterface) |
-
-### Exchanged content and flows
-
-| Element | Description | Declaration |
-| --- | --- | --- |
-| [`LogicalExchangeItem`](#logicalexchangeitem) | The typed content of a logical interaction, including information, energy or material. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalexchangeitem) |
-| [`LogicalExchange`](#logicalexchange) | The abstract logical transfer family. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalexchange) |
-| [`LogicalTransfer`](#logicaltransfer) | A concrete named flow between producing and consuming logical features. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicaltransfer) |
-
-### Fault separation
-
-| Element | Description | Declaration |
-| --- | --- | --- |
-| [`IsolationBoundary`](#isolationboundary) | A record of a separation mechanism between design regions. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#isolationboundary) |
-| [`FaultContainmentRegion`](#faultcontainmentregion) | A record of the intended limit of fault propagation and its rationale. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#faultcontainmentregion) |
-
-### Decisions and selectable capabilities
-
-| Element | Description | Declaration |
-| --- | --- | --- |
-| [`DesignDecision`](#designdecision) | A design choice with status, affected elements, alternatives and a selected variant. | [API](../sysml-api/architecture/decisions/memo_decisions.md#designdecision) |
-| [`ProductFeature`](#productfeature) | A selectable capability with required or excluded feature dependencies; declared in the shared variability vocabulary. | [API](../sysml-api/architecture/variability/memo_variability.md#productfeature) |
-
-The [SysML reference](../sysml-api/index.md) also lists relationship definitions and enumeration values.
-<!-- element-reference:end -->
-
 The logical layer assigns functions to components and describes how those components interact. It defines system and subsystem boundaries, component responsibilities, ports and interfaces. Hardware and software selections are recorded in the implementation layer.
 
 The monitor example separates sensing from evaluation. An interface connects the sensing output to the evaluation input. This lets the model specify their interaction before choosing a processor or communication mechanism.
 
+[Element reference and diagram](#element-reference)
 
 ## Choose a boundary that matches the responsibility
 
@@ -89,6 +30,8 @@ The monitor example separates sensing from evaluation. An interface connects the
 
 `VirtualSystem` groups systems that belong together for a reason you state in `groupingBasis`: a product line, every catheter used with a system, the equipment of one room. It owns nothing. It names its systems by reference (`ref part`), so each system keeps its one place in the structure, and a group can name systems you build beside systems others build, which no system of systems of yours holds. Each system states who builds it with `origin`; the group has none. A system may be named by several groups. A virtual system holds only references to systems and other virtual systems (CR-ONT-123). Choosing one as the workspace shows its own elements and everything its systems hold. It is not the "virtual" system of systems of ISO/IEC/IEEE 21841, which has no central management; model that as a `SystemOfSystems`.
 
+[![The group references two systems. Each retains its own origin and owner.](../assets/modeling/catheter-family.svg){ .memo-presentation-graphic }](../assets/modeling/catheter-family.svg)
+
 ```sysml
 part def CatheterFamily specializes VirtualSystem {
     attribute :>> groupingBasis = "Every catheter used with the pump, whoever makes it.";
@@ -102,6 +45,8 @@ part def CatheterFamily specializes VirtualSystem {
 ## Allocate functions without mixing structures
 
 A component's responsibility should agree with the `ComponentFunction` elements allocated to it. Keep the functional breakdown separate from the logical part hierarchy. Native `allocate` makes the connection explicit.
+
+[![The interface readingLink joins the sensing output readingOut to the evaluation input readingIn.](../assets/modeling/reading-ports.svg){ .memo-presentation-graphic }](../assets/modeling/reading-ports.svg)
 
 ```sysml
 package condition_monitor_structure {
@@ -151,6 +96,8 @@ Software and data ports, software interfaces, and `ComponentExchange` live in [I
 <a id="layer"></a>
 
 Use `Layer` when the architecture follows a tiered or layered style (such as Presentation, Application, Middleware, Hardware Abstraction, and Hardware). Following the SEI Views and Beyond Layered Style, a `Layer` owns no components of its own — each `LogicalComponent`, `SoftwareElement`, or `PhysicalElement` keeps its true ownership tree and joins one or more layers through `InLayer` (`CR-ONT-129`). State `layerOrder` and `strict` when layer ordering matters, nest sub-layers with `subLayer`, and record legal dependency directions between layers with `AllowedToUse`.
+
+[![The application layer may use the hardware abstraction layer. The InLayer links show module membership.](../assets/modeling/layer-permission.svg){ .memo-presentation-graphic }](../assets/modeling/layer-permission.svg)
 
 ```sysml
 package layered_monitor_example {
@@ -204,3 +151,63 @@ For a choice between centralized and distributed processing, declare the alterna
 Use separate records for trust boundaries, isolation and fault containment. They describe different restrictions and need different supporting analysis.
 
 The [logical walkthrough](../tutorials/architecture/logical/index.md) develops this structure progressively. The [logical API](../sysml-api/architecture/logical/structure/memo_logical_structure.md) gives the exact field and end types.
+
+<!-- element-reference:start -->
+## Element reference
+
+<!-- layer-element-overview:start -->
+[![All elements in the logical layer, grouped by purpose, with their SysML kinds and parent types.](../assets/ontology/elements-logical.svg){ .memo-presentation-graphic }](../assets/ontology/elements-logical.svg)
+
+[How to read the diagrams](foundations/index.md#how-to-read-the-figures).
+
+[Open the diagram](../assets/ontology/elements-logical.svg) · [Download the editable diagrams](../assets/ontology/layer-element-overviews.drawio)
+<!-- layer-element-overview:end -->
+
+### Systems and components
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`SystemOfSystems`](#systemofsystems) | A collaboration of independently operated and managed constituent systems. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#systemofsystems) |
+| [`System`](#system) | A system boundary containing the subsystems and components that make up the solution. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#system) |
+| [`VirtualSystem`](#virtualsystem) | A group of systems that belong together, such as every catheter used with a system. It names its systems by reference and owns nothing. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#virtualsystem) |
+| [`Subsystem`](#subsystem) | An internal boundary grouping related subsystems and components. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#subsystem) |
+| [`LogicalComponent`](#logicalcomponent) | A solution block with an assigned responsibility and a logical role. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalcomponent) |
+| [`ComponentContainer`](#componentcontainer) | A group of components with its own boundary and interfaces. It leaves each component's parent as it is. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#componentcontainer) |
+| [`Layer`](#layer) | A logical architectural tier (SEI Layered Style) grouping logical, software, or hardware elements via `InLayer` without taking ownership. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#layer) |
+
+### Ports
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`LogicalPort`](#logicalport) | A logical component's boundary feature for typed inputs, outputs or interactions. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalport) |
+
+### Interface contracts
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`LogicalInterface`](#logicalinterface) | A logical interface contract between participating ports. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalinterface) |
+
+### Exchanged content and flows
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`LogicalExchangeItem`](#logicalexchangeitem) | The typed content of a logical interaction, including information, energy or material. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalexchangeitem) |
+| [`LogicalExchange`](#logicalexchange) | The abstract logical transfer family. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalexchange) |
+| [`LogicalTransfer`](#logicaltransfer) | A concrete named flow between producing and consuming logical features. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicaltransfer) |
+
+### Fault separation
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`IsolationBoundary`](#isolationboundary) | A record of a separation mechanism between design regions. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#isolationboundary) |
+| [`FaultContainmentRegion`](#faultcontainmentregion) | A record of the intended limit of fault propagation and its rationale. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#faultcontainmentregion) |
+
+### Decisions and selectable capabilities
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`DesignDecision`](#designdecision) | A design choice with status, affected elements, alternatives and a selected variant. | [API](../sysml-api/architecture/decisions/memo_decisions.md#designdecision) |
+| [`ProductFeature`](#productfeature) | A selectable capability with required or excluded feature dependencies; declared in the shared variability vocabulary. | [API](../sysml-api/architecture/variability/memo_variability.md#productfeature) |
+
+The [SysML reference](../sysml-api/index.md) also lists relationship definitions and enumeration values.
+<!-- element-reference:end -->

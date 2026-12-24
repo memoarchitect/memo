@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 493" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">Acquisition is allocated to sensing. The temperature sensor realizes sensing. The reading crosses readingLink to the controller.</title>
+<defs>
+<marker id="a123451" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#123451"/></marker>
+<marker id="a205ba7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#205ba7"/></marker>
+</defs>
+<rect width="800" height="493" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">From the function to the physical sensor</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">Allocation</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="27" y="82" width="256" height="80" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="155" y="119" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">acquireReading</text>
+<text x="155" y="142" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">ComponentFunction</text>
+<rect x="427" y="82" width="346" height="80" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="600" y="115" font-size="18" fill="#087563" font-weight="600" text-anchor="middle">classifyReading</text>
+<text x="600" y="142" font-size="18" fill="#087563" font-weight="600" text-anchor="middle">indicateCondition</text>
+<rect x="27" y="234" width="256" height="83" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="155" y="272.5" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">sensing</text>
+<text x="155" y="295.5" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">LogicalComponent</text>
+<rect x="427" y="234" width="346" height="83" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="600" y="272.5" font-size="19" fill="#087563" font-weight="700" text-anchor="middle">controller</text>
+<text x="600" y="295.5" font-size="16" fill="#087563" font-weight="400" text-anchor="middle">LogicalComponent</text>
+<path d="M155 162V232" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<text x="167" y="203" font-size="16" fill="#203d56" font-weight="400" text-anchor="start">allocate</text>
+<path d="M600 162V232" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<text x="612" y="203" font-size="16" fill="#203d56" font-weight="400" text-anchor="start">allocate</text>
+<path d="M290 275H418" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<rect x="276" y="268" width="14" height="14" rx="1" fill="#fff" stroke="#205ba7" stroke-width="1.4"/>
+<rect x="420" y="268" width="14" height="14" rx="1" fill="#fff" stroke="#205ba7" stroke-width="1.4"/>
+<text x="355" y="260" font-size="16" fill="#205ba7" font-weight="600" text-anchor="middle">readingLink</text>
+<rect x="27" y="387" width="256" height="82" rx="8" fill="#f3f6f9" stroke="none" stroke-width="1.4"/>
+<text x="155" y="425" font-size="19" fill="#123451" font-weight="700" text-anchor="middle">temperatureSensor</text>
+<text x="155" y="448" font-size="16" fill="#123451" font-weight="400" text-anchor="middle">Sensor</text>
+<path d="M155 317V385" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<text x="169" y="356" font-size="17" fill="#203d56" font-weight="400" text-anchor="start">RealizedBy</text>
+<text x="342" y="418" font-size="17" fill="#203d56" font-weight="400" text-anchor="start">The sensor measures temperature.</text>
+<text x="342" y="445" font-size="17" fill="#203d56" font-weight="400" text-anchor="start">The controller checks the reading.</text>
+</svg>

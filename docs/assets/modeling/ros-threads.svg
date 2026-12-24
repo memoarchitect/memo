@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 295" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">localizer owns two software threads, estimationThread and smoothingThread.</title>
+<rect width="800" height="295" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">Two threads share one address space</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">RosNode · SoftwareProcess</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="78" width="748" height="193" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="48" y="116" font-size="20" fill="#123451" font-weight="700" text-anchor="start">localizer</text>
+<rect x="47" y="140" width="340" height="106" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="217" y="190" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">estimationThread</text>
+<text x="217" y="213" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">Estimates the state</text>
+<rect x="413" y="140" width="340" height="106" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="583" y="190" font-size="19" fill="#087563" font-weight="700" text-anchor="middle">smoothingThread</text>
+<text x="583" y="213" font-size="16" fill="#087563" font-weight="400" text-anchor="middle">Smooths the pose</text>
+</svg>

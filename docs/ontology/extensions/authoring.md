@@ -12,6 +12,8 @@ The descriptor records package identity and the location of the SysML source. Th
 
 Choose the base type that already represents the element. Add fields that apply to every instance of your specialized type. Preserve its inherited meaning and relationships.
 
+[![The facility service inherits its software component features and adds a string for the owner.](../../assets/modeling/facility-type.svg){ .memo-presentation-graphic }](../../assets/modeling/facility-type.svg)
+
 ```sysml
 package memo_extension_facility {
     private import memo::*;

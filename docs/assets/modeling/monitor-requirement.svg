@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The user need motivates a timed response. The design identifies indicateCondition as the function intended to meet the requirement.</title>
+<defs>
+<marker id="a123451" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#123451"/></marker>
+</defs>
+<rect width="800" height="360" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">What determines the one-second limit?</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">alertResponse</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="80" width="298" height="89" rx="8" fill="#fff1eb" stroke="none" stroke-width="1.4"/>
+<text x="175" y="121.5" font-size="19" fill="#a04432" font-weight="700" text-anchor="middle">timelyRecognition</text>
+<text x="175" y="144.5" font-size="16" fill="#a04432" font-weight="400" text-anchor="middle">Need</text>
+<rect x="476" y="80" width="298" height="89" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="625" y="121.5" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">indicateCondition</text>
+<text x="625" y="144.5" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">SystemFunction</text>
+<path d="M175 169V240" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<path d="M625 169V240" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<text x="189" y="208" font-size="17" fill="#203d56" font-weight="400" text-anchor="start">DerivesFrom</text>
+<text x="639" y="208" font-size="17" fill="#203d56" font-weight="400" text-anchor="start">satisfy</text>
+<rect x="26" y="242" width="748" height="95" rx="8" fill="#fff1eb" stroke="none" stroke-width="1.4"/>
+<text x="400" y="276" font-size="19" fill="#a04432" font-weight="600" text-anchor="middle">alertResponse · Requirement</text>
+<text x="400" y="310" font-size="17" fill="#203d56" font-weight="400" text-anchor="middle">While monitoring is active, start the indication within 1 s of classification.</text>
+</svg>

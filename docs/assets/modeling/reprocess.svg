@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 308" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The nominal scenario orders cleaning, inspection and sterilization within one workflow.</title>
+<defs>
+<marker id="a123451" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#123451"/></marker>
+</defs>
+<rect width="800" height="308" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">The nominal reprocessing cycle</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">wfReprocess</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="85" width="748" height="164" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="46" y="117" font-size="19" fill="#123451" font-weight="700" text-anchor="start">scNominalCycle</text>
+<rect x="46" y="139" width="197" height="80" rx="8" fill="#fff" stroke="none" stroke-width="1.4"/>
+<text x="144.5" y="176" font-size="19" fill="#123451" font-weight="700" text-anchor="middle">actClean</text>
+<text x="144.5" y="199" font-size="16" fill="#123451" font-weight="400" text-anchor="middle">ClinicalStep</text>
+<rect x="300" y="139" width="197" height="80" rx="8" fill="#fff" stroke="none" stroke-width="1.4"/>
+<text x="398.5" y="176" font-size="19" fill="#123451" font-weight="700" text-anchor="middle">actInspect</text>
+<text x="398.5" y="199" font-size="16" fill="#123451" font-weight="400" text-anchor="middle">ClinicalStep</text>
+<path d="M243 179h55" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<rect x="554" y="139" width="197" height="80" rx="8" fill="#fff" stroke="none" stroke-width="1.4"/>
+<text x="652.5" y="176" font-size="19" fill="#123451" font-weight="700" text-anchor="middle">actSterilizeLoad</text>
+<text x="652.5" y="199" font-size="16" fill="#123451" font-weight="400" text-anchor="middle">ClinicalStep</text>
+<path d="M497 179h55" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<text x="400" y="284" font-size="17" fill="#203d56" font-weight="400" text-anchor="middle">The workflow realizes ucSterilize. The scenario orders the steps.</text>
+</svg>
