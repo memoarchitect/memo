@@ -1,11 +1,11 @@
 {
   "project": "sysml-diagram-samples",
   "totals": {
-    "files": 20,
-    "elements": 299,
-    "definitions": 39,
-    "relationships": 327,
-    "packages": 23,
+    "files": 33,
+    "elements": 513,
+    "definitions": 52,
+    "relationships": 494,
+    "packages": 36,
     "parseErrors": 0,
     "builderFindings": 0
   },
@@ -34,6 +34,28 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
+    "model/catalog/samples/activity_lanes_view.sysml": {
+      "elements": 14,
+      "definitions": 2,
+      "kinds": {
+        "DecisionNode": 1,
+        "InterfaceItem": 2,
+        "LogicalComponent": 1,
+        "MergeNode": 1,
+        "SystemFunction": 7,
+        "User": 2
+      },
+      "relationships": 26,
+      "relationshipTypes": {
+        "allocatedTo": 6,
+        "composes": 8,
+        "flow": 2,
+        "succession": 10
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
     "model/catalog/samples/browser_view.sysml": {
       "elements": 10,
       "definitions": 0,
@@ -46,6 +68,64 @@
       "relationshipTypes": {
         "composes": 3,
         "participatesIn": 3
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/samples/connector_view.sysml": {
+      "elements": 47,
+      "definitions": 5,
+      "kinds": {
+        "ColorStyle": 2,
+        "InterfaceItem": 4,
+        "LogicalComponent": 8,
+        "LogicalInterface": 1,
+        "LogicalPort": 24,
+        "MemoLegend": 2,
+        "MemoLegendSwatch": 6
+      },
+      "relationships": 23,
+      "relationshipTypes": {
+        "bind": 3,
+        "composes": 11,
+        "connect": 1,
+        "flow": 7,
+        "interface": 1
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/samples/containment_view.sysml": {
+      "elements": 14,
+      "definitions": 0,
+      "kinds": {
+        "ComponentContainer": 2,
+        "LogicalComponent": 6,
+        "LogicalPort": 6
+      },
+      "relationships": 13,
+      "relationshipTypes": {
+        "composes": 5,
+        "groupedIn": 5,
+        "interface": 3
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/samples/context_sides_view.sysml": {
+      "elements": 7,
+      "definitions": 0,
+      "kinds": {
+        "OperationalEntity": 3,
+        "UseContext": 2,
+        "User": 2
+      },
+      "relationships": 6,
+      "relationshipTypes": {
+        "interactsInContext": 6
       },
       "packages": 1,
       "parseErrors": 0,
@@ -192,6 +272,22 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
+    "model/catalog/samples/parametric_view.sysml": {
+      "elements": 5,
+      "definitions": 1,
+      "kinds": {
+        "AssertConstraintUsage": 1,
+        "ConstraintDefinition": 1,
+        "LogicalComponent": 3
+      },
+      "relationships": 2,
+      "relationshipTypes": {
+        "composes": 2
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
     "model/catalog/samples/requirements_view.sysml": {
       "elements": 6,
       "definitions": 0,
@@ -204,6 +300,68 @@
       "relationshipTypes": {
         "derivesFrom": 4,
         "satisfiedBy": 3
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/samples/risk_view.sysml": {
+      "elements": 6,
+      "definitions": 0,
+      "kinds": {
+        "Harm": 1,
+        "Hazard": 1,
+        "HazardCause": 1,
+        "HazardousSituation": 1,
+        "RiskControlMeasure": 2
+      },
+      "relationships": 5,
+      "relationshipTypes": {
+        "causes": 1,
+        "leadsToHarm": 1,
+        "mitigates": 2,
+        "tracesRisk": 1
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/samples/screen_view.sysml": {
+      "elements": 6,
+      "definitions": 0,
+      "kinds": {
+        "ScreenCapture": 1,
+        "UIElement": 5
+      },
+      "relationships": 5,
+      "relationshipTypes": {
+        "capturesScreen": 1,
+        "composes": 3,
+        "navigatesTo": 1
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/samples/sequence_fragments_view.sysml": {
+      "elements": 20,
+      "definitions": 1,
+      "kinds": {
+        "ActionUsage": 9,
+        "FunctionalFlow": 2,
+        "InterfaceItem": 1,
+        "LogicalComponent": 3,
+        "OperativeScenario": 1,
+        "Unknown": 3,
+        "User": 1
+      },
+      "relationships": 31,
+      "relationshipTypes": {
+        "allocatedTo": 9,
+        "composes": 9,
+        "dependency": 1,
+        "realizes": 1,
+        "succession": 11
       },
       "packages": 1,
       "parseErrors": 0,
@@ -239,6 +397,22 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
+    "model/catalog/samples/state_labels_view.sysml": {
+      "elements": 15,
+      "definitions": 0,
+      "kinds": {
+        "MemoState": 7,
+        "StateMachine": 1,
+        "Unknown": 7
+      },
+      "relationships": 7,
+      "relationshipTypes": {
+        "composes": 7
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
     "model/catalog/samples/state_transition_view.sysml": {
       "elements": 17,
       "definitions": 0,
@@ -255,6 +429,72 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
+    "model/catalog/samples/structure_view.sysml": {
+      "elements": 19,
+      "definitions": 4,
+      "kinds": {
+        "Kettle": 1,
+        "KettleBody": 1,
+        "KettleHeater": 2,
+        "LogicalComponent": 4,
+        "LogicalPort": 4,
+        "SystemFunction": 7
+      },
+      "relationships": 16,
+      "relationshipTypes": {
+        "allocatedTo": 7,
+        "composes": 9
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/samples/threat_model_view.sysml": {
+      "elements": 6,
+      "definitions": 0,
+      "kinds": {
+        "AttackSurface": 1,
+        "CyberMitigation": 1,
+        "CybersecurityAsset": 1,
+        "Threat": 1,
+        "ThreatActor": 1,
+        "Vulnerability": 1
+      },
+      "relationships": 5,
+      "relationshipTypes": {
+        "attributedToThreatActor": 1,
+        "exploits": 1,
+        "exposesAsset": 1,
+        "mitigates": 1,
+        "threatenedBy": 1
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/samples/trace_view.sysml": {
+      "elements": 10,
+      "definitions": 0,
+      "kinds": {
+        "LogicalComponent": 4,
+        "Need": 1,
+        "Requirement": 2,
+        "SystemFunction": 2,
+        "VerificationCase": 1
+      },
+      "relationships": 14,
+      "relationshipTypes": {
+        "allocatedTo": 2,
+        "composes": 3,
+        "derivesFrom": 2,
+        "logicalConnector": 3,
+        "satisfiedBy": 2,
+        "verifiedBy": 2
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
     "model/catalog/samples/tree_view.sysml": {
       "elements": 9,
       "definitions": 0,
@@ -264,6 +504,24 @@
       "relationships": 8,
       "relationshipTypes": {
         "composes": 8
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/samples/use_case_levels_view.sysml": {
+      "elements": 9,
+      "definitions": 0,
+      "kinds": {
+        "OperationalUseCase": 6,
+        "System": 1,
+        "User": 2
+      },
+      "relationships": 14,
+      "relationshipTypes": {
+        "hasSubject": 6,
+        "includesStep": 2,
+        "participatesIn": 6
       },
       "packages": 1,
       "parseErrors": 0,
@@ -337,21 +595,38 @@
       "builderFindings": 0
     },
     "model/catalog/viewpoints/shared/views/diagram_samples.sysml": {
-      "elements": 22,
+      "elements": 58,
       "definitions": 0,
       "kinds": {
-        "MemoActionFlowView": 5,
-        "MemoBlockDefinitionView": 1,
+        "MemoActionFlowView": 7,
+        "MemoActivityView": 1,
+        "MemoAllocationView": 1,
+        "MemoBlockDefinitionView": 4,
         "MemoBrowserView": 2,
-        "MemoContextView": 1,
+        "MemoContainmentView": 1,
+        "MemoContextView": 2,
+        "MemoDependencyMatrixView": 1,
         "MemoFmeaView": 1,
         "MemoFunctionalFlowView": 1,
-        "MemoInternalBlockView": 5,
+        "MemoFunctionalTreeView": 1,
+        "MemoGeneralView": 1,
+        "MemoGridView": 1,
+        "MemoInternalBlockView": 12,
+        "MemoMatrixGroup": 1,
         "MemoOperationalFlowView": 1,
+        "MemoPackageView": 1,
+        "MemoParametricView": 1,
+        "MemoRequirementsTraceView": 1,
         "MemoRequirementsView": 1,
-        "MemoSequenceView": 1,
-        "MemoStateTransitionView": 2,
-        "MemoUseCaseView": 1
+        "MemoRiskView": 1,
+        "MemoScreenLayoutView": 1,
+        "MemoSequenceView": 2,
+        "MemoStateTransitionView": 3,
+        "MemoThreatModelView": 1,
+        "MemoTraceabilityMatrixView": 1,
+        "MemoTreeView": 1,
+        "MemoUseCaseView": 5,
+        "PeopleContextView": 1
       },
       "relationships": 0,
       "relationshipTypes": {},

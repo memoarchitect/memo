@@ -207,36 +207,117 @@ elements:
   "diagram_samples::beverageMachineIBD":
     shortId: "MMX-21"
     uuid: "9b04429d-1689-543f-be10-639808c40569"
+  "diagram_samples::blockContainment":
+    shortId: "MMX-55"
+    uuid: "1de0ffe6-5559-5434-8954-11c8494130c8"
   "diagram_samples::blockDecomposition":
     shortId: "MMX-22"
     uuid: "95eec9ee-6d27-54a0-95fd-30497788a33d"
+  "diagram_samples::blockTable":
+    shortId: "MMX-56"
+    uuid: "5341bebc-359f-50a8-8b6c-0dc96aa65e7d"
   "diagram_samples::calibrateDetail":
     shortId: "MMX-49"
     uuid: "c763920a-f517-52f7-856d-5f30fdc3b608"
+  "diagram_samples::chargingStationConnectorLegend":
+    shortId: "MMX-57"
+    uuid: "6f57e5b0-e926-527e-af54-913fcbc26f79"
+  "diagram_samples::chargingStationDirect":
+    shortId: "MMX-58"
+    uuid: "8f49491b-df7a-561c-b7d0-e6712196c30a"
+  "diagram_samples::chargingStationIBD":
+    shortId: "MMX-59"
+    uuid: "28fe552b-838c-59a0-8c66-97512978d442"
+  "diagram_samples::chargingStationParts":
+    shortId: "MMX-60"
+    uuid: "5bd3b3cc-23df-5e36-a200-3786b8e341c4"
+  "diagram_samples::chargingStationPorts":
+    shortId: "MMX-61"
+    uuid: "9e2c72ff-adb5-5361-867e-2666a0a71384"
+  "diagram_samples::chargingStationSummary":
+    shortId: "MMX-62"
+    uuid: "a990b8d2-9f2e-5c60-b248-522dbb453d0b"
   "diagram_samples::clinicalSetupActivity":
     shortId: "MMX-24"
     uuid: "d0acc030-ef99-5cd6-9c85-db68096d5b53"
+  "diagram_samples::customerPurchase":
+    shortId: "MMX-63"
+    uuid: "20ec0406-c384-5b1a-952d-6377feaa88bd"
   "diagram_samples::deviceUseCases":
     shortId: "MMX-26"
     uuid: "d30e6814-8618-549e-acaa-1625370837c9"
+  "diagram_samples::doorStateMachine":
+    shortId: "MMX-64"
+    uuid: "768ace2e-d0ca-5e58-86cc-05cbad93a6d8"
   "diagram_samples::driveOverview":
     shortId: "MMX-50"
     uuid: "084a41da-916d-572e-84af-825fdcc661ea"
   "diagram_samples::failureModeGrid":
     shortId: "MMX-27"
     uuid: "b80be7c3-fb3e-5ffc-a4b9-c54bd417b840"
+  "diagram_samples::fanAllocation":
+    shortId: "MMX-65"
+    uuid: "e4d04184-a203-5dbe-84a3-6e3ff07c7c44"
+  "diagram_samples::fanDependencyMatrix":
+    shortId: "MMX-66"
+    uuid: "a5f5a870-5c6d-5e59-9d3a-474eff488690"
+  "diagram_samples::fanDependencyMatrix::fanGroup":
+    shortId: "MMX-67"
+    uuid: "d5167921-4e0d-5366-93ca-c5c66478c699"
+  "diagram_samples::fanRequirementsTrace":
+    shortId: "MMX-68"
+    uuid: "a37b4a58-44c9-5109-94f2-08ea0ff7d642"
+  "diagram_samples::fanVerificationMatrix":
+    shortId: "MMX-69"
+    uuid: "b88b5fd0-7785-566f-ba25-5c8b48cfe48b"
+  "diagram_samples::functionTree":
+    shortId: "MMX-70"
+    uuid: "a3e9f477-2c50-5441-b18f-609c70633dc2"
   "diagram_samples::gearboxInside":
     shortId: "MMX-51"
     uuid: "8b5928a8-013e-5113-8f81-62c0c1bb2b78"
+  "diagram_samples::greenhouseArranged":
+    shortId: "MMX-71"
+    uuid: "363e18d5-f7f9-5a4c-bc96-3120734aa140"
+  "diagram_samples::greenhouseContainers":
+    shortId: "MMX-72"
+    uuid: "5f2ad3b6-e1a4-5607-9824-bf6371785620"
   "diagram_samples::heaterAssemblyIBD":
     shortId: "MMX-29"
     uuid: "5d162475-4af5-59b2-a393-7fa0481b3b6e"
   "diagram_samples::heatingElementIBD":
     shortId: "MMX-30"
     uuid: "4f5e81f9-d47f-5452-8f0a-3a1c4c024448"
+  "diagram_samples::hotPlateRisk":
+    shortId: "MMX-73"
+    uuid: "55f096e3-0e72-5f85-9f98-204fe187d5de"
   "diagram_samples::infusingSubStates":
     shortId: "MMX-32"
     uuid: "e9404af9-a001-55a6-83b0-355b681c0449"
+  "diagram_samples::kettleDefinitions":
+    shortId: "MMX-74"
+    uuid: "63be296f-ba14-5cea-b6b7-384a684fbcb5"
+  "diagram_samples::kettleOverview":
+    shortId: "MMX-75"
+    uuid: "3955c5bb-6e2b-5bb5-8b54-5381eb85cf21"
+  "diagram_samples::layerPackageTree":
+    shortId: "MMX-76"
+    uuid: "01801c7b-c3f9-55c8-9b6d-0e12c77c32e1"
+  "diagram_samples::leakGuardBudget":
+    shortId: "MMX-77"
+    uuid: "039989c5-12b1-54b0-9ccd-d8deaea6bc0d"
+  "diagram_samples::libraryUseCases":
+    shortId: "MMX-78"
+    uuid: "d96611c9-0476-53d9-9732-3a1c1d91799d"
+  "diagram_samples::libraryUseCasesArc":
+    shortId: "MMX-79"
+    uuid: "9b4318fb-5dda-5d2a-8c53-08b3541eb9a7"
+  "diagram_samples::libraryUseCasesCurved":
+    shortId: "MMX-80"
+    uuid: "19946a57-b726-5bd0-9623-eb5d368105c5"
+  "diagram_samples::libraryUseCasesOrthogonal":
+    shortId: "MMX-81"
+    uuid: "82a112b6-d4b1-5527-b5cd-1d9701a3cf3f"
   "diagram_samples::medicationDeliveryFlow":
     shortId: "MMX-33"
     uuid: "c5fb29bf-fc9c-5cae-8864-720dafcdd40d"
@@ -249,12 +330,24 @@ elements:
   "diagram_samples::orderFulfillmentActivity":
     shortId: "MMX-36"
     uuid: "ea444e28-cc50-5e38-91aa-af0e5f5d3253"
+  "diagram_samples::packParcelFlow":
+    shortId: "MMX-82"
+    uuid: "76351488-0f86-5bed-b023-8def95f57967"
+  "diagram_samples::packParcelTable":
+    shortId: "MMX-83"
+    uuid: "c50cd40f-1f4d-52d1-8758-b5600e29f1f7"
+  "diagram_samples::partsTree":
+    shortId: "MMX-84"
+    uuid: "0e7de70f-638c-5eff-9773-6a24465815af"
   "diagram_samples::processStepsDetail":
     shortId: "MMX-37"
     uuid: "4435b2f8-f8e3-590d-9966-edae94d96784"
   "diagram_samples::pumpModeStateMachine":
     shortId: "MMX-38"
     uuid: "06a88341-f717-5b9c-a49a-31963c5d1f03"
+  "diagram_samples::requirementGrid":
+    shortId: "MMX-85"
+    uuid: "4ee9eb35-a5eb-56a8-8c32-cccfc54c5cf7"
   "diagram_samples::servicingFlow":
     shortId: "MMX-52"
     uuid: "0cab2452-6e1b-5ece-a0b6-aa155f78a51e"
@@ -270,6 +363,21 @@ elements:
   "diagram_samples::threeLayerPackages":
     shortId: "MMX-46"
     uuid: "d4c1fa45-d4f8-5fcd-b176-2c3b39515e3e"
+  "diagram_samples::ticketSequence":
+    shortId: "MMX-86"
+    uuid: "05521d77-9469-5599-bdf7-fd62ac8290ad"
+  "diagram_samples::timerScreenLayout":
+    shortId: "MMX-87"
+    uuid: "c8be4d1b-b04f-5711-8e9e-f3e1e9363700"
+  "diagram_samples::updateThreatModel":
+    shortId: "MMX-88"
+    uuid: "89bbce6e-bfcb-5f4d-ace2-f0d00ddb6180"
+  "diagram_samples::weatherStationContext":
+    shortId: "MMX-89"
+    uuid: "1cf0649c-4db8-5dd3-ab80-1ba5ffc01379"
+  "diagram_samples::weatherStationPeople":
+    shortId: "PPL-1"
+    uuid: "97b75c7d-b668-5fa3-9d41-b83269d7d3ae"
   "memo_examples_sysml_diagram_samples_project::projectBinding":
     shortId: "PRJ-1"
     uuid: "252c5053-0e68-5faa-a399-8ae269bd8bdd"
@@ -355,6 +463,48 @@ elements:
   "memo_examples_sysml_diagram_samples_samples_action_flow_view::validate":
     shortId: "VLD-2"
     uuid: "4e3e4fae-0a48-51e3-b313-1db43548ac24"
+  "memo_examples_sysml_diagram_samples_samples_activity_lanes_view::PackedParcel":
+    shortId: "INT-11"
+    uuid: "e23bb1f5-6d07-5bd2-ac62-2efc8f3380ba"
+  "memo_examples_sysml_diagram_samples_samples_activity_lanes_view::ParcelLabel":
+    shortId: "INT-12"
+    uuid: "5a468050-0283-55b8-8230-2871deeac8e3"
+  "memo_examples_sysml_diagram_samples_samples_activity_lanes_view::checker":
+    shortId: "USR-18"
+    uuid: "7fba519f-93b8-5428-98f0-1a67386d6fd3"
+  "memo_examples_sysml_diagram_samples_samples_activity_lanes_view::labelPrinter":
+    shortId: "LGC-41"
+    uuid: "0a0d62d4-853f-57ae-9760-d9b1a49887fd"
+  "memo_examples_sysml_diagram_samples_samples_activity_lanes_view::packParcel":
+    shortId: "SYS-26"
+    uuid: "3c9433a1-4041-5dee-81e2-d0db57f4ab11"
+  "memo_examples_sysml_diagram_samples_samples_activity_lanes_view::packParcel::checkSeal":
+    shortId: "SYS-27"
+    uuid: "db64a529-8354-5d0c-8e76-eec025b3cb69"
+  "memo_examples_sysml_diagram_samples_samples_activity_lanes_view::packParcel::moveToDock":
+    shortId: "SYS-28"
+    uuid: "e078681f-2c4c-5f67-b65f-df4a5e376848"
+  "memo_examples_sysml_diagram_samples_samples_activity_lanes_view::packParcel::packAgain":
+    shortId: "MRG-3"
+    uuid: "7adef456-fd72-51e8-bfb3-94fe8fb63668"
+  "memo_examples_sysml_diagram_samples_samples_activity_lanes_view::packParcel::pickGoods":
+    shortId: "SYS-29"
+    uuid: "964c2e9b-f608-5ba8-913f-7561f04680e0"
+  "memo_examples_sysml_diagram_samples_samples_activity_lanes_view::packParcel::printLabel":
+    shortId: "SYS-30"
+    uuid: "5706d6c0-ce9e-5a06-8ae1-2e724a70fb01"
+  "memo_examples_sysml_diagram_samples_samples_activity_lanes_view::packParcel::sealBox":
+    shortId: "SYS-31"
+    uuid: "086985dd-776b-5c90-ab38-387477b403ea"
+  "memo_examples_sysml_diagram_samples_samples_activity_lanes_view::packParcel::sealDecision":
+    shortId: "DCS-5"
+    uuid: "bbe84b5a-ef85-5c7e-bdfa-0c44e4f2e492"
+  "memo_examples_sysml_diagram_samples_samples_activity_lanes_view::packParcel::wrapGoods":
+    shortId: "SYS-32"
+    uuid: "8130fa01-51f2-52e2-9135-8908c8aef018"
+  "memo_examples_sysml_diagram_samples_samples_activity_lanes_view::packer":
+    shortId: "USR-19"
+    uuid: "e9685e7b-e3b7-5cf3-afa6-f232c3b35d12"
   "memo_examples_sysml_diagram_samples_samples_browser_view::communicationModule":
     shortId: "OPR-17"
     uuid: "7389cfce-38e6-58d2-b357-6674b5949e0c"
@@ -394,6 +544,210 @@ elements:
   "memo_examples_sysml_diagram_samples_samples_browser_view::systemOperator":
     shortId: "USR-14"
     uuid: "d39ec991-a1d4-5ef1-beaf-ca12308eb7e3"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::ChargeCurrent":
+    shortId: "INT-13"
+    uuid: "6156ee4e-ac4a-5260-881b-317db0476be0"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::ChargePlugInterface":
+    shortId: "LGC-42"
+    uuid: "b9193427-918b-58dd-9037-12cfddf18ca1"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::ControlCommand":
+    shortId: "INT-14"
+    uuid: "f9b782a8-a702-57f7-8b63-e7a4d2ef14d6"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::CoolantFluid":
+    shortId: "INT-15"
+    uuid: "9326aa42-1578-5797-a032-3e336d61abaf"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::MeterReading":
+    shortId: "INT-16"
+    uuid: "4aca69cd-7bbb-53e6-baba-d8126114ea82"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::chargingStation":
+    shortId: "LGC-43"
+    uuid: "169ed09d-3a55-5414-98b9-093787874fd8"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::chargingStation::controller":
+    shortId: "LGC-44"
+    uuid: "37e2df8a-1ac6-58cb-b1e6-e8cddd2e2635"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::chargingStation::controller::currentIn":
+    shortId: "LGC-45"
+    uuid: "ddfb6fc1-25d9-5cf6-8425-39ca054267f2"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::chargingStation::controller::serviceLink":
+    shortId: "LGC-46"
+    uuid: "1b5a6039-93da-5014-9b94-f8da74076812"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::chargingStation::controller::setpointOut":
+    shortId: "LGC-47"
+    uuid: "ba95ed96-c13c-5196-a48d-d86681ad5c3b"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::chargingStation::controller::temperatureIn":
+    shortId: "LGC-48"
+    uuid: "261163cc-f490-5145-a82c-c0784cf72009"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::chargingStation::controller::voltageIn":
+    shortId: "LGC-49"
+    uuid: "482e6f80-8028-5bf9-9bfc-bbc3f536e032"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::chargingStation::converter":
+    shortId: "LGC-50"
+    uuid: "acc2575e-5648-574a-9a0e-f75d5b670095"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::chargingStation::converter::acIn":
+    shortId: "LGC-51"
+    uuid: "99c8b8ba-a9a3-5e74-8a0c-54d40c4d1e3c"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::chargingStation::converter::coolantIn":
+    shortId: "LGC-52"
+    uuid: "9e084524-02ca-56e1-b54c-67dd3f97147e"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::chargingStation::converter::coolantOut":
+    shortId: "LGC-53"
+    uuid: "379a10ce-9e6c-581c-8a2a-0a27516f3af7"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::chargingStation::converter::currentOut":
+    shortId: "LGC-54"
+    uuid: "a878333f-464e-5b5f-a0f1-b38592cdd51e"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::chargingStation::converter::dcOut":
+    shortId: "LGC-55"
+    uuid: "9f40c888-9028-5f97-ace5-434d838b6fdc"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::chargingStation::converter::setpointIn":
+    shortId: "LGC-56"
+    uuid: "f41ec511-8ace-5e6c-b7a6-b6f801fd2f42"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::chargingStation::converter::temperatureOut":
+    shortId: "LGC-57"
+    uuid: "d6223a62-20bc-560b-ae5a-c334eba18b38"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::chargingStation::converter::voltageOut":
+    shortId: "LGC-58"
+    uuid: "25f175d8-9f48-5b06-bbd7-7c819387f2df"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::chargingStation::cooler":
+    shortId: "LGC-59"
+    uuid: "f4fd148b-10c9-544f-b3b4-5eb0f1f1cc18"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::chargingStation::cooler::coldOut":
+    shortId: "LGC-60"
+    uuid: "be252479-77b1-5976-89f3-76d89a14b3f0"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::chargingStation::cooler::warmIn":
+    shortId: "LGC-61"
+    uuid: "d6a7ee7d-867a-5b7e-92d1-bcbe03bb5c69"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::chargingStation::gridIn":
+    shortId: "LGC-62"
+    uuid: "6506d8ec-3e64-5fc2-b7b7-a46a7302ea87"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::chargingStation::nameplate":
+    shortId: "LGC-63"
+    uuid: "206bc841-9b5d-5d7f-8192-f3264fb224b7"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::chargingStation::plug":
+    shortId: "LGC-64"
+    uuid: "129b0d77-84f8-5f84-8715-289d0c34203c"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::chargingStation::plug::plugData":
+    shortId: "LGC-65"
+    uuid: "44a2c736-0101-5890-8af2-3773699f72ad"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::chargingStation::plug::plugPower":
+    shortId: "LGC-66"
+    uuid: "828b82a3-7272-5d7a-b901-3866fc5ec691"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::chargingStation::plug::plugSense":
+    shortId: "LGC-67"
+    uuid: "14dbfa4b-b77c-569b-acc5-3ac3cbe3447b"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::chargingStation::servicePort":
+    shortId: "LGC-68"
+    uuid: "f07c118d-2325-50b3-88b0-65f5364a569b"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::chargingStation::statusLamp":
+    shortId: "LGC-69"
+    uuid: "d0744048-cf27-57b7-b39a-8a10ac2e6e1d"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::connectorLegend":
+    shortId: "MMX-90"
+    uuid: "501f95d5-a26f-5e8d-87c3-af61d2d5edc7"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::connectorLegend::bindSwatch":
+    shortId: "MMX-91"
+    uuid: "d4010654-e3ea-5067-b8c8-35a4c0cf467e"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::connectorLegend::flowSwatch":
+    shortId: "MMX-92"
+    uuid: "51465f76-933a-53ba-bbde-818e4439dcbb"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::connectorLegend::plugSwatch":
+    shortId: "MMX-93"
+    uuid: "f8e26bff-a71d-526d-83c2-653512e9beb5"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::gridSupply":
+    shortId: "LGC-70"
+    uuid: "69fdcf7b-6b0a-5a36-aa0d-91bba9c464b4"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::gridSupply::feed":
+    shortId: "LGC-71"
+    uuid: "28f527b2-465f-55be-bcf2-8090da984188"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::powerStyle":
+    shortId: "CLR-1"
+    uuid: "10893b08-7f8a-5bfa-8424-4113fa64142a"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::roleLegend":
+    shortId: "MMX-94"
+    uuid: "8e8a2e3d-688f-517f-be0e-4d99dde4873b"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::roleLegend::controlSwatch":
+    shortId: "MMX-95"
+    uuid: "85ff2c73-2aae-5ebe-acef-5b45dc1c55a9"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::roleLegend::lampSwatch":
+    shortId: "MMX-96"
+    uuid: "94c994e1-4577-5794-81c7-cb3ede9ec9dd"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::roleLegend::powerSwatch":
+    shortId: "MMX-97"
+    uuid: "4c2bc0ab-6e1a-5a54-8590-4a1762193aca"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::serviceStyle":
+    shortId: "CLR-2"
+    uuid: "b2c1aebe-ef22-5bc0-99d7-f64e8516cf7d"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::vehicle":
+    shortId: "LGC-72"
+    uuid: "c10bba78-1c8e-5db1-8de0-7a52eb90a108"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::vehicle::inlet":
+    shortId: "LGC-73"
+    uuid: "ce971af5-2460-5836-acbc-6cd4c54e0844"
+  "memo_examples_sysml_diagram_samples_samples_connector_view::vehicle::inlet::inletPower":
+    shortId: "LGC-74"
+    uuid: "41d18e61-6307-5372-9eec-e1271c134247"
+  "memo_examples_sysml_diagram_samples_samples_containment_view::controlCabinet":
+    shortId: "CMP-1"
+    uuid: "744ea1a2-7866-5247-8b55-d03f2ec75428"
+  "memo_examples_sysml_diagram_samples_samples_containment_view::greenhouse":
+    shortId: "LGC-75"
+    uuid: "d1641d16-6d86-5a83-8ec9-fe030ef54895"
+  "memo_examples_sysml_diagram_samples_samples_containment_view::greenhouse::climateController":
+    shortId: "LGC-76"
+    uuid: "767a659e-697d-5e22-a7fc-830c0be2a737"
+  "memo_examples_sysml_diagram_samples_samples_containment_view::greenhouse::climateController::fanCommandOut":
+    shortId: "LGC-77"
+    uuid: "b1bf222c-133e-5fb0-892a-8b294d58f6d0"
+  "memo_examples_sysml_diagram_samples_samples_containment_view::greenhouse::climateController::humidityIn":
+    shortId: "LGC-78"
+    uuid: "236ff84a-df96-5185-8330-1afeb5d4eb86"
+  "memo_examples_sysml_diagram_samples_samples_containment_view::greenhouse::climateController::valveCommandOut":
+    shortId: "LGC-79"
+    uuid: "00bda853-45e2-5ec9-978e-39bc992c55c9"
+  "memo_examples_sysml_diagram_samples_samples_containment_view::greenhouse::humiditySensor":
+    shortId: "LGC-80"
+    uuid: "1472c3ea-1015-581a-86d2-1b729729166a"
+  "memo_examples_sysml_diagram_samples_samples_containment_view::greenhouse::humiditySensor::humidityOut":
+    shortId: "LGC-81"
+    uuid: "881bd220-b1c0-52e7-9ee8-a62dfda150e6"
+  "memo_examples_sysml_diagram_samples_samples_containment_view::greenhouse::powerUnit":
+    shortId: "LGC-82"
+    uuid: "22cb510d-d8a5-5fe5-b44f-c0833fad76c6"
+  "memo_examples_sysml_diagram_samples_samples_containment_view::greenhouse::roofFan":
+    shortId: "LGC-83"
+    uuid: "45884dee-f01f-5fa1-8464-1b7ad2be3eaf"
+  "memo_examples_sysml_diagram_samples_samples_containment_view::greenhouse::roofFan::fanCommandIn":
+    shortId: "LGC-84"
+    uuid: "9f56fa29-6135-5311-874e-d1644fdd567f"
+  "memo_examples_sysml_diagram_samples_samples_containment_view::greenhouse::waterValve":
+    shortId: "LGC-85"
+    uuid: "7d0bb170-94e2-5b4e-9c6c-4c7054671389"
+  "memo_examples_sysml_diagram_samples_samples_containment_view::greenhouse::waterValve::valveCommandIn":
+    shortId: "LGC-86"
+    uuid: "c57ec05c-dd8f-5b48-929b-913d68b4c948"
+  "memo_examples_sysml_diagram_samples_samples_containment_view::growingArea":
+    shortId: "CMP-2"
+    uuid: "86a5e6dc-7400-5ec9-bf07-4cab98dff14d"
+  "memo_examples_sysml_diagram_samples_samples_context_sides_view::forecastService":
+    shortId: "OPR-21"
+    uuid: "f639fbf5-ae14-5323-9bba-383ac4328f89"
+  "memo_examples_sysml_diagram_samples_samples_context_sides_view::installer":
+    shortId: "USR-20"
+    uuid: "2d045ac5-06ea-51f5-a568-a9e4b001dea9"
+  "memo_examples_sysml_diagram_samples_samples_context_sides_view::mountainSite":
+    shortId: "USE-10"
+    uuid: "f4a71ae6-f532-543b-ab2b-ff1bddaa96aa"
+  "memo_examples_sysml_diagram_samples_samples_context_sides_view::observer":
+    shortId: "USR-21"
+    uuid: "823cb912-af30-5a00-9a05-65b6cfb2c235"
+  "memo_examples_sysml_diagram_samples_samples_context_sides_view::radioRules":
+    shortId: "USE-11"
+    uuid: "5384ebd8-0b09-574b-b905-f99597dd8116"
+  "memo_examples_sysml_diagram_samples_samples_context_sides_view::timeServer":
+    shortId: "OPR-22"
+    uuid: "388d42c5-c52f-583f-b901-4a60b9b4707c"
+  "memo_examples_sysml_diagram_samples_samples_context_sides_view::weatherStation":
+    shortId: "OPR-23"
+    uuid: "a734ac64-dfba-59e8-9155-8846dd985727"
   "memo_examples_sysml_diagram_samples_samples_context_view::biomedTech":
     shortId: "USR-1"
     uuid: "9cc8effe-15ce-546c-9529-12584fe0a115"
@@ -1116,6 +1470,21 @@ elements:
   "memo_examples_sysml_diagram_samples_samples_package_view::presentation::settingsUI::configRequest":
     shortId: "DTX-17"
     uuid: "c7cb1fa0-57a1-585f-81c1-2944a29e365d"
+  "memo_examples_sysml_diagram_samples_samples_parametric_view::ResponseBudget":
+    shortId: "CNS-1"
+    uuid: "4f86575d-8fe1-5c02-9b53-b902b8017057"
+  "memo_examples_sysml_diagram_samples_samples_parametric_view::leakGuard":
+    shortId: "LGC-87"
+    uuid: "809f6547-83ef-57f1-a276-86dee9526afe"
+  "memo_examples_sysml_diagram_samples_samples_parametric_view::leakGuard::leakSensor":
+    shortId: "LGC-88"
+    uuid: "91e8f5af-0c86-5d86-9924-92cd59dd7fea"
+  "memo_examples_sysml_diagram_samples_samples_parametric_view::leakGuard::responseBudget":
+    shortId: "ASS-1"
+    uuid: "fada71b4-8c71-5970-b31f-52b00a55708e"
+  "memo_examples_sysml_diagram_samples_samples_parametric_view::leakGuard::shutOffValve":
+    shortId: "LGC-89"
+    uuid: "3e16a380-1096-515f-aea3-82137f48439e"
   "memo_examples_sysml_diagram_samples_samples_requirements_view::needSafeTherapy":
     shortId: "NDX-1"
     uuid: "a52df37f-873b-5172-81cf-6522c52c4e9c"
@@ -1137,6 +1506,102 @@ elements:
   "memo_examples_sysml_diagram_samples_samples_requirements_view::sampleRequirementsView":
     shortId: "MMX-6"
     uuid: "57981e86-fd32-5768-85f9-8cfd5cb20712"
+  "memo_examples_sysml_diagram_samples_samples_risk_view::cStuckRelay":
+    shortId: "HZR-1"
+    uuid: "ed8870db-1706-586d-864d-aa6b399937ce"
+  "memo_examples_sysml_diagram_samples_samples_risk_view::hmBurn":
+    shortId: "HRM-1"
+    uuid: "e8ca7db4-8356-54cf-864e-2e89497a2f27"
+  "memo_examples_sysml_diagram_samples_samples_risk_view::hsTouch":
+    shortId: "HZD-1"
+    uuid: "bf72f82b-5a84-5899-bc4d-b172953e3b5d"
+  "memo_examples_sysml_diagram_samples_samples_risk_view::hzHotSurface":
+    shortId: "HZD-2"
+    uuid: "ba862b13-0e3f-5221-ad19-d598ef25b0cd"
+  "memo_examples_sysml_diagram_samples_samples_risk_view::rcHotLamp":
+    shortId: "RSK-1"
+    uuid: "628b842b-603e-5d96-92c9-4981c9ec3234"
+  "memo_examples_sysml_diagram_samples_samples_risk_view::rcThermalFuse":
+    shortId: "RSK-2"
+    uuid: "11677d13-4b13-5586-8786-1651ced99fbf"
+  "memo_examples_sysml_diagram_samples_samples_screen_view::timerCapture":
+    shortId: "SCR-1"
+    uuid: "049c3678-9004-5ffe-b58c-06bcca4bee81"
+  "memo_examples_sysml_diagram_samples_samples_screen_view::timerScreen":
+    shortId: "UIE-1"
+    uuid: "978f44fe-b8da-564e-b3c0-2570dd223d5f"
+  "memo_examples_sysml_diagram_samples_samples_screen_view::timerScreen::settingsButton":
+    shortId: "UIE-2"
+    uuid: "afa8660f-6e8d-5aab-b570-82a74e1c4132"
+  "memo_examples_sysml_diagram_samples_samples_screen_view::timerScreen::startButton":
+    shortId: "UIE-3"
+    uuid: "2f52a13e-0f2a-5023-a962-18e0c0923d1a"
+  "memo_examples_sysml_diagram_samples_samples_screen_view::timerScreen::timerDisplay":
+    shortId: "UIE-4"
+    uuid: "369022c1-6b59-586a-bae2-fdf48866c45d"
+  "memo_examples_sysml_diagram_samples_samples_screen_view::timerSettingsScreen":
+    shortId: "UIE-5"
+    uuid: "ab6c2798-0bbf-5662-ae35-7f4747b9e556"
+  "memo_examples_sysml_diagram_samples_samples_sequence_fragments_view::Ticket":
+    shortId: "INT-17"
+    uuid: "c9cc05db-1da9-52c4-b075-40e7b896868e"
+  "memo_examples_sysml_diagram_samples_samples_sequence_fragments_view::buyTicket":
+    shortId: "FNC-11"
+    uuid: "6f310ff9-a373-51ee-b7e0-b2528cf80c6c"
+  "memo_examples_sysml_diagram_samples_samples_sequence_fragments_view::buyTicket::applyDiscount":
+    shortId: "ACT-34"
+    uuid: "360021d5-3cc1-59e9-99b2-b6907d5441a6"
+  "memo_examples_sysml_diagram_samples_samples_sequence_fragments_view::buyTicket::cancelSale":
+    shortId: "ACT-35"
+    uuid: "f7e80bec-ffdf-5436-83a9-2f46f1d29a8e"
+  "memo_examples_sysml_diagram_samples_samples_sequence_fragments_view::buyTicket::chooseTicket":
+    shortId: "ACT-36"
+    uuid: "f05be676-1d42-5808-8d80-a431cbfa36ac"
+  "memo_examples_sysml_diagram_samples_samples_sequence_fragments_view::buyTicket::printTicket":
+    shortId: "ACT-37"
+    uuid: "187694f1-db96-5d33-aebd-439c50ce0e67"
+  "memo_examples_sysml_diagram_samples_samples_sequence_fragments_view::buyTicket::registerTicket":
+    shortId: "ACT-38"
+    uuid: "d1d3af69-d82a-5729-9a54-3e1baf949686"
+  "memo_examples_sysml_diagram_samples_samples_sequence_fragments_view::buyTicket::requestPayment":
+    shortId: "ACT-39"
+    uuid: "977d0d20-0a81-5cd0-af5c-5860a72d422e"
+  "memo_examples_sysml_diagram_samples_samples_sequence_fragments_view::buyTicketScenario":
+    shortId: "OPR-24"
+    uuid: "58b12856-8823-5f6f-81c9-2d5df433c8f8"
+  "memo_examples_sysml_diagram_samples_samples_sequence_fragments_view::discountOffered":
+    shortId: "UNK-12"
+    uuid: "ed057961-98f3-552d-bd92-77c151a2e736"
+  "memo_examples_sysml_diagram_samples_samples_sequence_fragments_view::enterBuilding":
+    shortId: "FNC-12"
+    uuid: "9a99a76f-a2b7-5a00-a789-f2f0e529b8e6"
+  "memo_examples_sysml_diagram_samples_samples_sequence_fragments_view::enterBuilding::checkTicket":
+    shortId: "ACT-40"
+    uuid: "0af6401b-ffdf-52c8-a3be-cac11e73e874"
+  "memo_examples_sysml_diagram_samples_samples_sequence_fragments_view::enterBuilding::openGate":
+    shortId: "ACT-41"
+    uuid: "822fc721-deab-5f3d-acaf-fc7f6c3bcae0"
+  "memo_examples_sysml_diagram_samples_samples_sequence_fragments_view::enterBuilding::showTicket":
+    shortId: "ACT-42"
+    uuid: "153be32e-6b5b-50d5-a58f-8356c65a02f6"
+  "memo_examples_sysml_diagram_samples_samples_sequence_fragments_view::gate":
+    shortId: "LGC-90"
+    uuid: "faf4d55f-3724-518c-b8ac-088ae42702db"
+  "memo_examples_sysml_diagram_samples_samples_sequence_fragments_view::issueTogether":
+    shortId: "UNK-13"
+    uuid: "e2fc098c-3002-57a8-ae82-a4df9efac1ff"
+  "memo_examples_sysml_diagram_samples_samples_sequence_fragments_view::kiosk":
+    shortId: "LGC-91"
+    uuid: "4e8f4ce4-417d-50ff-b87c-aacc214c23f8"
+  "memo_examples_sysml_diagram_samples_samples_sequence_fragments_view::paymentRefused":
+    shortId: "UNK-14"
+    uuid: "c249b983-d0b1-5ead-b73b-792cb9f065bb"
+  "memo_examples_sysml_diagram_samples_samples_sequence_fragments_view::paymentService":
+    shortId: "LGC-92"
+    uuid: "537986f8-73bc-5306-a23f-f9e8835727ca"
+  "memo_examples_sysml_diagram_samples_samples_sequence_fragments_view::visitor":
+    shortId: "USR-22"
+    uuid: "b7e25125-db48-5e1f-9428-c502d125a873"
   "memo_examples_sysml_diagram_samples_samples_sequence_view::clinician":
     shortId: "USR-17"
     uuid: "7d6bce26-8794-5275-84c1-0d9bf1a8694d"
@@ -1224,6 +1689,51 @@ elements:
   "memo_examples_sysml_diagram_samples_samples_standard_activity_view::standardActivityView":
     shortId: "MMX-11"
     uuid: "80acc1e6-d731-5211-9988-20450f2dd9f0"
+  "memo_examples_sysml_diagram_samples_samples_state_labels_view::doorModes":
+    shortId: "STT-2"
+    uuid: "4ddd2f27-aee7-544f-aeaa-f967c16ad81b"
+  "memo_examples_sysml_diagram_samples_samples_state_labels_view::doorModes::doorClosed":
+    shortId: "MMX-98"
+    uuid: "200214c0-59fe-53a6-9ea7-2f5f6e10d0f8"
+  "memo_examples_sysml_diagram_samples_samples_state_labels_view::doorModes::doorMoving":
+    shortId: "MMX-99"
+    uuid: "38ec86d2-7913-5e7c-abf9-1be1fd527183"
+  "memo_examples_sysml_diagram_samples_samples_state_labels_view::doorModes::doorMoving::doorClosing":
+    shortId: "MMX-100"
+    uuid: "d18cf7bc-5c7f-56d3-be2b-6211eea4545c"
+  "memo_examples_sysml_diagram_samples_samples_state_labels_view::doorModes::doorMoving::doorOpening":
+    shortId: "MMX-101"
+    uuid: "e2c6136f-4a5f-5da3-a028-98097f1991eb"
+  "memo_examples_sysml_diagram_samples_samples_state_labels_view::doorModes::doorMoving::doorOpening::openingFast":
+    shortId: "MMX-102"
+    uuid: "a415e1de-ad61-5670-894b-989018523f9d"
+  "memo_examples_sysml_diagram_samples_samples_state_labels_view::doorModes::doorMoving::doorOpening::openingSlow":
+    shortId: "MMX-103"
+    uuid: "f205186b-bf0f-5e9f-a99f-db3c839ae72e"
+  "memo_examples_sysml_diagram_samples_samples_state_labels_view::doorModes::doorMoving::doorOpening::tBrake":
+    shortId: "UNK-15"
+    uuid: "042cd303-bd55-5c05-b8dc-171f47d85225"
+  "memo_examples_sysml_diagram_samples_samples_state_labels_view::doorModes::doorMoving::tReverse":
+    shortId: "UNK-16"
+    uuid: "2c1d1c03-7575-55ea-b6e2-a17af16220ba"
+  "memo_examples_sysml_diagram_samples_samples_state_labels_view::doorModes::doorOpen":
+    shortId: "MMX-104"
+    uuid: "ca92ba1c-49d0-5ebf-b2ae-cefcba1213e4"
+  "memo_examples_sysml_diagram_samples_samples_state_labels_view::doorModes::tClose":
+    shortId: "UNK-17"
+    uuid: "b381d1f8-66c8-52c3-9035-0b6ed29bb3ec"
+  "memo_examples_sysml_diagram_samples_samples_state_labels_view::doorModes::tClosed":
+    shortId: "UNK-18"
+    uuid: "ad09fd99-dfe1-5a99-a312-9041670d57b4"
+  "memo_examples_sysml_diagram_samples_samples_state_labels_view::doorModes::tHold":
+    shortId: "UNK-19"
+    uuid: "818fa4b2-2786-591a-9007-292fbe2a4a13"
+  "memo_examples_sysml_diagram_samples_samples_state_labels_view::doorModes::tOpen":
+    shortId: "UNK-20"
+    uuid: "bf1ffc7e-ea26-592c-81ce-d497b8ca2ceb"
+  "memo_examples_sysml_diagram_samples_samples_state_labels_view::doorModes::tOpened":
+    shortId: "UNK-21"
+    uuid: "561dca6d-5b63-51d9-bbbc-5dd71d3aad75"
   "memo_examples_sysml_diagram_samples_samples_state_transition_view::alarm":
     shortId: "MMX-13"
     uuid: "13cd81a6-bf16-59f4-aa82-3593b8ab7010"
@@ -1326,6 +1836,111 @@ elements:
   "memo_examples_sysml_diagram_samples_samples_state_transition_view::tStop":
     shortId: "UNK-6"
     uuid: "100b4384-8695-5da0-8ddb-8bf069d7cf37"
+  "memo_examples_sysml_diagram_samples_samples_structure_view::Kettle":
+    shortId: "LGC-93"
+    uuid: "5c46a96e-0ed0-50db-b041-73f34b3fc749"
+  "memo_examples_sysml_diagram_samples_samples_structure_view::Kettle::body":
+    shortId: "LGC-96:1"
+    uuid: "21dde749-01dd-565e-96ed-7a7f8094df6b"
+  "memo_examples_sysml_diagram_samples_samples_structure_view::Kettle::feet":
+    shortId: "LGC-94"
+    uuid: "09efbfa4-1958-5a59-9437-1678a26d4df3"
+  "memo_examples_sysml_diagram_samples_samples_structure_view::Kettle::heater":
+    shortId: "LGC-99:1"
+    uuid: "e64b367e-728a-5192-8b99-65237dc8b710"
+  "memo_examples_sysml_diagram_samples_samples_structure_view::Kettle::mainsIn":
+    shortId: "LGC-95"
+    uuid: "7e249703-975a-519f-abc5-8d7e9db363cc"
+  "memo_examples_sysml_diagram_samples_samples_structure_view::KettleBody":
+    shortId: "LGC-96"
+    uuid: "10dd7f01-bd95-50bd-8141-334343529470"
+  "memo_examples_sysml_diagram_samples_samples_structure_view::KettleBody::heatIn":
+    shortId: "LGC-97"
+    uuid: "66db1d94-d3b2-558b-8ebf-6aeb82930498"
+  "memo_examples_sysml_diagram_samples_samples_structure_view::KettleFastHeater":
+    shortId: "LGC-98"
+    uuid: "b4e48bf3-afa2-58c8-a808-2ce64f1aa4b9"
+  "memo_examples_sysml_diagram_samples_samples_structure_view::KettleHeater":
+    shortId: "LGC-99"
+    uuid: "a3a0ccab-e5a8-5bbf-af06-a919b64d02c9"
+  "memo_examples_sysml_diagram_samples_samples_structure_view::KettleHeater::heatOut":
+    shortId: "LGC-100"
+    uuid: "b2f3bcb2-c09a-510a-b15c-0b30130ddce2"
+  "memo_examples_sysml_diagram_samples_samples_structure_view::KettleHeater::powerIn":
+    shortId: "LGC-101"
+    uuid: "db901a31-4df4-57e4-890b-48bfdaef9cec"
+  "memo_examples_sysml_diagram_samples_samples_structure_view::fnBoilWater":
+    shortId: "SYS-33"
+    uuid: "bb9b0d64-98ea-57f0-a486-c6f4e5c9dd7e"
+  "memo_examples_sysml_diagram_samples_samples_structure_view::fnBoilWater::fnHeatWater":
+    shortId: "SYS-34"
+    uuid: "c8c56ec6-bebe-5094-ad99-c144963f6e6a"
+  "memo_examples_sysml_diagram_samples_samples_structure_view::fnBoilWater::fnHeatWater::fnSenseTemperature":
+    shortId: "SYS-35"
+    uuid: "58bb9c56-5078-514c-aaa7-507a8b0bc17b"
+  "memo_examples_sysml_diagram_samples_samples_structure_view::fnBoilWater::fnHeatWater::fnSwitchHeater":
+    shortId: "SYS-36"
+    uuid: "f4112c2a-f913-57fc-b3c8-06f95ba2d5bb"
+  "memo_examples_sysml_diagram_samples_samples_structure_view::fnBoilWater::fnProtectKettle":
+    shortId: "SYS-37"
+    uuid: "80ef0bb1-9555-5869-94eb-84f066bcecda"
+  "memo_examples_sysml_diagram_samples_samples_structure_view::fnBoilWater::fnProtectKettle::fnDetectDryBoil":
+    shortId: "SYS-38"
+    uuid: "df495d58-615c-574c-87b4-44e7211375a3"
+  "memo_examples_sysml_diagram_samples_samples_structure_view::fnBoilWater::fnSignalReady":
+    shortId: "SYS-39"
+    uuid: "f00c49bc-3cae-5174-a6f8-b1240a48ea28"
+  "memo_examples_sysml_diagram_samples_samples_structure_view::travelKettle":
+    shortId: "LGC-93:1"
+    uuid: "b1ef892f-dc86-53e0-a6fa-f9274b1f2d82"
+  "memo_examples_sysml_diagram_samples_samples_threat_model_view::firmwareImage":
+    shortId: "CYB-1"
+    uuid: "d99019b7-e22d-5bb3-9118-cd7f8a5f2e2c"
+  "memo_examples_sysml_diagram_samples_samples_threat_model_view::remoteAttacker":
+    shortId: "THR-1"
+    uuid: "96a38ef3-9c10-5773-b883-7df5f42e68d7"
+  "memo_examples_sysml_diagram_samples_samples_threat_model_view::signatureCheck":
+    shortId: "CYB-2"
+    uuid: "c7942808-0230-564a-a6c8-f0d52ba308fb"
+  "memo_examples_sysml_diagram_samples_samples_threat_model_view::tamperedUpdate":
+    shortId: "THR-2"
+    uuid: "30339f86-f5b2-5544-84b2-030cb80efb0b"
+  "memo_examples_sysml_diagram_samples_samples_threat_model_view::unsignedImage":
+    shortId: "VLN-1"
+    uuid: "e3330903-467d-55a8-81b6-782c1b28f896"
+  "memo_examples_sysml_diagram_samples_samples_threat_model_view::updatePort":
+    shortId: "ATT-1"
+    uuid: "cd1086b8-65d5-503a-bbd7-9b58c9d24855"
+  "memo_examples_sysml_diagram_samples_samples_trace_view::fan":
+    shortId: "LGC-102"
+    uuid: "8d114e65-135b-58fc-bb64-6113052d3318"
+  "memo_examples_sysml_diagram_samples_samples_trace_view::fan::fanBlades":
+    shortId: "LGC-103"
+    uuid: "979ea236-2b4f-5a33-a0d9-fa5917b93bb0"
+  "memo_examples_sysml_diagram_samples_samples_trace_view::fan::fanControl":
+    shortId: "LGC-104"
+    uuid: "eb0b0986-299e-5b7f-8a0b-3233352a906f"
+  "memo_examples_sysml_diagram_samples_samples_trace_view::fan::fanMotor":
+    shortId: "LGC-105"
+    uuid: "0943faa8-61f8-538d-a243-28ae7cb4c795"
+  "memo_examples_sysml_diagram_samples_samples_trace_view::fnSelectSpeed":
+    shortId: "SYS-40"
+    uuid: "ba43ff97-42f6-590d-8048-9547593aa521"
+  "memo_examples_sysml_diagram_samples_samples_trace_view::fnTurnBlades":
+    shortId: "SYS-41"
+    uuid: "cbb504d7-5ee7-57a2-9e90-f96dbdab26dc"
+  "memo_examples_sysml_diagram_samples_samples_trace_view::needQuiet":
+    shortId: "NDX-3"
+    uuid: "26a487dd-0bbf-5173-a891-0819e201ade6"
+  "memo_examples_sysml_diagram_samples_samples_trace_view::reqNoise":
+    shortId: "REQ-4"
+    uuid: "51ae162c-c134-5234-b10f-5e3b72a3e013"
+  "memo_examples_sysml_diagram_samples_samples_trace_view::reqSpeed":
+    shortId: "REQ-5"
+    uuid: "53383855-152f-536d-a7bb-cb7982e3a3a7"
+  "memo_examples_sysml_diagram_samples_samples_trace_view::vcNoise":
+    shortId: "VRF-1"
+    uuid: "075e4af3-9c9c-5a32-b63d-88e509a49bc0"
   "memo_examples_sysml_diagram_samples_samples_tree_view::branchA1":
     shortId: "HRD-1"
     uuid: "d9deb6c0-3049-56b6-9ea3-e7480a54cdcc"
@@ -1380,6 +1995,34 @@ elements:
   "memo_examples_sysml_diagram_samples_samples_tree_view::sampleTreeView":
     shortId: "MMX-9"
     uuid: "48a04dca-a8c4-5cce-837f-eb0dceb543e5"
+  "memo_examples_sysml_diagram_samples_samples_use_case_levels_view::addBook":
+    shortId: "USE-12"
+    uuid: "9a509c2c-4bd7-5a0b-b20e-5307af5212a3"
+  "memo_examples_sysml_diagram_samples_samples_use_case_levels_view::borrowBook":
+    shortId: "USE-13"
+    uuid: "c2dcb7f0-f809-538f-9937-8e5ff965c653"
+  "memo_examples_sysml_diagram_samples_samples_use_case_levels_view::findBook":
+    shortId: "USE-14"
+    uuid: "382c4a9e-2afb-59e9-ba70-4065a1e9b5e7"
+  "memo_examples_sysml_diagram_samples_samples_use_case_levels_view::identifyReader":
+    shortId: "USE-15"
+    uuid: "153d50b4-7534-5092-a322-9d8aad5ef1bc"
+  "memo_examples_sysml_diagram_samples_samples_use_case_levels_view::librarian":
+    shortId: "USR-23"
+    uuid: "62c6f4a4-5b0a-5254-a02a-e52bd593310f"
+  "memo_examples_sysml_diagram_samples_samples_use_case_levels_view::libraryService":
+    shortId: "SYS-42"
+    uuid: "ffb29557-c503-56a9-a9b1-e1841df07732"
+    retired: "LGC-106"
+  "memo_examples_sysml_diagram_samples_samples_use_case_levels_view::reader":
+    shortId: "USR-24"
+    uuid: "f2f9f1d4-52a8-533c-a221-c06e7b295b05"
+  "memo_examples_sysml_diagram_samples_samples_use_case_levels_view::reserveBook":
+    shortId: "USE-16"
+    uuid: "b1967732-c89d-5b6d-8ec4-4c054282dfe0"
+  "memo_examples_sysml_diagram_samples_samples_use_case_levels_view::returnBook":
+    shortId: "USE-17"
+    uuid: "e2298b5a-c172-5e92-9823-b6f6dc7e7334"
   "memo_examples_sysml_diagram_samples_samples_use_case_view::Specialization":
     shortId: "MMX-41"
     uuid: "934ea403-bac5-5a4a-a016-9019fe503c9c"
