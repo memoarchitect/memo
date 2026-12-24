@@ -11,6 +11,7 @@ Cybersecurity · [Read the guide](../../../ontology/cybersecurity.md)
 - [`InformationDomainKind`](#informationdomainkind)
 - [`SecurityAssessmentScope`](#securityassessmentscope)
 - [`AttackSurface`](#attacksurface)
+- [`AttackSurfaceExclusion`](#attacksurfaceexclusion)
 - [`Threat`](#threat)
 - [`Vulnerability`](#vulnerability)
 - [`CyberHazard`](#cyberhazard)
@@ -233,6 +234,51 @@ part def AttackSurface specializes MemoPart
 | `wireless` | attribute | `Boolean` | `0..1` | — | [`AttackSurface`](memo_cybersecurity.md#attacksurface) |
 | `encrypted` | attribute | `Boolean` | `0..1` | — | [`AttackSurface`](memo_cybersecurity.md#attacksurface) |
 | `exposedElement` | ref | [`MemoElement`](../../core/common/memo_common.md#memoelement) | `0..*` | — | [`AttackSurface`](memo_cybersecurity.md#attacksurface) |
+
+### Inherited MEMO features
+
+??? info "Show 9 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+
+
+
+## AttackSurfaceExclusion
+
+A place left open that is not a way in, with the reason.
+
+[How to use AttackSurfaceExclusion](../../../ontology/cybersecurity.md#attacksurfaceexclusion)
+
+```sysml
+part def AttackSurfaceExclusion specializes MemoPart
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `excludedElement` | ref | [`MemoElement`](../../core/common/memo_common.md#memoelement) | `1..*` | — | [`AttackSurfaceExclusion`](memo_cybersecurity.md#attacksurfaceexclusion) |
+| `exclusionReason` | attribute | `String` | `1` | — | [`AttackSurfaceExclusion`](memo_cybersecurity.md#attacksurfaceexclusion) |
+| `assessor` | attribute | `String` | `0..1` | — | [`AttackSurfaceExclusion`](memo_cybersecurity.md#attacksurfaceexclusion) |
+| `assessmentDate` | attribute | `String` | `0..1` | — | [`AttackSurfaceExclusion`](memo_cybersecurity.md#attacksurfaceexclusion) |
 
 ### Inherited MEMO features
 
@@ -2801,6 +2847,17 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
             attribute encrypted : Boolean[0..1];
             // The ports or interfaces of the architecture this entry point is.
             ref exposedElement : MemoElement[0..*];
+        }
+
+        // A place the architecture leaves open that the team looked at and decided
+        // is not a way in, with the reason. One decision can cover several ports,
+        // such as every end of a passive cable.
+        part def AttackSurfaceExclusion specializes MemoPart {
+            @MemoIdentity { :>> label = "Attack surface exclusion"; }
+            ref excludedElement : MemoElement[1..*];
+            attribute exclusionReason : String;
+            attribute assessor : String[0..1];
+            attribute assessmentDate : String[0..1];
         }
 
         part def Threat specializes RiskDriver {

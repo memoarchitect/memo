@@ -1035,6 +1035,7 @@ Public namespace: `memo::viewpoints::rendering`. Declared packages: `memo_viewpo
         part kindSecurityAssessmentScopeRendering : KindRendering { :>> kindName = "SecurityAssessmentScope"; :>> kindColor = "#7047C4"; }
         part kindCybersecurityAssetRendering : KindRendering { :>> kindName = "CybersecurityAsset"; :>> kindColor = "#7047C4"; }
         part kindAttackSurfaceRendering : KindRendering { :>> kindName = "AttackSurface"; :>> kindColor = "#7047C4"; }
+        part kindAttackSurfaceExclusionRendering : KindRendering { :>> kindName = "AttackSurfaceExclusion"; :>> kindColor = "#7047C4"; }
         part kindAttackTechniqueRendering : KindRendering { :>> kindName = "AttackTechnique"; :>> kindColor = "#7047C4"; }
         part kindAttackPathRendering : KindRendering { :>> kindName = "AttackPath"; :>> kindColor = "#7047C4"; }
         part kindCyberRiskAssessmentRendering : KindRendering { :>> kindName = "CyberRiskAssessment"; :>> kindColor = "#7047C4"; }

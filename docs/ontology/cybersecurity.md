@@ -39,7 +39,11 @@ The entry points of a system can be worked out from the architecture. MEMO Archi
 
 Ports joined by a binding are one way in, so they appear once. A functional exchange is not an entry point, because it does not say where the system is reached.
 
-This list is a proposal and is never saved. An entry point is confirmed when an `AttackSurface` in the model names its port in `exposedElement`.
+This list is a proposal and is never saved. What is saved is the decision on each entry point. An `AttackSurface` that names the port in `exposedElement` confirms it.
+
+<a id="attacksurfaceexclusion"></a>
+
+An `AttackSurfaceExclusion` dismisses it: `excludedElement` names one port or several, and `exclusionReason` says why they are not a way in, for example because a passive cable end carries no data. Where both name the same port, it is confirmed.
 
 ## Distinguish the threat from the weakness
 
@@ -204,6 +208,7 @@ The [cybersecurity API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.
 | [`CybersecurityAsset`](#cybersecurityasset) | Information or a capability needing protection, with ownership and confidentiality, integrity and availability needs. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cybersecurityasset) |
 | [`SecurityAssessmentScope`](#securityassessmentscope) | The system an assessment covers, the units it looks at and what it leaves outside. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityassessmentscope) |
 | [`AttackSurface`](#attacksurface) | An exposed entry point, its reachability and the expected authentication. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#attacksurface) |
+| [`AttackSurfaceExclusion`](#attacksurfaceexclusion) | A place left open that is not a way in, with the reason. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#attacksurfaceexclusion) |
 | [`TrustBoundary`](#trustboundary) | A boundary across which trust assumptions or access constraints change. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#trustboundary) |
 | [`SecurityProperty`](#securityproperty) | A property the security design is intended to preserve. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityproperty) |
 | [`CybersecurityAssumption`](#cybersecurityassumption) | A security premise with the context in which it is considered valid. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cybersecurityassumption) |

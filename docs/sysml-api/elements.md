@@ -263,6 +263,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | --- | --- | --- |
 | [`AttackPath`](assurance/cybersecurity/memo_cybersecurity.md#attackpath) | An ordered operational scenario describing how an attack can proceed. | `action def` |
 | [`AttackSurface`](assurance/cybersecurity/memo_cybersecurity.md#attacksurface) | An exposed entry point, its reachability and the expected authentication. | `part def` |
+| [`AttackSurfaceExclusion`](assurance/cybersecurity/memo_cybersecurity.md#attacksurfaceexclusion) | A place left open that is not a way in, with the reason. | `part def` |
 | [`AttackTechnique`](assurance/cybersecurity/memo_cybersecurity.md#attacktechnique) | A reusable attack technique or reference to an external technique catalog. | `part def` |
 | [`CyberHazard`](assurance/cybersecurity/memo_cybersecurity.md#cyberhazard) | A hazard with security-related safety, privacy or operational consequences. | `item def` |
 | [`CyberMitigation`](assurance/cybersecurity/memo_cybersecurity.md#cybermitigation) | A risk control specialized for a security mechanism, hardening scope and verification expectation. | `part def` |

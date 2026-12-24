@@ -650,6 +650,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Assurance: Safety and risk | [`RiskMatrix`](assurance/safety_risk/memo_risk.md#riskmatrix) |
 | Assurance: Safety and risk | [`SafetyRelatedCharacteristic`](assurance/safety_risk/memo_risk.md#safetyrelatedcharacteristic) |
 | Assurance: Cybersecurity | [`AttackSurface`](assurance/cybersecurity/memo_cybersecurity.md#attacksurface) |
+| Assurance: Cybersecurity | [`AttackSurfaceExclusion`](assurance/cybersecurity/memo_cybersecurity.md#attacksurfaceexclusion) |
 | Assurance: Cybersecurity | [`AttackTechnique`](assurance/cybersecurity/memo_cybersecurity.md#attacktechnique) |
 | Assurance: Cybersecurity | [`CyberRiskAssessment`](assurance/cybersecurity/memo_cybersecurity.md#cyberriskassessment) |
 | Assurance: Cybersecurity | [`CybersecurityAsset`](assurance/cybersecurity/memo_cybersecurity.md#cybersecurityasset) |

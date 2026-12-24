@@ -72,6 +72,17 @@ package memo_assurance_cybersecurity {
         ref exposedElement : MemoElement[0..*];
     }
 
+    // A place the architecture leaves open that the team looked at and decided
+    // is not a way in, with the reason. One decision can cover several ports,
+    // such as every end of a passive cable.
+    part def AttackSurfaceExclusion specializes MemoPart {
+        @MemoIdentity { :>> label = "Attack surface exclusion"; }
+        ref excludedElement : MemoElement[1..*];
+        attribute exclusionReason : String;
+        attribute assessor : String[0..1];
+        attribute assessmentDate : String[0..1];
+    }
+
     part def Threat specializes RiskDriver {
         @MemoIdentity { :>> label = "Threat"; }
         // The STRIDE categories, and the two MEMO adds to them. One threat can
