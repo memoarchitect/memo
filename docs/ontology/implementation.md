@@ -208,22 +208,29 @@ One list of modules and versions can serve several products. A released product 
 
 <a id="apicall"></a>
 
-What a SOUP module does for your software is a SOUP function: a `ComponentFunction` allocated to the module or to one of its components, worded as your need. The calls that carry it out are `APICall`s, each labelled as the supplier names it. The function performs its calls, and each call names the versions it was checked against with `#CallsVersion`:
+### Trace a SOUP function to its calls and tests
+
+What you need from supplied software is a requirement, stated without naming a product. What answers it is a SOUP function: a `ComponentFunction` that satisfies the requirement and is allocated to the module, or the component, that provides it. The calls that carry it out are `APICall`s, each labelled as the supplier names it. The function performs its calls, and each call names the versions it was checked against with `#CallsVersion`:
 
 ```sysml
-part numericsLibrary : OTSSoftwareModule { attribute :>> supplier = "Example project"; }
-part numericsLibrary_2_1 : SOUPVersion { attribute :>> revision = "2.1"; }
-#ReleaseOf dependency from numericsLibrary_2_1 to numericsLibrary;
-
-action sortReadings : ComponentFunction {
-    @MemoIdentity { :>> label = "Sort readings"; }
-    perform apiSort;
-}
-allocate sortReadings to numericsLibrary;
-
-action apiSort : APICall { @MemoIdentity { :>> label = "numerics.sort"; } }
-#CallsVersion dependency from apiSort to numericsLibrary_2_1;
+--8<-- "docs/assets/modeling/soup-trace.sysml:function"
 ```
+
+The tests follow the same two levels. A unit test has the API call as its subject. The test case of the function has the function as its subject and performs the unit tests:
+
+```sysml
+--8<-- "docs/assets/modeling/soup-trace.sysml:tests"
+```
+
+```text
+requirement ◀─ satisfies ─ SOUP function ─ performs ─▶ API call ─ calls version ─▶ SOUP version
+                                ▲                          ▲
+                             subject                    subject
+                                │                          │
+                            test case ─── performs ──▶ unit test ─ produces ─▶ test run
+```
+
+[Download the whole example](../assets/modeling/soup-trace.sysml), with the library, its version and a test run.
 
 Requirements and failure modes point at the function, so replacing one call with another does not touch them. When you take a new version, check each call against it and add the version to the calls that still hold; the calls that do not name it are the ones left to check or replace. CR-MED-117 reports a call with no version, or one that no SOUP function performs. Model the calls that matter for a requirement, a failure mode or a defect, not every call in the code.
 

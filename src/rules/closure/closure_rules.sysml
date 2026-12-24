@@ -539,8 +539,8 @@ package memo_rules_closure {
         attribute obligation = RuleObligationKind::required;
         attribute appliesTo = "SOUPSoftwareModule";
         attribute severity = RuleSeverityKind::warning;
-        attribute rationaleText = "The functional and performance a software item needs from a SOUP item are stated as requirements, so a SOUP item, or a component of it, is the subject of at least one requirement.";
-        attribute predicateExpression = "upstream(composes)->exists(conformsTo(SOUPSoftwareModule)) or (isDefinition == 'true' and typedUsages->notEmpty()) or satisfiedBy->size() >= 1 or downstream(composes)->exists(satisfiedBy->size() >= 1)";
+        attribute rationaleText = "The functional and performance a software item needs from a SOUP item are stated as requirements, so a SOUP item, a component of it, or a function allocated to it satisfies at least one requirement.";
+        attribute predicateExpression = "upstream(composes)->exists(conformsTo(SOUPSoftwareModule)) or (isDefinition == 'true' and typedUsages->notEmpty()) or satisfiedBy->size() >= 1 or downstream(composes)->exists(satisfiedBy->size() >= 1) or upstream(allocatedTo)->exists(satisfiedBy->size() >= 1)";
         constraint { true }
     }
     #EnforcesClause dependency from SoupRequirementRule to iec62304::iec62304Clause5::iec62304Clause5_3::iec62304Clause5_3_3;
