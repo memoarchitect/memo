@@ -641,18 +641,18 @@ item def LogicalExchangeItem specializes MemoItem
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `contentKind` | attribute | [`FlowContentKind`](memo_logical_structure.md#flowcontentkind) | `1` | — | [`LogicalExchangeItem`](memo_logical_structure.md#logicalexchangeitem) |
+| `semantics` | attribute | `String` | `1` | — | [`LogicalExchangeItem`](memo_logical_structure.md#logicalexchangeitem) |
+| `unit` | attribute | `String` | `1` | — | [`LogicalExchangeItem`](memo_logical_structure.md#logicalexchangeitem) |
+| `encoding` | attribute | `String` | `1` | — | [`LogicalExchangeItem`](memo_logical_structure.md#logicalexchangeitem) |
+| `timestampRequired` | attribute | `Boolean` | `1` | — | [`LogicalExchangeItem`](memo_logical_structure.md#logicalexchangeitem) |
 
 ### Inherited MEMO features
 
-??? info "Show 6 inherited features"
+??? info "Show 2 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
-    | `encoding` | attribute | `String` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
-    | `timestampRequired` | attribute | `Boolean` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
 
 
@@ -1340,6 +1340,10 @@ Public namespace: `memo::architecture::logical::structure`. Declared packages: `
         item def LogicalExchangeItem specializes MemoItem {
             @MemoIdentity { :>> label = "Logical exchange item"; }
             attribute contentKind : FlowContentKind;
+            attribute semantics : String;
+            attribute unit : String;
+            attribute encoding : String;
+            attribute timestampRequired : Boolean;
         }
 
         // A typed logical connection between two components' ports.

@@ -4,7 +4,7 @@
 >
 > **Three placement questions** (see [Implementation or Realization?](implementation-vs-realization.md)):
 > 1. *Is it part of the design you build or buy (code, runtime processes/threads, boards, sensors, cables, ports, interfaces)?* → **Implementation**.
-> 2. *Is it a built artifact, execution host, or binding saying what is packaged into what and where it runs (`BuildsInto`, `DeploysTo`, `DeployedOn`, `HostedBy`, `MemoryBinding`)?* → **Realization**.
+> 2. *Is it a built artifact, execution host, or binding saying what is packaged into what and where it runs (`BuildsInto`, `DeploysTo`, `DeployedOn`, `MemoryBinding`)?* → **Realization**.
 > 3. *Does it nest inside a software or hardware tree?* → **Implementation** (nothing nests across Realization links).
 
 <!-- layer-element-overview:start -->

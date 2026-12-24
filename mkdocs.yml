@@ -113,6 +113,7 @@ nav:
           - ontology/extensions/index.md
           - Clinical: ontology/extensions/clinical.md
           - Anatomy: ontology/extensions/anatomy.md
+          - Risk analysis: ontology/extensions/risk-analysis.md
           - Create an extension: ontology/extensions/authoring.md
   - Reference:
       - Source layout: reference/index.md
@@ -209,17 +210,23 @@ nav:
                   - "memo_artifacts_core": sysml-api/artifacts/core/memo_controlled_artifacts.md
                   - "memo_artifacts_definitions": sysml-api/artifacts/definitions/memo_artifact_definitions.md
                   - "memo_artifacts_documents_risk_management": sysml-api/artifacts/documents/risk_management/memo_risk_management.md
+                  - "memo_artifacts_glossary": sysml-api/artifacts/glossary/memo_glossary.md
                   - "memo_artifacts_standards_cfr_21_820": sysml-api/artifacts/standards/cfr_21_820.md
                   - "memo_artifacts_standards_fda_cybersecurity_2023": sysml-api/artifacts/standards/fda_cybersecurity_2023.md
                   - "memo_artifacts_standards_iec_60601_1": sysml-api/artifacts/standards/iec_60601_1.md
                   - "memo_artifacts_standards_iec_60601_1_2": sysml-api/artifacts/standards/iec_60601_1_2.md
                   - "memo_artifacts_standards_iec_60812": sysml-api/artifacts/standards/iec_60812.md
+                  - "memo_artifacts_standards_iec_61025": sysml-api/artifacts/standards/iec_61025.md
                   - "memo_artifacts_standards_iec_62304": sysml-api/artifacts/standards/iec_62304.md
                   - "memo_artifacts_standards_iec_62366_1": sysml-api/artifacts/standards/iec_62366_1.md
                   - "memo_artifacts_standards_iec_81001_5_1": sysml-api/artifacts/standards/iec_81001_5_1.md
+                  - "memo_artifacts_standards_iec_tr_80002_1": sysml-api/artifacts/standards/iec_tr_80002_1.md
                   - "memo_artifacts_standards_iso_13485": sysml-api/artifacts/standards/iso_13485.md
+                  - "memo_artifacts_standards_iso_14155": sysml-api/artifacts/standards/iso_14155.md
                   - "memo_artifacts_standards_iso_14971": sysml-api/artifacts/standards/iso_14971.md
                   - "memo_artifacts_standards_iso_iec_ieee_42010": sysml-api/artifacts/standards/iso_iec_ieee_42010.md
+                  - "memo_artifacts_standards_iso_tr_20416": sysml-api/artifacts/standards/iso_tr_20416.md
+                  - "memo_artifacts_standards_iso_tr_24971": sysml-api/artifacts/standards/iso_tr_24971.md
                   - "memo_artifacts_standards_traceability": sysml-api/artifacts/standards/memo_artifacts_standards_traceability.md
               - "Foundations — Viewpoints":
                   - "memo_viewpoints_catalog": sysml-api/viewpoints/catalog/memo_viewpoint_catalog.md
@@ -289,6 +296,9 @@ nav:
                   - "memo_extension_anatomy_presets": sysml-api/extensions/anatomy/src/presets/memo_extension_anatomy_presets.md
                   - "memo_extension_anatomy_selector": sysml-api/extensions/anatomy/src/selector/memo_extension_anatomy_selector.md
                   - "memo_extension_anatomy_vocabulary": sysml-api/extensions/anatomy/src/vocabulary/memo_extension_anatomy_vocabulary.md
+              - "Extensions — Risk analysis":
+                  - "memo_extension_risk_analysis_extended": sysml-api/extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md
+                  - "memo_extension_risk_analysis": sysml-api/extensions/risk_analysis/src/risk_analysis_extension.md
           # api-source-pages:end
   - How-to Guides:
       - how-to/index.md

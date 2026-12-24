@@ -61,13 +61,13 @@ This example describes immediate delegation from the software boundary to the in
 
 ### Relationship endpoints
 
-Match each endpoint to the role and type declared by the relationship. `HostedBy`, for example, assigns a processing node to its host assembly:
+Match each endpoint to the role and type declared by the relationship. `DeploysTo`, for example, places a deployment unit on a processing node:
 
 ```sysml
-allocation host : HostedBy allocate processingNode to hostAssembly;
+allocation placement : DeploysTo allocate deploymentUnit to processingNode;
 ```
 
-The processing node is the source and the assembly is the target. Check the [relationship declaration](../sysml-api/core/relationships/memo_relationships.md#hostedby) when the direction is unclear.
+The deployment unit is the source and the processing node is the target. Check the [relationship declaration](../sysml-api/core/relationships/memo_relationships.md) when the direction is unclear.
 
 <a id="the-relationship-is-the-authority-an-end-must-not-mirror-it"></a>
 

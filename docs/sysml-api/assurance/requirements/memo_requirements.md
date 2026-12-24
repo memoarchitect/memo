@@ -74,10 +74,17 @@ enum def RequirementTypeKind
 
 ### Allowed values
 
+- `userNeed`
 - `system`
 - `software`
+- `soup`
 - `hardware`
+- `firmware`
+- `security`
+- `usability`
 - `ifu`
+- `labeling`
+- `regulatory`
 
 
 
@@ -269,10 +276,17 @@ Public namespace: `memo::assurance::requirements`. Declared packages: `memo_assu
         // module, and it is verified by reviewing the IFU rather than by testing a
         // build (EU MDR Annex I §23.4, ISO 20417, IEC 62366-1 §7.2).
         enum def RequirementTypeKind {
+            enum userNeed;
             enum system;
             enum software;
+            enum soup;
             enum hardware;
+            enum firmware;
+            enum security;
+            enum usability;
             enum ifu;
+            enum labeling;
+            enum regulatory;
         }
 
         requirement def Requirement specializes MemoRequirement {

@@ -8,7 +8,7 @@
 When deciding where a new element or relationship belongs, ask:
 
 1. **Is it part of what engineers design, code, or buy?** Code modules, subprograms, runtime processes and threads, bare-metal firmware, boards, sensors, actuators, cables, and port/interface contracts belong in **[Implementation](implementation.md)**.
-2. **Is it a built artifact, execution host, or placement binding?** Installable binaries/images/bitstreams (`SoftwareDeploymentUnit`), execution hosts (`ProcessingNode`, `MemoryDevice`, `RuntimeEnvironment`), and the allocations connecting them (`BuildsInto`, `DeploysTo`, `DeployedOn`, `HostedBy`, `MemoryBinding`, `ConnectionBinding`) belong in **[Realization](realization.md)**.
+2. **Is it a built artifact, execution host, or placement binding?** Installable binaries/images/bitstreams (`SoftwareDeploymentUnit`), execution hosts (`ProcessingNode`, `MemoryDevice`, `RuntimeEnvironment`), and the allocations connecting them (`BuildsInto`, `DeploysTo`, `DeployedOn`, `MemoryBinding`, `ConnectionBinding`) belong in **[Realization](realization.md)**.
 3. **Does it nest inside a software or hardware tree?** Nested composition trees belong in **Implementation** (`SoftwareModule` → `SoftwareSubprogram`; `SoftwareProcess` → `SoftwareThread`; `HardwareAssembly` → `PhysicalComponent`). Realization builds a placement graph out of allocations rather than nesting software inside hardware.
 
 ## Where does it go?
@@ -22,10 +22,10 @@ When deciding where a new element or relationship belongs, ask:
 | Bare-metal bootloader or MCU firmware | Implementation (C&C view) | `FirmwareComponent` | `DeployedOn` → `ProcessingNode` |
 | Cloud API service or managed data store | Implementation (C&C view) | `CloudService`, `CloudDataStore` | `DeployedOn` → `Container` / `ProcessingNode` |
 | Software ports & port connections | Implementation (Software interfaces) | `SoftwarePort`, `SoftwareDataPort` (`DataPort`), `SoftwareEventPort` (`EventPort`), `SoftwareEventDataPort` (`EventDataPort`), `ComponentExchange` | `ConnectionBinding` → `NetworkMedium` / `Cable` |
-| Boards, sensors, actuators, cables, buses, NICs | Implementation (Hardware) | `HardwareAssembly`, `Sensor`, `Actuator`, `Cable`, `NetworkMedium` (`:> AADL::Bus`), `NetworkInterface` (`:> AADL::Device`) | `HostedBy` target for `ProcessingNode`; `ConnectionBinding` target |
+| Boards, sensors, actuators, cables, buses, NICs | Implementation (Hardware) | `HardwareAssembly`, `Sensor`, `Actuator`, `Cable`, `NetworkMedium` (`:> AADL::Bus`), `NetworkInterface` (`:> AADL::Device`) | Contains a `ProcessingNode` (nested, or `ContainsPart`); `ConnectionBinding` target |
 | Hardware ports, physical interfaces & flows | Implementation (Hardware interfaces) | `PhysicalPort`, `PhysicalInterface`, `PhysicalFlow`, `PhysicalTransfer` | `ConnectionBinding` → `Cable` / `PhysicalConnectorPart` |
 | Compiled binary, OCI image, FPGA bitstream | Realization | `SoftwareDeploymentUnit`, `ContainerImage` | `BuildsInto` ← software; `DeploysTo` → `ProcessingNode` |
-| CPU, GPU, MCU, FPGA, SoC, cloud host | Realization | `ProcessingNode` (`:> AADL::Processor`) | `HostedBy` → board; target of `DeploysTo` and `DeployedOn` |
+| CPU, GPU, MCU, FPGA, SoC, cloud host | Realization | `ProcessingNode` (`:> AADL::Processor`) | Contained by a board (nested, or `ContainsPart`); target of `DeploysTo` and `DeployedOn` |
 | Physical RAM, NOR flash, EEPROM | Realization | `MemoryDevice` (`:> AADL::Memory`) | Target of `MemoryBinding` |
 | OS, shared kernel, RTOS partition, hypervisor, container runtime, container | Realization | `RuntimeEnvironment`, `OperatingSystem`, `OperatingSystemKernel`, `RTOSPartition`, `Hypervisor`, `ContainerRuntime`, `Container` (`:> AADL::VirtualProcessor`) | Recursive `DeployedOn` → `RuntimeEnvironment` or `ProcessingNode` |
 | Architectural tier grouping (Application / Middleware / HAL) | Logical (SEI Layered Style) | `Layer` | `InLayer` ← `LogicalComponent` / `SoftwareElement` / `PhysicalElement`; `AllowedToUse` between `Layer`s |
@@ -34,7 +34,7 @@ When deciding where a new element or relationship belongs, ask:
 
 - **`BuildsInto` + `DeploysTo` vs. `DeployedOn`:** `BuildsInto` → `SoftwareDeploymentUnit` → `DeploysTo` → `ProcessingNode` tracks *supply-chain packaging and installation* (which source code went into which signed image or FPGA bitstream, and which board receives it). `DeployedOn` (`:> AADL::Actual_Processor_Binding`) tracks *runtime execution scheduling* (which process, thread, or container executes on which OS/RTOS partition and processor).
 - **`SoftwareModule` vs. `SoftwareProcess` / `SoftwareThread`:** Follow SEI Views and Beyond. Modules decompose source code and IEC 62304 items/units; processes and threads decompose concurrent execution. Neither tree contains the other (enforced by `CR-ONT-077`); link them with `#refinement dependency` and `calledSubprograms`.
-- **`HardwareAssembly` (PCB) vs. `ProcessingNode` (MCU/CPU/FPGA):** The PCB is designed and sourced in Implementation; the compute node is an execution target in Realization linked onto the board via `HostedBy`.
+- **`HardwareAssembly` (PCB) vs. `ProcessingNode` (MCU/CPU/FPGA):** The PCB is designed and sourced in Implementation; the compute node is an execution target in Realization contained by the board, nested in it or linked with `ContainsPart`.
 
 ## Worked pump example
 

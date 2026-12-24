@@ -813,7 +813,7 @@ package memo_rules_ontology {
         attribute subjectCondition = "conformsTo(ProcessingNode) or conformsTo(MemoryDevice) or conformsTo(RuntimeEnvironment)";
         attribute severity = RuleSeverityKind::warning;
         attribute rationaleText = "A processing node or memory device is part of a physical element or contained by one (except a cloud server); a runtime environment is deployed on a processing node or another runtime environment via DeployedOn. One that is neither is execution platform the product never says where it runs.";
-        attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or (conformsTo(RuntimeEnvironment) and downstream(deployedOn)->exists(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))) or ((conformsTo(ProcessingNode) or conformsTo(MemoryDevice)) and (attributes.nodeKind == 'ProcessingNodeKind::cloudServer' or upstream(composes)->exists(conformsTo(PhysicalElement)) or upstream(containsPart)->exists(conformsTo(PhysicalElement)) or upstream(contains)->exists(conformsTo(PhysicalElement))))";
+        attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or (conformsTo(RuntimeEnvironment) and downstream(deployedOn)->exists(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))) or ((conformsTo(ProcessingNode) or conformsTo(MemoryDevice)) and (attributes.nodeKind == 'ProcessingNodeKind::cloudServer' or upstream(composes)->exists(conformsTo(PhysicalElement)) or upstream(containsPart)->exists(conformsTo(PhysicalElement))))";
         attribute fix = RuleFixKind::allocateTo;
         constraint { true }
     }

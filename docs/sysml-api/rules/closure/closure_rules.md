@@ -641,8 +641,8 @@ constraint def ThreatMitigationRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::required` | [`ThreatMitigationRule`](closure_rules.md#threatmitigationrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"Threat"` | [`ThreatMitigationRule`](closure_rules.md#threatmitigationrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`ThreatMitigationRule`](closure_rules.md#threatmitigationrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"FDA cybersecurity guidance requires threat mitigation."` | [`ThreatMitigationRule`](closure_rules.md#threatmitigationrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"derivesCyberRequirement->size() >= 1"` | [`ThreatMitigationRule`](closure_rules.md#threatmitigationrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"FDA cybersecurity guidance requires every threat to derive a security requirement and have a mitigation."` | [`ThreatMitigationRule`](closure_rules.md#threatmitigationrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"derivesCyberRequirement->size() >= 1 and upstream(mitigates)->size() >= 1"` | [`ThreatMitigationRule`](closure_rules.md#threatmitigationrule) |
 
 ### Inherited MEMO features
 
@@ -1042,7 +1042,7 @@ constraint def SituationLeadsToHarmRule :> MemoConsistencyRule
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"HazardousSituation"` | [`SituationLeadsToHarmRule`](closure_rules.md#situationleadstoharmrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`SituationLeadsToHarmRule`](closure_rules.md#situationleadstoharmrule) |
 | `rationaleText` | attribute | `inferred by SysML` | `1` | `"A hazardous situation is described by the harm it can cause; one that reaches no harm leaves the severity of the risk unestimated."` | [`SituationLeadsToHarmRule`](closure_rules.md#situationleadstoharmrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"downstream(tracesRisk)->exists(conformsTo(Harm))"` | [`SituationLeadsToHarmRule`](closure_rules.md#situationleadstoharmrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"downstream(leadsToHarm)->exists(conformsTo(Harm))"` | [`SituationLeadsToHarmRule`](closure_rules.md#situationleadstoharmrule) |
 
 ### Inherited MEMO features
 
@@ -2008,8 +2008,8 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
             // To confirm: inferred from the section scope; confirm.
             attribute appliesTo = "Threat";
             attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "FDA cybersecurity guidance requires threat mitigation.";
-            attribute predicateExpression = "derivesCyberRequirement->size() >= 1";
+            attribute rationaleText = "FDA cybersecurity guidance requires every threat to derive a security requirement and have a mitigation.";
+            attribute predicateExpression = "derivesCyberRequirement->size() >= 1 and upstream(mitigates)->size() >= 1";
             constraint { true }
         }
         #EnforcesClause dependency from ThreatMitigationRule to fdaCybersecurity2023::fdaCyberSection5::fdaCyberSection5A;
@@ -2165,7 +2165,7 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
             attribute appliesTo = "HazardousSituation";
             attribute severity = RuleSeverityKind::warning;
             attribute rationaleText = "A hazardous situation is described by the harm it can cause; one that reaches no harm leaves the severity of the risk unestimated.";
-            attribute predicateExpression = "downstream(tracesRisk)->exists(conformsTo(Harm))";
+            attribute predicateExpression = "downstream(leadsToHarm)->exists(conformsTo(Harm))";
             constraint { true }
         }
         #EnforcesClause dependency from SituationLeadsToHarmRule to iso14971::iso14971Clause5::iso14971Clause5_4;

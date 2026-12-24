@@ -184,11 +184,11 @@ abstract item def RosMessage specializes MessagingMessage
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `schemaIdentifier` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `schemaVersion` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
+    | `semantics` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
+    | `unit` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `encoding` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `timestampRequired` | attribute | `Boolean` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `messageSchema` | attribute | `String` | `1` | — | [`MessagingMessage`](../messaging/memo_middleware_messaging.md#messagingmessage) |
@@ -357,11 +357,11 @@ abstract item def RosServiceRequest specializes RosMessage
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `schemaIdentifier` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `schemaVersion` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
+    | `semantics` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
+    | `unit` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `encoding` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `timestampRequired` | attribute | `Boolean` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `messageSchema` | attribute | `String` | `1` | — | [`MessagingMessage`](../messaging/memo_middleware_messaging.md#messagingmessage) |
@@ -395,11 +395,11 @@ abstract item def RosServiceResponse specializes RosMessage
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `schemaIdentifier` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `schemaVersion` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
+    | `semantics` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
+    | `unit` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `encoding` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `timestampRequired` | attribute | `Boolean` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `messageSchema` | attribute | `String` | `1` | — | [`MessagingMessage`](../messaging/memo_middleware_messaging.md#messagingmessage) |
@@ -563,11 +563,11 @@ abstract item def RosActionGoal specializes RosMessage
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `schemaIdentifier` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `schemaVersion` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
+    | `semantics` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
+    | `unit` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `encoding` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `timestampRequired` | attribute | `Boolean` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `messageSchema` | attribute | `String` | `1` | — | [`MessagingMessage`](../messaging/memo_middleware_messaging.md#messagingmessage) |
@@ -601,11 +601,11 @@ abstract item def RosActionAcceptance specializes RosMessage
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `schemaIdentifier` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `schemaVersion` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
+    | `semantics` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
+    | `unit` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `encoding` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `timestampRequired` | attribute | `Boolean` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `messageSchema` | attribute | `String` | `1` | — | [`MessagingMessage`](../messaging/memo_middleware_messaging.md#messagingmessage) |
@@ -639,11 +639,11 @@ abstract item def RosActionFeedback specializes RosMessage
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `schemaIdentifier` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `schemaVersion` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
+    | `semantics` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
+    | `unit` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `encoding` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `timestampRequired` | attribute | `Boolean` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `messageSchema` | attribute | `String` | `1` | — | [`MessagingMessage`](../messaging/memo_middleware_messaging.md#messagingmessage) |
@@ -677,11 +677,11 @@ abstract item def RosActionResult specializes RosMessage
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `schemaIdentifier` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `schemaVersion` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
+    | `semantics` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
+    | `unit` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `encoding` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `timestampRequired` | attribute | `Boolean` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `messageSchema` | attribute | `String` | `1` | — | [`MessagingMessage`](../messaging/memo_middleware_messaging.md#messagingmessage) |
@@ -715,11 +715,11 @@ abstract item def RosActionCancel specializes RosMessage
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `schemaIdentifier` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `schemaVersion` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
+    | `semantics` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
+    | `unit` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `encoding` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `timestampRequired` | attribute | `Boolean` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `messageSchema` | attribute | `String` | `1` | — | [`MessagingMessage`](../messaging/memo_middleware_messaging.md#messagingmessage) |
@@ -753,11 +753,11 @@ abstract item def RosActionStatus specializes RosMessage
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `schemaIdentifier` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `schemaVersion` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
+    | `semantics` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
+    | `unit` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `encoding` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `timestampRequired` | attribute | `Boolean` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `messageSchema` | attribute | `String` | `1` | — | [`MessagingMessage`](../messaging/memo_middleware_messaging.md#messagingmessage) |

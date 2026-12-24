@@ -21,8 +21,8 @@ Core · [Read the guide](../../../reference/areas/core.md)
 - [`CrossesTrustBoundaryMetadata`](#crossestrustboundarymetadata)
 - [`Validates`](#validates)
 - [`ValidatesMetadata`](#validatesmetadata)
-- [`HostedBy`](#hostedby)
-- [`HostedByMetadata`](#hostedbymetadata)
+- [`ContainsPart`](#containspart)
+- [`ContainsPartMetadata`](#containspartmetadata)
 - [`BindsToInterface`](#bindstointerface)
 - [`BindsToInterfaceMetadata`](#bindstointerfacemetadata)
 
@@ -475,21 +475,21 @@ metadata def <validates> ValidatesMetadata :> SemanticMetadata
 
 
 
-## HostedBy
+## ContainsPart
 
-Typed relationship from `MemoPart` to `MemoPart`.
+Explicit containment between parts when native SysML nesting (`composes`) is not used — e.g., a physical board or enclosure containing a processing node, or an isolation boundary / fault containment region enclosing parts.…
 
 
 
 ```sysml
-allocation def HostedBy :> MemoRelationship, Allocations::Allocation
+connection def ContainsPart :> MemoRelationship
 ```
 
 | Property | Value |
 | --- | --- |
-| Kind | `allocation def` |
+| Kind | `connection def` |
 | Abstract | No |
-| Specializes | [`MemoRelationship`](memo_relationships.md#memorelationship), `Allocations::Allocation` |
+| Specializes | [`MemoRelationship`](memo_relationships.md#memorelationship) |
 
 
 
@@ -497,8 +497,8 @@ allocation def HostedBy :> MemoRelationship, Allocations::Allocation
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `processingNode` | end | [`MemoPart`](../common/memo_common.md#memopart) | `1` | — | [`HostedBy`](memo_relationships.md#hostedby) |
-| `hostAssembly` | end | [`MemoPart`](../common/memo_common.md#memopart) | `1` | — | [`HostedBy`](memo_relationships.md#hostedby) |
+| `container` | end | [`MemoPart`](../common/memo_common.md#memopart) | `1` | — | [`ContainsPart`](memo_relationships.md#containspart) |
+| `contained` | end | [`MemoPart`](../common/memo_common.md#memopart) | `1` | — | [`ContainsPart`](memo_relationships.md#containspart) |
 
 ### Inherited MEMO features
 
@@ -518,14 +518,14 @@ allocation def HostedBy :> MemoRelationship, Allocations::Allocation
 
 
 
-## HostedByMetadata
+## ContainsPartMetadata
 
-Hosted by metadata definition specializing `SemanticMetadata`.
+Contains part metadata definition specializing `SemanticMetadata`.
 
 
 
 ```sysml
-metadata def <hostedBy> HostedByMetadata :> SemanticMetadata
+metadata def <containsPart> ContainsPartMetadata :> SemanticMetadata
 ```
 
 | Property | Value |
@@ -768,7 +768,7 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
         }
 
         connection def DerivesFrom :> MemoRelationship {
-            @MemoIdentity { :>> label = "Derives from"; }
+            @MemoIdentity { :>> label = "Derives"; }
             attribute :>> isTrace = true;
             // Drivers span metaclasses — a need is a requirement def, a hazard an
             // item, a threat an item — so the source end stays untyped. The target
@@ -844,19 +844,23 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
         // An enabling system or function enabling a workflow or activity is a
         // native `dependency`: write `dependency from <enabling> to <enabled>;`.
 
-        // A processing node hosted by an assembly is allocated to it. The builder
-        // binds ends by position, so write them in this order. See the
-        // reversed-end-name lint in memo-tools.
-        allocation def HostedBy :> MemoRelationship, Allocations::Allocation {
-            @MemoIdentity { :>> label = "Hosted by"; }
-            end processingNode : MemoPart :>> source;
-            end hostAssembly : MemoPart :>> target;
+        // Explicit containment between parts when native SysML nesting (`composes`)
+        // is not used — e.g., a physical board or enclosure containing a processing
+        // node, or an isolation boundary / fault containment region enclosing parts.
+        // Deployment of software or runtimes onto execution hardware uses
+        // `DeploysTo` / `DeployedOn`, not containment.
+        // Named `ContainsPart` so it does not collide with `#Contains`
+        // (`metadata def Contains` in `memo_configuration_management`).
+        connection def ContainsPart :> MemoRelationship {
+            @MemoIdentity { :>> label = "Contains part"; }
+            end container : MemoPart :>> source;
+            end contained : MemoPart :>> target;
         }
-        abstract connection hostedByLinks : HostedBy[*];
-        metadata def <hostedBy> HostedByMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::AllocationDefinition;
-            :> annotatedElement : SysML::AllocationUsage;
-            :>> baseType = hostedByLinks meta SysML::Usage;
+        abstract connection containsPartLinks : ContainsPart[*];
+        metadata def <containsPart> ContainsPartMetadata :> SemanticMetadata {
+            :> annotatedElement : SysML::ConnectionDefinition;
+            :> annotatedElement : SysML::ConnectionUsage;
+            :>> baseType = containsPartLinks meta SysML::Usage;
         }
 
 

@@ -19,11 +19,11 @@ const wrap = (value, limit = 45) => {
   return lines;
 };
 const middleware = ['messaging', 'ros'];
-const extensions = ['clinical', 'anatomy'];
+const extensions = ['clinical', 'anatomy', 'risk_analysis'];
 const pageSpecs = [
   ...slugs.map((slug, index) => ({slug, index, path: `docs/ontology/${slug}.md`, extension: false, middleware: false})),
   ...middleware.map((name) => ({slug: `middleware-${name}`, name, path: `docs/ontology/middleware/${name}.md`, extension: true, middleware: true})),
-  ...extensions.map((name) => ({slug: `extension-${name}`, name, path: `docs/ontology/extensions/${name}.md`, extension: true, middleware: false})),
+  ...extensions.map((name) => ({slug: `extension-${name.replaceAll('_', '-')}`, name, path: `docs/ontology/extensions/${name.replaceAll('_', '-')}.md`, extension: true, middleware: false})),
 ];
 const pages = pageSpecs.map(({slug, index, path, extension, middleware: isMiddleware, name}) => {
   const page = readFileSync(join(root, path), 'utf8');

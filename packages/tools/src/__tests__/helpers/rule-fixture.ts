@@ -16,6 +16,7 @@ const cli = resolve(__dirname, '../../../lib/bin/memo.js');
 
 export interface RuleReport {
     violations: { ruleId: string; elementId: string }[];
+    summary: { errors: number };
     ruleResults?: Record<string, { subjects: number; failed: number }>;
 }
 

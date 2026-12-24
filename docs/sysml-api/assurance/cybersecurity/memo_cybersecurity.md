@@ -333,15 +333,11 @@ item def Vulnerability specializes RiskItem
 
 ### Inherited MEMO features
 
-??? info "Show 6 inherited features"
+??? info "Show 2 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `encoding` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `timestampRequired` | attribute | `Boolean` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
 
 
@@ -375,17 +371,15 @@ item def CyberHazard specializes Hazard
 
 ### Inherited MEMO features
 
-??? info "Show 9 inherited features"
+??? info "Show 7 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `encoding` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `timestampRequired` | attribute | `Boolean` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `hazardType` | attribute | [`HazardTypeKind`](../../core/enumerations/memo_enumerations.md#hazardtypekind) | `1` | — | [`Hazard`](../safety_risk/memo_risk.md#hazard) |
+    | `subcategory` | attribute | `String` | `0..1` | — | [`Hazard`](../safety_risk/memo_risk.md#hazard) |
+    | `energyOrAgent` | attribute | `String` | `0..1` | — | [`Hazard`](../safety_risk/memo_risk.md#hazard) |
     | `severity` | attribute | [`SeverityKind`](../../core/enumerations/memo_enumerations.md#severitykind) | `1` | — | [`Hazard`](../safety_risk/memo_risk.md#hazard) |
     | `foreseeable` | attribute | `Boolean` | `1` | — | [`Hazard`](../safety_risk/memo_risk.md#hazard) |
 
@@ -421,7 +415,7 @@ part def CyberRisk specializes Risk
 
 ### Inherited MEMO features
 
-??? info "Show 20 inherited features"
+??? info "Show 29 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -437,14 +431,23 @@ part def CyberRisk specializes Risk
     | `driverKind` | attribute | `String` | `1` | — | [`RiskDriver`](../requirements/memo_requirements.md#riskdriver) |
     | `probabilityEstimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations.md#probabilitykind) | `1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
     | `severityEstimate` | attribute | [`SeverityKind`](../../core/enumerations/memo_enumerations.md#severitykind) | `1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
+    | `p1Estimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations.md#probabilitykind) | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
+    | `p2Estimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations.md#probabilitykind) | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
     | `riskLevel` | attribute | [`CriticalityKind`](../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
+    | `riskZone` | attribute | `String` | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
     | `acceptability` | attribute | [`RiskAcceptabilityKind`](../../core/enumerations/memo_enumerations.md#riskacceptabilitykind) | `1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
     | `estimationBasis` | attribute | `String` | `1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
     | `analysisContext` | attribute | `String` | `1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
     | `foreseeableMisuseIncluded` | attribute | `Boolean` | `1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
     | `residualProbabilityEstimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations.md#probabilitykind) | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
     | `residualSeverityEstimate` | attribute | [`SeverityKind`](../../core/enumerations/memo_enumerations.md#severitykind) | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
+    | `residualRiskZone` | attribute | `String` | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
     | `residualBenefitRiskRequired` | attribute | `Boolean` | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
+    | `reducedAsFarAsPossible` | attribute | `Boolean` | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
+    | `benefitOutweighsRisk` | attribute | `Boolean` | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
+    | `discloseToUser` | attribute | `Boolean` | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
+    | `disclosureLocation` | attribute | `String` | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
+    | `applicableVersions` | attribute | `String` | `0..*` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
 
 
 
@@ -480,7 +483,7 @@ part def CyberMitigation specializes RiskControlMeasure
 
 ### Inherited MEMO features
 
-??? info "Show 12 inherited features"
+??? info "Show 16 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -495,7 +498,11 @@ part def CyberMitigation specializes RiskControlMeasure
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `controlKind` | attribute | [`RiskControlKind`](../../core/enumerations/memo_enumerations.md#riskcontrolkind) | `1` | — | [`RiskControlMeasure`](../safety_risk/memo_risk.md#riskcontrolmeasure) |
     | `implementationKind` | attribute | [`RiskControlImplementationKind`](../../core/enumerations/memo_enumerations.md#riskcontrolimplementationkind) | `1` | — | [`RiskControlMeasure`](../safety_risk/memo_risk.md#riskcontrolmeasure) |
+    | `priorityRationale` | attribute | `String` | `0..1` | — | [`RiskControlMeasure`](../safety_risk/memo_risk.md#riskcontrolmeasure) |
     | `verificationStatus` | attribute | `String` | `1` | — | [`RiskControlMeasure`](../safety_risk/memo_risk.md#riskcontrolmeasure) |
+    | `implementationStatus` | attribute | `String` | `0..1` | — | [`RiskControlMeasure`](../safety_risk/memo_risk.md#riskcontrolmeasure) |
+    | `effectivenessStatus` | attribute | `String` | `0..1` | — | [`RiskControlMeasure`](../safety_risk/memo_risk.md#riskcontrolmeasure) |
+    | `introducesNewRisk` | attribute | `Boolean` | `0..1` | — | [`RiskControlMeasure`](../safety_risk/memo_risk.md#riskcontrolmeasure) |
 
 
 

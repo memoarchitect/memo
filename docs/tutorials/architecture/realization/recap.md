@@ -62,7 +62,7 @@ package layer_realization {
             attribute :>> patientContact = false;
         }
     }
-    allocation : HostedBy allocate mcu to mainBoard;
+    connection : ContainsPart connect mainBoard to mcu;
 
     part kernelRuntime : RuntimeEnvironment {
         @MemoIdentity { :>> label = "Kernel runtime"; }

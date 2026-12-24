@@ -8,6 +8,7 @@ Safety and risk · [Read the guide](../../../../ontology/safety-risk.md)
 [Table notation](../../../index.md#how-to-read-a-definition)
 
 - [`FMEAWorksheet`](#fmeaworksheet)
+- [`SoftwareFailureCategoryKind`](#softwarefailurecategorykind)
 - [`FailureMode`](#failuremode)
 - [`FailureEffect`](#failureeffect)
 - [`FailureCause`](#failurecause)
@@ -82,6 +83,41 @@ part def FMEAWorksheet specializes AnalysisArtifact
 
 
 
+## SoftwareFailureCategoryKind
+
+Controlled values for software failure category: `data`, `exceptionHandling`, `algorithm`, `logic`, `comparison`, `sequencingAndTiming`, `memoryAndResources`, `interfaceAndMessages`, `functionality`, `userInterface`, `configurationAndUpdate`, `security`.
+
+
+
+```sysml
+enum def SoftwareFailureCategoryKind
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `enum def` |
+| Abstract | No |
+| Specializes | — |
+
+### Allowed values
+
+- `data`
+- `exceptionHandling`
+- `algorithm`
+- `logic`
+- `comparison`
+- `sequencingAndTiming`
+- `memoryAndResources`
+- `interfaceAndMessages`
+- `functionality`
+- `userInterface`
+- `configurationAndUpdate`
+- `security`
+
+
+
+
+
 ## FailureMode
 
 A way in which an analyzed element can fail.
@@ -105,6 +141,9 @@ item def FailureMode specializes RiskItem
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `failureModeKind` | attribute | [`FailureModeKind`](../../../core/enumerations/memo_enumerations.md#failuremodekind) | `1` | — | [`FailureMode`](memo_fmea.md#failuremode) |
+| `softwareFailureCategory` | attribute | [`SoftwareFailureCategoryKind`](memo_fmea.md#softwarefailurecategorykind) | `0..1` | — | [`FailureMode`](memo_fmea.md#failuremode) |
+| `faultCondition` | attribute | [`FaultConditionKind`](../memo_risk.md#faultconditionkind) | `0..1` | — | [`FailureMode`](memo_fmea.md#failuremode) |
+| `triggerContext` | attribute | `String` | `0..1` | — | [`FailureMode`](memo_fmea.md#failuremode) |
 | `effect` | attribute | `String` | `0..1` | — | [`FailureMode`](memo_fmea.md#failuremode) |
 | `severityRating` | attribute | `Integer` | `1` | — | [`FailureMode`](memo_fmea.md#failuremode) |
 | `probability` | attribute | [`ProbabilityKind`](../../../core/enumerations/memo_enumerations.md#probabilitykind) | `0..1` | — | [`FailureMode`](memo_fmea.md#failuremode) |
@@ -112,18 +151,17 @@ item def FailureMode specializes RiskItem
 | `detectionRating` | attribute | `Integer` | `1` | — | [`FailureMode`](memo_fmea.md#failuremode) |
 | `rpn` | attribute | `Integer` | `1` | — | [`FailureMode`](memo_fmea.md#failuremode) |
 | `criticality` | attribute | [`CriticalityKind`](../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`FailureMode`](memo_fmea.md#failuremode) |
+| `assessedForNewFailureModes` | attribute | `Boolean` | `0..1` | — | [`FailureMode`](memo_fmea.md#failuremode) |
+| `securityRelated` | attribute | `Boolean` | `0..1` | — | [`FailureMode`](memo_fmea.md#failuremode) |
+| `applicableVersions` | attribute | `String` | `0..*` | — | [`FailureMode`](memo_fmea.md#failuremode) |
 
 ### Inherited MEMO features
 
-??? info "Show 6 inherited features"
+??? info "Show 2 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
-    | `encoding` | attribute | `String` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
-    | `timestampRequired` | attribute | `Boolean` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
 
 
@@ -158,15 +196,11 @@ item def FailureEffect specializes RiskItem
 
 ### Inherited MEMO features
 
-??? info "Show 6 inherited features"
+??? info "Show 2 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
-    | `encoding` | attribute | `String` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
-    | `timestampRequired` | attribute | `Boolean` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
 
 
@@ -200,15 +234,11 @@ item def FailureCause specializes RiskItem
 
 ### Inherited MEMO features
 
-??? info "Show 6 inherited features"
+??? info "Show 2 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
-    | `encoding` | attribute | `String` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
-    | `timestampRequired` | attribute | `Boolean` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
 
 
@@ -371,6 +401,7 @@ part def FaultTreeNode specializes MemoPart
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `eventKind` | attribute | [`FaultTreeEventKind`](../../../core/enumerations/memo_enumerations.md#faulttreeeventkind) | `1` | — | [`FaultTreeNode`](memo_fmea.md#faulttreenode) |
+| `causeBranch` | attribute | `String` | `0..1` | — | [`FaultTreeNode`](memo_fmea.md#faulttreenode) |
 | `probability` | attribute | `Real` | `1` | — | [`FaultTreeNode`](memo_fmea.md#faulttreenode) |
 | `failureRate` | attribute | `Real` | `1` | — | [`FaultTreeNode`](memo_fmea.md#faulttreenode) |
 | `exposureTime` | attribute | `Real` | `1` | — | [`FaultTreeNode`](memo_fmea.md#faulttreenode) |
@@ -425,15 +456,11 @@ item def MinimalCutSet specializes RiskItem
 
 ### Inherited MEMO features
 
-??? info "Show 6 inherited features"
+??? info "Show 2 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
-    | `encoding` | attribute | `String` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
-    | `timestampRequired` | attribute | `Boolean` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
 
 
@@ -560,15 +587,11 @@ item def HAZOPDeviation specializes RiskItem
 
 ### Inherited MEMO features
 
-??? info "Show 6 inherited features"
+??? info "Show 2 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
-    | `encoding` | attribute | `String` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
-    | `timestampRequired` | attribute | `Boolean` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
 
 
@@ -1104,9 +1127,28 @@ Public namespace: `memo::assurance::safety_risk::analysis`. Declared packages: `
         // `traverse: incoming mitigates`. MEMO deliberately does not add a second
         // failure-mode-to-control relation; one whole/part and one mitigation
         // relation is the lean shape the rest of the ontology already uses.
+        // Software failure taxonomy (IEC/TR 80002-1 / software dFMEA).
+        enum def SoftwareFailureCategoryKind {
+            enum data;
+            enum exceptionHandling;
+            enum algorithm;
+            enum logic;
+            enum comparison;
+            enum sequencingAndTiming;
+            enum memoryAndResources;
+            enum interfaceAndMessages;
+            enum functionality;
+            enum userInterface;
+            enum configurationAndUpdate;
+            enum security;
+        }
+
         item def FailureMode specializes RiskItem {
             @MemoIdentity { :>> label = "Failure mode"; }
             attribute failureModeKind : FailureModeKind;
+            attribute softwareFailureCategory : SoftwareFailureCategoryKind[0..1];
+            attribute faultCondition : FaultConditionKind[0..1];
+            attribute triggerContext : String[0..1];
             doc /* One-line statement of what this failure does, for the worksheet
                  * row. The structured form is a FailureEffect. */
             attribute effect : String[0..1];
@@ -1119,6 +1161,10 @@ Public namespace: `memo::assurance::safety_risk::analysis`. Declared packages: `
             attribute detectionRating : Integer;
             attribute rpn : Integer;
             attribute criticality : CriticalityKind;
+            // ISO 14971 §7.5 / IEC 62304 §7.3: confirm whether controls introduce new failure modes.
+            attribute assessedForNewFailureModes : Boolean[0..1];
+            attribute securityRelated : Boolean[0..1];
+            attribute applicableVersions : String[0..*];
         }
         item def FailureEffect specializes RiskItem {
             @MemoIdentity { :>> label = "Failure effect"; }
@@ -1159,6 +1205,7 @@ Public namespace: `memo::assurance::safety_risk::analysis`. Declared packages: `
         part def FaultTreeNode specializes MemoPart {
             @MemoIdentity { :>> label = "Fault tree node"; }
             attribute eventKind : FaultTreeEventKind;
+            attribute causeBranch : String[0..1];
             attribute probability : Real;
             attribute failureRate : Real;
             attribute exposureTime : Real;

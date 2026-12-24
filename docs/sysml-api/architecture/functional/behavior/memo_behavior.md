@@ -13,6 +13,19 @@ Functional · [Read the guide](../../../../ontology/functional.md)
 - [`BehaviorProperty`](#behaviorproperty)
 - [`Contract`](#contract)
 - [`TimingConstraint`](#timingconstraint)
+- [`InvokesFunction`](#invokesfunction)
+- [`InvokesFunctionMetadata`](#invokesfunctionmetadata)
+- [`BehaviorTreeNodeStatusKind`](#behaviortreenodestatuskind)
+- [`BehaviorTreeControlKind`](#behaviortreecontrolkind)
+- [`BehaviorTreeDecoratorKind`](#behaviortreedecoratorkind)
+- [`BehaviorTreePortDirectionKind`](#behaviortreeportdirectionkind)
+- [`BehaviorTree`](#behaviortree)
+- [`BehaviorTreeNode`](#behaviortreenode)
+- [`BehaviorTreeControlNode`](#behaviortreecontrolnode)
+- [`BehaviorTreeDecoratorNode`](#behaviortreedecoratornode)
+- [`BehaviorTreeActionNode`](#behaviortreeactionnode)
+- [`BehaviorTreeConditionNode`](#behaviortreeconditionnode)
+- [`BehaviorTreeSubTree`](#behaviortreesubtree)
 
 
 ## StateMachine
@@ -236,6 +249,456 @@ requirement def TimingConstraint :> MemoRequirementElement
 
 
 
+## InvokesFunction
+
+Typed relationship from `any element` to `MemoAction`.
+
+
+
+```sysml
+connection def InvokesFunction :> MemoRelationship
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `connection def` |
+| Abstract | No |
+| Specializes | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `invokingBehavior` | end | `inferred by SysML` | `1` | — | [`InvokesFunction`](memo_behavior.md#invokesfunction) |
+| `invokedFunction` | end | [`MemoAction`](../../../core/common/memo_common.md#memoaction) | `1` | — | [`InvokesFunction`](memo_behavior.md#invokesfunction) |
+
+### Inherited MEMO features
+
+??? info "Show 9 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+## InvokesFunctionMetadata
+
+Invokes function metadata definition specializing `SemanticMetadata`.
+
+
+
+```sysml
+metadata def <invokesFunction> InvokesFunctionMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+
+
+
+
+
+
+
+## BehaviorTreeNodeStatusKind
+
+Controlled values for behavior tree node status: `idle`, `running`, `success`, `failure`, `skipped`.
+
+
+
+```sysml
+enum def BehaviorTreeNodeStatusKind
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `enum def` |
+| Abstract | No |
+| Specializes | — |
+
+### Allowed values
+
+- `idle`
+- `running`
+- `success`
+- `failure`
+- `skipped`
+
+
+
+
+
+## BehaviorTreeControlKind
+
+Controlled values for behavior tree control: `sequence`, `reactiveSequence`, `sequenceWithMemory`, `fallback`, `reactiveFallback`, `parallelNode`, `parallelAll`, `ifThenElse`, `whileDoElse`, `switchNode`.
+
+
+
+```sysml
+enum def BehaviorTreeControlKind
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `enum def` |
+| Abstract | No |
+| Specializes | — |
+
+### Allowed values
+
+- `sequence`
+- `reactiveSequence`
+- `sequenceWithMemory`
+- `fallback`
+- `reactiveFallback`
+- `parallelNode`
+- `parallelAll`
+- `ifThenElse`
+- `whileDoElse`
+- `switchNode`
+
+
+
+
+
+## BehaviorTreeDecoratorKind
+
+Controlled values for behavior tree decorator: `inverter`, `forceSuccess`, `forceFailure`, `repeat`, `retryUntilSuccessful`, `keepRunningUntilFailure`, `timeout`, `delay`, `runOnce`, `precondition`, `scriptCondition`, `consumeQueue`, `loopNode`.
+
+
+
+```sysml
+enum def BehaviorTreeDecoratorKind
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `enum def` |
+| Abstract | No |
+| Specializes | — |
+
+### Allowed values
+
+- `inverter`
+- `forceSuccess`
+- `forceFailure`
+- `repeat`
+- `retryUntilSuccessful`
+- `keepRunningUntilFailure`
+- `timeout`
+- `delay`
+- `runOnce`
+- `precondition`
+- `scriptCondition`
+- `consumeQueue`
+- `loopNode`
+
+
+
+
+
+## BehaviorTreePortDirectionKind
+
+Controlled values for behavior tree port direction: `input`, `output`, `inOut`.
+
+
+
+```sysml
+enum def BehaviorTreePortDirectionKind
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `enum def` |
+| Abstract | No |
+| Specializes | — |
+
+### Allowed values
+
+- `input`
+- `output`
+- `inOut`
+
+
+
+
+
+## BehaviorTree
+
+A tree of control, decorator, action and condition nodes, run at a stated tick rate.
+
+[How to use BehaviorTree](../../../../ontology/functional.md#behaviortree)
+
+```sysml
+action def BehaviorTree :> MemoAction
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `action def` |
+| Abstract | No |
+| Specializes | [`MemoAction`](../../../core/common/memo_common.md#memoaction) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `treeId` | attribute | `String` | `1` | — | [`BehaviorTree`](memo_behavior.md#behaviortree) |
+| `tickRateHz` | attribute | `Real` | `0..1` | — | [`BehaviorTree`](memo_behavior.md#behaviortree) |
+| `blackboardKeys` | attribute | `String` | `0..*` | — | [`BehaviorTree`](memo_behavior.md#behaviortree) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+
+
+
+## BehaviorTreeNode
+
+The abstract node family, with a registration name and the last tick status.
+
+[How to use BehaviorTreeNode](../../../../ontology/functional.md#behaviortreenode)
+
+```sysml
+abstract action def BehaviorTreeNode :> MemoAction
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `action def` |
+| Abstract | Yes |
+| Specializes | [`MemoAction`](../../../core/common/memo_common.md#memoaction) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `registrationName` | attribute | `String` | `1` | — | [`BehaviorTreeNode`](memo_behavior.md#behaviortreenode) |
+| `tickStatus` | attribute | [`BehaviorTreeNodeStatusKind`](memo_behavior.md#behaviortreenodestatuskind) | `0..1` | — | [`BehaviorTreeNode`](memo_behavior.md#behaviortreenode) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+
+
+
+## BehaviorTreeControlNode
+
+A node that decides the order of its children, such as a sequence or a fallback.
+
+[How to use BehaviorTreeControlNode](../../../../ontology/functional.md#behaviortreecontrolnode)
+
+```sysml
+action def BehaviorTreeControlNode :> BehaviorTreeNode
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `action def` |
+| Abstract | No |
+| Specializes | [`BehaviorTreeNode`](memo_behavior.md#behaviortreenode) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `controlKind` | attribute | [`BehaviorTreeControlKind`](memo_behavior.md#behaviortreecontrolkind) | `1` | — | [`BehaviorTreeControlNode`](memo_behavior.md#behaviortreecontrolnode) |
+| `successThreshold` | attribute | `Integer` | `0..1` | — | [`BehaviorTreeControlNode`](memo_behavior.md#behaviortreecontrolnode) |
+| `failureThreshold` | attribute | `Integer` | `0..1` | — | [`BehaviorTreeControlNode`](memo_behavior.md#behaviortreecontrolnode) |
+
+### Inherited MEMO features
+
+??? info "Show 3 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `registrationName` | attribute | `String` | `1` | — | [`BehaviorTreeNode`](memo_behavior.md#behaviortreenode) |
+    | `tickStatus` | attribute | [`BehaviorTreeNodeStatusKind`](memo_behavior.md#behaviortreenodestatuskind) | `0..1` | — | [`BehaviorTreeNode`](memo_behavior.md#behaviortreenode) |
+
+
+
+## BehaviorTreeDecoratorNode
+
+A node that changes the result or the repetition of one child.
+
+[How to use BehaviorTreeDecoratorNode](../../../../ontology/functional.md#behaviortreedecoratornode)
+
+```sysml
+action def BehaviorTreeDecoratorNode :> BehaviorTreeNode
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `action def` |
+| Abstract | No |
+| Specializes | [`BehaviorTreeNode`](memo_behavior.md#behaviortreenode) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `decoratorKind` | attribute | [`BehaviorTreeDecoratorKind`](memo_behavior.md#behaviortreedecoratorkind) | `1` | — | [`BehaviorTreeDecoratorNode`](memo_behavior.md#behaviortreedecoratornode) |
+| `numCycles` | attribute | `Integer` | `0..1` | — | [`BehaviorTreeDecoratorNode`](memo_behavior.md#behaviortreedecoratornode) |
+| `numAttempts` | attribute | `Integer` | `0..1` | — | [`BehaviorTreeDecoratorNode`](memo_behavior.md#behaviortreedecoratornode) |
+| `timeoutMs` | attribute | `DurationValue` | `0..1` | — | [`BehaviorTreeDecoratorNode`](memo_behavior.md#behaviortreedecoratornode) |
+| `delayMs` | attribute | `DurationValue` | `0..1` | — | [`BehaviorTreeDecoratorNode`](memo_behavior.md#behaviortreedecoratornode) |
+| `conditionScript` | attribute | `String` | `0..1` | — | [`BehaviorTreeDecoratorNode`](memo_behavior.md#behaviortreedecoratornode) |
+
+### Inherited MEMO features
+
+??? info "Show 3 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `registrationName` | attribute | `String` | `1` | — | [`BehaviorTreeNode`](memo_behavior.md#behaviortreenode) |
+    | `tickStatus` | attribute | [`BehaviorTreeNodeStatusKind`](memo_behavior.md#behaviortreenodestatuskind) | `0..1` | — | [`BehaviorTreeNode`](memo_behavior.md#behaviortreenode) |
+
+
+
+## BehaviorTreeActionNode
+
+A leaf node that does work and invokes a function.
+
+[How to use BehaviorTreeActionNode](../../../../ontology/functional.md#behaviortreeactionnode)
+
+```sysml
+action def BehaviorTreeActionNode :> BehaviorTreeNode
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `action def` |
+| Abstract | No |
+| Specializes | [`BehaviorTreeNode`](memo_behavior.md#behaviortreenode) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `isAsync` | attribute | `Boolean` | `0..1` | — | [`BehaviorTreeActionNode`](memo_behavior.md#behaviortreeactionnode) |
+| `isStateful` | attribute | `Boolean` | `0..1` | — | [`BehaviorTreeActionNode`](memo_behavior.md#behaviortreeactionnode) |
+| `isCoro` | attribute | `Boolean` | `0..1` | — | [`BehaviorTreeActionNode`](memo_behavior.md#behaviortreeactionnode) |
+
+### Inherited MEMO features
+
+??? info "Show 3 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `registrationName` | attribute | `String` | `1` | — | [`BehaviorTreeNode`](memo_behavior.md#behaviortreenode) |
+    | `tickStatus` | attribute | [`BehaviorTreeNodeStatusKind`](memo_behavior.md#behaviortreenodestatuskind) | `0..1` | — | [`BehaviorTreeNode`](memo_behavior.md#behaviortreenode) |
+
+
+
+## BehaviorTreeConditionNode
+
+A leaf node that checks a condition.
+
+[How to use BehaviorTreeConditionNode](../../../../ontology/functional.md#behaviortreeconditionnode)
+
+```sysml
+action def BehaviorTreeConditionNode :> BehaviorTreeNode
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `action def` |
+| Abstract | No |
+| Specializes | [`BehaviorTreeNode`](memo_behavior.md#behaviortreenode) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `conditionExpression` | attribute | `String` | `0..1` | — | [`BehaviorTreeConditionNode`](memo_behavior.md#behaviortreeconditionnode) |
+
+### Inherited MEMO features
+
+??? info "Show 3 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `registrationName` | attribute | `String` | `1` | — | [`BehaviorTreeNode`](memo_behavior.md#behaviortreenode) |
+    | `tickStatus` | attribute | [`BehaviorTreeNodeStatusKind`](memo_behavior.md#behaviortreenodestatuskind) | `0..1` | — | [`BehaviorTreeNode`](memo_behavior.md#behaviortreenode) |
+
+
+
+## BehaviorTreeSubTree
+
+A node that runs another behavior tree.
+
+[How to use BehaviorTreeSubTree](../../../../ontology/functional.md#behaviortreesubtree)
+
+```sysml
+action def BehaviorTreeSubTree :> BehaviorTreeNode
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `action def` |
+| Abstract | No |
+| Specializes | [`BehaviorTreeNode`](memo_behavior.md#behaviortreenode) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `subTreeId` | attribute | `String` | `1` | — | [`BehaviorTreeSubTree`](memo_behavior.md#behaviortreesubtree) |
+| `autoRemap` | attribute | `Boolean` | `0..1` | — | [`BehaviorTreeSubTree`](memo_behavior.md#behaviortreesubtree) |
+| `targetTree` | ref | [`BehaviorTree`](memo_behavior.md#behaviortree) | `0..1` | — | [`BehaviorTreeSubTree`](memo_behavior.md#behaviortreesubtree) |
+
+### Inherited MEMO features
+
+??? info "Show 3 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `registrationName` | attribute | `String` | `1` | — | [`BehaviorTreeNode`](memo_behavior.md#behaviortreenode) |
+    | `tickStatus` | attribute | [`BehaviorTreeNodeStatusKind`](memo_behavior.md#behaviortreenodestatuskind) | `0..1` | — | [`BehaviorTreeNode`](memo_behavior.md#behaviortreenode) |
+
+
+
 ## Package and source details
 
 Public namespace: `memo::architecture::functional::behavior`. Declared packages: `memo_architecture_functional_behavior`.
@@ -246,10 +709,12 @@ Public namespace: `memo::architecture::functional::behavior`. Declared packages:
 
     | Visibility | Target |
     | --- | --- |
+    | private | `Metaobjects::SemanticMetadata` |
     | private | `memo_core_stdlib_quantities::*` |
     | private | `ScalarValues::*` |
     | private | `memo_core_common::*` |
     | private | `memo_core_enumerations::*` |
+    | private | `memo_core_relationships::*` |
 
 ??? code "architecture/functional/behavior/memo_behavior.sysml"
 
@@ -271,11 +736,13 @@ Public namespace: `memo::architecture::functional::behavior`. Declared packages:
     // own type, the SysML-native answer is `metadata def` +
     // `Metaobjects::SemanticMetadata`, which is what every MEMO relation carries.
     package memo_architecture_functional_behavior {
+        private import Metaobjects::SemanticMetadata;
         private import memo_core_stdlib_quantities::*;
         private import ScalarValues::*;
 
         private import memo_core_common::*;
         private import memo_core_enumerations::*;
+        private import memo_core_relationships::*;
 
         // State machines and their mode states are SysML v2 states (behaviours), so
         // they derive from the MemoState foundation, not the part-based
@@ -293,12 +760,10 @@ Public namespace: `memo::architecture::functional::behavior`. Declared packages:
         // The reference is typed to the shared native state family so a consumer
         // can navigate from the selected configuration to its governing mode.
         //
-        // What is available in a mode is not listed here. A state performs the
-        // functions available in it (`do fnX;` or `perform fnX;` inside the state),
-        // which is SysML's own way and is checked by the compiler; a second list of
-        // active elements on the configuration said the same thing again. ARCADIA's
-        // Configuration, the set of items available in an active mode or state, is
-        // that performing.
+        // What is available in a mode is not listed here. Structural components
+        // `perform` functions (CR-ONT-068); a state or state machine is an abstract
+        // behavioral specification and links to the functions it invokes or enables
+        // through `InvokesFunction`.
         part def ModeConfiguration specializes MemoPart {
             @MemoIdentity { :>> label = "Mode configuration"; }
             ref activeMode : MemoState[1];
@@ -367,6 +832,123 @@ Public namespace: `memo::architecture::functional::behavior`. Declared packages:
             // by design, so spanning them means naming none.
             ref referenceElement[1];
             attribute verificationMethod : MemoVerificationMethodKind;
+        }
+
+        // ─── State / Behavior-to-Function Invocation ─────────────────────────
+        //
+        // Connects an abstract behavioral element (a `MemoState`, `StateMachine`,
+        // or `BehaviorTreeNode`) to the function/action it invokes or enables.
+        // Distinct from SysML `perform`, which is done by a structural component
+        // or actor that executes the function (CR-ONT-068).
+        connection def InvokesFunction :> MemoRelationship {
+            @MemoIdentity { :>> label = "Invokes function"; }
+            end invokingBehavior :>> source;
+            end invokedFunction : MemoAction :>> target;
+        }
+        abstract connection invokesFunctionLinks : InvokesFunction[*];
+        metadata def <invokesFunction> InvokesFunctionMetadata :> SemanticMetadata {
+            :> annotatedElement : SysML::ConnectionDefinition;
+            :> annotatedElement : SysML::ConnectionUsage;
+            :>> baseType = invokesFunctionLinks meta SysML::Usage;
+        }
+
+        // ─── Behavior Trees (BehaviorTree.CPP) ───────────────────────────────
+        //
+        // Native action-based representation of BehaviorTree.CPP (v4) trees:
+        // hierarchical control, decorator, leaf (action/condition), and subtree
+        // nodes. Behavior trees may be owned inside a `LogicalComponent`
+        // (CR-ONT-078) alongside state machines, and leaf nodes connect to
+        // functions through `InvokesFunction`.
+        enum def BehaviorTreeNodeStatusKind {
+            enum idle;
+            enum running;
+            enum success;
+            enum failure;
+            enum skipped;
+        }
+
+        enum def BehaviorTreeControlKind {
+            enum sequence;
+            enum reactiveSequence;
+            enum sequenceWithMemory;
+            enum fallback;
+            enum reactiveFallback;
+            enum parallelNode;
+            enum parallelAll;
+            enum ifThenElse;
+            enum whileDoElse;
+            enum switchNode;
+        }
+
+        enum def BehaviorTreeDecoratorKind {
+            enum inverter;
+            enum forceSuccess;
+            enum forceFailure;
+            enum repeat;
+            enum retryUntilSuccessful;
+            enum keepRunningUntilFailure;
+            enum timeout;
+            enum delay;
+            enum runOnce;
+            enum precondition;
+            enum scriptCondition;
+            enum consumeQueue;
+            enum loopNode;
+        }
+
+        enum def BehaviorTreePortDirectionKind {
+            enum input;
+            enum output;
+            enum inOut;
+        }
+
+        action def BehaviorTree :> MemoAction {
+            @MemoIdentity { :>> label = "Behavior tree"; }
+            attribute treeId : String;
+            attribute tickRateHz : Real[0..1];
+            attribute blackboardKeys : String[0..*];
+        }
+
+        abstract action def BehaviorTreeNode :> MemoAction {
+            @MemoIdentity { :>> label = "Behavior tree node"; }
+            attribute registrationName : String;
+            attribute tickStatus : BehaviorTreeNodeStatusKind[0..1];
+        }
+
+        action def BehaviorTreeControlNode :> BehaviorTreeNode {
+            @MemoIdentity { :>> label = "BT control node"; }
+            attribute controlKind : BehaviorTreeControlKind;
+            attribute successThreshold : Integer[0..1];
+            attribute failureThreshold : Integer[0..1];
+        }
+
+        action def BehaviorTreeDecoratorNode :> BehaviorTreeNode {
+            @MemoIdentity { :>> label = "BT decorator node"; }
+            attribute decoratorKind : BehaviorTreeDecoratorKind;
+            attribute numCycles : Integer[0..1];
+            attribute numAttempts : Integer[0..1];
+            attribute timeoutMs : DurationValue[0..1];
+            attribute delayMs : DurationValue[0..1];
+            attribute conditionScript : String[0..1];
+        }
+
+        action def BehaviorTreeActionNode :> BehaviorTreeNode {
+            @MemoIdentity { :>> label = "BT action node"; }
+            attribute isAsync : Boolean[0..1];
+            attribute isStateful : Boolean[0..1];
+            attribute isCoro : Boolean[0..1];
+        }
+
+        action def BehaviorTreeConditionNode :> BehaviorTreeNode {
+            @MemoIdentity { :>> label = "BT condition node"; }
+            attribute conditionExpression : String[0..1];
+        }
+
+        action def BehaviorTreeSubTree :> BehaviorTreeNode {
+            @MemoIdentity { :>> label = "BT subtree"; }
+            attribute subTreeId : String;
+            attribute autoRemap : Boolean[0..1];
+            ref targetTree : BehaviorTree[0..1];
         }
     }
 

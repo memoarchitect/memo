@@ -37,6 +37,10 @@ part def PostMarketSurveillance :> MemoPart
 | `surveillanceKind` | attribute | `String` | `1` | — | [`PostMarketSurveillance`](memo_postmarket_surveillance.md#postmarketsurveillance) |
 | `dataSource` | attribute | `String` | `1` | — | [`PostMarketSurveillance`](memo_postmarket_surveillance.md#postmarketsurveillance) |
 | `reportingObligation` | attribute | `String` | `1` | — | [`PostMarketSurveillance`](memo_postmarket_surveillance.md#postmarketsurveillance) |
+| `dateDetected` | attribute | `String` | `0..1` | — | [`PostMarketSurveillance`](memo_postmarket_surveillance.md#postmarketsurveillance) |
+| `trendSummary` | attribute | `String` | `0..1` | — | [`PostMarketSurveillance`](memo_postmarket_surveillance.md#postmarketsurveillance) |
+| `riskFileImpact` | attribute | `String` | `0..1` | — | [`PostMarketSurveillance`](memo_postmarket_surveillance.md#postmarketsurveillance) |
+| `followUpAction` | attribute | `String` | `0..1` | — | [`PostMarketSurveillance`](memo_postmarket_surveillance.md#postmarketsurveillance) |
 
 ### Inherited MEMO features
 
@@ -151,6 +155,10 @@ Public namespace: `memo::assurance::safety_risk::postmarket_surveillance`. Decla
             attribute surveillanceKind : String;
             attribute dataSource : String;
             attribute reportingObligation : String;
+            attribute dateDetected : String[0..1];
+            attribute trendSummary : String[0..1];
+            attribute riskFileImpact : String[0..1];
+            attribute followUpAction : String[0..1];
         }
 
         // ── Relations owned by this package ─────────────────────────────

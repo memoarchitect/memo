@@ -59,6 +59,13 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | Definition | Description | SysML kind |
 | --- | --- | --- |
 | [`BehaviorProperty`](architecture/functional/behavior/memo_behavior.md#behaviorproperty) | A requirement expressing an invariant, temporal property, assumption or guarantee about behavior. | `requirement def` |
+| [`BehaviorTree`](architecture/functional/behavior/memo_behavior.md#behaviortree) | A tree of control, decorator, action and condition nodes, run at a stated tick rate. | `action def` |
+| [`BehaviorTreeActionNode`](architecture/functional/behavior/memo_behavior.md#behaviortreeactionnode) | A leaf node that does work and invokes a function. | `action def` |
+| [`BehaviorTreeConditionNode`](architecture/functional/behavior/memo_behavior.md#behaviortreeconditionnode) | A leaf node that checks a condition. | `action def` |
+| [`BehaviorTreeControlNode`](architecture/functional/behavior/memo_behavior.md#behaviortreecontrolnode) | A node that decides the order of its children, such as a sequence or a fallback. | `action def` |
+| [`BehaviorTreeDecoratorNode`](architecture/functional/behavior/memo_behavior.md#behaviortreedecoratornode) | A node that changes the result or the repetition of one child. | `action def` |
+| [`BehaviorTreeNode`](architecture/functional/behavior/memo_behavior.md#behaviortreenode) (abstract) | The abstract node family, with a registration name and the last tick status. | `action def` |
+| [`BehaviorTreeSubTree`](architecture/functional/behavior/memo_behavior.md#behaviortreesubtree) | A node that runs another behavior tree. | `action def` |
 | [`ComponentFunction`](architecture/functional/functions/memo_functions.md#componentfunction) | Behavior assigned to exactly one responsible component. | `action def` |
 | [`Contract`](architecture/functional/behavior/memo_behavior.md#contract) | A requirement grouping assumptions and guarantees for its subject component. | `requirement def` |
 | [`FunctionalFlow`](architecture/functional/functions/memo_functions.md#functionalflow) | A reusable ordered route through usages of existing functions. | `action def` |
@@ -324,7 +331,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`MemoConstrainedOccurrence`](core/common/memo_common.md#memoconstrainedoccurrence) (abstract) | An occurrence whose start is guarded by a precondition and whose end by a postcondition: it starts only once the precondition holds and is done only once the postcondition does.… | `occurrence def` |
 | [`MemoElement`](core/common/memo_common.md#memoelement) (abstract) | Memo element definition. | `occurrence def` |
 | [`MemoEvidence`](core/common/memo_common.md#memoevidence) | Memo evidence definition specializing `MemoPart`. | `part def` |
-| [`MemoItem`](core/common/memo_common.md#memoitem) (abstract) | Single item foundation. Standards, hazards, stored software data, and message payloads are all item-native concepts. Whether an item is exchanged is expressed by its use in a port or flow, not by a second ontology root. | `item def` |
+| [`MemoItem`](core/common/memo_common.md#memoitem) (abstract) | Single item foundation. Standards, hazards, stored software data, and message payloads are all item-native concepts. Whether an item is exchanged is expressed by its use in a port or flow, not by a second ontology root.… | `item def` |
 | [`MemoMission`](core/common/memo_common.md#memomission) (abstract) | Memo mission definition specializing `MemoRequirementElement`. | `requirement def` |
 | [`MemoNeed`](core/common/memo_common.md#memoneed) | Memo need definition specializing `MemoRequirementElement`. | `requirement def` |
 | [`MemoPart`](core/common/memo_common.md#memopart) (abstract) | Memo part definition specializing `MemoElement`. | `part def` |
@@ -354,6 +361,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
+| [`Abbreviation`](artifacts/glossary/memo_glossary.md#abbreviation) | Abbreviation definition specializing `MemoArtifact`. | `part def` |
 | [`ADRArtifact`](artifacts/core/memo_controlled_artifacts.md#adrartifact) | Adrartifact definition specializing `ModelOwnedArtifact`. | `part def` |
 | [`AnalysisNotebook`](artifacts/core/memo_controlled_artifacts.md#analysisnotebook) | Analysis notebook definition specializing `ModelOwnedArtifact`. | `part def` |
 | [`ArtifactKindDef`](artifacts/definitions/memo_artifact_definitions.md#artifactkinddef) | Artifact kind def definition specializing `MemoPart`. | `part def` |
@@ -363,6 +371,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`DocumentDefinition`](artifacts/configuration_management/memo_configuration_management.md#documentdefinition) | Document definition definition specializing `MemoPart`. | `part def` |
 | [`DocumentRevision`](artifacts/configuration_management/memo_configuration_management.md#documentrevision) | Document revision definition specializing `ReleaseRecord`. | `part def` |
 | [`GeneratedReport`](artifacts/core/memo_controlled_artifacts.md#generatedreport) | Generated report definition specializing `ModelOwnedArtifact`. | `part def` |
+| [`GlossaryTerm`](artifacts/glossary/memo_glossary.md#glossaryterm) | Glossary term definition specializing `MemoArtifact`. | `part def` |
 | [`MarkdownDocumentSource`](artifacts/core/memo_controlled_artifacts.md#markdowndocumentsource) | Markdown document source definition specializing `ModelOwnedArtifact`. | `part def` |
 | [`MemoArtifact`](artifacts/core/memo_controlled_artifacts.md#memoartifact) (abstract) | An artifact is a part: a document, a standard, a clause of one. A relationship end typed MemoArtifact (TracesToDocument) takes all of them. | `part def` |
 | [`ModelDataset`](artifacts/core/memo_controlled_artifacts.md#modeldataset) | Model dataset definition specializing `ModelOwnedArtifact`. | `part def` |
@@ -567,3 +576,15 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | --- | --- | --- |
 | [`AnatomyEntity`](extensions/anatomy/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) (abstract) | Abstract parent for anatomical structures in a generated anatomy library. It supplies the common anatomical part and reference features. | `part def` |
 | [`AnatomySelector`](extensions/anatomy/src/selector/memo_extension_anatomy_selector.md#anatomyselector) | A selection of FMA identifiers and a depth for including their anatomical parts in a project library. | `part def` |
+
+
+### Risk analysis
+
+[Risk analysis guide](../ontology/extensions/risk-analysis.md)
+
+| Definition | Description | SysML kind |
+| --- | --- | --- |
+| [`RiskAnalysisAdverseEvent`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysisadverseevent) | A clinical adverse event with its relatedness, severity, probability and evidence source. | `part def` |
+| [`RiskAnalysisClinicalStudyHazard`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysisclinicalstudyhazard) | A hazard of a clinical investigation, with the study control and the difference from the commercial configuration. | `part def` |
+| [`RiskAnalysisEssentialPerformance`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysisessentialperformance) | An assessment of whether losing or degrading a clinical function results in unacceptable risk. | `part def` |
+| [`RiskAnalysisPostMarketSignal`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysispostmarketsignal) | A post-market feedback signal that compares an observed rating with the estimated one. | `part def` |

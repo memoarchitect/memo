@@ -100,7 +100,6 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Realization | [`DeploysTo`](architecture/realization/deployment/memo_deployment.md#deploysto) |
 | Architecture: Realization | [`FlowTraversesBinding`](architecture/realization/deployment/memo_deployment.md#flowtraversesbinding) |
 | Architecture: Realization | [`RealizedBy`](architecture/realization/deployment/memo_deployment.md#realizedby) |
-| Foundations: Core | [`HostedBy`](core/relationships/memo_relationships.md#hostedby) |
 
 ## AnalysisArtifact
 
@@ -109,6 +108,16 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Assurance: Safety and risk | [`FaultTree`](assurance/safety_risk/analysis/memo_fmea.md#faulttree) |
 | Assurance: Safety and risk | [`FMEAWorksheet`](assurance/safety_risk/analysis/memo_fmea.md#fmeaworksheet) |
 | Assurance: Safety and risk | [`HAZOPStudy`](assurance/safety_risk/analysis/memo_fmea.md#hazopstudy) |
+
+## BehaviorTreeNode
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Functional | [`BehaviorTreeActionNode`](architecture/functional/behavior/memo_behavior.md#behaviortreeactionnode) |
+| Architecture: Functional | [`BehaviorTreeConditionNode`](architecture/functional/behavior/memo_behavior.md#behaviortreeconditionnode) |
+| Architecture: Functional | [`BehaviorTreeControlNode`](architecture/functional/behavior/memo_behavior.md#behaviortreecontrolnode) |
+| Architecture: Functional | [`BehaviorTreeDecoratorNode`](architecture/functional/behavior/memo_behavior.md#behaviortreedecoratornode) |
+| Architecture: Functional | [`BehaviorTreeSubTree`](architecture/functional/behavior/memo_behavior.md#behaviortreesubtree) |
 
 ## ClinicalInsight
 
@@ -260,6 +269,8 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | --- | --- |
 | Architecture: Operational | [`Scenario`](architecture/operational/scenarios/memo_scenarios.md#scenario) (abstract) |
 | Architecture: Operational | [`ScenarioStep`](architecture/operational/activities/memo_activities.md#scenariostep) (abstract) |
+| Architecture: Functional | [`BehaviorTree`](architecture/functional/behavior/memo_behavior.md#behaviortree) |
+| Architecture: Functional | [`BehaviorTreeNode`](architecture/functional/behavior/memo_behavior.md#behaviortreenode) (abstract) |
 | Architecture: Functional | [`FunctionalFlow`](architecture/functional/functions/memo_functions.md#functionalflow) |
 | Architecture: Functional | [`FunctionalScenario`](architecture/functional/functions/memo_functions.md#functionalscenario) |
 | Architecture: Functional | [`FunctionalStep`](architecture/functional/functions/memo_functions.md#functionalstep) |
@@ -287,7 +298,9 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
+| Foundations: Artifacts | [`Abbreviation`](artifacts/glossary/memo_glossary.md#abbreviation) |
 | Foundations: Artifacts | [`ControlledArtifact`](artifacts/core/memo_controlled_artifacts.md#controlledartifact) |
+| Foundations: Artifacts | [`GlossaryTerm`](artifacts/glossary/memo_glossary.md#glossaryterm) |
 | Foundations: Artifacts | [`RegulatoryStandard`](artifacts/standards/memo_artifacts_standards_traceability.md#regulatorystandard) |
 | Foundations: Artifacts | [`StandardClause`](artifacts/standards/memo_artifacts_standards_traceability.md#standardclause) |
 
@@ -694,6 +707,9 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Extensions: Clinical | [`ClinicalInsight`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalinsight) (abstract) |
 | Extensions: Anatomy | [`AnatomyEntity`](extensions/anatomy/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) (abstract) |
 | Extensions: Anatomy | [`AnatomySelector`](extensions/anatomy/src/selector/memo_extension_anatomy_selector.md#anatomyselector) |
+| Extensions: Risk analysis | [`RiskAnalysisAdverseEvent`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysisadverseevent) |
+| Extensions: Risk analysis | [`RiskAnalysisClinicalStudyHazard`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysisclinicalstudyhazard) |
+| Extensions: Risk analysis | [`RiskAnalysisEssentialPerformance`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysisessentialperformance) |
 
 ## MemoPort
 
@@ -730,6 +746,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Operational | [`RequiresCapability`](architecture/operational/structure/memo_operational.md#requirescapability) |
 | Architecture: Operational | [`SituatedIn`](architecture/operational/context/use_context/memo_use_context.md#situatedin) |
 | Architecture: Operational | [`Uses`](architecture/operational/workflows/memo_workflows.md#uses) |
+| Architecture: Functional | [`InvokesFunction`](architecture/functional/behavior/memo_behavior.md#invokesfunction) |
 | Architecture: Logical | [`AllowedToUse`](architecture/logical/structure/memo_logical_structure.md#allowedtouse) |
 | Architecture: Logical | [`IndependentOf`](architecture/logical/structure/memo_logical_structure.md#independentof) |
 | Architecture: Logical | [`InLayer`](architecture/logical/structure/memo_logical_structure.md#inlayer) |
@@ -797,10 +814,10 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Assurance: Verification and validation | [`PerformsStep`](assurance/verification_validation/memo_assurance.md#performsstep) |
 | Foundations: Core | [`BindsToInterface`](core/relationships/memo_relationships.md#bindstointerface) |
 | Foundations: Core | [`CommentsOn`](core/annotations/memo_annotations.md#commentson) |
+| Foundations: Core | [`ContainsPart`](core/relationships/memo_relationships.md#containspart) |
 | Foundations: Core | [`CrossesTrustBoundary`](core/relationships/memo_relationships.md#crossestrustboundary) |
 | Foundations: Core | [`DerivesCyberRequirement`](core/relationships/memo_relationships.md#derivescyberrequirement) |
 | Foundations: Core | [`DerivesFrom`](core/relationships/memo_relationships.md#derivesfrom) |
-| Foundations: Core | [`HostedBy`](core/relationships/memo_relationships.md#hostedby) |
 | Foundations: Core | [`NotesOn`](core/annotations/memo_annotations.md#noteson) |
 | Foundations: Core | [`ProducesEvidence`](core/relationships/memo_relationships.md#producesevidence) |
 | Foundations: Core | [`RationaleFor`](core/annotations/memo_annotations.md#rationalefor) |
@@ -814,6 +831,9 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Extensions: Clinical | [`ClinicalLeadsToNeed`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalleadstoneed) |
 | Extensions: Clinical | [`ClinicalTargetsAnatomy`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltargetsanatomy) |
 | Extensions: Clinical | [`ClinicalTreatsIndication`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltreatsindication) |
+| Extensions: Risk analysis | [`RiskAnalysisCorrespondsToHarm`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysiscorrespondstoharm) |
+| Extensions: Risk analysis | [`RiskAnalysisIntroducesRisk`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysisintroducesrisk) |
+| Extensions: Risk analysis | [`RiskAnalysisMapsAdverseEvent`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysismapsadverseevent) |
 
 ## MemoRequirement
 
@@ -1036,6 +1056,12 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | --- | --- |
 | Architecture: Implementation | [`PhysicalTransfer`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#physicaltransfer) |
 
+## PostMarketSurveillance
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Extensions: Risk analysis | [`RiskAnalysisPostMarketSignal`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysispostmarketsignal) |
+
 ## RelationshipConsistencyRule
 
 | Layer or area | Direct specialization |
@@ -1168,6 +1194,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Operational | [`RequiresCapabilityMetadata`](architecture/operational/structure/memo_operational.md#requirescapabilitymetadata) |
 | Architecture: Operational | [`SituatedInMetadata`](architecture/operational/context/use_context/memo_use_context.md#situatedinmetadata) |
 | Architecture: Operational | [`UsesMetadata`](architecture/operational/workflows/memo_workflows.md#usesmetadata) |
+| Architecture: Functional | [`InvokesFunctionMetadata`](architecture/functional/behavior/memo_behavior.md#invokesfunctionmetadata) |
 | Architecture: Logical | [`AllowedToUseMetadata`](architecture/logical/structure/memo_logical_structure.md#allowedtousemetadata) |
 | Architecture: Logical | [`IndependentOfMetadata`](architecture/logical/structure/memo_logical_structure.md#independentofmetadata) |
 | Architecture: Logical | [`InLayerMetadata`](architecture/logical/structure/memo_logical_structure.md#inlayermetadata) |
@@ -1235,10 +1262,10 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Assurance: Verification and validation | [`PerformsStepMetadata`](assurance/verification_validation/memo_assurance.md#performsstepmetadata) |
 | Foundations: Core | [`BindsToInterfaceMetadata`](core/relationships/memo_relationships.md#bindstointerfacemetadata) |
 | Foundations: Core | [`CommentsOnMetadata`](core/annotations/memo_annotations.md#commentsonmetadata) |
+| Foundations: Core | [`ContainsPartMetadata`](core/relationships/memo_relationships.md#containspartmetadata) |
 | Foundations: Core | [`CrossesTrustBoundaryMetadata`](core/relationships/memo_relationships.md#crossestrustboundarymetadata) |
 | Foundations: Core | [`DerivesCyberRequirementMetadata`](core/relationships/memo_relationships.md#derivescyberrequirementmetadata) |
 | Foundations: Core | [`DerivesFromMetadata`](core/relationships/memo_relationships.md#derivesfrommetadata) |
-| Foundations: Core | [`HostedByMetadata`](core/relationships/memo_relationships.md#hostedbymetadata) |
 | Foundations: Core | [`NotesOnMetadata`](core/annotations/memo_annotations.md#notesonmetadata) |
 | Foundations: Core | [`ProducesEvidenceMetadata`](core/relationships/memo_relationships.md#producesevidencemetadata) |
 | Foundations: Core | [`RationaleForMetadata`](core/annotations/memo_annotations.md#rationaleformetadata) |
@@ -1252,6 +1279,9 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Extensions: Clinical | [`ClinicalLeadsToNeedMetadata`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalleadstoneedmetadata) |
 | Extensions: Clinical | [`ClinicalTargetsAnatomyMetadata`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltargetsanatomymetadata) |
 | Extensions: Clinical | [`ClinicalTreatsIndicationMetadata`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltreatsindicationmetadata) |
+| Extensions: Risk analysis | [`RiskAnalysisCorrespondsToHarmMetadata`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysiscorrespondstoharmmetadata) |
+| Extensions: Risk analysis | [`RiskAnalysisIntroducesRiskMetadata`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysisintroducesriskmetadata) |
+| Extensions: Risk analysis | [`RiskAnalysisMapsAdverseEventMetadata`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysismapsadverseeventmetadata) |
 
 ## SimpleUnit
 

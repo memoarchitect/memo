@@ -8,6 +8,8 @@ Safety and risk · [Read the guide](../../../ontology/safety-risk.md)
 [Table notation](../../index.md#how-to-read-a-definition)
 
 - [`ReasonablyForeseeableMisuse`](#reasonablyforeseeablemisuse)
+- [`FaultConditionKind`](#faultconditionkind)
+- [`RiskControlEffectKind`](#riskcontroleffectkind)
 - [`Risk`](#risk)
 - [`ResidualRisk`](#residualrisk)
 - [`RiskMatrix`](#riskmatrix)
@@ -86,6 +88,59 @@ part def ReasonablyForeseeableMisuse specializes MemoPart
 
 
 
+## FaultConditionKind
+
+Fault condition under which a cause or failure mode occurs (IEC 60601-1 §4.7).
+
+
+
+```sysml
+enum def FaultConditionKind
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `enum def` |
+| Abstract | No |
+| Specializes | — |
+
+### Allowed values
+
+- `normalUse`
+- `singleFault`
+- `multipleFaults`
+
+
+
+
+
+## RiskControlEffectKind
+
+Controlled values for risk control effect: `probability`, `severity`, `both`, `none`.
+
+
+
+```sysml
+enum def RiskControlEffectKind
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `enum def` |
+| Abstract | No |
+| Specializes | — |
+
+### Allowed values
+
+- `probability`
+- `severity`
+- `both`
+- `none`
+
+
+
+
+
 ## Risk
 
 An estimate of probability, severity, risk level and acceptability for an analysis context.
@@ -110,14 +165,23 @@ part def Risk specializes RiskDriver
 | --- | --- | --- | --- | --- | --- |
 | `probabilityEstimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations.md#probabilitykind) | `1` | — | [`Risk`](memo_risk.md#risk) |
 | `severityEstimate` | attribute | [`SeverityKind`](../../core/enumerations/memo_enumerations.md#severitykind) | `1` | — | [`Risk`](memo_risk.md#risk) |
+| `p1Estimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations.md#probabilitykind) | `0..1` | — | [`Risk`](memo_risk.md#risk) |
+| `p2Estimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations.md#probabilitykind) | `0..1` | — | [`Risk`](memo_risk.md#risk) |
 | `riskLevel` | attribute | [`CriticalityKind`](../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`Risk`](memo_risk.md#risk) |
+| `riskZone` | attribute | `String` | `0..1` | — | [`Risk`](memo_risk.md#risk) |
 | `acceptability` | attribute | [`RiskAcceptabilityKind`](../../core/enumerations/memo_enumerations.md#riskacceptabilitykind) | `1` | — | [`Risk`](memo_risk.md#risk) |
 | `estimationBasis` | attribute | `String` | `1` | — | [`Risk`](memo_risk.md#risk) |
 | `analysisContext` | attribute | `String` | `1` | — | [`Risk`](memo_risk.md#risk) |
 | `foreseeableMisuseIncluded` | attribute | `Boolean` | `1` | — | [`Risk`](memo_risk.md#risk) |
 | `residualProbabilityEstimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations.md#probabilitykind) | `0..1` | — | [`Risk`](memo_risk.md#risk) |
 | `residualSeverityEstimate` | attribute | [`SeverityKind`](../../core/enumerations/memo_enumerations.md#severitykind) | `0..1` | — | [`Risk`](memo_risk.md#risk) |
+| `residualRiskZone` | attribute | `String` | `0..1` | — | [`Risk`](memo_risk.md#risk) |
 | `residualBenefitRiskRequired` | attribute | `Boolean` | `0..1` | — | [`Risk`](memo_risk.md#risk) |
+| `reducedAsFarAsPossible` | attribute | `Boolean` | `0..1` | — | [`Risk`](memo_risk.md#risk) |
+| `benefitOutweighsRisk` | attribute | `Boolean` | `0..1` | — | [`Risk`](memo_risk.md#risk) |
+| `discloseToUser` | attribute | `Boolean` | `0..1` | — | [`Risk`](memo_risk.md#risk) |
+| `disclosureLocation` | attribute | `String` | `0..1` | — | [`Risk`](memo_risk.md#risk) |
+| `applicableVersions` | attribute | `String` | `0..*` | — | [`Risk`](memo_risk.md#risk) |
 
 ### Inherited MEMO features
 
@@ -164,7 +228,7 @@ part def ResidualRisk specializes Risk
 
 ### Inherited MEMO features
 
-??? info "Show 20 inherited features"
+??? info "Show 29 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -180,14 +244,23 @@ part def ResidualRisk specializes Risk
     | `driverKind` | attribute | `String` | `1` | — | [`RiskDriver`](../requirements/memo_requirements.md#riskdriver) |
     | `probabilityEstimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations.md#probabilitykind) | `1` | — | [`Risk`](memo_risk.md#risk) |
     | `severityEstimate` | attribute | [`SeverityKind`](../../core/enumerations/memo_enumerations.md#severitykind) | `1` | — | [`Risk`](memo_risk.md#risk) |
+    | `p1Estimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations.md#probabilitykind) | `0..1` | — | [`Risk`](memo_risk.md#risk) |
+    | `p2Estimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations.md#probabilitykind) | `0..1` | — | [`Risk`](memo_risk.md#risk) |
     | `riskLevel` | attribute | [`CriticalityKind`](../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`Risk`](memo_risk.md#risk) |
+    | `riskZone` | attribute | `String` | `0..1` | — | [`Risk`](memo_risk.md#risk) |
     | `acceptability` | attribute | [`RiskAcceptabilityKind`](../../core/enumerations/memo_enumerations.md#riskacceptabilitykind) | `1` | — | [`Risk`](memo_risk.md#risk) |
     | `estimationBasis` | attribute | `String` | `1` | — | [`Risk`](memo_risk.md#risk) |
     | `analysisContext` | attribute | `String` | `1` | — | [`Risk`](memo_risk.md#risk) |
     | `foreseeableMisuseIncluded` | attribute | `Boolean` | `1` | — | [`Risk`](memo_risk.md#risk) |
     | `residualProbabilityEstimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations.md#probabilitykind) | `0..1` | — | [`Risk`](memo_risk.md#risk) |
     | `residualSeverityEstimate` | attribute | [`SeverityKind`](../../core/enumerations/memo_enumerations.md#severitykind) | `0..1` | — | [`Risk`](memo_risk.md#risk) |
+    | `residualRiskZone` | attribute | `String` | `0..1` | — | [`Risk`](memo_risk.md#risk) |
     | `residualBenefitRiskRequired` | attribute | `Boolean` | `0..1` | — | [`Risk`](memo_risk.md#risk) |
+    | `reducedAsFarAsPossible` | attribute | `Boolean` | `0..1` | — | [`Risk`](memo_risk.md#risk) |
+    | `benefitOutweighsRisk` | attribute | `Boolean` | `0..1` | — | [`Risk`](memo_risk.md#risk) |
+    | `discloseToUser` | attribute | `Boolean` | `0..1` | — | [`Risk`](memo_risk.md#risk) |
+    | `disclosureLocation` | attribute | `String` | `0..1` | — | [`Risk`](memo_risk.md#risk) |
+    | `applicableVersions` | attribute | `String` | `0..*` | — | [`Risk`](memo_risk.md#risk) |
 
 
 
@@ -215,8 +288,12 @@ part def RiskMatrix specializes MemoPart
 | --- | --- | --- | --- | --- | --- |
 | `probabilityScaleDefinition` | attribute | `String` | `1` | — | [`RiskMatrix`](memo_risk.md#riskmatrix) |
 | `severityScaleDefinition` | attribute | `String` | `1` | — | [`RiskMatrix`](memo_risk.md#riskmatrix) |
+| `detectionScaleDefinition` | attribute | `String` | `0..1` | — | [`RiskMatrix`](memo_risk.md#riskmatrix) |
+| `scoringMethod` | attribute | `String` | `0..1` | — | [`RiskMatrix`](memo_risk.md#riskmatrix) |
 | `riskLevelMapping` | attribute | `String` | `1` | — | [`RiskMatrix`](memo_risk.md#riskmatrix) |
 | `acceptabilityThresholds` | attribute | `String` | `1` | — | [`RiskMatrix`](memo_risk.md#riskmatrix) |
+| `zoneActions` | attribute | `String` | `0..1` | — | [`RiskMatrix`](memo_risk.md#riskmatrix) |
+| `effectiveDate` | attribute | `String` | `0..1` | — | [`RiskMatrix`](memo_risk.md#riskmatrix) |
 
 ### Inherited MEMO features
 
@@ -262,6 +339,9 @@ part def SafetyRelatedCharacteristic specializes MemoPart
 | `safetyImpact` | attribute | `String` | `1` | — | [`SafetyRelatedCharacteristic`](memo_risk.md#safetyrelatedcharacteristic) |
 | `normalUseRelevant` | attribute | `Boolean` | `1` | — | [`SafetyRelatedCharacteristic`](memo_risk.md#safetyrelatedcharacteristic) |
 | `faultConditionRelevant` | attribute | `Boolean` | `1` | — | [`SafetyRelatedCharacteristic`](memo_risk.md#safetyrelatedcharacteristic) |
+| `applicable` | attribute | `Boolean` | `0..1` | — | [`SafetyRelatedCharacteristic`](memo_risk.md#safetyrelatedcharacteristic) |
+| `response` | attribute | `String` | `0..1` | — | [`SafetyRelatedCharacteristic`](memo_risk.md#safetyrelatedcharacteristic) |
+| `limits` | attribute | `String` | `0..1` | — | [`SafetyRelatedCharacteristic`](memo_risk.md#safetyrelatedcharacteristic) |
 
 ### Inherited MEMO features
 
@@ -302,15 +382,11 @@ abstract item def RiskItem specializes MemoItem
 
 ### Inherited MEMO features
 
-??? info "Show 6 inherited features"
+??? info "Show 2 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `encoding` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `timestampRequired` | attribute | `Boolean` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
 
 
@@ -338,20 +414,18 @@ item def Hazard specializes RiskItem
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `hazardType` | attribute | [`HazardTypeKind`](../../core/enumerations/memo_enumerations.md#hazardtypekind) | `1` | — | [`Hazard`](memo_risk.md#hazard) |
+| `subcategory` | attribute | `String` | `0..1` | — | [`Hazard`](memo_risk.md#hazard) |
+| `energyOrAgent` | attribute | `String` | `0..1` | — | [`Hazard`](memo_risk.md#hazard) |
 | `severity` | attribute | [`SeverityKind`](../../core/enumerations/memo_enumerations.md#severitykind) | `1` | — | [`Hazard`](memo_risk.md#hazard) |
 | `foreseeable` | attribute | `Boolean` | `1` | — | [`Hazard`](memo_risk.md#hazard) |
 
 ### Inherited MEMO features
 
-??? info "Show 6 inherited features"
+??? info "Show 2 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `encoding` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `timestampRequired` | attribute | `Boolean` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
 
 
@@ -383,15 +457,11 @@ item def SequenceOfEvents specializes RiskItem
 
 ### Inherited MEMO features
 
-??? info "Show 6 inherited features"
+??? info "Show 2 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `encoding` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `timestampRequired` | attribute | `Boolean` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
 
 
@@ -419,19 +489,16 @@ item def HazardCause specializes RiskItem
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `causeSource` | attribute | [`CauseSourceKind`](../../core/enumerations/memo_enumerations.md#causesourcekind) | `1` | — | [`HazardCause`](memo_risk.md#hazardcause) |
+| `conditionType` | attribute | [`FaultConditionKind`](memo_risk.md#faultconditionkind) | `0..1` | — | [`HazardCause`](memo_risk.md#hazardcause) |
 | `contributingFactors` | attribute | `String` | `1` | — | [`HazardCause`](memo_risk.md#hazardcause) |
 
 ### Inherited MEMO features
 
-??? info "Show 6 inherited features"
+??? info "Show 2 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `encoding` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `timestampRequired` | attribute | `Boolean` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
 
 
@@ -460,19 +527,16 @@ item def HazardousSituation specializes RiskItem
 | --- | --- | --- | --- | --- | --- |
 | `exposedPersons` | attribute | `String` | `1` | — | [`HazardousSituation`](memo_risk.md#hazardoussituation) |
 | `operatingCondition` | attribute | `String` | `1` | — | [`HazardousSituation`](memo_risk.md#hazardoussituation) |
+| `clinicalPhase` | attribute | `String` | `0..1` | — | [`HazardousSituation`](memo_risk.md#hazardoussituation) |
 | `probabilityOfOccurrence` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations.md#probabilitykind) | `1` | — | [`HazardousSituation`](memo_risk.md#hazardoussituation) |
 
 ### Inherited MEMO features
 
-??? info "Show 6 inherited features"
+??? info "Show 2 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `encoding` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `timestampRequired` | attribute | `Boolean` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
 
 
@@ -499,21 +563,19 @@ item def Harm specializes RiskItem
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
+| `harmCategory` | attribute | `String` | `0..1` | — | [`Harm`](memo_risk.md#harm) |
 | `clinicalImpact` | attribute | `String` | `1` | — | [`Harm`](memo_risk.md#harm) |
 | `reversibility` | attribute | `String` | `1` | — | [`Harm`](memo_risk.md#harm) |
+| `interventionRequired` | attribute | `String` | `0..1` | — | [`Harm`](memo_risk.md#harm) |
 | `severity` | attribute | [`SeverityKind`](../../core/enumerations/memo_enumerations.md#severitykind) | `1` | — | [`Harm`](memo_risk.md#harm) |
 
 ### Inherited MEMO features
 
-??? info "Show 6 inherited features"
+??? info "Show 2 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `encoding` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `timestampRequired` | attribute | `Boolean` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
 
 
@@ -542,7 +604,11 @@ part def RiskControlMeasure specializes VerifiableElement
 | --- | --- | --- | --- | --- | --- |
 | `controlKind` | attribute | [`RiskControlKind`](../../core/enumerations/memo_enumerations.md#riskcontrolkind) | `1` | — | [`RiskControlMeasure`](memo_risk.md#riskcontrolmeasure) |
 | `implementationKind` | attribute | [`RiskControlImplementationKind`](../../core/enumerations/memo_enumerations.md#riskcontrolimplementationkind) | `1` | — | [`RiskControlMeasure`](memo_risk.md#riskcontrolmeasure) |
+| `priorityRationale` | attribute | `String` | `0..1` | — | [`RiskControlMeasure`](memo_risk.md#riskcontrolmeasure) |
 | `verificationStatus` | attribute | `String` | `1` | — | [`RiskControlMeasure`](memo_risk.md#riskcontrolmeasure) |
+| `implementationStatus` | attribute | `String` | `0..1` | — | [`RiskControlMeasure`](memo_risk.md#riskcontrolmeasure) |
+| `effectivenessStatus` | attribute | `String` | `0..1` | — | [`RiskControlMeasure`](memo_risk.md#riskcontrolmeasure) |
+| `introducesNewRisk` | attribute | `Boolean` | `0..1` | — | [`RiskControlMeasure`](memo_risk.md#riskcontrolmeasure) |
 
 ### Inherited MEMO features
 
@@ -978,7 +1044,7 @@ metadata def <estimatedFor> EstimatedForMetadata :> SemanticMetadata
 
 ## ReducedBy
 
-Typed relationship from `ResidualRisk` to `RiskControlMeasure`.
+Typed relationship from `Risk` to `RiskControlMeasure`.
 
 
 
@@ -998,7 +1064,10 @@ connection def ReducedBy :> MemoRelationship
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `residualRisk` | end | [`ResidualRisk`](memo_risk.md#residualrisk) | `1` | — | [`ReducedBy`](memo_risk.md#reducedby) |
+| `parameterChanged` | attribute | [`RiskControlEffectKind`](memo_risk.md#riskcontroleffectkind) | `0..1` | — | [`ReducedBy`](memo_risk.md#reducedby) |
+| `reductionAmount` | attribute | `String` | `0..1` | — | [`ReducedBy`](memo_risk.md#reducedby) |
+| `reductionRationale` | attribute | `String` | `0..1` | — | [`ReducedBy`](memo_risk.md#reducedby) |
+| `residualRisk` | end | [`Risk`](memo_risk.md#risk) | `1` | — | [`ReducedBy`](memo_risk.md#reducedby) |
 | `control` | end | [`RiskControlMeasure`](memo_risk.md#riskcontrolmeasure) | `1` | — | [`ReducedBy`](memo_risk.md#reducedby) |
 
 ### Inherited MEMO features
@@ -1108,7 +1177,7 @@ metadata def <evaluatedIn> EvaluatedInMetadata :> SemanticMetadata
 
 ## MitigationKind
 
-Controlled values for mitigation: `hazard`, `vulnerability`, `failureMode`, `cutSet`, `fmeaAction`.
+Controlled values for mitigation: `hazard`, `threat`, `vulnerability`, `failureMode`, `cutSet`, `fmeaAction`.
 
 
 
@@ -1125,6 +1194,7 @@ enum def MitigationKind
 ### Allowed values
 
 - `hazard`
+- `threat`
 - `vulnerability`
 - `failureMode`
 - `cutSet`
@@ -1136,7 +1206,7 @@ enum def MitigationKind
 
 ## Mitigates
 
-Typed relationship from `any element` to `RiskItem`.
+Typed relationship from `any element` to `any element`.
 
 
 
@@ -1159,7 +1229,7 @@ connection def Mitigates :> MemoRelationship
 | `isTrace` | attribute | `Boolean` | `1` | `true` | [`Mitigates`](memo_risk.md#mitigates) |
 | `mitigationKind` | attribute | [`MitigationKind`](memo_risk.md#mitigationkind) | `1` | — | [`Mitigates`](memo_risk.md#mitigates) |
 | `control` | end | `inferred by SysML` | `1` | — | [`Mitigates`](memo_risk.md#mitigates) |
-| `mitigatedElement` | end | [`RiskItem`](memo_risk.md#riskitem) | `1` | — | [`Mitigates`](memo_risk.md#mitigates) |
+| `mitigatedElement` | end | `inferred by SysML` | `1` | — | [`Mitigates`](memo_risk.md#mitigates) |
 
 ### Inherited MEMO features
 
@@ -1306,11 +1376,30 @@ Public namespace: `memo::assurance::safety_risk`. Declared packages: `memo_assur
             attribute affectedUseContext : String;
         }
 
+        // Fault condition under which a cause or failure mode occurs (IEC 60601-1 §4.7).
+        enum def FaultConditionKind {
+            enum normalUse;
+            enum singleFault;
+            enum multipleFaults;
+        }
+
+        // Which risk parameter a control reduces on a specific Risk (ISO 14971 §7.1).
+        enum def RiskControlEffectKind {
+            enum probability;
+            enum severity;
+            enum both;
+            enum none;
+        }
+
         part def Risk specializes RiskDriver {
             @MemoIdentity { :>> label = "Risk"; }
             attribute probabilityEstimate : ProbabilityKind;
             attribute severityEstimate : SeverityKind;
+            // Optional ISO 14971 Annex C split: P1 (situation occurs) and P2 (situation leads to harm).
+            attribute p1Estimate : ProbabilityKind[0..1];
+            attribute p2Estimate : ProbabilityKind[0..1];
             attribute riskLevel : CriticalityKind;
+            attribute riskZone : String[0..1];
             attribute acceptability : RiskAcceptabilityKind;
             attribute estimationBasis : String;
             attribute analysisContext : String;
@@ -1320,7 +1409,13 @@ Public namespace: `memo::assurance::safety_risk`. Declared packages: `memo_assur
                  * ResidualRisk part is for a model that evaluates it as an element of its own. */
             attribute residualProbabilityEstimate : ProbabilityKind[0..1];
             attribute residualSeverityEstimate : SeverityKind[0..1];
+            attribute residualRiskZone : String[0..1];
             attribute residualBenefitRiskRequired : Boolean[0..1];
+            attribute reducedAsFarAsPossible : Boolean[0..1];
+            attribute benefitOutweighsRisk : Boolean[0..1];
+            attribute discloseToUser : Boolean[0..1];
+            attribute disclosureLocation : String[0..1];
+            attribute applicableVersions : String[0..*];
         }
         part def ResidualRisk specializes Risk {
             @MemoIdentity { :>> label = "Residual risk"; }
@@ -1330,8 +1425,12 @@ Public namespace: `memo::assurance::safety_risk`. Declared packages: `memo_assur
             @MemoIdentity { :>> label = "Risk matrix"; }
             attribute probabilityScaleDefinition : String;
             attribute severityScaleDefinition : String;
+            attribute detectionScaleDefinition : String[0..1];
+            attribute scoringMethod : String[0..1];
             attribute riskLevelMapping : String;
             attribute acceptabilityThresholds : String;
+            attribute zoneActions : String[0..1];
+            attribute effectiveDate : String[0..1];
         }
         // A risk decomposes into the ISO 14971 chain below: a Hazard,
         // SequenceOfEvents, HazardousSituation and Harm are independent elements,
@@ -1347,6 +1446,10 @@ Public namespace: `memo::assurance::safety_risk`. Declared packages: `memo_assur
             attribute safetyImpact : String;
             attribute normalUseRelevant : Boolean;
             attribute faultConditionRelevant : Boolean;
+            // ISO/TR 24971 Annex A screening checklist fields.
+            attribute applicable : Boolean[0..1];
+            attribute response : String[0..1];
+            attribute limits : String[0..1];
         }
         // ─── Risk-element base ──────────────────────────────────────────
         // The common supertype of the item-based elements an ISO 14971 / FMEA /
@@ -1373,6 +1476,8 @@ Public namespace: `memo::assurance::safety_risk`. Declared packages: `memo_assur
         item def Hazard specializes RiskItem {
             @MemoIdentity { :>> label = "Hazard"; }
             attribute hazardType : HazardTypeKind;
+            attribute subcategory : String[0..1];
+            attribute energyOrAgent : String[0..1];
             attribute severity : SeverityKind;
             attribute foreseeable : Boolean;
         }
@@ -1387,26 +1492,36 @@ Public namespace: `memo::assurance::safety_risk`. Declared packages: `memo_assur
         item def HazardCause specializes RiskItem {
             @MemoIdentity { :>> label = "Hazard cause"; }
             attribute causeSource : CauseSourceKind;
+            attribute conditionType : FaultConditionKind[0..1];
             attribute contributingFactors : String;
         }
         item def HazardousSituation specializes RiskItem {
             @MemoIdentity { :>> label = "Hazardous situation"; }
             attribute exposedPersons : String;
             attribute operatingCondition : String;
+            attribute clinicalPhase : String[0..1];
             // ISO 14971 P1: probability that the hazardous situation occurs.
             attribute probabilityOfOccurrence : ProbabilityKind;
         }
         item def Harm specializes RiskItem {
             @MemoIdentity { :>> label = "Harm"; }
+            attribute harmCategory : String[0..1];
             attribute clinicalImpact : String;
             attribute reversibility : String;
+            attribute interventionRequired : String[0..1];
             attribute severity : SeverityKind;
         }
         part def RiskControlMeasure specializes VerifiableElement {
             @MemoIdentity { :>> label = "Risk control measure"; }
             attribute controlKind : RiskControlKind;
             attribute implementationKind : RiskControlImplementationKind;
+            attribute priorityRationale : String[0..1];
             attribute verificationStatus : String;
+            // ISO 14971 §7.2 separates implementation verification from effectiveness verification.
+            attribute implementationStatus : String[0..1];
+            attribute effectivenessStatus : String[0..1];
+            // ISO 14971 §7.5: explicit assessment of whether the control introduces a new risk.
+            attribute introducesNewRisk : Boolean[0..1];
         }
         part def Benefit specializes MemoPart {
             @MemoIdentity { :>> label = "Benefit"; }
@@ -1497,7 +1612,12 @@ Public namespace: `memo::assurance::safety_risk`. Declared packages: `memo_assur
         }
         connection def ReducedBy :> MemoRelationship {
             @MemoIdentity { :>> label = "Reduced by"; }
-            end residualRisk : ResidualRisk :>> source;
+            // Effect of this specific control on this specific risk (ISO 14971 §7.1):
+            // the same control may reduce one risk and leave another unchanged.
+            attribute parameterChanged : RiskControlEffectKind[0..1];
+            attribute reductionAmount : String[0..1];
+            attribute reductionRationale : String[0..1];
+            end residualRisk : Risk :>> source;
             end control : RiskControlMeasure :>> target;
         }
         abstract connection reducedByLinks : ReducedBy[*];
@@ -1524,6 +1644,7 @@ Public namespace: `memo::assurance::safety_risk`. Declared packages: `memo_assur
         // control/action; mitigatedElement is the hazard/vulnerability/failure/cut set.
         enum def MitigationKind {
             enum hazard;
+            enum threat;
             enum vulnerability;
             enum failureMode;
             enum cutSet;
@@ -1533,9 +1654,10 @@ Public namespace: `memo::assurance::safety_risk`. Declared packages: `memo_assur
             @MemoIdentity { :>> label = "Mitigates"; }
             attribute :>> isTrace = true;
             attribute mitigationKind : MitigationKind;
-            // Untyped: controls/hazards may be item defs (RiskControlMeasure, Hazard, …).
+            // Untyped: controls/hazards may be item defs (RiskControlMeasure, Hazard, …)
+            // or part-based threats (Threat specializes RiskDriver).
             end control :>> source;
-            end mitigatedElement : RiskItem :>> target;
+            end mitigatedElement :>> target;
         }
         abstract connection mitigatesLinks : Mitigates[*];
         metadata def <mitigates> MitigatesMetadata :> SemanticMetadata {

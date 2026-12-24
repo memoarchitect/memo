@@ -4,7 +4,7 @@
 >
 > **Three placement questions** (see [Implementation or Realization?](implementation-vs-realization.md)):
 > 1. *Is it part of the design you build or buy (code, runtime processes/threads, boards, sensors, cables, ports, interfaces)?* → **Implementation**.
-> 2. *Is it a built artifact, execution host, or binding saying what is packaged into what and where it runs (`BuildsInto`, `DeploysTo`, `DeployedOn`, `HostedBy`, `MemoryBinding`)?* → **Realization**.
+> 2. *Is it a built artifact, execution host, or binding saying what is packaged into what and where it runs (`BuildsInto`, `DeploysTo`, `DeployedOn`, `MemoryBinding`)?* → **Realization**.
 > 3. *Does it nest inside a software or hardware tree?* → **Implementation** (Realization places elements by allocation links).
 
 <!-- layer-element-overview:start -->
@@ -61,7 +61,7 @@ For the monitor, this distinguishes the source library from the versioned firmwa
 
 `ProcessingNode` (`:> PhysicalElement, AADL::Processor`) is an execution target (`CPU`, `GPU`, `microcontroller`, `FPGA`, `SoC`, `DSP`, `gateway`, `edgeDevice`, or `cloudServer`). Its role places it in Realization, even though it is also a physical thing through `PhysicalElement`. Operating systems, kernels, hypervisors, RTOS partitions, container runtimes, and containers are modeled as `RuntimeEnvironment` subtypes `DeployedOn` the node, and physical RAM/flash as `MemoryDevice`s rather than string attributes on the node.
 
-`HostedBy` describes physical hosting of the node by a `PhysicalAssembly`. It is not the software-deployment relation. A node mounted on a board and an image deployed to a node are separate links.
+A board physically contains its processing node. Nest the node in the board, or, when the two are declared apart, link them with `ContainsPart`, container first. Containment is not deployment: a node on a board and an image deployed to a node are separate facts.
 
 ```sysml
 package condition_monitor_deployment {
@@ -79,8 +79,8 @@ package condition_monitor_deployment {
         allocate evaluationModule to controllerImage;
     allocation : DeploysTo
         allocate controllerImage to executionNode;
-    allocation : HostedBy
-        allocate executionNode to controllerAssembly;
+    connection : ContainsPart
+        connect controllerAssembly to executionNode;
 }
 ```
 

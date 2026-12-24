@@ -34,6 +34,7 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | Definition | Description | SysML kind |
 | --- | --- | --- |
 | [`FunctionalRoot`](architecture/functional/functions/memo_functions.md#functionalroot) | Metadata marking the dependency from a system to its top-level system function. | `metadata def` |
+| [`InvokesFunctionMetadata`](architecture/functional/behavior/memo_behavior.md#invokesfunctionmetadata) | Invokes function metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`TransitionRecord`](architecture/functional/behavior/memo_behavior.md#transitionrecord) | Metadata recording an identifier and descriptive trigger, guard and effect information for a transition. | `metadata def` |
 
 
@@ -200,12 +201,12 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | --- | --- | --- |
 | [`BindsToInterfaceMetadata`](core/relationships/memo_relationships.md#bindstointerfacemetadata) | Binds to interface metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`CommentsOnMetadata`](core/annotations/memo_annotations.md#commentsonmetadata) | Comments on metadata definition specializing `SemanticMetadata`. | `metadata def` |
+| [`ContainsPartMetadata`](core/relationships/memo_relationships.md#containspartmetadata) | Contains part metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`CrossCuttingClassification`](core/dimensions/dimensions.md#crosscuttingclassification) | Cross cutting classification definition. | `metadata def` |
 | [`CrossesTrustBoundaryMetadata`](core/relationships/memo_relationships.md#crossestrustboundarymetadata) | Crosses trust boundary metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`DerivesCyberRequirementMetadata`](core/relationships/memo_relationships.md#derivescyberrequirementmetadata) | Derives cyber requirement metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`DerivesFromMetadata`](core/relationships/memo_relationships.md#derivesfrommetadata) | Derives from metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`ExternalSource`](core/semantics/semantics.md#externalsource) | An element imported from another system (a requirements tool, a PLM, a quality system, a test-result export). It annotates an element of ANY metaclass, because imported records span them: a requirement def is not a MemoPart.… | `metadata def` |
-| [`HostedByMetadata`](core/relationships/memo_relationships.md#hostedbymetadata) | Hosted by metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`ImportSource`](core/semantics/semantics.md#importsource) | Import source definition. | `metadata def` |
 | [`MemoDirectionWords`](core/common/memo_common.md#memodirectionwords) | Memo direction words definition. | `metadata def` |
 | [`MemoIdentity`](core/common/memo_common.md#memoidentity) | The metaclass-agnostic carrier for MEMO's identity fields. A `metadata def` annotates an element of ANY metaclass — restriction is opt-in through `annotatedElement`, and this one declares none.… | `metadata def` |
@@ -288,3 +289,15 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | [`ClinicalLeadsToNeedMetadata`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalleadstoneedmetadata) | The keyword `#clinicalLeadsToNeed` for a `ClinicalLeadsToNeed` connection. | `metadata def` |
 | [`ClinicalTargetsAnatomyMetadata`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltargetsanatomymetadata) | The keyword `#clinicalTargetsAnatomy` for a `ClinicalTargetsAnatomy` connection. | `metadata def` |
 | [`ClinicalTreatsIndicationMetadata`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltreatsindicationmetadata) | The keyword `#clinicalTreatsIndication` for a `ClinicalTreatsIndication` connection. | `metadata def` |
+
+
+
+### Risk analysis
+
+[Risk analysis guide](../ontology/extensions/risk-analysis.md)
+
+| Definition | Description | SysML kind |
+| --- | --- | --- |
+| [`RiskAnalysisCorrespondsToHarmMetadata`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysiscorrespondstoharmmetadata) | The user keyword for the harm correspondence. | `metadata def` |
+| [`RiskAnalysisIntroducesRiskMetadata`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysisintroducesriskmetadata) | The user keyword for a risk introduced by a control. | `metadata def` |
+| [`RiskAnalysisMapsAdverseEventMetadata`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysismapsadverseeventmetadata) | The user keyword for the adverse event mapping. | `metadata def` |

@@ -435,18 +435,18 @@ abstract item def DataItem specializes MemoItem
 | --- | --- | --- | --- | --- | --- |
 | `schemaIdentifier` | attribute | `String` | `1` | — | [`DataItem`](memo_software_structure.md#dataitem) |
 | `schemaVersion` | attribute | `String` | `1` | — | [`DataItem`](memo_software_structure.md#dataitem) |
+| `semantics` | attribute | `String` | `1` | — | [`DataItem`](memo_software_structure.md#dataitem) |
+| `unit` | attribute | `String` | `1` | — | [`DataItem`](memo_software_structure.md#dataitem) |
 | `encoding` | attribute | `String` | `1` | — | [`DataItem`](memo_software_structure.md#dataitem) |
 | `timestampRequired` | attribute | `Boolean` | `1` | — | [`DataItem`](memo_software_structure.md#dataitem) |
 
 ### Inherited MEMO features
 
-??? info "Show 4 inherited features"
+??? info "Show 2 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../../../core/common/memo_common.md#memoitem) |
 
 
@@ -978,8 +978,10 @@ Public namespace: `memo::architecture::implementation::software::structure`. Dec
             @MemoIdentity { :>> label = "Data item"; }
             attribute schemaIdentifier : String;
             attribute schemaVersion : String;
-            attribute :>> encoding : String;
-            attribute :>> timestampRequired : Boolean;
+            attribute semantics : String;
+            attribute unit : String;
+            attribute encoding : String;
+            attribute timestampRequired : Boolean;
         }
 
         // Which field of one DataItem holds which part of another: how data is

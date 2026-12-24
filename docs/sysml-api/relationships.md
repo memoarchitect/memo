@@ -34,6 +34,7 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 | --- | --- | --- |
 | [`FunctionalExchange`](architecture/functional/functions/memo_functions.md#functionalexchange) (abstract) | The abstract flow family carrying transfer kind, latency, staleness and integrity information. | `flow def` |
 | [`FunctionalTransfer`](architecture/functional/functions/memo_functions.md#functionaltransfer) | A concrete named flow connecting producing and consuming function parameters. | `flow def` |
+| [`InvokesFunction`](architecture/functional/behavior/memo_behavior.md#invokesfunction) | Typed relationship from `any element` to `MemoAction`. | `connection def` |
 
 
 ### Logical
@@ -138,9 +139,9 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 | [`IdentifiesHazard`](assurance/safety_risk/analysis/memo_fmea.md#identifieshazard) | Typed relationship from `HAZOPDeviation` to `Hazard`. | `connection def` |
 | [`InputToGate`](assurance/safety_risk/analysis/memo_fmea.md#inputtogate) | Typed relationship from `FaultTreeNode` to `FaultTreeNode`. | `connection def` |
 | [`LeadsToHarm`](assurance/safety_risk/memo_risk.md#leadstoharm) | The final ISO 14971 chain edge. P2 is the conditional probability that the hazardous situation results in the harm. | `connection def` |
-| [`Mitigates`](assurance/safety_risk/memo_risk.md#mitigates) | Typed relationship from `any element` to `RiskItem`. | `connection def` |
+| [`Mitigates`](assurance/safety_risk/memo_risk.md#mitigates) | Typed relationship from `any element` to `any element`. | `connection def` |
 | [`ProducesEvent`](assurance/safety_risk/analysis/memo_fmea.md#producesevent) | Typed relationship from `FaultTreeNode` to `FaultTreeNode`. | `connection def` |
-| [`ReducedBy`](assurance/safety_risk/memo_risk.md#reducedby) | Typed relationship from `ResidualRisk` to `RiskControlMeasure`. | `connection def` |
+| [`ReducedBy`](assurance/safety_risk/memo_risk.md#reducedby) | Typed relationship from `Risk` to `RiskControlMeasure`. | `connection def` |
 | [`TracesRisk`](assurance/safety_risk/memo_risk.md#tracesrisk) | Typed relationship from `RiskItem` to `RiskItem`. | `connection def` |
 | [`WeighedAgainst`](assurance/safety_risk/memo_risk.md#weighedagainst) | Typed relationship from `Benefit` to `Risk`. | `connection def` |
 
@@ -202,10 +203,10 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 | --- | --- | --- |
 | [`BindsToInterface`](core/relationships/memo_relationships.md#bindstointerface) | Typed relationship from `any element` to `any element`. | `connection def` |
 | [`CommentsOn`](core/annotations/memo_annotations.md#commentson) | Replies form a thread through the ordinary Composes relation (parent comment → reply), so CR-ONT-001's acyclicity invariant already covers comment threads and no thread-specific relation is needed.… | `connection def` |
+| [`ContainsPart`](core/relationships/memo_relationships.md#containspart) | Explicit containment between parts when native SysML nesting (`composes`) is not used — e.g., a physical board or enclosure containing a processing node, or an isolation boundary / fault containment region enclosing parts.… | `connection def` |
 | [`CrossesTrustBoundary`](core/relationships/memo_relationships.md#crossestrustboundary) | Typed relationship from `any element` to `any element`. | `connection def` |
 | [`DerivesCyberRequirement`](core/relationships/memo_relationships.md#derivescyberrequirement) | Precedence is native `succession` (`first a then b;`). | `connection def` |
 | [`DerivesFrom`](core/relationships/memo_relationships.md#derivesfrom) | Typed relationship from `any element` to `MemoRequirementElement`. | `connection def` |
-| [`HostedBy`](core/relationships/memo_relationships.md#hostedby) | Typed relationship from `MemoPart` to `MemoPart`. | `allocation def` |
 | [`Interface`](core/common/memo_common.md#interface) (abstract) | The common contract of an interface, whatever layer it is on: what crosses, which way, under what timing, and how much it matters to safety and security. Concrete layers specialize it as LogicalInterface, SoftwareInterface, or PhysicalInterface. | `interface def` |
 | [`MemoInterface`](core/common/memo_common.md#memointerface) (abstract) | Interaction-contract foundation for interface definitions between ports. | `interface def` |
 | [`MemoRelationship`](core/relationships/memo_relationships.md#memorelationship) (abstract) | Typed relationship for memo relationship. | `connection def` |
@@ -266,3 +267,15 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 | [`ClinicalLeadsToNeed`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalleadstoneed) | Connects a challenge or an opportunity to a need that answers it. | `connection def` |
 | [`ClinicalTargetsAnatomy`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltargetsanatomy) | Links a procedure to the anatomy it treats. It is written as the procedure's `targetAnatomy`. | `connection def` |
 | [`ClinicalTreatsIndication`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltreatsindication) | Links a procedure to an indication it treats. It is written as the procedure's `indications`. | `connection def` |
+
+
+
+### Risk analysis
+
+[Risk analysis guide](../ontology/extensions/risk-analysis.md)
+
+| Definition | Description | SysML kind |
+| --- | --- | --- |
+| [`RiskAnalysisCorrespondsToHarm`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysiscorrespondstoharm) | Connects an adverse event to the matching harm in the risk library. | `connection def` |
+| [`RiskAnalysisIntroducesRisk`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysisintroducesrisk) | Connects a risk control measure to a new risk that it introduces. | `connection def` |
+| [`RiskAnalysisMapsAdverseEvent`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysismapsadverseevent) | Connects an adverse event to the product risk it bears on. | `connection def` |

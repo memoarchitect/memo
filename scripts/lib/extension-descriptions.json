@@ -55,5 +55,17 @@
   "ClinicalTargetsAnatomyMetadata": "The keyword `#clinicalTargetsAnatomy` for a `ClinicalTargetsAnatomy` connection.",
   "ClinicalHasWorkflowMetadata": "The keyword `#clinicalHasWorkflow` for a `ClinicalHasWorkflow` connection.",
   "ClinicalChecksEndpointMetadata": "The keyword `#clinicalChecksEndpoint` for a `ClinicalChecksEndpoint` connection.",
-  "ClinicalLeadsToNeedMetadata": "The keyword `#clinicalLeadsToNeed` for a `ClinicalLeadsToNeed` connection."
+  "ClinicalLeadsToNeedMetadata": "The keyword `#clinicalLeadsToNeed` for a `ClinicalLeadsToNeed` connection.",
+  "RiskAnalysisEssentialPerformance": "An assessment of whether losing or degrading a clinical function results in unacceptable risk.",
+  "RiskAnalysisAdverseEvent": "A clinical adverse event with its relatedness, severity, probability and evidence source.",
+  "RiskAnalysisClinicalStudyHazard": "A hazard of a clinical investigation, with the study control and the difference from the commercial configuration.",
+  "RiskAnalysisPostMarketSignal": "A post-market feedback signal that compares an observed rating with the estimated one.",
+  "RiskAnalysisMapsAdverseEvent": "Connects an adverse event to the product risk it bears on.",
+  "RiskAnalysisMapsAdverseEventMetadata": "The user keyword for the adverse event mapping.",
+  "RiskAnalysisCorrespondsToHarm": "Connects an adverse event to the matching harm in the risk library.",
+  "RiskAnalysisCorrespondsToHarmMetadata": "The user keyword for the harm correspondence.",
+  "RiskAnalysisIntroducesRisk": "Connects a risk control measure to a new risk that it introduces.",
+  "RiskAnalysisIntroducesRiskMetadata": "The user keyword for a risk introduced by a control.",
+  "RiskAnalysisRelatednessKind": "What an adverse event is related to: the device, the procedure, both or unknown.",
+  "RiskAnalysisSignalSourceKind": "Where a post-market signal comes from, such as a clinical study, a complaint or field service."
 }

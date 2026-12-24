@@ -327,7 +327,7 @@ export const LAYER_FIGURES = [
     colWidth: 370,
     steps: [
       {
-        title: 'The deployment chain: a module builds into a unit, the unit deploys to a node, the node is hosted by its board',
+        title: 'The deployment chain: a module builds into a unit, the unit deploys to a node, the board contains the node',
         nodes: [
           { id: 'sm', name: 'spo2Item', type: 'SoftwareModule', col: 0, row: 1 },
           { id: 'sdu', name: 'firmwareImage', type: 'SoftwareDeploymentUnit', col: 1, row: 1 },
@@ -337,7 +337,7 @@ export const LAYER_FIGURES = [
         edges: [
           { from: 'sm', to: 'sdu', rel: 'BuildsInto' },
           { from: 'sdu', to: 'pn', rel: 'DeploysTo' },
-          { from: 'pn', to: 'board', rel: 'HostedBy' },
+          { from: 'board', to: 'pn', rel: 'ContainsPart' },
         ],
       },
       {

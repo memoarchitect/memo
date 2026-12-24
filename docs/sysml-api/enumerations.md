@@ -20,6 +20,17 @@ SysML `enum def` declarations in the base ontology and optional extensions.
 | [`UseCaseKind`](architecture/operational/use_cases/memo_use_cases.md#usecasekind) | Controlled values for use case: `care`, `service`, `manufacturing`, `development`. | `enum def` |
 
 
+### Functional
+
+[Functional guide](../ontology/functional.md)
+
+| Definition | Description | SysML kind |
+| --- | --- | --- |
+| [`BehaviorTreeControlKind`](architecture/functional/behavior/memo_behavior.md#behaviortreecontrolkind) | Controlled values for behavior tree control: `sequence`, `reactiveSequence`, `sequenceWithMemory`, `fallback`, `reactiveFallback`, `parallelNode`, `parallelAll`, `ifThenElse`, `whileDoElse`, `switchNode`. | `enum def` |
+| [`BehaviorTreeDecoratorKind`](architecture/functional/behavior/memo_behavior.md#behaviortreedecoratorkind) | Controlled values for behavior tree decorator: `inverter`, `forceSuccess`, `forceFailure`, `repeat`, `retryUntilSuccessful`, `keepRunningUntilFailure`, `timeout`, `delay`, `runOnce`, `precondition`, `scriptCondition`, `consumeQueue`, `loopNode`. | `enum def` |
+| [`BehaviorTreeNodeStatusKind`](architecture/functional/behavior/memo_behavior.md#behaviortreenodestatuskind) | Controlled values for behavior tree node status: `idle`, `running`, `success`, `failure`, `skipped`. | `enum def` |
+| [`BehaviorTreePortDirectionKind`](architecture/functional/behavior/memo_behavior.md#behaviortreeportdirectionkind) | Controlled values for behavior tree port direction: `input`, `output`, `inOut`. | `enum def` |
+
 
 ### Logical
 
@@ -82,7 +93,10 @@ SysML `enum def` declarations in the base ontology and optional extensions.
 | Definition | Description | SysML kind |
 | --- | --- | --- |
 | [`CauseKind`](assurance/safety_risk/analysis/memo_fmea.md#causekind) | Controlled values for cause: `failureCausesEffect`, `failureCausedBy`, `contributesToHazard`, `leadsToHazard`, `originatesFrom`, `useErrorLeadsToHazard`. | `enum def` |
-| [`MitigationKind`](assurance/safety_risk/memo_risk.md#mitigationkind) | Controlled values for mitigation: `hazard`, `vulnerability`, `failureMode`, `cutSet`, `fmeaAction`. | `enum def` |
+| [`FaultConditionKind`](assurance/safety_risk/memo_risk.md#faultconditionkind) | Fault condition under which a cause or failure mode occurs (IEC 60601-1 §4.7). | `enum def` |
+| [`MitigationKind`](assurance/safety_risk/memo_risk.md#mitigationkind) | Controlled values for mitigation: `hazard`, `threat`, `vulnerability`, `failureMode`, `cutSet`, `fmeaAction`. | `enum def` |
+| [`RiskControlEffectKind`](assurance/safety_risk/memo_risk.md#riskcontroleffectkind) | Controlled values for risk control effect: `probability`, `severity`, `both`, `none`. | `enum def` |
+| [`SoftwareFailureCategoryKind`](assurance/safety_risk/analysis/memo_fmea.md#softwarefailurecategorykind) | Controlled values for software failure category: `data`, `exceptionHandling`, `algorithm`, `logic`, `comparison`, `sequencingAndTiming`, `memoryAndResources`, `interfaceAndMessages`, `functionality`, `userInterface`, `configurationAndUpdate`, `security`. | `enum def` |
 
 
 ### Cybersecurity
@@ -251,3 +265,17 @@ SysML `enum def` declarations in the base ontology and optional extensions.
 | Definition | Description | SysML kind |
 | --- | --- | --- |
 | [`RosDurabilityKind`](middleware/ros/memo_middleware_ros.md#rosdurabilitykind) | ROS durability values: volatile or transientLocal. | `enum def` |
+
+
+
+
+## Extensions
+
+### Risk analysis
+
+[Risk analysis guide](../ontology/extensions/risk-analysis.md)
+
+| Definition | Description | SysML kind |
+| --- | --- | --- |
+| [`RiskAnalysisRelatednessKind`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysisrelatednesskind) | What an adverse event is related to: the device, the procedure, both or unknown. | `enum def` |
+| [`RiskAnalysisSignalSourceKind`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysissignalsourcekind) | Where a post-market signal comes from, such as a clinical study, a complaint or field service. | `enum def` |

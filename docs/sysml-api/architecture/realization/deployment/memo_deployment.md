@@ -1138,10 +1138,9 @@ Public namespace: `memo::architecture::realization::deployment`. Declared packag
     // unit deployed nowhere and a module built into nothing; nothing checks that a node can
     // run what is deployed to it.
     //
-    // `HostedBy` is NOT part of that chain. It is `processingNode : ProcessingNode
-    // -> hostAssembly : PhysicalAssembly`: physical hosting of a node by the
-    // assembly it is mounted in, running the other way and between different
-    // things. Software reaches a node through DeploysTo.
+    // Physical containment of a node in a board or enclosure uses native nesting
+    // (`composes`) or `Contains`. Software reaches a node or runtime through
+    // `DeploysTo` / `DeployedOn`.
     package memo_architecture_realization_deployment {
         private import memo_core_stdlib_quantities::*;
         private import Metaobjects::SemanticMetadata;
@@ -1269,7 +1268,7 @@ Public namespace: `memo::architecture::realization::deployment`. Declared packag
         // physical part, CR-ONT-078); the two are joined by an allocation, as the language
         // joins structures across domains (SysML-textual-bnf.kebnf:792-801, AllocationDefinition and AllocationUsage) and as SYSMOD
         // does with its `logical2product` allocation, logical architecture to product
-        // architecture, logical as the source. The target is any part, as HostedBy's ends are:
+        // architecture, logical as the source. The target is any part:
         // a hardware assembly and a software system are both MemoParts.
         allocation def RealizedBy :> MemoRelationship, Allocations::Allocation {
             @MemoIdentity { :>> label = "Realized by"; }

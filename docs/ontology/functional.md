@@ -38,6 +38,18 @@
 | [`ModeConfiguration`](#modeconfiguration) | A selectable configuration referring to its active mode state. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#modeconfiguration) |
 | [`TransitionRecord`](#transitionrecord) | Metadata recording an identifier and descriptive trigger, guard and effect information for a transition. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#transitionrecord) |
 
+### Behavior trees
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`BehaviorTree`](#behaviortree) | A tree of control, decorator, action and condition nodes, run at a stated tick rate. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#behaviortree) |
+| [`BehaviorTreeNode`](#behaviortreenode) | The abstract node family, with a registration name and the last tick status. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#behaviortreenode) |
+| [`BehaviorTreeControlNode`](#behaviortreecontrolnode) | A node that decides the order of its children, such as a sequence or a fallback. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#behaviortreecontrolnode) |
+| [`BehaviorTreeDecoratorNode`](#behaviortreedecoratornode) | A node that changes the result or the repetition of one child. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#behaviortreedecoratornode) |
+| [`BehaviorTreeActionNode`](#behaviortreeactionnode) | A leaf node that does work and invokes a function. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#behaviortreeactionnode) |
+| [`BehaviorTreeConditionNode`](#behaviortreeconditionnode) | A leaf node that checks a condition. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#behaviortreeconditionnode) |
+| [`BehaviorTreeSubTree`](#behaviortreesubtree) | A node that runs another behavior tree. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#behaviortreesubtree) |
+
 ### Behavioral and timing requirements
 
 | Element | Description | Declaration |

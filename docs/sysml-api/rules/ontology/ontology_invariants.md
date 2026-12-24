@@ -2151,8 +2151,8 @@ constraint def ExecutionPlatformPlacedRule :> MemoConsistencyRule
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"MemoPart"` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
 | `subjectCondition` | attribute | `inferred by SysML` | `1` | `"conformsTo(ProcessingNode) or conformsTo(MemoryDevice) or conformsTo(RuntimeEnvironment)"` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A processing node or memory device is part of a physical element or hosted by one (except a cloud server); a runtime environment is deployed on a processing node or another runtime environment via DeployedOn. One that is neither is execution platform the product never says where it runs."` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"isDefinition == 'true' or construct != 'part' or (conformsTo(RuntimeEnvironment) and downstream(deployedOn)->exists(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))) or ((conformsTo(ProcessingNode) or conformsTo(MemoryDevice)) and (attributes.nodeKind == 'ProcessingNodeKind::cloudServer' or upstream(composes)->exists(conformsTo(PhysicalElement)) or downstream(hostedBy)->exists(conformsTo(PhysicalElement))))"` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A processing node or memory device is part of a physical element or contained by one (except a cloud server); a runtime environment is deployed on a processing node or another runtime environment via DeployedOn. One that is neither is execution platform the product never says where it runs."` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"isDefinition == 'true' or construct != 'part' or (conformsTo(RuntimeEnvironment) and downstream(deployedOn)->exists(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))) or ((conformsTo(ProcessingNode) or conformsTo(MemoryDevice)) and (attributes.nodeKind == 'ProcessingNodeKind::cloudServer' or upstream(composes)->exists(conformsTo(PhysicalElement)) or upstream(containsPart)->exists(conformsTo(PhysicalElement))))"` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
 | `fix` | attribute | `inferred by SysML` | `1` | `RuleFixKind::allocateTo` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
 
 ### Inherited MEMO features
@@ -2192,8 +2192,8 @@ constraint def LogicalContainsLogicalRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`LogicalContainsLogicalRule`](ontology_invariants.md#logicalcontainslogicalrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"LogicalComponent"` | [`LogicalContainsLogicalRule`](ontology_invariants.md#logicalcontainslogicalrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`LogicalContainsLogicalRule`](ontology_invariants.md#logicalcontainslogicalrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"The logical hierarchy decomposes into logical components. A logical component containing a software module or a physical part is realization — the implementation element refines the logical one, it is not part of it."` | [`LogicalContainsLogicalRule`](ontology_invariants.md#logicalcontainslogicalrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"downstream(composes)->forAll(construct == 'port' or construct == 'package' or conformsTo(LogicalComponent))"` | [`LogicalContainsLogicalRule`](ontology_invariants.md#logicalcontainslogicalrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"The logical hierarchy decomposes into logical components, their states and behavior trees, and isolation or fault-containment boundaries. A logical component containing a software module or a physical part is realization — the implementation element refines the logical one, it is not part of it."` | [`LogicalContainsLogicalRule`](ontology_invariants.md#logicalcontainslogicalrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"downstream(composes)->forAll(construct == 'port' or construct == 'package' or construct == 'state' or conformsTo(LogicalComponent) or conformsTo(BehaviorTree) or conformsTo(BehaviorTreeNode) or conformsTo(IsolationBoundary) or conformsTo(FaultContainmentRegion))"` | [`LogicalContainsLogicalRule`](ontology_invariants.md#logicalcontainslogicalrule) |
 
 ### Inherited MEMO features
 
@@ -4533,8 +4533,8 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute appliesTo = "MemoPart";
             attribute subjectCondition = "conformsTo(ProcessingNode) or conformsTo(MemoryDevice) or conformsTo(RuntimeEnvironment)";
             attribute severity = RuleSeverityKind::warning;
-            attribute rationaleText = "A processing node or memory device is part of a physical element or hosted by one (except a cloud server); a runtime environment is deployed on a processing node or another runtime environment via DeployedOn. One that is neither is execution platform the product never says where it runs.";
-            attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or (conformsTo(RuntimeEnvironment) and downstream(deployedOn)->exists(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))) or ((conformsTo(ProcessingNode) or conformsTo(MemoryDevice)) and (attributes.nodeKind == 'ProcessingNodeKind::cloudServer' or upstream(composes)->exists(conformsTo(PhysicalElement)) or downstream(hostedBy)->exists(conformsTo(PhysicalElement))))";
+            attribute rationaleText = "A processing node or memory device is part of a physical element or contained by one (except a cloud server); a runtime environment is deployed on a processing node or another runtime environment via DeployedOn. One that is neither is execution platform the product never says where it runs.";
+            attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or (conformsTo(RuntimeEnvironment) and downstream(deployedOn)->exists(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))) or ((conformsTo(ProcessingNode) or conformsTo(MemoryDevice)) and (attributes.nodeKind == 'ProcessingNodeKind::cloudServer' or upstream(composes)->exists(conformsTo(PhysicalElement)) or upstream(containsPart)->exists(conformsTo(PhysicalElement))))";
             attribute fix = RuleFixKind::allocateTo;
             constraint { true }
         }
@@ -4545,8 +4545,8 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "LogicalComponent";
             attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "The logical hierarchy decomposes into logical components. A logical component containing a software module or a physical part is realization — the implementation element refines the logical one, it is not part of it.";
-            attribute predicateExpression = "downstream(composes)->forAll(construct == 'port' or construct == 'package' or conformsTo(LogicalComponent))";
+            attribute rationaleText = "The logical hierarchy decomposes into logical components, their states and behavior trees, and isolation or fault-containment boundaries. A logical component containing a software module or a physical part is realization — the implementation element refines the logical one, it is not part of it.";
+            attribute predicateExpression = "downstream(composes)->forAll(construct == 'port' or construct == 'package' or construct == 'state' or conformsTo(LogicalComponent) or conformsTo(BehaviorTree) or conformsTo(BehaviorTreeNode) or conformsTo(IsolationBoundary) or conformsTo(FaultContainmentRegion))";
             constraint { true }
         }
         constraint def PhysicalContainsPhysicalRule :> MemoConsistencyRule {

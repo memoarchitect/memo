@@ -32,7 +32,7 @@ for (const { name, flags } of rulesCompilers) {
     describe(`Glossary & abbreviations ontology, through ${name}`, () => {
         it('compiles GlossaryTerm and Abbreviation cleanly with zero errors', () => {
             const report = validateWithFixture('fixture_glossary', FIXTURE, flags);
-            expect(report.summary?.errors ?? 0).toBe(0);
+            expect(report.summary.errors).toBe(0);
         }, 240_000);
     });
 }

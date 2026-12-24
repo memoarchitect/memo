@@ -10,6 +10,7 @@ Use an extension when you need its additional fields or relationships. You can m
 | --- | --- | --- | --- |
 | [Clinical](clinical.md) | Operational | A procedure workflow with a clinical objective, anesthesia requirement and procedure code. | Anatomy |
 | [Anatomy](anatomy.md) | Operational targets | An abstract anatomy vocabulary, selectors and a supplied selection preset for project anatomy libraries. | None |
+| [Risk analysis](risk-analysis.md) | Safety and risk | Essential performance assessments, clinical adverse events, clinical study hazards and post-market signals. | None |
 
 For publish/subscribe topics and ROS 2 robotics stacks, see the opt-in [Messaging](../middleware/messaging.md) and [ROS 2](../middleware/ros.md) packages inside the ontology (`src/middleware/`).
 
