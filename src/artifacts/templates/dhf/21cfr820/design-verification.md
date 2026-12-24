@@ -3,7 +3,7 @@ id: design-verification
 title: Design Verification Records
 category: Verification & Validation
 standard: 21 CFR Part 820
-clauses: ["820.30(f)"]
+clauses: ["820.10(c)", "ISO 13485:2016 §7.3.6"]
 required_for: ["FDA_510k", "FDA_PMA"]
 ---
 
@@ -13,7 +13,7 @@ required_for: ["FDA_510k", "FDA_PMA"]
 
 ## 1. Purpose
 
-Documents design verification that design outputs meet design inputs for **{{project.product}}** per 21 CFR 820.30(f).
+Documents design verification that design outputs meet design inputs for **{{project.product}}** per 21 CFR 820.10(c) and ISO 13485:2016 §7.3.6.
 
 ---
 

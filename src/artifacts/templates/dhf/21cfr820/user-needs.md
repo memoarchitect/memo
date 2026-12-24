@@ -3,7 +3,7 @@ id: user-needs
 title: User Needs Document
 category: Needs & Requirements
 standard: 21 CFR Part 820
-clauses: ["820.30(c)"]
+clauses: ["820.10(c)", "ISO 13485:2016 §7.3.3"]
 required_for: ["FDA_510k", "FDA_PMA"]
 ---
 
@@ -15,7 +15,7 @@ required_for: ["FDA_510k", "FDA_PMA"]
 
 ## 1. Purpose
 
-This document captures user needs for **{{project.product}}** per 21 CFR 820.30(c) Design Input requirements. User needs represent the intended purpose of the device as stated by customers and intended users.
+This document captures user needs for **{{project.product}}** per 21 CFR 820.10(c) and ISO 13485:2016 §7.3.3 Design Input requirements. User needs represent the intended purpose of the device as stated by customers and intended users.
 
 ---
 
@@ -69,7 +69,7 @@ Regulatory and standards requirements applicable to **{{project.product}}**:
 
 | Standard | Applicability | Notes |
 | --- | --- | --- |
-| 21 CFR Part 820 | Quality System Regulation | |
+| 21 CFR Part 820 | Quality Management System Regulation | |
 | IEC 62304 | Software lifecycle | If Class B/C SW |
 | ISO 14971 | Risk management | |
 

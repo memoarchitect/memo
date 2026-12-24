@@ -3,7 +3,7 @@ id: design-validation
 title: Design Validation Records
 category: Verification & Validation
 standard: 21 CFR Part 820
-clauses: ["820.30(g)"]
+clauses: ["820.10(c)", "ISO 13485:2016 §7.3.7"]
 required_for: ["FDA_510k", "FDA_PMA"]
 ---
 
@@ -13,7 +13,7 @@ required_for: ["FDA_510k", "FDA_PMA"]
 
 ## 1. Purpose
 
-Documents design validation confirming the device meets user needs and intended use for **{{project.product}}** per 21 CFR 820.30(g).
+Documents design validation confirming the device meets user needs and intended use for **{{project.product}}** per 21 CFR 820.10(c) and ISO 13485:2016 §7.3.7.
 
 ---
 

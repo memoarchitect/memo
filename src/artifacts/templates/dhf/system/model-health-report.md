@@ -3,7 +3,7 @@ id: model-health-report
 title: Model Health and Completeness Report
 category: Reports & Studies
 standard: ISO 13485:2016
-clauses: ["4.2.4", "7.3.5", "7.3.10", "21 CFR 820.10(c)"]
+clauses: ["4.2.4", "7.3.5", "7.3.10", "21 CFR Part 820 §820.10(c)"]
 required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]
 ---
 

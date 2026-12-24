@@ -3,7 +3,7 @@ id: icd-interface
 title: System-to-System / Inter-Component Interface Control Document
 category: Architecture & Design
 standard: ISO/IEC/IEEE 42010:2022
-clauses: ["5", "6", "IEC 60601-1:2005+AMD1:2012+AMD2:2020 §16", "IEC 62304:2006+AMD1:2015 §5.3.2", "21 CFR 820.10(c)", "ISO 13485:2016 §7.3.4"]
+clauses: ["5", "6", "IEC 60601-1:2005+AMD1:2012+AMD2:2020 §16", "IEC 62304:2006+AMD1:2015 §5.3.2", "21 CFR Part 820 §820.10(c)", "ISO 13485:2016 §7.3.4"]
 required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]
 ---
 

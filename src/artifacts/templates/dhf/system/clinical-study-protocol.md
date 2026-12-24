@@ -3,7 +3,7 @@ id: clinical-study-protocol
 title: Clinical Study Protocol (Clinical Investigation Plan)
 category: Reports & Studies
 standard: ISO 14155:2026
-clauses: ["6", "7", "21 CFR Part 812", "EU MDR Annex XV"]
+clauses: ["6", "7"]
 required_for: ["FDA_PMA", "CE", "MDR"]
 ---
 

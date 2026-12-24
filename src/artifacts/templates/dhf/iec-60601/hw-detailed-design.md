@@ -3,7 +3,7 @@ id: hw-detailed-design
 title: Hardware Component and Sub-system Design Specification
 category: Architecture & Design
 standard: IEC 60601-1:2005+AMD1:2012+AMD2:2020
-clauses: ["8", "9", "11", "15", "IEC 60601-1-2:2014+AMD1:2020 §7", "IEC 60601-1-2:2014+AMD1:2020 §8", "21 CFR 820.10(c)", "ISO 13485:2016 §7.3.4"]
+clauses: ["8", "9", "11", "15", "IEC 60601-1-2:2014+AMD1:2020 §7", "IEC 60601-1-2:2014+AMD1:2020 §8", "21 CFR Part 820 §820.10(c)", "ISO 13485:2016 §7.3.4"]
 required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]
 ---
 

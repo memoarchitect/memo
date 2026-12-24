@@ -3,7 +3,7 @@ id: detailed-design
 title: Software Component and Sub-system Design Specification
 category: Architecture & Design
 standard: IEC 62304:2006+AMD1:2015
-clauses: ["5.4", "5.4.1", "5.4.2", "5.4.3", "5.4.4", "21 CFR 820.10(c)", "ISO 13485:2016 §7.3.4"]
+clauses: ["5.4", "5.4.1", "5.4.2", "5.4.3", "5.4.4", "21 CFR Part 820 §820.10(c)", "ISO 13485:2016 §7.3.4"]
 required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]
 ---
 

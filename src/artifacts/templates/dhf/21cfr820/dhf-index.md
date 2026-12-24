@@ -3,7 +3,7 @@ id: dhf-index
 title: Design History File Index
 category: Regulatory & Compliance
 standard: 21 CFR Part 820
-clauses: ["820.30(j)", "ISO 13485:2016 §4.2.4"]
+clauses: ["820.10(c)", "ISO 13485:2016 §7.3.10", "ISO 13485:2016 §4.2.4"]
 required_for: ["FDA_510k", "FDA_PMA", "CE", "MDR"]
 ---
 
@@ -15,7 +15,7 @@ required_for: ["FDA_510k", "FDA_PMA", "CE", "MDR"]
 
 ## 1. Purpose
 
-This Design History File (DHF) Index serves as the master index for all design and development records for **{{project.product}}** per 21 CFR 820.30(j).
+This Design History File (DHF) Index serves as the master index for all design and development records for **{{project.product}}** per 21 CFR 820.10(c) and ISO 13485:2016 §7.3.10.
 
 ---
 
@@ -48,12 +48,12 @@ Key characteristics of **{{project.product}}**, drawn from the model:
 
 | Document | Standard | Status |
 | --- | --- | --- |
-| User Needs | 21 CFR 820.30(c) | |
-| Design Input Plan | 21 CFR 820.30(c) | |
-| Design Output Plan | 21 CFR 820.30(d) | |
-| V&V Plan | 21 CFR 820.30(f-g) | |
-| V&V Report | 21 CFR 820.30(f-g) | |
-| Design Transfer Plan | 21 CFR 820.30(h) | |
+| User Needs | ISO 13485:2016 §7.3.3 | |
+| Design Input Plan | ISO 13485:2016 §7.3.3 | |
+| Design Output Plan | ISO 13485:2016 §7.3.4 | |
+| V&V Plan | ISO 13485:2016 §7.3.6-7.3.7 | |
+| V&V Report | ISO 13485:2016 §7.3.6-7.3.7 | |
+| Design Transfer Plan | ISO 13485:2016 §7.3.8 | |
 
 ### Software Documentation
 

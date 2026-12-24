@@ -36,7 +36,7 @@ export interface StandardClauseInfo {
      * library content that a consuming project's element index does not hold.
      */
     id?: string;
-    /** The number a document cites, e.g. "5.2.2", "820.30(c)", "V.A" */
+    /** The number a document cites, e.g. "5.2.2", "820.10(c)", "V.A" */
     clauseNumber: string;
     /** MEMO-authored scope phrase. Absent when MEMO has no verified reading. */
     title?: string;

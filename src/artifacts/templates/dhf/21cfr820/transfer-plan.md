@@ -3,7 +3,7 @@ id: transfer-plan
 title: Design Transfer Plan
 category: Project Management & Planning
 standard: 21 CFR Part 820
-clauses: ["820.30(h)"]
+clauses: ["820.10(c)", "ISO 13485:2016 §7.3.8"]
 required_for: ["FDA_510k", "FDA_PMA"]
 ---
 
@@ -13,7 +13,7 @@ required_for: ["FDA_510k", "FDA_PMA"]
 
 ## 1. Purpose
 
-Defines design transfer activities for **{{project.product}}** per 21 CFR 820.30(h), ensuring device design is correctly translated to production specifications.
+Defines design transfer activities for **{{project.product}}** per 21 CFR 820.10(c) and ISO 13485:2016 §7.3.8, ensuring device design is correctly translated to production specifications.
 
 ---
 

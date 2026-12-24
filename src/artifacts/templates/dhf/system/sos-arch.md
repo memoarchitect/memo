@@ -3,7 +3,7 @@ id: sos-arch
 title: System-of-Systems Architecture Description
 category: Architecture & Design
 standard: ISO/IEC/IEEE 42010:2022
-clauses: ["5", "6", "21 CFR 820.10(c)", "ISO 13485:2016 §7.3.4", "EU MDR Annex II §1.1"]
+clauses: ["5", "6", "21 CFR Part 820 §820.10(c)", "ISO 13485:2016 §7.3.4"]
 required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]
 ---
 

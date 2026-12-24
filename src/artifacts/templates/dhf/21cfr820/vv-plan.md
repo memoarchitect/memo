@@ -3,7 +3,7 @@ id: vv-plan
 title: Verification and Validation Plan
 category: Verification & Validation
 standard: 21 CFR Part 820
-clauses: ["820.30(f)", "820.30(g)"]
+clauses: ["820.10(c)", "ISO 13485:2016 §7.3.6", "ISO 13485:2016 §7.3.7"]
 required_for: ["FDA_510k", "FDA_PMA", "CE"]
 ---
 
@@ -15,7 +15,7 @@ required_for: ["FDA_510k", "FDA_PMA", "CE"]
 
 ## 1. Purpose
 
-This V&V Plan defines verification and validation activities for **{{project.product}}** per 21 CFR 820.30(f)-(g) and ISO 13485:2016 §7.3.6-7.3.7.
+This V&V Plan defines verification and validation activities for **{{project.product}}** per 21 CFR 820.10(c) and ISO 13485:2016 §7.3.6-7.3.7.
 
 ---
 

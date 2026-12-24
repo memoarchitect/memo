@@ -3,7 +3,7 @@ id: design-input
 title: Design Input Plan
 category: Project Management & Planning
 standard: 21 CFR Part 820
-clauses: ["820.30(c)"]
+clauses: ["820.10(c)", "ISO 13485:2016 §7.3.3"]
 required_for: ["FDA_510k", "FDA_PMA"]
 ---
 
@@ -15,7 +15,7 @@ required_for: ["FDA_510k", "FDA_PMA"]
 
 ## 1. Purpose
 
-Defines design inputs for **{{project.product}}** per 21 CFR 820.30(c). Design inputs are the physical and performance requirements to which the device design must conform.
+Defines design inputs for **{{project.product}}** per 21 CFR 820.10(c) and ISO 13485:2016 §7.3.3. Design inputs are the physical and performance requirements to which the device design must conform.
 
 ---
 
@@ -49,7 +49,7 @@ Complete the table below for **{{project.product}}**:
 
 | Standard | Requirement | Input Reference |
 | --- | --- | --- |
-| 21 CFR 820.30 | Design controls | |
+| 21 CFR 820.10(c), ISO 13485:2016 §7.3 | Design and development | |
 | ISO 14971 | Risk management requirements | |
 | IEC 62304 | Software development | |
 
@@ -57,7 +57,7 @@ Complete the table below for **{{project.product}}**:
 
 ## 4. Design Input Review
 
-Record the review of design inputs for completeness, unambiguity, and absence of conflicts per 21 CFR 820.30(c).
+Record the review of design inputs for completeness, unambiguity, and absence of conflicts per 21 CFR 820.10(c) and ISO 13485:2016 §7.3.3.
 
 _[TODO: Document the design input review process and sign-off]_
 

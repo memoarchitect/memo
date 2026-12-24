@@ -3,7 +3,7 @@ id: clinical-study-report
 title: Clinical Study Report
 category: Reports & Studies
 standard: ISO 14155:2026
-clauses: ["6", "7", "9", "21 CFR Part 812", "EU MDR Annex XV"]
+clauses: ["6", "7", "9"]
 required_for: ["FDA_PMA", "CE", "MDR"]
 ---
 

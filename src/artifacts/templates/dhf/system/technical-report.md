@@ -3,7 +3,7 @@ id: technical-report
 title: Engineering Technical Report
 category: Reports & Studies
 standard: ISO 13485:2016
-clauses: ["7.3.4", "7.3.5", "7.3.6", "21 CFR 820.10(c)"]
+clauses: ["7.3.4", "7.3.5", "7.3.6", "21 CFR Part 820 §820.10(c)"]
 required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]
 ---
 

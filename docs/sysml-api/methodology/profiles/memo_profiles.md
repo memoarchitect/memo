@@ -955,7 +955,7 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
             attribute :>> groupLabel = "Verification & Validation";
             attribute :>> templateId = "21cfr820/vv-plan";
             attribute :>> viewKind = "VV";
-            attribute :>> regulatoryReference = "21 CFR 820.30";
+            attribute :>> regulatoryReference = "21 CFR 820.10(c)";
             attribute :>> lifecycleStage = WorkflowStageKind::verificationStage;
             attribute :>> required = true;
         }

@@ -3,7 +3,7 @@ id: design-output
 title: Design Output Plan
 category: Project Management & Planning
 standard: 21 CFR Part 820
-clauses: ["820.30(d)"]
+clauses: ["820.10(c)", "ISO 13485:2016 §7.3.4"]
 required_for: ["FDA_510k", "FDA_PMA"]
 ---
 
@@ -15,7 +15,7 @@ required_for: ["FDA_510k", "FDA_PMA"]
 
 ## 1. Purpose
 
-Defines design outputs for **{{project.product}}** per 21 CFR 820.30(d). Design outputs are the results of the design process, forming the basis for manufacturing.
+Defines design outputs for **{{project.product}}** per 21 CFR 820.10(c) and ISO 13485:2016 §7.3.4. Design outputs are the results of the design process, forming the basis for manufacturing.
 
 ---
 

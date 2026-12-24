@@ -11,7 +11,7 @@ package memo_assurance_requirements {
     // What a requirement is about: the system, the software, the hardware, or
     // the instructions for use. One axis, and the members are its values.
     //
-    // The design-control ROLE — input versus output, 21 CFR 820.30(c)/(d) and
+    // The design-control ROLE — input versus output,
     // ISO 13485 §7.3.3/§7.3.4 — is a different axis and is not here: multiplied
     // into the subject, a requirement could not say "software" without also
     // committing to a role. A role, if a project needs one, is its own

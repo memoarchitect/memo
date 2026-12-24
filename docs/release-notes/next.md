@@ -15,6 +15,7 @@ The changes on this page are in the repository and are not yet published to npm.
 | `ClinicalProcedureWorkflow` | `ClinicalProcedure`, with a `ClinicalWorkflow` |
 | `OperativeScenario` and `OperativeAction` in a clinical workflow | `ClinicalScenario` and `ClinicalStep` |
 | `vulnerabilityDisposition` on a vulnerability | `VulnerabilityAssessment` |
+| A `ConformsTo` link to `cfr820_30` or one of its paragraphs | A link to `cfr820_10c`, and one to the matching ISO 13485 clause |
 
 ## Deployment relations renamed
 
@@ -134,6 +135,24 @@ Existing ports and links stay valid. A model that already declares a port type w
 
 - `RequirementTypeKind` adds user need, SOUP, firmware, security, usability, labeling and regulatory requirements.
 - `GlossaryTerm` and `Abbreviation` record the terms that documents use.
+
+## 21 CFR Part 820 as it is now
+
+**Breaking.** The clause library described section 820.30, which FDA removed on February 2, 2026. The library now holds sections 820.10 and 820.10(c). Section 820.10(c) applies ISO 13485:2016 clause 7.3, so the FDA 510(k) and PMA regimes now require the ISO 13485 clauses too, and a coverage report for an FDA device lists them.
+
+| Removed | ISO 13485 clause to link to |
+| --- | --- |
+| `cfr820_30b` | `iso13485Clause7_3_2`, new |
+| `cfr820_30c` | `iso13485Clause7_3_3` |
+| `cfr820_30d` | `iso13485Clause7_3_4` |
+| `cfr820_30e` | `iso13485Clause7_3_5`, new |
+| `cfr820_30f` | `iso13485Clause7_3_6` |
+| `cfr820_30g` | `iso13485Clause7_3_7` |
+| `cfr820_30h` | `iso13485Clause7_3_8`, new |
+| `cfr820_30i` | `iso13485Clause7_3_9` |
+| `cfr820_30j` | `iso13485Clause7_3_10` |
+
+The standard keeps its element, `cfr21Part820`. All document templates that cited section 820.30 cite the new clauses.
 
 ## Document templates
 

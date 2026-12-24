@@ -94,7 +94,8 @@ describe('regime scoping', () => {
         const fda = computeStandardsReport({ library, regimes: ['FDA_510k'] });
         expect(ce.standards.map(s => s.designation)).not.toContain('21 CFR Part 820');
         expect(fda.standards.map(s => s.designation)).toContain('21 CFR Part 820');
-        expect(fda.standards.map(s => s.designation)).not.toContain('ISO 13485:2016');
+        // Part 820 applies ISO 13485 by reference, so an FDA report holds both.
+        expect(fda.standards.map(s => s.designation)).toContain('ISO 13485:2016');
     });
 
     it('puts a standard no regime mandates outside the required set', () => {
@@ -158,11 +159,11 @@ describe('clause ordering', () => {
     });
 
     it('falls back to a string compare on a non-numeric segment', () => {
-        const sorted = ['820.30(c)', '820.30', '820.20']
+        const sorted = ['820.10(c)', '820.35', '820.10']
             .map(clauseNumber => ({ clauseNumber }))
             .sort(byClauseNumber)
             .map(c => c.clauseNumber);
-        expect(sorted).toEqual(['820.20', '820.30', '820.30(c)']);
+        expect(sorted).toEqual(['820.10', '820.10(c)', '820.35']);
     });
 });
 

@@ -76,7 +76,7 @@ describe('the regulatory regime axis', () => {
         // is the case that makes a CE-only project's report shorter than a
         // 510(k) project's.
         expect(library.standards.get('21 CFR Part 820')?.regimes).toEqual(['FDA_510k', 'FDA_PMA']);
-        expect(library.standards.get('ISO 13485:2016')?.regimes).toEqual(['CE', 'MDR', 'UKCA']);
+        expect(library.standards.get('ISO 13485:2016')?.regimes).toEqual(['CE', 'MDR', 'UKCA', 'FDA_510k', 'FDA_PMA']);
     });
 });
 

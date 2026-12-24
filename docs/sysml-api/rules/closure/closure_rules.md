@@ -1790,7 +1790,6 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
     | private | `memo_core_enumerations::*` |
     | private | `memo_core_common::*` |
     | private | `memo_artifacts_standards_traceability::EnforcesClause` |
-    | private | `memo_artifacts_standards_cfr_21_820::*` |
     | private | `memo_artifacts_standards_fda_cybersecurity_2023::*` |
     | private | `memo_artifacts_standards_iec_62304::*` |
     | private | `memo_artifacts_standards_iec_62366_1::*` |
@@ -1811,7 +1810,6 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
 
         private import memo_core_common::*;
         private import memo_artifacts_standards_traceability::EnforcesClause;
-        private import memo_artifacts_standards_cfr_21_820::*;
         private import memo_artifacts_standards_fda_cybersecurity_2023::*;
         private import memo_artifacts_standards_iec_62304::*;
         private import memo_artifacts_standards_iec_62366_1::*;
@@ -2400,7 +2398,7 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
             attribute predicateExpression = "not(attributes.status == 'ElementStatusKind::approved' or attributes.status == 'ElementStatusKind::released') or downstream(releaseOf)->forAll(upstream(inDesignHistoryOf)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))))";
             constraint { true }
         }
-        #EnforcesClause dependency from ReleaseContainsDocumentsRule to cfr21Part820::cfr820_30::cfr820_30j;
+        #EnforcesClause dependency from ReleaseContainsDocumentsRule to iso13485::iso13485Clause7::iso13485Clause7_3::iso13485Clause7_3_10;
 
         constraint def UnitDecompositionRule :> MemoConsistencyRule {
             @MemoIdentity { :>> providedId = "CR-MED-018"; }

@@ -3,7 +3,7 @@ id: design-review
 title: Design Review Record
 category: Project Management & Planning
 standard: 21 CFR Part 820
-clauses: ["820.30(e)"]
+clauses: ["820.10(c)", "ISO 13485:2016 §7.3.5"]
 required_for: ["FDA_510k", "FDA_PMA"]
 ---
 
@@ -13,7 +13,7 @@ required_for: ["FDA_510k", "FDA_PMA"]
 
 ## 1. Purpose
 
-Documents formal design reviews for **{{project.product}}** per 21 CFR 820.30(e).
+Documents formal design reviews for **{{project.product}}** per 21 CFR 820.10(c) and ISO 13485:2016 §7.3.5.
 
 ---
 

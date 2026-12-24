@@ -3,7 +3,7 @@ id: change-record
 title: Design Change Record
 category: Project Management & Planning
 standard: 21 CFR Part 820
-clauses: ["820.30(i)"]
+clauses: ["820.10(c)", "ISO 13485:2016 §7.3.9"]
 required_for: ["FDA_510k", "FDA_PMA"]
 ---
 
@@ -13,7 +13,7 @@ required_for: ["FDA_510k", "FDA_PMA"]
 
 ## 1. Purpose
 
-Documents design changes for **{{project.product}}** per 21 CFR 820.30(i). All changes must be evaluated for safety impact and approved before implementation.
+Documents design changes for **{{project.product}}** per 21 CFR 820.10(c) and ISO 13485:2016 §7.3.9. All changes must be evaluated for safety impact and approved before implementation.
 
 ---
 

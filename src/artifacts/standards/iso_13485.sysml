@@ -16,7 +16,8 @@ package memo_artifacts_standards_iso_13485 {
         attribute :>> designation = "ISO 13485:2016";
         attribute :>> edition = "2016";
         attribute :>> issuer = "ISO";
-        attribute :>> appliesToRegime = (RegulatoryRegimeKind::CE, RegulatoryRegimeKind::MDR, RegulatoryRegimeKind::UKCA);
+        // The FDA regimes require it through 21 CFR 820.10.
+        attribute :>> appliesToRegime = (RegulatoryRegimeKind::CE, RegulatoryRegimeKind::MDR, RegulatoryRegimeKind::UKCA, RegulatoryRegimeKind::FDA_510k, RegulatoryRegimeKind::FDA_PMA);
         part iso13485Clause4 : StandardClause {
             @MemoIdentity { :>> providedId = "STD-ISO-13485-4"; }
             attribute :>> clauseNumber = "4";
@@ -45,6 +46,12 @@ package memo_artifacts_standards_iso_13485 {
                 attribute :>> clauseNumber = "7.3";
                 attribute :>> title = "controlled design of the device";
                 attribute :>> normativeStrength = "shall";
+                part iso13485Clause7_3_2 : StandardClause {
+                    @MemoIdentity { :>> providedId = "STD-ISO-13485-7-3-2"; }
+                    attribute :>> clauseNumber = "7.3.2";
+                    attribute :>> title = "planning the stages, reviews and responsibilities of a design";
+                    attribute :>> normativeStrength = "shall";
+                }
                 part iso13485Clause7_3_3 : StandardClause {
                     @MemoIdentity { :>> providedId = "STD-ISO-13485-7-3-3"; }
                     attribute :>> clauseNumber = "7.3.3";
@@ -57,6 +64,12 @@ package memo_artifacts_standards_iso_13485 {
                     attribute :>> title = "the results a design produces";
                     attribute :>> normativeStrength = "shall";
                 }
+                part iso13485Clause7_3_5 : StandardClause {
+                    @MemoIdentity { :>> providedId = "STD-ISO-13485-7-3-5"; }
+                    attribute :>> clauseNumber = "7.3.5";
+                    attribute :>> title = "reviewing the design at planned stages";
+                    attribute :>> normativeStrength = "shall";
+                }
                 part iso13485Clause7_3_6 : StandardClause {
                     @MemoIdentity { :>> providedId = "STD-ISO-13485-7-3-6"; }
                     attribute :>> clauseNumber = "7.3.6";
@@ -67,6 +80,12 @@ package memo_artifacts_standards_iso_13485 {
                     @MemoIdentity { :>> providedId = "STD-ISO-13485-7-3-7"; }
                     attribute :>> clauseNumber = "7.3.7";
                     attribute :>> title = "showing that the device meets user needs and its intended use";
+                    attribute :>> normativeStrength = "shall";
+                }
+                part iso13485Clause7_3_8 : StandardClause {
+                    @MemoIdentity { :>> providedId = "STD-ISO-13485-7-3-8"; }
+                    attribute :>> clauseNumber = "7.3.8";
+                    attribute :>> title = "handing the design over to production";
                     attribute :>> normativeStrength = "shall";
                 }
                 part iso13485Clause7_3_9 : StandardClause {

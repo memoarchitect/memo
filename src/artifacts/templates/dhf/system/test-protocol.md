@@ -3,7 +3,7 @@ id: test-protocol
 title: Verification and Bench Test Protocol
 category: Verification & Validation
 standard: 21 CFR Part 820
-clauses: ["820.10(c)", "ISO 13485:2016 §7.3.6", "EU MDR Annex II §6.1"]
+clauses: ["820.10(c)", "ISO 13485:2016 §7.3.6"]
 required_for: ["FDA_510k", "FDA_PMA", "CE", "MDR"]
 ---
 
