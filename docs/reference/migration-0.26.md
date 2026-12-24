@@ -57,7 +57,7 @@ Compiler compatibility adaptations belong to the Tools providers; do not edit th
 | Where does runtime software execute? | `DeployedOn`, runtime environments and processing nodes |
 | What physically hosts a node? | `HostedBy` |
 
-For version 0.30.2 and later, replace `HostedBy` with containment. Nest the processor in the board or use `ContainsPart` from board to processor. See the [migration example](../release-notes/0.30.2.md#containment-replaces-hostedby).
+The next release renames these relations: `BuildsInto` becomes `PackagedIn`, `DeployedOn` becomes `RunsOn`, and `DeploysTo` becomes `DeployedOn`. It also replaces `HostedBy` with containment. This page uses the 0.26 names. See [Deployment relations renamed](../release-notes/next.md#deployment-relations-renamed) and [Containment replaces HostedBy](../release-notes/next.md#containment-replaces-hostedby).
 
 `BuildsInto` now accepts any `SoftwareElement` as its source.
 Its source end is `softwareItem`, replacing `module`.

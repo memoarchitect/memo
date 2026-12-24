@@ -17,9 +17,11 @@ MEMO Tools and MEMO Architect compile a model with one of three supported compil
 
 | Compiler | Setting | Installation |
 | --- | --- | --- |
-| [SysIDE Pro](https://memoarchitect.com/memo-tools/start/syside/) | `syside` | Commercial; installed separately |
-| [OpenSysML](https://memoarchitect.com/memo-tools/start/opensysml/) | `opensysml` | Open source; installed with MEMO Tools |
-| [SysML Toolkit](https://memoarchitect.com/memo-tools/start/sysml-toolkit/) | `sysml-toolkit` | Open source; installed separately |
+| [SysIDE Pro](compilers.md#install-syside-pro) | `syside` | Commercial; installed separately |
+| [OpenSysML](compilers.md#install-opensysml) | `opensysml` | Open source; installed with MEMO Tools |
+| [SysML Toolkit](compilers.md#install-sysml-toolkit) | `sysml-toolkit` | Open source; installed separately |
+
+[Choose a compiler](compilers.md) gives the default order, the settings and the installation steps.
 
 After installation, the environment must resolve this import:
 

@@ -41,7 +41,7 @@ Only define a `connection def` when the corpus has no equivalent — the ~40
 ISO 14971 / IEC 62304 / IEC 62366 relationships (`Mitigates`, `Causes`,
 `HasFailureMode`, …) are the reason MEMO exists. When SysML supplies the
 relationship but MEMO needs regulated attributes, **type the native one**:
-`allocation x : DeploysTo allocate a to b;`.
+`allocation x : DeployedOn allocate a to b;`.
 
 ## `flow` transports, `bind` delegates
 

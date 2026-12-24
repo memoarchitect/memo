@@ -59,7 +59,7 @@ npm install --save-dev --save-exact @memoarchitect/tools
 ```
 
 `memo` needs a SysML v2 compiler. Which ones are supported, and how to install
-each, is in [Compilers](https://memoarchitect.com/memo-tools/start/compilers/).
+each, is in [Compilers](https://memoarchitect.com/memo/how-to/install/compilers/).
 
 ## The `memo` CLI
 
@@ -104,8 +104,7 @@ pnpm tools:build
 pnpm tools:test
 ```
 
-Local tests use `MEMO_TEST_COMPILER`, then `MEMO_TOOLCHAIN_COMPILER`, then the
-recommended compiler. To match CI, set `MEMO_TEST_COMPILER=sysml-toolkit` and
+Local tests use `MEMO_TEST_COMPILER`, then `MEMO_TOOLCHAIN_COMPILER`, then SysIDE. To match CI, set `MEMO_TEST_COMPILER=sysml-toolkit` and
 point `MEMO_SYSML_TOOLKIT_WASM` at the extracted WASM package directory.
 Shared tests run with the selected compiler. Dedicated OpenSysML suites are disabled.
 The suite stops during setup if the selected compiler is unavailable.

@@ -1,0 +1,134 @@
+# Next release
+
+The changes on this page are in the repository and are not yet published to npm. The version number is set when the release is made. The release has breaking changes, so it raises the minor number.
+
+## Update an existing model
+
+| Before | Now |
+| --- | --- |
+| `DeployedOn` between runtime software and what it runs on | `RunsOn` |
+| `DeploysTo` | `DeployedOn` |
+| `BuildsInto` | `PackagedIn` |
+| `HostedBy` | Containment: nest the node, or link it with `ContainsPart` |
+| `goalStatement` on a use case | `useCaseStatement` |
+| `HazardRelatedScenario` | `HazardArisesIn` |
+| `ClinicalProcedureWorkflow` | `ClinicalProcedure`, with a `ClinicalWorkflow` |
+| `OperativeScenario` and `OperativeAction` in a clinical workflow | `ClinicalScenario` and `ClinicalStep` |
+| `vulnerabilityDisposition` on a vulnerability | `VulnerabilityAssessment` |
+
+## Deployment relations renamed
+
+**Breaking.** The three deployment relations now say what each one states:
+
+- `PackagedIn` links a software element to the `SoftwareDeploymentUnit` that contains it. It was `BuildsInto`.
+- `DeployedOn` links a deployment unit to the `ProcessingNode` it is installed on. It was `DeploysTo`.
+- `RunsOn` links a software component or a runtime environment to the runtime environment or processing node it executes on. It was `DeployedOn`.
+
+`DeployedOn` is still a valid name with a different meaning. Rename it to `RunsOn` first, and `DeploysTo` to `DeployedOn` second. In the other order, the two relations become one and cannot be told apart.
+
+```sysml
+allocation : PackagedIn allocate infusionManager to pumpFirmware;
+allocation : DeployedOn allocate pumpFirmware to mainController;
+allocation : RunsOn allocate infusionControlThread to rtosPartition;
+```
+
+## Containment replaces HostedBy
+
+**Breaking.** `HostedBy` is removed. A board or enclosure contains its processing node, and containment is not an allocation.
+
+To update a model, nest the node in the part that contains it. Where the two are declared apart, link them with `ContainsPart`. The container comes first, so the two ends change places:
+
+```sysml
+// Before
+allocation : HostedBy allocate mcu to mainBoard;
+
+// Now
+connection : ContainsPart connect mainBoard to mcu;
+```
+
+Do not convert a link that says where software runs. Use `DeployedOn` for a deployment unit and `RunsOn` for runtime software.
+
+## Use cases and clinical procedures
+
+**Breaking.** MEMO says "use case" throughout. `goalStatement` is now `useCaseStatement`.
+
+- `ClinicalProcedure`, in the clinical extension, is a kind of `ClinicalUseCase`. It replaces `ClinicalProcedureWorkflow`. A procedure has a `ClinicalWorkflow`, and it states its indications, target anatomy and endpoints.
+- `ClinicalChallenge` and `ClinicalOpportunity` record what was learned about a procedure. `ClinicalLeadsToNeed` links each one to the need it leads to.
+- `ClinicalInstrument` is the base for the instruments that a project declares. `Uses` links a step to an instrument, and `ActsOn` links it to what it acts on.
+- `ArisesIn` links a need to the work in which it arises.
+- The trigger, the pre- and post-conditions and the expected result of the work are stated on the workflow, once for all its scenarios. An alternate scenario states only what differs. `CR-ONT-138` checks this.
+
+## Scenarios and steps typed by level
+
+**Breaking.** A scenario and a step now say which level they are at, as the use case and the workflow do.
+
+- `ClinicalScenario` and `ClinicalStep` are new. Use them in a `ClinicalWorkflow`. `OperativeScenario` and `OperativeAction` stay for an `OperationalWorkflow`. `Scenario` and `ScenarioStep` are their abstract bases.
+- `FunctionalScenario` and `FunctionalStep` are new. A functional flow has scenarios, and the steps are theirs. A flow that owns its steps is still read.
+- `likelihood` is on `OperativeScenario` only, and `plannedSuccessProbability` on `OperativeAction` only, because both describe work with a selected system.
+- `CR-ONT-139` reports a scenario or a step in work of the other level. `CR-ONT-140` reports an operational workflow that refines a clinical workflow, scenario or use case instead of a clinical step. `CR-ONT-141` warns when a functional flow owns a functional step itself.
+- A clinical step needs an operational workflow only where a system takes part. A step without one is complete.
+
+To update a model, change the scenarios and steps of each clinical workflow to the clinical types. Their ids do not change. Move a refinement from an operational workflow to a clinical workflow onto the clinical step the work belongs to.
+
+## States and behavior trees in the logical layer
+
+`StateMachine`, `ModeConfiguration` and `TransitionRecord` move from the functional layer to the logical layer, because a state belongs to a component. An import of the whole of MEMO still finds them.
+
+- `InvokesFunction` links a state, or an action or condition node of a behavior tree, to the function it invokes. A state states it with `entry`, `do` or `exit`. A component still performs its function. `CR-ONT-142` reports any other source.
+- `BehaviorTree` and its control, decorator, action, condition and subtree nodes are new. `CR-ONT-143` checks the number of children of each node.
+
+See [State what a component does in each mode](../ontology/logical.md#state-what-a-component-does-in-each-mode) and [Decide with a behavior tree](../ontology/logical.md#decide-with-a-behavior-tree).
+
+## Systems, subsystems and containers
+
+- `HardwareSystem` and `HardwareSubsystem` are new physical assemblies, and `SoftwareSubsystem` is a new software element.
+- `ComponentContainer` and `GroupedIn` group logical components on a stated basis, and `MemoContainmentView` shows them.
+- `RealizesCapability` links a system or a component to the operational capability it provides. `RealizesFeature` accepts a system, a component or a variant.
+
+## Calls to the API of a SOUP item
+
+`APICall` is a call to the API of a SOUP item. A component function that is allocated to the SOUP item performs it, and `CallsVersion` names the versions the call was checked against. `CR-MED-117` checks both. See [Trace a SOUP function to its calls and tests](../ontology/implementation.md#trace-a-soup-function-to-its-calls-and-tests).
+
+## Cybersecurity
+
+**Breaking.** `vulnerabilityDisposition` is removed from `Vulnerability`. `VulnerabilityAssessment` states the decision for one vulnerability in one software item and system, with the statuses that VEX documents use: under investigation, not affected, affected and fixed. `CR-MED-042` and `CR-MED-043` check that each vulnerability is assessed and that each decision has its reason.
+
+- `SecurityAssessmentScope` replaces the text attribute `assessmentScope`.
+- A threat has one or more STRIDE categories in `threatCategory`. `cweReference` and `controlReference` accept several values.
+- `StoredInformation` names information that is kept and says if it is encrypted at rest. `informationDomain` says what kind of information an asset holds.
+- `AttackSurfaceExclusion` records that an entry point is not a way in, with the reason.
+
+See the [Cybersecurity](../ontology/cybersecurity.md) layer.
+
+## Risk management
+
+**Breaking.** `HazardRelatedScenario` is now `HazardArisesIn`, and its target is any action: a scenario, a step or a function.
+
+- A risk can state its probability in two factors, its risk zone before and after control, and its benefit-risk decision. A risk control can state what it changes and by how much.
+- A software failure mode can state its category and its fault condition.
+- The `risk_analysis` extension is new and optional. It adds essential performance assessments, adverse events, clinical study hazards, post-market signals and the risks that a control introduces.
+- Citation-only standards packs are added for ISO/TR 24971, IEC 61025, ISO 14155, ISO/TR 20416 and IEC/TR 80002-1. They identify clauses and do not reproduce the text of the standard.
+
+## Data fields only on items that carry data
+
+**Breaking.** `semantics`, `unit`, `encoding` and `timestampRequired` move from `MemoItem` to `DataItem`, `InterfaceItem` and `LogicalExchangeItem`. A model that sets them on another kind of item, such as a risk item, must remove them or change the item's type.
+
+## Hardware port types
+
+`PhysicalPort` now has subtypes for the technology a port uses: `AnalogPort`, `DigitalPort`, `DiscretePort`, `PulsePort` and `PowerPort`, with serial, USB, Ethernet, video and wireless types under `DigitalPort`. A question about `DigitalPort` finds all of them. See [Choose a port type](../modeling/hardware.md#choose-a-port-type).
+
+- A digital port states the most it can carry in `maximumBitRateBps`. `PhysicalInterface.bitRateBps` stays the rate of one link.
+- `CR-ONT-144` warns when a link is faster than either of its ports. `CR-ONT-145` warns when it joins ports that signal in different ways. `CR-ONT-146` warns when its `signalingKind` disagrees with its ports.
+- A rule now reads an attribute value that an element has from its type. Before, it read only what the element itself stated.
+
+Existing ports and links stay valid. A model that already declares a port type with one of these names must rename its own.
+
+## Requirements and terms
+
+- `RequirementTypeKind` adds user need, SOUP, firmware, security, usability, labeling and regulatory requirements.
+- `GlossaryTerm` and `Abbreviation` record the terms that documents use.
+
+## Examples and documentation
+
+- [SysML diagram samples](../examples/sysml-diagram-samples.md) has one sample for each kind of diagram.
+- [External references](../reference/external-references.md) lists the standards, libraries and tools that MEMO refers to, and how each one is used.

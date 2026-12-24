@@ -24,7 +24,7 @@ The visual workbench is in a different repository: [memo-architect](https://gith
 ## Install
 
 ```bash
-pnpm add --save-exact @memoarchitect/ontology@0.30.1
+pnpm add --save-exact @memoarchitect/ontology@0.30.2
 ```
 
 Use an exact version. Names, relationships, and the package layout can change before version 1.0.
@@ -86,7 +86,7 @@ Step 3 builds the ontology, the default methodology, each extension, and the ext
 Then it runs `memo toolchain check` on `src/`, `extensions/`, and `examples/`.
 The build fails on a compiler error. It also fails on a validator finding that `validator-exceptions.json` does not cover.
 To select the compiler for the tests and match CI, read [Contribute SysML content](https://memoarchitect.com/memo/contributing/).
-To select the compiler for `memo`, read the [configuration guide of MEMO Tools](https://memoarchitect.com/memo-tools/reference/configuration/).
+To select the compiler for `memo`, read [Choose a compiler](docs/how-to/install/compilers.md).
 
 To build the documentation site, install MkDocs and then run the docs build:
 

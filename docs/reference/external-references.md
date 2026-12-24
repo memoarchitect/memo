@@ -12,10 +12,11 @@ A listing here is an acknowledgement. It does not mean that the publisher endors
 | [OMG KerML](https://www.omg.org/spec/KerML/1.0/) | The kernel language beneath SysML v2, and the project archive format used for `.kpar` files. |
 | [SysML v2 Release](https://github.com/Systems-Modeling/SysML-v2-Release) | The published grammar, standard libraries and examples that MEMO Tools is tested against. |
 | [SysML v2 Library for AADL](https://github.com/Systems-Modeling/SysML-v2-AADL-Release) | The library whose types MEMO's software, hardware and deployment definitions specialize. |
+| [SysML domain libraries](https://github.com/elan8/sysml-domain-libraries) | A comparison for domain vocabulary written as SysML v2 libraries. MEMO does not depend on it. |
 
 ## Compilers and packaging
 
-MEMO Tools and MEMO Architect compile a model with one of three compilers. [Choose a compiler](https://memoarchitect.com/memo-tools/start/compilers/) explains how to install and select each one.
+MEMO Tools and MEMO Architect compile a model with one of three compilers. [Choose a compiler](../how-to/install/compilers.md) explains how to install and select each one.
 
 | Reference | How MEMO uses it |
 | --- | --- |
@@ -68,6 +69,7 @@ These standards are sold by their publishers. Each link opens the public catalog
 | [MITRE ATT&CK](https://attack.mitre.org/), [EMB3D](https://emb3d.mitre.org/) and [CAPEC](https://capec.mitre.org/) | Catalogs that an attack technique can cite. |
 | [CWE](https://cwe.mitre.org/) and [CVE](https://www.cve.org/) | Published identifiers for a kind of weakness and for a known vulnerability. |
 | [CVSS](https://www.first.org/cvss/) | The severity score and vector recorded for a vulnerability. |
+| [OpenVEX](https://github.com/openvex/spec) | The statuses and justifications of a vulnerability assessment, and the VEX document that Architect exports. |
 | [CycloneDX](https://cyclonedx.org/) and [SPDX](https://spdx.dev/) | Formats that a software bill of materials can use. |
 
 ## Clinical and device sources

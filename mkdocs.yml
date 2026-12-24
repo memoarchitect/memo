@@ -323,6 +323,7 @@ nav:
           - With npm: how-to/install/npm.md
           - As a KerML archive: how-to/install/kpar.md
           - From a source checkout: how-to/install/source.md
+          - Choose a compiler: how-to/install/compilers.md
       - Adopt MEMO on a project: how-to/adopt.md
       - Choose an element: modeling/elements.md
       - Write a relationship: modeling/relationships.md
@@ -435,6 +436,12 @@ nav:
       - Architect documentation: https://memoarchitect.com/memo-architect/
   - Release notes:
       - release-notes/index.md
+      - Next release: release-notes/next.md
+      - "0.30.2": release-notes/0.30.2.md
+      - "0.30.1": release-notes/0.30.1.md
+      - "0.30.0": release-notes/0.30.0.md
+      - "0.27.1": release-notes/0.27.1.md
+      - "0.27.0": release-notes/0.27.0.md
       - "0.26.2": release-notes/0.26.2.md
       - "0.26.1": release-notes/0.26.1.md
       - "0.26.0": release-notes/0.26.0.md

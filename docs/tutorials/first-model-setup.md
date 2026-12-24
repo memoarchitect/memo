@@ -49,7 +49,7 @@ Run the environment's compiler/diagnostic check. `User` should resolve without a
 
 Compile the complete file from the tutorial using the same two source locations. The expected result is no syntax, unresolved-name or type-compatibility errors. The file contains a verification-case declaration; compiling it does not execute a medical-device test.
 
-This is a plain SysML project. It does not require a MEMO Tools locator or an Architect project. MEMO Tools can also compile a MEMO project with SysIDE, OpenSysML or SysML Toolkit; see [Choose a compiler](https://memoarchitect.com/memo-tools/start/compilers/). For optional methodology-rule validation, follow the separate [Tools documentation](https://memoarchitect.com/memo-tools/); for application setup, follow [Architect documentation](https://memoarchitect.com/memo-architect/).
+This is a plain SysML project. It does not require a MEMO Tools locator or an Architect project. MEMO Tools can also compile a MEMO project with SysIDE, OpenSysML or SysML Toolkit; see [Choose a compiler](../how-to/install/compilers.md). For optional methodology-rule validation, follow the separate [Tools documentation](https://memoarchitect.com/memo-tools/); for application setup, follow [Architect documentation](https://memoarchitect.com/memo-architect/).
 
 ## If the import does not resolve
 
