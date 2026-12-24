@@ -69,6 +69,12 @@ describe.runIf(compilerConfigured && examplesPresent)('typed hardware ports', ()
                 return { rate: rate(r.attributes?.['bitRateBps']), maxima };
             };
             const M = rate('1 [mega*bit/s]')!;
+            const speeds = Object.fromEntries(['Ethernet100BaseTxPort', 'Ethernet1000BaseTPort', 'Ethernet10GBaseTPort', 'Usb3Gen1Port', 'Usb3Gen2Port', 'Usb3Gen2x2Port', 'EthernetPort', 'Usb3Port']
+                .map(kind => [kind, rate(model.typeValues!(kind)['maximumBitRateBps'])]));
+            expect(speeds).toEqual({
+                Ethernet100BaseTxPort: 100 * M, Ethernet1000BaseTPort: 1_000 * M, Ethernet10GBaseTPort: 10_000 * M,
+                Usb3Gen1Port: 5_000 * M, Usb3Gen2Port: 10_000 * M, Usb3Gen2x2Port: 20_000 * M, EthernetPort: undefined, Usb3Port: undefined,
+            });
             // The maximum is the port's own, or the one its type gives it.
             expect(link('storageLink')).toEqual({ rate: 400 * M, maxima: [10_000 * M, 480 * M] });
             expect(link('fieldbusLink')).toEqual({ rate: 100 * M, maxima: [100 * M, 100 * M] });

@@ -106,8 +106,8 @@ The type of a port says which technology it uses. MEMO supplies these types. The
 | Digital family | Types under it |
 | --- | --- |
 | `SerialPort` | `UartPort`, `Rs232Port`, `Rs485Port`, `SpiPort`, `I2cPort`, `CanPort`, `CanFdPort` |
-| `UsbPort` | `Usb2Port`, `Usb3Port`, `Usb4Port` |
-| `EthernetPort` | `EtherCatPort`, `ProfinetPort`, `EtherNetIpPort` |
+| `UsbPort` | `Usb2Port`, `Usb3Port` (`Usb3Gen1Port`, `Usb3Gen2Port`, `Usb3Gen2x2Port`), `Usb4Port` |
+| `EthernetPort` | `Ethernet100BaseTxPort`, `Ethernet1000BaseTPort`, `Ethernet10GBaseTPort`, `EtherCatPort`, `ProfinetPort`, `EtherNetIpPort` |
 | `VideoPort` | `HdmiPort`, `DisplayPortPort`, `DviPort`, `MipiDsiPort` |
 | `WirelessPort` | `WifiPort`, `BluetoothPort`, `NfcPort` |
 
@@ -128,16 +128,29 @@ A nested port is also a port. The `vbus` line of a USB-C port is a `DcSupplyPort
 | `maximumBitRateBps` on a digital port | The most the port can carry |
 | `bitRateBps` on the interface | What this link runs at |
 
-Four types already have a maximum: `CanPort` 1 Mbit/s, `CanFdPort` 5 Mbit/s, `EtherCatPort` 100 Mbit/s and `Usb2Port` 480 Mbit/s. For the others the technology allows several speeds, so state it on the port:
+These types already have a maximum:
+
+| Type | Maximum |
+| --- | --- |
+| `CanPort` | 1 Mbit/s |
+| `CanFdPort` | 5 Mbit/s |
+| `EtherCatPort`, `Ethernet100BaseTxPort` | 100 Mbit/s |
+| `Usb2Port` | 480 Mbit/s |
+| `Ethernet1000BaseTPort` | 1 Gbit/s |
+| `Usb3Gen1Port` | 5 Gbit/s |
+| `Usb3Gen2Port`, `Ethernet10GBaseTPort` | 10 Gbit/s |
+| `Usb3Gen2x2Port` | 20 Gbit/s |
+
+For the others the technology allows several speeds, so state it on the port:
 
 ```sysml
-port storage : Usb3Port { attribute :>> maximumBitRateBps = 10 [giga*bit/s]; }
+port console : Rs485Port { attribute :>> maximumBitRateBps = 10 [mega*bit/s]; }
 ```
 
-To state a variant once, give it a type in your project and use that type on each port:
+To state such a speed once, give it a type in your project and use that type on each port:
 
 ```sysml
-port def GigabitPort specializes EthernetPort { attribute :>> maximumBitRateBps = 1 [giga*bit/s]; }
+port def FieldLinePort specializes Rs485Port { attribute :>> maximumBitRateBps = 10 [mega*bit/s]; }
 ```
 
 Validation warns when a link is faster than either of its ports (`CR-ONT-144`), when it joins ports that signal in different ways (`CR-ONT-145`), and when its `signalingKind` disagrees with its ports (`CR-ONT-146`).
@@ -150,8 +163,8 @@ A path goes through a device only when the model says that the device passes the
 
 ```sysml
 part def Gateway specializes HardwareAssembly {
-    port lan : GigabitPort { inout item report : Report; }
-    port line : Rs485Port { inout item report : Report; }
+    port lan : Ethernet1000BaseTPort { inout item report : Report; }
+    port line : FieldLinePort { inout item report : Report; }
     flow lanToLine : PhysicalTransfer from lan.report to line.report;
     flow lineToLan : PhysicalTransfer from line.report to lan.report;
 }

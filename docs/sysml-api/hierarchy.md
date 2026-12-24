@@ -240,6 +240,9 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Layer or area | Direct specialization |
 | --- | --- |
 | Architecture: Implementation | [`EtherCatPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethercatport) |
+| Architecture: Implementation | [`Ethernet1000BaseTPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethernet1000basetport) |
+| Architecture: Implementation | [`Ethernet100BaseTxPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethernet100basetxport) |
+| Architecture: Implementation | [`Ethernet10GBaseTPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethernet10gbasetport) |
 | Architecture: Implementation | [`EtherNetIpPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethernetipport) |
 | Architecture: Implementation | [`ProfinetPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#profinetport) |
 
@@ -1438,6 +1441,14 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | --- | --- |
 | Architecture: Implementation | [`SpiControllerPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#spicontrollerport) |
 | Architecture: Implementation | [`SpiPeripheralPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#spiperipheralport) |
+
+## Usb3Port
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Implementation | [`Usb3Gen1Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb3gen1port) |
+| Architecture: Implementation | [`Usb3Gen2Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb3gen2port) |
+| Architecture: Implementation | [`Usb3Gen2x2Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb3gen2x2port) |
 
 ## UsbPort
 

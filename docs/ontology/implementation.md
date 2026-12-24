@@ -488,7 +488,7 @@ The [implementation walkthrough](../tutorials/architecture/implementation/index.
 | --- | --- | --- |
 | <span id="serialport"></span>[`SerialPort`](#serialport) | A serial line or bus between devices or chips. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#serialport) |
 | <span id="usbport"></span>[`UsbPort`](#usbport) | Universal Serial Bus, version not stated. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usbport) |
-| <span id="ethernetport"></span>[`EthernetPort`](#ethernetport) | IEEE 802.3. The port states its maximum. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethernetport) |
+| <span id="ethernetport"></span>[`EthernetPort`](#ethernetport) | IEEE 802.3, speed not stated. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethernetport) |
 | <span id="videoport"></span>[`VideoPort`](#videoport) | A digital display link. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#videoport) |
 | <span id="wirelessport"></span>[`WirelessPort`](#wirelessport) | A radio link. The port is the antenna or radio, and nothing is plugged in. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#wirelessport) |
 
@@ -528,13 +528,19 @@ The [implementation walkthrough](../tutorials/architecture/implementation/index.
 | Element | Description | Declaration |
 | --- | --- | --- |
 | <span id="usb2port"></span>[`Usb2Port`](#usb2port) | USB 2.0. High speed is 480 Mbit/s; a slower port states its own maximum. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb2port) |
-| <span id="usb3port"></span>[`Usb3Port`](#usb3port) | USB 3.x. Ports run at up to 5, 10 or 20 Gbit/s, so the port states which. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb3port) |
+| <span id="usb3port"></span>[`Usb3Port`](#usb3port) | USB 3.x, generation not stated. Ports run at up to 5, 10 or 20 Gbit/s. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb3port) |
+| <span id="usb3gen1port"></span>[`Usb3Gen1Port`](#usb3gen1port) | USB 3.2 Gen 1, also named USB 3.0 and USB 5Gbps. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb3gen1port) |
+| <span id="usb3gen2port"></span>[`Usb3Gen2Port`](#usb3gen2port) | USB 3.2 Gen 2, also named USB 3.1 Gen 2 and USB 10Gbps. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb3gen2port) |
+| <span id="usb3gen2x2port"></span>[`Usb3Gen2x2Port`](#usb3gen2x2port) | USB 3.2 Gen 2x2, two lanes, also named USB 20Gbps. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb3gen2x2port) |
 | <span id="usb4port"></span>[`Usb4Port`](#usb4port) | USB4. Ports run at up to 20, 40 or 80 Gbit/s, so the port states which. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb4port) |
 
 ### Ethernet ports
 
 | Element | Description | Declaration |
 | --- | --- | --- |
+| <span id="ethernet100basetxport"></span>[`Ethernet100BaseTxPort`](#ethernet100basetxport) | Fast Ethernet over twisted pair, IEEE 802.3. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethernet100basetxport) |
+| <span id="ethernet1000basetport"></span>[`Ethernet1000BaseTPort`](#ethernet1000basetport) | Gigabit Ethernet over twisted pair, IEEE 802.3. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethernet1000basetport) |
+| <span id="ethernet10gbasetport"></span>[`Ethernet10GBaseTPort`](#ethernet10gbasetport) | 10 Gigabit Ethernet over twisted pair, IEEE 802.3. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethernet10gbasetport) |
 | <span id="ethercatport"></span>[`EtherCatPort`](#ethercatport) | Fieldbus on 100 Mbit/s Ethernet, IEC 61158. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethercatport) |
 | <span id="profinetport"></span>[`ProfinetPort`](#profinetport) | Industrial Ethernet, IEC 61158. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#profinetport) |
 | <span id="ethernetipport"></span>[`EtherNetIpPort`](#ethernetipport) | Common Industrial Protocol over Ethernet, IEC 61158. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethernetipport) |

@@ -117,7 +117,7 @@ See the [Cybersecurity](../ontology/cybersecurity.md) layer.
 
 `PhysicalPort` now has subtypes for the technology a port uses: `AnalogPort`, `DigitalPort`, `DiscretePort`, `PulsePort` and `PowerPort`, with serial, USB, Ethernet, video and wireless types under `DigitalPort`. A question about `DigitalPort` finds all of them. See [Choose a port type](../modeling/hardware.md#choose-a-port-type).
 
-- A digital port states the most it can carry in `maximumBitRateBps`. `PhysicalInterface.bitRateBps` stays the rate of one link.
+- A digital port states the most it can carry in `maximumBitRateBps`. The types for one speed have it filled in, such as `Ethernet1000BaseTPort` and `Usb3Gen2Port`. `PhysicalInterface.bitRateBps` stays the rate of one link.
 - `CR-ONT-144` warns when a link is faster than either of its ports. `CR-ONT-145` warns when it joins ports that signal in different ways. `CR-ONT-146` warns when its `signalingKind` disagrees with its ports.
 - A rule now reads an attribute value that an element has from its type. Before, it read only what the element itself stated.
 

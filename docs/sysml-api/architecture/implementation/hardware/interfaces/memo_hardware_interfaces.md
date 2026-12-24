@@ -29,8 +29,14 @@ Implementation · [Read the guide](../../../../../ontology/implementation.md)
 - [`UsbPort`](#usbport)
 - [`Usb2Port`](#usb2port)
 - [`Usb3Port`](#usb3port)
+- [`Usb3Gen1Port`](#usb3gen1port)
+- [`Usb3Gen2Port`](#usb3gen2port)
+- [`Usb3Gen2x2Port`](#usb3gen2x2port)
 - [`Usb4Port`](#usb4port)
 - [`EthernetPort`](#ethernetport)
+- [`Ethernet100BaseTxPort`](#ethernet100basetxport)
+- [`Ethernet1000BaseTPort`](#ethernet1000basetport)
+- [`Ethernet10GBaseTPort`](#ethernet10gbasetport)
 - [`EtherCatPort`](#ethercatport)
 - [`ProfinetPort`](#profinetport)
 - [`EtherNetIpPort`](#ethernetipport)
@@ -797,6 +803,117 @@ port def Usb3Port specializes UsbPort
 
 
 
+## Usb3Gen1Port
+
+Usb3 gen1 port definition specializing `Usb3Port`.
+
+
+
+```sysml
+port def Usb3Gen1Port specializes Usb3Port
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `port def` |
+| Abstract | No |
+| Specializes | [`Usb3Port`](memo_hardware_interfaces.md#usb3port) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | `5 [giga*bit/s]` | [`Usb3Gen1Port`](memo_hardware_interfaces.md#usb3gen1port) |
+
+### Inherited MEMO features
+
+??? info "Show 4 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
+
+
+
+## Usb3Gen2Port
+
+Usb3 gen2 port definition specializing `Usb3Port`.
+
+
+
+```sysml
+port def Usb3Gen2Port specializes Usb3Port
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `port def` |
+| Abstract | No |
+| Specializes | [`Usb3Port`](memo_hardware_interfaces.md#usb3port) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | `10 [giga*bit/s]` | [`Usb3Gen2Port`](memo_hardware_interfaces.md#usb3gen2port) |
+
+### Inherited MEMO features
+
+??? info "Show 4 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
+
+
+
+## Usb3Gen2x2Port
+
+Usb3 gen2x2 port definition specializing `Usb3Port`.
+
+
+
+```sysml
+port def Usb3Gen2x2Port specializes Usb3Port
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `port def` |
+| Abstract | No |
+| Specializes | [`Usb3Port`](memo_hardware_interfaces.md#usb3port) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | `20 [giga*bit/s]` | [`Usb3Gen2x2Port`](memo_hardware_interfaces.md#usb3gen2x2port) |
+
+### Inherited MEMO features
+
+??? info "Show 4 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
+
+
+
 ## Usb4Port
 
 Usb4 port definition specializing `UsbPort`.
@@ -864,6 +981,117 @@ port def EthernetPort specializes DigitalPort
     | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | — | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
+
+
+
+## Ethernet100BaseTxPort
+
+Ethernet100 base tx port definition specializing `EthernetPort`.
+
+
+
+```sysml
+port def Ethernet100BaseTxPort specializes EthernetPort
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `port def` |
+| Abstract | No |
+| Specializes | [`EthernetPort`](memo_hardware_interfaces.md#ethernetport) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | `100 [mega*bit/s]` | [`Ethernet100BaseTxPort`](memo_hardware_interfaces.md#ethernet100basetxport) |
+
+### Inherited MEMO features
+
+??? info "Show 4 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::network` | [`EthernetPort`](memo_hardware_interfaces.md#ethernetport) |
+
+
+
+## Ethernet1000BaseTPort
+
+Ethernet1000 base tport definition specializing `EthernetPort`.
+
+
+
+```sysml
+port def Ethernet1000BaseTPort specializes EthernetPort
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `port def` |
+| Abstract | No |
+| Specializes | [`EthernetPort`](memo_hardware_interfaces.md#ethernetport) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | `1 [giga*bit/s]` | [`Ethernet1000BaseTPort`](memo_hardware_interfaces.md#ethernet1000basetport) |
+
+### Inherited MEMO features
+
+??? info "Show 4 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::network` | [`EthernetPort`](memo_hardware_interfaces.md#ethernetport) |
+
+
+
+## Ethernet10GBaseTPort
+
+Ethernet10 gbase tport definition specializing `EthernetPort`.
+
+
+
+```sysml
+port def Ethernet10GBaseTPort specializes EthernetPort
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `port def` |
+| Abstract | No |
+| Specializes | [`EthernetPort`](memo_hardware_interfaces.md#ethernetport) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | `10 [giga*bit/s]` | [`Ethernet10GBaseTPort`](memo_hardware_interfaces.md#ethernet10gbasetport) |
+
+### Inherited MEMO features
+
+??? info "Show 4 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::network` | [`EthernetPort`](memo_hardware_interfaces.md#ethernetport) |
 
 
 
@@ -1758,7 +1986,25 @@ Public namespace: `memo::architecture::implementation::hardware::interfaces`. De
 
         port def Usb3Port specializes UsbPort {
             @MemoIdentity { :>> label = "USB 3 port"; }
-            doc /* USB 3.x. Ports run at up to 5, 10 or 20 Gbit/s, so the port states which. */
+            doc /* USB 3.x, generation not stated. Ports run at up to 5, 10 or 20 Gbit/s. */
+        }
+
+        port def Usb3Gen1Port specializes Usb3Port {
+            @MemoIdentity { :>> label = "USB 3.2 Gen 1 port"; }
+            doc /* USB 3.2 Gen 1, also named USB 3.0 and USB 5Gbps. */
+            attribute :>> maximumBitRateBps default 5 [giga*bit/s];
+        }
+
+        port def Usb3Gen2Port specializes Usb3Port {
+            @MemoIdentity { :>> label = "USB 3.2 Gen 2 port"; }
+            doc /* USB 3.2 Gen 2, also named USB 3.1 Gen 2 and USB 10Gbps. */
+            attribute :>> maximumBitRateBps default 10 [giga*bit/s];
+        }
+
+        port def Usb3Gen2x2Port specializes Usb3Port {
+            @MemoIdentity { :>> label = "USB 3.2 Gen 2x2 port"; }
+            doc /* USB 3.2 Gen 2x2, two lanes, also named USB 20Gbps. */
+            attribute :>> maximumBitRateBps default 20 [giga*bit/s];
         }
 
         port def Usb4Port specializes UsbPort {
@@ -1768,8 +2014,26 @@ Public namespace: `memo::architecture::implementation::hardware::interfaces`. De
 
         port def EthernetPort specializes DigitalPort {
             @MemoIdentity { :>> label = "Ethernet port"; }
-            doc /* IEEE 802.3. The port states its maximum. */
+            doc /* IEEE 802.3, speed not stated. */
             attribute :>> portKind default InterfaceKind::network;
+        }
+
+        port def Ethernet100BaseTxPort specializes EthernetPort {
+            @MemoIdentity { :>> label = "100BASE-TX port"; }
+            doc /* Fast Ethernet over twisted pair, IEEE 802.3. */
+            attribute :>> maximumBitRateBps default 100 [mega*bit/s];
+        }
+
+        port def Ethernet1000BaseTPort specializes EthernetPort {
+            @MemoIdentity { :>> label = "1000BASE-T port"; }
+            doc /* Gigabit Ethernet over twisted pair, IEEE 802.3. */
+            attribute :>> maximumBitRateBps default 1 [giga*bit/s];
+        }
+
+        port def Ethernet10GBaseTPort specializes EthernetPort {
+            @MemoIdentity { :>> label = "10GBASE-T port"; }
+            doc /* 10 Gigabit Ethernet over twisted pair, IEEE 802.3. */
+            attribute :>> maximumBitRateBps default 10 [giga*bit/s];
         }
 
         port def EtherCatPort specializes EthernetPort {

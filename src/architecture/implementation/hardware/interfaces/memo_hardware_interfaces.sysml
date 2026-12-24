@@ -170,7 +170,25 @@ package memo_architecture_implementation_hardware_interfaces {
 
     port def Usb3Port specializes UsbPort {
         @MemoIdentity { :>> label = "USB 3 port"; }
-        doc /* USB 3.x. Ports run at up to 5, 10 or 20 Gbit/s, so the port states which. */
+        doc /* USB 3.x, generation not stated. Ports run at up to 5, 10 or 20 Gbit/s. */
+    }
+
+    port def Usb3Gen1Port specializes Usb3Port {
+        @MemoIdentity { :>> label = "USB 3.2 Gen 1 port"; }
+        doc /* USB 3.2 Gen 1, also named USB 3.0 and USB 5Gbps. */
+        attribute :>> maximumBitRateBps default 5 [giga*bit/s];
+    }
+
+    port def Usb3Gen2Port specializes Usb3Port {
+        @MemoIdentity { :>> label = "USB 3.2 Gen 2 port"; }
+        doc /* USB 3.2 Gen 2, also named USB 3.1 Gen 2 and USB 10Gbps. */
+        attribute :>> maximumBitRateBps default 10 [giga*bit/s];
+    }
+
+    port def Usb3Gen2x2Port specializes Usb3Port {
+        @MemoIdentity { :>> label = "USB 3.2 Gen 2x2 port"; }
+        doc /* USB 3.2 Gen 2x2, two lanes, also named USB 20Gbps. */
+        attribute :>> maximumBitRateBps default 20 [giga*bit/s];
     }
 
     port def Usb4Port specializes UsbPort {
@@ -180,8 +198,26 @@ package memo_architecture_implementation_hardware_interfaces {
 
     port def EthernetPort specializes DigitalPort {
         @MemoIdentity { :>> label = "Ethernet port"; }
-        doc /* IEEE 802.3. The port states its maximum. */
+        doc /* IEEE 802.3, speed not stated. */
         attribute :>> portKind default InterfaceKind::network;
+    }
+
+    port def Ethernet100BaseTxPort specializes EthernetPort {
+        @MemoIdentity { :>> label = "100BASE-TX port"; }
+        doc /* Fast Ethernet over twisted pair, IEEE 802.3. */
+        attribute :>> maximumBitRateBps default 100 [mega*bit/s];
+    }
+
+    port def Ethernet1000BaseTPort specializes EthernetPort {
+        @MemoIdentity { :>> label = "1000BASE-T port"; }
+        doc /* Gigabit Ethernet over twisted pair, IEEE 802.3. */
+        attribute :>> maximumBitRateBps default 1 [giga*bit/s];
+    }
+
+    port def Ethernet10GBaseTPort specializes EthernetPort {
+        @MemoIdentity { :>> label = "10GBASE-T port"; }
+        doc /* 10 Gigabit Ethernet over twisted pair, IEEE 802.3. */
+        attribute :>> maximumBitRateBps default 10 [giga*bit/s];
     }
 
     port def EtherCatPort specializes EthernetPort {

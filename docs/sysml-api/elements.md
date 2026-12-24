@@ -130,6 +130,9 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`ElectronicComponent`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#electroniccomponent) | An electronic component with implementation-specific hardware properties. | `part def` |
 | [`Enclosure`](architecture/implementation/hardware/mechanical/memo_hardware_mechanical.md#enclosure) | The physical housing protecting or containing other elements. | `part def` |
 | [`EtherCatPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethercatport) | Ether cat port definition specializing `EthernetPort`. | `port def` |
+| [`Ethernet1000BaseTPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethernet1000basetport) | Ethernet1000 base tport definition specializing `EthernetPort`. | `port def` |
+| [`Ethernet100BaseTxPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethernet100basetxport) | Ethernet100 base tx port definition specializing `EthernetPort`. | `port def` |
+| [`Ethernet10GBaseTPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethernet10gbasetport) | Ethernet10 gbase tport definition specializing `EthernetPort`. | `port def` |
 | [`EtherNetIpPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethernetipport) | Ether net ip port definition specializing `EthernetPort`. | `port def` |
 | [`EthernetPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethernetport) | Ethernet port definition specializing `DigitalPort`. | `port def` |
 | [`FirmwareComponent`](architecture/implementation/software/runtime/memo_software_runtime.md#firmwarecomponent) | A bare-metal, bootloader, or supervisor firmware runtime executing on a processing node. | `part def` |
@@ -196,6 +199,9 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`UIEvent`](architecture/implementation/ui/memo_ui.md#uievent) | A descriptive record of a user-interface event. | `part def` |
 | [`UIState`](architecture/implementation/ui/memo_ui.md#uistate) | A descriptive user-interface state record. | `part def` |
 | [`Usb2Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb2port) | Usb2 port definition specializing `UsbPort`. | `port def` |
+| [`Usb3Gen1Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb3gen1port) | Usb3 gen1 port definition specializing `Usb3Port`. | `port def` |
+| [`Usb3Gen2Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb3gen2port) | Usb3 gen2 port definition specializing `Usb3Port`. | `port def` |
+| [`Usb3Gen2x2Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb3gen2x2port) | Usb3 gen2x2 port definition specializing `Usb3Port`. | `port def` |
 | [`Usb3Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb3port) | Usb3 port definition specializing `UsbPort`. | `port def` |
 | [`Usb4Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb4port) | Usb4 port definition specializing `UsbPort`. | `port def` |
 | [`UsbPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usbport) | Usb port definition specializing `DigitalPort`. | `port def` |
