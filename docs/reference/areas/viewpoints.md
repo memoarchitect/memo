@@ -95,7 +95,11 @@ the ports and connections inside the system.
 ### The part a block diagram belongs to
 
 An internal block diagram and a block definition diagram each belong to one part.
-State it with `subjectElement`. Other parts can still be drawn beside it.
+`MemoInternalBlockView` and `MemoBlockDefinitionView` declare it as
+`ref part subjectElement : MemoPart[1]`, so the link is part of the model,
+whichever tool or editor the diagram is written in.
+
+To link a diagram, bind `subjectElement` to a part usage. Other parts can be drawn beside it:
 
 ```sysml
 view chargingStationIBD : MemoInternalBlockView {
@@ -106,9 +110,25 @@ view chargingStationIBD : MemoInternalBlockView {
 }
 ```
 
+Name a nested part with a feature chain:
+
+```sysml
+ref :>> subjectElement = chargingStation.powerModule;
+```
+
 A diagram that exposes one part and nothing beside it needs no `subjectElement`.
-This is also how to link a diagram to a part definition, because `subjectElement`
-names a usage: `expose Gearbox::**;`. A package is not a link.
+Write a diagram of a part definition this way, because a reference names a usage and not a definition:
+
+```sysml
+view gearboxInside : MemoInternalBlockView {
+    expose DrillGearbox::**;
+    ref :>> viewpointDefinition = logicalArchitectureViewpoint;
+}
+```
+
+A package is not a link: `expose plant::*;` alone does not say which part the diagram is about.
+
+`memo validate` checks the link, and its findings are warnings:
 
 | Rule | Reports |
 | --- | --- |
@@ -116,9 +136,13 @@ names a usage: `expose Gearbox::**;`. A package is not a link.
 | `CR-ONT-148` | a block definition diagram linked to no single part |
 | `CR-ONT-149` | two diagrams of the same kind, part and viewpoint, with no reason stated |
 
-When both diagrams are wanted, say why on the second one:
-`@Rationale { :>> text = "Shows the table layout."; }`. Import `ModelingMetadata::*` to use it.
-The three rules are warnings. A methodology can change their severity or disable them.
+When both diagrams are wanted, say why on the second one. Import `ModelingMetadata::*` to use `@Rationale`:
+
+```sysml
+@Rationale { :>> text = "Shows the table layout."; }
+```
+
+A methodology can change the severity of these rules or disable them.
 
 ### Migrating an existing diagram
 

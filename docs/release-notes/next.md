@@ -167,7 +167,7 @@ The standard keeps its element, `cfr21Part820`. All document templates that cite
 
 ## A block diagram belongs to one part
 
-Three new rules, all warnings, find internal block and block definition diagrams that float or repeat:
+`MemoInternalBlockView` and `MemoBlockDefinitionView` now declare `subjectElement` as one `MemoPart`: the part the diagram shows. Three new rules, all warnings, find diagrams that float or repeat:
 
 - `CR-ONT-147` and `CR-ONT-148`: the diagram is linked to no single part. Set `subjectElement`, or expose one part and nothing beside it. A diagram that exposes a whole package is linked to no part.
 - `CR-ONT-149`: two diagrams of the same kind show the same part under the same viewpoint. Remove one, or state the reason on it with `@Rationale`.

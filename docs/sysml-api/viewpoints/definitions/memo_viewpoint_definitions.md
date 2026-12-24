@@ -642,10 +642,11 @@ view def MemoInternalBlockView :> MemoDiagramView
 | `diagramKind` | attribute | [`MemoDiagramKind`](../../core/enumerations/memo_enumerations.md#memodiagramkind) | `0..1` | `MemoDiagramKind::internalBlock` | [`MemoInternalBlockView`](memo_viewpoint_definitions.md#memointernalblockview) |
 | `viewKind` | attribute | [`DiagramViewKind`](../../core/enumerations/memo_enumerations.md#diagramviewkind) | `1` | `DiagramViewKind::interconnection` | [`MemoInternalBlockView`](memo_viewpoint_definitions.md#memointernalblockview) |
 | `presentationKind` | attribute | [`PresentationKind`](../../core/enumerations/memo_enumerations.md#presentationkind) | `*` | `PresentationKind::internalDiagram` | [`MemoInternalBlockView`](memo_viewpoint_definitions.md#memointernalblockview) |
+| `subjectElement` | ref part | [`MemoPart`](../../core/common/memo_common.md#memopart) | `1` | — | [`MemoInternalBlockView`](memo_viewpoint_definitions.md#memointernalblockview) |
 
 ### Inherited MEMO features
 
-??? info "Show 28 inherited features"
+??? info "Show 27 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -663,7 +664,6 @@ view def MemoInternalBlockView :> MemoDiagramView
     | `autoPopulate` | attribute | `Boolean` | `1` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
     | `viewpointDefinition` | ref | [`MemoViewpoint`](memo_viewpoint_definitions.md#memoviewpoint) | `1..*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
     | `group` | attribute | `String` | `1` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
-    | `subjectElement` | ref | [`MemoElement`](../../core/common/memo_common.md#memoelement) | `*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
     | `exposesElement` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
     | `exposesRelationship` | ref | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) | `*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
     | `selectionQuery` | part | [`ViewSelectionQuery`](memo_viewpoint_definitions.md#viewselectionquery) | `*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
@@ -761,10 +761,15 @@ view def MemoBlockDefinitionView :> MemoTreeView
 
 
 
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `subjectElement` | ref part | [`MemoPart`](../../core/common/memo_common.md#memopart) | `1` | — | [`MemoBlockDefinitionView`](memo_viewpoint_definitions.md#memoblockdefinitionview) |
 
 ### Inherited MEMO features
 
-??? info "Show 31 inherited features"
+??? info "Show 30 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -783,7 +788,6 @@ view def MemoBlockDefinitionView :> MemoTreeView
     | `autoPopulate` | attribute | `Boolean` | `1` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
     | `viewpointDefinition` | ref | [`MemoViewpoint`](memo_viewpoint_definitions.md#memoviewpoint) | `1..*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
     | `group` | attribute | `String` | `1` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
-    | `subjectElement` | ref | [`MemoElement`](../../core/common/memo_common.md#memoelement) | `*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
     | `exposesElement` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
     | `exposesRelationship` | ref | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) | `*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
     | `selectionQuery` | part | [`ViewSelectionQuery`](memo_viewpoint_definitions.md#viewselectionquery) | `*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
@@ -1199,7 +1203,6 @@ view def MemoParametricView :> MemoInternalBlockView
     | `autoPopulate` | attribute | `Boolean` | `1` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
     | `viewpointDefinition` | ref | [`MemoViewpoint`](memo_viewpoint_definitions.md#memoviewpoint) | `1..*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
     | `group` | attribute | `String` | `1` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
-    | `subjectElement` | ref | [`MemoElement`](../../core/common/memo_common.md#memoelement) | `*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
     | `exposesElement` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
     | `exposesRelationship` | ref | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) | `*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
     | `selectionQuery` | part | [`ViewSelectionQuery`](memo_viewpoint_definitions.md#viewselectionquery) | `*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
@@ -1216,6 +1219,7 @@ view def MemoParametricView :> MemoInternalBlockView
     | `diagramKind` | attribute | [`MemoDiagramKind`](../../core/enumerations/memo_enumerations.md#memodiagramkind) | `0..1` | `MemoDiagramKind::internalBlock` | [`MemoInternalBlockView`](memo_viewpoint_definitions.md#memointernalblockview) |
     | `viewKind` | attribute | [`DiagramViewKind`](../../core/enumerations/memo_enumerations.md#diagramviewkind) | `1` | `DiagramViewKind::interconnection` | [`MemoInternalBlockView`](memo_viewpoint_definitions.md#memointernalblockview) |
     | `presentationKind` | attribute | [`PresentationKind`](../../core/enumerations/memo_enumerations.md#presentationkind) | `*` | `PresentationKind::internalDiagram` | [`MemoInternalBlockView`](memo_viewpoint_definitions.md#memointernalblockview) |
+    | `subjectElement` | ref part | [`MemoPart`](../../core/common/memo_common.md#memopart) | `1` | — | [`MemoInternalBlockView`](memo_viewpoint_definitions.md#memointernalblockview) |
 
 
 
@@ -2298,6 +2302,13 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
             attribute :>> diagramKind = MemoDiagramKind::internalBlock;
             attribute :>> viewKind = DiagramViewKind::interconnection;
             attribute :>> presentationKind = PresentationKind::internalDiagram;
+            /**
+             * The part whose inside the diagram shows. Every internal block
+             * diagram has exactly one: `ref :>> subjectElement = pump;`. Other
+             * parts can be exposed beside it. A diagram that exposes one part and
+             * nothing beside it is read as a diagram of that part (CR-ONT-147).
+             */
+            ref part :>> subjectElement : MemoPart[1];
         }
 
         view def MemoContextView :> MemoDiagramView {
@@ -2310,6 +2321,14 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
 
         view def MemoBlockDefinitionView :> MemoTreeView {
             @MemoIdentity { :>> label = "Block Definition view"; }
+            /**
+             * The part whose make-up the diagram shows. Every block definition
+             * diagram has exactly one: `ref :>> subjectElement = pump;`. A diagram
+             * that exposes one part and nothing beside it is read as a diagram of
+             * that part (CR-ONT-148). A tree of functions is a
+             * `MemoFunctionalTreeView`.
+             */
+            ref part :>> subjectElement : MemoPart[1];
         }
 
         view def MemoFunctionalTreeView :> MemoTreeView {
