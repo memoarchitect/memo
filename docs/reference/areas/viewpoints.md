@@ -92,6 +92,34 @@ The view includes the subject and the participant. Only `InteractsInContext` and
 specializations describe boundary interactions. Use an internal block view to inspect
 the ports and connections inside the system.
 
+### The part a block diagram belongs to
+
+An internal block diagram and a block definition diagram each belong to one part.
+State it with `subjectElement`. Other parts can still be drawn beside it.
+
+```sysml
+view chargingStationIBD : MemoInternalBlockView {
+    expose chargingStation::**;
+    expose vehicle::**;
+    ref :>> subjectElement = chargingStation;
+    ref :>> viewpointDefinition = logicalArchitectureViewpoint;
+}
+```
+
+A diagram that exposes one part and nothing beside it needs no `subjectElement`.
+This is also how to link a diagram to a part definition, because `subjectElement`
+names a usage: `expose Gearbox::**;`. A package is not a link.
+
+| Rule | Reports |
+| --- | --- |
+| `CR-ONT-147` | an internal block diagram linked to no single part |
+| `CR-ONT-148` | a block definition diagram linked to no single part |
+| `CR-ONT-149` | two diagrams of the same kind, part and viewpoint, with no reason stated |
+
+When both diagrams are wanted, say why on the second one:
+`@Rationale { :>> text = "Shows the table layout."; }`. Import `ModelingMetadata::*` to use it.
+The three rules are warnings. A methodology can change their severity or disable them.
+
 ### Migrating an existing diagram
 
 Replace the base `MemoDiagramView` declaration with the appropriate definition above.

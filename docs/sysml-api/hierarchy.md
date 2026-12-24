@@ -375,6 +375,8 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`BenefitRiskWeighedRule`](rules/closure/closure_rules.md#benefitriskweighedrule) |
 | Foundations: Rules | [`BindingEndsAgreeInDirectionRule`](rules/ontology/ontology_invariants.md#bindingendsagreeindirectionrule) |
 | Foundations: Rules | [`BindsToInterfaceEndKindRule`](rules/ontology/ontology_invariants.md#bindstointerfaceendkindrule) |
+| Foundations: Rules | [`BlockDefinitionViewHasOnePartRule`](rules/ontology/ontology_invariants.md#blockdefinitionviewhasonepartrule) |
+| Foundations: Rules | [`BlockViewIsNotRepeatedRule`](rules/ontology/ontology_invariants.md#blockviewisnotrepeatedrule) |
 | Foundations: Rules | [`BoundaryCrossingDelegatesThroughPortRule`](rules/ontology/ontology_invariants.md#boundarycrossingdelegatesthroughportrule) |
 | Foundations: Rules | [`BoundsDetectionConfirmedRule`](rules/closure/closure_rules.md#boundsdetectionconfirmedrule) |
 | Foundations: Rules | [`CausesCauseKindRule`](rules/ontology/ontology_invariants.md#causescausekindrule) |
@@ -420,6 +422,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`ImplementationConnectionTypedRule`](rules/ontology/ontology_invariants.md#implementationconnectiontypedrule) |
 | Foundations: Rules | [`InitialRiskMatrixRule`](rules/closure/closure_rules.md#initialriskmatrixrule) |
 | Foundations: Rules | [`InLayerMemberKindRule`](rules/ontology/ontology_invariants.md#inlayermemberkindrule) |
+| Foundations: Rules | [`InternalBlockViewHasOnePartRule`](rules/ontology/ontology_invariants.md#internalblockviewhasonepartrule) |
 | Foundations: Rules | [`InternalSystemActivityPerformsAFunctionRule`](rules/ontology/ontology_invariants.md#internalsystemactivityperformsafunctionrule) |
 | Foundations: Rules | [`InvokesFunctionSourceRule`](rules/ontology/ontology_invariants.md#invokesfunctionsourcerule) |
 | Foundations: Rules | [`LevelOneScenarioCarriesNoLikelihoodRule`](rules/ontology/ontology_invariants.md#levelonescenariocarriesnolikelihoodrule) |

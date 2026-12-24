@@ -17,6 +17,7 @@ import { evaluateConstraintSubjects } from './constraint-eval.js';
 import { validateBehavior } from './behavior-validator.js';
 import { validateArchitecture } from './architecture-validator.js';
 import { validateViews } from './view-validator.js';
+import { validateViewSubjects } from './view-subject-validator.js';
 import type { KindRegistry } from '../model/kind-registry.js';
 import { BUILTIN_RULE_IDS } from './builtin-rules.js';
 import { workspaceHolds } from '../model/workspace-membership.js';
@@ -82,6 +83,8 @@ export function validateModel(
     const ibdScope = nativeConstraints.find(c => c.id === 'AR-IBD-001')?.appliesToKind;
     const architectureViolations = validateArchitecture(model, ibdScope, kindRegistry, relationshipRegistry);
     const viewViolations = validateViews(model, kindRegistry, relationshipRegistry);
+    // CR-ONT-147..149 are declared in the ontology with `evaluator = "views"`: one that is not loaded reports nothing.
+    const viewSubjectViolations = validateViewSubjects(model, nativeConstraints.filter(c => c.evaluator === 'views'), kindRegistry);
     // MC-001 is declared in the ontology like AR-IBD-001, so a methodology can disable it or move its severity;
     // a caller that loaded no rules at all still gets the evaluation, as it gets the built-in validators.
     const modelConstraintRule = nativeConstraints.find(c => c.evaluator === 'constraints');
@@ -144,7 +147,7 @@ export function validateModel(
 
     const fixByRule = new Map(nativeConstraints.flatMap(c => c.fix ? [[c.id, c.fix] as const] : []));
     const violations = [
-        ...[...unresolvedViolations, ...behaviorViolations, ...architectureViolations, ...viewViolations, ...constraintViolations, ...dataFlowViolations].filter(inWorkspace),
+        ...[...unresolvedViolations, ...behaviorViolations, ...architectureViolations, ...viewViolations, ...viewSubjectViolations, ...constraintViolations, ...dataFlowViolations].filter(inWorkspace),
         ...nativeViolations,
     ]
         .map(violation => ({
@@ -162,7 +165,7 @@ export function validateModel(
     // counted only native rules, so "61 evaluated, 32 passed" was reporting
     // two different denominators as though they were one.
     const raisedByBuiltinValidators = new Set([
-        ...unresolvedViolations, ...behaviorViolations, ...architectureViolations, ...viewViolations, ...constraintViolations,
+        ...unresolvedViolations, ...behaviorViolations, ...architectureViolations, ...viewViolations, ...viewSubjectViolations, ...constraintViolations,
         ...dataFlowViolations,
     ].filter(inWorkspace).map(violation => violation.ruleId));
     const builtinPassed = BUILTIN_RULE_IDS.filter(id => !raisedByBuiltinValidators.has(id)).length;

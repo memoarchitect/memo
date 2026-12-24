@@ -7,6 +7,7 @@
 // package cannot be split across the sample files themselves.
 package diagram_samples {
     private import memo::*;
+    private import ModelingMetadata::*;
     private import ScalarValues::*;
     private import activity_example::*;
     private import memo_examples_sysml_diagram_samples_samples_action_flow_view::laneA;
@@ -255,6 +256,7 @@ package diagram_samples {
         // wall ports, orange-in/green-out, solid grabbable nested-connector
         // housings, orthogonal crossing-bridge routing, monochrome shading.
         attribute :>> rendererProfile = "ibd";
+        ref :>> subjectElement = coffeeMachine;
         ref :>> viewpointDefinition = logicalArchitectureViewpoint;
         part :>> selectionQuery {
             attribute :>> includeRelationshipKinds = ("Composes", "flow", "bind");
@@ -439,6 +441,7 @@ package diagram_samples {
         expose travelKettle::**;
         attribute depth = 3;
         @MemoIdentity { :>> shortDescription = "Block definitions with their ports, a specialization, and a part used three times."; }
+        ref :>> subjectElement = travelKettle;
         ref :>> viewpointDefinition = logicalArchitectureViewpoint;
         part :>> selectionQuery { attribute :>> includeElementIds = ("memo_examples_sysml_diagram_samples_samples_structure_view::Kettle", "memo_examples_sysml_diagram_samples_samples_structure_view::KettleHeater", "memo_examples_sysml_diagram_samples_samples_structure_view::KettleFastHeater", "memo_examples_sysml_diagram_samples_samples_structure_view::KettleBody"); }
     }
@@ -447,6 +450,7 @@ package diagram_samples {
         expose rootA::**;
         attribute depth = 3;
         @MemoIdentity { :>> shortDescription = "The decomposition of the tree sample drawn as boxes inside boxes."; }
+        @Rationale { :>> text = "Shows the containment layout."; }
         ref :>> viewpointDefinition = logicalArchitectureViewpoint;
         attribute :>> layoutHint = "containment";
         part :>> selectionQuery {
@@ -458,6 +462,7 @@ package diagram_samples {
         expose rootA::**;
         attribute depth = 3;
         @MemoIdentity { :>> shortDescription = "The same decomposition as an indented table."; }
+        @Rationale { :>> text = "Shows the table layout."; }
         ref :>> viewpointDefinition = logicalArchitectureViewpoint;
         attribute :>> layoutHint = "table";
         part :>> selectionQuery {
@@ -518,6 +523,7 @@ package diagram_samples {
         expose gridSupply::**;
         attribute depth = 3;
         @MemoIdentity { :>> shortDescription = "Every port and connector, one line each: energy, material, control and data flows, bindings, a typed interface, a plain connection, nested ports, styled parts and a part image."; }
+        ref :>> subjectElement = chargingStation;
         ref :>> viewpointDefinition = logicalArchitectureViewpoint;
         attribute :>> rendererProfile = "ibd";
         attribute :>> portDisplay = PortDisplayKind::everything;
@@ -535,6 +541,8 @@ package diagram_samples {
         expose gridSupply::**;
         attribute depth = 3;
         @MemoIdentity { :>> shortDescription = "The same station with ports drawn without the ports inside them, no names on ports or lines, and moving flow lines."; }
+        ref :>> subjectElement = chargingStation;
+        @Rationale { :>> text = "Shows the port display setting that leaves nested ports out."; }
         ref :>> viewpointDefinition = logicalArchitectureViewpoint;
         attribute :>> rendererProfile = "ibd";
         attribute :>> portDisplay = PortDisplayKind::ports;
@@ -553,6 +561,8 @@ package diagram_samples {
         expose gridSupply::**;
         attribute depth = 3;
         @MemoIdentity { :>> shortDescription = "Ports hidden, and parallel lines between two parts gathered into one line with a count."; }
+        ref :>> subjectElement = chargingStation;
+        @Rationale { :>> text = "Shows parallel lines gathered into one."; }
         ref :>> viewpointDefinition = logicalArchitectureViewpoint;
         attribute :>> rendererProfile = "ibd";
         attribute :>> portDisplay = PortDisplayKind::hidden;
@@ -568,6 +578,8 @@ package diagram_samples {
         expose gridSupply::**;
         attribute depth = 3;
         @MemoIdentity { :>> shortDescription = "Only the parts, coloured by their role through a legend: ports and connectors are hidden."; }
+        ref :>> subjectElement = chargingStation;
+        @Rationale { :>> text = "Shows a legend that colours parts by role."; }
         ref :>> viewpointDefinition = logicalArchitectureViewpoint;
         attribute :>> rendererProfile = "reactflow";
         attribute :>> portDisplay = PortDisplayKind::hidden;
@@ -584,6 +596,8 @@ package diagram_samples {
         expose gridSupply::**;
         attribute depth = 3;
         @MemoIdentity { :>> shortDescription = "Connectors coloured by their type through a legend with solid, dashed and dotted lines, on the renderer that colours lines."; }
+        ref :>> subjectElement = chargingStation;
+        @Rationale { :>> text = "Shows a legend that styles connectors by type."; }
         ref :>> viewpointDefinition = logicalArchitectureViewpoint;
         attribute :>> rendererProfile = "reactflow";
         attribute :>> connectionDisplay = ConnectionDisplayKind::everything;
@@ -599,6 +613,8 @@ package diagram_samples {
         expose gridSupply::**;
         attribute depth = 3;
         @MemoIdentity { :>> shortDescription = "Bindings skipped, so a line runs straight to the part that uses it."; }
+        ref :>> subjectElement = chargingStation;
+        @Rationale { :>> text = "Shows bindings skipped."; }
         ref :>> viewpointDefinition = logicalArchitectureViewpoint;
         attribute :>> rendererProfile = "ibd";
         attribute :>> bypassBindings = true;

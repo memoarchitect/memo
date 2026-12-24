@@ -75,6 +75,9 @@ Rules · [Read the guide](../../../reference/areas/rules.md)
 - [`CausesCauseKindRule`](#causescausekindrule)
 - [`CausesEffectKindRule`](#causeseffectkindrule)
 - [`ViewTracesToViewpointRule`](#viewtracestoviewpointrule)
+- [`InternalBlockViewHasOnePartRule`](#internalblockviewhasonepartrule)
+- [`BlockDefinitionViewHasOnePartRule`](#blockdefinitionviewhasonepartrule)
+- [`BlockViewIsNotRepeatedRule`](#blockviewisnotrepeatedrule)
 - [`UseCaseSubjectIsAtALevelRule`](#usecasesubjectisatalevelrule)
 - [`LevelOneStepCarriesNoSuccessProbabilityRule`](#levelonestepcarriesnosuccessprobabilityrule)
 - [`RealizerOfLevelOneStepIsLevelTwoRule`](#realizeroflevelonestepisleveltworule)
@@ -2857,6 +2860,129 @@ constraint def ViewTracesToViewpointRule :> MemoConsistencyRule
 
 
 
+## InternalBlockViewHasOnePartRule
+
+The link is `subjectElement` on the view. A view that states none and exposes one part, with or without that part's contents, is linked to that part. A part is a usage or a definition.…
+
+
+
+```sysml
+constraint def InternalBlockViewHasOnePartRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::methodology` | [`InternalBlockViewHasOnePartRule`](ontology_invariants.md#internalblockviewhasonepartrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`InternalBlockViewHasOnePartRule`](ontology_invariants.md#internalblockviewhasonepartrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`InternalBlockViewHasOnePartRule`](ontology_invariants.md#internalblockviewhasonepartrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"MemoInternalBlockView"` | [`InternalBlockViewHasOnePartRule`](ontology_invariants.md#internalblockviewhasonepartrule) |
+| `evaluator` | attribute | `inferred by SysML` | `1` | `"views"` | [`InternalBlockViewHasOnePartRule`](ontology_invariants.md#internalblockviewhasonepartrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`InternalBlockViewHasOnePartRule`](ontology_invariants.md#internalblockviewhasonepartrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"An internal block diagram shows the inside of one part. A diagram linked to no part floats: nobody who opens the part finds it, and a second diagram of the same part goes unnoticed."` | [`InternalBlockViewHasOnePartRule`](ontology_invariants.md#internalblockviewhasonepartrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"linkedToOnePart"` | [`InternalBlockViewHasOnePartRule`](ontology_invariants.md#internalblockviewhasonepartrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## BlockDefinitionViewHasOnePartRule
+
+Constraint that checks block definition view has one part rule.
+
+
+
+```sysml
+constraint def BlockDefinitionViewHasOnePartRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::methodology` | [`BlockDefinitionViewHasOnePartRule`](ontology_invariants.md#blockdefinitionviewhasonepartrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`BlockDefinitionViewHasOnePartRule`](ontology_invariants.md#blockdefinitionviewhasonepartrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`BlockDefinitionViewHasOnePartRule`](ontology_invariants.md#blockdefinitionviewhasonepartrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"MemoBlockDefinitionView"` | [`BlockDefinitionViewHasOnePartRule`](ontology_invariants.md#blockdefinitionviewhasonepartrule) |
+| `evaluator` | attribute | `inferred by SysML` | `1` | `"views"` | [`BlockDefinitionViewHasOnePartRule`](ontology_invariants.md#blockdefinitionviewhasonepartrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`BlockDefinitionViewHasOnePartRule`](ontology_invariants.md#blockdefinitionviewhasonepartrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A block definition diagram shows what one part is made of. A diagram linked to no part floats: nobody who opens the part finds it, and a second diagram of the same part goes unnoticed. A tree of functions is a functional tree view."` | [`BlockDefinitionViewHasOnePartRule`](ontology_invariants.md#blockdefinitionviewhasonepartrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"linkedToOnePart"` | [`BlockDefinitionViewHasOnePartRule`](ontology_invariants.md#blockdefinitionviewhasonepartrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## BlockViewIsNotRepeatedRule
+
+Two diagrams of one part under different viewpoints answer different concerns, so the viewpoint is the reason. Under the same viewpoint the reason is written on the view: `@Rationale { :>> text = "..."; }`. The diagrams compared are those the two rules above judge.
+
+
+
+```sysml
+constraint def BlockViewIsNotRepeatedRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::methodology` | [`BlockViewIsNotRepeatedRule`](ontology_invariants.md#blockviewisnotrepeatedrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`BlockViewIsNotRepeatedRule`](ontology_invariants.md#blockviewisnotrepeatedrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`BlockViewIsNotRepeatedRule`](ontology_invariants.md#blockviewisnotrepeatedrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"MemoDiagramView"` | [`BlockViewIsNotRepeatedRule`](ontology_invariants.md#blockviewisnotrepeatedrule) |
+| `evaluator` | attribute | `inferred by SysML` | `1` | `"views"` | [`BlockViewIsNotRepeatedRule`](ontology_invariants.md#blockviewisnotrepeatedrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`BlockViewIsNotRepeatedRule`](ontology_invariants.md#blockviewisnotrepeatedrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"Two diagrams of the same kind, of the same part and under the same viewpoint are read as one being a copy, and the copies drift apart. Where both are wanted, each further one says why."` | [`BlockViewIsNotRepeatedRule`](ontology_invariants.md#blockviewisnotrepeatedrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"notRepeated"` | [`BlockViewIsNotRepeatedRule`](ontology_invariants.md#blockviewisnotrepeatedrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
 ## UseCaseSubjectIsAtALevelRule
 
 Constraint that checks use case subject is at alevel rule.
@@ -5038,6 +5164,55 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute predicateExpression = "attributes.viewpointDefinition != ''";
             constraint { true }
 
+        }
+
+        // ─── A block diagram belongs to one part ─────────────────────────────
+        //
+        // The link is `subjectElement` on the view. A view that states none and
+        // exposes one part, with or without that part's contents, is linked to
+        // that part. A part is a usage or a definition. A package is not a link:
+        // what it holds changes, and a reader who opens the part cannot find the
+        // diagram. Each of the two rules judges the views whose closest notation
+        // is its `appliesTo`, so a parametric view is judged by neither.
+        constraint def InternalBlockViewHasOnePartRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-147"; }
+            attribute tailoring = RuleTailoringKind::methodology;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "MemoInternalBlockView";
+            attribute evaluator = "views";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "An internal block diagram shows the inside of one part. A diagram linked to no part floats: nobody who opens the part finds it, and a second diagram of the same part goes unnoticed.";
+            attribute predicateExpression = "linkedToOnePart";
+            constraint { true }
+        }
+        constraint def BlockDefinitionViewHasOnePartRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-148"; }
+            attribute tailoring = RuleTailoringKind::methodology;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "MemoBlockDefinitionView";
+            attribute evaluator = "views";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A block definition diagram shows what one part is made of. A diagram linked to no part floats: nobody who opens the part finds it, and a second diagram of the same part goes unnoticed. A tree of functions is a functional tree view.";
+            attribute predicateExpression = "linkedToOnePart";
+            constraint { true }
+        }
+        // Two diagrams of one part under different viewpoints answer different
+        // concerns, so the viewpoint is the reason. Under the same viewpoint the
+        // reason is written on the view: `@Rationale { :>> text = "..."; }`.
+        // The diagrams compared are those the two rules above judge.
+        constraint def BlockViewIsNotRepeatedRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-149"; }
+            attribute tailoring = RuleTailoringKind::methodology;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "MemoDiagramView";
+            attribute evaluator = "views";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "Two diagrams of the same kind, of the same part and under the same viewpoint are read as one being a copy, and the copies drift apart. Where both are wanted, each further one says why.";
+            attribute predicateExpression = "notRepeated";
+            constraint { true }
         }
 
         // ─── Operational levels (see the header) ─────────────────────────────

@@ -164,3 +164,12 @@ The standard keeps its element, `cfr21Part820`. All document templates that cite
 
 - [SysML diagram samples](../examples/sysml-diagram-samples.md) has one sample for each kind of diagram.
 - [External references](../reference/external-references.md) lists the standards, libraries and tools that MEMO refers to, and how each one is used.
+
+## A block diagram belongs to one part
+
+Three new rules, all warnings, find internal block and block definition diagrams that float or repeat:
+
+- `CR-ONT-147` and `CR-ONT-148`: the diagram is linked to no single part. Set `subjectElement`, or expose one part and nothing beside it. A diagram that exposes a whole package is linked to no part.
+- `CR-ONT-149`: two diagrams of the same kind show the same part under the same viewpoint. Remove one, or state the reason on it with `@Rationale`.
+
+See [The part a block diagram belongs to](../reference/areas/viewpoints.md#the-part-a-block-diagram-belongs-to).

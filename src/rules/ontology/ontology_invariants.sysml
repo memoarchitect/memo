@@ -1113,6 +1113,55 @@ package memo_rules_ontology {
 
     }
 
+    // ─── A block diagram belongs to one part ─────────────────────────────
+    //
+    // The link is `subjectElement` on the view. A view that states none and
+    // exposes one part, with or without that part's contents, is linked to
+    // that part. A part is a usage or a definition. A package is not a link:
+    // what it holds changes, and a reader who opens the part cannot find the
+    // diagram. Each of the two rules judges the views whose closest notation
+    // is its `appliesTo`, so a parametric view is judged by neither.
+    constraint def InternalBlockViewHasOnePartRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-147"; }
+        attribute tailoring = RuleTailoringKind::methodology;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "MemoInternalBlockView";
+        attribute evaluator = "views";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "An internal block diagram shows the inside of one part. A diagram linked to no part floats: nobody who opens the part finds it, and a second diagram of the same part goes unnoticed.";
+        attribute predicateExpression = "linkedToOnePart";
+        constraint { true }
+    }
+    constraint def BlockDefinitionViewHasOnePartRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-148"; }
+        attribute tailoring = RuleTailoringKind::methodology;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "MemoBlockDefinitionView";
+        attribute evaluator = "views";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "A block definition diagram shows what one part is made of. A diagram linked to no part floats: nobody who opens the part finds it, and a second diagram of the same part goes unnoticed. A tree of functions is a functional tree view.";
+        attribute predicateExpression = "linkedToOnePart";
+        constraint { true }
+    }
+    // Two diagrams of one part under different viewpoints answer different
+    // concerns, so the viewpoint is the reason. Under the same viewpoint the
+    // reason is written on the view: `@Rationale { :>> text = "..."; }`.
+    // The diagrams compared are those the two rules above judge.
+    constraint def BlockViewIsNotRepeatedRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-149"; }
+        attribute tailoring = RuleTailoringKind::methodology;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "MemoDiagramView";
+        attribute evaluator = "views";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "Two diagrams of the same kind, of the same part and under the same viewpoint are read as one being a copy, and the copies drift apart. Where both are wanted, each further one says why.";
+        attribute predicateExpression = "notRepeated";
+        constraint { true }
+    }
+
     // ─── Operational levels (see the header) ─────────────────────────────
 
     constraint def UseCaseSubjectIsAtALevelRule :> MemoConsistencyRule {
