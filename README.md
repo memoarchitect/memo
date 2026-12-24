@@ -91,7 +91,7 @@ To select the compiler for `memo`, read the [configuration guide of MEMO Tools](
 To build the documentation site, install MkDocs and then run the docs build:
 
 ```bash
-python3 -m pip install "mkdocs>=1.6" "mkdocs-material>=9.5" "pymdown-extensions>=10.0"
+python3 -m pip install "zensical==0.1.8"
 pnpm run docs:build
 ```
 
@@ -106,3 +106,5 @@ When a new version arrives on `main`, CI publishes the two packages to npm and c
 ## License
 
 MIT. Refer to [LICENSE](LICENSE).
+
+See [documentation development and rollback](PUBLISHING.md).

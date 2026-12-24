@@ -7,6 +7,8 @@ repo_name: memoarchitect/memo
 
 theme:
   name: material
+  favicon: assets/memo-mark.svg
+  logo: assets/memo-mark.svg
   custom_dir: overrides
   font:
     text: Nunito
@@ -25,6 +27,7 @@ theme:
         icon: material/brightness-7
         name: Use light mode
   features:
+    - navigation.footer
     # navigation.sections is deliberately absent: it renders second-level
     # groups as flat bold headers. Without it the groups collapse and expand,
     # which is what lets Tutorials, Reference, and Case Studies nest.
@@ -33,6 +36,7 @@ theme:
     - navigation.top
     - toc.follow
     - content.code.copy
+    - content.code.annotate
     - search.highlight
     - search.suggest
   icon:
@@ -42,9 +46,13 @@ extra_css:
   - stylesheets/extra.css
 
 extra_javascript:
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
   - javascripts/image-zoom.js
 
 markdown_extensions:
+  - pymdownx.arithmatex:
+      generic: true
+  - footnotes
   - admonition
   - attr_list
   - md_in_html
@@ -59,6 +67,9 @@ markdown_extensions:
       custom_fences:
         - name: sysml
           class: sysml
+          format: !!python/name:sysml_highlight.sysml_fence_format
+        - name: kerml
+          class: kerml
           format: !!python/name:sysml_highlight.sysml_fence_format
         - name: mermaid
           class: mermaid
@@ -416,6 +427,8 @@ nav:
   - Contribute:
       - contributing.md
   - MEMO Family:
+      - Engineering blog: https://memoarchitect.com/blog/
+      - Community: https://memoarchitect.com/community/
       - Product website: https://memoarchitect.com/
       - Ontology documentation: https://memoarchitect.com/memo/
       - Tools documentation: https://memoarchitect.com/memo-tools/
