@@ -38,6 +38,18 @@ describe.runIf(compilerConfigured)('the states a part exhibits', () => {
         expect(ends('cools')).toEqual(['running.warm', 'idle']);
     });
 
+    it('keep a transition that has no name, one for each time it is written, under an id that does not depend on the others', async () => {
+        const machine = (transitions: string) => `package P { state def Machine; state m : Machine { state a; state b; ${transitions} } }`;
+        const unnamed = async (transitions: string) => {
+            const { model } = await compileSources([{ source: machine(transitions), filePath: 'p.sysml' }]);
+            return [...model.elements.values()].filter(el => el.construct === 'transition' && !el.shortName);
+        };
+        const both = await unnamed('transition first a then b; transition first a then b; transition first b then a;');
+        expect(both.map(el => [el.attributes.sourceState, el.attributes.targetState])).toEqual([['a', 'b'], ['a', 'b'], ['b', 'a']]);
+        expect(new Set(both.map(el => el.id)).size).toBe(3);
+        expect((await unnamed('transition first b then a;'))[0].id).toBe(both[2].id);
+    });
+
     it('are not declared again by a part that only names one', async () => {
         const { model } = await compileSources([{ source: SOURCE, filePath: 'p.sysml' }]);
         expect([...model.elements.keys()].filter(id => id.startsWith('P::other::'))).toEqual([]);

@@ -377,6 +377,8 @@ class ElementBuilder {
             kind: resolved?.kind ?? 'Unknown', construct, layer: resolved?.layer || 'unknown',
             file: this.file(usage), package: packageName || undefined, attributes, doc: this.doc(usage), owner: ownerId,
         };
+        const bounds = multiplicityOf(this.api, usage);
+        if (bounds) element.multiplicity = bounds.lower === bounds.upper ? `${bounds.lower}` : `${bounds.lower}..${bounds.upper ?? '*'}`;
         if (construct === 'port') {
             const directed = this.directedFeatures(usage);
             const directions = new Set(directed.map(f => f.direction));
@@ -516,7 +518,6 @@ class ElementBuilder {
 
     private transition(transition: ApiElement, packageName: string, ownerId: string | undefined): void {
         const shortName = this.api.name(transition['@id']);
-        if (!shortName) return; // an anonymous transition is a control statement, not an element
         // The source is the transition's first member (`FeatureChainMember`,
         // SysML-textual-bnf.kebnf:1283): a Membership naming the state, or an
         // owned chain feature for `first a.b`. The target is the end of the
@@ -544,13 +545,27 @@ class ElementBuilder {
             : undefined;
         if (source) attributes.sourceState = source;
         if (target) attributes.targetState = target;
+        if (!shortName && !(source && target)) {
+            this.diagnostics.push(`a transition without a name in '${ownerId ?? packageName}' does not say which two states it joins`);
+            return;
+        }
         const typeName = this.typeName(transition);
         const resolved = typeName ? this.resolveKind(typeName) : undefined;
+        // `transition first a then b;` has no name to be found by, so its id comes from the states it joins, and a
+        // second one between the same two is told apart by its order.
+        const id = qualifiedId(shortName ?? this.unnamedTransition(source, target, qualifiedId('', packageName, ownerId)), packageName, ownerId);
         this.define({
-            id: qualifiedId(shortName, packageName, ownerId), shortName, name: attributes.name || shortName,
+            id, ...(shortName ? { shortName } : {}), name: attributes.name || shortName || `${source} to ${target}`,
             kind: resolved?.kind ?? 'Unknown', construct: 'transition', layer: resolved?.layer || 'unknown',
             file: this.file(transition), package: packageName || undefined, attributes, doc: this.doc(transition), owner: ownerId,
         }, transition);
+    }
+
+    private unnamedTransition(source: string | undefined, target: string | undefined, owner: string): string {
+        for (let occurrence = 0; ; occurrence++) {
+            const name = `transition-${createHash('sha256').update(`${source}|${target}#${occurrence}`).digest('hex').slice(0, 12)}`;
+            if (!this.elements.has(`${owner}${name}`)) return name;
+        }
     }
 
     /** Port usages an owner declares, each an element owned by it. */

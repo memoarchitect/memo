@@ -161,6 +161,8 @@ export interface MemoElement {
     isDefinition?: boolean;
     /** Declared multiplicities of this element's attributes, by attribute name (`0..1`, `2..*`). Only those written. */
     attributeMultiplicity?: Record<string, string>;
+    /** How many of it its owner has, where the usage says (`3`, `0..*`). */
+    multiplicity?: string;
     /** An enumeration's members, in declared order. */
     enumMembers?: string[];
     /** A definition's direct supertypes, by qualified name: project definitions as well as ontology kinds. */

@@ -288,6 +288,13 @@ describe('view selection rules', () => {
     ])('rejects incompatible relationships in %s', (kind, type) => {
         expect(validateViews(modelOf(selection(kind, type))).map(v => v.ruleId)).toEqual(['VW-005']);
     });
+    it.each([
+        ['MemoRiskView', 'LeadsToHarm'],
+        ['MemoThreatModelView', 'ExposesAsset'],
+        ['MemoContainmentView', 'GroupedIn'],
+    ])('accepts the relationship %s is for', (kind, type) => {
+        expect(validateViews(modelOf(selection(kind, type))).filter(v => v.ruleId === 'VW-005')).toEqual([]);
+    });
     it('checks inherited selectors while leaving a free graph available', () => {
         const registry = new KindRegistry();
         registry.registerViewDefinition('ReviewDiagram', {}, 'MemoInternalBlockView');

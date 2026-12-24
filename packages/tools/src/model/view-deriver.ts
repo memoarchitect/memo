@@ -129,10 +129,11 @@ export function contextRelationTypes(definitions: readonly RelationshipDefinitio
 // A view may narrow its relationship selection. Project relationship definitions
 // inherit eligibility from their nearest permitted ancestor.
 const hierarchy = ['composes', 'composedOf', 'decomposedBy', 'aggregation', 'specialization', 'subsets'];
+const connectors = ['composes', 'interface', 'logicalConnector', 'flow', 'connect', 'connection', 'bind', 'binding', 'independentOf'];
 const familyRelations: Partial<Record<DiagramKind, readonly string[]>> = {
     [DiagramKind.Tree]: hierarchy,
     [DiagramKind.Activity]: ['composes', 'performs', 'succession', 'flow', 'bind', 'subsets', 'allocatedTo'],
-    [DiagramKind.InternalBlock]: ['composes', 'interface', 'logicalConnector', 'flow', 'connect', 'connection', 'bind', 'binding', 'independentOf'],
+    [DiagramKind.InternalBlock]: connectors,
     [DiagramKind.StateMachine]: ['composes', 'transition', 'succession'],
     [DiagramKind.Sequence]: ['message', 'flow', 'succession', 'dependency', 'realizes'],
 };
@@ -140,11 +141,12 @@ const notationRelations: Partial<Record<import('./view-kinds.js').DiagramKey, re
     ftd: [...hierarchy, 'elementTriggersAction', 'performs', 'allocatedTo'],
     ucd: ['participatesIn', 'hasSubject', 'includesStep', 'specialization', 'includes', 'extends'],
     alloc: ['allocatedTo'],
+    containment: [...connectors, 'groupedIn'],
     trace: ['derivesFrom', 'satisfiedBy', 'verifiedBy', 'validates', 'testedByUsability', 'producesEvidence', 'refines', 'tracesTo'],
     risk: ['tracesRisk', 'mitigates', 'causes', 'estimatedFor', 'reducedBy', 'evaluatedIn', 'assessedAgainst',
-        'errorAtElement', 'controlImplementedBy', 'derivesFrom', 'verifiedBy', 'producesEvidence', 'leadsTo', 'resultsIn'],
+        'errorAtElement', 'controlImplementedBy', 'derivesFrom', 'verifiedBy', 'producesEvidence', 'leadsTo', 'leadsToHarm', 'resultsIn'],
     'threat-model': ['threatenedBy', 'exploits', 'realizedByScenario', 'crossesTrustBoundary', 'mitigates',
-        'derivesCyberRequirement', 'impactsSafety', 'verifiedBy'],
+        'derivesCyberRequirement', 'exposesAsset', 'impactsSafety', 'verifiedBy'],
 };
 
 /** Shared by the writer and VW-005. General graphs can show any registered relationship. */
@@ -813,7 +815,7 @@ export function deriveModelViews(model: MemoModel, kindRegistry?: KindRegistry):
         for (const hint of [
             'layoutHint', 'styleHint', 'presentationKind',
             'portDisplay', 'connectionDisplay', 'showPortText', 'showConnectionText',
-            'flowAnimation', 'rendererProfile',
+            'flowAnimation', 'bypassBindings', 'rendererProfile',
         ] as const) {
             const value = attr(hint);
             if (value) properties[hint] = value;
