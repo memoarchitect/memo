@@ -78,6 +78,11 @@ describe('the regulatory regime axis', () => {
         expect(library.standards.get('21 CFR Part 820')?.regimes).toEqual(['FDA_510k', 'FDA_PMA']);
         expect(library.standards.get('ISO 13485:2016')?.regimes).toEqual(['CE', 'MDR', 'UKCA', 'FDA_510k', 'FDA_PMA']);
     });
+
+    it('scopes the EU MDR and the FDA labeling rule to their own market', () => {
+        expect(library.standards.get('Regulation (EU) 2017/745')?.regimes).toEqual(['CE', 'MDR']);
+        expect(library.standards.get('21 CFR Part 801')?.regimes).toEqual(['FDA_510k', 'FDA_PMA']);
+    });
 });
 
 describe('clause reference grammar', () => {
@@ -93,6 +98,11 @@ describe('clause reference grammar', () => {
         expect(ref).toMatchObject({
             designation: 'ISO 14971:2019', clauseNumber: '7', qualified: true,
         });
+    });
+
+    it('reads an annex section, which holds a section sign itself', () => {
+        const result = resolveClause(library, 'Regulation (EU) 2017/745 §Annex I §23.4(j)');
+        expect(result).toMatchObject({ ok: true, clause: { clauseNumber: 'Annex I §23.4(j)' } });
     });
 
     it('keeps amendments in the designation it matches on', () => {

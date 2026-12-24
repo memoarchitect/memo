@@ -154,6 +154,12 @@ Existing ports and links stay valid. A model that already declares a port type w
 
 The standard keeps its element, `cfr21Part820`. All document templates that cited section 820.30 cite the new clauses.
 
+## EU MDR and FDA labeling clauses
+
+The clause library now holds the EU MDR (`euMdr`, Regulation (EU) 2017/745) and FDA's device labeling rule (`cfr21Part801`, 21 CFR Part 801). It holds only the articles, annex sections and paragraphs that a document template cites. It also adds clauses for complaints, servicing, labeling, and corrective and preventive action to ISO 13485 and 21 CFR Part 820, and the marking and accompanying document clauses of IEC 60601-1.
+
+A coverage report lists these clauses for a device in the CE and MDR regimes, or in the FDA regimes, so its number of open clauses goes up. No existing link changes.
+
 ## Document templates
 
 - New templates: system-of-systems, hardware architecture and hardware design descriptions, three interface control documents, a test protocol, bench test and technical reports, a clinical study protocol and report, and a model health report.

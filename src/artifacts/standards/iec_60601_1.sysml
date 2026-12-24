@@ -51,6 +51,24 @@ package memo_artifacts_standards_iec_60601_1 {
             attribute :>> clauseNumber = "7";
             attribute :>> title = "labels, markings and the documents shipped with the equipment";
             attribute :>> normativeStrength = "shall";
+            part iec60601_1Clause7_2 : StandardClause {
+                @MemoIdentity { :>> providedId = "STD-IEC-60601-1-7-2"; }
+                attribute :>> clauseNumber = "7.2";
+                attribute :>> title = "markings on the outside of the equipment";
+                attribute :>> normativeStrength = "shall";
+            }
+            part iec60601_1Clause7_9_2 : StandardClause {
+                @MemoIdentity { :>> providedId = "STD-IEC-60601-1-7-9-2"; }
+                attribute :>> clauseNumber = "7.9.2";
+                attribute :>> title = "what the instructions for use contain";
+                attribute :>> normativeStrength = "shall";
+            }
+            part iec60601_1Clause7_9_3 : StandardClause {
+                @MemoIdentity { :>> providedId = "STD-IEC-60601-1-7-9-3"; }
+                attribute :>> clauseNumber = "7.9.3";
+                attribute :>> title = "what the technical description contains";
+                attribute :>> normativeStrength = "shall";
+            }
         }
         part iec60601_1Clause8 : StandardClause {
             @MemoIdentity { :>> providedId = "STD-IEC-60601-1-8"; }

@@ -57,6 +57,8 @@ These standards are sold by their publishers. Each link opens the public catalog
 | [IEC 60812](https://webstore.iec.ch/en/publication/26359) | Failure modes and effects analysis. |
 | [IEC 61025](https://webstore.iec.ch/en/publication/4311) | Fault tree analysis. |
 | [FDA Quality Management System Regulation](https://www.fda.gov/medical-devices/postmarket-requirements-devices/quality-management-system-regulation-qmsr) | Design control records for 21 CFR Part 820. This source is free to read. |
+| [21 CFR Part 801](https://www.ecfr.gov/current/title-21/chapter-I/subchapter-H/part-801) | FDA device labeling. This source is free to read. |
+| [Regulation (EU) 2017/745](https://eur-lex.europa.eu/eli/reg/2017/745/oj) | The EU MDR. This source is free to read. |
 
 ## Cybersecurity
 

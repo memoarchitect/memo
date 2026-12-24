@@ -104,7 +104,9 @@ Public namespace: `memo`. Declared packages: `memo`, `memo_namespace_activities`
     | public | `memo_artifacts_configuration_management::*` |
     | public | `memo_artifacts_documents_risk_management::*` |
     | public | `memo_artifacts_standards_traceability::*` |
+    | public | `memo_artifacts_standards_cfr_21_801::*` |
     | public | `memo_artifacts_standards_cfr_21_820::*` |
+    | public | `memo_artifacts_standards_eu_2017_745::*` |
     | public | `memo_artifacts_standards_fda_cybersecurity_2023::*` |
     | public | `memo_artifacts_standards_iec_60601_1::*` |
     | public | `memo_artifacts_standards_iec_60601_1_2::*` |
@@ -171,7 +173,9 @@ Public namespace: `memo`. Declared packages: `memo`, `memo_namespace_activities`
     | public | `memo_artifacts_configuration_management::*` |
     | public | `memo_artifacts_documents_risk_management::*` |
     | public | `memo_artifacts_standards_traceability::*` |
+    | public | `memo_artifacts_standards_cfr_21_801::*` |
     | public | `memo_artifacts_standards_cfr_21_820::*` |
+    | public | `memo_artifacts_standards_eu_2017_745::*` |
     | public | `memo_artifacts_standards_fda_cybersecurity_2023::*` |
     | public | `memo_artifacts_standards_iec_60601_1::*` |
     | public | `memo_artifacts_standards_iec_60601_1_2::*` |
@@ -347,7 +351,9 @@ Public namespace: `memo`. Declared packages: `memo`, `memo_namespace_activities`
         public import memo_artifacts_configuration_management::*;
         public import memo_artifacts_documents_risk_management::*;
         public import memo_artifacts_standards_traceability::*;
+        public import memo_artifacts_standards_cfr_21_801::*;
         public import memo_artifacts_standards_cfr_21_820::*;
+        public import memo_artifacts_standards_eu_2017_745::*;
         public import memo_artifacts_standards_fda_cybersecurity_2023::*;
         public import memo_artifacts_standards_iec_60601_1::*;
         public import memo_artifacts_standards_iec_60601_1_2::*;
@@ -686,7 +692,9 @@ Public namespace: `memo`. Declared packages: `memo`, `memo_namespace_activities`
         public import memo_artifacts_standards_traceability::*;
         // The library itself: one package per standard, concrete clause instances.
         // Adding a standard is one file next to these and no change anywhere else.
+        public import memo_artifacts_standards_cfr_21_801::*;
         public import memo_artifacts_standards_cfr_21_820::*;
+        public import memo_artifacts_standards_eu_2017_745::*;
         public import memo_artifacts_standards_fda_cybersecurity_2023::*;
         public import memo_artifacts_standards_iec_60601_1::*;
         public import memo_artifacts_standards_iec_60601_1_2::*;
