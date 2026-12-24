@@ -1,0 +1,84 @@
+{
+  "project": "patient-warmer",
+  "totals": {
+    "files": 4,
+    "elements": 27,
+    "definitions": 2,
+    "relationships": 17,
+    "packages": 4,
+    "parseErrors": 0,
+    "builderFindings": 0
+  },
+  "files": {
+    "model/catalog/patient_warmer.sysml": {
+      "elements": 25,
+      "definitions": 2,
+      "kinds": {
+        "DcSupplyPort": 1,
+        "ElectronicComponent": 2,
+        "HardwareAssembly": 1,
+        "HardwareSystem": 1,
+        "Hazard": 2,
+        "MainsPowerPort": 1,
+        "PulsePort": 2,
+        "Requirement": 3,
+        "RiskControlMeasure": 1,
+        "SoftwareModule": 2,
+        "SpiControllerPort": 2,
+        "SpiPeripheralPort": 1,
+        "System": 1,
+        "TemperatureSensorBoard": 2,
+        "Usb2Port": 1,
+        "VerificationCase": 1,
+        "VoltageSignalPort": 1
+      },
+      "relationships": 17,
+      "relationshipTypes": {
+        "composes": 4,
+        "controlImplementedBy": 1,
+        "derivesFrom": 3,
+        "interface": 3,
+        "mitigates": 1,
+        "satisfiedBy": 2,
+        "verifiedBy": 3
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/viewpoints/logical/viewpoint.sysml": {
+      "elements": 0,
+      "definitions": 0,
+      "kinds": {},
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/viewpoints/logical/views/patient_warmer_overview.sysml": {
+      "elements": 1,
+      "definitions": 0,
+      "kinds": {
+        "MemoInternalBlockView": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/methodology/project.sysml": {
+      "elements": 1,
+      "definitions": 0,
+      "kinds": {
+        "ModelMethodBinding": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    }
+  }
+}

@@ -158,7 +158,7 @@ test('examples are focused, full models live in their own repositories, and src 
   const expected = [
     'connected-patient-monitor', 'embedded-infusion-pump',
     'functional-logical-physical', 'gastric-bypass-variants', 'infusion-system-ibd', 'ivd-laboratory-system',
-    'manual-surgical-instrument', 'multidimensional-layers', 'nested-architecture-dsm', 'reusable-instrument',
+    'manual-surgical-instrument', 'multidimensional-layers', 'nested-architecture-dsm', 'patient-warmer', 'reusable-instrument',
     'ros-mobile-robot', 'software-only-medical-device',
     'surgical-closure-workflow', 'surgical-robot', 'sysml-diagram-samples', 'temperature-alarm',
     'ui-screen-regions',
@@ -170,7 +170,7 @@ test('focused MEMO examples separate their parent package, catalog, and viewpoin
   const focused = [
     'connected-patient-monitor', 'embedded-infusion-pump',
     'functional-logical-physical', 'ivd-laboratory-system', 'manual-surgical-instrument',
-    'multidimensional-layers', 'reusable-instrument', 'ros-mobile-robot',
+    'multidimensional-layers', 'patient-warmer', 'reusable-instrument', 'ros-mobile-robot',
     'software-only-medical-device', 'surgical-closure-workflow', 'surgical-robot',
     'temperature-alarm', 'ui-screen-regions',
   ];

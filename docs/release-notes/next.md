@@ -123,6 +123,12 @@ See the [Cybersecurity](../ontology/cybersecurity.md) layer.
 
 Existing ports and links stay valid. A model that already declares a port type with one of these names must rename its own.
 
+## Query a model from Python
+
+`memo_model.py`, which ships in `@memoarchitect/tools`, now answers questions about MEMO kinds and relations. `of_kind` finds the usages of a type and of the types under it, `linked` follows a relation, `contents` lists what is inside an element, and `value` reads an attribute, inherited or not. The answers are the same with each supported compiler.
+
+[Query a model from Python](../how-to/query-from-python.md) explains the setup, with four starter scripts on a new sample model, the patient warmer. It also covers the Python libraries and REPLs of OpenSysML, SysML Toolkit and SysIDE.
+
 ## Requirements and terms
 
 - `RequirementTypeKind` adds user need, SOUP, firmware, security, usability, labeling and regulatory requirements.

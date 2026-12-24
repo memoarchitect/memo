@@ -14,5 +14,6 @@
 | [Motion unit](../modeling/hardware.md) | A controller, nested ports, a service tool and a motor drive |
 | [Monitoring software](../modeling/software.md) | Processes, threads, shared memory and deployment |
 | [ROS 2 delivery robot](../modeling/ros.md) | A complete state on one topic and selected data on two others |
+| [Patient warmer](../how-to/query-from-python.md#starter-scripts) | Python scripts that list, trace, count and find gaps |
 | [Surgical closure](../examples/surgical-closure-workflow.md) | A clinical workflow and its scenarios |
 | [Standard SysML diagram samples](../examples/sysml-diagram-samples.md) | Selecting a standard SysML v2 view kind |
