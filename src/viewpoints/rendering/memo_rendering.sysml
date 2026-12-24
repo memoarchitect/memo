@@ -688,6 +688,7 @@ package memo_viewpoints_rendering {
     part kindCloudServiceRendering : KindRendering { :>> kindName = "CloudService"; :>> kindColor = "#7047C4"; }
     part kindCloudDataStoreRendering : KindRendering { :>> kindName = "CloudDataStore"; :>> kindColor = "#7047C4"; }
     part kindSOUPSoftwareModuleRendering : KindRendering { :>> kindName = "SOUPSoftwareModule"; :>> kindColor = "#512DA8"; }
+    part kindAPICallRendering : KindRendering { :>> kindName = "APICall"; :>> kindColor = "#512DA8"; }
     part kindOTSSoftwareComponentRendering : KindRendering { :>> kindName = "OTSSoftwareComponent"; :>> kindColor = "#512DA8"; }
     // Hardware: assemblies, components, and what connects them
     part kindPhysicalElementRendering : KindRendering { :>> kindName = "PhysicalElement"; :>> kindColor = "#1E4068"; }

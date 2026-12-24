@@ -206,6 +206,27 @@ What the item has to do is stated as requirements that it satisfies, and the cri
 
 One list of modules and versions can serve several products. A released product contains a version of every SOUP module its software uses (CR-MED-114) and one version of each (CR-MED-115).
 
+<a id="apicall"></a>
+
+What a SOUP module does for your software is a SOUP function: a `ComponentFunction` allocated to the module or to one of its components, worded as your need. The calls that carry it out are `APICall`s, each labelled as the supplier names it. The function performs its calls, and each call names the versions it was checked against with `#CallsVersion`:
+
+```sysml
+part numericsLibrary : OTSSoftwareModule { attribute :>> supplier = "Example project"; }
+part numericsLibrary_2_1 : SOUPVersion { attribute :>> revision = "2.1"; }
+#ReleaseOf dependency from numericsLibrary_2_1 to numericsLibrary;
+
+action sortReadings : ComponentFunction {
+    @MemoIdentity { :>> label = "Sort readings"; }
+    perform apiSort;
+}
+allocate sortReadings to numericsLibrary;
+
+action apiSort : APICall { @MemoIdentity { :>> label = "numerics.sort"; } }
+#CallsVersion dependency from apiSort to numericsLibrary_2_1;
+```
+
+Requirements and failure modes point at the function, so replacing one call with another does not touch them. When you take a new version, check each call against it and add the version to the calls that still hold; the calls that do not name it are the ones left to check or replace. CR-MED-117 reports a call with no version, or one that no SOUP function performs. Model the calls that matter for a requirement, a failure mode or a defect, not every call in the code.
+
 To record something MEMO has no attribute for, specialize the module or `SOUPVersion` and add it there. The rules judge the modules typed by that kind, not the kind itself:
 
 [![ReviewedSoupModule inherits the existing module fields and adds an optional review string.](../assets/modeling/library-review.svg){ .memo-presentation-graphic }](../assets/modeling/library-review.svg)
@@ -395,6 +416,7 @@ The [implementation walkthrough](../tutorials/architecture/implementation/index.
 | --- | --- | --- |
 | [`SOUPSoftwareModule`](#soupsoftwaremodule) | A software module of unknown provenance, with supplier and risk information. Its versions are release records. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#soupsoftwaremodule) |
 | [`OTSSoftwareModule`](#otssoftwaremodule) | An off-the-shelf module with package, license and integrity descriptors. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#otssoftwaremodule) |
+| [`APICall`](#apicall) | A call our software makes to the API of a SOUP module, tied to the versions it was checked against and performed by a SOUP function. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#apicall) |
 | [`SoftwareBillOfMaterials`](#softwarebillofmaterials) | A versioned inventory identifying the software composition in scope. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#softwarebillofmaterials) |
 | [`SBOMEntry`](#sbomentry) | An inventory entry identifying one software element and its supplied version or package information. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#sbomentry) |
 

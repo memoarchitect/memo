@@ -545,6 +545,18 @@ package memo_rules_closure {
     }
     #EnforcesClause dependency from SoupRequirementRule to iec62304::iec62304Clause5::iec62304Clause5_3::iec62304Clause5_3_3;
 
+    constraint def ApiCallTracedRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-MED-117"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::medicalDevice;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "APICall";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "An API call names the SOUP versions it was checked against, and is performed by a SOUP function, which is a component function allocated to a SOUP item or a component of it. Without a version, a new version of the item does not show which calls it affects. Without a function, nothing says what the call is for.";
+        attribute predicateExpression = "isDefinition == 'true' or (downstream(callsVersion)->notEmpty() and downstream(callsVersion)->forAll(conformsTo(SOUPVersion)) and upstream(performs)->exists(conformsTo(ComponentFunction) and downstream(allocatedTo)->exists(conformsTo(SOUPSoftwareModule))))";
+        constraint { true }
+    }
+
     // Judged on a released or approved record only, as CR-ONT-088 is: a draft release is allowed to be unfinished.
     constraint def ReleaseContainsSoupRule :> MemoConsistencyRule {
         @MemoIdentity { :>> providedId = "CR-MED-114"; }

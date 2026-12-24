@@ -128,6 +128,24 @@ const MODEL = `package org_lifecycle {
     part noReason : VulnerabilityAssessment { @MemoIdentity { :>> providedId = "T-028"; :>> label = "NoReasonGiven"; } attribute :>> exploitabilityStatus = ExploitabilityStatusKind::notAffected; }
     part noAction : VulnerabilityAssessment { @MemoIdentity { :>> providedId = "T-029"; :>> label = "NoActionGiven"; } attribute :>> exploitabilityStatus = ExploitabilityStatusKind::affected; }
     part fixedIn : VulnerabilityAssessment { @MemoIdentity { :>> providedId = "T-030"; :>> label = "FixedVersionGiven"; } attribute :>> exploitabilityStatus = ExploitabilityStatusKind::fixed; attribute :>> fixedInVersion = "1.3.0"; }
+    action sortReadings : ComponentFunction {
+        @MemoIdentity { :>> providedId = "T-031"; :>> label = "SortReadings"; }
+        perform tracedCall;
+        perform callWithoutVersion;
+        perform callToItem;
+    }
+    allocate sortReadings to identifiedSoup;
+    action ownFunction : ComponentFunction { @MemoIdentity { :>> providedId = "T-032"; :>> label = "OwnFunction"; } perform callFromOwnFunction; }
+    allocate ownFunction to itemWithUnits;
+    action tracedCall : APICall { @MemoIdentity { :>> providedId = "T-033"; :>> label = "TracedCall"; } }
+    #CallsVersion dependency from tracedCall to v1, v2;
+    action callWithoutVersion : APICall { @MemoIdentity { :>> providedId = "T-034"; :>> label = "CallWithoutVersion"; } }
+    action callToItem : APICall { @MemoIdentity { :>> providedId = "T-035"; :>> label = "CallToItem"; } }
+    #CallsVersion dependency from callToItem to identifiedSoup;
+    action callWithoutFunction : APICall { @MemoIdentity { :>> providedId = "T-036"; :>> label = "CallWithoutFunction"; } }
+    #CallsVersion dependency from callWithoutFunction to v1;
+    action callFromOwnFunction : APICall { @MemoIdentity { :>> providedId = "T-037"; :>> label = "CallFromOwnFunction"; } }
+    #CallsVersion dependency from callFromOwnFunction to v1;
     part unrecordedChange : ChangeRequest {
         @MemoIdentity { :>> providedId = "T-005"; :>> label = "UnrecordedChange"; }
         attribute :>> changeType = ChangeTypeKind::corrective;
@@ -185,6 +203,9 @@ function clauseRules(name: string, flags: string[]): void {
                 expect(flagged('CR-MED-042', 'JudgedVulnerability')).toBe(false);
                 for (const label of ['NoReasonGiven', 'NoActionGiven']) expect(flagged('CR-MED-043', label)).toBe(true);
                 for (const label of ['ReasonGiven', 'StillInvestigating', 'FixedVersionGiven']) expect(flagged('CR-MED-043', label)).toBe(false);
+                // An API call names a SOUP version, and a function allocated to a SOUP item performs it.
+                expect(report).not.toMatch(/\[[A-Z-]+\d+\] [A-Za-z]+\/TracedCall:/);
+                for (const label of ['CallWithoutVersion', 'CallToItem', 'CallWithoutFunction', 'CallFromOwnFunction']) expect(flagged('CR-MED-117', label)).toBe(true);
                 // The temperature-alarm hazard reaches a hazardous situation now, so the rule is quiet about it.
                 expect(report).not.toMatch(/\[CR-MED-005\] Hazard\/Undetected temperature deviation/);
             } finally {

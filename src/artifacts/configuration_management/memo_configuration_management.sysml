@@ -124,6 +124,10 @@ package memo_artifacts_configuration_management {
         doc /* `#ReleaseOf dependency from <record> to <item definition>;` The record is a release of this item. One record, one item. A SOUP item is a part, because the requirements and failure modes it carries cannot end at a definition, so a record of a SOUP version names that part. */
         @MemoIdentity { :>> label = "Release of"; }
     }
+    metadata def CallsVersion :> MemoTypedDependency {
+        doc /* `#CallsVersion dependency from <API call> to <SOUP version>, <SOUP version>;` The call uses the API of these versions of a SOUP item. */
+        @MemoIdentity { :>> label = "Calls version"; }
+    }
     metadata def Contains :> MemoTypedDependency {
         doc /* `#Contains dependency from <record> to <record>, <record>;` The release pins these releases: a system of systems version its systems, a system release its components, SOUP versions and document revisions. */
         @MemoIdentity { :>> label = "Contains"; }
