@@ -210,7 +210,7 @@ supply PowerPort
 sysml board.sysml
 ```
 
-It prints the file, then waits for input. You can type an expression, new SysML text or a command that starts with `%`:
+It loads the file and waits for input. You can type an expression, new SysML text or a command that starts with `%`:
 
 ```text
 Demo::Board::mass * 2
@@ -233,7 +233,7 @@ Case::mass + Demo::Board::mass
 goodbye
 ```
 
-`%help` lists the commands. For one expression without a session, use `sysml -e "Demo::Board::mass * 2" board.sysml`. The [REPL guide](https://runtime.opensysml.org/guide/04-repl/) has more.
+`%list` prints everything loaded, and `%help` lists the commands. For one expression without a session, use `sysml -e "Demo::Board::mass * 2" board.sysml`. The [REPL guide](https://runtime.opensysml.org/guide/04-repl/) has more.
 
 ## SysML Toolkit
 
@@ -315,7 +315,7 @@ SysIDE also has a [query API](https://docs.sensmetry.com/python-lib/query/) for 
 
 | Tool | Version | What was run |
 | --- | --- | --- |
-| `memo_model.py` | This release | The four starter scripts, with each of the three compilers |
+| `memo_model.py` | Source checkout | The four starter scripts, with each of the three compilers |
 | OpenSysML | Python library 0.14.1, and a development build of the REPL | The Python example and the REPL session |
-| SysML Toolkit | 0.13.1 | The query command. The Python module was not built or run |
+| SysML Toolkit | 0.13.1 | The query, with the WebAssembly build of the command line and not the downloaded program. The Python module was not built or run |
 | SysIDE | 1.0.0 | The Python example and interactive mode |
