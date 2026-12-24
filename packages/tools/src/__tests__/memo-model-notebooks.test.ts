@@ -91,7 +91,7 @@ describe.runIf(available)('the starter scripts', () => {
     // The page that presents the scripts shows these same output files.
     it.concurrent.each(scripts)('%s prints what its output file says', async (script) => {
         const printed = await runPython([join('analysis', script)], example);
-        expect(printed).toBe(readFileSync(join(example, 'analysis/output', script.replace(/\.py$/, '.txt')), 'utf8'));
+        expect(printed).toBe(readFileSync(join(example, 'analysis/expected', script.replace(/\.py$/, '.txt')), 'utf8'));
     }, 300_000);
 });
 

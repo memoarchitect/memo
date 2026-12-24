@@ -1,0 +1,2 @@
+No risk control: Patient not warmed (model/catalog/patient_warmer.sysml:90)
+Not satisfied: Report a sensor fault (model/catalog/patient_warmer.sysml:75)

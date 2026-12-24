@@ -105,7 +105,7 @@ Each output below is from that model. All four scripts were run with SysML Toolk
 ```
 
 ```text
---8<-- "examples/patient-warmer/analysis/output/list_elements.txt"
+--8<-- "examples/patient-warmer/analysis/expected/list_elements.txt"
 ```
 
 Pass another kind to list that instead, for example `python3 analysis/list_elements.py Hazard`.
@@ -117,7 +117,7 @@ Pass another kind to list that instead, for example `python3 analysis/list_eleme
 ```
 
 ```text
---8<-- "examples/patient-warmer/analysis/output/follow_trace.txt"
+--8<-- "examples/patient-warmer/analysis/expected/follow_trace.txt"
 ```
 
 ### Count ports by type
@@ -129,7 +129,7 @@ Pass another kind to list that instead, for example `python3 analysis/list_eleme
 ```
 
 ```text
---8<-- "examples/patient-warmer/analysis/output/count_ports.txt"
+--8<-- "examples/patient-warmer/analysis/expected/count_ports.txt"
 ```
 
 ### Find what is missing
@@ -139,7 +139,7 @@ Pass another kind to list that instead, for example `python3 analysis/list_eleme
 ```
 
 ```text
---8<-- "examples/patient-warmer/analysis/output/find_gaps.txt"
+--8<-- "examples/patient-warmer/analysis/expected/find_gaps.txt"
 ```
 
 The sample leaves these two gaps in on purpose. `memo validate` reports them as well.
