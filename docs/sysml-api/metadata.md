@@ -166,6 +166,8 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | [`MonitorsSBOMEntryMetadata`](assurance/cybersecurity/memo_cybersecurity.md#monitorssbomentrymetadata) | Monitors sbomentry metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`RealizedByScenarioMetadata`](assurance/cybersecurity/memo_cybersecurity.md#realizedbyscenariometadata) | Realized by scenario metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`RealizesCyberHazardMetadata`](assurance/cybersecurity/memo_cybersecurity.md#realizescyberhazardmetadata) | Realizes cyber hazard metadata definition specializing `SemanticMetadata`. | `metadata def` |
+| [`SpectraComponentAssertion`](assurance/cybersecurity/memo_cybersecurity.md#spectracomponentassertion) | Spectra component assertion definition. | `metadata def` |
+| [`SpectraFlowAssertion`](assurance/cybersecurity/memo_cybersecurity.md#spectraflowassertion) | Spectra flow assertion definition. | `metadata def` |
 | [`SupportsMitigationEffectivenessMetadata`](assurance/cybersecurity/memo_cybersecurity.md#supportsmitigationeffectivenessmetadata) | Supports mitigation effectiveness metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`ThreatenedByMetadata`](assurance/cybersecurity/memo_cybersecurity.md#threatenedbymetadata) | Threatened by metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`UsesAttackTechniqueMetadata`](assurance/cybersecurity/memo_cybersecurity.md#usesattacktechniquemetadata) | Uses attack technique metadata definition specializing `SemanticMetadata`. | `metadata def` |

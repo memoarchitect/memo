@@ -96,6 +96,7 @@ See [State what a component does in each mode](../ontology/logical.md#state-what
 - `SecurityAssessmentScope` replaces the text attribute `assessmentScope`.
 - A threat has one or more STRIDE categories in `threatCategory`. `cweReference` and `controlReference` accept several values.
 - `StoredInformation` names information that is kept and says if it is encrypted at rest. `informationDomain` says what kind of information an asset holds.
+- `SpectraDataFlow` and the metadata definitions `SpectraComponentAssertion` and `SpectraFlowAssertion` record the facts a SPECTRA exchange asks for about components and data flows. `CybersecurityAsset` gains `componentNature` and `trustZone`. They are based on SPECTRA 1.0 beta 1.
 - `AttackSurfaceExclusion` records that an entry point is not a way in, with the reason.
 
 See the [Cybersecurity](../ontology/cybersecurity.md) layer.
