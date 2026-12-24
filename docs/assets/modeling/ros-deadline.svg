@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 334" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">A publisher that offers a 50 ms deadline can satisfy a request for 100 ms but cannot satisfy a request for 25 ms.</title>
+<rect width="800" height="334" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">Can the publisher meet the deadline?</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">Maximum interval</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="24" y="114" font-size="17" fill="#203d56" font-weight="600" text-anchor="start">Publisher offers</text>
+<rect x="206" y="86" width="200" height="43" rx="4" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="306" y="114" font-size="17" fill="#205ba7" font-weight="600" text-anchor="middle">50 ms</text>
+<text x="24" y="181" font-size="17" fill="#203d56" font-weight="600" text-anchor="start">Navigator requests</text>
+<rect x="206" y="153" width="400" height="43" rx="4" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="512" y="181" font-size="17" fill="#087563" font-weight="600" text-anchor="middle">100 ms</text>
+<text x="638" y="181" font-size="17" fill="#087563" font-weight="700" text-anchor="start">Match</text>
+<text x="24" y="248" font-size="17" fill="#203d56" font-weight="600" text-anchor="start">Tighter request</text>
+<rect x="206" y="220" width="100" height="43" rx="4" fill="#fff1eb" stroke="none" stroke-width="1.4"/>
+<text x="256" y="248" font-size="17" fill="#a04432" font-weight="600" text-anchor="middle">25 ms</text>
+<text x="638" y="248" font-size="17" fill="#a04432" font-weight="700" text-anchor="start">No match</text>
+<path d="M406 76V270" stroke="#205ba7" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="3 4"/>
+<text x="400" y="307" font-size="17" fill="#123451" font-weight="600" text-anchor="middle">A 50 ms offer meets a 100 ms limit. It exceeds a 25 ms limit.</text>
+</svg>

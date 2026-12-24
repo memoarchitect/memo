@@ -182,6 +182,8 @@ The recorder and navigator both read a field named `theta`. The message type tel
 
 <a id="deploy-it"></a>
 
+The navigator also receives instructions. Follow the [station lookup service](../ontology/middleware/ros.md#service) and the [navigation action](../ontology/middleware/ros.md#action) to see how the dispatcher requests a trip and tracks its progress.
+
 ## 8. Put the localizer and navigator in separate containers
 
 The localizer and navigator exchange a pose on `topicPose`. Each process now runs in its own container. The two topic ports and the message mapping stay the same.

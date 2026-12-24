@@ -2,6 +2,8 @@
 
 A mobile robot needs its position and heading to plan its next move. One ROS 2 **node**, the localizer, estimates the robot’s pose. A second node, the navigator, uses that pose to plan the motion. How does the estimate get from one node to the other?
 
+[Topics](#from-one-node-to-another) · [QoS](#qos) · [Services](#service) · [Actions](#action) · [Deployment](#represent-execution-and-deployment)
+
 ## From one node to another
 
 The localizer publishes a **message** each time it has a new pose. A **topic** is the named channel for those messages. The navigator subscribes to that topic so it can receive updates.
@@ -38,9 +40,9 @@ Import `memo_middleware_ros` or `memo::middleware::ros` explicitly. The base imp
 
 Use a **topic** for publication and subscription: `RosPublisher`, `RosSubscriber` and `RosTopicInterface`. The publisher records `offeredQos`; the subscriber records `requestedQos`. Both use `RosQosProfile`, which holds durability, deadline, liveliness lease and history depth. Durations use typed units despite the `Ms` suffix in their field names.
 
-Use a **service** for a request and response: specialize `RosServiceRequest` and `RosServiceResponse`, then use client and server ports connected through `RosServiceInterface`.
+Use a [service](#service) when the caller needs one answer. Use an [action](#action) when the caller needs to follow a task over time or request cancellation.
 
-Use an **action** for a goal with feedback, cancellation and a result. Specialize the six action payload families and connect `RosActionClient` and `RosActionServer` through `RosActionInterface`. Its native flows carry goals, acceptance, feedback, cancellation, results and status.
+### Define a message and a node
 
 [![The sample defines a message schema and a node. It declares no communication path yet.](../../assets/modeling/observation-message.svg){ .memo-presentation-graphic }](../../assets/modeling/observation-message.svg)
 
@@ -62,11 +64,108 @@ package observation_ros {
 
 This declares a concrete message type and a node. Ports and interfaces must be declared to describe communication between nodes. [Model ROS 2 software](../../modeling/ros.md) works through a complete example, from the data and the functions to the topics that carry it. The repository’s [ROS worked example](https://github.com/memoarchitect/memo/tree/main/examples/ros-mobile-robot) shows the package in a complete compute-node deployment model.
 
+## How publisher and subscriber QoS interact { #qos }
+
+The navigator needs fresh poses to plan motion. A recorder that starts later also wants the last pose from before it joined. Can one publisher serve both nodes?
+
+Each publisher **offers** a quality of service (QoS). Each subscriber **requests** the minimum service it needs. ROS 2 checks each pair independently. Assume the topic name, type and all other matching policies agree.
+
+[![The volatile publisher matches the navigator. The recorder requests transient local durability, so it receives no poses.](../../assets/modeling/ros-qos.svg){ .memo-presentation-graphic }](../../assets/modeling/ros-qos.svg)
+
+### Offer a stream of new poses
+
+The localizer offers volatile durability. A subscriber that joins later can receive new messages. It cannot rely on receiving earlier poses. The localizer also offers to publish at least once every 50 ms.
+
+```sysml
+--8<-- "docs/assets/modeling/pose-qos.sysml:publisher"
+```
+
+### Compare the two deadlines
+
+The navigator accepts a gap of up to 100 ms between updates. The publisher offers a maximum gap of 50 ms. The pair can match because the offered duration is less than or equal to the requested duration.
+
+[![A 50 ms offer meets a 100 ms deadline. A subscriber requesting 25 ms cannot match that offer.](../../assets/modeling/ros-deadline.svg){ .memo-presentation-graphic }](../../assets/modeling/ros-deadline.svg)
+
+```sysml
+--8<-- "docs/assets/modeling/pose-qos.sysml:subscriber"
+```
+
+| Policy | Publisher offers | Navigator requests | How to read the values |
+| --- | --- | --- | --- |
+| Durability | Volatile | Volatile | Both accept new samples only. |
+| Deadline | 50 ms | 100 ms | The offer meets the maximum interval. |
+| Liveliness lease | 200 ms | 300 ms | The publisher promises to assert liveliness within the requested interval. |
+| History depth | 5 | 2 | With keep-last history, each endpoint sets its own queue depth. The depths can differ. |
+
+A missed deadline after a match is a timing event. An incompatible deadline prevents the match, even if the publisher happens to send data more frequently.
+
+### Diagnose a subscriber that receives nothing
+
+The recorder requests transient local durability. A volatile publisher cannot supply that guarantee. The recorder receives **neither earlier nor new poses** from this publisher. The navigator continues to receive new poses.
+
+```sysml
+--8<-- "docs/assets/modeling/pose-qos.sysml:incompatible"
+```
+
+If the recorder needs an earlier pose, change the publisher’s durability to `RosDurabilityKind::transientLocal` and retain enough history. The navigator can keep its volatile request. If the recorder only needs future samples, change its request to `volatile` instead.
+
+The SysML interface records the intended connection. A successful SysML check does not prove that running endpoints match. Compare their QoS profiles with `ros2 topic info --verbose` followed by the deployed topic name. Check for incompatible QoS events on both endpoints. MEMO’s `RosQosProfile` covers the four fields above. Also check the [ROS 2 compatibility tables](https://docs.ros.org/en/rolling/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html) for policies such as reliability.
+
+[Download the SysML example with both subscribers](../../assets/modeling/pose-qos.sysml)
+
+## Service — is station B available? { #service }
+
+Before dispatching the robot, the dispatcher asks the station directory whether station B is available. The dispatcher is the **client**. The directory is the **server**. Read the arrows from top to bottom.
+
+[![The dispatcher sends station B in a request. The directory returns true in its response.](../../assets/modeling/ros-service.svg){ .memo-presentation-graphic }](../../assets/modeling/ros-service.svg)
+
+The request identifies the station. The response reports its availability at the time of the check. A positive response leaves the robot where it is. The dispatcher sends a separate goal to start the trip.
+
+### Model the request and response
+
+Both ports use the service name `/station_available`. The client sends `StationRequest` and receives `StationResponse`. The server reverses those directions. One `RosServiceInterface` supplies both flows.
+
+```sysml
+--8<-- "docs/assets/modeling/robot-requests.sysml:lookup"
+```
+
+The instance `dispatcher` has type `DeliveryDispatcher`. The next step defines that type by adding an action client to `Dispatcher`. [Download the complete service and action model](../../assets/modeling/robot-requests.sysml) to see both examples in one package.
+
+## Action — drive to station B { #action }
+
+The dispatcher sends the navigator a **goal** to reach station B. The navigator accepts the goal and starts the trip. Acceptance tells the dispatcher that the navigator will attempt the trip. Only the final **result** tells it whether the robot arrived.
+
+[![The navigator accepts the goal, reports 12 m and then 3 m remaining, and confirms arrival at station B.](../../assets/modeling/ros-action.svg){ .memo-presentation-graphic }](../../assets/modeling/ros-action.svg)
+
+The navigator sends **feedback** twice during this trip. The distance falls from 12 m to 3 m. Both updates belong to the same goal. At the destination, the navigator returns `reached = true`.
+
+### Define the action messages
+
+The goal and the earlier service request both contain `stationId`. The service uses it to look up a station. The action uses it as the destination. The feedback and result types distinguish the distance remaining from the outcome of the trip.
+
+```sysml
+--8<-- "docs/assets/modeling/robot-requests.sysml:payloads"
+```
+
+### Connect the action client and server
+
+The following diagram shows all six message directions. Each row represents a flow that the interface supports. The rows can occur at different times.
+
+[![The client sends goals and cancellation requests. The server sends acceptance, feedback, results and status.](../../assets/modeling/ros-action-ports.svg){ .memo-presentation-graphic }](../../assets/modeling/ros-action-ports.svg)
+
+If the destination changes during the trip, the dispatcher can request cancellation through `cancel`. The request alone does not confirm that the robot has stopped. The server reports the goal’s state through `actionStatus`. For example, the state can change from executing to canceling and then to canceled.
+
+```sysml
+--8<-- "docs/assets/modeling/robot-requests.sysml:travel"
+```
+
+Both ports use `/drive_to_station`. The `RosActionInterface` supplies the flows between them. The example shows one successful trip. To specify which state changes the design permits, add SysML transitions.
+
 ## Represent execution and deployment
 
 The action execution state family supplies accepted, executing, canceling, succeeded, canceled and aborted state definitions. Use native SysML transitions to connect state usages; these definitions alone do not declare a transition sequence.
 
-Use `RosContainerImage` for a built ROS image and `RosContainerRuntime` for its execution environment. They specialize core `ContainerImage` and `ContainerRuntime`, adding `rosDistribution`, `workspaceOverlay`, `rmwImplementation` and `rosDomainId`. Deployment uses the base [Realization relationships](../realization.md) (`PackagedIn`, `DeployedOn`, `RunsOn`).
+Use `RosContainerImage` for a built ROS image and `RosContainerRuntime` for its execution environment. They specialize core `ContainerImage` and `ContainerRuntime`, adding `rosDistribution`, `workspaceOverlay`, `rmwImplementation` and `rosDomainId`. In the [robot deployment](../../modeling/ros.md#8-put-the-localizer-and-navigator-in-separate-containers), `PackagedIn` links the navigator to its image. `DeployedOn` identifies the processor where that image is installed. `RunsOn` links the running navigator to its container.
 
 <!-- element-reference:start -->
 ## Element reference
