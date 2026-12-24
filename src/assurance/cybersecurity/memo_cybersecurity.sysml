@@ -601,10 +601,7 @@ package memo_assurance_cybersecurity {
         :>> baseType = conditionsCyberElementLinks meta SysML::Usage;
     }
 
-    // ── OMG SPECTRA Core Assertions (SPECTRA-CA / SPECTRA for SysML v2) ──
-    // Standardized cybersecurity assertions (Component Nature, Asset CIA,
-    // Connection & Data Flow security properties) enabling automated threat
-    // modeling and SPECTRA-CA interchange directly from SysML v2 models.
+    // ── Facts an assessment reads, based on SPECTRA 1.0 beta 1 ──────
     enum def SpectraComponentNatureKind {
         enum hardware;
         enum software;
@@ -641,23 +638,22 @@ package memo_assurance_cybersecurity {
         attribute exposureSummary : String;
     }
 
+    // What a security assessment has to know about information on the move,
+    // stated on the flow, connection or interface that moves it, or on the
+    // definition that types it. What moves, between which parts, over which
+    // protocol is already there. Left unset while not known: unset is not the
+    // same as no. Where a flow and its interface both state a fact, the flow's
+    // is the one that holds for what it carries.
     metadata def SpectraFlowAssertion {
-        attribute dataClassification : SpectraDataClassificationKind;
-        attribute encryptedInTransit : Boolean;
-        attribute authenticated : Boolean;
-        attribute crossesTrustBoundary : Boolean;
-        attribute protocol : String;
-    }
-
-    part def SpectraDataFlow specializes MemoPart {
-        @MemoIdentity { :>> label = "SPECTRA data flow"; }
-        attribute dataClassification : SpectraDataClassificationKind;
-        attribute protocol : String;
-        attribute encryptedInTransit : Boolean;
-        attribute authenticated : Boolean;
-        attribute crossesTrustBoundary : Boolean;
-        ref sourceComponent : MemoPart[0..1];
-        ref targetComponent : MemoPart[0..1];
+        :> annotatedElement : SysML::FlowUsage;
+        :> annotatedElement : SysML::ConnectionUsage;
+        :> annotatedElement : SysML::FlowDefinition;
+        :> annotatedElement : SysML::ConnectionDefinition;
+        attribute dataClassification : SpectraDataClassificationKind[0..1];
+        attribute encryptedInTransit : Boolean[0..1];
+        attribute authenticated : Boolean[0..1];
+        attribute crossesTrustBoundary : Boolean[0..1];
+        attribute protocol : String[0..1];
     }
 
     connection def MonitorsSBOMEntry :> MemoRelationship {

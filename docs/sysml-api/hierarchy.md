@@ -710,7 +710,6 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Assurance: Cybersecurity | [`CybersecurityAssumption`](assurance/cybersecurity/memo_cybersecurity.md#cybersecurityassumption) |
 | Assurance: Cybersecurity | [`SecurityAssessmentScope`](assurance/cybersecurity/memo_cybersecurity.md#securityassessmentscope) |
 | Assurance: Cybersecurity | [`SecurityProperty`](assurance/cybersecurity/memo_cybersecurity.md#securityproperty) |
-| Assurance: Cybersecurity | [`SpectraDataFlow`](assurance/cybersecurity/memo_cybersecurity.md#spectradataflow) |
 | Assurance: Cybersecurity | [`StoredInformation`](assurance/cybersecurity/memo_cybersecurity.md#storedinformation) |
 | Assurance: Cybersecurity | [`VulnerabilityAssessment`](assurance/cybersecurity/memo_cybersecurity.md#vulnerabilityassessment) |
 | Assurance: Human factors | [`UseError`](assurance/human_factors/memo_human_factors.md#useerror) |

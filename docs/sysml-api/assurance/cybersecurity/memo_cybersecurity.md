@@ -83,7 +83,6 @@ Cybersecurity · [Read the guide](../../../ontology/cybersecurity.md)
 - [`SpectraDataClassificationKind`](#spectradataclassificationkind)
 - [`SpectraComponentAssertion`](#spectracomponentassertion)
 - [`SpectraFlowAssertion`](#spectraflowassertion)
-- [`SpectraDataFlow`](#spectradataflow)
 - [`MonitorsSBOMEntry`](#monitorssbomentry)
 - [`MonitorsSBOMEntryMetadata`](#monitorssbomentrymetadata)
 
@@ -2840,7 +2839,7 @@ metadata def SpectraComponentAssertion
 
 ## SpectraFlowAssertion
 
-Spectra flow assertion definition.
+What a security assessment has to know about information on the move, stated on the flow, connection or interface that moves it, or on the definition that types it. What moves, between which parts, over which protocol is already there.…
 
 
 
@@ -2860,60 +2859,12 @@ metadata def SpectraFlowAssertion
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `dataClassification` | attribute | [`SpectraDataClassificationKind`](memo_cybersecurity.md#spectradataclassificationkind) | `1` | — | [`SpectraFlowAssertion`](memo_cybersecurity.md#spectraflowassertion) |
-| `encryptedInTransit` | attribute | `Boolean` | `1` | — | [`SpectraFlowAssertion`](memo_cybersecurity.md#spectraflowassertion) |
-| `authenticated` | attribute | `Boolean` | `1` | — | [`SpectraFlowAssertion`](memo_cybersecurity.md#spectraflowassertion) |
-| `crossesTrustBoundary` | attribute | `Boolean` | `1` | — | [`SpectraFlowAssertion`](memo_cybersecurity.md#spectraflowassertion) |
-| `protocol` | attribute | `String` | `1` | — | [`SpectraFlowAssertion`](memo_cybersecurity.md#spectraflowassertion) |
+| `dataClassification` | attribute | [`SpectraDataClassificationKind`](memo_cybersecurity.md#spectradataclassificationkind) | `0..1` | — | [`SpectraFlowAssertion`](memo_cybersecurity.md#spectraflowassertion) |
+| `encryptedInTransit` | attribute | `Boolean` | `0..1` | — | [`SpectraFlowAssertion`](memo_cybersecurity.md#spectraflowassertion) |
+| `authenticated` | attribute | `Boolean` | `0..1` | — | [`SpectraFlowAssertion`](memo_cybersecurity.md#spectraflowassertion) |
+| `crossesTrustBoundary` | attribute | `Boolean` | `0..1` | — | [`SpectraFlowAssertion`](memo_cybersecurity.md#spectraflowassertion) |
+| `protocol` | attribute | `String` | `0..1` | — | [`SpectraFlowAssertion`](memo_cybersecurity.md#spectraflowassertion) |
 
-
-
-
-## SpectraDataFlow
-
-Data that one part sends to another, with its classification and whether it is encrypted and authenticated.
-
-[How to use SpectraDataFlow](../../../ontology/cybersecurity.md#spectradataflow)
-
-```sysml
-part def SpectraDataFlow specializes MemoPart
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `part def` |
-| Abstract | No |
-| Specializes | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `dataClassification` | attribute | [`SpectraDataClassificationKind`](memo_cybersecurity.md#spectradataclassificationkind) | `1` | — | [`SpectraDataFlow`](memo_cybersecurity.md#spectradataflow) |
-| `protocol` | attribute | `String` | `1` | — | [`SpectraDataFlow`](memo_cybersecurity.md#spectradataflow) |
-| `encryptedInTransit` | attribute | `Boolean` | `1` | — | [`SpectraDataFlow`](memo_cybersecurity.md#spectradataflow) |
-| `authenticated` | attribute | `Boolean` | `1` | — | [`SpectraDataFlow`](memo_cybersecurity.md#spectradataflow) |
-| `crossesTrustBoundary` | attribute | `Boolean` | `1` | — | [`SpectraDataFlow`](memo_cybersecurity.md#spectradataflow) |
-| `sourceComponent` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `0..1` | — | [`SpectraDataFlow`](memo_cybersecurity.md#spectradataflow) |
-| `targetComponent` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `0..1` | — | [`SpectraDataFlow`](memo_cybersecurity.md#spectradataflow) |
-
-### Inherited MEMO features
-
-??? info "Show 9 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
 
 
 
@@ -3610,10 +3561,7 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
             :>> baseType = conditionsCyberElementLinks meta SysML::Usage;
         }
 
-        // ── OMG SPECTRA Core Assertions (SPECTRA-CA / SPECTRA for SysML v2) ──
-        // Standardized cybersecurity assertions (Component Nature, Asset CIA,
-        // Connection & Data Flow security properties) enabling automated threat
-        // modeling and SPECTRA-CA interchange directly from SysML v2 models.
+        // ── Facts an assessment reads, based on SPECTRA 1.0 beta 1 ──────
         enum def SpectraComponentNatureKind {
             enum hardware;
             enum software;
@@ -3650,23 +3598,22 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
             attribute exposureSummary : String;
         }
 
+        // What a security assessment has to know about information on the move,
+        // stated on the flow, connection or interface that moves it, or on the
+        // definition that types it. What moves, between which parts, over which
+        // protocol is already there. Left unset while not known: unset is not the
+        // same as no. Where a flow and its interface both state a fact, the flow's
+        // is the one that holds for what it carries.
         metadata def SpectraFlowAssertion {
-            attribute dataClassification : SpectraDataClassificationKind;
-            attribute encryptedInTransit : Boolean;
-            attribute authenticated : Boolean;
-            attribute crossesTrustBoundary : Boolean;
-            attribute protocol : String;
-        }
-
-        part def SpectraDataFlow specializes MemoPart {
-            @MemoIdentity { :>> label = "SPECTRA data flow"; }
-            attribute dataClassification : SpectraDataClassificationKind;
-            attribute protocol : String;
-            attribute encryptedInTransit : Boolean;
-            attribute authenticated : Boolean;
-            attribute crossesTrustBoundary : Boolean;
-            ref sourceComponent : MemoPart[0..1];
-            ref targetComponent : MemoPart[0..1];
+            :> annotatedElement : SysML::FlowUsage;
+            :> annotatedElement : SysML::ConnectionUsage;
+            :> annotatedElement : SysML::FlowDefinition;
+            :> annotatedElement : SysML::ConnectionDefinition;
+            attribute dataClassification : SpectraDataClassificationKind[0..1];
+            attribute encryptedInTransit : Boolean[0..1];
+            attribute authenticated : Boolean[0..1];
+            attribute crossesTrustBoundary : Boolean[0..1];
+            attribute protocol : String[0..1];
         }
 
         connection def MonitorsSBOMEntry :> MemoRelationship {

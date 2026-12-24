@@ -53,9 +53,7 @@ An `AttackSurfaceExclusion` dismisses it: `excludedElement` names one port or se
 
 MEMO Architect writes the units, links, information and controls of a scope as CSV tables, from the attack surface view of its Cybersecurity page. The tables are a draft based on SPECTRA 1.0 beta 1, and make no claim of conformance. What the model does not state is left empty and listed with the export.
 
-<a id="spectradataflow"></a>
-
-The SPECTRA tab of the same page downloads the assets and data flows as JSON or as SysML. Both are drafts too. `SpectraDataFlow` records such a data flow: `sourceComponent` and `targetComponent` name the two parts, `dataClassification` says what kind of data it is, and `encryptedInTransit`, `authenticated` and `crossesTrustBoundary` say how it is protected and where it goes. The metadata definitions `SpectraComponentAssertion` and `SpectraFlowAssertion` state the same kind of facts on an element that is already in the model.
+The data flows are the flows of the model itself. A native flow between two ports, or the item that an interface carries, says what moves and from where to where. The metadata definition `SpectraFlowAssertion` adds what the architecture does not say: how sensitive the data is, whether it is encrypted on the way, and whether the receiver checks who sent it. Write it on a flow, on an interface, or on the interface definition when every link of that type is the same. The flow's own fact counts first. A fact that nobody stated stays unknown; it is not read as no.
 
 What the format calls a kind or a value is data in this ontology: an `ExchangeTerm` in the rendering package names the format, the column, the MEMO kind and the word to write. Another word is another `ExchangeTerm`, not a change to the application.
 
@@ -222,7 +220,6 @@ The [cybersecurity API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.
 | [`CybersecurityAsset`](#cybersecurityasset) | Information or a capability needing protection, with ownership and confidentiality, integrity and availability needs. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#cybersecurityasset) |
 | [`SecurityAssessmentScope`](#securityassessmentscope) | The system an assessment covers, the units it looks at and what it leaves outside. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#securityassessmentscope) |
 | [`StoredInformation`](#storedinformation) | Information kept in a part of the system, and whether it is encrypted there. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#storedinformation) |
-| [`SpectraDataFlow`](#spectradataflow) | Data that one part sends to another, with its classification and whether it is encrypted and authenticated. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#spectradataflow) |
 | [`AttackSurface`](#attacksurface) | An exposed entry point, its reachability and the expected authentication. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#attacksurface) |
 | [`AttackSurfaceExclusion`](#attacksurfaceexclusion) | A place left open that is not a way in, with the reason. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#attacksurfaceexclusion) |
 | [`TrustBoundary`](#trustboundary) | A boundary across which trust assumptions or access constraints change. | [API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md#trustboundary) |

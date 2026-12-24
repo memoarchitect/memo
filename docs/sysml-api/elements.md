@@ -325,7 +325,6 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`SecurityFinding`](assurance/cybersecurity/memo_cybersecurity.md#securityfinding) | An assessment observation with an affected weakness and status or disposition. | `part def` |
 | [`SecurityProperty`](assurance/cybersecurity/memo_cybersecurity.md#securityproperty) | A property the security design is intended to preserve. | `part def` |
 | [`SecurityRequirement`](assurance/cybersecurity/memo_cybersecurity.md#securityrequirement) | A testable design obligation with a security objective. | `requirement def` |
-| [`SpectraDataFlow`](assurance/cybersecurity/memo_cybersecurity.md#spectradataflow) | Data that one part sends to another, with its classification and whether it is encrypted and authenticated. | `part def` |
 | [`StoredInformation`](assurance/cybersecurity/memo_cybersecurity.md#storedinformation) | Information kept in a part of the system, and whether it is encrypted there. | `part def` |
 | [`Threat`](assurance/cybersecurity/memo_cybersecurity.md#threat) | A potential adverse action or circumstance, with its source, vector and preconditions. | `part def` |
 | [`ThreatActor`](assurance/cybersecurity/memo_cybersecurity.md#threatactor) | An actor's capabilities and motivation relevant to an attack. | `part def` |
