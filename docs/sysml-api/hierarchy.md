@@ -376,7 +376,6 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`BindingEndsAgreeInDirectionRule`](rules/ontology/ontology_invariants.md#bindingendsagreeindirectionrule) |
 | Foundations: Rules | [`BindsToInterfaceEndKindRule`](rules/ontology/ontology_invariants.md#bindstointerfaceendkindrule) |
 | Foundations: Rules | [`BlockDefinitionViewHasOnePartRule`](rules/ontology/ontology_invariants.md#blockdefinitionviewhasonepartrule) |
-| Foundations: Rules | [`BlockViewIsNotRepeatedRule`](rules/ontology/ontology_invariants.md#blockviewisnotrepeatedrule) |
 | Foundations: Rules | [`BoundaryCrossingDelegatesThroughPortRule`](rules/ontology/ontology_invariants.md#boundarycrossingdelegatesthroughportrule) |
 | Foundations: Rules | [`BoundsDetectionConfirmedRule`](rules/closure/closure_rules.md#boundsdetectionconfirmedrule) |
 | Foundations: Rules | [`CausesCauseKindRule`](rules/ontology/ontology_invariants.md#causescausekindrule) |
@@ -441,6 +440,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`ModelDeclaresSystemRule`](rules/ontology/ontology_invariants.md#modeldeclaressystemrule) |
 | Foundations: Rules | [`NestedPartConnectedRule`](rules/ontology/ontology_invariants.md#nestedpartconnectedrule) |
 | Foundations: Rules | [`OperationalWorkflowRefinesAClinicalStepRule`](rules/ontology/ontology_invariants.md#operationalworkflowrefinesaclinicalsteprule) |
+| Foundations: Rules | [`PartIsDeclaredOnceRule`](rules/ontology/ontology_invariants.md#partisdeclaredoncerule) |
 | Foundations: Rules | [`PatientContactCharacterizedRule`](rules/ontology/ontology_invariants.md#patientcontactcharacterizedrule) |
 | Foundations: Rules | [`PatientContactStatedRule`](rules/ontology/ontology_invariants.md#patientcontactstatedrule) |
 | Foundations: Rules | [`PerformsPerformerKindRule`](rules/ontology/ontology_invariants.md#performsperformerkindrule) |

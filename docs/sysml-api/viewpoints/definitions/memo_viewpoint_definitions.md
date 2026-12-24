@@ -2303,9 +2303,10 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
             attribute :>> viewKind = DiagramViewKind::interconnection;
             attribute :>> presentationKind = PresentationKind::internalDiagram;
             /**
-             * The part whose inside the diagram shows. Every internal block
-             * diagram has exactly one: `ref :>> subjectElement = pump;`. Other
-             * parts can be exposed beside it. A diagram that exposes one part and
+             * The part whose inside the diagram details. Every internal block
+             * diagram has exactly one: `ref :>> subjectElement = pump;`. The inner
+             * parts, those opened to show their own inside, and other parts beside
+             * it are what the view exposes. A diagram that exposes one part and
              * nothing beside it is read as a diagram of that part (CR-ONT-147).
              */
             ref part :>> subjectElement : MemoPart[1];
@@ -2322,8 +2323,10 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
         view def MemoBlockDefinitionView :> MemoTreeView {
             @MemoIdentity { :>> label = "Block Definition view"; }
             /**
-             * The part whose make-up the diagram shows. Every block definition
-             * diagram has exactly one: `ref :>> subjectElement = pump;`. A diagram
+             * The part whose make-up the diagram shows: the root of the tree. Every
+             * block definition diagram has exactly one:
+             * `ref :>> subjectElement = pump;`. The parts below it, at any number
+             * of levels, are what the view exposes. A diagram
              * that exposes one part and nothing beside it is read as a diagram of
              * that part (CR-ONT-148). A tree of functions is a
              * `MemoFunctionalTreeView`.

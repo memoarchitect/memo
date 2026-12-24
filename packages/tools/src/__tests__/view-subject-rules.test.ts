@@ -1,4 +1,4 @@
-// ─── A block diagram is linked to one part (CR-ONT-147..149) ─────────────────
+// ─── A block diagram is linked to one part (CR-ONT-147, CR-ONT-148) ─────────────────
 
 import { describe, expect, it } from 'vitest';
 import type { CompiledConstraint } from '../validator/constraint-eval.js';
@@ -14,7 +14,6 @@ const view = (name: string, body: string, type = 'MemoInternalBlockView', viewpo
 
 const FIXTURE = `package ${NAME} {
     private import memo::*;
-    private import ModelingMetadata::*;
     part def Gearbox :> LogicalComponent { part stage : LogicalComponent; }
     part def Drive :> LogicalComponent { part gearbox : Gearbox; part motor : LogicalComponent; }
     part drive : Drive;
@@ -37,14 +36,11 @@ const FIXTURE = `package ${NAME} {
     + view('statedAction', 'expose lamp; ref :>> subjectElement = spin;')
     // Not a block diagram, though its definition specializes one.
     + view('parametric', 'expose supply; expose load;', 'MemoParametricView')
-    // Repeats: unexplained, explained, another notation, another viewpoint.
-    + view('lampOne', 'expose lamp;')
-    + view('lampTwo', 'expose lamp;')
-    + view('lampWhy', 'expose lamp; @Rationale { :>> text = "Printed on the service label."; }')
-    + view('lampTree', 'expose lamp;', 'MemoBlockDefinitionView')
-    + view('lampElsewhere', 'expose lamp;', 'MemoInternalBlockView', 'physicalViewpoint')
-    + view('clampOne', 'expose bench::clamp;')
-    + view('clampWhy', 'expose bench::clamp; @Rationale { :>> text = "Shows the clamp open."; }')
+    // One part, many diagrams: a tree of another depth, the inside with an inner part opened, and the same content again.
+    + view('driveOneLevel', 'expose drive; attribute depth = 1; ref :>> subjectElement = drive;', 'MemoBlockDefinitionView')
+    + view('driveTwoLevels', 'expose drive; attribute depth = 2; ref :>> subjectElement = drive;', 'MemoBlockDefinitionView')
+    + view('driveOpened', 'expose drive::**; ref :>> subjectElement = drive;')
+    + view('driveAgain', 'expose drive::**; ref :>> subjectElement = drive;')
     + '}\n';
 
 
@@ -58,9 +54,6 @@ for (const { name, flags } of rulesCompilers) {
         }, 240_000);
         it('report a block definition diagram of a package or of an action', () => {
             expect(flagged('CR-ONT-148')).toEqual(['ofAction', 'wholePackage']);
-        }, 240_000);
-        it('report a repeated diagram unless its viewpoint, its notation or a stated reason differs', () => {
-            expect(flagged('CR-ONT-149')).toEqual(['lampOne', 'lampTwo']);
         }, 240_000);
     });
 }

@@ -99,6 +99,13 @@ An internal block diagram and a block definition diagram each belong to one part
 `ref part subjectElement : MemoPart[1]`, so the link is part of the model,
 whichever tool or editor the diagram is written in.
 
+- For a block definition diagram, it is the root of the tree. The tree can go down any number of levels.
+- For an internal block diagram, it is the part whose inside the diagram details. An inner part can be opened to show its own inside.
+
+The other parts in the diagram come from what the view exposes, so you do not link them one by one. A block definition diagram with two
+separate wholes needs the part that holds both as its root. If no part holds both, use one diagram for
+each, or a `MemoGeneralView`.
+
 To link a diagram, bind `subjectElement` to a part usage. Other parts can be drawn beside it:
 
 ```sysml
@@ -134,13 +141,8 @@ A package is not a link: `expose plant::*;` alone does not say which part the di
 | --- | --- |
 | `CR-ONT-147` | an internal block diagram linked to no single part |
 | `CR-ONT-148` | a block definition diagram linked to no single part |
-| `CR-ONT-149` | two diagrams of the same kind, part and viewpoint, with no reason stated |
 
-When both diagrams are wanted, say why on the second one. Import `ModelingMetadata::*` to use `@Rationale`:
-
-```sysml
-@Rationale { :>> text = "Shows the table layout."; }
-```
+One part can have many diagrams, and a diagram can show content that a bigger diagram also shows.
 
 A methodology can change the severity of these rules or disable them.
 

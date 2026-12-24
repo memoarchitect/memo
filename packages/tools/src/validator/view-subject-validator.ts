@@ -1,6 +1,5 @@
 /**
- * The block diagram rules (CR-ONT-147..149): an internal block or block definition diagram is linked to one part,
- * and no part has two of a kind under one viewpoint without a stated reason.
+ * The block diagram rules (CR-ONT-147, CR-ONT-148): an internal block or block definition diagram is linked to one part.
  *
  * Each rule is declared in the ontology with `evaluator = "views"`. Which diagrams it judges is its `appliesTo`
  * and how much a finding matters is its severity; only the predicate is computed here.
@@ -13,7 +12,6 @@ import type { CompiledConstraint } from './constraint-eval.js';
 import type { Violation } from './types.js';
 
 const SUBJECT_RULES = new Set(['CR-ONT-147', 'CR-ONT-148']);
-const DUPLICATE_RULE = 'CR-ONT-149';
 const COMPOSITION_TYPES = new Set(['composes', 'composedOf', 'decomposedBy', 'aggregation']);
 
 const list = (raw: string | undefined) => raw?.split(',').map(entry => entry.trim()).filter(Boolean) ?? [];
@@ -82,13 +80,11 @@ function onlyWhole(view: MemoElement, model: MemoModel, kinds?: KindRegistry): M
 
 export function validateViewSubjects(model: MemoModel, rules: readonly CompiledConstraint[], kinds?: KindRegistry): Violation[] {
     const subjectRules = rules.filter(rule => SUBJECT_RULES.has(rule.id));
-    const duplicateRule = rules.find(rule => rule.id === DUPLICATE_RULE);
     const violations: Violation[] = [];
     const finding = (rule: CompiledConstraint, view: MemoElement, description: string) => violations.push({
         ruleId: rule.id, severity: rule.severity, description,
         elementId: view.id, elementKind: view.kind, elementName: view.name, layer: view.layer,
     });
-    const groups = new Map<string, { part: MemoElement; views: MemoElement[] }>();
 
     for (const view of model.elements.values()) {
         if (view.isDefinition) continue;
@@ -98,25 +94,7 @@ export function validateViewSubjects(model: MemoModel, rules: readonly CompiledC
         const rule = notation && subjectRules.find(entry => entry.appliesToKind === notation);
         if (!rule) continue;
         const subject = blockViewSubject(view, model, kinds);
-        if ('problem' in subject) {
-            finding(rule, view, `Diagram "${view.name}" ${subject.problem}. Set subjectElement to the part it shows, or expose one part definition and nothing beside it.`);
-            continue;
-        }
-        const viewpoints = list(view.attributes.viewpointDefinition).map(id => id.split(/::|\./).pop()!).sort();
-        const key = JSON.stringify([notation, subject.part.id, viewpoints]);
-        const group = groups.get(key) ?? { part: subject.part, views: [] };
-        group.views.push(view);
-        groups.set(key, group);
-    }
-
-    if (duplicateRule) for (const { part, views } of groups.values()) {
-        const unexplained = views.filter(view => !view.attributes.rationale?.trim());
-        if (unexplained.length < 2) continue;
-        for (const view of unexplained) {
-            const others = views.filter(other => other !== view).map(other => `"${other.name}"`);
-            finding(duplicateRule, view, `Diagram "${view.name}" shows "${part.name}" under the same viewpoint as ${some(others)}. `
-                + 'Remove the copy, or say on the view why both are needed: @Rationale { :>> text = "..."; }.');
-        }
+        if ('problem' in subject) finding(rule, view, `Diagram "${view.name}" ${subject.problem}. Set subjectElement to the part it shows, or expose one part definition and nothing beside it.`);
     }
     return violations;
 }
