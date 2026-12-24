@@ -155,6 +155,19 @@ Existing ports and links stay valid. A model that already declares a port type w
 
 The standard keeps its element, `cfr21Part820`. All document templates that cited section 820.30 cite the new clauses.
 
+## FDA cybersecurity guidance as it is now
+
+**Breaking.** FDA replaced its cybersecurity guidance on February 3, 2026. The clause library now describes that edition, and its names no longer carry a year, so the next edition does not rename them.
+
+| Before | Now |
+| --- | --- |
+| `fdaCybersecurity2023` | `fdaCybersecurity` |
+| `memo_artifacts_standards_fda_cybersecurity_2023` | `memo_artifacts_standards_fda_cybersecurity` |
+| `FDA Cybersecurity Guidance 2023` in a document's `standard:` or `clauses:` | `FDA Cybersecurity Guidance` |
+| ids `STD-FDA-CYBER-2023-…` | ids `STD-FDA-CYBER-…` |
+
+The clause elements, such as `fdaCyberSection5A`, keep their names and their section numbers.
+
 ## EU MDR and FDA labeling clauses
 
 The clause library now holds the EU MDR (`euMdr`, Regulation (EU) 2017/745) and FDA's device labeling rule (`cfr21Part801`, 21 CFR Part 801). It holds only the articles, annex sections and paragraphs that a document template cites. It also adds clauses for complaints, servicing, labeling, and corrective and preventive action to ISO 13485 and 21 CFR Part 820, and the marking and accompanying document clauses of IEC 60601-1.

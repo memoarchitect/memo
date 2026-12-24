@@ -2,7 +2,7 @@
 id: postmarket-surveillance
 title: Post-Market Cybersecurity Surveillance Plan
 category: Cybersecurity & Post-Market
-standard: FDA Cybersecurity Guidance 2023
+standard: FDA Cybersecurity Guidance
 clauses: ["V.A", "VI"]
 required_for: ["FDA_510k", "FDA_PMA"]
 ---

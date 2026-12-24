@@ -89,7 +89,7 @@ package memo {
     public import memo_artifacts_standards_cfr_21_801::*;
     public import memo_artifacts_standards_cfr_21_820::*;
     public import memo_artifacts_standards_eu_2017_745::*;
-    public import memo_artifacts_standards_fda_cybersecurity_2023::*;
+    public import memo_artifacts_standards_fda_cybersecurity::*;
     public import memo_artifacts_standards_iec_60601_1::*;
     public import memo_artifacts_standards_iec_60601_1_2::*;
     public import memo_artifacts_standards_iec_60812::*;
@@ -430,7 +430,7 @@ package memo_namespace_artifacts_standards {
     public import memo_artifacts_standards_cfr_21_801::*;
     public import memo_artifacts_standards_cfr_21_820::*;
     public import memo_artifacts_standards_eu_2017_745::*;
-    public import memo_artifacts_standards_fda_cybersecurity_2023::*;
+    public import memo_artifacts_standards_fda_cybersecurity::*;
     public import memo_artifacts_standards_iec_60601_1::*;
     public import memo_artifacts_standards_iec_60601_1_2::*;
     public import memo_artifacts_standards_iec_60812::*;

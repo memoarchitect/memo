@@ -241,7 +241,7 @@ nav:
                   - "memo_artifacts_standards_cfr_21_801": sysml-api/artifacts/standards/cfr_21_801.md
                   - "memo_artifacts_standards_cfr_21_820": sysml-api/artifacts/standards/cfr_21_820.md
                   - "memo_artifacts_standards_eu_2017_745": sysml-api/artifacts/standards/eu_2017_745.md
-                  - "memo_artifacts_standards_fda_cybersecurity_2023": sysml-api/artifacts/standards/fda_cybersecurity_2023.md
+                  - "memo_artifacts_standards_fda_cybersecurity": sysml-api/artifacts/standards/fda_cybersecurity.md
                   - "memo_artifacts_standards_iec_60601_1": sysml-api/artifacts/standards/iec_60601_1.md
                   - "memo_artifacts_standards_iec_60601_1_2": sysml-api/artifacts/standards/iec_60601_1_2.md
                   - "memo_artifacts_standards_iec_60812": sysml-api/artifacts/standards/iec_60812.md

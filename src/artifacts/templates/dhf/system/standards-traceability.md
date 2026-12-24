@@ -155,7 +155,7 @@ empty: "No IEC 81001-5-1 compliance traces defined."
 ```memo-query
 select: relationships
 kind: conformsTo
-where: target.package == "memo_artifacts_standards_fda_cybersecurity_2023"
+where: target.package == "memo_artifacts_standards_fda_cybersecurity"
 display: table
 columns: target.clauseNumber, target.title, source, source.kind
 sort: target.clauseNumber

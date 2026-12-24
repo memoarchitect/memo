@@ -2,7 +2,7 @@
 id: threat-model
 title: Cybersecurity Threat Model
 category: Cybersecurity & Post-Market
-standard: FDA Cybersecurity Guidance 2023
+standard: FDA Cybersecurity Guidance
 clauses: ["V.A", "V.B"]
 required_for: ["FDA_510k", "FDA_PMA"]
 ---

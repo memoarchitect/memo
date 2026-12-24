@@ -1,5 +1,8 @@
-// FDA guidance — "Cybersecurity in Medical Devices: Quality System
-// Considerations and Content of Premarket Submissions" (September 2023).
+// FDA guidance — "Cybersecurity in Medical Devices: Quality Management System
+// Considerations and Content of Premarket Submissions" (February 2026).
+//
+// The names here carry no year. A new edition changes `edition`, and a model
+// that links to these clauses keeps its links.
 //
 // Guidance, not a consensus standard, so every clause here carries
 // normativeStrength = "informative": FDA guidance describes current thinking
@@ -10,57 +13,54 @@
 //
 // Reference granularity is the guidance's own lettered section structure (IV,
 // V.A, …), not a decimal clause numbering — this document has none.
-package memo_artifacts_standards_fda_cybersecurity_2023 {
+package memo_artifacts_standards_fda_cybersecurity {
     private import ScalarValues::*;
     private import memo_core_enumerations::*;
     private import memo_core_relationships::*;
     private import memo_artifacts_standards_traceability::*;
 
     private import memo_core_common::*;
-    part fdaCybersecurity2023 : RegulatoryStandard {
-        @MemoIdentity { :>> providedId = "STD-FDA-CYBER-2023"; }
-        attribute :>> designation = "FDA Cybersecurity Guidance 2023";
-        attribute :>> edition = "2023-09";
+    part fdaCybersecurity : RegulatoryStandard {
+        @MemoIdentity { :>> providedId = "STD-FDA-CYBER"; }
+        attribute :>> designation = "FDA Cybersecurity Guidance";
+        attribute :>> edition = "2026-02";
         attribute :>> issuer = "FDA";
         attribute :>> appliesToRegime = (RegulatoryRegimeKind::FDA_510k, RegulatoryRegimeKind::FDA_PMA);
         part fdaCyberSection4 : StandardClause {
-            @MemoIdentity { :>> providedId = "STD-FDA-CYBER-2023-IV"; :>> label = "FDACyberSectionIV"; }
+            @MemoIdentity { :>> providedId = "STD-FDA-CYBER-IV"; :>> label = "FDACyberSectionIV"; }
             attribute :>> clauseNumber = "IV";
             attribute :>> title = "general cybersecurity principles";
             attribute :>> normativeStrength = "informative";
         }
         part fdaCyberSection5 : StandardClause {
-            @MemoIdentity { :>> providedId = "STD-FDA-CYBER-2023-V"; :>> label = "FDACyberSectionV"; }
+            @MemoIdentity { :>> providedId = "STD-FDA-CYBER-V"; :>> label = "FDACyberSectionV"; }
             attribute :>> clauseNumber = "V";
             attribute :>> title = "secure product development framework";
             attribute :>> normativeStrength = "informative";
             part fdaCyberSection5A : StandardClause {
-                @MemoIdentity { :>> providedId = "STD-FDA-CYBER-2023-V-A"; :>> label = "FDACyberSectionVA"; }
+                @MemoIdentity { :>> providedId = "STD-FDA-CYBER-V-A"; :>> label = "FDACyberSectionVA"; }
                 attribute :>> clauseNumber = "V.A";
                 attribute :>> title = "security risk management";
                 attribute :>> normativeStrength = "informative";
             }
             part fdaCyberSection5B : StandardClause {
-                @MemoIdentity { :>> providedId = "STD-FDA-CYBER-2023-V-B"; :>> label = "FDACyberSectionVB"; }
+                @MemoIdentity { :>> providedId = "STD-FDA-CYBER-V-B"; :>> label = "FDACyberSectionVB"; }
                 attribute :>> clauseNumber = "V.B";
                 attribute :>> title = "security architecture";
                 attribute :>> normativeStrength = "informative";
             }
             part fdaCyberSection5C : StandardClause {
-                @MemoIdentity { :>> providedId = "STD-FDA-CYBER-2023-V-C"; :>> label = "FDACyberSectionVC"; }
+                @MemoIdentity { :>> providedId = "STD-FDA-CYBER-V-C"; :>> label = "FDACyberSectionVC"; }
                 attribute :>> clauseNumber = "V.C";
                 attribute :>> title = "cybersecurity testing";
                 attribute :>> normativeStrength = "informative";
             }
         }
         part fdaCyberSection6 : StandardClause {
-            @MemoIdentity { :>> providedId = "STD-FDA-CYBER-2023-VI"; :>> label = "FDACyberSectionVI"; }
+            @MemoIdentity { :>> providedId = "STD-FDA-CYBER-VI"; :>> label = "FDACyberSectionVI"; }
             attribute :>> clauseNumber = "VI";
             attribute :>> title = "cybersecurity transparency and vulnerability management";
             attribute :>> normativeStrength = "informative";
         }
     }
-
-
-
 }
