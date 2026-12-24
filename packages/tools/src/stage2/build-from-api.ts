@@ -427,7 +427,10 @@ class ElementBuilder {
      */
     private nestedStates(owner: ApiElement, packageName: string, ownerId: string): void {
         for (const member of this.api.ownedMembers(owner['@id'])) {
-            if (member['@type'] === 'StateUsage' && this.api.name(member['@id'])) this.usage(member, 'state', packageName, ownerId);
+            // `exhibit state modes : StateMachine {…}` declares the state here; `exhibit modes;` names one declared elsewhere.
+            const declares = member['@type'] === 'StateUsage' ? this.api.name(member['@id'])
+                : member['@type'] === 'ExhibitStateUsage' && this.api.declaredName(member['@id']);
+            if (declares) this.usage(member, 'state', packageName, ownerId);
         }
     }
 
