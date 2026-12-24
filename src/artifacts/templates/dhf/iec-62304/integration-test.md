@@ -24,7 +24,7 @@ This plan says how the software items of **{{project.product}}** are combined, a
 - The record of each run, and the problems found.
 
 ### 1.2 Explicitly Out of Scope (Where It Lives)
-- **Tests of single units** → *Software Detailed Design* (`iec-62304/detailed-design`).
+- **Tests of single units** → *Software Component and Sub-system Design Specification* (`iec-62304/detailed-design`).
 - **Tests of the complete software against its requirements** → *Software System Test Plan* (`iec-62304/system-test`).
 - **Interfaces between items** → *Software Architecture Description* (`iec-62304/sad`).
 - **Tests of SOUP** → *SOUP Test Protocol* (`iec-62304/soup-test-protocol`).

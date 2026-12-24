@@ -23,7 +23,7 @@ This document states what **{{project.product}}** needs from each software of un
 - The hardware and software it needs to run.
 
 ### 1.2 Explicitly Out of Scope (Where It Lives)
-- **The list of components** → *SOUP List* (`iec-62304/soup`).
+- **The list of components** → *SOUP List (Software of Unknown Provenance)* (`iec-62304/soup`).
 - **Tests that show the requirements are met** → *SOUP Test Protocol* (`iec-62304/soup-test-protocol`).
 - **Published anomalies** → *SOUP Anomaly Evaluation* (`iec-62304/soup-anomaly-evaluation`).
 - **How the component fits the software** → *Software Architecture Description* (`iec-62304/sad`).

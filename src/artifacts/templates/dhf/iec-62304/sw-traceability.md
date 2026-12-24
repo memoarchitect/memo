@@ -27,7 +27,7 @@ This matrix shows how the requirements of **{{project.product}}** lead to softwa
 - **The text of the requirements** → *Software Requirements Specification* (`iec-62304/srs`).
 - **Test steps and results** → *Software System Test Plan* (`iec-62304/system-test`).
 - **Traceability of the whole device** → *Verification and Validation Report* (`21cfr820/vv-report`).
-- **Traceability to standards** → *Standards Traceability* (`system/standards-traceability`).
+- **Traceability to standards** → *Standards Traceability Matrix* (`system/standards-traceability`).
 
 > **Regulatory basis:** IEC 62304 §5.1.1 plans traceability between system requirements, software requirements, tests and risk controls in software. Clause 7.3.3 traces hazards to causes, controls and their verification.
 

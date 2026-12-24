@@ -24,10 +24,10 @@ This record evaluates the anomalies that suppliers have published for the softwa
 - The conclusion for the release.
 
 ### 1.2 Explicitly Out of Scope (Where It Lives)
-- **The list of components** → *SOUP List* (`iec-62304/soup`).
-- **Security vulnerabilities and their scores** → *Cybersecurity templates* (`fda-cybersecurity/threat-model`).
+- **The list of components** → *SOUP List (Software of Unknown Provenance)* (`iec-62304/soup`).
+- **Security vulnerabilities and their scores** → *Vulnerability Assessment and Penetration Testing Report* (`fda-cybersecurity/vuln-assessment`).
 - **Anomalies of the device's own software** → *Software System Test Plan* (`iec-62304/system-test`).
-- **Risk acceptance** → *Risk Management Report* (`iso-14971/risk-report`).
+- **Risk acceptance** → *Risk Management Report* (`iso-14971/rmr`).
 
 > **Regulatory basis:** IEC 62304 §7.1.3, for software items of class B and C: look at the published anomaly list when a failure of the SOUP item could contribute to a hazardous situation.
 

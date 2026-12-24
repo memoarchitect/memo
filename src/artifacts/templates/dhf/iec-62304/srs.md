@@ -29,7 +29,7 @@ A requirement is a software requirement when its `requirementType` says so. Its 
 ### 1.2 Explicitly Out of Scope (Where It Lives)
 - **System requirements** → *System Requirements Specification* (`system/syrs`).
 - **Software structure and interfaces between items** → *Software Architecture Description* (`iec-62304/sad`).
-- **Algorithms and unit design** → *Software Detailed Design* (`iec-62304/detailed-design`).
+- **Algorithms and unit design** → *Software Component and Sub-system Design Specification* (`iec-62304/detailed-design`).
 - **Test methods and results** → *Software System Test Plan* (`iec-62304/system-test`).
 - **Threats and their scores** → *Cybersecurity Threat Model* (`fda-cybersecurity/threat-model`).
 

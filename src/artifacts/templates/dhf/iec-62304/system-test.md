@@ -28,7 +28,7 @@ This plan says how the complete software of **{{project.product}}** is tested ag
 - **Tests of the complete device** → *Verification and Validation Plan* (`21cfr820/vv-plan`).
 - **Validation with users** → *Design Validation Records* (`21cfr820/design-validation`).
 - **Anomalies published by SOUP suppliers** → *SOUP Anomaly Evaluation* (`iec-62304/soup-anomaly-evaluation`).
-- **Security tests** → *Cybersecurity templates* (`fda-cybersecurity/threat-model`).
+- **Security weaknesses and their assessment** → *Vulnerability Assessment and Penetration Testing Report* (`fda-cybersecurity/vuln-assessment`).
 
 > **Regulatory basis:** IEC 62304 §5.7 and §5.8. FDA's guidance on device software functions (2023), sections VI.H and VI.J, recommends the system test protocol and report, a regression analysis, and the list of unresolved anomalies at both documentation levels.
 

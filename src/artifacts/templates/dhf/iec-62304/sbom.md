@@ -24,7 +24,7 @@ This document describes the software bill of materials (SBOM) of **{{project.pro
 - Known vulnerabilities and their assessment.
 
 ### 1.2 Explicitly Out of Scope (Where It Lives)
-- **Why each SOUP component is acceptable** → *SOUP List* (`iec-62304/soup`).
+- **Why each SOUP component is acceptable** → *SOUP List (Software of Unknown Provenance)* (`iec-62304/soup`).
 - **Published anomalies that are not vulnerabilities** → *SOUP Anomaly Evaluation* (`iec-62304/soup-anomaly-evaluation`).
 - **Threats and controls** → *Cybersecurity Threat Model* (`fda-cybersecurity/threat-model`).
 

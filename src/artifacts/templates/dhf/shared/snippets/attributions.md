@@ -15,5 +15,9 @@ This template is an original work authored for MEMO. It refers to public regulat
 | FDA *Recommended Content and Format of Non-Clinical Bench Performance Testing Information in Premarket Submissions* (2019) | U.S. FDA CDRH — Public Domain (17 U.S.C. § 105) | Bench performance test reports and summary tables |
 | FDA *Content of Premarket Submissions for Device Software Functions* (2023) | U.S. FDA CDRH — Public Domain (17 U.S.C. § 105) | Software architecture, design specification, and documentation levels |
 | FDA *Cybersecurity in Medical Devices: Quality Management System Considerations and Content of Premarket Submissions* (2026) | U.S. FDA CDRH — Public Domain (17 U.S.C. § 105) | Security architecture views, trust boundaries, and SBOM |
+| FDA *Off-The-Shelf Software Use in Medical Devices* (2023) | U.S. FDA CDRH — Public Domain (17 U.S.C. § 105) | Documentation of SOUP and purchased software |
+| FDA *Applying Human Factors and Usability Engineering to Medical Devices* (2016) | U.S. FDA CDRH — Public Domain (17 U.S.C. § 105) | Usability evaluations and test participants |
+| FDA *Content of Human Factors Information in Medical Device Marketing Submissions* (2026) | U.S. FDA CDRH — Public Domain (17 U.S.C. § 105) | Submission categories, critical tasks, and the human factors report |
+| *2026 Minimum Elements for a Software Bill of Materials (SBOM)* | CISA and partner agencies — U.S. government publication, cited for its list of data fields | SBOM data fields |
 | Regulation (EU) 2017/745 (EU MDR), Annexes I, II & XV | Official Journal of the European Union — Public Legal Text | General safety and performance requirements, technical documentation, and clinical investigations |
 | Consensus Standards (ISO/IEC/IEEE 42010, IEC 62304, IEC 60601-1, ISO 14971, ISO 13485, ISO 14155, IEC 62366-1, IEC 81001-5-1) | Cited by designation and clause number only | Normative traceability targets (see Standards Conformance sections) |

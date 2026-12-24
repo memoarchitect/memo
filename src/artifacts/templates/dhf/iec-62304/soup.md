@@ -27,7 +27,7 @@ This document lists the software of unknown provenance (SOUP) in **{{project.pro
 - **What each component must do** → *SOUP Specification* (`iec-62304/soup-specification`).
 - **Evaluation of published anomalies** → *SOUP Anomaly Evaluation* (`iec-62304/soup-anomaly-evaluation`).
 - **Tests and results** → *SOUP Test Protocol* (`iec-62304/soup-test-protocol`).
-- **The machine-readable list** → *Software Bill of Materials* (`iec-62304/sbom`).
+- **The machine-readable list** → *Software Bill of Materials (SBOM)* (`iec-62304/sbom`).
 
 > **Regulatory basis:** IEC 62304 §8.1.2 identifies each SOUP item by title, manufacturer and a unique designation such as a version. FDA describes the documentation it recommends in *Off-The-Shelf Software Use in Medical Devices* (2023).
 
