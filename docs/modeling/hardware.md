@@ -134,7 +134,30 @@ Four types already have a maximum: `CanPort` 1 Mbit/s, `CanFdPort` 5 Mbit/s, `Et
 port storage : Usb3Port { attribute :>> maximumBitRateBps = 10 [giga*bit/s]; }
 ```
 
+To state a variant once, give it a type in your project and use that type on each port:
+
+```sysml
+port def GigabitPort specializes EthernetPort { attribute :>> maximumBitRateBps = 1 [giga*bit/s]; }
+```
+
 Validation warns when a link is faster than either of its ports (`CR-ONT-144`), when it joins ports that signal in different ways (`CR-ONT-145`), and when its `signalingKind` disagrees with its ports (`CR-ONT-146`).
+
+### Find the speed between two points
+
+A message can cross several links. The slowest link sets the speed of the whole path. If a message goes over Ethernet, then a serial line, then Ethernet, the serial line is the limit.
+
+A path goes through a device only when the model says that the device passes the message on. Say it with a flow between the two ports, or with a `bind` when both are the same signal. Write it once, on the definition:
+
+```sysml
+part def Gateway specializes HardwareAssembly {
+    port lan : GigabitPort { inout item report : Report; }
+    port line : Rs485Port { inout item report : Report; }
+    flow lanToLine : PhysicalTransfer from lan.report to line.report;
+    flow lineToLan : PhysicalTransfer from line.report to lan.report;
+}
+```
+
+MEMO Architect finds these paths on its **Interfaces** page. For a link with no `bitRateBps`, it uses the lower of the two port maximums and shows it as an upper limit. If a link has neither, the speed of the path is unknown.
 
 <a id="4-build-the-parts-connect-the-ports-and-say-what-flows"></a>
 
