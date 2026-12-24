@@ -275,6 +275,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Functional | [`MemoFunction`](architecture/functional/functions/memo_functions.md#memofunction) (abstract) |
 | Architecture: Logical | [`BehaviorTree`](architecture/logical/behavior/memo_logical_behavior.md#behaviortree) |
 | Architecture: Logical | [`BehaviorTreeNode`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreenode) (abstract) |
+| Architecture: Implementation | [`APICall`](architecture/implementation/software/structure/memo_software_structure.md#apicall) |
 | Architecture: Implementation | [`InteractionFlow`](architecture/implementation/ui/memo_ui.md#interactionflow) |
 | Assurance: Cybersecurity | [`PostmarketProcess`](assurance/cybersecurity/memo_cybersecurity.md#postmarketprocess) |
 | Assurance: Verification and validation | [`TestStep`](assurance/verification_validation/memo_assurance.md#teststep) |
@@ -325,6 +326,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`AllocatedToSourceKindRule`](rules/ontology/ontology_invariants.md#allocatedtosourcekindrule) |
 | Foundations: Rules | [`AllocatedToTargetKindRule`](rules/ontology/ontology_invariants.md#allocatedtotargetkindrule) |
 | Foundations: Rules | [`AlternateScenarioHasBaseRule`](rules/ontology/ontology_invariants.md#alternatescenariohasbaserule) |
+| Foundations: Rules | [`ApiCallTracedRule`](rules/closure/closure_rules.md#apicalltracedrule) |
 | Foundations: Rules | [`AssetThreatLinkRule`](rules/closure/closure_rules.md#assetthreatlinkrule) |
 | Foundations: Rules | [`BehaviorTreeChildrenRule`](rules/ontology/ontology_invariants.md#behaviortreechildrenrule) |
 | Foundations: Rules | [`BenefitRiskWeighedRule`](rules/closure/closure_rules.md#benefitriskweighedrule) |
@@ -908,6 +910,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Variability | [`SelectsFeature`](architecture/variability/memo_variability.md#selectsfeature) |
 | Architecture: Variability | [`ShowsView`](architecture/variability/memo_variability.md#showsview) |
 | Foundations: Artifacts | [`AffectsRelease`](artifacts/configuration_management/memo_configuration_management.md#affectsrelease) |
+| Foundations: Artifacts | [`CallsVersion`](artifacts/configuration_management/memo_configuration_management.md#callsversion) |
 | Foundations: Artifacts | [`Contains`](artifacts/configuration_management/memo_configuration_management.md#contains) |
 | Foundations: Artifacts | [`Covers`](artifacts/configuration_management/memo_configuration_management.md#covers) |
 | Foundations: Artifacts | [`Feeds`](artifacts/configuration_management/memo_configuration_management.md#feeds) |

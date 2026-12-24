@@ -52,6 +52,7 @@ SysML `constraint def` declarations in the base ontology and optional extensions
 | [`AllocatedToSourceKindRule`](rules/ontology/ontology_invariants.md#allocatedtosourcekindrule) | Constraint that checks allocated to source kind rule. | `constraint def` |
 | [`AllocatedToTargetKindRule`](rules/ontology/ontology_invariants.md#allocatedtotargetkindrule) | Constraint that checks allocated to target kind rule. | `constraint def` |
 | [`AlternateScenarioHasBaseRule`](rules/ontology/ontology_invariants.md#alternatescenariohasbaserule) | The predicate here named three features that do not exist — `variantKind`, `baseScenario`, `variationPoint` — so it could never fail, and a rule that cannot fail is coverage on paper only.… | `constraint def` |
+| [`ApiCallTracedRule`](rules/closure/closure_rules.md#apicalltracedrule) | Constraint that checks api call traced rule. | `constraint def` |
 | [`AssetThreatLinkRule`](rules/closure/closure_rules.md#assetthreatlinkrule) | Constraint that checks asset threat link rule. | `constraint def` |
 | [`BehaviorTreeChildrenRule`](rules/ontology/ontology_invariants.md#behaviortreechildrenrule) | `downstream` reaches every level below, so the nodes directly inside are the ones `composes` joins to the subject that have it above them.… | `constraint def` |
 | [`BenefitRiskWeighedRule`](rules/closure/closure_rules.md#benefitriskweighedrule) | Constraint that checks benefit risk weighed rule. | `constraint def` |

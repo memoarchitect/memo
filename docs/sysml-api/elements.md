@@ -106,6 +106,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`AcousticComponent`](architecture/implementation/hardware/common/memo_hardware_common.md#acousticcomponent) | A component providing an acoustic function. | `part def` |
 | [`Actuator`](architecture/implementation/hardware/sensing/memo_hardware_sensing.md#actuator) | Hardware producing a physical action. | `part def` |
 | [`Algorithm`](architecture/implementation/software/structure/memo_software_structure.md#algorithm) | A descriptive record of a computation, its inputs, outputs and performance claims. | `part def` |
+| [`APICall`](architecture/implementation/software/structure/memo_software_structure.md#apicall) | A call our software makes to the API of a SOUP module, tied to the versions it was checked against and performed by a SOUP function. | `action def` |
 | [`Battery`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#battery) | A component storing electrical energy. | `part def` |
 | [`Cable`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#cable) | A physical cable carrying an interface between components or assemblies. | `part def` |
 | [`CloudDataStore`](architecture/implementation/software/runtime/memo_software_runtime.md#clouddatastore) | A managed data store with a storage category and regulated retention policy. | `part def` |

@@ -355,6 +355,8 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
         // A release record follows the item it releases: a release of a system is in that system's
         // workspace. With `neither` every record is Unassigned, which is a finding.
         part membershipReleaseOf : WorkspaceMembershipEntry { attribute :>> relation = "releaseOf"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
+        // An API call follows the SOUP version it calls, and the version follows its item (releaseOf).
+        part membershipCallsVersion : WorkspaceMembershipEntry { attribute :>> relation = "callsVersion"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
         // A document is expected by the systems whose design history lists it, and its revisions follow it (releaseOf).
         part membershipInDesignHistoryOf : WorkspaceMembershipEntry { attribute :>> relation = "inDesignHistoryOf"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
         // Neither: a system of systems version contains system releases that belong to their systems.

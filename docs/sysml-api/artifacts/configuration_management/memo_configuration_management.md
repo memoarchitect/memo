@@ -15,6 +15,7 @@ Artifacts · [Read the guide](../../../reference/areas/artifacts.md)
 - [`DocumentRevision`](#documentrevision)
 - [`InDesignHistoryOf`](#indesignhistoryof)
 - [`ReleaseOf`](#releaseof)
+- [`CallsVersion`](#callsversion)
 - [`Contains`](#contains)
 - [`Implements`](#implements)
 - [`VerifiedByCase`](#verifiedbycase)
@@ -334,6 +335,28 @@ metadata def InDesignHistoryOf :> MemoTypedDependency
 
 ```sysml
 metadata def ReleaseOf :> MemoTypedDependency
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | [`MemoTypedDependency`](../../core/relationships/memo_relationships.md#memotypeddependency) |
+
+
+
+
+
+
+
+## CallsVersion
+
+`#CallsVersion dependency from <API call> to <SOUP version>, <SOUP version>;` The call uses the API of these versions of a SOUP item.
+
+
+
+```sysml
+metadata def CallsVersion :> MemoTypedDependency
 ```
 
 | Property | Value |
@@ -840,6 +863,10 @@ Public namespace: `memo::artifacts::configuration_management`. Declared packages
         metadata def ReleaseOf :> MemoTypedDependency {
             doc /* `#ReleaseOf dependency from <record> to <item definition>;` The record is a release of this item. One record, one item. A SOUP item is a part, because the requirements and failure modes it carries cannot end at a definition, so a record of a SOUP version names that part. */
             @MemoIdentity { :>> label = "Release of"; }
+        }
+        metadata def CallsVersion :> MemoTypedDependency {
+            doc /* `#CallsVersion dependency from <API call> to <SOUP version>, <SOUP version>;` The call uses the API of these versions of a SOUP item. */
+            @MemoIdentity { :>> label = "Calls version"; }
         }
         metadata def Contains :> MemoTypedDependency {
             doc /* `#Contains dependency from <record> to <record>, <record>;` The release pins these releases: a system of systems version its systems, a system release its components, SOUP versions and document revisions. */

@@ -66,7 +66,8 @@
   <rect x="603.2" y="760" width="202.7" height="32" rx="8" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.4"/><text x="704.5500000000001" y="781" text-anchor="middle" font-size="14.5" font-weight="700" fill="#123b6b">ConfigurationArtifact</text>
   <rect x="206" y="800" width="176.6" height="32" rx="8" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.4"/><text x="294.3" y="821" text-anchor="middle" font-size="14.5" font-weight="700" fill="#123b6b">SOUPSoftwareModule</text>
   <rect x="390.6" y="800" width="167.9" height="32" rx="8" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.4"/><text x="474.55" y="821" text-anchor="middle" font-size="14.5" font-weight="700" fill="#123b6b">OTSSoftwareModule</text>
-  <rect x="566.5" y="800" width="98.3" height="32" rx="8" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.4"/><text x="615.65" y="821" text-anchor="middle" font-size="14.5" font-weight="700" fill="#123b6b">SBOMEntry</text>
+  <rect x="566.5" y="800" width="80.9" height="32" rx="8" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.4"/><text x="606.95" y="821" text-anchor="middle" font-size="14.5" font-weight="700" fill="#123b6b">APICall</text>
+  <rect x="655.4" y="800" width="98.3" height="32" rx="8" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.4"/><text x="704.55" y="821" text-anchor="middle" font-size="14.5" font-weight="700" fill="#123b6b">SBOMEntry</text>
   <rect x="206" y="840" width="220.1" height="32" rx="8" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.4"/><text x="316.05" y="861" text-anchor="middle" font-size="14.5" font-weight="700" fill="#123b6b">SoftwareBillOfMaterials</text>
   <text x="38" y="905" font-size="12.5" font-weight="800" fill="#2f6fc4">UI</text>
   <rect x="206" y="884" width="133.1" height="32" rx="8" fill="#ffffff" stroke="#2f6fc4" stroke-width="1.4"/><text x="272.55" y="905" text-anchor="middle" font-size="14.5" font-weight="700" fill="#123b6b">UserInterface</text>

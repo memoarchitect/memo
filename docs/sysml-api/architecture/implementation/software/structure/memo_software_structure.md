@@ -22,6 +22,7 @@ Implementation · [Read the guide](../../../../../ontology/implementation.md)
 - [`DocumentationLevelKind`](#documentationlevelkind)
 - [`SOUPSoftwareModule`](#soupsoftwaremodule)
 - [`OTSSoftwareModule`](#otssoftwaremodule)
+- [`APICall`](#apicall)
 - [`SbomFormatKind`](#sbomformatkind)
 - [`SBOMEntry`](#sbomentry)
 - [`SoftwareBillOfMaterials`](#softwarebillofmaterials)
@@ -657,6 +658,35 @@ part def OTSSoftwareModule specializes SOUPSoftwareModule
 
 
 
+## APICall
+
+A call our software makes to the API of a SOUP module, tied to the versions it was checked against and performed by a SOUP function.
+
+[How to use APICall](../../../../../ontology/implementation.md#apicall)
+
+```sysml
+action def APICall specializes MemoAction
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `action def` |
+| Abstract | No |
+| Specializes | [`MemoAction`](../../../../core/common/memo_common.md#memoaction) |
+
+
+
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
+
+
+
 ## SbomFormatKind
 
 Controlled values for sbom format: `spdx`, `cycloneDx`, `other`.
@@ -1075,6 +1105,25 @@ Public namespace: `memo::architecture::implementation::software::structure`. Dec
             @MemoIdentity { :>> label = "OTS software module"; }
             attribute licenseExpression : String;
             attribute packageUrl : String;
+        }
+
+        // One call our software makes to the API of a SOUP item. Its label is the
+        // call as the supplier names it.
+        //
+        // What the SOUP item does for our software is a SOUP function: a
+        // `ComponentFunction` allocated to the item, worded as our need. The
+        // function `perform`s the calls that carry it out, and requirements and
+        // failure modes stay on the function, so replacing a call does not touch
+        // them. An API belongs to a version, so the call names each `SOUPVersion` it
+        // was checked against. The item follows from the version, so a call is not
+        // allocated.
+        //
+        //   action sortReadings : ComponentFunction { perform apiSort; }
+        //   allocate sortReadings to numericsLibrary;
+        //   action apiSort : APICall { @MemoIdentity { :>> label = "numerics.sort"; } }
+        //   #CallsVersion dependency from apiSort to numericsLibrary_2_1;
+        action def APICall specializes MemoAction {
+            @MemoIdentity { :>> label = "API call"; }
         }
 
         enum def SbomFormatKind {

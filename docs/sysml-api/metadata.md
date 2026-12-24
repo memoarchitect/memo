@@ -230,6 +230,7 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | Definition | Description | SysML kind |
 | --- | --- | --- |
 | [`AffectsRelease`](artifacts/configuration_management/memo_configuration_management.md#affectsrelease) | `#AffectsRelease dependency from <change request or defect> to <record>;` The release a change request is raised against, or a defect (a failure cause) is present in. | `metadata def` |
+| [`CallsVersion`](artifacts/configuration_management/memo_configuration_management.md#callsversion) | `#CallsVersion dependency from <API call> to <SOUP version>, <SOUP version>;` The call uses the API of these versions of a SOUP item. | `metadata def` |
 | [`ChangesMetadata`](artifacts/configuration_management/memo_configuration_management.md#changesmetadata) | Changes metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`ConformsToMetadata`](artifacts/standards/memo_artifacts_standards_traceability.md#conformstometadata) | Conforms to metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`Contains`](artifacts/configuration_management/memo_configuration_management.md#contains) | `#Contains dependency from <record> to <record>, <record>;` The release pins these releases: a system of systems version its systems, a system release its components, SOUP versions and document revisions. | `metadata def` |

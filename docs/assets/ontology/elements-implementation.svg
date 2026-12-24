@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1140" height="6761" viewBox="0 0 1140 6761" role="img" aria-labelledby="title desc">
-<title id="title">Implementation layer: 66 definitions and their inheritance</title>
+<title id="title">Implementation layer: 67 definitions and their inheritance</title>
 <desc id="desc">Amber cards are abstract types. White cards are concrete types. Hollow-triangle arrows point from a child to its direct parent. Dashed cards repeat a parent defined in another group. Other direct parents are named on each card.</desc>
 <defs><marker id="relationship-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#176b68"/></marker><marker id="parent-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#fff" stroke="#516477" stroke-width="1.5"/></marker></defs>
 <style>text{font-family:Arial,Helvetica,sans-serif;fill:#182b40}.kind{font-size:14px;fill:#42566c}.name{font-size:19px;font-weight:700}.parent{font-size:13px;fill:#42566c}.edge{fill:none;stroke:#516477;stroke-width:1.7;stroke-linejoin:round;marker-end:url(#parent-arrow)}</style>
@@ -7,7 +7,7 @@
 <rect x="12" y="12" width="1116" height="6737" rx="9" fill="#fff" stroke="#315f9b" stroke-width="2"/>
 <path d="M22 13H1118Q1127 13 1127 22V146H13V22Q13 13 22 13Z" fill="#e8f0fc"/>
 <text x="34" y="48" font-size="26" font-weight="700">Implementation layer</text>
-<text x="34" y="78" font-size="16">Architecture module · 66 definitions · direct inheritance</text>
+<text x="34" y="78" font-size="16">Architecture module · 67 definitions · direct inheritance</text>
 <rect x="34" y="101" width="18" height="18" rx="3" fill="#fff2cc" stroke="#946200"/><text x="61" y="115" font-size="14">Abstract type</text>
 <rect x="190" y="101" width="18" height="18" rx="3" fill="#ffffff" stroke="#668099"/><text x="217" y="115" font-size="14">Concrete type</text>
 <path d="M354 111H400" class="edge"/><text x="414" y="115" font-size="14">Child → parent</text>
@@ -190,7 +190,7 @@
 </g>
 <rect x="28" y="2307" width="1084" height="630" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
 <path d="M29 2313Q29 2308 35 2308H1105Q1111 2308 1111 2313V2341H29Z" fill="#e8f0fc"/>
-<text x="46" y="2331" font-size="17" font-weight="700">Supplied software and inventories (4)</text>
+<text x="46" y="2331" font-size="17" font-weight="700">Supplied software and inventories (5)</text>
 <path data-child="SOUPSoftwareModule" data-parent="SoftwareModule" d="M570 2515 L570 2483 L570 2483 L570 2451" class="edge"/>
 <path data-child="OTSSoftwareModule" data-parent="SOUPSoftwareModule" d="M570 2669 L570 2637 L570 2637 L570 2605" class="edge"/>
 <g data-element="SoftwareModule" data-reference="true" data-abstract="false"><title>Reference to SoftwareModule in Software structure and content</title>
@@ -211,17 +211,23 @@
 <text x="424" y="2718" class="name">OTSSoftwareModule</text>
 <text x="424" y="2741" class="parent">Extends: SOUPSoftwareModule</text>
 </g>
+<g data-element="APICall" data-reference="false" data-abstract="false"><title>APICall</title>
+<rect x="54" y="2823" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="2846" class="kind">«action def»</text>
+<text x="68" y="2872" class="name">APICall</text>
+<text x="68" y="2895" class="parent">Extends: MemoAction</text>
+</g>
 <g data-element="SoftwareBillOfMaterials" data-reference="false" data-abstract="false"><title>SoftwareBillOfMaterials</title>
-<rect x="232" y="2823" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="246" y="2846" class="kind">«part def»</text>
-<text x="246" y="2872" class="name">SoftwareBillOfMaterials</text>
-<text x="246" y="2895" class="parent">Extends: MemoPart</text>
+<rect x="410" y="2823" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="2846" class="kind">«part def»</text>
+<text x="424" y="2872" class="name">SoftwareBillOfMaterials</text>
+<text x="424" y="2895" class="parent">Extends: MemoPart</text>
 </g>
 <g data-element="SBOMEntry" data-reference="false" data-abstract="false"><title>SBOMEntry</title>
-<rect x="588" y="2823" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="602" y="2846" class="kind">«part def»</text>
-<text x="602" y="2872" class="name">SBOMEntry</text>
-<text x="602" y="2895" class="parent">Extends: MemoPart</text>
+<rect x="766" y="2823" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="2846" class="kind">«part def»</text>
+<text x="780" y="2872" class="name">SBOMEntry</text>
+<text x="780" y="2895" class="parent">Extends: MemoPart</text>
 </g>
 <rect x="28" y="2959" width="1084" height="630" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
 <path d="M29 2965Q29 2960 35 2960H1105Q1111 2960 1111 2965V2993H29Z" fill="#e8f0fc"/>

@@ -42,6 +42,7 @@ Rules · [Read the guide](../../../reference/areas/rules.md)
 - [`SoupAnomaliesRule`](#soupanomaliesrule)
 - [`SoupIdentifiedRule`](#soupidentifiedrule)
 - [`SoupRequirementRule`](#souprequirementrule)
+- [`ApiCallTracedRule`](#apicalltracedrule)
 - [`ReleaseContainsSoupRule`](#releasecontainssouprule)
 - [`ReleaseOneSoupVersionRule`](#releaseonesoupversionrule)
 - [`ReleaseContainsDocumentsRule`](#releasecontainsdocumentsrule)
@@ -1441,8 +1442,48 @@ constraint def SoupRequirementRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::required` | [`SoupRequirementRule`](closure_rules.md#souprequirementrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"SOUPSoftwareModule"` | [`SoupRequirementRule`](closure_rules.md#souprequirementrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`SoupRequirementRule`](closure_rules.md#souprequirementrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"The functional and performance a software item needs from a SOUP item are stated as requirements, so a SOUP item, or a component of it, is the subject of at least one requirement."` | [`SoupRequirementRule`](closure_rules.md#souprequirementrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"upstream(composes)->exists(conformsTo(SOUPSoftwareModule)) or (isDefinition == 'true' and typedUsages->notEmpty()) or satisfiedBy->size() >= 1 or downstream(composes)->exists(satisfiedBy->size() >= 1)"` | [`SoupRequirementRule`](closure_rules.md#souprequirementrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"The functional and performance a software item needs from a SOUP item are stated as requirements, so a SOUP item, a component of it, or a function allocated to it satisfies at least one requirement."` | [`SoupRequirementRule`](closure_rules.md#souprequirementrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"upstream(composes)->exists(conformsTo(SOUPSoftwareModule)) or (isDefinition == 'true' and typedUsages->notEmpty()) or satisfiedBy->size() >= 1 or downstream(composes)->exists(satisfiedBy->size() >= 1) or upstream(allocatedTo)->exists(satisfiedBy->size() >= 1)"` | [`SoupRequirementRule`](closure_rules.md#souprequirementrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## ApiCallTracedRule
+
+Constraint that checks api call traced rule.
+
+
+
+```sysml
+constraint def ApiCallTracedRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`ApiCallTracedRule`](closure_rules.md#apicalltracedrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::medicalDevice` | [`ApiCallTracedRule`](closure_rules.md#apicalltracedrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`ApiCallTracedRule`](closure_rules.md#apicalltracedrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"APICall"` | [`ApiCallTracedRule`](closure_rules.md#apicalltracedrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`ApiCallTracedRule`](closure_rules.md#apicalltracedrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"An API call names the SOUP versions it was checked against, and is performed by a SOUP function, which is a component function allocated to a SOUP item or a component of it. Without a version, a new version of the item does not show which calls it affects. Without a function, nothing says what the call is for."` | [`ApiCallTracedRule`](closure_rules.md#apicalltracedrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"isDefinition == 'true' or (downstream(callsVersion)->notEmpty() and downstream(callsVersion)->forAll(conformsTo(SOUPVersion)) and upstream(performs)->exists(conformsTo(ComponentFunction) and downstream(allocatedTo)->exists(conformsTo(SOUPSoftwareModule))))"` | [`ApiCallTracedRule`](closure_rules.md#apicalltracedrule) |
 
 ### Inherited MEMO features
 
@@ -2300,11 +2341,23 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
             attribute obligation = RuleObligationKind::required;
             attribute appliesTo = "SOUPSoftwareModule";
             attribute severity = RuleSeverityKind::warning;
-            attribute rationaleText = "The functional and performance a software item needs from a SOUP item are stated as requirements, so a SOUP item, or a component of it, is the subject of at least one requirement.";
-            attribute predicateExpression = "upstream(composes)->exists(conformsTo(SOUPSoftwareModule)) or (isDefinition == 'true' and typedUsages->notEmpty()) or satisfiedBy->size() >= 1 or downstream(composes)->exists(satisfiedBy->size() >= 1)";
+            attribute rationaleText = "The functional and performance a software item needs from a SOUP item are stated as requirements, so a SOUP item, a component of it, or a function allocated to it satisfies at least one requirement.";
+            attribute predicateExpression = "upstream(composes)->exists(conformsTo(SOUPSoftwareModule)) or (isDefinition == 'true' and typedUsages->notEmpty()) or satisfiedBy->size() >= 1 or downstream(composes)->exists(satisfiedBy->size() >= 1) or upstream(allocatedTo)->exists(satisfiedBy->size() >= 1)";
             constraint { true }
         }
         #EnforcesClause dependency from SoupRequirementRule to iec62304::iec62304Clause5::iec62304Clause5_3::iec62304Clause5_3_3;
+
+        constraint def ApiCallTracedRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-MED-117"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::medicalDevice;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "APICall";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "An API call names the SOUP versions it was checked against, and is performed by a SOUP function, which is a component function allocated to a SOUP item or a component of it. Without a version, a new version of the item does not show which calls it affects. Without a function, nothing says what the call is for.";
+            attribute predicateExpression = "isDefinition == 'true' or (downstream(callsVersion)->notEmpty() and downstream(callsVersion)->forAll(conformsTo(SOUPVersion)) and upstream(performs)->exists(conformsTo(ComponentFunction) and downstream(allocatedTo)->exists(conformsTo(SOUPSoftwareModule))))";
+            constraint { true }
+        }
 
         // Judged on a released or approved record only, as CR-ONT-088 is: a draft release is allowed to be unfinished.
         constraint def ReleaseContainsSoupRule :> MemoConsistencyRule {
