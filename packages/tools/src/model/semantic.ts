@@ -348,6 +348,11 @@ export interface MemoModel {
     declaredRelationTypes?: ReadonlySet<string>;
     /** The relations the ontology declares traces (`isTrace`), lowercased. Absent without the registry. */
     traceRelationTypes?: ReadonlySet<string>;
+    /**
+     * The attribute values an element has from its type, by kind. `attributes` holds only what the element itself
+     * states, so a rule falls back to these. Present only on the model a rule is evaluated against.
+     */
+    typeValues?: (kind: string) => Readonly<Record<string, string>>;
     /** Outgoing relationships from element id */
     outgoing: Map<string, MemoRelationship[]>;
     /** Incoming relationships to element id */

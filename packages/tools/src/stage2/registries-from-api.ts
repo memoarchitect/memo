@@ -297,6 +297,17 @@ function attributeSchema(api: ApiModel, attribute: ApiElement): KindAttributeDTO
         ...(quantity ? { quantity } : {}), ...(doc ? { doc } : {}) }];
 }
 
+/** The attribute values a definition's own body states, by attribute name. */
+function statedValues(api: ApiModel, definition: ApiElement): Record<string, string> {
+    const facts = apiDefinitionFacts(api, definition).attributes;
+    const values: Record<string, string> = {};
+    for (const attribute of attributeMembers(api, definition)) {
+        const key = api.name(attribute['@id']);
+        if (key && api.value(attribute['@id']) && facts[key] !== undefined) values[key] = facts[key];
+    }
+    return values;
+}
+
 /** Every kind and view definition the handoff declares under a package. */
 export function apiKindEntries(
     api: ApiModel,
@@ -325,13 +336,7 @@ export function apiKindEntries(
             const memberName = api.declaredName(member['@id']);
             if (type === 'ViewDefinition') {
                 if (!memberName) continue;
-                const facts = apiDefinitionFacts(api, member).attributes;
-                const defaults: Record<string, string> = {};
-                for (const attribute of attributeMembers(api, member)) {
-                    const key = api.name(attribute['@id']);
-                    if (key && api.value(attribute['@id']) && facts[key] !== undefined) defaults[key] = facts[key];
-                }
-                views.push({ name: memberName, qualifiedName: [...here, memberName].join('::'), defaults, superType: superTypes(api, member)[0] });
+                views.push({ name: memberName, qualifiedName: [...here, memberName].join('::'), defaults: statedValues(api, member), superType: superTypes(api, member)[0] });
                 continue;
             }
             if (type === 'PartUsage') {
@@ -365,6 +370,7 @@ export function apiKindEntries(
             const schema = attributeMembers(api, member).flatMap(attribute => attributeSchema(api, attribute));
             const items = itemSchema(api, member);
             const parts = partSchema(api, member);
+            const values = statedValues(api, member);
             const directionWords = directionWordsOf(apiDefinitionFacts(api, member).attributes);
             kinds.push({
                 name: memberName,
@@ -386,6 +392,7 @@ export function apiKindEntries(
                 attributes: schema.length ? schema : undefined,
                 ...(items.length ? { items } : {}),
                 ...(parts.length ? { parts } : {}),
+                ...(Object.keys(values).length ? { values } : {}),
                 ...(directionWords ? { directionWords } : {}),
                 ...(extension ? { extension } : {}),
             });

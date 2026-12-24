@@ -10,7 +10,7 @@
 <rect x="26" y="185" width="360" height="128" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
 <text x="206" y="219" font-size="20" fill="#205ba7" font-weight="700" text-anchor="middle">SerialLink</text>
 <text x="206" y="252" font-size="18" fill="#203d56" font-weight="600" text-anchor="middle">TIA-232-F</text>
-<text x="206" y="284" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">Port type · SerialPort</text>
+<text x="206" y="284" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">Port type · ServicePort</text>
 <rect x="414" y="185" width="360" height="128" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
 <text x="594" y="219" font-size="20" fill="#087563" font-weight="700" text-anchor="middle">EtherCatLink</text>
 <text x="594" y="252" font-size="18" fill="#203d56" font-weight="600" text-anchor="middle">100BASE-TX</text>

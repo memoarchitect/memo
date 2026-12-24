@@ -8,9 +8,9 @@ The example starts with this connector. It then adds the electronics inside the 
 
 ## 1. Describe one connector
 
-The board has a DB-9 connector. The name `service` identifies its role on the board. The type `SerialPort` describes the connector wherever the model uses it.
+The board has a DB-9 connector. The name `service` identifies its role on the board. The type `ServicePort` describes the connector wherever the model uses it.
 
-[![The controller board exposes one service port of type SerialPort.](../assets/modeling/hardware-one-port.svg){ .memo-presentation-graphic }](../assets/modeling/hardware-one-port.svg)
+[![The controller board exposes one service port of type ServicePort.](../assets/modeling/hardware-one-port.svg){ .memo-presentation-graphic }](../assets/modeling/hardware-one-port.svg)
 
 ```sysml
 --8<-- "docs/assets/modeling/motion-unit.sysml:port"
@@ -55,7 +55,7 @@ The board contains a microcontroller, `mcu`. Its serial interface is a UART. The
 
 ## 4. Connect the service tool
 
-The service tool receives what the board transmits. Its port has the conjugate type `~SerialPort`. The tilde reverses the directions of the nested ports. The feature names stay the same.
+The service tool receives what the board transmits. Its port has the conjugate type `~ServicePort`. The tilde reverses the directions of the nested ports. The feature names stay the same.
 
 [![The controller sends on tx. The conjugate service tool receives on tx. The rx line supports the opposite direction.](../assets/modeling/hardware-service.svg){ .memo-presentation-graphic }](../assets/modeling/hardware-service.svg)
 
@@ -75,7 +75,7 @@ Both ends of this flow use `tx.payload`. On the controller, `tx` is an output. O
 
 A USB-C port can group a power output and a bidirectional data pair. Each nested port has its own direction, just as the serial lines do.
 
-[![SerialPort contains tx and rx ports. UsbCPort contains vbus and dataPair ports. EtherCatPort declares directed items.](../assets/modeling/hardware-ports.svg){ .memo-presentation-graphic }](../assets/modeling/hardware-ports.svg)
+[![ServicePort contains tx and rx ports. UsbCPort contains vbus and dataPair ports. DriveBusPort declares directed items.](../assets/modeling/hardware-ports.svg){ .memo-presentation-graphic }](../assets/modeling/hardware-ports.svg)
 
 ```sysml
 --8<-- "docs/assets/modeling/motion-unit.sysml:usb"
@@ -89,7 +89,52 @@ The motor drive uses EtherCAT. Here the model describes the frames that cross th
 --8<-- "docs/assets/modeling/motion-unit.sysml:bus"
 ```
 
-`EtherCatPort` specializes `EthernetPort`. A rule or view that selects Ethernet ports also finds the EtherCAT port.
+`DriveBusPort` specializes MEMO's `EtherCatPort`, which specializes `EthernetPort`. A rule or view that selects Ethernet ports also finds the drive bus port.
+
+### Choose a port type
+
+The type of a port says which technology it uses. MEMO supplies these types. The first level says how the port signals.
+
+| Level 1 | Types under it |
+| --- | --- |
+| `AnalogPort` | `VoltageSignalPort`, `CurrentLoopPort`, `AnalogAudioPort`, `VgaPort` |
+| `DigitalPort` | `SerialPort`, `UsbPort`, `EthernetPort`, `VideoPort`, `WirelessPort` |
+| `DiscretePort` | None |
+| `PulsePort` | None |
+| `PowerPort` | `MainsPowerPort`, `DcSupplyPort` |
+
+| Digital family | Types under it |
+| --- | --- |
+| `SerialPort` | `UartPort`, `Rs232Port`, `Rs485Port`, `SpiPort`, `I2cPort`, `CanPort`, `CanFdPort` |
+| `UsbPort` | `Usb2Port`, `Usb3Port`, `Usb4Port` |
+| `EthernetPort` | `EtherCatPort`, `ProfinetPort`, `EtherNetIpPort` |
+| `VideoPort` | `HdmiPort`, `DisplayPortPort`, `DviPort`, `MipiDsiPort` |
+| `WirelessPort` | `WifiPort`, `BluetoothPort`, `NfcPort` |
+
+`SpiPort` and `I2cPort` each have a type for either end, such as `SpiControllerPort` and `SpiPeripheralPort`.
+
+If a technology is missing, specialize the nearest type in your project. The type does not name the plug. USB-C is a `connectorType`, and `Usb3Port` is the technology that uses it.
+
+### Count the ports
+
+A question about a type includes the types under it. `DigitalPort` finds the serial, USB and Ethernet ports. Count ports and not links, because one link joins two ports and a spare port has no link.
+
+A nested port is also a port. The `vbus` line of a USB-C port is a `DcSupplyPort`, so it counts as power. When an outer port is bound to a port inside the part, both are in the model. Count the outer one to count connectors.
+
+### State the speed
+
+| Where | What it says |
+| --- | --- |
+| `maximumBitRateBps` on a digital port | The most the port can carry |
+| `bitRateBps` on the interface | What this link runs at |
+
+Four types already have a maximum: `CanPort` 1 Mbit/s, `CanFdPort` 5 Mbit/s, `EtherCatPort` 100 Mbit/s and `Usb2Port` 480 Mbit/s. For the others the technology allows several speeds, so state it on the port:
+
+```sysml
+port storage : Usb3Port { attribute :>> maximumBitRateBps = 10 [giga*bit/s]; }
+```
+
+Validation warns when a link is faster than either of its ports (`CR-ONT-144`), when it joins ports that signal in different ways (`CR-ONT-145`), and when its `signalingKind` disagrees with its ports (`CR-ONT-146`).
 
 <a id="4-build-the-parts-connect-the-ports-and-say-what-flows"></a>
 
@@ -103,7 +148,7 @@ The controller now has two connectors. The service tool receives the log. The mo
 --8<-- "docs/assets/modeling/motion-unit.sysml:assembly"
 ```
 
-The drive uses `~EtherCatPort`. The controller’s `outbound` item is an output, and the drive’s `outbound` item is an input. The feedback flow follows `inbound` in the opposite direction.
+The drive uses `~DriveBusPort`. The controller’s `outbound` item is an output, and the drive’s `outbound` item is an input. The feedback flow follows `inbound` in the opposite direction.
 
 The cable has its own identity in the assembly. If two links share a harness, allocate both interfaces to that harness.
 

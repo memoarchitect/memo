@@ -101,6 +101,15 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Realization | [`PackagedIn`](architecture/realization/deployment/memo_deployment.md#packagedin) |
 | Architecture: Realization | [`RealizedBy`](architecture/realization/deployment/memo_deployment.md#realizedby) |
 
+## AnalogPort
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Implementation | [`AnalogAudioPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#analogaudioport) |
+| Architecture: Implementation | [`CurrentLoopPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#currentloopport) |
+| Architecture: Implementation | [`VgaPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#vgaport) |
+| Architecture: Implementation | [`VoltageSignalPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#voltagesignalport) |
+
 ## AnalysisArtifact
 
 | Layer or area | Direct specialization |
@@ -118,6 +127,12 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Logical | [`BehaviorTreeControlNode`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreecontrolnode) |
 | Architecture: Logical | [`BehaviorTreeDecoratorNode`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreedecoratornode) |
 | Architecture: Logical | [`BehaviorTreeSubTree`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreesubtree) |
+
+## CanPort
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Implementation | [`CanFdPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#canfdport) |
 
 ## ClinicalInsight
 
@@ -197,6 +212,16 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | --- | --- |
 | Foundations: Core | [`CostRateUnit`](core/stdlib/money/money.md#costrateunit) |
 
+## DigitalPort
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Implementation | [`EthernetPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethernetport) |
+| Architecture: Implementation | [`SerialPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#serialport) |
+| Architecture: Implementation | [`UsbPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usbport) |
+| Architecture: Implementation | [`VideoPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#videoport) |
+| Architecture: Implementation | [`WirelessPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#wirelessport) |
+
 ## DimensionOneValue
 
 | Layer or area | Direct specialization |
@@ -210,6 +235,14 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Implementation | [`Battery`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#battery) |
 | Architecture: Implementation | [`PowerSupply`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#powersupply) |
 
+## EthernetPort
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Implementation | [`EtherCatPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethercatport) |
+| Architecture: Implementation | [`EtherNetIpPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethernetipport) |
+| Architecture: Implementation | [`ProfinetPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#profinetport) |
+
 ## FunctionalExchange
 
 | Layer or area | Direct specialization |
@@ -221,6 +254,13 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Layer or area | Direct specialization |
 | --- | --- |
 | Assurance: Cybersecurity | [`CyberHazard`](assurance/cybersecurity/memo_cybersecurity.md#cyberhazard) |
+
+## I2cPort
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Implementation | [`I2cControllerPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#i2ccontrollerport) |
+| Architecture: Implementation | [`I2cTargetPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#i2ctargetport) |
 
 ## Interface
 
@@ -382,6 +422,9 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`LevelOneScenarioCarriesNoLikelihoodRule`](rules/ontology/ontology_invariants.md#levelonescenariocarriesnolikelihoodrule) |
 | Foundations: Rules | [`LevelOneStepCarriesNoSuccessProbabilityRule`](rules/ontology/ontology_invariants.md#levelonestepcarriesnosuccessprobabilityrule) |
 | Foundations: Rules | [`LevelOneWorkflowCarriesNoCostRule`](rules/ontology/ontology_invariants.md#leveloneworkflowcarriesnocostrule) |
+| Foundations: Rules | [`LinkEndsSameSignalingRule`](rules/ontology/ontology_invariants.md#linkendssamesignalingrule) |
+| Foundations: Rules | [`LinkRateWithinPortsRule`](rules/ontology/ontology_invariants.md#linkratewithinportsrule) |
+| Foundations: Rules | [`LinkSignalingMatchesPortsRule`](rules/ontology/ontology_invariants.md#linksignalingmatchesportsrule) |
 | Foundations: Rules | [`LogicalComponentPlacedRule`](rules/ontology/ontology_invariants.md#logicalcomponentplacedrule) |
 | Foundations: Rules | [`LogicalComponentRealizedRule`](rules/ontology/ontology_invariants.md#logicalcomponentrealizedrule) |
 | Foundations: Rules | [`LogicalContainsLogicalRule`](rules/ontology/ontology_invariants.md#logicalcontainslogicalrule) |
@@ -1064,11 +1107,28 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | --- | --- |
 | Architecture: Implementation | [`PhysicalTransfer`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#physicaltransfer) |
 
+## PhysicalPort
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Implementation | [`AnalogPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#analogport) |
+| Architecture: Implementation | [`DigitalPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#digitalport) |
+| Architecture: Implementation | [`DiscretePort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#discreteport) |
+| Architecture: Implementation | [`PowerPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#powerport) |
+| Architecture: Implementation | [`PulsePort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#pulseport) |
+
 ## PostMarketSurveillance
 
 | Layer or area | Direct specialization |
 | --- | --- |
 | Extensions: Risk analysis | [`RiskAnalysisPostMarketSignal`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysispostmarketsignal) |
+
+## PowerPort
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Implementation | [`DcSupplyPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#dcsupplyport) |
+| Architecture: Implementation | [`MainsPowerPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#mainspowerport) |
 
 ## RelationshipConsistencyRule
 
@@ -1291,6 +1351,17 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Extensions: Risk analysis | [`RiskAnalysisIntroducesRiskMetadata`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysisintroducesriskmetadata) |
 | Extensions: Risk analysis | [`RiskAnalysisMapsAdverseEventMetadata`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysismapsadverseeventmetadata) |
 
+## SerialPort
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Implementation | [`CanPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#canport) |
+| Architecture: Implementation | [`I2cPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#i2cport) |
+| Architecture: Implementation | [`Rs232Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#rs232port) |
+| Architecture: Implementation | [`Rs485Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#rs485port) |
+| Architecture: Implementation | [`SpiPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#spiport) |
+| Architecture: Implementation | [`UartPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#uartport) |
+
 ## SimpleUnit
 
 | Layer or area | Direct specialization |
@@ -1361,6 +1432,21 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | --- | --- |
 | Architecture: Implementation | [`OTSSoftwareModule`](architecture/implementation/software/structure/memo_software_structure.md#otssoftwaremodule) |
 
+## SpiPort
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Implementation | [`SpiControllerPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#spicontrollerport) |
+| Architecture: Implementation | [`SpiPeripheralPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#spiperipheralport) |
+
+## UsbPort
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Implementation | [`Usb2Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb2port) |
+| Architecture: Implementation | [`Usb3Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb3port) |
+| Architecture: Implementation | [`Usb4Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb4port) |
+
 ## UseCase
 
 | Layer or area | Direct specialization |
@@ -1393,6 +1479,15 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | --- | --- |
 | Assurance: Verification and validation | [`VerificationCase`](assurance/verification_validation/memo_assurance.md#verificationcase) |
 
+## VideoPort
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Implementation | [`DisplayPortPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#displayportport) |
+| Architecture: Implementation | [`DviPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#dviport) |
+| Architecture: Implementation | [`HdmiPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#hdmiport) |
+| Architecture: Implementation | [`MipiDsiPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#mipidsiport) |
+
 ## Views::View
 
 | Layer or area | Direct specialization |
@@ -1410,6 +1505,14 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Layer or area | Direct specialization |
 | --- | --- |
 | Foundations: Viewpoints | [`MemoMatrixAxis`](viewpoints/matrix/memo_matrix_views.md#memomatrixaxis) |
+
+## WirelessPort
+
+| Layer or area | Direct specialization |
+| --- | --- |
+| Architecture: Implementation | [`BluetoothPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#bluetoothport) |
+| Architecture: Implementation | [`NfcPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#nfcport) |
+| Architecture: Implementation | [`WifiPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#wifiport) |
 
 ## Workflow
 

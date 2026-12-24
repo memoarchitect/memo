@@ -172,6 +172,8 @@ export interface KindDefinitionDTO {
     items?: KindItemDTO[];
     /** The parts the definition's own body says it is made of, in declaration order: `part endpoints : ClinicalEndpoint[0..*]`. */
     parts?: { name: string; type?: string }[];
+    /** The attribute values the kind's own body states; a usage has them, and each supertype's, unless it states its own. */
+    values?: Record<string, string>;
     /**
      * How the kind's own `@MemoDirectionWords` reads each direction (`out` → "publishes"); a word it does not state
      * comes from its supertypes.

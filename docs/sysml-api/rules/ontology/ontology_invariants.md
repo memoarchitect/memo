@@ -98,6 +98,9 @@ Rules · [Read the guide](../../../reference/areas/rules.md)
 - [`InLayerMemberKindRule`](#inlayermemberkindrule)
 - [`InvokesFunctionSourceRule`](#invokesfunctionsourcerule)
 - [`BehaviorTreeChildrenRule`](#behaviortreechildrenrule)
+- [`LinkRateWithinPortsRule`](#linkratewithinportsrule)
+- [`LinkEndsSameSignalingRule`](#linkendssamesignalingrule)
+- [`LinkSignalingMatchesPortsRule`](#linksignalingmatchesportsrule)
 
 
 ## ContainmentAcyclicRule
@@ -3780,6 +3783,126 @@ constraint def BehaviorTreeChildrenRule :> MemoConsistencyRule
 
 
 
+## LinkRateWithinPortsRule
+
+Constraint that checks link rate within ports rule.
+
+
+
+```sysml
+constraint def LinkRateWithinPortsRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`LinkRateWithinPortsRule`](ontology_invariants.md#linkratewithinportsrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`LinkRateWithinPortsRule`](ontology_invariants.md#linkratewithinportsrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`LinkRateWithinPortsRule`](ontology_invariants.md#linkratewithinportsrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"PhysicalInterface"` | [`LinkRateWithinPortsRule`](ontology_invariants.md#linkratewithinportsrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`LinkRateWithinPortsRule`](ontology_invariants.md#linkratewithinportsrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A link runs no faster than its slower end, so the bit rate of a physical interface is at most the maximum bit rate of each port it joins. A port or a link that states no rate is not judged."` | [`LinkRateWithinPortsRule`](ontology_invariants.md#linkratewithinportsrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"attributes.bitRateBps == '' or (sourceEnd->forAll(attributes.maximumBitRateBps == '' or attributes.maximumBitRateBps >= subject.attributes.bitRateBps) and targetEnd->forAll(attributes.maximumBitRateBps == '' or attributes.maximumBitRateBps >= subject.attributes.bitRateBps))"` | [`LinkRateWithinPortsRule`](ontology_invariants.md#linkratewithinportsrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## LinkEndsSameSignalingRule
+
+Constraint that checks link ends same signaling rule.
+
+
+
+```sysml
+constraint def LinkEndsSameSignalingRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`LinkEndsSameSignalingRule`](ontology_invariants.md#linkendssamesignalingrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`LinkEndsSameSignalingRule`](ontology_invariants.md#linkendssamesignalingrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`LinkEndsSameSignalingRule`](ontology_invariants.md#linkendssamesignalingrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"PhysicalInterface"` | [`LinkEndsSameSignalingRule`](ontology_invariants.md#linkendssamesignalingrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`LinkEndsSameSignalingRule`](ontology_invariants.md#linkendssamesignalingrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A physical interface joins two ports that signal the same way: an analog port does not connect to a digital one without a converter between them, which is a part of its own. A port whose type does not say how it signals is not judged."` | [`LinkEndsSameSignalingRule`](ontology_invariants.md#linkendssamesignalingrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"(not(sourceEnd->exists(conformsTo(AnalogPort))) or targetEnd->forAll(conformsTo(AnalogPort) or (not(conformsTo(AnalogPort)) and not(conformsTo(DigitalPort)) and not(conformsTo(DiscretePort)) and not(conformsTo(PulsePort)) and not(conformsTo(PowerPort))))) and (not(sourceEnd->exists(conformsTo(DigitalPort))) or targetEnd->forAll(conformsTo(DigitalPort) or (not(conformsTo(AnalogPort)) and not(conformsTo(DigitalPort)) and not(conformsTo(DiscretePort)) and not(conformsTo(PulsePort)) and not(conformsTo(PowerPort))))) and (not(sourceEnd->exists(conformsTo(DiscretePort))) or targetEnd->forAll(conformsTo(DiscretePort) or (not(conformsTo(AnalogPort)) and not(conformsTo(DigitalPort)) and not(conformsTo(DiscretePort)) and not(conformsTo(PulsePort)) and not(conformsTo(PowerPort))))) and (not(sourceEnd->exists(conformsTo(PulsePort))) or targetEnd->forAll(conformsTo(PulsePort) or (not(conformsTo(AnalogPort)) and not(conformsTo(DigitalPort)) and not(conformsTo(DiscretePort)) and not(conformsTo(PulsePort)) and not(conformsTo(PowerPort))))) and (not(sourceEnd->exists(conformsTo(PowerPort))) or targetEnd->forAll(conformsTo(PowerPort) or (not(conformsTo(AnalogPort)) and not(conformsTo(DigitalPort)) and not(conformsTo(DiscretePort)) and not(conformsTo(PulsePort)) and not(conformsTo(PowerPort)))))"` | [`LinkEndsSameSignalingRule`](ontology_invariants.md#linkendssamesignalingrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## LinkSignalingMatchesPortsRule
+
+Constraint that checks link signaling matches ports rule.
+
+
+
+```sysml
+constraint def LinkSignalingMatchesPortsRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`LinkSignalingMatchesPortsRule`](ontology_invariants.md#linksignalingmatchesportsrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`LinkSignalingMatchesPortsRule`](ontology_invariants.md#linksignalingmatchesportsrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`LinkSignalingMatchesPortsRule`](ontology_invariants.md#linksignalingmatchesportsrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"PhysicalInterface"` | [`LinkSignalingMatchesPortsRule`](ontology_invariants.md#linksignalingmatchesportsrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`LinkSignalingMatchesPortsRule`](ontology_invariants.md#linksignalingmatchesportsrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"The type of a port already says how it signals, so a physical interface that states a signaling kind states the same one as its ports."` | [`LinkSignalingMatchesPortsRule`](ontology_invariants.md#linksignalingmatchesportsrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"attributes.signalingKind == '' or ((attributes.signalingKind == 'analog' or not(sourceEnd->exists(conformsTo(AnalogPort)) or targetEnd->exists(conformsTo(AnalogPort)))) and (attributes.signalingKind == 'digital' or not(sourceEnd->exists(conformsTo(DigitalPort)) or targetEnd->exists(conformsTo(DigitalPort)))) and (attributes.signalingKind == 'discrete' or not(sourceEnd->exists(conformsTo(DiscretePort)) or targetEnd->exists(conformsTo(DiscretePort)))) and (attributes.signalingKind == 'pulse' or not(sourceEnd->exists(conformsTo(PulsePort)) or targetEnd->exists(conformsTo(PulsePort)))) and (attributes.signalingKind == 'powerTransfer' or not(sourceEnd->exists(conformsTo(PowerPort)) or targetEnd->exists(conformsTo(PowerPort)))))"` | [`LinkSignalingMatchesPortsRule`](ontology_invariants.md#linksignalingmatchesportsrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
 ## Package and source details
 
 Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontology`.
@@ -5192,6 +5315,42 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute severity = RuleSeverityKind::error;
             attribute rationaleText = "A behavior tree has one root node, a control node has one child or more, and a decorator has exactly one. An action, a condition and a subtree node have none.";
             attribute predicateExpression = "(conformsTo(BehaviorTreeControlNode) and ((isDefinition == 'true' or attributes.usageType != kind) or downstream(composes)->exists(conformsTo(BehaviorTreeNode)))) or ((conformsTo(BehaviorTree) or conformsTo(BehaviorTreeDecoratorNode)) and (composes->select(conformsTo(BehaviorTreeNode) and upstream(composes)->exists(id == subject.id))->size() == 1 or ((isDefinition == 'true' or attributes.usageType != kind) and composes->select(conformsTo(BehaviorTreeNode) and upstream(composes)->exists(id == subject.id))->isEmpty()))) or ((conformsTo(BehaviorTreeActionNode) or conformsTo(BehaviorTreeConditionNode) or conformsTo(BehaviorTreeSubTree)) and not(downstream(composes)->exists(conformsTo(BehaviorTreeNode))))";
+            constraint { true }
+        }
+
+        constraint def LinkRateWithinPortsRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-144"; }
+            attribute tailoring = RuleTailoringKind::invariant;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "PhysicalInterface";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A link runs no faster than its slower end, so the bit rate of a physical interface is at most the maximum bit rate of each port it joins. A port or a link that states no rate is not judged.";
+            attribute predicateExpression = "attributes.bitRateBps == '' or (sourceEnd->forAll(attributes.maximumBitRateBps == '' or attributes.maximumBitRateBps >= subject.attributes.bitRateBps) and targetEnd->forAll(attributes.maximumBitRateBps == '' or attributes.maximumBitRateBps >= subject.attributes.bitRateBps))";
+            constraint { true }
+        }
+
+        constraint def LinkEndsSameSignalingRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-145"; }
+            attribute tailoring = RuleTailoringKind::invariant;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "PhysicalInterface";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A physical interface joins two ports that signal the same way: an analog port does not connect to a digital one without a converter between them, which is a part of its own. A port whose type does not say how it signals is not judged.";
+            attribute predicateExpression = "(not(sourceEnd->exists(conformsTo(AnalogPort))) or targetEnd->forAll(conformsTo(AnalogPort) or (not(conformsTo(AnalogPort)) and not(conformsTo(DigitalPort)) and not(conformsTo(DiscretePort)) and not(conformsTo(PulsePort)) and not(conformsTo(PowerPort))))) and (not(sourceEnd->exists(conformsTo(DigitalPort))) or targetEnd->forAll(conformsTo(DigitalPort) or (not(conformsTo(AnalogPort)) and not(conformsTo(DigitalPort)) and not(conformsTo(DiscretePort)) and not(conformsTo(PulsePort)) and not(conformsTo(PowerPort))))) and (not(sourceEnd->exists(conformsTo(DiscretePort))) or targetEnd->forAll(conformsTo(DiscretePort) or (not(conformsTo(AnalogPort)) and not(conformsTo(DigitalPort)) and not(conformsTo(DiscretePort)) and not(conformsTo(PulsePort)) and not(conformsTo(PowerPort))))) and (not(sourceEnd->exists(conformsTo(PulsePort))) or targetEnd->forAll(conformsTo(PulsePort) or (not(conformsTo(AnalogPort)) and not(conformsTo(DigitalPort)) and not(conformsTo(DiscretePort)) and not(conformsTo(PulsePort)) and not(conformsTo(PowerPort))))) and (not(sourceEnd->exists(conformsTo(PowerPort))) or targetEnd->forAll(conformsTo(PowerPort) or (not(conformsTo(AnalogPort)) and not(conformsTo(DigitalPort)) and not(conformsTo(DiscretePort)) and not(conformsTo(PulsePort)) and not(conformsTo(PowerPort)))))";
+            constraint { true }
+        }
+
+        constraint def LinkSignalingMatchesPortsRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-146"; }
+            attribute tailoring = RuleTailoringKind::invariant;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "PhysicalInterface";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "The type of a port already says how it signals, so a physical interface that states a signaling kind states the same one as its ports.";
+            attribute predicateExpression = "attributes.signalingKind == '' or ((attributes.signalingKind == 'analog' or not(sourceEnd->exists(conformsTo(AnalogPort)) or targetEnd->exists(conformsTo(AnalogPort)))) and (attributes.signalingKind == 'digital' or not(sourceEnd->exists(conformsTo(DigitalPort)) or targetEnd->exists(conformsTo(DigitalPort)))) and (attributes.signalingKind == 'discrete' or not(sourceEnd->exists(conformsTo(DiscretePort)) or targetEnd->exists(conformsTo(DiscretePort)))) and (attributes.signalingKind == 'pulse' or not(sourceEnd->exists(conformsTo(PulsePort)) or targetEnd->exists(conformsTo(PulsePort)))) and (attributes.signalingKind == 'powerTransfer' or not(sourceEnd->exists(conformsTo(PowerPort)) or targetEnd->exists(conformsTo(PowerPort)))))";
             constraint { true }
         }
     }

@@ -793,6 +793,11 @@ const STRUCTURAL: Record<string, (element: MemoElement, model: MemoModel) => Mem
         : [],
 };
 
+/** The value an element states for an attribute, else the one its type gives every usage of it, else empty. */
+function statedOrInherited(element: MemoElement, key: string, model: MemoModel): string {
+    return element.attributes[key] || (model.typeValues?.(element.kind)[key] ?? '');
+}
+
 /** Resolve a feature chain starting from `start`. See navigation semantics in header. */
 function resolveFeature(start: MemoElement, segments: string[], model: MemoModel): Value {
     return resolveSegments(start, segments, model);
@@ -807,7 +812,7 @@ function resolveSegments(start: Value, segments: string[], model: MemoModel): Va
             if (seg === 'attributes') {
                 const key = segments[++k];
                 if (key === undefined) throw new Error("'attributes' must be followed by an attribute key");
-                val = val.attributes[key] ?? '';
+                val = statedOrInherited(val, key, model);
             } else if ((seg === 'sourceEnd' || seg === 'targetEnd') && !model.elements.get(val.id)) {
                 // `subject.sourceEnd`: the same end the bare `sourceEnd`
                 // primary answers, reachable from the root subject inside a
@@ -822,7 +827,7 @@ function resolveSegments(start: Value, segments: string[], model: MemoModel): Va
                 const typed = (val as unknown as Record<string, string | boolean | undefined>)[seg];
                 val = typeof typed === 'boolean' ? String(typed) : typed ?? '';
             } else {
-                val = val.attributes[seg] ?? '';
+                val = statedOrInherited(val, seg, model);
             }
         } else if (Array.isArray(val)) {
             if (!Object.hasOwn(STRUCTURAL, seg) && !isRelType(model, seg)) {

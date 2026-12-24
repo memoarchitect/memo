@@ -1390,4 +1390,40 @@ package memo_rules_ontology {
         attribute predicateExpression = "(conformsTo(BehaviorTreeControlNode) and ((isDefinition == 'true' or attributes.usageType != kind) or downstream(composes)->exists(conformsTo(BehaviorTreeNode)))) or ((conformsTo(BehaviorTree) or conformsTo(BehaviorTreeDecoratorNode)) and (composes->select(conformsTo(BehaviorTreeNode) and upstream(composes)->exists(id == subject.id))->size() == 1 or ((isDefinition == 'true' or attributes.usageType != kind) and composes->select(conformsTo(BehaviorTreeNode) and upstream(composes)->exists(id == subject.id))->isEmpty()))) or ((conformsTo(BehaviorTreeActionNode) or conformsTo(BehaviorTreeConditionNode) or conformsTo(BehaviorTreeSubTree)) and not(downstream(composes)->exists(conformsTo(BehaviorTreeNode))))";
         constraint { true }
     }
+
+    constraint def LinkRateWithinPortsRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-144"; }
+        attribute tailoring = RuleTailoringKind::invariant;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "PhysicalInterface";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "A link runs no faster than its slower end, so the bit rate of a physical interface is at most the maximum bit rate of each port it joins. A port or a link that states no rate is not judged.";
+        attribute predicateExpression = "attributes.bitRateBps == '' or (sourceEnd->forAll(attributes.maximumBitRateBps == '' or attributes.maximumBitRateBps >= subject.attributes.bitRateBps) and targetEnd->forAll(attributes.maximumBitRateBps == '' or attributes.maximumBitRateBps >= subject.attributes.bitRateBps))";
+        constraint { true }
+    }
+
+    constraint def LinkEndsSameSignalingRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-145"; }
+        attribute tailoring = RuleTailoringKind::invariant;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "PhysicalInterface";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "A physical interface joins two ports that signal the same way: an analog port does not connect to a digital one without a converter between them, which is a part of its own. A port whose type does not say how it signals is not judged.";
+        attribute predicateExpression = "(not(sourceEnd->exists(conformsTo(AnalogPort))) or targetEnd->forAll(conformsTo(AnalogPort) or (not(conformsTo(AnalogPort)) and not(conformsTo(DigitalPort)) and not(conformsTo(DiscretePort)) and not(conformsTo(PulsePort)) and not(conformsTo(PowerPort))))) and (not(sourceEnd->exists(conformsTo(DigitalPort))) or targetEnd->forAll(conformsTo(DigitalPort) or (not(conformsTo(AnalogPort)) and not(conformsTo(DigitalPort)) and not(conformsTo(DiscretePort)) and not(conformsTo(PulsePort)) and not(conformsTo(PowerPort))))) and (not(sourceEnd->exists(conformsTo(DiscretePort))) or targetEnd->forAll(conformsTo(DiscretePort) or (not(conformsTo(AnalogPort)) and not(conformsTo(DigitalPort)) and not(conformsTo(DiscretePort)) and not(conformsTo(PulsePort)) and not(conformsTo(PowerPort))))) and (not(sourceEnd->exists(conformsTo(PulsePort))) or targetEnd->forAll(conformsTo(PulsePort) or (not(conformsTo(AnalogPort)) and not(conformsTo(DigitalPort)) and not(conformsTo(DiscretePort)) and not(conformsTo(PulsePort)) and not(conformsTo(PowerPort))))) and (not(sourceEnd->exists(conformsTo(PowerPort))) or targetEnd->forAll(conformsTo(PowerPort) or (not(conformsTo(AnalogPort)) and not(conformsTo(DigitalPort)) and not(conformsTo(DiscretePort)) and not(conformsTo(PulsePort)) and not(conformsTo(PowerPort)))))";
+        constraint { true }
+    }
+
+    constraint def LinkSignalingMatchesPortsRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-146"; }
+        attribute tailoring = RuleTailoringKind::invariant;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "PhysicalInterface";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "The type of a port already says how it signals, so a physical interface that states a signaling kind states the same one as its ports.";
+        attribute predicateExpression = "attributes.signalingKind == '' or ((attributes.signalingKind == 'analog' or not(sourceEnd->exists(conformsTo(AnalogPort)) or targetEnd->exists(conformsTo(AnalogPort)))) and (attributes.signalingKind == 'digital' or not(sourceEnd->exists(conformsTo(DigitalPort)) or targetEnd->exists(conformsTo(DigitalPort)))) and (attributes.signalingKind == 'discrete' or not(sourceEnd->exists(conformsTo(DiscretePort)) or targetEnd->exists(conformsTo(DiscretePort)))) and (attributes.signalingKind == 'pulse' or not(sourceEnd->exists(conformsTo(PulsePort)) or targetEnd->exists(conformsTo(PulsePort)))) and (attributes.signalingKind == 'powerTransfer' or not(sourceEnd->exists(conformsTo(PowerPort)) or targetEnd->exists(conformsTo(PowerPort)))))";
+        constraint { true }
+    }
 }

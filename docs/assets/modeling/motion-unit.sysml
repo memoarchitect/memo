@@ -4,9 +4,8 @@ package motion_unit {
     // --8<-- [start:serial]
     item def SerialFrame specializes MemoItem;
     port def SerialLine specializes PhysicalPort { ref item payload : SerialFrame; }
-    port def SerialPort specializes PhysicalPort {
-        attribute :>> connectorType = "RS-232, DB-9";
-        attribute :>> portKind = InterfaceKind::data;
+    port def ServicePort specializes Rs232Port {
+        attribute :>> connectorType = "DB-9";
         out port tx : SerialLine;
         in port rx : SerialLine;
     }
@@ -21,22 +20,18 @@ package motion_unit {
     // --8<-- [end:serial-link]
 
     // --8<-- [start:usb]
-    port def UsbCPort specializes PhysicalPort {
+    port def UsbCPort specializes Usb2Port {
         attribute :>> connectorType = "USB-C";
-        attribute :>> portKind = InterfaceKind::data;
-        out port vbus : PhysicalPort;
+        out port vbus : DcSupplyPort;
         inout port dataPair : PhysicalPort;
     }
     // --8<-- [end:usb]
 
     // --8<-- [start:bus]
     item def EtherCatFrame specializes MemoItem;
-    port def EthernetPort specializes PhysicalPort {
+    // MEMO's EtherCatPort, with the frames of this bus: one goes out, one comes back.
+    port def DriveBusPort specializes EtherCatPort {
         attribute :>> connectorType = "RJ45";
-        attribute :>> portKind = InterfaceKind::network;
-    }
-    // EtherCAT is Ethernet with its own frames: one goes out, one comes back.
-    port def EtherCatPort specializes EthernetPort {
         out item outbound : EtherCatFrame;
         in item inbound : EtherCatFrame;
     }
@@ -45,6 +40,7 @@ package motion_unit {
         attribute :>> mediumKind = PhysicalMediumKind::electrical;
         attribute :>> electricalStandard = "100BASE-TX";
         attribute :>> connectorStandard = "IEC 61076-3-106";
+        attribute :>> bitRateBps = 100 [mega*bit/s];
     }
     // --8<-- [end:bus]
 
@@ -56,20 +52,20 @@ package motion_unit {
         // --8<-- [start:controller]
         part controller : ControllerBoard {
             // --8<-- [start:port]
-            port service : SerialPort;
+            port service : ServicePort;
             // --8<-- [end:port]
-            port fieldbus : EtherCatPort;
+            port fieldbus : DriveBusPort;
             part mcu : ElectronicComponent {
-                port uart : SerialPort;
+                port uart : ServicePort;
             }
             bind service = mcu.uart;
         }
         // --8<-- [end:controller]
         part drive : DriveModule {
-            port fieldbus : ~EtherCatPort;
+            port fieldbus : ~DriveBusPort;
         }
         part serviceTool : HardwareComponent {
-            port service : ~SerialPort;
+            port service : ~ServicePort;
         }
         part fieldbusCable : Cable;
 

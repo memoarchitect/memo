@@ -9,7 +9,7 @@
 <text x="51" y="151" font-size="17" fill="#506a80" font-weight="400" text-anchor="start">Controller board</text>
 <rect x="407" y="124" width="119" height="76" rx="8" fill="#eaf2fc" stroke="#205ba7" stroke-width="1.4"/>
 <text x="466" y="155" font-size="19" fill="#205ba7" font-weight="600" text-anchor="middle">service</text>
-<text x="466" y="181" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">SerialPort</text>
+<text x="466" y="181" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">ServicePort</text>
 <path d="M526 162H592" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round"/>
 <rect x="590" y="126" width="178" height="74" rx="8" fill="#fff" stroke="#b9cbd9" stroke-width="1.4"/>
 <path d="M609 140H750L738 186H621Z" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round"/>

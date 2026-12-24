@@ -131,7 +131,7 @@ Software boundary ports and interfaces belong to Implementation (`memo_architect
 
 Hardware boundary ports, interfaces, and transfers also belong to Implementation (`memo_architecture_implementation_hardware_interfaces`):
 
-- `PhysicalPort` (`:> MemoPort, AADL::Feature`) is a physical boundary feature with native direction and typed content.
+- `PhysicalPort` (`:> MemoPort, AADL::Feature`) is a physical boundary feature with native direction and typed content. Its subtypes name the technology: analog, digital (serial, USB, Ethernet, video, wireless), discrete, pulse and power. See [Choose a port type](../modeling/hardware.md#choose-a-port-type).
 - `PhysicalInterface` joins physical ports and states signaling, medium, voltage/current, and bit-rate contracts.
 - `PhysicalFlow` and `PhysicalTransfer` state the physical quantities crossing a `PhysicalInterface`. Use `ConnectionBinding` in Realization to bind an interface to the `Cable`, `PhysicalConnectorPart`, or `NetworkMedium` (`:> AADL::Bus`) that carries it.
 

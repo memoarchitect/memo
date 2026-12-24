@@ -108,6 +108,9 @@ SysML `constraint def` declarations in the base ontology and optional extensions
 | [`LevelOneScenarioCarriesNoLikelihoodRule`](rules/ontology/ontology_invariants.md#levelonescenariocarriesnolikelihoodrule) | Constraint that checks level one scenario carries no likelihood rule. | `constraint def` |
 | [`LevelOneStepCarriesNoSuccessProbabilityRule`](rules/ontology/ontology_invariants.md#levelonestepcarriesnosuccessprobabilityrule) | Constraint that checks level one step carries no success probability rule. | `constraint def` |
 | [`LevelOneWorkflowCarriesNoCostRule`](rules/ontology/ontology_invariants.md#leveloneworkflowcarriesnocostrule) | Constraint that checks level one workflow carries no cost rule. | `constraint def` |
+| [`LinkEndsSameSignalingRule`](rules/ontology/ontology_invariants.md#linkendssamesignalingrule) | Constraint that checks link ends same signaling rule. | `constraint def` |
+| [`LinkRateWithinPortsRule`](rules/ontology/ontology_invariants.md#linkratewithinportsrule) | Constraint that checks link rate within ports rule. | `constraint def` |
+| [`LinkSignalingMatchesPortsRule`](rules/ontology/ontology_invariants.md#linksignalingmatchesportsrule) | Constraint that checks link signaling matches ports rule. | `constraint def` |
 | [`LogicalComponentPlacedRule`](rules/ontology/ontology_invariants.md#logicalcomponentplacedrule) | Constraint that checks logical component placed rule. | `constraint def` |
 | [`LogicalComponentRealizedRule`](rules/ontology/ontology_invariants.md#logicalcomponentrealizedrule) | Constraint that checks logical component realized rule. | `constraint def` |
 | [`LogicalContainsLogicalRule`](rules/ontology/ontology_invariants.md#logicalcontainslogicalrule) | Constraint that checks logical contains logical rule. | `constraint def` |

@@ -111,6 +111,8 @@ export interface KindRegistryEntry {
     items?: KindItemDTO[];
     /** The parts the definition's own body says it is made of (see KindDefinitionDTO.parts). */
     parts?: { name: string; type?: string }[];
+    /** The attribute values the definition's own body states, which every usage of the kind has unless it states its own. */
+    values?: Record<string, string>;
     /** Its own `@MemoDirectionWords` (see KindDefinitionDTO.directionWords). */
     directionWords?: DirectionWordsDTO;
 }
@@ -439,6 +441,22 @@ export class KindRegistry {
         return undefined;
     }
 
+    /** The attribute values a usage of the kind has from its type: the kind's own, then each supertype's, nearest first. */
+    valuesOf(name: string): Record<string, string> {
+        const values: Record<string, string> = {};
+        const seen = new Set<string>();
+        const queue = [name];
+        while (queue.length) {
+            const at = queue.shift()!.split('::').pop()!;
+            const entry = seen.has(at) ? undefined : this.kinds.get(at);
+            seen.add(at);
+            if (!entry) continue;
+            for (const [key, value] of Object.entries(entry.values ?? {})) if (!(key in values)) values[key] = value;
+            queue.push(...[entry.superType, ...(entry.additionalSuperTypes ?? [])].filter((next): next is string => Boolean(next)));
+        }
+        return values;
+    }
+
     toDefinitionDTOs(): KindDefinitionDTO[] {
         return Array.from(this.kinds.values()).map(entry => ({
             name: entry.name,
@@ -456,6 +474,7 @@ export class KindRegistry {
             ...(entry.attributes?.length ? { attributes: entry.attributes } : {}),
             ...(entry.items?.length ? { items: entry.items } : {}),
             ...(entry.parts?.length ? { parts: entry.parts } : {}),
+            ...(entry.values ? { values: entry.values } : {}),
             ...(entry.directionWords ? { directionWords: entry.directionWords } : {}),
         }));
     }

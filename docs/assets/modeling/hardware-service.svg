@@ -10,7 +10,7 @@
 <path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
 <rect x="26" y="81" width="270" height="242" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
 <text x="44" y="116" font-size="20" fill="#123451" font-weight="700" text-anchor="start">controller</text>
-<text x="44" y="145" font-size="17" fill="#203d56" font-weight="400" text-anchor="start">service : SerialPort</text>
+<text x="44" y="145" font-size="17" fill="#203d56" font-weight="400" text-anchor="start">service : ServicePort</text>
 <rect x="40" y="176" width="242" height="50" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
 <text x="161" y="207" font-size="17" fill="#205ba7" font-weight="600" text-anchor="middle">out port tx : SerialLine</text>
 <rect x="289" y="194" width="14" height="14" rx="1" fill="#fff" stroke="#205ba7" stroke-width="1.4"/>
@@ -19,7 +19,7 @@
 <rect x="289" y="273" width="14" height="14" rx="1" fill="#fff" stroke="#087563" stroke-width="1.4"/>
 <rect x="504" y="81" width="270" height="242" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
 <text x="522" y="116" font-size="20" fill="#123451" font-weight="700" text-anchor="start">serviceTool</text>
-<text x="522" y="145" font-size="17" fill="#203d56" font-weight="400" text-anchor="start">service : ~SerialPort</text>
+<text x="522" y="145" font-size="17" fill="#203d56" font-weight="400" text-anchor="start">service : ~ServicePort</text>
 <rect x="518" y="176" width="242" height="50" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
 <text x="639" y="207" font-size="17" fill="#205ba7" font-weight="600" text-anchor="middle">in port tx : SerialLine</text>
 <rect x="497" y="194" width="14" height="14" rx="1" fill="#fff" stroke="#205ba7" stroke-width="1.4"/>

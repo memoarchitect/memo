@@ -11,7 +11,7 @@
 <rect x="26" y="79" width="525" height="264" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
 <text x="47" y="115" font-size="19" fill="#123451" font-weight="700" text-anchor="start">controller</text>
 <rect x="134" y="132" width="418" height="190" rx="8" fill="#fff" stroke="#205ba7" stroke-width="1.4"/>
-<text x="153" y="162" font-size="19" fill="#205ba7" font-weight="700" text-anchor="start">service : SerialPort</text>
+<text x="153" y="162" font-size="19" fill="#205ba7" font-weight="700" text-anchor="start">service : ServicePort</text>
 <rect x="157" y="180" width="408" height="54" rx="8" fill="#eaf2fc" stroke="#205ba7" stroke-width="1.4"/>
 <text x="174" y="213" font-size="17" fill="#205ba7" font-weight="700" text-anchor="start">out port tx : SerialLine</text>
 <text x="549" y="213" font-size="16" fill="#205ba7" font-weight="400" text-anchor="end">payload : SerialFrame</text>

@@ -106,29 +106,50 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`AcousticComponent`](architecture/implementation/hardware/common/memo_hardware_common.md#acousticcomponent) | A component providing an acoustic function. | `part def` |
 | [`Actuator`](architecture/implementation/hardware/sensing/memo_hardware_sensing.md#actuator) | Hardware producing a physical action. | `part def` |
 | [`Algorithm`](architecture/implementation/software/structure/memo_software_structure.md#algorithm) | A descriptive record of a computation, its inputs, outputs and performance claims. | `part def` |
+| [`AnalogAudioPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#analogaudioport) | Analog audio port definition specializing `AnalogPort`. | `port def` |
+| [`AnalogPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#analogport) | Analog port definition specializing `PhysicalPort`. | `port def` |
 | [`APICall`](architecture/implementation/software/structure/memo_software_structure.md#apicall) | A call our software makes to the API of a SOUP module, tied to the versions it was checked against and performed by a SOUP function. | `action def` |
 | [`Battery`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#battery) | A component storing electrical energy. | `part def` |
+| [`BluetoothPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#bluetoothport) | Bluetooth port definition specializing `WirelessPort`. | `port def` |
 | [`Cable`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#cable) | A physical cable carrying an interface between components or assemblies. | `part def` |
+| [`CanFdPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#canfdport) | Can fd port definition specializing `CanPort`. | `port def` |
+| [`CanPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#canport) | Can port definition specializing `SerialPort`. | `port def` |
 | [`CloudDataStore`](architecture/implementation/software/runtime/memo_software_runtime.md#clouddatastore) | A managed data store with a storage category and regulated retention policy. | `part def` |
 | [`CloudService`](architecture/implementation/software/runtime/memo_software_runtime.md#cloudservice) | A networked software service with an explicit service contract and discovery mechanism. | `part def` |
 | [`ConfigurationArtifact`](architecture/implementation/software/structure/memo_software_structure.md#configurationartifact) | A versioned configuration input used by the implementation. | `part def` |
+| [`CurrentLoopPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#currentloopport) | Current loop port definition specializing `AnalogPort`. | `port def` |
 | [`DataItem`](architecture/implementation/software/structure/memo_software_structure.md#dataitem) (abstract) | The abstract item family for stored or exchanged software data. | `item def` |
 | [`DataMapping`](architecture/implementation/software/structure/memo_software_structure.md#datamapping) (abstract) | Data mapping definition specializing `MemoElement`. | `occurrence def` |
 | [`DataModel`](architecture/implementation/software/structure/memo_software_structure.md#datamodel) | A schema and its persistence scope. | `part def` |
+| [`DcSupplyPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#dcsupplyport) | Dc supply port definition specializing `PowerPort`. | `port def` |
+| [`DigitalPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#digitalport) | Digital port definition specializing `PhysicalPort`. | `port def` |
+| [`DiscretePort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#discreteport) | Discrete port definition specializing `PhysicalPort`. | `port def` |
+| [`DisplayPortPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#displayportport) | Display port port definition specializing `VideoPort`. | `port def` |
+| [`DviPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#dviport) | Dvi port definition specializing `VideoPort`. | `port def` |
 | [`ElectricalComponent`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#electricalcomponent) | A component whose electrical function and ratings need to be recorded. | `part def` |
 | [`ElectronicComponent`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#electroniccomponent) | An electronic component with implementation-specific hardware properties. | `part def` |
 | [`Enclosure`](architecture/implementation/hardware/mechanical/memo_hardware_mechanical.md#enclosure) | The physical housing protecting or containing other elements. | `part def` |
+| [`EtherCatPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethercatport) | Ether cat port definition specializing `EthernetPort`. | `port def` |
+| [`EtherNetIpPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethernetipport) | Ether net ip port definition specializing `EthernetPort`. | `port def` |
+| [`EthernetPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethernetport) | Ethernet port definition specializing `DigitalPort`. | `port def` |
 | [`FirmwareComponent`](architecture/implementation/software/runtime/memo_software_runtime.md#firmwarecomponent) | A bare-metal, bootloader, or supervisor firmware runtime executing on a processing node. | `part def` |
 | [`FluidicComponent`](architecture/implementation/hardware/fluidic/memo_hardware_fluidic.md#fluidiccomponent) | A component handling fluid movement or containment. | `part def` |
 | [`HardwareAssembly`](architecture/implementation/hardware/common/memo_hardware_common.md#hardwareassembly) | A physical assembly classified as hardware. | `part def` |
 | [`HardwareComponent`](architecture/implementation/hardware/common/memo_hardware_common.md#hardwarecomponent) | A general hardware component, specialized further when a more specific physical role applies. | `part def` |
 | [`HardwareSubsystem`](architecture/implementation/hardware/common/memo_hardware_common.md#hardwaresubsystem) | A part of a hardware system that groups its hardware and may hold further subsystems. | `part def` |
 | [`HardwareSystem`](architecture/implementation/hardware/common/memo_hardware_common.md#hardwaresystem) | The top-level hardware item containing one system's hardware. | `part def` |
+| [`HdmiPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#hdmiport) | Hdmi port definition specializing `VideoPort`. | `port def` |
+| [`I2cControllerPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#i2ccontrollerport) | I2c controller port definition specializing `I2cPort`. | `port def` |
+| [`I2cPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#i2cport) | I2c port definition specializing `SerialPort`. | `port def` |
+| [`I2cTargetPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#i2ctargetport) | I2c target port definition specializing `I2cPort`. | `port def` |
 | [`InteractionFlow`](architecture/implementation/ui/memo_ui.md#interactionflow) | A reusable ordered interaction sequence associated with a use case. | `action def` |
 | [`InterfaceItem`](architecture/implementation/software/interfaces/memo_software_interfaces.md#interfaceitem) | Reusable boundary content with classification and command-related properties. | `item def` |
+| [`MainsPowerPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#mainspowerport) | Mains power port definition specializing `PowerPort`. | `port def` |
 | [`MechanicalPart`](architecture/implementation/hardware/mechanical/memo_hardware_mechanical.md#mechanicalpart) | A component providing mechanical structure or function. | `part def` |
+| [`MipiDsiPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#mipidsiport) | Mipi dsi port definition specializing `VideoPort`. | `port def` |
 | [`NetworkInterface`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#networkinterface) | A physical network interface device (`AADL::Device`), such as an Ethernet NIC or CAN controller. | `part def` |
 | [`NetworkMedium`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#networkmedium) | A physical medium (`AADL::Bus`) used to carry network communication. | `part def` |
+| [`NfcPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#nfcport) | Nfc port definition specializing `WirelessPort`. | `port def` |
 | [`OperatorInterfaceElement`](architecture/implementation/ui/memo_ui.md#operatorinterfaceelement) | A physical operator control or indication, such as a molded button. | `part def` |
 | [`OpticalComponent`](architecture/implementation/hardware/optical/memo_hardware_optical.md#opticalcomponent) | A component with a specified optical function or wavelength characteristics. | `part def` |
 | [`OTSSoftwareComponent`](architecture/implementation/software/runtime/memo_software_runtime.md#otssoftwarecomponent) | A runtime component supplied as off-the-shelf software. | `part def` |
@@ -140,11 +161,17 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`PhysicalPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#physicalport) | A physical boundary feature (`AADL::Feature`) with native direction and typed content. | `port def` |
 | [`PhysicalSubassembly`](architecture/implementation/hardware/common/memo_hardware_common.md#physicalsubassembly) | A physical assembly forming part of a larger assembly. | `part def` |
 | [`PneumaticComponent`](architecture/implementation/hardware/fluidic/memo_hardware_fluidic.md#pneumaticcomponent) | A fluidic component handling gas pressure or flow. | `part def` |
+| [`PowerPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#powerport) | Power port definition specializing `PhysicalPort`. | `port def` |
 | [`PowerSupply`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#powersupply) | A component that supplies or converts electrical power. | `part def` |
+| [`ProfinetPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#profinetport) | Profinet port definition specializing `EthernetPort`. | `port def` |
+| [`PulsePort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#pulseport) | Pulse port definition specializing `PhysicalPort`. | `port def` |
 | [`RegionBounds`](architecture/implementation/ui/memo_ui.md#regionbounds) | A structured value describing the bounds of a UI region. | `attribute def` |
+| [`Rs232Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#rs232port) | Rs232 port definition specializing `SerialPort`. | `port def` |
+| [`Rs485Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#rs485port) | Rs485 port definition specializing `SerialPort`. | `port def` |
 | [`SBOMEntry`](architecture/implementation/software/structure/memo_software_structure.md#sbomentry) | An inventory entry identifying one software element and its supplied version or package information. | `part def` |
 | [`ScreenCapture`](architecture/implementation/ui/memo_ui.md#screencapture) | Evidence of the appearance of a particular user-interface version. | `part def` |
 | [`Sensor`](architecture/implementation/hardware/sensing/memo_hardware_sensing.md#sensor) | Hardware acquiring a measured quantity or condition, with range and accuracy descriptors. | `part def` |
+| [`SerialPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#serialport) | Serial port definition specializing `DigitalPort`. | `port def` |
 | [`SoftwareBillOfMaterials`](architecture/implementation/software/structure/memo_software_structure.md#softwarebillofmaterials) | A versioned inventory identifying the software composition in scope. | `part def` |
 | [`SoftwareComponent`](architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) | The runtime component root (`AADL::Component`) for executing and interacting software elements. | `part def` |
 | [`SoftwareDataPort`](architecture/implementation/software/interfaces/memo_software_interfaces.md#softwaredataport) | A sampled data port (`AADL::DataPort`, alias `DataPort`) carrying the latest value without queueing. | `port def` |
@@ -159,12 +186,25 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`SoftwareSystem`](architecture/implementation/software/structure/memo_software_structure.md#softwaresystem) | The top-level software item containing its software decomposition. | `part def` |
 | [`SoftwareThread`](architecture/implementation/software/runtime/memo_software_runtime.md#softwarethread) | A schedulable concurrent thread (`AADL::Thread`) with AADL timing and dispatch properties. | `part def` |
 | [`SOUPSoftwareModule`](architecture/implementation/software/structure/memo_software_structure.md#soupsoftwaremodule) | A software module of unknown provenance, with supplier and risk information. Its versions are release records. | `part def` |
+| [`SpiControllerPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#spicontrollerport) | Spi controller port definition specializing `SpiPort`. | `port def` |
+| [`SpiPeripheralPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#spiperipheralport) | Spi peripheral port definition specializing `SpiPort`. | `port def` |
+| [`SpiPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#spiport) | Spi port definition specializing `SerialPort`. | `port def` |
 | [`ThermalComponent`](architecture/implementation/hardware/common/memo_hardware_common.md#thermalcomponent) | A component providing a thermal function. | `part def` |
+| [`UartPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#uartport) | Uart port definition specializing `SerialPort`. | `port def` |
 | [`UIAction`](architecture/implementation/ui/memo_ui.md#uiaction) | An operational action specialized for user-interface interaction. | `action def` |
 | [`UIElement`](architecture/implementation/ui/memo_ui.md#uielement) | A rendered screen, region or control, classified by its form. | `part def` |
 | [`UIEvent`](architecture/implementation/ui/memo_ui.md#uievent) | A descriptive record of a user-interface event. | `part def` |
 | [`UIState`](architecture/implementation/ui/memo_ui.md#uistate) | A descriptive user-interface state record. | `part def` |
+| [`Usb2Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb2port) | Usb2 port definition specializing `UsbPort`. | `port def` |
+| [`Usb3Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb3port) | Usb3 port definition specializing `UsbPort`. | `port def` |
+| [`Usb4Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb4port) | Usb4 port definition specializing `UsbPort`. | `port def` |
+| [`UsbPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usbport) | Usb port definition specializing `DigitalPort`. | `port def` |
 | [`UserInterface`](architecture/implementation/ui/memo_ui.md#userinterface) | The implemented interaction surface, including its modality and technology. | `part def` |
+| [`VgaPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#vgaport) | Vga port definition specializing `AnalogPort`. | `port def` |
+| [`VideoPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#videoport) | Video port definition specializing `DigitalPort`. | `port def` |
+| [`VoltageSignalPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#voltagesignalport) | Voltage signal port definition specializing `AnalogPort`. | `port def` |
+| [`WifiPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#wifiport) | Wifi port definition specializing `WirelessPort`. | `port def` |
+| [`WirelessPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#wirelessport) | Wireless port definition specializing `DigitalPort`. | `port def` |
 
 
 ### Realization
