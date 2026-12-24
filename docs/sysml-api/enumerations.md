@@ -20,17 +20,6 @@ SysML `enum def` declarations in the base ontology and optional extensions.
 | [`UseCaseKind`](architecture/operational/use_cases/memo_use_cases.md#usecasekind) | Controlled values for use case: `care`, `service`, `manufacturing`, `development`. | `enum def` |
 
 
-### Functional
-
-[Functional guide](../ontology/functional.md)
-
-| Definition | Description | SysML kind |
-| --- | --- | --- |
-| [`BehaviorTreeControlKind`](architecture/functional/behavior/memo_behavior.md#behaviortreecontrolkind) | Controlled values for behavior tree control: `sequence`, `reactiveSequence`, `sequenceWithMemory`, `fallback`, `reactiveFallback`, `parallelNode`, `parallelAll`, `ifThenElse`, `whileDoElse`, `switchNode`. | `enum def` |
-| [`BehaviorTreeDecoratorKind`](architecture/functional/behavior/memo_behavior.md#behaviortreedecoratorkind) | Controlled values for behavior tree decorator: `inverter`, `forceSuccess`, `forceFailure`, `repeat`, `retryUntilSuccessful`, `keepRunningUntilFailure`, `timeout`, `delay`, `runOnce`, `precondition`, `scriptCondition`, `consumeQueue`, `loopNode`. | `enum def` |
-| [`BehaviorTreeNodeStatusKind`](architecture/functional/behavior/memo_behavior.md#behaviortreenodestatuskind) | Controlled values for behavior tree node status: `idle`, `running`, `success`, `failure`, `skipped`. | `enum def` |
-| [`BehaviorTreePortDirectionKind`](architecture/functional/behavior/memo_behavior.md#behaviortreeportdirectionkind) | Controlled values for behavior tree port direction: `input`, `output`, `inOut`. | `enum def` |
-
 
 ### Logical
 
@@ -38,6 +27,8 @@ SysML `enum def` declarations in the base ontology and optional extensions.
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
+| [`BehaviorTreeControlKind`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreecontrolkind) | Controlled values for behavior tree control: `sequence`, `reactiveSequence`, `sequenceWithMemory`, `fallback`, `reactiveFallback`, `parallelNode`, `parallelAll`, `ifThenElse`, `whileDoElse`, `switchNode`, `tryCatch`, `finallyNode`. | `enum def` |
+| [`BehaviorTreeDecoratorKind`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreedecoratorkind) | Controlled values for behavior tree decorator: `inverter`, `forceSuccess`, `forceFailure`, `repeat`, `retryUntilSuccessful`, `keepRunningUntilFailure`, `timeout`, `delay`, `runOnce`, `precondition`, `loopNode`, `skipUnlessUpdated`, `waitValueUpdate`. | `enum def` |
 | [`ChannelRoleKind`](architecture/logical/structure/memo_logical_structure.md#channelrolekind) | Controlled values for channel role: `primary`, `secondary`, `redundant`, `diverse`, `monitor`, `watchdog`, `interlock`, `independentProtection`. | `enum def` |
 | [`ComponentRoleKind`](architecture/logical/structure/memo_logical_structure.md#componentrolekind) | Controlled values for component role: `channel`, `dataStore`, `controlElement`, `userInterface`, `externalSystem`, `generic`. | `enum def` |
 | [`FlowContentKind`](architecture/logical/structure/memo_logical_structure.md#flowcontentkind) | What a logical connection carries: information and control, but also energy, material, fluid, and mechanical force. | `enum def` |

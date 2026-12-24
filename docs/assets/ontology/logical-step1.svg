@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 666" width="1170" height="666" font-family="Nunito, 'Segoe UI', Arial, sans-serif" role="img" aria-label="Logical layer, step 1: The hierarchy: a system, its subsystems, the components that make them up">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1170 966" width="1170" height="966" font-family="Nunito, 'Segoe UI', Arial, sans-serif" role="img" aria-label="Logical layer, step 1: The hierarchy: a system, its subsystems, the components that make them up">
 <defs>
   <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a37"/></marker>
   <marker id="diamond" viewBox="0 0 14 10" refX="13" refY="5" markerWidth="14" markerHeight="10" orient="auto-start-reverse"><path d="M1,5 L7,1 L13,5 L7,9 z" fill="#1f2a37"/></marker>
 </defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
-<text x="40" y="40" font-size="18" font-weight="800" fill="#123b6b">Step 1 of 3 · The hierarchy: a system, its subsystems, the components that make them up</text>
+<text x="40" y="40" font-size="18" font-weight="800" fill="#123b6b">Step 1 of 4 · The hierarchy: a system, its subsystems, the components that make them up</text>
 <g opacity="1">
   <line x1="145" y1="132" x2="145" y2="220" stroke="#4b5866" stroke-width="2.4"  marker-start="url(#diamond)"/>
   <rect x="108.4" y="165" width="73.2" height="20" rx="10" fill="#ffffff" stroke="#4b5866" stroke-width="0.8"/>
@@ -39,10 +39,11 @@
 
   <rect x="206" y="360" width="40" height="18" rx="9" fill="#2f6fc4"/><text x="226" y="373" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">NEW</text>
 </g>
-<rect x="40" y="622" width="16" height="16" rx="3" fill="#e8f1fc" stroke="#2f6fc4" stroke-width="2"/><text x="64" y="635" font-size="13" fill="#2c3640">Architecture</text>
-  <line x1="170" y1="630" x2="204" y2="630" stroke="#1f2a37" stroke-width="2"  /><text x="212" y="635" font-size="13" fill="#2c3640"><tspan font-weight="700">MEMO relationship</tspan></text>
-  <line x1="369.2" y1="630" x2="403.2" y2="630" stroke="#1f2a37" stroke-width="2" stroke-dasharray="7 5" /><text x="411.2" y="635" font-size="13" fill="#2c3640"><tspan font-style="italic">native SysML</tspan></text>
-  <line x1="530.4" y1="630" x2="564.4" y2="630" stroke="#1f2a37" stroke-width="2"  marker-start="url(#diamond)"/><text x="572.4" y="635" font-size="13" fill="#2c3640">contains</text>
-  <line x1="661.2" y1="630" x2="695.2" y2="630" stroke="#1f2a37" stroke-width="2" stroke-dasharray="2 4" /><text x="703.2" y="635" font-size="13" fill="#2c3640">reference</text>
-  <rect x="799.6" y="621" width="40" height="18" rx="9" fill="#2f6fc4"/><text x="819.6" y="634" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">NEW</text><text x="847.6" y="635" font-size="13" fill="#2c3640">added in this step</text>
+<rect x="40" y="922" width="16" height="16" rx="3" fill="#e8f1fc" stroke="#2f6fc4" stroke-width="2"/><text x="64" y="935" font-size="13" fill="#2c3640">Architecture</text>
+  <rect x="170" y="922" width="16" height="16" rx="3" fill="#f1f3f5" stroke="#7a8794" stroke-width="2"/><text x="194" y="935" font-size="13" fill="#2c3640">Core and shared</text>
+  <line x1="322.5" y1="930" x2="356.5" y2="930" stroke="#1f2a37" stroke-width="2"  /><text x="364.5" y="935" font-size="13" fill="#2c3640"><tspan font-weight="700">MEMO relationship</tspan></text>
+  <line x1="521.7" y1="930" x2="555.7" y2="930" stroke="#1f2a37" stroke-width="2" stroke-dasharray="7 5" /><text x="563.7" y="935" font-size="13" fill="#2c3640"><tspan font-style="italic">native SysML</tspan></text>
+  <line x1="682.9000000000001" y1="930" x2="716.9000000000001" y2="930" stroke="#1f2a37" stroke-width="2"  marker-start="url(#diamond)"/><text x="724.9000000000001" y="935" font-size="13" fill="#2c3640">contains</text>
+  <line x1="813.7" y1="930" x2="847.7" y2="930" stroke="#1f2a37" stroke-width="2" stroke-dasharray="2 4" /><text x="855.7" y="935" font-size="13" fill="#2c3640">reference</text>
+  <rect x="952.1" y="921" width="40" height="18" rx="9" fill="#2f6fc4"/><text x="972.1" y="934" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">NEW</text><text x="1000.1" y="935" font-size="13" fill="#2c3640">added in this step</text>
 </svg>

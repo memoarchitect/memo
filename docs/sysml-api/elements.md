@@ -59,21 +59,12 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | Definition | Description | SysML kind |
 | --- | --- | --- |
 | [`BehaviorProperty`](architecture/functional/behavior/memo_behavior.md#behaviorproperty) | A requirement expressing an invariant, temporal property, assumption or guarantee about behavior. | `requirement def` |
-| [`BehaviorTree`](architecture/functional/behavior/memo_behavior.md#behaviortree) | A tree of control, decorator, action and condition nodes, run at a stated tick rate. | `action def` |
-| [`BehaviorTreeActionNode`](architecture/functional/behavior/memo_behavior.md#behaviortreeactionnode) | A leaf node that does work and invokes a function. | `action def` |
-| [`BehaviorTreeConditionNode`](architecture/functional/behavior/memo_behavior.md#behaviortreeconditionnode) | A leaf node that checks a condition. | `action def` |
-| [`BehaviorTreeControlNode`](architecture/functional/behavior/memo_behavior.md#behaviortreecontrolnode) | A node that decides the order of its children, such as a sequence or a fallback. | `action def` |
-| [`BehaviorTreeDecoratorNode`](architecture/functional/behavior/memo_behavior.md#behaviortreedecoratornode) | A node that changes the result or the repetition of one child. | `action def` |
-| [`BehaviorTreeNode`](architecture/functional/behavior/memo_behavior.md#behaviortreenode) (abstract) | The abstract node family, with a registration name and the last tick status. | `action def` |
-| [`BehaviorTreeSubTree`](architecture/functional/behavior/memo_behavior.md#behaviortreesubtree) | A node that runs another behavior tree. | `action def` |
 | [`ComponentFunction`](architecture/functional/functions/memo_functions.md#componentfunction) | Behavior assigned to exactly one responsible component. | `action def` |
 | [`Contract`](architecture/functional/behavior/memo_behavior.md#contract) | A requirement grouping assumptions and guarantees for its subject component. | `requirement def` |
 | [`FunctionalFlow`](architecture/functional/functions/memo_functions.md#functionalflow) | A reusable ordered route through usages of existing functions. | `action def` |
 | [`FunctionalScenario`](architecture/functional/functions/memo_functions.md#functionalscenario) | One ordered path through a functional flow, nominal or alternate. | `action def` |
 | [`FunctionalStep`](architecture/functional/functions/memo_functions.md#functionalstep) | One step of a functional scenario, performed by a function. | `action def` |
 | [`MemoFunction`](architecture/functional/functions/memo_functions.md#memofunction) (abstract) | The abstract action family carrying functional classification, trigger and criticality information. | `action def` |
-| [`ModeConfiguration`](architecture/functional/behavior/memo_behavior.md#modeconfiguration) | A selectable configuration referring to its active mode state. | `part def` |
-| [`StateMachine`](architecture/functional/behavior/memo_behavior.md#statemachine) | A native state hierarchy describing modes and transitions with recorded execution semantics. | `state def` |
 | [`SystemFunction`](architecture/functional/functions/memo_functions.md#systemfunction) | Behavior required of the system as a whole, before assigning it to one responsible component. | `action def` |
 | [`TimingConstraint`](architecture/functional/behavior/memo_behavior.md#timingconstraint) | A time budget and verification method associated with a referenced behavior or feature. | `requirement def` |
 
@@ -84,6 +75,13 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
+| [`BehaviorTree`](architecture/logical/behavior/memo_logical_behavior.md#behaviortree) | A tree of control, decorator, action and condition nodes, run at a stated tick rate. | `action def` |
+| [`BehaviorTreeActionNode`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreeactionnode) | A leaf node that runs a function. | `action def` |
+| [`BehaviorTreeConditionNode`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreeconditionnode) | A leaf node that checks a condition. | `action def` |
+| [`BehaviorTreeControlNode`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreecontrolnode) | A node that decides the order of its children, such as a sequence or a fallback. | `action def` |
+| [`BehaviorTreeDecoratorNode`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreedecoratornode) | A node that changes the result or the repetition of one child. | `action def` |
+| [`BehaviorTreeNode`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreenode) (abstract) | The abstract node family, with the name its implementation is registered under. | `action def` |
+| [`BehaviorTreeSubTree`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreesubtree) | A node that runs another behavior tree. | `action def` |
 | [`ComponentContainer`](architecture/logical/structure/memo_logical_structure.md#componentcontainer) | A group of components with its own boundary and interfaces. It leaves each component's parent as it is. | `part def` |
 | [`FaultContainmentRegion`](architecture/logical/structure/memo_logical_structure.md#faultcontainmentregion) | A record of the intended limit of fault propagation and its rationale. | `part def` |
 | [`IsolationBoundary`](architecture/logical/structure/memo_logical_structure.md#isolationboundary) | A record of a separation mechanism between design regions. | `part def` |
@@ -91,6 +89,8 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`LogicalComponent`](architecture/logical/structure/memo_logical_structure.md#logicalcomponent) | A solution block with an assigned responsibility and a logical role. | `part def` |
 | [`LogicalExchangeItem`](architecture/logical/structure/memo_logical_structure.md#logicalexchangeitem) | The typed content of a logical interaction, including information, energy or material. | `item def` |
 | [`LogicalPort`](architecture/logical/structure/memo_logical_structure.md#logicalport) | A logical component's boundary feature for typed inputs, outputs or interactions. | `port def` |
+| [`ModeConfiguration`](architecture/logical/behavior/memo_logical_behavior.md#modeconfiguration) | A selectable configuration referring to its active mode state. | `part def` |
+| [`StateMachine`](architecture/logical/behavior/memo_logical_behavior.md#statemachine) | A native state hierarchy describing modes and transitions with recorded execution semantics. | `state def` |
 | [`Subsystem`](architecture/logical/structure/memo_logical_structure.md#subsystem) | An internal boundary grouping related subsystems and components. | `part def` |
 | [`System`](architecture/logical/structure/memo_logical_structure.md#system) | A system boundary containing the subsystems and components that make up the solution. | `part def` |
 | [`SystemOfSystems`](architecture/logical/structure/memo_logical_structure.md#systemofsystems) | A collaboration of independently operated and managed constituent systems. | `part def` |

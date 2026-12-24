@@ -96,6 +96,8 @@ Rules · [Read the guide](../../../reference/areas/rules.md)
 - [`DeployedOnSourceRule`](#deployedonsourcerule)
 - [`DeployedOnTargetRule`](#deployedontargetrule)
 - [`InLayerMemberKindRule`](#inlayermemberkindrule)
+- [`InvokesFunctionSourceRule`](#invokesfunctionsourcerule)
+- [`BehaviorTreeChildrenRule`](#behaviortreechildrenrule)
 
 
 ## ContainmentAcyclicRule
@@ -1333,8 +1335,8 @@ constraint def PerformsPerformerKindRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`PerformsPerformerKindRule`](ontology_invariants.md#performsperformerkindrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`PerformsPerformerKindRule`](ontology_invariants.md#performsperformerkindrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`PerformsPerformerKindRule`](ontology_invariants.md#performsperformerkindrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A performer is an operational entity, an actor, or a system action — a part or a behaviour. The end's own documentation said 'or system action' while its MemoPart type forbade one."` | [`PerformsPerformerKindRule`](ontology_invariants.md#performsperformerkindrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"sourcesOf(performs)->forAll(conformsTo(MemoPart) or construct == 'action' or construct == 'verification')"` | [`PerformsPerformerKindRule`](ontology_invariants.md#performsperformerkindrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"What performs a function is what carries it out: a component, an actor, or an action made of it. A state, a behavior tree and a tree node only say when it runs, which is InvokesFunction: write &#96;entry&#96;, &#96;do&#96; or &#96;exit&#96; in the state, or connect the tree leaf to the function."` | [`PerformsPerformerKindRule`](ontology_invariants.md#performsperformerkindrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"sourcesOf(performs)->forAll(conformsTo(MemoPart) or (construct == 'action' and not(conformsTo(BehaviorTree) or conformsTo(BehaviorTreeNode))) or construct == 'verification')"` | [`PerformsPerformerKindRule`](ontology_invariants.md#performsperformerkindrule) |
 
 ### Inherited MEMO features
 
@@ -3697,6 +3699,87 @@ constraint def InLayerMemberKindRule :> MemoConsistencyRule
 
 
 
+## InvokesFunctionSourceRule
+
+Constraint that checks invokes function source rule.
+
+
+
+```sysml
+constraint def InvokesFunctionSourceRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`InvokesFunctionSourceRule`](ontology_invariants.md#invokesfunctionsourcerule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`InvokesFunctionSourceRule`](ontology_invariants.md#invokesfunctionsourcerule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`InvokesFunctionSourceRule`](ontology_invariants.md#invokesfunctionsourcerule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`InvokesFunctionSourceRule`](ontology_invariants.md#invokesfunctionsourcerule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`InvokesFunctionSourceRule`](ontology_invariants.md#invokesfunctionsourcerule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A function is invoked by a state, or by an action or condition node of a behavior tree. A component does not invoke its function, it performs it, and a control or decorator node only decides which of its children runs."` | [`InvokesFunctionSourceRule`](ontology_invariants.md#invokesfunctionsourcerule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"sourcesOf(invokesFunction)->forAll(construct == 'state' or conformsTo(BehaviorTreeActionNode) or conformsTo(BehaviorTreeConditionNode))"` | [`InvokesFunctionSourceRule`](ontology_invariants.md#invokesfunctionsourcerule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## BehaviorTreeChildrenRule
+
+`downstream` reaches every level below, so the nodes directly inside are the ones `composes` joins to the subject that have it above them.
+
+
+
+```sysml
+constraint def BehaviorTreeChildrenRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`BehaviorTreeChildrenRule`](ontology_invariants.md#behaviortreechildrenrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`BehaviorTreeChildrenRule`](ontology_invariants.md#behaviortreechildrenrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`BehaviorTreeChildrenRule`](ontology_invariants.md#behaviortreechildrenrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"MemoAction"` | [`BehaviorTreeChildrenRule`](ontology_invariants.md#behaviortreechildrenrule) |
+| `subjectCondition` | attribute | `inferred by SysML` | `1` | `"isDefinition != 'true' and (conformsTo(BehaviorTree) or conformsTo(BehaviorTreeNode))"` | [`BehaviorTreeChildrenRule`](ontology_invariants.md#behaviortreechildrenrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`BehaviorTreeChildrenRule`](ontology_invariants.md#behaviortreechildrenrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A behavior tree has one root node, a control node has one child or more, and a decorator has exactly one. An action, a condition and a subtree node have none."` | [`BehaviorTreeChildrenRule`](ontology_invariants.md#behaviortreechildrenrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"(conformsTo(BehaviorTreeControlNode) and downstream(composes)->exists(conformsTo(BehaviorTreeNode))) or ((conformsTo(BehaviorTree) or conformsTo(BehaviorTreeDecoratorNode)) and composes->select(conformsTo(BehaviorTreeNode) and upstream(composes)->exists(id == subject.id))->size() == 1) or ((conformsTo(BehaviorTreeActionNode) or conformsTo(BehaviorTreeConditionNode) or conformsTo(BehaviorTreeSubTree)) and not(downstream(composes)->exists(conformsTo(BehaviorTreeNode))))"` | [`BehaviorTreeChildrenRule`](ontology_invariants.md#behaviortreechildrenrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
 ## Package and source details
 
 Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontology`.
@@ -4231,8 +4314,8 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "Model";
             attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "A performer is an operational entity, an actor, or a system action — a part or a behaviour. The end's own documentation said 'or system action' while its MemoPart type forbade one.";
-            attribute predicateExpression = "sourcesOf(performs)->forAll(conformsTo(MemoPart) or construct == 'action' or construct == 'verification')";
+            attribute rationaleText = "What performs a function is what carries it out: a component, an actor, or an action made of it. A state, a behavior tree and a tree node only say when it runs, which is InvokesFunction: write `entry`, `do` or `exit` in the state, or connect the tree leaf to the function.";
+            attribute predicateExpression = "sourcesOf(performs)->forAll(conformsTo(MemoPart) or (construct == 'action' and not(conformsTo(BehaviorTree) or conformsTo(BehaviorTreeNode))) or construct == 'verification')";
             constraint { true }
         }
         constraint def BindsToInterfaceEndKindRule :> MemoConsistencyRule {
@@ -5080,6 +5163,33 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute severity = RuleSeverityKind::error;
             attribute rationaleText = "InLayer (SEI Layered Style) groups architectural components into a Layer without changing their containment tree: its source must be a LogicalComponent, SoftwareElement, or PhysicalElement.";
             attribute predicateExpression = "sourcesOf(inLayer)->forAll(conformsTo(LogicalComponent) or conformsTo(SoftwareElement) or conformsTo(PhysicalElement))";
+            constraint { true }
+        }
+
+        constraint def InvokesFunctionSourceRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-142"; }
+            attribute tailoring = RuleTailoringKind::invariant;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "Model";
+            attribute severity = RuleSeverityKind::error;
+            attribute rationaleText = "A function is invoked by a state, or by an action or condition node of a behavior tree. A component does not invoke its function, it performs it, and a control or decorator node only decides which of its children runs.";
+            attribute predicateExpression = "sourcesOf(invokesFunction)->forAll(construct == 'state' or conformsTo(BehaviorTreeActionNode) or conformsTo(BehaviorTreeConditionNode))";
+            constraint { true }
+        }
+
+        // `downstream` reaches every level below, so the nodes directly inside are the ones
+        // `composes` joins to the subject that have it above them.
+        constraint def BehaviorTreeChildrenRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-143"; }
+            attribute tailoring = RuleTailoringKind::invariant;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "MemoAction";
+            attribute subjectCondition = "isDefinition != 'true' and (conformsTo(BehaviorTree) or conformsTo(BehaviorTreeNode))";
+            attribute severity = RuleSeverityKind::error;
+            attribute rationaleText = "A behavior tree has one root node, a control node has one child or more, and a decorator has exactly one. An action, a condition and a subtree node have none.";
+            attribute predicateExpression = "(conformsTo(BehaviorTreeControlNode) and downstream(composes)->exists(conformsTo(BehaviorTreeNode))) or ((conformsTo(BehaviorTree) or conformsTo(BehaviorTreeDecoratorNode)) and composes->select(conformsTo(BehaviorTreeNode) and upstream(composes)->exists(id == subject.id))->size() == 1) or ((conformsTo(BehaviorTreeActionNode) or conformsTo(BehaviorTreeConditionNode) or conformsTo(BehaviorTreeSubTree)) and not(downstream(composes)->exists(conformsTo(BehaviorTreeNode))))";
             constraint { true }
         }
     }

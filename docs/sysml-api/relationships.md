@@ -34,7 +34,6 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 | --- | --- | --- |
 | [`FunctionalExchange`](architecture/functional/functions/memo_functions.md#functionalexchange) (abstract) | The abstract flow family carrying transfer kind, latency, staleness and integrity information. | `flow def` |
 | [`FunctionalTransfer`](architecture/functional/functions/memo_functions.md#functionaltransfer) | A concrete named flow connecting producing and consuming function parameters. | `flow def` |
-| [`InvokesFunction`](architecture/functional/behavior/memo_behavior.md#invokesfunction) | Typed relationship from `any element` to `MemoAction`. | `connection def` |
 
 
 ### Logical
@@ -46,6 +45,7 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 | [`AllowedToUse`](architecture/logical/structure/memo_logical_structure.md#allowedtouse) | SEI Layered Style dependency contract: elements in `upperLayer` are allowed to use services provided by `lowerLayer`. | `connection def` |
 | [`IndependentOf`](architecture/logical/structure/memo_logical_structure.md#independentof) | Claimed independence between channels (common-cause defense). | `connection def` |
 | [`InLayer`](architecture/logical/structure/memo_logical_structure.md#inlayer) | Typed relationship from `MemoPart` to `Layer`. | `connection def` |
+| [`InvokesFunction`](architecture/logical/behavior/memo_logical_behavior.md#invokesfunction) | From a state or a behavior tree leaf to the function it runs. A state writes it as SysML does, with the action it runs on entering, while active or on leaving, and MEMO reads that as this relation: state delivering : MemoState { entry fnPrimeLine; do fnDeliverDose; } SysML has… | `connection def` |
 | [`LogicalConnector`](architecture/logical/structure/memo_logical_structure.md#logicalconnector) | A typed logical connection between two components' ports. | `connection def` |
 | [`LogicalExchange`](architecture/logical/structure/memo_logical_structure.md#logicalexchange) (abstract) | The abstract logical transfer family. | `flow def` |
 | [`LogicalInterface`](architecture/logical/structure/memo_logical_structure.md#logicalinterface) | A logical interface contract between participating ports. | `interface def` |

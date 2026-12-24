@@ -53,6 +53,7 @@ SysML `constraint def` declarations in the base ontology and optional extensions
 | [`AllocatedToTargetKindRule`](rules/ontology/ontology_invariants.md#allocatedtotargetkindrule) | Constraint that checks allocated to target kind rule. | `constraint def` |
 | [`AlternateScenarioHasBaseRule`](rules/ontology/ontology_invariants.md#alternatescenariohasbaserule) | The predicate here named three features that do not exist — `variantKind`, `baseScenario`, `variationPoint` — so it could never fail, and a rule that cannot fail is coverage on paper only.… | `constraint def` |
 | [`AssetThreatLinkRule`](rules/closure/closure_rules.md#assetthreatlinkrule) | Constraint that checks asset threat link rule. | `constraint def` |
+| [`BehaviorTreeChildrenRule`](rules/ontology/ontology_invariants.md#behaviortreechildrenrule) | `downstream` reaches every level below, so the nodes directly inside are the ones `composes` joins to the subject that have it above them. | `constraint def` |
 | [`BenefitRiskWeighedRule`](rules/closure/closure_rules.md#benefitriskweighedrule) | Constraint that checks benefit risk weighed rule. | `constraint def` |
 | [`BindingEndsAgreeInDirectionRule`](rules/ontology/ontology_invariants.md#bindingendsagreeindirectionrule) | A port says `in` or `out` (or `inout`), and a `~` conjugates it. That is the only place direction is written. These two rules check the exchange against its ports, so a contradiction cannot be written.… | `constraint def` |
 | [`BindsToInterfaceEndKindRule`](rules/ontology/ontology_invariants.md#bindstointerfaceendkindrule) | Constraint that checks binds to interface end kind rule. | `constraint def` |
@@ -102,6 +103,7 @@ SysML `constraint def` declarations in the base ontology and optional extensions
 | [`InitialRiskMatrixRule`](rules/closure/closure_rules.md#initialriskmatrixrule) | Constraint that checks initial risk matrix rule. | `constraint def` |
 | [`InLayerMemberKindRule`](rules/ontology/ontology_invariants.md#inlayermemberkindrule) | Constraint that checks in layer member kind rule. | `constraint def` |
 | [`InternalSystemActivityPerformsAFunctionRule`](rules/ontology/ontology_invariants.md#internalsystemactivityperformsafunctionrule) | Constraint that checks internal system activity performs afunction rule. | `constraint def` |
+| [`InvokesFunctionSourceRule`](rules/ontology/ontology_invariants.md#invokesfunctionsourcerule) | Constraint that checks invokes function source rule. | `constraint def` |
 | [`LevelOneScenarioCarriesNoLikelihoodRule`](rules/ontology/ontology_invariants.md#levelonescenariocarriesnolikelihoodrule) | Constraint that checks level one scenario carries no likelihood rule. | `constraint def` |
 | [`LevelOneStepCarriesNoSuccessProbabilityRule`](rules/ontology/ontology_invariants.md#levelonestepcarriesnosuccessprobabilityrule) | Constraint that checks level one step carries no success probability rule. | `constraint def` |
 | [`LevelOneWorkflowCarriesNoCostRule`](rules/ontology/ontology_invariants.md#leveloneworkflowcarriesnocostrule) | Constraint that checks level one workflow carries no cost rule. | `constraint def` |

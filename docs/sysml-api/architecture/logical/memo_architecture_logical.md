@@ -21,6 +21,7 @@ Public namespace: `memo::architecture::logical`. Declared packages: `memo_archit
 
     | Visibility | Target |
     | --- | --- |
+    | public | `memo_architecture_logical_behavior::*` |
     | public | `memo_architecture_logical_structure::*` |
 
 ??? code "architecture/logical/memo_architecture_logical.sysml"
@@ -36,6 +37,7 @@ Public namespace: `memo::architecture::logical`. Declared packages: `memo_archit
     // to exactly the packages in the namespace, so a package added to the layer is
     // selected with it.
     package memo_architecture_logical {
+        public import memo_architecture_logical_behavior::*;
         public import memo_architecture_logical_structure::*;
     }
 

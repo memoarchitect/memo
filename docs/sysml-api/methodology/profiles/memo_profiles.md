@@ -222,16 +222,16 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
         part layerFunctional : MethodLayer {
             attribute :>> workbench = "functional";
             ref :>> workTasks = (taskFunctionalTree, taskFunctionalFlows, taskFunctionRealization);
-            attribute :>> elementKinds = ("StateMachine", "ModeConfiguration", "BehaviorTree", "BehaviorTreeNode", "BehaviorTreeControlNode", "BehaviorTreeDecoratorNode", "BehaviorTreeActionNode", "BehaviorTreeConditionNode", "BehaviorTreeSubTree", "BehaviorProperty", "Contract", "TimingConstraint", "MemoFunction", "SystemFunction", "ComponentFunction", "FunctionalExchange", "FunctionalTransfer", "FunctionalFlow", "FunctionalScenario", "FunctionalStep");
+            attribute :>> elementKinds = ("BehaviorProperty", "Contract", "TimingConstraint", "MemoFunction", "SystemFunction", "ComponentFunction", "FunctionalExchange", "FunctionalTransfer", "FunctionalFlow", "FunctionalScenario", "FunctionalStep");
             @MemoIdentity { :>> providedId = "ROW-ARC-2"; :>> label = "Functional"; }
             doc /* What the system has to accomplish. */
             attribute :>> axis = MethodAxisKind::architecture;
             attribute :>> stages = (WorkflowStageKind::functional);
-            ref :>> layerViewpoints = (vpFunctionalArchitecture, vpFunctionalFlow, vpStateMode, functionalViewpoint);
+            ref :>> layerViewpoints = (vpFunctionalArchitecture, vpFunctionalFlow, functionalViewpoint);
         }
         part layerLogical : MethodLayer {
             attribute :>> workbench = "architecture";
-            attribute :>> elementKinds = ("DesignDecision", "ComponentFunction", "SystemOfSystems", "System", "VirtualSystem", "Subsystem", "LogicalComponent", "ComponentContainer", "Layer", "LogicalPort", "LogicalInterface", "LogicalExchangeItem", "LogicalExchange", "LogicalTransfer", "IsolationBoundary", "FaultContainmentRegion");
+            attribute :>> elementKinds = ("DesignDecision", "ComponentFunction", "StateMachine", "ModeConfiguration", "BehaviorTree", "BehaviorTreeNode", "BehaviorTreeControlNode", "BehaviorTreeDecoratorNode", "BehaviorTreeActionNode", "BehaviorTreeConditionNode", "BehaviorTreeSubTree", "SystemOfSystems", "System", "VirtualSystem", "Subsystem", "LogicalComponent", "ComponentContainer", "Layer", "LogicalPort", "LogicalInterface", "LogicalExchangeItem", "LogicalExchange", "LogicalTransfer", "IsolationBoundary", "FaultContainmentRegion");
             @MemoIdentity { :>> providedId = "ROW-ARC-3"; :>> label = "Logical"; }
             doc /* How the system will work. */
             attribute :>> axis = MethodAxisKind::architecture;

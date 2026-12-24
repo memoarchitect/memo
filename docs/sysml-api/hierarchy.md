@@ -113,11 +113,11 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Architecture: Functional | [`BehaviorTreeActionNode`](architecture/functional/behavior/memo_behavior.md#behaviortreeactionnode) |
-| Architecture: Functional | [`BehaviorTreeConditionNode`](architecture/functional/behavior/memo_behavior.md#behaviortreeconditionnode) |
-| Architecture: Functional | [`BehaviorTreeControlNode`](architecture/functional/behavior/memo_behavior.md#behaviortreecontrolnode) |
-| Architecture: Functional | [`BehaviorTreeDecoratorNode`](architecture/functional/behavior/memo_behavior.md#behaviortreedecoratornode) |
-| Architecture: Functional | [`BehaviorTreeSubTree`](architecture/functional/behavior/memo_behavior.md#behaviortreesubtree) |
+| Architecture: Logical | [`BehaviorTreeActionNode`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreeactionnode) |
+| Architecture: Logical | [`BehaviorTreeConditionNode`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreeconditionnode) |
+| Architecture: Logical | [`BehaviorTreeControlNode`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreecontrolnode) |
+| Architecture: Logical | [`BehaviorTreeDecoratorNode`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreedecoratornode) |
+| Architecture: Logical | [`BehaviorTreeSubTree`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreesubtree) |
 
 ## ClinicalInsight
 
@@ -269,12 +269,12 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | --- | --- |
 | Architecture: Operational | [`Scenario`](architecture/operational/scenarios/memo_scenarios.md#scenario) (abstract) |
 | Architecture: Operational | [`ScenarioStep`](architecture/operational/activities/memo_activities.md#scenariostep) (abstract) |
-| Architecture: Functional | [`BehaviorTree`](architecture/functional/behavior/memo_behavior.md#behaviortree) |
-| Architecture: Functional | [`BehaviorTreeNode`](architecture/functional/behavior/memo_behavior.md#behaviortreenode) (abstract) |
 | Architecture: Functional | [`FunctionalFlow`](architecture/functional/functions/memo_functions.md#functionalflow) |
 | Architecture: Functional | [`FunctionalScenario`](architecture/functional/functions/memo_functions.md#functionalscenario) |
 | Architecture: Functional | [`FunctionalStep`](architecture/functional/functions/memo_functions.md#functionalstep) |
 | Architecture: Functional | [`MemoFunction`](architecture/functional/functions/memo_functions.md#memofunction) (abstract) |
+| Architecture: Logical | [`BehaviorTree`](architecture/logical/behavior/memo_logical_behavior.md#behaviortree) |
+| Architecture: Logical | [`BehaviorTreeNode`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreenode) (abstract) |
 | Architecture: Implementation | [`InteractionFlow`](architecture/implementation/ui/memo_ui.md#interactionflow) |
 | Assurance: Cybersecurity | [`PostmarketProcess`](assurance/cybersecurity/memo_cybersecurity.md#postmarketprocess) |
 | Assurance: Verification and validation | [`TestStep`](assurance/verification_validation/memo_assurance.md#teststep) |
@@ -326,6 +326,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`AllocatedToTargetKindRule`](rules/ontology/ontology_invariants.md#allocatedtotargetkindrule) |
 | Foundations: Rules | [`AlternateScenarioHasBaseRule`](rules/ontology/ontology_invariants.md#alternatescenariohasbaserule) |
 | Foundations: Rules | [`AssetThreatLinkRule`](rules/closure/closure_rules.md#assetthreatlinkrule) |
+| Foundations: Rules | [`BehaviorTreeChildrenRule`](rules/ontology/ontology_invariants.md#behaviortreechildrenrule) |
 | Foundations: Rules | [`BenefitRiskWeighedRule`](rules/closure/closure_rules.md#benefitriskweighedrule) |
 | Foundations: Rules | [`BindingEndsAgreeInDirectionRule`](rules/ontology/ontology_invariants.md#bindingendsagreeindirectionrule) |
 | Foundations: Rules | [`BindsToInterfaceEndKindRule`](rules/ontology/ontology_invariants.md#bindstointerfaceendkindrule) |
@@ -375,6 +376,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`InitialRiskMatrixRule`](rules/closure/closure_rules.md#initialriskmatrixrule) |
 | Foundations: Rules | [`InLayerMemberKindRule`](rules/ontology/ontology_invariants.md#inlayermemberkindrule) |
 | Foundations: Rules | [`InternalSystemActivityPerformsAFunctionRule`](rules/ontology/ontology_invariants.md#internalsystemactivityperformsafunctionrule) |
+| Foundations: Rules | [`InvokesFunctionSourceRule`](rules/ontology/ontology_invariants.md#invokesfunctionsourcerule) |
 | Foundations: Rules | [`LevelOneScenarioCarriesNoLikelihoodRule`](rules/ontology/ontology_invariants.md#levelonescenariocarriesnolikelihoodrule) |
 | Foundations: Rules | [`LevelOneStepCarriesNoSuccessProbabilityRule`](rules/ontology/ontology_invariants.md#levelonestepcarriesnosuccessprobabilityrule) |
 | Foundations: Rules | [`LevelOneWorkflowCarriesNoCostRule`](rules/ontology/ontology_invariants.md#leveloneworkflowcarriesnocostrule) |
@@ -614,12 +616,12 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Operational | [`UseContext`](architecture/operational/context/use_context/memo_use_context.md#usecontext) |
 | Architecture: Operational | [`UseEnvironment`](architecture/operational/context/use_context/memo_use_context.md#useenvironment) |
 | Architecture: Operational | [`Workflow`](architecture/operational/workflows/memo_workflows.md#workflow) (abstract) |
-| Architecture: Functional | [`ModeConfiguration`](architecture/functional/behavior/memo_behavior.md#modeconfiguration) |
 | Architecture: Logical | [`ComponentContainer`](architecture/logical/structure/memo_logical_structure.md#componentcontainer) |
 | Architecture: Logical | [`FaultContainmentRegion`](architecture/logical/structure/memo_logical_structure.md#faultcontainmentregion) |
 | Architecture: Logical | [`IsolationBoundary`](architecture/logical/structure/memo_logical_structure.md#isolationboundary) |
 | Architecture: Logical | [`Layer`](architecture/logical/structure/memo_logical_structure.md#layer) |
 | Architecture: Logical | [`LogicalComponent`](architecture/logical/structure/memo_logical_structure.md#logicalcomponent) |
+| Architecture: Logical | [`ModeConfiguration`](architecture/logical/behavior/memo_logical_behavior.md#modeconfiguration) |
 | Architecture: Implementation | [`Algorithm`](architecture/implementation/software/structure/memo_software_structure.md#algorithm) |
 | Architecture: Implementation | [`ConfigurationArtifact`](architecture/implementation/software/structure/memo_software_structure.md#configurationartifact) |
 | Architecture: Implementation | [`DataModel`](architecture/implementation/software/structure/memo_software_structure.md#datamodel) |
@@ -746,10 +748,10 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Operational | [`RequiresCapability`](architecture/operational/structure/memo_operational.md#requirescapability) |
 | Architecture: Operational | [`SituatedIn`](architecture/operational/context/use_context/memo_use_context.md#situatedin) |
 | Architecture: Operational | [`Uses`](architecture/operational/workflows/memo_workflows.md#uses) |
-| Architecture: Functional | [`InvokesFunction`](architecture/functional/behavior/memo_behavior.md#invokesfunction) |
 | Architecture: Logical | [`AllowedToUse`](architecture/logical/structure/memo_logical_structure.md#allowedtouse) |
 | Architecture: Logical | [`IndependentOf`](architecture/logical/structure/memo_logical_structure.md#independentof) |
 | Architecture: Logical | [`InLayer`](architecture/logical/structure/memo_logical_structure.md#inlayer) |
+| Architecture: Logical | [`InvokesFunction`](architecture/logical/behavior/memo_logical_behavior.md#invokesfunction) |
 | Architecture: Logical | [`LogicalConnector`](architecture/logical/structure/memo_logical_structure.md#logicalconnector) |
 | Architecture: Implementation | [`CapturesScreen`](architecture/implementation/ui/memo_ui.md#capturesscreen) |
 | Architecture: Implementation | [`ControlImplementedBy`](architecture/implementation/ui/memo_ui.md#controlimplementedby) |
@@ -879,7 +881,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Architecture: Functional | [`StateMachine`](architecture/functional/behavior/memo_behavior.md#statemachine) |
+| Architecture: Logical | [`StateMachine`](architecture/logical/behavior/memo_logical_behavior.md#statemachine) |
 | Middleware: ROS 2 | [`RosActionExecution`](middleware/ros/memo_middleware_ros.md#rosactionexecution) (abstract) |
 
 ## MemoTreeView
@@ -1194,10 +1196,10 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Operational | [`RequiresCapabilityMetadata`](architecture/operational/structure/memo_operational.md#requirescapabilitymetadata) |
 | Architecture: Operational | [`SituatedInMetadata`](architecture/operational/context/use_context/memo_use_context.md#situatedinmetadata) |
 | Architecture: Operational | [`UsesMetadata`](architecture/operational/workflows/memo_workflows.md#usesmetadata) |
-| Architecture: Functional | [`InvokesFunctionMetadata`](architecture/functional/behavior/memo_behavior.md#invokesfunctionmetadata) |
 | Architecture: Logical | [`AllowedToUseMetadata`](architecture/logical/structure/memo_logical_structure.md#allowedtousemetadata) |
 | Architecture: Logical | [`IndependentOfMetadata`](architecture/logical/structure/memo_logical_structure.md#independentofmetadata) |
 | Architecture: Logical | [`InLayerMetadata`](architecture/logical/structure/memo_logical_structure.md#inlayermetadata) |
+| Architecture: Logical | [`InvokesFunctionMetadata`](architecture/logical/behavior/memo_logical_behavior.md#invokesfunctionmetadata) |
 | Architecture: Logical | [`LogicalConnectorMetadata`](architecture/logical/structure/memo_logical_structure.md#logicalconnectormetadata) |
 | Architecture: Implementation | [`CapturesScreenMetadata`](architecture/implementation/ui/memo_ui.md#capturesscreenmetadata) |
 | Architecture: Implementation | [`ControlImplementedByMetadata`](architecture/implementation/ui/memo_ui.md#controlimplementedbymetadata) |

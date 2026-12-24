@@ -34,8 +34,6 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | Definition | Description | SysML kind |
 | --- | --- | --- |
 | [`FunctionalRoot`](architecture/functional/functions/memo_functions.md#functionalroot) | Metadata marking the dependency from a system to its top-level system function. | `metadata def` |
-| [`InvokesFunctionMetadata`](architecture/functional/behavior/memo_behavior.md#invokesfunctionmetadata) | Invokes function metadata definition specializing `SemanticMetadata`. | `metadata def` |
-| [`TransitionRecord`](architecture/functional/behavior/memo_behavior.md#transitionrecord) | Metadata recording an identifier and descriptive trigger, guard and effect information for a transition. | `metadata def` |
 
 
 ### Logical
@@ -48,7 +46,9 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | [`GroupedIn`](architecture/logical/structure/memo_logical_structure.md#groupedin) | `#GroupedIn dependency from <component> to <container>;` Associates a component with a ComponentContainer that groups it and exposes container-level interfaces, separate from parent-child composition (`Composes`). | `metadata def` |
 | [`IndependentOfMetadata`](architecture/logical/structure/memo_logical_structure.md#independentofmetadata) | Independent of metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`InLayerMetadata`](architecture/logical/structure/memo_logical_structure.md#inlayermetadata) | In layer metadata definition specializing `SemanticMetadata`. | `metadata def` |
+| [`InvokesFunctionMetadata`](architecture/logical/behavior/memo_logical_behavior.md#invokesfunctionmetadata) | Invokes function metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`LogicalConnectorMetadata`](architecture/logical/structure/memo_logical_structure.md#logicalconnectormetadata) | Logical connector metadata definition specializing `SemanticMetadata`. | `metadata def` |
+| [`TransitionRecord`](architecture/logical/behavior/memo_logical_behavior.md#transitionrecord) | Metadata recording an identifier and descriptive trigger, guard and effect information for a transition. | `metadata def` |
 
 
 ### Implementation

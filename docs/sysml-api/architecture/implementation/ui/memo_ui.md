@@ -1044,9 +1044,8 @@ Public namespace: `memo::architecture::implementation::ui`. Declared packages: `
     ```sysml
     // User interface and interaction. A small semantic hierarchy: concrete widget
     // forms (button, knob, chart …) are enum classifications, not classes. UI state
-    // is distinct from system state (memo_architecture_functional_behavior) and
-    // from device modes (memo_architecture_logical_structure::LogicalMode). UI is
-    // an implementation concern (rendered UI is software; physical controls are
+    // is distinct from the states and modes of a logical component
+    // (memo_architecture_logical_behavior). UI is an implementation concern (rendered UI is software; physical controls are
     // hardware), so it lives in the implementation layer, not operational.
     package memo_architecture_implementation_ui {
         private import Metaobjects::SemanticMetadata;

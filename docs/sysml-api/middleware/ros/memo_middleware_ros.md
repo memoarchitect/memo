@@ -1256,7 +1256,6 @@ Public namespace: `memo::middleware::ros`. Declared packages: `memo_middleware_r
     | private | `ScalarValues::*` |
     | private | `memo_core_common::*` |
     | private | `memo_core_enumerations::*` |
-    | private | `memo_architecture_functional_behavior::*` |
     | private | `memo_architecture_implementation_software_interfaces::*` |
     | private | `memo_architecture_implementation_software_structure::*` |
     | private | `memo_architecture_implementation_software_runtime::*` |
@@ -1284,7 +1283,6 @@ Public namespace: `memo::middleware::ros`. Declared packages: `memo_middleware_r
 
         private import memo_core_common::*;
         private import memo_core_enumerations::*;
-        private import memo_architecture_functional_behavior::*;
         private import memo_architecture_implementation_software_interfaces::*;
         private import memo_architecture_implementation_software_structure::*;
         private import memo_architecture_implementation_software_runtime::*;

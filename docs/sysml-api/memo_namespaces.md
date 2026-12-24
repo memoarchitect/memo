@@ -47,6 +47,7 @@ Public namespace: `memo`. Declared packages: `memo`, `memo_namespace_activities`
     | public | `memo_architecture_functional_functions::*` |
     | public | `memo_architecture_logical_structure::*` |
     | public | `memo_architecture_functional_behavior::*` |
+    | public | `memo_architecture_logical_behavior::*` |
     | public | `memo_architecture_implementation_software_structure::*` |
     | public | `memo_architecture_implementation_software_runtime::*` |
     | public | `memo_architecture_implementation_software_interfaces::*` |
@@ -152,6 +153,7 @@ Public namespace: `memo`. Declared packages: `memo`, `memo_namespace_activities`
     | public | `memo_assurance_safety_risk_analysis::*` |
     | public | `memo_assurance_verification_validation::*` |
     | public | `memo_architecture_functional_behavior::*` |
+    | public | `memo_architecture_logical_behavior::*` |
     | public | `memo_architecture_functional_constraints::*` |
     | public | `memo_assurance_cybersecurity::*` |
     | public | `memo_architecture_decisions::*` |
@@ -286,6 +288,7 @@ Public namespace: `memo`. Declared packages: `memo`, `memo_namespace_activities`
         public import memo_architecture_functional_functions::*;
         public import memo_architecture_logical_structure::*;
         public import memo_architecture_functional_behavior::*;
+        public import memo_architecture_logical_behavior::*;
         public import memo_architecture_implementation_software_structure::*;
         public import memo_architecture_implementation_software_runtime::*;
         public import memo_architecture_implementation_software_interfaces::*;
@@ -608,6 +611,7 @@ Public namespace: `memo`. Declared packages: `memo`, `memo_namespace_activities`
 
     package memo_namespace_architecture_behavior {
         public import memo_architecture_functional_behavior::*;
+        public import memo_architecture_logical_behavior::*;
     }
 
     package memo_namespace_architecture_constraints {
