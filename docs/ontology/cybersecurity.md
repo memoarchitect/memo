@@ -51,11 +51,11 @@ An `AttackSurfaceExclusion` dismisses it: `excludedElement` names one port or se
 
 ### Hand the assessment to another tool
 
-MEMO Architect writes the units, links, information and controls of a scope as CSV tables, from the attack surface view of its Cybersecurity page. The tables are a draft based on SPECTRA 1.0 beta 1, and make no claim of conformance. What the model does not state is left empty and listed with the export.
+MEMO Architect writes the units, links, information and controls of a scope as CSV tables, JSON or SysML, from its Cybersecurity page or from the command line. It also reads such tables back into a new SysML file. The files are a draft based on SPECTRA 1.0 beta 1, and make no claim of conformance. What the model does not state is left empty and listed with the export. [Mapping to SPECTRA](spectra-mapping.md) shows both commands and what fills each column.
 
 The data flows are the flows of the model itself. A native flow between two ports, or the item that an interface carries, says what moves and from where to where. The metadata definition `SpectraFlowAssertion` adds what the architecture does not say: how sensitive the data is, whether it is encrypted on the way, and whether the receiver checks who sent it. Write it on a flow, on an interface, or on the interface definition when every link of that type is the same. The flow's own fact counts first. A fact that nobody stated stays unknown; it is not read as no.
 
-What the format calls a kind or a value is data in this ontology: an `ExchangeTerm` in the rendering package names the format, the column, the MEMO kind and the word to write. Another word is another `ExchangeTerm`, not a change to the application.
+The mapping is data in this ontology, in the rendering package. An `ExchangeField` says what in MEMO fills a column, and an `ExchangeTerm` says which word stands for a kind or a value. Another word is another `ExchangeTerm`, not a change to the application.
 
 ## Distinguish the threat from the weakness
 
@@ -199,6 +199,8 @@ SPECTRA is an Object Management Group specification for describing, in a system 
 | Supplied software and its identifiers | `SBOMEntry`, with `cpe` |
 | Controls already in place | `CyberMitigation`, with its catalog reference and `protectedElement` |
 | Where the system can be reached | `AttackSurface`, and the entry points worked out from the ports |
+
+[Mapping to SPECTRA](spectra-mapping.md) gives the full mapping, column by column.
 
 The [cybersecurity API](../sysml-api/assurance/cybersecurity/memo_cybersecurity.md) gives exact properties, enum values and relationship ends. [Verification and validation](verification-validation.md) explains the distinction between an assessment plan and its execution evidence.
 

@@ -122,6 +122,7 @@ nav:
           - Requirements: ontology/requirements.md
           - Safety and risk: ontology/safety-risk.md
           - Cybersecurity: ontology/cybersecurity.md
+          - Mapping to SPECTRA: ontology/spectra-mapping.md
           - Human factors: ontology/human-factors.md
           - Verification and validation: ontology/verification-validation.md
       - Foundations:

@@ -98,6 +98,7 @@ See [State what a component does in each mode](../ontology/logical.md#state-what
 - A threat has one or more STRIDE categories in `threatCategory`. `cweReference` and `controlReference` accept several values.
 - `StoredInformation` names information that is kept and says if it is encrypted at rest. `informationDomain` says what kind of information an asset holds.
 - `SpectraFlowAssertion` states, on a flow or an interface of the model, the facts a SPECTRA exchange asks for about data flows. `SpectraComponentAssertion` does so for components. `CybersecurityAsset` gains `componentNature` and `trustZone`. They are based on SPECTRA 1.0 beta 1.
+- `ExchangeField` states which MEMO element fills each column of the SPECTRA tables. The export and the import of MEMO Architect both read it. See [Mapping to SPECTRA](../ontology/spectra-mapping.md).
 - `AttackSurfaceExclusion` records that an entry point is not a way in, with the reason.
 
 See the [Cybersecurity](../ontology/cybersecurity.md) layer.
