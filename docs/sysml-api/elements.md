@@ -459,6 +459,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`MemoActionFlowView`](viewpoints/definitions/memo_viewpoint_definitions.md#memoactionflowview) | Memo action flow view definition specializing `MemoActivityView`. | `view def` |
 | [`MemoActivityView`](viewpoints/definitions/memo_viewpoint_definitions.md#memoactivityview) | Memo activity view definition specializing `MemoDiagramView`. | `view def` |
 | [`MemoAllocationView`](viewpoints/definitions/memo_viewpoint_definitions.md#memoallocationview) | Memo allocation view definition specializing `MemoGridView`. | `view def` |
+| [`MemoBehaviorTreeView`](viewpoints/definitions/memo_viewpoint_definitions.md#memobehaviortreeview) | Memo behavior tree view definition specializing `MemoDiagramView`. | `view def` |
 | [`MemoBlockDefinitionView`](viewpoints/definitions/memo_viewpoint_definitions.md#memoblockdefinitionview) | Memo block definition view definition specializing `MemoTreeView`. | `view def` |
 | [`MemoBrowserView`](viewpoints/definitions/memo_viewpoint_definitions.md#memobrowserview) | Memo browser view definition specializing `MemoDiagramView`. | `view def` |
 | [`MemoClinicalEvidenceView`](viewpoints/clinical/views/clinical_evidence_view/clinical_evidence_view.md#memoclinicalevidenceview) | Memo clinical evidence view definition specializing `MemoDocumentView`. | `view def` |

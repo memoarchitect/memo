@@ -75,6 +75,7 @@ package diagram_samples {
     private import memo_examples_sysml_diagram_samples_samples_containment_view::greenhouse;
     private import memo_examples_sysml_diagram_samples_samples_containment_view::growingArea;
     private import memo_examples_sysml_diagram_samples_samples_nested_system_view::kiln;
+    private import memo_examples_sysml_diagram_samples_samples_behavior_tree_view::robotPlanner;
     private import memo_examples_sysml_diagram_samples_samples_parametric_view::leakGuard;
     private import memo_examples_sysml_diagram_samples_samples_activity_lanes_view::checker;
     private import memo_examples_sysml_diagram_samples_samples_activity_lanes_view::labelPrinter;
@@ -980,5 +981,19 @@ package diagram_samples {
         attribute depth = 3;
         @MemoIdentity { :>> shortDescription = "A captured screen with its regions drawn over it, and a button that opens another screen."; }
         ref :>> viewpointDefinition = uiLayoutViewpoint;
+    }
+
+    // ─── behavior tree ───────────────────────────────────────────────────────
+
+    view returnToDockBT : MemoBehaviorTreeView {
+        @MemoIdentity { :>> shortDescription = "A behavior tree that checks docking, retries driving home, and falls back to a subtree."; }
+        ref :>> subjectElement = robotPlanner.returnToDock;
+        ref :>> viewpointDefinition = logicalArchitectureViewpoint;
+    }
+
+    view callForHelpBT : MemoBehaviorTreeView {
+        @MemoIdentity { :>> shortDescription = "The subtree called when returning to the dock fails."; }
+        ref :>> subjectElement = robotPlanner.callForHelp;
+        ref :>> viewpointDefinition = logicalArchitectureViewpoint;
     }
 }

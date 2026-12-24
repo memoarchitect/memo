@@ -35,6 +35,7 @@ Viewpoints · [Read the guide](../../../reference/areas/viewpoints.md)
 - [`MemoThreatModelView`](#memothreatmodelview)
 - [`MemoSequenceView`](#memosequenceview)
 - [`MemoStateTransitionView`](#memostatetransitionview)
+- [`MemoBehaviorTreeView`](#memobehaviortreeview)
 - [`MemoGridView`](#memogridview)
 - [`MemoRequirementsTraceView`](#memorequirementstraceview)
 - [`MemoAllocationView`](#memoallocationview)
@@ -1650,6 +1651,69 @@ view def MemoStateTransitionView :> MemoDiagramView
 
 
 
+## MemoBehaviorTreeView
+
+Memo behavior tree view definition specializing `MemoDiagramView`.
+
+
+
+```sysml
+view def MemoBehaviorTreeView :> MemoDiagramView
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `view def` |
+| Abstract | No |
+| Specializes | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `diagramKind` | attribute | [`MemoDiagramKind`](../../core/enumerations/memo_enumerations.md#memodiagramkind) | `0..1` | `MemoDiagramKind::'tree'` | [`MemoBehaviorTreeView`](memo_viewpoint_definitions.md#memobehaviortreeview) |
+| `viewKind` | attribute | [`DiagramViewKind`](../../core/enumerations/memo_enumerations.md#diagramviewkind) | `1` | `DiagramViewKind::general` | [`MemoBehaviorTreeView`](memo_viewpoint_definitions.md#memobehaviortreeview) |
+| `presentationKind` | attribute | [`PresentationKind`](../../core/enumerations/memo_enumerations.md#presentationkind) | `*` | `PresentationKind::behaviorTree` | [`MemoBehaviorTreeView`](memo_viewpoint_definitions.md#memobehaviortreeview) |
+| `subjectElement` | ref action | [`MemoAction`](../../core/common/memo_common.md#memoaction) | `1` | — | [`MemoBehaviorTreeView`](memo_viewpoint_definitions.md#memobehaviortreeview) |
+
+### Inherited MEMO features
+
+??? info "Show 27 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `outputKind` | attribute | [`ViewOutputKind`](../../core/enumerations/memo_enumerations.md#viewoutputkind) | `*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `filterExpression` | attribute | `String` | `1` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `queryDescription` | attribute | `String` | `1` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `dataSourceDescription` | attribute | `String` | `1` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `autoPopulate` | attribute | `Boolean` | `1` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `viewpointDefinition` | ref | [`MemoViewpoint`](memo_viewpoint_definitions.md#memoviewpoint) | `1..*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `group` | attribute | `String` | `1` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `exposesElement` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `exposesRelationship` | ref | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) | `*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `selectionQuery` | part | [`ViewSelectionQuery`](memo_viewpoint_definitions.md#viewselectionquery) | `*` | — | [`MemoView`](memo_viewpoint_definitions.md#memoview) |
+    | `layoutHint` | attribute | `String` | `1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `styleHint` | attribute | `String` | `1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `legend` | ref | [`MemoLegend`](memo_viewpoint_definitions.md#memolegend) | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `portDisplay` | attribute | [`PortDisplayKind`](../../core/enumerations/memo_enumerations.md#portdisplaykind) | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `connectionDisplay` | attribute | [`ConnectionDisplayKind`](../../core/enumerations/memo_enumerations.md#connectiondisplaykind) | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `showPortText` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `showConnectionText` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+
+
+
 ## MemoGridView
 
 Memo grid view definition specializing `MemoDiagramView`.
@@ -2486,6 +2550,28 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
             @MemoIdentity { :>> label = "State Transition view"; }
             attribute :>> viewKind = DiagramViewKind::statetransition;
             attribute :>> presentationKind = PresentationKind::stateDiagram;
+        }
+
+        /**
+         * One behavior tree: its root at the top, the children of each node from
+         * left to right in the order they are ticked, and the functions its
+         * leaves invoke.
+         *
+         * The view states the tree. The drawing is worked out from the model each
+         * time, so the view exposes nothing else and keeps no layout.
+         */
+        view def MemoBehaviorTreeView :> MemoDiagramView {
+            @MemoIdentity { :>> label = "Behavior Tree view"; }
+            attribute :>> diagramKind = MemoDiagramKind::'tree';
+            attribute :>> viewKind = DiagramViewKind::general;
+            attribute :>> presentationKind = PresentationKind::behaviorTree;
+            /**
+             * The `BehaviorTree` the view draws. Every behavior tree view has
+             * exactly one: `ref :>> subjectElement = pump.recover;`. To draw a
+             * tree definition, expose that definition and nothing beside it
+             * (CR-ONT-151).
+             */
+            ref action :>> subjectElement : MemoAction[1];
         }
 
         view def MemoGridView :> MemoDiagramView {

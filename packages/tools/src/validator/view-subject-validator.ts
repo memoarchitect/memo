@@ -1,6 +1,6 @@
 /**
- * The block diagram rules (CR-ONT-147, CR-ONT-148, CR-ONT-150): an internal block, block definition or nested system
- * view is linked to one part.
+ * The rules on what a diagram is of. An internal block, block definition or nested system view is linked to one part
+ * (CR-ONT-147, CR-ONT-148, CR-ONT-150), and a behavior tree view to one tree (CR-ONT-151).
  *
  * Each rule is declared in the ontology with `evaluator = "views"`. Which diagrams it judges is its `appliesTo`
  * and how much a finding matters is its severity; only the predicate is computed here.
@@ -8,11 +8,11 @@
 import type { KindRegistry } from '../model/kind-registry.js';
 import type { MemoElement, MemoModel } from '../model/semantic.js';
 import { diagramNotation } from '../model/view-kinds.js';
-import { blockViewSubject } from '../model/view-subject.js';
+import { behaviorTreeSubject, blockViewSubject } from '../model/view-subject.js';
 import type { CompiledConstraint } from './constraint-eval.js';
 import type { Violation } from './types.js';
 
-const SUBJECT_RULES = new Set(['CR-ONT-147', 'CR-ONT-148', 'CR-ONT-150']);
+const SUBJECT_RULES = new Set(['CR-ONT-147', 'CR-ONT-148', 'CR-ONT-150', 'CR-ONT-151']);
 
 export function validateViewSubjects(model: MemoModel, rules: readonly CompiledConstraint[], kinds?: KindRegistry): Violation[] {
     const subjectRules = rules.filter(rule => SUBJECT_RULES.has(rule.id));
@@ -29,8 +29,10 @@ export function validateViewSubjects(model: MemoModel, rules: readonly CompiledC
         const notation = notationOf(view.kind, kinds);
         const rule = notation && subjectRules.find(entry => entry.appliesToKind === notation);
         if (!rule) continue;
-        const subject = blockViewSubject(view, model, kinds);
-        if ('problem' in subject) finding(rule, view, `Diagram "${view.name}" ${subject.problem}. Set subjectElement to the part it shows, or expose one part definition and nothing beside it.`);
+        const tree = notation === 'MemoBehaviorTreeView';
+        const subject = tree ? behaviorTreeSubject(view, model, kinds) : blockViewSubject(view, model, kinds);
+        const wanted = tree ? 'behavior tree' : 'part';
+        if ('problem' in subject) finding(rule, view, `Diagram "${view.name}" ${subject.problem}. Set subjectElement to the ${wanted} it shows, or expose one ${wanted} definition and nothing beside it.`);
     }
 
     return violations;

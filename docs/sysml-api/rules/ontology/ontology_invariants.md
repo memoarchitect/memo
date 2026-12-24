@@ -78,6 +78,7 @@ Rules · [Read the guide](../../../reference/areas/rules.md)
 - [`InternalBlockViewHasOnePartRule`](#internalblockviewhasonepartrule)
 - [`BlockDefinitionViewHasOnePartRule`](#blockdefinitionviewhasonepartrule)
 - [`NestedSystemViewHasOnePartRule`](#nestedsystemviewhasonepartrule)
+- [`BehaviorTreeViewHasOneTreeRule`](#behaviortreeviewhasonetreerule)
 - [`PartIsDeclaredOnceRule`](#partisdeclaredoncerule)
 - [`UseCaseSubjectIsAtALevelRule`](#usecasesubjectisatalevelrule)
 - [`LevelOneStepCarriesNoSuccessProbabilityRule`](#levelonestepcarriesnosuccessprobabilityrule)
@@ -2984,6 +2985,47 @@ constraint def NestedSystemViewHasOnePartRule :> MemoConsistencyRule
 
 
 
+## BehaviorTreeViewHasOneTreeRule
+
+Constraint that checks behavior tree view has one tree rule.
+
+
+
+```sysml
+constraint def BehaviorTreeViewHasOneTreeRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::methodology` | [`BehaviorTreeViewHasOneTreeRule`](ontology_invariants.md#behaviortreeviewhasonetreerule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`BehaviorTreeViewHasOneTreeRule`](ontology_invariants.md#behaviortreeviewhasonetreerule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`BehaviorTreeViewHasOneTreeRule`](ontology_invariants.md#behaviortreeviewhasonetreerule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"MemoBehaviorTreeView"` | [`BehaviorTreeViewHasOneTreeRule`](ontology_invariants.md#behaviortreeviewhasonetreerule) |
+| `evaluator` | attribute | `inferred by SysML` | `1` | `"views"` | [`BehaviorTreeViewHasOneTreeRule`](ontology_invariants.md#behaviortreeviewhasonetreerule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`BehaviorTreeViewHasOneTreeRule`](ontology_invariants.md#behaviortreeviewhasonetreerule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A behavior tree view draws one tree from its root. A view linked to no tree has no root to start from, so it draws nothing."` | [`BehaviorTreeViewHasOneTreeRule`](ontology_invariants.md#behaviortreeviewhasonetreerule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"linkedToOneBehaviorTree"` | [`BehaviorTreeViewHasOneTreeRule`](ontology_invariants.md#behaviortreeviewhasonetreerule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
 ## PartIsDeclaredOnceRule
 
 Two parts with one name and one type are the same part declared twice when they sit in the same whole, or when one of them sits in none.…
@@ -5254,6 +5296,19 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute severity = RuleSeverityKind::warning;
             attribute rationaleText = "A nested system view opens one system or part level by level. A view linked to no part has no top level to open, so it draws nothing.";
             attribute predicateExpression = "linkedToOnePart";
+            constraint { true }
+        }
+
+        constraint def BehaviorTreeViewHasOneTreeRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-151"; }
+            attribute tailoring = RuleTailoringKind::methodology;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "MemoBehaviorTreeView";
+            attribute evaluator = "views";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A behavior tree view draws one tree from its root. A view linked to no tree has no root to start from, so it draws nothing.";
+            attribute predicateExpression = "linkedToOneBehaviorTree";
             constraint { true }
         }
 

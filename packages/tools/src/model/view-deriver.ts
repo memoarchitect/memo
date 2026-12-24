@@ -20,7 +20,7 @@ import type { RelationshipDefinitionDTO } from './relationship-legality.js';
 import type { KindRegistry } from './kind-registry.js';
 import { type DiagramNotation, diagramNotation, DiagramKind, CONTEXT_VIEW, ContextSide, resolveViewKind, VIEW_KIND_SHORT_ID_PREFIX, type ViewKind } from './view-kinds.js';
 import { assignSequentialShortIds } from './short-id.js';
-import { blockViewSubject, nestedStructure } from './view-subject.js';
+import { drawnSubject, nestedStructure } from './view-subject.js';
 
 /** Kinds whose instances are treated as model-defined views. */
 function isViewElement(el: MemoElement, kindRegistry?: KindRegistry): boolean {
@@ -523,10 +523,9 @@ export function resolveViewElementIds(
     const ids = new Set(ownElementIds(view, model, kindRegistry));
     for (const inner of containedViews(view, model)) {
         for (const id of ownElementIds(inner, model, kindRegistry)) if (id !== view.id) ids.add(id);
-        // A nested system view states its part and exposes nothing.
-        if (diagramNotation(inner.kind, kindRegistry)?.diagramType !== 'nested') continue;
-        const subject = blockViewSubject(inner, model, kindRegistry);
-        if ('part' in subject) ids.add(subject.part.id);
+        // A view drawn from its subject states it and exposes nothing.
+        const subject = drawnSubject(inner, model, kindRegistry);
+        if (subject && 'part' in subject) ids.add(subject.part.id);
     }
     return [...ids];
 }
@@ -873,16 +872,16 @@ export function deriveModelViews(model: MemoModel, kindRegistry?: KindRegistry):
         const subject = attr('subjectElement');
         if (subject) properties.subjectElement = resolveViewReference(subject, model, el.package)?.id ?? subject;
         const notation = diagramNotation(el.kind, kindRegistry);
-        // A nested system view is drawn from its part and its structure alone, so both are resolved here for every canvas.
-        const nested = notation?.diagramType === 'nested' ? blockViewSubject(el, model, kindRegistry) : undefined;
-        const structure = nested && nestedStructure(el, kindRegistry);
-        if (nested && 'part' in nested) properties.subjectElement = nested.part.id;
+        // A nested system view and a behavior tree view are drawn from their subject alone, so it is resolved here for every canvas.
+        const drawn = drawnSubject(el, model, kindRegistry);
+        const structure = notation?.diagramType === 'nested' ? nestedStructure(el, kindRegistry) : undefined;
+        if (drawn && 'part' in drawn) properties.subjectElement = drawn.part.id;
         if (structure) properties.nestedStructure = structure;
         if (notation?.diagramKind === DiagramKind.Tree) properties.layoutHint ??= 'tree';
         if (notation?.diagramType === 'general') properties.layoutHint = 'graph';
         const viewKind = viewKindOf(el, kindRegistry);
-        const elementIds = nested ? ('part' in nested ? [nested.part.id] : []) : resolveViewElementIds(el, model, kindRegistry);
-        const own = new Set(nested ? elementIds : ownElementIds(el, model, kindRegistry));
+        const elementIds = drawn ? ('part' in drawn ? [drawn.part.id] : []) : resolveViewElementIds(el, model, kindRegistry);
+        const own = new Set(drawn ? elementIds : ownElementIds(el, model, kindRegistry));
         const contained = elementIds.filter(id => !own.has(id));
         const groups = groupsByView.get(el.id) ?? [];
         const matrix = readMatrixDefinition(el.attributes, groups);

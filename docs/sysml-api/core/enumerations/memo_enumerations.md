@@ -1680,7 +1680,7 @@ enum def MemoDiagramKind
 
 ## PresentationKind
 
-Controlled values for presentation: `blockDiagram`, `contextDiagram`, `internalDiagram`, `activityDiagram`, `stateDiagram`, `sequenceDiagram`, `riskTable`, `traceMatrix`, `narrativeSection`, `screenLayout`, `custom`.
+Controlled values for presentation: `blockDiagram`, `contextDiagram`, `internalDiagram`, `activityDiagram`, `stateDiagram`, `behaviorTree`, `sequenceDiagram`, `riskTable`, `traceMatrix`, `narrativeSection`, `screenLayout`, `custom`.
 
 
 
@@ -1701,6 +1701,7 @@ enum def PresentationKind
 - `internalDiagram`
 - `activityDiagram`
 - `stateDiagram`
+- `behaviorTree`
 - `sequenceDiagram`
 - `riskTable`
 - `traceMatrix`
@@ -3084,6 +3085,7 @@ Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enum
             enum internalDiagram;
             enum activityDiagram;
             enum stateDiagram;
+            enum behaviorTree;
             enum sequenceDiagram;
             enum riskTable;
             enum traceMatrix;

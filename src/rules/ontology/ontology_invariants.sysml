@@ -1162,6 +1162,19 @@ package memo_rules_ontology {
         constraint { true }
     }
 
+    constraint def BehaviorTreeViewHasOneTreeRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-151"; }
+        attribute tailoring = RuleTailoringKind::methodology;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "MemoBehaviorTreeView";
+        attribute evaluator = "views";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "A behavior tree view draws one tree from its root. A view linked to no tree has no root to start from, so it draws nothing.";
+        attribute predicateExpression = "linkedToOneBehaviorTree";
+        constraint { true }
+    }
+
     // ─── A part is declared once ─────────────────────────────────────────
     //
     // Two parts with one name and one type are the same part declared twice

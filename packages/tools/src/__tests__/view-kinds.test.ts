@@ -131,6 +131,17 @@ describe('KK-1: deriveModelViews view kinds', () => {
         expect(drawn.get('floating')?.properties?.subjectElement).toBeUndefined();
     });
 
+    it('derives a behavior tree view as the tree it names', () => {
+        const registry = new KindRegistry();
+        registry.registerViewDefinition('MemoBehaviorTreeView', {}, 'MemoDiagramView');
+        const model = modelOf(el('recover', 'BehaviorTree'), el('spin', 'SystemFunction'),
+            el('tree', 'MemoBehaviorTreeView', { subjectElement: 'recover' }), el('other', 'MemoBehaviorTreeView', { subjectElement: 'spin' }));
+        const drawn = new Map(deriveModelViews(model, registry).diagrams.map(d => [d.name, d]));
+
+        expect(drawn.get('tree')).toMatchObject({ diagramType: 'btree', viewKind: 'general', elementIds: ['TestViews::recover'], properties: { subjectElement: 'TestViews::recover' } });
+        expect(drawn.get('other')).toMatchObject({ diagramType: 'btree', elementIds: [] });
+    });
+
     it.runIf(compilerConfigured && examplesPresent)('derives the shipped UI screen-region views as geometry', async () => {
         const project = await compiledExample('ui-screen-regions');
         const diagrams = deriveModelViews(project.model, project.registries?.kindRegistry).diagrams;
