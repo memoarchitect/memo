@@ -72,6 +72,14 @@ empty: "No interfaces defined."
 
 ### 3.2 Communication Paths
 
+```memo-query
+kind: SpectraDataFlow
+display: table
+columns: name, dataClassification, protocol, encryptedInTransit, authenticated, crossesTrustBoundary, doc
+sort: name
+empty: "No SpectraDataFlow defined."
+```
+
 One row for each path between two assets, unused ones included:
 
 | From, to | Data, code or commands | Protocol, version, port or channel | Authentication | Encryption and integrity | What happens when the connection is lost |

@@ -3,7 +3,7 @@ id: psur
 title: Periodic Safety Update Report
 category: Cybersecurity & Post-Market
 standard: Regulation (EU) 2017/745
-clauses: ["Article 86", "Annex III §1.2", "MDCG 2022-21"]
+clauses: ["Article 86", "Regulation (EU) 2017/745 §Annex III §1.2"]
 required_for: ["CE", "MDR"]
 ---
 
@@ -30,6 +30,8 @@ State the conclusion first: _unchanged, or changed with the actions taken_.
 - **How the data is collected and the limits used** → *Post-Market Surveillance Plan* (`eu-mdr/pms-plan`).
 - **Clinical follow-up in detail** → *PMCF Evaluation Report* (`eu-mdr/pmcf-report`).
 - **The investigation of one event** → *Nonconformance and CAPA Record* (`iso-13485/capa-record`).
+
+> **Regulatory basis:** Regulation (EU) 2017/745, Article 86. The guidance MDCG 2022-21 describes the content and the format of the report.
 
 ---
 

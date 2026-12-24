@@ -3,7 +3,7 @@ id: cer
 title: Clinical Evaluation Report
 category: Reports & Studies
 standard: Regulation (EU) 2017/745
-clauses: ["Article 61", "Annex XIV Part A", "Annex II §6.1", "ISO 14971:2019 §8"]
+clauses: ["Article 61", "Annex XIV Part A", "Regulation (EU) 2017/745 §Annex II §6.1", "ISO 14971:2019 §8"]
 required_for: ["CE", "MDR"]
 ---
 

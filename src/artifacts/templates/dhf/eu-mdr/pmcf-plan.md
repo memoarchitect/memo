@@ -3,7 +3,7 @@ id: pmcf-plan
 title: Post-Market Clinical Follow-up Plan
 category: Reports & Studies
 standard: Regulation (EU) 2017/745
-clauses: ["Annex XIV Part B", "Article 61", "Annex III §1.1", "ISO 14971:2019 §10"]
+clauses: ["Annex XIV Part B", "Article 61", "Regulation (EU) 2017/745 §Annex III §1.1", "ISO 14971:2019 §10"]
 required_for: ["CE", "MDR"]
 ---
 

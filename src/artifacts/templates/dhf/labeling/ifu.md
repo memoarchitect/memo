@@ -3,7 +3,7 @@ id: ifu
 title: Instructions for Use
 category: Labeling & User Documentation
 standard: Regulation (EU) 2017/745
-clauses: ["Annex I §23.1", "Annex I §23.4", "21 CFR 801.5", "21 CFR 801.109", "IEC 60601-1:2005+AMD1:2012+AMD2:2020 §7.9.2", "ISO 20417:2026"]
+clauses: ["Regulation (EU) 2017/745 §Annex I §23.1", "Regulation (EU) 2017/745 §Annex I §23.4", "21 CFR Part 801 §801.5", "21 CFR Part 801 §801.109", "IEC 60601-1:2005+AMD1:2012+AMD2:2020 §7.9.2"]
 required_for: ["CE", "MDR", "FDA_510k"]
 ---
 
@@ -30,6 +30,8 @@ These Instructions for Use (IFU) tell the user of **{{project.product}}** what t
 - **A short aid at the point of use** → *Quick Reference Guide* (`labeling/quick-reference`).
 - **Training content and competence checks** → *Operator Training Plan* (`labeling/training-plan`).
 - **Evidence that users understand the instructions** → *Summative Evaluation* (`iec-62366/summative-eval`).
+
+> **Regulatory basis:** Regulation (EU) 2017/745, Annex I, section 23, and 21 CFR 801.5 and 801.109. ISO 20417:2026 covers the information that a manufacturer supplies.
 
 ### 1.3 Requirements This Document Must Meet
 

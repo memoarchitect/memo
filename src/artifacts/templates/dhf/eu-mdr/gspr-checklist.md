@@ -3,7 +3,7 @@ id: gspr-checklist
 title: General Safety and Performance Requirements Checklist
 category: Regulatory & Compliance
 standard: Regulation (EU) 2017/745
-clauses: ["Annex I", "Annex II §4", "Article 8", "Article 9"]
+clauses: ["Annex I", "Regulation (EU) 2017/745 §Annex II §4", "Article 8", "Article 9"]
 required_for: ["CE", "MDR"]
 ---
 

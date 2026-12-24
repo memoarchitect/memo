@@ -3,7 +3,7 @@ id: labeling-spec
 title: Labeling Specification and Symbols Checklist
 category: Labeling & User Documentation
 standard: 21 CFR Part 801
-clauses: ["801.15", "801.18", "801.20", "801.40", "801.45", "801.50", "801.109", "21 CFR Part 820 §820.45", "21 CFR 830.300", "Regulation (EU) 2017/745 §Annex I §23.2", "Regulation (EU) 2017/745 §Annex I §23.3", "ISO 15223-1:2021+A1:2025", "IEC 60601-1:2005+AMD1:2012+AMD2:2020 §7.2"]
+clauses: ["801.15", "801.18", "801.20", "801.40", "801.45", "801.50", "801.109", "21 CFR Part 820 §820.45", "Regulation (EU) 2017/745 §Annex I §23.2", "Regulation (EU) 2017/745 §Annex I §23.3", "IEC 60601-1:2005+AMD1:2012+AMD2:2020 §7.2"]
 required_for: ["FDA_510k", "CE", "MDR"]
 ---
 

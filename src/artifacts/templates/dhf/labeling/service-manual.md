@@ -3,7 +3,7 @@ id: service-manual
 title: Service and Maintenance Manual
 category: Labeling & User Documentation
 standard: IEC 60601-1:2005+AMD1:2012+AMD2:2020
-clauses: ["7.9.3", "Regulation (EU) 2017/745 §Annex I §23.4(k)", "ISO 13485:2016 §7.5.4", "21 CFR Part 820 §820.35(b)", "ISO 20417:2026"]
+clauses: ["7.9.3", "Regulation (EU) 2017/745 §Annex I §23.4(k)", "ISO 13485:2016 §7.5.4", "21 CFR Part 820 §820.35(b)"]
 required_for: ["CE", "MDR", "FDA_510k"]
 ---
 
@@ -29,6 +29,8 @@ This manual gives trained service staff what they need to install, check, mainta
 - **Drawings and design detail** → *Hardware Detailed Design* (`iec-60601/hw-detailed-design`).
 - **Results of one service visit** → the service record (Section 9 lists what it holds).
 - **Analysis of service data for safety signals** → the post-market surveillance records.
+
+> **Regulatory basis:** Regulation (EU) 2017/745, Annex I, section 23.4(k), and IEC 60601-1 §7.9.3 for the technical description. ISO 20417:2026 covers the information that a manufacturer supplies.
 
 ---
 

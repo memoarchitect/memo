@@ -3,7 +3,7 @@ id: change-record
 title: Design Change Record
 category: Project Management & Planning
 standard: 21 CFR Part 820
-clauses: ["820.10(c)", "ISO 13485:2016 §7.3.9", "21 CFR 807.81(a)(3)", "ISO 14971:2019 §10"]
+clauses: ["820.10(c)", "ISO 13485:2016 §7.3.9", "ISO 14971:2019 §10"]
 required_for: ["FDA_510k", "FDA_PMA"]
 ---
 

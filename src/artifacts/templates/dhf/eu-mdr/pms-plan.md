@@ -3,7 +3,7 @@ id: pms-plan
 title: Post-Market Surveillance Plan
 category: Cybersecurity & Post-Market
 standard: Regulation (EU) 2017/745
-clauses: ["Article 83", "Article 84", "Annex III §1.1", "Article 88", "ISO 13485:2016 §8.2.1", "ISO 14971:2019 §10", "ISO/TR 20416:2020"]
+clauses: ["Article 83", "Article 84", "Regulation (EU) 2017/745 §Annex III §1.1", "Article 88", "ISO 13485:2016 §8.2.1", "ISO 14971:2019 §10", "ISO/TR 20416:2020 §5", "ISO/TR 20416:2020 §6", "ISO/TR 20416:2020 §7"]
 required_for: ["CE", "MDR"]
 ---
 
