@@ -23,7 +23,6 @@ package memo_assurance_cybersecurity {
     part def CybersecurityAsset specializes MemoPart {
         @MemoIdentity { :>> label = "Cybersecurity asset"; }
         attribute assetKind : AssetKind;
-        attribute componentNature : SpectraComponentNatureKind[0..1];
         attribute confidentialityNeed : SecurityNeedKind;
         attribute integrityNeed : SecurityNeedKind;
         attribute availabilityNeed : SecurityNeedKind;
@@ -31,7 +30,6 @@ package memo_assurance_cybersecurity {
         attribute safetyRelevant : Boolean;
         attribute assetOwner : String;
         attribute classification : String;
-        attribute trustZone : String;
         attribute informationDomain : InformationDomainKind[0..1];
         // The architecture elements that store, process or are this asset.
         ref holder : MemoPart[0..*];
@@ -602,40 +600,11 @@ package memo_assurance_cybersecurity {
     }
 
     // ── Facts an assessment reads, based on SPECTRA 1.0 beta 1 ──────
-    enum def SpectraComponentNatureKind {
-        enum hardware;
-        enum software;
-        enum firmware;
-        enum sensor;
-        enum actuator;
-        enum communicationInterface;
-        enum networkMedium;
-        enum dataStore;
-        enum humanOperator;
-        enum externalSystem;
-        enum physicalEnclosure;
-        enum runtimeEnvironment;
-    }
-
     enum def SpectraDataClassificationKind {
         enum publicData;
         enum internalData;
         enum confidentialData;
         enum protectedHealthInformation;
-        enum safetyCriticalControl;
-        enum cryptographicKey;
-        enum auditLog;
-        enum firmwareImage;
-    }
-
-    metadata def SpectraComponentAssertion {
-        attribute componentNature : SpectraComponentNatureKind;
-        attribute isAsset : Boolean;
-        attribute confidentialityNeed : SecurityNeedKind;
-        attribute integrityNeed : SecurityNeedKind;
-        attribute availabilityNeed : SecurityNeedKind;
-        attribute trustZone : String;
-        attribute exposureSummary : String;
     }
 
     // What a security assessment has to know about information on the move,
@@ -652,8 +621,6 @@ package memo_assurance_cybersecurity {
         attribute dataClassification : SpectraDataClassificationKind[0..1];
         attribute encryptedInTransit : Boolean[0..1];
         attribute authenticated : Boolean[0..1];
-        attribute crossesTrustBoundary : Boolean[0..1];
-        attribute protocol : String[0..1];
     }
 
     connection def MonitorsSBOMEntry :> MemoRelationship {

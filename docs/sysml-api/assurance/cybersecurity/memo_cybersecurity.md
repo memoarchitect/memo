@@ -79,9 +79,7 @@ Cybersecurity · [Read the guide](../../../ontology/cybersecurity.md)
 - [`SupportsMitigationEffectivenessMetadata`](#supportsmitigationeffectivenessmetadata)
 - [`ConditionsCyberElement`](#conditionscyberelement)
 - [`ConditionsCyberElementMetadata`](#conditionscyberelementmetadata)
-- [`SpectraComponentNatureKind`](#spectracomponentnaturekind)
 - [`SpectraDataClassificationKind`](#spectradataclassificationkind)
-- [`SpectraComponentAssertion`](#spectracomponentassertion)
 - [`SpectraFlowAssertion`](#spectraflowassertion)
 - [`MonitorsSBOMEntry`](#monitorssbomentry)
 - [`MonitorsSBOMEntryMetadata`](#monitorssbomentrymetadata)
@@ -110,7 +108,6 @@ part def CybersecurityAsset specializes MemoPart
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `assetKind` | attribute | [`AssetKind`](../../core/enumerations/memo_enumerations.md#assetkind) | `1` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
-| `componentNature` | attribute | [`SpectraComponentNatureKind`](memo_cybersecurity.md#spectracomponentnaturekind) | `0..1` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
 | `confidentialityNeed` | attribute | [`SecurityNeedKind`](../../core/enumerations/memo_enumerations.md#securityneedkind) | `1` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
 | `integrityNeed` | attribute | [`SecurityNeedKind`](../../core/enumerations/memo_enumerations.md#securityneedkind) | `1` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
 | `availabilityNeed` | attribute | [`SecurityNeedKind`](../../core/enumerations/memo_enumerations.md#securityneedkind) | `1` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
@@ -118,7 +115,6 @@ part def CybersecurityAsset specializes MemoPart
 | `safetyRelevant` | attribute | `Boolean` | `1` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
 | `assetOwner` | attribute | `String` | `1` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
 | `classification` | attribute | `String` | `1` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
-| `trustZone` | attribute | `String` | `1` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
 | `informationDomain` | attribute | [`InformationDomainKind`](memo_cybersecurity.md#informationdomainkind) | `0..1` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
 | `holder` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `0..*` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
 | `protectedItem` | ref | [`MemoItem`](../../core/common/memo_common.md#memoitem) | `0..*` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
@@ -2738,44 +2734,9 @@ metadata def <conditionsCyberElement> ConditionsCyberElementMetadata :> Semantic
 
 
 
-## SpectraComponentNatureKind
-
-Controlled values for spectra component nature: `hardware`, `software`, `firmware`, `sensor`, `actuator`, `communicationInterface`, `networkMedium`, `dataStore`, `humanOperator`, `externalSystem`, `physicalEnclosure`, `runtimeEnvironment`.
-
-
-
-```sysml
-enum def SpectraComponentNatureKind
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `enum def` |
-| Abstract | No |
-| Specializes | — |
-
-### Allowed values
-
-- `hardware`
-- `software`
-- `firmware`
-- `sensor`
-- `actuator`
-- `communicationInterface`
-- `networkMedium`
-- `dataStore`
-- `humanOperator`
-- `externalSystem`
-- `physicalEnclosure`
-- `runtimeEnvironment`
-
-
-
-
-
 ## SpectraDataClassificationKind
 
-Controlled values for spectra data classification: `publicData`, `internalData`, `confidentialData`, `protectedHealthInformation`, `safetyCriticalControl`, `cryptographicKey`, `auditLog`, `firmwareImage`.
+Controlled values for spectra data classification: `publicData`, `internalData`, `confidentialData`, `protectedHealthInformation`.
 
 
 
@@ -2795,44 +2756,7 @@ enum def SpectraDataClassificationKind
 - `internalData`
 - `confidentialData`
 - `protectedHealthInformation`
-- `safetyCriticalControl`
-- `cryptographicKey`
-- `auditLog`
-- `firmwareImage`
 
-
-
-
-
-## SpectraComponentAssertion
-
-Spectra component assertion definition.
-
-
-
-```sysml
-metadata def SpectraComponentAssertion
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | — |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `componentNature` | attribute | [`SpectraComponentNatureKind`](memo_cybersecurity.md#spectracomponentnaturekind) | `1` | — | [`SpectraComponentAssertion`](memo_cybersecurity.md#spectracomponentassertion) |
-| `isAsset` | attribute | `Boolean` | `1` | — | [`SpectraComponentAssertion`](memo_cybersecurity.md#spectracomponentassertion) |
-| `confidentialityNeed` | attribute | [`SecurityNeedKind`](../../core/enumerations/memo_enumerations.md#securityneedkind) | `1` | — | [`SpectraComponentAssertion`](memo_cybersecurity.md#spectracomponentassertion) |
-| `integrityNeed` | attribute | [`SecurityNeedKind`](../../core/enumerations/memo_enumerations.md#securityneedkind) | `1` | — | [`SpectraComponentAssertion`](memo_cybersecurity.md#spectracomponentassertion) |
-| `availabilityNeed` | attribute | [`SecurityNeedKind`](../../core/enumerations/memo_enumerations.md#securityneedkind) | `1` | — | [`SpectraComponentAssertion`](memo_cybersecurity.md#spectracomponentassertion) |
-| `trustZone` | attribute | `String` | `1` | — | [`SpectraComponentAssertion`](memo_cybersecurity.md#spectracomponentassertion) |
-| `exposureSummary` | attribute | `String` | `1` | — | [`SpectraComponentAssertion`](memo_cybersecurity.md#spectracomponentassertion) |
 
 
 
@@ -2862,8 +2786,6 @@ metadata def SpectraFlowAssertion
 | `dataClassification` | attribute | [`SpectraDataClassificationKind`](memo_cybersecurity.md#spectradataclassificationkind) | `0..1` | — | [`SpectraFlowAssertion`](memo_cybersecurity.md#spectraflowassertion) |
 | `encryptedInTransit` | attribute | `Boolean` | `0..1` | — | [`SpectraFlowAssertion`](memo_cybersecurity.md#spectraflowassertion) |
 | `authenticated` | attribute | `Boolean` | `0..1` | — | [`SpectraFlowAssertion`](memo_cybersecurity.md#spectraflowassertion) |
-| `crossesTrustBoundary` | attribute | `Boolean` | `0..1` | — | [`SpectraFlowAssertion`](memo_cybersecurity.md#spectraflowassertion) |
-| `protocol` | attribute | `String` | `0..1` | — | [`SpectraFlowAssertion`](memo_cybersecurity.md#spectraflowassertion) |
 
 
 
@@ -2983,7 +2905,6 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
         part def CybersecurityAsset specializes MemoPart {
             @MemoIdentity { :>> label = "Cybersecurity asset"; }
             attribute assetKind : AssetKind;
-            attribute componentNature : SpectraComponentNatureKind[0..1];
             attribute confidentialityNeed : SecurityNeedKind;
             attribute integrityNeed : SecurityNeedKind;
             attribute availabilityNeed : SecurityNeedKind;
@@ -2991,7 +2912,6 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
             attribute safetyRelevant : Boolean;
             attribute assetOwner : String;
             attribute classification : String;
-            attribute trustZone : String;
             attribute informationDomain : InformationDomainKind[0..1];
             // The architecture elements that store, process or are this asset.
             ref holder : MemoPart[0..*];
@@ -3562,40 +3482,11 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
         }
 
         // ── Facts an assessment reads, based on SPECTRA 1.0 beta 1 ──────
-        enum def SpectraComponentNatureKind {
-            enum hardware;
-            enum software;
-            enum firmware;
-            enum sensor;
-            enum actuator;
-            enum communicationInterface;
-            enum networkMedium;
-            enum dataStore;
-            enum humanOperator;
-            enum externalSystem;
-            enum physicalEnclosure;
-            enum runtimeEnvironment;
-        }
-
         enum def SpectraDataClassificationKind {
             enum publicData;
             enum internalData;
             enum confidentialData;
             enum protectedHealthInformation;
-            enum safetyCriticalControl;
-            enum cryptographicKey;
-            enum auditLog;
-            enum firmwareImage;
-        }
-
-        metadata def SpectraComponentAssertion {
-            attribute componentNature : SpectraComponentNatureKind;
-            attribute isAsset : Boolean;
-            attribute confidentialityNeed : SecurityNeedKind;
-            attribute integrityNeed : SecurityNeedKind;
-            attribute availabilityNeed : SecurityNeedKind;
-            attribute trustZone : String;
-            attribute exposureSummary : String;
         }
 
         // What a security assessment has to know about information on the move,
@@ -3612,8 +3503,6 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
             attribute dataClassification : SpectraDataClassificationKind[0..1];
             attribute encryptedInTransit : Boolean[0..1];
             attribute authenticated : Boolean[0..1];
-            attribute crossesTrustBoundary : Boolean[0..1];
-            attribute protocol : String[0..1];
         }
 
         connection def MonitorsSBOMEntry :> MemoRelationship {
