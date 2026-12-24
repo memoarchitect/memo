@@ -190,6 +190,40 @@ The drawing is worked out from the model each time, so a part added to the syste
 without a change to the view, and there is no layout to save. Use `MemoInternalBlockView`
 for one level that you arrange by hand.
 
+### A view inside a bigger view
+
+Write a small view once and put it in a bigger one. The bigger view then shows what the small
+view shows, together with what it exposes itself:
+
+```sysml
+view firingControlIBD : MemoInternalBlockView {
+    expose kiln::firingControl::**;
+    ref :>> subjectElement = kiln.firingControl;
+    ref :>> viewpointDefinition = logicalArchitectureViewpoint;
+}
+
+view kilnIBD : MemoInternalBlockView {
+    expose kiln;
+    ref :>> subjectElement = kiln;
+    ref :>> viewpointDefinition = logicalArchitectureViewpoint;
+    ref view controlDetail :> firingControlIBD;
+}
+```
+
+There are two forms:
+
+| Form | Use |
+| --- | --- |
+| `ref view controlDetail :> firingControlIBD;` | reuse a view that is written elsewhere |
+| `view chamberDetail : MemoInternalBlockView { … }` in the body of the bigger view | write the small view where it is used |
+
+- Each view names its own part. The small view is also a view of its own in the view list. One
+  written inside another has the outer name in its id, such as `kilnIBD.chamberDetail`.
+- A small view can hold smaller views. A view that leads back to itself is read once.
+- When the bigger view selects relationships, the selection of the small view is added to it.
+- Only the content is shared. Each view keeps its own layout.
+- A nested system view shows its part alone, so a view inside one adds nothing.
+
 ### Migrating an existing diagram
 
 Replace the base `MemoDiagramView` declaration with the appropriate definition above.

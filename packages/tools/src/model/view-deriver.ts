@@ -43,9 +43,13 @@ function isRendererSampleView(el: MemoElement): boolean {
 
 /**
  * The id a view routes by and a saved layout keys on. It uses the view's SHORT name, not its qualified
- * path, because it is user-facing: the path would put the whole package chain in a URL.
+ * path, because it is user-facing: the path would put the whole package chain in a URL. A view declared inside
+ * another carries the outer one's name, since each may hold a view of the same name.
  */
 function diagramIdOf(el: MemoElement): string {
+    if (el.owner && !el.attributes['providedId'] && !el.attributes['id']) {
+        return (el.package && el.id.startsWith(`${el.package}::`) ? el.id.slice(el.package.length + 2) : el.id).replace(/::/g, '.');
+    }
     return isRendererSampleView(el)
         ? `diag-sample-${el.shortName ?? el.id}`
         : el.attributes['providedId'] || el.attributes['id'] || el.shortName || el.id;
@@ -400,15 +404,6 @@ function matchesMetaclass(element: MemoElement | undefined, metaclass: string): 
 }
 
 /**
- * Resolve the element ids a view selects.
- *
- * Membership comes from two declared sources, both owned by the model:
- *   1. `selectionQuery.includeElementKinds` (specializations included); when no
- *      kinds are given, `includeLayers` selects whole layers instead
- *   2. native `expose` members (see `resolveExposeIds`) — the sole source of
- *      explicit per-element membership since R10-S4 retired `IncludedIn`
- */
-/**
  * The element a view is the view OF.
  *
  * A wildcard `expose <pkg>::*` is scope — it says what MAY be drawn. A
@@ -509,11 +504,35 @@ function expandByDepth(
     }
 }
 
+/**
+ * Resolve the element ids a view selects.
+ *
+ * Membership comes from two declared sources, both owned by the model:
+ *   1. `selectionQuery.includeElementKinds` (specializations included); when no
+ *      kinds are given, `includeLayers` selects whole layers instead
+ *   2. native `expose` members (see `resolveExposeIds`) — the sole source of
+ *      explicit per-element membership since R10-S4 retired `IncludedIn`
+ *
+ * What the views inside it select is part of it too (see `containedViews`).
+ */
 export function resolveViewElementIds(
     view: MemoElement,
     model: MemoModel,
     kindRegistry?: KindRegistry
 ): string[] {
+    const ids = new Set(ownElementIds(view, model, kindRegistry));
+    for (const inner of containedViews(view, model)) {
+        for (const id of ownElementIds(inner, model, kindRegistry)) if (id !== view.id) ids.add(id);
+        // A nested system view states its part and exposes nothing.
+        if (diagramNotation(inner.kind, kindRegistry)?.diagramType !== 'nested') continue;
+        const subject = blockViewSubject(inner, model, kindRegistry);
+        if ('part' in subject) ids.add(subject.part.id);
+    }
+    return [...ids];
+}
+
+/** What a view selects itself, leaving out the views inside it. */
+function ownElementIds(view: MemoElement, model: MemoModel, kindRegistry?: KindRegistry): string[] {
     const kindList = splitList(view.attributes['selectionQuery.includeElementKinds']);
     const explicitIdList = splitList(view.attributes['selectionQuery.includeElementIds']);
     const layerList = splitList(view.attributes['selectionQuery.includeLayers']);
@@ -548,6 +567,33 @@ export function resolveViewElementIds(
         if (subject) expandByDepth(ids, model, declaredDepth, [subject]);
     }
     return [...ids];
+}
+
+/**
+ * The views inside a view, at any depth: those its body declares, and those it reuses
+ * (`ref view detail :> driveInside;`). Each once, so a view that leads back to itself ends there.
+ */
+function containedViews(view: MemoElement, model: MemoModel): MemoElement[] {
+    const found = new Set([view]);
+    for (const outer of found) {
+        for (const element of model.elements.values()) if (element.construct === 'view' && element.owner === outer.id) found.add(element);
+        for (const name of splitList(outer.attributes['subviews'])) {
+            const reused = model.elements.lookup(name, { packageName: outer.package });
+            if (reused?.construct === 'view') found.add(reused);
+        }
+    }
+    found.delete(view);
+    return [...found];
+}
+
+/**
+ * The relationship types a view draws: its own selection with that of the views inside it. A view that states none
+ * draws every type, whatever is inside it.
+ */
+export function drawnRelationshipKinds(view: MemoElement, model: MemoModel): string[] {
+    const selected = (of: MemoElement) => splitList(of.attributes['selectionQuery.includeRelationshipKinds']);
+    const own = selected(view);
+    return own.length === 0 ? own : [...new Set([...own, ...containedViews(view, model).flatMap(selected)])];
 }
 
 /** The name a viewpoint reference ends in: `vpSoS.vpPump` and `pkg::vpPump` are both `vpPump`. */
@@ -835,6 +881,9 @@ export function deriveModelViews(model: MemoModel, kindRegistry?: KindRegistry):
         if (notation?.diagramKind === DiagramKind.Tree) properties.layoutHint ??= 'tree';
         if (notation?.diagramType === 'general') properties.layoutHint = 'graph';
         const viewKind = viewKindOf(el, kindRegistry);
+        const elementIds = nested ? ('part' in nested ? [nested.part.id] : []) : resolveViewElementIds(el, model, kindRegistry);
+        const own = new Set(nested ? elementIds : ownElementIds(el, model, kindRegistry));
+        const contained = elementIds.filter(id => !own.has(id));
         const groups = groupsByView.get(el.id) ?? [];
         const matrix = readMatrixDefinition(el.attributes, groups);
 
@@ -858,8 +907,9 @@ export function deriveModelViews(model: MemoModel, kindRegistry?: KindRegistry):
             auto: true,
             description: el.attributes['shortDescription'] || el.doc,
             ...(Object.keys(properties).length > 0 ? { properties } : {}),
-            elementIds: nested ? ('part' in nested ? [nested.part.id] : []) : resolveViewElementIds(el, model, kindRegistry),
-            relationshipTypes: queryRels,
+            elementIds,
+            ...(contained.length > 0 ? { containedElementIds: contained } : {}),
+            relationshipTypes: drawnRelationshipKinds(el, model),
             // This view's own admitted kinds, not the viewpoint's. A viewpoint
             // accumulates the kinds of every view under it, so an IBD sharing the
             // logical viewpoint with a state-machine view would otherwise offer

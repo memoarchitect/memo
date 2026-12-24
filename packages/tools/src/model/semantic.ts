@@ -485,6 +485,8 @@ export interface DiagramDTO {
     description?: string;
     properties?: Record<string, string>;
     elementIds?: string[];
+    /** Those of `elementIds` that only a view inside this one selects: they are added and removed there. */
+    containedElementIds?: string[];
     relationshipTypes?: string[];
     /**
      * Kinds this view admits, from its own `selectionQuery.includeElementKinds`

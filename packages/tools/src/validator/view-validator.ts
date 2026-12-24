@@ -6,7 +6,7 @@
 // so both are flagged as warnings.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { contextRelationTypes, diagramContractError, diagramRelationshipError, isContextViewpoint, resolveViewReference, resolveViewElementIds } from '../model/view-deriver.js';
+import { contextRelationTypes, diagramContractError, diagramRelationshipError, drawnRelationshipKinds, isContextViewpoint, resolveViewReference, resolveViewElementIds } from '../model/view-deriver.js';
 import type { RelationshipRegistry } from '../model/relationship-registry.js';
 import type { KindRegistry } from '../model/kind-registry.js';
 import type { MemoModel } from '../model/semantic.js';
@@ -64,7 +64,7 @@ export function validateViews(model: MemoModel, kinds?: KindRegistry, registry?:
                 if (elementIds.length) {
                     const selected = new Set(elementIds);
                     const has = (construct: string) => elementIds.some(id => model.elements.get(id)?.construct === construct);
-                    const filters = new Set(relationshipTypes.map(type => type.split('::').pop()!.toLowerCase()));
+                    const filters = new Set(drawnRelationshipKinds(el, model).map(type => type.split('::').pop()!.toLowerCase()));
                     const hasAction = (...expected: string[]) => elementIds.some(id => {
                         const action = model.elements.get(id);
                         if (action?.construct !== 'action') return false;

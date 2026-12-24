@@ -633,6 +633,30 @@ package diagram_samples {
         ref :>> viewpointDefinition = logicalArchitectureViewpoint;
     }
 
+    // A view inside a bigger view. The inside of the firing control is written
+    // once, in `firingControlIBD`. `kilnIBD` reuses it, and declares a view of the
+    // chamber in its own body. Each of the three names its own part.
+    view firingControlIBD : MemoInternalBlockView {
+        @MemoIdentity { :>> shortDescription = "The inside of the firing control, on its own."; }
+        expose kiln::firingControl::**;
+        ref :>> subjectElement = kiln.firingControl;
+        ref :>> viewpointDefinition = logicalArchitectureViewpoint;
+    }
+
+    view kilnIBD : MemoInternalBlockView {
+        @MemoIdentity { :>> shortDescription = "The whole kiln, built from two smaller views."; }
+        expose kiln;
+        ref :>> subjectElement = kiln;
+        ref :>> viewpointDefinition = logicalArchitectureViewpoint;
+        ref view controlDetail :> firingControlIBD;
+        view chamberDetail : MemoInternalBlockView {
+            @MemoIdentity { :>> shortDescription = "The firing chamber and its ports."; }
+            expose kiln::chamber::**;
+            ref :>> subjectElement = kiln.chamber;
+            ref :>> viewpointDefinition = logicalArchitectureViewpoint;
+        }
+    }
+
     view greenhouseContainers : MemoContainmentView {
         expose greenhouse::climateController::**;
         expose greenhouse::powerUnit;

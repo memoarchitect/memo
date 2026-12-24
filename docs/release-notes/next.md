@@ -182,3 +182,9 @@ See [The part a block diagram belongs to](../reference/areas/viewpoints.md#the-p
 `MemoNestedSystemView` opens one system or part level by level, down through the hardware and software that realize it. It states the part in `subjectElement` and, when wanted, one structure in `nestedStructure`: logical, hardware or software. The drawing is worked out from the model, so it has no layout to save. `CR-ONT-150` warns when the view is linked to no single part.
 
 See [A nested system view](../reference/areas/viewpoints.md#a-nested-system-view).
+
+## A view inside a bigger view
+
+A view can reuse a smaller one, `ref view controlDetail :> firingControlIBD;`, or declare one in its body. The bigger view shows what the small view shows, so the small view is written once. A view declared inside another is now in the view list.
+
+See [A view inside a bigger view](../reference/areas/viewpoints.md#a-view-inside-a-bigger-view).

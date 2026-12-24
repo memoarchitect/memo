@@ -371,6 +371,7 @@ class ElementBuilder {
             || (construct === 'part' && usage['@type'] === 'PartUsage' && usage.isComposite !== true && !variant))) attributes.isReference = 'true';
         if (construct === 'view') Object.assign(attributes, this.exposes(usage));
         Object.assign(attributes, this.viewMetadata(usage));
+        if (construct === 'view') Object.assign(attributes, this.reusedViews(usage));
 
         const element: MemoElement = {
             id, shortName, name: displayNameOf(attributes, shortName),
@@ -396,6 +397,7 @@ class ElementBuilder {
         // members of the view (ViewBodyItem takes any DefinitionBodyItem, SysML-textual-bnf.kebnf:1618-1622).
         // A use case contains the parts it declares in the same way, such as the endpoints it is judged by.
         if (construct === 'part' || construct === 'item' || construct === 'view' || construct === 'use case') this.nestedParts(usage, packageName, id);
+        if (construct === 'view') this.nestedViews(usage, packageName, id);
         if (construct === 'part') this.ports(usage, packageName, id);
         for (const member of this.api.ownedMembers(usage['@id'])) {
             if (member['@type'] === 'TransitionUsage') this.transition(member, packageName, id);
@@ -608,6 +610,27 @@ class ElementBuilder {
             if (this.api.redefined(member['@id']).length > 0) continue;
             if (this.isBinding(member) && this.elements.get(ownerId)?.layer === 'methodology') continue;
             this.usage(member, isPart ? 'part' : 'item', packageName, ownerId);
+        }
+    }
+
+    /** The views a view's body names from elsewhere: `ref view detail :> driveInside;` subsets the view it reuses. */
+    private reusedViews(view: ApiElement): Record<string, string> {
+        const names = this.api.ownedMembers(view['@id']).filter(member => member['@type'] === 'ViewUsage')
+            .flatMap(member => this.subsettedViews(member)).map(target => this.api.qualifiedName(target['@id']));
+        return names.length > 0 ? { subviews: [...new Set(names)].join(',') } : {};
+    }
+
+    private subsettedViews(view: ApiElement): ApiElement[] {
+        return this.api.subsetted(view['@id']).filter(target => target['@type'] === 'ViewUsage');
+    }
+
+    /** The views a view declares in its body, each a view of its own. One that only names another view is not. */
+    private nestedViews(owner: ApiElement, packageName: string, ownerId: string): void {
+        for (const member of this.api.ownedMembers(owner['@id'])) {
+            if (member['@type'] !== 'ViewUsage' || !this.api.name(member['@id'])) continue;
+            if (this.api.redefined(member['@id']).length > 0) continue;
+            if (this.subsettedViews(member).length > 0 && !this.exposes(member).expose) continue;
+            this.usage(member, 'view', packageName, ownerId);
         }
     }
 
