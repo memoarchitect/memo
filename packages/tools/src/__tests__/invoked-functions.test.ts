@@ -76,6 +76,24 @@ ${tree('goodTree', `
     connection : InvokesFunction connect controller.goodTree.root.clear to fnCheck;
 `);
 
+// A tree and a decorator from the project's own definitions, inherited children, and a subtree that names a tree.
+const DEFINED = fixture('fixture_tree_defined', `    action def DockTree :> BehaviorTree {
+        action root : BehaviorTreeControlNode { action a : BehaviorTreeActionNode; }
+    }
+    action def DockAgain :> DockTree;
+    action def Retry :> BehaviorTreeDecoratorNode;
+    action def TwoRoots :> BehaviorTree { action a : BehaviorTreeActionNode; action b : BehaviorTreeActionNode; }
+` + component('controller', `
+        action dock : DockTree;
+        action again : DockAgain;
+        action main : BehaviorTree {
+            action top : BehaviorTreeControlNode {
+                action retry : Retry { action b : BehaviorTreeActionNode; }
+                action crowded : Retry { action c : BehaviorTreeActionNode; action d : BehaviorTreeActionNode; }
+                action help : BehaviorTreeSubTree { ref :>> targetTree = dock; }
+            }
+        }`));
+
 const BROKEN = fixture('fixture_tree_broken', component('controller', [
     tree('noRoot', ''),
     tree('emptyControl', 'action lone : BehaviorTreeControlNode;'),
@@ -100,6 +118,11 @@ for (const { name, flags } of rulesCompilers) {
         it('count the children of each node', () => {
             const report = validateWithFixture('fixture_tree_broken', BROKEN, flags);
             expect(flaggedBy(report, 'CR-ONT-143')).toEqual(['lone', 'noRoot', 'parentLeaf', 'twice']);
+        }, 240_000);
+        it('know a tree and a node from the definition of the project that types them', () => {
+            const report = validateWithFixture('fixture_tree_defined', DEFINED, flags);
+            expect(flaggedBy(report, 'CR-ONT-078')).toEqual([]);
+            expect(flaggedBy(report, 'CR-ONT-143')).toEqual(['TwoRoots', 'crowded']);
         }, 240_000);
         it('refuse a leaf that performs', () => {
             expect(flaggedBy(validateWithFixture('fixture_leaf_performs', PERFORMING_LEAF, flags), 'CR-ONT-068')).toHaveLength(1);

@@ -27,7 +27,7 @@ SysML `enum def` declarations in the base ontology and optional extensions.
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
-| [`BehaviorTreeControlKind`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreecontrolkind) | Controlled values for behavior tree control: `sequence`, `reactiveSequence`, `sequenceWithMemory`, `fallback`, `reactiveFallback`, `parallelNode`, `parallelAll`, `ifThenElse`, `whileDoElse`, `switchNode`, `tryCatch`, `finallyNode`. | `enum def` |
+| [`BehaviorTreeControlKind`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreecontrolkind) | Controlled values for behavior tree control: `sequence`, `asyncSequence`, `reactiveSequence`, `sequenceWithMemory`, `fallback`, `asyncFallback`, `reactiveFallback`, `parallelNode`, `parallelAll`, `ifThenElse`, `whileDoElse`, `switchNode`, `tryCatch`, `finallyNode`. | `enum def` |
 | [`BehaviorTreeDecoratorKind`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreedecoratorkind) | Controlled values for behavior tree decorator: `inverter`, `forceSuccess`, `forceFailure`, `repeat`, `retryUntilSuccessful`, `keepRunningUntilFailure`, `timeout`, `delay`, `runOnce`, `precondition`, `loopNode`, `skipUnlessUpdated`, `waitValueUpdate`. | `enum def` |
 | [`ChannelRoleKind`](architecture/logical/structure/memo_logical_structure.md#channelrolekind) | Controlled values for channel role: `primary`, `secondary`, `redundant`, `diverse`, `monitor`, `watchdog`, `interlock`, `independentProtection`. | `enum def` |
 | [`ComponentRoleKind`](architecture/logical/structure/memo_logical_structure.md#componentrolekind) | Controlled values for component role: `channel`, `dataStore`, `controlElement`, `userInterface`, `externalSystem`, `generic`. | `enum def` |

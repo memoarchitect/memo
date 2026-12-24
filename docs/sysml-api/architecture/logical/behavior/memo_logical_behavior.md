@@ -203,7 +203,7 @@ metadata def <invokesFunction> InvokesFunctionMetadata :> SemanticMetadata
 
 ## BehaviorTreeControlKind
 
-Controlled values for behavior tree control: `sequence`, `reactiveSequence`, `sequenceWithMemory`, `fallback`, `reactiveFallback`, `parallelNode`, `parallelAll`, `ifThenElse`, `whileDoElse`, `switchNode`, `tryCatch`, `finallyNode`.
+Controlled values for behavior tree control: `sequence`, `asyncSequence`, `reactiveSequence`, `sequenceWithMemory`, `fallback`, `asyncFallback`, `reactiveFallback`, `parallelNode`, `parallelAll`, `ifThenElse`, `whileDoElse`, `switchNode`, `tryCatch`, `finallyNode`.
 
 
 
@@ -220,9 +220,11 @@ enum def BehaviorTreeControlKind
 ### Allowed values
 
 - `sequence`
+- `asyncSequence`
 - `reactiveSequence`
 - `sequenceWithMemory`
 - `fallback`
+- `asyncFallback`
 - `reactiveFallback`
 - `parallelNode`
 - `parallelAll`
@@ -640,9 +642,11 @@ Public namespace: `memo::architecture::logical::behavior`. Declared packages: `m
         // writes it by a `bind` between the two.
         enum def BehaviorTreeControlKind {
             enum sequence;
+            enum asyncSequence;
             enum reactiveSequence;
             enum sequenceWithMemory;
             enum fallback;
+            enum asyncFallback;
             enum reactiveFallback;
             enum parallelNode;
             enum parallelAll;

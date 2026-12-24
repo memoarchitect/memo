@@ -1376,16 +1376,18 @@ package memo_rules_ontology {
 
     // `downstream` reaches every level below, so the nodes directly inside are the ones
     // `composes` joins to the subject that have it above them.
+    // A project definition may leave its children to its usages, and a usage of one may have
+    // them from its definition, so neither is asked for a child; each may still have too many.
     constraint def BehaviorTreeChildrenRule :> MemoConsistencyRule {
         @MemoIdentity { :>> providedId = "CR-ONT-143"; }
         attribute tailoring = RuleTailoringKind::invariant;
         attribute domain = RuleDomainKind::modelling;
         attribute obligation = RuleObligationKind::recommended;
         attribute appliesTo = "MemoAction";
-        attribute subjectCondition = "isDefinition != 'true' and (conformsTo(BehaviorTree) or conformsTo(BehaviorTreeNode))";
+        attribute subjectCondition = "conformsTo(BehaviorTree) or conformsTo(BehaviorTreeNode)";
         attribute severity = RuleSeverityKind::error;
         attribute rationaleText = "A behavior tree has one root node, a control node has one child or more, and a decorator has exactly one. An action, a condition and a subtree node have none.";
-        attribute predicateExpression = "(conformsTo(BehaviorTreeControlNode) and downstream(composes)->exists(conformsTo(BehaviorTreeNode))) or ((conformsTo(BehaviorTree) or conformsTo(BehaviorTreeDecoratorNode)) and composes->select(conformsTo(BehaviorTreeNode) and upstream(composes)->exists(id == subject.id))->size() == 1) or ((conformsTo(BehaviorTreeActionNode) or conformsTo(BehaviorTreeConditionNode) or conformsTo(BehaviorTreeSubTree)) and not(downstream(composes)->exists(conformsTo(BehaviorTreeNode))))";
+        attribute predicateExpression = "(conformsTo(BehaviorTreeControlNode) and ((isDefinition == 'true' or attributes.usageType != kind) or downstream(composes)->exists(conformsTo(BehaviorTreeNode)))) or ((conformsTo(BehaviorTree) or conformsTo(BehaviorTreeDecoratorNode)) and (composes->select(conformsTo(BehaviorTreeNode) and upstream(composes)->exists(id == subject.id))->size() == 1 or ((isDefinition == 'true' or attributes.usageType != kind) and composes->select(conformsTo(BehaviorTreeNode) and upstream(composes)->exists(id == subject.id))->isEmpty()))) or ((conformsTo(BehaviorTreeActionNode) or conformsTo(BehaviorTreeConditionNode) or conformsTo(BehaviorTreeSubTree)) and not(downstream(composes)->exists(conformsTo(BehaviorTreeNode))))";
         constraint { true }
     }
 }

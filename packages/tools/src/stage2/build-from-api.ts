@@ -453,7 +453,7 @@ class ElementBuilder {
         let kind = behaviorKind === 'function' ? 'FunctionUsage' : 'ActionUsage';
         let layer = resolveLayerFromPath(this.file(usage));
         if (typeName) {
-            const resolved = this.resolveKind(typeName);
+            const resolved = this.resolveKind(this.libraryKindOf(usage) ?? typeName);
             if (resolved.layer && resolved.layer !== 'unknown') { kind = resolved.kind!; layer = resolved.layer; }
         }
         const subsetted = this.api.subsetted(usage['@id'])[0];
@@ -1898,7 +1898,9 @@ class ElementBuilder {
             let progressed = false;
             for (const element of this.elements.values()) {
                 if (!element.kind || registry.getKind(element.kind)) continue;
-                const def = byName.get(lastSegment(element.kind));
+                // An action has its metaclass for a kind until its type, or what it specializes, gives it one.
+                const above = element.kind === 'ActionUsage' ? element.typedBy : element.kind === 'ActionDefinition' ? element.specializes?.[0] : undefined;
+                const def = above ? this.elements.get(above) : byName.get(lastSegment(element.kind));
                 // Only a MEMO kind is passed down. A definition that specializes none is a
                 // `RequirementDefinition` or a `PartDefinition`, which says what the definition is,
                 // not what its usage is; the usage keeps the name of the type it is typed by.

@@ -92,9 +92,11 @@ package memo_architecture_logical_behavior {
     // writes it by a `bind` between the two.
     enum def BehaviorTreeControlKind {
         enum sequence;
+        enum asyncSequence;
         enum reactiveSequence;
         enum sequenceWithMemory;
         enum fallback;
+        enum asyncFallback;
         enum reactiveFallback;
         enum parallelNode;
         enum parallelAll;
