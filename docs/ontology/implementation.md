@@ -463,6 +463,106 @@ The [implementation walkthrough](../tutorials/architecture/implementation/index.
 | [`Sensor`](#sensor) | Hardware acquiring a measured quantity or condition, with range and accuracy descriptors. | [API](../sysml-api/architecture/implementation/hardware/sensing/memo_hardware_sensing.md#sensor) |
 | [`Actuator`](#actuator) | Hardware producing a physical action. | [API](../sysml-api/architecture/implementation/hardware/sensing/memo_hardware_sensing.md#actuator) |
 
+### Hardware port types
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| <span id="analogport"></span>[`AnalogPort`](#analogport) | The quantity itself is the information. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#analogport) |
+| <span id="digitalport"></span>[`DigitalPort`](#digitalport) | The information is bits framed by a protocol. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#digitalport) |
+| <span id="discreteport"></span>[`DiscretePort`](#discreteport) | One level means one of two states: a switch contact or an enable line. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#discreteport) |
+| <span id="pulseport"></span>[`PulsePort`](#pulseport) | The information is in the timing of edges: PWM, step and direction, an encoder. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#pulseport) |
+| <span id="powerport"></span>[`PowerPort`](#powerport) | Energy is delivered, not information. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#powerport) |
+
+### Analog ports
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| <span id="voltagesignalport"></span>[`VoltageSignalPort`](#voltagesignalport) | A signal carried as a voltage. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#voltagesignalport) |
+| <span id="currentloopport"></span>[`CurrentLoopPort`](#currentloopport) | A signal carried as a current, such as 4-20 mA. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#currentloopport) |
+| <span id="analogaudioport"></span>[`AnalogAudioPort`](#analogaudioport) | A microphone, line or loudspeaker signal. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#analogaudioport) |
+| <span id="vgaport"></span>[`VgaPort`](#vgaport) | Analog video. It is under analog and not under video, which is digital. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#vgaport) |
+
+### Digital ports
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| <span id="serialport"></span>[`SerialPort`](#serialport) | A serial line or bus between devices or chips. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#serialport) |
+| <span id="usbport"></span>[`UsbPort`](#usbport) | Universal Serial Bus, version not stated. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usbport) |
+| <span id="ethernetport"></span>[`EthernetPort`](#ethernetport) | IEEE 802.3. The port states its maximum. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethernetport) |
+| <span id="videoport"></span>[`VideoPort`](#videoport) | A digital display link. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#videoport) |
+| <span id="wirelessport"></span>[`WirelessPort`](#wirelessport) | A radio link. The port is the antenna or radio, and nothing is plugged in. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#wirelessport) |
+
+### Serial ports
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| <span id="uartport"></span>[`UartPort`](#uartport) | Asynchronous serial at logic level. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#uartport) |
+| <span id="rs232port"></span>[`Rs232Port`](#rs232port) | Point-to-point serial, TIA-232. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#rs232port) |
+| <span id="rs485port"></span>[`Rs485Port`](#rs485port) | Differential multi-drop serial, TIA-485. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#rs485port) |
+| <span id="spiport"></span>[`SpiPort`](#spiport) | Serial Peripheral Interface, end not stated. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#spiport) |
+| <span id="i2cport"></span>[`I2cPort`](#i2cport) | Two-wire bus, end not stated. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#i2cport) |
+| <span id="canport"></span>[`CanPort`](#canport) | Controller Area Network, ISO 11898. Classical CAN runs at up to 1 Mbit/s. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#canport) |
+
+### SPI ports
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| <span id="spicontrollerport"></span>[`SpiControllerPort`](#spicontrollerport) | The end that drives the clock and selects the peripheral. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#spicontrollerport) |
+| <span id="spiperipheralport"></span>[`SpiPeripheralPort`](#spiperipheralport) | The end that is clocked and selected. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#spiperipheralport) |
+
+### I2C ports
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| <span id="i2ccontrollerport"></span>[`I2cControllerPort`](#i2ccontrollerport) | The end that starts a transfer and drives the clock. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#i2ccontrollerport) |
+| <span id="i2ctargetport"></span>[`I2cTargetPort`](#i2ctargetport) | The end that answers to an address. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#i2ctargetport) |
+
+### CAN ports
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| <span id="canfdport"></span>[`CanFdPort`](#canfdport) | CAN with a flexible data rate. ISO 11898-2 transceivers run at up to 5 Mbit/s; a faster one states its own. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#canfdport) |
+
+### USB ports
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| <span id="usb2port"></span>[`Usb2Port`](#usb2port) | USB 2.0. High speed is 480 Mbit/s; a slower port states its own maximum. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb2port) |
+| <span id="usb3port"></span>[`Usb3Port`](#usb3port) | USB 3.x. Ports run at up to 5, 10 or 20 Gbit/s, so the port states which. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb3port) |
+| <span id="usb4port"></span>[`Usb4Port`](#usb4port) | USB4. Ports run at up to 20, 40 or 80 Gbit/s, so the port states which. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb4port) |
+
+### Ethernet ports
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| <span id="ethercatport"></span>[`EtherCatPort`](#ethercatport) | Fieldbus on 100 Mbit/s Ethernet, IEC 61158. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethercatport) |
+| <span id="profinetport"></span>[`ProfinetPort`](#profinetport) | Industrial Ethernet, IEC 61158. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#profinetport) |
+| <span id="ethernetipport"></span>[`EtherNetIpPort`](#ethernetipport) | Common Industrial Protocol over Ethernet, IEC 61158. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethernetipport) |
+
+### Video ports
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| <span id="hdmiport"></span>[`HdmiPort`](#hdmiport) | HDMI. The version sets the maximum, so the port states it. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#hdmiport) |
+| <span id="displayportport"></span>[`DisplayPortPort`](#displayportport) | VESA DisplayPort. The version sets the maximum, so the port states it. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#displayportport) |
+| <span id="dviport"></span>[`DviPort`](#dviport) | Digital Visual Interface. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#dviport) |
+| <span id="mipidsiport"></span>[`MipiDsiPort`](#mipidsiport) | Display Serial Interface to an embedded panel. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#mipidsiport) |
+
+### Wireless ports
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| <span id="wifiport"></span>[`WifiPort`](#wifiport) | IEEE 802.11. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#wifiport) |
+| <span id="bluetoothport"></span>[`BluetoothPort`](#bluetoothport) | Bluetooth Classic or Low Energy. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#bluetoothport) |
+| <span id="nfcport"></span>[`NfcPort`](#nfcport) | Near-field communication. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#nfcport) |
+
+### Power ports
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| <span id="mainspowerport"></span>[`MainsPowerPort`](#mainspowerport) | Alternating current from the building supply. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#mainspowerport) |
+| <span id="dcsupplyport"></span>[`DcSupplyPort`](#dcsupplyport) | Direct current from a supply, a battery or another part. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#dcsupplyport) |
+
 ### Carriers and connector hardware
 
 | Element | Description | Declaration |

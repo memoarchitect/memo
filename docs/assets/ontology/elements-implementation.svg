@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="6761" viewBox="0 0 1140 6761" role="img" aria-labelledby="title desc">
-<title id="title">Implementation layer: 67 definitions and their inheritance</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="11659" viewBox="0 0 1140 11659" role="img" aria-labelledby="title desc">
+<title id="title">Implementation layer: 107 definitions and their inheritance</title>
 <desc id="desc">Amber cards are abstract types. White cards are concrete types. Hollow-triangle arrows point from a child to its direct parent. Dashed cards repeat a parent defined in another group. Other direct parents are named on each card.</desc>
 <defs><marker id="relationship-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#176b68"/></marker><marker id="parent-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#fff" stroke="#516477" stroke-width="1.5"/></marker></defs>
 <style>text{font-family:Arial,Helvetica,sans-serif;fill:#182b40}.kind{font-size:14px;fill:#42566c}.name{font-size:19px;font-weight:700}.parent{font-size:13px;fill:#42566c}.edge{fill:none;stroke:#516477;stroke-width:1.7;stroke-linejoin:round;marker-end:url(#parent-arrow)}</style>
-<rect width="1140" height="6761" fill="#fff"/>
-<rect x="12" y="12" width="1116" height="6737" rx="9" fill="#fff" stroke="#315f9b" stroke-width="2"/>
+<rect width="1140" height="11659" fill="#fff"/>
+<rect x="12" y="12" width="1116" height="11635" rx="9" fill="#fff" stroke="#315f9b" stroke-width="2"/>
 <path d="M22 13H1118Q1127 13 1127 22V146H13V22Q13 13 22 13Z" fill="#e8f0fc"/>
 <text x="34" y="48" font-size="26" font-weight="700">Implementation layer</text>
-<text x="34" y="78" font-size="16">Architecture module · 67 definitions · direct inheritance</text>
+<text x="34" y="78" font-size="16">Architecture module · 107 definitions · direct inheritance</text>
 <rect x="34" y="101" width="18" height="18" rx="3" fill="#fff2cc" stroke="#946200"/><text x="61" y="115" font-size="14">Abstract type</text>
 <rect x="190" y="101" width="18" height="18" rx="3" fill="#ffffff" stroke="#668099"/><text x="217" y="115" font-size="14">Concrete type</text>
 <path d="M354 111H400" class="edge"/><text x="414" y="115" font-size="14">Child → parent</text>
@@ -398,141 +398,529 @@
 </g>
 <rect x="28" y="4915" width="1084" height="476" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
 <path d="M29 4921Q29 4916 35 4916H1105Q1111 4916 1111 4921V4949H29Z" fill="#e8f0fc"/>
-<text x="46" y="4939" font-size="17" font-weight="700">Carriers and connector hardware (4)</text>
-<path data-child="Cable" data-parent="PhysicalComponent" d="M214 5123 L214 5091 L570 5091 L570 5059" class="edge"/>
-<path data-child="PhysicalConnectorPart" data-parent="PhysicalComponent" d="M570 5123 L570 5091 L570 5091 L570 5059" class="edge"/>
-<path data-child="NetworkMedium" data-parent="PhysicalComponent" d="M926 5123 L926 5091 L570 5091 L570 5059" class="edge"/>
-<path data-child="NetworkInterface" data-parent="PhysicalComponent" d="M570 5277 L570 5253 L40 5253 L40 5083 L570 5083 L570 5059" class="edge"/>
-<g data-element="PhysicalComponent" data-reference="true" data-abstract="false"><title>Reference to PhysicalComponent in Physical structure</title>
+<text x="46" y="4939" font-size="17" font-weight="700">Hardware port types (5)</text>
+<path data-child="AnalogPort" data-parent="PhysicalPort" d="M214 5123 L214 5091 L570 5091 L570 5059" class="edge"/>
+<path data-child="DigitalPort" data-parent="PhysicalPort" d="M570 5123 L570 5091 L570 5091 L570 5059" class="edge"/>
+<path data-child="DiscretePort" data-parent="PhysicalPort" d="M926 5123 L926 5091 L570 5091 L570 5059" class="edge"/>
+<path data-child="PulsePort" data-parent="PhysicalPort" d="M392 5277 L392 5253 L40 5253 L40 5083 L570 5083 L570 5059" class="edge"/>
+<path data-child="PowerPort" data-parent="PhysicalPort" d="M748 5277 L748 5253 L1100 5253 L1100 5083 L570 5083 L570 5059" class="edge"/>
+<g data-element="PhysicalPort" data-reference="true" data-abstract="false"><title>Reference to PhysicalPort in Hardware ports, interfaces and transfers</title>
 <rect x="410" y="4969" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="424" y="4992" class="kind">«part def»</text>
-<text x="424" y="5018" class="name">PhysicalComponent</text>
+<text x="424" y="4992" class="kind">«port def»</text>
+<text x="424" y="5018" class="name">PhysicalPort</text>
 <text x="424" y="5041" class="parent">Reference · defined in another group</text>
 </g>
-<g data-element="Cable" data-reference="false" data-abstract="false"><title>Cable</title>
+<g data-element="AnalogPort" data-reference="false" data-abstract="false"><title>AnalogPort</title>
 <rect x="54" y="5123" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="68" y="5146" class="kind">«part def»</text>
-<text x="68" y="5172" class="name">Cable</text>
-<text x="68" y="5195" class="parent">Extends: PhysicalComponent</text>
+<text x="68" y="5146" class="kind">«port def»</text>
+<text x="68" y="5172" class="name">AnalogPort</text>
+<text x="68" y="5195" class="parent">Extends: PhysicalPort</text>
 </g>
-<g data-element="PhysicalConnectorPart" data-reference="false" data-abstract="false"><title>PhysicalConnectorPart</title>
+<g data-element="DigitalPort" data-reference="false" data-abstract="false"><title>DigitalPort</title>
 <rect x="410" y="5123" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="424" y="5146" class="kind">«part def»</text>
-<text x="424" y="5172" class="name">PhysicalConnectorPart</text>
-<text x="424" y="5195" class="parent">Extends: PhysicalComponent</text>
+<text x="424" y="5146" class="kind">«port def»</text>
+<text x="424" y="5172" class="name">DigitalPort</text>
+<text x="424" y="5195" class="parent">Extends: PhysicalPort</text>
 </g>
-<g data-element="NetworkMedium" data-reference="false" data-abstract="false"><title>NetworkMedium</title>
+<g data-element="DiscretePort" data-reference="false" data-abstract="false"><title>DiscretePort</title>
 <rect x="766" y="5123" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="780" y="5146" class="kind">«part def»</text>
-<text x="780" y="5172" class="name">NetworkMedium</text>
-<text x="780" y="5195" class="parent">Extends: PhysicalComponent, AADL::Bus</text>
+<text x="780" y="5146" class="kind">«port def»</text>
+<text x="780" y="5172" class="name">DiscretePort</text>
+<text x="780" y="5195" class="parent">Extends: PhysicalPort</text>
 </g>
-<g data-element="NetworkInterface" data-reference="false" data-abstract="false"><title>NetworkInterface</title>
-<rect x="410" y="5277" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="424" y="5300" class="kind">«part def»</text>
-<text x="424" y="5326" class="name">NetworkInterface</text>
-<text x="424" y="5349" class="parent">Extends: PhysicalComponent, AADL::Device</text>
+<g data-element="PulsePort" data-reference="false" data-abstract="false"><title>PulsePort</title>
+<rect x="232" y="5277" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="5300" class="kind">«port def»</text>
+<text x="246" y="5326" class="name">PulsePort</text>
+<text x="246" y="5349" class="parent">Extends: PhysicalPort</text>
+</g>
+<g data-element="PowerPort" data-reference="false" data-abstract="false"><title>PowerPort</title>
+<rect x="588" y="5277" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="5300" class="kind">«port def»</text>
+<text x="602" y="5326" class="name">PowerPort</text>
+<text x="602" y="5349" class="parent">Extends: PhysicalPort</text>
 </g>
 <rect x="28" y="5413" width="1084" height="476" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
 <path d="M29 5419Q29 5414 35 5414H1105Q1111 5414 1111 5419V5447H29Z" fill="#e8f0fc"/>
-<text x="46" y="5437" font-size="17" font-weight="700">Hardware ports, interfaces and transfers (4)</text>
-<path data-child="PhysicalTransfer" data-parent="PhysicalFlow" d="M570 5621 L570 5589 L570 5589 L570 5557" class="edge"/>
+<text x="46" y="5437" font-size="17" font-weight="700">Analog ports (4)</text>
+<path data-child="VoltageSignalPort" data-parent="AnalogPort" d="M214 5621 L214 5589 L570 5589 L570 5557" class="edge"/>
+<path data-child="CurrentLoopPort" data-parent="AnalogPort" d="M570 5621 L570 5589 L570 5589 L570 5557" class="edge"/>
+<path data-child="AnalogAudioPort" data-parent="AnalogPort" d="M926 5621 L926 5589 L570 5589 L570 5557" class="edge"/>
+<path data-child="VgaPort" data-parent="AnalogPort" d="M570 5775 L570 5751 L40 5751 L40 5581 L570 5581 L570 5557" class="edge"/>
+<g data-element="AnalogPort" data-reference="true" data-abstract="false"><title>Reference to AnalogPort in Hardware port types</title>
+<rect x="410" y="5467" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="424" y="5490" class="kind">«port def»</text>
+<text x="424" y="5516" class="name">AnalogPort</text>
+<text x="424" y="5539" class="parent">Reference · defined in another group</text>
+</g>
+<g data-element="VoltageSignalPort" data-reference="false" data-abstract="false"><title>VoltageSignalPort</title>
+<rect x="54" y="5621" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="5644" class="kind">«port def»</text>
+<text x="68" y="5670" class="name">VoltageSignalPort</text>
+<text x="68" y="5693" class="parent">Extends: AnalogPort</text>
+</g>
+<g data-element="CurrentLoopPort" data-reference="false" data-abstract="false"><title>CurrentLoopPort</title>
+<rect x="410" y="5621" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="5644" class="kind">«port def»</text>
+<text x="424" y="5670" class="name">CurrentLoopPort</text>
+<text x="424" y="5693" class="parent">Extends: AnalogPort</text>
+</g>
+<g data-element="AnalogAudioPort" data-reference="false" data-abstract="false"><title>AnalogAudioPort</title>
+<rect x="766" y="5621" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="5644" class="kind">«port def»</text>
+<text x="780" y="5670" class="name">AnalogAudioPort</text>
+<text x="780" y="5693" class="parent">Extends: AnalogPort</text>
+</g>
+<g data-element="VgaPort" data-reference="false" data-abstract="false"><title>VgaPort</title>
+<rect x="410" y="5775" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="5798" class="kind">«port def»</text>
+<text x="424" y="5824" class="name">VgaPort</text>
+<text x="424" y="5847" class="parent">Extends: AnalogPort</text>
+</g>
+<rect x="28" y="5911" width="1084" height="476" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 5917Q29 5912 35 5912H1105Q1111 5912 1111 5917V5945H29Z" fill="#e8f0fc"/>
+<text x="46" y="5935" font-size="17" font-weight="700">Digital ports (5)</text>
+<path data-child="SerialPort" data-parent="DigitalPort" d="M214 6119 L214 6087 L570 6087 L570 6055" class="edge"/>
+<path data-child="UsbPort" data-parent="DigitalPort" d="M570 6119 L570 6087 L570 6087 L570 6055" class="edge"/>
+<path data-child="EthernetPort" data-parent="DigitalPort" d="M926 6119 L926 6087 L570 6087 L570 6055" class="edge"/>
+<path data-child="VideoPort" data-parent="DigitalPort" d="M392 6273 L392 6249 L40 6249 L40 6079 L570 6079 L570 6055" class="edge"/>
+<path data-child="WirelessPort" data-parent="DigitalPort" d="M748 6273 L748 6249 L1100 6249 L1100 6079 L570 6079 L570 6055" class="edge"/>
+<g data-element="DigitalPort" data-reference="true" data-abstract="false"><title>Reference to DigitalPort in Hardware port types</title>
+<rect x="410" y="5965" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="424" y="5988" class="kind">«port def»</text>
+<text x="424" y="6014" class="name">DigitalPort</text>
+<text x="424" y="6037" class="parent">Reference · defined in another group</text>
+</g>
+<g data-element="SerialPort" data-reference="false" data-abstract="false"><title>SerialPort</title>
+<rect x="54" y="6119" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="6142" class="kind">«port def»</text>
+<text x="68" y="6168" class="name">SerialPort</text>
+<text x="68" y="6191" class="parent">Extends: DigitalPort</text>
+</g>
+<g data-element="UsbPort" data-reference="false" data-abstract="false"><title>UsbPort</title>
+<rect x="410" y="6119" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="6142" class="kind">«port def»</text>
+<text x="424" y="6168" class="name">UsbPort</text>
+<text x="424" y="6191" class="parent">Extends: DigitalPort</text>
+</g>
+<g data-element="EthernetPort" data-reference="false" data-abstract="false"><title>EthernetPort</title>
+<rect x="766" y="6119" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="6142" class="kind">«port def»</text>
+<text x="780" y="6168" class="name">EthernetPort</text>
+<text x="780" y="6191" class="parent">Extends: DigitalPort</text>
+</g>
+<g data-element="VideoPort" data-reference="false" data-abstract="false"><title>VideoPort</title>
+<rect x="232" y="6273" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="6296" class="kind">«port def»</text>
+<text x="246" y="6322" class="name">VideoPort</text>
+<text x="246" y="6345" class="parent">Extends: DigitalPort</text>
+</g>
+<g data-element="WirelessPort" data-reference="false" data-abstract="false"><title>WirelessPort</title>
+<rect x="588" y="6273" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="6296" class="kind">«port def»</text>
+<text x="602" y="6322" class="name">WirelessPort</text>
+<text x="602" y="6345" class="parent">Extends: DigitalPort</text>
+</g>
+<rect x="28" y="6409" width="1084" height="476" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 6415Q29 6410 35 6410H1105Q1111 6410 1111 6415V6443H29Z" fill="#e8f0fc"/>
+<text x="46" y="6433" font-size="17" font-weight="700">Serial ports (6)</text>
+<path data-child="UartPort" data-parent="SerialPort" d="M214 6617 L214 6585 L570 6585 L570 6553" class="edge"/>
+<path data-child="Rs232Port" data-parent="SerialPort" d="M570 6617 L570 6585 L570 6585 L570 6553" class="edge"/>
+<path data-child="Rs485Port" data-parent="SerialPort" d="M926 6617 L926 6585 L570 6585 L570 6553" class="edge"/>
+<path data-child="SpiPort" data-parent="SerialPort" d="M214 6771 L214 6747 L40 6747 L40 6577 L570 6577 L570 6553" class="edge"/>
+<path data-child="I2cPort" data-parent="SerialPort" d="M570 6771 L570 6747 L40 6747 L40 6577 L570 6577 L570 6553" class="edge"/>
+<path data-child="CanPort" data-parent="SerialPort" d="M926 6771 L926 6747 L1100 6747 L1100 6577 L570 6577 L570 6553" class="edge"/>
+<g data-element="SerialPort" data-reference="true" data-abstract="false"><title>Reference to SerialPort in Digital ports</title>
+<rect x="410" y="6463" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="424" y="6486" class="kind">«port def»</text>
+<text x="424" y="6512" class="name">SerialPort</text>
+<text x="424" y="6535" class="parent">Reference · defined in another group</text>
+</g>
+<g data-element="UartPort" data-reference="false" data-abstract="false"><title>UartPort</title>
+<rect x="54" y="6617" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="6640" class="kind">«port def»</text>
+<text x="68" y="6666" class="name">UartPort</text>
+<text x="68" y="6689" class="parent">Extends: SerialPort</text>
+</g>
+<g data-element="Rs232Port" data-reference="false" data-abstract="false"><title>Rs232Port</title>
+<rect x="410" y="6617" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="6640" class="kind">«port def»</text>
+<text x="424" y="6666" class="name">Rs232Port</text>
+<text x="424" y="6689" class="parent">Extends: SerialPort</text>
+</g>
+<g data-element="Rs485Port" data-reference="false" data-abstract="false"><title>Rs485Port</title>
+<rect x="766" y="6617" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="6640" class="kind">«port def»</text>
+<text x="780" y="6666" class="name">Rs485Port</text>
+<text x="780" y="6689" class="parent">Extends: SerialPort</text>
+</g>
+<g data-element="SpiPort" data-reference="false" data-abstract="false"><title>SpiPort</title>
+<rect x="54" y="6771" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="6794" class="kind">«port def»</text>
+<text x="68" y="6820" class="name">SpiPort</text>
+<text x="68" y="6843" class="parent">Extends: SerialPort</text>
+</g>
+<g data-element="I2cPort" data-reference="false" data-abstract="false"><title>I2cPort</title>
+<rect x="410" y="6771" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="6794" class="kind">«port def»</text>
+<text x="424" y="6820" class="name">I2cPort</text>
+<text x="424" y="6843" class="parent">Extends: SerialPort</text>
+</g>
+<g data-element="CanPort" data-reference="false" data-abstract="false"><title>CanPort</title>
+<rect x="766" y="6771" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="6794" class="kind">«port def»</text>
+<text x="780" y="6820" class="name">CanPort</text>
+<text x="780" y="6843" class="parent">Extends: SerialPort</text>
+</g>
+<rect x="28" y="6907" width="1084" height="322" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 6913Q29 6908 35 6908H1105Q1111 6908 1111 6913V6941H29Z" fill="#e8f0fc"/>
+<text x="46" y="6931" font-size="17" font-weight="700">SPI ports (2)</text>
+<path data-child="SpiControllerPort" data-parent="SpiPort" d="M392 7115 L392 7083 L570 7083 L570 7051" class="edge"/>
+<path data-child="SpiPeripheralPort" data-parent="SpiPort" d="M748 7115 L748 7083 L570 7083 L570 7051" class="edge"/>
+<g data-element="SpiPort" data-reference="true" data-abstract="false"><title>Reference to SpiPort in Serial ports</title>
+<rect x="410" y="6961" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="424" y="6984" class="kind">«port def»</text>
+<text x="424" y="7010" class="name">SpiPort</text>
+<text x="424" y="7033" class="parent">Reference · defined in another group</text>
+</g>
+<g data-element="SpiControllerPort" data-reference="false" data-abstract="false"><title>SpiControllerPort</title>
+<rect x="232" y="7115" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="7138" class="kind">«port def»</text>
+<text x="246" y="7164" class="name">SpiControllerPort</text>
+<text x="246" y="7187" class="parent">Extends: SpiPort</text>
+</g>
+<g data-element="SpiPeripheralPort" data-reference="false" data-abstract="false"><title>SpiPeripheralPort</title>
+<rect x="588" y="7115" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="7138" class="kind">«port def»</text>
+<text x="602" y="7164" class="name">SpiPeripheralPort</text>
+<text x="602" y="7187" class="parent">Extends: SpiPort</text>
+</g>
+<rect x="28" y="7251" width="1084" height="322" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 7257Q29 7252 35 7252H1105Q1111 7252 1111 7257V7285H29Z" fill="#e8f0fc"/>
+<text x="46" y="7275" font-size="17" font-weight="700">I2C ports (2)</text>
+<path data-child="I2cControllerPort" data-parent="I2cPort" d="M392 7459 L392 7427 L570 7427 L570 7395" class="edge"/>
+<path data-child="I2cTargetPort" data-parent="I2cPort" d="M748 7459 L748 7427 L570 7427 L570 7395" class="edge"/>
+<g data-element="I2cPort" data-reference="true" data-abstract="false"><title>Reference to I2cPort in Serial ports</title>
+<rect x="410" y="7305" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="424" y="7328" class="kind">«port def»</text>
+<text x="424" y="7354" class="name">I2cPort</text>
+<text x="424" y="7377" class="parent">Reference · defined in another group</text>
+</g>
+<g data-element="I2cControllerPort" data-reference="false" data-abstract="false"><title>I2cControllerPort</title>
+<rect x="232" y="7459" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="7482" class="kind">«port def»</text>
+<text x="246" y="7508" class="name">I2cControllerPort</text>
+<text x="246" y="7531" class="parent">Extends: I2cPort</text>
+</g>
+<g data-element="I2cTargetPort" data-reference="false" data-abstract="false"><title>I2cTargetPort</title>
+<rect x="588" y="7459" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="7482" class="kind">«port def»</text>
+<text x="602" y="7508" class="name">I2cTargetPort</text>
+<text x="602" y="7531" class="parent">Extends: I2cPort</text>
+</g>
+<rect x="28" y="7595" width="1084" height="322" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 7601Q29 7596 35 7596H1105Q1111 7596 1111 7601V7629H29Z" fill="#e8f0fc"/>
+<text x="46" y="7619" font-size="17" font-weight="700">CAN ports (1)</text>
+<path data-child="CanFdPort" data-parent="CanPort" d="M570 7803 L570 7771 L570 7771 L570 7739" class="edge"/>
+<g data-element="CanPort" data-reference="true" data-abstract="false"><title>Reference to CanPort in Serial ports</title>
+<rect x="410" y="7649" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="424" y="7672" class="kind">«port def»</text>
+<text x="424" y="7698" class="name">CanPort</text>
+<text x="424" y="7721" class="parent">Reference · defined in another group</text>
+</g>
+<g data-element="CanFdPort" data-reference="false" data-abstract="false"><title>CanFdPort</title>
+<rect x="410" y="7803" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="7826" class="kind">«port def»</text>
+<text x="424" y="7852" class="name">CanFdPort</text>
+<text x="424" y="7875" class="parent">Extends: CanPort</text>
+</g>
+<rect x="28" y="7939" width="1084" height="322" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 7945Q29 7940 35 7940H1105Q1111 7940 1111 7945V7973H29Z" fill="#e8f0fc"/>
+<text x="46" y="7963" font-size="17" font-weight="700">USB ports (3)</text>
+<path data-child="Usb2Port" data-parent="UsbPort" d="M214 8147 L214 8115 L570 8115 L570 8083" class="edge"/>
+<path data-child="Usb3Port" data-parent="UsbPort" d="M570 8147 L570 8115 L570 8115 L570 8083" class="edge"/>
+<path data-child="Usb4Port" data-parent="UsbPort" d="M926 8147 L926 8115 L570 8115 L570 8083" class="edge"/>
+<g data-element="UsbPort" data-reference="true" data-abstract="false"><title>Reference to UsbPort in Digital ports</title>
+<rect x="410" y="7993" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="424" y="8016" class="kind">«port def»</text>
+<text x="424" y="8042" class="name">UsbPort</text>
+<text x="424" y="8065" class="parent">Reference · defined in another group</text>
+</g>
+<g data-element="Usb2Port" data-reference="false" data-abstract="false"><title>Usb2Port</title>
+<rect x="54" y="8147" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="8170" class="kind">«port def»</text>
+<text x="68" y="8196" class="name">Usb2Port</text>
+<text x="68" y="8219" class="parent">Extends: UsbPort</text>
+</g>
+<g data-element="Usb3Port" data-reference="false" data-abstract="false"><title>Usb3Port</title>
+<rect x="410" y="8147" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="8170" class="kind">«port def»</text>
+<text x="424" y="8196" class="name">Usb3Port</text>
+<text x="424" y="8219" class="parent">Extends: UsbPort</text>
+</g>
+<g data-element="Usb4Port" data-reference="false" data-abstract="false"><title>Usb4Port</title>
+<rect x="766" y="8147" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="8170" class="kind">«port def»</text>
+<text x="780" y="8196" class="name">Usb4Port</text>
+<text x="780" y="8219" class="parent">Extends: UsbPort</text>
+</g>
+<rect x="28" y="8283" width="1084" height="322" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 8289Q29 8284 35 8284H1105Q1111 8284 1111 8289V8317H29Z" fill="#e8f0fc"/>
+<text x="46" y="8307" font-size="17" font-weight="700">Ethernet ports (3)</text>
+<path data-child="EtherCatPort" data-parent="EthernetPort" d="M214 8491 L214 8459 L570 8459 L570 8427" class="edge"/>
+<path data-child="ProfinetPort" data-parent="EthernetPort" d="M570 8491 L570 8459 L570 8459 L570 8427" class="edge"/>
+<path data-child="EtherNetIpPort" data-parent="EthernetPort" d="M926 8491 L926 8459 L570 8459 L570 8427" class="edge"/>
+<g data-element="EthernetPort" data-reference="true" data-abstract="false"><title>Reference to EthernetPort in Digital ports</title>
+<rect x="410" y="8337" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="424" y="8360" class="kind">«port def»</text>
+<text x="424" y="8386" class="name">EthernetPort</text>
+<text x="424" y="8409" class="parent">Reference · defined in another group</text>
+</g>
+<g data-element="EtherCatPort" data-reference="false" data-abstract="false"><title>EtherCatPort</title>
+<rect x="54" y="8491" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="8514" class="kind">«port def»</text>
+<text x="68" y="8540" class="name">EtherCatPort</text>
+<text x="68" y="8563" class="parent">Extends: EthernetPort</text>
+</g>
+<g data-element="ProfinetPort" data-reference="false" data-abstract="false"><title>ProfinetPort</title>
+<rect x="410" y="8491" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="8514" class="kind">«port def»</text>
+<text x="424" y="8540" class="name">ProfinetPort</text>
+<text x="424" y="8563" class="parent">Extends: EthernetPort</text>
+</g>
+<g data-element="EtherNetIpPort" data-reference="false" data-abstract="false"><title>EtherNetIpPort</title>
+<rect x="766" y="8491" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="8514" class="kind">«port def»</text>
+<text x="780" y="8540" class="name">EtherNetIpPort</text>
+<text x="780" y="8563" class="parent">Extends: EthernetPort</text>
+</g>
+<rect x="28" y="8627" width="1084" height="476" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 8633Q29 8628 35 8628H1105Q1111 8628 1111 8633V8661H29Z" fill="#e8f0fc"/>
+<text x="46" y="8651" font-size="17" font-weight="700">Video ports (4)</text>
+<path data-child="HdmiPort" data-parent="VideoPort" d="M214 8835 L214 8803 L570 8803 L570 8771" class="edge"/>
+<path data-child="DisplayPortPort" data-parent="VideoPort" d="M570 8835 L570 8803 L570 8803 L570 8771" class="edge"/>
+<path data-child="DviPort" data-parent="VideoPort" d="M926 8835 L926 8803 L570 8803 L570 8771" class="edge"/>
+<path data-child="MipiDsiPort" data-parent="VideoPort" d="M570 8989 L570 8965 L40 8965 L40 8795 L570 8795 L570 8771" class="edge"/>
+<g data-element="VideoPort" data-reference="true" data-abstract="false"><title>Reference to VideoPort in Digital ports</title>
+<rect x="410" y="8681" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="424" y="8704" class="kind">«port def»</text>
+<text x="424" y="8730" class="name">VideoPort</text>
+<text x="424" y="8753" class="parent">Reference · defined in another group</text>
+</g>
+<g data-element="HdmiPort" data-reference="false" data-abstract="false"><title>HdmiPort</title>
+<rect x="54" y="8835" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="8858" class="kind">«port def»</text>
+<text x="68" y="8884" class="name">HdmiPort</text>
+<text x="68" y="8907" class="parent">Extends: VideoPort</text>
+</g>
+<g data-element="DisplayPortPort" data-reference="false" data-abstract="false"><title>DisplayPortPort</title>
+<rect x="410" y="8835" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="8858" class="kind">«port def»</text>
+<text x="424" y="8884" class="name">DisplayPortPort</text>
+<text x="424" y="8907" class="parent">Extends: VideoPort</text>
+</g>
+<g data-element="DviPort" data-reference="false" data-abstract="false"><title>DviPort</title>
+<rect x="766" y="8835" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="8858" class="kind">«port def»</text>
+<text x="780" y="8884" class="name">DviPort</text>
+<text x="780" y="8907" class="parent">Extends: VideoPort</text>
+</g>
+<g data-element="MipiDsiPort" data-reference="false" data-abstract="false"><title>MipiDsiPort</title>
+<rect x="410" y="8989" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="9012" class="kind">«port def»</text>
+<text x="424" y="9038" class="name">MipiDsiPort</text>
+<text x="424" y="9061" class="parent">Extends: VideoPort</text>
+</g>
+<rect x="28" y="9125" width="1084" height="322" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 9131Q29 9126 35 9126H1105Q1111 9126 1111 9131V9159H29Z" fill="#e8f0fc"/>
+<text x="46" y="9149" font-size="17" font-weight="700">Wireless ports (3)</text>
+<path data-child="WifiPort" data-parent="WirelessPort" d="M214 9333 L214 9301 L570 9301 L570 9269" class="edge"/>
+<path data-child="BluetoothPort" data-parent="WirelessPort" d="M570 9333 L570 9301 L570 9301 L570 9269" class="edge"/>
+<path data-child="NfcPort" data-parent="WirelessPort" d="M926 9333 L926 9301 L570 9301 L570 9269" class="edge"/>
+<g data-element="WirelessPort" data-reference="true" data-abstract="false"><title>Reference to WirelessPort in Digital ports</title>
+<rect x="410" y="9179" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="424" y="9202" class="kind">«port def»</text>
+<text x="424" y="9228" class="name">WirelessPort</text>
+<text x="424" y="9251" class="parent">Reference · defined in another group</text>
+</g>
+<g data-element="WifiPort" data-reference="false" data-abstract="false"><title>WifiPort</title>
+<rect x="54" y="9333" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="9356" class="kind">«port def»</text>
+<text x="68" y="9382" class="name">WifiPort</text>
+<text x="68" y="9405" class="parent">Extends: WirelessPort</text>
+</g>
+<g data-element="BluetoothPort" data-reference="false" data-abstract="false"><title>BluetoothPort</title>
+<rect x="410" y="9333" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="9356" class="kind">«port def»</text>
+<text x="424" y="9382" class="name">BluetoothPort</text>
+<text x="424" y="9405" class="parent">Extends: WirelessPort</text>
+</g>
+<g data-element="NfcPort" data-reference="false" data-abstract="false"><title>NfcPort</title>
+<rect x="766" y="9333" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="9356" class="kind">«port def»</text>
+<text x="780" y="9382" class="name">NfcPort</text>
+<text x="780" y="9405" class="parent">Extends: WirelessPort</text>
+</g>
+<rect x="28" y="9469" width="1084" height="322" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 9475Q29 9470 35 9470H1105Q1111 9470 1111 9475V9503H29Z" fill="#e8f0fc"/>
+<text x="46" y="9493" font-size="17" font-weight="700">Power ports (2)</text>
+<path data-child="MainsPowerPort" data-parent="PowerPort" d="M392 9677 L392 9645 L570 9645 L570 9613" class="edge"/>
+<path data-child="DcSupplyPort" data-parent="PowerPort" d="M748 9677 L748 9645 L570 9645 L570 9613" class="edge"/>
+<g data-element="PowerPort" data-reference="true" data-abstract="false"><title>Reference to PowerPort in Hardware port types</title>
+<rect x="410" y="9523" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="424" y="9546" class="kind">«port def»</text>
+<text x="424" y="9572" class="name">PowerPort</text>
+<text x="424" y="9595" class="parent">Reference · defined in another group</text>
+</g>
+<g data-element="MainsPowerPort" data-reference="false" data-abstract="false"><title>MainsPowerPort</title>
+<rect x="232" y="9677" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="9700" class="kind">«port def»</text>
+<text x="246" y="9726" class="name">MainsPowerPort</text>
+<text x="246" y="9749" class="parent">Extends: PowerPort</text>
+</g>
+<g data-element="DcSupplyPort" data-reference="false" data-abstract="false"><title>DcSupplyPort</title>
+<rect x="588" y="9677" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="9700" class="kind">«port def»</text>
+<text x="602" y="9726" class="name">DcSupplyPort</text>
+<text x="602" y="9749" class="parent">Extends: PowerPort</text>
+</g>
+<rect x="28" y="9813" width="1084" height="476" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 9819Q29 9814 35 9814H1105Q1111 9814 1111 9819V9847H29Z" fill="#e8f0fc"/>
+<text x="46" y="9837" font-size="17" font-weight="700">Carriers and connector hardware (4)</text>
+<path data-child="Cable" data-parent="PhysicalComponent" d="M214 10021 L214 9989 L570 9989 L570 9957" class="edge"/>
+<path data-child="PhysicalConnectorPart" data-parent="PhysicalComponent" d="M570 10021 L570 9989 L570 9989 L570 9957" class="edge"/>
+<path data-child="NetworkMedium" data-parent="PhysicalComponent" d="M926 10021 L926 9989 L570 9989 L570 9957" class="edge"/>
+<path data-child="NetworkInterface" data-parent="PhysicalComponent" d="M570 10175 L570 10151 L40 10151 L40 9981 L570 9981 L570 9957" class="edge"/>
+<g data-element="PhysicalComponent" data-reference="true" data-abstract="false"><title>Reference to PhysicalComponent in Physical structure</title>
+<rect x="410" y="9867" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="424" y="9890" class="kind">«part def»</text>
+<text x="424" y="9916" class="name">PhysicalComponent</text>
+<text x="424" y="9939" class="parent">Reference · defined in another group</text>
+</g>
+<g data-element="Cable" data-reference="false" data-abstract="false"><title>Cable</title>
+<rect x="54" y="10021" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="10044" class="kind">«part def»</text>
+<text x="68" y="10070" class="name">Cable</text>
+<text x="68" y="10093" class="parent">Extends: PhysicalComponent</text>
+</g>
+<g data-element="PhysicalConnectorPart" data-reference="false" data-abstract="false"><title>PhysicalConnectorPart</title>
+<rect x="410" y="10021" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="10044" class="kind">«part def»</text>
+<text x="424" y="10070" class="name">PhysicalConnectorPart</text>
+<text x="424" y="10093" class="parent">Extends: PhysicalComponent</text>
+</g>
+<g data-element="NetworkMedium" data-reference="false" data-abstract="false"><title>NetworkMedium</title>
+<rect x="766" y="10021" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="10044" class="kind">«part def»</text>
+<text x="780" y="10070" class="name">NetworkMedium</text>
+<text x="780" y="10093" class="parent">Extends: PhysicalComponent, AADL::Bus</text>
+</g>
+<g data-element="NetworkInterface" data-reference="false" data-abstract="false"><title>NetworkInterface</title>
+<rect x="410" y="10175" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="10198" class="kind">«part def»</text>
+<text x="424" y="10224" class="name">NetworkInterface</text>
+<text x="424" y="10247" class="parent">Extends: PhysicalComponent, AADL::Device</text>
+</g>
+<rect x="28" y="10311" width="1084" height="476" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 10317Q29 10312 35 10312H1105Q1111 10312 1111 10317V10345H29Z" fill="#e8f0fc"/>
+<text x="46" y="10335" font-size="17" font-weight="700">Hardware ports, interfaces and transfers (4)</text>
+<path data-child="PhysicalTransfer" data-parent="PhysicalFlow" d="M570 10519 L570 10487 L570 10487 L570 10455" class="edge"/>
 <g data-element="PhysicalFlow" data-reference="false" data-abstract="true"><title>PhysicalFlow</title>
-<rect x="410" y="5467" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5"/>
-<text x="424" y="5490" class="kind">«abstract flow def»</text>
-<text x="424" y="5516" class="name">PhysicalFlow</text>
-<text x="424" y="5539" class="parent">No explicit parent</text>
+<rect x="410" y="10365" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5"/>
+<text x="424" y="10388" class="kind">«abstract flow def»</text>
+<text x="424" y="10414" class="name">PhysicalFlow</text>
+<text x="424" y="10437" class="parent">No explicit parent</text>
 </g>
 <g data-element="PhysicalTransfer" data-reference="false" data-abstract="false"><title>PhysicalTransfer</title>
-<rect x="410" y="5621" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="424" y="5644" class="kind">«flow def»</text>
-<text x="424" y="5670" class="name">PhysicalTransfer</text>
-<text x="424" y="5693" class="parent">Extends: PhysicalFlow</text>
+<rect x="410" y="10519" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="10542" class="kind">«flow def»</text>
+<text x="424" y="10568" class="name">PhysicalTransfer</text>
+<text x="424" y="10591" class="parent">Extends: PhysicalFlow</text>
 </g>
 <g data-element="PhysicalPort" data-reference="false" data-abstract="false"><title>PhysicalPort</title>
-<rect x="232" y="5775" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="246" y="5798" class="kind">«port def»</text>
-<text x="246" y="5824" class="name">PhysicalPort</text>
-<text x="246" y="5847" class="parent">Extends: MemoPort, AADL::Feature</text>
+<rect x="232" y="10673" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="10696" class="kind">«port def»</text>
+<text x="246" y="10722" class="name">PhysicalPort</text>
+<text x="246" y="10745" class="parent">Extends: MemoPort, AADL::Feature</text>
 </g>
 <g data-element="PhysicalInterface" data-reference="false" data-abstract="false"><title>PhysicalInterface</title>
-<rect x="588" y="5775" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="602" y="5798" class="kind">«interface def»</text>
-<text x="602" y="5824" class="name">PhysicalInterface</text>
-<text x="602" y="5847" class="parent">Extends: Interface</text>
+<rect x="588" y="10673" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="10696" class="kind">«interface def»</text>
+<text x="602" y="10722" class="name">PhysicalInterface</text>
+<text x="602" y="10745" class="parent">Extends: Interface</text>
 </g>
-<rect x="28" y="5911" width="1084" height="630" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
-<path d="M29 5917Q29 5912 35 5912H1105Q1111 5912 1111 5917V5945H29Z" fill="#e8f0fc"/>
-<text x="46" y="5935" font-size="17" font-weight="700">User-interface structure and interaction (7)</text>
-<path data-child="UIElement" data-parent="SoftwareElement" d="M392 6119 L392 6087 L392 6087 L392 6055" class="edge"/>
-<path data-child="OperatorInterfaceElement" data-parent="PhysicalComponent" d="M748 6119 L748 6087 L748 6087 L748 6055" class="edge"/>
+<rect x="28" y="10809" width="1084" height="630" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 10815Q29 10810 35 10810H1105Q1111 10810 1111 10815V10843H29Z" fill="#e8f0fc"/>
+<text x="46" y="10833" font-size="17" font-weight="700">User-interface structure and interaction (7)</text>
+<path data-child="UIElement" data-parent="SoftwareElement" d="M392 11017 L392 10985 L392 10985 L392 10953" class="edge"/>
+<path data-child="OperatorInterfaceElement" data-parent="PhysicalComponent" d="M748 11017 L748 10985 L748 10985 L748 10953" class="edge"/>
 <g data-element="SoftwareElement" data-reference="true" data-abstract="true"><title>Reference to SoftwareElement in Software structure and content</title>
-<rect x="232" y="5965" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="246" y="5988" class="kind">«abstract part def»</text>
-<text x="246" y="6014" class="name">SoftwareElement</text>
-<text x="246" y="6037" class="parent">Reference · defined in another group</text>
+<rect x="232" y="10863" width="320" height="90" rx="6" fill="#fff2cc" stroke="#946200" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="246" y="10886" class="kind">«abstract part def»</text>
+<text x="246" y="10912" class="name">SoftwareElement</text>
+<text x="246" y="10935" class="parent">Reference · defined in another group</text>
 </g>
 <g data-element="PhysicalComponent" data-reference="true" data-abstract="false"><title>Reference to PhysicalComponent in Physical structure</title>
-<rect x="588" y="5965" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="602" y="5988" class="kind">«part def»</text>
-<text x="602" y="6014" class="name">PhysicalComponent</text>
-<text x="602" y="6037" class="parent">Reference · defined in another group</text>
+<rect x="588" y="10863" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="602" y="10886" class="kind">«part def»</text>
+<text x="602" y="10912" class="name">PhysicalComponent</text>
+<text x="602" y="10935" class="parent">Reference · defined in another group</text>
 </g>
 <g data-element="UIElement" data-reference="false" data-abstract="false"><title>UIElement</title>
-<rect x="232" y="6119" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="246" y="6142" class="kind">«part def»</text>
-<text x="246" y="6168" class="name">UIElement</text>
-<text x="246" y="6191" class="parent">Extends: SoftwareElement</text>
+<rect x="232" y="11017" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="11040" class="kind">«part def»</text>
+<text x="246" y="11066" class="name">UIElement</text>
+<text x="246" y="11089" class="parent">Extends: SoftwareElement</text>
 </g>
 <g data-element="OperatorInterfaceElement" data-reference="false" data-abstract="false"><title>OperatorInterfaceElement</title>
-<rect x="588" y="6119" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="602" y="6142" class="kind">«part def»</text>
-<text x="602" y="6168" class="name">OperatorInterfaceElement</text>
-<text x="602" y="6191" class="parent">Extends: PhysicalComponent</text>
+<rect x="588" y="11017" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="11040" class="kind">«part def»</text>
+<text x="602" y="11066" class="name">OperatorInterfaceElement</text>
+<text x="602" y="11089" class="parent">Extends: PhysicalComponent</text>
 </g>
 <g data-element="UserInterface" data-reference="false" data-abstract="false"><title>UserInterface</title>
-<rect x="54" y="6273" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="68" y="6296" class="kind">«part def»</text>
-<text x="68" y="6322" class="name">UserInterface</text>
-<text x="68" y="6345" class="parent">Extends: MemoPart</text>
+<rect x="54" y="11171" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="11194" class="kind">«part def»</text>
+<text x="68" y="11220" class="name">UserInterface</text>
+<text x="68" y="11243" class="parent">Extends: MemoPart</text>
 </g>
 <g data-element="UIAction" data-reference="false" data-abstract="false"><title>UIAction</title>
-<rect x="410" y="6273" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="424" y="6296" class="kind">«action def»</text>
-<text x="424" y="6322" class="name">UIAction</text>
-<text x="424" y="6345" class="parent">Extends: OperativeAction</text>
+<rect x="410" y="11171" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="11194" class="kind">«action def»</text>
+<text x="424" y="11220" class="name">UIAction</text>
+<text x="424" y="11243" class="parent">Extends: OperativeAction</text>
 </g>
 <g data-element="InteractionFlow" data-reference="false" data-abstract="false"><title>InteractionFlow</title>
-<rect x="766" y="6273" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="780" y="6296" class="kind">«action def»</text>
-<text x="780" y="6322" class="name">InteractionFlow</text>
-<text x="780" y="6345" class="parent">Extends: MemoAction</text>
+<rect x="766" y="11171" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="11194" class="kind">«action def»</text>
+<text x="780" y="11220" class="name">InteractionFlow</text>
+<text x="780" y="11243" class="parent">Extends: MemoAction</text>
 </g>
 <g data-element="UIState" data-reference="false" data-abstract="false"><title>UIState</title>
-<rect x="232" y="6427" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="246" y="6450" class="kind">«part def»</text>
-<text x="246" y="6476" class="name">UIState</text>
-<text x="246" y="6499" class="parent">Extends: MemoPart</text>
+<rect x="232" y="11325" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="11348" class="kind">«part def»</text>
+<text x="246" y="11374" class="name">UIState</text>
+<text x="246" y="11397" class="parent">Extends: MemoPart</text>
 </g>
 <g data-element="UIEvent" data-reference="false" data-abstract="false"><title>UIEvent</title>
-<rect x="588" y="6427" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="602" y="6450" class="kind">«part def»</text>
-<text x="602" y="6476" class="name">UIEvent</text>
-<text x="602" y="6499" class="parent">Extends: MemoPart</text>
+<rect x="588" y="11325" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="11348" class="kind">«part def»</text>
+<text x="602" y="11374" class="name">UIEvent</text>
+<text x="602" y="11397" class="parent">Extends: MemoPart</text>
 </g>
-<rect x="28" y="6563" width="1084" height="168" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
-<path d="M29 6569Q29 6564 35 6564H1105Q1111 6564 1111 6569V6597H29Z" fill="#e8f0fc"/>
-<text x="46" y="6587" font-size="17" font-weight="700">Interface geometry and evidence (2)</text>
+<rect x="28" y="11461" width="1084" height="168" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 11467Q29 11462 35 11462H1105Q1111 11462 1111 11467V11495H29Z" fill="#e8f0fc"/>
+<text x="46" y="11485" font-size="17" font-weight="700">Interface geometry and evidence (2)</text>
 <g data-element="RegionBounds" data-reference="false" data-abstract="false"><title>RegionBounds</title>
-<rect x="232" y="6617" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="246" y="6640" class="kind">«attribute def»</text>
-<text x="246" y="6666" class="name">RegionBounds</text>
-<text x="246" y="6689" class="parent">No explicit parent</text>
+<rect x="232" y="11515" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="11538" class="kind">«attribute def»</text>
+<text x="246" y="11564" class="name">RegionBounds</text>
+<text x="246" y="11587" class="parent">No explicit parent</text>
 </g>
 <g data-element="ScreenCapture" data-reference="false" data-abstract="false"><title>ScreenCapture</title>
-<rect x="588" y="6617" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="602" y="6640" class="kind">«part def»</text>
-<text x="602" y="6666" class="name">ScreenCapture</text>
-<text x="602" y="6689" class="parent">Extends: MemoEvidence</text>
+<rect x="588" y="11515" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="11538" class="kind">«part def»</text>
+<text x="602" y="11564" class="name">ScreenCapture</text>
+<text x="602" y="11587" class="parent">Extends: MemoEvidence</text>
 </g>
 </svg>
