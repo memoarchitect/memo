@@ -47,13 +47,15 @@ Compiler compatibility adaptations belong to the Tools providers; do not edit th
 
 ## Separate implementation from realization
 
+The table below uses the names from version 0.26. When migrating to the [current deployment model](../ontology/realization.md#packaging-installation-and-execution), first change runtime allocations from `DeployedOn` to `RunsOn`. Then change `DeploysTo` to `DeployedOn` for installation and `BuildsInto` to `PackagedIn` for packaging.
+
 | Question | Model records |
 | --- | --- |
 | What code do we build? | `SoftwareModule`, `SoftwareSubprogram` and other software items |
 | What executes and communicates? | `SoftwareProcess`, `SoftwareThread`, `FirmwareComponent`, `CloudService` |
 | What crosses a boundary? | Software ports, hardware ports and typed interfaces |
 | What built artifact contains the software? | `SoftwareDeploymentUnit`, `ContainerImage`, `BuildsInto` |
-| Where does the artifact run? | `DeploysTo`, `ProcessingNode` |
+| Where is the artifact installed? | `DeploysTo`, `ProcessingNode` |
 | Where does runtime software execute? | `DeployedOn`, runtime environments and processing nodes |
 | What physically hosts a node? | `HostedBy` |
 

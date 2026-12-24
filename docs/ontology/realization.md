@@ -21,11 +21,21 @@ For the monitor, this distinguishes the source library from the versioned firmwa
 
 `SoftwareDeploymentUnit` represents a built, installable unit (firmware image, installer, or FPGA bitstream), and `ContainerImage` specializes it for OCI container images with `imageReference`, `registry`, `digest`, and `baseImage`. Record version, integrity protection, and installation mechanism. `PackagedIn` connects a contributing `SoftwareElement` to that unit. `DeployedOn` connects the unit to a `ProcessingNode`.
 
-`ProcessingNode` (`:> PhysicalElement, AADL::Processor`) is an execution target (`CPU`, `GPU`, `microcontroller`, `FPGA`, `SoC`, `DSP`, `gateway`, `edgeDevice`, or `cloudServer`). Its role places it in Realization, even though it is also a physical thing through `PhysicalElement`. Operating systems, kernels, hypervisors, RTOS partitions, container runtimes, and containers are modeled as `RuntimeEnvironment` subtypes `RunsOn` the node, and physical RAM/flash as `MemoryDevice`s rather than string attributes on the node.
+A `ProcessingNode` represents a processor such as a CPU, microcontroller or FPGA. A board can contain the processor. Use nesting or connect the board to the processor with `ContainsPart`. Model physical RAM and flash as `MemoryDevice` parts.
 
-A board physically contains its processing node. Nest the node in the board, or, when the two are declared apart, link them with `ContainsPart`, container first. Containment is not deployment: a node on a board and an image deployed to a node are separate facts.
+### Packaging, installation and execution
 
-[![The module builds into controllerImage. The image deploys to executionNode inside controllerAssembly.](../assets/modeling/monitor-deployment.svg){ .memo-presentation-graphic }](../assets/modeling/monitor-deployment.svg)
+The monitor uses one processor. Follow the left side of the diagram to see what the installer places on that processor. Follow the right side to see what runs there.
+
+[![The module is packaged in the image installed on executionNode. The evaluation process runs on the operating system, which runs on the same processor.](../assets/modeling/monitor-deployment.svg){ .memo-presentation-graphic }](../assets/modeling/monitor-deployment.svg)
+
+| Question | Allocation | Source | Target |
+| --- | --- | --- | --- |
+| What does the package include? | `PackagedIn` | `SoftwareElement` | `SoftwareDeploymentUnit` |
+| Where is the package installed? | `DeployedOn` | `SoftwareDeploymentUnit` | `ProcessingNode` |
+| What executes the software? | `RunsOn` | `SoftwareComponent` or `RuntimeEnvironment` | `RuntimeEnvironment` or `ProcessingNode` |
+
+If the evaluation process stops, the image can remain installed. The two allocations answer different questions about the same processor.
 
 ```sysml
 package condition_monitor_deployment {
@@ -38,11 +48,17 @@ package condition_monitor_deployment {
     }
     part executionNode : ProcessingNode;
     part controllerAssembly : HardwareAssembly;
+    part evaluationProcess : SoftwareProcess;
+    part controllerOs : OperatingSystem;
 
     allocation : PackagedIn
         allocate evaluationModule to controllerImage;
     allocation : DeployedOn
         allocate controllerImage to executionNode;
+    allocation : RunsOn
+        allocate evaluationProcess to controllerOs;
+    allocation : RunsOn
+        allocate controllerOs to executionNode;
     connection : ContainsPart
         connect controllerAssembly to executionNode;
 }
@@ -73,7 +89,7 @@ The allocations record composition and placement. They do not establish that the
 - `Hypervisor` (virtualization layer hosting guest OSes or partitions),
 - `ContainerRuntime` (Docker, containerd, CRI-O, Kubernetes) and `Container` (running container instance with its `userSpace` and `ref image : ContainerImage`).
 
-`RunsOn` (`:> Deployment_Properties::Actual_Processor_Binding`) binds any `SoftwareComponent` or `RuntimeEnvironment` recursively onto the `RuntimeEnvironment` or `ProcessingNode` that executes it — for example `SoftwareThread` inside `SoftwareProcess` → `Container` → `ContainerRuntime` → `OperatingSystem` → `ProcessingNode` (CPU/GPU), alongside host daemons (`systemd`, Docker daemon) deployed directly on the host `OperatingSystem`. Record certification evidence where it exists, rather than treating an operating-system name as evidence of suitability.
+`RunsOn` specializes AADL’s `Actual_Processor_Binding`. Follow one link at a time to trace a process through its container, container runtime and operating system to the processor. A process that runs directly on the operating system omits the container links. See the [two execution paths](../modeling/software.md#read-the-complete-deployment).
 
 <a id="memorydevice"></a>
 

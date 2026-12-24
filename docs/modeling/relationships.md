@@ -31,7 +31,9 @@ medical-device argument needs. The [layer and discipline pages](../ontology/inde
 | `allocate` (native) | Function | Component | This component is responsible for this behavior |
 | `allocation … : RealizedBy` | Logical component | Hardware or software | This implementation realizes that logical block |
 | `#refinement dependency` (native) | Realizing element | Realized element | This element realizes that one, wherever no more specific relation is declared |
-| `allocation … : PackagedIn` / `: DeployedOn` | Software element / unit | Unit / node | The deployment chain |
+| `allocation … : PackagedIn` | Software element | Deployment unit | The unit includes this software |
+| `allocation … : DeployedOn` | Deployment unit | Processing node | The unit is installed on this node |
+| `allocation … : RunsOn` | Software component or runtime environment | Runtime environment or processing node | This host executes the component or environment |
 | `connection … : ContainsPart` | Board or assembly | Node or other part | Physical containment, where the part is not nested |
 | `DerivesFrom` | Need, risk, threat, or other driver | Requirement | This requirement exists because of this driver |
 | `satisfy` (native) | Requirement | Design element | This design element satisfies the obligation |

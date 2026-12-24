@@ -142,7 +142,7 @@ A container is a running instance of an image. The container references its imag
 
 The monitor board contains a processor. The processor runs Linux. The `DeployedOn` link records where the image is installed. The `RunsOn` links describe where the software runs.
 
-[![The board contains monitorNode. The image deploys to that node, which also runs the operating system.](../assets/modeling/software-board.svg){ .memo-presentation-graphic }](../assets/modeling/software-board.svg)
+[![The board contains monitorNode. The image is installed on that node, which also runs the operating system.](../assets/modeling/software-board.svg){ .memo-presentation-graphic }](../assets/modeling/software-board.svg)
 
 ```sysml
 --8<-- "docs/assets/modeling/monitor-software.sysml:hardware"

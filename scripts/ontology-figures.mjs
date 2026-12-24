@@ -337,7 +337,7 @@ export const LAYER_FIGURES = [
     colWidth: 370,
     steps: [
       {
-        title: 'The deployment chain: a module builds into a unit, the unit deploys to a node, the board contains the node',
+        title: 'Packaging and installation on the processor inside the board',
         nodes: [
           { id: 'sm', name: 'spo2Item', type: 'SoftwareModule', col: 0, row: 1 },
           { id: 'sdu', name: 'firmwareImage', type: 'SoftwareDeploymentUnit', col: 1, row: 1 },
@@ -351,7 +351,7 @@ export const LAYER_FIGURES = [
         ],
       },
       {
-        title: 'Where runtime executes: a runtime environment and thread deployed on the node, and memory bound to the thread',
+        title: 'The thread runs on the runtime environment and uses the assigned memory',
         nodes: [
           { id: 're', name: 'kernelRuntime', type: 'RuntimeEnvironment', col: 0, row: 2 },
           { id: 'mem', name: 'sram', type: 'MemoryDevice', col: 0, row: 4 },

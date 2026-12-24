@@ -348,16 +348,25 @@ write('architecture-implementation-elements', {
 
 write('architecture-realization-elements', {
   title: 'Realization elements', subtitle: 'physical execution, deployment, and end-to-end flow', height: 760, accent: '#294a73',
-  body: `
-    ${group(40, 120, 1520, 300, 'Deployment', '#294a73')}
-    ${node(80, 225, 210, 70, 'SoftwareModule', '#294a73')}${node(390, 225, 220, 70, 'DeploymentUnit', '#294a73')}${node(710, 225, 220, 70, 'ProcessingNode', '#294a73')}${node(1030, 225, 230, 70, 'RuntimeEnvironment', '#294a73')}
-    ${edge(290, 260, 390, 260, 'PackagedIn')}${edge(610, 260, 710, 260, 'DeployedOn')}${edge(1030, 260, 930, 260, 'RunsOn')}
-    ${node(710, 335, 190, 60, 'MemoryDevice', '#294a73')}
+  body: [
+    group(40, 120, 1520, 280, 'Packaging, installation and execution', '#294a73'),
+    node(70, 240, 210, 70, 'SoftwareElement', '#294a73'),
+    node(430, 240, 290, 70, 'SoftwareDeploymentUnit', '#294a73'),
+    node(870, 240, 210, 70, 'ProcessingNode', '#294a73'),
+    node(1220, 240, 260, 70, 'RuntimeEnvironment', '#294a73'),
+    edge(280, 275, 430, 275, 'PackagedIn', { labelY: 249 }),
+    edge(720, 275, 870, 275, 'DeployedOn', { labelY: 249 }),
+    edge(1220, 275, 1080, 275, 'RunsOn', { labelY: 249 }),
 
-    ${group(40, 460, 1520, 230, 'Realized flow', '#294a73')}
-    ${node(90, 555, 210, 70, 'EndToEndFlow', '#294a73')}${node(410, 555, 220, 70, 'FlowSpecification', '#294a73')}${node(740, 555, 220, 70, 'DeploymentUnit', '#294a73')}${node(1070, 555, 220, 70, 'ProcessingNode', '#294a73')}
-    ${edge(300, 590, 410, 590, 'FlowComprisesSpec')}${edge(630, 590, 740, 590, 'FlowTraversesBinding')}${edge(960, 590, 1070, 590, 'hostNodes ref')}
-  `,
+    group(40, 440, 1520, 295, 'Trace the flow to its specification, deployment unit and host', '#294a73'),
+    node(80, 575, 210, 70, 'EndToEndFlow', '#294a73'),
+    node(1140, 510, 300, 60, 'FlowSpecification', '#294a73'),
+    node(1140, 580, 300, 60, 'SoftwareDeploymentUnit', '#294a73'),
+    node(1140, 650, 300, 60, 'ProcessingNode', '#294a73'),
+    edge(290, 585, 1140, 540, 'FlowComprisesSpec'),
+    edge(290, 610, 1140, 610, 'FlowTraversesBinding'),
+    edge(290, 635, 1140, 680, 'hostNodes ref'),
+  ].join(''),
 });
 
 write('core-elements', {
