@@ -3,8 +3,8 @@ id: sad
 title: Software Architecture Description
 category: Architecture & Design
 standard: IEC 62304:2006+AMD1:2015
-clauses: ["5.3"]
-required_for: ["CE", "FDA_510k", "MDR"]
+clauses: ["5.3", "5.3.1", "5.3.2", "5.3.3", "5.3.4", "5.3.5", "5.3.6", "ISO/IEC/IEEE 42010:2022 §5"]
+required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]
 ---
 
 {{include:shared/snippets/document-control-header.md}}
@@ -13,99 +13,230 @@ required_for: ["CE", "FDA_510k", "MDR"]
 
 ---
 
-## 1. Purpose
+## 1. Purpose and Document Scope
 
-This Software Architecture Description (SAD) defines the architecture of **{{project.product}}** software per IEC 62304:2006 §5.3 and ISO/IEC/IEEE 42010:2022.
+This Software Architecture Description (SAD) defines the software architecture of **{{project.product}}** in accordance with IEC 62304:2006+AMD1:2015 §5.3, ISO/IEC/IEEE 42010:2022, and the FDA Guidance *Content of Premarket Submissions for Device Software Functions* (2023).
 
----
+### 1.1 What Belongs in This Document
+- Decomposition of the software system into software subsystems and architectural software items (IEC 62304 §5.3.1) with assigned software safety classes.
+- Runtime component-and-connector (C&C) architecture: processes, threads, firmware components, cloud services, and data stores.
+- Software interfaces, ports, and component exchanges between software items and with external hardware/software (IEC 62304 §5.3.2).
+- Execution environments, operating systems/RTOS partitions, containers, and software deployment units.
+- SOUP / OTS software inventory, integration modes, and functional/platform requirements (IEC 62304 §5.3.3–§5.3.4).
+- Software safety-class segregation, architectural layering rules, and software architecture decisions (IEC 62304 §5.3.5).
 
-## 2. System Overview
-
-This section gives a high-level overview of the **{{project.product}}** software system. The composition below is drawn live from the architecture model:
-
-```memo-query
-kind: SoftwareSystem
-display: table
-columns: name, layer, doc
-sort: name
-empty: "No SoftwareSystem defined."
-```
-
-**Total elements:**
-
-```memo-query
-kind: [SoftwareSystem, SoftwareComponent, SoftwareModule]
-display: count
-label: Total software elements
-```
+### 1.2 Explicitly Out of Scope (Where It Lives)
+- **Physical hardware assemblies, power rails, and enclosures** → *Hardware Architecture Description* (`iec-60601/had`).
+- **System-level HW/SW partitioning and operating modes** → *System Architecture Description* (`system/sad`).
+- **Unit-level algorithms, data schemas, callable subprograms, UI states, and unit verification criteria** → *Software Component / Sub-system Design Specification* (`iec-62304/detailed-design`).
+- **Threat modeling, attack trees, and vulnerability scoring** → *Cybersecurity Threat Model* (`fda-cybersecurity/threat-model`).
+- **Full machine-readable SBOM and SOUP anomaly evaluations** → *SBOM* (`iec-62304/sbom`) and *SOUP Anomaly Evaluation* (`iec-62304/soup-anomaly-evaluation`).
 
 ---
 
-## 3. Software Architecture
+## 2. Software System Overview and Safety Classification
 
-This section describes the decomposition of the software into software items per IEC 62304 §5.3.1. The architecture view and the element tables that follow are generated from the model:
+Summarize the software system boundary, documentation level (Basic vs. Enhanced per FDA 2023 Software Guidance), and highest IEC 62304 software safety class (Class A, B, or C).
 
 {{diagram:software-architecture}}
 
-### 3.1 Software Items
+### 2.1 Software Systems and Subsystems
 
 ```memo-query
-kind: [HardwareComponent, HardwareAssembly, SoftwareSystem, SoftwareComponent, SoftwareModule]
+kind: [SoftwareSystem, SoftwareSubsystem]
 display: table
-columns: name, layer, doc
-sort: name
-empty: "No SoftwareElement elements defined."
+columns: name, kind, safetyClass, complexity, doc
+sort: kind
+empty: "No SoftwareSystem or SoftwareSubsystem elements defined."
 ```
 
-### 3.2 Software Units
+**Total software structural elements:**
+
+```memo-query
+kind: [SoftwareSystem, SoftwareSubsystem, SoftwareModule]
+display: count
+label: Total software structural elements
+```
+
+---
+
+## 3. Software Decomposition — Module View (IEC 62304 §5.3.1)
+
+Static decomposition of **{{project.product}}** software into software items/modules, showing each module's safety class, responsibility, and implementation language.
 
 ```memo-query
 kind: SoftwareModule
 display: table
-columns: name, layer, doc
+columns: name, moduleKind, safetyClass, complexity, implementationLanguage, responsibility, doc
 sort: name
-empty: "No SoftwareUnit elements defined."
+empty: "No SoftwareModule elements defined."
 ```
 
-### 3.3 Interfaces
+### 3.1 Architectural Layers and Dependency Rules
 
 ```memo-query
-kind: [LogicalInterface, PhysicalInterface]
+kind: Layer
 display: table
-columns: name, layer, doc
+columns: name, doc
 sort: name
-empty: "No Interface elements defined."
+empty: "No architectural Layer elements defined."
+```
+
+```memo-query
+select: relationships
+kind: allowedToUse
+display: table
+columns: source, target
+sort: source
+empty: "No AllowedToUse layer dependency rules defined."
 ```
 
 ---
 
-## 4. SOUP Components
+## 4. Runtime Architecture — Component-and-Connector View
 
-Software of Unknown Provenance (SOUP) used by **{{project.product}}** is listed below per IEC 62304 §5.3.3–5.3.4. For each SOUP item, functional/performance requirements and required hardware/software must be specified:
+Dynamic execution structure: active processes, real-time threads, firmware components, and off-device cloud services/data stores, together with their activation, fault containment, and cybersecurity criticality.
+
+### 4.1 Runtime Software Components
+
+```memo-query
+kind: [SoftwareComponent, SoftwareProcess, SoftwareThread, FirmwareComponent, CloudService, CloudDataStore]
+display: table
+columns: name, kind, safetyClass, activation, faultContainment, cybersecurityCriticality, doc
+sort: kind
+empty: "No runtime SoftwareComponent elements defined."
+```
+
+### 4.2 Software Interfaces and Component Exchanges (IEC 62304 §5.3.2)
+
+Interfaces between software items, and between software items and external hardware or systems:
+
+```memo-query
+kind: [SoftwarePort, SoftwareDataPort, SoftwareEventPort, SoftwareEventDataPort, ComponentExchange]
+display: table
+columns: name, kind, doc
+sort: kind
+empty: "No software ports or component exchanges defined."
+```
+
+---
+
+## 5. Execution Environments and Deployment
+
+Operating systems, RTOS partitions, hypervisors, container runtimes, and deployable software units.
+
+### 5.1 Runtime Environments and Partitions
+
+```memo-query
+kind: [RuntimeEnvironment, OperatingSystem, OperatingSystemKernel, RTOSPartition, Hypervisor, ContainerRuntime, Container]
+display: table
+columns: name, kind, environmentKind, osOrRtos, doc
+sort: kind
+empty: "No RuntimeEnvironment elements defined."
+```
+
+### 5.2 Software Deployment Units
+
+```memo-query
+kind: [SoftwareDeploymentUnit, ContainerImage]
+display: table
+columns: name, kind, unitKind, version, integrityProtection, installationMechanism, doc
+sort: name
+empty: "No SoftwareDeploymentUnit elements defined."
+```
+
+---
+
+## 6. SOUP and OTS Software Items (IEC 62304 §5.3.3–§5.3.4)
+
+Software of Unknown Provenance (SOUP) and Off-the-Shelf (OTS) software items integrated into **{{project.product}}**. Detailed functional/hardware/software requirements and anomaly evaluations are maintained in the *SOUP Specification* and *SOUP Anomaly Evaluation* documents.
+
+### 6.1 SOUP / OTS Inventory
 
 ```memo-query
 kind: [SOUPSoftwareModule, OTSSoftwareModule]
 display: table
-columns: name, doc, layer
+columns: name, libraryName, supplier, safetyClass, integrationKind, documentationLevel, anomalyReviewRequired, doc
 sort: name
-empty: "No SOUP components identified."
+empty: "No SOUP or OTS software modules defined."
+```
+
+### 6.2 Software-to-SOUP Dependencies
+
+```memo-query
+select: relationships
+kind: dependsOnSoup
+display: table
+columns: source, source.kind, target, target.kind
+sort: source
+empty: "No DependsOnSoup relationships defined."
 ```
 
 ---
 
-## 5. Architecture Decisions
+## 7. Segregation of Software Items for Risk Control (IEC 62304 §5.3.5)
 
-Record the significant architecture decisions, the alternatives considered, and the rationale — including decisions driven by risk control measures (ISO 14971) or cybersecurity considerations.
+Document the architectural mechanisms that isolate software items of different safety classes (e.g., separate processors, MMU/MPU address spaces, RTOS time/space partitions, containers, or hardware watchdogs) and justify why those mechanisms remain effective under fault conditions.
 
-_[TODO: Document key architecture decisions and their rationale]_
+### 7.1 Isolation Boundaries and Fault Containment
+
+```memo-query
+kind: [IsolationBoundary, FaultContainmentRegion]
+display: table
+columns: name, kind, doc
+sort: kind
+empty: "No IsolationBoundary or FaultContainmentRegion elements defined."
+```
+
+### 7.2 Independence Claims
+
+```memo-query
+select: relationships
+kind: independentOf
+display: table
+columns: source, source.kind, target, target.kind
+sort: source
+empty: "No IndependentOf relationships defined."
+```
+
+| Segregation Boundary | Higher-Class Item | Lower-Class / Unclassified Item | Mechanism (Hardware / MMU / RTOS / Process) | Shared Resource Analysis | Verification Method |
+| --- | --- | --- | --- | --- | --- |
+| _TBD_ | _Class C item_ | _Class A/B item_ | _e.g., Separate MCU / MPU region_ | _No shared writable RAM or bus starvation_ | _Static analysis + fault injection_ |
 
 ---
 
-## 6. Software Item Segregation
+## 8. Software Architecture Decisions and Verification (IEC 62304 §5.3.6)
 
-Describe the segregation between software items that is necessary for risk control per IEC 62304 §5.3.5, and the rationale for the integrity of each segregation boundary.
+### 8.1 Architecture Decisions
 
-_[TODO: Describe how safety-critical software items are segregated from non-safety-critical items]_
+```memo-query
+kind: DesignDecision
+display: table
+columns: name, decisionKind, decisionStatus, doc
+sort: name
+empty: "No DesignDecision elements defined."
+```
+
+### 8.2 Architecture Verification Checklist (IEC 62304 §5.3.6)
+
+- [ ] Architecture implements all system and software requirements, including risk control measures.
+- [ ] Architecture supports all required interfaces between software items and between software and hardware.
+- [ ] Required hardware, operating system, and SOUP resources are specified and feasible.
+- [ ] Segregation boundaries are sufficient to justify any reduced safety classification.
+
+---
+
+## 9. Standards Conformance
+
+```memo-query
+select: relationships
+kind: conformsTo
+where: target.package == "memo_artifacts_standards_iec_62304"
+display: table
+columns: source, source.kind, target.clauseNumber, target.title
+sort: target.clauseNumber
+empty: "No IEC 62304 compliance traces defined."
+```
 
 ---
 
@@ -114,3 +245,5 @@ _[TODO: Describe how safety-critical software items are segregated from non-safe
 {{include:shared/snippets/approval-block.md}}
 
 {{include:shared/snippets/references-section.md}}
+
+{{include:shared/snippets/attributions.md}}
