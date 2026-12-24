@@ -13,6 +13,10 @@ requirements, risks and verification records.
 
 </div>
 
+!!! note "These pages describe the next release"
+    The published 0.30 packages differ in some names, including the deployment relationships.
+    [Next release](release-notes/next.md) says what changes and how to update a model.
+
 ## Start here
 
 <div class="memo-card-grid" markdown>
