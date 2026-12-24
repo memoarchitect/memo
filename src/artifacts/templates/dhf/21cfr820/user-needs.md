@@ -3,7 +3,7 @@ id: user-needs
 title: User Needs Document
 category: Needs & Requirements
 standard: 21 CFR Part 820
-clauses: ["820.10(c)", "ISO 13485:2016 §7.2.1", "ISO 13485:2016 §7.3.3", "IEC 62366-1:2015+A1:2020 §5.1"]
+clauses: ["820.10(c)", "ISO 13485:2016 §7.2.1", "ISO 13485:2016 §7.3.3", "IEC 62366-1:2015+AMD1:2020 §5.1"]
 required_for: ["FDA_510k", "FDA_PMA"]
 ---
 

@@ -3,8 +3,8 @@ id: soup
 title: SOUP List (Software of Unknown Provenance)
 category: Architecture & Design
 standard: IEC 62304:2006+AMD1:2015
-clauses: ["8.1.2"]
-required_for: ["CE", "FDA_510k", "MDR"]
+clauses: ["5.1.7", "7.1.2", "7.1.3", "8.1.2"]
+required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]
 ---
 
 {{include:shared/snippets/document-control-header.md}}
@@ -13,9 +13,23 @@ required_for: ["CE", "FDA_510k", "MDR"]
 
 ---
 
-## 1. Purpose
+## 1. Purpose and Document Scope
 
-This document lists all Software of Unknown Provenance (SOUP) components used in **{{project.product}}** per IEC 62304:2006 §8.1.2. SOUP includes off-the-shelf software, open-source libraries, and third-party components that were not developed under a quality management system.
+This document lists the software of unknown provenance (SOUP) in **{{project.product}}**. IEC 62304 calls software of unknown provenance SOUP: software that is already available and was not made for this device, or whose development records are not adequate. FDA uses the term off-the-shelf (OTS) software.
+
+### 1.1 What Belongs in This Document
+- Each SOUP component, its supplier, licence and versions.
+- Where the software uses it.
+- Its safety class and the decision to accept it.
+- How it is watched and supported.
+
+### 1.2 Explicitly Out of Scope (Where It Lives)
+- **What each component must do** → *SOUP Specification* (`iec-62304/soup-specification`).
+- **Evaluation of published anomalies** → *SOUP Anomaly Evaluation* (`iec-62304/soup-anomaly-evaluation`).
+- **Tests and results** → *SOUP Test Protocol* (`iec-62304/soup-test-protocol`).
+- **The machine-readable list** → *Software Bill of Materials* (`iec-62304/sbom`).
+
+> **Regulatory basis:** IEC 62304 §8.1.2 identifies each SOUP item by title, manufacturer and a unique designation such as a version. FDA describes the documentation it recommends in *Off-The-Shelf Software Use in Medical Devices* (2023).
 
 ---
 
@@ -58,7 +72,7 @@ empty: "No software item is linked to a SOUP component. Add a DependsOnSoup conn
 
 ## 3. SOUP Risk Assessment
 
-For each SOUP component, the potential impact on device safety must be evaluated.
+State what happens in the device if the component fails or gives a wrong result, and why its use is acceptable.
 
 ```memo-query
 where: kind is SOUPSoftwareModule
@@ -86,7 +100,11 @@ empty: "No SOUP version is recorded."
 
 ### 4.1 Update Monitoring
 
-_[TODO: Describe the process for monitoring SOUP components for security patches and updates]_
+| Topic | Answer |
+| --- | --- |
+| **Sources watched for each component, such as supplier notices and vulnerability databases** | _TBD_ |
+| **How often, and by whom** | _TBD_ |
+| **How a finding becomes a change request** | _TBD_ |
 
 ### 4.2 Support
 
@@ -104,11 +122,13 @@ A product release contains each SOUP version it ships. A new version is a new re
 
 ---
 
-## 5. SBOM Integration
+## 5. Agreement with the SBOM
 
-Describe how this document relates to the machine-readable SBOM (e.g. SPDX/CycloneDX) produced by the build pipeline.
+The SBOM comes from the build and lists every component. This document explains the ones the device depends on. Compare the two at each release:
 
-_[TODO: Reference Software Bill of Materials (SBOM) for FDA cybersecurity requirements]_
+| Difference between this list and the SBOM | Reason |
+| --- | --- |
+| _TBD_ | _TBD_ |
 
 ---
 
@@ -117,3 +137,5 @@ _[TODO: Reference Software Bill of Materials (SBOM) for FDA cybersecurity requir
 {{include:shared/snippets/approval-block.md}}
 
 {{include:shared/snippets/references-section.md}}
+
+{{include:shared/snippets/attributions.md}}

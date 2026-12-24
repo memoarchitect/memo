@@ -3,7 +3,7 @@ id: design-development-plan
 title: Design and Development Plan
 category: Project Management & Planning
 standard: ISO 13485:2016
-clauses: ["7.3.2", "7.3.3", "7.3.5", "7.3.6", "7.3.7", "7.3.8", "21 CFR 820.10(c)", "ISO 14971:2019 §4.4"]
+clauses: ["7.3.2", "7.3.3", "7.3.5", "7.3.6", "7.3.7", "7.3.8", "21 CFR Part 820 §820.10(c)", "ISO 14971:2019 §4.4"]
 required_for: ["FDA_510k", "FDA_PMA", "CE", "MDR"]
 ---
 

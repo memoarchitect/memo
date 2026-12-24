@@ -3,7 +3,7 @@ id: ifu
 title: Instructions for Use
 category: Labeling & User Documentation
 standard: Regulation (EU) 2017/745
-clauses: ["Annex I §23.1", "Annex I §23.4", "21 CFR 801.5", "21 CFR 801.109", "IEC 60601-1:2005+A1:2012+A2:2020 §7.9.2", "ISO 20417:2026"]
+clauses: ["Annex I §23.1", "Annex I §23.4", "21 CFR 801.5", "21 CFR 801.109", "IEC 60601-1:2005+AMD1:2012+AMD2:2020 §7.9.2", "ISO 20417:2026"]
 required_for: ["CE", "MDR", "FDA_510k"]
 ---
 

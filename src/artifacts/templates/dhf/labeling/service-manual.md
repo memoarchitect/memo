@@ -2,8 +2,8 @@
 id: service-manual
 title: Service and Maintenance Manual
 category: Labeling & User Documentation
-standard: IEC 60601-1:2005+A1:2012+A2:2020
-clauses: ["7.9.3", "MDR Annex I §23.4(k)", "ISO 13485:2016 §7.5.4", "21 CFR 820.35(b)", "ISO 20417:2026"]
+standard: IEC 60601-1:2005+AMD1:2012+AMD2:2020
+clauses: ["7.9.3", "Regulation (EU) 2017/745 §Annex I §23.4(k)", "ISO 13485:2016 §7.5.4", "21 CFR Part 820 §820.35(b)", "ISO 20417:2026"]
 required_for: ["CE", "MDR", "FDA_510k"]
 ---
 

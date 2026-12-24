@@ -3,7 +3,7 @@ id: capa-record
 title: Nonconformance and CAPA Record
 category: Regulatory & Compliance
 standard: ISO 13485:2016
-clauses: ["8.2.2", "8.3", "8.4", "8.5.2", "8.5.3", "21 CFR 820.10", "21 CFR 820.35(a)"]
+clauses: ["8.2.2", "8.3", "8.4", "8.5.2", "8.5.3", "21 CFR Part 820 §820.10", "21 CFR Part 820 §820.35(a)"]
 required_for: ["FDA_510k", "FDA_PMA", "CE", "MDR"]
 ---
 

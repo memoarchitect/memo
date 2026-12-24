@@ -3,7 +3,7 @@ id: vv-plan
 title: Verification and Validation Plan
 category: Verification & Validation
 standard: 21 CFR Part 820
-clauses: ["820.10(c)", "ISO 13485:2016 §7.3.6", "ISO 13485:2016 §7.3.7", "IEC 62304:2006+A1:2015 §5.7"]
+clauses: ["820.10(c)", "ISO 13485:2016 §7.3.6", "ISO 13485:2016 §7.3.7", "IEC 62304:2006+AMD1:2015 §5.7"]
 required_for: ["FDA_510k", "FDA_PMA", "CE"]
 ---
 

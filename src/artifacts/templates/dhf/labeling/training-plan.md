@@ -2,8 +2,8 @@
 id: training-plan
 title: Operator Training Plan
 category: Labeling & User Documentation
-standard: IEC 62366-1:2015+A1:2020
-clauses: ["4.1.3", "5.1", "5.6", "5.9", "MDR Annex I §23.4(j)", "FDA Human Factors Guidance (2016)"]
+standard: IEC 62366-1:2015+AMD1:2020
+clauses: ["4.1.3", "5.1", "5.6", "5.9", "Regulation (EU) 2017/745 §Annex I §23.4(j)", "FDA Human Factors Guidance (2016)"]
 required_for: ["CE", "MDR", "FDA_510k"]
 ---
 

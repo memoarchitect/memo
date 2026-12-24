@@ -2,8 +2,8 @@
 id: quick-reference
 title: Quick Reference Guide
 category: Labeling & User Documentation
-standard: IEC 62366-1:2015+A1:2020
-clauses: ["4.1.3", "5.6", "5.8", "MDR Annex I §23.1(a)"]
+standard: IEC 62366-1:2015+AMD1:2020
+clauses: ["4.1.3", "5.6", "5.8", "Regulation (EU) 2017/745 §Annex I §23.1(a)"]
 required_for: ["CE", "MDR", "FDA_510k"]
 ---
 
