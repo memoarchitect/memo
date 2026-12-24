@@ -424,8 +424,8 @@ class ElementBuilder {
     }
 
     /**
-     * The states a part declares. A state is a behaviour of its part, and what it performs is what is
-     * available in that mode, so it has to be an element for `do fnX;` to say which state does.
+     * The states a part declares. A state is a behaviour of its part, and it has to be an element for
+     * `do fnX;` to say which state runs the function.
      */
     private nestedStates(owner: ApiElement, packageName: string, ownerId: string): void {
         for (const member of this.api.ownedMembers(owner['@id'])) {
@@ -1355,6 +1355,28 @@ class ElementBuilder {
         return chain.length ? chain : [performed];
     }
 
+    /** Whether a performance is a state's `entry`, `do` or `exit` action (StateSubactionMembership, SysML-textual-bnf.kebnf:1215-1225). */
+    private isStateAction(node: ApiElement): boolean {
+        const owner = this.api.owner(node['@id']);
+        return owner !== undefined && this.api.ownedRelationships(owner['@id']).some(r => r['@type'] === 'StateSubactionMembership'
+            && ((r.ownedRelatedElement as { '@id': string }[] | undefined) ?? []).some(member => member['@id'] === node['@id']));
+    }
+
+    /**
+     * `entry fnX;`, `do fnX;` and `exit fnX;`: the state says when the function runs, and performs nothing
+     * itself. `do action run :> fnX;` names the function it runs by subsetting it. An action the state
+     * declares for itself, with no type and no function named, invokes no function.
+     */
+    private invokedByState(node: ApiElement, owner: string | undefined, target: string | undefined,
+        endpointOf: (steps: ApiElement[], node: ApiElement) => string | undefined, file: string): void {
+        const subset = this.api.subsetted(node['@id'])[0];
+        const invoked = (subset ? endpointOf(this.performedSteps(this.steps(subset)), node) : undefined) ?? target;
+        const declaredHere = invoked !== undefined && invoked === this.api.qualifiedName(node['@id']);
+        if (!owner || !invoked || (declaredHere && !this.typeName(node))) return;
+        this.relationships.push({ id: this.nextId(), type: 'invokesFunction', sourceId: owner, sourceEnd: 'invokingBehavior',
+            targetId: invoked, targetEnd: 'invokedFunction', file });
+    }
+
     /** The MEMO elements declared immediately before and after a member of its owner. */
     private neighbours(node: ApiElement): [string | undefined, string | undefined] {
         const owner = this.api.owner(node['@id']);
@@ -1567,8 +1589,13 @@ class ElementBuilder {
             } else if (type === 'PerformActionUsage' || type === 'IncludeUseCaseUsage' || type === 'ExhibitStateUsage') {
                 const referenced = this.api.related(node['@id'], ['ReferenceSubsetting'], 'referencedFeature')[0];
                 const owner = this.nearestElement(node);
-                const target = referenced ? endpointOf(this.steps(referenced), node)
+                // A name that a `perform` in reach also carries names that performance; what it performs is the target.
+                const target = referenced ? endpointOf(this.performedSteps(this.steps(referenced)), node)
                     : type === 'PerformActionUsage' ? this.performedHere(node, owner) : undefined;
+                if (type === 'PerformActionUsage' && this.isStateAction(node)) {
+                    this.invokedByState(node, owner, target, endpointOf, file);
+                    continue;
+                }
                 const edge = type === 'PerformActionUsage' ? 'performs' : type === 'IncludeUseCaseUsage' ? 'includesStep' : 'exhibitsMode';
                 if (owner && target) this.native(edge, owner, target, file);
                 // A named in-place performance may also subset a catalog action. Preserve both identities.

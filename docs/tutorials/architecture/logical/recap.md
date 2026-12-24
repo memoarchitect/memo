@@ -1,6 +1,6 @@
 # Logical: complete example
 
-The example contains the oximeter boundary, measurement subsystem, display and monitoring channel. Ports, interfaces and transfers describe their interactions. The independence relationship records the basis of the channel-separation claim.
+The example contains the oximeter boundary, measurement subsystem, display and monitoring channel. Ports, interfaces and transfers describe their interactions. The independence relationship records the basis of the channel-separation claim. The state machine of the processing channel says when its function runs.
 
 ```sysml
 package layer_logical {
@@ -14,6 +14,11 @@ package layer_logical {
         @MemoIdentity { :>> label = "SpO2 reading"; }
         attribute :>> contentKind = FlowContentKind::measurement;
     }
+
+    action fnComputeSpO2 : ComponentFunction {
+        @MemoIdentity { :>> label = "Compute SpO2"; }
+    }
+    allocate fnComputeSpO2 to oximeter.measurement.processing;
 
     part def OximeterSystem specializes System;
     part oximeter : OximeterSystem {
@@ -40,6 +45,24 @@ package layer_logical {
                 attribute :>> channelRole = ChannelRoleKind::primary;
                 in port signalIn : ~LogicalPort { in item photoSignal : PhotoSignal; }
                 out port readingOut : LogicalPort { out item spo2 : Spo2Reading; }
+
+                perform fnComputeSpO2;
+                state processingModes : StateMachine {
+                    @MemoIdentity { :>> label = "Processing modes"; }
+                    state standby : MemoState {
+                        attribute :>> stateKind = StateKind::mode;
+                    }
+                    state measuring : MemoState {
+                        attribute :>> stateKind = StateKind::mode;
+                        do fnComputeSpO2;
+                    }
+                    transition tStart first standby then measuring {
+                        @TransitionRecord { :>> trigger = "finger detected"; }
+                    }
+                    transition tStop first measuring then standby {
+                        @TransitionRecord { :>> trigger = "finger removed"; }
+                    }
+                }
             }
             part monitor : LogicalComponent {
                 @MemoIdentity { :>> label = "Signal-quality monitor"; }

@@ -27,6 +27,7 @@ package memo {
     public import memo_architecture_functional_functions::*;
     public import memo_architecture_logical_structure::*;
     public import memo_architecture_functional_behavior::*;
+    public import memo_architecture_logical_behavior::*;
     public import memo_architecture_implementation_software_structure::*;
     public import memo_architecture_implementation_software_runtime::*;
     public import memo_architecture_implementation_software_interfaces::*;
@@ -349,6 +350,7 @@ package memo_namespace_assurance_verification_validation {
 
 package memo_namespace_architecture_behavior {
     public import memo_architecture_functional_behavior::*;
+    public import memo_architecture_logical_behavior::*;
 }
 
 package memo_namespace_architecture_constraints {

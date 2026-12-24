@@ -2,7 +2,7 @@
 
 The functional layer describes what the system must do. Start with the device actions needed by an operational scenario, then divide them into functions with defined inputs and outputs. Allocation identifies which components will perform those functions.
 
-For a condition monitor, the functions include acquiring a reading, checking it and producing an indication. This page explains their decomposition, exchanges, operating states and behavioral requirements.
+For a condition monitor, the functions include acquiring a reading, checking it and producing an indication. This page explains their decomposition, exchanges and behavioral requirements.
 
 [Element reference and diagram](#element-reference)
 
@@ -178,44 +178,6 @@ CR-ONT-137 reports a budget smaller than the sum of the hop budgets along that p
 `FunctionalFlow` is deprecated, and CR-ONT-131 reports it. The age of the data when it is used is a
 constraint on the data itself.
 
-<a id="state"></a>
-
-## State which behavior is available
-
-<a id="statemachine"></a>
-
-<a id="transition"></a>
-
-A monitor can be in standby, measuring or fault handling. Use `StateMachine` and native transitions to describe such states and their permitted changes. Individual states use `MemoState`; `stateKind` distinguishes modes from logical states. Use native SysML states and transitions.
-
-<a id="transitionrecord"></a>
-
-`TransitionRecord` adds traceable prose to a native transition: an identifier, source reference and summaries of the trigger, guard and effect. Keep executable triggers and guards in native `accept` and `if` clauses. A summary does not execute the transition.
-
-<a id="modeconfiguration"></a>
-
-`ModeConfiguration` identifies the active `MemoState` for a selectable configuration. Its `activeMode` reference points to that state. It does not replace the state machine or establish the transition that reaches the mode.
-
-**Current limitation:** CR-ONT-068 rejects a state that performs a function, although an ontology comment describes that pattern. Use the state model for states and transitions, and keep function allocation in the function model. The conflict is recorded for ontology review.
-
-## Behavior trees in a monitor
-
-<a id="behaviortree"></a>
-<a id="behaviortreenode"></a>
-<a id="behaviortreecontrolnode"></a>
-<a id="behaviortreedecoratornode"></a>
-<a id="behaviortreeactionnode"></a>
-<a id="behaviortreeconditionnode"></a>
-<a id="behaviortreesubtree"></a>
-
-A `BehaviorTree` evaluates its nodes at a specified rate. Each evaluation is a *tick*. A control node determines the order in which its children run. In a sequence, each child must succeed before the next one runs.
-
-A condition node can check whether a reading is abnormal. If the check succeeds, an action node invokes the function that requests the indication.
-
-[![A failed condition stops the sequence. A successful condition lets the indication action run.](../assets/modeling/monitor-sequence.svg){ .memo-presentation-graphic }](../assets/modeling/monitor-sequence.svg)
-
-A decorator can change the result of a child or repeat it. A subtree node runs another behavior tree.
-
 ## Express obligations on the behavior
 
 <a id="behaviorproperty"></a>
@@ -240,7 +202,7 @@ Functions inherit native precondition and postcondition constraints through `Mem
 
 ## Connect the responsibilities to the rest of the model
 
-Operational activities perform the system's functions. Logical components accept functional responsibility. [Implementation](implementation.md) identifies what realizes those components, while [assurance](assurance/index.md) supplies the obligations and evidence.
+Operational activities perform the system's functions. Logical components accept functional responsibility, and their [state machines and behavior trees](logical.md#state) say when each function runs. [Implementation](implementation.md) identifies what realizes those components, while [assurance](assurance/index.md) supplies the obligations and evidence.
 
 <a id="function"></a>
 
@@ -275,26 +237,6 @@ Follow the [functional walkthrough](../tutorials/architecture/functional/index.m
 | --- | --- | --- |
 | [`FunctionalExchange`](#functionalexchange) | The abstract flow family carrying transfer kind, latency, staleness and integrity information. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#functionalexchange) |
 | [`FunctionalTransfer`](#functionaltransfer) | A concrete named flow connecting producing and consuming function parameters. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#functionaltransfer) |
-
-### States and configurations
-
-| Element | Description | Declaration |
-| --- | --- | --- |
-| [`StateMachine`](#statemachine) | A native state hierarchy describing modes and transitions with recorded execution semantics. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#statemachine) |
-| [`ModeConfiguration`](#modeconfiguration) | A selectable configuration referring to its active mode state. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#modeconfiguration) |
-| [`TransitionRecord`](#transitionrecord) | Metadata recording an identifier and descriptive trigger, guard and effect information for a transition. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#transitionrecord) |
-
-### Behavior trees
-
-| Element | Description | Declaration |
-| --- | --- | --- |
-| [`BehaviorTree`](#behaviortree) | A tree of control, decorator, action and condition nodes, run at a stated tick rate. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#behaviortree) |
-| [`BehaviorTreeNode`](#behaviortreenode) | The abstract node family, with a registration name and the last tick status. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#behaviortreenode) |
-| [`BehaviorTreeControlNode`](#behaviortreecontrolnode) | A node that decides the order of its children, such as a sequence or a fallback. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#behaviortreecontrolnode) |
-| [`BehaviorTreeDecoratorNode`](#behaviortreedecoratornode) | A node that changes the result or the repetition of one child. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#behaviortreedecoratornode) |
-| [`BehaviorTreeActionNode`](#behaviortreeactionnode) | A leaf node that does work and invokes a function. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#behaviortreeactionnode) |
-| [`BehaviorTreeConditionNode`](#behaviortreeconditionnode) | A leaf node that checks a condition. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#behaviortreeconditionnode) |
-| [`BehaviorTreeSubTree`](#behaviortreesubtree) | A node that runs another behavior tree. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#behaviortreesubtree) |
 
 ### Behavioral and timing requirements
 

@@ -243,8 +243,8 @@ elements. The views select and present those elements for a review question.
 | Part of the ontology | Definitions it uses | Reference |
 | --- | --- | --- |
 | Operational | `IntendedUse`, `OperationalCapability`, `OperationalEntity`, `OperativeAction`, `OperativeScenario`, `OperationalUseCase`, `OperationalWorkflow`, `UseCase`, `UseContext`, `User` | [Operational](../ontology/operational.md) |
-| Functional | `BehaviorProperty`, `ComponentFunction`, `Contract`, `FunctionalFlow`, `ModeConfiguration`, `StateMachine`, `SystemFunction`, `TimingConstraint` | [Functional](../ontology/functional.md) |
-| Logical | `LogicalComponent`, `System` | [Logical](../ontology/logical.md) |
+| Functional | `BehaviorProperty`, `ComponentFunction`, `Contract`, `FunctionalFlow`, `SystemFunction`, `TimingConstraint` | [Functional](../ontology/functional.md) |
+| Logical | `LogicalComponent`, `ModeConfiguration`, `StateMachine`, `System` | [Logical](../ontology/logical.md) |
 | Implementation | `HardwareAssembly`, `InterfaceItem`, `PhysicalAssembly`, `PhysicalPort`, `SoftwareDataPort`, `SoftwareModule`, `SoftwarePort`, `SoftwareSystem` | [Implementation](../ontology/implementation.md) |
 | Realization | `MemoryDevice`, `ProcessingNode`, `RuntimeEnvironment`, `SoftwareDeploymentUnit` | [Realization](../ontology/realization.md) |
 | Requirements | `Need`, `NotificationSpec`, `Requirement`, `SystemConstant` | [Requirements](../ontology/requirements.md) |

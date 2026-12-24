@@ -16,7 +16,6 @@ package memo_middleware_ros {
 
     private import memo_core_common::*;
     private import memo_core_enumerations::*;
-    private import memo_architecture_functional_behavior::*;
     private import memo_architecture_implementation_software_interfaces::*;
     private import memo_architecture_implementation_software_structure::*;
     private import memo_architecture_implementation_software_runtime::*;

@@ -5,5 +5,5 @@ Work through the four steps below to build the functional model. Each step adds 
 - [Step 1 · The chain](01.md)
 - [Step 2 · Exchanges](02.md)
 - [Step 3 · Obligations](03.md)
-- [Step 4 · Behavior and reuse](04.md)
+- [Step 4 · Reuse](04.md)
 - [Complete example](recap.md)

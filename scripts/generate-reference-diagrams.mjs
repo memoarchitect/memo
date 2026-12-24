@@ -299,8 +299,7 @@ write('architecture-functional-elements', {
     ${node(970, 330, 220, 68, 'FunctionalScenario', '#1769d2')}${edge(1080, 273, 1080, 330, 'contains', { labelX: 1170, labelY: 305 })}
 
     ${group(40, 550, 1520, 260, 'Behavior and verifiable properties', '#1769d2')}
-    ${node(85, 650, 190, 68, 'StateMachine', '#1769d2')}${node(355, 650, 170, 68, 'MemoState', '#1769d2')}${node(605, 650, 170, 68, 'TransitionRecord', '#1769d2')}${node(855, 650, 210, 68, 'BehaviorProperty', '#1769d2')}${node(1145, 650, 160, 68, 'Contract', '#1769d2')}${node(1385, 650, 140, 68, 'TimingConstraint', '#1769d2')}
-    ${edge(525, 684, 605, 684, 'source / target state', { labelY: 632 })}
+    ${node(855, 650, 210, 68, 'BehaviorProperty', '#1769d2')}${node(1145, 650, 160, 68, 'Contract', '#1769d2')}${node(1385, 650, 140, 68, 'TimingConstraint', '#1769d2')}
   `,
 });
 
@@ -313,7 +312,7 @@ write('architecture-logical-elements', {
     ${node(85, 350, 190, 68, 'LogicalPort', '#008a8a')}${node(360, 350, 210, 68, 'LogicalInterface', '#008a8a')}${node(655, 350, 190, 68, 'LogicalPort', '#008a8a')}
     ${edge(275, 384, 360, 384, 'providerPort')}${edge(570, 384, 655, 384, 'consumerPort')}
     ${node(1010, 220, 200, 70, 'LogicalExchange', '#008a8a')}${node(1305, 220, 210, 70, 'LogicalExchangeItem', '#008a8a')}${edge(1210, 255, 1305, 255, 'flow of', { labelY: 201 })}
-    ${node(1010, 350, 200, 68, 'MemoState', '#008a8a')}${edge(925, 255, 1010, 384, 'exhibit', { labelX: 1015, labelY: 315 })}
+    ${node(1010, 350, 200, 68, 'StateMachine', '#008a8a')}${edge(925, 255, 1010, 384, 'contains', { labelX: 1015, labelY: 315 })}
 
     ${group(40, 550, 930, 300, 'Logical transfers and contracts', '#008a8a')}
     ${node(85, 650, 190, 66, 'MemoInterface', '#008a8a')}${node(355, 620, 175, 66, 'Interface', '#008a8a')}${node(355, 730, 195, 66, 'LogicalInterface', '#008a8a')}

@@ -19,6 +19,8 @@ import type { MemoElement, MemoModel, MemoRelationship } from './semantic.js';
 
 /** Kinds whose steps are a closed world: their own context for working links out. */
 const ROUTE_KINDS = new Set(['FunctionalFlow', 'FunctionalScenario', 'Scenario']);
+/** Kinds whose steps only say when a function runs: the ports of a tree's nodes read and write its blackboard. */
+const TREE_KINDS = new Set(['BehaviorTree']);
 
 /** One end of a data link: a function's parameter, and the path into it. */
 export interface FlowEnd {
@@ -142,20 +144,21 @@ export function dataFlow(model: MemoModel): DataFlow {
         }
         return [...byName.values()];
     };
-    const functions = [...model.elements.values()].filter(el => el.construct === 'action' && !el.isDefinition);
+    const isA = (action: MemoElement, kinds: Set<string>) => [action.kind, action.typedBy, ...(action.typedBy ? ancestorsOf(action.typedBy) : [])]
+        .some(id => id !== undefined && kinds.has(id.split('::').pop()!));
+    /** The nearest of an action and the actions around it that is one of `kinds`. */
+    const nearest = (action: MemoElement | undefined, kinds: Set<string>): string | undefined => {
+        const seen = new Set<string>();
+        for (let el = action; el && !seen.has(el.id); el = el.parentAction ? model.elements.get(el.parentAction) : undefined) {
+            seen.add(el.id);
+            if (isA(el, kinds)) return el.id;
+        }
+        return undefined;
+    };
+    const functions = [...model.elements.values()].filter(el => el.construct === 'action' && !el.isDefinition && !nearest(el, TREE_KINDS));
     const params = new Map(functions.map(f => [f.id, paramsOf(f)]));
     // The nearest route that holds a function; '' for a function in no route, whatever tree it sits in.
-    const isRoute = (action: MemoElement) => [action.kind, action.typedBy, ...(action.typedBy ? ancestorsOf(action.typedBy) : [])]
-        .some(id => id !== undefined && ROUTE_KINDS.has(id.split('::').pop()!));
-    const contextOf = (f: MemoElement): string => {
-        const seen = new Set<string>();
-        for (let id = f.parentAction; id && !seen.has(id); id = model.elements.get(id)?.parentAction) {
-            seen.add(id);
-            const parent = model.elements.get(id);
-            if (parent && isRoute(parent)) return id;
-        }
-        return '';
-    };
+    const contextOf = (f: MemoElement): string => nearest(f.parentAction ? model.elements.get(f.parentAction) : undefined, ROUTE_KINDS) ?? '';
 
     // ─── Written flows ──────────────────────────────────────────────────────
     const links: DataLink[] = [];

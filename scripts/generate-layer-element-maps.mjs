@@ -54,8 +54,8 @@ const pages = pageSpecs.map(({slug, index, path, extension, middleware: isMiddle
     && (element.record.relativeSource.startsWith(sourcePrefix)
       || (slug === 'logical' && element.record.relativeSource.startsWith('architecture/decisions/'))))
     .map((element) => element.name);
-  if (slug === 'functional') expected.push('FunctionalRoot', 'TransitionRecord');
-  if (slug === 'logical') expected.push('ProductFeature');
+  if (slug === 'functional') expected.push('FunctionalRoot');
+  if (slug === 'logical') expected.push('ProductFeature', 'TransitionRecord');
   if (slug === 'human-factors') expected.push('ReasonablyForeseeableMisuse');
   const missing = expected.filter((name) => !names.includes(name));
   const extra = names.filter((name) => !expected.includes(name));

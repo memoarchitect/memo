@@ -327,7 +327,7 @@ The physical interface contract and its transfer are declared alongside hardware
 
 <a id="uievent"></a>
 
-`UIState` and `UIEvent` are descriptive UI records. They do not replace native state-machine execution semantics. Use [Functional behavior](functional.md#state-which-behavior-is-available) when the design needs an executable state and transition model.
+`UIState` and `UIEvent` are descriptive UI records. They do not replace native state-machine execution semantics. Use the [state machine of a logical component](logical.md#state) when the design needs an executable state and transition model.
 
 <a id="screencapture"></a>
 

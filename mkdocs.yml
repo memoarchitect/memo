@@ -162,6 +162,7 @@ nav:
                   - "memo_architecture_functional_functions": sysml-api/architecture/functional/functions/memo_functions.md
                   - "memo_architecture_functional": sysml-api/architecture/functional/memo_architecture_functional.md
               - "Architecture — Logical":
+                  - "memo_architecture_logical_behavior": sysml-api/architecture/logical/behavior/memo_logical_behavior.md
                   - "memo_architecture_logical": sysml-api/architecture/logical/memo_architecture_logical.md
                   - "memo_architecture_logical_structure": sysml-api/architecture/logical/structure/memo_logical_structure.md
               - "Architecture — Implementation":

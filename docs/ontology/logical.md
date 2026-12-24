@@ -71,6 +71,127 @@ package condition_monitor_structure {
 
 The ports describe where the blocks interact. The interface joins those specific boundary features. Functions can be allocated to either block without being nested inside its part declaration.
 
+<a id="state"></a>
+
+## State what a component does in each mode
+
+A component performs its functions: write `perform` in its body. A state machine or a behavior tree, declared inside the same component, decides when each function runs. A state is abstract and performs nothing itself, so MEMO records the link from the state to the function as `InvokesFunction`.
+
+<a id="statemachine"></a>
+
+<a id="transition"></a>
+
+Use `StateMachine` and native transitions to describe the states of a component and the permitted changes. Individual states use `MemoState`; `stateKind` distinguishes modes from logical states.
+
+<a id="invokesfunction"></a>
+
+In a state, name the functions with the native SysML actions: `entry` for the function that runs when the state starts, `do` for the function that runs while the state is active, and `exit` for the function that runs when the state ends.
+
+```sysml
+package condition_monitor_states {
+    private import memo::*;
+
+    action fnEvaluateReading : SystemFunction;
+    action fnRaiseAlarm : SystemFunction;
+
+    part evaluation : LogicalComponent {
+        perform fnEvaluateReading;
+        perform fnRaiseAlarm;
+
+        state evaluationModes : StateMachine {
+            state measuring : MemoState { do fnEvaluateReading; }
+            state alarming : MemoState { entry fnRaiseAlarm; do fnEvaluateReading; }
+            transition first measuring then alarming;
+        }
+    }
+}
+```
+
+`perform` in a state body is an error (CR-ONT-068), because the component is what carries the function out.
+
+<a id="transitionrecord"></a>
+
+`TransitionRecord` adds traceable prose to a native transition: an identifier, source reference and summaries of the trigger, guard and effect. Keep executable triggers and guards in native `accept` and `if` clauses. A summary does not execute the transition.
+
+<a id="modeconfiguration"></a>
+
+`ModeConfiguration` identifies the active `MemoState` for a selectable configuration. Its `activeMode` reference points to that state. It does not replace the state machine or establish the transition that reaches the mode.
+
+<a id="behaviortree"></a>
+
+## Decide with a behavior tree
+
+A `BehaviorTree` is another way to decide which function runs next. Its node families are those of [BehaviorTree.CPP](https://www.behaviortree.dev). The model records the tree; it does not run it.
+
+<a id="behaviortreenode"></a>
+
+A tree has one root node. Every node belongs to one of five families, which share the abstract `BehaviorTreeNode`. The nodes inside a node are its children, and they are ticked in the order they are declared. A *tick* is one evaluation of the tree.
+
+<a id="behaviortreecontrolnode"></a>
+
+<a id="behaviortreedecoratornode"></a>
+
+<a id="behaviortreeactionnode"></a>
+
+<a id="behaviortreeconditionnode"></a>
+
+<a id="behaviortreesubtree"></a>
+
+| Node | Children | What it does |
+| --- | --- | --- |
+| `BehaviorTreeControlNode` | One or more | Chooses which child runs. `controlKind` says how, such as a sequence or a fallback. |
+| `BehaviorTreeDecoratorNode` | Exactly one | Changes the result of its child or repeats it. `decoratorKind` says how. |
+| `BehaviorTreeActionNode` | None | Runs a function. |
+| `BehaviorTreeConditionNode` | None | Checks a condition, with a function or a `conditionExpression`. |
+| `BehaviorTreeSubTree` | None | Runs the tree that `targetTree` names. |
+
+A condition node can check whether a reading is abnormal. If the check succeeds, an action node invokes the function that requests the indication:
+
+[![A failed condition stops the sequence. A successful condition lets the indication action run.](../assets/modeling/monitor-sequence.svg){ .memo-presentation-graphic }](../assets/modeling/monitor-sequence.svg)
+
+CR-ONT-143 checks the children. Connect an action or condition node to its function with `InvokesFunction`; CR-ONT-142 rejects that connection from anything but a state or one of these two nodes.
+
+```sysml
+package condition_monitor_tree {
+    private import memo::*;
+
+    action fnReadingIsValid : SystemFunction;
+    action fnAcquireReading : SystemFunction;
+
+    part acquisition : LogicalComponent {
+        perform fnReadingIsValid;
+        perform fnAcquireReading;
+
+        action acquireTree : BehaviorTree {
+            attribute :>> treeId = "AcquireReading";
+            attribute lastReading : ScalarValues::Real;
+
+            action root : BehaviorTreeControlNode {
+                attribute :>> controlKind = BehaviorTreeControlKind::fallback;
+
+                action isValid : BehaviorTreeConditionNode {
+                    in reading : ScalarValues::Real;
+                }
+                action retry : BehaviorTreeDecoratorNode {
+                    attribute :>> decoratorKind = BehaviorTreeDecoratorKind::retryUntilSuccessful;
+                    attribute :>> numAttempts = 3;
+                    action acquire : BehaviorTreeActionNode {
+                        out reading : ScalarValues::Real;
+                    }
+                }
+            }
+            bind root.isValid.reading = lastReading;
+            bind root.retry.acquire.reading = lastReading;
+        }
+    }
+
+    connection : InvokesFunction connect acquisition.acquireTree.root.isValid to fnReadingIsValid;
+    connection : InvokesFunction connect acquisition.acquireTree.root.retry.acquire to fnAcquireReading;
+}
+```
+
+A blackboard entry, such as `lastReading`, is an attribute of the tree. A node's ports are native `in`, `out` and `inout` parameters, and a `bind` says which entry each one reads or writes.
+
 ## Separate the boundary, contract and content
 
 <a id="logicalport"></a>
@@ -174,6 +295,26 @@ The [logical walkthrough](../tutorials/architecture/logical/index.md) develops t
 | [`LogicalComponent`](#logicalcomponent) | A solution block with an assigned responsibility and a logical role. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalcomponent) |
 | [`ComponentContainer`](#componentcontainer) | A group of components with its own boundary and interfaces. It leaves each component's parent as it is. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#componentcontainer) |
 | [`Layer`](#layer) | A logical architectural tier (SEI Layered Style) grouping logical, software, or hardware elements via `InLayer` without taking ownership. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#layer) |
+
+### States and configurations
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`StateMachine`](#statemachine) | A native state hierarchy describing modes and transitions with recorded execution semantics. | [API](../sysml-api/architecture/logical/behavior/memo_logical_behavior.md#statemachine) |
+| [`ModeConfiguration`](#modeconfiguration) | A selectable configuration referring to its active mode state. | [API](../sysml-api/architecture/logical/behavior/memo_logical_behavior.md#modeconfiguration) |
+| [`TransitionRecord`](#transitionrecord) | Metadata recording an identifier and descriptive trigger, guard and effect information for a transition. | [API](../sysml-api/architecture/logical/behavior/memo_logical_behavior.md#transitionrecord) |
+
+### Behavior trees
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`BehaviorTree`](#behaviortree) | A tree of control, decorator, action and condition nodes, run at a stated tick rate. | [API](../sysml-api/architecture/logical/behavior/memo_logical_behavior.md#behaviortree) |
+| [`BehaviorTreeNode`](#behaviortreenode) | The abstract node family, with the name its implementation is registered under. | [API](../sysml-api/architecture/logical/behavior/memo_logical_behavior.md#behaviortreenode) |
+| [`BehaviorTreeControlNode`](#behaviortreecontrolnode) | A node that decides the order of its children, such as a sequence or a fallback. | [API](../sysml-api/architecture/logical/behavior/memo_logical_behavior.md#behaviortreecontrolnode) |
+| [`BehaviorTreeDecoratorNode`](#behaviortreedecoratornode) | A node that changes the result or the repetition of one child. | [API](../sysml-api/architecture/logical/behavior/memo_logical_behavior.md#behaviortreedecoratornode) |
+| [`BehaviorTreeActionNode`](#behaviortreeactionnode) | A leaf node that runs a function. | [API](../sysml-api/architecture/logical/behavior/memo_logical_behavior.md#behaviortreeactionnode) |
+| [`BehaviorTreeConditionNode`](#behaviortreeconditionnode) | A leaf node that checks a condition. | [API](../sysml-api/architecture/logical/behavior/memo_logical_behavior.md#behaviortreeconditionnode) |
+| [`BehaviorTreeSubTree`](#behaviortreesubtree) | A node that runs another behavior tree. | [API](../sysml-api/architecture/logical/behavior/memo_logical_behavior.md#behaviortreesubtree) |
 
 ### Ports
 

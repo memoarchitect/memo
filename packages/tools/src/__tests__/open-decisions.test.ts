@@ -37,7 +37,7 @@ const FIXTURE = `package fixture_open_decisions {
         }
         action btControl : BehaviorTree {
             attribute :>> treeId = "InfusionTree";
-            attribute :>> tickRateHz = 10.0;
+            attribute :>> tickRate = 10.0 [Hz];
             action rootSeq : BehaviorTreeControlNode {
                 attribute :>> controlKind = BehaviorTreeControlKind::sequence;
                 action retryCheck : BehaviorTreeDecoratorNode {
@@ -49,7 +49,7 @@ const FIXTURE = `package fixture_open_decisions {
                 }
                 action actDeliver : BehaviorTreeActionNode {
                     attribute :>> registrationName = "DeliverDose";
-                    attribute :>> isStateful = true;
+                    attribute :>> isAsync = true;
                 }
             }
         }

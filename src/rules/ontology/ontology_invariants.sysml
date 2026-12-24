@@ -510,8 +510,8 @@ package memo_rules_ontology {
         attribute obligation = RuleObligationKind::recommended;
         attribute appliesTo = "Model";
         attribute severity = RuleSeverityKind::error;
-        attribute rationaleText = "A performer is an operational entity, an actor, or a system action — a part or a behaviour. The end's own documentation said 'or system action' while its MemoPart type forbade one.";
-        attribute predicateExpression = "sourcesOf(performs)->forAll(conformsTo(MemoPart) or construct == 'action' or construct == 'verification')";
+        attribute rationaleText = "What performs a function is what carries it out: a component, an actor, or an action made of it. A state, a behavior tree and a tree node only say when it runs, which is InvokesFunction: write `entry`, `do` or `exit` in the state, or connect the tree leaf to the function.";
+        attribute predicateExpression = "sourcesOf(performs)->forAll(conformsTo(MemoPart) or (construct == 'action' and not(conformsTo(BehaviorTree) or conformsTo(BehaviorTreeNode))) or construct == 'verification')";
         constraint { true }
     }
     constraint def BindsToInterfaceEndKindRule :> MemoConsistencyRule {
@@ -1359,6 +1359,33 @@ package memo_rules_ontology {
         attribute severity = RuleSeverityKind::error;
         attribute rationaleText = "InLayer (SEI Layered Style) groups architectural components into a Layer without changing their containment tree: its source must be a LogicalComponent, SoftwareElement, or PhysicalElement.";
         attribute predicateExpression = "sourcesOf(inLayer)->forAll(conformsTo(LogicalComponent) or conformsTo(SoftwareElement) or conformsTo(PhysicalElement))";
+        constraint { true }
+    }
+
+    constraint def InvokesFunctionSourceRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-142"; }
+        attribute tailoring = RuleTailoringKind::invariant;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "Model";
+        attribute severity = RuleSeverityKind::error;
+        attribute rationaleText = "A function is invoked by a state, or by an action or condition node of a behavior tree. A component does not invoke its function, it performs it, and a control or decorator node only decides which of its children runs.";
+        attribute predicateExpression = "sourcesOf(invokesFunction)->forAll(construct == 'state' or conformsTo(BehaviorTreeActionNode) or conformsTo(BehaviorTreeConditionNode))";
+        constraint { true }
+    }
+
+    // `downstream` reaches every level below, so the nodes directly inside are the ones
+    // `composes` joins to the subject that have it above them.
+    constraint def BehaviorTreeChildrenRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-143"; }
+        attribute tailoring = RuleTailoringKind::invariant;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "MemoAction";
+        attribute subjectCondition = "isDefinition != 'true' and (conformsTo(BehaviorTree) or conformsTo(BehaviorTreeNode))";
+        attribute severity = RuleSeverityKind::error;
+        attribute rationaleText = "A behavior tree has one root node, a control node has one child or more, and a decorator has exactly one. An action, a condition and a subtree node have none.";
+        attribute predicateExpression = "(conformsTo(BehaviorTreeControlNode) and downstream(composes)->exists(conformsTo(BehaviorTreeNode))) or ((conformsTo(BehaviorTree) or conformsTo(BehaviorTreeDecoratorNode)) and composes->select(conformsTo(BehaviorTreeNode) and upstream(composes)->exists(id == subject.id))->size() == 1) or ((conformsTo(BehaviorTreeActionNode) or conformsTo(BehaviorTreeConditionNode) or conformsTo(BehaviorTreeSubTree)) and not(downstream(composes)->exists(conformsTo(BehaviorTreeNode))))";
         constraint { true }
     }
 }

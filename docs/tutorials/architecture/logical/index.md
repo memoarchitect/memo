@@ -1,6 +1,6 @@
 # Logical walkthrough
 
-This series builds the oximeter component hierarchy, connects its ports and adds a monitoring channel. The final step explains the current limit on containing state behavior. For definitions and properties, see the [logical layer](../../../ontology/logical.md).
+This series builds the oximeter component hierarchy, connects its ports and adds a monitoring channel. The final step gives a component its operating modes. For definitions and properties, see the [logical layer](../../../ontology/logical.md).
 
 - [Step 1 · The hierarchy](01.md)
 - [Step 2 · Interfaces](02.md)

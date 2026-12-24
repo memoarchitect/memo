@@ -193,15 +193,12 @@ export const LAYER_FIGURES = [
         ],
       },
       {
-        title: 'Behaviour and reuse: the modes, and a route whose steps are positions of the functions',
+        title: 'Reuse: a route whose steps are positions of the functions',
         nodes: [
-          { id: 'sm', name: 'oximeterModes', type: 'StateMachine', col: 3, row: 0 },
-          { id: 'st', name: 'measuring', type: 'MemoState', col: 3, row: 1 },
           { id: 'ff', name: 'fcSpotReading', type: 'FunctionalFlow', col: 0, row: 2 },
           { id: 'step', name: 'sense', type: 'ComponentFunction', subsets: true, col: 1, row: 2 },
         ],
         edges: [
-          { from: 'sm', to: 'st', contains: true },
           { from: 'ff', to: 'step', contains: true },
           { from: 'step', to: 'cf', native: 'subsets' },
         ],
@@ -243,6 +240,19 @@ export const LAYER_FIGURES = [
         title: 'Independence: a monitor channel states that it fails apart from the channel it watches',
         nodes: [{ id: 'mon', name: 'monitor', type: 'LogicalComponent', col: 1, row: 3 }],
         edges: [{ from: 'mon', to: 'lc2', rel: 'IndependentOf' }],
+      },
+      {
+        title: 'State: the component performs a function, and its state says when the function runs',
+        nodes: [
+          { id: 'sm', name: 'processingModes', type: 'StateMachine', col: 2, row: 4 },
+          { id: 'st', name: 'measuring', type: 'MemoState', col: 2, row: 5 },
+          { id: 'fn', name: 'fnComputeSpO2', type: 'ComponentFunction', col: 1, row: 5 },
+        ],
+        edges: [
+          { from: 'lc2', to: 'sm', contains: true },
+          { from: 'sm', to: 'st', contains: true },
+          { from: 'st', to: 'fn', rel: 'InvokesFunction' },
+        ],
       },
     ],
   },

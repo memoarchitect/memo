@@ -59,8 +59,8 @@ For an example containing device behavior, risk analyses and verification record
 | Part of the ontology | Definitions it uses | Reference |
 | --- | --- | --- |
 | Operational | `OperationalEntity`, `OperationalUseCase`, `OperativeAction`, `OperativeScenario`, `UseContext`, `User` | [Operational](../ontology/operational.md) |
-| Functional | `FunctionalFlow`, `StateMachine`, `SystemFunction` | [Functional](../ontology/functional.md) |
-| Logical | `ComponentContainer`, `ComponentExchange`, `DataPort`, `InterfaceItem`, `LogicalComponent`, `LogicalPort`, `System` | [Logical](../ontology/logical.md) |
+| Functional | `FunctionalFlow`, `SystemFunction` | [Functional](../ontology/functional.md) |
+| Logical | `ComponentContainer`, `ComponentExchange`, `DataPort`, `InterfaceItem`, `LogicalComponent`, `LogicalPort`, `StateMachine`, `System` | [Logical](../ontology/logical.md) |
 | Implementation | `HardwareAssembly` | [Implementation](../ontology/implementation.md) |
 | Requirements | `Need`, `Requirement` | [Requirements](../ontology/requirements.md) |
 | Safety and risk | `FailureMode`, `Harm`, `HazardCause`, `Hazard`, `HazardousSituation`, `RiskControlMeasure` | [Safety and risk](../ontology/safety-risk.md) |
