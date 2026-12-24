@@ -1436,8 +1436,8 @@ class ElementBuilder {
         if (!source.id || !target.id) return;
         const sourceElement = this.elements.get(source.id);
         if (sourceElement) sourceElement.allocatedTo = target.id;
-        // A typed allocation keeps which allocation it is (`DeploysTo`,
-        // `BuildsInto`); an unknown or absent type is the base allocation.
+        // A typed allocation keeps which allocation it is (`DeployedOn`,
+        // `PackagedIn`, `RunsOn`); an unknown or absent type is the base allocation.
         const typeName = this.typeName(node);
         const typed = typeName ? pascalToCamelCase(typeName) : undefined;
         const registry = this.registries?.relationshipRegistry;

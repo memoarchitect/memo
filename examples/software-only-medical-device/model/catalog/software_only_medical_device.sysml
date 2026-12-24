@@ -75,13 +75,13 @@ package memo_examples_software_only_medical_device {
         attribute :>> isolationProfile = "seccomp + read-only rootfs";
         ref :>> image = duContainerImage;
     }
-    allocation : BuildsInto allocate swGradingModule to duContainerImage;
-    allocation duContainerImageDeployment : DeploysTo allocate duContainerImage to nodeCloud {
+    allocation : PackagedIn allocate swGradingModule to duContainerImage;
+    allocation duContainerImageDeployment : DeployedOn allocate duContainerImage to nodeCloud {
         attribute :>> deploymentKind = DeploymentKind::containerized;
     }
-    allocation : DeployedOn allocate cloudContainerRuntime to nodeCloud;
-    allocation : DeployedOn allocate gradingContainer to cloudContainerRuntime;
-    allocation : DeployedOn allocate svcGrading to gradingContainer;
+    allocation : RunsOn allocate cloudContainerRuntime to nodeCloud;
+    allocation : RunsOn allocate gradingContainer to cloudContainerRuntime;
+    allocation : RunsOn allocate svcGrading to gradingContainer;
     // Illustrative: authored for this example.
     requirement reqAuthoredSwGradingModule : Requirement {
         attribute :>> requirementType = RequirementTypeKind::system;

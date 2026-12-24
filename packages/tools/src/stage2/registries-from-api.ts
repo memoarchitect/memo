@@ -171,7 +171,7 @@ function isExternalLibraryElement(api: ApiModel, element: ApiElement): boolean {
  * When a direct supertype comes from an external library excluded from the kind
  * registry (such as `AADL::Processor :> AADL::Component`), its external library
  * ancestors are appended so conformance checks (`kindConformsTo`) can still
- * match external base types on relationship ends (such as `DeployedOn`'s
+ * match external base types on relationship ends (such as `RunsOn`'s
  * `AADL::Component` ends).
  */
 function superTypes(api: ApiModel, definition: ApiElement): string[] {

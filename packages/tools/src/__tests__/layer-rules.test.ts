@@ -75,9 +75,9 @@ const fixture = (kept: boolean) => `package fixture_p14 {
         part swB : SoftwareComponent;
         ${kept ? '' : 'part strayScreen : UIElement;'}
     }
-    // R10: any software element builds into a deployment unit, a runtime component as well as a module.
+    // R10: any software element packages in a deployment unit, a runtime component as well as a module.
     part p14Image : SoftwareDeploymentUnit;
-    allocation : BuildsInto allocate p14Software.swA to p14Image;
+    allocation : PackagedIn allocate p14Software.swA to p14Image;
     // R9: a system of systems holds systems; a user interface holds its own elements.
     part def P14Cell specializes SystemOfSystems { part member : P14System; }
     // A virtual system names systems and virtual systems by reference; it owns no part.
@@ -261,12 +261,12 @@ for (const { name, flags } of rulesCompilers) {
             expect(kept.ruleResults?.['CR-ONT-121']?.subjects).toBeGreaterThanOrEqual(2);
         }, 480_000);
 
-        it('R10: a software component builds into a deployment unit', () => {
+        it('R10: a software component is packaged in a deployment unit', () => {
             const { broken, kept } = reports();
             type Full = RuleReport & { modelFindings?: { code: string; message: string }[]; diagnostics?: { message: string }[] };
             for (const report of [broken, kept] as Full[]) {
-                // Neither MEMO's end check nor the compiler's conformance check refuses `swA` as what builds in.
-                expect((report.modelFindings ?? []).filter(f => f.code === 'relationship-end-kind' && f.message.includes('buildsInto'))).toEqual([]);
+                // Neither MEMO's end check nor the compiler's conformance check refuses `swA` as what packages in.
+                expect((report.modelFindings ?? []).filter(f => f.code === 'relationship-end-kind' && f.message.includes('packagedIn'))).toEqual([]);
                 expect((report.diagnostics ?? []).filter(d => d.message.includes('p14Software::swA'))).toEqual([]);
             }
         }, 480_000);

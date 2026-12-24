@@ -205,7 +205,7 @@ package memo_methodology_profiles {
         attribute :>> axis = MethodAxisKind::architecture;
         attribute :>> stages = (WorkflowStageKind::realization);
         attribute :>> workbench = "architecture";
-        attribute :>> placedBy = ("deploysTo", "buildsInto", "deployedOn");
+        attribute :>> placedBy = ("deployedOn", "packagedIn", "runsOn");
         ref :>> layerViewpoints = (vpPhysicalArchitecture, vpNetworkDeployment, physicalViewpoint);
     }
     part disciplineRequirements : MethodLayer {
@@ -571,7 +571,7 @@ package memo_methodology_profiles {
         attribute :>> entryCriteria = "Software and hardware help.";
         attribute :>> exitCriteria = "Each deployment unit is placed.";
     }
-    // What deploys, builds into and hosts (CR-ONT-113, 114, 115) is this step's work, so Realization lists those rules.
+    // What deploys on, packages in and runs on (CR-ONT-113, 114, 115) is this step's work, so Realization lists those rules.
     #DoneWhen dependency from stepSysDeployment to memo_rules_ontology::DeploymentUnitDeployedRule;
     #LinkedWhen dependency from stepSysDeployment to memo_rules_ontology::SoftwareModuleBuiltRule, memo_rules_ontology::ExecutionPlatformPlacedRule;
 

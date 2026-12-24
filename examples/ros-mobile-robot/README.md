@@ -26,8 +26,8 @@ beside the ontology. This project is one of their consumers.
    definition, a named topic is its item usage, nodes own `out` publisher and
    `in` subscriber ports, and native interfaces/flows connect those ports. The
    extension declares no publish/subscribe relation.
-3. **Deployment reuses the base relations unchanged.** `BuildsInto`,
-   `DeploysTo` and `ProvidesEnvironment` carry the whole chain from source
+3. **Deployment reuses the base relations unchanged.** `PackagedIn`,
+   `DeployedOn` and `RunsOn` carry the whole chain from source
    module to container image to compute unit to ROS runtime, with no
    ROS-specific relation anywhere in it. That is the evidence the base is
    factored correctly.

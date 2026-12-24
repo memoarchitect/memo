@@ -103,11 +103,11 @@ Software elements mapped to their execution environments.
 
 ```memo-query
 kind: SoftwareDeploymentUnit
-traverse: outgoing deploysTo
+traverse: outgoing deployedOn
 display: table
 columns: name, kind, layer, doc
 sort: name
-empty: "No deployments defined. Add DeploysTo links from SoftwareDeploymentUnit to the processing node."
+empty: "No deployments defined. Add DeployedOn links from SoftwareDeploymentUnit to the processing node."
 ```
 
 ---

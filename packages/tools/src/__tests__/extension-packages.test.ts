@@ -85,7 +85,7 @@ describe.runIf(compilerConfigured && existsSync(ROS_PROJECT))('a project that im
         expect(names).not.toContain('rosPublishesTo');
         expect(names).not.toContain('rosSubscribesTo');
         // And the base relations the ROS deployment chain reuses unchanged.
-        for (const base of ['buildsInto', 'deploysTo', 'deployedOn']) {
+        for (const base of ['packagedIn', 'deployedOn', 'runsOn']) {
             expect(names).toContain(base);
         }
     });
