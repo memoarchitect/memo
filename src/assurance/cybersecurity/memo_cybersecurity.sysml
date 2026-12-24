@@ -23,6 +23,7 @@ package memo_assurance_cybersecurity {
     part def CybersecurityAsset specializes MemoPart {
         @MemoIdentity { :>> label = "Cybersecurity asset"; }
         attribute assetKind : AssetKind;
+        attribute componentNature : SpectraComponentNatureKind[0..1];
         attribute confidentialityNeed : SecurityNeedKind;
         attribute integrityNeed : SecurityNeedKind;
         attribute availabilityNeed : SecurityNeedKind;
@@ -30,6 +31,7 @@ package memo_assurance_cybersecurity {
         attribute safetyRelevant : Boolean;
         attribute assetOwner : String;
         attribute classification : String;
+        attribute trustZone : String;
         attribute informationDomain : InformationDomainKind[0..1];
         // The architecture elements that store, process or are this asset.
         ref holder : MemoPart[0..*];
@@ -597,6 +599,65 @@ package memo_assurance_cybersecurity {
         :> annotatedElement : SysML::ConnectionDefinition;
         :> annotatedElement : SysML::ConnectionUsage;
         :>> baseType = conditionsCyberElementLinks meta SysML::Usage;
+    }
+
+    // ── OMG SPECTRA Core Assertions (SPECTRA-CA / SPECTRA for SysML v2) ──
+    // Standardized cybersecurity assertions (Component Nature, Asset CIA,
+    // Connection & Data Flow security properties) enabling automated threat
+    // modeling and SPECTRA-CA interchange directly from SysML v2 models.
+    enum def SpectraComponentNatureKind {
+        enum hardware;
+        enum software;
+        enum firmware;
+        enum sensor;
+        enum actuator;
+        enum communicationInterface;
+        enum networkMedium;
+        enum dataStore;
+        enum humanOperator;
+        enum externalSystem;
+        enum physicalEnclosure;
+        enum runtimeEnvironment;
+    }
+
+    enum def SpectraDataClassificationKind {
+        enum publicData;
+        enum internalData;
+        enum confidentialData;
+        enum protectedHealthInformation;
+        enum safetyCriticalControl;
+        enum cryptographicKey;
+        enum auditLog;
+        enum firmwareImage;
+    }
+
+    metadata def SpectraComponentAssertion {
+        attribute componentNature : SpectraComponentNatureKind;
+        attribute isAsset : Boolean;
+        attribute confidentialityNeed : SecurityNeedKind;
+        attribute integrityNeed : SecurityNeedKind;
+        attribute availabilityNeed : SecurityNeedKind;
+        attribute trustZone : String;
+        attribute exposureSummary : String;
+    }
+
+    metadata def SpectraFlowAssertion {
+        attribute dataClassification : SpectraDataClassificationKind;
+        attribute encryptedInTransit : Boolean;
+        attribute authenticated : Boolean;
+        attribute crossesTrustBoundary : Boolean;
+        attribute protocol : String;
+    }
+
+    part def SpectraDataFlow specializes MemoPart {
+        @MemoIdentity { :>> label = "SPECTRA data flow"; }
+        attribute dataClassification : SpectraDataClassificationKind;
+        attribute protocol : String;
+        attribute encryptedInTransit : Boolean;
+        attribute authenticated : Boolean;
+        attribute crossesTrustBoundary : Boolean;
+        ref sourceComponent : MemoPart[0..1];
+        ref targetComponent : MemoPart[0..1];
     }
 
     connection def MonitorsSBOMEntry :> MemoRelationship {
