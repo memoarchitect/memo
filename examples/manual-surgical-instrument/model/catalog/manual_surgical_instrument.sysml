@@ -20,7 +20,7 @@ package memo_examples_manual_surgical_instrument {
         attribute :>> mechanicalFunction = "serrated needle grip";
         attribute :>> patientContact = true;
         attribute :>> contactNature = "intact tissue / surgical site, indirect";
-        attribute :>> contactDuration = "limited (<24 h)";
+        attribute :>> contactDuration = 24 [h];
     }
     part ratchetLock : MechanicalPart {
         @MemoIdentity { :>> providedId = "MSI-PART-002"; }

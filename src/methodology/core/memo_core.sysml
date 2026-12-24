@@ -137,14 +137,6 @@ package memo_methodology_core {
         part rulePolicy : RulePolicy[0..*];
     }
 
-    // The deprecated spelling of ModelMethodBinding, kept so a model written
-    // with it still binds. MEMO reads `projectName` when `modelName` is absent
-    // and warns on either.
-    part def ProjectMethodBinding :> ModelMethodBinding {
-        @MemoIdentity { :>> label = "Project method binding"; }
-        attribute projectName : String;
-    }
-
     part def DhfDocumentBinding :> MemoPart {
         @MemoIdentity { :>> label = "Dhf document binding"; }
         attribute documentTitle : String;

@@ -42,7 +42,7 @@ package memo_examples_surgical_robot {
         attribute :>> mechanicalFunction = "transmits actuation to end effector";
         attribute :>> patientContact = true;
         attribute :>> contactNature = "internal tissue, direct";
-        attribute :>> contactDuration = "limited (<24 h)";
+        attribute :>> contactDuration = 24 [h];
     }
     // Mechanical-force flow from actuator to instrument tip.
     flow exTipForce : LogicalTransfer from actJointDrive.pDriveOut to instrShaft.pDriveIn {

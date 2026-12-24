@@ -365,9 +365,7 @@ package memo_architecture_implementation_hardware_interfaces {
     // current, a pressure, a force, a flow of fluid.
     abstract flow def PhysicalFlow {
         @MemoIdentity { :>> label = "Physical flow"; }
-        attribute quantity : String;
-        attribute unit : String;
-        attribute nominalValue : String;
+        attribute nominalValue : Quantities::ScalarQuantityValue[0..1];
     }
 
     // The concrete flow a model types its physical flows by; a concrete `flow def` declares its two ends.

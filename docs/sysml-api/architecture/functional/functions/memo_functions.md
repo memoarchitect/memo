@@ -252,7 +252,6 @@ action def FunctionalFlow specializes MemoAction
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `flowCategory` | attribute | [`FunctionalFlowKind`](../../../core/enumerations/memo_enumerations.md#functionalflowkind) | `1` | — | [`FunctionalFlow`](memo_functions.md#functionalflow) |
-| `endToEndLatencyBudgetMs` | attribute | `DurationValue` | `1` | — | [`FunctionalFlow`](memo_functions.md#functionalflow) |
 | `safetyRelevant` | attribute | `Boolean` | `1` | — | [`FunctionalFlow`](memo_functions.md#functionalflow) |
 | `securityRelevant` | attribute | `Boolean` | `1` | — | [`FunctionalFlow`](memo_functions.md#functionalflow) |
 
@@ -508,11 +507,6 @@ Public namespace: `memo::architecture::functional::functions`. Declared packages
         action def FunctionalFlow specializes MemoAction {
             @MemoIdentity { :>> label = "Functional flow"; }
             attribute flowCategory : FunctionalFlowKind;
-            // Deprecated: an end-to-end budget belongs to a data path, not to an
-            // order of functions. State it as `latencyBudgetMs` on an `EndToEndFlow`
-            // that names the data. Kept so existing models still read;
-            // CR-ONT-131 reports it.
-            attribute endToEndLatencyBudgetMs : DurationValue;
             attribute safetyRelevant : Boolean;
             attribute securityRelevant : Boolean;
         }

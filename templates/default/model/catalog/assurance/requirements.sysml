@@ -3,6 +3,5 @@ package project_assurance {
 
     requirement mainRequirement : Requirement {
         doc /* TODO: state the first system requirement. */
-        doc /* TODO: define the first system requirement. */
     }
 }

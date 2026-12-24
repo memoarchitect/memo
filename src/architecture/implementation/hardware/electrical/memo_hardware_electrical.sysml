@@ -2,14 +2,15 @@
 // parts, plus cabling and connectivity media, specialize the physical roots in
 // memo_architecture_implementation_hardware_common.
 package memo_architecture_implementation_hardware_electrical {
+    private import memo_core_stdlib_quantities::*;
     private import ScalarValues::*;
     private import memo_core_common::MemoIdentity;
     private import memo_architecture_implementation_hardware_common::*;
 
     part def ElectricalComponent specializes PhysicalComponent {
         @MemoIdentity { :>> label = "Electrical component"; }
-        attribute ratedVoltageV : String;
-        attribute ratedCurrentA : String;
+        attribute ratedVoltageV : ElectricPotentialDifferenceValue[0..1];
+        attribute ratedCurrentA : ElectricCurrentValue[0..1];
     }
     part def ElectronicComponent specializes PhysicalComponent {
         @MemoIdentity { :>> label = "Electronic component"; }
@@ -23,7 +24,7 @@ package memo_architecture_implementation_hardware_electrical {
     part def Battery specializes ElectricalComponent {
         @MemoIdentity { :>> label = "Battery"; }
         attribute chemistry : String;
-        attribute capacity : String;
+        attribute capacity : ElectricChargeValue[0..1];
         attribute rechargeable : Boolean;
     }
     part def Cable specializes PhysicalComponent {

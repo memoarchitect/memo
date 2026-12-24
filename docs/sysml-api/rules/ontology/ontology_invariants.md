@@ -97,8 +97,8 @@ Rules · [Read the guide](../../../reference/areas/rules.md)
 - [`SafetyThreadDeployedOnProcessorRule`](#safetythreaddeployedonprocessorrule)
 - [`PeriodicThreadTimingBudgetRule`](#periodicthreadtimingbudgetrule)
 - [`SoftwareComponentCategoryRule`](#softwarecomponentcategoryrule)
-- [`DeployedOnSourceRule`](#deployedonsourcerule)
-- [`DeployedOnTargetRule`](#deployedontargetrule)
+- [`RunsOnSourceRule`](#runsonsourcerule)
+- [`RunsOnTargetRule`](#runsontargetrule)
 - [`InLayerMemberKindRule`](#inlayermemberkindrule)
 - [`InvokesFunctionSourceRule`](#invokesfunctionsourcerule)
 - [`BehaviorTreeChildrenRule`](#behaviortreechildrenrule)
@@ -3750,14 +3750,14 @@ constraint def SoftwareComponentCategoryRule :> MemoConsistencyRule
 
 
 
-## DeployedOnSourceRule
+## RunsOnSourceRule
 
-Constraint that checks deployed on source rule.
+Constraint that checks runs on source rule.
 
 
 
 ```sysml
-constraint def DeployedOnSourceRule :> MemoConsistencyRule
+constraint def RunsOnSourceRule :> MemoConsistencyRule
 ```
 
 | Property | Value |
@@ -3772,13 +3772,13 @@ constraint def DeployedOnSourceRule :> MemoConsistencyRule
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`DeployedOnSourceRule`](ontology_invariants.md#deployedonsourcerule) |
-| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`DeployedOnSourceRule`](ontology_invariants.md#deployedonsourcerule) |
-| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`DeployedOnSourceRule`](ontology_invariants.md#deployedonsourcerule) |
-| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`DeployedOnSourceRule`](ontology_invariants.md#deployedonsourcerule) |
-| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`DeployedOnSourceRule`](ontology_invariants.md#deployedonsourcerule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"RunsOn specializes AADL Actual_Processor_Binding (SAE AS5506 §11.3): its source must be a SoftwareComponent or RuntimeEnvironment."` | [`DeployedOnSourceRule`](ontology_invariants.md#deployedonsourcerule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"sourcesOf(runsOn)->forAll(conformsTo(SoftwareComponent) or conformsTo(RuntimeEnvironment))"` | [`DeployedOnSourceRule`](ontology_invariants.md#deployedonsourcerule) |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`RunsOnSourceRule`](ontology_invariants.md#runsonsourcerule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`RunsOnSourceRule`](ontology_invariants.md#runsonsourcerule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`RunsOnSourceRule`](ontology_invariants.md#runsonsourcerule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`RunsOnSourceRule`](ontology_invariants.md#runsonsourcerule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`RunsOnSourceRule`](ontology_invariants.md#runsonsourcerule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"RunsOn specializes AADL Actual_Processor_Binding (SAE AS5506 §11.3): its source must be a SoftwareComponent or RuntimeEnvironment."` | [`RunsOnSourceRule`](ontology_invariants.md#runsonsourcerule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"sourcesOf(runsOn)->forAll(conformsTo(SoftwareComponent) or conformsTo(RuntimeEnvironment))"` | [`RunsOnSourceRule`](ontology_invariants.md#runsonsourcerule) |
 
 ### Inherited MEMO features
 
@@ -3790,14 +3790,14 @@ constraint def DeployedOnSourceRule :> MemoConsistencyRule
 
 
 
-## DeployedOnTargetRule
+## RunsOnTargetRule
 
-Constraint that checks deployed on target rule.
+Constraint that checks runs on target rule.
 
 
 
 ```sysml
-constraint def DeployedOnTargetRule :> MemoConsistencyRule
+constraint def RunsOnTargetRule :> MemoConsistencyRule
 ```
 
 | Property | Value |
@@ -3812,13 +3812,13 @@ constraint def DeployedOnTargetRule :> MemoConsistencyRule
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`DeployedOnTargetRule`](ontology_invariants.md#deployedontargetrule) |
-| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`DeployedOnTargetRule`](ontology_invariants.md#deployedontargetrule) |
-| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`DeployedOnTargetRule`](ontology_invariants.md#deployedontargetrule) |
-| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`DeployedOnTargetRule`](ontology_invariants.md#deployedontargetrule) |
-| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`DeployedOnTargetRule`](ontology_invariants.md#deployedontargetrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"RunsOn specializes AADL Actual_Processor_Binding (SAE AS5506 §11.3): its target must be a RuntimeEnvironment or ProcessingNode."` | [`DeployedOnTargetRule`](ontology_invariants.md#deployedontargetrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"targetsOf(runsOn)->forAll(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))"` | [`DeployedOnTargetRule`](ontology_invariants.md#deployedontargetrule) |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`RunsOnTargetRule`](ontology_invariants.md#runsontargetrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`RunsOnTargetRule`](ontology_invariants.md#runsontargetrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`RunsOnTargetRule`](ontology_invariants.md#runsontargetrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`RunsOnTargetRule`](ontology_invariants.md#runsontargetrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`RunsOnTargetRule`](ontology_invariants.md#runsontargetrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"RunsOn specializes AADL Actual_Processor_Binding (SAE AS5506 §11.3): its target must be a RuntimeEnvironment or ProcessingNode."` | [`RunsOnTargetRule`](ontology_invariants.md#runsontargetrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"targetsOf(runsOn)->forAll(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))"` | [`RunsOnTargetRule`](ontology_invariants.md#runsontargetrule) |
 
 ### Inherited MEMO features
 
@@ -5490,7 +5490,7 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             constraint { true }
         }
 
-        constraint def DeployedOnSourceRule :> MemoConsistencyRule {
+        constraint def RunsOnSourceRule :> MemoConsistencyRule {
             @MemoIdentity { :>> providedId = "CR-ONT-127"; }
             attribute tailoring = RuleTailoringKind::invariant;
             attribute domain = RuleDomainKind::modelling;
@@ -5502,7 +5502,7 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             constraint { true }
         }
 
-        constraint def DeployedOnTargetRule :> MemoConsistencyRule {
+        constraint def RunsOnTargetRule :> MemoConsistencyRule {
             @MemoIdentity { :>> providedId = "CR-ONT-128"; }
             attribute tailoring = RuleTailoringKind::invariant;
             attribute domain = RuleDomainKind::modelling;

@@ -13,7 +13,7 @@ package memo_examples_sysml_diagram_samples_samples_context_view {
         @MemoIdentity { :>> label = "Infusion Pump System"; }
         attribute :>> entityKind = OperationalEntityKind::device;
         attribute :>> responsibility = "System of interest for this context view.";
-        out port pPharmacyOut : MemoPort;
+        out port pPharmacyOut : LogicalPort;
     }
     part clinician : User { }
     part patient : User { }
@@ -21,7 +21,7 @@ package memo_examples_sysml_diagram_samples_samples_context_view {
     part pharmacySystem : OperationalEntity {
         @MemoIdentity { :>> label = "Pharmacy Information System"; }
         attribute :>> entityKind = OperationalEntityKind::externalSystem;
-        in port pInfusionIn : MemoPort;
+        in port pInfusionIn : LogicalPort;
     }
     part homeContext : UseContext {@MemoIdentity { :>> label = "Home Care Environment"; } }
 

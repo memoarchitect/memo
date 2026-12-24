@@ -307,7 +307,7 @@ part def PhysicalComponent specializes PhysicalElement
 | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
 | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
 | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
-| `contactDuration` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
+| `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
 
 ### Inherited MEMO features
 
@@ -364,7 +364,7 @@ part def HardwareComponent specializes PhysicalComponent
     | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
     | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
     | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
-    | `contactDuration` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
+    | `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
 
 
 
@@ -410,7 +410,7 @@ part def AcousticComponent specializes PhysicalComponent
     | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
     | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
     | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
-    | `contactDuration` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
+    | `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
 
 
 
@@ -457,7 +457,7 @@ part def ThermalComponent specializes PhysicalComponent
     | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
     | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
     | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
-    | `contactDuration` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
+    | `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
 
 
 
@@ -543,7 +543,7 @@ Public namespace: `memo::architecture::implementation::hardware::common`. Declar
             // ISO 10993-1 contact characterization; required when true.
             attribute patientContact : Boolean;
             attribute contactNature : String;
-            attribute contactDuration : String;
+            attribute contactDuration : DurationValue[0..1];
         }
 
         part def HardwareComponent specializes PhysicalComponent {

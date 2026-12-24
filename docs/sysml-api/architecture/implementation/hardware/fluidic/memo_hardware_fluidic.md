@@ -34,7 +34,7 @@ part def FluidicComponent specializes PhysicalComponent
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `fluidPathRole` | attribute | `String` | `1` | — | [`FluidicComponent`](memo_hardware_fluidic.md#fluidiccomponent) |
-| `pressureRating` | attribute | `String` | `1` | — | [`FluidicComponent`](memo_hardware_fluidic.md#fluidiccomponent) |
+| `pressureRating` | attribute | `PressureValue` | `0..1` | — | [`FluidicComponent`](memo_hardware_fluidic.md#fluidiccomponent) |
 
 ### Inherited MEMO features
 
@@ -54,7 +54,7 @@ part def FluidicComponent specializes PhysicalComponent
     | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
-    | `contactDuration` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
 
 
 
@@ -100,7 +100,7 @@ part def PneumaticComponent specializes PhysicalComponent
     | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
-    | `contactDuration` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
 
 
 
@@ -114,6 +114,7 @@ Public namespace: `memo::architecture::implementation::hardware::fluidic`. Decla
 
     | Visibility | Target |
     | --- | --- |
+    | private | `memo_core_stdlib_quantities::*` |
     | private | `ScalarValues::*` |
     | private | `memo_core_common::MemoIdentity` |
     | private | `memo_architecture_implementation_hardware_common::*` |
@@ -125,6 +126,7 @@ Public namespace: `memo::architecture::implementation::hardware::fluidic`. Decla
     // specialize the physical roots in
     // memo_architecture_implementation_hardware_common.
     package memo_architecture_implementation_hardware_fluidic {
+        private import memo_core_stdlib_quantities::*;
         private import ScalarValues::*;
         private import memo_core_common::MemoIdentity;
         private import memo_architecture_implementation_hardware_common::*;
@@ -132,7 +134,7 @@ Public namespace: `memo::architecture::implementation::hardware::fluidic`. Decla
         part def FluidicComponent specializes PhysicalComponent {
             @MemoIdentity { :>> label = "Fluidic component"; }
             attribute fluidPathRole : String;
-            attribute pressureRating : String;
+            attribute pressureRating : PressureValue[0..1];
         }
         part def PneumaticComponent specializes PhysicalComponent {
             @MemoIdentity { :>> label = "Pneumatic component"; }
