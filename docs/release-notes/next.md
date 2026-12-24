@@ -168,6 +168,8 @@ The standard keeps its element, `cfr21Part820`. All document templates that cite
 
 The clause elements, such as `fdaCyberSection5A`, keep their names and their section numbers.
 
+Section VII, on cyber devices, is new: `fdaCyberSection7`. The post-market surveillance plan and the SBOM cite it.
+
 ## EU MDR and FDA labeling clauses
 
 The clause library now holds the EU MDR (`euMdr`, Regulation (EU) 2017/745) and FDA's device labeling rule (`cfr21Part801`, 21 CFR Part 801). It holds only the articles, annex sections and paragraphs that a document template cites. It also adds clauses for complaints, servicing, labeling, and corrective and preventive action to ISO 13485 and 21 CFR Part 820, and the marking and accompanying document clauses of IEC 60601-1.

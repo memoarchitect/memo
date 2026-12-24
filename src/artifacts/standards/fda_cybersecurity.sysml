@@ -62,5 +62,11 @@ package memo_artifacts_standards_fda_cybersecurity {
             attribute :>> title = "cybersecurity transparency and vulnerability management";
             attribute :>> normativeStrength = "informative";
         }
+        part fdaCyberSection7 : StandardClause {
+            @MemoIdentity { :>> providedId = "STD-FDA-CYBER-VII"; :>> label = "FDACyberSectionVII"; }
+            attribute :>> clauseNumber = "VII";
+            attribute :>> title = "cyber devices under section 524B of the FD&C Act";
+            attribute :>> normativeStrength = "informative";
+        }
     }
 }

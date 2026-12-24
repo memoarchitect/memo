@@ -3,7 +3,7 @@ id: sbom
 title: Software Bill of Materials (SBOM)
 category: Architecture & Design
 standard: IEC 62304:2006+AMD1:2015
-clauses: ["8.1.2"]
+clauses: ["8.1.2", "FDA Cybersecurity Guidance §VII"]
 required_for: ["FDA_510k", "FDA_PMA", "CE"]
 ---
 
@@ -28,7 +28,7 @@ This document describes the software bill of materials (SBOM) of **{{project.pro
 - **Published anomalies that are not vulnerabilities** → *SOUP Anomaly Evaluation* (`iec-62304/soup-anomaly-evaluation`).
 - **Threats and controls** → *Cybersecurity Threat Model* (`fda-cybersecurity/threat-model`).
 
-> **Regulatory basis:** Section 524B(b)(3) of the FD&C Act requires an SBOM for a cyber device. FDA's cybersecurity guidance (February 2026), section V.A.4, recommends a machine-readable SBOM with the baseline attributes of the 2021 NTIA document, and the support level and end-of-support date of each component.
+> **Regulatory basis:** Section 524B(b)(3) of the FD&C Act requires an SBOM for a cyber device. FDA's cybersecurity guidance (February 2026), sections V.A.4 and VII, recommends a machine-readable SBOM with the baseline attributes of the 2021 NTIA document, and the support level and end-of-support date of each component.
 
 ---
 

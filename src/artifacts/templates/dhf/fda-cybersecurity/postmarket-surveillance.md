@@ -3,7 +3,7 @@ id: postmarket-surveillance
 title: Post-Market Cybersecurity Surveillance Plan
 category: Cybersecurity & Post-Market
 standard: FDA Cybersecurity Guidance
-clauses: ["V.A", "VI"]
+clauses: ["V.A", "VI", "VII"]
 required_for: ["FDA_510k", "FDA_PMA"]
 ---
 
@@ -30,7 +30,7 @@ This plan says how vulnerabilities of **{{project.product}}** are found, assesse
 - **The list of components** → *Software Bill of Materials (SBOM)* (`iec-62304/sbom`).
 - **The record of each change** → *Software Change Control Log* (`iec-62304/change-control`).
 
-> **Regulatory basis:** FDA's guidance *Cybersecurity in Medical Devices* (February 2026), section VI.B. Section 524B(b)(1) of the FD&C Act requires a plan for cyber devices, with coordinated vulnerability disclosure. FDA's guidance *Postmarket Management of Cybersecurity in Medical Devices* (2016) describes controlled and uncontrolled risk.
+> **Regulatory basis:** FDA's guidance *Cybersecurity in Medical Devices* (February 2026), sections VI.B and VII. Section 524B(b)(1) of the FD&C Act requires a plan for cyber devices, with coordinated vulnerability disclosure. FDA's guidance *Postmarket Management of Cybersecurity in Medical Devices* (2016) describes controlled and uncontrolled risk.
 
 ---
 
