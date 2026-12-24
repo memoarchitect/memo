@@ -46,7 +46,7 @@ package memo_examples_sysml_diagram_samples_samples_state_labels_view {
             @MemoIdentity { :>> label = "close"; }
             @TransitionRecord { :>> trigger = "holdTimeElapsed"; :>> guardSummary = "doorway clear and no emergency release is active"; }
         }
-        // No trigger, guard or effect: only its name.
+        // No trigger, guard or effect, so the line shows its name. The name is optional.
         transition tClosed first doorMoving then doorClosed;
     }
 }

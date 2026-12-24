@@ -24,14 +24,14 @@ the SysML presentation for each sample.
 | `context_view.sysml` | `context` | general | System context — the system as one block among the external actors, systems, and use context it interacts with. |
 | `requirements_view.sysml` | `req` | general | Requirements — stakeholder needs deriving into system requirements. |
 | `state_transition_view.sysml` | `stm` | statetransition | State machine — pump operating modes and their triggered transitions. |
-| `structure_view.sysml` | `bdd`, `ftd`, `general` | general | A definition and the parts it is made of (`kettleDefinitions`), functions three levels deep (`functionTree`), and definitions, a usage and functions with their allocations on one drawing (`kettleOverview`). |
+| `structure_view.sysml` | `bdd`, `ftd`, `general` | general | Block definitions with ports, a specialization and a part used three times (`kettleDefinitions`), functions three levels deep (`functionTree`), and definitions, a usage and functions with their allocations on one drawing (`kettleOverview`). |
 | `tree_view.sysml` | `bdd`, `tree` | general | The decomposition again as nested boxes (`blockContainment`), as a table (`blockTable`) and on a plain tree view (`partsTree`). |
 | `package_view.sysml` | `pkg` | general | Three packages and what each owns (`layerPackageTree`). |
 | `connector_view.sysml` | `ibd` | interconnection | One charging station drawn once for each display setting: every port and line (`chargingStationIBD`), no nested ports or names (`chargingStationPorts`), lines gathered with a count (`chargingStationSummary`), only parts, coloured by a legend (`chargingStationParts`), lines coloured by a legend (`chargingStationConnectorLegend`), and bindings skipped (`chargingStationDirect`). |
 | `containment_view.sysml` | `containment`, `ibd` | interconnection | Components grouped by where they are mounted (`greenhouseContainers`), and a drawing arranged by hand whose positions, port walls, line bends and note are kept in the view (`greenhouseArranged`). |
 | `parametric_view.sysml` | `par` | interconnection | Two times of a part bound to a constraint (`leakGuardBudget`). |
 | `activity_lanes_view.sysml` | `act`, `afd` | actionflow | Lanes by performer, a step two people share, an unassigned step, a loop, and items on the lines (`packParcelFlow`), and the same flow as a table (`packParcelTable`). |
-| `state_labels_view.sysml` | `stm` | statetransition | Triggers, guards, a transition to the same state, nested states, and a transition with only a name (`doorStateMachine`). |
+| `state_labels_view.sysml` | `stm` | statetransition | Triggers, guards, effects, a transition to the same state, nested states, and a transition with only a name (`doorStateMachine`). |
 | `sequence_fragments_view.sysml` | `seq` | sequence | Two chains with optional, break and parallel fragments (`ticketSequence`). |
 | `use_case_levels_view.sysml` | `ucd` | general | The top level only, and every level with each line style (`libraryUseCases` and its `Orthogonal`, `Curved` and `Arc` views). |
 | `context_sides_view.sysml` | `context` | general | People, external systems, surroundings and an imposed condition on the four sides of the boundary (`weatherStationContext`), and a context view kind the project defines itself (`weatherStationPeople`). |
