@@ -184,6 +184,14 @@ export interface KindDefinitionDTO {
      * the word is for an element that states that value.
      */
     exchangeTerms?: { format: string; column: string; value: string; when?: string }[];
+    /**
+     * On the `ExchangeField` kind: the fields of other formats the ontology declares, in the order it lists them, with
+     * what in MEMO states each one or why it stays blank.
+     */
+    exchangeFields?: {
+        format: string; table: string; column: string; sources: string[];
+        derivation?: string; importedKind?: string; blankReason?: string; added?: boolean;
+    }[];
 }
 
 /** An item feature a kind declares: what a port of the kind sends, receives, or names. */

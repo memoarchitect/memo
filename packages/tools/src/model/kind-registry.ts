@@ -97,6 +97,8 @@ export interface KindRegistryEntry {
     color?: string;
     /** What other formats call this kind: its own `ExchangeTerm`s (see KindDefinitionDTO.exchangeTerms). */
     exchangeTerms?: KindDefinitionDTO['exchangeTerms'];
+    /** On the `ExchangeField` kind (see KindDefinitionDTO.exchangeFields). */
+    exchangeFields?: KindDefinitionDTO['exchangeFields'];
     /**
      * Names of the attributes the definition's own body declares.
      *
@@ -471,6 +473,7 @@ export class KindRegistry {
             ...(this.extensionOf(entry.name) ? { extension: this.extensionOf(entry.name) } : {}),
             ...(this.colorOf(entry.name) ? { color: this.colorOf(entry.name) } : {}),
             ...(entry.exchangeTerms?.length ? { exchangeTerms: entry.exchangeTerms } : {}),
+            ...(entry.exchangeFields?.length ? { exchangeFields: entry.exchangeFields } : {}),
             ...(entry.attributes?.length ? { attributes: entry.attributes } : {}),
             ...(entry.items?.length ? { items: entry.items } : {}),
             ...(entry.parts?.length ? { parts: entry.parts } : {}),

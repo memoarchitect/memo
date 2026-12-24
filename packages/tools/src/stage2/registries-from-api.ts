@@ -322,6 +322,7 @@ export function apiKindEntries(
     const kinds: KindRegistryEntry[] = [];
     const colors = new Map<string, string>();
     const terms = new Map<string, NonNullable<KindDefinitionDTO['exchangeTerms']>>();
+    const fields: NonNullable<KindDefinitionDTO['exchangeFields']> = [];
     const views: ApiViewDefinition[] = [];
     const viewpoints: ApiViewpointUsage[] = [];
     const walk = (pkg: ApiElement, path: string[], file: string, extension?: KindRegistryEntry['extension']) => {
@@ -345,6 +346,14 @@ export function apiKindEntries(
                 if (typeName === 'ExchangeTerm') {
                     const { exchangeFormat: format, exchangeColumn: column, kindName, attributeValue: when, exchangeValue: value } = apiDefinitionFacts(api, member).attributes;
                     if (format && column && kindName && value) terms.set(kindName, [...(terms.get(kindName) ?? []), { format, column, value, ...(when ? { when } : {}) }]);
+                }
+                if (typeName === 'ExchangeField') {
+                    const { exchangeFormat: format, exchangeColumn, sourceFeature = '', derivation, importedKind, blankReason, addedColumn } = apiDefinitionFacts(api, member).attributes;
+                    const [table, column] = (exchangeColumn ?? '').split('.');
+                    if (format && table && column) fields.push({
+                        format, table, column, sources: sourceFeature.replace(/^\(|\)$/g, '').split(',').map(source => source.trim().replace(/^"|"$/g, '')).filter(Boolean),
+                        ...(derivation ? { derivation } : {}), ...(importedKind ? { importedKind } : {}), ...(blankReason ? { blankReason } : {}), ...(addedColumn === 'true' ? { added: true } : {}),
+                    });
                 }
                 if (typeName === 'KindRendering') {
                     const facts = apiDefinitionFacts(api, member).attributes;
@@ -406,6 +415,7 @@ export function apiKindEntries(
         if (color) kind.color = color;
         const named = terms.get(kind.name);
         if (named) kind.exchangeTerms = named;
+        if (kind.name === 'ExchangeField' && fields.length) kind.exchangeFields = fields;
     }
     return { kinds, views, viewpoints, colors };
 }
