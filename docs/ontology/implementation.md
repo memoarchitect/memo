@@ -26,7 +26,7 @@ For example, an evaluation component can be realized by a software library and a
 
 `SoftwareSystem` is the top software item. Group it into `SoftwareSubsystem` elements where that helps, and decompose its code through `SoftwareModule` elements. A module records design responsibility and `moduleKind`, such as item, unit, package, library, code or firmware. Set the properties relevant to that kind, such as implementation language or namespace path.
 
-A `SoftwareModule` does not describe when code runs. It can contribute to a `SoftwareDeploymentUnit` through `BuildsInto`. The built unit and its physical deployment are explained in [Realization](realization.md).
+A `SoftwareModule` does not describe when code runs. It can contribute to a `SoftwareDeploymentUnit` through `PackagedIn`. The built unit and its physical deployment are explained in [Realization](realization.md).
 
 <a id="algorithm"></a>
 
@@ -95,7 +95,7 @@ package condition_monitor_implementation {
 }
 ```
 
-This distinguishes the code unit from the executing process and thread. [Realization](realization.md) connects the built software to the execution platform (`BuildsInto`, `DeploysTo`, `DeployedOn`, `MemoryBinding`).
+This distinguishes the code unit from the executing process and thread. [Realization](realization.md) connects the built software to the execution platform (`PackagedIn`, `DeployedOn`, `RunsOn`, `MemoryBinding`).
 
 ## Connect software and hardware boundaries
 

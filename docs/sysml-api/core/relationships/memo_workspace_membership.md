@@ -157,16 +157,16 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
         part membershipMotivates : WorkspaceMembershipEntry { attribute :>> relation = "motivates"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
         // A workflow follows the use case it realizes.
         part membershipRealizesUseCase : WorkspaceMembershipEntry { attribute :>> relation = "realizesUseCase"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
-        // A module follows the deployment unit it is built into.
-        part membershipBuildsInto : WorkspaceMembershipEntry { attribute :>> relation = "buildsInto"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
+        // A module follows the deployment unit it is packaged in.
+        part membershipPackagedIn : WorkspaceMembershipEntry { attribute :>> relation = "packagedIn"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
         // The hardware or software follows the logical component it realizes: the logical component is
         // what a System contains, and what implements it belongs to the same System (logical and
         // implementation are separate structures joined by this allocation, never nested).
         part membershipRealizedBy : WorkspaceMembershipEntry { attribute :>> relation = "realizedBy"; attribute :>> direction = WorkspaceMembershipKind::targetFollowsSource; }
-        // A deployment unit follows the node it runs on.
-        part membershipDeploysTo : WorkspaceMembershipEntry { attribute :>> relation = "deploysTo"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
-        // A runtime component or environment follows the environment or node it is deployed on.
+        // A deployment unit follows the node it is deployed on.
         part membershipDeployedOn : WorkspaceMembershipEntry { attribute :>> relation = "deployedOn"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
+        // A runtime component or environment follows the environment or node it runs on.
+        part membershipRunsOn : WorkspaceMembershipEntry { attribute :>> relation = "runsOn"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
         // A memory device follows the component bound to it.
         part membershipMemoryBinding : WorkspaceMembershipEntry { attribute :>> relation = "memoryBinding"; attribute :>> direction = WorkspaceMembershipKind::targetFollowsSource; }
         // A physical medium follows the exchange bound to it.

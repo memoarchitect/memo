@@ -122,7 +122,7 @@ The two `RealizedBy` allocations connect the design to the software. The monitor
 
 An image is the versioned software package that you install. This image contains the acquisition and alarm manager software. The display runs separately.
 
-[![The alarm image includes acquisition and alarmManager. Display has no BuildsInto link to this image.](../assets/modeling/software-image.svg){ .memo-presentation-graphic }](../assets/modeling/software-image.svg)
+[![The alarm image includes acquisition and alarmManager. Display has no PackagedIn link to this image.](../assets/modeling/software-image.svg){ .memo-presentation-graphic }](../assets/modeling/software-image.svg)
 
 ```sysml
 --8<-- "docs/assets/modeling/monitor-software.sysml:image"
@@ -130,7 +130,7 @@ An image is the versioned software package that you install. This image contains
 
 ## 9. Run the image in a container
 
-A container is a running instance of an image. The container references its image. The `DeployedOn` allocations identify the execution host for each process and for the container.
+A container is a running instance of an image. The container references its image. The `RunsOn` allocations identify the execution host for each process and for the container.
 
 [![Both processes run in alarmContainer. The container references alarmImage and runs on containerEngine.](../assets/modeling/software-container.svg){ .memo-presentation-graphic }](../assets/modeling/software-container.svg)
 
@@ -140,7 +140,7 @@ A container is a running instance of an image. The container references its imag
 
 ## 10. Place the software on the hardware
 
-The monitor board contains a processor. The processor runs Linux. The `DeploysTo` link records where the image is installed. The `DeployedOn` links describe where the software runs.
+The monitor board contains a processor. The processor runs Linux. The `DeployedOn` link records where the image is installed. The `RunsOn` links describe where the software runs.
 
 [![The board contains monitorNode. The image deploys to that node, which also runs the operating system.](../assets/modeling/software-board.svg){ .memo-presentation-graphic }](../assets/modeling/software-board.svg)
 

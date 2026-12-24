@@ -8,31 +8,31 @@
 When deciding where a new element or relationship belongs, ask:
 
 1. **Is it part of what engineers design, code, or buy?** Code modules, subprograms, runtime processes and threads, bare-metal firmware, boards, sensors, actuators, cables, and port/interface contracts belong in **[Implementation](implementation.md)**.
-2. **Is it a built artifact, execution host, or placement binding?** Installable binaries/images/bitstreams (`SoftwareDeploymentUnit`), execution hosts (`ProcessingNode`, `MemoryDevice`, `RuntimeEnvironment`), and the allocations connecting them (`BuildsInto`, `DeploysTo`, `DeployedOn`, `MemoryBinding`, `ConnectionBinding`) belong in **[Realization](realization.md)**.
+2. **Is it a built artifact, execution host, or placement binding?** Installable binaries/images/bitstreams (`SoftwareDeploymentUnit`), execution hosts (`ProcessingNode`, `MemoryDevice`, `RuntimeEnvironment`), and the allocations connecting them (`PackagedIn`, `DeployedOn`, `RunsOn`, `MemoryBinding`, `ConnectionBinding`) belong in **[Realization](realization.md)**.
 3. **Does it nest inside a software or hardware tree?** Nested composition trees belong in **Implementation** (`SoftwareModule` → `SoftwareSubprogram`; `SoftwareProcess` → `SoftwareThread`; `HardwareAssembly` → `PhysicalComponent`). Realization builds a placement graph out of allocations rather than nesting software inside hardware.
 
 ## Where does it go?
 
 | Modeling item | Layer | MEMO kind | Relation to the other layer |
 | --- | --- | --- | --- |
-| Source module, library, SOUP/OTS package | Implementation (Module view) | `SoftwareModule`, `SOUPSoftwareModule`, `OTSSoftwareModule` | `BuildsInto` → `SoftwareDeploymentUnit` |
+| Source module, library, SOUP/OTS package | Implementation (Module view) | `SoftwareModule`, `SOUPSoftwareModule`, `OTSSoftwareModule` | `PackagedIn` → `SoftwareDeploymentUnit` |
 | Callable routine inside a module | Implementation (Module view) | `SoftwareSubprogram` (`:> AADL::Subprogram`) | Referenced by `SoftwareThread.calledSubprograms` |
-| Protected address space | Implementation (C&C view) | `SoftwareProcess` (`:> AADL::Process`) | `DeployedOn` → `RuntimeEnvironment` or `ProcessingNode` |
-| Periodic/sporadic concurrent thread | Implementation (C&C view) | `SoftwareThread` (`:> AADL::Thread`) | `DeployedOn` (directly or via its owning `SoftwareProcess`) |
-| Bare-metal bootloader or MCU firmware | Implementation (C&C view) | `FirmwareComponent` | `DeployedOn` → `ProcessingNode` |
-| Cloud API service or managed data store | Implementation (C&C view) | `CloudService`, `CloudDataStore` | `DeployedOn` → `Container` / `ProcessingNode` |
+| Protected address space | Implementation (C&C view) | `SoftwareProcess` (`:> AADL::Process`) | `RunsOn` → `RuntimeEnvironment` or `ProcessingNode` |
+| Periodic/sporadic concurrent thread | Implementation (C&C view) | `SoftwareThread` (`:> AADL::Thread`) | `RunsOn` (directly or via its owning `SoftwareProcess`) |
+| Bare-metal bootloader or MCU firmware | Implementation (C&C view) | `FirmwareComponent` | `RunsOn` → `ProcessingNode` |
+| Cloud API service or managed data store | Implementation (C&C view) | `CloudService`, `CloudDataStore` | `RunsOn` → `Container` / `ProcessingNode` |
 | Software ports & port connections | Implementation (Software interfaces) | `SoftwarePort`, `SoftwareDataPort` (`DataPort`), `SoftwareEventPort` (`EventPort`), `SoftwareEventDataPort` (`EventDataPort`), `ComponentExchange` | `ConnectionBinding` → `NetworkMedium` / `Cable` |
 | Boards, sensors, actuators, cables, buses, NICs | Implementation (Hardware) | `HardwareAssembly`, `Sensor`, `Actuator`, `Cable`, `NetworkMedium` (`:> AADL::Bus`), `NetworkInterface` (`:> AADL::Device`) | Contains a `ProcessingNode` (nested, or `ContainsPart`); `ConnectionBinding` target |
 | Hardware ports, physical interfaces & flows | Implementation (Hardware interfaces) | `PhysicalPort`, `PhysicalInterface`, `PhysicalFlow`, `PhysicalTransfer` | `ConnectionBinding` → `Cable` / `PhysicalConnectorPart` |
-| Compiled binary, OCI image, FPGA bitstream | Realization | `SoftwareDeploymentUnit`, `ContainerImage` | `BuildsInto` ← software; `DeploysTo` → `ProcessingNode` |
-| CPU, GPU, MCU, FPGA, SoC, cloud host | Realization | `ProcessingNode` (`:> AADL::Processor`) | Contained by a board (nested, or `ContainsPart`); target of `DeploysTo` and `DeployedOn` |
+| Compiled binary, OCI image, FPGA bitstream | Realization | `SoftwareDeploymentUnit`, `ContainerImage` | `PackagedIn` ← software; `DeployedOn` → `ProcessingNode` |
+| CPU, GPU, MCU, FPGA, SoC, cloud host | Realization | `ProcessingNode` (`:> AADL::Processor`) | Contained by a board (nested, or `ContainsPart`); target of `DeployedOn` and `RunsOn` |
 | Physical RAM, NOR flash, EEPROM | Realization | `MemoryDevice` (`:> AADL::Memory`) | Target of `MemoryBinding` |
-| OS, shared kernel, RTOS partition, hypervisor, container runtime, container | Realization | `RuntimeEnvironment`, `OperatingSystem`, `OperatingSystemKernel`, `RTOSPartition`, `Hypervisor`, `ContainerRuntime`, `Container` (`:> AADL::VirtualProcessor`) | Recursive `DeployedOn` → `RuntimeEnvironment` or `ProcessingNode` |
+| OS, shared kernel, RTOS partition, hypervisor, container runtime, container | Realization | `RuntimeEnvironment`, `OperatingSystem`, `OperatingSystemKernel`, `RTOSPartition`, `Hypervisor`, `ContainerRuntime`, `Container` (`:> AADL::VirtualProcessor`) | Recursive `RunsOn` → `RuntimeEnvironment` or `ProcessingNode` |
 | Architectural tier grouping (Application / Middleware / HAL) | Logical (SEI Layered Style) | `Layer` | `InLayer` ← `LogicalComponent` / `SoftwareElement` / `PhysicalElement`; `AllowedToUse` between `Layer`s |
 
 ## Pairs that look like duplicates
 
-- **`BuildsInto` + `DeploysTo` vs. `DeployedOn`:** `BuildsInto` → `SoftwareDeploymentUnit` → `DeploysTo` → `ProcessingNode` tracks *supply-chain packaging and installation* (which source code went into which signed image or FPGA bitstream, and which board receives it). `DeployedOn` (`:> AADL::Actual_Processor_Binding`) tracks *runtime execution scheduling* (which process, thread, or container executes on which OS/RTOS partition and processor).
+- **`PackagedIn` + `DeployedOn` vs. `RunsOn`:** `PackagedIn` → `SoftwareDeploymentUnit` → `DeployedOn` → `ProcessingNode` tracks *supply-chain packaging and installation* (which source code went into which signed image or FPGA bitstream, and which board receives it). `RunsOn` (`:> AADL::Actual_Processor_Binding`) tracks *runtime execution scheduling* (which process, thread, or container executes on which OS/RTOS partition and processor).
 - **`SoftwareModule` vs. `SoftwareProcess` / `SoftwareThread`:** Follow SEI Views and Beyond. Modules decompose source code and IEC 62304 items/units; processes and threads decompose concurrent execution. Neither tree contains the other (enforced by `CR-ONT-077`); link them with `#refinement dependency` and `calledSubprograms`.
 - **`HardwareAssembly` (PCB) vs. `ProcessingNode` (MCU/CPU/FPGA):** The PCB is designed and sourced in Implementation; the compute node is an execution target in Realization contained by the board, nested in it or linked with `ContainsPart`.
 
@@ -110,20 +110,20 @@ package infusion_pump_layers_excerpt {
     }
 
     // Packaging chain (including FPGA bitstream)
-    allocation : BuildsInto allocate swInfusionControl to duControlImage;
-    allocation : DeploysTo allocate duControlImage to mcuSafety;
-    allocation : BuildsInto allocate swUiApplication to duUiContainerImage;
-    allocation : DeploysTo allocate duUiContainerImage to cpuHost;
-    allocation : BuildsInto allocate swFpgaInterlock to duFpgaBitstream;
-    allocation : DeploysTo allocate duFpgaBitstream to fpgaSafety;
+    allocation : PackagedIn allocate swInfusionControl to duControlImage;
+    allocation : DeployedOn allocate duControlImage to mcuSafety;
+    allocation : PackagedIn allocate swUiApplication to duUiContainerImage;
+    allocation : DeployedOn allocate duUiContainerImage to cpuHost;
+    allocation : PackagedIn allocate swFpgaInterlock to duFpgaBitstream;
+    allocation : DeployedOn allocate duFpgaBitstream to fpgaSafety;
 
     // Recursive execution bindings (AADL Actual_Processor_Binding / Actual_Memory_Binding)
-    allocation : DeployedOn allocate rteBareMetal to mcuSafety;
-    allocation : DeployedOn allocate rtControlLoop to rteBareMetal;
-    allocation : DeployedOn allocate fwBootloader to mcuSafety;
-    allocation : DeployedOn allocate rteLinux to cpuHost;
-    allocation : DeployedOn allocate rteUiContainer to rteLinux;
-    allocation : DeployedOn allocate procUiService to rteUiContainer;
+    allocation : RunsOn allocate rteBareMetal to mcuSafety;
+    allocation : RunsOn allocate rtControlLoop to rteBareMetal;
+    allocation : RunsOn allocate fwBootloader to mcuSafety;
+    allocation : RunsOn allocate rteLinux to cpuHost;
+    allocation : RunsOn allocate rteUiContainer to rteLinux;
+    allocation : RunsOn allocate procUiService to rteUiContainer;
     allocation : MemoryBinding allocate rtControlLoop to mcuSafety.mcuSafetyFlash;
 }
 ```

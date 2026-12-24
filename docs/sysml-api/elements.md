@@ -183,7 +183,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`OperatingSystemKernel`](architecture/realization/deployment/memo_deployment.md#operatingsystemkernel) | A shared or dedicated OS kernel providing scheduling, namespaces, cgroups and drivers. | `part def` |
 | [`ProcessingNode`](architecture/realization/physical/memo_physical_architecture.md#processingnode) | An execution target (`AADL::Processor`) representing a CPU, GPU, MCU, FPGA, SoC, or cloud host. | `part def` |
 | [`RTOSPartition`](architecture/realization/deployment/memo_deployment.md#rtospartition) | A time- and space-partitioned RTOS execution environment (e.g. ARINC 653 or MPU partition). | `part def` |
-| [`RuntimeEnvironment`](architecture/realization/deployment/memo_deployment.md#runtimeenvironment) | An execution environment (`AADL::VirtualProcessor`) stacked recursively via `DeployedOn`. | `part def` |
+| [`RuntimeEnvironment`](architecture/realization/deployment/memo_deployment.md#runtimeenvironment) | An execution environment (`AADL::VirtualProcessor`) stacked recursively via `RunsOn`. | `part def` |
 | [`SoftwareDeploymentUnit`](architecture/realization/deployment/memo_deployment.md#softwaredeploymentunit) | A built, installable software unit with its own version and integrity information. | `part def` |
 
 

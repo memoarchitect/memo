@@ -22,7 +22,7 @@ The [Realization layer](../realization.md) describes the built and deployed conf
 
 Suppose the functional model contains `evaluateReading`, and the logical model contains an evaluation component. Native `allocate` records that the component is responsible for the function. This allocation does not make the function a child of the component. The function retains its position in the functional decomposition.
 
-`RealizedBy` connects that logical component to its software or hardware implementation. A software module can then contribute to a built image through `BuildsInto`. `DeploysTo` places the image on a `ProcessingNode`, and the assembly contains the node, by nesting or `ContainsPart`.
+`RealizedBy` connects that logical component to its software or hardware implementation. A software module can then contribute to a built image through `PackagedIn`. `DeployedOn` places the image on a `ProcessingNode`, and the assembly contains the node, by nesting or `ContainsPart`.
 
 Each relationship records a specific design decision. If the code moves to a different processor, the deployment changes. The functional decomposition need not change unless the required behavior also changes. A [design decision record](../logical.md#design-decisions) can identify the alternatives considered and explain the selected arrangement.
 

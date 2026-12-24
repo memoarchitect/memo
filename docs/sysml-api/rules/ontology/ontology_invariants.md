@@ -2067,8 +2067,8 @@ constraint def DeploymentUnitDeployedRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`DeploymentUnitDeployedRule`](ontology_invariants.md#deploymentunitdeployedrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"SoftwareDeploymentUnit"` | [`DeploymentUnitDeployedRule`](ontology_invariants.md#deploymentunitdeployedrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`DeploymentUnitDeployedRule`](ontology_invariants.md#deploymentunitdeployedrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"Each software deployment unit is deployed to a processing node. A unit deployed nowhere is software the product ships without saying what it runs on."` | [`DeploymentUnitDeployedRule`](ontology_invariants.md#deploymentunitdeployedrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"isDefinition == 'true' or construct != 'part' or downstream(deploysTo)->notEmpty()"` | [`DeploymentUnitDeployedRule`](ontology_invariants.md#deploymentunitdeployedrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"Each software deployment unit is deployed on a processing node. A unit deployed nowhere is software the product ships without saying what it runs on."` | [`DeploymentUnitDeployedRule`](ontology_invariants.md#deploymentunitdeployedrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"isDefinition == 'true' or construct != 'part' or downstream(deployedOn)->notEmpty()"` | [`DeploymentUnitDeployedRule`](ontology_invariants.md#deploymentunitdeployedrule) |
 | `fix` | attribute | `inferred by SysML` | `1` | `RuleFixKind::allocateTo` | [`DeploymentUnitDeployedRule`](ontology_invariants.md#deploymentunitdeployedrule) |
 
 ### Inherited MEMO features
@@ -2108,9 +2108,9 @@ constraint def SoftwareModuleBuiltRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`SoftwareModuleBuiltRule`](ontology_invariants.md#softwaremodulebuiltrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"SoftwareModule"` | [`SoftwareModuleBuiltRule`](ontology_invariants.md#softwaremodulebuiltrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`SoftwareModuleBuiltRule`](ontology_invariants.md#softwaremodulebuiltrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"Each software module is built into a deployment unit, itself or through the module it is part of: building a module builds its parts. A module built into nothing is code no released unit contains. A component of a SOUP item is judged with the item."` | [`SoftwareModuleBuiltRule`](ontology_invariants.md#softwaremodulebuiltrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"Each software module is packaged in a deployment unit, itself or through the module it is part of: packaging a module packages its parts. A module packaged in nothing is code no released unit contains. A component of a SOUP item is judged with the item."` | [`SoftwareModuleBuiltRule`](ontology_invariants.md#softwaremodulebuiltrule) |
 | `subjectCondition` | attribute | `inferred by SysML` | `1` | `"not(conformsTo(SOUPSoftwareModule) and upstream(composes)->exists(conformsTo(SOUPSoftwareModule)))"` | [`SoftwareModuleBuiltRule`](ontology_invariants.md#softwaremodulebuiltrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"isDefinition == 'true' or construct != 'part' or downstream(buildsInto)->notEmpty() or upstream(composes)->exists(conformsTo(SoftwareModule) and downstream(buildsInto)->notEmpty())"` | [`SoftwareModuleBuiltRule`](ontology_invariants.md#softwaremodulebuiltrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"isDefinition == 'true' or construct != 'part' or downstream(packagedIn)->notEmpty() or upstream(composes)->exists(conformsTo(SoftwareModule) and downstream(packagedIn)->notEmpty())"` | [`SoftwareModuleBuiltRule`](ontology_invariants.md#softwaremodulebuiltrule) |
 | `fix` | attribute | `inferred by SysML` | `1` | `RuleFixKind::allocateTo` | [`SoftwareModuleBuiltRule`](ontology_invariants.md#softwaremodulebuiltrule) |
 
 ### Inherited MEMO features
@@ -2151,8 +2151,8 @@ constraint def ExecutionPlatformPlacedRule :> MemoConsistencyRule
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"MemoPart"` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
 | `subjectCondition` | attribute | `inferred by SysML` | `1` | `"conformsTo(ProcessingNode) or conformsTo(MemoryDevice) or conformsTo(RuntimeEnvironment)"` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A processing node or memory device is part of a physical element or contained by one (except a cloud server); a runtime environment is deployed on a processing node or another runtime environment via DeployedOn. One that is neither is execution platform the product never says where it runs."` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"isDefinition == 'true' or construct != 'part' or (conformsTo(RuntimeEnvironment) and downstream(deployedOn)->exists(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))) or ((conformsTo(ProcessingNode) or conformsTo(MemoryDevice)) and (attributes.nodeKind == 'ProcessingNodeKind::cloudServer' or upstream(composes)->exists(conformsTo(PhysicalElement)) or upstream(containsPart)->exists(conformsTo(PhysicalElement))))"` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A processing node or memory device is part of a physical element or contained by one (except a cloud server); a runtime environment runs on a processing node or another runtime environment via RunsOn. One that is neither is execution platform the product never says where it runs."` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"isDefinition == 'true' or construct != 'part' or (conformsTo(RuntimeEnvironment) and downstream(runsOn)->exists(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))) or ((conformsTo(ProcessingNode) or conformsTo(MemoryDevice)) and (attributes.nodeKind == 'ProcessingNodeKind::cloudServer' or upstream(composes)->exists(conformsTo(PhysicalElement)) or upstream(containsPart)->exists(conformsTo(PhysicalElement))))"` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
 | `fix` | attribute | `inferred by SysML` | `1` | `RuleFixKind::allocateTo` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
 
 ### Inherited MEMO features
@@ -3482,8 +3482,8 @@ constraint def SafetyThreadDeployedOnProcessorRule :> MemoConsistencyRule
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"SoftwareThread"` | [`SafetyThreadDeployedOnProcessorRule`](ontology_invariants.md#safetythreaddeployedonprocessorrule) |
 | `subjectCondition` | attribute | `inferred by SysML` | `1` | `"isDefinition != 'true' and construct == 'part' and (attributes.safetyClass == 'SafetyClassKind::B' or attributes.safetyClass == 'SafetyClassKind::C')"` | [`SafetyThreadDeployedOnProcessorRule`](ontology_invariants.md#safetythreaddeployedonprocessorrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`SafetyThreadDeployedOnProcessorRule`](ontology_invariants.md#safetythreaddeployedonprocessorrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A safety-critical software thread (IEC 62304 Class B or C) must be bound via DeployedOn to a ProcessingNode, directly, through stacked RuntimeEnvironments, or via its owning SoftwareProcess (SAE AS5506 §5.4, §11.3; ISO 14971)."` | [`SafetyThreadDeployedOnProcessorRule`](ontology_invariants.md#safetythreaddeployedonprocessorrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"downstream(deployedOn)->exists(conformsTo(ProcessingNode)) or upstream(composes)->exists(conformsTo(SoftwareProcess) and downstream(deployedOn)->exists(conformsTo(ProcessingNode)))"` | [`SafetyThreadDeployedOnProcessorRule`](ontology_invariants.md#safetythreaddeployedonprocessorrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A safety-critical software thread (IEC 62304 Class B or C) must be bound via RunsOn to a ProcessingNode, directly, through stacked RuntimeEnvironments, or via its owning SoftwareProcess (SAE AS5506 §5.4, §11.3; ISO 14971)."` | [`SafetyThreadDeployedOnProcessorRule`](ontology_invariants.md#safetythreaddeployedonprocessorrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"downstream(runsOn)->exists(conformsTo(ProcessingNode)) or upstream(composes)->exists(conformsTo(SoftwareProcess) and downstream(runsOn)->exists(conformsTo(ProcessingNode)))"` | [`SafetyThreadDeployedOnProcessorRule`](ontology_invariants.md#safetythreaddeployedonprocessorrule) |
 | `fix` | attribute | `inferred by SysML` | `1` | `RuleFixKind::allocateTo` | [`SafetyThreadDeployedOnProcessorRule`](ontology_invariants.md#safetythreaddeployedonprocessorrule) |
 
 ### Inherited MEMO features
@@ -3604,8 +3604,8 @@ constraint def DeployedOnSourceRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`DeployedOnSourceRule`](ontology_invariants.md#deployedonsourcerule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`DeployedOnSourceRule`](ontology_invariants.md#deployedonsourcerule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`DeployedOnSourceRule`](ontology_invariants.md#deployedonsourcerule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"DeployedOn specializes AADL Actual_Processor_Binding (SAE AS5506 §11.3): its source must be a SoftwareComponent or RuntimeEnvironment."` | [`DeployedOnSourceRule`](ontology_invariants.md#deployedonsourcerule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"sourcesOf(deployedOn)->forAll(conformsTo(SoftwareComponent) or conformsTo(RuntimeEnvironment))"` | [`DeployedOnSourceRule`](ontology_invariants.md#deployedonsourcerule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"RunsOn specializes AADL Actual_Processor_Binding (SAE AS5506 §11.3): its source must be a SoftwareComponent or RuntimeEnvironment."` | [`DeployedOnSourceRule`](ontology_invariants.md#deployedonsourcerule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"sourcesOf(runsOn)->forAll(conformsTo(SoftwareComponent) or conformsTo(RuntimeEnvironment))"` | [`DeployedOnSourceRule`](ontology_invariants.md#deployedonsourcerule) |
 
 ### Inherited MEMO features
 
@@ -3644,8 +3644,8 @@ constraint def DeployedOnTargetRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`DeployedOnTargetRule`](ontology_invariants.md#deployedontargetrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`DeployedOnTargetRule`](ontology_invariants.md#deployedontargetrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`DeployedOnTargetRule`](ontology_invariants.md#deployedontargetrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"DeployedOn specializes AADL Actual_Processor_Binding (SAE AS5506 §11.3): its target must be a RuntimeEnvironment or ProcessingNode."` | [`DeployedOnTargetRule`](ontology_invariants.md#deployedontargetrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"targetsOf(deployedOn)->forAll(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))"` | [`DeployedOnTargetRule`](ontology_invariants.md#deployedontargetrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"RunsOn specializes AADL Actual_Processor_Binding (SAE AS5506 §11.3): its target must be a RuntimeEnvironment or ProcessingNode."` | [`DeployedOnTargetRule`](ontology_invariants.md#deployedontargetrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"targetsOf(runsOn)->forAll(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))"` | [`DeployedOnTargetRule`](ontology_invariants.md#deployedontargetrule) |
 
 ### Inherited MEMO features
 
@@ -4507,8 +4507,8 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "SoftwareDeploymentUnit";
             attribute severity = RuleSeverityKind::warning;
-            attribute rationaleText = "Each software deployment unit is deployed to a processing node. A unit deployed nowhere is software the product ships without saying what it runs on.";
-            attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or downstream(deploysTo)->notEmpty()";
+            attribute rationaleText = "Each software deployment unit is deployed on a processing node. A unit deployed nowhere is software the product ships without saying what it runs on.";
+            attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or downstream(deployedOn)->notEmpty()";
             attribute fix = RuleFixKind::allocateTo;
             constraint { true }
         }
@@ -4519,9 +4519,9 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "SoftwareModule";
             attribute severity = RuleSeverityKind::warning;
-            attribute rationaleText = "Each software module is built into a deployment unit, itself or through the module it is part of: building a module builds its parts. A module built into nothing is code no released unit contains. A component of a SOUP item is judged with the item.";
+            attribute rationaleText = "Each software module is packaged in a deployment unit, itself or through the module it is part of: packaging a module packages its parts. A module packaged in nothing is code no released unit contains. A component of a SOUP item is judged with the item.";
             attribute subjectCondition = "not(conformsTo(SOUPSoftwareModule) and upstream(composes)->exists(conformsTo(SOUPSoftwareModule)))";
-            attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or downstream(buildsInto)->notEmpty() or upstream(composes)->exists(conformsTo(SoftwareModule) and downstream(buildsInto)->notEmpty())";
+            attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or downstream(packagedIn)->notEmpty() or upstream(composes)->exists(conformsTo(SoftwareModule) and downstream(packagedIn)->notEmpty())";
             attribute fix = RuleFixKind::allocateTo;
             constraint { true }
         }
@@ -4533,8 +4533,8 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute appliesTo = "MemoPart";
             attribute subjectCondition = "conformsTo(ProcessingNode) or conformsTo(MemoryDevice) or conformsTo(RuntimeEnvironment)";
             attribute severity = RuleSeverityKind::warning;
-            attribute rationaleText = "A processing node or memory device is part of a physical element or contained by one (except a cloud server); a runtime environment is deployed on a processing node or another runtime environment via DeployedOn. One that is neither is execution platform the product never says where it runs.";
-            attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or (conformsTo(RuntimeEnvironment) and downstream(deployedOn)->exists(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))) or ((conformsTo(ProcessingNode) or conformsTo(MemoryDevice)) and (attributes.nodeKind == 'ProcessingNodeKind::cloudServer' or upstream(composes)->exists(conformsTo(PhysicalElement)) or upstream(containsPart)->exists(conformsTo(PhysicalElement))))";
+            attribute rationaleText = "A processing node or memory device is part of a physical element or contained by one (except a cloud server); a runtime environment runs on a processing node or another runtime environment via RunsOn. One that is neither is execution platform the product never says where it runs.";
+            attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or (conformsTo(RuntimeEnvironment) and downstream(runsOn)->exists(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))) or ((conformsTo(ProcessingNode) or conformsTo(MemoryDevice)) and (attributes.nodeKind == 'ProcessingNodeKind::cloudServer' or upstream(composes)->exists(conformsTo(PhysicalElement)) or upstream(containsPart)->exists(conformsTo(PhysicalElement))))";
             attribute fix = RuleFixKind::allocateTo;
             constraint { true }
         }
@@ -5015,8 +5015,8 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute appliesTo = "SoftwareThread";
             attribute subjectCondition = "isDefinition != 'true' and construct == 'part' and (attributes.safetyClass == 'SafetyClassKind::B' or attributes.safetyClass == 'SafetyClassKind::C')";
             attribute severity = RuleSeverityKind::warning;
-            attribute rationaleText = "A safety-critical software thread (IEC 62304 Class B or C) must be bound via DeployedOn to a ProcessingNode, directly, through stacked RuntimeEnvironments, or via its owning SoftwareProcess (SAE AS5506 §5.4, §11.3; ISO 14971).";
-            attribute predicateExpression = "downstream(deployedOn)->exists(conformsTo(ProcessingNode)) or upstream(composes)->exists(conformsTo(SoftwareProcess) and downstream(deployedOn)->exists(conformsTo(ProcessingNode)))";
+            attribute rationaleText = "A safety-critical software thread (IEC 62304 Class B or C) must be bound via RunsOn to a ProcessingNode, directly, through stacked RuntimeEnvironments, or via its owning SoftwareProcess (SAE AS5506 §5.4, §11.3; ISO 14971).";
+            attribute predicateExpression = "downstream(runsOn)->exists(conformsTo(ProcessingNode)) or upstream(composes)->exists(conformsTo(SoftwareProcess) and downstream(runsOn)->exists(conformsTo(ProcessingNode)))";
             attribute fix = RuleFixKind::allocateTo;
             constraint { true }
         }
@@ -5054,8 +5054,8 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "Model";
             attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "DeployedOn specializes AADL Actual_Processor_Binding (SAE AS5506 §11.3): its source must be a SoftwareComponent or RuntimeEnvironment.";
-            attribute predicateExpression = "sourcesOf(deployedOn)->forAll(conformsTo(SoftwareComponent) or conformsTo(RuntimeEnvironment))";
+            attribute rationaleText = "RunsOn specializes AADL Actual_Processor_Binding (SAE AS5506 §11.3): its source must be a SoftwareComponent or RuntimeEnvironment.";
+            attribute predicateExpression = "sourcesOf(runsOn)->forAll(conformsTo(SoftwareComponent) or conformsTo(RuntimeEnvironment))";
             constraint { true }
         }
 
@@ -5066,8 +5066,8 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "Model";
             attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "DeployedOn specializes AADL Actual_Processor_Binding (SAE AS5506 §11.3): its target must be a RuntimeEnvironment or ProcessingNode.";
-            attribute predicateExpression = "targetsOf(deployedOn)->forAll(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))";
+            attribute rationaleText = "RunsOn specializes AADL Actual_Processor_Binding (SAE AS5506 §11.3): its target must be a RuntimeEnvironment or ProcessingNode.";
+            attribute predicateExpression = "targetsOf(runsOn)->forAll(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))";
             constraint { true }
         }
 

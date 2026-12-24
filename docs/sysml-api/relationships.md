@@ -79,14 +79,14 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
-| [`BuildsInto`](architecture/realization/deployment/memo_deployment.md#buildsinto) | Typed relationship from `SoftwareElement` to `SoftwareDeploymentUnit`. | `allocation def` |
 | [`ConnectionBinding`](architecture/realization/deployment/memo_deployment.md#connectionbinding) | Corresponds to AADL `Deployment_Properties::Actual_Connection_Binding` (SAE AS5506 §11.3), kept MEMO-only because the upstream library types its `cnx` end as `AADL::Component` whereas MEMO binds a `MemoInterface` (ComponentExchange or PhysicalInterface) to a `PhysicalComponent… | `allocation def` |
-| [`DeployedOn`](architecture/realization/deployment/memo_deployment.md#deployedon) | Typed relationship from `Component` to `Component`. | `allocation def` |
-| [`DeploysTo`](architecture/realization/deployment/memo_deployment.md#deploysto) | Written `allocation x : DeploysTo allocate a to b;`. | `allocation def` |
+| [`DeployedOn`](architecture/realization/deployment/memo_deployment.md#deployedon) | Written `allocation x : DeployedOn allocate a to b;`. | `allocation def` |
 | [`FlowComprisesSpec`](architecture/realization/deployment/memo_deployment.md#flowcomprisesspec) | The end-to-end flow is realized by an ordered flow specification, one segment per traversed component boundary (AADL flow-spec → end-to-end). | `connection def` |
 | [`FlowTraversesBinding`](architecture/realization/deployment/memo_deployment.md#flowtraversesbinding) | Typed relationship from `EndToEndFlow` to `any element`. | `allocation def` |
 | [`MemoryBinding`](architecture/realization/deployment/memo_deployment.md#memorybinding) | AADL `Actual_Memory_Binding` (SAE AS5506 §11.3). Which memory a software component's code and data occupy — what makes a memory budget a claim about a device rather than a string. | `allocation def` |
+| [`PackagedIn`](architecture/realization/deployment/memo_deployment.md#packagedin) | Typed relationship from `SoftwareElement` to `SoftwareDeploymentUnit`. | `allocation def` |
 | [`RealizedBy`](architecture/realization/deployment/memo_deployment.md#realizedby) | Typed relationship from `LogicalComponent` to `MemoPart`. | `allocation def` |
+| [`RunsOn`](architecture/realization/deployment/memo_deployment.md#runson) | AADL `Actual_Processor_Binding` (SAE AS5506 §11.3): binds a runtime software component or a nested runtime environment to the runtime environment or processing node that executes it.… | `allocation def` |
 
 
 ### Design decisions

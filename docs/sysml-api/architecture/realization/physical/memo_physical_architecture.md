@@ -140,7 +140,7 @@ Public namespace: `memo::architecture::realization::physical`. Declared packages
 
         // Physical compute node (CPU, MCU, FPGA, SoC, cloud host), specializing
         // AADL::Processor (SAE AS5506 §6.1). Operating systems, hypervisors, and
-        // RTOS partitions are modeled as RuntimeEnvironments DeployedOn the node,
+        // RTOS partitions are modeled as RuntimeEnvironments bound via RunsOn to the node,
         // and physical RAM/flash as nested or hosted MemoryDevices.
         part def ProcessingNode specializes PhysicalElement, AADL::Processor {
             @MemoIdentity { :>> label = "Processing node"; }

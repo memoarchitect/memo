@@ -179,7 +179,7 @@ export const WORKED_EXAMPLES = [
       },
       {
         "to": "duContainerImage",
-        "rel": "BuildsInto",
+        "rel": "PackagedIn",
         "from": "swGradingModule"
       },
       {
@@ -189,22 +189,22 @@ export const WORKED_EXAMPLES = [
       },
       {
         "to": "nodeCloud",
-        "rel": "DeploysTo",
+        "rel": "DeployedOn",
         "from": "duContainerImage"
       },
       {
         "to": "gradingContainer",
-        "rel": "DeployedOn",
+        "rel": "RunsOn",
         "from": "svcGrading"
       },
       {
         "to": "cloudContainerRuntime",
-        "rel": "DeployedOn",
+        "rel": "RunsOn",
         "from": "gradingContainer"
       },
       {
         "to": "nodeCloud",
-        "rel": "DeployedOn",
+        "rel": "RunsOn",
         "from": "cloudContainerRuntime"
       }
     ],
@@ -217,7 +217,7 @@ export const WORKED_EXAMPLES = [
       "cloudContainerRuntime",
       "nodeCloud"
     ],
-    "text": "## Separate the code from the running service\n\n`swGradingModule` wraps the grading model and handles input validation. It depends on `soupInference`, the supplied inference library. The library record carries the supplier, version, classification and known anomalies rather than copying those properties onto the application module.\n\n`svcGrading` (`CloudService`) describes the running service: its contract, discovery, update and rollback policies. A refinement dependency relates it to `swGradingModule`. `swGradingModule` `BuildsInto` `duContainerImage` (`ContainerImage`), and `DeploysTo` places that image on `nodeCloud`.\n\nAt runtime, `DeployedOn` binds `svcGrading` onto `gradingContainer` (`Container`), `gradingContainer` onto `cloudContainerRuntime` (`ContainerRuntime`), and `cloudContainerRuntime` onto `nodeCloud`. Packaging (`BuildsInto`/`DeploysTo`) and execution placement (`DeployedOn`) stay separate so a review can trace both build provenance and runtime isolation.\n"
+    "text": "## Separate the code from the running service\n\n`swGradingModule` wraps the grading model and handles input validation. It depends on `soupInference`, the supplied inference library. The library record carries the supplier, version, classification and known anomalies rather than copying those properties onto the application module.\n\n`svcGrading` (`CloudService`) describes the running service: its contract, discovery, update and rollback policies. A refinement dependency relates it to `swGradingModule`. `swGradingModule` `PackagedIn` `duContainerImage` (`ContainerImage`), and `DeployedOn` places that image on `nodeCloud`.\n\nAt runtime, `RunsOn` binds `svcGrading` onto `gradingContainer` (`Container`), `gradingContainer` onto `cloudContainerRuntime` (`ContainerRuntime`), and `cloudContainerRuntime` onto `nodeCloud`. Packaging (`PackagedIn`/`DeployedOn`) and execution placement (`RunsOn`) stay separate so a review can trace both build provenance and runtime isolation.\n"
   },
   {
     "slug": "embedded-infusion-pump",
@@ -263,22 +263,22 @@ export const WORKED_EXAMPLES = [
     "edges": [
       {
         "to": "duControlImage",
-        "rel": "BuildsInto",
+        "rel": "PackagedIn",
         "from": "swInfusionControl"
       },
       {
         "to": "mcuSafety",
-        "rel": "DeploysTo",
+        "rel": "DeployedOn",
         "from": "duControlImage"
       },
       {
         "to": "mcuSafety",
-        "rel": "DeployedOn",
+        "rel": "RunsOn",
         "from": "rteBareMetal"
       },
       {
         "to": "rteBareMetal",
-        "rel": "DeployedOn",
+        "rel": "RunsOn",
         "from": "rtControlLoop"
       },
       {
@@ -294,7 +294,7 @@ export const WORKED_EXAMPLES = [
       "reqControlLoopDeadline",
       "runControlLoopDeadline1"
     ],
-    "text": "## Follow the control software into the device\n\nThe module is the code structure. `BuildsInto` records its contribution to `duControlImage`, and `DeploysTo` records where the image is installed on `mcuSafety`. `rtControlLoop` describes the running thread bound via `DeployedOn` through `rteBareMetal` (`RTOSPartition`) to `mcuSafety`. Its refinement link identifies the module it implements.\n\nThe runtime record states a 10 ms period and deadline and a 2500 µs execution-time budget. Those are design values. `reqControlLoopDeadline` states the deadline as a requirement and includes a native constraint. The verification case defines the check; `runControlLoopDeadline1` records one illustrative execution.\n\nCompare the runtime budget with the test run's measured value and tested configuration. A declared budget, a verification procedure and a test result answer different questions. The example run is illustrative; it is not evidence about a manufactured pump.\n"
+    "text": "## Follow the control software into the device\n\nThe module is the code structure. `PackagedIn` records its contribution to `duControlImage`, and `DeployedOn` records where the image is installed on `mcuSafety`. `rtControlLoop` describes the running thread bound via `RunsOn` through `rteBareMetal` (`RTOSPartition`) to `mcuSafety`. Its refinement link identifies the module it implements.\n\nThe runtime record states a 10 ms period and deadline and a 2500 µs execution-time budget. Those are design values. `reqControlLoopDeadline` states the deadline as a requirement and includes a native constraint. The verification case defines the check; `runControlLoopDeadline1` records one illustrative execution.\n\nCompare the runtime budget with the test run's measured value and tested configuration. A declared budget, a verification procedure and a test result answer different questions. The example run is illustrative; it is not evidence about a manufactured pump.\n"
   },
   {
     "slug": "connected-patient-monitor",

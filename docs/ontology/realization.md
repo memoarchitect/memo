@@ -14,9 +14,9 @@ For the monitor, this distinguishes the source library from the versioned firmwa
 
 <a id="containerimage"></a>
 
-`SoftwareDeploymentUnit` represents a built, installable unit (firmware image, installer, or FPGA bitstream), and `ContainerImage` specializes it for OCI container images with `imageReference`, `registry`, `digest`, and `baseImage`. Record version, integrity protection, and installation mechanism. `BuildsInto` connects a contributing `SoftwareElement` to that unit. `DeploysTo` connects the unit to a `ProcessingNode`.
+`SoftwareDeploymentUnit` represents a built, installable unit (firmware image, installer, or FPGA bitstream), and `ContainerImage` specializes it for OCI container images with `imageReference`, `registry`, `digest`, and `baseImage`. Record version, integrity protection, and installation mechanism. `PackagedIn` connects a contributing `SoftwareElement` to that unit. `DeployedOn` connects the unit to a `ProcessingNode`.
 
-`ProcessingNode` (`:> PhysicalElement, AADL::Processor`) is an execution target (`CPU`, `GPU`, `microcontroller`, `FPGA`, `SoC`, `DSP`, `gateway`, `edgeDevice`, or `cloudServer`). Its role places it in Realization, even though it is also a physical thing through `PhysicalElement`. Operating systems, kernels, hypervisors, RTOS partitions, container runtimes, and containers are modeled as `RuntimeEnvironment` subtypes `DeployedOn` the node, and physical RAM/flash as `MemoryDevice`s rather than string attributes on the node.
+`ProcessingNode` (`:> PhysicalElement, AADL::Processor`) is an execution target (`CPU`, `GPU`, `microcontroller`, `FPGA`, `SoC`, `DSP`, `gateway`, `edgeDevice`, or `cloudServer`). Its role places it in Realization, even though it is also a physical thing through `PhysicalElement`. Operating systems, kernels, hypervisors, RTOS partitions, container runtimes, and containers are modeled as `RuntimeEnvironment` subtypes `RunsOn` the node, and physical RAM/flash as `MemoryDevice`s rather than string attributes on the node.
 
 A board physically contains its processing node. Nest the node in the board, or, when the two are declared apart, link them with `ContainsPart`, container first. Containment is not deployment: a node on a board and an image deployed to a node are separate facts.
 
@@ -34,9 +34,9 @@ package condition_monitor_deployment {
     part executionNode : ProcessingNode;
     part controllerAssembly : HardwareAssembly;
 
-    allocation : BuildsInto
+    allocation : PackagedIn
         allocate evaluationModule to controllerImage;
-    allocation : DeploysTo
+    allocation : DeployedOn
         allocate controllerImage to executionNode;
     connection : ContainsPart
         connect controllerAssembly to executionNode;
@@ -68,7 +68,7 @@ The allocations record composition and placement. They do not establish that the
 - `Hypervisor` (virtualization layer hosting guest OSes or partitions),
 - `ContainerRuntime` (Docker, containerd, CRI-O, Kubernetes) and `Container` (running container instance with its `userSpace` and `ref image : ContainerImage`).
 
-`DeployedOn` (`:> Deployment_Properties::Actual_Processor_Binding`) binds any `SoftwareComponent` or `RuntimeEnvironment` recursively onto the `RuntimeEnvironment` or `ProcessingNode` that executes it — for example `SoftwareThread` inside `SoftwareProcess` → `Container` → `ContainerRuntime` → `OperatingSystem` → `ProcessingNode` (CPU/GPU), alongside host daemons (`systemd`, Docker daemon) deployed directly on the host `OperatingSystem`. Record certification evidence where it exists, rather than treating an operating-system name as evidence of suitability.
+`RunsOn` (`:> Deployment_Properties::Actual_Processor_Binding`) binds any `SoftwareComponent` or `RuntimeEnvironment` recursively onto the `RuntimeEnvironment` or `ProcessingNode` that executes it — for example `SoftwareThread` inside `SoftwareProcess` → `Container` → `ContainerRuntime` → `OperatingSystem` → `ProcessingNode` (CPU/GPU), alongside host daemons (`systemd`, Docker daemon) deployed directly on the host `OperatingSystem`. Record certification evidence where it exists, rather than treating an operating-system name as evidence of suitability.
 
 <a id="memorydevice"></a>
 
@@ -86,7 +86,7 @@ The assembly, component, port, and physical-interface taxonomy is declared under
 
 To assess the delay from sensing to indication, first identify the boundary segments of the route. A `FlowSpecification` describes a source, sink or path segment. `EndToEndFlow` collects the route and its latency budget, and `FlowComprisesSpec` records the segment order. This identifies which processing and communication delays belong in the assessment.
 
-`FlowTraversesBinding` connects an `EndToEndFlow` to a `DeployedOn` binding or a `SoftwareDeploymentUnit` whose latency accrues along the route.
+`FlowTraversesBinding` connects an `EndToEndFlow` to a `RunsOn` binding or a `SoftwareDeploymentUnit` whose latency accrues along the route.
 
 For a monitor alert, the path might start at a sensing output and end at the indication. Review the software processing, traversed media, execution placement and accumulated delay together. A stated end-to-end budget is not a measured result or proof that a latency analysis ran.
 
@@ -112,7 +112,7 @@ The [realization walkthrough](../tutorials/architecture/realization/index.md) pr
 | [`SoftwareDeploymentUnit`](#softwaredeploymentunit) | A built, installable software unit with its own version and integrity information. | [API](../sysml-api/architecture/realization/deployment/memo_deployment.md#softwaredeploymentunit) |
 | [`ContainerImage`](#containerimage) | An OCI container image identified by its image reference, registry, digest and base image. | [API](../sysml-api/architecture/realization/deployment/memo_deployment.md#containerimage) |
 | [`ProcessingNode`](#processingnode) | An execution target (`AADL::Processor`) representing a CPU, GPU, MCU, FPGA, SoC, or cloud host. | [API](../sysml-api/architecture/realization/physical/memo_physical_architecture.md#processingnode) |
-| [`RuntimeEnvironment`](#runtimeenvironment) | An execution environment (`AADL::VirtualProcessor`) stacked recursively via `DeployedOn`. | [API](../sysml-api/architecture/realization/deployment/memo_deployment.md#runtimeenvironment) |
+| [`RuntimeEnvironment`](#runtimeenvironment) | An execution environment (`AADL::VirtualProcessor`) stacked recursively via `RunsOn`. | [API](../sysml-api/architecture/realization/deployment/memo_deployment.md#runtimeenvironment) |
 | [`OperatingSystem`](#operatingsystem) | A host or guest operating system (Linux, QNX, VxWorks, FreeRTOS) owning an optional kernel. | [API](../sysml-api/architecture/realization/deployment/memo_deployment.md#operatingsystem) |
 | [`OperatingSystemKernel`](#operatingsystemkernel) | A shared or dedicated OS kernel providing scheduling, namespaces, cgroups and drivers. | [API](../sysml-api/architecture/realization/deployment/memo_deployment.md#operatingsystemkernel) |
 | [`RTOSPartition`](#rtospartition) | A time- and space-partitioned RTOS execution environment (e.g. ARINC 653 or MPU partition). | [API](../sysml-api/architecture/realization/deployment/memo_deployment.md#rtospartition) |

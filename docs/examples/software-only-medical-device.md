@@ -10,9 +10,9 @@ The model does not add a manufacturer-designed hardware assembly merely to wrap 
 
 `swGradingModule` wraps the grading model and handles input validation. It depends on `soupInference`, the supplied inference library. The library record carries the supplier, version, classification and known anomalies rather than copying those properties onto the application module.
 
-`svcGrading` (`CloudService`) describes the running service: its contract, discovery, update and rollback policies. A refinement dependency relates it to `swGradingModule`. `swGradingModule` `BuildsInto` `duContainerImage` (`ContainerImage`), and `DeploysTo` places that image on `nodeCloud`.
+`svcGrading` (`CloudService`) describes the running service: its contract, discovery, update and rollback policies. A refinement dependency relates it to `swGradingModule`. `swGradingModule` `PackagedIn` `duContainerImage` (`ContainerImage`), and `DeployedOn` places that image on `nodeCloud`.
 
-At runtime, `DeployedOn` binds `svcGrading` onto `gradingContainer` (`Container`), `gradingContainer` onto `cloudContainerRuntime` (`ContainerRuntime`), and `cloudContainerRuntime` onto `nodeCloud`. Packaging (`BuildsInto`/`DeploysTo`) and execution placement (`DeployedOn`) stay separate so a review can trace both build provenance and runtime isolation.
+At runtime, `RunsOn` binds `svcGrading` onto `gradingContainer` (`Container`), `gradingContainer` onto `cloudContainerRuntime` (`ContainerRuntime`), and `cloudContainerRuntime` onto `nodeCloud`. Packaging (`PackagedIn`/`DeployedOn`) and execution placement (`RunsOn`) stay separate so a review can trace both build provenance and runtime isolation.
 
 [![Connected elements in this example](../assets/ontology/example-software-only-medical-device.svg){ .memo-presentation-graphic }](../assets/ontology/example-software-only-medical-device.svg)
 
@@ -36,7 +36,7 @@ These excerpts are included from the repository model. They show selected declar
 | Requirements | `Need`, `Requirement` | [Requirements](../ontology/requirements.md) |
 | Views and methodology | `MemoBlockDefinitionView`, `ModelMethodBinding` | [Views and methodology](../reference/areas/viewpoints.md) |
 
-**MEMO relationships it uses:** `BuildsInto`, `DeployedOn`, `DeploysTo`, `DerivesFrom`. See [Relationships](../reference/building-blocks.md#relationships) for what each one claims and which ends are legal.
+**MEMO relationships it uses:** `PackagedIn`, `RunsOn`, `DeployedOn`, `DerivesFrom`. See [Relationships](../reference/building-blocks.md#relationships) for what each one claims and which ends are legal.
 
 **Native SysML relationships it uses:** `allocate`, `satisfy`, `dependency`, `#refinement`, `expose`.
 

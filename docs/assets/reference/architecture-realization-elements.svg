@@ -30,11 +30,11 @@
   <text x="1145" y="267" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="19" font-weight="750" fill="#0b2b49"><tspan x="1145" dy="0">RuntimeEnvironment</tspan></text>
     
   <path d="M 290 260 L 390 260" fill="none" stroke="#536b7a" stroke-width="2.4"  marker-end="url(#arrow)"/>
-  <rect x="283" y="242" width="114" height="28" rx="14" fill="#ffffff" stroke="#d8e2e9"/><text x="340" y="262" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="650" fill="#395467">BuildsInto</text>
+  <rect x="283" y="242" width="114" height="28" rx="14" fill="#ffffff" stroke="#d8e2e9"/><text x="340" y="262" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="650" fill="#395467">PackagedIn</text>
   <path d="M 610 260 L 710 260" fill="none" stroke="#536b7a" stroke-width="2.4"  marker-end="url(#arrow)"/>
-  <rect x="607.6" y="242" width="104.8" height="28" rx="14" fill="#ffffff" stroke="#d8e2e9"/><text x="660" y="262" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="650" fill="#395467">DeploysTo</text>
+  <rect x="603" y="242" width="114" height="28" rx="14" fill="#ffffff" stroke="#d8e2e9"/><text x="660" y="262" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="650" fill="#395467">DeployedOn</text>
   <path d="M 1030 260 L 930 260" fill="none" stroke="#536b7a" stroke-width="2.4"  marker-end="url(#arrow)"/>
-  <rect x="923" y="242" width="114" height="28" rx="14" fill="#ffffff" stroke="#d8e2e9"/><text x="980" y="262" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="650" fill="#395467">DeployedOn</text>
+  <rect x="939" y="242" width="82" height="28" rx="14" fill="#ffffff" stroke="#d8e2e9"/><text x="980" y="262" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" font-weight="650" fill="#395467">RunsOn</text>
     
   <rect x="710" y="335" width="190" height="60" rx="14" fill="#ffffff" stroke="#294a73" stroke-width="2"/>
   <text x="805" y="372" text-anchor="middle" font-family="Nunito, Arial, sans-serif" font-size="19" font-weight="750" fill="#0b2b49"><tspan x="805" dy="0">MemoryDevice</tspan></text>

@@ -95,8 +95,8 @@ package monitor_software {
     part alarmImage : ContainerImage {
         attribute :>> imageReference = "registry.example.com/alarms:1.0.0";
     }
-    allocation : BuildsInto allocate monitoringSoftware.acquisition to alarmImage;
-    allocation : BuildsInto allocate monitoringSoftware.alarmManager to alarmImage;
+    allocation : PackagedIn allocate monitoringSoftware.acquisition to alarmImage;
+    allocation : PackagedIn allocate monitoringSoftware.alarmManager to alarmImage;
     // --8<-- [end:image]
 
     // --8<-- [start:container]
@@ -106,11 +106,11 @@ package monitor_software {
     part containerEngine : ContainerRuntime {
         attribute :>> runtimeEngine = "containerd";
     }
-    allocation : DeployedOn
+    allocation : RunsOn
         allocate monitoringSoftware.acquisition to alarmContainer;
-    allocation : DeployedOn
+    allocation : RunsOn
         allocate monitoringSoftware.alarmManager to alarmContainer;
-    allocation : DeployedOn allocate alarmContainer to containerEngine;
+    allocation : RunsOn allocate alarmContainer to containerEngine;
     // --8<-- [end:container]
 
     // --8<-- [start:hardware]
@@ -123,10 +123,10 @@ package monitor_software {
         attribute :>> osFamily = "Linux";
         part :>> kernel : OperatingSystemKernel;
     }
-    allocation : DeploysTo allocate alarmImage to monitorNode;
-    allocation : DeployedOn allocate containerEngine to hostOs;
-    allocation : DeployedOn allocate monitoringSoftware.display to hostOs;
-    allocation : DeployedOn allocate hostOs to monitorNode;
+    allocation : DeployedOn allocate alarmImage to monitorNode;
+    allocation : RunsOn allocate containerEngine to hostOs;
+    allocation : RunsOn allocate monitoringSoftware.display to hostOs;
+    allocation : RunsOn allocate hostOs to monitorNode;
     // --8<-- [end:hardware]
 }
 

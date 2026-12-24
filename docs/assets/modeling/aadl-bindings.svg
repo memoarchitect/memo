@@ -21,8 +21,8 @@
 <text x="400" y="171" font-size="16" fill="#087563" font-weight="600" text-anchor="middle">acknowledgment</text>
 <path d="M133 167V193M133 224V249" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
 <path d="M666 167V193M666 224V249" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
-<text x="133" y="216" font-size="16" fill="#203d56" font-weight="600" text-anchor="middle">DeployedOn</text>
-<text x="666" y="216" font-size="16" fill="#203d56" font-weight="600" text-anchor="middle">DeployedOn</text>
+<text x="133" y="216" font-size="16" fill="#203d56" font-weight="600" text-anchor="middle">RunsOn</text>
+<text x="666" y="216" font-size="16" fill="#203d56" font-weight="600" text-anchor="middle">RunsOn</text>
 <path d="M400 179V193M400 224V249" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
 <text x="400" y="216" font-size="16" fill="#203d56" font-weight="600" text-anchor="middle">ConnectionBinding</text>
 <rect x="26" y="251" width="215" height="79" rx="8" fill="#f3f6f9" stroke="none" stroke-width="1.4"/>

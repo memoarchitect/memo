@@ -61,7 +61,7 @@ export const OVERVIEW = {
       question: 'What is it built from?',
       folder: 'architecture/implementation',
       down: [
-        { from: 'SoftwareComponent', rel: 'BuildsInto', to: ['SoftwareDeploymentUnit'] },
+        { from: 'SoftwareComponent', rel: 'PackagedIn', to: ['SoftwareDeploymentUnit'] },
         { from: 'SoftwareComponent', rel: 'MemoryBinding', to: ['MemoryDevice'] },
       ],
       assurance: [
@@ -335,8 +335,8 @@ export const LAYER_FIGURES = [
           { id: 'board', name: 'mainBoard', type: 'HardwareAssembly', col: 2, row: 2 },
         ],
         edges: [
-          { from: 'sm', to: 'sdu', rel: 'BuildsInto' },
-          { from: 'sdu', to: 'pn', rel: 'DeploysTo' },
+          { from: 'sm', to: 'sdu', rel: 'PackagedIn' },
+          { from: 'sdu', to: 'pn', rel: 'DeployedOn' },
           { from: 'board', to: 'pn', rel: 'ContainsPart' },
         ],
       },
@@ -348,8 +348,8 @@ export const LAYER_FIGURES = [
           { id: 'task', name: 'measurementTask', type: 'SoftwareThread', col: 0, row: 3 },
         ],
         edges: [
-          { from: 're', to: 'pn', rel: 'DeployedOn' },
-          { from: 'task', to: 're', rel: 'DeployedOn' },
+          { from: 're', to: 'pn', rel: 'RunsOn' },
+          { from: 'task', to: 're', rel: 'RunsOn' },
           { from: 'pn', to: 'mem', contains: true },
           { from: 'task', to: 'mem', rel: 'MemoryBinding' },
         ],

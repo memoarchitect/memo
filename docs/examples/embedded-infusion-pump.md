@@ -8,7 +8,7 @@ Follow the build and deployment allocations to relate these structures. Requirem
 
 ## Follow the control software into the device
 
-The module is the code structure. `BuildsInto` records its contribution to `duControlImage`, and `DeploysTo` records where the image is installed. The `rtControlLoop` thread runs in the `rteBareMetal` partition. Follow both `DeployedOn` links to reach the same processor, `mcuSafety`. Its refinement link identifies the module it implements.
+The module is the code structure. `PackagedIn` records its contribution to `duControlImage`, and `DeployedOn` records where the image is installed. The `rtControlLoop` thread runs in the `rteBareMetal` partition. Follow both `RunsOn` links to reach the same processor, `mcuSafety`. Its refinement link identifies the module it implements.
 
 The runtime record states a 10 ms period and deadline and a 2.5 ms execution-time budget. Those are design values. `reqControlLoopDeadline` states the deadline as a requirement and includes a native constraint. The verification case defines the check; `runControlLoopDeadline1` records one illustrative execution.
 
@@ -39,7 +39,7 @@ These excerpts are included from the repository model. They show selected declar
 | Core | `MemoEvidence` | [Core](../reference/areas/core.md) |
 | Views and methodology | `MemoBlockDefinitionView`, `ModelMethodBinding` | [Views and methodology](../reference/areas/viewpoints.md) |
 
-**MEMO relationships it uses:** `AllowedToUse`, `BuildsInto`, `ControlImplementedBy`, `DeployedOn`, `DeploysTo`, `DerivesFrom`, `InLayer`, `MemoryBinding`, `Mitigates`, `ProducesEvidence`. See [Relationships](../reference/building-blocks.md#relationships) for what each one claims and which ends are legal.
+**MEMO relationships it uses:** `AllowedToUse`, `PackagedIn`, `ControlImplementedBy`, `RunsOn`, `DeployedOn`, `DerivesFrom`, `InLayer`, `MemoryBinding`, `Mitigates`, `ProducesEvidence`. See [Relationships](../reference/building-blocks.md#relationships) for what each one claims and which ends are legal.
 
 **Native SysML relationships it uses:** `subject`, `allocate`, `satisfy`, `dependency`, `#refinement`, `expose`.
 

@@ -1270,7 +1270,7 @@ Public namespace: `memo::middleware::ros`. Declared packages: `memo_middleware_r
     //
     // Models ROS 2 nodes, messages, topics, quality of service, services, actions,
     // and ROS-specific container deployment without adding a single new base
-    // relation: `BuildsInto`, `DeploysTo`, and `DeployedOn` are reused directly
+    // relation: `PackagedIn`, `DeployedOn`, and `RunsOn` are reused directly
     // from `memo_architecture_realization_deployment`.
     //
     // Import explicitly (`public import memo_middleware_ros::*;` or

@@ -18,7 +18,7 @@ constructs for medical-device engineering:
 | SysML v2 capability | MEMO specialization | Engineering use |
 |---|---|---|
 | parts, actions, requirements, items, and ports | medical-device domain definitions with required properties | represent users, scenarios, functions, components, hazards, controls, products, verification, and evidence consistently |
-| `connection def`, `allocation def` | typed relationships such as `Mitigates`, `ControlImplementedBy`, `RealizedBy`, and `DeploysTo`, used where SysML's own relationships (`allocate`, `satisfy`, `perform`, `subject`) would lose a meaning a medical-device argument needs | record the engineering claim and constrain the element types at each endpoint |
+| `connection def`, `allocation def` | typed relationships such as `Mitigates`, `ControlImplementedBy`, `RealizedBy`, and `DeployedOn`, used where SysML's own relationships (`allocate`, `satisfy`, `perform`, `subject`) would lose a meaning a medical-device argument needs | record the engineering claim and constrain the element types at each endpoint |
 | constraints | closure, coverage, lifecycle, quantitative, and ontology-consistency rules | evaluate whether required model paths and conditions are complete |
 | views and viewpoints | architecture and assurance review viewpoints | select relevant facts from the same model for different engineering roles |
 | packages and imports | a versioned public medical-device library | reuse the ontology across device projects and project-specific extensions |

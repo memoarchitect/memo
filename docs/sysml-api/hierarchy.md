@@ -95,10 +95,10 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Architecture: Realization | [`BuildsInto`](architecture/realization/deployment/memo_deployment.md#buildsinto) |
 | Architecture: Realization | [`ConnectionBinding`](architecture/realization/deployment/memo_deployment.md#connectionbinding) |
-| Architecture: Realization | [`DeploysTo`](architecture/realization/deployment/memo_deployment.md#deploysto) |
+| Architecture: Realization | [`DeployedOn`](architecture/realization/deployment/memo_deployment.md#deployedon) |
 | Architecture: Realization | [`FlowTraversesBinding`](architecture/realization/deployment/memo_deployment.md#flowtraversesbinding) |
+| Architecture: Realization | [`PackagedIn`](architecture/realization/deployment/memo_deployment.md#packagedin) |
 | Architecture: Realization | [`RealizedBy`](architecture/realization/deployment/memo_deployment.md#realizedby) |
 
 ## AnalysisArtifact
@@ -189,7 +189,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Architecture: Realization | [`DeployedOn`](architecture/realization/deployment/memo_deployment.md#deployedon) |
+| Architecture: Realization | [`RunsOn`](architecture/realization/deployment/memo_deployment.md#runson) |
 
 ## DerivedUnit
 
@@ -758,14 +758,14 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Implementation | [`ErrorAtElement`](architecture/implementation/ui/memo_ui.md#erroratelement) |
 | Architecture: Implementation | [`FlowServesUseCase`](architecture/implementation/ui/memo_ui.md#flowservesusecase) |
 | Architecture: Implementation | [`NavigatesTo`](architecture/implementation/ui/memo_ui.md#navigatesto) |
-| Architecture: Realization | [`BuildsInto`](architecture/realization/deployment/memo_deployment.md#buildsinto) |
 | Architecture: Realization | [`ConnectionBinding`](architecture/realization/deployment/memo_deployment.md#connectionbinding) |
 | Architecture: Realization | [`DeployedOn`](architecture/realization/deployment/memo_deployment.md#deployedon) |
-| Architecture: Realization | [`DeploysTo`](architecture/realization/deployment/memo_deployment.md#deploysto) |
 | Architecture: Realization | [`FlowComprisesSpec`](architecture/realization/deployment/memo_deployment.md#flowcomprisesspec) |
 | Architecture: Realization | [`FlowTraversesBinding`](architecture/realization/deployment/memo_deployment.md#flowtraversesbinding) |
 | Architecture: Realization | [`MemoryBinding`](architecture/realization/deployment/memo_deployment.md#memorybinding) |
+| Architecture: Realization | [`PackagedIn`](architecture/realization/deployment/memo_deployment.md#packagedin) |
 | Architecture: Realization | [`RealizedBy`](architecture/realization/deployment/memo_deployment.md#realizedby) |
+| Architecture: Realization | [`RunsOn`](architecture/realization/deployment/memo_deployment.md#runson) |
 | Architecture: Design decisions | [`Decides`](architecture/decisions/memo_decisions.md#decides) |
 | Architecture: Design decisions | [`DecisionRecordedInADR`](architecture/decisions/memo_decisions.md#decisionrecordedinadr) |
 | Architecture: Variability | [`ExcludesFeature`](architecture/variability/memo_variability.md#excludesfeature) |
@@ -1206,14 +1206,14 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Implementation | [`ErrorAtElementMetadata`](architecture/implementation/ui/memo_ui.md#erroratelementmetadata) |
 | Architecture: Implementation | [`FlowServesUseCaseMetadata`](architecture/implementation/ui/memo_ui.md#flowservesusecasemetadata) |
 | Architecture: Implementation | [`NavigatesToMetadata`](architecture/implementation/ui/memo_ui.md#navigatestometadata) |
-| Architecture: Realization | [`BuildsIntoMetadata`](architecture/realization/deployment/memo_deployment.md#buildsintometadata) |
 | Architecture: Realization | [`ConnectionBindingMetadata`](architecture/realization/deployment/memo_deployment.md#connectionbindingmetadata) |
 | Architecture: Realization | [`DeployedOnMetadata`](architecture/realization/deployment/memo_deployment.md#deployedonmetadata) |
-| Architecture: Realization | [`DeploysToMetadata`](architecture/realization/deployment/memo_deployment.md#deploystometadata) |
 | Architecture: Realization | [`FlowComprisesSpecMetadata`](architecture/realization/deployment/memo_deployment.md#flowcomprisesspecmetadata) |
 | Architecture: Realization | [`FlowTraversesBindingMetadata`](architecture/realization/deployment/memo_deployment.md#flowtraversesbindingmetadata) |
 | Architecture: Realization | [`MemoryBindingMetadata`](architecture/realization/deployment/memo_deployment.md#memorybindingmetadata) |
+| Architecture: Realization | [`PackagedInMetadata`](architecture/realization/deployment/memo_deployment.md#packagedinmetadata) |
 | Architecture: Realization | [`RealizedByMetadata`](architecture/realization/deployment/memo_deployment.md#realizedbymetadata) |
+| Architecture: Realization | [`RunsOnMetadata`](architecture/realization/deployment/memo_deployment.md#runsonmetadata) |
 | Architecture: Design decisions | [`DecidesMetadata`](architecture/decisions/memo_decisions.md#decidesmetadata) |
 | Architecture: Design decisions | [`DecisionRecordedInADRMetadata`](architecture/decisions/memo_decisions.md#decisionrecordedinadrmetadata) |
 | Architecture: Variability | [`ExcludesFeatureMetadata`](architecture/variability/memo_variability.md#excludesfeaturemetadata) |

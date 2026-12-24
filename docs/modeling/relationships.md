@@ -31,7 +31,7 @@ medical-device argument needs. The [layer and discipline pages](../ontology/inde
 | `allocate` (native) | Function | Component | This component is responsible for this behavior |
 | `allocation … : RealizedBy` | Logical component | Hardware or software | This implementation realizes that logical block |
 | `#refinement dependency` (native) | Realizing element | Realized element | This element realizes that one, wherever no more specific relation is declared |
-| `allocation … : BuildsInto` / `: DeploysTo` | Software element / unit | Unit / node | The deployment chain |
+| `allocation … : PackagedIn` / `: DeployedOn` | Software element / unit | Unit / node | The deployment chain |
 | `connection … : ContainsPart` | Board or assembly | Node or other part | Physical containment, where the part is not nested |
 | `DerivesFrom` | Need, risk, threat, or other driver | Requirement | This requirement exists because of this driver |
 | `satisfy` (native) | Requirement | Design element | This design element satisfies the obligation |
@@ -50,7 +50,7 @@ Before you define a `connection def`, check whether SysML v2 already supplies th
 A replacement edge can suppress the checks that the native construct performs. See
 [Naming and native constructs](../reference/naming-and-native-constructs.md) for
 the corpus-first rule, the native-construct lookup table, and the
-`allocation … : DeploysTo allocate …` extension pattern.
+`allocation … : DeployedOn allocate …` extension pattern.
 
 ## Direction matters
 

@@ -22,7 +22,7 @@
 <path d="M514 167H605" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="4 4" marker-end="url(#a087563)"/>
 <text x="560" y="152" font-size="16" fill="#087563" font-weight="600" text-anchor="middle">image</text>
 <path d="M270 252V310" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
-<text x="282" y="285" font-size="16" fill="#203d56" font-weight="400" text-anchor="start">DeployedOn</text>
+<text x="282" y="285" font-size="16" fill="#203d56" font-weight="400" text-anchor="start">RunsOn</text>
 <rect x="26" y="313" width="488" height="70" rx="8" fill="#f3f6f9" stroke="none" stroke-width="1.4"/>
 <text x="270" y="345" font-size="19" fill="#123451" font-weight="700" text-anchor="middle">containerEngine</text>
 <text x="270" y="368" font-size="16" fill="#123451" font-weight="400" text-anchor="middle">containerd</text>

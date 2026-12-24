@@ -848,7 +848,7 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
         // is not used — e.g., a physical board or enclosure containing a processing
         // node, or an isolation boundary / fault containment region enclosing parts.
         // Deployment of software or runtimes onto execution hardware uses
-        // `DeploysTo` / `DeployedOn`, not containment.
+        // `DeployedOn` / `RunsOn`, not containment.
         // Named `ContainsPart` so it does not collide with `#Contains`
         // (`metadata def Contains` in `memo_configuration_management`).
         connection def ContainsPart :> MemoRelationship {

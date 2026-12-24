@@ -260,7 +260,7 @@ elements. The views select and present those elements for a review question.
 - `AppliesInContext`
 - `AssessedAgainst`
 - `BindsToInterface`
-- `BuildsInto`
+- `PackagedIn`
 - `Causes`
 - `CommitsUseError`
 - `ComponentExchange`
@@ -268,7 +268,7 @@ elements. The views select and present those elements for a review question.
 - `ContainsEvent`
 - `CrossesTrustBoundary`
 - `DataInterface`
-- `DeploysTo`
+- `DeployedOn`
 - `DerivesCyberRequirement`
 - `DerivesFrom`
 - `DetectedBy`

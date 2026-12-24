@@ -157,16 +157,16 @@ package delivery_robot {
     // --8<-- [start:images]
     part sensingImage : RosContainerImage;
     part navigationImage : RosContainerImage;
-    allocation : BuildsInto allocate robotSoftware.localizer to sensingImage;
-    allocation : BuildsInto allocate robotSoftware.navigator to navigationImage;
+    allocation : PackagedIn allocate robotSoftware.localizer to sensingImage;
+    allocation : PackagedIn allocate robotSoftware.navigator to navigationImage;
     part sensingContainer : Container {
         ref :>> image = sensingImage;
     }
     part navigationContainer : Container {
         ref :>> image = navigationImage;
     }
-    allocation : DeployedOn allocate robotSoftware.localizer to sensingContainer;
-    allocation : DeployedOn allocate robotSoftware.navigator to navigationContainer;
+    allocation : RunsOn allocate robotSoftware.localizer to sensingContainer;
+    allocation : RunsOn allocate robotSoftware.navigator to navigationContainer;
     // --8<-- [end:images]
 
     // --8<-- [start:platform]
@@ -181,13 +181,13 @@ package delivery_robot {
         attribute :>> nodeKind = ProcessingNodeKind::CPU;
     }
     connection : ContainsPart connect controlBoard to robotCpu;
-    allocation : DeploysTo allocate sensingImage to robotCpu;
-    allocation : DeploysTo allocate navigationImage to robotCpu;
-    allocation : DeployedOn allocate sensingContainer to robotRuntime;
-    allocation : DeployedOn allocate navigationContainer to robotRuntime;
-    allocation : DeployedOn allocate robotRuntime to robotOs;
-    allocation : DeployedOn allocate robotSoftware.recorder to robotOs;
-    allocation : DeployedOn allocate robotSoftware.supervisor to robotOs;
-    allocation : DeployedOn allocate robotOs to robotCpu;
+    allocation : DeployedOn allocate sensingImage to robotCpu;
+    allocation : DeployedOn allocate navigationImage to robotCpu;
+    allocation : RunsOn allocate sensingContainer to robotRuntime;
+    allocation : RunsOn allocate navigationContainer to robotRuntime;
+    allocation : RunsOn allocate robotRuntime to robotOs;
+    allocation : RunsOn allocate robotSoftware.recorder to robotOs;
+    allocation : RunsOn allocate robotSoftware.supervisor to robotOs;
+    allocation : RunsOn allocate robotOs to robotCpu;
     // --8<-- [end:platform]
 }

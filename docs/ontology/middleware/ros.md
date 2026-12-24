@@ -66,7 +66,7 @@ This declares a concrete message type and a node. Ports and interfaces must be d
 
 The action execution state family supplies accepted, executing, canceling, succeeded, canceled and aborted state definitions. Use native SysML transitions to connect state usages; these definitions alone do not declare a transition sequence.
 
-Use `RosContainerImage` for a built ROS image and `RosContainerRuntime` for its execution environment. They specialize core `ContainerImage` and `ContainerRuntime`, adding `rosDistribution`, `workspaceOverlay`, `rmwImplementation` and `rosDomainId`. Deployment uses the base [Realization relationships](../realization.md) (`BuildsInto`, `DeploysTo`, `DeployedOn`).
+Use `RosContainerImage` for a built ROS image and `RosContainerRuntime` for its execution environment. They specialize core `ContainerImage` and `ContainerRuntime`, adding `rosDistribution`, `workspaceOverlay`, `rmwImplementation` and `rosDomainId`. Deployment uses the base [Realization relationships](../realization.md) (`PackagedIn`, `DeployedOn`, `RunsOn`).
 
 <!-- element-reference:start -->
 ## Element reference

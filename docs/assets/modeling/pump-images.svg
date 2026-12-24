@@ -5,7 +5,7 @@
 </defs>
 <rect width="800" height="327" fill="#fff"/>
 <text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">Three build paths in the pump</text>
-<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">BuildsInto · DeploysTo</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">PackagedIn · DeployedOn</text>
 <path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
 <text x="148" y="94" font-size="16" fill="#506a80" font-weight="600" text-anchor="middle">Source module</text>
 <text x="400" y="94" font-size="16" fill="#506a80" font-weight="600" text-anchor="middle">Deployment unit</text>

@@ -352,7 +352,7 @@ write('architecture-realization-elements', {
   body: `
     ${group(40, 120, 1520, 300, 'Deployment', '#294a73')}
     ${node(80, 225, 210, 70, 'SoftwareModule', '#294a73')}${node(390, 225, 220, 70, 'DeploymentUnit', '#294a73')}${node(710, 225, 220, 70, 'ProcessingNode', '#294a73')}${node(1030, 225, 230, 70, 'RuntimeEnvironment', '#294a73')}
-    ${edge(290, 260, 390, 260, 'BuildsInto')}${edge(610, 260, 710, 260, 'DeploysTo')}${edge(1030, 260, 930, 260, 'DeployedOn')}
+    ${edge(290, 260, 390, 260, 'PackagedIn')}${edge(610, 260, 710, 260, 'DeployedOn')}${edge(1030, 260, 930, 260, 'RunsOn')}
     ${node(710, 335, 190, 60, 'MemoryDevice', '#294a73')}
 
     ${group(40, 460, 1520, 230, 'Realized flow', '#294a73')}

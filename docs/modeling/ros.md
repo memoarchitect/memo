@@ -192,7 +192,7 @@ The localizer and navigator exchange a pose on `topicPose`. Each process now run
 --8<-- "docs/assets/modeling/delivery-robot.sysml:images"
 ```
 
-`BuildsInto` identifies the software in each image. The container references that image. `DeployedOn` puts each process in its running container.
+`PackagedIn` identifies the software in each image. The container references that image. `RunsOn` puts each process in its running container.
 
 ## 9. Trace the nodes to the processor
 

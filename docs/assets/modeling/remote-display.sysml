@@ -36,8 +36,8 @@ package remote_display {
     part panelCpu : ProcessingNode;
     part localRam : MemoryDevice;
     part panelBus : NetworkMedium;
-    allocation : DeployedOn allocate manager to controlCpu;
-    allocation : DeployedOn allocate panel to panelCpu;
+    allocation : RunsOn allocate manager to controlCpu;
+    allocation : RunsOn allocate panel to panelCpu;
     allocation : MemoryBinding allocate manager to localRam;
     allocation : ConnectionBinding allocate notification to panelBus {
         attribute :>> mediumLatencyMs = 3 [milli*s];

@@ -18,8 +18,8 @@ package layer_realization {
         attribute :>> integrityProtection = "Signature checked by the bootloader before it runs";
         attribute :>> installationMechanism = "Programmed at the factory; updated over USB";
     }
-    allocation : BuildsInto allocate firmware.spo2Item to firmwareImage;
-    allocation : BuildsInto allocate firmware.rtosKernel to firmwareImage;
+    allocation : PackagedIn allocate firmware.spo2Item to firmwareImage;
+    allocation : PackagedIn allocate firmware.rtosKernel to firmwareImage;
 
     part mcu : ProcessingNode {
         @MemoIdentity { :>> label = "Main microcontroller"; }
@@ -39,7 +39,7 @@ package layer_realization {
             in item samples;
         }
     }
-    allocation imageOnMcu : DeploysTo allocate firmwareImage to mcu {
+    allocation imageOnMcu : DeployedOn allocate firmwareImage to mcu {
         attribute :>> deploymentKind = DeploymentKind::embedded;
     }
 
@@ -70,8 +70,8 @@ package layer_realization {
         attribute :>> osOrRtos = "Real-time kernel 10.6.2";
         attribute :>> providedServices = "Fixed-priority scheduling, timers, message queues";
     }
-    allocation : DeployedOn allocate kernelRuntime to mcu;
-    allocation : DeployedOn allocate firmware.measurementTask to kernelRuntime;
+    allocation : RunsOn allocate kernelRuntime to mcu;
+    allocation : RunsOn allocate firmware.measurementTask to kernelRuntime;
     allocation : MemoryBinding allocate firmware.measurementTask to mcu.sram {
         attribute :>> bindingKind = "Stack and data";
     }

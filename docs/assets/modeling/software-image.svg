@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 287" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
-<title id="title">The alarm image includes acquisition and alarmManager. Display has no BuildsInto link to this image.</title>
+<title id="title">The alarm image includes acquisition and alarmManager. Display has no PackagedIn link to this image.</title>
 <defs>
 <marker id="a123451" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#123451"/></marker>
 </defs>
 <rect width="800" height="287" fill="#fff"/>
 <text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">Two processes contribute to one image</text>
-<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">BuildsInto</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">PackagedIn</text>
 <path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
 <rect x="26" y="81" width="268" height="75" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
 <text x="160" y="115.5" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">acquisition</text>
@@ -15,7 +15,7 @@
 <text x="160" y="242.5" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">SoftwareProcess</text>
 <path d="M294 118H365V222H294" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round"/>
 <path d="M365 170H482" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
-<text x="419" y="153" font-size="16" fill="#203d56" font-weight="600" text-anchor="middle">BuildsInto</text>
+<text x="419" y="153" font-size="16" fill="#203d56" font-weight="600" text-anchor="middle">PackagedIn</text>
 <rect x="484" y="109" width="290" height="122" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
 <text x="629" y="167" font-size="19" fill="#087563" font-weight="700" text-anchor="middle">alarmImage</text>
 <text x="629" y="190" font-size="16" fill="#087563" font-weight="400" text-anchor="middle">alarms:1.0.0</text>
