@@ -1,0 +1,37 @@
+# Functional team ownership (System of Systems & per-system segregation)
+# Replace @team-* handles with your organization's actual GitHub/GitLab teams.
+
+# Clinical Affairs & Human Factors (spans SoS + per-system UI usability)
+/model/sos/clinical/                              @team-clinical
+/model/sos/arch/operational/                      @team-clinical @team-human-factors
+/model/sos/assurance/human_factors/               @team-human-factors
+/model/systems/*/assurance/human_factors/         @team-human-factors
+
+# Systems Architecture & Systems Engineering
+/model/sos/arch/functional/                       @team-systems
+/model/sos/arch/logical/                          @team-systems
+/model/sos/arch/realization/                      @team-systems
+/model/sos/assurance/traceability/                @team-systems
+/model/systems/*/arch/functional/                 @team-systems
+/model/systems/*/arch/logical/                    @team-systems
+/model/systems/*/arch/realization/                @team-systems
+/model/systems/*/assurance/traceability/          @team-systems
+
+# Hardware Engineering (ME / EE)
+/model/systems/*/arch/hardware/                   @team-hardware
+
+# Software & Firmware Engineering
+/model/systems/*/arch/software/                   @team-software
+
+# Product Security / Cybersecurity
+/model/sos/assurance/cybersecurity/               @team-cybersecurity
+/model/systems/*/assurance/cybersecurity/         @team-cybersecurity
+
+# Risk Management & Regulatory / Quality (RA/QA & DHF)
+/model/sos/assurance/risk/                        @team-risk-raqa
+/model/sos/dhf/                                   @team-risk-raqa
+/model/systems/*/assurance/risk/                  @team-risk-raqa
+/model/systems/*/dhf/                             @team-risk-raqa
+
+# Verification & Validation (V&V / Test Engineering)
+/model/systems/*/assurance/verification/          @team-vv

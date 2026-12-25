@@ -1,0 +1,12 @@
+# Build outputs & local state (never commit)
+node_modules/
+.memo/
+.sysand/
+dhf-output/
+memo-model.json
+memo.user.yaml
+tmp/
+dist/
+*.kpar
+.DS_Store
+**/.ipynb_checkpoints/
