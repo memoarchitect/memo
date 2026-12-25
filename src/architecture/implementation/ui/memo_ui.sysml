@@ -280,7 +280,7 @@ package memo_architecture_implementation_ui {
     }
 
     // A reusable dialogue structure through the UI; a selected path through
-    // it is a OperativeScenario with scenarioKind `ui`.
+    // it is an OperativeScenario (nominal or alternate).
     action def InteractionFlow specializes MemoAction {
         @MemoIdentity { :>> label = "Interaction flow"; }
         attribute entryPoint : String;

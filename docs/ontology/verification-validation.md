@@ -26,7 +26,39 @@ Verification asks whether the specified obligations are met. Validation asks whe
 
 `TestRun` records one verification execution. It specializes `MemoEvidence` and adds verdict, execution time, tested software version and measured values. `testedItem` identifies what was exercised. `testedConfiguration` identifies the relevant `ReleaseRecord` configuration.
 
-`ProducesEvidence` connects the case to the evidence it produced. One case can have several runs, including runs against different versions. Keep them separate so later results do not overwrite the basis of an earlier review.
+`ProducesEvidence` connects the case to the evidence it produced. One case can have several runs, including runs against different versions. Keep them separate so later results do not overwrite the basis of an earlier review. `TestRun` also supports optional telemetry attachments (`telemetryUri`, `telemetryFormat` such as `mcap`/`parquet`/`csv`, `plotLayoutRef`, and `anomalySummary`) for linking bench or HIL recordings (e.g. PlotJuggler logs) directly to verification evidence.
+
+## Organize test suites with `TestWorkflow` and `TestScenario`
+
+<a id="testworkflow"></a>
+<a id="testscenario"></a>
+
+Model automated or manual test suites around functional flows using `TestWorkflow` (specializing `Workflow`) and `TestScenario` (specializing `Scenario`). Each `TestScenario` exercises product functions via native `perform` or `ExercisesFunction`; when those functions satisfy requirements (`satisfy`), MEMO resolves **transitive `Test → Function → Requirement`** verification coverage alongside direct `VerifiedBy` links.
+
+```sysml
+package condition_monitor_test_workflow {
+    private import memo::*;
+
+    requirement alertResponse : Requirement {
+        doc /* The indication shall start within one second. */
+    }
+    action indicateCondition : SystemFunction;
+    satisfy alertResponse by indicateCondition;
+
+    part monitorVerificationSuite : TestWorkflow {
+        attribute :>> automated = true;
+        attribute :>> testLevel = TestLevelKind::system;
+        attribute :>> testEnvironment = TestEnvironmentKind::bench;
+
+        action nominalAlertScenario : TestScenario {
+            attribute :>> scenarioKind = ScenarioKind::nominal;
+            attribute :>> automated = true;
+            perform indicateCondition;
+        }
+    }
+    connection : ExercisesFunction connect monitorVerificationSuite.nominalAlertScenario to indicateCondition;
+}
+```
 
 [![The test checks alertResponse. The run exercises indicateCondition and records the verdict.](../assets/modeling/monitor-run.svg){ .memo-presentation-graphic }](../assets/modeling/monitor-run.svg)
 

@@ -5,6 +5,7 @@ package memo_artifacts_configuration_management {
 
     private import memo_core_common::*;
     private import memo_core_enumerations::*;
+    private import memo_artifacts_core::*;
 
     part def ChangeRequest :> MemoPart {
         @MemoIdentity { :>> label = "Change request"; }
@@ -95,7 +96,11 @@ package memo_artifacts_configuration_management {
     //
     // The design history of relPumpD is then every document in the design history of PumpSystem, each at the
     // revision relPumpD contains.
-    part def DocumentDefinition :> MemoPart {
+    // Canonical configuration-managed document authority: DocumentDefinition + DocumentRevision
+    // hold the document list of a release (`#InDesignHistoryOf`, `#ReleaseOf`, `#Contains`).
+    // Specializes MemoArtifact (which specializes MemoPart) so `TracesToDocument` and clause
+    // claims can point directly at a DocumentDefinition without duplicating ControlledArtifact.
+    part def DocumentDefinition :> MemoArtifact {
         @MemoIdentity { :>> label = "Document definition"; }
         // The number the document is controlled under, in whichever system controls it.
         attribute documentNumber : String[0..1];

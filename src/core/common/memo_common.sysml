@@ -335,8 +335,8 @@ package memo_core_common {
     // State foundation. SysML v2 states (state machines and their mode states)
     // are behaviours, so — like MemoAction and MemoVerificationCase — they
     // cannot specialize MemoPart and are annotated instead.
-    // Transitions stay part-based to keep their traceable safety
-    // attributes (id, sourceReference, priority, sameStepCritical).
+    // Transitions are native SysML `transition` statements annotated with
+    // `@TransitionRecord` metadata for safety attributes (priority, sameStepCritical).
     enum def StateKind { enum mode; enum logical; }
 
     state def MemoState specializes MemoElement {
