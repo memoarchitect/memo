@@ -341,6 +341,7 @@ nav:
           - From a source checkout: how-to/install/source.md
           - Choose a compiler: how-to/install/compilers.md
       - Adopt MEMO on a project: how-to/adopt.md
+      - Query a model (GQL & memo-query): how-to/queries.md
       - Query a model from Python: how-to/query-from-python.md
       - Choose an element: modeling/elements.md
       - Write a relationship: modeling/relationships.md
