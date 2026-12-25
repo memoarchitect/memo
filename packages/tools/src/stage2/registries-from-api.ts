@@ -98,6 +98,7 @@ export interface ApiViewDefinition {
 export interface ApiViewpointUsage {
     name: string;
     stakeholders: string[];
+    framedConcerns: string[];
 }
 
 /**
@@ -364,9 +365,12 @@ export function apiKindEntries(
             }
             if (type === 'ViewpointUsage') {
                 if (!memberName) continue;
-                const stakeholders = (apiDefinitionFacts(api, member).attributes['memoStakeholders'] ?? '')
+                const attrs = apiDefinitionFacts(api, member).attributes;
+                const stakeholders = (attrs['memoStakeholders'] ?? '')
                     .split(',').map(name => name.trim()).filter(Boolean);
-                viewpoints.push({ name: memberName, stakeholders });
+                const framedConcerns = (attrs['framedConcerns'] ?? '')
+                    .split(',').map(name => name.trim()).filter(Boolean);
+                viewpoints.push({ name: memberName, stakeholders, framedConcerns });
                 continue;
             }
             const construct = KIND_CONSTRUCTS[type];

@@ -157,6 +157,7 @@ export class KindRegistry {
     private readonly viewSuperTypes = new Map<string, string>();
     /** Library `viewpoint` usage name → the stakeholders it names (see `ApiViewpointUsage`). */
     private readonly viewpointStakeholders = new Map<string, string[]>();
+    private readonly viewpointConcerns = new Map<string, string[]>();
     /** short name → the qualified name it currently resolves to. */
     private readonly byQualifiedName = new Map<string, string>();
     /** qualified name → declaring file, for collision diagnostics. */
@@ -242,14 +243,20 @@ export class KindRegistry {
         if (superType) this.viewSuperTypes.set(name, superType);
     }
 
-    /** Record the stakeholders a library `viewpoint` usage is written for. */
-    registerViewpoint(name: string, stakeholders: string[]): void {
+    /** Record the stakeholders and framed concerns a library `viewpoint` usage is written for. */
+    registerViewpoint(name: string, stakeholders: string[], framedConcerns: string[] = []): void {
         this.viewpointStakeholders.set(name, stakeholders);
+        this.viewpointConcerns.set(name, framedConcerns);
     }
 
     /** The stakeholders a library viewpoint names, or undefined for one the library does not declare. */
     getViewpointStakeholders(name: string): string[] | undefined {
         return this.viewpointStakeholders.get(name);
+    }
+
+    /** The framed concerns a library viewpoint names, or undefined for one the library does not declare. */
+    getViewpointConcerns(name: string): string[] | undefined {
+        return this.viewpointConcerns.get(name);
     }
 
     /**
@@ -362,6 +369,9 @@ export class KindRegistry {
         }
         for (const [name, stakeholders] of this.viewpointStakeholders) {
             result.viewpointStakeholders.set(name, [...stakeholders]);
+        }
+        for (const [name, concerns] of this.viewpointConcerns) {
+            result.viewpointConcerns.set(name, [...concerns]);
         }
 
         let pending = discovered.entries().filter(entry => !result.has(entry.name));
@@ -619,7 +629,7 @@ export class KindRegistry {
     ): void {
         const { kinds, views, viewpoints } = apiKindEntries(api, fileOf, role, include);
         for (const view of views) this.registerViewDefinition(view.name, view.defaults, view.superType);
-        for (const viewpoint of viewpoints) this.registerViewpoint(viewpoint.name, viewpoint.stakeholders);
+        for (const viewpoint of viewpoints) this.registerViewpoint(viewpoint.name, viewpoint.stakeholders, viewpoint.framedConcerns);
         // What the project itself declares is marked as such, so a picker can offer the ontology's own types.
         for (const kind of kinds) this.register(role === 'project' ? { ...kind, origin: 'project' } : kind);
     }

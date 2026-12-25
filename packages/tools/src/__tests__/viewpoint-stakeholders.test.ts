@@ -34,8 +34,10 @@ describe.runIf(compilerConfigured && examplesPresent)('the stakeholders a viewpo
     it('reach the DTO from a library viewpoint and from a project one', async () => {
         const byId = new Map((await viewpoints()).map(vp => [vp.id, vp]));
         expect(byId.get('riskViewpoint')?.stakeholders).toEqual(['safetyEngineer']);
+        expect(byId.get('riskViewpoint')?.framedConcerns).toEqual(['safetyConcern', 'regulatoryConcern']);
         expect(byId.get('uiLayoutViewpoint')?.stakeholders)
             .toEqual(['usabilityEngineer', 'softwareArchitect', 'safetyEngineer']);
+        expect(byId.get('uiLayoutViewpoint')?.framedConcerns).toEqual(['usabilityConcern', 'safetyConcern']);
         expect(byId.get('vpReview')?.stakeholders).toEqual(['verificationEngineer', 'projectLead']);
         expect(byId.get('vpNobody')?.stakeholders).toEqual([]);
     });

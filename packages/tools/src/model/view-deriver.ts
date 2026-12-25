@@ -618,6 +618,7 @@ interface ResolvedViewpoint {
     /** False for a viewpoint a library declares: read-only, so it cannot be deleted from here. */
     writable?: boolean;
     stakeholders: string[];
+    framedConcerns: string[];
 }
 
 /**
@@ -657,6 +658,16 @@ function viewpointStakeholders(
     return [...new Set(names.map(leaf))];
 }
 
+function viewpointConcerns(
+    authored: MemoElement | undefined, ref: string, kindRegistry?: KindRegistry,
+): string[] {
+    const leaf = (name: string) => name.split(/::|\./).pop() ?? name;
+    const names = authored
+        ? splitList(authored.attributes['framedConcerns'])
+        : kindRegistry?.getViewpointConcerns(leaf(ref)) ?? [];
+    return [...new Set(names.map(leaf))];
+}
+
 /** A resolved viewpoint as the list carries it, before any view adds what it shows. */
 function viewpointEntry(resolved: ResolvedViewpoint): ViewpointDTO {
     return {
@@ -670,6 +681,7 @@ function viewpointEntry(resolved: ResolvedViewpoint): ViewpointDTO {
         ...(resolved.parentId ? { parentId: resolved.parentId } : {}),
         ...(resolved.elementId ? { elementId: resolved.elementId, writable: resolved.writable } : {}),
         stakeholders: resolved.stakeholders,
+        ...(resolved.framedConcerns.length > 0 ? { framedConcerns: resolved.framedConcerns } : {}),
         visibleKinds: [],
         visibleRelationships: [],
         visibleLayers: [],
@@ -702,6 +714,7 @@ function readViewpoint(
         ...(parent ? { parentId: viewpointId(parent, parent.id) } : {}),
         ...(authored ? { elementId: authored.id, writable: authored.provenance?.declaration.writable !== false } : {}),
         stakeholders: viewpointStakeholders(authored, ref, kindRegistry),
+        framedConcerns: viewpointConcerns(authored, ref, kindRegistry),
         ref,
     };
 }
@@ -813,7 +826,7 @@ export function deriveModelViews(model: MemoModel, kindRegistry?: KindRegistry):
         const vpId = vpIds[0];
         for (const authoredViewpoint of authoredViewpoints.length > 0
             ? authoredViewpoints
-            : [{ id: '__unassigned', label: 'Unassigned Views', ref: '__unassigned', stakeholders: [] }]) {
+            : [{ id: '__unassigned', label: 'Unassigned Views', ref: '__unassigned', stakeholders: [], framedConcerns: [] }]) {
             if (!usesRendererSampleFallback && !viewpointsById.has(authoredViewpoint.id)) {
                 viewpointsById.set(authoredViewpoint.id, viewpointEntry(authoredViewpoint));
             }

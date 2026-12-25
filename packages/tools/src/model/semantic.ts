@@ -391,6 +391,8 @@ export interface ViewpointDTO {
      * picks its viewpoints through `viewpointsForRole`.
      */
     stakeholders?: string[];
+    /** Concerns this viewpoint frames (`ref :>> framedConcerns`), by usage name. */
+    framedConcerns?: string[];
     visibleKinds: string[];
     visibleRelationships: string[];
     visibleLayers: string[];
