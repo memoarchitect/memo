@@ -1698,7 +1698,15 @@ class ElementBuilder {
                     const owner = this.nearestElement(node);
                     for (const steps of valuesOf(this.api.value(node['@id']))) {
                         const target = endpointOf(steps, node);
-                        if (owner && target) this.native(refName, owner, target, file);
+                        if (owner && target) this.relationships.push({
+                            id: this.nextId(),
+                            type: refName,
+                            sourceId: owner,
+                            sourceEnd: 'testRun',
+                            targetId: target,
+                            targetEnd: refName,
+                            file,
+                        });
                     }
                 }
             } else if (type === 'Dependency') {
