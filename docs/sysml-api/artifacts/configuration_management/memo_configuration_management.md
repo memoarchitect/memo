@@ -22,6 +22,7 @@ Artifacts · [Read the guide](../../../reference/areas/artifacts.md)
 - [`AffectsRelease`](#affectsrelease)
 - [`RegulatedDevice`](#regulateddevice)
 - [`Covers`](#covers)
+- [`ApprovalOf`](#approvalof)
 - [`IntendedUseOf`](#intendeduseof)
 - [`UsedWith`](#usedwith)
 - [`Project`](#project)
@@ -524,6 +525,28 @@ metadata def Covers :> MemoTypedDependency
 
 
 
+## ApprovalOf
+
+`#ApprovalOf dependency from <device> to <system>;` The regulated device is the approval for this system (or system of systems), before or alongside any release records it covers.
+
+
+
+```sysml
+metadata def ApprovalOf :> MemoTypedDependency
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | [`MemoTypedDependency`](../../core/relationships/memo_relationships.md#memotypeddependency) |
+
+
+
+
+
+
+
 ## IntendedUseOf
 
 `#IntendedUseOf dependency from <intended use> to <device>;` The intended use (a requirement) states what this device is for.
@@ -922,6 +945,10 @@ Public namespace: `memo::artifacts::configuration_management`. Declared packages
         metadata def Covers :> MemoTypedDependency {
             doc /* `#Covers dependency from <device>, to <record>, <record>;` The approval covers these system releases. */
             @MemoIdentity { :>> label = "Covers"; }
+        }
+        metadata def ApprovalOf :> MemoTypedDependency {
+            doc /* `#ApprovalOf dependency from <device> to <system>;` The regulated device is the approval for this system (or system of systems), before or alongside any release records it covers. */
+            @MemoIdentity { :>> label = "Approval of"; }
         }
         metadata def IntendedUseOf :> MemoTypedDependency {
             doc /* `#IntendedUseOf dependency from <intended use> to <device>;` The intended use (a requirement) states what this device is for. */

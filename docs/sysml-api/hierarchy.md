@@ -962,6 +962,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Variability | [`SelectsFeature`](architecture/variability/memo_variability.md#selectsfeature) |
 | Architecture: Variability | [`ShowsView`](architecture/variability/memo_variability.md#showsview) |
 | Foundations: Artifacts | [`AffectsRelease`](artifacts/configuration_management/memo_configuration_management.md#affectsrelease) |
+| Foundations: Artifacts | [`ApprovalOf`](artifacts/configuration_management/memo_configuration_management.md#approvalof) |
 | Foundations: Artifacts | [`CallsVersion`](artifacts/configuration_management/memo_configuration_management.md#callsversion) |
 | Foundations: Artifacts | [`Contains`](artifacts/configuration_management/memo_configuration_management.md#contains) |
 | Foundations: Artifacts | [`Covers`](artifacts/configuration_management/memo_configuration_management.md#covers) |
