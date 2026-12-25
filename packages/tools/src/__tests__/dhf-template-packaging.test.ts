@@ -2,7 +2,7 @@
 //
 // They lived at `src/compliance/dhf-templates/` — a namespace the V-model
 // taxonomy removed — and that directory was absent from the ontology package's
-// `files` list. So the templates resolved in a linked memo-meta workspace and
+// `files` list. So the templates resolved in a linked sibling workspace and
 // shipped to nobody: every installed user's `memo dhf` found an empty template
 // set, and no test noticed, because every test runs in the workspace where the
 // path happens to exist.

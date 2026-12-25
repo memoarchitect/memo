@@ -207,7 +207,7 @@ export const examplesPresent = existsSync(join(EXAMPLES, 'temperature-alarm'));
 export function suiteCannotRun(compiler: string | undefined): string | undefined {
     const problems: string[] = [];
     const unavailable = compilerUnavailable(compiler);
-    if (unavailable) problems.push(`The suite's compiler, ${compiler}, cannot run (${unavailable}). docs/test-environment.md in memo-meta says how to set it up.`);
+    if (unavailable) problems.push(`The suite's compiler, ${compiler}, cannot run (${unavailable}). See the compiler installation guide for setup.`);
     if (!examplesPresent) problems.push(`The @memoarchitect/ontology examples are not at ${EXAMPLES}.`);
     return problems.length ? problems.join('\n') : undefined;
 }
