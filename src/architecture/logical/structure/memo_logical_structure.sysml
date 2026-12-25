@@ -4,6 +4,7 @@
 // plus independence constraints — never by duplicating identically named
 // components.
 package memo_architecture_logical_structure {
+    private import AADL;
     private import Metaobjects::SemanticMetadata;
     private import ScalarValues::*;
 
@@ -193,7 +194,7 @@ package memo_architecture_logical_structure {
     }
 
     // Boundary features and contracts.
-    port def LogicalPort specializes MemoPort {
+    port def LogicalPort specializes MemoPort, AADL::Feature {
         @MemoIdentity { :>> label = "Logical port"; }
     }
     interface def LogicalInterface specializes Interface {
