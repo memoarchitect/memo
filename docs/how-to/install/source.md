@@ -55,7 +55,7 @@ If `User` resolves without an error, your model can use MEMO.
 
 A checkout is pinned by its commit. If several people use the same model, agree on a commit or tag.
 Record that revision.
-`main` changes, and names may change without migration support before 1.0.
+`main` changes between releases, and work on it is not covered by [the 1.x promise](../../reference/stability.md).
 
 For a pinned dependency with a lock file instead, use
 [the npm route](npm.md).

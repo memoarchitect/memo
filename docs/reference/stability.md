@@ -1,0 +1,49 @@
+# What stays the same in 1.x
+
+From version 1.0, MEMO follows [semantic versioning](https://semver.org/). A model that works with 1.0 works with every later 1.x release. A change that breaks a model needs version 2.0.
+
+The ontology, MEMO Tools and MEMO Architect share the first two numbers of their version. Use packages with the same first two numbers together, and pin exact versions in a project under design control.
+
+## What the promise covers
+
+| Part | What does not change in 1.x |
+| --- | --- |
+| Ontology | The names of definitions, attributes, relationship ends, enumeration values and packages, and their meaning. The type of an attribute does not change, and an optional attribute does not become required |
+| Clause library | The names of the standards and clauses |
+| Rules | The id of a rule and what it checks |
+| Document templates | The id of a template |
+| Command line | The names of the commands and options of `memo` and `memo-architect` |
+| Code | The names that `@memoarchitect/tools` and `@memoarchitect/architect/plugin` export |
+| Project files | A project that opens in 1.0 opens in later 1.x releases |
+
+## What can change in a 1.x release
+
+- New definitions, optional attributes, enumeration values, clauses, templates and commands.
+- New rules, at the severity of a warning or lower. A new rule can report something in a model that had no findings. A project can tailor it.
+- A rule can be corrected when it reports something that is not a fault, or misses a fault that it says it checks. The release notes name each one.
+- The text of rules, labels, descriptions and document templates.
+- The pages of MEMO Architect, and how diagrams are drawn.
+- The generated short ids of elements that state no id of their own. State `providedId` on an element that other records refer to.
+- The supported versions of the SysML compilers.
+
+A name that will be removed in 2.0 is first marked as deprecated in a 1.x release, with its replacement.
+
+## What is still a draft
+
+These parts are in 1.0 so that you can use them, but they are not covered by the promise. A 1.x release can change them, and its release notes say how to update a model.
+
+| Part | Why |
+| --- | --- |
+| SPECTRA: `SpectraFlowAssertion`, `SpectraDataClassificationKind`, `ExchangeTerm`, `ExchangeField`, and the export and import in MEMO Architect | They follow SPECTRA 1.0 beta 1. OMG can change the format before the final version |
+| Behavior trees: `BehaviorTree` and its nodes | New in 1.0 |
+| The `risk_analysis` extension | New in 1.0 |
+| `ControlledArtifact`, `DocumentDefinition` and `DhfDocumentBinding` | They overlap. One way to record a document will replace them |
+| `UIState` and `UIEvent` | Native SysML states will replace them |
+| `sharedResources`, `faultContainment`, `safetyPartition` and `certificationEvidence` | They are text. References to model elements will replace them |
+| The `memo-query` block in documents and dashboards, and the `memo.dhf.yaml` file | A standard query language and one way to choose documents will replace them |
+
+## Standards and regulations
+
+The clause library records which edition of a standard or regulation it describes. When a new edition is published, a 1.x release can add its clauses. It does not remove the clauses that a model already refers to.
+
+MEMO helps a team to organize its records. Using it does not make a product or a process compliant.

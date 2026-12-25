@@ -6,10 +6,10 @@ For the monitor, this distinguishes the source library from the versioned firmwa
 
 [Implementation or Realization?](implementation-vs-realization.md) · [Element reference and diagram](#element-reference)
 
-!!! warning "Relationship names change in the next release"
-    This page uses the new names. In the published 0.30 packages, `PackagedIn` is `BuildsInto`,
+!!! note "Relationship names changed in 1.0"
+    In version 0.30 and earlier, `PackagedIn` is `BuildsInto`,
     `DeployedOn` is `DeploysTo`, and `RunsOn` is `DeployedOn`. See
-    [Next release](../release-notes/next.md#deployment-relations-renamed).
+    [Deployment relations renamed](../release-notes/1.0.0.md#deployment-relations-renamed).
 
 ## Follow the build and deployment chain
 
