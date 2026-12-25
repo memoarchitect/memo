@@ -47,6 +47,7 @@ package condition_monitor_test_workflow {
 
     part monitorVerificationSuite : TestWorkflow {
         attribute :>> automated = true;
+        attribute :>> testCategory = TestCategoryKind::software;
         attribute :>> testLevel = TestLevelKind::system;
         attribute :>> testEnvironment = TestEnvironmentKind::bench;
 
@@ -165,6 +166,8 @@ Each `MeasuredValue` pairs a named `criterion` with a quantity in `value`. Store
 | --- | --- | --- |
 | [`VerificationCase`](#verificationcase) | A planned check of specified requirements or design properties, with method and acceptance criteria. | [API](../sysml-api/assurance/verification_validation/memo_assurance.md#verificationcase) |
 | [`ValidationCase`](#validationcase) | A planned assessment of user needs or intended use in a stated clinical context. | [API](../sysml-api/assurance/verification_validation/memo_assurance.md#validationcase) |
+| [`TestWorkflow`](#testworkflow) | A test suite or verification module organized around functional flows and categorized by `TestCategoryKind` and `TestLevelKind`. | [API](../sysml-api/assurance/verification_validation/memo_assurance.md#testworkflow) |
+| [`TestScenario`](#testscenario) | An executable nominal or fault-injection test scenario whose steps exercise product functions (`ExercisesFunction`). | [API](../sysml-api/assurance/verification_validation/memo_assurance.md#testscenario) |
 | [`TestStep`](#teststep) | A reusable protocol action with an expected result and referenced test item. | [API](../sysml-api/assurance/verification_validation/memo_assurance.md#teststep) |
 
 ### Execution results

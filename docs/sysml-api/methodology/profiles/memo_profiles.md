@@ -77,7 +77,7 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
         private import memo_core_common::*;
         part mdCoreLibrary : MethodologyLibrary {
             @MemoIdentity { :>> providedId = "METHLIB-001"; :>> label = "MedicalDeviceMethodologyLibrary"; }
-            attribute :>> version = "0.30.2";
+            attribute :>> version = "1.0.0";
             attribute :>> domain = "medical device modeling";
             doc /* Methodology layer for selecting, restricting, sequencing, tailoring, and lightly extending use of the medical-device ontology. */
         }
@@ -98,7 +98,7 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
         // second scope authority.
         part mdDefaultDefinition : MethodologyDefinition {
             @MemoIdentity { :>> providedId = "METH-MD-DEFAULT"; :>> label = "MedicalDeviceDefault"; }
-            attribute :>> version = "0.30.2";
+            attribute :>> version = "1.0.0";
             attribute :>> domain = "medical device modeling";
             doc /* MEMO default medical-device methodology. Selects every layer, discipline, standard, artifact kind, and viewpoint the resolved ontology and extension packages provide. */
             attribute :>> scopeMode = ScopeModeKind::allAvailable;
@@ -249,7 +249,7 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
             ref :>> layerViewpoints = (vpSoftwareComponents, vpHardwareArchitecture, vpUILayout, softwareViewpoint);
         }
         part layerRealization : MethodLayer {
-            attribute :>> elementKinds = ("SoftwareDeploymentUnit", "ContainerImage", "RuntimeEnvironment", "OperatingSystem", "OperatingSystemKernel", "RTOSPartition", "Hypervisor", "ContainerRuntime", "Container", "FlowSpecification", "EndToEndFlow", "ProcessingNode", "MemoryDevice");
+            attribute :>> elementKinds = ("SoftwareDeploymentUnit", "ContainerImage", "BuildStep", "RuntimeEnvironment", "OperatingSystem", "OperatingSystemKernel", "RTOSPartition", "Hypervisor", "ContainerRuntime", "Container", "FlowSpecification", "EndToEndFlow", "ProcessingNode", "MemoryDevice");
             @MemoIdentity { :>> providedId = "ROW-ARC-5"; :>> label = "Realization"; }
             doc /* How it is assembled and deployed. */
             attribute :>> axis = MethodAxisKind::architecture;
@@ -299,7 +299,7 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
             attribute :>> linkDescription = "use errors in Operational tasks · screens in Implementation";
         }
         part disciplineVerification : MethodLayer {
-            attribute :>> elementKinds = ("ClinicalEvaluation", "TestStep", "VerificationCase", "TestRun", "ValidationCase");
+            attribute :>> elementKinds = ("TestWorkflow", "TestScenario", "TestStep", "VerificationCase", "ValidationCase", "TestRun", "ClinicalEvaluation");
             @MemoIdentity { :>> providedId = "ROW-ASR-5"; :>> label = "Verification and validation"; }
             doc /* How we know it works, and the evidence. */
             attribute :>> axis = MethodAxisKind::assurance;

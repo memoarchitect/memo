@@ -3535,8 +3535,8 @@ constraint def WorkflowRealizesUseCaseOfItsLevelRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`WorkflowRealizesUseCaseOfItsLevelRule`](ontology_invariants.md#workflowrealizesusecaseofitslevelrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"Workflow"` | [`WorkflowRealizesUseCaseOfItsLevelRule`](ontology_invariants.md#workflowrealizesusecaseofitslevelrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`WorkflowRealizesUseCaseOfItsLevelRule`](ontology_invariants.md#workflowrealizesusecaseofitslevelrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A workflow is the analysis of a use case and is at its level: a clinical workflow realizes a clinical use case, an operational workflow an operational use case. A workflow of the wrong level would carry a number the use case it serves may not, or hide a product from the baseline every variant is compared against."` | [`WorkflowRealizesUseCaseOfItsLevelRule`](ontology_invariants.md#workflowrealizesusecaseofitslevelrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"(conformsTo(ClinicalWorkflow) and downstream(realizesUseCase)->forAll(conformsTo(ClinicalUseCase))) or (conformsTo(OperationalWorkflow) and downstream(realizesUseCase)->forAll(conformsTo(OperationalUseCase)))"` | [`WorkflowRealizesUseCaseOfItsLevelRule`](ontology_invariants.md#workflowrealizesusecaseofitslevelrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A workflow is the analysis of a use case and is at its level: a clinical workflow realizes a clinical use case, an operational workflow an operational use case, and a test workflow organizes verification scenarios. A workflow of the wrong level would carry a number the use case it serves may not, or hide a product from the baseline every variant is compared against."` | [`WorkflowRealizesUseCaseOfItsLevelRule`](ontology_invariants.md#workflowrealizesusecaseofitslevelrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"conformsTo(TestWorkflow) or (conformsTo(ClinicalWorkflow) and downstream(realizesUseCase)->forAll(conformsTo(ClinicalUseCase))) or (conformsTo(OperationalWorkflow) and downstream(realizesUseCase)->forAll(conformsTo(OperationalUseCase)))"` | [`WorkflowRealizesUseCaseOfItsLevelRule`](ontology_invariants.md#workflowrealizesusecaseofitslevelrule) |
 
 ### Inherited MEMO features
 
@@ -5463,8 +5463,8 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "Workflow";
             attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "A workflow is the analysis of a use case and is at its level: a clinical workflow realizes a clinical use case, an operational workflow an operational use case. A workflow of the wrong level would carry a number the use case it serves may not, or hide a product from the baseline every variant is compared against.";
-            attribute predicateExpression = "(conformsTo(ClinicalWorkflow) and downstream(realizesUseCase)->forAll(conformsTo(ClinicalUseCase))) or (conformsTo(OperationalWorkflow) and downstream(realizesUseCase)->forAll(conformsTo(OperationalUseCase)))";
+            attribute rationaleText = "A workflow is the analysis of a use case and is at its level: a clinical workflow realizes a clinical use case, an operational workflow an operational use case, and a test workflow organizes verification scenarios. A workflow of the wrong level would carry a number the use case it serves may not, or hide a product from the baseline every variant is compared against.";
+            attribute predicateExpression = "conformsTo(TestWorkflow) or (conformsTo(ClinicalWorkflow) and downstream(realizesUseCase)->forAll(conformsTo(ClinicalUseCase))) or (conformsTo(OperationalWorkflow) and downstream(realizesUseCase)->forAll(conformsTo(OperationalUseCase)))";
             constraint { true }
         }
         constraint def ScenarioAndStepAreAtTheirLevelRule :> MemoConsistencyRule {

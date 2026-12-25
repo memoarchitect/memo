@@ -353,7 +353,9 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`ClinicalEvaluation`](assurance/verification_validation/clinical_evaluation/memo_clinical_evaluation.md#clinicalevaluation) | A record of evaluation stage, clinical data source and conclusion; its current base is MemoPart rather than MemoEvidence. | `part def` |
 | [`MeasuredValue`](assurance/verification_validation/memo_assurance.md#measuredvalue) | A measured quantity paired with the criterion it assesses. | `attribute def` |
 | [`TestRun`](assurance/verification_validation/memo_assurance.md#testrun) | Evidence from one verification execution, including verdict, tested item, configuration and observations. | `part def` |
+| [`TestScenario`](assurance/verification_validation/memo_assurance.md#testscenario) | An executable nominal or fault-injection test scenario whose steps exercise product functions (`ExercisesFunction`). | `action def` |
 | [`TestStep`](assurance/verification_validation/memo_assurance.md#teststep) | A reusable protocol action with an expected result and referenced test item. | `action def` |
+| [`TestWorkflow`](assurance/verification_validation/memo_assurance.md#testworkflow) | A test suite or verification module organized around functional flows and categorized by `TestCategoryKind` and `TestLevelKind`. | `part def` |
 | [`ValidationCase`](assurance/verification_validation/memo_assurance.md#validationcase) | A planned assessment of user needs or intended use in a stated clinical context. | `verification def` |
 | [`VerificationCase`](assurance/verification_validation/memo_assurance.md#verificationcase) | A planned check of specified requirements or design properties, with method and acceptance criteria. | `verification def` |
 
@@ -379,6 +381,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`ExternalReference`](core/terminology/terminology.md#externalreference) | A reference into an external registry or document (regulatory listing, standard clause, catalog page) with enough context to resolve it.… | `attribute def` |
 | [`InterfaceElement`](core/common/memo_common.md#interfaceelement) | Interface element definition specializing `MemoPart`. | `part def` |
 | [`MemoAction`](core/common/memo_common.md#memoaction) (abstract) | Behavioral foundation: operational activities, tasks, system actions, and interaction steps specialize MemoAction. | `action def` |
+| [`MemoAnalysisCase`](core/common/memo_common.md#memoanalysiscase) (abstract) | Memo analysis case definition specializing `MemoElement`. | `analysis def` |
 | [`MemoConstrainedOccurrence`](core/common/memo_common.md#memoconstrainedoccurrence) (abstract) | An occurrence whose start is guarded by a precondition and whose end by a postcondition: it starts only once the precondition holds and is done only once the postcondition does.… | `occurrence def` |
 | [`MemoElement`](core/common/memo_common.md#memoelement) (abstract) | Memo element definition. | `occurrence def` |
 | [`MemoEvidence`](core/common/memo_common.md#memoevidence) | Memo evidence definition specializing `MemoPart`. | `part def` |
@@ -419,7 +422,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`ChangeRequest`](artifacts/configuration_management/memo_configuration_management.md#changerequest) | Change request definition specializing `MemoPart`. | `part def` |
 | [`ConfigurationItem`](artifacts/configuration_management/memo_configuration_management.md#configurationitem) | Configuration item definition specializing `MemoPart`. | `part def` |
 | [`ControlledArtifact`](artifacts/core/memo_controlled_artifacts.md#controlledartifact) | Controlled artifact definition specializing `MemoArtifact`. | `part def` |
-| [`DocumentDefinition`](artifacts/configuration_management/memo_configuration_management.md#documentdefinition) | Document definition definition specializing `MemoPart`. | `part def` |
+| [`DocumentDefinition`](artifacts/configuration_management/memo_configuration_management.md#documentdefinition) | Document definition definition specializing `MemoArtifact`. | `part def` |
 | [`DocumentRevision`](artifacts/configuration_management/memo_configuration_management.md#documentrevision) | Document revision definition specializing `ReleaseRecord`. | `part def` |
 | [`GeneratedReport`](artifacts/core/memo_controlled_artifacts.md#generatedreport) | Generated report definition specializing `ModelOwnedArtifact`. | `part def` |
 | [`GlossaryTerm`](artifacts/glossary/memo_glossary.md#glossaryterm) | Glossary term definition specializing `MemoArtifact`. | `part def` |

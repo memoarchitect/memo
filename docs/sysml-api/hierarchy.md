@@ -348,6 +348,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | --- | --- |
 | Foundations: Artifacts | [`Abbreviation`](artifacts/glossary/memo_glossary.md#abbreviation) |
 | Foundations: Artifacts | [`ControlledArtifact`](artifacts/core/memo_controlled_artifacts.md#controlledartifact) |
+| Foundations: Artifacts | [`DocumentDefinition`](artifacts/configuration_management/memo_configuration_management.md#documentdefinition) |
 | Foundations: Artifacts | [`GlossaryTerm`](artifacts/glossary/memo_glossary.md#glossaryterm) |
 | Foundations: Artifacts | [`RegulatoryStandard`](artifacts/standards/memo_artifacts_standards_traceability.md#regulatorystandard) |
 | Foundations: Artifacts | [`StandardClause`](artifacts/standards/memo_artifacts_standards_traceability.md#standardclause) |
@@ -586,6 +587,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | --- | --- |
 | Architecture: Implementation | [`DataMapping`](architecture/implementation/software/structure/memo_software_structure.md#datamapping) (abstract) |
 | Foundations: Core | [`MemoAction`](core/common/memo_common.md#memoaction) (abstract) |
+| Foundations: Core | [`MemoAnalysisCase`](core/common/memo_common.md#memoanalysiscase) (abstract) |
 | Foundations: Core | [`MemoConstraint`](core/common/memo_common.md#memoconstraint) (abstract) |
 | Foundations: Core | [`MemoInterface`](core/common/memo_common.md#memointerface) (abstract) |
 | Foundations: Core | [`MemoItem`](core/common/memo_common.md#memoitem) (abstract) |
@@ -735,7 +737,6 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Artifacts | [`ArtifactKindDef`](artifacts/definitions/memo_artifact_definitions.md#artifactkinddef) |
 | Foundations: Artifacts | [`ChangeRequest`](artifacts/configuration_management/memo_configuration_management.md#changerequest) |
 | Foundations: Artifacts | [`ConfigurationItem`](artifacts/configuration_management/memo_configuration_management.md#configurationitem) |
-| Foundations: Artifacts | [`DocumentDefinition`](artifacts/configuration_management/memo_configuration_management.md#documentdefinition) |
 | Foundations: Artifacts | [`MemoArtifact`](artifacts/core/memo_controlled_artifacts.md#memoartifact) (abstract) |
 | Foundations: Artifacts | [`Project`](artifacts/configuration_management/memo_configuration_management.md#project) |
 | Foundations: Artifacts | [`RegulatedDevice`](artifacts/configuration_management/memo_configuration_management.md#regulateddevice) |
@@ -877,6 +878,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Assurance: Human factors | [`CommitsUseError`](assurance/human_factors/memo_human_factors.md#commitsuseerror) |
 | Assurance: Human factors | [`EvaluatesTask`](assurance/human_factors/memo_human_factors.md#evaluatestask) |
 | Assurance: Human factors | [`TestedByUsability`](assurance/human_factors/memo_human_factors.md#testedbyusability) |
+| Assurance: Verification and validation | [`ExercisesFunction`](assurance/verification_validation/memo_assurance.md#exercisesfunction) |
 | Assurance: Verification and validation | [`PerformsStep`](assurance/verification_validation/memo_assurance.md#performsstep) |
 | Foundations: Core | [`BindsToInterface`](core/relationships/memo_relationships.md#bindstointerface) |
 | Foundations: Core | [`CommentsOn`](core/annotations/memo_annotations.md#commentson) |
@@ -1251,6 +1253,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | --- | --- |
 | Architecture: Operational | [`ClinicalScenario`](architecture/operational/scenarios/memo_scenarios.md#clinicalscenario) |
 | Architecture: Operational | [`OperativeScenario`](architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
+| Assurance: Verification and validation | [`TestScenario`](assurance/verification_validation/memo_assurance.md#testscenario) |
 
 ## ScenarioStep
 
@@ -1339,6 +1342,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Assurance: Human factors | [`CommitsUseErrorMetadata`](assurance/human_factors/memo_human_factors.md#commitsuseerrormetadata) |
 | Assurance: Human factors | [`EvaluatesTaskMetadata`](assurance/human_factors/memo_human_factors.md#evaluatestaskmetadata) |
 | Assurance: Human factors | [`TestedByUsabilityMetadata`](assurance/human_factors/memo_human_factors.md#testedbyusabilitymetadata) |
+| Assurance: Verification and validation | [`ExercisesFunctionMetadata`](assurance/verification_validation/memo_assurance.md#exercisesfunctionmetadata) |
 | Assurance: Verification and validation | [`PerformsStepMetadata`](assurance/verification_validation/memo_assurance.md#performsstepmetadata) |
 | Foundations: Core | [`BindsToInterfaceMetadata`](core/relationships/memo_relationships.md#bindstointerfacemetadata) |
 | Foundations: Core | [`CommentsOnMetadata`](core/annotations/memo_annotations.md#commentsonmetadata) |
@@ -1540,6 +1544,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | --- | --- |
 | Architecture: Operational | [`ClinicalWorkflow`](architecture/operational/workflows/memo_workflows.md#clinicalworkflow) |
 | Architecture: Operational | [`OperationalWorkflow`](architecture/operational/workflows/memo_workflows.md#operationalworkflow) |
+| Assurance: Verification and validation | [`TestWorkflow`](assurance/verification_validation/memo_assurance.md#testworkflow) |
 
 ## WorkflowResource
 

@@ -1194,6 +1194,8 @@ Public namespace: `memo::viewpoints::rendering`. Declared packages: `memo_viewpo
         part kindMemoVerificationCaseRendering : KindRendering { :>> kindName = "MemoVerificationCase"; :>> kindColor = "#D47B0C"; }
         part kindClinicalEvaluationRendering : KindRendering { :>> kindName = "ClinicalEvaluation"; :>> kindColor = "#D47B0C"; }
         part kindMemoEvidenceRendering : KindRendering { :>> kindName = "MemoEvidence"; :>> kindColor = "#C87307"; }
+        part kindTestWorkflowRendering : KindRendering { :>> kindName = "TestWorkflow"; :>> kindColor = "#B45309"; }
+        part kindTestScenarioRendering : KindRendering { :>> kindName = "TestScenario"; :>> kindColor = "#D97706"; }
         part kindTestStepRendering : KindRendering { :>> kindName = "TestStep"; :>> kindColor = "#C87307"; }
         // Documents and records
         part kindMemoArtifactRendering : KindRendering { :>> kindName = "MemoArtifact"; :>> kindColor = "#559E22"; }

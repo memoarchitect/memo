@@ -32,6 +32,7 @@ Core · [Read the guide](../../../reference/areas/core.md)
 - [`MemoRequirement`](#memorequirement)
 - [`MemoMission`](#memomission)
 - [`MemoVerificationCase`](#memoverificationcase)
+- [`MemoAnalysisCase`](#memoanalysiscase)
 - [`StateKind`](#statekind)
 - [`MemoState`](#memostate)
 - [`Citation`](#citation)
@@ -895,6 +896,35 @@ abstract verification def MemoVerificationCase specializes MemoElement
 
 
 
+## MemoAnalysisCase
+
+Memo analysis case definition specializing `MemoElement`.
+
+
+
+```sysml
+abstract analysis def MemoAnalysisCase specializes MemoElement
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `analysis def` |
+| Abstract | Yes |
+| Specializes | [`MemoElement`](memo_common.md#memoelement) |
+
+
+
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](memo_common.md#memoelement) |
+
+
+
 ## StateKind
 
 Controlled values for state: `mode`, `logical`.
@@ -1357,11 +1387,18 @@ Public namespace: `memo::core::common`. Declared packages: `memo_core_common`.
             @MemoIdentity { :>> label = "MEMO verification case"; }
         }
 
+        // Analysis-case foundation (SysML v2 `analysis def`). Like `MemoVerificationCase`,
+        // an analysis case is a behaviour that computes engineering margins, budgets, or
+        // trade studies (`calc` + `objective`), so it specializes `MemoElement` directly.
+        abstract analysis def MemoAnalysisCase specializes MemoElement {
+            @MemoIdentity { :>> label = "MEMO analysis case"; }
+        }
+
         // State foundation. SysML v2 states (state machines and their mode states)
         // are behaviours, so — like MemoAction and MemoVerificationCase — they
         // cannot specialize MemoPart and are annotated instead.
-        // Transitions stay part-based to keep their traceable safety
-        // attributes (id, sourceReference, priority, sameStepCritical).
+        // Transitions are native SysML `transition` statements annotated with
+        // `@TransitionRecord` metadata for safety attributes (priority, sameStepCritical).
         enum def StateKind { enum mode; enum logical; }
 
         state def MemoState specializes MemoElement {

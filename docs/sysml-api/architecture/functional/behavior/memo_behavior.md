@@ -189,7 +189,8 @@ Public namespace: `memo::architecture::functional::behavior`. Declared packages:
             @MemoIdentity { :>> label = "Contract"; }
             subject component : MemoPart;
         }
-        // UI scenarios are OperativeScenario usages with scenarioKind `ui`.
+        // UI scenarios are OperativeScenario usages (nominal or alternate path)
+        // scoped to a UI InteractionFlow or operational workflow.
 
         // A timing budget is an obligation on what it measures, so it is a
         // requirement like BehaviorProperty.

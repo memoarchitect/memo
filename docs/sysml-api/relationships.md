@@ -190,6 +190,7 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
+| [`ExercisesFunction`](assurance/verification_validation/memo_assurance.md#exercisesfunction) | Typed relationship from `any element` to `MemoFunction`. | `connection def` |
 | [`PerformsStep`](assurance/verification_validation/memo_assurance.md#performsstep) | Typed relationship from `MemoVerificationCase` to `TestStep`. | `connection def` |
 
 

@@ -116,6 +116,14 @@ SysML `enum def` declarations in the base ontology and optional extensions.
 
 
 
+### Verification and validation
+
+[Verification and validation guide](../ontology/verification-validation.md)
+
+| Definition | Description | SysML kind |
+| --- | --- | --- |
+| [`TelemetryFormatKind`](assurance/verification_validation/memo_assurance.md#telemetryformatkind) | Telemetry / time-series log format attached to a test execution (e.g. PlotJuggler / MCAP). | `enum def` |
+
 
 ## Foundations
 
@@ -204,6 +212,7 @@ SysML `enum def` declarations in the base ontology and optional extensions.
 | [`SeverityKind`](core/enumerations/memo_enumerations.md#severitykind) | Controlled values for severity: `negligible`, `minor`, `serious`, `critical`, `catastrophic`. | `enum def` |
 | [`SignalingKind`](core/enumerations/memo_enumerations.md#signalingkind) | Continuous value: the quantity IS the information (a 0.5-4.5 V sensor output, a 4-20 mA loop). Needs a range, accuracy and noise bound. | `enum def` |
 | [`StateKind`](core/common/memo_common.md#statekind) | Controlled values for state: `mode`, `logical`. | `enum def` |
+| [`TestCategoryKind`](core/enumerations/memo_enumerations.md#testcategorykind) | Controlled values for test category: `software`, `hardware`, `firmware`, `system`, `systemOfSystems`, `mechanical`, `electrical`, `cybersecurity`, `usability`, `performance`, `reliability`, `regulatoryCompliance`, `other`. | `enum def` |
 | [`TestEnvironmentKind`](core/enumerations/memo_enumerations.md#testenvironmentkind) | Controlled values for test environment: `bench`, `inSilico`, `exVivo`, `cadaver`, `animal`, `clinical`. | `enum def` |
 | [`TestLevelKind`](core/enumerations/memo_enumerations.md#testlevelkind) | How much of the product a test exercises, and where it is carried out: the protocol of a verification case (FDA's recommended performance-testing information), not a record of a run. | `enum def` |
 | [`ThreatCategoryKind`](core/enumerations/memo_enumerations.md#threatcategorykind) | The first six are STRIDE. `privacyLoss` and `supplyChain` are MEMO's own. | `enum def` |

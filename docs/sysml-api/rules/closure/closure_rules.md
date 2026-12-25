@@ -569,8 +569,8 @@ constraint def VerificationCaseTargetRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`VerificationCaseTargetRule`](closure_rules.md#verificationcasetargetrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"VerificationCase"` | [`VerificationCaseTargetRule`](closure_rules.md#verificationcasetargetrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`VerificationCaseTargetRule`](closure_rules.md#verificationcasetargetrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"Verification cases must be linked to verifiable items."` | [`VerificationCaseTargetRule`](closure_rules.md#verificationcasetargetrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"verifiedBy->size() >= 1"` | [`VerificationCaseTargetRule`](closure_rules.md#verificationcasetargetrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"Verification cases must be linked to verifiable items directly (VerifiedBy) or transitively through exercised functions."` | [`VerificationCaseTargetRule`](closure_rules.md#verificationcasetargetrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"verifiedBy->size() >= 1 or downstream(exercisesFunction)->size() >= 1 or downstream(performs)->exists(conformsTo(MemoFunction))"` | [`VerificationCaseTargetRule`](closure_rules.md#verificationcasetargetrule) |
 
 ### Inherited MEMO features
 
@@ -2229,8 +2229,8 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "VerificationCase";
             attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "Verification cases must be linked to verifiable items.";
-            attribute predicateExpression = "verifiedBy->size() >= 1";
+            attribute rationaleText = "Verification cases must be linked to verifiable items directly (VerifiedBy) or transitively through exercised functions.";
+            attribute predicateExpression = "verifiedBy->size() >= 1 or downstream(exercisesFunction)->size() >= 1 or downstream(performs)->exists(conformsTo(MemoFunction))";
             constraint { true }
         }
 

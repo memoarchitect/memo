@@ -26,6 +26,7 @@ Core · [Read the guide](../../../reference/areas/core.md)
 - [`ComplexityKind`](#complexitykind)
 - [`LifecycleStateKind`](#lifecyclestatekind)
 - [`TestLevelKind`](#testlevelkind)
+- [`TestCategoryKind`](#testcategorykind)
 - [`TestEnvironmentKind`](#testenvironmentkind)
 - [`MemoVerificationMethodKind`](#memoverificationmethodkind)
 - [`RegulatoryRegimeKind`](#regulatoryregimekind)
@@ -624,6 +625,42 @@ enum def TestLevelKind
 - `subassembly`
 - `system`
 - `systemWithAccessories`
+
+
+
+
+
+## TestCategoryKind
+
+Controlled values for test category: `software`, `hardware`, `firmware`, `system`, `systemOfSystems`, `mechanical`, `electrical`, `cybersecurity`, `usability`, `performance`, `reliability`, `regulatoryCompliance`, `other`.
+
+
+
+```sysml
+enum def TestCategoryKind
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `enum def` |
+| Abstract | No |
+| Specializes | — |
+
+### Allowed values
+
+- `software`
+- `hardware`
+- `firmware`
+- `system`
+- `systemOfSystems`
+- `mechanical`
+- `electrical`
+- `cybersecurity`
+- `usability`
+- `performance`
+- `reliability`
+- `regulatoryCompliance`
+- `other`
 
 
 
@@ -2716,6 +2753,21 @@ Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enum
             enum subassembly;
             enum system;
             enum systemWithAccessories;
+        }
+        enum def TestCategoryKind {
+            enum software;
+            enum hardware;
+            enum firmware;
+            enum system;
+            enum systemOfSystems;
+            enum mechanical;
+            enum electrical;
+            enum cybersecurity;
+            enum usability;
+            enum performance;
+            enum reliability;
+            enum regulatoryCompliance;
+            enum other;
         }
         enum def TestEnvironmentKind {
             enum bench;

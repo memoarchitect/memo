@@ -189,6 +189,7 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
+| [`ExercisesFunctionMetadata`](assurance/verification_validation/memo_assurance.md#exercisesfunctionmetadata) | Exercises function metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`PerformsStepMetadata`](assurance/verification_validation/memo_assurance.md#performsstepmetadata) | Performs step metadata definition specializing `SemanticMetadata`. | `metadata def` |
 
 

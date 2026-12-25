@@ -1294,13 +1294,14 @@ verification def SecurityAssessmentCase :> VerificationCase
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
     | `methodKind` | attribute | [`MemoVerificationMethodKind`](../../core/enumerations/memo_enumerations.md#memoverificationmethodkind) | `1` | — | [`VerificationCase`](../verification_validation/memo_assurance.md#verificationcase) |
     | `acceptanceCriteria` | attribute | `String` | `1` | — | [`VerificationCase`](../verification_validation/memo_assurance.md#verificationcase) |
+    | `testCategory` | attribute | [`TestCategoryKind`](../../core/enumerations/memo_enumerations.md#testcategorykind) | `0..1` | — | [`VerificationCase`](../verification_validation/memo_assurance.md#verificationcase) |
     | `testLevel` | attribute | [`TestLevelKind`](../../core/enumerations/memo_enumerations.md#testlevelkind) | `0..1` | — | [`VerificationCase`](../verification_validation/memo_assurance.md#verificationcase) |
     | `testEnvironment` | attribute | [`TestEnvironmentKind`](../../core/enumerations/memo_enumerations.md#testenvironmentkind) | `0..1` | — | [`VerificationCase`](../verification_validation/memo_assurance.md#verificationcase) |
     | `sampleSize` | attribute | `Integer` | `0..1` | — | [`VerificationCase`](../verification_validation/memo_assurance.md#verificationcase) |

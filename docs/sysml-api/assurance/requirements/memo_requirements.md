@@ -289,6 +289,12 @@ Public namespace: `memo::assurance::requirements`. Declared packages: `memo_assu
             enum regulatory;
         }
 
+        // Executable requirements (SysML v2 native):
+        // - Use `assume constraint { ... }` inside a Requirement to state the operating envelope
+        //   or precondition under which the requirement applies (if false, the requirement is
+        //   not applicable rather than failed).
+        // - Use `require constraint { ... }` to state the checkable quantitative predicate that
+        //   MEMO evaluates against bound model values alongside `satisfy` traceability.
         requirement def Requirement specializes MemoRequirement {
             @MemoIdentity { :>> label = "Requirement"; }
             attribute requirementType : RequirementTypeKind;

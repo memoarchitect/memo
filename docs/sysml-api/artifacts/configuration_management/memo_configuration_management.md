@@ -214,19 +214,19 @@ part def SOUPVersion :> ReleaseRecord
 
 ## DocumentDefinition
 
-Document definition definition specializing `MemoPart`.
+Document definition definition specializing `MemoArtifact`.
 
 
 
 ```sysml
-part def DocumentDefinition :> MemoPart
+part def DocumentDefinition :> MemoArtifact
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+| Specializes | [`MemoArtifact`](../core/memo_controlled_artifacts.md#memoartifact) |
 
 
 
@@ -757,6 +757,7 @@ Public namespace: `memo::artifacts::configuration_management`. Declared packages
     | private | `memo_core_relationships::*` |
     | private | `memo_core_common::*` |
     | private | `memo_core_enumerations::*` |
+    | private | `memo_artifacts_core::*` |
 
 ??? code "artifacts/configuration_management/memo_configuration_management.sysml"
 
@@ -768,6 +769,7 @@ Public namespace: `memo::artifacts::configuration_management`. Declared packages
 
         private import memo_core_common::*;
         private import memo_core_enumerations::*;
+        private import memo_artifacts_core::*;
 
         part def ChangeRequest :> MemoPart {
             @MemoIdentity { :>> label = "Change request"; }
@@ -858,7 +860,11 @@ Public namespace: `memo::artifacts::configuration_management`. Declared packages
         //
         // The design history of relPumpD is then every document in the design history of PumpSystem, each at the
         // revision relPumpD contains.
-        part def DocumentDefinition :> MemoPart {
+        // Canonical configuration-managed document authority: DocumentDefinition + DocumentRevision
+        // hold the document list of a release (`#InDesignHistoryOf`, `#ReleaseOf`, `#Contains`).
+        // Specializes MemoArtifact (which specializes MemoPart) so `TracesToDocument` and clause
+        // claims can point directly at a DocumentDefinition without duplicating ControlledArtifact.
+        part def DocumentDefinition :> MemoArtifact {
             @MemoIdentity { :>> label = "Document definition"; }
             // The number the document is controlled under, in whichever system controls it.
             attribute documentNumber : String[0..1];
