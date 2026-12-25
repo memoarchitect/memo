@@ -45,6 +45,14 @@ package memo_architecture_realization_deployment {
         attribute baseImage : String;
     }
 
+    // A step in assembling, integrating, flashing, or packaging a deliverable unit on Realization.
+    action def BuildStep specializes MemoAction {
+        @MemoIdentity { :>> label = "Build step"; }
+        attribute stepOrder : Integer;
+        attribute workInstruction : String;
+        attribute inspectionRequired : Boolean;
+    }
+
     // Execution environment (OS, kernel, hypervisor, ARINC 653 / RTOS partition,
     // container runtime, or container), specializing AADL::VirtualProcessor
     // (SAE AS5506 §6.2). Stacked recursively via RunsOn onto another

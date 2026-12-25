@@ -9,6 +9,7 @@ Realization · [Read the guide](../../../../ontology/realization.md)
 
 - [`SoftwareDeploymentUnit`](#softwaredeploymentunit)
 - [`ContainerImage`](#containerimage)
+- [`BuildStep`](#buildstep)
 - [`RuntimeEnvironment`](#runtimeenvironment)
 - [`OperatingSystemKernel`](#operatingsystemkernel)
 - [`OperatingSystem`](#operatingsystem)
@@ -128,6 +129,42 @@ part def ContainerImage specializes SoftwareDeploymentUnit
     | `version` | attribute | `String` | `1` | — | [`SoftwareDeploymentUnit`](memo_deployment.md#softwaredeploymentunit) |
     | `integrityProtection` | attribute | `String` | `1` | — | [`SoftwareDeploymentUnit`](memo_deployment.md#softwaredeploymentunit) |
     | `installationMechanism` | attribute | `String` | `1` | — | [`SoftwareDeploymentUnit`](memo_deployment.md#softwaredeploymentunit) |
+
+
+
+## BuildStep
+
+A step in assembling, integrating, flashing, or packaging a deliverable unit (`stepOrder`, `workInstruction`, `inspectionRequired`).
+
+[How to use BuildStep](../../../../ontology/realization.md#buildstep)
+
+```sysml
+action def BuildStep specializes MemoAction
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `action def` |
+| Abstract | No |
+| Specializes | [`MemoAction`](../../../core/common/memo_common.md#memoaction) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `stepOrder` | attribute | `Integer` | `1` | — | [`BuildStep`](memo_deployment.md#buildstep) |
+| `workInstruction` | attribute | `String` | `1` | — | [`BuildStep`](memo_deployment.md#buildstep) |
+| `inspectionRequired` | attribute | `Boolean` | `1` | — | [`BuildStep`](memo_deployment.md#buildstep) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
 
 
 
@@ -1178,6 +1215,14 @@ Public namespace: `memo::architecture::realization::deployment`. Declared packag
             // Content digest supporting DHF reproducibility arguments.
             attribute digest : String;
             attribute baseImage : String;
+        }
+
+        // A step in assembling, integrating, flashing, or packaging a deliverable unit on Realization.
+        action def BuildStep specializes MemoAction {
+            @MemoIdentity { :>> label = "Build step"; }
+            attribute stepOrder : Integer;
+            attribute workInstruction : String;
+            attribute inspectionRequired : Boolean;
         }
 
         // Execution environment (OS, kernel, hypervisor, ARINC 653 / RTOS partition,

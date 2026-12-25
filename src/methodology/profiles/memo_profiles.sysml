@@ -199,7 +199,7 @@ package memo_methodology_profiles {
         ref :>> layerViewpoints = (vpSoftwareComponents, vpHardwareArchitecture, vpUILayout, softwareViewpoint);
     }
     part layerRealization : MethodLayer {
-        attribute :>> elementKinds = ("SoftwareDeploymentUnit", "ContainerImage", "RuntimeEnvironment", "OperatingSystem", "OperatingSystemKernel", "RTOSPartition", "Hypervisor", "ContainerRuntime", "Container", "FlowSpecification", "EndToEndFlow", "ProcessingNode", "MemoryDevice");
+        attribute :>> elementKinds = ("SoftwareDeploymentUnit", "ContainerImage", "BuildStep", "RuntimeEnvironment", "OperatingSystem", "OperatingSystemKernel", "RTOSPartition", "Hypervisor", "ContainerRuntime", "Container", "FlowSpecification", "EndToEndFlow", "ProcessingNode", "MemoryDevice");
         @MemoIdentity { :>> providedId = "ROW-ARC-5"; :>> label = "Realization"; }
         doc /* How it is assembled and deployed. */
         attribute :>> axis = MethodAxisKind::architecture;

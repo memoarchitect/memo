@@ -166,6 +166,7 @@ constraint def RiskControlVerificationRule :> MemoConsistencyRule
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`RiskControlVerificationRule`](closure_rules.md#riskcontrolverificationrule) |
 | `rationaleText` | attribute | `inferred by SysML` | `1` | `"Risk controls shall be verified per ISO 14971 clause 7.2."` | [`RiskControlVerificationRule`](closure_rules.md#riskcontrolverificationrule) |
 | `predicateExpression` | attribute | `inferred by SysML` | `1` | `"verifiedBy->size() >= 1"` | [`RiskControlVerificationRule`](closure_rules.md#riskcontrolverificationrule) |
+| `fix` | attribute | `inferred by SysML` | `1` | `RuleFixKind::createAndLink` | [`RiskControlVerificationRule`](closure_rules.md#riskcontrolverificationrule) |
 
 ### Inherited MEMO features
 
@@ -206,6 +207,7 @@ constraint def InitialRiskMatrixRule :> MemoConsistencyRule
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`InitialRiskMatrixRule`](closure_rules.md#initialriskmatrixrule) |
 | `rationaleText` | attribute | `inferred by SysML` | `1` | `"Pre-mitigation risk must be assessed against a risk acceptability matrix."` | [`InitialRiskMatrixRule`](closure_rules.md#initialriskmatrixrule) |
 | `predicateExpression` | attribute | `inferred by SysML` | `1` | `"assessedAgainst->size() >= 1"` | [`InitialRiskMatrixRule`](closure_rules.md#initialriskmatrixrule) |
+| `fix` | attribute | `inferred by SysML` | `1` | `RuleFixKind::createAndLink` | [`InitialRiskMatrixRule`](closure_rules.md#initialriskmatrixrule) |
 
 ### Inherited MEMO features
 
@@ -728,7 +730,7 @@ constraint def VerificationCasePassingRunRule :> MemoConsistencyRule
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"VerificationCase"` | [`VerificationCasePassingRunRule`](closure_rules.md#verificationcasepassingrunrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`VerificationCasePassingRunRule`](closure_rules.md#verificationcasepassingrunrule) |
 | `rationaleText` | attribute | `inferred by SysML` | `1` | `"A verification case with recorded test runs should have at least one passing test run."` | [`VerificationCasePassingRunRule`](closure_rules.md#verificationcasepassingrunrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"not(downstream(producesEvidence)->exists(conformsTo('TestRun'))) or downstream(producesEvidence)->exists(conformsTo('TestRun') and (attributes.verdict == 'pass' or attributes.verdict == 'VerdictKind::pass'))"` | [`VerificationCasePassingRunRule`](closure_rules.md#verificationcasepassingrunrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"not(downstream(producesEvidence)->exists(conformsTo(TestRun))) or downstream(producesEvidence)->exists(conformsTo(TestRun) and (attributes.verdict == 'pass' or attributes.verdict == 'VerdictKind::pass'))"` | [`VerificationCasePassingRunRule`](closure_rules.md#verificationcasepassingrunrule) |
 
 ### Inherited MEMO features
 
@@ -768,7 +770,7 @@ constraint def SoftwareSegregationIsolationRule :> MemoConsistencyRule
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"SoftwareModule"` | [`SoftwareSegregationIsolationRule`](closure_rules.md#softwaresegregationisolationrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`SoftwareSegregationIsolationRule`](closure_rules.md#softwaresegregationisolationrule) |
 | `rationaleText` | attribute | `inferred by SysML` | `1` | `"A Class B or C software item implementing a risk control should be segregated in an IsolationBoundary or FaultContainmentRegion (IEC 62304 clause 5.3.5)."` | [`SoftwareSegregationIsolationRule`](closure_rules.md#softwaresegregationisolationrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"not((attributes.safetyClass == 'B' or attributes.safetyClass == 'C') and upstream(controlImplementedBy)->notEmpty()) or downstream(allocatedTo)->exists(conformsTo('IsolationBoundary') or conformsTo('FaultContainmentRegion')) or upstream(contains)->exists(conformsTo('IsolationBoundary') or conformsTo('FaultContainmentRegion'))"` | [`SoftwareSegregationIsolationRule`](closure_rules.md#softwaresegregationisolationrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"not((attributes.safetyClass == 'B' or attributes.safetyClass == 'C') and upstream(controlImplementedBy)->notEmpty()) or downstream(allocatedTo)->exists(conformsTo(IsolationBoundary) or conformsTo(FaultContainmentRegion)) or upstream(contains)->exists(conformsTo(IsolationBoundary) or conformsTo(FaultContainmentRegion))"` | [`SoftwareSegregationIsolationRule`](closure_rules.md#softwaresegregationisolationrule) |
 
 ### Inherited MEMO features
 
@@ -808,7 +810,7 @@ constraint def SoftwareRiskControlTraceRule :> MemoConsistencyRule
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"SoftwareModule"` | [`SoftwareRiskControlTraceRule`](closure_rules.md#softwareriskcontroltracerule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`SoftwareRiskControlTraceRule`](closure_rules.md#softwareriskcontroltracerule) |
 | `rationaleText` | attribute | `inferred by SysML` | `1` | `"A Class C software item should trace to risk analysis, either as a cause of a hazardous situation/hazard or as an implementation of a risk control (IEC 62304 clauses 7.1.1 and 7.1.2)."` | [`SoftwareRiskControlTraceRule`](closure_rules.md#softwareriskcontroltracerule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"not(attributes.safetyClass == 'C') or downstream(causes)->exists(conformsTo('HazardCause') or conformsTo('Hazard')) or upstream(controlImplementedBy)->notEmpty()"` | [`SoftwareRiskControlTraceRule`](closure_rules.md#softwareriskcontroltracerule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"not(attributes.safetyClass == 'C') or downstream(causes)->exists(conformsTo(HazardCause) or conformsTo(Hazard)) or upstream(controlImplementedBy)->notEmpty()"` | [`SoftwareRiskControlTraceRule`](closure_rules.md#softwareriskcontroltracerule) |
 
 ### Inherited MEMO features
 
@@ -2060,6 +2062,7 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
             attribute severity = RuleSeverityKind::error;
             attribute rationaleText = "Risk controls shall be verified per ISO 14971 clause 7.2.";
             attribute predicateExpression = "verifiedBy->size() >= 1";
+            attribute fix = RuleFixKind::createAndLink;
             constraint { true }
         }
         #EnforcesClause dependency from RiskControlVerificationRule to iso14971::iso14971Clause7::iso14971Clause7_2;
@@ -2074,6 +2077,7 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
             attribute severity = RuleSeverityKind::warning;
             attribute rationaleText = "Pre-mitigation risk must be assessed against a risk acceptability matrix.";
             attribute predicateExpression = "assessedAgainst->size() >= 1";
+            attribute fix = RuleFixKind::createAndLink;
             constraint { true }
         }
         #EnforcesClause dependency from InitialRiskMatrixRule to iso14971::iso14971Clause6;
@@ -2274,7 +2278,7 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
             attribute appliesTo = "VerificationCase";
             attribute severity = RuleSeverityKind::warning;
             attribute rationaleText = "A verification case with recorded test runs should have at least one passing test run.";
-            attribute predicateExpression = "not(downstream(producesEvidence)->exists(conformsTo('TestRun'))) or downstream(producesEvidence)->exists(conformsTo('TestRun') and (attributes.verdict == 'pass' or attributes.verdict == 'VerdictKind::pass'))";
+            attribute predicateExpression = "not(downstream(producesEvidence)->exists(conformsTo(TestRun))) or downstream(producesEvidence)->exists(conformsTo(TestRun) and (attributes.verdict == 'pass' or attributes.verdict == 'VerdictKind::pass'))";
             constraint { true }
         }
 
@@ -2286,7 +2290,7 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
             attribute appliesTo = "SoftwareModule";
             attribute severity = RuleSeverityKind::warning;
             attribute rationaleText = "A Class B or C software item implementing a risk control should be segregated in an IsolationBoundary or FaultContainmentRegion (IEC 62304 clause 5.3.5).";
-            attribute predicateExpression = "not((attributes.safetyClass == 'B' or attributes.safetyClass == 'C') and upstream(controlImplementedBy)->notEmpty()) or downstream(allocatedTo)->exists(conformsTo('IsolationBoundary') or conformsTo('FaultContainmentRegion')) or upstream(contains)->exists(conformsTo('IsolationBoundary') or conformsTo('FaultContainmentRegion'))";
+            attribute predicateExpression = "not((attributes.safetyClass == 'B' or attributes.safetyClass == 'C') and upstream(controlImplementedBy)->notEmpty()) or downstream(allocatedTo)->exists(conformsTo(IsolationBoundary) or conformsTo(FaultContainmentRegion)) or upstream(contains)->exists(conformsTo(IsolationBoundary) or conformsTo(FaultContainmentRegion))";
             constraint { true }
         }
         #EnforcesClause dependency from SoftwareSegregationIsolationRule to iec62304::iec62304Clause5::iec62304Clause5_3::iec62304Clause5_3_5;
@@ -2299,7 +2303,7 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
             attribute appliesTo = "SoftwareModule";
             attribute severity = RuleSeverityKind::warning;
             attribute rationaleText = "A Class C software item should trace to risk analysis, either as a cause of a hazardous situation/hazard or as an implementation of a risk control (IEC 62304 clauses 7.1.1 and 7.1.2).";
-            attribute predicateExpression = "not(attributes.safetyClass == 'C') or downstream(causes)->exists(conformsTo('HazardCause') or conformsTo('Hazard')) or upstream(controlImplementedBy)->notEmpty()";
+            attribute predicateExpression = "not(attributes.safetyClass == 'C') or downstream(causes)->exists(conformsTo(HazardCause) or conformsTo(Hazard)) or upstream(controlImplementedBy)->notEmpty()";
             constraint { true }
         }
         #EnforcesClause dependency from SoftwareRiskControlTraceRule to iec62304::iec62304Clause7::iec62304Clause7_1::iec62304Clause7_1_1, iec62304::iec62304Clause7::iec62304Clause7_1::iec62304Clause7_1_2;

@@ -323,6 +323,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Logical | [`BehaviorTreeNode`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreenode) (abstract) |
 | Architecture: Implementation | [`APICall`](architecture/implementation/software/structure/memo_software_structure.md#apicall) |
 | Architecture: Implementation | [`InteractionFlow`](architecture/implementation/ui/memo_ui.md#interactionflow) |
+| Architecture: Realization | [`BuildStep`](architecture/realization/deployment/memo_deployment.md#buildstep) |
 | Assurance: Cybersecurity | [`PostmarketProcess`](assurance/cybersecurity/memo_cybersecurity.md#postmarketprocess) |
 | Assurance: Verification and validation | [`TestStep`](assurance/verification_validation/memo_assurance.md#teststep) |
 | Foundations: Methodology | [`MethodologyWorkflowStep`](methodology/workflow/memo_workflow.md#methodologyworkflowstep) |

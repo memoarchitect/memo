@@ -821,8 +821,8 @@ constraint def HazardReachesSystemRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`HazardReachesSystemRule`](ontology_invariants.md#hazardreachessystemrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"Hazard"` | [`HazardReachesSystemRule`](ontology_invariants.md#hazardreachessystemrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`HazardReachesSystemRule`](ontology_invariants.md#hazardreachessystemrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A hazard is tied, through its chain of trace links, to a function or part of the system it concerns. A chain tied to nothing in the system is analysis of no design."` | [`HazardReachesSystemRule`](ontology_invariants.md#hazardreachessystemrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"traced()->exists(conformsTo(MemoFunction) or conformsTo(LogicalComponent) or conformsTo(SoftwareElement) or conformsTo(PhysicalElement))"` | [`HazardReachesSystemRule`](ontology_invariants.md#hazardreachessystemrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A hazard is tied through its trace links (such as HazardArisesIn, Causes, HasFailureMode, or Mitigates) to a function, operational activity/scenario, or part — not directly to a system. MEMO follows the transitive graph from the function or activity to its system."` | [`HazardReachesSystemRule`](ontology_invariants.md#hazardreachessystemrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"traced()->exists(conformsTo(MemoFunction) or conformsTo(ScenarioStep) or conformsTo(Scenario) or conformsTo(Workflow) or conformsTo(LogicalComponent) or conformsTo(SoftwareElement) or conformsTo(PhysicalElement))"` | [`HazardReachesSystemRule`](ontology_invariants.md#hazardreachessystemrule) |
 
 ### Inherited MEMO features
 
@@ -4461,8 +4461,8 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "Hazard";
             attribute severity = RuleSeverityKind::warning;
-            attribute rationaleText = "A hazard is tied, through its chain of trace links, to a function or part of the system it concerns. A chain tied to nothing in the system is analysis of no design.";
-            attribute predicateExpression = "traced()->exists(conformsTo(MemoFunction) or conformsTo(LogicalComponent) or conformsTo(SoftwareElement) or conformsTo(PhysicalElement))";
+            attribute rationaleText = "A hazard is tied through its trace links (such as HazardArisesIn, Causes, HasFailureMode, or Mitigates) to a function, operational activity/scenario, or part — not directly to a system. MEMO follows the transitive graph from the function or activity to its system.";
+            attribute predicateExpression = "traced()->exists(conformsTo(MemoFunction) or conformsTo(ScenarioStep) or conformsTo(Scenario) or conformsTo(Workflow) or conformsTo(LogicalComponent) or conformsTo(SoftwareElement) or conformsTo(PhysicalElement))";
             constraint { true }
         }
 

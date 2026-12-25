@@ -85,6 +85,7 @@ part def RulePolicy :> MemoPart
 | `targetRule` | ref | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) | `0..1` | — | [`RulePolicy`](memo_core.md#rulepolicy) |
 | `targetStandard` | ref | [`RegulatoryStandard`](../../artifacts/standards/memo_artifacts_standards_traceability.md#regulatorystandard) | `0..1` | — | [`RulePolicy`](memo_core.md#rulepolicy) |
 | `targetCategory` | attribute | `String` | `0..1` | — | [`RulePolicy`](memo_core.md#rulepolicy) |
+| `targetLayer` | attribute | `String` | `0..1` | — | [`RulePolicy`](memo_core.md#rulepolicy) |
 | `replacementRule` | ref | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) | `0..1` | — | [`RulePolicy`](memo_core.md#rulepolicy) |
 | `disposition` | attribute | [`RuleDispositionKind`](../../core/enumerations/memo_enumerations.md#ruledispositionkind) | `1` | — | [`RulePolicy`](memo_core.md#rulepolicy) |
 | `severityOverride` | attribute | [`RuleSeverityKind`](../../core/enumerations/memo_enumerations.md#ruleseveritykind) | `0..1` | — | [`RulePolicy`](memo_core.md#rulepolicy) |
@@ -451,6 +452,7 @@ Public namespace: `memo::methodology::core`. Declared packages: `memo_methodolog
             ref targetRule : MemoConsistencyRule[0..1];
             ref targetStandard : RegulatoryStandard[0..1];
             attribute targetCategory : String[0..1];
+            attribute targetLayer : String[0..1];
             // A replacement must be another native constraint. A methodology
             // cannot replace a predicate with a string expression stored here.
             ref replacementRule : MemoConsistencyRule[0..1];

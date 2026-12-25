@@ -19,7 +19,9 @@ For the monitor, this distinguishes the source library from the versioned firmwa
 
 <a id="containerimage"></a>
 
-`SoftwareDeploymentUnit` represents a built, installable unit (firmware image, installer, or FPGA bitstream), and `ContainerImage` specializes it for OCI container images with `imageReference`, `registry`, `digest`, and `baseImage`. Record version, integrity protection, and installation mechanism. `PackagedIn` connects a contributing `SoftwareElement` to that unit. `DeployedOn` connects the unit to a `ProcessingNode`.
+<a id="buildstep"></a>
+
+`SoftwareDeploymentUnit` represents a built, installable unit (firmware image, installer, or FPGA bitstream), and `ContainerImage` specializes it for OCI container images with `imageReference`, `registry`, `digest`, and `baseImage`. `BuildStep` models a step in assembling, integrating, flashing, or packaging a deliverable unit (`stepOrder`, `workInstruction`, `inspectionRequired`). Record version, integrity protection, and installation mechanism. `PackagedIn` connects a contributing `SoftwareElement` to that unit. `DeployedOn` connects the unit to a `ProcessingNode`.
 
 A `ProcessingNode` represents a processor such as a CPU, microcontroller or FPGA. A board can contain the processor. Use nesting or connect the board to the processor with `ContainsPart`. Model physical RAM and flash as `MemoryDevice` parts.
 
@@ -132,6 +134,7 @@ The [realization walkthrough](../tutorials/architecture/realization/index.md) pr
 | --- | --- | --- |
 | [`SoftwareDeploymentUnit`](#softwaredeploymentunit) | A built, installable software unit with its own version and integrity information. | [API](../sysml-api/architecture/realization/deployment/memo_deployment.md#softwaredeploymentunit) |
 | [`ContainerImage`](#containerimage) | An OCI container image identified by its image reference, registry, digest and base image. | [API](../sysml-api/architecture/realization/deployment/memo_deployment.md#containerimage) |
+| [`BuildStep`](#buildstep) | A step in assembling, integrating, flashing, or packaging a deliverable unit (`stepOrder`, `workInstruction`, `inspectionRequired`). | [API](../sysml-api/architecture/realization/deployment/memo_deployment.md#buildstep) |
 | [`ProcessingNode`](#processingnode) | An execution target (`AADL::Processor`) representing a CPU, GPU, MCU, FPGA, SoC, or cloud host. | [API](../sysml-api/architecture/realization/physical/memo_physical_architecture.md#processingnode) |
 | [`RuntimeEnvironment`](#runtimeenvironment) | An execution environment (`AADL::VirtualProcessor`) stacked recursively via `RunsOn`. | [API](../sysml-api/architecture/realization/deployment/memo_deployment.md#runtimeenvironment) |
 | [`OperatingSystem`](#operatingsystem) | A host or guest operating system (Linux, QNX, VxWorks, FreeRTOS) owning an optional kernel. | [API](../sysml-api/architecture/realization/deployment/memo_deployment.md#operatingsystem) |

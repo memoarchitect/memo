@@ -220,6 +220,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
+| [`BuildStep`](architecture/realization/deployment/memo_deployment.md#buildstep) | A step in assembling, integrating, flashing, or packaging a deliverable unit (`stepOrder`, `workInstruction`, `inspectionRequired`). | `action def` |
 | [`Container`](architecture/realization/deployment/memo_deployment.md#container) | A running OCI container instance with its isolated user space and image reference. | `part def` |
 | [`ContainerImage`](architecture/realization/deployment/memo_deployment.md#containerimage) | An OCI container image identified by its image reference, registry, digest and base image. | `part def` |
 | [`ContainerRuntime`](architecture/realization/deployment/memo_deployment.md#containerruntime) | A container daemon or orchestrator runtime (Docker, containerd, CRI-O, Kubernetes). | `part def` |
