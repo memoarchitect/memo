@@ -106,7 +106,7 @@ Import `ModelingMetadata::*` to resolve `Rationale`. Inside the metadata body, r
 
 The OMG specification defines valid SysML. Check the declarations with a conforming compiler, then check the applicable MEMO rules. These are different checks: valid SysML can still omit an allocation or required trace identified by a model rule.
 
-Command options and compiler configuration belong in the [MEMO Tools documentation](https://memoarchitect.com/memo-tools/).
+Command options and compiler configuration belong in the [MEMO Architect CLI Reference](https://memoarchitect.com/memo-architect/cli/commands/).
 
 <a id="what-is-genuinely-memos"></a>
 

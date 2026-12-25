@@ -42,7 +42,7 @@ A MEMO project can designate a source package as its entrypoint. That package im
 
 A reusable package can supply shared parts for several models and have its own version. Make its SysML source available to the compiler, then import the package members your model uses. Importing does not transfer ownership: the reusable package still owns its definitions.
 
-Dependency installation, accepted versions and package locators belong to the [MEMO Tools package documentation](https://memoarchitect.com/memo-tools/). These settings make source available; SysML imports control name visibility, and MEMO methodology selection determines the active library scope.
+Dependency installation, accepted versions and package locators belong to the [MEMO Architect CLI Reference](https://memoarchitect.com/memo-architect/cli/commands/). These settings make source available; SysML imports control name visibility, and MEMO methodology selection determines the active library scope.
 
 The entrypoint file imports what the model uses and declares its binding:
 
@@ -204,7 +204,7 @@ The target rule must belong to the resolved rule set. A replacement must identif
 
 ## Tool configuration
 
-Package resolution, compiler selection, command options and lockfile handling are documented in [MEMO Tools](https://memoarchitect.com/memo-tools/). Server, editor and renderer settings are documented in [MEMO Architect](https://memoarchitect.com/memo-architect/).
+Package resolution, compiler selection, command options, lockfile handling, and workbench settings are documented in [MEMO Architect](https://memoarchitect.com/memo-architect/).
 
 Use the SysML declarations above for model meaning. Use the application documentation for operating the tool.
 

@@ -22,7 +22,6 @@ In `pulse_oximeter_flow.sysml`, inside `fcSpotReading`, after `flowCategory`:
 
 ```sysml
 attribute :>> safetyRelevant = true;
-attribute :>> endToEndLatencyBudgetMs = 1 [s];
 ```
 
 At the end of the package, before its closing `}`:
@@ -55,14 +54,6 @@ attribute :>> safetyRelevant = true;
 - **Notation.** A Boolean value.
 - **What it says.** The route matters to safety.
 - **Why.** It marks the route as safety-relevant, so reviews and analyses can pick out the routes that matter.
-
-```sysml
-attribute :>> endToEndLatencyBudgetMs = 1 [s];
-```
-
-- **Notation.** A quantity, as in lesson 4.
-- **What it says.** From sensing to a reading, the route has one second.
-- **Why.** The exchange budgets of lesson 4 must fit inside this one; stating both lets the two be compared.
 
 ```sysml
 verification vcComputeStep : VerificationCase {
@@ -138,7 +129,6 @@ package pulse_oximeter_flow {
         @MemoIdentity { :>> providedId = "FF-1"; :>> label = "Produce a spot reading"; }
         attribute :>> flowCategory = FunctionalFlowKind::nominal;
         attribute :>> safetyRelevant = true;
-        attribute :>> endToEndLatencyBudgetMs = 1 [s];
 
         action sense :> fnMeasureSpO2.fnSenseLight;
         action check :> fnMeasureSpO2.fnCheckSignalQuality;

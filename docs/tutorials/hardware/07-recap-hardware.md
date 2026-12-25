@@ -68,7 +68,7 @@ attribute :>> systemBoundaryDescription =
 
 Use the library configuration in [First-model setup](../first-model-setup.md), replacing the model filename with `pulse_oximeter.sysml`. Compile the file in your SysML environment. A clean result confirms that the declarations and references are valid SysML.
 
-A methodology can also check completeness and traceability. These checks are separate from compilation. Use the [Tools documentation](https://memoarchitect.com/memo-tools/) for running them; application setup belongs in the [Architect documentation](https://memoarchitect.com/memo-architect/).
+A methodology can also check completeness and traceability. These checks are separate from compilation. Use the [MEMO Architect CLI Reference](https://memoarchitect.com/memo-architect/cli/commands/) for running them and the [MEMO Architect documentation](https://memoarchitect.com/memo-architect/) for workbench setup.
 
 Each item below would have produced a finding:
 

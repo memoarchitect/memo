@@ -46,8 +46,8 @@ library resolves.
 
 ## Versioning
 
-Until 1.0 the content is experimental: names and structure may change between
-releases without migration support. Pin the version used for the build.
+From 1.0 onward, minor and patch 1.x releases stay backward-compatible; see
+[What stays the same in 1.x](../../reference/stability.md). Pin the version used for the build.
 With npm, retain the package version in the package-manager lock file.
 With `.kpar`, retain the archive.
 With a source checkout, record the commit. See

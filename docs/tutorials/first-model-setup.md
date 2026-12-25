@@ -1,6 +1,6 @@
 # Set up the first model
 
-This setup uses the published ontology 0.24.0. The temperature-alarm tutorial uses definitions available in that release and in the 0.26.0 development source. No MEMO application is required to compile the model.
+This setup uses the MEMO 1.0.0 ontology. No MEMO application is required to compile the model.
 
 ## Create the directory and install the library
 
@@ -8,7 +8,7 @@ Create an empty directory called `temperature-alarm-tutorial` and open a termina
 
 ```bash
 npm init -y
-npm install --save-exact @memoarchitect/ontology@0.24.0
+npm install --save-exact @memoarchitect/ontology@1.0.0
 ```
 
 Keep `package.json` and `package-lock.json`. They identify the library used by this model.
@@ -49,7 +49,7 @@ Run the environment's compiler/diagnostic check. `User` should resolve without a
 
 Compile the complete file from the tutorial using the same two source locations. The expected result is no syntax, unresolved-name or type-compatibility errors. The file contains a verification-case declaration; compiling it does not execute a medical-device test.
 
-This is a plain SysML project. It does not require a MEMO Tools locator or an Architect project. MEMO Tools can also compile a MEMO project with SysML Toolkit or SysIDE; see [Choose a compiler](../how-to/install/compilers.md). For optional methodology-rule validation, follow the separate [Tools documentation](https://memoarchitect.com/memo-tools/); for application setup, follow [Architect documentation](https://memoarchitect.com/memo-architect/).
+This is a plain SysML project. It does not require a MEMO Tools locator or an Architect project. MEMO Tools can also compile a MEMO project with SysML Toolkit or SysIDE; see [Choose a compiler](../how-to/install/compilers.md). For optional methodology-rule validation and application setup, follow the [MEMO Architect documentation](https://memoarchitect.com/memo-architect/).
 
 ## If the import does not resolve
 
@@ -57,5 +57,5 @@ This is a plain SysML project. It does not require a MEMO Tools locator or an Ar
 | --- | --- |
 | `memo` is unknown | Confirm the library `src` directory exists under `node_modules` and is included in the environment. |
 | A standard name such as `String` or `Base::Anything` is unknown | Enable the environment's SysML and KerML standard libraries. |
-| A tutorial type is unknown | Confirm the installed ontology is 0.24.0; remove old copied library definitions from the project. |
+| A tutorial type is unknown | Confirm the installed ontology is 1.0.0; remove old copied library definitions from the project. |
 | A command asks for a MEMO project locator | That command belongs to the Tools workflow. Use the compiler check above, or complete the setup in the Tools docs. |

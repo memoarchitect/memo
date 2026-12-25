@@ -144,7 +144,6 @@ the next one's input.
 action fcPatientBolus : FunctionalFlow {
     @MemoIdentity { :>> providedId = "FC-001"; :>> label = "Patient bolus chain"; }
     attribute :>> flowCategory = FunctionalFlowKind::nominal;
-    attribute :>> endToEndLatencyBudgetMs = 100 [milli*s];
     attribute :>> safetyRelevant = true;
     attribute :>> securityRelevant = false;
     doc /* Bolus button press through lockout/max-dose check to pump actuation and logging. */

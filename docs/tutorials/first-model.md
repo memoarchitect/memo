@@ -2,7 +2,7 @@
 
 This tutorial builds a model of a bedside alarm that detects a high temperature and alerts a clinician. It starts with the clinical need, adds the required behavior and design, and defines a verification case for the alarm. The temperatures and timing values are illustrative design values for this example.
 
-Use the [first-model setup](first-model-setup.md) to create the directory, install the pinned library and configure library resolution before starting. The tutorial is checked with the published 0.24.0 library and the 0.26.0 development source.
+Use the [first-model setup](first-model-setup.md) to create the directory, install the pinned library and configure library resolution before starting. The tutorial is checked against MEMO 1.0.0.
 
 Create `temperature_alarm.sysml`. Start with section 1, then add each subsequent snippet above the package's final `}`. The complete file appears at the end. Compile the completed file to check its declarations and references.
 
@@ -347,7 +347,7 @@ package temperature_alarm {
 }
 ```
 
-A clean compiler result checks SysML syntax, types and references. It does not mean that the device has passed verification or that every methodology rule has been satisfied. For rule-checking procedures, use the [MEMO Tools documentation](https://memoarchitect.com/memo-tools/).
+A clean compiler result checks SysML syntax, types and references. It does not mean that the device has passed verification or that every methodology rule has been satisfied. For rule-checking procedures, use the [MEMO Architect CLI Reference](https://memoarchitect.com/memo-architect/cli/commands/).
 
 Use your editor's reference navigation to follow these paths:
 
