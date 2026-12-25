@@ -167,11 +167,23 @@ export function diagramRelationshipError(
         byName.set(relationName(entry.name), entry);
         byName.set(relationName(entry.sysmlName), entry);
     }
+    const layerForNotation: Partial<Record<import('./view-kinds.js').DiagramKey, readonly string[]>> = {
+        risk: ['risk'],
+        'threat-model': ['cybersecurity'],
+        trace: ['requirements', 'verification', 'human-factors'],
+    };
+    const permittedLayers = new Set(layerForNotation[notation.diagramType] ?? []);
     for (const selection of selected) {
         let key = relationName(selection);
         if (!permitted) {
             if (definitions && !byName.has(key) && !['flow', 'connect', 'connection', 'specialization', 'dependency', 'message', 'transition'].includes(key))
                 return `Unknown relationship "${selection}" in ${notation.definition}.`;
+            continue;
+        }
+        // Any registered ontology relationship declared in the diagram's own domain layer is automatically
+        // permitted without needing to hardcode its name in TypeScript.
+        const directDef = byName.get(key);
+        if (directDef && permittedLayers.size > 0 && directDef.layer && permittedLayers.has(directDef.layer)) {
             continue;
         }
         const seen = new Set<string>();
