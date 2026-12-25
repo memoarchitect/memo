@@ -57,12 +57,12 @@ memo compile --probe
 
 ## Install SysML Toolkit
 
-SysML Toolkit runs inside Node.js. It needs no Python, no service and no licence key. It is published as a release archive on GitHub and not on the public npm registry. MEMO is tested with version 0.13.1.
+SysML Toolkit runs inside Node.js. It needs no Python, no service and no licence key. It is published as a release archive on GitHub and not on the public npm registry. MEMO is tested with version 0.14.0.
 
 To install it in one project:
 
 ```bash
-npm install --save-dev https://github.com/Open-MBEE/sysml-toolkit/releases/download/v0.13.1/sysml-wasm-0.13.1.tgz
+npm install --save-dev https://github.com/Open-MBEE/sysml-toolkit/releases/download/v0.14.0/sysml-wasm-0.14.0.tgz
 ```
 
 MEMO finds it in `node_modules`. No setting is necessary.
@@ -73,7 +73,7 @@ To install it once for all projects, extract the archive and give MEMO its `pack
 
     ```bash
     mkdir -p "$HOME/.local/share/sysml-wasm"
-    curl -fsSL https://github.com/Open-MBEE/sysml-toolkit/releases/download/v0.13.1/sysml-wasm-0.13.1.tgz \
+    curl -fsSL https://github.com/Open-MBEE/sysml-toolkit/releases/download/v0.14.0/sysml-wasm-0.14.0.tgz \
       | tar -xz -C "$HOME/.local/share/sysml-wasm"
     memo-architect config set sysml-toolkit.wasm "$HOME/.local/share/sysml-wasm/package"
     ```
@@ -83,8 +83,8 @@ To install it once for all projects, extract the archive and give MEMO its `pack
     ```powershell
     $dest = Join-Path $env:LOCALAPPDATA "sysml-wasm"
     New-Item -ItemType Directory -Force -Path $dest | Out-Null
-    $archive = Join-Path $env:TEMP "sysml-wasm-0.13.1.tgz"
-    Invoke-WebRequest -Uri "https://github.com/Open-MBEE/sysml-toolkit/releases/download/v0.13.1/sysml-wasm-0.13.1.tgz" -OutFile $archive
+    $archive = Join-Path $env:TEMP "sysml-wasm-0.14.0.tgz"
+    Invoke-WebRequest -Uri "https://github.com/Open-MBEE/sysml-toolkit/releases/download/v0.14.0/sysml-wasm-0.14.0.tgz" -OutFile $archive
     tar -xzf $archive -C $dest
     memo-architect config set sysml-toolkit.wasm (Join-Path $dest "package")
     ```

@@ -317,5 +317,5 @@ SysIDE also has a [query API](https://docs.sensmetry.com/python-lib/query/) for 
 | --- | --- | --- |
 | `memo_model.py` | Source checkout | The four starter scripts, with each of the three compilers |
 | OpenSysML | Python library 0.14.1, and a development build of the REPL | The Python example and the REPL session |
-| SysML Toolkit | 0.13.1 | The query, with the WebAssembly build of the command line and not the downloaded program. The Python module was not built or run |
+| SysML Toolkit | 0.14.0 | The query, with the WebAssembly build of the command line and not the downloaded program. The Python module was not built or run |
 | SysIDE | 1.0.0 | The Python example and interactive mode |
