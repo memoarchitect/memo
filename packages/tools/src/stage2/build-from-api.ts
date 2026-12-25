@@ -1689,6 +1689,18 @@ class ElementBuilder {
                 const owner = this.nearestElement(node);
                 const source = bound ? endpointOf(bound, node) : undefined;
                 if (source && owner) this.native('participatesIn', source, owner, file);
+            } else if (type === 'ReferenceUsage' || type === 'Feature') {
+                // `TestRun.testedItem` and `TestRun.testedConfiguration` are `ref` features pointing
+                // to the tested elements and ReleaseRecords; emit native trace edges so SOUP/test
+                // reports can follow them directly.
+                const refName = this.api.name(node['@id']);
+                if (refName === 'testedItem' || refName === 'testedConfiguration') {
+                    const owner = this.nearestElement(node);
+                    for (const steps of valuesOf(this.api.value(node['@id']))) {
+                        const target = endpointOf(steps, node);
+                        if (owner && target) this.native(refName, owner, target, file);
+                    }
+                }
             } else if (type === 'Dependency') {
                 const refinement = this.api.ownedRelationships(node['@id'])
                     .filter(r => r['@type'] === 'Annotation')
