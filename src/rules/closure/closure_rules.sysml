@@ -221,8 +221,8 @@ package memo_rules_closure {
         attribute obligation = RuleObligationKind::recommended;
         attribute appliesTo = "VerificationCase";
         attribute severity = RuleSeverityKind::error;
-        attribute rationaleText = "Verification cases must be linked to verifiable items.";
-        attribute predicateExpression = "verifiedBy->size() >= 1";
+        attribute rationaleText = "Verification cases must be linked to verifiable items directly (VerifiedBy) or transitively through exercised functions.";
+        attribute predicateExpression = "verifiedBy->size() >= 1 or downstream(exercisesFunction)->size() >= 1 or downstream(performs)->exists(conformsTo(MemoFunction))";
         constraint { true }
     }
 

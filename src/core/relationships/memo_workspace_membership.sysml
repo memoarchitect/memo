@@ -200,6 +200,8 @@ package memo_core_relationships_workspace_membership {
     part membershipFeedsBackTo : WorkspaceMembershipEntry { attribute :>> relation = "feedsBackTo"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
     // A test step follows its verification case.
     part membershipPerformsStep : WorkspaceMembershipEntry { attribute :>> relation = "performsStep"; attribute :>> direction = WorkspaceMembershipKind::targetFollowsSource; }
+    // A test element follows the function it exercises.
+    part membershipExercisesFunction : WorkspaceMembershipEntry { attribute :>> relation = "exercisesFunction"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
     // A comment follows the element it annotates.
     part membershipCommentsOn : WorkspaceMembershipEntry { attribute :>> relation = "commentsOn"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
     // A rationale follows the element it justifies.

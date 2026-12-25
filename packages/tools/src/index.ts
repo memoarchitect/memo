@@ -124,4 +124,6 @@ export type { IdentityMove } from './model/identity-registry.js';
 export { workspaceMembershipToDTO, type WorkspaceScopeKind } from './model/workspace-membership.js';
 export { readGuideSources } from './stage2/guide-from-api.js';
 export { kindAttributes } from './model/kind-attributes.js';
+export { resolveTransitiveVerification, type TraceableElement, type TraceableRelationship, type TransitiveVerificationLink, type TransitiveVerificationResult } from './model/test-trace.js';
+export { parseRosIdl, parseOmgIdl, parseRosMsg, emitRosMessagesSysml, exportRosMessageToIdl, exportRosMessageToMsg, type RosFieldSpec, type RosMessageSpec, type ParsedRosSchema } from './model/ros-idl.js';
 export type { UserToolchainStatus, UserSettingReport } from './toolchain/user-settings-status.js';
