@@ -158,7 +158,7 @@ test('examples are focused, full models live in their own repositories, and src 
   const expected = [
     'connected-patient-monitor', 'embedded-infusion-pump',
     'functional-logical-physical', 'gastric-bypass-variants', 'infusion-system-ibd', 'ivd-laboratory-system',
-    'manual-surgical-instrument', 'multidimensional-layers', 'nested-architecture-dsm', 'patient-warmer', 'reusable-instrument',
+    'manual-surgical-instrument', 'multidimensional-layers', 'nested-architecture-dsm', 'patient-warmer', 'pulse-oximeter', 'reusable-instrument',
     'ros-mobile-robot', 'software-only-medical-device',
     'surgical-closure-workflow', 'surgical-robot', 'sysml-diagram-samples', 'temperature-alarm',
     'ui-screen-regions',
