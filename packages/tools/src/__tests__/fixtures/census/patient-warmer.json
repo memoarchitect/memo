@@ -2,7 +2,7 @@
   "project": "patient-warmer",
   "totals": {
     "files": 4,
-    "elements": 27,
+    "elements": 28,
     "definitions": 2,
     "relationships": 17,
     "packages": 4,
@@ -11,7 +11,7 @@
   },
   "files": {
     "model/catalog/patient_warmer.sysml": {
-      "elements": 25,
+      "elements": 26,
       "definitions": 2,
       "kinds": {
         "DcSupplyPort": 1,
@@ -20,6 +20,7 @@
         "HardwareSystem": 1,
         "Hazard": 2,
         "MainsPowerPort": 1,
+        "PatientWarmerSystem": 1,
         "PulsePort": 2,
         "Requirement": 3,
         "RiskControlMeasure": 1,

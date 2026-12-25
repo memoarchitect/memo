@@ -72,11 +72,11 @@ package motion_unit {
         interface fieldbusLink : EtherCatLink connect controller.fieldbus to drive.fieldbus;
         flow driveCommands : PhysicalTransfer
             from controller.fieldbus.outbound to drive.fieldbus.outbound {
-            attribute :>> quantity = "EtherCAT process data";
+            doc /* EtherCAT process data */
         }
         flow driveFeedback : PhysicalTransfer
             from drive.fieldbus.inbound to controller.fieldbus.inbound {
-            attribute :>> quantity = "EtherCAT process data";
+            doc /* EtherCAT process data */
         }
         allocation : ConnectionBinding allocate fieldbusLink to fieldbusCable;
 

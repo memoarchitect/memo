@@ -78,30 +78,30 @@ function run(root: string, args: string[], flags: string[]): string {
 
 function integration(name: string, flags: string[]): void {
     describe(`rule domains and clauses, through ${name}`, () => {
-        it('lists 48 medical-device rules, 40 with a clause; the other 8 trace to none, which is allowed', () => {
+        it('lists 53 medical-device rules, 42 with a clause; the other 11 trace to none, which is allowed', () => {
             const root = mkdtempSync(join(tmpdir(), 'memo-rule-clauses-'));
             try {
                 cpSync(example, root, { recursive: true, filter: source => !source.includes(`${example}/.memo`) });
                 const listed = JSON.parse(run(root, ['validate', '--rules', '--format', 'json', '--rules-domain', 'medicalDevice'], flags)) as {
                     tailorable: { sourceRuleId: string; domain: string; clauses: { label: string }[] }[];
                 };
-                expect(listed.tailorable).toHaveLength(48);
+                expect(listed.tailorable).toHaveLength(53);
                 expect(listed.tailorable.every(r => r.domain === 'medicalDevice')).toBe(true);
-                expect(listed.tailorable.filter(r => r.clauses.length > 0)).toHaveLength(40);
+                expect(listed.tailorable.filter(r => r.clauses.length > 0)).toHaveLength(42);
                 expect(listed.tailorable.find(r => r.sourceRuleId === 'CR-MED-011')?.clauses[0].label)
                     .toBe('IEC 62304:2006+AMD1:2015 §5.2.1');
 
                 const checked = JSON.parse(run(root, ['validate', '--standards', '--format', 'json'], flags)) as {
                     ruleCoverage: { untracedRules: { id: string; domain?: string }[]; tracedRules: number; unknownClauses: unknown[]; byDomain: Record<string, number> };
                 };
-                // A rule need not trace to a standard: the ontology's modelling rules name none, and so do eight medical ones.
+                // A rule need not trace to a standard: the ontology's modelling rules name none, and so do eleven medical ones.
                 // CR-ONT-116 asks a question, and CR-ONT-120's ISO 14971 subclause was not confirmed against the standard.
                 expect(checked.ruleCoverage.untracedRules.filter(r => r.domain === 'medicalDevice').map(r => r.id).sort())
-                    .toEqual(['CR-MED-021', 'CR-MED-030', 'CR-MED-031', 'CR-MED-032', 'CR-MED-117', 'CR-ONT-032', 'CR-ONT-116', 'CR-ONT-120']);
+                    .toEqual(['CR-MED-021', 'CR-MED-030', 'CR-MED-031', 'CR-MED-032', 'CR-MED-033', 'CR-MED-034', 'CR-MED-035', 'CR-MED-117', 'CR-ONT-032', 'CR-ONT-116', 'CR-ONT-120']);
                 expect(checked.ruleCoverage.untracedRules.some(r => r.domain === 'modelling')).toBe(true);
-                expect(checked.ruleCoverage.tracedRules).toBe(42);
+                expect(checked.ruleCoverage.tracedRules).toBe(44);
                 expect(checked.ruleCoverage.unknownClauses).toEqual([]);
-                expect(checked.ruleCoverage.byDomain).toMatchObject({ medicalDevice: 48, modelling: 100 });
+                expect(checked.ruleCoverage.byDomain).toMatchObject({ medicalDevice: 53, modelling: 100 });
             } finally {
                 rmSync(root, { recursive: true, force: true });
             }

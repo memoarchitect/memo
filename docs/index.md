@@ -4,7 +4,7 @@
 
 # MEMO
 
-**The shared, open engineering ontology for regulated medical devices.**
+**The open System-as-Code engineering ontology for regulated medical devices.**
 
 A typed, architecture-centric SysML v2 library covering clinical use, functions,
 subsystems, software, hardware, requirements, ISO 14971 risk, IEC 62304 SOUP,

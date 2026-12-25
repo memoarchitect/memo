@@ -1,11 +1,11 @@
 {
   "project": "sysml-diagram-samples",
   "totals": {
-    "files": 33,
-    "elements": 513,
+    "files": 35,
+    "elements": 556,
     "definitions": 52,
-    "relationships": 494,
-    "packages": 36,
+    "relationships": 525,
+    "packages": 38,
     "parseErrors": 0,
     "builderFindings": 0
   },
@@ -51,6 +51,28 @@
         "composes": 8,
         "flow": 2,
         "succession": 10
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/samples/behavior_tree_view.sysml": {
+      "elements": 17,
+      "definitions": 0,
+      "kinds": {
+        "BehaviorTree": 2,
+        "BehaviorTreeActionNode": 4,
+        "BehaviorTreeConditionNode": 1,
+        "BehaviorTreeControlNode": 3,
+        "BehaviorTreeDecoratorNode": 2,
+        "BehaviorTreeSubTree": 1,
+        "LogicalComponent": 1,
+        "SystemFunction": 3
+      },
+      "relationships": 16,
+      "relationshipTypes": {
+        "composes": 13,
+        "invokesFunction": 3
       },
       "packages": 1,
       "parseErrors": 0,
@@ -135,7 +157,7 @@
       "elements": 8,
       "definitions": 0,
       "kinds": {
-        "MemoPort": 2,
+        "LogicalPort": 2,
         "OperationalEntity": 2,
         "UseContext": 1,
         "User": 3
@@ -228,6 +250,29 @@
         "bind": 5,
         "composes": 7,
         "flow": 7
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/catalog/samples/nested_system_view.sysml": {
+      "elements": 19,
+      "definitions": 0,
+      "kinds": {
+        "HardwareSubsystem": 1,
+        "HardwareSystem": 1,
+        "LogicalComponent": 4,
+        "LogicalPort": 6,
+        "PhysicalComponent": 3,
+        "SoftwareModule": 2,
+        "SoftwareSystem": 1,
+        "System": 1
+      },
+      "relationships": 15,
+      "relationshipTypes": {
+        "composes": 10,
+        "interface": 3,
+        "realizedBy": 2
       },
       "packages": 1,
       "parseErrors": 0,
@@ -595,12 +640,13 @@
       "builderFindings": 0
     },
     "model/catalog/viewpoints/shared/views/diagram_samples.sysml": {
-      "elements": 58,
+      "elements": 65,
       "definitions": 0,
       "kinds": {
         "MemoActionFlowView": 7,
         "MemoActivityView": 1,
         "MemoAllocationView": 1,
+        "MemoBehaviorTreeView": 2,
         "MemoBlockDefinitionView": 4,
         "MemoBrowserView": 2,
         "MemoContainmentView": 1,
@@ -611,8 +657,9 @@
         "MemoFunctionalTreeView": 1,
         "MemoGeneralView": 1,
         "MemoGridView": 1,
-        "MemoInternalBlockView": 12,
+        "MemoInternalBlockView": 15,
         "MemoMatrixGroup": 1,
+        "MemoNestedSystemView": 2,
         "MemoOperationalFlowView": 1,
         "MemoPackageView": 1,
         "MemoParametricView": 1,

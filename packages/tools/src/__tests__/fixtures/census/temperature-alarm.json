@@ -2,7 +2,7 @@
   "project": "temperature-alarm",
   "totals": {
     "files": 4,
-    "elements": 27,
+    "elements": 28,
     "definitions": 1,
     "relationships": 23,
     "packages": 4,
@@ -11,7 +11,7 @@
   },
   "files": {
     "model/catalog/temperature_alarm.sysml": {
-      "elements": 25,
+      "elements": 26,
       "definitions": 1,
       "kinds": {
         "Harm": 1,
@@ -26,6 +26,7 @@
         "RiskControlMeasure": 1,
         "System": 1,
         "SystemFunction": 1,
+        "TemperatureAlarmSystem": 1,
         "UIAction": 1,
         "UIElement": 1,
         "UseError": 1,

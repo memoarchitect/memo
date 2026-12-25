@@ -2,7 +2,7 @@
   "project": "ivd-laboratory-system",
   "totals": {
     "files": 4,
-    "elements": 12,
+    "elements": 13,
     "definitions": 1,
     "relationships": 2,
     "packages": 4,
@@ -11,10 +11,11 @@
   },
   "files": {
     "model/catalog/ivd_laboratory_system.sysml": {
-      "elements": 10,
+      "elements": 11,
       "definitions": 1,
       "kinds": {
         "FluidicComponent": 2,
+        "IvdLaboratorySystem": 1,
         "LogicalExchangeItem": 1,
         "OperativeAction": 1,
         "OpticalComponent": 1,

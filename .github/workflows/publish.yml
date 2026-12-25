@@ -33,6 +33,7 @@ env:
   MEMO_TOOLCHAIN_COMPILER: sysml-toolkit
   MEMO_VALIDATOR: sysml-toolkit
   SYSML_TOOLKIT_VERSION: 0.14.0
+  SYSAND_VERSION: 0.0.9
 
 jobs:
   ci:
@@ -115,6 +116,18 @@ jobs:
             node -e 'const fs=require("fs");const p="packages/tools/package.json";const j=JSON.parse(fs.readFileSync(p,"utf8"));j.dependencies["@memoarchitect/ontology"]=j.version;fs.writeFileSync(p,JSON.stringify(j,null,2)+"\n");'
             (cd packages/tools && npm publish --access public $tag)
           fi
+      - name: Build Sysand .kpar archives
+        run: |
+          python3 -m venv "$RUNNER_TEMP/sysand-venv"
+          "$RUNNER_TEMP/sysand-venv/bin/pip" install --quiet "sysand==$SYSAND_VERSION"
+          export PATH="$RUNNER_TEMP/sysand-venv/bin:$PATH"
+          sysand --version
+          mkdir -p "$RUNNER_TEMP/sysml-wasm"
+          curl -fsSL "https://github.com/Open-MBEE/sysml-toolkit/releases/download/v$SYSML_TOOLKIT_VERSION/sysml-wasm-$SYSML_TOOLKIT_VERSION.tgz" | tar -xz -C "$RUNNER_TEMP/sysml-wasm"
+          export MEMO_SYSML_TOOLKIT_WASM="$RUNNER_TEMP/sysml-wasm/package"
+          pnpm run tools:build
+          export MEMO_CLI="node $PWD/packages/tools/lib/bin/memo.js"
+          node scripts/build-kpar.mjs
       - name: Create git tag and GitHub Release if missing
         env:
           GH_TOKEN: ${{ github.token }}
@@ -130,7 +143,8 @@ jobs:
             git push origin "refs/tags/$tag"
           fi
           if gh release view "$tag" >/dev/null 2>&1; then
-            echo "GitHub Release $tag already exists; skipping."
+            echo "GitHub Release $tag already exists; uploading any missing .kpar assets."
+            gh release upload "$tag" output/kpar/*/*.kpar --clobber
           else
             notes_args=(--generate-notes)
             if [ -f "docs/release-notes/$version.md" ]; then
@@ -138,5 +152,5 @@ jobs:
             fi
             prerelease_args=()
             case "$version" in *-*) prerelease_args=(--prerelease) ;; esac
-            gh release create "$tag" --title "$tag" "${notes_args[@]}" "${prerelease_args[@]}"
+            gh release create "$tag" --title "$tag" "${notes_args[@]}" "${prerelease_args[@]}" output/kpar/*/*.kpar
           fi

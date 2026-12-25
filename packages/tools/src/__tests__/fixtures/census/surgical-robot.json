@@ -2,7 +2,7 @@
   "project": "surgical-robot",
   "totals": {
     "files": 4,
-    "elements": 11,
+    "elements": 12,
     "definitions": 1,
     "relationships": 3,
     "packages": 4,
@@ -11,7 +11,7 @@
   },
   "files": {
     "model/catalog/surgical_robot.sysml": {
-      "elements": 9,
+      "elements": 10,
       "definitions": 1,
       "kinds": {
         "Actuator": 1,
@@ -19,6 +19,7 @@
         "MechanicalPart": 1,
         "OperatorInterfaceElement": 1,
         "PhysicalPort": 2,
+        "SurgicalRobotSystem": 1,
         "System": 1
       },
       "relationships": 3,

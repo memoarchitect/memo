@@ -2,7 +2,7 @@
   "project": "manual-surgical-instrument",
   "totals": {
     "files": 4,
-    "elements": 7,
+    "elements": 8,
     "definitions": 1,
     "relationships": 4,
     "packages": 4,
@@ -11,9 +11,10 @@
   },
   "files": {
     "model/catalog/manual_surgical_instrument.sysml": {
-      "elements": 5,
+      "elements": 6,
       "definitions": 1,
       "kinds": {
+        "ManualSurgicalInstrumentSystem": 1,
         "MechanicalPart": 2,
         "OperativeAction": 1,
         "PhysicalAssembly": 1,

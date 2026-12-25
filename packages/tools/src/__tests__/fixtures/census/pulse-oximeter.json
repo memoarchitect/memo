@@ -1,0 +1,55 @@
+{
+  "project": "pulse-oximeter",
+  "totals": {
+    "files": 2,
+    "elements": 15,
+    "definitions": 1,
+    "relationships": 13,
+    "packages": 2,
+    "parseErrors": 0,
+    "builderFindings": 0
+  },
+  "files": {
+    "model/methodology/project.sysml": {
+      "elements": 0,
+      "definitions": 0,
+      "kinds": {},
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/pulse_oximeter.sysml": {
+      "elements": 15,
+      "definitions": 1,
+      "kinds": {
+        "HardwareAssembly": 2,
+        "Hazard": 1,
+        "Need": 1,
+        "PulseOximeterSystem": 1,
+        "Requirement": 1,
+        "RiskControlMeasure": 1,
+        "System": 1,
+        "SystemFunction": 2,
+        "TestRun": 1,
+        "TestScenario": 2,
+        "TestWorkflow": 1,
+        "VerificationCase": 1
+      },
+      "relationships": 13,
+      "relationshipTypes": {
+        "composes": 4,
+        "derivesFrom": 1,
+        "exercisesFunction": 1,
+        "performs": 2,
+        "producesEvidence": 1,
+        "satisfiedBy": 1,
+        "verifiedBy": 3
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    }
+  }
+}
