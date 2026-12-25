@@ -32,6 +32,7 @@ theme:
     # groups as flat bold headers. Without it the groups collapse and expand,
     # which is what lets Tutorials, Reference, and Case Studies nest.
     - navigation.tabs
+    - navigation.tabs.sticky
     - navigation.indexes
     - navigation.top
     - toc.follow
