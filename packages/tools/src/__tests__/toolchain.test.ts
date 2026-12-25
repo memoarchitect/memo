@@ -37,7 +37,7 @@ describe('role resolution', () => {
         const registry = createDefaultRegistry();
         const effective = resolveToolchain(config(), registry);
         const chosen = defaultCompiler(undefined, registry);
-        expect(['syside', 'sysml-toolkit', 'opensysml']).toContain(chosen);
+        expect(['syside', 'sysml-toolkit']).toContain(chosen);
         expect(effective.selections).toEqual([
             { role: 'validator', provider: chosen, source: 'default' },
             { role: 'lowering', provider: chosen, source: 'default' },
@@ -55,26 +55,25 @@ describe('role resolution', () => {
         }) as unknown as ValidatorDescriptor & LoweringDescriptor;
         const installed = (pro: boolean, toolkit: boolean) => new ProviderRegistry()
             .register(stub('sysml-toolkit', 'validator', toolkit)).register(stub('sysml-toolkit', 'lowering', toolkit))
-            .register(stub('syside', 'validator', pro)).register(stub('syside', 'lowering', pro))
-            .register(stub('opensysml', 'validator', false)).register(stub('opensysml', 'lowering', false));
+            .register(stub('syside', 'validator', pro)).register(stub('syside', 'lowering', pro));
         expect(resolveToolchain(config(), installed(true, true)).lowering).toBe('sysml-toolkit');
         expect(resolveToolchain(config(), installed(true, false)).lowering).toBe('syside');
         expect(resolveToolchain(config(), installed(false, true)).lowering).toBe('sysml-toolkit');
-        expect(resolveToolchain(config(), installed(false, false)).lowering).toBe('opensysml');
-        // OpenSysML is the last resort, so it is never asked whether it is there.
-        expect(probed.some(p => p.startsWith('opensysml'))).toBe(false);
+        expect(resolveToolchain(config(), installed(false, false)).lowering).toBe('syside');
+        // SysIDE is the last fallback in DEFAULT_COMPILERS, so it is never probed when sysml-toolkit is unavailable.
+        expect(probed.some(p => p.startsWith('syside'))).toBe(false);
     });
 
     it('lets a project, or a user, name another compiler over the default', () => {
         const registry = createDefaultRegistry();
-        expect(resolveToolchain(config({ compiler: 'opensysml' }), registry).lowering).toBe('opensysml');
+        expect(resolveToolchain(config({ compiler: 'sysml-toolkit' }), registry).lowering).toBe('sysml-toolkit');
         expect(resolveToolchain(config({ compiler: 'syside' }), registry).validator).toBe('syside');
     });
 
     it('names each compiler as a panel shows it', () => {
         const leaf = createDefaultRegistry().schema().find(l => l.path === 'compiler');
-        expect(leaf?.values).toEqual(['syside', 'opensysml', 'sysml-toolkit']);
-        expect(leaf?.valueLabels).toEqual({ syside: 'SysIDE Pro', opensysml: 'OpenSysML', 'sysml-toolkit': 'sysml-toolkit' });
+        expect(leaf?.values).toEqual(['syside', 'sysml-toolkit']);
+        expect(leaf?.valueLabels).toEqual({ syside: 'SysIDE Pro', 'sysml-toolkit': 'sysml-toolkit' });
     });
 
     it('reads toolchain.compiler as the stage 1 compiler: validator and lowering together', () => {
@@ -112,9 +111,9 @@ describe('role resolution', () => {
     it('lets an explicit role key win over toolchain.compiler', () => {
         const registry = createDefaultRegistry();
         const effective = resolveToolchain(
-            config({ compiler: 'syside', lowering: 'opensysml' }), registry);
+            config({ compiler: 'syside', lowering: 'sysml-toolkit' }), registry);
         expect(effective.validator).toBe('syside');
-        expect(effective.lowering).toBe('opensysml');
+        expect(effective.lowering).toBe('sysml-toolkit');
         expect(effective.selections.find(s => s.role === 'lowering')?.source).toBe('settings');
         expect(effective.selections.find(s => s.role === 'validator')?.source).toBe('compiler');
     });
@@ -123,8 +122,8 @@ describe('role resolution', () => {
         const registry = createDefaultRegistry();
         expect(compileServesValidator(config({ compiler: 'syside' }), registry)).toBe(true);
         // Two providers: the validator's verdict is its own, not stage 1's.
-        expect(compileServesValidator(config({ compiler: 'syside', lowering: 'opensysml' }), registry)).toBe(false);
-        expect(compileServesValidator(config({ validator: 'opensysml', lowering: 'syside' }), registry)).toBe(false);
+        expect(compileServesValidator(config({ compiler: 'syside', lowering: 'sysml-toolkit' }), registry)).toBe(false);
+        expect(compileServesValidator(config({ validator: 'sysml-toolkit', lowering: 'syside' }), registry)).toBe(false);
     });
 
     it('runs the SysIDE CLI after all when a setting only it reads is in effect', () => {

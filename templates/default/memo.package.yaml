@@ -11,7 +11,7 @@ entrypoint: model/methodology/project.sysml
 include: [model]
 version: 0.1.0
 description: MEMO architecture and assurance model
-# The SysML compiler every MEMO command uses (internal, syside or opensysml), and
+# The SysML compiler every MEMO command uses (sysml-toolkit or syside), and
 # the packager `memo-architect pack` uses (internal or sysand).
 # Required; MEMO chooses none for a project that does not.
 toolchain:

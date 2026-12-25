@@ -1,12 +1,11 @@
 # Choose a compiler
 
-MEMO Tools and MEMO Architect use an external SysML v2 compiler to check a model and to read it. They support three compilers. The model files are the same for each of them.
+MEMO Tools and MEMO Architect use an external SysML v2 compiler to check a model and to read it. They support two compilers. The model files are the same for each of them.
 
 | Compiler | Setting | Licence | Installation | Runs as |
 | --- | --- | --- | --- | --- |
 | [SysML Toolkit](https://github.com/Open-MBEE/sysml-toolkit) | `sysml-toolkit` | Open source | Separate | WebAssembly inside Node.js |
 | [SysIDE Pro](https://sensmetry.com/syside/) | `syside` | Commercial | Separate | The `syside` command and its Python package |
-| [OpenSysML](https://github.com/Open-MBEE/OpenSysML) | `opensysml` | Open source | With MEMO Tools | A local service that MEMO starts |
 
 To write the model in an editor, use any SysML v2 environment. That choice is independent of the compiler named here.
 
@@ -16,9 +15,6 @@ When no setting names a compiler, MEMO uses the first one that it finds in this 
 
 1. SysML Toolkit
 2. SysIDE Pro
-3. OpenSysML
-
-OpenSysML is installed with MEMO Tools, so a new installation can compile a model without more setup.
 
 For a project that several people use, name the compiler in the project. Then every person and every automated check uses the same one.
 
@@ -122,22 +118,10 @@ toolchain:
     diagnose: project      # all, project, external or none
 ```
 
-## Install OpenSysML
-
-OpenSysML is installed with `@memoarchitect/tools`. npm also installs the package that holds the service for your operating system and processor. MEMO starts the service when it needs it.
-
-These settings are for an unusual installation:
-
-| Setting | Variable | Value |
-| --- | --- | --- |
-| `opensysml.binary` | `OPENSYSML_BINARY` | The service executable to start |
-| `opensysml.service` | `OPENSYSML_SERVICE` | The address of a service that is already running |
-
 ## If the compiler is not found
 
 | Symptom | Check |
 | --- | --- |
 | `sysml-toolkit` is unavailable | `@sysml/wasm` is in the project's `node_modules`, or the setting names the extracted `package` directory. |
 | `syside` is unavailable | `syside version` runs in the same shell, and MEMO finds a Python that can import `syside`. |
-| `opensysml` is unavailable | Run `npm install` again without omitting optional dependencies. The service for your computer is one of them. |
 | MEMO uses a compiler you did not expect | `memo-architect config get` shows which layer decided. |

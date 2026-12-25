@@ -9,32 +9,29 @@ stages:
 # portability gate is reproducible.
 variables:
   SYSAND_VERSION: "0.0.9"
-  # GitLab runs OpenSysML only: SysIDE needs a licence this runner does not have.
-  MEMO_TOOLCHAIN_COMPILER: opensysml
-  MEMO_TEST_COMPILER: opensysml
-  MEMO_VALIDATOR: opensysml
+  SYSML_TOOLKIT_VERSION: "0.14.0"
+  # GitLab runs sysml-toolkit: SysIDE needs a licence this runner does not have.
+  MEMO_TOOLCHAIN_COMPILER: sysml-toolkit
+  MEMO_TEST_COMPILER: sysml-toolkit
+  MEMO_VALIDATOR: sysml-toolkit
 
-# The build and publish jobs need three things: sysand (PyPI), Node, and the memo-tools CLI that
-# `build-kpar.mjs` runs `toolchain check` through. `node:26` (bookworm) carries Node and Python; sysand goes in
-# a venv because bookworm's pip refuses a system-wide install. memo-tools is cloned and built as in the `test`
-# job, and found through MEMO_CLI and OPENSYSML_BINARY.
+# The build and publish jobs need three things: sysand (PyPI), Node, and the @memoarchitect/tools CLI
+# (in packages/tools/) that `build-kpar.mjs` runs `toolchain check` through. `node:26` (bookworm)
+# carries Node and Python; sysand goes in a venv because bookworm's pip refuses a system-wide install.
 .kpar_setup: &kpar_setup
   image: node:26
   before_script:
-    - apt-get update && apt-get install -y --no-install-recommends python3-venv git >/dev/null
+    - apt-get update && apt-get install -y --no-install-recommends python3-venv git curl >/dev/null
     - python3 -m venv /tmp/sysand-venv
     - /tmp/sysand-venv/bin/pip install --quiet "sysand==${SYSAND_VERSION}"
     - export PATH="/tmp/sysand-venv/bin:$PATH"
     - sysand --version
+    - mkdir -p /tmp/sysml-wasm
+    - curl -fsSL "https://github.com/Open-MBEE/sysml-toolkit/releases/download/v${SYSML_TOOLKIT_VERSION}/sysml-wasm-${SYSML_TOOLKIT_VERSION}.tgz" | tar -xz -C /tmp/sysml-wasm
+    - export MEMO_SYSML_TOOLKIT_WASM="/tmp/sysml-wasm/package"
     - npm install --global pnpm@9.15.0
-    - git clone --depth 1 https://github.com/memoarchitect/memo-tools.git /tmp/memo-tools
-    - rm -rf /tmp/memo-tools/memo
-    - ln -s "$CI_PROJECT_DIR" /tmp/memo-tools/memo
-    - cd /tmp/memo-tools && pnpm install --frozen-lockfile && pnpm run build
-    - export MEMO_CLI="node /tmp/memo-tools/packages/tools/lib/bin/memo.js"
-    - export OPENSYSML_BINARY="$(find /tmp/memo-tools/node_modules/.pnpm -path '*opensysml-sysml-grpc-linux-*/bin/sysml-grpc' | head -1)"
-    - test -x "$OPENSYSML_BINARY" || { echo "sysml-grpc for this platform was not installed"; exit 1; }
-    - cd "$CI_PROJECT_DIR"
+    - pnpm install --no-frozen-lockfile && pnpm run tools:build
+    - export MEMO_CLI="node ${CI_PROJECT_DIR}/packages/tools/lib/bin/memo.js"
 
 # ── Portability gate ─────────────────────────────────────────────────────────
 # Proves the constraint-bearing ontology parses in an external SysML v2 tool.
@@ -60,15 +57,13 @@ test:
   stage: test
   image: node:26-bookworm-slim
   before_script:
-    - apt-get update && apt-get install -y --no-install-recommends git >/dev/null
+    - apt-get update && apt-get install -y --no-install-recommends git curl ca-certificates >/dev/null
+    - mkdir -p /tmp/sysml-wasm
+    - curl -fsSL "https://github.com/Open-MBEE/sysml-toolkit/releases/download/v${SYSML_TOOLKIT_VERSION}/sysml-wasm-${SYSML_TOOLKIT_VERSION}.tgz" | tar -xz -C /tmp/sysml-wasm
+    - export MEMO_SYSML_TOOLKIT_WASM="/tmp/sysml-wasm/package"
     - npm install --global pnpm@9.15.0
-    - git clone --depth 1 https://github.com/memoarchitect/memo-tools.git /tmp/memo-tools
-    - rm -rf /tmp/memo-tools/memo
-    - ln -s "$CI_PROJECT_DIR" /tmp/memo-tools/memo
-    - cd /tmp/memo-tools && pnpm install --frozen-lockfile
-    - pnpm run build
-    - export OPENSYSML_BINARY="$(find "/tmp/memo-tools/node_modules/.pnpm" -path '*opensysml-sysml-grpc-linux-*/bin/sysml-grpc' | head -1)"
-    - test -x "$OPENSYSML_BINARY" || { echo "sysml-grpc for this platform was not installed"; exit 1; }
+    - pnpm install --no-frozen-lockfile
+    - pnpm run tools:build
   script:
     - cd "$CI_PROJECT_DIR"
     - pnpm run version:check
@@ -76,8 +71,8 @@ test:
     - npm pack --dry-run
     - cp -R templates/default .phase1-template
     - grep -rl '{{name}}' .phase1-template | xargs sed -i 's/{{name}}/phase1-template/g'
-    - node /tmp/memo-tools/packages/tools/lib/bin/memo.js validate .phase1-template
-    - node /tmp/memo-tools/packages/tools/lib/bin/memo.js validate examples/surgical-robot
+    - node packages/tools/lib/bin/memo.js validate .phase1-template
+    - node packages/tools/lib/bin/memo.js validate examples/surgical-robot
   after_script:
     - rm -rf "$CI_PROJECT_DIR/.phase1-template"
 

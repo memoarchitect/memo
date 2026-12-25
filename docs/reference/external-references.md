@@ -16,13 +16,12 @@ A listing here is an acknowledgement. It does not mean that the publisher endors
 
 ## Compilers and packaging
 
-MEMO Tools and MEMO Architect compile a model with one of three compilers. [Choose a compiler](../how-to/install/compilers.md) explains how to install and select each one.
+MEMO Tools and MEMO Architect compile a model with one of two compilers. [Choose a compiler](../how-to/install/compilers.md) explains how to install and select each one.
 
 | Reference | How MEMO uses it |
 | --- | --- |
-| [SysIDE Pro](https://sensmetry.com/syside/) | Supported compiler, `syside`. It is commercial and is installed separately. |
-| [OpenSysML](https://github.com/Open-MBEE/OpenSysML) | Supported compiler, `opensysml`. It is open source and is installed with MEMO Tools. |
 | [SysML Toolkit](https://github.com/Open-MBEE/sysml-toolkit) | Supported compiler, `sysml-toolkit`. It is open source and is installed separately. MEMO's continuous integration uses it. |
+| [SysIDE Pro](https://sensmetry.com/syside/) | Supported compiler, `syside`. It is commercial and is installed separately. |
 | [Sysand](https://docs.sysand.org/) | Builds the `.kpar` archives and exchanges model packages. |
 
 ## Architecture methods

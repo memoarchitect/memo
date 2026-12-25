@@ -14,8 +14,6 @@ export default defineConfig({
         include: ['src/**/*.{test,spec}.{ts,tsx}'],
         exclude: [
             'lib/**', 'node_modules/**',
-            // Shared tests can use OpenSysML, but its dedicated suites stay disabled.
-            '**/opensysml-*.test.ts',
             ...(compiler === 'syside' ? [] : ['**/syside-*.test.ts', '**/stage1-cache.test.ts']),
         ],
         globalSetup: ['./vitest.global-setup.ts'],
