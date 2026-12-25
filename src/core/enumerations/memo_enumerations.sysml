@@ -208,6 +208,21 @@ package memo_core_enumerations {
         enum system;
         enum systemWithAccessories;
     }
+    enum def TestCategoryKind {
+        enum software;
+        enum hardware;
+        enum firmware;
+        enum system;
+        enum systemOfSystems;
+        enum mechanical;
+        enum electrical;
+        enum cybersecurity;
+        enum usability;
+        enum performance;
+        enum reliability;
+        enum regulatoryCompliance;
+        enum other;
+    }
     enum def TestEnvironmentKind {
         enum bench;
         enum inSilico;

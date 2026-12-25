@@ -32,6 +32,7 @@ package memo_assurance_verification_validation {
         attribute methodKind : MemoVerificationMethodKind;
         attribute acceptanceCriteria : String;
         // The protocol: what is tested and how, before any run. A run records what happened (TestRun).
+        attribute testCategory : TestCategoryKind[0..1];
         attribute testLevel : TestLevelKind[0..1];
         attribute testEnvironment : TestEnvironmentKind[0..1];
         attribute sampleSize : Integer[0..1];
@@ -75,6 +76,7 @@ package memo_assurance_verification_validation {
     // may contain nested TestWorkflow modules and owns TestScenario paths (nominal and alternate).
     part def TestWorkflow specializes Workflow {
         @MemoIdentity { :>> label = "Test workflow"; }
+        attribute testCategory : TestCategoryKind[0..1];
         attribute testLevel : TestLevelKind[0..1];
         attribute testEnvironment : TestEnvironmentKind[0..1];
         attribute automated : Boolean default false;
@@ -85,6 +87,8 @@ package memo_assurance_verification_validation {
     // enabling transitive Test -> Function -> Requirement traceability.
     action def TestScenario specializes Scenario {
         @MemoIdentity { :>> label = "Test scenario"; }
+        attribute testCategory : TestCategoryKind[0..1];
+        attribute testLevel : TestLevelKind[0..1];
         attribute automated : Boolean default false;
         attribute verificationEnvironment : String[0..1];
         attribute stimulusSummary : String[0..1];
@@ -119,6 +123,8 @@ package memo_assurance_verification_validation {
     }
     verification def ValidationCase :> MemoVerificationCase {
         @MemoIdentity { :>> label = "Validation case"; }
+        attribute testCategory : TestCategoryKind[0..1];
+        attribute testLevel : TestLevelKind[0..1];
         attribute validationMethod : ValidationMethodKind;
         attribute userParticipation : String;
         attribute acceptanceCriteria : String;
