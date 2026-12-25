@@ -54,6 +54,7 @@ package memo_rules_closure {
         attribute severity = RuleSeverityKind::error;
         attribute rationaleText = "Risk controls shall be verified per ISO 14971 clause 7.2.";
         attribute predicateExpression = "verifiedBy->size() >= 1";
+        attribute fix = RuleFixKind::createAndLink;
         constraint { true }
     }
     #EnforcesClause dependency from RiskControlVerificationRule to iso14971::iso14971Clause7::iso14971Clause7_2;
@@ -68,6 +69,7 @@ package memo_rules_closure {
         attribute severity = RuleSeverityKind::warning;
         attribute rationaleText = "Pre-mitigation risk must be assessed against a risk acceptability matrix.";
         attribute predicateExpression = "assessedAgainst->size() >= 1";
+        attribute fix = RuleFixKind::createAndLink;
         constraint { true }
     }
     #EnforcesClause dependency from InitialRiskMatrixRule to iso14971::iso14971Clause6;
