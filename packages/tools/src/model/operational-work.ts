@@ -2,7 +2,7 @@ import type { MemoModelDTO } from './semantic.js';
 import { indexKinds, kindConformsTo, type KindDefinitionDTO } from './relationship-legality.js';
 export type OperationalWorkLevel = 'clinical' | 'operational';
 export interface OperationalWriteContext {
-    operation: 'context' | 'use-case' | 'workflow' | 'scenario' | 'step' | 'reuse-step' | 'sequence' | 'include' | 'link-workflow' | 'refine' | 'realize-flow' | 'perform-function' | 'performer' | 'fields' | 'actor' | 'unlink' | 'resource' | 'uses';
+    operation: 'context' | 'use-case' | 'workflow' | 'scenario' | 'step' | 'reuse-step' | 'sequence' | 'include' | 'link-workflow' | 'refine' | 'realize-flow' | 'perform-function' | 'performer' | 'fields' | 'actor' | 'unlink' | 'resource' | 'uses' | 'flow';
     level: OperationalWorkLevel;
     workspace?: string | null;
     homeId?: string;
@@ -14,6 +14,8 @@ export interface OperationalWriteContext {
     sourceId?: string;
     targetId?: string;
     performerId?: string;
+    /** For `flow`: optional item definition or data item transported between two operational steps. */
+    itemId?: string;
     scenarioKind?: 'nominal' | 'alternate';
     fields?: Record<string, string>;
     /** For `resource`: the kind to create, one of `usableKinds`. A plain workflow resource when it is not given. */
