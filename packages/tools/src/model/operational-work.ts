@@ -66,6 +66,22 @@ export function operationalWorkLevel(model: MemoModelDTO, id: string): Operation
         const element: MemoModelDTO['elements'][string] | undefined = model.elements[at];
         at = element?.owner ?? element?.parentAction;
     }
+    // A package-level activity declared outside any workflow still has an operational level
+    // when authored facts place it: performing a system function (or performed by a system)
+    // puts it at the operational level; being refined by an operational step puts it at clinical.
+    if (operationalConforms(model, id, 'OperationalActivity') || operationalConforms(model, id, 'ScenarioStep')) {
+        const performsSystemFn = model.relationships.some(edge =>
+            edge.type === 'performs' && edge.sourceId === id && operationalConforms(model, edge.targetId, 'MemoFunction'));
+        if (performsSystemFn) return 'operational';
+        const performedBySystem = model.relationships.some(edge =>
+            edge.type === 'performs' && edge.targetId === id
+            && (operationalConforms(model, edge.sourceId, 'System') || operationalConforms(model, edge.sourceId, 'SystemOfSystems')));
+        if (performedBySystem) return 'operational';
+        const refinedByOperational = model.relationships.some(edge =>
+            (edge.type === 'refines' || edge.type === 'realizes') && edge.targetId === id
+            && model.operationalLevels?.[edge.sourceId] === 'operational');
+        if (refinedByOperational) return 'clinical';
+    }
     return undefined;
 }
 export function operationalCatalog(model: MemoModelDTO, kind: string, workspace: string | null = null) {

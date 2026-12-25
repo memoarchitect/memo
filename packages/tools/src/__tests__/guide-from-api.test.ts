@@ -41,6 +41,17 @@ describe.runIf(compilerConfigured && examplesPresent)('the steps of a method, fr
             const architecturalKinds = registry.filter(kind => ['architecture', 'assurance'].includes(kind.namespace?.[0] ?? '') && !['enum def', 'attribute def', 'metadata def'].includes(kind.construct));
             expect(architecturalKinds.length).toBeGreaterThan(100);
             expect(architecturalKinds.filter(kind => !mapped.some(base => kindConformsTo(kind.name, base, hierarchy))).map(kind => kind.name)).toEqual([]);
+            // Full ontology accounting: every registered kind across all namespaces is accounted for as either
+            // mapped to a guided layer row, a value/property/view/rule/metadata type, or declared method/core/compliance/artifact/extension infrastructure.
+            const VALUE_OR_META_CONSTRUCTS = new Set(['enum def', 'attribute def', 'metadata def', 'calc def', 'constraint def', 'view def', 'viewpoint def', 'rendering def']);
+            const INFRASTRUCTURE_NAMESPACES = new Set(['core', 'methodology', 'compliance', 'rules', 'viewpoints', 'artifacts', 'artifact', 'extensions', 'middleware', 'dimensions', 'stdlib']);
+            const unaccounted = registry.filter(kind => {
+                if (mapped.some(base => kindConformsTo(kind.name, base, hierarchy))) return false;
+                if (VALUE_OR_META_CONSTRUCTS.has(kind.construct)) return false;
+                if (INFRASTRUCTURE_NAMESPACES.has(kind.namespace?.[0] ?? '')) return false;
+                return true;
+            });
+            expect(unaccounted.map(kind => `${kind.namespace?.join('/') ?? 'root'}:${kind.name}`)).toEqual([]);
             expect(layers.find(l => l.name === 'layerFunctional')!.elementKinds).toEqual(expect.arrayContaining(['MemoFunction', 'ComponentFunction', 'FunctionalFlow']));
             expect(layers.find(l => l.name === 'layerFunctional')).toMatchObject({ workbench: 'functional', tasks: [
                 { kind: 'decomposition', primary: true, subjectKind: 'SystemFunction', allocationKinds: ['System', 'SystemOfSystems', 'LogicalComponent'] },
