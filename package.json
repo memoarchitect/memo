@@ -1,6 +1,6 @@
 {
   "name": "@memoarchitect/ontology",
-  "version": "0.30.2",
+  "version": "1.0.0",
   "packageManager": "pnpm@9.15.0",
   "description": "SysML v2 ontology, rules, viewpoints, and templates for medical device systems engineering",
   "scripts": {

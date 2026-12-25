@@ -12,7 +12,7 @@ The command below pins the verified npm release. For changes marked as developme
 ## 1. Add the dependency
 
 ```bash
-npm install --save-exact @memoarchitect/ontology@0.30.2
+npm install --save-exact @memoarchitect/ontology@1.0.0
 ```
 
 For pnpm, use `pnpm add`.
@@ -56,7 +56,7 @@ The path must point to the package's `src/` directory.
 1. Pin the ontology version in `package.json`.
 2. Commit the package-manager lock file.
 
-Until 1.0, an unpinned dependency can receive namespace or API changes.
+From 1.0 onward, minor and patch 1.x releases stay backward-compatible; see [What stays the same in 1.x](../../reference/stability.md).
 
 ## Next
 
