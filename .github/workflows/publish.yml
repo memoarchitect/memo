@@ -33,7 +33,7 @@ env:
   MEMO_TOOLCHAIN_COMPILER: sysml-toolkit
   MEMO_VALIDATOR: sysml-toolkit
   SYSML_TOOLKIT_VERSION: 0.14.0
-  SYSAND_VERSION: 0.0.9
+  SYSAND_VERSION: 0.1.7
 
 jobs:
   ci:
@@ -154,3 +154,11 @@ jobs:
             case "$version" in *-*) prerelease_args=(--prerelease) ;; esac
             gh release create "$tag" --title "$tag" "${notes_args[@]}" "${prerelease_args[@]}" output/kpar/*/*.kpar
           fi
+      - name: Publish .kpar archives to sysand.com (Trusted Publishing)
+        if: vars.SYSAND_PUBLISH == 'true'
+        run: |
+          export PATH="$RUNNER_TEMP/sysand-venv/bin:$PATH"
+          for kpar in output/kpar/memo-*/*.kpar; do
+            echo "Publishing $(basename "$kpar") to https://sysand.com..."
+            sysand publish --index https://sysand.com --trusted-publishing auto "$kpar"
+          done
