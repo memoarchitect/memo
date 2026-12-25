@@ -13,9 +13,9 @@ requirements, risks and verification records.
 
 </div>
 
-!!! note "These pages describe the next release"
-    The published 0.30 packages differ in some names, including the deployment relationships.
-    [Next release](release-notes/next.md) says what changes and how to update a model.
+!!! note "Coming from 0.30 or earlier?"
+    Some names changed in 1.0, including the deployment relationships.
+    [Move a model to MEMO 1.0](reference/migration-1.0.md) gives the steps.
 
 ## Start here
 
@@ -57,9 +57,9 @@ Install MEMO and build your first model.
 
 </div>
 
-!!! warning "Experimental before 1.0"
-    Use a [tagged release](https://github.com/memoarchitect/memo/releases) or an exact npm version for reproducible project work.
-    Until version 1.0, the ontology and its public API are experimental.
+!!! note "Stable from 1.0"
+    A model that works with 1.0 works with every later 1.x release. [What stays the same in 1.x](reference/stability.md) says what is covered and which parts are still a draft.
+    Use an exact npm version or a [tagged release](https://github.com/memoarchitect/memo/tags) for reproducible project work.
 
 ## Project links
 

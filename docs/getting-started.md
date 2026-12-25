@@ -7,9 +7,7 @@ Start by making one small model compile. You can read the ontology explanations 
 3. Use your SysML environment to compile it and follow its references.
 4. Open a [layer guide](ontology/index.md) when choosing another element. Each guide has a type map, a definition table and usage explanations.
 
-This site's reference describes the 0.26.1 release. The setup page identifies the version used by its tutorial.
-
-For an existing model, follow [Move a model to MEMO 0.26](reference/migration-0.26.md) before changing dependencies.
+For an existing model, follow [Move a model to MEMO 1.0](reference/migration-1.0.md) before changing dependencies.
 
 ## Find the next task
 

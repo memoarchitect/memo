@@ -59,7 +59,7 @@ The table below uses the names from version 0.26. When migrating to the [current
 | Where does runtime software execute? | `DeployedOn`, runtime environments and processing nodes |
 | What physically hosts a node? | `HostedBy` |
 
-The next release renames these relations: `BuildsInto` becomes `PackagedIn`, `DeployedOn` becomes `RunsOn`, and `DeploysTo` becomes `DeployedOn`. It also replaces `HostedBy` with containment. This page uses the 0.26 names. See [Deployment relations renamed](../release-notes/next.md#deployment-relations-renamed) and [Containment replaces HostedBy](../release-notes/next.md#containment-replaces-hostedby).
+Version 1.0 renames these relations: `BuildsInto` becomes `PackagedIn`, `DeployedOn` becomes `RunsOn`, and `DeploysTo` becomes `DeployedOn`. It also replaces `HostedBy` with containment. This page uses the 0.26 names. See [Deployment relations renamed](../release-notes/1.0.0.md#deployment-relations-renamed) and [Containment replaces HostedBy](../release-notes/1.0.0.md#containment-replaces-hostedby).
 
 `BuildsInto` now accepts any `SoftwareElement` as its source.
 Its source end is `softwareItem`, replacing `module`.

@@ -46,7 +46,7 @@ You need Python 3.9 or later, Node, and a project that `memo compile` can compil
     export MEMO_CLI="npx memo"
     ```
 
-The queries by MEMO kind and the patient warmer example need a release later than 0.30.2. Until one is published, use a [source checkout](install/source.md).
+The queries by MEMO kind and the patient warmer example need version 1.0 or later.
 
 ### Load a model
 
