@@ -10,6 +10,7 @@ package memo_examples_software_only_medical_device {
     part def SoftwareOnlyMedicalDeviceSystem specializes memo_architecture_logical_structure::System {
         attribute :>> systemBoundaryDescription = "The software-only medical device: the system this example models, with the software and hardware that realize it.";
     }
+    part softwareOnlyMedicalDevice : SoftwareOnlyMedicalDeviceSystem;
     part swScreeningApp : SoftwareSystem {
         @MemoIdentity { :>> providedId = "SMD-SW-001"; :>> label = "Screening application"; }
         attribute :>> safetyClass = SafetyClassKind::B;

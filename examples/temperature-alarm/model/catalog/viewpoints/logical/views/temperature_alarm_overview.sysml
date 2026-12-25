@@ -5,6 +5,6 @@ package memo_examples_temperature_alarm_viewpoints_logical_views_temperature_ala
     view temperatureAlarmOverview : MemoBlockDefinitionView {
         expose memo_examples_temperature_alarm::*;
         attribute depth = 2;
-        ref :>> viewpointDefinition = logicalArchitectureViewpoint;
+        ref :>> subjectElement = temperatureAlarm; ref :>> viewpointDefinition = logicalArchitectureViewpoint;
     }
 }

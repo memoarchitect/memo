@@ -12,6 +12,7 @@ package memo_examples_embedded_infusion_pump {
     part def EmbeddedInfusionPumpSystem specializes memo_architecture_logical_structure::System {
         attribute :>> systemBoundaryDescription = "The embedded infusion pump: the system this example models, with the software and hardware that realize it.";
     }
+    part embeddedInfusionPump : EmbeddedInfusionPumpSystem;
     // Module view (IEC 62304).
     part swInfusionControl : SoftwareModule {
         attribute :>> moduleKind = ModuleKind::'item';

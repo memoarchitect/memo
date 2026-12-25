@@ -9,6 +9,7 @@ package memo_examples_patient_warmer {
     part def PatientWarmerSystem specializes memo_architecture_logical_structure::System {
         attribute :>> systemBoundaryDescription = "The patient warmer: controller, temperature sensors and heater. The patient and the mains supply are outside it.";
     }
+    part patientWarmer : PatientWarmerSystem;
 
     // Hardware. Two sensor boards of one type, so each has its own ports.
     part def TemperatureSensorBoard specializes HardwareAssembly {

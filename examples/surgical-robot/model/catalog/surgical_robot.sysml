@@ -9,6 +9,7 @@ package memo_examples_surgical_robot {
     part def SurgicalRobotSystem specializes memo_architecture_logical_structure::System {
         attribute :>> systemBoundaryDescription = "The surgical robot: the system this example models, with the software and hardware that realize it.";
     }
+    part surgicalRobot : SurgicalRobotSystem;
     // Control channels: primary + diverse monitor, with declared independence.
     part chMotionPrimary : LogicalComponent {
         @MemoIdentity { :>> providedId = "SR-LC-001"; :>> label = "Motion control channel"; }

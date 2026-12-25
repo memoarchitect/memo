@@ -5,6 +5,6 @@ package memo_examples_patient_warmer_viewpoints_logical_views_patient_warmer_ove
     view patientWarmerOverview : MemoInternalBlockView {
         expose memo_examples_patient_warmer::*;
         attribute depth = 3;
-        ref :>> viewpointDefinition = logicalArchitectureViewpoint;
+        ref :>> subjectElement = patientWarmer; ref :>> viewpointDefinition = logicalArchitectureViewpoint;
     }
 }

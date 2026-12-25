@@ -8,6 +8,9 @@ elements:
   "memo_examples_connected_patient_monitor::ConnectedPatientMonitorSystem":
     shortId: "SYS-1"
     uuid: "7b1d0930-30ce-5030-addc-e59fa5d88dc4"
+  "memo_examples_connected_patient_monitor::connectedPatientMonitor":
+    shortId: "SYS-1:1"
+    uuid: "f95f40cf-eb71-55f7-a26f-f28f7e30ded9"
   "memo_examples_connected_patient_monitor::exSpo2ToGateway":
     shortId: "LGC-1"
     uuid: "d640886f-c38e-588a-9351-f30046fb2fa5"
@@ -47,3 +50,4 @@ elements:
   "memo_examples_connected_patient_monitor_viewpoints_logical_views_connected_patient_monitor_overview::connectedPatientMonitorOverview":
     shortId: "MMX-1"
     uuid: "846e63d1-e5e6-5f90-bfe6-143b5ce83b23"
+    viewShortId: "INT-1"

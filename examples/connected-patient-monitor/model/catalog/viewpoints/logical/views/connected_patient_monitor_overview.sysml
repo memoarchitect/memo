@@ -1,5 +1,5 @@
 package memo_examples_connected_patient_monitor_viewpoints_logical_views_connected_patient_monitor_overview {
     private import memo::*;
     private import memo_examples_connected_patient_monitor::*;
-    view connectedPatientMonitorOverview : MemoInternalBlockView { expose memo_examples_connected_patient_monitor::*; attribute depth = 2; ref :>> viewpointDefinition = logicalArchitectureViewpoint; }
+    view connectedPatientMonitorOverview : MemoInternalBlockView { expose memo_examples_connected_patient_monitor::*; attribute depth = 2; ref :>> subjectElement = connectedPatientMonitor; ref :>> viewpointDefinition = logicalArchitectureViewpoint; }
 }
