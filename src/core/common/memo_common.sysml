@@ -332,6 +332,13 @@ package memo_core_common {
         @MemoIdentity { :>> label = "MEMO verification case"; }
     }
 
+    // Analysis-case foundation (SysML v2 `analysis def`). Like `MemoVerificationCase`,
+    // an analysis case is a behaviour that computes engineering margins, budgets, or
+    // trade studies (`calc` + `objective`), so it specializes `MemoElement` directly.
+    abstract analysis def MemoAnalysisCase specializes MemoElement {
+        @MemoIdentity { :>> label = "MEMO analysis case"; }
+    }
+
     // State foundation. SysML v2 states (state machines and their mode states)
     // are behaviours, so — like MemoAction and MemoVerificationCase — they
     // cannot specialize MemoPart and are annotated instead.

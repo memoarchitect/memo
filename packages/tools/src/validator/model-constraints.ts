@@ -241,6 +241,28 @@ function typedExpression(model: MemoModel, constraint: MemoElement): string | un
  */
 export function validateModelConstraints(model: MemoModel): Violation[] {
     const violations: Violation[] = [];
+    // Pass 1: evaluate `assume` constraints first (SysML v2 requirement preconditions).
+    // An owner whose `assume constraint` evaluates to false is *not applicable* in the
+    // current operating envelope — never an error — so its `require` constraints are skipped.
+    const inapplicableOwners = new Set<string>();
+    for (const element of model.elements.values()) {
+        if (element.construct !== 'constraint' || element.isDefinition) continue;
+        if (element.provenance?.declaration.origin === 'dependency') continue;
+        const role = element.attributes.constraintRole ?? 'constraint';
+        if (role !== 'assume') continue;
+        const expression = element.attributes?.expression ?? typedExpression(model, element);
+        if (!expression) continue;
+        const owner = (element.owner ? model.elements.get(element.owner) : undefined) ?? element;
+        try {
+            if (!evaluateClosedExpression(substitute(model, element, expression), model)) {
+                inapplicableOwners.add(owner.id);
+            }
+        } catch {
+            // Unresolved assume constraint: do not falsely mark inapplicable; let require report info/error.
+        }
+    }
+
+    // Pass 2: evaluate `require`, `assert`, and general constraints.
     for (const element of model.elements.values()) {
         if (element.construct !== 'constraint' || element.isDefinition) continue;
         if (element.provenance?.declaration.origin === 'dependency') continue;
@@ -252,6 +274,8 @@ export function validateModelConstraints(model: MemoModel): Violation[] {
             elementId: owner.id, elementKind: owner.kind, elementName: owner.name, layer: owner.layer,
         });
         const role = element.attributes.constraintRole ?? 'constraint';
+        if (role === 'assume') continue;
+        if (role === 'require' && inapplicableOwners.has(owner.id)) continue;
         const names = namesRead(expression);
         // An `assert constraint` on an `attribute def` that references `self` constrains
         // each bound usage of that attribute def, not the definition itself.
