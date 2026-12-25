@@ -232,6 +232,20 @@ export async function runValidation(
     const model: MemoModel = stage1.model!;
     say(chalk.cyan(`Model: ${model.elements.size} elements, ${model.relationships.length} relationships\n`));
 
+    // A project file whose package the entrypoint does not import is half in:
+    // its elements are counted, but rules that depend on the import closure
+    // silently miss findings in it. Report every such package plainly.
+    const unimportedPackages = resolution && resolution.closure.size > 0
+        ? [...new Set(
+            [...model.elements.values()]
+                .filter(el => el.package && el.file && isProjectFile(el.file) && !resolution.closure.has(el.package))
+                .map(el => el.package),
+        )].sort()
+        : [];
+    for (const pkg of unimportedPackages) {
+        say(chalk.yellow(`  ⚠ Package "${pkg}" is not imported by the entrypoint; some rules may miss findings in it. Import it from the entrypoint to validate it fully.`));
+    }
+
     // A short-name collision belongs in this report for exactly the reason a
     // parse error does: an element the project declared is not in the model, so
     // every number below is computed over less than the source says.
@@ -478,9 +492,11 @@ export async function runValidation(
                 parseErrors: diagnostics.length,
                 filesNotParsed: filesWithParseErrors(diagnostics).size,
                 modelFindings: modelFindings.length,
+                unimportedPackages: unimportedPackages.length,
             },
             parseErrors: diagnostics,
             modelFindings,
+            unimportedPackages,
             rulesNotLoaded: constraintDiagnostics,
             // The roles the settings fill; a packager is named only by a
             // project that packages.

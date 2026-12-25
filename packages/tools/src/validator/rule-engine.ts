@@ -80,9 +80,22 @@ export function validateModel(
 
     const behaviorViolations = validateBehavior(model);
     // AR-IBD-001's subject scope comes from the ontology's own `appliesTo`,
-    // so the rule's reach is declared where the rule is declared.
-    const ibdScope = nativeConstraints.find(c => c.id === 'AR-IBD-001')?.appliesToKind;
-    const architectureViolations = validateArchitecture(model, ibdScope, kindRegistry, relationshipRegistry);
+    // so the rule's reach is declared where the rule is declared. When rules
+    // are loaded, each architecture rule (AR-IBD-001/002, AR-EXCH-001/002) is
+    // kept only when loaded and takes its configured severity, so disabling or
+    // re-grading it via RulePolicy takes effect.
+    const ARCHITECTURE_RULE_IDS = new Set(['AR-IBD-001', 'AR-IBD-002', 'AR-EXCH-001', 'AR-EXCH-002']);
+    const architectureRules = new Map(nativeConstraints.filter(c => ARCHITECTURE_RULE_IDS.has(c.id)).map(c => [c.id, c]));
+    const ibdScope = architectureRules.get('AR-IBD-001')?.appliesToKind;
+    const rawArchitectureViolations = nativeConstraints.length === 0 || architectureRules.size > 0
+        ? validateArchitecture(model, ibdScope, kindRegistry, relationshipRegistry)
+        : [];
+    const architectureViolations = nativeConstraints.length === 0
+        ? rawArchitectureViolations
+        : rawArchitectureViolations.flatMap(v => {
+            const rule = architectureRules.get(v.ruleId);
+            return rule ? [{ ...v, severity: rule.severity }] : [];
+        });
     const viewViolations = validateViews(model, kindRegistry, relationshipRegistry);
     // CR-ONT-147 and CR-ONT-148 are declared in the ontology with `evaluator = "views"`: one that is not loaded reports nothing.
     const viewSubjectViolations = validateViewSubjects(model, nativeConstraints.filter(c => c.evaluator === 'views'), kindRegistry);

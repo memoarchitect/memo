@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { compilerConfigured, examplesPresent, withExample } from '../testing/compile-source.js';
 import type { MemoElement, MemoModel, MemoRelationship, PortSpec } from '../model/semantic.js';
 import { validateArchitecture } from '../validator/architecture-validator.js';
+import type { CompiledConstraint } from '../validator/constraint-eval.js';
 import { toElementIndex } from '../model/element-index.js';
 import { validateModel } from '../validator/rule-engine.js';
 import { RelationshipRegistry } from '../model/relationship-registry.js';
@@ -95,6 +96,28 @@ describe('AR-IBD-001 nested-part connectivity', () => {
     it('sees only the native connectors without a relationship registry', () => {
         expect(wired('logicalConnector', false).sort()).toEqual(['a', 'b']);
         expect(wired('flow', false)).toEqual([]);
+    });
+
+    it('respects RulePolicy disabling and severity overrides for AR-IBD-001 in validateModel', () => {
+        const m = model([part('lab'), part('a'), part('b')], [rel('composes', 'lab', 'a'), rel('composes', 'lab', 'b')]);
+        const otherRule = {
+            id: 'CR-DUMMY', appliesToKind: 'System', severity: 'warning',
+            tailoring: 'assurance', domain: 'modelling', obligation: 'recommended',
+            rationale: '', predicate: () => true,
+        } as unknown as CompiledConstraint;
+        // AR-IBD-001 omitted from loaded rules -> not reported.
+        const disabled = validateModel(m, [otherRule]);
+        expect(disabled.violations.filter(v => v.ruleId === 'AR-IBD-001')).toEqual([]);
+
+        // AR-IBD-001 loaded with severity = error -> reported as error.
+        const ibdAsError = {
+            ...otherRule, id: 'AR-IBD-001', appliesToKind: 'Block',
+            severity: 'error', evaluator: 'architecture',
+        } as unknown as CompiledConstraint;
+        const regraded = validateModel(m, [otherRule, ibdAsError]);
+        const ibdFindings = regraded.violations.filter(v => v.ruleId === 'AR-IBD-001');
+        expect(ibdFindings.length).toBeGreaterThan(0);
+        expect(ibdFindings.every(v => v.severity === 'error')).toBe(true);
     });
 });
 
