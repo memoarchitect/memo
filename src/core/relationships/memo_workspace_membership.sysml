@@ -183,8 +183,9 @@ package memo_core_relationships_workspace_membership {
     part membershipScopedTo : WorkspaceMembershipEntry { attribute :>> relation = "scopedTo"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
     // A harm follows the hazardous situation that leads to it.
     part membershipLeadsToHarm : WorkspaceMembershipEntry { attribute :>> relation = "leadsToHarm"; attribute :>> direction = WorkspaceMembershipKind::targetFollowsSource; }
-    // Neither: a step or scenario shows where a hazard arises without being part of it.
-    part membershipHazardArisesIn : WorkspaceMembershipEntry { attribute :>> relation = "hazardArisesIn"; attribute :>> direction = WorkspaceMembershipKind::neither; }
+    // A hazard or hazardous situation follows the activity, scenario or workflow in which it arises
+    // (transitively reaching the system that performs or owns that activity/function).
+    part membershipHazardArisesIn : WorkspaceMembershipEntry { attribute :>> relation = "hazardArisesIn"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
     // Neither: a risk matrix is shared by every risk assessed against it.
     part membershipAssessedAgainst : WorkspaceMembershipEntry { attribute :>> relation = "assessedAgainst"; attribute :>> direction = WorkspaceMembershipKind::neither; }
     // A risk estimate follows the risk element it is for.

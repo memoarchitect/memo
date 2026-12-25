@@ -324,8 +324,8 @@ package memo_rules_ontology {
         attribute obligation = RuleObligationKind::recommended;
         attribute appliesTo = "Hazard";
         attribute severity = RuleSeverityKind::warning;
-        attribute rationaleText = "A hazard is tied, through its chain of trace links, to a function or part of the system it concerns. A chain tied to nothing in the system is analysis of no design.";
-        attribute predicateExpression = "traced()->exists(conformsTo(MemoFunction) or conformsTo(LogicalComponent) or conformsTo(SoftwareElement) or conformsTo(PhysicalElement))";
+        attribute rationaleText = "A hazard is tied through its trace links (such as HazardArisesIn, Causes, HasFailureMode, or Mitigates) to a function, operational activity/scenario, or part — not directly to a system. MEMO follows the transitive graph from the function or activity to its system.";
+        attribute predicateExpression = "traced()->exists(conformsTo(MemoFunction) or conformsTo(ScenarioStep) or conformsTo(Scenario) or conformsTo(Workflow) or conformsTo(LogicalComponent) or conformsTo(SoftwareElement) or conformsTo(PhysicalElement))";
         constraint { true }
     }
 
