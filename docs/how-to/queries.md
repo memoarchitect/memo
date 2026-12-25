@@ -2,7 +2,7 @@
 
 MEMO treats every compiled SysML v2 model as a typed graph: **elements** are nodes labeled by their ontology kind (including specialization), **relationships** are typed directed edges, and **attributes** are properties.
 
-You can query a model directly inside Design History File (DHF) templates, dashboards, and scripts using **ISO GQL / openCypher** inside a `memo-query` block — and render the same query in multiple display formats (`table`, `list`, `grouped`, `matrix`, `cards`, `count`, `json`, `csv`).
+You can query a model directly inside Design History File (DHF) templates, dashboards, and scripts using **ISO GQL / openCypher** inside a `memo-query` block — and render the same query in multiple display formats (`auto`, `table`, `graph`, `chart`, `bar`, `line`, `list`, `grouped`, `matrix`, `cards`, `count`, `json`, `csv`).
 
 ---
 
@@ -91,7 +91,11 @@ Every `memo-query` block chooses its presentation with `display:`. The same quer
 
 | Format | Best for | Behavior |
 | --- | --- | --- |
+| `auto` | Data-driven rendering | Picks the best view from the result shape: single numeric value → `count`; label + numeric column → `chart`; 2–3 column relationship query (≤ 25 edges) → `graph`; otherwise → `table`. |
 | `table` *(default)* | Specifications, traceability tables, checklists | Markdown pipe table using the `RETURN` aliases (or `columns:`) as headers. |
+| `graph` | Visual traceability & dependency graphs | Renders a Mermaid `flowchart LR` graph from 2 columns `(Source, Target)` or 3 columns `(Source, Label, Target)`. |
+| `chart` / `bar` | Counts, budgets, and distributions | Renders a Mermaid `xychart-beta` bar chart from a label column and a numeric column (e.g. `COUNT(...)`). |
+| `line` | Trends and ordered numeric series | Renders a Mermaid `xychart-beta` line chart from a label column and a numeric column. |
 | `list` | Compact summaries, glossaries | Bullet list with the first column bolded and remaining columns inline. |
 | `grouped` | Organizing by hazard, layer, or subsystem | Renders a `### <group>` heading per distinct value of `group_by:` with a table underneath. |
 | `matrix` | Traceability and coverage matrices | Pivots the first two columns into rows × columns, placing the third column (or `✓`) in each intersecting cell. |
@@ -100,6 +104,32 @@ Every `memo-query` block chooses its presentation with `display:`. The same quer
 | `metric` *(YAML queries)* | Single scalar/quantity values | Displays a labeled value extracted from the matched row. |
 | `json` | Machine-readable snapshots and debugging | Emits a formatted `json` fenced code block of the result rows. |
 | `csv` | Spreadsheet exports | Emits RFC 4180 comma-separated values. |
+
+### Graph Display Example
+
+````markdown
+```memo-query
+query: >
+  MATCH (rc:RiskControl)-[r:mitigates]->(h:Hazard)
+  RETURN rc.name AS Control, r.type AS Relation, h.name AS Hazard
+display: graph
+```
+````
+
+### Chart Display Example (or `display: auto`)
+
+````markdown
+```memo-query
+query: >
+  MATCH (r:Requirement)
+  RETURN r.safetyClass AS Class, COUNT(r) AS Requirements
+  ORDER BY Class ASC
+display: chart
+label: Requirements by Safety Class
+```
+````
+
+Setting `display: auto` on the two queries above automatically renders the first as a **graph** and the second as a **bar chart**, while a multi-column specification query renders as a **table**.
 
 ### Matrix Display Example
 
