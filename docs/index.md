@@ -31,6 +31,8 @@ General-purpose modeling languages and ALM tools give you generic boxes and gene
 - **Automated regulatory closure:** Because ISO 14971, IEC 62304, IEC 62366, and FDA cybersecurity concepts are built into the types themselves, your CI pipeline can check completeness continuously — **like a compiler for your assurance stack**.
 - **Open & federated:** Plain SysML v2 text files in Git that federate PLM BOMs, CycloneDX SBOMs, ALM spreadsheets, and bench telemetry with zero vendor lock-in.
 
+[![Architecture-centric medical device development V-model centered on the MEMO model](assets/architecture-centric-development.svg){ .memo-presentation-graphic }](assets/architecture-centric-development.svg)
+
 !!! note "Coming from 0.30 or earlier?"
     Some names changed in 1.0, including the deployment relationships.
     [Move a model to MEMO 1.0](reference/migration-1.0.md) gives the steps.
