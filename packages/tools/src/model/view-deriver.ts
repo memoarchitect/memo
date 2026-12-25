@@ -328,13 +328,12 @@ function resolveExposePath(path: string, model: MemoModel, fromPackage?: string)
     if (!found) return [];
     const id = found.id;
 
-    // A SysML v2 compiler rejects a bare `expose SomeDefinition;` (it expects
-    // a feature and finds a definition) because a definition is not
-    // itself a feature, only its members are. `X::**`/`X::*` on a definition
-    // is legal, and it means exactly that: the definition's owned features,
-    // never the definition itself. A usage, by contrast, IS a feature, so it
-    // belongs in its own exposed set the same way `coffeeMachine::**`
-    // includes `coffeeMachine`.
+    // MEMO's exposed-set convention: a definition is not added to the exposed
+    // element list on its own, only its owned features (`X::*` / `X::**`). A
+    // usage is a feature and belongs in its own exposed set, as
+    // `coffeeMachine::**` includes `coffeeMachine`. (SysML BNF `MembershipExpose`
+    // admits a bare definition name syntactically; omitting the definition
+    // itself is MEMO's view-selection choice.)
     // Asked of the element and not of its kind's name: a part typed by `DocumentDefinition` is a usage.
     const ids: string[] = found.isDefinition ? [] : [id];
     if (suffix) {

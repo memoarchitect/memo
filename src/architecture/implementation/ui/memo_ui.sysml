@@ -296,10 +296,10 @@ package memo_architecture_implementation_ui {
     }
 
     // `UIState` is a `part def` with plain string attributes, not a `state
-    // def`, so `exhibit state` cannot name it: a SysML v2 compiler rejects
-    // `exhibit` referencing anything that does not conform to
-    // `States::StateAction`. If `UIState` is restructured onto a real state
-    // machine, `exhibit state` becomes available.
+    // def`, so `exhibit state` cannot name it: the SysML standard library types
+    // `exhibitedState : StateUsage[1..1]` (`SysML.sysml`), so the exhibited
+    // feature must conform to `States::StateAction`. If `UIState` is
+    // restructured onto a real state machine, `exhibit state` becomes available.
 
     // ── Screen layout relations ──────────────────────────────────
     // Which modelled screen an image is a rendering of.
