@@ -44,7 +44,9 @@ if (packageName === '@memoarchitect/ontology') {
     'src/methodology/profiles/memo_profiles.sysml',
   ]) replace(path, /^(\s+attribute :>> version = ")[^"]+(";)$/gm, `$1${version}$2`);
   const { publishedVersion } = JSON.parse(readFileSync('docs/release-status.json', 'utf8'));
-  replace('README.md', /@memoarchitect\/ontology@\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?/g, `@memoarchitect/ontology@${publishedVersion}`);
+  // npm shows the README of the package it ships in, so it names that version. The site names the published one.
+  replace('README.md', /@memoarchitect\/ontology@\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?/g, `@memoarchitect/ontology@${version}`);
+  replace('packages/tools/README.md', /@memoarchitect\/tools([@ ])\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?/g, `@memoarchitect/tools$1${version}`);
   const status = version === publishedVersion ? 'published' : 'development';
   replace('docs/index.md', /^\*\*(?:Current release|Documentation version): [^\n]+$/m,
     `**Documentation version: ${version} (${status})** · [Version notes](release-notes/${version}.md)`);

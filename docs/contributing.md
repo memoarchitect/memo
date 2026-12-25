@@ -97,4 +97,4 @@ docs. Every public element or relationship must be documented with:
 
 ## Keep release labels accurate
 
-`VERSION` identifies the source and documentation version. `docs/release-status.json` records the npm release last verified as published, with the verification date and registry URL. Update that record only after checking publication. Run `node scripts/sync-version.mjs` to update Home, the release index and the pinned npm install command together. Development documentation must not present an unavailable version as the published npm release.
+`VERSION` identifies the source and documentation version. `docs/release-status.json` records the npm release last verified as published, with the verification date and registry URL. Update that record only after checking publication. Run `node scripts/sync-version.mjs` to update Home, the release index and the pinned npm install command together. `README.md` ships in the npm package, so its install command names `VERSION`. Development documentation must not present an unavailable version as the published npm release.
