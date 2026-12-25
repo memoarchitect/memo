@@ -41,6 +41,7 @@ package memo_methodology_core {
         ref targetRule : MemoConsistencyRule[0..1];
         ref targetStandard : RegulatoryStandard[0..1];
         attribute targetCategory : String[0..1];
+        attribute targetLayer : String[0..1];
         // A replacement must be another native constraint. A methodology
         // cannot replace a predicate with a string expression stored here.
         ref replacementRule : MemoConsistencyRule[0..1];

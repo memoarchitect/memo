@@ -270,7 +270,7 @@ package memo_rules_closure {
         attribute appliesTo = "VerificationCase";
         attribute severity = RuleSeverityKind::warning;
         attribute rationaleText = "A verification case with recorded test runs should have at least one passing test run.";
-        attribute predicateExpression = "not(downstream(producesEvidence)->exists(conformsTo('TestRun'))) or downstream(producesEvidence)->exists(conformsTo('TestRun') and (attributes.verdict == 'pass' or attributes.verdict == 'VerdictKind::pass'))";
+        attribute predicateExpression = "not(downstream(producesEvidence)->exists(conformsTo(TestRun))) or downstream(producesEvidence)->exists(conformsTo(TestRun) and (attributes.verdict == 'pass' or attributes.verdict == 'VerdictKind::pass'))";
         constraint { true }
     }
 
@@ -282,7 +282,7 @@ package memo_rules_closure {
         attribute appliesTo = "SoftwareModule";
         attribute severity = RuleSeverityKind::warning;
         attribute rationaleText = "A Class B or C software item implementing a risk control should be segregated in an IsolationBoundary or FaultContainmentRegion (IEC 62304 clause 5.3.5).";
-        attribute predicateExpression = "not((attributes.safetyClass == 'B' or attributes.safetyClass == 'C') and upstream(controlImplementedBy)->notEmpty()) or downstream(allocatedTo)->exists(conformsTo('IsolationBoundary') or conformsTo('FaultContainmentRegion')) or upstream(contains)->exists(conformsTo('IsolationBoundary') or conformsTo('FaultContainmentRegion'))";
+        attribute predicateExpression = "not((attributes.safetyClass == 'B' or attributes.safetyClass == 'C') and upstream(controlImplementedBy)->notEmpty()) or downstream(allocatedTo)->exists(conformsTo(IsolationBoundary) or conformsTo(FaultContainmentRegion)) or upstream(contains)->exists(conformsTo(IsolationBoundary) or conformsTo(FaultContainmentRegion))";
         constraint { true }
     }
     #EnforcesClause dependency from SoftwareSegregationIsolationRule to iec62304::iec62304Clause5::iec62304Clause5_3::iec62304Clause5_3_5;
@@ -295,7 +295,7 @@ package memo_rules_closure {
         attribute appliesTo = "SoftwareModule";
         attribute severity = RuleSeverityKind::warning;
         attribute rationaleText = "A Class C software item should trace to risk analysis, either as a cause of a hazardous situation/hazard or as an implementation of a risk control (IEC 62304 clauses 7.1.1 and 7.1.2).";
-        attribute predicateExpression = "not(attributes.safetyClass == 'C') or downstream(causes)->exists(conformsTo('HazardCause') or conformsTo('Hazard')) or upstream(controlImplementedBy)->notEmpty()";
+        attribute predicateExpression = "not(attributes.safetyClass == 'C') or downstream(causes)->exists(conformsTo(HazardCause) or conformsTo(Hazard)) or upstream(controlImplementedBy)->notEmpty()";
         constraint { true }
     }
     #EnforcesClause dependency from SoftwareRiskControlTraceRule to iec62304::iec62304Clause7::iec62304Clause7_1::iec62304Clause7_1_1, iec62304::iec62304Clause7::iec62304Clause7_1::iec62304Clause7_1_2;

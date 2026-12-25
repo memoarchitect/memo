@@ -91,6 +91,11 @@ export const BUILTIN_RULES: readonly BuiltinRule[] = [
         tailorable: false,
         description: 'A view conforms to at least one viewpoint through viewpointDefinition.',
     },
+    {
+        id: 'AR-MEM-001', name: 'MemoryBudgetWithinCapacityRule', validator: 'architecture', severity: 'error',
+        tailorable: false,
+        description: 'The sum of software memory budgets bound to a memory device via MemoryBinding must not exceed the device capacity.',
+    },
 ];
 
 /** Rule IDs the built-in validators can raise. */

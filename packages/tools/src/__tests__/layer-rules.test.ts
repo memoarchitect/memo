@@ -196,10 +196,7 @@ for (const { name, flags } of rulesCompilers) {
             expect(stated(kept)).toEqual([]);
         }, 480_000);
 
-        // Known gap (board row "A value bound on a part def does not reach its usages"): the model keeps only a
-        // usage's own attribute values, so `hand : P14Hand` reads as unstated though its definition answers no.
-        // Fails until the builder carries a definition's bound values to its usages.
-        it.fails('R4: an answer stated on the definition is its usages\' answer', () => {
+        it('R4: an answer stated on the definition is its usages\' answer', () => {
             const { kept } = reports();
             expect(flagged(kept, 'CR-ONT-116')).not.toContain('hand');
         }, 480_000);

@@ -126,20 +126,92 @@ function resolveFirst(model: MemoModel, constraint: MemoElement, name: string, a
     return named.length === 1 ? named[0] : undefined;
 }
 
+/** Resolve a dotted reference chain (`a.b.c`) to an element or string value. */
+function resolveChain(
+    model: MemoModel,
+    constraint: MemoElement,
+    chain: string,
+    as?: MemoElement,
+    selfValue?: string,
+): MemoElement | string | undefined {
+    const [head, ...rest] = chain.split('.');
+    let current: MemoElement | string | undefined = head === 'self' && selfValue !== undefined
+        ? selfValue
+        : resolveFirst(model, constraint, head, as);
+    for (const segment of rest) {
+        if (current === undefined || typeof current === 'string') throw new Error(`"${chain}": "${segment}" follows a value, not an element`);
+        current = valueOf(current, segment, model);
+    }
+    return current;
+}
+
+/** Count the items in a resolved sequence/list value or element. */
+function sequenceSize(model: MemoModel, value: MemoElement | string | undefined): number {
+    if (value === undefined) return 0;
+    if (typeof value === 'string') {
+        const trimmed = value.trim();
+        if (!trimmed || trimmed === '()') return 0;
+        const inner = trimmed.startsWith('(') && trimmed.endsWith(')') ? trimmed.slice(1, -1).trim() : trimmed;
+        if (!inner) return 0;
+        return inner.split(',').map(s => s.trim()).filter(Boolean).length;
+    }
+    const owned = [...model.elements.values()].filter(e => e.owner === value.id).length;
+    return owned > 0 ? owned : 1;
+}
+
+/** Evaluate a single library function argument as a plain number. */
+function numericArg(
+    model: MemoModel,
+    constraint: MemoElement,
+    arg: string,
+    as?: MemoElement,
+    selfValue?: string,
+): number {
+    const trimmed = arg.trim();
+    if (PLAIN_NUMBER.test(trimmed)) return Number(trimmed);
+    const resolved = resolveChain(model, constraint, trimmed, as, selfValue);
+    if (typeof resolved !== 'string' || !PLAIN_NUMBER.test(resolved.trim())) {
+        throw new Error(`"${trimmed}" is not a number`);
+    }
+    return Number(resolved.trim());
+}
+
 /** The text of an expression with every name replaced by its value as a string literal. */
-function substitute(model: MemoModel, constraint: MemoElement, expression: string, as?: MemoElement): string {
+function substitute(model: MemoModel, constraint: MemoElement, expression: string, as?: MemoElement, selfValue?: string): string {
     // String literals and quantity literals first, so what is inside them is not read as a name.
     const literals: string[] = [];
     const hold = (text: string) => { literals.push(text); return `\u0000${literals.length - 1}\u0000`; };
     let work = expression.replace(/"[^"]*"/g, hold).replace(QUANTITY_LITERAL, (_m, n: string, unit: string) => hold(JSON.stringify(`${n} [${unit}]`)));
+
+    // Standard KerML/SysML library function calls (e.g. `SequenceFunctions::size(data)`,
+    // `NumericalFunctions::abs(x)`, `NumericalFunctions::min(a, b)`).
+    work = work.replace(/(?:[A-Za-z_]\w*::)+([A-Za-z_]\w*)\s*\(([^()]*)\)/g, (call, fn: string, rawArgs: string) => {
+        const args = rawArgs.trim() ? rawArgs.split(',').map(a => a.trim()) : [];
+        if (fn === 'size' || fn === 'isEmpty' || fn === 'notEmpty') {
+            if (args.length !== 1) throw new Error(`${call} expects 1 argument`);
+            const target = args[0];
+            const val = PLAIN_NUMBER.test(target) || target.startsWith('\u0000')
+                ? target
+                : resolveChain(model, constraint, target, as, selfValue);
+            const count = sequenceSize(model, val);
+            if (fn === 'size') return hold(String(count));
+            return hold(fn === 'isEmpty' ? String(count === 0) : String(count > 0));
+        }
+        if (fn === 'abs') {
+            if (args.length !== 1) throw new Error(`${call} expects 1 argument`);
+            return hold(String(Math.abs(numericArg(model, constraint, args[0], as, selfValue))));
+        }
+        if (fn === 'min' || fn === 'max') {
+            if (args.length < 2) throw new Error(`${call} expects at least 2 arguments`);
+            const nums = args.map(a => numericArg(model, constraint, a, as, selfValue));
+            return hold(String(fn === 'min' ? Math.min(...nums) : Math.max(...nums)));
+        }
+        throw new Error(`library function "${call}" is not supported`);
+    });
+
     work = work.replace(/[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*/g, chain => {
         if (KEYWORDS.has(chain)) return chain;
-        const [head, ...rest] = chain.split('.');
-        let current = resolveFirst(model, constraint, head, as);
-        for (const segment of rest) {
-            if (current === undefined || typeof current === 'string') throw new Error(`"${chain}": "${segment}" follows a value, not an element`);
-            current = valueOf(current, segment, model);
-        }
+        const current = resolveChain(model, constraint, chain, as, selfValue);
         if (current === undefined) throw new Error(`"${chain}" names nothing the model declares`);
         if (typeof current !== 'string') throw new Error(`"${chain}" is an element, not a value`);
         if (UNBOUND.test(current)) throw new Error(`"${chain}" has no value in the model`);
@@ -180,6 +252,33 @@ export function validateModelConstraints(model: MemoModel): Violation[] {
             elementId: owner.id, elementKind: owner.kind, elementName: owner.name, layer: owner.layer,
         });
         const role = element.attributes.constraintRole ?? 'constraint';
+        const names = namesRead(expression);
+        // An `assert constraint` on an `attribute def` that references `self` constrains
+        // each bound usage of that attribute def, not the definition itself.
+        if (owner.isDefinition && owner.construct === 'attribute' && names.has('self')) {
+            const ownerShort = owner.shortName ?? owner.id.split('::').pop()!;
+            for (const candidate of model.elements.values()) {
+                if (candidate.isDefinition || candidate.provenance?.declaration.origin === 'dependency') continue;
+                const usageType = candidate.attributes?.usageType;
+                const typedByOwner = candidate.kind === ownerShort || candidate.kind === owner.id
+                    || usageType === ownerShort || usageType === owner.id;
+                if (!typedByOwner) continue;
+                const boundValue = candidate.attributes?.value ?? candidate.attributes?.defaultValue;
+                if (boundValue === undefined || UNBOUND.test(boundValue)) continue;
+                const againstUsage = (severity: Violation['severity'], description: string): Violation => ({
+                    ruleId: MODEL_CONSTRAINT_RULE_ID, severity, description,
+                    elementId: candidate.id, elementKind: candidate.kind, elementName: candidate.name, layer: candidate.layer,
+                });
+                try {
+                    if (!evaluateClosedExpression(substitute(model, element, expression, candidate, boundValue), model)) {
+                        violations.push(againstUsage('error', `${role} ${element.name} on ${owner.name} does not hold for ${candidate.name} (${boundValue}): ${expression}`));
+                    }
+                } catch (e) {
+                    violations.push(againstUsage('info', `${role} ${element.name} on ${owner.name} was not evaluated for ${candidate.name}: ${e instanceof Error ? e.message : String(e)}`));
+                }
+            }
+            continue;
+        }
         try {
             if (!evaluateClosedExpression(substitute(model, element, expression), model)) {
                 violations.push(finding('error', `${role} ${element.name} does not hold: ${expression}`));
@@ -190,7 +289,6 @@ export function validateModelConstraints(model: MemoModel): Violation[] {
         // What is asserted on a definition holds for every definition that specializes it. A form that gives a
         // value of its own to a name the constraint reads is judged with that value, against the form.
         if (!owner.isDefinition || owner === element) continue;
-        const names = namesRead(expression);
         for (const form of specializations(model, owner)) {
             if (!redefines(model, form, owner, names)) continue;
             const against = (severity: Violation['severity'], description: string): Violation => ({

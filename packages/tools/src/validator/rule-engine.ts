@@ -8,6 +8,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { validateModelConstraints } from './model-constraints.js';
+import { validateMemoryBudgets } from './memory-budget-validator.js';
 import { validateDataFlow } from './data-flow-validator.js';
 import type { MemoModel } from '../model/semantic.js';
 import type { RuleResult, Violation, ValidationResult, ViolationRuleProvenance } from './types.js';
@@ -52,7 +53,11 @@ export function validateModel(
     // Section 10.4: a violation reports the rule's provenance, not just its ID.
     // Keyed by active rule ID, because that is what the violation carries.
     const provenanceByRuleId = new Map<string, ViolationRuleProvenance>();
+    const layerSeverityByRuleId = new Map<string, Record<string, Violation['severity']>>();
     for (const rule of effectiveRules ?? []) {
+        if (rule.layerSeverityOverrides) {
+            layerSeverityByRuleId.set(rule.activeRuleId, rule.layerSeverityOverrides);
+        }
         provenanceByRuleId.set(rule.activeRuleId, {
             activeRuleType: rule.activeRuleType,
             baseRuleId: rule.disposition === 'replaced' ? rule.sourceRuleId : undefined,
@@ -79,6 +84,7 @@ export function validateModel(
     }));
 
     const behaviorViolations = validateBehavior(model);
+    const memoryBudgetViolations = validateMemoryBudgets(model);
     // AR-IBD-001's subject scope comes from the ontology's own `appliesTo`,
     // so the rule's reach is declared where the rule is declared. When rules
     // are loaded, each architecture rule (AR-IBD-001/002, AR-EXCH-001/002) is
@@ -162,16 +168,20 @@ export function validateModel(
 
     const fixByRule = new Map(nativeConstraints.flatMap(c => c.fix ? [[c.id, c.fix] as const] : []));
     const violations = [
-        ...[...unresolvedViolations, ...behaviorViolations, ...architectureViolations, ...viewViolations, ...viewSubjectViolations, ...partViolations, ...constraintViolations, ...dataFlowViolations].filter(inWorkspace),
+        ...[...unresolvedViolations, ...behaviorViolations, ...memoryBudgetViolations, ...architectureViolations, ...viewViolations, ...viewSubjectViolations, ...partViolations, ...constraintViolations, ...dataFlowViolations].filter(inWorkspace),
         ...nativeViolations,
     ]
-        .map(violation => ({
-            ...violation,
-            // A delegated rule's findings come from TypeScript; its fix is still the ontology's.
-            ...(fixByRule.get(violation.ruleId) ? { fix: fixByRule.get(violation.ruleId) } : {}),
-            provenance: model.elements.get(violation.elementId)?.provenance,
-            ruleProvenance: provenanceByRuleId.get(violation.ruleId),
-        }));
+        .map(violation => {
+            const layerSeverity = layerSeverityByRuleId.get(violation.ruleId)?.[violation.layer.toLowerCase()];
+            return {
+                ...violation,
+                ...(layerSeverity ? { severity: layerSeverity } : {}),
+                // A delegated rule's findings come from TypeScript; its fix is still the ontology's.
+                ...(fixByRule.get(violation.ruleId) ? { fix: fixByRule.get(violation.ruleId) } : {}),
+                provenance: model.elements.get(violation.elementId)?.provenance,
+                ruleProvenance: provenanceByRuleId.get(violation.ruleId),
+            };
+        });
 
     // Built-in rules are counted from the enumerated list, not from a literal.
     // The literal said 6; there are 7, and it had no way to stay right. A
@@ -180,7 +190,7 @@ export function validateModel(
     // counted only native rules, so "61 evaluated, 32 passed" was reporting
     // two different denominators as though they were one.
     const raisedByBuiltinValidators = new Set([
-        ...unresolvedViolations, ...behaviorViolations, ...architectureViolations, ...viewViolations, ...viewSubjectViolations, ...partViolations, ...constraintViolations,
+        ...unresolvedViolations, ...behaviorViolations, ...memoryBudgetViolations, ...architectureViolations, ...viewViolations, ...viewSubjectViolations, ...partViolations, ...constraintViolations,
         ...dataFlowViolations,
     ].filter(inWorkspace).map(violation => violation.ruleId));
     const builtinPassed = BUILTIN_RULE_IDS.filter(id => !raisedByBuiltinValidators.has(id)).length;

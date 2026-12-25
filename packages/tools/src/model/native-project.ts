@@ -135,6 +135,8 @@ export interface NativeRulePolicy {
     targetStandard?: string;
     /** A layer namespace: selects the rules whose subject kind sits in it. */
     targetCategory?: string;
+    /** Optional layer name (e.g. `implementation`, `realization`): scopes `severityOverride` to findings in that layer. */
+    targetLayer?: string;
     replacementRuleType?: string;
     disposition?: 'enabled' | 'disabled' | 'replaced';
     severityOverride?: 'error' | 'warning' | 'info';

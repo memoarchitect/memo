@@ -115,7 +115,7 @@ export function writeShipped(
 ): string {
     mkdirSync(outDir, { recursive: true });
     const path = join(outDir, shippedFileName(compiler, key, extension));
-    const partial = `${path}.${process.pid}.partial`;
+    const partial = `${path}.${process.pid}.${Math.random().toString(36).slice(2, 8)}.partial`;
     writeFileSync(partial, gzipSync(toPortable(text, libraryDirs)));
     renameSync(partial, path);
     return path;
@@ -130,7 +130,9 @@ export function readShipped(path: string, libraryDirs: readonly string[]): strin
 export function writeShippedIds(outDir: string, compiler: string, key: string, text: string): string {
     mkdirSync(outDir, { recursive: true });
     const path = join(outDir, shippedFileName(compiler, key, 'ids.gz'));
-    writeFileSync(path, gzipSync(text));
+    const partial = `${path}.${process.pid}.${Math.random().toString(36).slice(2, 8)}.partial`;
+    writeFileSync(partial, gzipSync(text));
+    renameSync(partial, path);
     return path;
 }
 

@@ -50,6 +50,8 @@ export interface EffectiveRule {
     disposition: 'enabled' | 'disabled' | 'replaced';
     /** Severity after any override. */
     effectiveSeverity: RuleSeverity;
+    /** Per-layer severity overrides keyed by lowercase layer name (from `RulePolicy.targetLayer`). */
+    layerSeverityOverrides?: Record<string, RuleSeverity>;
     /** Severity as the ontology authored it. */
     declaredSeverity: RuleSeverity;
     tailoring: RuleTailoring;
@@ -450,7 +452,13 @@ function applyBulkPolicy(
             continue;
         }
         rule.disposition = disposition;
-        if (policy.severityOverride) rule.effectiveSeverity = policy.severityOverride;
+        if (policy.severityOverride) {
+            if (policy.targetLayer) {
+                rule.layerSeverityOverrides = { ...(rule.layerSeverityOverrides ?? {}), [policy.targetLayer.toLowerCase()]: policy.severityOverride };
+            } else {
+                rule.effectiveSeverity = policy.severityOverride;
+            }
+        }
         rule.policyChain.push(entry);
         if (policy.rationaleText) rule.rationaleText = policy.rationaleText;
         if (policy.authority) rule.authority = policy.authority;
@@ -650,7 +658,13 @@ export function resolveEffectiveRules(
         }
 
         rule.disposition = disposition;
-        if (policy.severityOverride) rule.effectiveSeverity = policy.severityOverride;
+        if (policy.severityOverride) {
+            if (policy.targetLayer) {
+                rule.layerSeverityOverrides = { ...(rule.layerSeverityOverrides ?? {}), [policy.targetLayer.toLowerCase()]: policy.severityOverride };
+            } else {
+                rule.effectiveSeverity = policy.severityOverride;
+            }
+        }
         rule.policyChain.push(entry);
         if (policy.rationaleText) rule.rationaleText = policy.rationaleText;
         if (policy.authority) rule.authority = policy.authority;
