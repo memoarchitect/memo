@@ -1,15 +1,18 @@
 # @memoarchitect/ontology
 
-[Product website](https://memoarchitect.com/memo.html) ·
+[Product website](https://memoarchitect.com/) ·
 [Documentation](https://memoarchitect.com/memo/) ·
 [npm package](https://www.npmjs.com/package/@memoarchitect/ontology) ·
-[Releases](https://github.com/memoarchitect/memo/releases)
+[Releases](https://github.com/memoarchitect/memo/releases) ·
+[Blog](https://memoarchitect.com/blog/) ·
+[Community & Discussions](https://memoarchitect.com/community/) ·
+[Announcements](https://github.com/memoarchitect/community/discussions/categories/announcements)
 
-MEMO (Medical Engineering Modelling Ontology) is a SysML v2 and KerML library for medical-device systems engineering.
-It supports work to ISO 14971, IEC 62304, and ISO/IEC/IEEE 42010.
+**The open System-as-Code engineering ontology for regulated medical devices.**
 
-The rules are native `constraint def` and `requirement def` bodies.
-Thus, any conformant SysML v2 tool can read the ontology, and no plug-in is necessary.
+MEMO (Medical Engineering Modeling Ontology) puts system architecture at the center of safety and Design History File (DHF) assurance — giving clinical, human factors, systems, software, hardware, cybersecurity, and RA/QA teams one typed, computable vocabulary across **ISO 14971**, **IEC 62304**, **IEC 62366**, **IEC 81001-5-1 / FDA cybersecurity**, and **ISO/IEC/IEEE 42010**.
+
+Built on open **SysML v2** under the hood, every rule is a native `constraint def` or `requirement def` body — portable across conformant SysML v2 tools, distributed on both npm and Sysand (`.kpar`), and ready to act as **a compiler for your assurance stack**.
 
 ## What this repository contains
 
@@ -24,11 +27,10 @@ The visual workbench is in a different repository: [memo-architect](https://gith
 ## Install
 
 ```bash
-pnpm add --save-exact @memoarchitect/ontology@1.0.0
+npm install --save-exact @memoarchitect/ontology@1.0.0
 ```
 
-Use an exact version. Names, relationships, and the package layout can change before version 1.0.
-Read the [release notes](https://memoarchitect.com/memo/release-notes/) before you change the version.
+**MEMO 1.0.0** follows [Semantic Versioning](https://semver.org/): models written against `1.0.0` remain compatible across `1.x`. Read the [1.0.0 release notes](https://memoarchitect.com/memo/release-notes/1.0.0/) and [stability guarantee](https://memoarchitect.com/memo/reference/stability/).
 
 ## Documentation
 
@@ -52,7 +54,7 @@ Two repositories contain complete models:
 - [memo-gpca-example](https://github.com/memoarchitect/memo-gpca-example): the GPCA infusion pump reference model.
 - [memo-surgical-robotics-example](https://github.com/memoarchitect/memo-surgical-robotics-example): a surgical robotic system and the robot cell product family.
 
-Related documentation: [MEMO Tools](https://memoarchitect.com/memo-tools/) · [MEMO Architect](https://memoarchitect.com/memo-architect/).
+Related documentation: [MEMO Architect](https://memoarchitect.com/memo-architect/) · [CLI Reference](https://memoarchitect.com/memo-architect/cli/commands/) · [Features & Capabilities](https://memoarchitect.com/memo-architect/features-capabilities/).
 
 ## Build and test
 

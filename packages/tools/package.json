@@ -1,7 +1,19 @@
 {
   "name": "@memoarchitect/tools",
   "version": "1.0.0",
-  "description": "SysML v2 compilation, semantic model builder, rule validator, and CLI for MEMO",
+  "description": "A compiler for your medical-device assurance stack — compiles SysML v2 architecture models, evaluates ISO 14971 / IEC 62304 / IEC 62366 closure rules, and runs in CI",
+  "homepage": "https://memoarchitect.com/memo/",
+  "keywords": [
+    "mbse",
+    "system-as-code",
+    "medical-device",
+    "iso-14971",
+    "iec-62304",
+    "validation",
+    "cli",
+    "sysml-v2",
+    "memo"
+  ],
   "type": "module",
   "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
