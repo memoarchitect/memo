@@ -24,7 +24,7 @@ package selected_anatomy {
 }
 ```
 
-This declares the selection. It does not declare stomach or duodenum parts. The project anatomy library generated from that selection contains concrete definitions that specialize `AnatomyEntity`. Use those definitions to type anatomical parts, then reference the parts from an `OperativeAction.targets` feature. The generation procedure belongs in the [MEMO Tools documentation](https://memoarchitect.com/memo-tools/).
+This declares the selection. It does not declare stomach or duodenum parts. The project anatomy library generated from that selection contains concrete definitions that specialize `AnatomyEntity`. Use those definitions to type anatomical parts, then reference the parts from an `OperativeAction.targets` feature. Run `memo-architect anatomy generate` (see the [MEMO Architect CLI Reference](https://memoarchitect.com/memo-architect/cli/commands/)).
 
 ## Understand the anatomy vocabulary
 

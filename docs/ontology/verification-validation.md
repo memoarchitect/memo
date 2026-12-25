@@ -89,6 +89,10 @@ package condition_monitor_verification {
 
 The example declares a passing run to illustrate the relationship. An actual run must supply observations from the tested configuration. Later executions use separate records, including executions that fail or assess a revised version.
 
+## Parametric analysis (`MemoAnalysisCase`) and `assume`/`require` gating
+
+Use `MemoAnalysisCase` (specializing `AnalysisCases::AnalysisCase`) together with native `calc def` blocks to keep quantitative engineering analyses (thermal margins, flow budgets, memory/timing budgets) inside the model. On requirements, `assume constraint` expressions gate `require constraint` evaluation in MEMO's validator: when an `assume` predicate evaluates to `false`, the gated `require` constraint is treated as not applicable rather than failing.
+
 ## Choose the evidence record that fits
 
 `MemoEvidence` supports general evidence with a kind, version, provenance and result summary. Choose a more specific subtype when it supplies the needed structure. A test execution uses `TestRun`; a screen image uses `ScreenCapture`; security findings and reports have their own records.

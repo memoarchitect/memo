@@ -62,4 +62,4 @@ Until 1.0, an unpinned dependency can receive namespace or API changes.
 
 - [Temperature Alarm tutorial](../../tutorials/first-model.md) — build a first model
 - [Repository and packaging](../../architecture/repository.md) — the manifest contract in full
-- [MEMO Tools](https://github.com/memoarchitect/memo-tools) — optional project scaffolding and validation
+- [MEMO Tools (`packages/tools`)](https://github.com/memoarchitect/memo/tree/main/packages/tools) — optional headless CLI validation (automatically included with `@memoarchitect/architect`)

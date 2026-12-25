@@ -64,7 +64,7 @@ Install MEMO and build your first model.
 ## Project links
 
 - [MEMO Ontology GitHub repository](https://github.com/memoarchitect/memo)
-- [MEMO Tools documentation](https://memoarchitect.com/memo-tools/) · [GitHub repository](https://github.com/memoarchitect/memo-tools)
+- [MEMO Tools (`packages/tools`)](https://github.com/memoarchitect/memo/tree/main/packages/tools) · [CLI Reference](https://memoarchitect.com/memo-architect/cli/commands/)
 - [MEMO Architect documentation](https://memoarchitect.com/memo-architect/) · [GitHub repository](https://github.com/memoarchitect/memo-architect)
 - [MEMO product website](https://memoarchitect.com/)
 - [External references](reference/external-references.md): the languages, methods, standards and projects MEMO draws on

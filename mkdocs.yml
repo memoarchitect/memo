@@ -94,7 +94,6 @@ nav:
       - Getting Started: getting-started.md
       - Move to 1.0: reference/migration-1.0.md
       - What stays the same in 1.x: reference/stability.md
-      - Move to 0.26: reference/migration-0.26.md
   - The Ontology:
       - Overview: ontology/index.md
       - Worked examples:
@@ -390,7 +389,7 @@ nav:
               - "5 · Safety and its tests": tutorials/functional-flow/05-safety.md
               - "6 · Recap: the function, opened up": tutorials/functional-flow/06-recap.md
           - Surgical workflow modelling: examples/surgical-closure-workflow.md
-      - Architecture walkthroughs:
+      - Layer-by-layer reference walkthroughs:
           - Operational:
               - tutorials/architecture/operational/index.md
               - "Step 1 · The work": tutorials/architecture/operational/01.md
@@ -458,30 +457,32 @@ nav:
       - release-notes/index.md
       - "1.0.0": release-notes/1.0.0.md
       - "0.30.2": release-notes/0.30.2.md
-      - "0.30.1": release-notes/0.30.1.md
-      - "0.30.0": release-notes/0.30.0.md
-      - "0.27.1": release-notes/0.27.1.md
-      - "0.27.0": release-notes/0.27.0.md
-      - "0.26.2": release-notes/0.26.2.md
-      - "0.26.1": release-notes/0.26.1.md
-      - "0.26.0": release-notes/0.26.0.md
-      - "0.24.0": release-notes/0.24.0.md
-      - "0.23.0": release-notes/0.23.0.md
-      - "0.22.0": release-notes/0.22.0.md
-      - "0.21.0": release-notes/0.21.0.md
-      - "0.20.3": release-notes/0.20.3.md
-      - "0.20.2": release-notes/0.20.2.md
-      - "0.20.1": release-notes/0.20.1.md
-      - "0.20.0": release-notes/0.20.0.md
-      - "0.19.0": release-notes/0.19.0.md
-      - "0.18.0": release-notes/0.18.0.md
-      - "0.17.1": release-notes/0.17.1.md
-      - "0.17.0": release-notes/0.17.0.md
-      - "0.16.5": release-notes/0.16.5.md
-      - "0.16.4": release-notes/0.16.4.md
-      - "0.16.2": release-notes/0.16.2.md
-      - "0.16.0": release-notes/0.16.0.md
-      - "0.15.3": release-notes/0.15.3.md
-      - "0.15.2": release-notes/0.15.2.md
-      - "0.15.1": release-notes/0.15.1.md
-      - "0.15.0 (experimental release)": release-notes/0.15.0.md
+      - Pre-1.0 archive:
+          - "Move to 0.26": reference/migration-0.26.md
+          - "0.30.1": release-notes/0.30.1.md
+          - "0.30.0": release-notes/0.30.0.md
+          - "0.27.1": release-notes/0.27.1.md
+          - "0.27.0": release-notes/0.27.0.md
+          - "0.26.2": release-notes/0.26.2.md
+          - "0.26.1": release-notes/0.26.1.md
+          - "0.26.0": release-notes/0.26.0.md
+          - "0.24.0": release-notes/0.24.0.md
+          - "0.23.0": release-notes/0.23.0.md
+          - "0.22.0": release-notes/0.22.0.md
+          - "0.21.0": release-notes/0.21.0.md
+          - "0.20.3": release-notes/0.20.3.md
+          - "0.20.2": release-notes/0.20.2.md
+          - "0.20.1": release-notes/0.20.1.md
+          - "0.20.0": release-notes/0.20.0.md
+          - "0.19.0": release-notes/0.19.0.md
+          - "0.18.0": release-notes/0.18.0.md
+          - "0.17.1": release-notes/0.17.1.md
+          - "0.17.0": release-notes/0.17.0.md
+          - "0.16.5": release-notes/0.16.5.md
+          - "0.16.4": release-notes/0.16.4.md
+          - "0.16.2": release-notes/0.16.2.md
+          - "0.16.0": release-notes/0.16.0.md
+          - "0.15.3": release-notes/0.15.3.md
+          - "0.15.2": release-notes/0.15.2.md
+          - "0.15.1": release-notes/0.15.1.md
+          - "0.15.0 (experimental release)": release-notes/0.15.0.md
