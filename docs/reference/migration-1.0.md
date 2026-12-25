@@ -8,6 +8,8 @@ This guide covers the changes between 0.30 and 1.0. The [1.0.0 release notes](..
 2. Validate it with the version you use now, and save the findings.
 3. Install the matching 1.0 packages. For a MEMO Architect project, run `memo-architect upgrade 1.0.0 --dry-run`, read the result, and run it again without `--dry-run`.
 
+If the project or your user settings name `opensysml` as the compiler, choose `sysml-toolkit` or `syside` first. MEMO no longer runs OpenSysML. See [Choose a compiler](../how-to/install/compilers.md).
+
 If your project uses a version before 0.30.2, change the views as well. `diagramType` is no longer an attribute of a view. Type each view by its diagram family, as the [0.30.2 release notes](../release-notes/0.30.2.md) say.
 
 ## Step 1: rename, in this order
@@ -40,9 +42,37 @@ A `DeployedOn` that keeps its old meaning does not pass unnoticed. Validation re
 | Text in `assessmentScope` of a security assessment | A `SecurityAssessmentScope` |
 | `semantics`, `unit`, `encoding` or `timestampRequired` on an item that is not data | Remove them, or type the item as a `DataItem`, `InterfaceItem` or `LogicalExchangeItem` |
 | A `ConformsTo` link to `cfr820_30` or one of its paragraphs | A link to `cfr820_10c`, and one to the ISO 13485 clause in [this table](../release-notes/1.0.0.md#21-cfr-part-820-as-it-is-now) |
+| `ProjectMethodBinding` with `projectName` | `ModelMethodBinding` with `modelName` |
+| `UIState` | A SysML `state` that the UI element exhibits, with `exhibit state` |
+| `UIEvent` | A SysML item or signal that triggers the transition |
+| `MaxResponseTimeConstraint`, `LockoutIntervalConstraint` | A `TimingConstraint`, or a `require constraint` that compares the two durations |
+| `endToEndLatencyBudgetMs` on a functional flow | `latencyBudgetMs` on an `EndToEndFlow` that names its data |
+| Text in the attributes of [this table](#text-attributes-that-are-now-quantities-or-references) | A quantity with a unit, or a reference |
+| A usage typed directly by `MemoAction`, `MemoPort` or `MemoVerificationCase` | A usage of one of their subtypes. The three are now abstract |
+| `scenario` on a `TaskDifficultyAssessment` that names something else | A `Scenario` or one of its subtypes |
 | `component` as an inherited part of `System` or `Subsystem` | Still available. It now comes from `LogicalComponent`, so a component can have components too |
 
 If your project declares a definition with the name of a new one, such as `EthernetPort`, `UsbPort`, `Scenario` or `HardwareSystem`, rename yours or use MEMO's.
+
+### Text attributes that are now quantities or references
+
+A quantity has a number and a unit, such as `12 [V]`, `2 [A]` or `24 [h]`. Remove an attribute that you left empty.
+
+| Attribute | Now |
+| --- | --- |
+| `ratedVoltageV` | A voltage, `ElectricPotentialDifferenceValue` |
+| `ratedCurrentA` | A current, `ElectricCurrentValue` |
+| `capacity` of a battery | An electric charge, `ElectricChargeValue` |
+| `pressureRating` | A pressure, `PressureValue` |
+| `contactDuration` | A duration, `DurationValue` |
+| `nominalValue` of a `PhysicalFlow` or `PhysicalTransfer` | A quantity: `nominalValue = 50 [milli*A]` replaces `nominalValue = "50"` with `unit = "mA"` |
+| `quantity` and `unit` of a `PhysicalFlow` or `PhysicalTransfer` | Removed. Say what moves in the `doc` of the flow |
+| `sharedResources` | References to the shared parts |
+| `faultContainment` | A reference to a `FaultContainmentRegion` |
+| `safetyPartition` | A reference to an `IsolationBoundary` |
+| `certificationEvidence` | References to evidence elements |
+
+Change `quantity` and `unit` before you validate. Each one left in a model is an unresolved reference, and the rules do not run until it is gone. Text in `contactDuration` gives a warning from the compiler.
 
 ## Step 3: review the findings
 
@@ -70,6 +100,11 @@ These report a warning:
 | `CR-ONT-149` | Declare a part once |
 | `CR-MED-042`, `CR-MED-043`, `CR-MED-117` | Assess each vulnerability with a reason, and trace each `APICall` |
 | `CR-ONT-144` to `CR-ONT-146` | Check the speed and the signaling of a link against its ports |
+| `CR-MED-033` | Link each test run to one verification or validation case with `ProducesEvidence` |
+| `CR-MED-034` | State the reason for a sample size |
+| `CR-MED-035` | Check a verification case whose recorded runs have no pass |
+| `CR-MED-036` | Put a Class B or C module that implements a risk control in an `IsolationBoundary` or a `FaultContainmentRegion` |
+| `CR-MED-037` | Trace a Class C module to a cause of a hazard or to a risk control |
 
 `CR-ONT-094` is less strict. A clinical step can state its typical time and difficulty, but not a success probability.
 

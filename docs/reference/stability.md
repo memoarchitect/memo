@@ -35,12 +35,12 @@ These parts are in 1.0 so that you can use them, but they are not covered by the
 | Part | Why |
 | --- | --- |
 | SPECTRA: `SpectraFlowAssertion`, `SpectraDataClassificationKind`, `ExchangeTerm`, `ExchangeField`, and the export and import in MEMO Architect | They follow SPECTRA 1.0 beta 1. OMG can change the format before the final version |
-| Behavior trees: `BehaviorTree` and its nodes | New in 1.0 |
+| Behavior trees: `BehaviorTree` and its nodes, `MemoBehaviorTreeView`, and the BehaviorTree.CPP export and import in MEMO Architect | New in 1.0 |
 | The `risk_analysis` extension | New in 1.0 |
-| `ControlledArtifact`, `DocumentDefinition` and `DhfDocumentBinding` | They overlap. One way to record a document will replace them |
-| `UIState` and `UIEvent` | Native SysML states will replace them |
-| `sharedResources`, `faultContainment`, `safetyPartition` and `certificationEvidence` | They are text. References to model elements will replace them |
-| The `memo-query` block in documents and dashboards, and the `memo.dhf.yaml` file | A standard query language and one way to choose documents will replace them |
+| `ControlledArtifact` and `DhfDocumentBinding` | They overlap with `DocumentDefinition`, which holds the document list of a release |
+| `TestWorkflow`, `TestScenario` and `ExercisesFunction` | New in 1.0 |
+| `BuildStep`, `ManufacturingFixture` and `ManufacturingTooling` | New in 1.0 |
+| The `memo-query` block in documents and dashboards, and the `memo.dhf.yaml` file | The graph queries are new in 1.0. One query language and one way to choose documents will replace them |
 
 ## Standards and regulations
 
