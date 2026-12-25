@@ -249,7 +249,7 @@ package memo_methodology_profiles {
         attribute :>> linkDescription = "use errors in Operational tasks · screens in Implementation";
     }
     part disciplineVerification : MethodLayer {
-        attribute :>> elementKinds = ("ClinicalEvaluation", "TestStep", "VerificationCase", "TestRun", "ValidationCase");
+        attribute :>> elementKinds = ("TestWorkflow", "TestScenario", "TestStep", "VerificationCase", "ValidationCase", "TestRun", "ClinicalEvaluation");
         @MemoIdentity { :>> providedId = "ROW-ASR-5"; :>> label = "Verification and validation"; }
         doc /* How we know it works, and the evidence. */
         attribute :>> axis = MethodAxisKind::assurance;
