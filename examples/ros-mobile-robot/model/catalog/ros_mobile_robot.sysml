@@ -157,7 +157,6 @@ package memo_examples_ros_mobile_robot {
         attribute :>> Deadline = 20 [milli*s];
         attribute :>> Priority = 90 as Thread_Properties::Priority;
         attribute :>> safetyClass = SafetyClassKind::C;
-        attribute :>> faultContainment = "separate process; watchdog-fed; stops the base on its own timeout";
         in port scanSubscriber : RosSubscriber {
             ref :>> topic = topicScan;
             attribute :>> deliverySemantics = MessagingDeliveryKind::atMostOnce;

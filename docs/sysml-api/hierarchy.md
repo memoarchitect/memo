@@ -46,6 +46,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
+| Architecture: Logical | [`LogicalPort`](architecture/logical/structure/memo_logical_structure.md#logicalport) |
 | Architecture: Implementation | [`PhysicalPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#physicalport) |
 | Architecture: Implementation | [`SoftwarePort`](architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareport) |
 
@@ -305,6 +306,8 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Layer or area | Direct specialization |
 | --- | --- |
 | Architecture: Implementation | [`Enclosure`](architecture/implementation/hardware/mechanical/memo_hardware_mechanical.md#enclosure) |
+| Architecture: Implementation | [`ManufacturingFixture`](architecture/implementation/hardware/mechanical/memo_hardware_mechanical.md#manufacturingfixture) |
+| Architecture: Implementation | [`ManufacturingTooling`](architecture/implementation/hardware/mechanical/memo_hardware_mechanical.md#manufacturingtooling) |
 
 ## MemoAction
 
@@ -481,6 +484,8 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`SoftwareElementPlacedRule`](rules/ontology/ontology_invariants.md#softwareelementplacedrule) |
 | Foundations: Rules | [`SoftwareElementRealizesRule`](rules/ontology/ontology_invariants.md#softwareelementrealizesrule) |
 | Foundations: Rules | [`SoftwareModuleBuiltRule`](rules/ontology/ontology_invariants.md#softwaremodulebuiltrule) |
+| Foundations: Rules | [`SoftwareRiskControlTraceRule`](rules/closure/closure_rules.md#softwareriskcontroltracerule) |
+| Foundations: Rules | [`SoftwareSegregationIsolationRule`](rules/closure/closure_rules.md#softwaresegregationisolationrule) |
 | Foundations: Rules | [`SoftwareThreadExecutionWithinDeadlineRule`](rules/quantitative/quantitative_rules.md#softwarethreadexecutionwithindeadlinerule) |
 | Foundations: Rules | [`SosUseCaseIncludesSystemUseCaseRule`](rules/ontology/ontology_invariants.md#sosusecaseincludessystemusecaserule) |
 | Foundations: Rules | [`SoupAnomaliesRule`](rules/closure/closure_rules.md#soupanomaliesrule) |
@@ -496,6 +501,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`SystemHeldBySystemOfSystemsRule`](rules/ontology/ontology_invariants.md#systemheldbysystemofsystemsrule) |
 | Foundations: Rules | [`SystemOfSystemsUsageHasDefinitionRule`](rules/ontology/ontology_invariants.md#systemofsystemsusagehasdefinitionrule) |
 | Foundations: Rules | [`SystemUsageHasDefinitionRule`](rules/ontology/ontology_invariants.md#systemusagehasdefinitionrule) |
+| Foundations: Rules | [`TestRunSingleCaseRule`](rules/closure/closure_rules.md#testrunsinglecaserule) |
 | Foundations: Rules | [`ThreatMitigationRule`](rules/closure/closure_rules.md#threatmitigationrule) |
 | Foundations: Rules | [`TradeStudyVariantRefinesEveryStepRule`](rules/ontology/ontology_invariants.md#tradestudyvariantrefineseverysteprule) |
 | Foundations: Rules | [`UiElementDesignRecordRule`](rules/closure/closure_rules.md#uielementdesignrecordrule) |
@@ -505,6 +511,8 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`UseErrorTracesToHazardRule`](rules/ontology/ontology_invariants.md#useerrortracestohazardrule) |
 | Foundations: Rules | [`UserNeedIdentifiesUserRule`](rules/closure/closure_rules.md#userneedidentifiesuserrule) |
 | Foundations: Rules | [`VerificationCaseMethodRule`](rules/closure/closure_rules.md#verificationcasemethodrule) |
+| Foundations: Rules | [`VerificationCasePassingRunRule`](rules/closure/closure_rules.md#verificationcasepassingrunrule) |
+| Foundations: Rules | [`VerificationCaseSampleSizeRationaleRule`](rules/closure/closure_rules.md#verificationcasesamplesizerationalerule) |
 | Foundations: Rules | [`VerificationCaseTargetRule`](rules/closure/closure_rules.md#verificationcasetargetrule) |
 | Foundations: Rules | [`VerifiedByTargetKindRule`](rules/ontology/ontology_invariants.md#verifiedbytargetkindrule) |
 | Foundations: Rules | [`ViewTracesToViewpointRule`](rules/ontology/ontology_invariants.md#viewtracestoviewpointrule) |
@@ -682,8 +690,6 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Implementation | [`SBOMEntry`](architecture/implementation/software/structure/memo_software_structure.md#sbomentry) |
 | Architecture: Implementation | [`SoftwareBillOfMaterials`](architecture/implementation/software/structure/memo_software_structure.md#softwarebillofmaterials) |
 | Architecture: Implementation | [`SoftwareElement`](architecture/implementation/software/structure/memo_software_structure.md#softwareelement) (abstract) |
-| Architecture: Implementation | [`UIEvent`](architecture/implementation/ui/memo_ui.md#uievent) |
-| Architecture: Implementation | [`UIState`](architecture/implementation/ui/memo_ui.md#uistate) |
 | Architecture: Implementation | [`UserInterface`](architecture/implementation/ui/memo_ui.md#userinterface) |
 | Architecture: Realization | [`EndToEndFlow`](architecture/realization/deployment/memo_deployment.md#endtoendflow) |
 | Architecture: Realization | [`FlowSpecification`](architecture/realization/deployment/memo_deployment.md#flowspecification) |
@@ -1082,6 +1088,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Implementation | [`AcousticComponent`](architecture/implementation/hardware/common/memo_hardware_common.md#acousticcomponent) |
 | Architecture: Implementation | [`Actuator`](architecture/implementation/hardware/sensing/memo_hardware_sensing.md#actuator) |
 | Architecture: Implementation | [`Cable`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#cable) |
+| Architecture: Implementation | [`ConnectorPin`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#connectorpin) |
 | Architecture: Implementation | [`ElectricalComponent`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#electricalcomponent) |
 | Architecture: Implementation | [`ElectronicComponent`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#electroniccomponent) |
 | Architecture: Implementation | [`FluidicComponent`](architecture/implementation/hardware/fluidic/memo_hardware_fluidic.md#fluidiccomponent) |

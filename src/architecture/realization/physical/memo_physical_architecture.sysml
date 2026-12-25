@@ -14,6 +14,7 @@ package memo_architecture_realization_physical {
     // one. Their home package reflects their ROLE (deployment target), not
     // their nature.
     private import memo_architecture_implementation_hardware_common::PhysicalElement;
+    private import memo_architecture_logical_structure::IsolationBoundary;
 
     // Physical compute node (CPU, MCU, FPGA, SoC, cloud host), specializing
     // AADL::Processor (SAE AS5506 §6.1). Operating systems, hypervisors, and
@@ -23,7 +24,7 @@ package memo_architecture_realization_physical {
         @MemoIdentity { :>> label = "Processing node"; }
         attribute nodeKind : ProcessingNodeKind;
         attribute processorArchitecture : String;
-        attribute safetyPartition : Boolean;
+        ref safetyPartition : IsolationBoundary[0..1];
         attribute redundancyKind : String;
         // Capabilities relevant to deployment feasibility checks.
         attribute supportsContainerization : Boolean;

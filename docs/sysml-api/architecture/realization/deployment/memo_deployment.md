@@ -156,7 +156,7 @@ part def RuntimeEnvironment specializes MemoPart, AADL::VirtualProcessor
 | `environmentKind` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
 | `osOrRtos` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
 | `providedServices` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
-| `certificationEvidence` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+| `certificationEvidence` | ref | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) | `0..*` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
 
 ### Inherited MEMO features
 
@@ -221,7 +221,7 @@ part def OperatingSystemKernel specializes RuntimeEnvironment
     | `environmentKind` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
     | `osOrRtos` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
     | `providedServices` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
-    | `certificationEvidence` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `certificationEvidence` | ref | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) | `0..*` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
 
 
 
@@ -269,7 +269,7 @@ part def OperatingSystem specializes RuntimeEnvironment
     | `environmentKind` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
     | `osOrRtos` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
     | `providedServices` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
-    | `certificationEvidence` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `certificationEvidence` | ref | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) | `0..*` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
 
 
 
@@ -316,7 +316,7 @@ part def RTOSPartition specializes RuntimeEnvironment
     | `environmentKind` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
     | `osOrRtos` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
     | `providedServices` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
-    | `certificationEvidence` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `certificationEvidence` | ref | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) | `0..*` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
 
 
 
@@ -363,7 +363,7 @@ part def Hypervisor specializes RuntimeEnvironment
     | `environmentKind` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
     | `osOrRtos` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
     | `providedServices` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
-    | `certificationEvidence` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `certificationEvidence` | ref | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) | `0..*` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
 
 
 
@@ -410,7 +410,7 @@ part def ContainerRuntime specializes RuntimeEnvironment
     | `environmentKind` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
     | `osOrRtos` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
     | `providedServices` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
-    | `certificationEvidence` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `certificationEvidence` | ref | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) | `0..*` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
 
 
 
@@ -459,7 +459,7 @@ part def Container specializes RuntimeEnvironment
     | `environmentKind` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
     | `osOrRtos` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
     | `providedServices` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
-    | `certificationEvidence` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `certificationEvidence` | ref | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) | `0..*` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
 
 
 
@@ -1189,7 +1189,7 @@ Public namespace: `memo::architecture::realization::deployment`. Declared packag
             attribute environmentKind : String;
             attribute osOrRtos : String;
             attribute providedServices : String;
-            attribute certificationEvidence : String;
+            ref certificationEvidence : MemoEvidence[0..*];
         }
 
         // Shared or dedicated OS kernel providing scheduling, namespaces, cgroups,

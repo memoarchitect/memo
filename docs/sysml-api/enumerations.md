@@ -43,9 +43,12 @@ SysML `enum def` declarations in the base ontology and optional extensions.
 | Definition | Description | SysML kind |
 | --- | --- | --- |
 | [`BoundsDetectionKind`](architecture/implementation/ui/memo_ui.md#boundsdetectionkind) | How the element's bounds were obtained. Automatic boundary detection PROPOSES; a reviewer DISPOSES. In a regulated review the reader must be able to see which boxes a human confirmed and which the tool guessed, so that provenance is model content and not a workbench-only flag. | `enum def` |
+| [`CableCategoryKind`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#cablecategorykind) | Functional cable / harness category. | `enum def` |
 | [`CloudStorageKind`](architecture/implementation/software/runtime/memo_software_runtime.md#cloudstoragekind) | Storage category for managed or cloud-hosted data stores. | `enum def` |
 | [`DocumentationLevelKind`](architecture/implementation/software/structure/memo_software_structure.md#documentationlevelkind) | The documentation level an FDA submission gives for the item. | `enum def` |
 | [`InteractionIntentKind`](architecture/implementation/ui/memo_ui.md#interactionintentkind) | The interaction intents a step or action can carry. | `enum def` |
+| [`IsolationClassKind`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#isolationclasskind) | Electrical insulation / means of protection class (IEC 60601-1). | `enum def` |
+| [`ManufacturingProcessKind`](architecture/implementation/hardware/common/memo_hardware_common.md#manufacturingprocesskind) | How a physical part is fabricated or assembled (IEC/ISO manufacturing transfer). | `enum def` |
 | [`ModuleKind`](architecture/implementation/software/structure/memo_software_structure.md#modulekind) | Controlled values for module: `item`, `unit`, `package`, `library`, `code`, `firmware`. | `enum def` |
 | [`OperatorInterfaceFormKind`](architecture/implementation/ui/memo_ui.md#operatorinterfaceformkind) | Controlled values for operator interface form: `knob`, `dial`, `pushButton`, `toggleSwitch`, `rockerSwitch`, `lever`, `physicalSlider`, `keypad`, `footPedal`, `touchSurface`, `indicatorLamp`, `gauge`, `audibleIndicator`, `hapticIndicator`, `printedMarking`. | `enum def` |
 | [`SbomFormatKind`](architecture/implementation/software/structure/memo_software_structure.md#sbomformatkind) | Controlled values for sbom format: `spdx`, `cycloneDx`, `other`. | `enum def` |

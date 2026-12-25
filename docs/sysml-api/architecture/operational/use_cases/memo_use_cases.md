@@ -303,8 +303,9 @@ Public namespace: `memo::architecture::operational::use_cases`. Declared package
             attribute useCaseKind : UseCaseKind;
 
             // The device or system under consideration supports the use case. Native
-            // `subject`, not `ref`: a use case needs an explicit subject before it
-            // can declare `actor` (the subject parameter comes first), and "the
+            // `subject`, not `ref`: SysIDE requires an explicit subject before
+            // declaring `actor` (the BNF `CaseBodyItem` allows either order, and
+            // stating `subject` explicitly is valid under every compiler), and "the
             // device/system under consideration" is exactly what a case's subject
             // means.
             subject supportingSystem : MemoPart[0..1];

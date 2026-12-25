@@ -229,7 +229,7 @@ part def SystemOfSystems specializes LogicalComponent
     | `systemType` | attribute | [`SystemTypeKind`](memo_logical_structure.md#systemtypekind) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `responsibility` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `decompositionLevel` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
-    | `safetyPartition` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
+    | `safetyPartition` | ref | [`IsolationBoundary`](memo_logical_structure.md#isolationboundary) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `channelRole` | attribute | [`ChannelRoleKind`](memo_logical_structure.md#channelrolekind) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `diversityBasis` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `persistenceRequirement` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
@@ -288,7 +288,7 @@ part def System specializes LogicalComponent
     | `systemType` | attribute | [`SystemTypeKind`](memo_logical_structure.md#systemtypekind) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `responsibility` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `decompositionLevel` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
-    | `safetyPartition` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
+    | `safetyPartition` | ref | [`IsolationBoundary`](memo_logical_structure.md#isolationboundary) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `channelRole` | attribute | [`ChannelRoleKind`](memo_logical_structure.md#channelrolekind) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `diversityBasis` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `persistenceRequirement` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
@@ -347,7 +347,7 @@ part def VirtualSystem specializes LogicalComponent
     | `systemType` | attribute | [`SystemTypeKind`](memo_logical_structure.md#systemtypekind) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `responsibility` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `decompositionLevel` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
-    | `safetyPartition` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
+    | `safetyPartition` | ref | [`IsolationBoundary`](memo_logical_structure.md#isolationboundary) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `channelRole` | attribute | [`ChannelRoleKind`](memo_logical_structure.md#channelrolekind) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `diversityBasis` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `persistenceRequirement` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
@@ -404,7 +404,7 @@ part def Subsystem specializes LogicalComponent
     | `systemType` | attribute | [`SystemTypeKind`](memo_logical_structure.md#systemtypekind) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `responsibility` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `decompositionLevel` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
-    | `safetyPartition` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
+    | `safetyPartition` | ref | [`IsolationBoundary`](memo_logical_structure.md#isolationboundary) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `channelRole` | attribute | [`ChannelRoleKind`](memo_logical_structure.md#channelrolekind) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `diversityBasis` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `persistenceRequirement` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
@@ -443,7 +443,7 @@ part def LogicalComponent specializes MemoPart
 | `systemType` | attribute | [`SystemTypeKind`](memo_logical_structure.md#systemtypekind) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
 | `responsibility` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
 | `decompositionLevel` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
-| `safetyPartition` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
+| `safetyPartition` | ref | [`IsolationBoundary`](memo_logical_structure.md#isolationboundary) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
 | `channelRole` | attribute | [`ChannelRoleKind`](memo_logical_structure.md#channelrolekind) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
 | `diversityBasis` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
 | `persistenceRequirement` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
@@ -543,14 +543,14 @@ A logical component's boundary feature for typed inputs, outputs or interactions
 [How to use LogicalPort](../../../../ontology/logical.md#logicalport)
 
 ```sysml
-port def LogicalPort specializes MemoPort
+port def LogicalPort specializes MemoPort, AADL::Feature
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `port def` |
 | Abstract | No |
-| Specializes | [`MemoPort`](../../../core/common/memo_common.md#memoport) |
+| Specializes | [`MemoPort`](../../../core/common/memo_common.md#memoport), `AADL::Feature` |
 
 
 
@@ -1124,6 +1124,7 @@ Public namespace: `memo::architecture::logical::structure`. Declared packages: `
 
     | Visibility | Target |
     | --- | --- |
+    | private | `AADL` |
     | private | `Metaobjects::SemanticMetadata` |
     | private | `ScalarValues::*` |
     | private | `memo_core_common::*` |
@@ -1139,6 +1140,7 @@ Public namespace: `memo::architecture::logical::structure`. Declared packages: `
     // plus independence constraints — never by duplicating identically named
     // components.
     package memo_architecture_logical_structure {
+        private import AADL;
         private import Metaobjects::SemanticMetadata;
         private import ScalarValues::*;
 
@@ -1294,7 +1296,7 @@ Public namespace: `memo::architecture::logical::structure`. Declared packages: `
             attribute systemType : SystemTypeKind[0..1];
             attribute responsibility : String;
             attribute decompositionLevel : String;
-            attribute safetyPartition : String;
+            ref safetyPartition : IsolationBoundary[0..1];
             // channel (safety role + diversity)
             attribute channelRole : ChannelRoleKind[0..1];
             attribute diversityBasis : String;
@@ -1328,7 +1330,7 @@ Public namespace: `memo::architecture::logical::structure`. Declared packages: `
         }
 
         // Boundary features and contracts.
-        port def LogicalPort specializes MemoPort {
+        port def LogicalPort specializes MemoPort, AADL::Feature {
             @MemoIdentity { :>> label = "Logical port"; }
         }
         interface def LogicalInterface specializes Interface {

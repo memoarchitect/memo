@@ -1080,8 +1080,8 @@ package memo_rules_ontology {
         attribute obligation = RuleObligationKind::recommended;
         attribute appliesTo = "Model";
         attribute severity = RuleSeverityKind::error;
-        attribute rationaleText = "A cause is a risk-chain element (a failure mode, failure cause, hazard cause or fault-tree event) or a part that originates one (a component, a use error). A requirement or a behaviour causes nothing.";
-        attribute predicateExpression = "sourcesOf(causes)->forAll(conformsTo(RiskItem) or conformsTo(MemoPart))";
+        attribute rationaleText = "A cause is a risk-chain element (a failure mode, failure cause, hazard cause or fault-tree event) or a part that originates one (a component, a use error), never a clinical Benefit. A requirement or a behaviour causes nothing.";
+        attribute predicateExpression = "sourcesOf(causes)->forAll(conformsTo(RiskItem) or (conformsTo(MemoPart) and not(conformsTo(Benefit))))";
         constraint { true }
     }
     constraint def CausesEffectKindRule :> MemoConsistencyRule {

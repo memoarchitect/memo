@@ -139,7 +139,7 @@
 <rect x="410" y="1712" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
 <text x="424" y="1735" class="kind">«port def»</text>
 <text x="424" y="1761" class="name">LogicalPort</text>
-<text x="424" y="1784" class="parent">Extends: MemoPort</text>
+<text x="424" y="1784" class="parent">Extends: MemoPort, AADL::Feature</text>
 </g>
 <rect x="28" y="1848" width="1084" height="168" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
 <path d="M29 1854Q29 1849 35 1849H1105Q1111 1849 1111 1854V1882H29Z" fill="#e8f0fc"/>

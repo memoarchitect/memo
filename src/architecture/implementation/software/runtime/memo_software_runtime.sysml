@@ -13,6 +13,7 @@ package memo_architecture_implementation_software_runtime {
     private import memo_core_common::*;
     private import memo_core_enumerations::*;
     private import memo_core_relationships::*;
+    private import memo_architecture_logical_structure::FaultContainmentRegion;
     private import memo_architecture_implementation_software_structure::*;
 
     // Runtime software component root (SEI C&C view). Specializes AADL::Component
@@ -26,14 +27,14 @@ package memo_architecture_implementation_software_runtime {
         attribute responsibility : String;
         attribute activation : String;
         attribute synchronizationMechanism : String;
-        attribute sharedResources : String;
+        ref sharedResources : MemoPart[0..*];
         // Maximum resident memory allocation in megabytes.  The public name
         // predates MEMO's unit-suffixed scalar convention, so document the
         // unit here rather than silently changing the published feature name.
         attribute memoryBudget : StorageCapacityValue;
         attribute healthMonitoring : String;
         attribute restartPolicy : String;
-        attribute faultContainment : String;
+        ref faultContainment : FaultContainmentRegion[0..1];
         attribute version : String;
         attribute cybersecurityCriticality : CriticalityKind;
         attribute auditable : Boolean;

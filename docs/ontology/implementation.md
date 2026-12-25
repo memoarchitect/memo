@@ -310,8 +310,10 @@ Use `PhysicalComponent` for component-level information such as material and pat
 <a id="mechanicalpart"></a>
 
 <a id="enclosure"></a>
+<a id="manufacturingfixture"></a>
+<a id="manufacturingtooling"></a>
 
-`MechanicalPart` describes mechanical structure, while `Enclosure` describes a housing. `FluidicComponent` handles fluid and `PneumaticComponent` specializes the gas-pressure or gas-flow concern. `OpticalComponent`, `AcousticComponent` and `ThermalComponent` represent light, sound and thermal responsibilities. Their types help state the implementation concern; linked requirements and evidence support performance claims.
+`MechanicalPart` describes mechanical structure, while `Enclosure` describes a housing. `ManufacturingFixture` and `ManufacturingTooling` capture production fixtures and tooling (molds, dies, jigs) used during fabrication and assembly. `FluidicComponent` handles fluid and `PneumaticComponent` specializes the gas-pressure or gas-flow concern. `OpticalComponent`, `AcousticComponent` and `ThermalComponent` represent light, sound and thermal responsibilities. Their types help state the implementation concern; linked requirements and evidence support performance claims.
 
 <a id="sensor"></a>
 
@@ -328,8 +330,9 @@ Use `PhysicalComponent` for component-level information such as material and pat
 <a id="networkmedium"></a>
 
 <a id="networkinterface"></a>
+<a id="connectorpin"></a>
 
-`Cable`, `PhysicalConnectorPart`, `NetworkMedium` (`:> AADL::Bus`), and `NetworkInterface` (`:> AADL::Device`, such as an Ethernet NIC or CAN controller) represent physical carriers, network hardware, and connectors. A connector part or NIC has a physical hardware identity; a port is the boundary feature exposed by its owner. The two are not interchangeable.
+`Cable`, `PhysicalConnectorPart`, `ConnectorPin`, `NetworkMedium` (`:> AADL::Bus`), and `NetworkInterface` (`:> AADL::Device`, such as an Ethernet NIC or CAN controller) represent physical carriers, network hardware, and connectors. A connector part, pin, or NIC has a physical hardware identity; a port is the boundary feature exposed by its owner. The two are not interchangeable.
 
 The physical interface contract and its transfer are declared alongside hardware in [Connect software and hardware boundaries](#connect-software-and-hardware-boundaries). Use `ConnectionBinding` to record the carrier of a particular interface. This preserves the difference between an agreement, the content transferred and the physical means of transfer.
 
@@ -355,7 +358,7 @@ The physical interface contract and its transfer are declared alongside hardware
 
 <a id="uievent"></a>
 
-`UIState` and `UIEvent` are descriptive UI records. They do not replace native state-machine execution semantics. Use the [state machine of a logical component](logical.md#state) when the design needs an executable state and transition model.
+Presentation states use native SysML `state def` / `MemoState` (exhibited on UI elements with `exhibit state`), and UI triggers use native signals/items rather than part-based wrappers. Use the [state machine of a logical component](logical.md#state) when the design needs an executable state and transition model.
 
 <a id="screencapture"></a>
 
@@ -455,6 +458,8 @@ The [implementation walkthrough](../tutorials/architecture/implementation/index.
 | --- | --- | --- |
 | [`MechanicalPart`](#mechanicalpart) | A component providing mechanical structure or function. | [API](../sysml-api/architecture/implementation/hardware/mechanical/memo_hardware_mechanical.md#mechanicalpart) |
 | [`Enclosure`](#enclosure) | The physical housing protecting or containing other elements. | [API](../sysml-api/architecture/implementation/hardware/mechanical/memo_hardware_mechanical.md#enclosure) |
+| [`ManufacturingFixture`](#manufacturingfixture) | A fixture holding or aligning a part during fabrication, assembly, or test. | [API](../sysml-api/architecture/implementation/hardware/mechanical/memo_hardware_mechanical.md#manufacturingfixture) |
+| [`ManufacturingTooling`](#manufacturingtooling) | Production tooling (molds, dies, jigs) used to manufacture parts. | [API](../sysml-api/architecture/implementation/hardware/mechanical/memo_hardware_mechanical.md#manufacturingtooling) |
 | [`FluidicComponent`](#fluidiccomponent) | A component handling fluid movement or containment. | [API](../sysml-api/architecture/implementation/hardware/fluidic/memo_hardware_fluidic.md#fluidiccomponent) |
 | [`PneumaticComponent`](#pneumaticcomponent) | A fluidic component handling gas pressure or flow. | [API](../sysml-api/architecture/implementation/hardware/fluidic/memo_hardware_fluidic.md#pneumaticcomponent) |
 | [`OpticalComponent`](#opticalcomponent) | A component with a specified optical function or wavelength characteristics. | [API](../sysml-api/architecture/implementation/hardware/optical/memo_hardware_optical.md#opticalcomponent) |
@@ -575,6 +580,7 @@ The [implementation walkthrough](../tutorials/architecture/implementation/index.
 | --- | --- | --- |
 | [`Cable`](#cable) | A physical cable carrying an interface between components or assemblies. | [API](../sysml-api/architecture/implementation/hardware/electrical/memo_hardware_electrical.md#cable) |
 | [`PhysicalConnectorPart`](#physicalconnectorpart) | Connector hardware with its own physical identity, distinct from a port feature. | [API](../sysml-api/architecture/implementation/hardware/electrical/memo_hardware_electrical.md#physicalconnectorpart) |
+| [`ConnectorPin`](#connectorpin) | A physical pin or contact within a connector part, carrying a pin number and signal name. | [API](../sysml-api/architecture/implementation/hardware/electrical/memo_hardware_electrical.md#connectorpin) |
 | [`NetworkMedium`](#networkmedium) | A physical medium (`AADL::Bus`) used to carry network communication. | [API](../sysml-api/architecture/implementation/hardware/electrical/memo_hardware_electrical.md#networkmedium) |
 | [`NetworkInterface`](#networkinterface) | A physical network interface device (`AADL::Device`), such as an Ethernet NIC or CAN controller. | [API](../sysml-api/architecture/implementation/hardware/electrical/memo_hardware_electrical.md#networkinterface) |
 
@@ -596,8 +602,6 @@ The [implementation walkthrough](../tutorials/architecture/implementation/index.
 | [`OperatorInterfaceElement`](#operatorinterfaceelement) | A physical operator control or indication, such as a molded button. | [API](../sysml-api/architecture/implementation/ui/memo_ui.md#operatorinterfaceelement) |
 | [`UIAction`](#uiaction) | An operational action specialized for user-interface interaction. | [API](../sysml-api/architecture/implementation/ui/memo_ui.md#uiaction) |
 | [`InteractionFlow`](#interactionflow) | A reusable ordered interaction sequence associated with a use case. | [API](../sysml-api/architecture/implementation/ui/memo_ui.md#interactionflow) |
-| [`UIState`](#uistate) | A descriptive user-interface state record. | [API](../sysml-api/architecture/implementation/ui/memo_ui.md#uistate) |
-| [`UIEvent`](#uievent) | A descriptive record of a user-interface event. | [API](../sysml-api/architecture/implementation/ui/memo_ui.md#uievent) |
 
 ### Interface geometry and evidence
 

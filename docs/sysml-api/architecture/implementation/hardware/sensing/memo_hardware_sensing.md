@@ -39,7 +39,7 @@ part def Sensor specializes PhysicalComponent
 
 ### Inherited MEMO features
 
-??? info "Show 13 inherited features"
+??? info "Show 14 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -53,6 +53,7 @@ part def Sensor specializes PhysicalComponent
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `manufacturingProcess` | attribute | [`ManufacturingProcessKind`](../common/memo_hardware_common.md#manufacturingprocesskind) | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
@@ -86,7 +87,7 @@ part def Actuator specializes PhysicalComponent
 
 ### Inherited MEMO features
 
-??? info "Show 13 inherited features"
+??? info "Show 14 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -100,6 +101,7 @@ part def Actuator specializes PhysicalComponent
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `manufacturingProcess` | attribute | [`ManufacturingProcessKind`](../common/memo_hardware_common.md#manufacturingprocesskind) | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |

@@ -260,17 +260,9 @@ package memo_architecture_implementation_ui {
         attribute captureContext : String;
     }
 
-    // UI state is presentation state — distinct from system/device state.
-    part def UIState specializes MemoPart {
-        @MemoIdentity { :>> label = "UI state"; }
-        attribute displayedInformation : String;
-        attribute availableActions : String;
-    }
-    part def UIEvent specializes MemoPart {
-        @MemoIdentity { :>> label = "UI event"; }
-        attribute eventSource : String;
-        attribute intent : InteractionIntentKind;
-    }
+    // Presentation states use native SysML `state def` / `MemoState`
+    // (exhibited on UI elements with `exhibit state`), and UI triggers use
+    // native signals/items rather than part-based wrappers.
 
     // Clicking a button IS an operative action: it has a trigger, a
     // precondition, a criticality, a potential harm and a frequency of use,
@@ -294,12 +286,6 @@ package memo_architecture_implementation_ui {
         attribute entryPoint : String;
         attribute exitPoint : String;
     }
-
-    // `UIState` is a `part def` with plain string attributes, not a `state
-    // def`, so `exhibit state` cannot name it: the SysML standard library types
-    // `exhibitedState : StateUsage[1..1]` (`SysML.sysml`), so the exhibited
-    // feature must conform to `States::StateAction`. If `UIState` is
-    // restructured onto a real state machine, `exhibit state` becomes available.
 
     // ── Screen layout relations ──────────────────────────────────
     // Which modelled screen an image is a rendering of.

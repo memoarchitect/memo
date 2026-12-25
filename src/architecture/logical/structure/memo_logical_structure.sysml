@@ -160,7 +160,7 @@ package memo_architecture_logical_structure {
         attribute systemType : SystemTypeKind[0..1];
         attribute responsibility : String;
         attribute decompositionLevel : String;
-        attribute safetyPartition : String;
+        ref safetyPartition : IsolationBoundary[0..1];
         // channel (safety role + diversity)
         attribute channelRole : ChannelRoleKind[0..1];
         attribute diversityBasis : String;

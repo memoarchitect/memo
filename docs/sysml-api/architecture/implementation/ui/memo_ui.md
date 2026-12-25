@@ -17,8 +17,6 @@ Implementation · [Read the guide](../../../../ontology/implementation.md)
 - [`OperatorInterfaceFormKind`](#operatorinterfaceformkind)
 - [`OperatorInterfaceElement`](#operatorinterfaceelement)
 - [`ScreenCapture`](#screencapture)
-- [`UIState`](#uistate)
-- [`UIEvent`](#uievent)
 - [`UIAction`](#uiaction)
 - [`InteractionFlow`](#interactionflow)
 - [`CapturesScreen`](#capturesscreen)
@@ -372,7 +370,7 @@ part def OperatorInterfaceElement specializes PhysicalComponent
 
 ### Inherited MEMO features
 
-??? info "Show 13 inherited features"
+??? info "Show 14 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -386,6 +384,7 @@ part def OperatorInterfaceElement specializes PhysicalComponent
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](../hardware/common/memo_hardware_common.md#physicalcomponent) |
+    | `manufacturingProcess` | attribute | [`ManufacturingProcessKind`](../hardware/common/memo_hardware_common.md#manufacturingprocesskind) | `0..1` | — | [`PhysicalComponent`](../hardware/common/memo_hardware_common.md#physicalcomponent) |
     | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](../hardware/common/memo_hardware_common.md#physicalcomponent) |
     | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](../hardware/common/memo_hardware_common.md#physicalcomponent) |
     | `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](../hardware/common/memo_hardware_common.md#physicalcomponent) |
@@ -449,92 +448,6 @@ part def ScreenCapture specializes MemoEvidence
     | `evaluationMethod` | attribute | `String` | `1` | — | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) |
     | `findingsSummary` | attribute | `String` | `1` | — | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) |
     | `designChangesTriggered` | attribute | `String` | `1` | — | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) |
-
-
-
-## UIState
-
-A descriptive user-interface state record.
-
-[How to use UIState](../../../../ontology/implementation.md#uistate)
-
-```sysml
-part def UIState specializes MemoPart
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `part def` |
-| Abstract | No |
-| Specializes | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `displayedInformation` | attribute | `String` | `1` | — | [`UIState`](memo_ui.md#uistate) |
-| `availableActions` | attribute | `String` | `1` | — | [`UIState`](memo_ui.md#uistate) |
-
-### Inherited MEMO features
-
-??? info "Show 9 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-
-
-
-## UIEvent
-
-A descriptive record of a user-interface event.
-
-[How to use UIEvent](../../../../ontology/implementation.md#uievent)
-
-```sysml
-part def UIEvent specializes MemoPart
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `part def` |
-| Abstract | No |
-| Specializes | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `eventSource` | attribute | `String` | `1` | — | [`UIEvent`](memo_ui.md#uievent) |
-| `intent` | attribute | [`InteractionIntentKind`](memo_ui.md#interactionintentkind) | `1` | — | [`UIEvent`](memo_ui.md#uievent) |
-
-### Inherited MEMO features
-
-??? info "Show 9 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
 
 
 
@@ -1304,17 +1217,9 @@ Public namespace: `memo::architecture::implementation::ui`. Declared packages: `
             attribute captureContext : String;
         }
 
-        // UI state is presentation state — distinct from system/device state.
-        part def UIState specializes MemoPart {
-            @MemoIdentity { :>> label = "UI state"; }
-            attribute displayedInformation : String;
-            attribute availableActions : String;
-        }
-        part def UIEvent specializes MemoPart {
-            @MemoIdentity { :>> label = "UI event"; }
-            attribute eventSource : String;
-            attribute intent : InteractionIntentKind;
-        }
+        // Presentation states use native SysML `state def` / `MemoState`
+        // (exhibited on UI elements with `exhibit state`), and UI triggers use
+        // native signals/items rather than part-based wrappers.
 
         // Clicking a button IS an operative action: it has a trigger, a
         // precondition, a criticality, a potential harm and a frequency of use,
@@ -1338,12 +1243,6 @@ Public namespace: `memo::architecture::implementation::ui`. Declared packages: `
             attribute entryPoint : String;
             attribute exitPoint : String;
         }
-
-        // `UIState` is a `part def` with plain string attributes, not a `state
-        // def`, so `exhibit state` cannot name it: a SysML v2 compiler rejects
-        // `exhibit` referencing anything that does not conform to
-        // `States::StateAction`. If `UIState` is restructured onto a real state
-        // machine, `exhibit state` becomes available.
 
         // ── Screen layout relations ──────────────────────────────────
         // Which modelled screen an image is a rendering of.

@@ -54,7 +54,7 @@ package memo_architecture_realization_deployment {
         attribute environmentKind : String;
         attribute osOrRtos : String;
         attribute providedServices : String;
-        attribute certificationEvidence : String;
+        ref certificationEvidence : MemoEvidence[0..*];
     }
 
     // Shared or dedicated OS kernel providing scheduling, namespaces, cgroups,

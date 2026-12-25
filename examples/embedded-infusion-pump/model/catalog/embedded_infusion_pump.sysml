@@ -62,7 +62,6 @@ package memo_examples_embedded_infusion_pump {
         attribute :>> Priority = 90 as Thread_Properties::Priority;
         attribute :>> memoryBudget = 96 [mega*B];
         attribute :>> restartPolicy = "watchdog reset to safe state (pump stopped)";
-        attribute :>> faultContainment = "MPU-protected RTOS partition; safe-state on overrun";
         ref :>> calledSubprograms = (swInfusionControl.subComputeDose);
     }
     #refinement dependency rtControlLoop to swInfusionControl;

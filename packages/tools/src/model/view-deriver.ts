@@ -148,7 +148,7 @@ const notationRelations: Partial<Record<import('./view-kinds.js').DiagramKey, re
     alloc: ['allocatedTo'],
     containment: [...connectors, 'groupedIn'],
     trace: ['derivesFrom', 'satisfiedBy', 'verifiedBy', 'validates', 'testedByUsability', 'producesEvidence', 'refines', 'tracesTo'],
-    risk: ['tracesRisk', 'mitigates', 'causes', 'estimatedFor', 'reducedBy', 'evaluatedIn', 'assessedAgainst',
+    risk: ['tracesRisk', 'mitigates', 'causes', 'estimatedFor', 'reducedBy', 'evaluatedIn', 'assessedAgainst', 'weighedAgainst',
         'errorAtElement', 'controlImplementedBy', 'derivesFrom', 'verifiedBy', 'producesEvidence', 'leadsTo', 'leadsToHarm', 'resultsIn'],
     'threat-model': ['threatenedBy', 'exploits', 'realizedByScenario', 'crossesTrustBoundary', 'mitigates',
         'derivesCyberRequirement', 'exposesAsset', 'impactsSafety', 'verifiedBy'],

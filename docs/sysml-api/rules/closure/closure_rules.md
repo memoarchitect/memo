@@ -21,6 +21,11 @@ Rules · [Read the guide](../../../reference/areas/rules.md)
 - [`VerificationCaseMethodRule`](#verificationcasemethodrule)
 - [`VerificationCaseTargetRule`](#verificationcasetargetrule)
 - [`EvidenceProductionRule`](#evidenceproductionrule)
+- [`TestRunSingleCaseRule`](#testrunsinglecaserule)
+- [`VerificationCaseSampleSizeRationaleRule`](#verificationcasesamplesizerationalerule)
+- [`VerificationCasePassingRunRule`](#verificationcasepassingrunrule)
+- [`SoftwareSegregationIsolationRule`](#softwaresegregationisolationrule)
+- [`SoftwareRiskControlTraceRule`](#softwareriskcontroltracerule)
 - [`ThreatMitigationRule`](#threatmitigationrule)
 - [`AssetThreatLinkRule`](#assetthreatlinkrule)
 - [`VulnerabilityAssessedRule`](#vulnerabilityassessedrule)
@@ -604,6 +609,206 @@ constraint def EvidenceProductionRule :> MemoConsistencyRule
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`EvidenceProductionRule`](closure_rules.md#evidenceproductionrule) |
 | `rationaleText` | attribute | `inferred by SysML` | `1` | `"Verification results should be documented as evidence records."` | [`EvidenceProductionRule`](closure_rules.md#evidenceproductionrule) |
 | `predicateExpression` | attribute | `inferred by SysML` | `1` | `"producesEvidence->size() >= 1"` | [`EvidenceProductionRule`](closure_rules.md#evidenceproductionrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## TestRunSingleCaseRule
+
+Constraint that checks test run single case rule.
+
+
+
+```sysml
+constraint def TestRunSingleCaseRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`TestRunSingleCaseRule`](closure_rules.md#testrunsinglecaserule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::medicalDevice` | [`TestRunSingleCaseRule`](closure_rules.md#testrunsinglecaserule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`TestRunSingleCaseRule`](closure_rules.md#testrunsinglecaserule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"TestRun"` | [`TestRunSingleCaseRule`](closure_rules.md#testrunsinglecaserule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`TestRunSingleCaseRule`](closure_rules.md#testrunsinglecaserule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"Each test run executes exactly one verification or validation case, linked via ProducesEvidence."` | [`TestRunSingleCaseRule`](closure_rules.md#testrunsinglecaserule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"upstream(producesEvidence)->size() == 1"` | [`TestRunSingleCaseRule`](closure_rules.md#testrunsinglecaserule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## VerificationCaseSampleSizeRationaleRule
+
+Constraint that checks verification case sample size rationale rule.
+
+
+
+```sysml
+constraint def VerificationCaseSampleSizeRationaleRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`VerificationCaseSampleSizeRationaleRule`](closure_rules.md#verificationcasesamplesizerationalerule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::medicalDevice` | [`VerificationCaseSampleSizeRationaleRule`](closure_rules.md#verificationcasesamplesizerationalerule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`VerificationCaseSampleSizeRationaleRule`](closure_rules.md#verificationcasesamplesizerationalerule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"VerificationCase"` | [`VerificationCaseSampleSizeRationaleRule`](closure_rules.md#verificationcasesamplesizerationalerule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`VerificationCaseSampleSizeRationaleRule`](closure_rules.md#verificationcasesamplesizerationalerule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"When a verification case states a sample size, it should also state the rationale for that sample size."` | [`VerificationCaseSampleSizeRationaleRule`](closure_rules.md#verificationcasesamplesizerationalerule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"attributes.sampleSize == '' or attributes.sampleSizeRationale != ''"` | [`VerificationCaseSampleSizeRationaleRule`](closure_rules.md#verificationcasesamplesizerationalerule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## VerificationCasePassingRunRule
+
+Constraint that checks verification case passing run rule.
+
+
+
+```sysml
+constraint def VerificationCasePassingRunRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`VerificationCasePassingRunRule`](closure_rules.md#verificationcasepassingrunrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::medicalDevice` | [`VerificationCasePassingRunRule`](closure_rules.md#verificationcasepassingrunrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`VerificationCasePassingRunRule`](closure_rules.md#verificationcasepassingrunrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"VerificationCase"` | [`VerificationCasePassingRunRule`](closure_rules.md#verificationcasepassingrunrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`VerificationCasePassingRunRule`](closure_rules.md#verificationcasepassingrunrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A verification case with recorded test runs should have at least one passing test run."` | [`VerificationCasePassingRunRule`](closure_rules.md#verificationcasepassingrunrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"not(downstream(producesEvidence)->exists(conformsTo('TestRun'))) or downstream(producesEvidence)->exists(conformsTo('TestRun') and (attributes.verdict == 'pass' or attributes.verdict == 'VerdictKind::pass'))"` | [`VerificationCasePassingRunRule`](closure_rules.md#verificationcasepassingrunrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## SoftwareSegregationIsolationRule
+
+Constraint that checks software segregation isolation rule.
+
+
+
+```sysml
+constraint def SoftwareSegregationIsolationRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`SoftwareSegregationIsolationRule`](closure_rules.md#softwaresegregationisolationrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::medicalDevice` | [`SoftwareSegregationIsolationRule`](closure_rules.md#softwaresegregationisolationrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`SoftwareSegregationIsolationRule`](closure_rules.md#softwaresegregationisolationrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"SoftwareModule"` | [`SoftwareSegregationIsolationRule`](closure_rules.md#softwaresegregationisolationrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`SoftwareSegregationIsolationRule`](closure_rules.md#softwaresegregationisolationrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A Class B or C software item implementing a risk control should be segregated in an IsolationBoundary or FaultContainmentRegion (IEC 62304 clause 5.3.5)."` | [`SoftwareSegregationIsolationRule`](closure_rules.md#softwaresegregationisolationrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"not((attributes.safetyClass == 'B' or attributes.safetyClass == 'C') and upstream(controlImplementedBy)->notEmpty()) or downstream(allocatedTo)->exists(conformsTo('IsolationBoundary') or conformsTo('FaultContainmentRegion')) or upstream(contains)->exists(conformsTo('IsolationBoundary') or conformsTo('FaultContainmentRegion'))"` | [`SoftwareSegregationIsolationRule`](closure_rules.md#softwaresegregationisolationrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## SoftwareRiskControlTraceRule
+
+Constraint that checks software risk control trace rule.
+
+
+
+```sysml
+constraint def SoftwareRiskControlTraceRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`SoftwareRiskControlTraceRule`](closure_rules.md#softwareriskcontroltracerule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::medicalDevice` | [`SoftwareRiskControlTraceRule`](closure_rules.md#softwareriskcontroltracerule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`SoftwareRiskControlTraceRule`](closure_rules.md#softwareriskcontroltracerule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"SoftwareModule"` | [`SoftwareRiskControlTraceRule`](closure_rules.md#softwareriskcontroltracerule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`SoftwareRiskControlTraceRule`](closure_rules.md#softwareriskcontroltracerule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A Class C software item should trace to risk analysis, either as a cause of a hazardous situation/hazard or as an implementation of a risk control (IEC 62304 clauses 7.1.1 and 7.1.2)."` | [`SoftwareRiskControlTraceRule`](closure_rules.md#softwareriskcontroltracerule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"not(attributes.safetyClass == 'C') or downstream(causes)->exists(conformsTo('HazardCause') or conformsTo('Hazard')) or upstream(controlImplementedBy)->notEmpty()"` | [`SoftwareRiskControlTraceRule`](closure_rules.md#softwareriskcontroltracerule) |
 
 ### Inherited MEMO features
 
@@ -2036,6 +2241,68 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
             attribute predicateExpression = "producesEvidence->size() >= 1";
             constraint { true }
         }
+
+        constraint def TestRunSingleCaseRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-MED-033"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::medicalDevice;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "TestRun";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "Each test run executes exactly one verification or validation case, linked via ProducesEvidence.";
+            attribute predicateExpression = "upstream(producesEvidence)->size() == 1";
+            constraint { true }
+        }
+
+        constraint def VerificationCaseSampleSizeRationaleRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-MED-034"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::medicalDevice;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "VerificationCase";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "When a verification case states a sample size, it should also state the rationale for that sample size.";
+            attribute predicateExpression = "attributes.sampleSize == '' or attributes.sampleSizeRationale != ''";
+            constraint { true }
+        }
+
+        constraint def VerificationCasePassingRunRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-MED-035"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::medicalDevice;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "VerificationCase";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A verification case with recorded test runs should have at least one passing test run.";
+            attribute predicateExpression = "not(downstream(producesEvidence)->exists(conformsTo('TestRun'))) or downstream(producesEvidence)->exists(conformsTo('TestRun') and (attributes.verdict == 'pass' or attributes.verdict == 'VerdictKind::pass'))";
+            constraint { true }
+        }
+
+        constraint def SoftwareSegregationIsolationRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-MED-036"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::medicalDevice;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "SoftwareModule";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A Class B or C software item implementing a risk control should be segregated in an IsolationBoundary or FaultContainmentRegion (IEC 62304 clause 5.3.5).";
+            attribute predicateExpression = "not((attributes.safetyClass == 'B' or attributes.safetyClass == 'C') and upstream(controlImplementedBy)->notEmpty()) or downstream(allocatedTo)->exists(conformsTo('IsolationBoundary') or conformsTo('FaultContainmentRegion')) or upstream(contains)->exists(conformsTo('IsolationBoundary') or conformsTo('FaultContainmentRegion'))";
+            constraint { true }
+        }
+        #EnforcesClause dependency from SoftwareSegregationIsolationRule to iec62304::iec62304Clause5::iec62304Clause5_3::iec62304Clause5_3_5;
+
+        constraint def SoftwareRiskControlTraceRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-MED-037"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::medicalDevice;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "SoftwareModule";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A Class C software item should trace to risk analysis, either as a cause of a hazardous situation/hazard or as an implementation of a risk control (IEC 62304 clauses 7.1.1 and 7.1.2).";
+            attribute predicateExpression = "not(attributes.safetyClass == 'C') or downstream(causes)->exists(conformsTo('HazardCause') or conformsTo('Hazard')) or upstream(controlImplementedBy)->notEmpty()";
+            constraint { true }
+        }
+        #EnforcesClause dependency from SoftwareRiskControlTraceRule to iec62304::iec62304Clause7::iec62304Clause7_1::iec62304Clause7_1_1, iec62304::iec62304Clause7::iec62304Clause7_1::iec62304Clause7_1_2;
 
         // ─── Cybersecurity Layer Rules ───────────────────────────────────────
 

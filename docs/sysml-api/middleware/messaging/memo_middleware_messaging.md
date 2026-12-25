@@ -259,11 +259,11 @@ part def MessagingBroker specializes SoftwareComponent
     | `responsibility` | attribute | `String` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
     | `activation` | attribute | `String` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
     | `synchronizationMechanism` | attribute | `String` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
-    | `sharedResources` | attribute | `String` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
+    | `sharedResources` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `0..*` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
     | `memoryBudget` | attribute | `StorageCapacityValue` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
     | `healthMonitoring` | attribute | `String` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
     | `restartPolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
-    | `faultContainment` | attribute | `String` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
+    | `faultContainment` | ref | [`FaultContainmentRegion`](../../architecture/logical/structure/memo_logical_structure.md#faultcontainmentregion) | `0..1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
     | `version` | attribute | `String` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
     | `cybersecurityCriticality` | attribute | [`CriticalityKind`](../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
     | `auditable` | attribute | `Boolean` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |

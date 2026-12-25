@@ -19,6 +19,7 @@ package pulse_oximeter_flow {
         @MemoIdentity { :>> providedId = "FF-1"; :>> label = "Produce a spot reading"; }
         attribute :>> flowCategory = FunctionalFlowKind::nominal;
         attribute :>> safetyRelevant = true;
+        attribute :>> endToEndLatencyBudgetMs = 1 [s];
 
         action sense :> fnMeasureSpO2.fnSenseLight;
         action check :> fnMeasureSpO2.fnCheckSignalQuality;

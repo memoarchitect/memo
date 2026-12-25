@@ -140,7 +140,7 @@ empty: "No UserInterface or UIElement elements defined."
 ### 5.2 UI States, Events, and Interaction Flows
 
 ```memo-query
-kind: [UIState, UIEvent, UIAction, InteractionFlow]
+kind: [StateMachine, UIAction, InteractionFlow]
 display: table
 columns: name, kind, doc
 sort: kind

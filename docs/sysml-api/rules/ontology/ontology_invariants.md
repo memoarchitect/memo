@@ -2769,8 +2769,8 @@ constraint def CausesCauseKindRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`CausesCauseKindRule`](ontology_invariants.md#causescausekindrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`CausesCauseKindRule`](ontology_invariants.md#causescausekindrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`CausesCauseKindRule`](ontology_invariants.md#causescausekindrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A cause is a risk-chain element (a failure mode, failure cause, hazard cause or fault-tree event) or a part that originates one (a component, a use error). A requirement or a behaviour causes nothing."` | [`CausesCauseKindRule`](ontology_invariants.md#causescausekindrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"sourcesOf(causes)->forAll(conformsTo(RiskItem) or conformsTo(MemoPart))"` | [`CausesCauseKindRule`](ontology_invariants.md#causescausekindrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A cause is a risk-chain element (a failure mode, failure cause, hazard cause or fault-tree event) or a part that originates one (a component, a use error), never a clinical Benefit. A requirement or a behaviour causes nothing."` | [`CausesCauseKindRule`](ontology_invariants.md#causescausekindrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"sourcesOf(causes)->forAll(conformsTo(RiskItem) or (conformsTo(MemoPart) and not(conformsTo(Benefit))))"` | [`CausesCauseKindRule`](ontology_invariants.md#causescausekindrule) |
 
 ### Inherited MEMO features
 
@@ -5217,8 +5217,8 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "Model";
             attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "A cause is a risk-chain element (a failure mode, failure cause, hazard cause or fault-tree event) or a part that originates one (a component, a use error). A requirement or a behaviour causes nothing.";
-            attribute predicateExpression = "sourcesOf(causes)->forAll(conformsTo(RiskItem) or conformsTo(MemoPart))";
+            attribute rationaleText = "A cause is a risk-chain element (a failure mode, failure cause, hazard cause or fault-tree event) or a part that originates one (a component, a use error), never a clinical Benefit. A requirement or a behaviour causes nothing.";
+            attribute predicateExpression = "sourcesOf(causes)->forAll(conformsTo(RiskItem) or (conformsTo(MemoPart) and not(conformsTo(Benefit))))";
             constraint { true }
         }
         constraint def CausesEffectKindRule :> MemoConsistencyRule {

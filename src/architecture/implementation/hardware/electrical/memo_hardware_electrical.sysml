@@ -7,10 +7,34 @@ package memo_architecture_implementation_hardware_electrical {
     private import memo_core_common::MemoIdentity;
     private import memo_architecture_implementation_hardware_common::*;
 
+    // Electrical insulation / means of protection class (IEC 60601-1).
+    enum def IsolationClassKind {
+        enum none;
+        enum functional;
+        enum basic;
+        enum supplementary;
+        enum double;
+        enum reinforced;
+        enum mopp;
+        enum moop;
+    }
+
+    // Functional cable / harness category.
+    enum def CableCategoryKind {
+        enum power;
+        enum signal;
+        enum data;
+        enum coaxial;
+        enum fiberOptic;
+        enum hybrid;
+        enum harness;
+    }
+
     part def ElectricalComponent specializes PhysicalComponent {
         @MemoIdentity { :>> label = "Electrical component"; }
         attribute ratedVoltageV : ElectricPotentialDifferenceValue[0..1];
         attribute ratedCurrentA : ElectricCurrentValue[0..1];
+        attribute isolationClass : IsolationClassKind[0..1];
     }
     part def ElectronicComponent specializes PhysicalComponent {
         @MemoIdentity { :>> label = "Electronic component"; }
@@ -29,13 +53,21 @@ package memo_architecture_implementation_hardware_electrical {
     }
     part def Cable specializes PhysicalComponent {
         @MemoIdentity { :>> label = "Cable"; }
+        attribute cableCategory : CableCategoryKind[0..1];
         attribute conductorCount : String;
         attribute shielding : String;
+    }
+    part def ConnectorPin specializes PhysicalComponent {
+        @MemoIdentity { :>> label = "Connector pin"; }
+        attribute pinNumber : String;
+        attribute signalName : String;
+        attribute pinRole : String[0..1];
     }
     part def PhysicalConnectorPart specializes PhysicalComponent {
         @MemoIdentity { :>> label = "Physical connector part"; }
         attribute connectorStandard : String;
         attribute matingCycles : String;
+        part pins : ConnectorPin[0..*];
     }
     part def NetworkMedium specializes PhysicalComponent, AADL::Bus {
         @MemoIdentity { :>> label = "Network medium"; }

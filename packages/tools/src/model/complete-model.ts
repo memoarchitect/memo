@@ -352,21 +352,29 @@ function usageDefinitions(elements: ElementIndex): Map<string, MemoElement> {
 function idFamilyResolver(elements: ElementIndex): (element: MemoElement) => string {
     const projectDefinitions = new Map<string, MemoElement>();
     for (const el of elements.values()) {
-        if (el.isDefinition && el.provenance?.declaration.origin !== 'dependency') projectDefinitions.set(el.shortName ?? el.name, el);
+        if (el.isDefinition && el.provenance?.declaration.origin !== 'dependency') {
+            projectDefinitions.set(el.id, el);
+            const declared = el.id.split('::').pop();
+            if (declared) projectDefinitions.set(declared, el);
+            if (el.shortName) projectDefinitions.set(el.shortName, el);
+            if (!projectDefinitions.has(el.name)) projectDefinitions.set(el.name, el);
+        }
     }
     const memo = new Map<string, string>();
     const familyOfKind = (kind: string): string => {
         const cached = memo.get(kind);
         if (cached) return cached;
+        let current = kind;
         let name = kind.split('::').pop() ?? kind;
         const seen = new Set<string>();
         let found: string | undefined;
         while (!seen.has(name)) {
             seen.add(name);
-            const def = projectDefinitions.get(name);
+            const def = projectDefinitions.get(current) ?? projectDefinitions.get(name);
             if (!def) break;
             const chosen = familyPrefix(def.attributes.idPrefix);
             if (chosen) { found = chosen; break; }
+            current = def.kind;
             name = def.kind.split('::').pop() ?? def.kind;
         }
         const family = found ?? kindToPrefix(name);

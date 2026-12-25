@@ -728,8 +728,6 @@ package memo_viewpoints_rendering {
     // User interface
     part kindUserInterfaceRendering : KindRendering { :>> kindName = "UserInterface"; :>> kindColor = "#6A42C2"; }
     part kindUIElementRendering : KindRendering { :>> kindName = "UIElement"; :>> kindColor = "#6A42C2"; }
-    part kindUIStateRendering : KindRendering { :>> kindName = "UIState"; :>> kindColor = "#6A42C2"; }
-    part kindUIEventRendering : KindRendering { :>> kindName = "UIEvent"; :>> kindColor = "#6A42C2"; }
     part kindUIActionRendering : KindRendering { :>> kindName = "UIAction"; :>> kindColor = "#6A42C2"; }
     part kindInteractionFlowRendering : KindRendering { :>> kindName = "InteractionFlow"; :>> kindColor = "#6A42C2"; }
     // Deployment: software as it is put into service

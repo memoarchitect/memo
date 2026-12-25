@@ -13,6 +13,7 @@ Implementation · [Read the guide](../../../../../ontology/implementation.md)
 - [`HardwareAssembly`](#hardwareassembly)
 - [`HardwareSystem`](#hardwaresystem)
 - [`HardwareSubsystem`](#hardwaresubsystem)
+- [`ManufacturingProcessKind`](#manufacturingprocesskind)
 - [`PhysicalComponent`](#physicalcomponent)
 - [`HardwareComponent`](#hardwarecomponent)
 - [`AcousticComponent`](#acousticcomponent)
@@ -282,6 +283,39 @@ part def HardwareSubsystem specializes PhysicalAssembly
 
 
 
+## ManufacturingProcessKind
+
+How a physical part is fabricated or assembled (IEC/ISO manufacturing transfer).
+
+
+
+```sysml
+enum def ManufacturingProcessKind
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `enum def` |
+| Abstract | No |
+| Specializes | — |
+
+### Allowed values
+
+- `machining`
+- `injectionMolding`
+- `sheetMetal`
+- `additive`
+- `pcbFabrication`
+- `pcbaAssembly`
+- `cableAssembly`
+- `sterilePackaging`
+- `finalAssembly`
+- `other`
+
+
+
+
+
 ## PhysicalComponent
 
 A physical implementation component carrying material and patient-contact information.
@@ -305,6 +339,7 @@ part def PhysicalComponent specializes PhysicalElement
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
+| `manufacturingProcess` | attribute | [`ManufacturingProcessKind`](memo_hardware_common.md#manufacturingprocesskind) | `0..1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
 | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
 | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
 | `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
@@ -348,7 +383,7 @@ part def HardwareComponent specializes PhysicalComponent
 
 ### Inherited MEMO features
 
-??? info "Show 13 inherited features"
+??? info "Show 14 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -362,6 +397,7 @@ part def HardwareComponent specializes PhysicalComponent
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
+    | `manufacturingProcess` | attribute | [`ManufacturingProcessKind`](memo_hardware_common.md#manufacturingprocesskind) | `0..1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
     | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
     | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
     | `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
@@ -394,7 +430,7 @@ part def AcousticComponent specializes PhysicalComponent
 
 ### Inherited MEMO features
 
-??? info "Show 13 inherited features"
+??? info "Show 14 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -408,6 +444,7 @@ part def AcousticComponent specializes PhysicalComponent
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
+    | `manufacturingProcess` | attribute | [`ManufacturingProcessKind`](memo_hardware_common.md#manufacturingprocesskind) | `0..1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
     | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
     | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
     | `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
@@ -441,7 +478,7 @@ part def ThermalComponent specializes PhysicalComponent
 
 ### Inherited MEMO features
 
-??? info "Show 13 inherited features"
+??? info "Show 14 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -455,6 +492,7 @@ part def ThermalComponent specializes PhysicalComponent
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
+    | `manufacturingProcess` | attribute | [`ManufacturingProcessKind`](memo_hardware_common.md#manufacturingprocesskind) | `0..1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
     | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
     | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
     | `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
@@ -537,9 +575,24 @@ Public namespace: `memo::architecture::implementation::hardware::common`. Declar
             part element : PhysicalElement[0..*];
         }
 
+        // How a physical part is fabricated or assembled (IEC/ISO manufacturing transfer).
+        enum def ManufacturingProcessKind {
+            enum machining;
+            enum injectionMolding;
+            enum sheetMetal;
+            enum additive;
+            enum pcbFabrication;
+            enum pcbaAssembly;
+            enum cableAssembly;
+            enum sterilePackaging;
+            enum finalAssembly;
+            enum other;
+        }
+
         part def PhysicalComponent specializes PhysicalElement {
             @MemoIdentity { :>> label = "Physical component"; }
             attribute materialSummary : String;
+            attribute manufacturingProcess : ManufacturingProcessKind[0..1];
             // ISO 10993-1 contact characterization; required when true.
             attribute patientContact : Boolean;
             attribute contactNature : String;

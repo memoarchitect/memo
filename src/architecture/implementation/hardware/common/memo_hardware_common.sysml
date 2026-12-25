@@ -55,9 +55,24 @@ package memo_architecture_implementation_hardware_common {
         part element : PhysicalElement[0..*];
     }
 
+    // How a physical part is fabricated or assembled (IEC/ISO manufacturing transfer).
+    enum def ManufacturingProcessKind {
+        enum machining;
+        enum injectionMolding;
+        enum sheetMetal;
+        enum additive;
+        enum pcbFabrication;
+        enum pcbaAssembly;
+        enum cableAssembly;
+        enum sterilePackaging;
+        enum finalAssembly;
+        enum other;
+    }
+
     part def PhysicalComponent specializes PhysicalElement {
         @MemoIdentity { :>> label = "Physical component"; }
         attribute materialSummary : String;
+        attribute manufacturingProcess : ManufacturingProcessKind[0..1];
         // ISO 10993-1 contact characterization; required when true.
         attribute patientContact : Boolean;
         attribute contactNature : String;

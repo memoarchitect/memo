@@ -117,6 +117,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`CloudDataStore`](architecture/implementation/software/runtime/memo_software_runtime.md#clouddatastore) | A managed data store with a storage category and regulated retention policy. | `part def` |
 | [`CloudService`](architecture/implementation/software/runtime/memo_software_runtime.md#cloudservice) | A networked software service with an explicit service contract and discovery mechanism. | `part def` |
 | [`ConfigurationArtifact`](architecture/implementation/software/structure/memo_software_structure.md#configurationartifact) | A versioned configuration input used by the implementation. | `part def` |
+| [`ConnectorPin`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#connectorpin) | A physical pin or contact within a connector part, carrying a pin number and signal name. | `part def` |
 | [`CurrentLoopPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#currentloopport) | Current loop port definition specializing `AnalogPort`. | `port def` |
 | [`DataItem`](architecture/implementation/software/structure/memo_software_structure.md#dataitem) (abstract) | The abstract item family for stored or exchanged software data. | `item def` |
 | [`DataMapping`](architecture/implementation/software/structure/memo_software_structure.md#datamapping) (abstract) | Data mapping definition specializing `MemoElement`. | `occurrence def` |
@@ -148,6 +149,8 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`InteractionFlow`](architecture/implementation/ui/memo_ui.md#interactionflow) | A reusable ordered interaction sequence associated with a use case. | `action def` |
 | [`InterfaceItem`](architecture/implementation/software/interfaces/memo_software_interfaces.md#interfaceitem) | Reusable boundary content with classification and command-related properties. | `item def` |
 | [`MainsPowerPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#mainspowerport) | Mains power port definition specializing `PowerPort`. | `port def` |
+| [`ManufacturingFixture`](architecture/implementation/hardware/mechanical/memo_hardware_mechanical.md#manufacturingfixture) | A fixture holding or aligning a part during fabrication, assembly, or test. | `part def` |
+| [`ManufacturingTooling`](architecture/implementation/hardware/mechanical/memo_hardware_mechanical.md#manufacturingtooling) | Production tooling (molds, dies, jigs) used to manufacture parts. | `part def` |
 | [`MechanicalPart`](architecture/implementation/hardware/mechanical/memo_hardware_mechanical.md#mechanicalpart) | A component providing mechanical structure or function. | `part def` |
 | [`MipiDsiPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#mipidsiport) | Mipi dsi port definition specializing `VideoPort`. | `port def` |
 | [`NetworkInterface`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#networkinterface) | A physical network interface device (`AADL::Device`), such as an Ethernet NIC or CAN controller. | `part def` |
@@ -196,8 +199,6 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`UartPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#uartport) | Uart port definition specializing `SerialPort`. | `port def` |
 | [`UIAction`](architecture/implementation/ui/memo_ui.md#uiaction) | An operational action specialized for user-interface interaction. | `action def` |
 | [`UIElement`](architecture/implementation/ui/memo_ui.md#uielement) | A rendered screen, region or control, classified by its form. | `part def` |
-| [`UIEvent`](architecture/implementation/ui/memo_ui.md#uievent) | A descriptive record of a user-interface event. | `part def` |
-| [`UIState`](architecture/implementation/ui/memo_ui.md#uistate) | A descriptive user-interface state record. | `part def` |
 | [`Usb2Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb2port) | Usb2 port definition specializing `UsbPort`. | `port def` |
 | [`Usb3Gen1Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb3gen1port) | Usb3 gen1 port definition specializing `Usb3Port`. | `port def` |
 | [`Usb3Gen2Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb3gen2port) | Usb3 gen2 port definition specializing `Usb3Port`. | `port def` |

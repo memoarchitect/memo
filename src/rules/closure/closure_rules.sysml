@@ -236,6 +236,68 @@ package memo_rules_closure {
         constraint { true }
     }
 
+    constraint def TestRunSingleCaseRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-MED-033"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::medicalDevice;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "TestRun";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "Each test run executes exactly one verification or validation case, linked via ProducesEvidence.";
+        attribute predicateExpression = "upstream(producesEvidence)->size() == 1";
+        constraint { true }
+    }
+
+    constraint def VerificationCaseSampleSizeRationaleRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-MED-034"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::medicalDevice;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "VerificationCase";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "When a verification case states a sample size, it should also state the rationale for that sample size.";
+        attribute predicateExpression = "attributes.sampleSize == '' or attributes.sampleSizeRationale != ''";
+        constraint { true }
+    }
+
+    constraint def VerificationCasePassingRunRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-MED-035"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::medicalDevice;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "VerificationCase";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "A verification case with recorded test runs should have at least one passing test run.";
+        attribute predicateExpression = "not(downstream(producesEvidence)->exists(conformsTo('TestRun'))) or downstream(producesEvidence)->exists(conformsTo('TestRun') and (attributes.verdict == 'pass' or attributes.verdict == 'VerdictKind::pass'))";
+        constraint { true }
+    }
+
+    constraint def SoftwareSegregationIsolationRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-MED-036"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::medicalDevice;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "SoftwareModule";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "A Class B or C software item implementing a risk control should be segregated in an IsolationBoundary or FaultContainmentRegion (IEC 62304 clause 5.3.5).";
+        attribute predicateExpression = "not((attributes.safetyClass == 'B' or attributes.safetyClass == 'C') and upstream(controlImplementedBy)->notEmpty()) or downstream(allocatedTo)->exists(conformsTo('IsolationBoundary') or conformsTo('FaultContainmentRegion')) or upstream(contains)->exists(conformsTo('IsolationBoundary') or conformsTo('FaultContainmentRegion'))";
+        constraint { true }
+    }
+    #EnforcesClause dependency from SoftwareSegregationIsolationRule to iec62304::iec62304Clause5::iec62304Clause5_3::iec62304Clause5_3_5;
+
+    constraint def SoftwareRiskControlTraceRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-MED-037"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::medicalDevice;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "SoftwareModule";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "A Class C software item should trace to risk analysis, either as a cause of a hazardous situation/hazard or as an implementation of a risk control (IEC 62304 clauses 7.1.1 and 7.1.2).";
+        attribute predicateExpression = "not(attributes.safetyClass == 'C') or downstream(causes)->exists(conformsTo('HazardCause') or conformsTo('Hazard')) or upstream(controlImplementedBy)->notEmpty()";
+        constraint { true }
+    }
+    #EnforcesClause dependency from SoftwareRiskControlTraceRule to iec62304::iec62304Clause7::iec62304Clause7_1::iec62304Clause7_1_1, iec62304::iec62304Clause7::iec62304Clause7_1::iec62304Clause7_1_2;
+
     // ─── Cybersecurity Layer Rules ───────────────────────────────────────
 
     constraint def ThreatMitigationRule :> MemoConsistencyRule {

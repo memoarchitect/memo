@@ -61,7 +61,6 @@ package memo_examples_nested_architecture_dsm_architecture_logical_structure {
                 attribute :>> componentRole = ComponentRoleKind::channel;
                 attribute :>> systemType = SystemTypeKind::software;
                 attribute :>> responsibility = "Watch the control path from outside it and stop delivery on breach.";
-                attribute :>> safetyPartition = "monitor partition, separate MPU region from the control partition";
 
                 part lcWatchdogChannel : LogicalComponent {
                     @MemoIdentity { :>> providedId = "NDS-LC-006"; :>> label = "Watchdog channel"; }
