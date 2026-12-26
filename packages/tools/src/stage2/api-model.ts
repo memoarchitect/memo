@@ -399,6 +399,11 @@ export class ApiModel {
                     const unit = operands[1] ? this.unitText(operands[1]) : undefined;
                     if (amount?.kind === 'number' && unit) return { kind: 'quantity', amount: amount.value, unit };
                 }
+                if (expression.operator === '-') {
+                    const operands = this.operands(id);
+                    const operand = operands.length === 1 ? this.expressionValue(operands[0]) : undefined;
+                    if (operand?.kind === 'number') return { ...operand, value: -operand.value };
+                }
                 return { kind: 'other', metaclass: type };
             }
             default: return { kind: 'other', metaclass: type };

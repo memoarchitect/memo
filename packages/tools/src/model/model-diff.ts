@@ -20,7 +20,8 @@ export interface DiffElement {
     owner?: string;
     portSpec?: { type?: string; isConjugated?: boolean };
     /** An action's parameters: the item a flow carries is declared here when the flow names none with `of`. */
-    parameters?: readonly { name: string; direction: string; type: string }[];
+    parameters?: readonly { name: string; direction: string; type: string; value?: string }[];
+    parameterBindings?: Record<string, string>;
     attributeMultiplicity?: Record<string, string>;
     enumMembers?: readonly string[];
 }
@@ -77,7 +78,7 @@ function linkChanges(before: DiffRelationship, after: DiffRelationship): string[
 }
 
 const parameterText = (element: DiffElement) =>
-    (element.parameters ?? []).map(p => `${p.direction} ${p.name} : ${p.type}`).join('; ');
+    (element.parameters ?? []).map(p => `${p.direction} ${p.name} : ${p.type}${p.value === undefined ? '' : ` = ${p.value}`}${element.parameterBindings?.[p.name] ? ` = ${element.parameterBindings[p.name]}` : ''}`).join('; ');
 
 export function computeModelDiff<E extends DiffElement, R extends DiffRelationship>(
     before: DiffInput<E, R>, after: DiffInput<E, R>,
@@ -148,7 +149,7 @@ export function diffInputOf(model: MemoModel): DiffInput {
     for (const element of model.elements.values()) {
         elements[element.id] = {
             id: element.id, name: element.shortName ?? element.name, kind: element.kind, layer: element.layer,
-            doc: element.doc, attributes: element.attributes ?? {}, parameters: element.parameters,
+            doc: element.doc, attributes: element.attributes ?? {}, parameters: element.parameters, parameterBindings: element.parameterBindings,
             construct: element.construct, isDefinition: element.isDefinition, owner: element.owner, portSpec: element.portSpec,
             attributeMultiplicity: element.attributeMultiplicity, enumMembers: element.enumMembers,
         };

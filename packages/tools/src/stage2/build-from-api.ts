@@ -345,7 +345,7 @@ class ElementBuilder {
             layer: known ? resolved!.layer! : resolveLayerFromPath(this.file(def)),
             file: this.file(def), package: packageName || undefined,
             attributes: { ...attributes, behaviorKind }, doc: this.doc(def),
-            parameters: parameters.length > 0 ? parameters : undefined,
+            parameters: parameters.length > 0 ? parameters : undefined, ...this.valuedByFeature(def),
         }, def);
         this.behaviorBody(def, packageName, id);
     }
@@ -469,7 +469,7 @@ class ElementBuilder {
         this.define({
             id, shortName, name: displayNameOf(attributes, shortName), kind, construct: 'action', layer,
             file: this.file(usage), package: packageName || undefined, attributes, doc: this.doc(usage),
-            parentAction: parentActionId, owner: ownerId, parameters: this.parameters(usage),
+            parentAction: parentActionId, owner: ownerId, parameters: this.parameters(usage), ...this.valuedByFeature(usage),
         }, usage);
         this.behaviorBody(usage, packageName, id);
     }
@@ -667,12 +667,33 @@ class ElementBuilder {
             .map(m => {
                 const type = this.typeName(m);
                 const subsetted = this.api.subsetted(m['@id'])[0] ?? this.api.referenced(m['@id'])[0];
+                const value = this.api.value(m['@id']);
                 return {
                     name: this.api.name(m['@id']) ?? '',
                     direction: this.direction(m) as ActionParameter['direction'],
                     type: type ?? (subsetted ? this.api.name(subsetted['@id']) : undefined) ?? 'Item',
+                    ...(value && !this.featureNamedBy(value) ? { value: this.render(value) } : {}),
                 };
             });
+    }
+
+    /** The feature a value names, `= route`, by qualified name. An enumeration literal is a value, not a feature. */
+    private featureNamedBy(value: ApiValue): string | undefined {
+        const named = value.kind === 'reference' ? value.qualifiedName : value.kind === 'chain' ? value.steps.at(-1) : undefined;
+        const feature = named ? this.api.resolve(named) : undefined;
+        return feature && this.api.owner(feature['@id'])?.['@type'] !== 'EnumerationDefinition' ? named : undefined;
+    }
+
+    /** The parameters of an action that a feature gives their value where they are declared. */
+    private valuedByFeature(owner: ApiElement): { parameterBindings?: Record<string, string> } {
+        const bindings: Record<string, string> = {};
+        for (const member of this.api.ownedMembers(owner['@id'])) {
+            const name = this.direction(member) ? this.api.name(member['@id']) : undefined;
+            const value = name ? this.api.value(member['@id']) : undefined;
+            const feature = value ? this.featureNamedBy(value) : undefined;
+            if (name && feature) bindings[name] = feature;
+        }
+        return Object.keys(bindings).length ? { parameterBindings: bindings } : {};
     }
 
     private parameters(owner: ApiElement): ActionParameter[] {
@@ -987,6 +1008,7 @@ class ElementBuilder {
 
         for (const c of scoped(['FlowUsage', 'SuccessionFlowUsage'], 'package-or-action')) this.flow(c.node, c.packageName, c.parentActionId);
         for (const c of scoped(['BindingConnectorAsUsage'], 'package')) this.binding(c.node, c.packageName);
+        for (const node of project) if (node['@type'] === 'BindingConnectorAsUsage') this.parameterBinding(node);
         for (const c of scoped(['InterfaceUsage'], 'package')) this.interfaceEdge(c.node, c.packageName);
         for (const c of scoped(['ConnectionUsage'], 'package')) this.connection(c.node, c.packageName);
         for (const c of scoped(['SuccessionAsUsage'], 'package-or-action')) this.succession(c.node, c.packageName, c.parentActionId);
@@ -1248,6 +1270,24 @@ class ElementBuilder {
             ...(name ? { sourceRange: this.sourceRangeOf(node) } : {}),
             ...(Object.keys(attributes).length ? { attributes } : {}),
         }, Boolean(name), node);
+    }
+
+    /** A `bind` in the body of an action joins a parameter of one of its steps to another feature: no link between elements. */
+    private parameterBinding(node: ApiElement): void {
+        const owner = this.api.owner(node['@id']);
+        const ownerId = owner ? this.api.qualifiedName(owner['@id']) : undefined;
+        const ends = this.connectorEnds(node).map(end => this.endSteps(end));
+        if (!ownerId || !this.elements.get(ownerId)?.construct?.startsWith('action') || ends.length !== 2) return;
+        const context = { packageName: this.packageOf(node), ownerId };
+        for (const [steps, other] of [ends, [ends[1], ends[0]]]) {
+            const parameter = steps.at(-1), feature = other.at(-1);
+            const bound = feature ? this.api.qualifiedName(feature['@id']) : undefined;
+            if (!parameter || !bound || !this.direction(parameter)) continue;
+            // One step names a parameter of the action the `bind` is written in.
+            const at = steps.length > 1 ? this.endpoint(steps.slice(0, -1), context) : { id: ownerId, end: '' };
+            const element = at.id && !at.end ? this.elements.get(at.id) : undefined;
+            if (element) element.parameterBindings = { ...element.parameterBindings, [this.api.name(parameter['@id']) ?? '']: bound };
+        }
     }
 
     private interfaceEdge(node: ApiElement, packageName: string): void {
