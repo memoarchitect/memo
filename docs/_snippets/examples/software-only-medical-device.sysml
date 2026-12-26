@@ -50,6 +50,7 @@ part nodeCloud : ProcessingNode {
     attribute :>> realTimeCapable = false;
 }
 
+allocation softwareLink : RealizedBy allocate softwareOnlyMedicalDevice to swScreeningApp;
 dependency swGradingModule to soupInference;
 connection : DependsOnSoup connect component ::> swScreeningApp to soupItem ::> soupInference;
 #refinement dependency svcGrading to swGradingModule;
