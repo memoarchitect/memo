@@ -102,7 +102,7 @@ Dynamic execution structure: active processes, real-time threads, firmware compo
 ```memo-query
 kind: [SoftwareComponent, SoftwareProcess, SoftwareThread, FirmwareComponent, CloudService, CloudDataStore]
 display: table
-columns: name, kind, safetyClass, activation, faultContainment, cybersecurityCriticality, doc
+columns: name, kind, safetyClass, activation, cybersecurityCriticality, doc
 sort: kind
 empty: "No runtime SoftwareComponent elements defined."
 ```

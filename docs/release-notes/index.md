@@ -2,7 +2,7 @@
 
 Versioned under [semantic versioning](https://semver.org/). From 1.0 a breaking change raises the major number, an addition raises the minor and a correction raises the patch. [What stays the same in 1.x](../reference/stability.md) has the details. Before 1.0 a breaking change raised the minor number. Every release is tagged in the repository. These notes cover the ontology library, its examples and its documentation.
 
-**Documentation version: [1.0.0](1.0.0.md) (published)**
+**Documentation version: [1.0.1](1.0.1.md) (development)**
 
 Each release has its own page. Select a version for its changes and migration instructions.
 

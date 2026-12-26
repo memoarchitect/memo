@@ -1,6 +1,6 @@
 {
   "name": "@memoarchitect/ontology",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "packageManager": "pnpm@9.15.0",
   "description": "Architecture-centric, System-as-Code MBSE ontology for regulated medical devices (ISO 14971, IEC 62304, IEC 62366, FDA cybersecurity) — built on open SysML v2",
   "homepage": "https://memoarchitect.com/memo/",

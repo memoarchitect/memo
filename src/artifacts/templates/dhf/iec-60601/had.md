@@ -68,7 +68,7 @@ Document the processing nodes (MCUs, MPUs, FPGAs, SoCs, workstations) and memory
 ```memo-query
 kind: ProcessingNode
 display: table
-columns: name, nodeKind, processorArchitecture, safetyPartition, redundancyKind, realTimeCapable, doc
+columns: name, nodeKind, processorArchitecture, redundancyKind, realTimeCapable, doc
 sort: name
 empty: "No ProcessingNode elements defined."
 ```
