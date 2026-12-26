@@ -79,6 +79,7 @@ Rules · [Read the guide](../../../reference/areas/rules.md)
 - [`BlockDefinitionViewHasOnePartRule`](#blockdefinitionviewhasonepartrule)
 - [`NestedSystemViewHasOnePartRule`](#nestedsystemviewhasonepartrule)
 - [`BehaviorTreeViewHasOneTreeRule`](#behaviortreeviewhasonetreerule)
+- [`PortSaysWhatItIsRule`](#portsayswhatitisrule)
 - [`PartIsDeclaredOnceRule`](#partisdeclaredoncerule)
 - [`UseCaseSubjectIsAtALevelRule`](#usecasesubjectisatalevelrule)
 - [`LevelOneStepCarriesNoSuccessProbabilityRule`](#levelonestepcarriesnosuccessprobabilityrule)
@@ -3026,6 +3027,47 @@ constraint def BehaviorTreeViewHasOneTreeRule :> MemoConsistencyRule
 
 
 
+## PortSaysWhatItIsRule
+
+The documents list the physical, the logical and the software ports of a system each in a table of their own, by type.
+
+
+
+```sysml
+constraint def PortSaysWhatItIsRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::methodology` | [`PortSaysWhatItIsRule`](ontology_invariants.md#portsayswhatitisrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`PortSaysWhatItIsRule`](ontology_invariants.md#portsayswhatitisrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`PortSaysWhatItIsRule`](ontology_invariants.md#portsayswhatitisrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"MemoPort"` | [`PortSaysWhatItIsRule`](ontology_invariants.md#portsayswhatitisrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`PortSaysWhatItIsRule`](ontology_invariants.md#portsayswhatitisrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A port is a logical port of the design, or a physical or software port of what is built. A port whose type is none of the three is in no table of ports in the documents, so a reader does not see it."` | [`PortSaysWhatItIsRule`](ontology_invariants.md#portsayswhatitisrule) |
+| `subjectCondition` | attribute | `inferred by SysML` | `1` | `"isDefinition != 'true'"` | [`PortSaysWhatItIsRule`](ontology_invariants.md#portsayswhatitisrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"conformsTo(LogicalPort) or conformsTo(PhysicalPort) or conformsTo(SoftwarePort)"` | [`PortSaysWhatItIsRule`](ontology_invariants.md#portsayswhatitisrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
 ## PartIsDeclaredOnceRule
 
 Two parts with one name and one type are the same part declared twice when they sit in the same whole, or when one of them sits in none.…
@@ -5309,6 +5351,21 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute severity = RuleSeverityKind::warning;
             attribute rationaleText = "A behavior tree view draws one tree from its root. A view linked to no tree has no root to start from, so it draws nothing.";
             attribute predicateExpression = "linkedToOneBehaviorTree";
+            constraint { true }
+        }
+
+        // The documents list the physical, the logical and the software ports of a system each in a table
+        // of their own, by type.
+        constraint def PortSaysWhatItIsRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-152"; }
+            attribute tailoring = RuleTailoringKind::methodology;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "MemoPort";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A port is a logical port of the design, or a physical or software port of what is built. A port whose type is none of the three is in no table of ports in the documents, so a reader does not see it.";
+            attribute subjectCondition = "isDefinition != 'true'";
+            attribute predicateExpression = "conformsTo(LogicalPort) or conformsTo(PhysicalPort) or conformsTo(SoftwarePort)";
             constraint { true }
         }
 

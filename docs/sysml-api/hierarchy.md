@@ -453,6 +453,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`PhysicalContainsPhysicalRule`](rules/ontology/ontology_invariants.md#physicalcontainsphysicalrule) |
 | Foundations: Rules | [`PhysicalElementPlacedRule`](rules/ontology/ontology_invariants.md#physicalelementplacedrule) |
 | Foundations: Rules | [`PhysicalElementRealizesRule`](rules/ontology/ontology_invariants.md#physicalelementrealizesrule) |
+| Foundations: Rules | [`PortSaysWhatItIsRule`](rules/ontology/ontology_invariants.md#portsayswhatitisrule) |
 | Foundations: Rules | [`PrecedesEndKindRule`](rules/ontology/ontology_invariants.md#precedesendkindrule) |
 | Foundations: Rules | [`ProjectDeclaresOneCurrencyRule`](rules/ontology/ontology_invariants.md#projectdeclaresonecurrencyrule) |
 | Foundations: Rules | [`RealizerOfLevelOneStepIsLevelTwoRule`](rules/ontology/ontology_invariants.md#realizeroflevelonestepisleveltworule) |

@@ -1175,6 +1175,21 @@ package memo_rules_ontology {
         constraint { true }
     }
 
+    // The documents list the physical, the logical and the software ports of a system each in a table
+    // of their own, by type.
+    constraint def PortSaysWhatItIsRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-152"; }
+        attribute tailoring = RuleTailoringKind::methodology;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "MemoPort";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "A port is a logical port of the design, or a physical or software port of what is built. A port whose type is none of the three is in no table of ports in the documents, so a reader does not see it.";
+        attribute subjectCondition = "isDefinition != 'true'";
+        attribute predicateExpression = "conformsTo(LogicalPort) or conformsTo(PhysicalPort) or conformsTo(SoftwarePort)";
+        constraint { true }
+    }
+
     // ─── A part is declared once ─────────────────────────────────────────
     //
     // Two parts with one name and one type are the same part declared twice

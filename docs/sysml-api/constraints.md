@@ -120,6 +120,7 @@ SysML `constraint def` declarations in the base ontology and optional extensions
 | [`PhysicalContainsPhysicalRule`](rules/ontology/ontology_invariants.md#physicalcontainsphysicalrule) | Constraint that checks physical contains physical rule. | `constraint def` |
 | [`PhysicalElementPlacedRule`](rules/ontology/ontology_invariants.md#physicalelementplacedrule) | Constraint that checks physical element placed rule. | `constraint def` |
 | [`PhysicalElementRealizesRule`](rules/ontology/ontology_invariants.md#physicalelementrealizesrule) | Constraint that checks physical element realizes rule. | `constraint def` |
+| [`PortSaysWhatItIsRule`](rules/ontology/ontology_invariants.md#portsayswhatitisrule) | The documents list the physical, the logical and the software ports of a system each in a table of their own, by type. | `constraint def` |
 | [`PrecedesEndKindRule`](rules/ontology/ontology_invariants.md#precedesendkindrule) | Constraint that checks precedes end kind rule. | `constraint def` |
 | [`ProjectDeclaresOneCurrencyRule`](rules/ontology/ontology_invariants.md#projectdeclaresonecurrencyrule) | Constraint that checks project declares one currency rule. | `constraint def` |
 | [`RealizerOfLevelOneStepIsLevelTwoRule`](rules/ontology/ontology_invariants.md#realizeroflevelonestepisleveltworule) | Constraint that checks realizer of level one step is level two rule. | `constraint def` |
