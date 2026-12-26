@@ -112,7 +112,7 @@ package layer_realization {
         attribute :>> direction = DirectionKind::output;
     }
     flow : PhysicalTransfer from mainBoard.frontEnd.spiOut.samples to mcu.spiIn.samples {
-        attribute :>> quantity = "Digitised photodiode samples";
+        doc /* Digitised photodiode samples. */
     }
     allocation : ConnectionBinding allocate spiLink to mainBoard.spiTraces;
 }

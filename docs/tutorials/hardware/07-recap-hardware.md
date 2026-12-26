@@ -173,14 +173,12 @@ package pulse_oximeter {
 
     flow ledDriveCurrent : PhysicalTransfer
         from oximeter.probeSocket.ledDrive to fingerProbe.probePlug.ledDrive {
-        attribute :>> quantity = "LED drive current";
-        attribute :>> unit = "mA";
-        attribute :>> nominalValue = "50";
+        doc /* The current that drives the LEDs. */
+        attribute :>> nominalValue = 50 [milli*A];
     }
     flow photoCurrent : PhysicalTransfer
         from fingerProbe.probePlug.photoSignal to oximeter.probeSocket.photoSignal {
-        attribute :>> quantity = "photodiode current";
-        attribute :>> unit = "uA";
+        doc /* The photodiode's current, in microamperes. */
     }
 }
 ```
