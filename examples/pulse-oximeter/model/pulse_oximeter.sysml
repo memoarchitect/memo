@@ -8,6 +8,12 @@ package pulse_oximeter_model {
     // ── System & Hardware ───────────────────────────────────────────────
     part def PulseOximeterSystem specializes System {
         @MemoIdentity { :>> providedId = "POX-SYS-001"; :>> label = "Pulse Oximeter"; }
+    }
+    part pulseOximeter : PulseOximeterSystem;
+
+    // The hardware is a tree of its own that realizes the system; it is not part of the logical tree.
+    part pulseOximeterHardware : HardwareSystem {
+        @MemoIdentity { :>> providedId = "POX-HW-000"; :>> label = "Pulse oximeter hardware"; }
         part mainUnit : HardwareAssembly {
             @MemoIdentity { :>> providedId = "POX-HW-001"; :>> label = "Main processing unit"; }
         }
@@ -15,7 +21,7 @@ package pulse_oximeter_model {
             @MemoIdentity { :>> providedId = "POX-HW-002"; :>> label = "Optical finger probe"; }
         }
     }
-    part pulseOximeter : PulseOximeterSystem;
+    allocation pulseOximeterToHardware : RealizedBy allocate pulseOximeter to pulseOximeterHardware;
 
     // ── Functional Flow ─────────────────────────────────────────────────
     action measureSpO2 : SystemFunction {

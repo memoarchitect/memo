@@ -213,6 +213,7 @@ package memo_examples_embedded_infusion_pump {
     item hazMissedControlDeadline : Hazard {
         @MemoIdentity { :>> providedId = "EIP-HAZ-001"; :>> label = "Uncontrolled infusion rate on missed control deadline"; }
         attribute :>> hazardType = HazardTypeKind::drugDeliveryError;
+        attribute :>> severity = SeverityKind::critical;
     }
     part rcmControlLoopDeadline : RiskControlMeasure {
         @MemoIdentity { :>> providedId = "EIP-RCM-001"; :>> label = "Bounded periodic control loop in isolated RTOS partition"; }
@@ -237,7 +238,7 @@ package memo_examples_embedded_infusion_pump {
         attribute :>> testEnvironment = TestEnvironmentKind::bench;
         attribute :>> worstCaseCondition = "all three pump channels active with the display refreshing";
         assert constraint wcetWithinBudget { rtControlLoop.Execution_Time <= rtControlLoop.Deadline }
-        subject verified : Base::Anything[*] = (rtControlLoop);
+        subject verified : Base::Anything[*] = (rtControlLoop, rcmControlLoopDeadline);
     }
     // Illustrative: authored for this example, not the record of a real analysis.
     part evControlLoopDeadline : MemoEvidence {
@@ -333,4 +334,18 @@ package memo_examples_embedded_infusion_pump {
         attribute :>> resultSummary = "Illustrative result: the acceptance criteria are met.";
     }
     connection : ProducesEvidence connect vcAuthoredSwDoseCommandUnit to evAuthoredSwDoseCommandUnit;
+    // Illustrative: authored for this example, not the record of a real evaluation.
+    verification vcAuthoredSwFpgaInterlock : VerificationCase {
+        @MemoIdentity { :>> providedId = "EIP-VC-A04"; :>> label = "Verify FPGA hardware interlock"; }
+        attribute :>> methodKind = MemoVerificationMethodKind::test;
+        attribute :>> acceptanceCriteria = "simulation and bench tests of the FPGA interlock with the coverage IEC 62304 requires for software safety class C";
+        subject verified : Base::Anything[*] = (swFpgaInterlock);
+    }
+    part evAuthoredSwFpgaInterlock : MemoEvidence {
+        attribute :>> evidenceKind = EvidenceKind::evidence;
+        @MemoIdentity { :>> providedId = "EIP-EV-A04"; :>> label = "Verify FPGA hardware interlock report"; }
+        attribute :>> evidenceType = "test report";
+        attribute :>> resultSummary = "Illustrative result: the acceptance criteria are met.";
+    }
+    connection : ProducesEvidence connect vcAuthoredSwFpgaInterlock to evAuthoredSwFpgaInterlock;
 }
