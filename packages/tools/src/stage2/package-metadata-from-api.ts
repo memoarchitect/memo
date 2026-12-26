@@ -33,6 +33,7 @@ const CATALOG_CONSTRUCTS: Record<string, string> = {
     ActionDefinition: 'action def',
     AttributeDefinition: 'attribute def',
     ItemDefinition: 'item def',
+    OccurrenceDefinition: 'occurrence def',
     PortDefinition: 'port def',
     InterfaceDefinition: 'interface def',
     EnumerationDefinition: 'enum def',

@@ -2,7 +2,7 @@ import { mkdtempSync } from 'node:fs';
 import { availableParallelism, tmpdir, totalmem } from 'node:os';
 import { join } from 'node:path';
 import { defineConfig } from 'vitest/config';
-import { RECOMMENDED_COMPILER } from './src/toolchain/providers/recommended.js';
+import { RECOMMENDED_COMPILER } from './src/toolchain/providers/default-compiler.js';
 
 const compiler = process.env.MEMO_TEST_COMPILER ?? process.env.MEMO_TOOLCHAIN_COMPILER ?? RECOMMENDED_COMPILER;
 

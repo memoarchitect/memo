@@ -183,7 +183,7 @@ calc def ScenarioSuccess
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `scenario` | in parameter | [`MemoAction`](../../../core/common/memo_common.md#memoaction) | `1` | — | [`ScenarioSuccess`](memo_rollups.md#scenariosuccess) |
-| `success` | return parameter | [`ProbabilityValue`](../activities/memo_activities.md#probabilityvalue) | `1` | `QuantityCalculations::product( ActivitiesOf(scenario).plannedSuccessProbability)` | [`ScenarioSuccess`](memo_rollups.md#scenariosuccess) |
+| `success` | return parameter | [`ProbabilityValue`](../activities/memo_activities.md#probabilityvalue) | `1` | `QuantityCalculations::product( ActivitiesOf(scenario)->collect { in activity : OperativeAction[1]; activity.plannedSuccessProbability })` | [`ScenarioSuccess`](memo_rollups.md#scenariosuccess) |
 
 
 
@@ -437,7 +437,7 @@ Public namespace: `memo::architecture::operational::rollups`. Declared packages:
         calc def ScenarioSuccess {
             in scenario : MemoAction[1];
             return success : ProbabilityValue[1] = QuantityCalculations::product(
-                ActivitiesOf(scenario).plannedSuccessProbability);
+                ActivitiesOf(scenario)->collect { in activity : OperativeAction[1]; activity.plannedSuccessProbability });
         }
 
         calc def ProcedureCost {

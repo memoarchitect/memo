@@ -84,7 +84,7 @@ package memo_architecture_operational_rollups {
     calc def ScenarioSuccess {
         in scenario : MemoAction[1];
         return success : ProbabilityValue[1] = QuantityCalculations::product(
-            ActivitiesOf(scenario).plannedSuccessProbability);
+            ActivitiesOf(scenario)->collect { in activity : OperativeAction[1]; activity.plannedSuccessProbability });
     }
 
     calc def ProcedureCost {

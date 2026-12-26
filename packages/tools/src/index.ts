@@ -45,7 +45,7 @@ export * from './model/ontology-loader.js';
 export * from './model/manifest.js';
 export * from './model/content-store.js';
 export * from './toolchain/index.js';
-export { RECOMMENDED_COMPILER } from './toolchain/providers/recommended.js';
+export { RECOMMENDED_COMPILER } from './toolchain/providers/default-compiler.js';
 export { memoVersion } from './version.js';
 export * from './model/methodology-loader.js';
 export * from './model/paths.js';

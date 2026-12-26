@@ -2504,7 +2504,7 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
             @MemoIdentity { :>> label = "Tree view"; }
             attribute :>> diagramKind = MemoDiagramKind::'tree';
             attribute :>> viewKind = DiagramViewKind::general;
-            attribute :>> permittedRelationshipKinds = ("Composes", "Specialization", "Subsets");
+            attribute :>> permittedRelationshipKinds default = ("Composes", "Specialization", "Subsets");
         }
 
         view def MemoActivityView :> MemoDiagramView {
@@ -2512,7 +2512,7 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
             attribute :>> diagramKind = MemoDiagramKind::'activity';
             attribute :>> viewKind = DiagramViewKind::actionflow;
             attribute :>> presentationKind = PresentationKind::activityDiagram;
-            attribute :>> permittedRelationshipKinds = ("Composes", "Performs", "Succession", "flow", "bind", "Subsets", "AllocatedTo");
+            attribute :>> permittedRelationshipKinds default = ("Composes", "Performs", "Succession", "flow", "bind", "Subsets", "AllocatedTo");
         }
 
         view def MemoInternalBlockView :> MemoDiagramView {
@@ -2520,7 +2520,7 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
             attribute :>> diagramKind = MemoDiagramKind::internalBlock;
             attribute :>> viewKind = DiagramViewKind::interconnection;
             attribute :>> presentationKind = PresentationKind::internalDiagram;
-            attribute :>> permittedRelationshipKinds = ("Composes", "Interface", "LogicalConnector", "flow", "connect", "connection", "bind", "binding", "IndependentOf");
+            attribute :>> permittedRelationshipKinds default = ("Composes", "Interface", "LogicalConnector", "flow", "connect", "connection", "bind", "binding", "IndependentOf");
             /**
              * The part whose inside the diagram details. Every internal block
              * diagram has exactly one: `ref :>> subjectElement = pump;`. The inner
@@ -2547,7 +2547,7 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
             attribute :>> diagramKind = MemoDiagramKind::internalBlock;
             attribute :>> viewKind = DiagramViewKind::interconnection;
             attribute :>> presentationKind = PresentationKind::internalDiagram;
-            attribute :>> permittedRelationshipKinds = ("Composes", "Interface", "LogicalConnector", "flow", "connect", "connection", "bind", "binding", "IndependentOf");
+            attribute :>> permittedRelationshipKinds default = ("Composes", "Interface", "LogicalConnector", "flow", "connect", "connection", "bind", "binding", "IndependentOf");
             /**
              * The system or part at the top. Every nested system view has exactly
              * one: `ref :>> subjectElement = pump;`. To start at a part
@@ -2583,7 +2583,7 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
 
         view def MemoFunctionalTreeView :> MemoTreeView {
             @MemoIdentity { :>> label = "Functional Tree view"; }
-            attribute :>> permittedRelationshipKinds = ("Composes", "Specialization", "Subsets", "ElementTriggersAction", "Performs", "AllocatedTo");
+            attribute :>> permittedRelationshipKinds default = ("Composes", "Specialization", "Subsets", "ElementTriggersAction", "Performs", "AllocatedTo");
         }
 
         view def MemoPackageView :> MemoTreeView {
@@ -2596,7 +2596,7 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
             attribute :>> diagramKind = MemoDiagramKind::internalBlock;
             attribute :>> viewKind = DiagramViewKind::interconnection;
             attribute :>> presentationKind = PresentationKind::internalDiagram;
-            attribute :>> permittedRelationshipKinds = ("Composes", "Interface", "LogicalConnector", "flow", "connect", "connection", "bind", "binding", "IndependentOf", "GroupedIn");
+            attribute :>> permittedRelationshipKinds default = ("Composes", "Interface", "LogicalConnector", "flow", "connect", "connection", "bind", "binding", "IndependentOf", "GroupedIn");
         }
 
         view def MemoActionFlowView :> MemoActivityView {
@@ -2621,19 +2621,19 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
 
         view def MemoUseCaseView :> MemoGeneralView {
             @MemoIdentity { :>> label = "Use Case view"; }
-            attribute :>> permittedRelationshipKinds = ("ParticipatesIn", "HasSubject", "IncludesStep", "Specialization");
+            attribute :>> permittedRelationshipKinds default = ("ParticipatesIn", "HasSubject", "IncludesStep", "Specialization");
         }
 
         view def MemoRiskView :> MemoGeneralView {
             @MemoIdentity { :>> label = "Risk view"; }
-            attribute :>> permittedRelationshipKinds = ("TracesRisk", "Mitigates", "Causes", "EstimatedFor", "ReducedBy", "EvaluatedIn", "AssessedAgainst", "WeighedAgainst", "ErrorAtElement", "ControlImplementedBy", "DerivesFrom", "VerifiedBy", "ProducesEvidence", "LeadsToHarm");
-            attribute :>> permittedRelationshipLayers = ("risk");
+            attribute :>> permittedRelationshipKinds default = ("TracesRisk", "Mitigates", "Causes", "EstimatedFor", "ReducedBy", "EvaluatedIn", "AssessedAgainst", "WeighedAgainst", "ErrorAtElement", "ControlImplementedBy", "DerivesFrom", "VerifiedBy", "ProducesEvidence", "LeadsToHarm");
+            attribute :>> permittedRelationshipLayers default = ("risk");
         }
 
         view def MemoThreatModelView :> MemoGeneralView {
             @MemoIdentity { :>> label = "Threat Model view"; }
-            attribute :>> permittedRelationshipKinds = ("ThreatenedBy", "Exploits", "RealizedByScenario", "CrossesTrustBoundary", "Mitigates", "DerivesCyberRequirement", "ExposesAsset", "ImpactsSafety", "VerifiedBy");
-            attribute :>> permittedRelationshipLayers = ("cybersecurity");
+            attribute :>> permittedRelationshipKinds default = ("ThreatenedBy", "Exploits", "RealizedByScenario", "CrossesTrustBoundary", "Mitigates", "DerivesCyberRequirement", "ExposesAsset", "ImpactsSafety", "VerifiedBy");
+            attribute :>> permittedRelationshipLayers default = ("cybersecurity");
         }
 
         view def MemoSequenceView :> MemoDiagramView {
@@ -2641,7 +2641,7 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
             @MemoIdentity { :>> label = "Sequence view"; }
             attribute :>> viewKind = DiagramViewKind::sequence;
             attribute :>> presentationKind = PresentationKind::sequenceDiagram;
-            attribute :>> permittedRelationshipKinds = ("message", "flow", "Succession", "Dependency", "Realizes");
+            attribute :>> permittedRelationshipKinds default = ("message", "flow", "Succession", "Dependency", "Realizes");
         }
 
         view def MemoStateTransitionView :> MemoDiagramView {
@@ -2649,7 +2649,7 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
             @MemoIdentity { :>> label = "State Transition view"; }
             attribute :>> viewKind = DiagramViewKind::statetransition;
             attribute :>> presentationKind = PresentationKind::stateDiagram;
-            attribute :>> permittedRelationshipKinds = ("Composes", "transition", "Succession");
+            attribute :>> permittedRelationshipKinds default = ("Composes", "transition", "Succession");
         }
 
         /**
@@ -2665,7 +2665,7 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
             attribute :>> diagramKind = MemoDiagramKind::'tree';
             attribute :>> viewKind = DiagramViewKind::general;
             attribute :>> presentationKind = PresentationKind::behaviorTree;
-            attribute :>> permittedRelationshipKinds = ("Composes", "Specialization", "Subsets");
+            attribute :>> permittedRelationshipKinds default = ("Composes", "Specialization", "Subsets");
             /**
              * The `BehaviorTree` the view draws. Every behavior tree view has
              * exactly one: `ref :>> subjectElement = pump.recover;`. To draw a
@@ -2682,13 +2682,13 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
 
         view def MemoRequirementsTraceView :> MemoGridView {
             @MemoIdentity { :>> label = "Requirements Trace view"; }
-            attribute :>> permittedRelationshipKinds = ("DerivesFrom", "SatisfiedBy", "VerifiedBy", "Validates", "TestedByUsability", "ProducesEvidence");
-            attribute :>> permittedRelationshipLayers = ("requirements", "verification", "human-factors");
+            attribute :>> permittedRelationshipKinds default = ("DerivesFrom", "SatisfiedBy", "VerifiedBy", "Validates", "TestedByUsability", "ProducesEvidence");
+            attribute :>> permittedRelationshipLayers default = ("requirements", "verification", "human-factors");
         }
 
         view def MemoAllocationView :> MemoGridView {
             @MemoIdentity { :>> label = "Allocation view"; }
-            attribute :>> permittedRelationshipKinds = ("AllocatedTo");
+            attribute :>> permittedRelationshipKinds default = ("AllocatedTo");
         }
 
         view def MemoFmeaView :> MemoGridView {

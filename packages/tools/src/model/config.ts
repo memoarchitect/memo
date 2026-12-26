@@ -23,6 +23,7 @@ export type SysMLConstruct =
     | 'action def'
     | 'action usage'
     | 'item def'
+    | 'occurrence def'
     | 'port def'
     | 'interface def'
     | 'connection def'

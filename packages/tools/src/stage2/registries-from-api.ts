@@ -35,6 +35,7 @@ const KIND_CONSTRUCTS: Record<string, SysMLConstruct> = {
     FlowDefinition: 'flow def',
     AttributeDefinition: 'attribute def',
     EnumerationDefinition: 'enum def',
+    OccurrenceDefinition: 'occurrence def',
 };
 
 const RELATIONSHIP_CONSTRUCTS: Record<string, string> = {
