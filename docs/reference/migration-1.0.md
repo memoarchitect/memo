@@ -113,6 +113,16 @@ These report a warning:
 - Coverage reports list more open clauses: ISO 13485 for an FDA device, the EU MDR, 21 CFR Part 801, and new clauses of IEC 60601-1 and the FDA cybersecurity guidance. Your existing links still count.
 - The built-in document templates keep their ids, and most are rewritten. Compare a generated document with your last approved revision before you replace it.
 
+### Queries in your own document templates
+
+This applies from MEMO Architect 1.0.0. `kind:` in a `memo-query` block reads a kind and every kind that specializes it, the kinds your own model declares included. Before, it read elements of exactly that kind. Tables and counts can get more rows.
+
+1. Generate your documents and compare them with the versions you had.
+2. Where a table must leave kinds out, name them in `except:`, such as `except: SOUPSoftwareModule`. The kinds that specialize them are left out too.
+3. Remove the kinds you listed only because they specialize another kind in the same list. They do no harm if they stay.
+
+Queries with `where: kind is`, and graph queries, already read specializations.
+
 ## Step 5: finish
 
 1. Open the diagrams you use in reviews, and check them against the model.
