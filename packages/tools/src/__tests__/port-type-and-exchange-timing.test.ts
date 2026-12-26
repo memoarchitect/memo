@@ -7,12 +7,27 @@ const FIXTURE = `package ${NAME} {
     private import memo::*;
     port def VendorPort :> MemoPort;
     port def DriveBus :> Usb2Port;
+    port def DriveBusIn :> Usb2Port::'~Usb2Port';
+    port def VendorIn :> MemoPort::'~MemoPort';
+    port def ImagePort :> LogicalPort { out item img : LogicalExchangeItem; }
+    port def ImageIn :> LogicalPort::'~LogicalPort' { in item img : LogicalExchangeItem; }
+    port def TopicIn :> SoftwarePort::'~SoftwarePort';
+    interface def ImageLink :> LogicalInterface {
+        end :>> providerPort : ImagePort;
+        end :>> consumerPort : ImageIn;
+    }
+    part camera : LogicalComponent { port video : ImagePort; }
+    part screen : LogicalComponent { port video : ImageIn; }
+    interface picture : ImageLink connect camera.video to screen.video;
     part unit : LogicalComponent {
         port plain : MemoPort;
         port vendor : VendorPort;
         port command : LogicalPort;
         port bus : DriveBus;
         port topic : SoftwarePort;
+        port busIn : DriveBusIn;
+        port topicIn : TopicIn;
+        port vendorIn : VendorIn;
     }
 }
 `;
@@ -22,7 +37,8 @@ describe('a port says whether it is logical, physical or software (CR-ONT-152)',
         let report: RuleReport | undefined;
         it(`flags a port whose type is none of them, under ${name}`, () => {
             report ??= validateWithFixture(NAME, FIXTURE, flags);
-            expect(flaggedBy(report, 'CR-ONT-152', NAME)).toEqual(['plain', 'vendor']);
+            expect(flaggedBy(report, 'CR-ONT-152', NAME)).toEqual(['plain', 'vendor', 'vendorIn']);
+            expect(report.violations.filter(v => v.elementId.startsWith(`${NAME}::`) && !v.ruleId.startsWith('CR-ONT-1')).map(v => v.ruleId)).toEqual([]);
         }, 200_000);
     }
 });

@@ -256,28 +256,37 @@ export class ApiModel {
             .map(r => this.element(r)).filter((e): e is ApiElement => e !== undefined);
     }
 
-    /** What a feature is typed by (`FeatureTyping.type`). */
-    types(id: string): ApiElement[] { return this.related(id, ['FeatureTyping'], 'type'); }
-
-    /**
-     * The port definition a conjugated port usage conjugates: `port p : ~Sig` is typed by
-     * `ConjugatedPortTyping`, whose `type` is the implicit `~Sig` that Sig owns, and that
-     * definition's `PortConjugation` names Sig (`originalPortDefinition`, a non-derived end).
-     * `types` does not return it, because it reads `FeatureTyping` and a conjugated typing is
-     * a subclass of one.
-     */
-    conjugatedOriginal(id: string): ApiElement | undefined {
-        for (const typing of this.ownedRelationships(id).filter(r => r['@type'] === 'ConjugatedPortTyping')) {
-            for (const conjugated of refs(typing.type).map(r => this.byId.get(r)).filter((e): e is ApiElement => e !== undefined)) {
-                const original = this.related(conjugated['@id'], ['PortConjugation'], 'originalPortDefinition')[0];
-                if (original) return original;
-            }
-        }
-        return undefined;
+    /** What a feature is typed by (`FeatureTyping.type`), a conjugated port definition excluded: see `conjugatedOriginal`. */
+    types(id: string): ApiElement[] {
+        return this.related(id, ['FeatureTyping'], 'type').filter(type => type['@type'] !== 'ConjugatedPortDefinition');
     }
 
-    /** What a classifier specializes (`Subclassification.superclassifier`). */
-    superclassifiers(id: string): ApiElement[] { return this.related(id, ['Subclassification'], 'superclassifier'); }
+    /** The port definition that the implicit `~Sig` conjugates: its `PortConjugation` names Sig (`originalPortDefinition`). */
+    private originalOf(definition: ApiElement): ApiElement | undefined {
+        return this.related(definition['@id'], ['PortConjugation'], 'originalPortDefinition')[0];
+    }
+
+    /**
+     * The port definition a conjugated port usage conjugates. `port p : ~Sig` is typed through a
+     * `ConjugatedPortTyping`, and `port p : Sig::'~Sig'` through a `FeatureTyping`; the `type` of both is the
+     * implicit `~Sig` that Sig owns.
+     */
+    conjugatedOriginal(id: string): ApiElement | undefined {
+        return this.ownedRelationships(id)
+            .filter(r => r['@type'] === 'ConjugatedPortTyping' || r['@type'] === 'FeatureTyping')
+            .flatMap(r => refs(r.type)).map(r => this.byId.get(r))
+            .map(type => type?.['@type'] === 'ConjugatedPortDefinition' ? this.originalOf(type) : undefined).find(Boolean);
+    }
+
+    /**
+     * What a classifier specializes (`Subclassification.superclassifier`). The supertype of a conjugated type is
+     * its original (KerML, `Type::supertypes`), so `port def In :> Sig::'~Sig'` specializes Sig.
+     */
+    superclassifiers(id: string): ApiElement[] {
+        const generals = this.related(id, ['Subclassification'], 'superclassifier')
+            .map(general => general['@type'] === 'ConjugatedPortDefinition' ? this.originalOf(general) ?? general : general);
+        return [...new Set(generals)];
+    }
 
     /** What a feature redefines (`Redefinition.redefinedFeature`). */
     redefined(id: string): ApiElement[] { return this.related(id, ['Redefinition'], 'redefinedFeature'); }
