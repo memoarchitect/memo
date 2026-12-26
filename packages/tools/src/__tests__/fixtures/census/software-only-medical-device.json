@@ -4,7 +4,7 @@
     "files": 4,
     "elements": 17,
     "definitions": 1,
-    "relationships": 14,
+    "relationships": 15,
     "packages": 4,
     "parseErrors": 0,
     "builderFindings": 0
@@ -29,13 +29,14 @@
         "SOUPVersion": 1,
         "System": 1
       },
-      "relationships": 14,
+      "relationships": 15,
       "relationshipTypes": {
         "dependency": 2,
         "dependsOnSoup": 1,
         "deployedOn": 1,
         "derivesFrom": 2,
         "packagedIn": 1,
+        "realizedBy": 1,
         "realizes": 1,
         "releaseOf": 1,
         "runsOn": 3,
