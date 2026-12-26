@@ -158,7 +158,7 @@ package pulse_oximeter {
             @MemoIdentity { :>> providedId = "HW-6"; :>> label = "Finger pad"; }
             attribute :>> patientContact = true;
             attribute :>> contactNature = "intact skin, surface device";
-            attribute :>> contactDuration = "limited, up to 24 h";
+            attribute :>> contactDuration = 24 [h];
         }
 
         bind probePlug.ledDrive = ledPair.driveIn;

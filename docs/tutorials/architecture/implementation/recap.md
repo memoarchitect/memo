@@ -135,7 +135,7 @@ package layer_implementation {
             attribute :>> materialSummary = "Medical-grade silicone";
             attribute :>> patientContact = true;
             attribute :>> contactNature = "Intact skin";
-            attribute :>> contactDuration = "Limited, under 24 hours";
+            attribute :>> contactDuration = 24 [h];
         }
     }
     allocation : RealizedBy allocate oximeter.measurement.sensing to probe;

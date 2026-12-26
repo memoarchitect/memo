@@ -162,7 +162,7 @@ Add this snippet above the closing `}`. It allocates the functions, identifies t
             attribute :>> measurand = "Skin temperature";
             attribute :>> patientContact = true;
             attribute :>> contactNature = "Intact skin";
-            attribute :>> contactDuration = "Prolonged, up to 30 days";
+            attribute :>> contactDuration = 30 [d];
         }
     }
     allocation : RealizedBy allocate alarmChannel to alarmFirmware.evaluationModule;
@@ -194,7 +194,7 @@ Add this snippet above the closing `}`. It allocates the functions, identifies t
     connection : DerivesFrom connect missedHighTemperature to alarmAboveLimit;
 ```
 
-Native allocation assigns the functions to `alarmChannel`. `RealizedBy` relates the channel to the firmware module and probe. The module's software safety class and the probe's patient-contact fields describe different implementation concerns.
+Native allocation assigns the functions to `alarmChannel`. `RealizedBy` relates the channel to the firmware module and probe. The module's software safety class and the probe's patient-contact fields describe different implementation concerns. The probe stays on the skin for up to 30 days, which is the *prolonged* contact category of ISO 10993-1.
 
 The risk analysis records a missed high-temperature indication, the resulting exposure situation and possible harm. `independentAlarmCheck` is the proposed control. `Mitigates` identifies its hazard, and `ControlImplementedBy` identifies the implementing module. The hazard also drives the alarm requirement through `DerivesFrom`.
 
@@ -302,7 +302,7 @@ package temperature_alarm {
             attribute :>> measurand = "Skin temperature";
             attribute :>> patientContact = true;
             attribute :>> contactNature = "Intact skin";
-            attribute :>> contactDuration = "Prolonged, up to 30 days";
+            attribute :>> contactDuration = 30 [d];
         }
     }
     allocation : RealizedBy allocate alarmChannel to alarmFirmware.evaluationModule;
