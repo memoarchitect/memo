@@ -119,6 +119,15 @@ sort: kind
 empty: "No logical or software interfaces/ports defined."
 ```
 
+```memo-query
+kind: MemoPort
+except: [LogicalPort, PhysicalPort, SoftwarePort]
+display: count
+label: Ports not listed, because their type does not say whether they are physical, logical or software
+```
+
+> **Authoring guidance:** The count must be 0 before release. Give each of these ports a type under `PhysicalPort`, `LogicalPort` or `SoftwarePort`, so that it appears in section 3.2 or in the table above.
+
 ### 4.2 Protocol, Timing, and Lifecycle Contract
 
 | Software Interface | Direction (Provided / Required) | Transport & Protocol (e.g., TCP/TLS, gRPC, CAN-FD, USB, HL7 FHIR) | Update Rate / Latency | Handshake, Heartbeat & Timeout Behavior | Data ICD Ref |

@@ -78,6 +78,15 @@ sort: name
 empty: "No user interface or operator interface elements defined."
 ```
 
+```memo-query
+kind: MemoPort
+except: [LogicalPort, PhysicalPort, SoftwarePort]
+display: count
+label: Ports not listed, because their type does not say whether they are physical, logical or software
+```
+
+> **Authoring guidance:** The count must be 0 before release. Give each of these ports a type under `PhysicalPort` if a person can touch or see it, and one under `LogicalPort` or `SoftwarePort` if not.
+
 ---
 
 ## 3. Critical Tasks
