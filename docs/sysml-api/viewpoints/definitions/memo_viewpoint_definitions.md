@@ -401,6 +401,8 @@ view def MemoDiagramView :> MemoView
 | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
 | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
 | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+| `permittedRelationshipKinds` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+| `permittedRelationshipLayers` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
 
 ### Inherited MEMO features
 
@@ -457,7 +459,7 @@ view def MemoGeneralView :> MemoDiagramView
 
 ### Inherited MEMO features
 
-??? info "Show 29 inherited features"
+??? info "Show 31 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -490,6 +492,8 @@ view def MemoGeneralView :> MemoDiagramView
     | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipKinds` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipLayers` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
 
 
 
@@ -517,10 +521,11 @@ view def MemoTreeView :> MemoDiagramView
 | --- | --- | --- | --- | --- | --- |
 | `diagramKind` | attribute | [`MemoDiagramKind`](../../core/enumerations/memo_enumerations.md#memodiagramkind) | `0..1` | `MemoDiagramKind::'tree'` | [`MemoTreeView`](memo_viewpoint_definitions.md#memotreeview) |
 | `viewKind` | attribute | [`DiagramViewKind`](../../core/enumerations/memo_enumerations.md#diagramviewkind) | `1` | `DiagramViewKind::general` | [`MemoTreeView`](memo_viewpoint_definitions.md#memotreeview) |
+| `permittedRelationshipKinds` | attribute | `String` | `*` | `("Composes", "Specialization", "Subsets")` | [`MemoTreeView`](memo_viewpoint_definitions.md#memotreeview) |
 
 ### Inherited MEMO features
 
-??? info "Show 29 inherited features"
+??? info "Show 30 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -553,6 +558,7 @@ view def MemoTreeView :> MemoDiagramView
     | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipLayers` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
 
 
 
@@ -581,10 +587,11 @@ view def MemoActivityView :> MemoDiagramView
 | `diagramKind` | attribute | [`MemoDiagramKind`](../../core/enumerations/memo_enumerations.md#memodiagramkind) | `0..1` | `MemoDiagramKind::'activity'` | [`MemoActivityView`](memo_viewpoint_definitions.md#memoactivityview) |
 | `viewKind` | attribute | [`DiagramViewKind`](../../core/enumerations/memo_enumerations.md#diagramviewkind) | `1` | `DiagramViewKind::actionflow` | [`MemoActivityView`](memo_viewpoint_definitions.md#memoactivityview) |
 | `presentationKind` | attribute | [`PresentationKind`](../../core/enumerations/memo_enumerations.md#presentationkind) | `*` | `PresentationKind::activityDiagram` | [`MemoActivityView`](memo_viewpoint_definitions.md#memoactivityview) |
+| `permittedRelationshipKinds` | attribute | `String` | `*` | `("Composes", "Performs", "Succession", "flow", "bind", "Subsets", "AllocatedTo")` | [`MemoActivityView`](memo_viewpoint_definitions.md#memoactivityview) |
 
 ### Inherited MEMO features
 
-??? info "Show 28 inherited features"
+??? info "Show 29 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -616,6 +623,7 @@ view def MemoActivityView :> MemoDiagramView
     | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipLayers` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
 
 
 
@@ -644,11 +652,12 @@ view def MemoInternalBlockView :> MemoDiagramView
 | `diagramKind` | attribute | [`MemoDiagramKind`](../../core/enumerations/memo_enumerations.md#memodiagramkind) | `0..1` | `MemoDiagramKind::internalBlock` | [`MemoInternalBlockView`](memo_viewpoint_definitions.md#memointernalblockview) |
 | `viewKind` | attribute | [`DiagramViewKind`](../../core/enumerations/memo_enumerations.md#diagramviewkind) | `1` | `DiagramViewKind::interconnection` | [`MemoInternalBlockView`](memo_viewpoint_definitions.md#memointernalblockview) |
 | `presentationKind` | attribute | [`PresentationKind`](../../core/enumerations/memo_enumerations.md#presentationkind) | `*` | `PresentationKind::internalDiagram` | [`MemoInternalBlockView`](memo_viewpoint_definitions.md#memointernalblockview) |
+| `permittedRelationshipKinds` | attribute | `String` | `*` | `("Composes", "Interface", "LogicalConnector", "flow", "connect", "connection", "bind", "binding", "IndependentOf")` | [`MemoInternalBlockView`](memo_viewpoint_definitions.md#memointernalblockview) |
 | `subjectElement` | ref part | [`MemoPart`](../../core/common/memo_common.md#memopart) | `1` | — | [`MemoInternalBlockView`](memo_viewpoint_definitions.md#memointernalblockview) |
 
 ### Inherited MEMO features
 
-??? info "Show 27 inherited features"
+??? info "Show 28 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -679,6 +688,7 @@ view def MemoInternalBlockView :> MemoDiagramView
     | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipLayers` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
 
 
 
@@ -707,12 +717,13 @@ view def MemoNestedSystemView :> MemoDiagramView
 | `diagramKind` | attribute | [`MemoDiagramKind`](../../core/enumerations/memo_enumerations.md#memodiagramkind) | `0..1` | `MemoDiagramKind::internalBlock` | [`MemoNestedSystemView`](memo_viewpoint_definitions.md#memonestedsystemview) |
 | `viewKind` | attribute | [`DiagramViewKind`](../../core/enumerations/memo_enumerations.md#diagramviewkind) | `1` | `DiagramViewKind::interconnection` | [`MemoNestedSystemView`](memo_viewpoint_definitions.md#memonestedsystemview) |
 | `presentationKind` | attribute | [`PresentationKind`](../../core/enumerations/memo_enumerations.md#presentationkind) | `*` | `PresentationKind::internalDiagram` | [`MemoNestedSystemView`](memo_viewpoint_definitions.md#memonestedsystemview) |
+| `permittedRelationshipKinds` | attribute | `String` | `*` | `("Composes", "Interface", "LogicalConnector", "flow", "connect", "connection", "bind", "binding", "IndependentOf")` | [`MemoNestedSystemView`](memo_viewpoint_definitions.md#memonestedsystemview) |
 | `subjectElement` | ref part | [`MemoPart`](../../core/common/memo_common.md#memopart) | `1` | — | [`MemoNestedSystemView`](memo_viewpoint_definitions.md#memonestedsystemview) |
 | `nestedStructure` | attribute | [`NestedStructureKind`](../../core/enumerations/memo_enumerations.md#nestedstructurekind) | `0..1` | — | [`MemoNestedSystemView`](memo_viewpoint_definitions.md#memonestedsystemview) |
 
 ### Inherited MEMO features
 
-??? info "Show 27 inherited features"
+??? info "Show 28 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -743,6 +754,7 @@ view def MemoNestedSystemView :> MemoDiagramView
     | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipLayers` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
 
 
 
@@ -775,7 +787,7 @@ view def MemoContextView :> MemoDiagramView
 
 ### Inherited MEMO features
 
-??? info "Show 27 inherited features"
+??? info "Show 29 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -806,6 +818,8 @@ view def MemoContextView :> MemoDiagramView
     | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipKinds` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipLayers` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
 
 
 
@@ -835,7 +849,7 @@ view def MemoBlockDefinitionView :> MemoTreeView
 
 ### Inherited MEMO features
 
-??? info "Show 30 inherited features"
+??? info "Show 32 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -867,8 +881,10 @@ view def MemoBlockDefinitionView :> MemoTreeView
     | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipLayers` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `diagramKind` | attribute | [`MemoDiagramKind`](../../core/enumerations/memo_enumerations.md#memodiagramkind) | `0..1` | `MemoDiagramKind::'tree'` | [`MemoTreeView`](memo_viewpoint_definitions.md#memotreeview) |
     | `viewKind` | attribute | [`DiagramViewKind`](../../core/enumerations/memo_enumerations.md#diagramviewkind) | `1` | `DiagramViewKind::general` | [`MemoTreeView`](memo_viewpoint_definitions.md#memotreeview) |
+    | `permittedRelationshipKinds` | attribute | `String` | `*` | `("Composes", "Specialization", "Subsets")` | [`MemoTreeView`](memo_viewpoint_definitions.md#memotreeview) |
 
 
 
@@ -890,10 +906,15 @@ view def MemoFunctionalTreeView :> MemoTreeView
 
 
 
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `permittedRelationshipKinds` | attribute | `String` | `*` | `("Composes", "Specialization", "Subsets", "ElementTriggersAction", "Performs", "AllocatedTo")` | [`MemoFunctionalTreeView`](memo_viewpoint_definitions.md#memofunctionaltreeview) |
 
 ### Inherited MEMO features
 
-??? info "Show 31 inherited features"
+??? info "Show 32 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -926,6 +947,7 @@ view def MemoFunctionalTreeView :> MemoTreeView
     | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipLayers` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `diagramKind` | attribute | [`MemoDiagramKind`](../../core/enumerations/memo_enumerations.md#memodiagramkind) | `0..1` | `MemoDiagramKind::'tree'` | [`MemoTreeView`](memo_viewpoint_definitions.md#memotreeview) |
     | `viewKind` | attribute | [`DiagramViewKind`](../../core/enumerations/memo_enumerations.md#diagramviewkind) | `1` | `DiagramViewKind::general` | [`MemoTreeView`](memo_viewpoint_definitions.md#memotreeview) |
 
@@ -952,7 +974,7 @@ view def MemoPackageView :> MemoTreeView
 
 ### Inherited MEMO features
 
-??? info "Show 31 inherited features"
+??? info "Show 33 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -985,8 +1007,10 @@ view def MemoPackageView :> MemoTreeView
     | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipLayers` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `diagramKind` | attribute | [`MemoDiagramKind`](../../core/enumerations/memo_enumerations.md#memodiagramkind) | `0..1` | `MemoDiagramKind::'tree'` | [`MemoTreeView`](memo_viewpoint_definitions.md#memotreeview) |
     | `viewKind` | attribute | [`DiagramViewKind`](../../core/enumerations/memo_enumerations.md#diagramviewkind) | `1` | `DiagramViewKind::general` | [`MemoTreeView`](memo_viewpoint_definitions.md#memotreeview) |
+    | `permittedRelationshipKinds` | attribute | `String` | `*` | `("Composes", "Specialization", "Subsets")` | [`MemoTreeView`](memo_viewpoint_definitions.md#memotreeview) |
 
 
 
@@ -1015,10 +1039,11 @@ view def MemoContainmentView :> MemoDiagramView
 | `diagramKind` | attribute | [`MemoDiagramKind`](../../core/enumerations/memo_enumerations.md#memodiagramkind) | `0..1` | `MemoDiagramKind::internalBlock` | [`MemoContainmentView`](memo_viewpoint_definitions.md#memocontainmentview) |
 | `viewKind` | attribute | [`DiagramViewKind`](../../core/enumerations/memo_enumerations.md#diagramviewkind) | `1` | `DiagramViewKind::interconnection` | [`MemoContainmentView`](memo_viewpoint_definitions.md#memocontainmentview) |
 | `presentationKind` | attribute | [`PresentationKind`](../../core/enumerations/memo_enumerations.md#presentationkind) | `*` | `PresentationKind::internalDiagram` | [`MemoContainmentView`](memo_viewpoint_definitions.md#memocontainmentview) |
+| `permittedRelationshipKinds` | attribute | `String` | `*` | `("Composes", "Interface", "LogicalConnector", "flow", "connect", "connection", "bind", "binding", "IndependentOf", "GroupedIn")` | [`MemoContainmentView`](memo_viewpoint_definitions.md#memocontainmentview) |
 
 ### Inherited MEMO features
 
-??? info "Show 28 inherited features"
+??? info "Show 29 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1050,6 +1075,7 @@ view def MemoContainmentView :> MemoDiagramView
     | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipLayers` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
 
 
 
@@ -1074,7 +1100,7 @@ view def MemoActionFlowView :> MemoActivityView
 
 ### Inherited MEMO features
 
-??? info "Show 31 inherited features"
+??? info "Show 33 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1106,9 +1132,11 @@ view def MemoActionFlowView :> MemoActivityView
     | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipLayers` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `diagramKind` | attribute | [`MemoDiagramKind`](../../core/enumerations/memo_enumerations.md#memodiagramkind) | `0..1` | `MemoDiagramKind::'activity'` | [`MemoActivityView`](memo_viewpoint_definitions.md#memoactivityview) |
     | `viewKind` | attribute | [`DiagramViewKind`](../../core/enumerations/memo_enumerations.md#diagramviewkind) | `1` | `DiagramViewKind::actionflow` | [`MemoActivityView`](memo_viewpoint_definitions.md#memoactivityview) |
     | `presentationKind` | attribute | [`PresentationKind`](../../core/enumerations/memo_enumerations.md#presentationkind) | `*` | `PresentationKind::activityDiagram` | [`MemoActivityView`](memo_viewpoint_definitions.md#memoactivityview) |
+    | `permittedRelationshipKinds` | attribute | `String` | `*` | `("Composes", "Performs", "Succession", "flow", "bind", "Subsets", "AllocatedTo")` | [`MemoActivityView`](memo_viewpoint_definitions.md#memoactivityview) |
 
 
 
@@ -1133,7 +1161,7 @@ view def MemoOperationalFlowView :> MemoActivityView
 
 ### Inherited MEMO features
 
-??? info "Show 31 inherited features"
+??? info "Show 33 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1165,9 +1193,11 @@ view def MemoOperationalFlowView :> MemoActivityView
     | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipLayers` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `diagramKind` | attribute | [`MemoDiagramKind`](../../core/enumerations/memo_enumerations.md#memodiagramkind) | `0..1` | `MemoDiagramKind::'activity'` | [`MemoActivityView`](memo_viewpoint_definitions.md#memoactivityview) |
     | `viewKind` | attribute | [`DiagramViewKind`](../../core/enumerations/memo_enumerations.md#diagramviewkind) | `1` | `DiagramViewKind::actionflow` | [`MemoActivityView`](memo_viewpoint_definitions.md#memoactivityview) |
     | `presentationKind` | attribute | [`PresentationKind`](../../core/enumerations/memo_enumerations.md#presentationkind) | `*` | `PresentationKind::activityDiagram` | [`MemoActivityView`](memo_viewpoint_definitions.md#memoactivityview) |
+    | `permittedRelationshipKinds` | attribute | `String` | `*` | `("Composes", "Performs", "Succession", "flow", "bind", "Subsets", "AllocatedTo")` | [`MemoActivityView`](memo_viewpoint_definitions.md#memoactivityview) |
 
 
 
@@ -1192,7 +1222,7 @@ view def MemoFunctionalFlowView :> MemoActivityView
 
 ### Inherited MEMO features
 
-??? info "Show 31 inherited features"
+??? info "Show 33 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1224,9 +1254,11 @@ view def MemoFunctionalFlowView :> MemoActivityView
     | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipLayers` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `diagramKind` | attribute | [`MemoDiagramKind`](../../core/enumerations/memo_enumerations.md#memodiagramkind) | `0..1` | `MemoDiagramKind::'activity'` | [`MemoActivityView`](memo_viewpoint_definitions.md#memoactivityview) |
     | `viewKind` | attribute | [`DiagramViewKind`](../../core/enumerations/memo_enumerations.md#diagramviewkind) | `1` | `DiagramViewKind::actionflow` | [`MemoActivityView`](memo_viewpoint_definitions.md#memoactivityview) |
     | `presentationKind` | attribute | [`PresentationKind`](../../core/enumerations/memo_enumerations.md#presentationkind) | `*` | `PresentationKind::activityDiagram` | [`MemoActivityView`](memo_viewpoint_definitions.md#memoactivityview) |
+    | `permittedRelationshipKinds` | attribute | `String` | `*` | `("Composes", "Performs", "Succession", "flow", "bind", "Subsets", "AllocatedTo")` | [`MemoActivityView`](memo_viewpoint_definitions.md#memoactivityview) |
 
 
 
@@ -1251,7 +1283,7 @@ view def MemoParametricView :> MemoInternalBlockView
 
 ### Inherited MEMO features
 
-??? info "Show 31 inherited features"
+??? info "Show 33 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1282,9 +1314,11 @@ view def MemoParametricView :> MemoInternalBlockView
     | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipLayers` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `diagramKind` | attribute | [`MemoDiagramKind`](../../core/enumerations/memo_enumerations.md#memodiagramkind) | `0..1` | `MemoDiagramKind::internalBlock` | [`MemoInternalBlockView`](memo_viewpoint_definitions.md#memointernalblockview) |
     | `viewKind` | attribute | [`DiagramViewKind`](../../core/enumerations/memo_enumerations.md#diagramviewkind) | `1` | `DiagramViewKind::interconnection` | [`MemoInternalBlockView`](memo_viewpoint_definitions.md#memointernalblockview) |
     | `presentationKind` | attribute | [`PresentationKind`](../../core/enumerations/memo_enumerations.md#presentationkind) | `*` | `PresentationKind::internalDiagram` | [`MemoInternalBlockView`](memo_viewpoint_definitions.md#memointernalblockview) |
+    | `permittedRelationshipKinds` | attribute | `String` | `*` | `("Composes", "Interface", "LogicalConnector", "flow", "connect", "connection", "bind", "binding", "IndependentOf")` | [`MemoInternalBlockView`](memo_viewpoint_definitions.md#memointernalblockview) |
     | `subjectElement` | ref part | [`MemoPart`](../../core/common/memo_common.md#memopart) | `1` | — | [`MemoInternalBlockView`](memo_viewpoint_definitions.md#memointernalblockview) |
 
 
@@ -1310,7 +1344,7 @@ view def MemoRequirementsView :> MemoGeneralView
 
 ### Inherited MEMO features
 
-??? info "Show 31 inherited features"
+??? info "Show 33 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1343,6 +1377,8 @@ view def MemoRequirementsView :> MemoGeneralView
     | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipKinds` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipLayers` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `diagramKind` | attribute | [`MemoDiagramKind`](../../core/enumerations/memo_enumerations.md#memodiagramkind) | `0..1` | `MemoDiagramKind::'general'` | [`MemoGeneralView`](memo_viewpoint_definitions.md#memogeneralview) |
     | `viewKind` | attribute | [`DiagramViewKind`](../../core/enumerations/memo_enumerations.md#diagramviewkind) | `1` | `DiagramViewKind::general` | [`MemoGeneralView`](memo_viewpoint_definitions.md#memogeneralview) |
 
@@ -1366,10 +1402,15 @@ view def MemoUseCaseView :> MemoGeneralView
 
 
 
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `permittedRelationshipKinds` | attribute | `String` | `*` | `("ParticipatesIn", "HasSubject", "IncludesStep", "Specialization")` | [`MemoUseCaseView`](memo_viewpoint_definitions.md#memousecaseview) |
 
 ### Inherited MEMO features
 
-??? info "Show 31 inherited features"
+??? info "Show 32 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1402,6 +1443,7 @@ view def MemoUseCaseView :> MemoGeneralView
     | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipLayers` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `diagramKind` | attribute | [`MemoDiagramKind`](../../core/enumerations/memo_enumerations.md#memodiagramkind) | `0..1` | `MemoDiagramKind::'general'` | [`MemoGeneralView`](memo_viewpoint_definitions.md#memogeneralview) |
     | `viewKind` | attribute | [`DiagramViewKind`](../../core/enumerations/memo_enumerations.md#diagramviewkind) | `1` | `DiagramViewKind::general` | [`MemoGeneralView`](memo_viewpoint_definitions.md#memogeneralview) |
 
@@ -1425,6 +1467,12 @@ view def MemoRiskView :> MemoGeneralView
 
 
 
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `permittedRelationshipKinds` | attribute | `String` | `*` | `("TracesRisk", "Mitigates", "Causes", "EstimatedFor", "ReducedBy", "EvaluatedIn", "AssessedAgainst", "WeighedAgainst", "ErrorAtElement", "ControlImplementedBy", "DerivesFrom", "VerifiedBy", "ProducesEvidence", "LeadsToHarm")` | [`MemoRiskView`](memo_viewpoint_definitions.md#memoriskview) |
+| `permittedRelationshipLayers` | attribute | `String` | `*` | `("risk")` | [`MemoRiskView`](memo_viewpoint_definitions.md#memoriskview) |
 
 ### Inherited MEMO features
 
@@ -1484,6 +1532,12 @@ view def MemoThreatModelView :> MemoGeneralView
 
 
 
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `permittedRelationshipKinds` | attribute | `String` | `*` | `("ThreatenedBy", "Exploits", "RealizedByScenario", "CrossesTrustBoundary", "Mitigates", "DerivesCyberRequirement", "ExposesAsset", "ImpactsSafety", "VerifiedBy")` | [`MemoThreatModelView`](memo_viewpoint_definitions.md#memothreatmodelview) |
+| `permittedRelationshipLayers` | attribute | `String` | `*` | `("cybersecurity")` | [`MemoThreatModelView`](memo_viewpoint_definitions.md#memothreatmodelview) |
 
 ### Inherited MEMO features
 
@@ -1550,10 +1604,11 @@ view def MemoSequenceView :> MemoDiagramView
 | `diagramKind` | attribute | [`MemoDiagramKind`](../../core/enumerations/memo_enumerations.md#memodiagramkind) | `0..1` | `MemoDiagramKind::'sequence'` | [`MemoSequenceView`](memo_viewpoint_definitions.md#memosequenceview) |
 | `viewKind` | attribute | [`DiagramViewKind`](../../core/enumerations/memo_enumerations.md#diagramviewkind) | `1` | `DiagramViewKind::sequence` | [`MemoSequenceView`](memo_viewpoint_definitions.md#memosequenceview) |
 | `presentationKind` | attribute | [`PresentationKind`](../../core/enumerations/memo_enumerations.md#presentationkind) | `*` | `PresentationKind::sequenceDiagram` | [`MemoSequenceView`](memo_viewpoint_definitions.md#memosequenceview) |
+| `permittedRelationshipKinds` | attribute | `String` | `*` | `("message", "flow", "Succession", "Dependency", "Realizes")` | [`MemoSequenceView`](memo_viewpoint_definitions.md#memosequenceview) |
 
 ### Inherited MEMO features
 
-??? info "Show 28 inherited features"
+??? info "Show 29 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1585,6 +1640,7 @@ view def MemoSequenceView :> MemoDiagramView
     | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipLayers` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
 
 
 
@@ -1613,10 +1669,11 @@ view def MemoStateTransitionView :> MemoDiagramView
 | `diagramKind` | attribute | [`MemoDiagramKind`](../../core/enumerations/memo_enumerations.md#memodiagramkind) | `0..1` | `MemoDiagramKind::stateMachine` | [`MemoStateTransitionView`](memo_viewpoint_definitions.md#memostatetransitionview) |
 | `viewKind` | attribute | [`DiagramViewKind`](../../core/enumerations/memo_enumerations.md#diagramviewkind) | `1` | `DiagramViewKind::statetransition` | [`MemoStateTransitionView`](memo_viewpoint_definitions.md#memostatetransitionview) |
 | `presentationKind` | attribute | [`PresentationKind`](../../core/enumerations/memo_enumerations.md#presentationkind) | `*` | `PresentationKind::stateDiagram` | [`MemoStateTransitionView`](memo_viewpoint_definitions.md#memostatetransitionview) |
+| `permittedRelationshipKinds` | attribute | `String` | `*` | `("Composes", "transition", "Succession")` | [`MemoStateTransitionView`](memo_viewpoint_definitions.md#memostatetransitionview) |
 
 ### Inherited MEMO features
 
-??? info "Show 28 inherited features"
+??? info "Show 29 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1648,6 +1705,7 @@ view def MemoStateTransitionView :> MemoDiagramView
     | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipLayers` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
 
 
 
@@ -1676,11 +1734,12 @@ view def MemoBehaviorTreeView :> MemoDiagramView
 | `diagramKind` | attribute | [`MemoDiagramKind`](../../core/enumerations/memo_enumerations.md#memodiagramkind) | `0..1` | `MemoDiagramKind::'tree'` | [`MemoBehaviorTreeView`](memo_viewpoint_definitions.md#memobehaviortreeview) |
 | `viewKind` | attribute | [`DiagramViewKind`](../../core/enumerations/memo_enumerations.md#diagramviewkind) | `1` | `DiagramViewKind::general` | [`MemoBehaviorTreeView`](memo_viewpoint_definitions.md#memobehaviortreeview) |
 | `presentationKind` | attribute | [`PresentationKind`](../../core/enumerations/memo_enumerations.md#presentationkind) | `*` | `PresentationKind::behaviorTree` | [`MemoBehaviorTreeView`](memo_viewpoint_definitions.md#memobehaviortreeview) |
+| `permittedRelationshipKinds` | attribute | `String` | `*` | `("Composes", "Specialization", "Subsets")` | [`MemoBehaviorTreeView`](memo_viewpoint_definitions.md#memobehaviortreeview) |
 | `subjectElement` | ref action | [`MemoAction`](../../core/common/memo_common.md#memoaction) | `1` | — | [`MemoBehaviorTreeView`](memo_viewpoint_definitions.md#memobehaviortreeview) |
 
 ### Inherited MEMO features
 
-??? info "Show 27 inherited features"
+??? info "Show 28 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1711,6 +1770,7 @@ view def MemoBehaviorTreeView :> MemoDiagramView
     | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipLayers` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
 
 
 
@@ -1740,7 +1800,7 @@ view def MemoGridView :> MemoDiagramView
 
 ### Inherited MEMO features
 
-??? info "Show 30 inherited features"
+??? info "Show 32 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1774,6 +1834,8 @@ view def MemoGridView :> MemoDiagramView
     | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipKinds` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipLayers` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
 
 
 
@@ -1795,6 +1857,12 @@ view def MemoRequirementsTraceView :> MemoGridView
 
 
 
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `permittedRelationshipKinds` | attribute | `String` | `*` | `("DerivesFrom", "SatisfiedBy", "VerifiedBy", "Validates", "TestedByUsability", "ProducesEvidence")` | [`MemoRequirementsTraceView`](memo_viewpoint_definitions.md#memorequirementstraceview) |
+| `permittedRelationshipLayers` | attribute | `String` | `*` | `("requirements", "verification", "human-factors")` | [`MemoRequirementsTraceView`](memo_viewpoint_definitions.md#memorequirementstraceview) |
 
 ### Inherited MEMO features
 
@@ -1854,10 +1922,15 @@ view def MemoAllocationView :> MemoGridView
 
 
 
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `permittedRelationshipKinds` | attribute | `String` | `*` | `("AllocatedTo")` | [`MemoAllocationView`](memo_viewpoint_definitions.md#memoallocationview) |
 
 ### Inherited MEMO features
 
-??? info "Show 31 inherited features"
+??? info "Show 32 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1891,6 +1964,7 @@ view def MemoAllocationView :> MemoGridView
     | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipLayers` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `viewKind` | attribute | [`DiagramViewKind`](../../core/enumerations/memo_enumerations.md#diagramviewkind) | `1` | `DiagramViewKind::grid` | [`MemoGridView`](memo_viewpoint_definitions.md#memogridview) |
 
 
@@ -1916,7 +1990,7 @@ view def MemoFmeaView :> MemoGridView
 
 ### Inherited MEMO features
 
-??? info "Show 31 inherited features"
+??? info "Show 33 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1950,6 +2024,8 @@ view def MemoFmeaView :> MemoGridView
     | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipKinds` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipLayers` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `viewKind` | attribute | [`DiagramViewKind`](../../core/enumerations/memo_enumerations.md#diagramviewkind) | `1` | `DiagramViewKind::grid` | [`MemoGridView`](memo_viewpoint_definitions.md#memogridview) |
 
 
@@ -1980,7 +2056,7 @@ view def MemoBrowserView :> MemoDiagramView
 
 ### Inherited MEMO features
 
-??? info "Show 30 inherited features"
+??? info "Show 32 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -2014,6 +2090,8 @@ view def MemoBrowserView :> MemoDiagramView
     | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
     | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipKinds` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipLayers` | attribute | `String` | `*` | — | [`MemoDiagramView`](memo_viewpoint_definitions.md#memodiagramview) |
 
 
 
@@ -2403,6 +2481,15 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
             attribute bypassBindings : Boolean[0..1];
             /** The renderer profile this view opts into, by id. */
             attribute rendererProfile : String[0..1];
+            /**
+             * The relationships a view of this kind may select (VW-005). A
+             * specialization of a named relationship is permitted with it, and a
+             * view definition inherits the list until it states its own. A view
+             * definition that states none may select any relationship.
+             */
+            attribute permittedRelationshipKinds : String[*];
+            /** The ontology layers whose every relationship is permitted as well. */
+            attribute permittedRelationshipLayers : String[*];
         }
 
         // Specialize a drawing family for a new notation. The family is fixed by
@@ -2417,6 +2504,7 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
             @MemoIdentity { :>> label = "Tree view"; }
             attribute :>> diagramKind = MemoDiagramKind::'tree';
             attribute :>> viewKind = DiagramViewKind::general;
+            attribute :>> permittedRelationshipKinds = ("Composes", "Specialization", "Subsets");
         }
 
         view def MemoActivityView :> MemoDiagramView {
@@ -2424,6 +2512,7 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
             attribute :>> diagramKind = MemoDiagramKind::'activity';
             attribute :>> viewKind = DiagramViewKind::actionflow;
             attribute :>> presentationKind = PresentationKind::activityDiagram;
+            attribute :>> permittedRelationshipKinds = ("Composes", "Performs", "Succession", "flow", "bind", "Subsets", "AllocatedTo");
         }
 
         view def MemoInternalBlockView :> MemoDiagramView {
@@ -2431,6 +2520,7 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
             attribute :>> diagramKind = MemoDiagramKind::internalBlock;
             attribute :>> viewKind = DiagramViewKind::interconnection;
             attribute :>> presentationKind = PresentationKind::internalDiagram;
+            attribute :>> permittedRelationshipKinds = ("Composes", "Interface", "LogicalConnector", "flow", "connect", "connection", "bind", "binding", "IndependentOf");
             /**
              * The part whose inside the diagram details. Every internal block
              * diagram has exactly one: `ref :>> subjectElement = pump;`. The inner
@@ -2457,6 +2547,7 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
             attribute :>> diagramKind = MemoDiagramKind::internalBlock;
             attribute :>> viewKind = DiagramViewKind::interconnection;
             attribute :>> presentationKind = PresentationKind::internalDiagram;
+            attribute :>> permittedRelationshipKinds = ("Composes", "Interface", "LogicalConnector", "flow", "connect", "connection", "bind", "binding", "IndependentOf");
             /**
              * The system or part at the top. Every nested system view has exactly
              * one: `ref :>> subjectElement = pump;`. To start at a part
@@ -2492,6 +2583,7 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
 
         view def MemoFunctionalTreeView :> MemoTreeView {
             @MemoIdentity { :>> label = "Functional Tree view"; }
+            attribute :>> permittedRelationshipKinds = ("Composes", "Specialization", "Subsets", "ElementTriggersAction", "Performs", "AllocatedTo");
         }
 
         view def MemoPackageView :> MemoTreeView {
@@ -2504,6 +2596,7 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
             attribute :>> diagramKind = MemoDiagramKind::internalBlock;
             attribute :>> viewKind = DiagramViewKind::interconnection;
             attribute :>> presentationKind = PresentationKind::internalDiagram;
+            attribute :>> permittedRelationshipKinds = ("Composes", "Interface", "LogicalConnector", "flow", "connect", "connection", "bind", "binding", "IndependentOf", "GroupedIn");
         }
 
         view def MemoActionFlowView :> MemoActivityView {
@@ -2528,14 +2621,19 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
 
         view def MemoUseCaseView :> MemoGeneralView {
             @MemoIdentity { :>> label = "Use Case view"; }
+            attribute :>> permittedRelationshipKinds = ("ParticipatesIn", "HasSubject", "IncludesStep", "Specialization");
         }
 
         view def MemoRiskView :> MemoGeneralView {
             @MemoIdentity { :>> label = "Risk view"; }
+            attribute :>> permittedRelationshipKinds = ("TracesRisk", "Mitigates", "Causes", "EstimatedFor", "ReducedBy", "EvaluatedIn", "AssessedAgainst", "WeighedAgainst", "ErrorAtElement", "ControlImplementedBy", "DerivesFrom", "VerifiedBy", "ProducesEvidence", "LeadsToHarm");
+            attribute :>> permittedRelationshipLayers = ("risk");
         }
 
         view def MemoThreatModelView :> MemoGeneralView {
             @MemoIdentity { :>> label = "Threat Model view"; }
+            attribute :>> permittedRelationshipKinds = ("ThreatenedBy", "Exploits", "RealizedByScenario", "CrossesTrustBoundary", "Mitigates", "DerivesCyberRequirement", "ExposesAsset", "ImpactsSafety", "VerifiedBy");
+            attribute :>> permittedRelationshipLayers = ("cybersecurity");
         }
 
         view def MemoSequenceView :> MemoDiagramView {
@@ -2543,6 +2641,7 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
             @MemoIdentity { :>> label = "Sequence view"; }
             attribute :>> viewKind = DiagramViewKind::sequence;
             attribute :>> presentationKind = PresentationKind::sequenceDiagram;
+            attribute :>> permittedRelationshipKinds = ("message", "flow", "Succession", "Dependency", "Realizes");
         }
 
         view def MemoStateTransitionView :> MemoDiagramView {
@@ -2550,6 +2649,7 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
             @MemoIdentity { :>> label = "State Transition view"; }
             attribute :>> viewKind = DiagramViewKind::statetransition;
             attribute :>> presentationKind = PresentationKind::stateDiagram;
+            attribute :>> permittedRelationshipKinds = ("Composes", "transition", "Succession");
         }
 
         /**
@@ -2565,6 +2665,7 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
             attribute :>> diagramKind = MemoDiagramKind::'tree';
             attribute :>> viewKind = DiagramViewKind::general;
             attribute :>> presentationKind = PresentationKind::behaviorTree;
+            attribute :>> permittedRelationshipKinds = ("Composes", "Specialization", "Subsets");
             /**
              * The `BehaviorTree` the view draws. Every behavior tree view has
              * exactly one: `ref :>> subjectElement = pump.recover;`. To draw a
@@ -2581,10 +2682,13 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
 
         view def MemoRequirementsTraceView :> MemoGridView {
             @MemoIdentity { :>> label = "Requirements Trace view"; }
+            attribute :>> permittedRelationshipKinds = ("DerivesFrom", "SatisfiedBy", "VerifiedBy", "Validates", "TestedByUsability", "ProducesEvidence");
+            attribute :>> permittedRelationshipLayers = ("requirements", "verification", "human-factors");
         }
 
         view def MemoAllocationView :> MemoGridView {
             @MemoIdentity { :>> label = "Allocation view"; }
+            attribute :>> permittedRelationshipKinds = ("AllocatedTo");
         }
 
         view def MemoFmeaView :> MemoGridView {

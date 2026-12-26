@@ -39,7 +39,7 @@ view def SystemContextView :> MemoContextView
 
 ### Inherited MEMO features
 
-??? info "Show 27 inherited features"
+??? info "Show 29 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -66,6 +66,8 @@ view def SystemContextView :> MemoContextView
     | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](../../../definitions/memo_viewpoint_definitions.md#memodiagramview) |
     | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](../../../definitions/memo_viewpoint_definitions.md#memodiagramview) |
     | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](../../../definitions/memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipKinds` | attribute | `String` | `*` | — | [`MemoDiagramView`](../../../definitions/memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipLayers` | attribute | `String` | `*` | — | [`MemoDiagramView`](../../../definitions/memo_viewpoint_definitions.md#memodiagramview) |
     | `diagramKind` | attribute | [`MemoDiagramKind`](../../../../core/enumerations/memo_enumerations.md#memodiagramkind) | `0..1` | `MemoDiagramKind::'context'` | [`MemoContextView`](../../../definitions/memo_viewpoint_definitions.md#memocontextview) |
     | `viewKind` | attribute | [`DiagramViewKind`](../../../../core/enumerations/memo_enumerations.md#diagramviewkind) | `1` | `DiagramViewKind::general` | [`MemoContextView`](../../../definitions/memo_viewpoint_definitions.md#memocontextview) |
     | `presentationKind` | attribute | [`PresentationKind`](../../../../core/enumerations/memo_enumerations.md#presentationkind) | `*` | `PresentationKind::contextDiagram` | [`MemoContextView`](../../../definitions/memo_viewpoint_definitions.md#memocontextview) |

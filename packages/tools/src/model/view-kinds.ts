@@ -79,6 +79,9 @@ export interface DiagramNotation {
     diagramKind?: DiagramKind;
     /** Drawn from the element the view names, each time: the view exposes nothing else and stores no layout. */
     fromSubject?: boolean;
+    /** What the view definition says it may select: relationships by name, and layers whose every relationship it may. */
+    permittedRelationshipKinds?: readonly string[];
+    permittedRelationshipLayers?: readonly string[];
 }
 
 const builtins = [
@@ -115,17 +118,26 @@ export type DiagramKey = typeof builtins[number]['diagramType'];
 export const DIAGRAM_NOTATIONS: readonly DiagramNotation[] = builtins;
 const notationByDefinition = new Map(DIAGRAM_NOTATIONS.map(entry => [entry.definition, entry]));
 
+const listOf = (value: string | undefined) => value?.split(',').map(entry => entry.trim()).filter(Boolean);
+
 /** An extension inherits its closest notation, including its renderer and validation. */
 export function diagramNotation(definition: string, registry?: import('./kind-registry.js').KindRegistry): DiagramNotation | undefined {
     for (const name of registry?.viewLineage(definition) ?? [definition]) {
         const base = notationByDefinition.get(name);
-        if (base) return name === definition ? base : { ...base, definition };
+        if (!base) continue;
+        const stated = registry?.getViewDefaults(definition);
+        const kinds = listOf(stated?.permittedRelationshipKinds), layers = listOf(stated?.permittedRelationshipLayers);
+        if (name === definition && !kinds && !layers) return base;
+        return {
+            ...base, definition,
+            ...(kinds && { permittedRelationshipKinds: kinds }), ...(layers && { permittedRelationshipLayers: layers }),
+        };
     }
     return undefined;
 }
 
 export function diagramNotations(registry?: import('./kind-registry.js').KindRegistry): DiagramNotation[] {
-    const result = [...DIAGRAM_NOTATIONS];
+    const result = DIAGRAM_NOTATIONS.map(entry => diagramNotation(entry.definition, registry) ?? entry);
     for (const name of registry?.viewDefinitionNames() ?? []) {
         if (notationByDefinition.has(name)) continue;
         const extension = diagramNotation(name, registry);

@@ -192,7 +192,7 @@ view def MemoTraceabilityMatrixView :> MemoDiagramView
 
 ### Inherited MEMO features
 
-??? info "Show 30 inherited features"
+??? info "Show 32 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -226,6 +226,8 @@ view def MemoTraceabilityMatrixView :> MemoDiagramView
     | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](../definitions/memo_viewpoint_definitions.md#memodiagramview) |
     | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](../definitions/memo_viewpoint_definitions.md#memodiagramview) |
     | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](../definitions/memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipKinds` | attribute | `String` | `*` | — | [`MemoDiagramView`](../definitions/memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipLayers` | attribute | `String` | `*` | — | [`MemoDiagramView`](../definitions/memo_viewpoint_definitions.md#memodiagramview) |
 
 
 
@@ -263,7 +265,7 @@ view def MemoDependencyMatrixView :> MemoDiagramView
 
 ### Inherited MEMO features
 
-??? info "Show 30 inherited features"
+??? info "Show 32 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -297,6 +299,8 @@ view def MemoDependencyMatrixView :> MemoDiagramView
     | `flowAnimation` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](../definitions/memo_viewpoint_definitions.md#memodiagramview) |
     | `bypassBindings` | attribute | `Boolean` | `0..1` | — | [`MemoDiagramView`](../definitions/memo_viewpoint_definitions.md#memodiagramview) |
     | `rendererProfile` | attribute | `String` | `0..1` | — | [`MemoDiagramView`](../definitions/memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipKinds` | attribute | `String` | `*` | — | [`MemoDiagramView`](../definitions/memo_viewpoint_definitions.md#memodiagramview) |
+    | `permittedRelationshipLayers` | attribute | `String` | `*` | — | [`MemoDiagramView`](../definitions/memo_viewpoint_definitions.md#memodiagramview) |
 
 
 

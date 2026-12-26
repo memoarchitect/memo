@@ -131,61 +131,34 @@ export function contextRelationTypes(definitions: readonly RelationshipDefinitio
     return types;
 }
 
-// A view may narrow its relationship selection. Project relationship definitions
-// inherit eligibility from their nearest permitted ancestor.
-const hierarchy = ['composes', 'composedOf', 'decomposedBy', 'aggregation', 'specialization', 'subsets'];
-const connectors = ['composes', 'interface', 'logicalConnector', 'flow', 'connect', 'connection', 'bind', 'binding', 'independentOf'];
-const familyRelations: Partial<Record<DiagramKind, readonly string[]>> = {
-    [DiagramKind.Tree]: hierarchy,
-    [DiagramKind.Activity]: ['composes', 'performs', 'succession', 'flow', 'bind', 'subsets', 'allocatedTo'],
-    [DiagramKind.InternalBlock]: connectors,
-    [DiagramKind.StateMachine]: ['composes', 'transition', 'succession'],
-    [DiagramKind.Sequence]: ['message', 'flow', 'succession', 'dependency', 'realizes'],
-};
-const notationRelations: Partial<Record<import('./view-kinds.js').DiagramKey, readonly string[]>> = {
-    ftd: [...hierarchy, 'elementTriggersAction', 'performs', 'allocatedTo'],
-    ucd: ['participatesIn', 'hasSubject', 'includesStep', 'specialization', 'includes', 'extends'],
-    alloc: ['allocatedTo'],
-    containment: [...connectors, 'groupedIn'],
-    trace: ['derivesFrom', 'satisfiedBy', 'verifiedBy', 'validates', 'testedByUsability', 'producesEvidence', 'refines', 'tracesTo'],
-    risk: ['tracesRisk', 'mitigates', 'causes', 'estimatedFor', 'reducedBy', 'evaluatedIn', 'assessedAgainst', 'weighedAgainst',
-        'errorAtElement', 'controlImplementedBy', 'derivesFrom', 'verifiedBy', 'producesEvidence', 'leadsTo', 'leadsToHarm', 'resultsIn'],
-    'threat-model': ['threatenedBy', 'exploits', 'realizedByScenario', 'crossesTrustBoundary', 'mitigates',
-        'derivesCyberRequirement', 'exposesAsset', 'impactsSafety', 'verifiedBy'],
-};
+// Constructs of the language that a selection may name though no ontology relationship defines them.
+const nativeSelections = new Set(['flow', 'connect', 'connection', 'specialization', 'dependency', 'message', 'transition']);
 
-/** Shared by the writer and VW-005. General graphs can show any registered relationship. */
+/**
+ * Shared by the writer and VW-005. The view definition states what it may select
+ * (`permittedRelationshipKinds`, `permittedRelationshipLayers`); one that states nothing may show any registered
+ * relationship.
+ */
 export function diagramRelationshipError(
     notation: DiagramNotation, selected: readonly string[], definitions?: readonly RelationshipDefinitionDTO[],
 ): string | undefined {
     if (!selected.length || notation.diagramKind === DiagramKind.Context) return;
-    const permitted = notationRelations[notation.diagramType]
-        ?? (notation.diagramKind && familyRelations[notation.diagramKind]);
+    const permitted = notation.permittedRelationshipKinds;
     const allowed = new Set(permitted?.map(relationName));
     const byName = new Map<string, RelationshipDefinitionDTO>();
     for (const entry of definitions ?? []) {
         byName.set(relationName(entry.name), entry);
         byName.set(relationName(entry.sysmlName), entry);
     }
-    const layerForNotation: Partial<Record<import('./view-kinds.js').DiagramKey, readonly string[]>> = {
-        risk: ['risk'],
-        'threat-model': ['cybersecurity'],
-        trace: ['requirements', 'verification', 'human-factors'],
-    };
-    const permittedLayers = new Set(layerForNotation[notation.diagramType] ?? []);
+    const permittedLayers = new Set(notation.permittedRelationshipLayers);
     for (const selection of selected) {
         let key = relationName(selection);
         if (!permitted) {
-            if (definitions && !byName.has(key) && !['flow', 'connect', 'connection', 'specialization', 'dependency', 'message', 'transition'].includes(key))
+            if (definitions && !byName.has(key) && !nativeSelections.has(key))
                 return `Unknown relationship "${selection}" in ${notation.definition}.`;
             continue;
         }
-        // Any registered ontology relationship declared in the diagram's own domain layer is automatically
-        // permitted without needing to hardcode its name in TypeScript.
-        const directDef = byName.get(key);
-        if (directDef && permittedLayers.size > 0 && directDef.layer && permittedLayers.has(directDef.layer)) {
-            continue;
-        }
+        if (permittedLayers.has(byName.get(key)?.layer ?? '')) continue;
         const seen = new Set<string>();
         while (!allowed.has(key) && !seen.has(key)) {
             seen.add(key);
