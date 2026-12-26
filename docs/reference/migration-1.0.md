@@ -115,7 +115,7 @@ These report a warning:
 
 ### Queries in your own document templates
 
-This applies from MEMO Architect 1.0.0. `kind:` in a `memo-query` block reads a kind and every kind that specializes it, the kinds your own model declares included. Before, it read elements of exactly that kind. Tables and counts can get more rows.
+This applies from MEMO Architect 1.1.0. `kind:` in a `memo-query` block reads a kind and every kind that specializes it, the kinds your own model declares included. Before, it read elements of exactly that kind. Tables and counts can get more rows.
 
 1. Generate your documents and compare them with the versions you had.
 2. Where a table must leave kinds out, name them in `except:`, such as `except: SOUPSoftwareModule`. The kinds that specialize them are left out too.
