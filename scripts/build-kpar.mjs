@@ -21,21 +21,33 @@ import {
     ERROR_LINE, MEMO_VALIDATOR, REPO_ROOT, findBinary, resolveMemoCli, run, toolchainCheck, walk, zipEntryNames,
 } from './lib.mjs';
 
-const BASE_USAGE = '{"resource":"urn:kpar:memo-ontology"},{"resource":"urn:kpar:memo-methodology-default"},{"resource":"urn:kpar:semantic-library"},{"resource":"urn:kpar:systems-library"},{"resource":"urn:kpar:metadata-library"}';
+const PUBLISHER = 'memoarchitect';
+const version = JSON.parse(readFileSync(join(REPO_ROOT, 'package.json'), 'utf8')).version;
+const pkgDescription = JSON.parse(readFileSync(join(REPO_ROOT, 'package.json'), 'utf8')).description;
+
+const sysandUsage = (name, ver = version) => ({
+    resource: `pkg:sysand/${PUBLISHER}/${name}`,
+    versionConstraint: `^${ver}`,
+});
+const normalizeExtName = (ext) => `memo-extension-${ext.replace(/_/g, '-')}`;
+
 const projects = [
-    {
-        proj: 'externals/sysmlv2-aadl',
-        name: 'sysmlv2-aadl',
-        version: '0.0.1',
-        license: 'CC-BY-ND-4.0',
-        usage: '[{"resource":"urn:kpar:semantic-library"},{"resource":"urn:kpar:systems-library"},{"resource":"urn:kpar:metadata-library"}]',
-    },
     {
         proj: '.',
         name: 'memo-ontology',
-        usage: '[{"resource":"urn:kpar:sysmlv2-aadl"},{"resource":"urn:kpar:semantic-library"},{"resource":"urn:kpar:systems-library"},{"resource":"urn:kpar:metadata-library"}]',
+        license: 'MIT AND CC-BY-ND-4.0',
+        description: pkgDescription,
+        website: 'https://memoarchitect.com/memo/',
+        bundleAadl: true,
+        usage: [],
     },
-    { proj: 'src/methodology', name: 'memo-methodology-default', usage: '[{"resource":"urn:kpar:memo-ontology"},{"resource":"urn:kpar:semantic-library"},{"resource":"urn:kpar:systems-library"}]' },
+    {
+        proj: 'src/methodology',
+        name: 'memo-methodology-default',
+        description: 'Default MEMO medical-device modeling methodology (layers, profiles, workflow gates, and rules).',
+        website: 'https://memoarchitect.com/memo/',
+        usage: [sysandUsage('memo-ontology')],
+    },
 ];
 
 const extensionsRoot = join(REPO_ROOT, 'extensions');
@@ -43,19 +55,47 @@ const extensionDirs = existsSync(extensionsRoot)
     ? readdirSync(extensionsRoot, { withFileTypes: true })
         .filter(entry => entry.isDirectory() && existsSync(join(extensionsRoot, entry.name, 'src')))
         .map(entry => entry.name)
+        .sort()
     : [];
+
+// Resolve inter-extension dependencies and sort topologically so publish-order.txt
+// publishes dependencies before dependents (e.g. anatomy before clinical).
+const extDeps = new Map();
 for (const ext of extensionDirs) {
-    let usage = BASE_USAGE;
+    const dir = join(extensionsRoot, ext);
+    const deps = [];
     for (const other of extensionDirs) {
         if (other === ext) continue;
         // `import memo_extension_<other>` or `memo_extension_<other>_<sub>`.
         const importsOther = new RegExp(`import memo_extension_${other}(_[a-z_]+)?(::|;)`);
-        const dir = join(extensionsRoot, ext);
         if (walk(dir).some(file => importsOther.test(readFileSync(join(dir, file), 'utf8')))) {
-            usage += `,{"resource":"urn:kpar:memo-extension-${other}"}`;
+            deps.push(other);
         }
     }
-    projects.push({ proj: `extensions/${ext}`, name: `memo-extension-${ext}`, usage: `[${usage}]` });
+    extDeps.set(ext, deps);
+}
+const orderedExtensions = [];
+const visited = new Set();
+const visitExt = (ext) => {
+    if (visited.has(ext)) return;
+    visited.add(ext);
+    for (const dep of extDeps.get(ext) ?? []) visitExt(dep);
+    orderedExtensions.push(ext);
+};
+for (const ext of extensionDirs) visitExt(ext);
+
+for (const ext of orderedExtensions) {
+    const usage = [
+        sysandUsage('memo-ontology'),
+        sysandUsage('memo-methodology-default'),
+        ...(extDeps.get(ext) ?? []).map(dep => sysandUsage(normalizeExtName(dep))),
+    ];
+    projects.push({
+        proj: `extensions/${ext}`,
+        name: normalizeExtName(ext),
+        website: 'https://memoarchitect.com/memo/',
+        usage,
+    });
 }
 
 const sysand = findBinary('sysand', 'MEMO_SYSAND_BIN');
@@ -66,21 +106,28 @@ if (!sysand) {
 
 console.log(`── memo-sysmlv2 build: external SysML v2 parse via ${run(sysand, ['--version']).output.trim()} ──`);
 
-const version = JSON.parse(readFileSync(join(REPO_ROOT, 'package.json'), 'utf8')).version;
 let fail = false;
+const publishedKpars = [];
 
-for (const { proj, name, usage, version: projectVersion, license: explicitLicense } of projects) {
+for (const { proj, name, usage, version: projectVersion, license: explicitLicense, description: explicitDescription, website, bundleAadl } of projects) {
     const dir = join(REPO_ROOT, proj);
     console.log(`\n▶ ${proj}`);
 
     // This project's own .sysml files. The ontology build excludes the methodology sources, which are
-    // independently round-tripped.
+    // independently round-tripped, and bundles the verbatim upstream sysmlv2-aadl library.
     const sourceRoot = proj === '.' ? join(dir, 'src') : dir;
     const files = walk(sourceRoot, {
         keep: (rel, file) => file.endsWith('.sysml')
             && !(proj === '.' && (rel === 'methodology' || rel.startsWith('methodology/'))),
     }).map(rel => (proj === '.' ? `src/${rel}` : rel));
-    console.log(`  sources: ${files.length} .sysml files`);
+
+    const aadlFiles = bundleAadl
+        ? walk(join(REPO_ROOT, 'externals', 'sysmlv2-aadl', 'aadl.library'), {
+            keep: (_rel, file) => file.endsWith('.sysml'),
+        }).map(rel => `externals/sysmlv2-aadl/aadl.library/${rel}`)
+        : [];
+    const allSources = [...files, ...aadlFiles];
+    console.log(`  sources: ${allSources.length} .sysml files`);
 
     const staging = mkdtempSync(join(tmpdir(), 'memo-kpar-'));
     try {
@@ -88,12 +135,21 @@ for (const { proj, name, usage, version: projectVersion, license: explicitLicens
             mkdirSync(dirname(join(staging, source)), { recursive: true });
             cpSync(join(dir, source), join(staging, source));
         }
+        for (const source of aadlFiles) {
+            mkdirSync(dirname(join(staging, source)), { recursive: true });
+            cpSync(join(REPO_ROOT, source), join(staging, source));
+        }
         // SysAnd resolves the project license from LICENSES/<SPDX-ID>.txt relative to .project.json.
-        // External upstream libraries (e.g. sysmlv2-aadl under CC-BY-ND-4.0) ship their own LICENSES/
-        // and NOTICE.md; MIT packages carry MEMO's MIT.txt plus any extension-owned licences.
+        // MIT packages carry MEMO's MIT.txt plus any bundled/extension-owned licences.
         mkdirSync(join(staging, 'LICENSES'), { recursive: true });
         if (!explicitLicense || explicitLicense.includes('MIT')) {
             cpSync(join(REPO_ROOT, 'LICENSES', 'MIT.txt'), join(staging, 'LICENSES', 'MIT.txt'));
+        }
+        if (bundleAadl) {
+            cpSync(join(REPO_ROOT, 'externals', 'sysmlv2-aadl', 'LICENSES', 'CC-BY-ND-4.0.txt'),
+                join(staging, 'LICENSES', 'CC-BY-ND-4.0.txt'));
+            cpSync(join(REPO_ROOT, 'externals', 'sysmlv2-aadl', 'NOTICE.md'),
+                join(staging, 'NOTICE.md'));
         }
         const ownLicenses = join(dir, 'LICENSES');
         if (proj !== '.' && existsSync(ownLicenses)) {
@@ -102,16 +158,32 @@ for (const { proj, name, usage, version: projectVersion, license: explicitLicens
         if (proj !== '.' && existsSync(join(dir, 'NOTICE.md'))) {
             cpSync(join(dir, 'NOTICE.md'), join(staging, 'NOTICE.md'));
         }
+        if (existsSync(join(dir, 'README.md'))) {
+            cpSync(join(dir, 'README.md'), join(staging, 'README.md'));
+        }
+        if (existsSync(join(REPO_ROOT, 'CHANGELOG.md'))) {
+            cpSync(join(REPO_ROOT, 'CHANGELOG.md'), join(staging, 'CHANGELOG.md'));
+        }
         const descriptor = proj !== '.' && existsSync(join(dir, 'memo.package.yaml')) ? readFileSync(join(dir, 'memo.package.yaml'), 'utf8') : '';
         const license = explicitLicense ?? (/^license:\s*(.+)$/m.exec(descriptor)?.[1].trim().replace(/^['"]|['"]$/g, '') ?? 'MIT');
-        const publisher = name.startsWith('memo-') ? ',\n  "publisher": "memoarchitect"' : '';
-        writeFileSync(join(staging, '.project.json'),
-            `{\n  "name": "${name}"${publisher},\n  "version": "${projectVersion ?? version}",\n  "license": "${license}",\n  "usage": ${usage}\n}\n`);
+        const description = explicitDescription ?? (/^description:\s*(.+)$/m.exec(descriptor)?.[1].trim().replace(/^['"]|['"]$/g, '') ?? undefined);
+        const projectJson = {
+            publisher: PUBLISHER,
+            name,
+            version: projectVersion ?? version,
+            ...(description ? { description } : {}),
+            license,
+            ...(website ? { website } : {}),
+            usage,
+        };
+        writeFileSync(join(staging, '.project.json'), `${JSON.stringify(projectJson, null, 2)}\n`);
 
         // Index sources in batches: a command line has a length limit, and Windows' is the smallest.
-        for (let i = 0; i < files.length; i += 100) {
-            run(sysand, ['include', '--compute-checksum', ...files.slice(i, i + 100)], { cwd: staging });
+        for (let i = 0; i < allSources.length; i += 100) {
+            run(sysand, ['include', '--compute-checksum', ...allSources.slice(i, i + 100)], { cwd: staging });
         }
+        // Sysand Index requires an explicit metamodel IRI in .meta.json.
+        run(sysand, ['info', 'metamodel', '--set', 'sysml'], { cwd: staging });
         // Build the KPAR — the actual external parse.
         const built = run(sysand, ['build'], { cwd: staging });
         built.output.split('\n').filter(line => line && !line.includes('Including file')).forEach(line => console.log(`  ${line}`));
@@ -125,10 +197,14 @@ for (const { proj, name, usage, version: projectVersion, license: explicitLicens
         const artifactDir = join(REPO_ROOT, 'output', 'kpar', name);
         mkdirSync(artifactDir, { recursive: true });
         cpSync(join(outDir, kpar), join(artifactDir, kpar));
+        publishedKpars.push(`output/kpar/${name}/${kpar}`);
     } finally {
         rmSync(staging, { recursive: true, force: true });
     }
 }
+
+mkdirSync(join(REPO_ROOT, 'output', 'kpar'), { recursive: true });
+writeFileSync(join(REPO_ROOT, 'output', 'kpar', 'publish-order.txt'), `${publishedKpars.join('\n')}\n`);
 
 console.log('');
 if (fail) {
