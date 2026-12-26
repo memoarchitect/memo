@@ -21,7 +21,7 @@ The manifest maps each logical package name to its subpath. Native imports and t
 
 ## Using the package
 
-Install the ontology through one of the [supported package formats](../how-to/install/index.md). For project creation and command-line operations, use the [MEMO Tools documentation](https://memoarchitect.com/memo-tools/). For the modeling application, use the [MEMO Architect documentation](https://memoarchitect.com/memo-architect/).
+Install the ontology through one of the [supported package formats](../how-to/install/index.md). For project creation, command-line operations, and the modeling workbench, use the [MEMO Architect documentation](https://memoarchitect.com/memo-architect/).
 
 ## Repository checks
 

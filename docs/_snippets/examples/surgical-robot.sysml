@@ -22,7 +22,7 @@ part instrShaft : MechanicalPart {
     attribute :>> mechanicalFunction = "transmits actuation to end effector";
     attribute :>> patientContact = true;
     attribute :>> contactNature = "internal tissue, direct";
-    attribute :>> contactDuration = "limited (<24 h)";
+    attribute :>> contactDuration = 24 [h];
 }
 
 part elHapticGrip : OperatorInterfaceElement {

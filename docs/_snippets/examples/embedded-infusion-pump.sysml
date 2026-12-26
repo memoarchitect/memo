@@ -26,7 +26,6 @@ part rtControlLoop : SoftwareThread {
     attribute :>> Priority = 90 as Thread_Properties::Priority;
     attribute :>> memoryBudget = 96 [mega*B];
     attribute :>> restartPolicy = "watchdog reset to safe state (pump stopped)";
-    attribute :>> faultContainment = "MPU-protected RTOS partition; safe-state on overrun";
     ref :>> calledSubprograms = (swInfusionControl.subComputeDose);
 }
 
@@ -67,16 +66,16 @@ connection : InLayer connect swUiApplication to layerApplication;
 connection : InLayer connect swMotorDriver to layerHal;
 connection : InLayer connect swFpgaInterlock to layerHal;
 connection : AllowedToUse connect layerApplication to layerHal;
-allocation swInfusionControlBuild : BuildsInto allocate swInfusionControl to duControlImage;
-allocation swMotorDriverBuild : BuildsInto allocate swMotorDriver to duControlImage;
-allocation swUiApplicationBuild : BuildsInto allocate swUiApplication to duUiContainerImage;
-allocation swFpgaInterlockBuild : BuildsInto allocate swFpgaInterlock to duFpgaBitstream;
-allocation rteBareMetalOnMcu : DeployedOn allocate rteBareMetal to mcuSafety;
-allocation rtControlLoopOnRtos : DeployedOn allocate rtControlLoop to rteBareMetal;
-allocation fwBootloaderOnMcu : DeployedOn allocate fwBootloader to mcuSafety;
-allocation rteLinuxOnCpu : DeployedOn allocate rteLinux to cpuHost;
-allocation rteUiContainerOnLinux : DeployedOn allocate rteUiContainer to rteLinux;
-allocation procUiServiceOnContainer : DeployedOn allocate procUiService to rteUiContainer;
+allocation swInfusionControlBuild : PackagedIn allocate swInfusionControl to duControlImage;
+allocation swMotorDriverBuild : PackagedIn allocate swMotorDriver to duControlImage;
+allocation swUiApplicationBuild : PackagedIn allocate swUiApplication to duUiContainerImage;
+allocation swFpgaInterlockBuild : PackagedIn allocate swFpgaInterlock to duFpgaBitstream;
+allocation rteBareMetalOnMcu : RunsOn allocate rteBareMetal to mcuSafety;
+allocation rtControlLoopOnRtos : RunsOn allocate rtControlLoop to rteBareMetal;
+allocation fwBootloaderOnMcu : RunsOn allocate fwBootloader to mcuSafety;
+allocation rteLinuxOnCpu : RunsOn allocate rteLinux to cpuHost;
+allocation rteUiContainerOnLinux : RunsOn allocate rteUiContainer to rteLinux;
+allocation procUiServiceOnContainer : RunsOn allocate procUiService to rteUiContainer;
 allocation rtControlLoopMemory : MemoryBinding allocate rtControlLoop to mcuSafety.mcuSafetyFlash;
 connection : Mitigates connect rcmControlLoopDeadline to hazMissedControlDeadline;
 connection : ControlImplementedBy connect rcmControlLoopDeadline to rtControlLoop;

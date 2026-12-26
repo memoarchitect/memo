@@ -3,7 +3,7 @@ id: syrs
 title: System Requirements Specification
 category: Needs & Requirements
 standard: IEC 60601-1:2005+AMD1:2012+AMD2:2020
-clauses: ["4.2", "IEC 62304:2006+AMD1:2015 §5.2", "ISO 14971:2019 §5"]
+clauses: ["4.2", "ISO 13485:2016 §7.3.3", "IEC 62304:2006+AMD1:2015 §5.2", "ISO 14971:2019 §5"]
 required_for: ["CE", "FDA_510k", "MDR"]
 ---
 
@@ -13,17 +13,29 @@ required_for: ["CE", "FDA_510k", "MDR"]
 
 ---
 
-## 1. Purpose
+## 1. Purpose and Document Scope
 
-This System Requirements Specification (SyRS) defines the top-level requirements for the **{{project.product}}** cyber-physical system, serving as the bridge between user needs and the lower-level hardware (IEC 60601-1) and software (IEC 62304) requirements.
+This System Requirements Specification (SyRS) says what **{{project.product}}** must do as a whole. It turns user needs into requirements that can be tested, and it is the source of the hardware and software requirements.
 
-One standard is named above because a document claims one; the others it feeds are carried in `clauses:`.
+### 1.1 What Belongs in This Document
+- Requirements that the whole device must meet.
+- Where each requirement comes from, and how it is verified.
+- The elements that satisfy each requirement.
+- Performance, environment and safety requirements at system level.
+
+### 1.2 Explicitly Out of Scope (Where It Lives)
+- **User needs** → *User Needs Document* (`21cfr820/user-needs`).
+- **Hardware requirements** → *Hardware Requirements Specification* (`iec-60601/hrs`).
+- **Software requirements** → *Software Requirements Specification* (`iec-62304/srs`).
+- **The structure of the system** → *System Architecture Description* (`system/sad`).
+- **Risks and their controls** → *Hazard Analysis Report* (`iso-14971/har`).
+- **Links from need to test** → *Software Traceability Matrix* (`iec-62304/sw-traceability`).
+
+> **Regulatory basis:** ISO 13485 §7.3.3 asks for design inputs that are complete, unambiguous, able to be verified, and not in conflict with each other. 21 CFR 820.10(c) applies that clause in the USA.
 
 ---
 
 ## 2. System Requirements Summary
-
-Summary metrics for the system requirements captured in the model:
 
 ```memo-query
 kind: Requirement
@@ -34,9 +46,32 @@ label: Total system requirements
 
 ---
 
-## 3. Functional Requirements
+## 3. System Requirements
 
-Binding system requirements — those carrying a `shall` obligation:
+```memo-query
+kind: Requirement
+where: requirementType == "RequirementTypeKind::system"
+display: table
+columns: name, obligation, safetyClass, doc
+sort: name
+empty: "No system requirements defined. Add Requirement elements with requirementType = system."
+```
+
+> **Authoring guidance:** Write one requirement per entry. Say what the system does and under which conditions, with a limit that a test can check. Do not describe the solution.
+
+### 3.1 Where Each Requirement Comes From
+
+```memo-query
+select: relationships
+kind: derivesFrom
+where: target.requirementType == "RequirementTypeKind::system"
+display: table
+columns: target, source, source.kind
+sort: target
+empty: "No system requirement is linked to its source. Add DerivesFrom links."
+```
+
+### 3.2 Binding Requirements of All Types
 
 ```memo-query
 kind: Requirement
@@ -47,38 +82,23 @@ sort: name
 empty: "No requirements carry a `shall` obligation. Set `obligation` on Requirement elements."
 ```
 
-### All System Requirements
-
-```memo-query
-kind: Requirement
-where: requirementType == "RequirementTypeKind::system"
-display: table
-columns: name, requirementType, safetyClass, doc
-sort: name
-empty: "No system requirements defined. Add Requirement elements with requirementType = system."
-```
-
 ---
 
 ## 4. Requirements Allocation
 
-How system requirements are allocated down to hardware and software.
-
-### 4.1 Elements System Requirements Are Satisfied By
+### 4.1 Elements That Satisfy Each System Requirement
 
 ```memo-query
-kind: Requirement
-where: requirementType == "RequirementTypeKind::system"
-traverse: outgoing satisfiedBy
+select: relationships
+kind: satisfiedBy
+where: source.requirementType == "RequirementTypeKind::system"
 display: table
-columns: name, kind, layer, doc
-sort: name
+columns: source, target, target.kind, target.layer
+sort: source
 empty: "No system requirements are linked to a satisfying element. Add SatisfiedBy links."
 ```
 
 ### 4.2 Function Allocation
-
-The allocation table proper — which element allocates to which — is a relationship table, not an element table. It is grouped by the kind of the receiving element, which is where the hardware/software split actually lives: `AllocatedTo` joins two architecture elements and carries no layer of its own, so a single comparison cannot ask for "the hardware ones" without naming one hardware kind and dropping the rest.
 
 ```memo-query
 select: relationships
@@ -92,15 +112,46 @@ empty: "No allocations defined. Add AllocatedTo links."
 
 ---
 
-## 5. Non-Functional Requirements
+## 5. Performance, Environment and Safety
 
 ### 5.1 System Performance Requirements
 
-_[TODO: Define system performance requirements (e.g. overall throughput, latency, physical capacities)]_
+| Property | Limit and tolerance | Condition | Requirement |
+| --- | --- | --- | --- |
+| Accuracy | _TBD_ | _TBD_ | _TBD_ |
+| Response time | _TBD_ | _TBD_ | _TBD_ |
+| Capacity or throughput | _TBD_ | _TBD_ | _TBD_ |
+| Availability | _TBD_ | _TBD_ | _TBD_ |
+| Service life | _TBD_ | _TBD_ | _TBD_ |
 
-### 5.2 System Safety Requirements
+### 5.2 Essential Performance
 
-Hazards from the ISO 14971 analysis that system-level risk controls must address:
+| Performance | Limit between normal and lost | What the device does when it is lost | Requirement |
+| --- | --- | --- | --- |
+| _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+
+> **Authoring guidance:** Essential performance is clinical performance, other than basic safety, whose loss gives an unacceptable risk. IEC 60601-1 §4.3 asks you to find it through risk management. If there is none, say why.
+
+### 5.3 Environment
+
+```memo-query
+kind: UseEnvironment
+display: table
+columns: name, doc
+sort: name
+empty: "No UseEnvironment defined."
+```
+
+| Condition | Operation | Transport and storage |
+| --- | --- | --- |
+| Temperature | _TBD_ | _TBD_ |
+| Humidity | _TBD_ | _TBD_ |
+| Pressure | _TBD_ | _TBD_ |
+| Power supply | _TBD_ | _TBD_ |
+
+### 5.4 System Safety Requirements
+
+Hazards to control:
 
 ```memo-query
 kind: [Hazard, HazardousSituation]
@@ -110,7 +161,7 @@ sort: name
 empty: "No hazards defined in the risk model."
 ```
 
-The risk controls answering them:
+Risk controls:
 
 ```memo-query
 kind: RiskControlMeasure
@@ -122,8 +173,35 @@ empty: "No risk controls defined."
 
 ---
 
+## 6. Verification
+
+```memo-query
+select: relationships
+kind: verifiedBy
+where: source.requirementType == "RequirementTypeKind::system"
+display: table
+columns: source, target, target.kind
+sort: source
+empty: "No system requirement is linked to a verification case. Add VerifiedBy links."
+```
+
+---
+
+## 7. Review of the Requirements
+
+| Topic | Answer |
+| --- | --- |
+| **Complete, and each traced to a need, a risk or a rule** | _TBD_ |
+| **No two requirements in conflict** | _TBD_ |
+| **Each one can be verified** | _TBD_ |
+| **Open points** | _TBD_ |
+
+---
+
 {{include:shared/snippets/revision-history-table.md}}
 
 {{include:shared/snippets/approval-block.md}}
 
 {{include:shared/snippets/references-section.md}}
+
+{{include:shared/snippets/attributions.md}}

@@ -208,6 +208,21 @@ package memo_core_enumerations {
         enum system;
         enum systemWithAccessories;
     }
+    enum def TestCategoryKind {
+        enum software;
+        enum hardware;
+        enum firmware;
+        enum system;
+        enum systemOfSystems;
+        enum mechanical;
+        enum electrical;
+        enum cybersecurity;
+        enum usability;
+        enum performance;
+        enum reliability;
+        enum regulatoryCompliance;
+        enum other;
+    }
     enum def TestEnvironmentKind {
         enum bench;
         enum inSilico;
@@ -497,6 +512,7 @@ package memo_core_enumerations {
         enum architecture;
         enum assurance;
     }
+    // The first six are STRIDE. `privacyLoss` and `supplyChain` are MEMO's own.
     enum def ThreatCategoryKind {
         enum spoofing;
         enum tampering;
@@ -547,6 +563,17 @@ package memo_core_enumerations {
         enum documentSection;
         enum dashboard;
     }
+    // Which parts a nested system view keeps, with the parts that lead down to
+    // them. A view that states none keeps all three.
+    enum def NestedStructureKind {
+        // `LogicalComponent` and its specializations.
+        enum logical;
+        // `PhysicalElement` and its specializations.
+        enum hardware;
+        // `SoftwareElement` and its specializations.
+        enum software;
+    }
+
     // The drawing family is independent of the standard SysML view kind.
     enum def MemoDiagramKind {
         enum 'context';
@@ -564,6 +591,7 @@ package memo_core_enumerations {
         enum internalDiagram;
         enum activityDiagram;
         enum stateDiagram;
+        enum behaviorTree;
         enum sequenceDiagram;
         enum riskTable;
         enum traceMatrix;

@@ -3,8 +3,8 @@ id: sad-system
 title: System Architecture Description
 category: Architecture & Design
 standard: ISO/IEC/IEEE 42010:2022
-clauses: ["5", "6", "IEC 62304:2006+AMD1:2015 §5.3", "IEC 60601-1:2005+AMD1:2012+AMD2:2020 §4.2"]
-required_for: ["CE", "FDA_510k", "MDR"]
+clauses: ["5", "6", "IEC 62304:2006+AMD1:2015 §5.3", "IEC 60601-1:2005+AMD1:2012+AMD2:2020 §4.2", "21 CFR Part 820 §820.10(c)", "ISO 13485:2016 §7.3.4"]
+required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]
 ---
 
 {{include:shared/snippets/document-control-header.md}}
@@ -13,147 +13,215 @@ required_for: ["CE", "FDA_510k", "MDR"]
 
 ---
 
-## 1. Purpose
+## 1. Purpose and Document Scope
 
-This System Architecture Description (SAD) defines the overall cyber-physical architecture of **{{project.product}}** per ISO/IEC/IEEE 42010:2022 and satisfies architecture requirements across IEC 62304 §5.3 (software) and IEC 60601-1 (hardware).
+This System Architecture Description (SAD) defines the cyber-physical architecture of the **{{project.product}}** medical device in accordance with ISO/IEC/IEEE 42010:2022. It is part of the design output that 21 CFR 820.10(c) requires through ISO 13485:2016 §7.3.4. It establishes the authoritative bridge between system requirements (*SyRS*) and the discipline-specific hardware and software architectures.
+
+### 1.1 What Belongs in This Document
+- Logical decomposition of the single device into subsystems and logical components.
+- System-level functions, functional flows, and operating modes.
+- Top-level hardware/software partitioning (`HardwareSystem`, `SoftwareSystem`).
+- System-level logical interfaces and ports across subsystems.
+- System-level deployment and allocation (mapping software deployment units to runtime environments and processing nodes).
+- System-level safety isolation boundaries, fault containment regions, and system architecture decisions.
+
+### 1.2 Explicitly Out of Scope (Where It Lives)
+- **Multi-system clinical/enterprise ecosystem & external hospital IT** → *System-of-Systems Architecture Description* (`system/sos-arch`).
+- **Software item decomposition, runtime threads/processes, and SOUP** → *Software Architecture Description* (`iec-62304/sad`).
+- **Hardware assemblies, power distribution, enclosures, and physical buses** → *Hardware Architecture Description* (`iec-60601/had`).
+- **Software unit algorithms/data models** → *Software Component / Sub-system Design Specification* (`iec-62304/detailed-design`).
+- **Hardware subassembly BOMs, sensors/actuators, and component margins** → *Hardware Component / Sub-system Design Specification* (`iec-60601/hw-detailed-design`).
 
 ---
 
-## 2. System Overview
+## 2. System Boundary and Logical Architecture
 
-A high-level view of the **{{project.product}}** system, drawn live from the architecture model:
+This section defines the logical structure of **{{project.product}}** independent of implementation technology, showing how system responsibilities are partitioned across subsystems and logical components.
+
+{{diagram:system-architecture}}
+
+### 2.1 System and Subsystems
 
 ```memo-query
-kind: [SoftwareSystem, HardwareAssembly, PhysicalAssembly]
+kind: [System, Subsystem]
 display: table
-columns: name, layer, doc
-sort: name
-empty: "No system-level elements defined."
+columns: name, kind, systemBoundaryDescription, responsibility, doc
+sort: kind
+empty: "No System or Subsystem elements defined."
 ```
 
-**Total elements:**
+### 2.2 Logical Components
 
 ```memo-query
-kind: [SoftwareSystem, SoftwareComponent, SoftwareModule, HardwareAssembly, PhysicalAssembly, PhysicalSubassembly, HardwareComponent, PhysicalComponent]
+kind: LogicalComponent
+display: table
+columns: name, componentRole, responsibility, safetyPartition, channelRole, doc
+sort: name
+empty: "No LogicalComponent elements defined."
+```
+
+**Total logical architecture elements:**
+
+```memo-query
+kind: [System, Subsystem, LogicalComponent]
 display: count
-label: Total system elements
+label: Total logical architecture elements
 ```
 
 ---
 
-## 3. SEI Viewpoints
+## 3. System Functions and Operating Modes
 
-This architecture is described using the Software Engineering Institute (SEI) Views and Beyond approach, adapted for cyber-physical systems.
+Summarize the top-level functions allocated across the system architecture and the device operating modes (e.g., initialization, standby, therapy/monitoring, maintenance, fault/safe state).
 
-### 3.1 Module View (Implementation Structure)
-
-The static structure of the system's implementation units. Hardware and software are sibling directories in the `implementation` layer, so the two subsections are distinguished by **kind**, not by a layer filter — there is no hardware layer and no software layer.
-
-#### 3.1.1 Software Implementation Units (IEC 62304 §5.3.1)
+### 3.1 System Functions and Functional Flows
 
 ```memo-query
-kind: [SoftwareSystem, SoftwareComponent, SoftwareModule]
+kind: [SystemFunction, FunctionalFlow]
 display: table
-columns: name, layer, doc
-sort: name
-empty: "No software implementation units defined."
+columns: name, kind, doc
+sort: kind
+empty: "No SystemFunction or FunctionalFlow elements defined."
 ```
 
-#### 3.1.2 Hardware Implementation Units
+### 3.2 Operating Modes and Configurations
 
 ```memo-query
-kind: [PhysicalAssembly, HardwareAssembly, PhysicalSubassembly, PhysicalComponent, HardwareComponent]
+kind: ModeConfiguration
 display: table
-columns: name, layer, doc
+columns: name, doc
 sort: name
-empty: "No hardware implementation units defined."
+empty: "No ModeConfiguration elements defined."
 ```
 
-### 3.2 Component-and-Connector (C&C) View (Runtime Execution)
+> **Authoring guidance:** Document mode-transition guards, fail-safe state entry conditions, and how essential performance (IEC 60601-1 §4.3) is preserved or safely terminated on fault detection.
 
-Runtime behaviour: the components executing in the system and the connectors through which they interact.
+---
 
-#### 3.2.1 Runtime Environments
+## 4. Hardware / Software Partitioning
+
+Top-level partitioning of **{{project.product}}** into its hardware and software realization domains. Detailed internal decomposition of each domain is owned by the *Hardware Architecture Description* and *Software Architecture Description*.
+
+### 4.1 Realization Domains
 
 ```memo-query
-kind: [RuntimeEnvironment, SoftwareDeploymentUnit]
+kind: [HardwareSystem, SoftwareSystem]
 display: table
-columns: name, layer, doc
-sort: name
-empty: "No runtime environments or deployment units defined."
+columns: name, kind, doc
+sort: kind
+empty: "No HardwareSystem or SoftwareSystem elements defined."
 ```
 
-#### 3.2.2 Interfaces and Data Flows
-
-Cyber-physical interactions and data flows between components:
+### 4.2 System-Level Logical Interfaces and Ports
 
 ```memo-query
-kind: [LogicalInterface, PhysicalInterface, ComponentExchange, InterfaceElement, MemoPort, SoftwareDataPort, SoftwareEventPort, SoftwareEventDataPort, SoftwarePort, PhysicalPort, LogicalPort]
+kind: [LogicalInterface, LogicalPort]
 display: table
-columns: name, kind, layer, doc
-sort: name
-empty: "No interfaces, ports or component exchanges defined."
+columns: name, kind, doc
+sort: kind
+empty: "No LogicalInterface or LogicalPort elements defined."
 ```
 
-### 3.3 Allocation View (Environment Mapping)
+### 4.3 Functional and Logical Allocation
 
-Software elements mapped to their execution environments.
+```memo-query
+select: relationships
+kind: allocatedTo
+display: table
+columns: source, source.kind, target, target.kind
+sort: target
+empty: "No AllocatedTo relationships defined."
+```
 
-#### 3.3.1 Deployment Units
+---
+
+## 5. System Deployment View
+
+Mapping of software deployment units onto runtime environments and physical processing nodes (SEI Allocation Viewpoint).
+
+### 5.1 Processing Nodes and Runtime Environments
+
+```memo-query
+kind: [ProcessingNode, RuntimeEnvironment]
+display: table
+columns: name, kind, doc
+sort: kind
+empty: "No ProcessingNode or RuntimeEnvironment elements defined."
+```
+
+### 5.2 Software Deployment Mapping
 
 ```memo-query
 kind: SoftwareDeploymentUnit
-traverse: outgoing deploysTo
+traverse: outgoing deployedOn
 display: table
 columns: name, kind, layer, doc
 sort: name
-empty: "No deployments defined. Add DeploysTo links from SoftwareDeploymentUnit to the processing node."
+empty: "No deployments defined. Add DeployedOn links from SoftwareDeploymentUnit to ProcessingNode or RuntimeEnvironment."
 ```
 
 ---
 
-## 4. Architecture Decisions & Segregation
+## 6. Safety Partitioning and Fault Containment
 
-Significant architecture decisions, alternatives considered, and rationale — including decisions driven by risk control measures (ISO 14971) or cybersecurity considerations.
+System-level architectural barriers that prevent single-point failures or non-safety-critical faults from propagating into safety-critical functions (ISO 14971, IEC 60601-1 single-fault safety, IEC 62304 §5.3.5).
 
-### 4.1 Segregation of Safety Classes (IEC 62304 §5.3.5)
-
-_[TODO: Describe how safety-critical items are segregated from non-safety-critical items, and the rationale for the integrity of each boundary]_
-
----
-
-## 5. SOUP Components
-
-Software of Unknown Provenance used by **{{project.product}}**, derived by traversing `dependsOnSoup` from the software items. A SOUP item is typed `SOUPSoftwareModule` (an `OTSSoftwareModule` is one); this section lists the ones a project software item depends on.
+### 6.1 Isolation Boundaries and Fault Containment Regions
 
 ```memo-query
-kind: [SoftwareSystem, SoftwareComponent, SoftwareModule]
-traverse: outgoing dependsOnSoup
+kind: [IsolationBoundary, FaultContainmentRegion]
 display: table
-columns: name, kind, layer, doc
+columns: name, kind, doc
+sort: kind
+empty: "No IsolationBoundary or FaultContainmentRegion elements defined."
+```
+
+### 6.2 Independence Claims
+
+```memo-query
+select: relationships
+kind: independentOf
+display: table
+columns: source, source.kind, target, target.kind
+sort: source
+empty: "No IndependentOf relationships defined."
+```
+
+> **Authoring guidance:** For each isolation boundary, justify independence against common-cause failures (shared power rails, shared clocks, shared memory, or shared physical enclosures) and reference the risk control measures in the *Hazard Analysis Report*.
+
+---
+
+## 7. System Architecture Decisions
+
+Record major system-level design trade-offs (e.g., HW vs. SW partitioning, redundancy topology, safety monitor independence, connectivity architecture) and their rationale.
+
+```memo-query
+kind: DesignDecision
+display: table
+columns: name, decisionKind, decisionStatus, doc
 sort: name
-empty: "No SOUP identified. Add DependsOnSoup links from software items to the SOUP they depend on."
+empty: "No DesignDecision elements defined."
 ```
 
 ---
 
-## 6. Standards Compliance and Traceability
+## 8. Standards Conformance and Traceability
 
-Maps architectural elements to the regulatory clauses they claim, for compliance audits. Both tables are relationship tables — rows are `ConformsTo` links, with columns drawn from both endpoints. Each is scoped to one standard by the clause's declaring package, since the standards library is one package per standard; a clause *number* would not do it, because "5" is a clause of seven of the standards MEMO ships.
+Maps system-level architectural elements to the regulatory clauses they claim via `ConformsTo` links.
 
-### 6.1 Compliance with IEC 62304
+### 8.1 Conformance with ISO/IEC/IEEE 42010
 
 ```memo-query
 select: relationships
 kind: conformsTo
-where: target.package == "memo_artifacts_standards_iec_62304"
+where: target.package == "memo_artifacts_standards_iso_iec_ieee_42010"
 display: table
 columns: source, source.kind, target.clauseNumber, target.title
 sort: target.clauseNumber
-empty: "No IEC 62304 compliance traces defined."
+empty: "No ISO/IEC/IEEE 42010 compliance traces defined."
 ```
 
-### 6.2 Compliance with IEC 60601-1
+### 8.2 Conformance with IEC 60601-1
 
 ```memo-query
 select: relationships
@@ -165,6 +233,18 @@ sort: target.clauseNumber
 empty: "No IEC 60601-1 compliance traces defined."
 ```
 
+### 8.3 Conformance with IEC 62304
+
+```memo-query
+select: relationships
+kind: conformsTo
+where: target.package == "memo_artifacts_standards_iec_62304"
+display: table
+columns: source, source.kind, target.clauseNumber, target.title
+sort: target.clauseNumber
+empty: "No IEC 62304 compliance traces defined."
+```
+
 ---
 
 {{include:shared/snippets/revision-history-table.md}}
@@ -172,3 +252,5 @@ empty: "No IEC 60601-1 compliance traces defined."
 {{include:shared/snippets/approval-block.md}}
 
 {{include:shared/snippets/references-section.md}}
+
+{{include:shared/snippets/attributions.md}}

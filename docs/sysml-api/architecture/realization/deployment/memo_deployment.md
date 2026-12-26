@@ -9,6 +9,7 @@ Realization · [Read the guide](../../../../ontology/realization.md)
 
 - [`SoftwareDeploymentUnit`](#softwaredeploymentunit)
 - [`ContainerImage`](#containerimage)
+- [`BuildStep`](#buildstep)
 - [`RuntimeEnvironment`](#runtimeenvironment)
 - [`OperatingSystemKernel`](#operatingsystemkernel)
 - [`OperatingSystem`](#operatingsystem)
@@ -16,14 +17,14 @@ Realization · [Read the guide](../../../../ontology/realization.md)
 - [`Hypervisor`](#hypervisor)
 - [`ContainerRuntime`](#containerruntime)
 - [`Container`](#container)
-- [`BuildsInto`](#buildsinto)
-- [`BuildsIntoMetadata`](#buildsintometadata)
+- [`PackagedIn`](#packagedin)
+- [`PackagedInMetadata`](#packagedinmetadata)
 - [`RealizedBy`](#realizedby)
 - [`RealizedByMetadata`](#realizedbymetadata)
-- [`DeploysTo`](#deploysto)
-- [`DeploysToMetadata`](#deploystometadata)
 - [`DeployedOn`](#deployedon)
 - [`DeployedOnMetadata`](#deployedonmetadata)
+- [`RunsOn`](#runson)
+- [`RunsOnMetadata`](#runsonmetadata)
 - [`MemoryBinding`](#memorybinding)
 - [`MemoryBindingMetadata`](#memorybindingmetadata)
 - [`ConnectionBinding`](#connectionbinding)
@@ -131,9 +132,45 @@ part def ContainerImage specializes SoftwareDeploymentUnit
 
 
 
+## BuildStep
+
+A step in assembling, integrating, flashing, or packaging a deliverable unit (`stepOrder`, `workInstruction`, `inspectionRequired`).
+
+[How to use BuildStep](../../../../ontology/realization.md#buildstep)
+
+```sysml
+action def BuildStep specializes MemoAction
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `action def` |
+| Abstract | No |
+| Specializes | [`MemoAction`](../../../core/common/memo_common.md#memoaction) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `stepOrder` | attribute | `Integer` | `1` | — | [`BuildStep`](memo_deployment.md#buildstep) |
+| `workInstruction` | attribute | `String` | `1` | — | [`BuildStep`](memo_deployment.md#buildstep) |
+| `inspectionRequired` | attribute | `Boolean` | `1` | — | [`BuildStep`](memo_deployment.md#buildstep) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+
+
+
 ## RuntimeEnvironment
 
-An execution environment (`AADL::VirtualProcessor`) stacked recursively via `DeployedOn`.
+An execution environment (`AADL::VirtualProcessor`) stacked recursively via `RunsOn`.
 
 [How to use RuntimeEnvironment](../../../../ontology/realization.md#runtimeenvironment)
 
@@ -156,7 +193,7 @@ part def RuntimeEnvironment specializes MemoPart, AADL::VirtualProcessor
 | `environmentKind` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
 | `osOrRtos` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
 | `providedServices` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
-| `certificationEvidence` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+| `certificationEvidence` | ref | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) | `0..*` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
 
 ### Inherited MEMO features
 
@@ -221,7 +258,7 @@ part def OperatingSystemKernel specializes RuntimeEnvironment
     | `environmentKind` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
     | `osOrRtos` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
     | `providedServices` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
-    | `certificationEvidence` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `certificationEvidence` | ref | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) | `0..*` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
 
 
 
@@ -269,7 +306,7 @@ part def OperatingSystem specializes RuntimeEnvironment
     | `environmentKind` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
     | `osOrRtos` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
     | `providedServices` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
-    | `certificationEvidence` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `certificationEvidence` | ref | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) | `0..*` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
 
 
 
@@ -316,7 +353,7 @@ part def RTOSPartition specializes RuntimeEnvironment
     | `environmentKind` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
     | `osOrRtos` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
     | `providedServices` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
-    | `certificationEvidence` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `certificationEvidence` | ref | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) | `0..*` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
 
 
 
@@ -363,7 +400,7 @@ part def Hypervisor specializes RuntimeEnvironment
     | `environmentKind` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
     | `osOrRtos` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
     | `providedServices` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
-    | `certificationEvidence` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `certificationEvidence` | ref | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) | `0..*` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
 
 
 
@@ -410,7 +447,7 @@ part def ContainerRuntime specializes RuntimeEnvironment
     | `environmentKind` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
     | `osOrRtos` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
     | `providedServices` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
-    | `certificationEvidence` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `certificationEvidence` | ref | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) | `0..*` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
 
 
 
@@ -459,18 +496,18 @@ part def Container specializes RuntimeEnvironment
     | `environmentKind` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
     | `osOrRtos` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
     | `providedServices` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
-    | `certificationEvidence` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
+    | `certificationEvidence` | ref | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) | `0..*` | — | [`RuntimeEnvironment`](memo_deployment.md#runtimeenvironment) |
 
 
 
-## BuildsInto
+## PackagedIn
 
 Typed relationship from `SoftwareElement` to `SoftwareDeploymentUnit`.
 
 
 
 ```sysml
-allocation def BuildsInto :> MemoRelationship, Allocations::Allocation
+allocation def PackagedIn :> MemoRelationship, Allocations::Allocation
 ```
 
 | Property | Value |
@@ -485,12 +522,12 @@ allocation def BuildsInto :> MemoRelationship, Allocations::Allocation
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `softwareItem` | end | [`SoftwareElement`](../../implementation/software/structure/memo_software_structure.md#softwareelement) | `1` | — | [`BuildsInto`](memo_deployment.md#buildsinto) |
-| `deploymentUnit` | end | [`SoftwareDeploymentUnit`](memo_deployment.md#softwaredeploymentunit) | `1` | — | [`BuildsInto`](memo_deployment.md#buildsinto) |
+| `softwareItem` | end | [`SoftwareElement`](../../implementation/software/structure/memo_software_structure.md#softwareelement) | `1` | — | [`PackagedIn`](memo_deployment.md#packagedin) |
+| `deploymentUnit` | end | [`SoftwareDeploymentUnit`](memo_deployment.md#softwaredeploymentunit) | `1` | — | [`PackagedIn`](memo_deployment.md#packagedin) |
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -502,17 +539,18 @@ allocation def BuildsInto :> MemoRelationship, Allocations::Allocation
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
-## BuildsIntoMetadata
+## PackagedInMetadata
 
-Builds into metadata definition specializing `SemanticMetadata`.
+Packaged in metadata definition specializing `SemanticMetadata`.
 
 
 
 ```sysml
-metadata def <buildsInto> BuildsIntoMetadata :> SemanticMetadata
+metadata def <packagedIn> PackagedInMetadata :> SemanticMetadata
 ```
 
 | Property | Value |
@@ -554,7 +592,7 @@ allocation def RealizedBy :> MemoRelationship, Allocations::Allocation
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -566,6 +604,7 @@ allocation def RealizedBy :> MemoRelationship, Allocations::Allocation
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -591,14 +630,14 @@ metadata def <realizedBy> RealizedByMetadata :> SemanticMetadata
 
 
 
-## DeploysTo
+## DeployedOn
 
-Written `allocation x : DeploysTo allocate a to b;`.
+Written `allocation x : DeployedOn allocate a to b;`.
 
 
 
 ```sysml
-allocation def DeploysTo :> MemoRelationship, Allocations::Allocation
+allocation def DeployedOn :> MemoRelationship, Allocations::Allocation
 ```
 
 | Property | Value |
@@ -613,13 +652,13 @@ allocation def DeploysTo :> MemoRelationship, Allocations::Allocation
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `deploymentKind` | attribute | [`DeploymentKind`](../../../core/enumerations/memo_enumerations.md#deploymentkind) | `1` | — | [`DeploysTo`](memo_deployment.md#deploysto) |
-| `deploymentUnit` | end | [`SoftwareDeploymentUnit`](memo_deployment.md#softwaredeploymentunit) | `1` | — | [`DeploysTo`](memo_deployment.md#deploysto) |
-| `node` | end | [`ProcessingNode`](../physical/memo_physical_architecture.md#processingnode) | `1` | — | [`DeploysTo`](memo_deployment.md#deploysto) |
+| `deploymentKind` | attribute | [`DeploymentKind`](../../../core/enumerations/memo_enumerations.md#deploymentkind) | `1` | — | [`DeployedOn`](memo_deployment.md#deployedon) |
+| `deploymentUnit` | end | [`SoftwareDeploymentUnit`](memo_deployment.md#softwaredeploymentunit) | `1` | — | [`DeployedOn`](memo_deployment.md#deployedon) |
+| `node` | end | [`ProcessingNode`](../physical/memo_physical_architecture.md#processingnode) | `1` | — | [`DeployedOn`](memo_deployment.md#deployedon) |
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -631,17 +670,18 @@ allocation def DeploysTo :> MemoRelationship, Allocations::Allocation
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
-## DeploysToMetadata
+## DeployedOnMetadata
 
-Deploys to metadata definition specializing `SemanticMetadata`.
+Deployed on metadata definition specializing `SemanticMetadata`.
 
 
 
 ```sysml
-metadata def <deploysTo> DeploysToMetadata :> SemanticMetadata
+metadata def <deployedOn> DeployedOnMetadata :> SemanticMetadata
 ```
 
 | Property | Value |
@@ -656,14 +696,14 @@ metadata def <deploysTo> DeploysToMetadata :> SemanticMetadata
 
 
 
-## DeployedOn
+## RunsOn
 
-Typed relationship from `Component` to `Component`.
+AADL `Actual_Processor_Binding` (SAE AS5506 §11.3): binds a runtime software component or a nested runtime environment to the runtime environment or processing node that executes it.…
 
 
 
 ```sysml
-allocation def DeployedOn :> MemoRelationship, Deployment_Properties::Actual_Processor_Binding
+allocation def RunsOn :> MemoRelationship, Deployment_Properties::Actual_Processor_Binding
 ```
 
 | Property | Value |
@@ -678,11 +718,11 @@ allocation def DeployedOn :> MemoRelationship, Deployment_Properties::Actual_Pro
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `part` | end | `inferred by SysML` | `1` | — | [`DeployedOn`](memo_deployment.md#deployedon) |
+| `part` | end | `inferred by SysML` | `1` | — | [`RunsOn`](memo_deployment.md#runson) |
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -694,17 +734,18 @@ allocation def DeployedOn :> MemoRelationship, Deployment_Properties::Actual_Pro
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
-## DeployedOnMetadata
+## RunsOnMetadata
 
-Deployed on metadata definition specializing `SemanticMetadata`.
+Runs on metadata definition specializing `SemanticMetadata`.
 
 
 
 ```sysml
-metadata def <deployedOn> DeployedOnMetadata :> SemanticMetadata
+metadata def <runsOn> RunsOnMetadata :> SemanticMetadata
 ```
 
 | Property | Value |
@@ -746,7 +787,7 @@ allocation def MemoryBinding :> MemoRelationship, Deployment_Properties::Actual_
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -758,6 +799,7 @@ allocation def MemoryBinding :> MemoRelationship, Deployment_Properties::Actual_
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -812,7 +854,7 @@ allocation def ConnectionBinding :> MemoRelationship, Allocations::Allocation
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -824,6 +866,7 @@ allocation def ConnectionBinding :> MemoRelationship, Allocations::Allocation
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -996,7 +1039,7 @@ connection def FlowComprisesSpec :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1008,6 +1051,7 @@ connection def FlowComprisesSpec :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1060,7 +1104,7 @@ allocation def FlowTraversesBinding :> MemoRelationship, Allocations::Allocation
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1072,6 +1116,7 @@ allocation def FlowTraversesBinding :> MemoRelationship, Allocations::Allocation
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1125,15 +1170,14 @@ Public namespace: `memo::architecture::realization::deployment`. Declared packag
 ??? code "architecture/realization/deployment/memo_deployment.sysml"
 
     ```sysml
-    // Deployment (allocation) view: SoftwareElement buildsInto SoftwareDeploymentUnit;
-    // SoftwareDeploymentUnit deploysTo ProcessingNode. CR-ONT-113 and CR-ONT-114 report a
-    // unit deployed nowhere and a module built into nothing; nothing checks that a node can
+    // Deployment (allocation) view: SoftwareElement packagedIn SoftwareDeploymentUnit;
+    // SoftwareDeploymentUnit deployedOn ProcessingNode. CR-ONT-113 and CR-ONT-114 report a
+    // unit deployed nowhere and a module packaged into nothing; nothing checks that a node can
     // run what is deployed to it.
     //
-    // `HostedBy` is NOT part of that chain. It is `processingNode : ProcessingNode
-    // -> hostAssembly : PhysicalAssembly`: physical hosting of a node by the
-    // assembly it is mounted in, running the other way and between different
-    // things. Software reaches a node through DeploysTo.
+    // Physical containment of a node in a board or enclosure uses native nesting
+    // (`composes`) or `ContainsPart`. Software reaches a node or runtime through
+    // `DeployedOn` / `RunsOn`.
     package memo_architecture_realization_deployment {
         private import memo_core_stdlib_quantities::*;
         private import Metaobjects::SemanticMetadata;
@@ -1162,7 +1206,7 @@ Public namespace: `memo::architecture::realization::deployment`. Declared packag
         }
 
         // OCI container image — a reproducible packaged deployment artifact built
-        // from software modules (`BuildsInto`) and deployed to a node (`DeploysTo`).
+        // from software modules (`PackagedIn`) and deployed on a node (`DeployedOn`).
         part def ContainerImage specializes SoftwareDeploymentUnit {
             @MemoIdentity { :>> label = "Container image"; }
             // Pullable reference, e.g. "registry.example.com/screening:1.4.0".
@@ -1173,16 +1217,24 @@ Public namespace: `memo::architecture::realization::deployment`. Declared packag
             attribute baseImage : String;
         }
 
+        // A step in assembling, integrating, flashing, or packaging a deliverable unit on Realization.
+        action def BuildStep specializes MemoAction {
+            @MemoIdentity { :>> label = "Build step"; }
+            attribute stepOrder : Integer;
+            attribute workInstruction : String;
+            attribute inspectionRequired : Boolean;
+        }
+
         // Execution environment (OS, kernel, hypervisor, ARINC 653 / RTOS partition,
         // container runtime, or container), specializing AADL::VirtualProcessor
-        // (SAE AS5506 §6.2). Stacked recursively via DeployedOn onto another
+        // (SAE AS5506 §6.2). Stacked recursively via RunsOn onto another
         // RuntimeEnvironment or a ProcessingNode.
         part def RuntimeEnvironment specializes MemoPart, AADL::VirtualProcessor {
             @MemoIdentity { :>> label = "Runtime environment"; }
             attribute environmentKind : String;
             attribute osOrRtos : String;
             attribute providedServices : String;
-            attribute certificationEvidence : String;
+            ref certificationEvidence : MemoEvidence[0..*];
         }
 
         // Shared or dedicated OS kernel providing scheduling, namespaces, cgroups,
@@ -1230,7 +1282,7 @@ Public namespace: `memo::architecture::realization::deployment`. Declared packag
 
         // Running OCI container instance with its isolated user space (e.g. Alpine
         // or Ubuntu user space), sharing the host OS kernel and executing one or
-        // more SoftwareProcesses via DeployedOn.
+        // more SoftwareProcesses via RunsOn.
         part def Container specializes RuntimeEnvironment {
             @MemoIdentity { :>> label = "Container"; }
             attribute containerName : String;
@@ -1239,21 +1291,21 @@ Public namespace: `memo::architecture::realization::deployment`. Declared packag
             ref part image : ContainerImage[0..1];
         }
 
-        // Software BUILDS INTO a deployment unit: that is an allocation, and the
+        // Software is PACKAGED IN a deployment unit: that is an allocation, and the
         // language has one. Rooted like MemoryBinding / ConnectionBinding below,
-        // so the whole deployment family spells allocation the same way. What
-        // builds in is any software element (IEC 62304's software item): a
-        // module, or a runtime component built as itself into the image.
-        allocation def BuildsInto :> MemoRelationship, Allocations::Allocation {
-            @MemoIdentity { :>> label = "Builds into"; }
+        // so the whole deployment family spells allocation the same way. What is
+        // packaged in is any software element (IEC 62304's software item): a
+        // module, or a runtime component packaged as itself into the image.
+        allocation def PackagedIn :> MemoRelationship, Allocations::Allocation {
+            @MemoIdentity { :>> label = "Packaged in"; }
             end softwareItem : SoftwareElement :>> source;
             end deploymentUnit : SoftwareDeploymentUnit :>> target;
         }
-        abstract connection buildsIntoLinks : BuildsInto[*];
-        metadata def <buildsInto> BuildsIntoMetadata :> SemanticMetadata {
+        abstract connection packagedInLinks : PackagedIn[*];
+        metadata def <packagedIn> PackagedInMetadata :> SemanticMetadata {
             :> annotatedElement : SysML::AllocationDefinition;
             :> annotatedElement : SysML::AllocationUsage;
-            :>> baseType = buildsIntoLinks meta SysML::Usage;
+            :>> baseType = packagedInLinks meta SysML::Usage;
         }
         // A logical component is REALIZED BY the hardware or software that implements it. The
         // logical and the implementation architectures are separate structures and stay
@@ -1261,7 +1313,7 @@ Public namespace: `memo::architecture::realization::deployment`. Declared packag
         // physical part, CR-ONT-078); the two are joined by an allocation, as the language
         // joins structures across domains (SysML-textual-bnf.kebnf:792-801, AllocationDefinition and AllocationUsage) and as SYSMOD
         // does with its `logical2product` allocation, logical architecture to product
-        // architecture, logical as the source. The target is any part, as HostedBy's ends are:
+        // architecture, logical as the source. The target is any part:
         // a hardware assembly and a software system are both MemoParts.
         allocation def RealizedBy :> MemoRelationship, Allocations::Allocation {
             @MemoIdentity { :>> label = "Realized by"; }
@@ -1274,47 +1326,47 @@ Public namespace: `memo::architecture::realization::deployment`. Declared packag
             :> annotatedElement : SysML::AllocationUsage;
             :>> baseType = realizedByLinks meta SysML::Usage;
         }
-        // Written `allocation x : DeploysTo allocate a to b;`.
-        allocation def DeploysTo :> MemoRelationship, Allocations::Allocation {
-            @MemoIdentity { :>> label = "Deploys to"; }
+        // Written `allocation x : DeployedOn allocate a to b;`.
+        allocation def DeployedOn :> MemoRelationship, Allocations::Allocation {
+            @MemoIdentity { :>> label = "Deployed on"; }
             attribute deploymentKind : DeploymentKind;
             end deploymentUnit : SoftwareDeploymentUnit :>> source;
             end node : ProcessingNode :>> target;
-        }
-        abstract connection deploysToLinks : DeploysTo[*];
-        metadata def <deploysTo> DeploysToMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::AllocationDefinition;
-            :> annotatedElement : SysML::AllocationUsage;
-            :>> baseType = deploysToLinks meta SysML::Usage;
-        }
-        // ─── AADL bindings (SAE AS5506) ────────────────────────────
-        //
-        // AADL's analytic power is that EVERYTHING is bound to something, and the
-        // binding is where latency, bandwidth and fault propagation accrue.
-        // `DeployedOn` is `Actual_Processor_Binding` (recursive: software component
-        // or runtime environment → runtime environment or processing node).
-        // `DeploysTo` remains the build-artifact installation link
-        // (`SoftwareDeploymentUnit` → `ProcessingNode`, including FPGA bitstreams).
-        //
-        // Both `DeployedOn` and `MemoryBinding` specialize the AADL library's
-        // `Deployment_Properties::Actual_*_Binding` alongside `MemoRelationship`
-        // (merging the diamond ends explicitly).
-
-        // AADL `Actual_Processor_Binding` (SAE AS5506 §11.3): binds a runtime
-        // software component or a nested runtime environment to the runtime
-        // environment or processing node that executes it. Replaces the former
-        // `ProvidesEnvironment` relation. Ends stay `AADL::Component` to conform to
-        // the upstream library; CR-ONT-127 restricts them to the allowed MEMO kinds.
-        allocation def DeployedOn :> MemoRelationship, Deployment_Properties::Actual_Processor_Binding {
-            @MemoIdentity { :>> label = "Deployed on"; }
-            end part boundElement : AADL::Component :>> MemoRelationship::source, Deployment_Properties::Actual_Processor_Binding::sw;
-            end part executionHost : AADL::Component :>> MemoRelationship::target, Deployment_Properties::Actual_Processor_Binding::hw;
         }
         abstract connection deployedOnLinks : DeployedOn[*];
         metadata def <deployedOn> DeployedOnMetadata :> SemanticMetadata {
             :> annotatedElement : SysML::AllocationDefinition;
             :> annotatedElement : SysML::AllocationUsage;
             :>> baseType = deployedOnLinks meta SysML::Usage;
+        }
+        // ─── AADL bindings (SAE AS5506) ────────────────────────────
+        //
+        // AADL's analytic power is that EVERYTHING is bound to something, and the
+        // binding is where latency, bandwidth and fault propagation accrue.
+        // `RunsOn` is `Actual_Processor_Binding` (recursive: software component
+        // or runtime environment → runtime environment or processing node).
+        // `DeployedOn` is the build-artifact installation link
+        // (`SoftwareDeploymentUnit` → `ProcessingNode`, including FPGA bitstreams).
+        //
+        // Both `RunsOn` and `MemoryBinding` specialize the AADL library's
+        // `Deployment_Properties::Actual_*_Binding` alongside `MemoRelationship`
+        // (merging the diamond ends explicitly).
+
+        // AADL `Actual_Processor_Binding` (SAE AS5506 §11.3): binds a runtime
+        // software component or a nested runtime environment to the runtime
+        // environment or processing node that executes it. Ends stay
+        // `AADL::Component` to conform to the upstream library; CR-ONT-127 and
+        // CR-ONT-128 restrict them to the allowed MEMO kinds.
+        allocation def RunsOn :> MemoRelationship, Deployment_Properties::Actual_Processor_Binding {
+            @MemoIdentity { :>> label = "Runs on"; }
+            end part boundElement : AADL::Component :>> MemoRelationship::source, Deployment_Properties::Actual_Processor_Binding::sw;
+            end part executionHost : AADL::Component :>> MemoRelationship::target, Deployment_Properties::Actual_Processor_Binding::hw;
+        }
+        abstract connection runsOnLinks : RunsOn[*];
+        metadata def <runsOn> RunsOnMetadata :> SemanticMetadata {
+            :> annotatedElement : SysML::AllocationDefinition;
+            :> annotatedElement : SysML::AllocationUsage;
+            :>> baseType = runsOnLinks meta SysML::Usage;
         }
 
         // AADL `Actual_Memory_Binding` (SAE AS5506 §11.3). Which memory a software
@@ -1412,7 +1464,7 @@ Public namespace: `memo::architecture::realization::deployment`. Declared packag
             :> annotatedElement : SysML::ConnectionUsage;
             :>> baseType = flowComprisesSpecLinks meta SysML::Usage;
         }
-        // The flow traverses a software→hardware binding (either a DeployedOn
+        // The flow traverses a software→hardware binding (either a RunsOn
         // allocation or a SoftwareDeploymentUnit); latency accrues here.
         allocation def FlowTraversesBinding :> MemoRelationship, Allocations::Allocation {
             @MemoIdentity { :>> label = "Flow traverses binding"; }

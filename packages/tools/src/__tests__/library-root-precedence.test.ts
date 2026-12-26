@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -69,5 +69,23 @@ describe('a package name resolves to one library root', () => {
         const warned = discoverProjectSources(project).diagnostics.filter(d => d.code === 'library-root-shadowed');
         expect(warned).toHaveLength(1);
         expect(warned[0].severity).toBe('warning');
+    });
+
+    it('knows a package inside a linked folder by its real path', () => {
+        const { repo, project } = repository();
+        const linked = join(base!, 'linked');
+        symlinkSync(repo, linked);
+        process.env.MEMO_ONTOLOGY_PATH = linked;
+        const root = discoverLibraryRoots(project).find(r => r.packageName === 'onto')!;
+        expect(root.dir).toBe(realpathSync.native(root.dir));
+    });
+
+    it('does not report one folder reached through a link as a second copy', () => {
+        const { repo, project } = repository();
+        const linked = join(base!, 'linked');
+        symlinkSync(repo, linked);
+        process.env.MEMO_ONTOLOGY_PATH = linked;
+        expect(discoverLibraryRoots(project).filter(r => r.packageName === 'onto')).toHaveLength(1);
+        expect(discoverProjectSources(project).diagnostics.filter(d => d.code === 'library-root-shadowed')).toEqual([]);
     });
 });

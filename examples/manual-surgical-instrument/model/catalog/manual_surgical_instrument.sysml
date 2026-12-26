@@ -10,6 +10,7 @@ package memo_examples_manual_surgical_instrument {
     part def ManualSurgicalInstrumentSystem specializes memo_architecture_logical_structure::System {
         attribute :>> systemBoundaryDescription = "The manual surgical instrument: the system this example models, with the software and hardware that realize it.";
     }
+    part manualSurgicalInstrument : ManualSurgicalInstrumentSystem;
     // ── Modeled product and physical structure ──────────────────
     part needleHolder : PhysicalAssembly {
         @MemoIdentity { :>> providedId = "MSI-DEV-001"; }
@@ -20,7 +21,7 @@ package memo_examples_manual_surgical_instrument {
         attribute :>> mechanicalFunction = "serrated needle grip";
         attribute :>> patientContact = true;
         attribute :>> contactNature = "intact tissue / surgical site, indirect";
-        attribute :>> contactDuration = "limited (<24 h)";
+        attribute :>> contactDuration = 24 [h];
     }
     part ratchetLock : MechanicalPart {
         @MemoIdentity { :>> providedId = "MSI-PART-002"; }

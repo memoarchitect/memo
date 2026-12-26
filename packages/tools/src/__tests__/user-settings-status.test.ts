@@ -34,23 +34,23 @@ describe('changing the compiler setting', () => {
     describe('the user\'s own', () => {
         it('sets the compiler in the user\'s settings file, creating it', () => {
             expect(existsSync(userSettingsPath())).toBe(false);
-            applyUserSetting('compiler', 'opensysml', defaultRegistry);
-            expect(userToolchain().compiler).toBe('opensysml');
-            expect(readFileSync(userSettingsPath(), 'utf8')).toContain('compiler: opensysml');
+            applyUserSetting('compiler', 'sysml-toolkit', defaultRegistry);
+            expect(userToolchain().compiler).toBe('sysml-toolkit');
+            expect(readFileSync(userSettingsPath(), 'utf8')).toContain('compiler: sysml-toolkit');
         });
 
         it('keeps the comments and the other keys of a file somebody already wrote', () => {
             mkdirSync(join(dir, 'user'));
             writeFileSync(userSettingsPath(), '# mine\ntoolchain:\n  compiler: syside\n  syside:\n    python: /opt/py\nother: 1\n');
-            applyUserSetting('compiler', 'opensysml', defaultRegistry);
+            applyUserSetting('compiler', 'sysml-toolkit', defaultRegistry);
             const text = readFileSync(userSettingsPath(), 'utf8');
             expect(text).toContain('# mine');
             expect(text).toContain('other: 1');
-            expect(userToolchain()).toMatchObject({ compiler: 'opensysml', syside: { python: '/opt/py' } });
+            expect(userToolchain()).toMatchObject({ compiler: 'sysml-toolkit', syside: { python: '/opt/py' } });
         });
 
         it('refuses a compiler no provider is registered as, and writes nothing', () => {
-            expect(() => applyUserSetting('compiler', 'nope', defaultRegistry)).toThrow(/syside, opensysml/);
+            expect(() => applyUserSetting('compiler', 'nope', defaultRegistry)).toThrow(/syside, sysml-toolkit/);
             expect(existsSync(userSettingsPath())).toBe(false);
         });
 
@@ -73,12 +73,12 @@ describe('changing the compiler setting', () => {
 
         it('writes the compiler into the project\'s settings file, keeping its comments and keys', () => {
             writeFileSync(file(), '# the project\nname: pump\ntoolchain:\n  packager: internal\n');
-            applyProjectSetting(project, 'compiler', 'opensysml', defaultRegistry);
+            applyProjectSetting(project, 'compiler', 'sysml-toolkit', defaultRegistry);
             const text = readFileSync(file(), 'utf8');
             expect(text).toContain('# the project');
             expect(text).toContain('name: pump');
             expect(text).toContain('packager: internal');
-            expect(text).toContain('compiler: opensysml');
+            expect(text).toContain('compiler: sysml-toolkit');
         });
 
         it('creates the toolchain block when the file has none', () => {
@@ -96,12 +96,12 @@ describe('changing the compiler setting', () => {
 
         it('refuses where a tool is on one machine: it would be wrong for everyone else', () => {
             expect(() => applyProjectSetting(project, 'syside.python', '/usr/bin/python3', defaultRegistry)).toThrow(/one machine/);
-            expect(() => applyProjectSetting(project, 'opensysml.binary', '/x', defaultRegistry)).toThrow(ConfigSettingError);
+            expect(() => applyProjectSetting(project, 'sysml-toolkit.wasm', '/x', defaultRegistry)).toThrow(ConfigSettingError);
             expect(existsSync(file())).toBe(false);
         });
 
         it('refuses a compiler no provider is registered as', () => {
-            expect(() => applyProjectSetting(project, 'compiler', 'nope', defaultRegistry)).toThrow(/syside, opensysml/);
+            expect(() => applyProjectSetting(project, 'compiler', 'nope', defaultRegistry)).toThrow(/syside, sysml-toolkit/);
         });
 
         it('removes the compiler it named', () => {
@@ -118,12 +118,12 @@ describe('changing the compiler setting', () => {
             const compiler = (commandLine = {}, project = {}) =>
                 userSettingReports(defaultRegistry, commandLine, process.env, project).find(r => r.path === 'compiler')!;
             expect(compiler()).toMatchObject({ value: 'syside', layer: 'user settings' });
-            expect(compiler({}, { compiler: 'opensysml' })).toMatchObject({ value: 'opensysml', layer: 'project' });
-            process.env[USER_COMPILER_ENV] = 'opensysml';
-            expect(compiler()).toMatchObject({ value: 'opensysml', layer: 'environment' });
+            expect(compiler({}, { compiler: 'sysml-toolkit' })).toMatchObject({ value: 'sysml-toolkit', layer: 'project' });
+            process.env[USER_COMPILER_ENV] = 'sysml-toolkit';
+            expect(compiler()).toMatchObject({ value: 'sysml-toolkit', layer: 'environment' });
             expect(compiler({ compiler: 'syside' })).toMatchObject({ layer: 'command line' });
-            expect(compiler({}, { compiler: 'opensysml' }).layers.map(l => `${l.layer}:${l.value}`))
-                .toEqual(['environment:opensysml', 'project:opensysml', 'user settings:syside']);
+            expect(compiler({}, { compiler: 'sysml-toolkit' }).layers.map(l => `${l.layer}:${l.value}`))
+                .toEqual(['environment:sysml-toolkit', 'project:sysml-toolkit', 'user settings:syside']);
         });
 
         it('lists the choice of compiler and nothing about where its tools are', () => {
@@ -132,7 +132,7 @@ describe('changing the compiler setting', () => {
 
         it('lists the low-level overrides only when asked, and the registry says which they are', () => {
             const paths = userSettingReports(defaultRegistry, {}, process.env, {}, true).map(r => r.path);
-            expect(paths).toEqual(expect.arrayContaining(['compiler', 'validator', 'lowering', 'opensysml.binary', 'syside.python']));
+            expect(paths).toEqual(expect.arrayContaining(['compiler', 'validator', 'lowering', 'sysml-toolkit.wasm', 'syside.python']));
             expect(paths).not.toContain('packager');
             expect(paths).not.toContain('syside.diagnose');
         });

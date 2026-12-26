@@ -27,6 +27,8 @@ SysML `enum def` declarations in the base ontology and optional extensions.
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
+| [`BehaviorTreeControlKind`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreecontrolkind) | Controlled values for behavior tree control: `sequence`, `asyncSequence`, `reactiveSequence`, `sequenceWithMemory`, `fallback`, `asyncFallback`, `reactiveFallback`, `parallelNode`, `parallelAll`, `ifThenElse`, `whileDoElse`, `switchNode`, `tryCatch`, `finallyNode`. | `enum def` |
+| [`BehaviorTreeDecoratorKind`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreedecoratorkind) | Controlled values for behavior tree decorator: `inverter`, `forceSuccess`, `forceFailure`, `repeat`, `retryUntilSuccessful`, `keepRunningUntilFailure`, `timeout`, `delay`, `runOnce`, `precondition`, `loopNode`, `skipUnlessUpdated`, `waitValueUpdate`. | `enum def` |
 | [`ChannelRoleKind`](architecture/logical/structure/memo_logical_structure.md#channelrolekind) | Controlled values for channel role: `primary`, `secondary`, `redundant`, `diverse`, `monitor`, `watchdog`, `interlock`, `independentProtection`. | `enum def` |
 | [`ComponentRoleKind`](architecture/logical/structure/memo_logical_structure.md#componentrolekind) | Controlled values for component role: `channel`, `dataStore`, `controlElement`, `userInterface`, `externalSystem`, `generic`. | `enum def` |
 | [`FlowContentKind`](architecture/logical/structure/memo_logical_structure.md#flowcontentkind) | What a logical connection carries: information and control, but also energy, material, fluid, and mechanical force. | `enum def` |
@@ -41,9 +43,12 @@ SysML `enum def` declarations in the base ontology and optional extensions.
 | Definition | Description | SysML kind |
 | --- | --- | --- |
 | [`BoundsDetectionKind`](architecture/implementation/ui/memo_ui.md#boundsdetectionkind) | How the element's bounds were obtained. Automatic boundary detection PROPOSES; a reviewer DISPOSES. In a regulated review the reader must be able to see which boxes a human confirmed and which the tool guessed, so that provenance is model content and not a workbench-only flag. | `enum def` |
+| [`CableCategoryKind`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#cablecategorykind) | Functional cable / harness category. | `enum def` |
 | [`CloudStorageKind`](architecture/implementation/software/runtime/memo_software_runtime.md#cloudstoragekind) | Storage category for managed or cloud-hosted data stores. | `enum def` |
 | [`DocumentationLevelKind`](architecture/implementation/software/structure/memo_software_structure.md#documentationlevelkind) | The documentation level an FDA submission gives for the item. | `enum def` |
 | [`InteractionIntentKind`](architecture/implementation/ui/memo_ui.md#interactionintentkind) | The interaction intents a step or action can carry. | `enum def` |
+| [`IsolationClassKind`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#isolationclasskind) | Electrical insulation / means of protection class (IEC 60601-1). | `enum def` |
+| [`ManufacturingProcessKind`](architecture/implementation/hardware/common/memo_hardware_common.md#manufacturingprocesskind) | How a physical part is fabricated or assembled (IEC/ISO manufacturing transfer). | `enum def` |
 | [`ModuleKind`](architecture/implementation/software/structure/memo_software_structure.md#modulekind) | Controlled values for module: `item`, `unit`, `package`, `library`, `code`, `firmware`. | `enum def` |
 | [`OperatorInterfaceFormKind`](architecture/implementation/ui/memo_ui.md#operatorinterfaceformkind) | Controlled values for operator interface form: `knob`, `dial`, `pushButton`, `toggleSwitch`, `rockerSwitch`, `lever`, `physicalSlider`, `keypad`, `footPedal`, `touchSurface`, `indicatorLamp`, `gauge`, `audibleIndicator`, `hapticIndicator`, `printedMarking`. | `enum def` |
 | [`SbomFormatKind`](architecture/implementation/software/structure/memo_software_structure.md#sbomformatkind) | Controlled values for sbom format: `spdx`, `cycloneDx`, `other`. | `enum def` |
@@ -82,7 +87,10 @@ SysML `enum def` declarations in the base ontology and optional extensions.
 | Definition | Description | SysML kind |
 | --- | --- | --- |
 | [`CauseKind`](assurance/safety_risk/analysis/memo_fmea.md#causekind) | Controlled values for cause: `failureCausesEffect`, `failureCausedBy`, `contributesToHazard`, `leadsToHazard`, `originatesFrom`, `useErrorLeadsToHazard`. | `enum def` |
-| [`MitigationKind`](assurance/safety_risk/memo_risk.md#mitigationkind) | Controlled values for mitigation: `hazard`, `vulnerability`, `failureMode`, `cutSet`, `fmeaAction`. | `enum def` |
+| [`FaultConditionKind`](assurance/safety_risk/memo_risk.md#faultconditionkind) | Fault condition under which a cause or failure mode occurs (IEC 60601-1 §4.7). | `enum def` |
+| [`MitigationKind`](assurance/safety_risk/memo_risk.md#mitigationkind) | Controlled values for mitigation: `hazard`, `threat`, `vulnerability`, `failureMode`, `cutSet`, `fmeaAction`. | `enum def` |
+| [`RiskControlEffectKind`](assurance/safety_risk/memo_risk.md#riskcontroleffectkind) | Controlled values for risk control effect: `probability`, `severity`, `both`, `none`. | `enum def` |
+| [`SoftwareFailureCategoryKind`](assurance/safety_risk/analysis/memo_fmea.md#softwarefailurecategorykind) | Controlled values for software failure category: `data`, `exceptionHandling`, `algorithm`, `logic`, `comparison`, `sequencingAndTiming`, `memoryAndResources`, `interfaceAndMessages`, `functionality`, `userInterface`, `configurationAndUpdate`, `security`. | `enum def` |
 
 
 ### Cybersecurity
@@ -94,16 +102,27 @@ SysML `enum def` declarations in the base ontology and optional extensions.
 | [`AttackTechniqueFrameworkKind`](assurance/cybersecurity/memo_cybersecurity.md#attacktechniqueframeworkkind) | Controlled values for attack technique framework: `mitreAttackIcs`, `mitreEmb3d`, `capec`, `other`. | `enum def` |
 | [`CyberAssumptionValidityKind`](assurance/cybersecurity/memo_cybersecurity.md#cyberassumptionvaliditykind) | Controlled values for cyber assumption validity: `valid`, `reviewDue`, `invalid`, `retired`. | `enum def` |
 | [`CyberRiskAssessmentStageKind`](assurance/cybersecurity/memo_cybersecurity.md#cyberriskassessmentstagekind) | Controlled values for cyber risk assessment stage: `inherent`, `residual`. | `enum def` |
+| [`ExploitabilityStatusKind`](assurance/cybersecurity/memo_cybersecurity.md#exploitabilitystatuskind) | Controlled values for exploitability status: `underInvestigation`, `notAffected`, `affected`, `fixed`. | `enum def` |
+| [`InformationDomainKind`](assurance/cybersecurity/memo_cybersecurity.md#informationdomainkind) | What the information is for, which decides who may read or change it. Carrier information is what a protocol adds to move the rest. | `enum def` |
+| [`NotAffectedReasonKind`](assurance/cybersecurity/memo_cybersecurity.md#notaffectedreasonkind) | Why a product is not affected: the five reasons VEX accepts. | `enum def` |
 | [`PostmarketProcessKind`](assurance/cybersecurity/memo_cybersecurity.md#postmarketprocesskind) | Controlled values for postmarket process: `monitoring`, `vulnerabilityDisclosure`, `patching`, `incidentResponse`. | `enum def` |
 | [`SecurityAssessmentMethodKind`](assurance/cybersecurity/memo_cybersecurity.md#securityassessmentmethodkind) | Controlled values for security assessment method: `penetrationTest`, `sast`, `dast`, `sca`. | `enum def` |
 | [`SecurityFindingStatusKind`](assurance/cybersecurity/memo_cybersecurity.md#securityfindingstatuskind) | Controlled values for security finding status: `open`, `inRemediation`, `accepted`, `closed`. | `enum def` |
 | [`SecurityObjectiveKind`](assurance/cybersecurity/memo_cybersecurity.md#securityobjectivekind) | Controlled values for security objective: `confidentiality`, `integrity`, `availability`, `authenticity`, `accountability`, `privacy`, `safety`. | `enum def` |
+| [`SpectraDataClassificationKind`](assurance/cybersecurity/memo_cybersecurity.md#spectradataclassificationkind) | Controlled values for spectra data classification: `publicData`, `internalData`, `confidentialData`, `protectedHealthInformation`. | `enum def` |
 | [`ThreatAccessKind`](assurance/cybersecurity/memo_cybersecurity.md#threataccesskind) | Controlled values for threat access: `physical`, `local`, `network`, `remote`, `supplyChain`. | `enum def` |
 | [`ThreatActorKind`](assurance/cybersecurity/memo_cybersecurity.md#threatactorkind) | Controlled values for threat actor: `insider`, `serviceTechnician`, `opportunistic`, `cybercriminal`, `nationState`, `supplyChain`. | `enum def` |
 | [`ThreatCapabilityKind`](assurance/cybersecurity/memo_cybersecurity.md#threatcapabilitykind) | Controlled values for threat capability: `low`, `moderate`, `high`, `advanced`. | `enum def` |
-| [`VulnerabilityDispositionKind`](assurance/cybersecurity/memo_cybersecurity.md#vulnerabilitydispositionkind) | Controlled values for vulnerability disposition: `open`, `mitigated`, `accepted`, `closed`. | `enum def` |
 
 
+
+### Verification and validation
+
+[Verification and validation guide](../ontology/verification-validation.md)
+
+| Definition | Description | SysML kind |
+| --- | --- | --- |
+| [`TelemetryFormatKind`](assurance/verification_validation/memo_assurance.md#telemetryformatkind) | Telemetry / time-series log format attached to a test execution (e.g. PlotJuggler / MCAP). | `enum def` |
 
 
 ## Foundations
@@ -159,13 +178,14 @@ SysML `enum def` declarations in the base ontology and optional extensions.
 | [`MessageKind`](core/enumerations/memo_enumerations.md#messagekind) | Controlled values for message: `synchronous`, `asynchronous`, `reply`, `create`, `destroy`, `timeout`. | `enum def` |
 | [`MethodAxisKind`](core/enumerations/memo_enumerations.md#methodaxiskind) | The two sides of the method map: the architecture, from intent to realization, and the assurance disciplines that work across every layer of it. | `enum def` |
 | [`MethodLevelKind`](core/enumerations/memo_enumerations.md#methodlevelkind) | The level a method step is worked at: the system of systems, or one system. | `enum def` |
+| [`NestedStructureKind`](core/enumerations/memo_enumerations.md#nestedstructurekind) | Which parts a nested system view keeps, with the parts that lead down to them. A view that states none keeps all three. | `enum def` |
 | [`NotificationPriorityKind`](core/enumerations/memo_enumerations.md#notificationprioritykind) | Notification/alarm priority as used by source requirement documents (e.g. CriSys GPCA REQ 59 action table: High/Med/Low). | `enum def` |
 | [`ObligationKind`](core/enumerations/memo_enumerations.md#obligationkind) | Controlled values for obligation: `shall`, `should`, `will`. | `enum def` |
 | [`OperationalEntityKind`](core/enumerations/memo_enumerations.md#operationalentitykind) | Controlled values for operational entity: `human`, `externalSystem`, `environmentalEntity`, `regulatoryBody`, `organization`, `device`, `informationArtifact`. | `enum def` |
 | [`PhysicalMediumKind`](core/enumerations/memo_enumerations.md#physicalmediumkind) | The physical medium a hardware connection runs over. | `enum def` |
 | [`PortCategoryKind`](core/enumerations/memo_enumerations.md#portcategorykind) | Sampled. The reader sees the most recent value; a missed deadline drops a sample and never blocks. | `enum def` |
 | [`PortDisplayKind`](core/enumerations/memo_enumerations.md#portdisplaykind) | Controlled values for port display: `everything`, `ports`, `hidden`. | `enum def` |
-| [`PresentationKind`](core/enumerations/memo_enumerations.md#presentationkind) | Controlled values for presentation: `blockDiagram`, `contextDiagram`, `internalDiagram`, `activityDiagram`, `stateDiagram`, `sequenceDiagram`, `riskTable`, `traceMatrix`, `narrativeSection`, `screenLayout`, `custom`. | `enum def` |
+| [`PresentationKind`](core/enumerations/memo_enumerations.md#presentationkind) | Controlled values for presentation: `blockDiagram`, `contextDiagram`, `internalDiagram`, `activityDiagram`, `stateDiagram`, `behaviorTree`, `sequenceDiagram`, `riskTable`, `traceMatrix`, `narrativeSection`, `screenLayout`, `custom`. | `enum def` |
 | [`ProbabilityKind`](core/enumerations/memo_enumerations.md#probabilitykind) | Qualitative likelihood of occurrence (ISO 14971 / AAMI TIR style Likert scale), used wherever a hazard, failure, or fault-tree event carries a qualitative occurrence estimate rather than a measured rate. | `enum def` |
 | [`ProcessingNodeKind`](core/enumerations/memo_enumerations.md#processingnodekind) | Controlled values for processing node: `CPU`, `GPU`, `microcontroller`, `FPGA`, `SoC`, `gateway`, `cloudServer`, `edgeDevice`, `DSP`. | `enum def` |
 | [`PropertyLanguageKind`](core/enumerations/memo_enumerations.md#propertylanguagekind) | Controlled values for property language: `naturalLanguage`, `pseudoFormal`, `agreeLike`, `ltlLike`, `ctlLike`. | `enum def` |
@@ -192,9 +212,10 @@ SysML `enum def` declarations in the base ontology and optional extensions.
 | [`SeverityKind`](core/enumerations/memo_enumerations.md#severitykind) | Controlled values for severity: `negligible`, `minor`, `serious`, `critical`, `catastrophic`. | `enum def` |
 | [`SignalingKind`](core/enumerations/memo_enumerations.md#signalingkind) | Continuous value: the quantity IS the information (a 0.5-4.5 V sensor output, a 4-20 mA loop). Needs a range, accuracy and noise bound. | `enum def` |
 | [`StateKind`](core/common/memo_common.md#statekind) | Controlled values for state: `mode`, `logical`. | `enum def` |
+| [`TestCategoryKind`](core/enumerations/memo_enumerations.md#testcategorykind) | Controlled values for test category: `software`, `hardware`, `firmware`, `system`, `systemOfSystems`, `mechanical`, `electrical`, `cybersecurity`, `usability`, `performance`, `reliability`, `regulatoryCompliance`, `other`. | `enum def` |
 | [`TestEnvironmentKind`](core/enumerations/memo_enumerations.md#testenvironmentkind) | Controlled values for test environment: `bench`, `inSilico`, `exVivo`, `cadaver`, `animal`, `clinical`. | `enum def` |
 | [`TestLevelKind`](core/enumerations/memo_enumerations.md#testlevelkind) | How much of the product a test exercises, and where it is carried out: the protocol of a verification case (FDA's recommended performance-testing information), not a record of a run. | `enum def` |
-| [`ThreatCategoryKind`](core/enumerations/memo_enumerations.md#threatcategorykind) | Controlled values for threat category: `spoofing`, `tampering`, `repudiation`, `informationDisclosure`, `denialOfService`, `elevationOfPrivilege`, `privacyLoss`, `supplyChain`. | `enum def` |
+| [`ThreatCategoryKind`](core/enumerations/memo_enumerations.md#threatcategorykind) | The first six are STRIDE. `privacyLoss` and `supplyChain` are MEMO's own. | `enum def` |
 | [`TimingConstraintKind`](core/enumerations/memo_enumerations.md#timingconstraintkind) | Controlled values for timing constraint: `deadline`, `period`, `jitter`, `latency`, `separation`, `burstInterval`. | `enum def` |
 | [`UseErrorCategoryKind`](core/enumerations/memo_enumerations.md#useerrorcategorykind) | Controlled values for use error category: `perception`, `cognition`, `actionCategory`, `memoryRecall`. | `enum def` |
 | [`ValidationMethodKind`](core/enumerations/memo_enumerations.md#validationmethodkind) | Controlled values for validation method: `clinicalTrial`, `summativeUsabilityTest`, `comparativeStudy`, `benchmarkTest`, `simulatedUse`. | `enum def` |
@@ -249,3 +270,17 @@ SysML `enum def` declarations in the base ontology and optional extensions.
 | Definition | Description | SysML kind |
 | --- | --- | --- |
 | [`RosDurabilityKind`](middleware/ros/memo_middleware_ros.md#rosdurabilitykind) | ROS durability values: volatile or transientLocal. | `enum def` |
+
+
+
+
+## Extensions
+
+### Risk analysis
+
+[Risk analysis guide](../ontology/extensions/risk-analysis.md)
+
+| Definition | Description | SysML kind |
+| --- | --- | --- |
+| [`RiskAnalysisRelatednessKind`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysisrelatednesskind) | What an adverse event is related to: the device, the procedure, both or unknown. | `enum def` |
+| [`RiskAnalysisSignalSourceKind`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysissignalsourcekind) | Where a post-market signal comes from, such as a clinical study, a complaint or field service. | `enum def` |

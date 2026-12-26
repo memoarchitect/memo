@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 258" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The clinician programs therapy on the infusion system. The view shows only the external interaction.</title>
+<defs>
+<marker id="a123451" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#123451"/></marker>
+</defs>
+<rect width="800" height="258" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">The system in its context</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">MemoContextView</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<circle cx="126" cy="107" r="15" fill="#205ba7"/>
+<path d="M126 122V174M91 141H161M126 174L96 201M126 174L156 201" stroke="#205ba7" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<text x="126" y="232" font-size="18" fill="#205ba7" font-weight="600" text-anchor="middle">clinician</text>
+<rect x="509" y="96" width="265" height="120" rx="8" fill="#f3f6f9" stroke="none" stroke-width="1.4"/>
+<text x="641.5" y="153" font-size="19" fill="#123451" font-weight="700" text-anchor="middle">infusionSystem</text>
+<text x="641.5" y="176" font-size="16" fill="#123451" font-weight="400" text-anchor="middle">Subject</text>
+<path d="M182 157H507" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<text x="345" y="137" font-size="18" fill="#203d56" font-weight="600" text-anchor="middle">Programs therapy</text>
+<text x="345" y="187" font-size="16" fill="#506a80" font-weight="400" text-anchor="middle">InteractsInContext</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 260" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The service port represents the DB-9 connector at the edge of the controller board.</title>
+<rect width="800" height="260" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">The board exposes one connector</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">ControllerBoard</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="84" width="440" height="151" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="51" y="123" font-size="22" fill="#123451" font-weight="700" text-anchor="start">controller</text>
+<text x="51" y="151" font-size="17" fill="#506a80" font-weight="400" text-anchor="start">Controller board</text>
+<rect x="407" y="124" width="119" height="76" rx="8" fill="#eaf2fc" stroke="#205ba7" stroke-width="1.4"/>
+<text x="466" y="155" font-size="19" fill="#205ba7" font-weight="600" text-anchor="middle">service</text>
+<text x="466" y="181" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">ServicePort</text>
+<path d="M526 162H592" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="590" y="126" width="178" height="74" rx="8" fill="#fff" stroke="#b9cbd9" stroke-width="1.4"/>
+<path d="M609 140H750L738 186H621Z" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<circle cx="631" cy="154" r="4" fill="#123451"/>
+<circle cx="655" cy="154" r="4" fill="#123451"/>
+<circle cx="679" cy="154" r="4" fill="#123451"/>
+<circle cx="703" cy="154" r="4" fill="#123451"/>
+<circle cx="727" cy="154" r="4" fill="#123451"/>
+<circle cx="643" cy="171" r="4" fill="#123451"/>
+<circle cx="667" cy="171" r="4" fill="#123451"/>
+<circle cx="691" cy="171" r="4" fill="#123451"/>
+<circle cx="715" cy="171" r="4" fill="#123451"/>
+<text x="679" y="229" font-size="16" fill="#506a80" font-weight="600" text-anchor="middle">DB-9 connector</text>
+</svg>

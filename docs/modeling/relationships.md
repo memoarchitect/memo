@@ -22,14 +22,19 @@ medical-device argument needs. The [layer and discipline pages](../ontology/inde
 
 | Write | From | To | Use it to say… |
 |---|---|---|---|
-| `actor` (native) | User | UseCase | This user pursues the goal |
-| `Motivates` | Need | UseCase | This need is why the goal exists |
-| `RealizesUseCase` | Workflow | UseCase | This organized work realizes the goal |
+| `actor` (native) | User | UseCase | This user pursues the use case |
+| `Motivates` | Need | UseCase | This need is why the use case exists |
+| `RealizesUseCase` | Workflow | UseCase | This organized work realizes the use case |
+| `perform` (native) | User or system | Step | This person or system does this step |
+| `Uses` (written as `instruments` on the step) | Step | Instrument or other resource | This step uses this thing |
 | `perform` (native) | Action or UI action | Function or scenario | This action carries out that behavior |
 | `allocate` (native) | Function | Component | This component is responsible for this behavior |
 | `allocation … : RealizedBy` | Logical component | Hardware or software | This implementation realizes that logical block |
 | `#refinement dependency` (native) | Realizing element | Realized element | This element realizes that one, wherever no more specific relation is declared |
-| `allocation … : BuildsInto` / `: DeploysTo` / `: HostedBy` | Software element / unit / node | Unit / node / board | The deployment chain |
+| `allocation … : PackagedIn` | Software element | Deployment unit | The unit includes this software |
+| `allocation … : DeployedOn` | Deployment unit | Processing node | The unit is installed on this node |
+| `allocation … : RunsOn` | Software component or runtime environment | Runtime environment or processing node | This host executes the component or environment |
+| `connection … : ContainsPart` | Board or assembly | Node or other part | Physical containment, where the part is not nested |
 | `DerivesFrom` | Need, risk, threat, or other driver | Requirement | This requirement exists because of this driver |
 | `satisfy` (native) | Requirement | Design element | This design element satisfies the obligation |
 | `Mitigates` | Risk control | Hazard or vulnerability | This control reduces this risk item (`mitigationKind`) |
@@ -47,11 +52,13 @@ Before you define a `connection def`, check whether SysML v2 already supplies th
 A replacement edge can suppress the checks that the native construct performs. See
 [Naming and native constructs](../reference/naming-and-native-constructs.md) for
 the corpus-first rule, the native-construct lookup table, and the
-`allocation … : DeploysTo allocate …` extension pattern.
+`allocation … : DeployedOn allocate …` extension pattern.
 
 ## Direction matters
 
 Write the relationship so its endpoint roles read as a sentence:
+
+[![The risk control measure is the source of Mitigates. The hazard is its target.](../assets/modeling/mitigation-direction.svg){ .memo-presentation-graphic }](../assets/modeling/mitigation-direction.svg)
 
 ```sysml
 connection : Mitigates

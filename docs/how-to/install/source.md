@@ -25,6 +25,9 @@ repository's own `syside.toml` demonstrates the library-side setting:
 include = ["src"]
 ```
 
+`syside.toml` is specific to SysIDE. To compile with SysML Toolkit
+through MEMO Tools, see [Choose a compiler](compilers.md).
+
 For a product model, keep your product source separate and configure the
 project so it can resolve the MEMO source directory as a library.
 
@@ -52,7 +55,7 @@ If `User` resolves without an error, your model can use MEMO.
 
 A checkout is pinned by its commit. If several people use the same model, agree on a commit or tag.
 Record that revision.
-`main` changes, and names may change without migration support before 1.0.
+`main` changes between releases, and work on it is not covered by [the 1.x promise](../../reference/stability.md).
 
 For a pinned dependency with a lock file instead, use
 [the npm route](npm.md).

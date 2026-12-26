@@ -77,3 +77,6 @@ stage1/
 # A project's local state, written by Architect and the CLI: change-mark baselines,
 # compiler output, settings and credentials. Per machine, never shared.
 .memo/
+
+# Zensical build cache
+.cache/

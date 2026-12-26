@@ -16,6 +16,7 @@ These guides describe installation, project setup and specific modeling tasks. U
 | Goal | Guide |
 | --- | --- |
 | Choose the scope of an initial project model | [Adopt MEMO on a project](adopt.md) |
+| Load a model in Python or a REPL and ask it questions | [Query a model from Python](query-from-python.md) |
 
 ## Make modeling decisions
 

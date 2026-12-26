@@ -17,7 +17,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { findConfigFile } from '../../model/config-loader.js';
 import type { MEMOConfig } from '../../model/config.js';
-import { discoverLibraryRoots, projectEntrypoint } from '../../model/native-project.js';
+import { canonicalPath, discoverLibraryRoots, projectEntrypoint } from '../../model/native-project.js';
 import { readSourceFacts } from '../../model/project-conversion.js';
 import { readManifest, readPackageManifest } from '../../model/package-manifest.js';
 import { findSysmlFiles } from '../../model/sysml-files.js';
@@ -91,7 +91,8 @@ export async function sysandProjectInfo(projectDir: string, config: MEMOConfig):
  * Packages no root declares (the SysML standard library) are not usages of a MEMO package.
  */
 export function packageUsages(packageDir: string): SysandProjectInfo['usage'] {
-    const root = resolve(packageDir);
+    // Library roots are known by their real paths, so this package is too.
+    const root = canonicalPath(packageDir);
     const { base, files } = declaredSources(root);
     const own = new Set(files.map(file => resolve(base, file)));
     const imported = new Set<string>();

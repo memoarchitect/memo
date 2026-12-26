@@ -15,12 +15,14 @@ Artifacts · [Read the guide](../../../reference/areas/artifacts.md)
 - [`DocumentRevision`](#documentrevision)
 - [`InDesignHistoryOf`](#indesignhistoryof)
 - [`ReleaseOf`](#releaseof)
+- [`CallsVersion`](#callsversion)
 - [`Contains`](#contains)
 - [`Implements`](#implements)
 - [`VerifiedByCase`](#verifiedbycase)
 - [`AffectsRelease`](#affectsrelease)
 - [`RegulatedDevice`](#regulateddevice)
 - [`Covers`](#covers)
+- [`ApprovalOf`](#approvalof)
 - [`IntendedUseOf`](#intendeduseof)
 - [`UsedWith`](#usedwith)
 - [`Project`](#project)
@@ -212,19 +214,19 @@ part def SOUPVersion :> ReleaseRecord
 
 ## DocumentDefinition
 
-Document definition definition specializing `MemoPart`.
+Document definition definition specializing `MemoArtifact`.
 
 
 
 ```sysml
-part def DocumentDefinition :> MemoPart
+part def DocumentDefinition :> MemoArtifact
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+| Specializes | [`MemoArtifact`](../core/memo_controlled_artifacts.md#memoartifact) |
 
 
 
@@ -334,6 +336,28 @@ metadata def InDesignHistoryOf :> MemoTypedDependency
 
 ```sysml
 metadata def ReleaseOf :> MemoTypedDependency
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | [`MemoTypedDependency`](../../core/relationships/memo_relationships.md#memotypeddependency) |
+
+
+
+
+
+
+
+## CallsVersion
+
+`#CallsVersion dependency from <API call> to <SOUP version>, <SOUP version>;` The call uses the API of these versions of a SOUP item.
+
+
+
+```sysml
+metadata def CallsVersion :> MemoTypedDependency
 ```
 
 | Property | Value |
@@ -487,6 +511,28 @@ part def RegulatedDevice :> MemoPart
 
 ```sysml
 metadata def Covers :> MemoTypedDependency
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | [`MemoTypedDependency`](../../core/relationships/memo_relationships.md#memotypeddependency) |
+
+
+
+
+
+
+
+## ApprovalOf
+
+`#ApprovalOf dependency from <device> to <system>;` The regulated device is the approval for this system (or system of systems), before or alongside any release records it covers.
+
+
+
+```sysml
+metadata def ApprovalOf :> MemoTypedDependency
 ```
 
 | Property | Value |
@@ -658,7 +704,7 @@ connection def Changes :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -670,6 +716,7 @@ connection def Changes :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -710,6 +757,7 @@ Public namespace: `memo::artifacts::configuration_management`. Declared packages
     | private | `memo_core_relationships::*` |
     | private | `memo_core_common::*` |
     | private | `memo_core_enumerations::*` |
+    | private | `memo_artifacts_core::*` |
 
 ??? code "artifacts/configuration_management/memo_configuration_management.sysml"
 
@@ -721,6 +769,7 @@ Public namespace: `memo::artifacts::configuration_management`. Declared packages
 
         private import memo_core_common::*;
         private import memo_core_enumerations::*;
+        private import memo_artifacts_core::*;
 
         part def ChangeRequest :> MemoPart {
             @MemoIdentity { :>> label = "Change request"; }
@@ -811,7 +860,11 @@ Public namespace: `memo::artifacts::configuration_management`. Declared packages
         //
         // The design history of relPumpD is then every document in the design history of PumpSystem, each at the
         // revision relPumpD contains.
-        part def DocumentDefinition :> MemoPart {
+        // Canonical configuration-managed document authority: DocumentDefinition + DocumentRevision
+        // hold the document list of a release (`#InDesignHistoryOf`, `#ReleaseOf`, `#Contains`).
+        // Specializes MemoArtifact (which specializes MemoPart) so `TracesToDocument` and clause
+        // claims can point directly at a DocumentDefinition without duplicating ControlledArtifact.
+        part def DocumentDefinition :> MemoArtifact {
             @MemoIdentity { :>> label = "Document definition"; }
             // The number the document is controlled under, in whichever system controls it.
             attribute documentNumber : String[0..1];
@@ -839,6 +892,10 @@ Public namespace: `memo::artifacts::configuration_management`. Declared packages
         metadata def ReleaseOf :> MemoTypedDependency {
             doc /* `#ReleaseOf dependency from <record> to <item definition>;` The record is a release of this item. One record, one item. A SOUP item is a part, because the requirements and failure modes it carries cannot end at a definition, so a record of a SOUP version names that part. */
             @MemoIdentity { :>> label = "Release of"; }
+        }
+        metadata def CallsVersion :> MemoTypedDependency {
+            doc /* `#CallsVersion dependency from <API call> to <SOUP version>, <SOUP version>;` The call uses the API of these versions of a SOUP item. */
+            @MemoIdentity { :>> label = "Calls version"; }
         }
         metadata def Contains :> MemoTypedDependency {
             doc /* `#Contains dependency from <record> to <record>, <record>;` The release pins these releases: a system of systems version its systems, a system release its components, SOUP versions and document revisions. */
@@ -894,6 +951,10 @@ Public namespace: `memo::artifacts::configuration_management`. Declared packages
         metadata def Covers :> MemoTypedDependency {
             doc /* `#Covers dependency from <device>, to <record>, <record>;` The approval covers these system releases. */
             @MemoIdentity { :>> label = "Covers"; }
+        }
+        metadata def ApprovalOf :> MemoTypedDependency {
+            doc /* `#ApprovalOf dependency from <device> to <system>;` The regulated device is the approval for this system (or system of systems), before or alongside any release records it covers. */
+            @MemoIdentity { :>> label = "Approval of"; }
         }
         metadata def IntendedUseOf :> MemoTypedDependency {
             doc /* `#IntendedUseOf dependency from <intended use> to <device>;` The intended use (a requirement) states what this device is for. */

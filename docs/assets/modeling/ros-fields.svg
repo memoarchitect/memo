@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 445" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The pose mapping binds x to px, y to py and heading to theta. The battery mapping binds chargePercent to percentage.</title>
+<rect width="800" height="445" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">How the message fields correspond to the data</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">DataMapping</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="27" y="83" width="242" height="178" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<rect x="530" y="83" width="242" height="178" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="46" y="114" font-size="19" fill="#205ba7" font-weight="700" text-anchor="start">SmoothedPose</text>
+<text x="549" y="114" font-size="19" fill="#205ba7" font-weight="700" text-anchor="start">PoseMsg</text>
+<text x="400" y="114" font-size="17" fill="#205ba7" font-weight="700" text-anchor="middle">PoseInPoseMsg</text>
+<text x="47" y="154" font-size="18" fill="#203d56" font-weight="400" text-anchor="start">x</text>
+<text x="566" y="154" font-size="18" fill="#203d56" font-weight="400" text-anchor="start">px</text>
+<path d="M250 148H549" stroke="#205ba7" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<circle cx="250" cy="148" r="4" fill="#205ba7"/>
+<circle cx="549" cy="148" r="4" fill="#205ba7"/>
+<rect x="372" y="134" width="56" height="27" rx="8" fill="#fff" stroke="none" stroke-width="1.4"/>
+<text x="400" y="154" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">bind</text>
+<text x="47" y="194" font-size="18" fill="#203d56" font-weight="400" text-anchor="start">y</text>
+<text x="566" y="194" font-size="18" fill="#203d56" font-weight="400" text-anchor="start">py</text>
+<path d="M250 188H549" stroke="#205ba7" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<circle cx="250" cy="188" r="4" fill="#205ba7"/>
+<circle cx="549" cy="188" r="4" fill="#205ba7"/>
+<rect x="372" y="174" width="56" height="27" rx="8" fill="#fff" stroke="none" stroke-width="1.4"/>
+<text x="400" y="194" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">bind</text>
+<text x="47" y="234" font-size="18" fill="#203d56" font-weight="400" text-anchor="start">heading</text>
+<text x="566" y="234" font-size="18" fill="#203d56" font-weight="400" text-anchor="start">theta</text>
+<path d="M250 228H549" stroke="#205ba7" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<circle cx="250" cy="228" r="4" fill="#205ba7"/>
+<circle cx="549" cy="228" r="4" fill="#205ba7"/>
+<rect x="372" y="214" width="56" height="27" rx="8" fill="#fff" stroke="none" stroke-width="1.4"/>
+<text x="400" y="234" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">bind</text>
+<text x="771" y="285" font-size="16" fill="#205ba7" font-weight="600" text-anchor="end">Topic · topicPose</text>
+<rect x="27" y="303" width="242" height="98" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<rect x="530" y="303" width="242" height="98" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="46" y="334" font-size="19" fill="#087563" font-weight="700" text-anchor="start">BatteryLevel</text>
+<text x="549" y="334" font-size="19" fill="#087563" font-weight="700" text-anchor="start">BatteryMsg</text>
+<text x="400" y="334" font-size="17" fill="#087563" font-weight="700" text-anchor="middle">BatteryInBatteryMsg</text>
+<text x="47" y="374" font-size="18" fill="#203d56" font-weight="400" text-anchor="start">chargePercent</text>
+<text x="566" y="374" font-size="18" fill="#203d56" font-weight="400" text-anchor="start">percentage</text>
+<path d="M250 368H549" stroke="#087563" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<circle cx="250" cy="368" r="4" fill="#087563"/>
+<circle cx="549" cy="368" r="4" fill="#087563"/>
+<rect x="372" y="354" width="56" height="27" rx="8" fill="#fff" stroke="none" stroke-width="1.4"/>
+<text x="400" y="374" font-size="16" fill="#087563" font-weight="400" text-anchor="middle">bind</text>
+<text x="771" y="425" font-size="16" fill="#087563" font-weight="600" text-anchor="end">Topic · topicBattery</text>
+</svg>

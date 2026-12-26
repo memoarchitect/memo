@@ -47,15 +47,19 @@ Compiler compatibility adaptations belong to the Tools providers; do not edit th
 
 ## Separate implementation from realization
 
+The table below uses the names from version 0.26. When migrating to the [current deployment model](../ontology/realization.md#packaging-installation-and-execution), first change runtime allocations from `DeployedOn` to `RunsOn`. Then change `DeploysTo` to `DeployedOn` for installation and `BuildsInto` to `PackagedIn` for packaging.
+
 | Question | Model records |
 | --- | --- |
 | What code do we build? | `SoftwareModule`, `SoftwareSubprogram` and other software items |
 | What executes and communicates? | `SoftwareProcess`, `SoftwareThread`, `FirmwareComponent`, `CloudService` |
 | What crosses a boundary? | Software ports, hardware ports and typed interfaces |
 | What built artifact contains the software? | `SoftwareDeploymentUnit`, `ContainerImage`, `BuildsInto` |
-| Where does the artifact run? | `DeploysTo`, `ProcessingNode` |
+| Where is the artifact installed? | `DeploysTo`, `ProcessingNode` |
 | Where does runtime software execute? | `DeployedOn`, runtime environments and processing nodes |
 | What physically hosts a node? | `HostedBy` |
+
+Version 1.0 renames these relations: `BuildsInto` becomes `PackagedIn`, `DeployedOn` becomes `RunsOn`, and `DeploysTo` becomes `DeployedOn`. It also replaces `HostedBy` with containment. This page uses the 0.26 names. See [Deployment relations renamed](../release-notes/1.0.0.md#deployment-relations-renamed) and [Containment replaces HostedBy](../release-notes/1.0.0.md#containment-replaces-hostedby).
 
 `BuildsInto` now accepts any `SoftwareElement` as its source.
 Its source end is `softwareItem`, replacing `module`.
@@ -107,5 +111,5 @@ The exception in `CR-ONT-106` supports that release structure.
 6. Check authored views and generated documents against the model.
 7. Commit the source changes and regenerated dependency locks together.
 
-If your team supports both SysIDE and OpenSysML, check the model with each compiler.
+If your team supports more than one compiler (SysIDE, OpenSysML or SysML Toolkit), check the model with each.
 The OMG specification remains the authority when compiler diagnostics disagree.

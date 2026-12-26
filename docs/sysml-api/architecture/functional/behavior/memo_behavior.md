@@ -7,125 +7,9 @@ Functional · [Read the guide](../../../../ontology/functional.md)
 
 [Table notation](../../../index.md#how-to-read-a-definition)
 
-- [`StateMachine`](#statemachine)
-- [`ModeConfiguration`](#modeconfiguration)
-- [`TransitionRecord`](#transitionrecord)
 - [`BehaviorProperty`](#behaviorproperty)
 - [`Contract`](#contract)
 - [`TimingConstraint`](#timingconstraint)
-
-
-## StateMachine
-
-A native state hierarchy describing modes and transitions with recorded execution semantics.
-
-[How to use StateMachine](../../../../ontology/functional.md#statemachine)
-
-```sysml
-state def StateMachine :> MemoState
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `state def` |
-| Abstract | No |
-| Specializes | [`MemoState`](../../../core/common/memo_common.md#memostate) |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `machineKind` | attribute | `String` | `1` | — | [`StateMachine`](memo_behavior.md#statemachine) |
-| `executionSemantics` | attribute | `String` | `1` | — | [`StateMachine`](memo_behavior.md#statemachine) |
-
-### Inherited MEMO features
-
-??? info "Show 6 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `stateKind` | attribute | [`StateKind`](../../../core/common/memo_common.md#statekind) | `1` | — | [`MemoState`](../../../core/common/memo_common.md#memostate) |
-    | `modeKind` | attribute | `String` | `1` | — | [`MemoState`](../../../core/common/memo_common.md#memostate) |
-    | `entryCondition` | attribute | `String` | `1` | — | [`MemoState`](../../../core/common/memo_common.md#memostate) |
-    | `exitCondition` | attribute | `String` | `1` | — | [`MemoState`](../../../core/common/memo_common.md#memostate) |
-    | `modePurpose` | attribute | `String` | `1` | — | [`MemoState`](../../../core/common/memo_common.md#memostate) |
-
-
-
-## ModeConfiguration
-
-A selectable configuration referring to its active mode state.
-
-[How to use ModeConfiguration](../../../../ontology/functional.md#modeconfiguration)
-
-```sysml
-part def ModeConfiguration specializes MemoPart
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `part def` |
-| Abstract | No |
-| Specializes | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `activeMode` | ref | [`MemoState`](../../../core/common/memo_common.md#memostate) | `1` | — | [`ModeConfiguration`](memo_behavior.md#modeconfiguration) |
-
-### Inherited MEMO features
-
-??? info "Show 9 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-
-
-
-## TransitionRecord
-
-Metadata recording an identifier and descriptive trigger, guard and effect information for a transition.
-
-[How to use TransitionRecord](../../../../ontology/functional.md#transitionrecord)
-
-```sysml
-metadata def TransitionRecord
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | — |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `id` | attribute | `String` | `1` | — | [`TransitionRecord`](memo_behavior.md#transitionrecord) |
-| `trigger` | attribute | `String` | `1` | — | [`TransitionRecord`](memo_behavior.md#transitionrecord) |
-| `guardSummary` | attribute | `String` | `1` | — | [`TransitionRecord`](memo_behavior.md#transitionrecord) |
-| `effectSummary` | attribute | `String` | `1` | — | [`TransitionRecord`](memo_behavior.md#transitionrecord) |
-| `sourceReference` | attribute | `String` | `1` | — | [`TransitionRecord`](memo_behavior.md#transitionrecord) |
-
-
 
 
 ## BehaviorProperty
@@ -254,8 +138,9 @@ Public namespace: `memo::architecture::functional::behavior`. Declared packages:
 ??? code "architecture/functional/behavior/memo_behavior.sysml"
 
     ```sysml
-    // Functional behaviour: state machines and mode configurations, behavioural
-    // obligations, contracts and timing budgets.
+    // Functional behaviour: behavioural obligations, contracts and timing budgets.
+    // State machines and behavior trees are how a component behaves, so they are
+    // in the logical layer (`memo_architecture_logical_behavior`).
     //
     // A step of the functional layer is a function: a `SystemFunction` or
     // `ComponentFunction`, and in a route a step of a `FunctionalFlow` that
@@ -276,51 +161,6 @@ Public namespace: `memo::architecture::functional::behavior`. Declared packages:
 
         private import memo_core_common::*;
         private import memo_core_enumerations::*;
-
-        // State machines and their mode states are SysML v2 states (behaviours), so
-        // they derive from the MemoState foundation, not the part-based
-        // MemoPart family. Transitions stay part-based (below) to keep their
-        // traceable safety attributes.
-        // State machines retain their own execution semantics; individual modes
-        // are MemoState usages selected by stateKind.
-        state def StateMachine :> MemoState {
-            @MemoIdentity { :>> label = "State machine"; }
-            attribute machineKind : String;
-            attribute executionSemantics : String;
-        }
-        // A configuration is the concrete selection made at a `variation` choice
-        // point: it says which mode is active in one selectable arrangement.
-        // The reference is typed to the shared native state family so a consumer
-        // can navigate from the selected configuration to its governing mode.
-        //
-        // What is available in a mode is not listed here. A state performs the
-        // functions available in it (`do fnX;` or `perform fnX;` inside the state),
-        // which is SysML's own way and is checked by the compiler; a second list of
-        // active elements on the configuration said the same thing again. ARCADIA's
-        // Configuration, the set of items available in an active mode or state, is
-        // that performing.
-        part def ModeConfiguration specializes MemoPart {
-            @MemoIdentity { :>> label = "Mode configuration"; }
-            ref activeMode : MemoState[1];
-        }
-        // Transitions are native SysML v2 `transition` usages inside the owning
-        // state — there is no `part def Transition`, and its `transition` keyword
-        // collision is why. A transition usage's definition is always implicit, so
-        // it has no MEMO supertype to carry the identification core; this record
-        // carries it instead, applied with `@TransitionRecord`.
-        //
-        // `trigger`, `guardSummary`, and `effectSummary` are prose summaries, not
-        // executable semantics: a guard reading "none in source (MEMO extension
-        // REQ-X-02 additionally gates therapy on POST)" is a citation. Formal
-        // triggers and guards belong in native `accept` and `if`; these stay
-        // records so the two are not confused.
-        metadata def TransitionRecord {
-            attribute id : String;
-            attribute trigger : String;
-            attribute guardSummary : String;
-            attribute effectSummary : String;
-            attribute sourceReference : String;
-        }
 
         // A behavioural obligation, such as an invariant, transition rule, temporal
         // claim, assumption, or guarantee. It is a `requirement def` because that
@@ -349,7 +189,8 @@ Public namespace: `memo::architecture::functional::behavior`. Declared packages:
             @MemoIdentity { :>> label = "Contract"; }
             subject component : MemoPart;
         }
-        // UI scenarios are OperativeScenario usages with scenarioKind `ui`.
+        // UI scenarios are OperativeScenario usages (nominal or alternate path)
+        // scoped to a UI InteractionFlow or operational workflow.
 
         // A timing budget is an obligation on what it measures, so it is a
         // requirement like BehaviorProperty.

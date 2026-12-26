@@ -33,5 +33,11 @@ export function withSpecializationExtents(model: MemoModel, kindRegistry: KindRe
         const extent = [...(model.elementsByKind.get(metaclass) ?? []), ...usages];
         if (extent.length > 0) elementsByKind.set(metaclass, [...new Map(extent.map(el => [el.id, el])).values()]);
     }
-    return { ...model, elementsByKind };
+    const values = new Map<string, Record<string, string>>();
+    const typeValues = (kind: string) => {
+        let found = values.get(kind);
+        if (!found) values.set(kind, found = kindRegistry.valuesOf(kind));
+        return found;
+    };
+    return { ...model, elementsByKind, typeValues };
 }

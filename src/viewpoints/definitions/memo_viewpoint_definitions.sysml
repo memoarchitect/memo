@@ -110,6 +110,10 @@ package memo_viewpoints_definitions {
         attribute label : String;
         /** `#RRGGBB`. */
         attribute color : String;
+        /** Optional explanation shown beside this entry in the diagram legend key. */
+        attribute description : String[0..1];
+        /** Optional connector stroke style (`solid`, `dashed`, `dotted`) when colouring connectors. */
+        attribute lineStyle : String[0..1];
     }
 
     part def MemoLegend specializes MemoPart {
@@ -159,7 +163,8 @@ package memo_viewpoints_definitions {
         ref viewpointDefinition : MemoViewpoint[1..*];
         // Optional grouping within each viewpoint, interpreted by Architect.
         attribute group : String;
-        ref subjectElement : MemoPart[*];
+        // What the view is about: a part, or a use case.
+        ref subjectElement : MemoElement[*];
         ref exposesElement : MemoPart[*];
         ref exposesRelationship : MemoRelationship[*];
         part selectionQuery : ViewSelectionQuery[*];
@@ -229,6 +234,41 @@ package memo_viewpoints_definitions {
         attribute :>> diagramKind = MemoDiagramKind::internalBlock;
         attribute :>> viewKind = DiagramViewKind::interconnection;
         attribute :>> presentationKind = PresentationKind::internalDiagram;
+        /**
+         * The part whose inside the diagram details. Every internal block
+         * diagram has exactly one: `ref :>> subjectElement = pump;`. The inner
+         * parts, those opened to show their own inside, and other parts beside
+         * it are what the view exposes. A diagram that exposes one part and
+         * nothing beside it is read as a diagram of that part (CR-ONT-147).
+         */
+        ref part :>> subjectElement : MemoPart[1];
+    }
+
+    /**
+     * A system or part opened level by level: the parts it holds, their ports
+     * and connections, and the way down into each part. The levels follow
+     * containment and `RealizedBy`, so a system leads to the hardware and
+     * software that realize it.
+     *
+     * The view states the part and, when wanted, one structure. The drawing is
+     * worked out from the model each time, so the view exposes nothing else
+     * and keeps no layout. Use `MemoInternalBlockView` for a drawing that is
+     * arranged by hand.
+     */
+    view def MemoNestedSystemView :> MemoDiagramView {
+        @MemoIdentity { :>> label = "Nested System view"; }
+        attribute :>> diagramKind = MemoDiagramKind::internalBlock;
+        attribute :>> viewKind = DiagramViewKind::interconnection;
+        attribute :>> presentationKind = PresentationKind::internalDiagram;
+        /**
+         * The system or part at the top. Every nested system view has exactly
+         * one: `ref :>> subjectElement = pump;`. To start at a part
+         * definition, expose that definition and nothing beside it
+         * (CR-ONT-150).
+         */
+        ref part :>> subjectElement : MemoPart[1];
+        /** The one structure to show. All of them when unstated. */
+        attribute nestedStructure : NestedStructureKind[0..1];
     }
 
     view def MemoContextView :> MemoDiagramView {
@@ -241,6 +281,16 @@ package memo_viewpoints_definitions {
 
     view def MemoBlockDefinitionView :> MemoTreeView {
         @MemoIdentity { :>> label = "Block Definition view"; }
+        /**
+         * The part whose make-up the diagram shows: the root of the tree. Every
+         * block definition diagram has exactly one:
+         * `ref :>> subjectElement = pump;`. The parts below it, at any number
+         * of levels, are what the view exposes. A diagram
+         * that exposes one part and nothing beside it is read as a diagram of
+         * that part (CR-ONT-148). A tree of functions is a
+         * `MemoFunctionalTreeView`.
+         */
+        ref part :>> subjectElement : MemoPart[1];
     }
 
     view def MemoFunctionalTreeView :> MemoTreeView {
@@ -249,6 +299,14 @@ package memo_viewpoints_definitions {
 
     view def MemoPackageView :> MemoTreeView {
         @MemoIdentity { :>> label = "Package view"; }
+    }
+
+    view def MemoContainmentView :> MemoDiagramView {
+        @MemoIdentity { :>> label = "Containment view"; }
+        doc /* Groups components into ComponentContainers via GroupedIn and shows container-level interfaces, distinct from parent-child composition (Composes). */
+        attribute :>> diagramKind = MemoDiagramKind::internalBlock;
+        attribute :>> viewKind = DiagramViewKind::interconnection;
+        attribute :>> presentationKind = PresentationKind::internalDiagram;
     }
 
     view def MemoActionFlowView :> MemoActivityView {
@@ -295,6 +353,28 @@ package memo_viewpoints_definitions {
         @MemoIdentity { :>> label = "State Transition view"; }
         attribute :>> viewKind = DiagramViewKind::statetransition;
         attribute :>> presentationKind = PresentationKind::stateDiagram;
+    }
+
+    /**
+     * One behavior tree: its root at the top, the children of each node from
+     * left to right in the order they are ticked, and the functions its
+     * leaves invoke.
+     *
+     * The view states the tree. The drawing is worked out from the model each
+     * time, so the view exposes nothing else and keeps no layout.
+     */
+    view def MemoBehaviorTreeView :> MemoDiagramView {
+        @MemoIdentity { :>> label = "Behavior Tree view"; }
+        attribute :>> diagramKind = MemoDiagramKind::'tree';
+        attribute :>> viewKind = DiagramViewKind::general;
+        attribute :>> presentationKind = PresentationKind::behaviorTree;
+        /**
+         * The `BehaviorTree` the view draws. Every behavior tree view has
+         * exactly one: `ref :>> subjectElement = pump.recover;`. To draw a
+         * tree definition, expose that definition and nothing beside it
+         * (CR-ONT-151).
+         */
+        ref action :>> subjectElement : MemoAction[1];
     }
 
     view def MemoGridView :> MemoDiagramView {

@@ -136,12 +136,12 @@ test('the manifest template is a complete source project using the public memo i
     assert.match(syside, /"model"/);
     assert.match(syside, /"node_modules\/@memoarchitect\/ontology\/src"/);
     for (const file of [
-      ['assurance', 'requirements.sysml'],
-      ['artifacts', 'catalog.sysml'],
-    ]) assert.match(read('templates', dir, 'model', 'catalog', ...file), /import memo::\*/);
+      ['assurance', 'requirements', 'requirements.sysml'],
+      ['dhf', 'catalog.sysml'],
+    ]) assert.match(read('templates', dir, 'model', 'systems', 'product', ...file), /import memo::\*/);
     // The starter declares a System, so it names the packages it needs: the root import is what `--ontology`
     // swaps for another ontology's, and a System is not part of every ontology's root.
-    const starter = read('templates', dir, 'model', 'catalog', 'architecture', 'system.sysml');
+    const starter = read('templates', dir, 'model', 'systems', 'product', 'arch', 'logical', 'system.sysml');
     assert.match(starter, /import memo_architecture_logical_structure::\*/);
     assert.match(starter, /part def ProductSystem specializes System/);
   }
@@ -158,7 +158,7 @@ test('examples are focused, full models live in their own repositories, and src 
   const expected = [
     'connected-patient-monitor', 'embedded-infusion-pump',
     'functional-logical-physical', 'gastric-bypass-variants', 'infusion-system-ibd', 'ivd-laboratory-system',
-    'manual-surgical-instrument', 'multidimensional-layers', 'nested-architecture-dsm', 'reusable-instrument',
+    'manual-surgical-instrument', 'multidimensional-layers', 'nested-architecture-dsm', 'patient-warmer', 'pulse-oximeter', 'reusable-instrument',
     'ros-mobile-robot', 'software-only-medical-device',
     'surgical-closure-workflow', 'surgical-robot', 'sysml-diagram-samples', 'temperature-alarm',
     'ui-screen-regions',
@@ -170,7 +170,7 @@ test('focused MEMO examples separate their parent package, catalog, and viewpoin
   const focused = [
     'connected-patient-monitor', 'embedded-infusion-pump',
     'functional-logical-physical', 'ivd-laboratory-system', 'manual-surgical-instrument',
-    'multidimensional-layers', 'reusable-instrument', 'ros-mobile-robot',
+    'multidimensional-layers', 'patient-warmer', 'reusable-instrument', 'ros-mobile-robot',
     'software-only-medical-device', 'surgical-closure-workflow', 'surgical-robot',
     'temperature-alarm', 'ui-screen-regions',
   ];
@@ -422,6 +422,11 @@ test('the anatomy extension ships a whole, attributed FMA index and no anatomy c
   const names = Object.values(index.classes).map(([name]) => name);
   assert.equal(new Set(names).size, names.length, 'class names are unique');
 
+  // What MEMO adds is in the index, told apart from FMA's by its id, and names nothing FMA already does.
+  const additions = JSON.parse(read('extensions', 'anatomy', 'data', 'additions.json')).classes;
+  assert.deepEqual(Object.keys(index.classes).filter((id) => !id.startsWith('fma')).sort(), Object.keys(additions).sort());
+  assert.match(index.source.modification, /MEMO's addition, not FMA's/);
+
   // Every relation the index uses has its feature on AnatomyEntity.
   const vocabulary = read('extensions', 'anatomy', 'src', 'vocabulary', 'memo_extension_anatomy_vocabulary.sysml');
   assert.match(vocabulary, /CC BY 4\.0/);
@@ -448,8 +453,9 @@ test('every extension carries an identity-only descriptor and its facade package
   }
   // The clinical extension is the worked example of specializing the base.
   const clinical = read('extensions', 'clinical', 'src', 'procedures', 'memo_clinical_procedures.sysml');
-  assert.match(clinical, /part def ClinicalProcedureWorkflow specializes ClinicalWorkflow/);
-  assert.doesNotMatch(clinical, /\b(?:ClinicalProcedure|ClinicalTechnique|ProcedureVariant|InstrumentSet)\b/);
+  assert.match(clinical, /use case def ClinicalProcedure :> ClinicalUseCase/);
+  // A procedure has a workflow and is not one, and a choice in it is a native variation, not a type.
+  assert.doesNotMatch(clinical, /\b(?:ClinicalProcedureWorkflow|ClinicalTechnique|ProcedureOption|ProcedureVariant|InstrumentSet)\b/);
   assert.equal(existsSync(join(root, 'extensions', 'medical-products')), false);
 });
 
@@ -485,7 +491,7 @@ test('an extension facade publicly imports every package it ships, and the exten
   // A project never retypes an extension's package names, and an example that
   // uses an extension's definitions brings the extension in: its entrypoint
   // publicly imports the facade, or one whose facade imports it.
-  // surgical-closure-workflow used ClinicalProcedureWorkflow with no selection
+  // surgical-closure-workflow used the clinical extension with no selection
   // for it, and nothing said so.
   const dependsOn = new Map(extensionDirs().map((dir) => [dir, facadeImports(dir).public
     .map((pkg) => pkg.match(/^memo_extension_([a-z]+)$/)?.[1]).filter((other) => other && other !== dir)]));
@@ -681,13 +687,15 @@ test('npm pack includes all content and no JavaScript', () => {
     'memo.manifest.yaml',
     'ontology/memo.package.yaml',
     'methodologies/default/memo.package.yaml',
+    'templates/default/CODEOWNERS',
     'templates/default/memo.package.yaml',
     'templates/default/package.json',
     'templates/default/syside.toml',
+    'templates/default/model/README.md',
     'templates/default/model/methodology/project.sysml',
-    'templates/default/model/catalog/architecture/system.sysml',
-    'templates/default/model/catalog/assurance/requirements.sysml',
-    'templates/default/model/catalog/artifacts/catalog.sysml',
+    'templates/default/model/systems/product/arch/logical/system.sysml',
+    'templates/default/model/systems/product/assurance/requirements/requirements.sysml',
+    'templates/default/model/systems/product/dhf/catalog.sysml',
     'examples/surgical-robot/model/methodology/project.sysml',
     'examples/sysml-diagram-samples/README.md',
     'src/memo_namespaces.sysml',

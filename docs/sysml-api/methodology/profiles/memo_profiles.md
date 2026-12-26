@@ -77,7 +77,7 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
         private import memo_core_common::*;
         part mdCoreLibrary : MethodologyLibrary {
             @MemoIdentity { :>> providedId = "METHLIB-001"; :>> label = "MedicalDeviceMethodologyLibrary"; }
-            attribute :>> version = "0.30.2";
+            attribute :>> version = "1.0.0";
             attribute :>> domain = "medical device modeling";
             doc /* Methodology layer for selecting, restricting, sequencing, tailoring, and lightly extending use of the medical-device ontology. */
         }
@@ -98,7 +98,7 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
         // second scope authority.
         part mdDefaultDefinition : MethodologyDefinition {
             @MemoIdentity { :>> providedId = "METH-MD-DEFAULT"; :>> label = "MedicalDeviceDefault"; }
-            attribute :>> version = "0.30.2";
+            attribute :>> version = "1.0.0";
             attribute :>> domain = "medical device modeling";
             doc /* MEMO default medical-device methodology. Selects every layer, discipline, standard, artifact kind, and viewpoint the resolved ontology and extension packages provide. */
             attribute :>> scopeMode = ScopeModeKind::allAvailable;
@@ -149,17 +149,17 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
             ref :>> layerViewpoints = (vpSystemContext, contextViewpoint);
         }
         part taskClinicalWork : MethodWorkTask {
-            @MemoIdentity { :>> label = "Clinical"; }
+            @MemoIdentity { :>> label = "Clinical Procedures"; }
             attribute :>> taskKind = MethodTaskKind::decomposition;
             attribute :>> primary = true;
             attribute :>> taskLevel = "clinical";
             attribute :>> taskSubjectKind = "ClinicalUseCase";
             attribute :>> taskWorkflowKind = "ClinicalWorkflow";
-            attribute :>> taskScenarioKind = "OperativeScenario";
-            attribute :>> taskStepKind = "OperativeAction";
+            attribute :>> taskScenarioKind = "ClinicalScenario";
+            attribute :>> taskStepKind = "ClinicalStep";
             attribute :>> taskRelationshipKind = "realizesUseCase";
-            attribute :>> objectiveDescription = "Describe clinical goals and the workflows, scenarios and steps that achieve them, independently of a product.";
-            attribute :>> reviewDescription = "Review each goal, its workflows, nominal and alternate paths, and the steps in each path.";
+            attribute :>> objectiveDescription = "Describe the clinical procedures: their use cases and the workflows, scenarios and steps that carry them out, independently of a product.";
+            attribute :>> reviewDescription = "Review each use case, its workflows, nominal and alternate paths, and the steps in each path.";
             ref :>> taskViewpoint = vpScenario;
         }
         part taskOperationalWork : MethodWorkTask {
@@ -172,14 +172,14 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
             attribute :>> taskScenarioKind = "OperativeScenario";
             attribute :>> taskStepKind = "OperativeAction";
             attribute :>> taskRelationshipKind = "realizesUseCase";
-            attribute :>> objectiveDescription = "Describe how the work is done with this system: its goals, workflows, scenarios and activities. Each activity realizes a clinical step and is realized by functions.";
-            attribute :>> reviewDescription = "Review each goal, its workflows, nominal and alternate paths, and the steps in each path.";
+            attribute :>> objectiveDescription = "Describe how the work is done with this system: its use cases, workflows, scenarios and activities. Each workflow refines a clinical step, and its steps are carried out by functions.";
+            attribute :>> reviewDescription = "Review each use case, its workflows, nominal and alternate paths, and the steps in each path.";
             ref :>> taskViewpoint = vpScenario;
         }
         part layerOperational : MethodLayer {
             attribute :>> workbench = "operational";
             ref :>> workTasks = (taskClinicalWork, taskOperationalWork);
-            attribute :>> elementKinds = ("OperativeAction", "TaskDifficultyAssessment", "OperationalParticipant", "User", "MemoActor", "ArchitectureDescription", "ModelKind", "CorrespondenceRule", "UseContext", "UseEnvironment", "OperativeScenario", "IntendedUse", "OperationalEntity", "OperationalCapability", "UseCase", "ClinicalUseCase", "OperationalUseCase", "Workflow", "ClinicalWorkflow", "OperationalWorkflow", "WorkflowResource");
+            attribute :>> elementKinds = ("ScenarioStep", "ClinicalStep", "OperativeAction", "TaskDifficultyAssessment", "OperationalParticipant", "User", "MemoActor", "ArchitectureDescription", "ModelKind", "CorrespondenceRule", "UseContext", "UseEnvironment", "Scenario", "ClinicalScenario", "OperativeScenario", "IntendedUse", "OperationalEntity", "OperationalCapability", "UseCase", "ClinicalUseCase", "OperationalUseCase", "Workflow", "ClinicalWorkflow", "OperationalWorkflow", "WorkflowResource");
             @MemoIdentity { :>> providedId = "ROW-ARC-1"; :>> label = "Operational"; }
             doc /* What users need to accomplish. */
             attribute :>> axis = MethodAxisKind::architecture;
@@ -222,16 +222,16 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
         part layerFunctional : MethodLayer {
             attribute :>> workbench = "functional";
             ref :>> workTasks = (taskFunctionalTree, taskFunctionalFlows, taskFunctionRealization);
-            attribute :>> elementKinds = ("StateMachine", "ModeConfiguration", "BehaviorProperty", "Contract", "TimingConstraint", "MemoFunction", "SystemFunction", "ComponentFunction", "FunctionalExchange", "FunctionalTransfer", "FunctionalFlow");
+            attribute :>> elementKinds = ("BehaviorProperty", "Contract", "TimingConstraint", "MemoFunction", "SystemFunction", "ComponentFunction", "FunctionalExchange", "FunctionalTransfer", "FunctionalFlow", "FunctionalScenario", "FunctionalStep");
             @MemoIdentity { :>> providedId = "ROW-ARC-2"; :>> label = "Functional"; }
             doc /* What the system has to accomplish. */
             attribute :>> axis = MethodAxisKind::architecture;
             attribute :>> stages = (WorkflowStageKind::functional);
-            ref :>> layerViewpoints = (vpFunctionalArchitecture, vpFunctionalFlow, vpStateMode, functionalViewpoint);
+            ref :>> layerViewpoints = (vpFunctionalArchitecture, vpFunctionalFlow, functionalViewpoint);
         }
         part layerLogical : MethodLayer {
             attribute :>> workbench = "architecture";
-            attribute :>> elementKinds = ("DesignDecision", "ComponentFunction", "SystemOfSystems", "System", "VirtualSystem", "Subsystem", "LogicalComponent", "Layer", "LogicalPort", "LogicalInterface", "LogicalExchangeItem", "LogicalExchange", "LogicalTransfer", "IsolationBoundary", "FaultContainmentRegion");
+            attribute :>> elementKinds = ("DesignDecision", "ComponentFunction", "StateMachine", "ModeConfiguration", "BehaviorTree", "BehaviorTreeNode", "BehaviorTreeControlNode", "BehaviorTreeDecoratorNode", "BehaviorTreeActionNode", "BehaviorTreeConditionNode", "BehaviorTreeSubTree", "SystemOfSystems", "System", "VirtualSystem", "Subsystem", "LogicalComponent", "ComponentContainer", "Layer", "LogicalPort", "LogicalInterface", "LogicalExchangeItem", "LogicalExchange", "LogicalTransfer", "IsolationBoundary", "FaultContainmentRegion");
             @MemoIdentity { :>> providedId = "ROW-ARC-3"; :>> label = "Logical"; }
             doc /* How the system will work. */
             attribute :>> axis = MethodAxisKind::architecture;
@@ -241,7 +241,7 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
         part layerImplementation : MethodLayer {
             attribute :>> workbench = "architecture";
             attribute :>> treeKinds = ("PhysicalElement", "SoftwareElement");
-            attribute :>> elementKinds = ("PhysicalElement", "PhysicalAssembly", "PhysicalSubassembly", "HardwareAssembly", "PhysicalComponent", "HardwareComponent", "AcousticComponent", "ThermalComponent", "ElectricalComponent", "ElectronicComponent", "PowerSupply", "Battery", "Cable", "PhysicalConnectorPart", "NetworkMedium", "NetworkInterface", "FluidicComponent", "PneumaticComponent", "MechanicalPart", "Enclosure", "OpticalComponent", "Sensor", "Actuator", "PhysicalPort", "PhysicalInterface", "PhysicalFlow", "PhysicalTransfer", "SoftwareComponent", "SoftwareProcess", "SoftwareThread", "FirmwareComponent", "CloudService", "CloudDataStore", "OTSSoftwareComponent", "SoftwareElement", "SoftwareSystem", "SoftwareModule", "SoftwareSubprogram", "Algorithm", "DataModel", "ConfigurationArtifact", "DataItem", "SOUPSoftwareModule", "OTSSoftwareModule", "SBOMEntry", "SoftwareBillOfMaterials", "SoftwareInterface", "InterfaceItem", "DataInterface", "SoftwarePort", "SoftwareDataPort", "SoftwareEventPort", "SoftwareEventDataPort", "ComponentExchange", "UserInterface", "UIElement", "OperatorInterfaceElement", "ScreenCapture", "UIState", "UIEvent", "UIAction", "InteractionFlow");
+            attribute :>> elementKinds = ("PhysicalElement", "HardwareSystem", "HardwareSubsystem", "PhysicalAssembly", "PhysicalSubassembly", "HardwareAssembly", "PhysicalComponent", "HardwareComponent", "AcousticComponent", "ThermalComponent", "ElectricalComponent", "ElectronicComponent", "PowerSupply", "Battery", "Cable", "ConnectorPin", "PhysicalConnectorPart", "NetworkMedium", "NetworkInterface", "FluidicComponent", "PneumaticComponent", "MechanicalPart", "Enclosure", "ManufacturingFixture", "ManufacturingTooling", "OpticalComponent", "Sensor", "Actuator", "PhysicalPort", "AnalogPort", "VoltageSignalPort", "CurrentLoopPort", "AnalogAudioPort", "VgaPort", "DigitalPort", "SerialPort", "UartPort", "Rs232Port", "Rs485Port", "SpiPort", "SpiControllerPort", "SpiPeripheralPort", "I2cPort", "I2cControllerPort", "I2cTargetPort", "CanPort", "CanFdPort", "UsbPort", "Usb2Port", "Usb3Port", "Usb3Gen1Port", "Usb3Gen2Port", "Usb3Gen2x2Port", "Usb4Port", "EthernetPort", "Ethernet100BaseTxPort", "Ethernet1000BaseTPort", "Ethernet10GBaseTPort", "EtherCatPort", "ProfinetPort", "EtherNetIpPort", "VideoPort", "HdmiPort", "DisplayPortPort", "DviPort", "MipiDsiPort", "WirelessPort", "WifiPort", "BluetoothPort", "NfcPort", "DiscretePort", "PulsePort", "PowerPort", "MainsPowerPort", "DcSupplyPort", "PhysicalInterface", "PhysicalFlow", "PhysicalTransfer", "SoftwareComponent", "SoftwareProcess", "SoftwareThread", "FirmwareComponent", "CloudService", "CloudDataStore", "OTSSoftwareComponent", "SoftwareElement", "SoftwareSystem", "SoftwareSubsystem", "SoftwareModule", "SoftwareSubprogram", "Algorithm", "DataModel", "ConfigurationArtifact", "DataItem", "SOUPSoftwareModule", "OTSSoftwareModule", "APICall", "SBOMEntry", "SoftwareBillOfMaterials", "SoftwareInterface", "InterfaceItem", "DataInterface", "SoftwarePort", "SoftwareDataPort", "SoftwareEventPort", "SoftwareEventDataPort", "ComponentExchange", "UserInterface", "UIElement", "OperatorInterfaceElement", "ScreenCapture", "UIAction", "InteractionFlow");
             @MemoIdentity { :>> providedId = "ROW-ARC-4"; :>> label = "Implementation"; }
             doc /* How it is built. */
             attribute :>> axis = MethodAxisKind::architecture;
@@ -249,13 +249,13 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
             ref :>> layerViewpoints = (vpSoftwareComponents, vpHardwareArchitecture, vpUILayout, softwareViewpoint);
         }
         part layerRealization : MethodLayer {
-            attribute :>> elementKinds = ("SoftwareDeploymentUnit", "ContainerImage", "RuntimeEnvironment", "OperatingSystem", "OperatingSystemKernel", "RTOSPartition", "Hypervisor", "ContainerRuntime", "Container", "FlowSpecification", "EndToEndFlow", "ProcessingNode", "MemoryDevice");
+            attribute :>> elementKinds = ("SoftwareDeploymentUnit", "ContainerImage", "BuildStep", "RuntimeEnvironment", "OperatingSystem", "OperatingSystemKernel", "RTOSPartition", "Hypervisor", "ContainerRuntime", "Container", "FlowSpecification", "EndToEndFlow", "ProcessingNode", "MemoryDevice");
             @MemoIdentity { :>> providedId = "ROW-ARC-5"; :>> label = "Realization"; }
             doc /* How it is assembled and deployed. */
             attribute :>> axis = MethodAxisKind::architecture;
             attribute :>> stages = (WorkflowStageKind::realization);
             attribute :>> workbench = "architecture";
-            attribute :>> placedBy = ("hostedBy", "deploysTo", "buildsInto", "deployedOn");
+            attribute :>> placedBy = ("deployedOn", "packagedIn", "runsOn");
             ref :>> layerViewpoints = (vpPhysicalArchitecture, vpNetworkDeployment, physicalViewpoint);
         }
         part disciplineRequirements : MethodLayer {
@@ -280,7 +280,7 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
             attribute :>> importable = true;
         }
         part disciplineCybersecurity : MethodLayer {
-            attribute :>> elementKinds = ("CybersecurityAsset", "AttackSurface", "Threat", "Vulnerability", "CyberHazard", "CyberRisk", "CyberMitigation", "SecurityRequirement", "TrustBoundary", "ThreatActor", "AttackTechnique", "SecurityProperty", "CybersecurityAssumption", "AttackPath", "SecurityAssessmentCase", "SecurityFinding", "SecurityAssessmentReport", "PostmarketProcess", "CyberRiskAssessment");
+            attribute :>> elementKinds = ("SecurityAssessmentScope", "CybersecurityAsset", "StoredInformation", "AttackSurface", "AttackSurfaceExclusion", "Threat", "Vulnerability", "CyberHazard", "CyberRisk", "CyberMitigation", "SecurityRequirement", "TrustBoundary", "ThreatActor", "AttackTechnique", "SecurityProperty", "CybersecurityAssumption", "AttackPath", "SecurityAssessmentCase", "SecurityFinding", "SecurityAssessmentReport", "PostmarketProcess", "CyberRiskAssessment", "VulnerabilityAssessment");
             @MemoIdentity { :>> providedId = "ROW-ASR-3"; :>> label = "Cybersecurity"; }
             doc /* What can be attacked, and how it is mitigated. */
             attribute :>> axis = MethodAxisKind::assurance;
@@ -299,7 +299,7 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
             attribute :>> linkDescription = "use errors in Operational tasks · screens in Implementation";
         }
         part disciplineVerification : MethodLayer {
-            attribute :>> elementKinds = ("ClinicalEvaluation", "TestStep", "VerificationCase", "TestRun", "ValidationCase");
+            attribute :>> elementKinds = ("TestWorkflow", "TestScenario", "TestStep", "VerificationCase", "ValidationCase", "TestRun", "ClinicalEvaluation");
             @MemoIdentity { :>> providedId = "ROW-ASR-5"; :>> label = "Verification and validation"; }
             doc /* How we know it works, and the evidence. */
             attribute :>> axis = MethodAxisKind::assurance;
@@ -338,13 +338,13 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
         }
 
         action stepSosUseCases : MethodologyWorkflowStep {
-            @MemoIdentity { :>> providedId = "STEP-SOS-03"; :>> label = "State the clinical goals"; }
+            @MemoIdentity { :>> providedId = "STEP-SOS-03"; :>> label = "State the clinical use cases"; }
             attribute :>> stage = WorkflowStageKind::operational;
             attribute :>> level = MethodLevelKind::systemOfSystems;
             ref :>> role = systemArchitect;
             ref :>> guideViewpoint = vpUseCase;
             attribute :>> outputKinds = ("UseCase");
-            attribute :>> objectiveDescription = "State the clinical indications and procedures the systems serve together, each as one goal.";
+            attribute :>> objectiveDescription = "State the clinical indications and procedures the systems serve together, each as one use case.";
             attribute :>> entryCriteria = "Nothing: start here if you know the procedures.";
             attribute :>> exitCriteria = "Each clinical procedure is a use case.";
         }
@@ -357,7 +357,7 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
             ref :>> guideViewpoint = vpClinicalWorkflow;
             attribute :>> outputKinds = ("Workflow");
             attribute :>> objectiveDescription = "For each procedure, say who takes part, where, with what, and what they need.";
-            attribute :>> entryCriteria = "A clinical goal helps; a workflow may come first.";
+            attribute :>> entryCriteria = "A clinical use case helps; a workflow may come first.";
             attribute :>> exitCriteria = "Each clinical procedure has a workflow.";
         }
 
@@ -433,7 +433,7 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
             ref :>> role = systemArchitect;
             ref :>> guideViewpoint = vpUseCase;
             attribute :>> outputKinds = ("UseCase");
-            attribute :>> objectiveDescription = "State each use of the system as one goal. Group goals by including smaller ones; a goal is never a step.";
+            attribute :>> objectiveDescription = "State each use of the system as one use case. Group use cases by including smaller ones; a use case is never a step.";
             attribute :>> entryCriteria = "Nothing: start here.";
             attribute :>> exitCriteria = "Each use of the system is a use case.";
         }
@@ -492,7 +492,7 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
             attribute :>> level = MethodLevelKind::system;
             ref :>> role = systemArchitect;
             ref :>> guideViewpoint = vpFunctionalFlow;
-            attribute :>> objectiveDescription = "A functional chain is the end-to-end path one goal needs; it sets the latency and safety budget.";
+            attribute :>> objectiveDescription = "A functional chain is the end-to-end path one use case needs; it sets the latency and safety budget.";
             attribute :>> entryCriteria = "Functions exist.";
             attribute :>> exitCriteria = "Each function is in a chain.";
         }
@@ -621,7 +621,7 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
             attribute :>> entryCriteria = "Software and hardware help.";
             attribute :>> exitCriteria = "Each deployment unit is placed.";
         }
-        // What deploys, builds into and hosts (CR-ONT-113, 114, 115) is this step's work, so Realization lists those rules.
+        // What deploys on, packages in and runs on (CR-ONT-113, 114, 115) is this step's work, so Realization lists those rules.
         #DoneWhen dependency from stepSysDeployment to memo_rules_ontology::DeploymentUnitDeployedRule;
         #LinkedWhen dependency from stepSysDeployment to memo_rules_ontology::SoftwareModuleBuiltRule, memo_rules_ontology::ExecutionPlatformPlacedRule;
 
@@ -752,7 +752,7 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
             attribute :>> entryCriteria = "Assets help.";
             attribute :>> exitCriteria = "Each asset has its threats.";
         }
-        #DoneWhen dependency from stepSysSecurity to memo_rules_closure::AssetThreatLinkRule;
+        #DoneWhen dependency from stepSysSecurity to memo_rules_closure::AssetThreatLinkRule, memo_rules_closure::VulnerabilityAssessedRule, memo_rules_closure::VulnerabilityDecisionReasonRule;
 
         action stepSysThreatMitigation : MethodologyWorkflowStep {
             @MemoIdentity { :>> providedId = "STEP-SYS-28"; :>> label = "Mitigate the threats"; }
@@ -955,7 +955,7 @@ Public namespace: `memo::methodology::profiles`. Declared packages: `memo_method
             attribute :>> groupLabel = "Verification & Validation";
             attribute :>> templateId = "21cfr820/vv-plan";
             attribute :>> viewKind = "VV";
-            attribute :>> regulatoryReference = "21 CFR 820.30";
+            attribute :>> regulatoryReference = "21 CFR 820.10(c)";
             attribute :>> lifecycleStage = WorkflowStageKind::verificationStage;
             attribute :>> required = true;
         }

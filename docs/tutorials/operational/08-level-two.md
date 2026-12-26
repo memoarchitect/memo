@@ -39,14 +39,17 @@ part wfSpotCheckOximeter : OperationalWorkflow {
     @MemoIdentity { :>> providedId = "WF-2"; :>> label = "Spot-check with the oximeter"; }
     action scNominal : OperativeScenario {
         @MemoIdentity { :>> label = "Reading obtained first time, with the oximeter"; }
-        action attach : AttachProbe {
+        action attach : OperativeAction {
+            @MemoIdentity { :>> label = "Attach the probe"; }
             attribute :>> expectedDuration = 10 [s];
         }
-        action read : ReadSaturation {
+        action read : OperativeAction {
+            @MemoIdentity { :>> label = "Read the saturation"; }
             attribute :>> expectedDuration = 15 [s];
             perform fnMeasureSpO2;
         }
-        action record : RecordReading {
+        action record : OperativeAction {
+            @MemoIdentity { :>> label = "Record the reading"; }
             attribute :>> expectedDuration = 20 [s];
         }
         first attach then read;
@@ -104,7 +107,7 @@ use case ucSpotCheckWithOximeter : OperationalUseCase {
 ```
 
 - **Notation.** A use case usage, as in lesson 2.
-- **What it says.** The same goal, pursued with the oximeter.
+- **What it says.** The same use case, pursued with the oximeter.
 - **Why.** `OperationalUseCase` is level 2. It names a product, so it may carry numbers.
 
 ```sysml
@@ -166,7 +169,8 @@ action scNominal : OperativeScenario {
 - **What it says.** The nominal path, with the oximeter.
 
 ```sysml
-action attach : AttachProbe {
+action attach : OperativeAction {
+    @MemoIdentity { :>> label = "Attach the probe"; }
     attribute :>> expectedDuration = 10 [s];
 }
 ```
@@ -176,7 +180,8 @@ action attach : AttachProbe {
 - **Why.** A number is allowed here because it belongs to one product. It is a quantity, not a text, so it can be added up into the workflow's duration.
 
 ```sysml
-action read : ReadSaturation {
+action read : OperativeAction {
+    @MemoIdentity { :>> label = "Read the saturation"; }
     attribute :>> expectedDuration = 15 [s];
 ```
 
@@ -198,7 +203,8 @@ perform fnMeasureSpO2;
 - **Notation.** Closes `read`.
 
 ```sysml
-action record : RecordReading {
+action record : OperativeAction {
+    @MemoIdentity { :>> label = "Record the reading"; }
     attribute :>> expectedDuration = 20 [s];
 }
 ```
@@ -275,7 +281,7 @@ package pulse_oximeter_use {
     use case ucCheckOxygenation : ClinicalUseCase {
         @MemoIdentity { :>> providedId = "UC-1"; :>> label = "Check a patient's oxygenation"; }
         attribute :>> useCaseKind = UseCaseKind::care;
-        attribute :>> goalStatement = "Know whether the patient is adequately oxygenated.";
+        attribute :>> useCaseStatement = "Know whether the patient is adequately oxygenated.";
         attribute :>> trigger = "routine observation round, or the patient looks unwell";
         attribute :>> successOutcome = "a trustworthy saturation value is recorded";
         attribute :>> failureOutcome = "no reliable value, so the clinician escalates";
@@ -285,30 +291,30 @@ package pulse_oximeter_use {
     }
     connection : Motivates connect needTrustworthyReading to ucCheckOxygenation;
 
-    action def AttachProbe specializes OperativeAction {
+    action def AttachProbe specializes ClinicalStep {
         @MemoIdentity { :>> label = "Attach the probe"; }
         doc /* Place the probe on a finger with good perfusion. */
     }
-    action def ReadSaturation specializes OperativeAction {
+    action def ReadSaturation specializes ClinicalStep {
         @MemoIdentity { :>> label = "Read the saturation"; }
         doc /* Wait for a stable value and read it. */
     }
-    action def RecordReading specializes OperativeAction {
+    action def RecordReading specializes ClinicalStep {
         @MemoIdentity { :>> label = "Record the reading"; }
     }
-    action def RepositionProbe specializes OperativeAction {
+    action def RepositionProbe specializes ClinicalStep {
         @MemoIdentity { :>> label = "Reposition the probe"; }
         doc /* Move the probe to another finger, warm the hand if it is cold. */
     }
 
     part wfSpotCheck : ClinicalWorkflow {
         @MemoIdentity { :>> providedId = "WF-1"; :>> label = "Spot-check oxygenation"; }
+        attribute :>> preCondition = "patient at rest, probe at hand";
+        attribute :>> postCondition = "saturation recorded";
         ref :>> useContext = generalWard;
 
-        action scNominal : OperativeScenario {
+        action scNominal : ClinicalScenario {
             @MemoIdentity { :>> providedId = "SC-1"; :>> label = "Reading obtained first time"; }
-            attribute :>> preCondition = "patient at rest, probe at hand";
-            attribute :>> postCondition = "saturation recorded";
             action attach : AttachProbe;
             action read : ReadSaturation;
             action record : RecordReading;
@@ -316,7 +322,7 @@ package pulse_oximeter_use {
             first read then record;
         }
 
-        action scPoorSignal : OperativeScenario {
+        action scPoorSignal : ClinicalScenario {
             @MemoIdentity { :>> providedId = "SC-2"; :>> label = "Poor signal, probe repositioned"; }
             attribute :>> scenarioKind = ScenarioKind::alternate;
             attribute :>> trigger = "the oximeter shows poor signal";
@@ -346,14 +352,17 @@ package pulse_oximeter_use {
         @MemoIdentity { :>> providedId = "WF-2"; :>> label = "Spot-check with the oximeter"; }
         action scNominal : OperativeScenario {
             @MemoIdentity { :>> label = "Reading obtained first time, with the oximeter"; }
-            action attach : AttachProbe {
+            action attach : OperativeAction {
+                @MemoIdentity { :>> label = "Attach the probe"; }
                 attribute :>> expectedDuration = 10 [s];
             }
-            action read : ReadSaturation {
+            action read : OperativeAction {
+                @MemoIdentity { :>> label = "Read the saturation"; }
                 attribute :>> expectedDuration = 15 [s];
                 perform fnMeasureSpO2;
             }
-            action record : RecordReading {
+            action record : OperativeAction {
+                @MemoIdentity { :>> label = "Record the reading"; }
                 attribute :>> expectedDuration = 20 [s];
             }
             first attach then read;

@@ -9,6 +9,8 @@ Requirements · [Read the guide](../../../../ontology/requirements.md)
 
 - [`NeedKind`](#needkind)
 - [`Need`](#need)
+- [`ArisesIn`](#arisesin)
+- [`ArisesInMetadata`](#arisesinmetadata)
 - [`HeldBy`](#heldby)
 - [`HeldByMetadata`](#heldbymetadata)
 
@@ -71,7 +73,7 @@ requirement def Need specializes MemoNeed
 | `jurisdiction` | attribute | `String` | `1` | — | [`Need`](memo_needs.md#need) |
 | `regulationReference` | attribute | `String` | `1` | — | [`Need`](memo_needs.md#need) |
 | `useContext` | ref | [`UseContext`](../../../architecture/operational/context/use_context/memo_use_context.md#usecontext) | `0..1` | — | [`Need`](memo_needs.md#need) |
-| `workflow` | ref | [`Workflow`](../../../architecture/operational/workflows/memo_workflows.md#workflow) | `0..1` | — | [`Need`](memo_needs.md#need) |
+| `arisesIn` | ref | [`MemoElement`](../../../core/common/memo_common.md#memoelement) | `0..*` | — | [`Need`](memo_needs.md#need) |
 | `metByCurrentPractice` | attribute | `Boolean` | `0..1` | — | [`Need`](memo_needs.md#need) |
 | `sourceFolder` | attribute | `String` | `1` | — | [`Need`](memo_needs.md#need) |
 
@@ -84,6 +86,71 @@ requirement def Need specializes MemoNeed
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
     | `needSource` | attribute | `String` | `1` | — | [`MemoNeed`](../../../core/common/memo_common.md#memoneed) |
     | `priority` | attribute | `String` | `1` | — | [`MemoNeed`](../../../core/common/memo_common.md#memoneed) |
+
+
+
+## ArisesIn
+
+Typed relationship from `Need` to `MemoElement`.
+
+
+
+```sysml
+connection def ArisesIn :> MemoRelationship
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `connection def` |
+| Abstract | No |
+| Specializes | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `isTrace` | attribute | `Boolean` | `1` | `true` | [`ArisesIn`](memo_needs.md#arisesin) |
+| `statedBy` | attribute | `String` | `1` | `"arisesIn"` | [`ArisesIn`](memo_needs.md#arisesin) |
+| `arisingNeed` | end | [`Need`](memo_needs.md#need) | `1` | — | [`ArisesIn`](memo_needs.md#arisesin) |
+| `work` | end | [`MemoElement`](../../../core/common/memo_common.md#memoelement) | `1` | — | [`ArisesIn`](memo_needs.md#arisesin) |
+
+### Inherited MEMO features
+
+??? info "Show 7 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+## ArisesInMetadata
+
+Arises in metadata definition specializing `SemanticMetadata`.
+
+
+
+```sysml
+metadata def <arisesIn> ArisesInMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+
+
+
+
 
 
 
@@ -114,7 +181,7 @@ connection def HeldBy :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -126,6 +193,7 @@ connection def HeldBy :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -168,7 +236,6 @@ Public namespace: `memo::assurance::requirements::needs`. Declared packages: `me
     | private | `memo_core_relationships::*` |
     | private | `memo_architecture_operational_context_actors::*` |
     | private | `memo_architecture_operational_context_use_context::*` |
-    | private | `memo_architecture_operational_workflows::*` |
 
 ??? code "assurance/requirements/needs/memo_needs.sysml"
 
@@ -189,7 +256,6 @@ Public namespace: `memo::assurance::requirements::needs`. Declared packages: `me
         // elements. Assurance may depend on architecture; the reverse may not.
         private import memo_architecture_operational_context_actors::*;
         private import memo_architecture_operational_context_use_context::*;
-        private import memo_architecture_operational_workflows::*;
 
         // The kind of need. Was a subclass branch (StakeholderNeed / UserNeed /
         // ClinicalUserNeed / PatientUserNeed / BusinessNeed / ServiceNeed /
@@ -226,15 +292,30 @@ Public namespace: `memo::assurance::requirements::needs`. Declared packages: `me
             // carries the care setting, environment and jurisdiction that an
             // `operationalContextReference` string could only describe.
             ref useContext : UseContext[0..1];
-            // The body of work the need arises in: its workflow, the analysis of
-            // that work (IEC 62366-1 5.1). The need points at the workflow, never
-            // the reverse, so a workflow's needs are found upstream of it.
-            ref workflow : Workflow[0..1];
+            // Where in the work the need arises: the step when it is about one step,
+            // the scenario or the workflow (IEC 62366-1 5.1) when it is about the
+            // whole of it. The need points at the work, never the reverse, so the
+            // needs of a step or a workflow are found upstream of it.
+            ref arisesIn : MemoElement[0..*];
             // Whether current practice meets the need. False is an unmet need, the
             // gap a device is for; unset is not yet assessed.
             attribute metByCurrentPractice : Boolean[0..1];
             // design-control need (ISO 13485 design input)
             attribute sourceFolder : String;
+        }
+
+        connection def ArisesIn :> MemoRelationship {
+            @MemoIdentity { :>> label = "Arises in"; }
+            attribute :>> isTrace = true;
+            attribute :>> statedBy = "arisesIn";
+            end arisingNeed : Need :>> source;
+            end work : MemoElement :>> target;
+        }
+        abstract connection arisesInLinks : ArisesIn[*];
+        metadata def <arisesIn> ArisesInMetadata :> SemanticMetadata {
+            :> annotatedElement : SysML::ConnectionDefinition;
+            :> annotatedElement : SysML::ConnectionUsage;
+            :>> baseType = arisesInLinks meta SysML::Usage;
         }
 
         // Whose need this is. The holder is a modelled participant — a User, with

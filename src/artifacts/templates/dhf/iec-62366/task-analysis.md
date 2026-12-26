@@ -3,7 +3,7 @@ id: task-analysis
 title: Task Analysis
 category: Verification & Validation
 standard: IEC 62366-1:2015+AMD1:2020
-clauses: ["5.4"]
+clauses: ["5.2", "5.3", "5.4"]
 required_for: ["CE", "MDR"]
 ---
 
@@ -13,40 +13,62 @@ required_for: ["CE", "MDR"]
 
 ---
 
-## 1. Purpose
+## 1. Purpose and Document Scope
 
-Documents task analysis for **{{project.product}}** per IEC 62366-1:2015+AMD1:2020 §5.4, identifying the tasks users perform — through software user interfaces and through physical interaction with the equipment — and which of them could cause a hazardous situation if performed incorrectly.
+This document lists the tasks that users do with **{{project.product}}**, on screens and on the equipment, and finds the tasks where an error matters most.
+
+### 1.1 What Belongs in This Document
+- Tasks and steps, with what the user sees, decides and does.
+- The part of the device each task acts through.
+- Critical tasks.
+- Known use problems of similar devices.
+
+### 1.2 Explicitly Out of Scope (Where It Lives)
+- **Severity, risk controls and their verification** → *Use-Related Risk Analysis* (`iec-62366/urra`).
+- **Users and environments** → *Intended Use and Indications for Use Specification* (`iec-62366/use-spec`).
+- **Layout and behaviour of the user interface** → *User Interface Specification* (`iec-62366/ui-spec`).
+- **Test results** → *Summative Usability Evaluation Report* (`iec-62366/summative-eval`).
+
+> **Regulatory basis:** IEC 62366-1 §5.2 to §5.4. FDA's guidance *Content of Human Factors Information in Medical Device Marketing Submissions* (May 2026), section V, asks for known use problems (section 4 of its report) and for the critical tasks (section 7).
 
 ---
 
 ## 2. User Tasks
 
-This section is generated from the system model. The table below lists the user tasks and task steps currently defined:
-
 ```memo-query
-kind: [OperativeAction]
+kind: [ClinicalStep, OperativeAction]
 display: table
-columns: name, layer, doc
+columns: name, taskGoal, trigger, frequencyOfUse, automated, layer, doc
 sort: name
-empty: "No OperativeAction elements defined."
+empty: "No steps defined."
 ```
 
-### 2.1 Task Boundary — What Each Task Acts Through
-
-A task is cyber-physical when the element it is allocated to is a user interface, an operator interface element, or a port. The set below is derived by traversing `allocatedTo` from the tasks above, so it follows the model rather than the wording of a task name.
+### 2.1 What the User Perceives, Decides and Does
 
 ```memo-query
-kind: [OperativeAction]
+kind: [ClinicalStep, OperativeAction]
+display: table
+columns: name, perceptualCue, feedbackExpected, preCondition, postCondition, expectedDuration, expectedDifficulty
+sort: name
+empty: "No steps defined."
+```
+
+> **Authoring guidance:** For each step ask: what can the user miss, misread, forget or do wrongly? Include steps outside treatment: unpacking, setup, cleaning, alarms, and repair.
+
+### 2.2 What Each Task Acts Through
+
+A task acts through a physical or software interface when it is allocated to one:
+
+```memo-query
+kind: [ClinicalStep, OperativeAction]
 traverse: outgoing allocatedTo
 display: table
 columns: name, kind, layer, doc
 sort: name
-empty: "No tasks are allocated to an interface element. Add AllocatedTo links from the OperativeAction to the UI, operator interface, or port the task acts through."
+empty: "No tasks are allocated to an interface element. Add AllocatedTo links from the step to the UI, operator interface, or port the task acts through."
 ```
 
-### 2.2 Operator-Facing Boundary Elements
-
-The user-facing elements a task can act through, hardware and software alike:
+### 2.3 Operator-Facing Boundary Elements
 
 ```memo-query
 kind: [UserInterface, OperatorInterfaceElement, LogicalInterface, PhysicalInterface, MemoPort, PhysicalPort]
@@ -60,35 +82,65 @@ empty: "No user interface or operator interface elements defined."
 
 ## 3. Critical Tasks
 
-A task is critical when incorrect performance can lead to a hazardous situation. The table below is derived by traversing `causes` from the task set — the `useErrorLeadsToHazard` edge of IEC 62366-1 §5.4:
+### 3.1 Harm if a Task Fails
 
 ```memo-query
-kind: [OperativeAction]
+kind: [ClinicalStep, OperativeAction]
+display: table
+columns: name, potentialHarm, severityIfFailed, criticality, doc
+sort: severityIfFailed
+empty: "No steps defined."
+```
+
+### 3.2 Hazardous Situations That Tasks Can Cause
+
+```memo-query
+kind: [ClinicalStep, OperativeAction]
 traverse: outgoing causes
 display: table
 columns: name, kind, layer, doc
 sort: name
-empty: "No hazardous situations linked to user tasks. Add Causes links (causeKind = useErrorLeadsToHazard) from the OperativeAction to HazardousSituation."
+empty: "No hazardous situations linked to user tasks. Add Causes links (causeKind = useErrorLeadsToHazard) from the step to HazardousSituation."
 ```
 
-Complete this section for **{{project.product}}** using the guidance below.
+### 3.3 Critical Task List
 
-_[TODO: Identify which tasks are critical (could lead to hazardous situation if performed incorrectly)]_
-
-| Task | Critical | Hazardous Situation if Error | Mitigation |
+| Task | Harm if done wrong or not done | Severity | Critical? |
 | --- | --- | --- | --- |
-| | | | |
+| _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+
+> **Authoring guidance:** FDA calls a user task critical when doing it wrong, or not doing it, would or could cause serious harm to the patient or user. Harm includes compromised medical care. Decide by severity, not by probability, because the probability of a use error is hard to estimate.
 
 ---
 
-## 4. Task Flow Analysis
+## 4. Task Flow
 
-The diagram below is rendered from the corresponding model view and reflects the current state of the model:
+Show the order of the tasks, the decisions, and what the user does in parallel. Use the workflow and scenario diagrams of the model.
 
-{{diagram:task-flow}}
+```memo-query
+kind: [ClinicalScenario, OperativeScenario]
+display: table
+columns: name, kind, layer, doc
+sort: name
+empty: "No scenario defined."
+```
 
-_[TODO: Document sequential and parallel task flows with decision points]_
+---
+
+## 5. Known Use Problems
+
+| Device: earlier model, or similar | Problem | Source | What this design does about it |
+| --- | --- | --- | --- |
+| _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+
+> **Authoring guidance:** Search complaints, FDA's MAUDE database, recalls, field safety notices and literature. If you find none, say so and name the sources.
 
 ---
 
 {{include:shared/snippets/revision-history-table.md}}
+
+{{include:shared/snippets/approval-block.md}}
+
+{{include:shared/snippets/references-section.md}}
+
+{{include:shared/snippets/attributions.md}}

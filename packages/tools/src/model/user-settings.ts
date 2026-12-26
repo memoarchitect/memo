@@ -101,7 +101,7 @@ export function setUserSetting(steps: readonly string[], value: string | undefin
     return file;
 }
 
-/** Set a toolchain leaf (`compiler`, `opensysml.binary`) in the user's settings file. Returns the file. */
+/** Set a toolchain leaf (`compiler`, `sysml-toolkit.wasm`, `syside.python`) in the user's settings file. Returns the file. */
 export function setUserToolchainSetting(path: string, value: string, env: NodeJS.ProcessEnv = process.env): string {
     return setUserSetting(['toolchain', ...path.split('.')], value, env);
 }

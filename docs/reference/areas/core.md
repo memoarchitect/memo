@@ -46,6 +46,8 @@ Use `MemoItem` as the common parent for item definitions. Calculations use nativ
 
 Generated number IDs belong to the identity registry. `uuid` is technical identity and can be pinned when an element must retain identity across a move or rename. Do not confuse these with the label or the externally supplied identifier.
 
+[![The display label and the provided ID belong to the same monitorHousing part.](../../assets/modeling/housing-identity.svg){ .memo-presentation-graphic }](../../assets/modeling/housing-identity.svg)
+
 ```sysml
 package condition_monitor_identity {
     private import memo::*;

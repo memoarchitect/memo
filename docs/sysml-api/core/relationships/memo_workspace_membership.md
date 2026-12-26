@@ -135,6 +135,10 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
         part membershipInLayer : WorkspaceMembershipEntry { attribute :>> relation = "inLayer"; attribute :>> direction = WorkspaceMembershipKind::targetFollowsSource; }
         // Neither: allowed-to-use is a layering contract between peer layers.
         part membershipAllowedToUse : WorkspaceMembershipEntry { attribute :>> relation = "allowedToUse"; attribute :>> direction = WorkspaceMembershipKind::neither; }
+        // Neither: an instrument is shared by the steps that use it, and says nothing about where they are placed.
+        part membershipUses : WorkspaceMembershipEntry { attribute :>> relation = "uses"; attribute :>> direction = WorkspaceMembershipKind::neither; }
+        // Neither: what a step acts on, the patient's anatomy included, is shared by the steps that act on it.
+        part membershipActsOn : WorkspaceMembershipEntry { attribute :>> relation = "actsOn"; attribute :>> direction = WorkspaceMembershipKind::neither; }
         // A difficulty assessment follows its task.
         part membershipAssessesDifficulty : WorkspaceMembershipEntry { attribute :>> relation = "assessesDifficulty"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
         // Neither: a governing rule or standard applies to many elements and is placed by none.
@@ -153,16 +157,16 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
         part membershipMotivates : WorkspaceMembershipEntry { attribute :>> relation = "motivates"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
         // A workflow follows the use case it realizes.
         part membershipRealizesUseCase : WorkspaceMembershipEntry { attribute :>> relation = "realizesUseCase"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
-        // A module follows the deployment unit it is built into.
-        part membershipBuildsInto : WorkspaceMembershipEntry { attribute :>> relation = "buildsInto"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
+        // A module follows the deployment unit it is packaged in.
+        part membershipPackagedIn : WorkspaceMembershipEntry { attribute :>> relation = "packagedIn"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
         // The hardware or software follows the logical component it realizes: the logical component is
         // what a System contains, and what implements it belongs to the same System (logical and
         // implementation are separate structures joined by this allocation, never nested).
         part membershipRealizedBy : WorkspaceMembershipEntry { attribute :>> relation = "realizedBy"; attribute :>> direction = WorkspaceMembershipKind::targetFollowsSource; }
-        // A deployment unit follows the node it runs on.
-        part membershipDeploysTo : WorkspaceMembershipEntry { attribute :>> relation = "deploysTo"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
-        // A runtime component or environment follows the environment or node it is deployed on.
+        // A deployment unit follows the node it is deployed on.
         part membershipDeployedOn : WorkspaceMembershipEntry { attribute :>> relation = "deployedOn"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
+        // A runtime component or environment follows the environment or node it runs on.
+        part membershipRunsOn : WorkspaceMembershipEntry { attribute :>> relation = "runsOn"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
         // A memory device follows the component bound to it.
         part membershipMemoryBinding : WorkspaceMembershipEntry { attribute :>> relation = "memoryBinding"; attribute :>> direction = WorkspaceMembershipKind::targetFollowsSource; }
         // A physical medium follows the exchange bound to it.
@@ -201,6 +205,10 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
         part membershipRealizesCyberHazard : WorkspaceMembershipEntry { attribute :>> relation = "realizesCyberHazard"; attribute :>> direction = WorkspaceMembershipKind::targetFollowsSource; }
         // A cyber risk assessment follows the risk it assesses.
         part membershipAssessesCyberRisk : WorkspaceMembershipEntry { attribute :>> relation = "assessesCyberRisk"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
+        // Neither: one vulnerability is assessed for several systems, and one software version is used in several. The
+        // assessment names its system with `scopedTo`.
+        part membershipAssessesVulnerability : WorkspaceMembershipEntry { attribute :>> relation = "assessesVulnerability"; attribute :>> direction = WorkspaceMembershipKind::neither; }
+        part membershipAssessesSoftware : WorkspaceMembershipEntry { attribute :>> relation = "assessesSoftware"; attribute :>> direction = WorkspaceMembershipKind::neither; }
         // A security finding follows the vulnerability it identifies.
         part membershipIdentifiesVulnerability : WorkspaceMembershipEntry { attribute :>> relation = "identifiesVulnerability"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
         // A vulnerability follows the SBOM entry it affects.
@@ -219,6 +227,8 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
         part membershipEvaluatesTask : WorkspaceMembershipEntry { attribute :>> relation = "evaluatesTask"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
         // A usability test follows the element or task it tests.
         part membershipTestedByUsability : WorkspaceMembershipEntry { attribute :>> relation = "testedByUsability"; attribute :>> direction = WorkspaceMembershipKind::targetFollowsSource; }
+        // Neither: a need of the care team arises in work that several systems share.
+        part membershipArisesIn : WorkspaceMembershipEntry { attribute :>> relation = "arisesIn"; attribute :>> direction = WorkspaceMembershipKind::neither; }
         // Neither: a need and its holder are each placed on their own.
         part membershipHeldBy : WorkspaceMembershipEntry { attribute :>> relation = "heldBy"; attribute :>> direction = WorkspaceMembershipKind::neither; }
         // An effect follows its cause.
@@ -245,8 +255,9 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
         part membershipScopedTo : WorkspaceMembershipEntry { attribute :>> relation = "scopedTo"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
         // A harm follows the hazardous situation that leads to it.
         part membershipLeadsToHarm : WorkspaceMembershipEntry { attribute :>> relation = "leadsToHarm"; attribute :>> direction = WorkspaceMembershipKind::targetFollowsSource; }
-        // Neither: a scenario illustrates a hazard without being part of it.
-        part membershipHazardRelatedScenario : WorkspaceMembershipEntry { attribute :>> relation = "hazardRelatedScenario"; attribute :>> direction = WorkspaceMembershipKind::neither; }
+        // A hazard or hazardous situation follows the activity, scenario or workflow in which it arises
+        // (transitively reaching the system that performs or owns that activity/function).
+        part membershipHazardArisesIn : WorkspaceMembershipEntry { attribute :>> relation = "hazardArisesIn"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
         // Neither: a risk matrix is shared by every risk assessed against it.
         part membershipAssessedAgainst : WorkspaceMembershipEntry { attribute :>> relation = "assessedAgainst"; attribute :>> direction = WorkspaceMembershipKind::neither; }
         // A risk estimate follows the risk element it is for.
@@ -261,6 +272,8 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
         part membershipFeedsBackTo : WorkspaceMembershipEntry { attribute :>> relation = "feedsBackTo"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
         // A test step follows its verification case.
         part membershipPerformsStep : WorkspaceMembershipEntry { attribute :>> relation = "performsStep"; attribute :>> direction = WorkspaceMembershipKind::targetFollowsSource; }
+        // A test element follows the function it exercises.
+        part membershipExercisesFunction : WorkspaceMembershipEntry { attribute :>> relation = "exercisesFunction"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
         // A comment follows the element it annotates.
         part membershipCommentsOn : WorkspaceMembershipEntry { attribute :>> relation = "commentsOn"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
         // A rationale follows the element it justifies.
@@ -278,7 +291,6 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
         // A validation case follows what it validates.
         part membershipValidates : WorkspaceMembershipEntry { attribute :>> relation = "validates"; attribute :>> direction = WorkspaceMembershipKind::targetFollowsSource; }
         // A processing node follows the assembly that hosts it.
-        part membershipHostedBy : WorkspaceMembershipEntry { attribute :>> relation = "hostedBy"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
         // Neither: an interface definition is owned by the system of systems.
         part membershipBindsToInterface : WorkspaceMembershipEntry { attribute :>> relation = "bindsToInterface"; attribute :>> direction = WorkspaceMembershipKind::neither; }
         // A requirement follows what satisfies it.
@@ -296,6 +308,8 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
         part membershipNavigatesTo : WorkspaceMembershipEntry { attribute :>> relation = "navigatesTo"; attribute :>> direction = WorkspaceMembershipKind::neither; }
         // Neither: a use case that includes others belongs to the system of systems; pulling it would put it in every system it includes.
         part membershipIncludesStep : WorkspaceMembershipEntry { attribute :>> relation = "includesStep"; attribute :>> direction = WorkspaceMembershipKind::neither; }
+        // Neither: a use case that is a kind of another belongs where its own subject and workflows put it.
+        part membershipSpecialization : WorkspaceMembershipEntry { attribute :>> relation = "specialization"; attribute :>> direction = WorkspaceMembershipKind::neither; }
         // Neither: a bare dependency says nothing about placement.
         part membershipDependency : WorkspaceMembershipEntry { attribute :>> relation = "dependency"; attribute :>> direction = WorkspaceMembershipKind::neither; }
         // An actor follows the use cases it takes part in.
@@ -344,10 +358,19 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
         // A release record follows the item it releases: a release of a system is in that system's
         // workspace. With `neither` every record is Unassigned, which is a finding.
         part membershipReleaseOf : WorkspaceMembershipEntry { attribute :>> relation = "releaseOf"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
+        part membershipApprovalOf : WorkspaceMembershipEntry { attribute :>> relation = "approvalOf"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
+        // An API call follows the SOUP version it calls, and the version follows its item (releaseOf).
+        part membershipCallsVersion : WorkspaceMembershipEntry { attribute :>> relation = "callsVersion"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
         // A document is expected by the systems whose design history lists it, and its revisions follow it (releaseOf).
         part membershipInDesignHistoryOf : WorkspaceMembershipEntry { attribute :>> relation = "inDesignHistoryOf"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
         // Neither: a system of systems version contains system releases that belong to their systems.
         part membershipContains : WorkspaceMembershipEntry { attribute :>> relation = "contains"; attribute :>> direction = WorkspaceMembershipKind::neither; }
+        part membershipContainsPart : WorkspaceMembershipEntry { attribute :>> relation = "containsPart"; attribute :>> direction = WorkspaceMembershipKind::targetFollowsSource; }
+        part membershipInvokesFunction : WorkspaceMembershipEntry { attribute :>> relation = "invokesFunction"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
+        // Neither: grouping components into a ComponentContainer does not change their parent-child workspace ownership.
+        part membershipGroupedIn : WorkspaceMembershipEntry { attribute :>> relation = "groupedIn"; attribute :>> direction = WorkspaceMembershipKind::neither; }
+        // Neither: a capability may be realized by several systems without changing workspace ownership.
+        part membershipRealizesCapability : WorkspaceMembershipEntry { attribute :>> relation = "realizesCapability"; attribute :>> direction = WorkspaceMembershipKind::neither; }
         // Neither: an interface revision belongs to the system of systems, and the systems that implement it are peers.
         part membershipImplements : WorkspaceMembershipEntry { attribute :>> relation = "implements"; attribute :>> direction = WorkspaceMembershipKind::neither; }
         // Neither: a verification case is placed by what it verifies, not by the release that cites it.

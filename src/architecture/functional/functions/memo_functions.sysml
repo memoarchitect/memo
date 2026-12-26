@@ -16,9 +16,10 @@
 // `OperativeAction` is NOT in the function family. It is a separate `action
 // def` in the operational layer (memo_architecture_operational_activities): a
 // step of the work, which a person or the system performs. The two are joined
-// by native `perform`, not by a type: a system-performed level-2 activity
-// `perform`s the `SystemFunction` that carries it out, and a function is
-// performed only from such an activity or from a `FunctionalFlow` step.
+// by native `perform`, not by a type: a system-performed operational step
+// `perform`s the `SystemFunction` that carries it out, or the `FunctionalFlow`
+// it opens into, and a function is performed only from such a step or from a
+// `FunctionalFlow`.
 //
 // `functionCategory` and `actionKind` are NOT two spellings of one axis, and
 // merging them would lose information. `actionKind` is the verb — sense,
@@ -37,8 +38,9 @@
 // `Flows::MessageAction`, and a concrete association must declare its two
 // ends (`association-related-types`); here the ends are the usage's
 // parameters. A usage says what it carries through the item type of those
-// parameters, not with `of`: `of` and `: FunctionalExchange` together declare
-// a second `payload`, and a SysML v2 compiler rejects the pair.
+// parameters, not with `of`: while BNF `FlowDeclaration` admits `of` beside a
+// flow type, SysIDE flags `of` with `: FunctionalExchange` as shadowing
+// `Flows::MessageAction::payload`; omitting `of` is valid under every compiler.
 //
 // ─── System function vs. component function ──────────────────────────────
 //
@@ -92,6 +94,9 @@ package memo_architecture_functional_functions {
         attribute outputDescription : String;
         attribute concernKind : ConcernKind;
         attribute criticality : CriticalityKind;
+        // The same two values a step of the work carries (`OperativeAction`), planned for this function.
+        attribute expectedDuration : DurationValue;
+        attribute expectedDifficulty : DemandLevelKind[0..1];
     }
 
     // A responsibility of the system as a whole. Allocation is optional: a
@@ -147,25 +152,44 @@ package memo_architecture_functional_functions {
     action def FunctionalFlow specializes MemoAction {
         @MemoIdentity { :>> label = "Functional flow"; }
         attribute flowCategory : FunctionalFlowKind;
-        // Deprecated: an end-to-end budget belongs to a data path, not to an
-        // order of functions. State it as `latencyBudgetMs` on an `EndToEndFlow`
-        // that names the data. Kept so existing models still read;
-        // CR-ONT-131 reports it.
-        attribute endToEndLatencyBudgetMs : DurationValue;
         attribute safetyRelevant : Boolean;
         attribute securityRelevant : Boolean;
     }
-    // A step is not a definition. `action def FunctionalFlowStep` stood here
-    // with `ref function`, `ref exchange` and `ref item exchangedItem`: a
-    // wrapper that pointed at the function it stood for. A step is that
-    // function performed at one position in the flow, which SysML says
-    // directly as an action usage nested in the flow that subsets it:
+
+    // One ordered path through a functional flow: the nominal path, or an alternate for what the system does
+    // when something differs. The flow says what the work is for; its scenarios are the paths, as a
+    // workflow's are. Each is written with multiplicity [0..1], because one run of the flow follows one of
+    // them:
+    //
+    //   action flowStartCase : FunctionalFlow {
+    //       action nominal[0..1] : FunctionalScenario {
+    //           action checkReady : FunctionalStep { perform fnCheckReady; }
+    //           action openRecord : FunctionalStep { perform fnOpenRecord; }
+    //           first checkReady then openRecord;
+    //       }
+    //   }
+    action def FunctionalScenario specializes MemoAction, MemoConstrainedOccurrence {
+        @MemoIdentity { :>> label = "Functional scenario"; }
+        attribute scenarioKind : ScenarioKind default ScenarioKind::nominal;
+        // Why the system leaves the nominal path, on an alternate.
+        attribute trigger : String;
+        attribute pathSummary : String;
+    }
+    // One step of a functional scenario. It `perform`s the function that carries it out. A step that is
+    // nothing more than one function performed at this position can be a usage of that function instead.
+    action def FunctionalStep specializes MemoAction {
+        @MemoIdentity { :>> label = "Functional step"; }
+    }
+    // A step that is one function performed at one position is an action usage,
+    // nested in the scenario, that subsets the function:
     //
     //   action fcPatientBolus : FunctionalFlow {
-    //       action fcsBolusCommand :> fnManageInfusion { out item flowCommand :> cdFlowCommand; }
-    //       action fcsBolusActuate :> fnCommandPump { in item flowCommand :> cdFlowCommand; }
-    //       first fcsBolusCommand then fcsBolusActuate;
-    //       flow from fcsBolusCommand.flowCommand to fcsBolusActuate.flowCommand;
+    //       action nominal[0..1] : FunctionalScenario {
+    //           action fcsBolusCommand :> fnManageInfusion { out item flowCommand :> cdFlowCommand; }
+    //           action fcsBolusActuate :> fnCommandPump { in item flowCommand :> cdFlowCommand; }
+    //           first fcsBolusCommand then fcsBolusActuate;
+    //           flow from fcsBolusCommand.flowCommand to fcsBolusActuate.flowCommand;
+    //       }
     //   }
     //
     // Each position keeps its own identity and evidence scope. The exchanged

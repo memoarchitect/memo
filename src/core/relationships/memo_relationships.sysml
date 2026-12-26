@@ -69,6 +69,11 @@ package memo_core_relationships {
              * surfaces offer these as traces, and a coverage report reads them as traceability. Structure,
              * allocation, deployment and context links are not. Unset is read as false. */
         attribute isTrace : Boolean;
+        doc /* The reference feature that states this relation, by name. A step that lists its `instruments`
+             * states a `Uses` link to each: the element that owns the feature is the source, and every
+             * element listed there that conforms to the target end is a target. Unset means the relation
+             * is written as a connection. */
+        attribute statedBy : String;
     }
 
     // ─── Typed dependencies ─────────────────────────────────────────────
@@ -136,7 +141,7 @@ package memo_core_relationships {
     }
 
     connection def DerivesFrom :> MemoRelationship {
-        @MemoIdentity { :>> label = "Derives from"; }
+        @MemoIdentity { :>> label = "Derives"; }
         attribute :>> isTrace = true;
         // Drivers span metaclasses — a need is a requirement def, a hazard an
         // item, a threat an item — so the source end stays untyped. The target
@@ -212,19 +217,23 @@ package memo_core_relationships {
     // An enabling system or function enabling a workflow or activity is a
     // native `dependency`: write `dependency from <enabling> to <enabled>;`.
 
-    // A processing node hosted by an assembly is allocated to it. The builder
-    // binds ends by position, so write them in this order. See the
-    // reversed-end-name lint in memo-tools.
-    allocation def HostedBy :> MemoRelationship, Allocations::Allocation {
-        @MemoIdentity { :>> label = "Hosted by"; }
-        end processingNode : MemoPart :>> source;
-        end hostAssembly : MemoPart :>> target;
+    // Explicit containment between parts when native SysML nesting (`composes`)
+    // is not used — e.g., a physical board or enclosure containing a processing
+    // node, or an isolation boundary / fault containment region enclosing parts.
+    // Deployment of software or runtimes onto execution hardware uses
+    // `DeployedOn` / `RunsOn`, not containment.
+    // Named `ContainsPart` so it does not collide with `#Contains`
+    // (`metadata def Contains` in `memo_configuration_management`).
+    connection def ContainsPart :> MemoRelationship {
+        @MemoIdentity { :>> label = "Contains part"; }
+        end container : MemoPart :>> source;
+        end contained : MemoPart :>> target;
     }
-    abstract connection hostedByLinks : HostedBy[*];
-    metadata def <hostedBy> HostedByMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::AllocationDefinition;
-        :> annotatedElement : SysML::AllocationUsage;
-        :>> baseType = hostedByLinks meta SysML::Usage;
+    abstract connection containsPartLinks : ContainsPart[*];
+    metadata def <containsPart> ContainsPartMetadata :> SemanticMetadata {
+        :> annotatedElement : SysML::ConnectionDefinition;
+        :> annotatedElement : SysML::ConnectionUsage;
+        :>> baseType = containsPartLinks meta SysML::Usage;
     }
 
 

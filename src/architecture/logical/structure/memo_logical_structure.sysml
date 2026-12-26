@@ -4,6 +4,7 @@
 // plus independence constraints — never by duplicating identically named
 // components.
 package memo_architecture_logical_structure {
+    private import AADL;
     private import Metaobjects::SemanticMetadata;
     private import ScalarValues::*;
 
@@ -120,7 +121,6 @@ package memo_architecture_logical_structure {
         attribute origin : SystemOriginKind[0..1];
         part system : System[0..*];
         part subsystem : Subsystem[0..*];
-        part component : LogicalComponent[0..*];
     }
 
     // A group of systems that belong together for a reason the model states
@@ -147,7 +147,6 @@ package memo_architecture_logical_structure {
         @MemoIdentity { :>> label = "Subsystem"; }
         attribute systemBoundaryDescription : String;
         part subsystem : Subsystem[0..*];
-        part component : LogicalComponent[0..*];
     }
 
     // One logical component. `componentRole` selects what it is, `systemType`
@@ -161,7 +160,7 @@ package memo_architecture_logical_structure {
         attribute systemType : SystemTypeKind[0..1];
         attribute responsibility : String;
         attribute decompositionLevel : String;
-        attribute safetyPartition : String;
+        ref safetyPartition : IsolationBoundary[0..1];
         // channel (safety role + diversity)
         attribute channelRole : ChannelRoleKind[0..1];
         attribute diversityBasis : String;
@@ -175,10 +174,27 @@ package memo_architecture_logical_structure {
         attribute interactionSummary : String;
         // external system
         attribute externalOwner : String;
+        // Recursive parent-child decomposition: a logical component may be
+        // broken down into child logical components.
+        part component : LogicalComponent[0..*];
+    }
+
+    // A grouping container for components that exposes its own boundary and
+    // interfaces without changing parent-child ownership (`Composes`).
+    // Components are associated with a container via `#GroupedIn`.
+    part def ComponentContainer specializes MemoPart {
+        @MemoIdentity { :>> label = "Component container"; }
+        /** Why these components are grouped into this container. */
+        attribute groupingBasis : String;
+    }
+
+    metadata def GroupedIn :> MemoTypedDependency {
+        doc /* `#GroupedIn dependency from <component> to <container>;` Associates a component with a ComponentContainer that groups it and exposes container-level interfaces, separate from parent-child composition (`Composes`). */
+        @MemoIdentity { :>> label = "Grouped in"; }
     }
 
     // Boundary features and contracts.
-    port def LogicalPort specializes MemoPort {
+    port def LogicalPort specializes MemoPort, AADL::Feature {
         @MemoIdentity { :>> label = "Logical port"; }
     }
     interface def LogicalInterface specializes Interface {
@@ -190,6 +206,10 @@ package memo_architecture_logical_structure {
     item def LogicalExchangeItem specializes MemoItem {
         @MemoIdentity { :>> label = "Logical exchange item"; }
         attribute contentKind : FlowContentKind;
+        attribute semantics : String;
+        attribute unit : String;
+        attribute encoding : String;
+        attribute timestampRequired : Boolean;
     }
 
     // A typed logical connection between two components' ports.

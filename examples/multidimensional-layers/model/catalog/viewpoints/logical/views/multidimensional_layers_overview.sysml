@@ -5,6 +5,6 @@ package memo_examples_multidimensional_layers_viewpoints_logical_views_multidime
     view multidimensionalLayersOverview : MemoBlockDefinitionView {
         expose memo_examples_multidimensional_layers::*;
         attribute depth = 2;
-        ref :>> viewpointDefinition = logicalArchitectureViewpoint;
+        ref :>> subjectElement = multidimensionalLayers; ref :>> viewpointDefinition = logicalArchitectureViewpoint;
     }
 }

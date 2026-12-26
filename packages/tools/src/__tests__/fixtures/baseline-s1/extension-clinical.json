@@ -18,84 +18,84 @@
       },
       {
         "id": "memo_examples_surgical_closure_workflow::actAssessStapleLine",
-        "kind": "OperativeAction",
+        "kind": "ClinicalStep",
         "construct": "action",
         "layer": "operational",
         "package": "memo_examples_surgical_closure_workflow"
       },
       {
         "id": "memo_examples_surgical_closure_workflow::actEstablishAccess",
-        "kind": "OperativeAction",
+        "kind": "ClinicalStep",
         "construct": "action",
         "layer": "operational",
         "package": "memo_examples_surgical_closure_workflow"
       },
       {
         "id": "memo_examples_surgical_closure_workflow::actExtractSpecimenAndClose",
-        "kind": "OperativeAction",
+        "kind": "ClinicalStep",
         "construct": "action",
         "layer": "operational",
         "package": "memo_examples_surgical_closure_workflow"
       },
       {
         "id": "memo_examples_surgical_closure_workflow::actHandover",
-        "kind": "OperativeAction",
+        "kind": "ClinicalStep",
         "construct": "action",
         "layer": "operational",
         "package": "memo_examples_surgical_closure_workflow"
       },
       {
         "id": "memo_examples_surgical_closure_workflow::actMobilizeStomach",
-        "kind": "OperativeAction",
+        "kind": "ClinicalStep",
         "construct": "action",
         "layer": "operational",
         "package": "memo_examples_surgical_closure_workflow"
       },
       {
         "id": "memo_examples_surgical_closure_workflow::actSizeAndCreateSleeve",
-        "kind": "OperativeAction",
+        "kind": "ClinicalStep",
         "construct": "action",
         "layer": "operational",
         "package": "memo_examples_surgical_closure_workflow"
       },
       {
         "id": "memo_examples_surgical_closure_workflow::actSizeAndCreateSleeve::taskCreateStapleLine",
-        "kind": "OperativeAction",
+        "kind": "ClinicalStep",
         "construct": "action",
         "layer": "operational",
         "package": "memo_examples_surgical_closure_workflow"
       },
       {
         "id": "memo_examples_surgical_closure_workflow::actSizeAndCreateSleeve::taskCreateStapleLine::stAssessIntegrity",
-        "kind": "OperativeAction",
+        "kind": "ClinicalStep",
         "construct": "action",
         "layer": "operational",
         "package": "memo_examples_surgical_closure_workflow"
       },
       {
         "id": "memo_examples_surgical_closure_workflow::actSizeAndCreateSleeve::taskCreateStapleLine::stConfirmAnatomy",
-        "kind": "OperativeAction",
+        "kind": "ClinicalStep",
         "construct": "action",
         "layer": "operational",
         "package": "memo_examples_surgical_closure_workflow"
       },
       {
         "id": "memo_examples_surgical_closure_workflow::actSizeAndCreateSleeve::taskCreateStapleLine::stCreateStapleLine",
-        "kind": "OperativeAction",
+        "kind": "ClinicalStep",
         "construct": "action",
         "layer": "operational",
         "package": "memo_examples_surgical_closure_workflow"
       },
       {
         "id": "memo_examples_surgical_closure_workflow::actSizeAndCreateSleeve::taskCreateStapleLine::stInspectBleeding",
-        "kind": "OperativeAction",
+        "kind": "ClinicalStep",
         "construct": "action",
         "layer": "operational",
         "package": "memo_examples_surgical_closure_workflow"
       },
       {
         "id": "memo_examples_surgical_closure_workflow::actTimeOutAndPosition",
-        "kind": "OperativeAction",
+        "kind": "ClinicalStep",
         "construct": "action",
         "layer": "operational",
         "package": "memo_examples_surgical_closure_workflow"
@@ -122,6 +122,20 @@
         "package": "memo_examples_surgical_closure_workflow"
       },
       {
+        "id": "memo_examples_surgical_closure_workflow::laparoscopicSleeveGastrectomy",
+        "kind": "ClinicalProcedure",
+        "construct": "use case",
+        "layer": "operational",
+        "package": "memo_examples_surgical_closure_workflow"
+      },
+      {
+        "id": "memo_examples_surgical_closure_workflow::laparoscopicSleeveGastrectomy::intactStapleLine",
+        "kind": "ClinicalEndpoint",
+        "construct": "part",
+        "layer": "core",
+        "package": "memo_examples_surgical_closure_workflow"
+      },
+      {
         "id": "memo_examples_surgical_closure_workflow::needControlledGastricResection",
         "kind": "Need",
         "construct": "requirement",
@@ -136,17 +150,17 @@
         "package": "memo_examples_surgical_closure_workflow"
       },
       {
+        "id": "memo_examples_surgical_closure_workflow::severeObesity",
+        "kind": "ClinicalIndication",
+        "construct": "part",
+        "layer": "core",
+        "package": "memo_examples_surgical_closure_workflow"
+      },
+      {
         "id": "memo_examples_surgical_closure_workflow::SurgicalClosureWorkflowSystem",
         "kind": "System",
         "construct": "part",
         "layer": "logical",
-        "package": "memo_examples_surgical_closure_workflow"
-      },
-      {
-        "id": "memo_examples_surgical_closure_workflow::ucPerformSleeveGastrectomy",
-        "kind": "ClinicalUseCase",
-        "construct": "use case",
-        "layer": "operational",
         "package": "memo_examples_surgical_closure_workflow"
       },
       {
@@ -172,28 +186,28 @@
       },
       {
         "id": "memo_examples_surgical_closure_workflow::wfSleeveGastrectomy",
-        "kind": "ClinicalProcedureWorkflow",
+        "kind": "ClinicalWorkflow",
         "construct": "part",
         "layer": "operational",
         "package": "memo_examples_surgical_closure_workflow"
       },
       {
         "id": "memo_examples_surgical_closure_workflow::wfSleeveGastrectomy::scNominalSleeveProcedure",
-        "kind": "OperativeScenario",
+        "kind": "ClinicalScenario",
         "construct": "action",
         "layer": "operational",
         "package": "memo_examples_surgical_closure_workflow"
       },
       {
         "id": "memo_examples_surgical_closure_workflow::wfSleeveGastrectomy::scStapleLineBleeding",
-        "kind": "OperativeScenario",
+        "kind": "ClinicalScenario",
         "construct": "action",
         "layer": "operational",
         "package": "memo_examples_surgical_closure_workflow"
       },
       {
         "id": "memo_examples_surgical_closure_workflow::wfSleeveGastrectomy::scStapleLineBleeding::oaControlStapleLineBleeding",
-        "kind": "OperativeAction",
+        "kind": "ClinicalStep",
         "construct": "action",
         "layer": "operational",
         "package": "memo_examples_surgical_closure_workflow"
@@ -229,6 +243,21 @@
     ],
     "relationships": [
       {
+        "type": "clinicalChecksEndpoint",
+        "sourceId": "memo_examples_surgical_closure_workflow::actAssessStapleLine",
+        "targetId": "memo_examples_surgical_closure_workflow::laparoscopicSleeveGastrectomy::intactStapleLine"
+      },
+      {
+        "type": "clinicalHasWorkflow",
+        "sourceId": "memo_examples_surgical_closure_workflow::laparoscopicSleeveGastrectomy",
+        "targetId": "memo_examples_surgical_closure_workflow::wfSleeveGastrectomy"
+      },
+      {
+        "type": "clinicalTreatsIndication",
+        "sourceId": "memo_examples_surgical_closure_workflow::laparoscopicSleeveGastrectomy",
+        "targetId": "memo_examples_surgical_closure_workflow::severeObesity"
+      },
+      {
         "type": "composes",
         "sourceId": "memo_examples_surgical_closure_workflow::actSizeAndCreateSleeve::taskCreateStapleLine",
         "targetId": "memo_examples_surgical_closure_workflow::actSizeAndCreateSleeve::taskCreateStapleLine::stAssessIntegrity"
@@ -252,6 +281,11 @@
         "type": "composes",
         "sourceId": "memo_examples_surgical_closure_workflow::actSizeAndCreateSleeve",
         "targetId": "memo_examples_surgical_closure_workflow::actSizeAndCreateSleeve::taskCreateStapleLine"
+      },
+      {
+        "type": "composes",
+        "sourceId": "memo_examples_surgical_closure_workflow::laparoscopicSleeveGastrectomy",
+        "targetId": "memo_examples_surgical_closure_workflow::laparoscopicSleeveGastrectomy::intactStapleLine"
       },
       {
         "type": "composes",
@@ -291,12 +325,12 @@
       {
         "type": "dependency",
         "sourceId": "memo_examples_surgical_closure_workflow::wfSleeveGastrectomy::scNominalSleeveProcedure",
-        "targetId": "memo_examples_surgical_closure_workflow::ucPerformSleeveGastrectomy"
+        "targetId": "memo_examples_surgical_closure_workflow::laparoscopicSleeveGastrectomy"
       },
       {
         "type": "dependency",
         "sourceId": "memo_examples_surgical_closure_workflow::wfSleeveGastrectomy::scStapleLineBleeding",
-        "targetId": "memo_examples_surgical_closure_workflow::ucPerformSleeveGastrectomy"
+        "targetId": "memo_examples_surgical_closure_workflow::laparoscopicSleeveGastrectomy"
       },
       {
         "type": "heldBy",
@@ -306,22 +340,22 @@
       {
         "type": "motivates",
         "sourceId": "memo_examples_surgical_closure_workflow::needControlledGastricResection",
-        "targetId": "memo_examples_surgical_closure_workflow::ucPerformSleeveGastrectomy"
+        "targetId": "memo_examples_surgical_closure_workflow::laparoscopicSleeveGastrectomy"
       },
       {
         "type": "participatesIn",
         "sourceId": "memo_examples_surgical_closure_workflow::anesthetist",
-        "targetId": "memo_examples_surgical_closure_workflow::ucPerformSleeveGastrectomy"
+        "targetId": "memo_examples_surgical_closure_workflow::laparoscopicSleeveGastrectomy"
       },
       {
         "type": "participatesIn",
         "sourceId": "memo_examples_surgical_closure_workflow::bariatricSurgeon",
-        "targetId": "memo_examples_surgical_closure_workflow::ucPerformSleeveGastrectomy"
+        "targetId": "memo_examples_surgical_closure_workflow::laparoscopicSleeveGastrectomy"
       },
       {
         "type": "participatesIn",
         "sourceId": "memo_examples_surgical_closure_workflow::scrubNurse",
-        "targetId": "memo_examples_surgical_closure_workflow::ucPerformSleeveGastrectomy"
+        "targetId": "memo_examples_surgical_closure_workflow::laparoscopicSleeveGastrectomy"
       },
       {
         "type": "performs",
@@ -361,17 +395,12 @@
       {
         "type": "realizes",
         "sourceId": "memo_examples_surgical_closure_workflow::wfSleeveGastrectomy::scNominalSleeveProcedure",
-        "targetId": "memo_examples_surgical_closure_workflow::ucPerformSleeveGastrectomy"
+        "targetId": "memo_examples_surgical_closure_workflow::laparoscopicSleeveGastrectomy"
       },
       {
         "type": "realizes",
         "sourceId": "memo_examples_surgical_closure_workflow::wfSleeveGastrectomy::scStapleLineBleeding",
-        "targetId": "memo_examples_surgical_closure_workflow::ucPerformSleeveGastrectomy"
-      },
-      {
-        "type": "realizesUseCase",
-        "sourceId": "memo_examples_surgical_closure_workflow::wfSleeveGastrectomy",
-        "targetId": "memo_examples_surgical_closure_workflow::ucPerformSleeveGastrectomy"
+        "targetId": "memo_examples_surgical_closure_workflow::laparoscopicSleeveGastrectomy"
       },
       {
         "type": "succession",
@@ -461,19 +490,22 @@
     ],
     "kindCounts": {
       "ActionUsage": 4,
-      "ClinicalProcedureWorkflow": 1,
-      "ClinicalUseCase": 1,
+      "ClinicalEndpoint": 1,
+      "ClinicalIndication": 1,
+      "ClinicalProcedure": 1,
+      "ClinicalScenario": 2,
+      "ClinicalStep": 13,
+      "ClinicalWorkflow": 1,
       "MemoOperationalFlowView": 1,
       "ModelMethodBinding": 1,
       "Need": 1,
-      "OperativeAction": 13,
-      "OperativeScenario": 2,
       "System": 1,
       "UseContext": 1,
       "User": 3,
       "ValidationCase": 3
     },
     "layerCounts": {
+      "core": 2,
       "logical": 1,
       "methodology": 1,
       "operational": 21,
@@ -489,7 +521,7 @@
   },
   "errors": [],
   "summary": {
-    "elements": 32,
+    "elements": 34,
     "completeness": 100
   }
 }

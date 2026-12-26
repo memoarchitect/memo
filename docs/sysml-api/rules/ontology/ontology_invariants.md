@@ -75,8 +75,13 @@ Rules · [Read the guide](../../../reference/areas/rules.md)
 - [`CausesCauseKindRule`](#causescausekindrule)
 - [`CausesEffectKindRule`](#causeseffectkindrule)
 - [`ViewTracesToViewpointRule`](#viewtracestoviewpointrule)
+- [`InternalBlockViewHasOnePartRule`](#internalblockviewhasonepartrule)
+- [`BlockDefinitionViewHasOnePartRule`](#blockdefinitionviewhasonepartrule)
+- [`NestedSystemViewHasOnePartRule`](#nestedsystemviewhasonepartrule)
+- [`BehaviorTreeViewHasOneTreeRule`](#behaviortreeviewhasonetreerule)
+- [`PartIsDeclaredOnceRule`](#partisdeclaredoncerule)
 - [`UseCaseSubjectIsAtALevelRule`](#usecasesubjectisatalevelrule)
-- [`LevelOneStepCarriesNoNumberRule`](#levelonestepcarriesnonumberrule)
+- [`LevelOneStepCarriesNoSuccessProbabilityRule`](#levelonestepcarriesnosuccessprobabilityrule)
 - [`RealizerOfLevelOneStepIsLevelTwoRule`](#realizeroflevelonestepisleveltworule)
 - [`InternalSystemActivityPerformsAFunctionRule`](#internalsystemactivityperformsafunctionrule)
 - [`FunctionIsNotPerformedFromLevelOneRule`](#functionisnotperformedfromlevelonerule)
@@ -85,13 +90,22 @@ Rules · [Read the guide](../../../reference/areas/rules.md)
 - [`LevelOneWorkflowCarriesNoCostRule`](#leveloneworkflowcarriesnocostrule)
 - [`TradeStudyVariantRefinesEveryStepRule`](#tradestudyvariantrefineseverysteprule)
 - [`WorkflowOwnsNoStepsOutsideScenariosRule`](#workflowownsnostepsoutsidescenariosrule)
+- [`WorkflowStatesTheConditionsRule`](#workflowstatestheconditionsrule)
 - [`WorkflowRealizesUseCaseOfItsLevelRule`](#workflowrealizesusecaseofitslevelrule)
+- [`ScenarioAndStepAreAtTheirLevelRule`](#scenarioandstepareattheirlevelrule)
+- [`OperationalWorkflowRefinesAClinicalStepRule`](#operationalworkflowrefinesaclinicalsteprule)
+- [`FunctionalFlowOwnsItsStepsInScenariosRule`](#functionalflowownsitsstepsinscenariosrule)
 - [`SafetyThreadDeployedOnProcessorRule`](#safetythreaddeployedonprocessorrule)
 - [`PeriodicThreadTimingBudgetRule`](#periodicthreadtimingbudgetrule)
 - [`SoftwareComponentCategoryRule`](#softwarecomponentcategoryrule)
-- [`DeployedOnSourceRule`](#deployedonsourcerule)
-- [`DeployedOnTargetRule`](#deployedontargetrule)
+- [`RunsOnSourceRule`](#runsonsourcerule)
+- [`RunsOnTargetRule`](#runsontargetrule)
 - [`InLayerMemberKindRule`](#inlayermemberkindrule)
+- [`InvokesFunctionSourceRule`](#invokesfunctionsourcerule)
+- [`BehaviorTreeChildrenRule`](#behaviortreechildrenrule)
+- [`LinkRateWithinPortsRule`](#linkratewithinportsrule)
+- [`LinkEndsSameSignalingRule`](#linkendssamesignalingrule)
+- [`LinkSignalingMatchesPortsRule`](#linksignalingmatchesportsrule)
 
 
 ## ContainmentAcyclicRule
@@ -807,8 +821,8 @@ constraint def HazardReachesSystemRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`HazardReachesSystemRule`](ontology_invariants.md#hazardreachessystemrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"Hazard"` | [`HazardReachesSystemRule`](ontology_invariants.md#hazardreachessystemrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`HazardReachesSystemRule`](ontology_invariants.md#hazardreachessystemrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A hazard is tied, through its chain of trace links, to a function or part of the system it concerns. A chain tied to nothing in the system is analysis of no design."` | [`HazardReachesSystemRule`](ontology_invariants.md#hazardreachessystemrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"traced()->exists(conformsTo(MemoFunction) or conformsTo(LogicalComponent) or conformsTo(SoftwareElement) or conformsTo(PhysicalElement))"` | [`HazardReachesSystemRule`](ontology_invariants.md#hazardreachessystemrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A hazard is tied through its trace links (such as HazardArisesIn, Causes, HasFailureMode, or Mitigates) to a function, operational activity/scenario, or part — not directly to a system. MEMO follows the transitive graph from the function or activity to its system."` | [`HazardReachesSystemRule`](ontology_invariants.md#hazardreachessystemrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"traced()->exists(conformsTo(MemoFunction) or conformsTo(ScenarioStep) or conformsTo(Scenario) or conformsTo(Workflow) or conformsTo(LogicalComponent) or conformsTo(SoftwareElement) or conformsTo(PhysicalElement))"` | [`HazardReachesSystemRule`](ontology_invariants.md#hazardreachessystemrule) |
 
 ### Inherited MEMO features
 
@@ -927,7 +941,7 @@ constraint def CriticalTaskValidatedRule :> MemoConsistencyRule
 | `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`CriticalTaskValidatedRule`](ontology_invariants.md#criticaltaskvalidatedrule) |
 | `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::medicalDevice` | [`CriticalTaskValidatedRule`](ontology_invariants.md#criticaltaskvalidatedrule) |
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::required` | [`CriticalTaskValidatedRule`](ontology_invariants.md#criticaltaskvalidatedrule) |
-| `appliesTo` | attribute | `inferred by SysML` | `1` | `"OperativeAction"` | [`CriticalTaskValidatedRule`](ontology_invariants.md#criticaltaskvalidatedrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"ScenarioStep"` | [`CriticalTaskValidatedRule`](ontology_invariants.md#criticaltaskvalidatedrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`CriticalTaskValidatedRule`](ontology_invariants.md#criticaltaskvalidatedrule) |
 | `rationaleText` | attribute | `inferred by SysML` | `1` | `"Critical tasks (criticality high or catastrophic) must trace to usability validation (FDA HF guidance; IEC 62366-1 summative evaluation)."` | [`CriticalTaskValidatedRule`](ontology_invariants.md#criticaltaskvalidatedrule) |
 | `predicateExpression` | attribute | `inferred by SysML` | `1` | `"not(criticality == 'high' or criticality == 'catastrophic') or testedByUsability->size() >= 1 or validates->size() >= 1"` | [`CriticalTaskValidatedRule`](ontology_invariants.md#criticaltaskvalidatedrule) |
@@ -1209,8 +1223,8 @@ constraint def ComposesParentKindRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`ComposesParentKindRule`](ontology_invariants.md#composesparentkindrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`ComposesParentKindRule`](ontology_invariants.md#composesparentkindrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`ComposesParentKindRule`](ontology_invariants.md#composesparentkindrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A whole in a decomposition is a part, a behaviour, a state machine, or an item made of items, as data is made of its parts. A requirement does not compose anything."` | [`ComposesParentKindRule`](ontology_invariants.md#composesparentkindrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"sourcesOf(composes)->forAll(conformsTo(MemoPart) or construct == 'action' or construct == 'state' or construct == 'item')"` | [`ComposesParentKindRule`](ontology_invariants.md#composesparentkindrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A whole in a decomposition is a part, a behaviour, a state machine, a use case with what belongs to it alone, or an item made of items, as data is made of its parts. A requirement does not compose anything."` | [`ComposesParentKindRule`](ontology_invariants.md#composesparentkindrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"sourcesOf(composes)->forAll(conformsTo(MemoPart) or construct == 'action' or construct == 'state' or construct == 'item' or construct == 'use case')"` | [`ComposesParentKindRule`](ontology_invariants.md#composesparentkindrule) |
 
 ### Inherited MEMO features
 
@@ -1329,8 +1343,8 @@ constraint def PerformsPerformerKindRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`PerformsPerformerKindRule`](ontology_invariants.md#performsperformerkindrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`PerformsPerformerKindRule`](ontology_invariants.md#performsperformerkindrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`PerformsPerformerKindRule`](ontology_invariants.md#performsperformerkindrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A performer is an operational entity, an actor, or a system action — a part or a behaviour. The end's own documentation said 'or system action' while its MemoPart type forbade one."` | [`PerformsPerformerKindRule`](ontology_invariants.md#performsperformerkindrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"sourcesOf(performs)->forAll(conformsTo(MemoPart) or construct == 'action' or construct == 'verification')"` | [`PerformsPerformerKindRule`](ontology_invariants.md#performsperformerkindrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"What performs a function is what carries it out: a component, an actor, or an action made of it. A state, a behavior tree and a tree node only say when it runs, which is InvokesFunction: write &#96;entry&#96;, &#96;do&#96; or &#96;exit&#96; in the state, or connect the tree leaf to the function."` | [`PerformsPerformerKindRule`](ontology_invariants.md#performsperformerkindrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"sourcesOf(performs)->forAll(conformsTo(MemoPart) or (construct == 'action' and not(conformsTo(BehaviorTree) or conformsTo(BehaviorTreeNode))) or construct == 'verification')"` | [`PerformsPerformerKindRule`](ontology_invariants.md#performsperformerkindrule) |
 
 ### Inherited MEMO features
 
@@ -1569,8 +1583,8 @@ constraint def FunctionDecomposesIntoFunctionsRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`FunctionDecomposesIntoFunctionsRule`](ontology_invariants.md#functiondecomposesintofunctionsrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"MemoFunction"` | [`FunctionDecomposesIntoFunctionsRule`](ontology_invariants.md#functiondecomposesintofunctionsrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`FunctionDecomposesIntoFunctionsRule`](ontology_invariants.md#functiondecomposesintofunctionsrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"The functional chain decomposes functions into functions. A function composed of a component, or owned by one, is confusing allocation with decomposition — the component is named by AllocatedTo, never by Composes. A functional flow is a behaviour, not a component: a function step inside one is decomposition."` | [`FunctionDecomposesIntoFunctionsRule`](ontology_invariants.md#functiondecomposesintofunctionsrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"composes->forAll(conformsTo(MemoFunction) or conformsTo(FunctionalFlow) or kind == 'ForkNode' or kind == 'JoinNode' or kind == 'DecisionNode' or kind == 'MergeNode')"` | [`FunctionDecomposesIntoFunctionsRule`](ontology_invariants.md#functiondecomposesintofunctionsrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"The functional chain decomposes functions into functions. A function composed of a component, or owned by one, is confusing allocation with decomposition — the component is named by AllocatedTo, never by Composes. A functional flow and its scenarios are behaviour, not components: a function step inside one is decomposition."` | [`FunctionDecomposesIntoFunctionsRule`](ontology_invariants.md#functiondecomposesintofunctionsrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"composes->forAll(conformsTo(MemoFunction) or conformsTo(FunctionalFlow) or conformsTo(FunctionalScenario) or conformsTo(FunctionalStep) or kind == 'ForkNode' or kind == 'JoinNode' or kind == 'DecisionNode' or kind == 'MergeNode')"` | [`FunctionDecomposesIntoFunctionsRule`](ontology_invariants.md#functiondecomposesintofunctionsrule) |
 
 ### Inherited MEMO features
 
@@ -2063,8 +2077,8 @@ constraint def DeploymentUnitDeployedRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`DeploymentUnitDeployedRule`](ontology_invariants.md#deploymentunitdeployedrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"SoftwareDeploymentUnit"` | [`DeploymentUnitDeployedRule`](ontology_invariants.md#deploymentunitdeployedrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`DeploymentUnitDeployedRule`](ontology_invariants.md#deploymentunitdeployedrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"Each software deployment unit is deployed to a processing node. A unit deployed nowhere is software the product ships without saying what it runs on."` | [`DeploymentUnitDeployedRule`](ontology_invariants.md#deploymentunitdeployedrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"isDefinition == 'true' or construct != 'part' or downstream(deploysTo)->notEmpty()"` | [`DeploymentUnitDeployedRule`](ontology_invariants.md#deploymentunitdeployedrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"Each software deployment unit is deployed on a processing node. A unit deployed nowhere is software the product ships without saying what it runs on."` | [`DeploymentUnitDeployedRule`](ontology_invariants.md#deploymentunitdeployedrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"isDefinition == 'true' or construct != 'part' or downstream(deployedOn)->notEmpty()"` | [`DeploymentUnitDeployedRule`](ontology_invariants.md#deploymentunitdeployedrule) |
 | `fix` | attribute | `inferred by SysML` | `1` | `RuleFixKind::allocateTo` | [`DeploymentUnitDeployedRule`](ontology_invariants.md#deploymentunitdeployedrule) |
 
 ### Inherited MEMO features
@@ -2104,9 +2118,9 @@ constraint def SoftwareModuleBuiltRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`SoftwareModuleBuiltRule`](ontology_invariants.md#softwaremodulebuiltrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"SoftwareModule"` | [`SoftwareModuleBuiltRule`](ontology_invariants.md#softwaremodulebuiltrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`SoftwareModuleBuiltRule`](ontology_invariants.md#softwaremodulebuiltrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"Each software module is built into a deployment unit, itself or through the module it is part of: building a module builds its parts. A module built into nothing is code no released unit contains. A component of a SOUP item is judged with the item."` | [`SoftwareModuleBuiltRule`](ontology_invariants.md#softwaremodulebuiltrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"Each software module is packaged in a deployment unit, itself or through the module it is part of: packaging a module packages its parts. A module packaged in nothing is code no released unit contains. A component of a SOUP item is judged with the item."` | [`SoftwareModuleBuiltRule`](ontology_invariants.md#softwaremodulebuiltrule) |
 | `subjectCondition` | attribute | `inferred by SysML` | `1` | `"not(conformsTo(SOUPSoftwareModule) and upstream(composes)->exists(conformsTo(SOUPSoftwareModule)))"` | [`SoftwareModuleBuiltRule`](ontology_invariants.md#softwaremodulebuiltrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"isDefinition == 'true' or construct != 'part' or downstream(buildsInto)->notEmpty() or upstream(composes)->exists(conformsTo(SoftwareModule) and downstream(buildsInto)->notEmpty())"` | [`SoftwareModuleBuiltRule`](ontology_invariants.md#softwaremodulebuiltrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"isDefinition == 'true' or construct != 'part' or downstream(packagedIn)->notEmpty() or upstream(composes)->exists(conformsTo(SoftwareModule) and downstream(packagedIn)->notEmpty())"` | [`SoftwareModuleBuiltRule`](ontology_invariants.md#softwaremodulebuiltrule) |
 | `fix` | attribute | `inferred by SysML` | `1` | `RuleFixKind::allocateTo` | [`SoftwareModuleBuiltRule`](ontology_invariants.md#softwaremodulebuiltrule) |
 
 ### Inherited MEMO features
@@ -2147,8 +2161,8 @@ constraint def ExecutionPlatformPlacedRule :> MemoConsistencyRule
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"MemoPart"` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
 | `subjectCondition` | attribute | `inferred by SysML` | `1` | `"conformsTo(ProcessingNode) or conformsTo(MemoryDevice) or conformsTo(RuntimeEnvironment)"` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A processing node or memory device is part of a physical element or hosted by one (except a cloud server); a runtime environment is deployed on a processing node or another runtime environment via DeployedOn. One that is neither is execution platform the product never says where it runs."` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"isDefinition == 'true' or construct != 'part' or (conformsTo(RuntimeEnvironment) and downstream(deployedOn)->exists(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))) or ((conformsTo(ProcessingNode) or conformsTo(MemoryDevice)) and (attributes.nodeKind == 'ProcessingNodeKind::cloudServer' or upstream(composes)->exists(conformsTo(PhysicalElement)) or downstream(hostedBy)->exists(conformsTo(PhysicalElement))))"` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A processing node or memory device is part of a physical element or contained by one (except a cloud server); a runtime environment runs on a processing node or another runtime environment via RunsOn. One that is neither is execution platform the product never says where it runs."` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"isDefinition == 'true' or construct != 'part' or (conformsTo(RuntimeEnvironment) and downstream(runsOn)->exists(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))) or ((conformsTo(ProcessingNode) or conformsTo(MemoryDevice)) and (attributes.nodeKind == 'ProcessingNodeKind::cloudServer' or upstream(composes)->exists(conformsTo(PhysicalElement)) or upstream(containsPart)->exists(conformsTo(PhysicalElement))))"` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
 | `fix` | attribute | `inferred by SysML` | `1` | `RuleFixKind::allocateTo` | [`ExecutionPlatformPlacedRule`](ontology_invariants.md#executionplatformplacedrule) |
 
 ### Inherited MEMO features
@@ -2188,8 +2202,8 @@ constraint def LogicalContainsLogicalRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`LogicalContainsLogicalRule`](ontology_invariants.md#logicalcontainslogicalrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"LogicalComponent"` | [`LogicalContainsLogicalRule`](ontology_invariants.md#logicalcontainslogicalrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`LogicalContainsLogicalRule`](ontology_invariants.md#logicalcontainslogicalrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"The logical hierarchy decomposes into logical components. A logical component containing a software module or a physical part is realization — the implementation element refines the logical one, it is not part of it."` | [`LogicalContainsLogicalRule`](ontology_invariants.md#logicalcontainslogicalrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"downstream(composes)->forAll(construct == 'port' or construct == 'package' or conformsTo(LogicalComponent))"` | [`LogicalContainsLogicalRule`](ontology_invariants.md#logicalcontainslogicalrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"The logical hierarchy decomposes into logical components, their states and behavior trees, and isolation or fault-containment boundaries. A logical component containing a software module or a physical part is realization — the implementation element refines the logical one, it is not part of it."` | [`LogicalContainsLogicalRule`](ontology_invariants.md#logicalcontainslogicalrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"downstream(composes)->forAll(construct == 'port' or construct == 'package' or construct == 'state' or conformsTo(LogicalComponent) or conformsTo(BehaviorTree) or conformsTo(BehaviorTreeNode) or conformsTo(IsolationBoundary) or conformsTo(FaultContainmentRegion))"` | [`LogicalContainsLogicalRule`](ontology_invariants.md#logicalcontainslogicalrule) |
 
 ### Inherited MEMO features
 
@@ -2673,10 +2687,10 @@ constraint def AlternateScenarioHasBaseRule :> MemoConsistencyRule
 | `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`AlternateScenarioHasBaseRule`](ontology_invariants.md#alternatescenariohasbaserule) |
 | `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`AlternateScenarioHasBaseRule`](ontology_invariants.md#alternatescenariohasbaserule) |
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`AlternateScenarioHasBaseRule`](ontology_invariants.md#alternatescenariohasbaserule) |
-| `appliesTo` | attribute | `inferred by SysML` | `1` | `"OperativeScenario"` | [`AlternateScenarioHasBaseRule`](ontology_invariants.md#alternatescenariohasbaserule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Scenario"` | [`AlternateScenarioHasBaseRule`](ontology_invariants.md#alternatescenariohasbaserule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`AlternateScenarioHasBaseRule`](ontology_invariants.md#alternatescenariohasbaserule) |
 | `rationaleText` | attribute | `inferred by SysML` | `1` | `"An alternate scenario is a variation of a nominal path, so it belongs to a workflow that has one. An alternate with no nominal sibling is either a workflow with no happy path or a scenario filed under the wrong parent."` | [`AlternateScenarioHasBaseRule`](ontology_invariants.md#alternatescenariohasbaserule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"not(scenarioKind == 'alternate') or composes.composes->exists(conformsTo(OperativeScenario) and scenarioKind != 'alternate') or downstream(realizes).realizes->exists(conformsTo(OperativeScenario) and scenarioKind != 'alternate') or (upstream(composes)->isEmpty() and allOfKind('OperativeScenario')->exists(package == subject.package and scenarioKind != 'alternate' and upstream(composes)->isEmpty()))"` | [`AlternateScenarioHasBaseRule`](ontology_invariants.md#alternatescenariohasbaserule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"not(scenarioKind == 'alternate') or composes.composes->exists(conformsTo(Scenario) and scenarioKind != 'alternate') or downstream(realizes).realizes->exists(conformsTo(Scenario) and scenarioKind != 'alternate') or (upstream(composes)->isEmpty() and allOfKind('Scenario')->exists(package == subject.package and scenarioKind != 'alternate' and upstream(composes)->isEmpty()))"` | [`AlternateScenarioHasBaseRule`](ontology_invariants.md#alternatescenariohasbaserule) |
 
 ### Inherited MEMO features
 
@@ -2755,8 +2769,8 @@ constraint def CausesCauseKindRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`CausesCauseKindRule`](ontology_invariants.md#causescausekindrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`CausesCauseKindRule`](ontology_invariants.md#causescausekindrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`CausesCauseKindRule`](ontology_invariants.md#causescausekindrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A cause is a risk-chain element (a failure mode, failure cause, hazard cause or fault-tree event) or a part that originates one (a component, a use error). A requirement or a behaviour causes nothing."` | [`CausesCauseKindRule`](ontology_invariants.md#causescausekindrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"sourcesOf(causes)->forAll(conformsTo(RiskItem) or conformsTo(MemoPart))"` | [`CausesCauseKindRule`](ontology_invariants.md#causescausekindrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A cause is a risk-chain element (a failure mode, failure cause, hazard cause or fault-tree event) or a part that originates one (a component, a use error), never a clinical Benefit. A requirement or a behaviour causes nothing."` | [`CausesCauseKindRule`](ontology_invariants.md#causescausekindrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"sourcesOf(causes)->forAll(conformsTo(RiskItem) or (conformsTo(MemoPart) and not(conformsTo(Benefit))))"` | [`CausesCauseKindRule`](ontology_invariants.md#causescausekindrule) |
 
 ### Inherited MEMO features
 
@@ -2848,6 +2862,211 @@ constraint def ViewTracesToViewpointRule :> MemoConsistencyRule
 
 
 
+## InternalBlockViewHasOnePartRule
+
+The link is `subjectElement` on the view, and it names one part: for a block definition diagram the root of the tree, for an internal block diagram the part whose inside is shown. The other parts drawn are what the view exposes and are not linked one by one.…
+
+
+
+```sysml
+constraint def InternalBlockViewHasOnePartRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::methodology` | [`InternalBlockViewHasOnePartRule`](ontology_invariants.md#internalblockviewhasonepartrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`InternalBlockViewHasOnePartRule`](ontology_invariants.md#internalblockviewhasonepartrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`InternalBlockViewHasOnePartRule`](ontology_invariants.md#internalblockviewhasonepartrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"MemoInternalBlockView"` | [`InternalBlockViewHasOnePartRule`](ontology_invariants.md#internalblockviewhasonepartrule) |
+| `evaluator` | attribute | `inferred by SysML` | `1` | `"views"` | [`InternalBlockViewHasOnePartRule`](ontology_invariants.md#internalblockviewhasonepartrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`InternalBlockViewHasOnePartRule`](ontology_invariants.md#internalblockviewhasonepartrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"An internal block diagram shows the inside of one part. A diagram linked to no part floats: nobody who opens the part finds it."` | [`InternalBlockViewHasOnePartRule`](ontology_invariants.md#internalblockviewhasonepartrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"linkedToOnePart"` | [`InternalBlockViewHasOnePartRule`](ontology_invariants.md#internalblockviewhasonepartrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## BlockDefinitionViewHasOnePartRule
+
+Constraint that checks block definition view has one part rule.
+
+
+
+```sysml
+constraint def BlockDefinitionViewHasOnePartRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::methodology` | [`BlockDefinitionViewHasOnePartRule`](ontology_invariants.md#blockdefinitionviewhasonepartrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`BlockDefinitionViewHasOnePartRule`](ontology_invariants.md#blockdefinitionviewhasonepartrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`BlockDefinitionViewHasOnePartRule`](ontology_invariants.md#blockdefinitionviewhasonepartrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"MemoBlockDefinitionView"` | [`BlockDefinitionViewHasOnePartRule`](ontology_invariants.md#blockdefinitionviewhasonepartrule) |
+| `evaluator` | attribute | `inferred by SysML` | `1` | `"views"` | [`BlockDefinitionViewHasOnePartRule`](ontology_invariants.md#blockdefinitionviewhasonepartrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`BlockDefinitionViewHasOnePartRule`](ontology_invariants.md#blockdefinitionviewhasonepartrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A block definition diagram shows what one part is made of. A diagram linked to no part floats: nobody who opens the part finds it. A tree of functions is a functional tree view."` | [`BlockDefinitionViewHasOnePartRule`](ontology_invariants.md#blockdefinitionviewhasonepartrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"linkedToOnePart"` | [`BlockDefinitionViewHasOnePartRule`](ontology_invariants.md#blockdefinitionviewhasonepartrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## NestedSystemViewHasOnePartRule
+
+Constraint that checks nested system view has one part rule.
+
+
+
+```sysml
+constraint def NestedSystemViewHasOnePartRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::methodology` | [`NestedSystemViewHasOnePartRule`](ontology_invariants.md#nestedsystemviewhasonepartrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`NestedSystemViewHasOnePartRule`](ontology_invariants.md#nestedsystemviewhasonepartrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`NestedSystemViewHasOnePartRule`](ontology_invariants.md#nestedsystemviewhasonepartrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"MemoNestedSystemView"` | [`NestedSystemViewHasOnePartRule`](ontology_invariants.md#nestedsystemviewhasonepartrule) |
+| `evaluator` | attribute | `inferred by SysML` | `1` | `"views"` | [`NestedSystemViewHasOnePartRule`](ontology_invariants.md#nestedsystemviewhasonepartrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`NestedSystemViewHasOnePartRule`](ontology_invariants.md#nestedsystemviewhasonepartrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A nested system view opens one system or part level by level. A view linked to no part has no top level to open, so it draws nothing."` | [`NestedSystemViewHasOnePartRule`](ontology_invariants.md#nestedsystemviewhasonepartrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"linkedToOnePart"` | [`NestedSystemViewHasOnePartRule`](ontology_invariants.md#nestedsystemviewhasonepartrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## BehaviorTreeViewHasOneTreeRule
+
+Constraint that checks behavior tree view has one tree rule.
+
+
+
+```sysml
+constraint def BehaviorTreeViewHasOneTreeRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::methodology` | [`BehaviorTreeViewHasOneTreeRule`](ontology_invariants.md#behaviortreeviewhasonetreerule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`BehaviorTreeViewHasOneTreeRule`](ontology_invariants.md#behaviortreeviewhasonetreerule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`BehaviorTreeViewHasOneTreeRule`](ontology_invariants.md#behaviortreeviewhasonetreerule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"MemoBehaviorTreeView"` | [`BehaviorTreeViewHasOneTreeRule`](ontology_invariants.md#behaviortreeviewhasonetreerule) |
+| `evaluator` | attribute | `inferred by SysML` | `1` | `"views"` | [`BehaviorTreeViewHasOneTreeRule`](ontology_invariants.md#behaviortreeviewhasonetreerule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`BehaviorTreeViewHasOneTreeRule`](ontology_invariants.md#behaviortreeviewhasonetreerule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A behavior tree view draws one tree from its root. A view linked to no tree has no root to start from, so it draws nothing."` | [`BehaviorTreeViewHasOneTreeRule`](ontology_invariants.md#behaviortreeviewhasonetreerule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"linkedToOneBehaviorTree"` | [`BehaviorTreeViewHasOneTreeRule`](ontology_invariants.md#behaviortreeviewhasonetreerule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## PartIsDeclaredOnceRule
+
+Two parts with one name and one type are the same part declared twice when they sit in the same whole, or when one of them sits in none.…
+
+
+
+```sysml
+constraint def PartIsDeclaredOnceRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::methodology` | [`PartIsDeclaredOnceRule`](ontology_invariants.md#partisdeclaredoncerule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`PartIsDeclaredOnceRule`](ontology_invariants.md#partisdeclaredoncerule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`PartIsDeclaredOnceRule`](ontology_invariants.md#partisdeclaredoncerule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"MemoPart"` | [`PartIsDeclaredOnceRule`](ontology_invariants.md#partisdeclaredoncerule) |
+| `evaluator` | attribute | `inferred by SysML` | `1` | `"parts"` | [`PartIsDeclaredOnceRule`](ontology_invariants.md#partisdeclaredoncerule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`PartIsDeclaredOnceRule`](ontology_invariants.md#partisdeclaredoncerule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A part is declared once and used where it is needed. A second declaration of the same part takes its own connections, allocations and requirements, so each of the two is incomplete and they drift apart. Use the first one, or give both a shared definition."` | [`PartIsDeclaredOnceRule`](ontology_invariants.md#partisdeclaredoncerule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"declaredOnce"` | [`PartIsDeclaredOnceRule`](ontology_invariants.md#partisdeclaredoncerule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
 ## UseCaseSubjectIsAtALevelRule
 
 Constraint that checks use case subject is at alevel rule.
@@ -2888,14 +3107,14 @@ constraint def UseCaseSubjectIsAtALevelRule :> MemoConsistencyRule
 
 
 
-## LevelOneStepCarriesNoNumberRule
+## LevelOneStepCarriesNoSuccessProbabilityRule
 
-Constraint that checks level one step carries no number rule.
+Constraint that checks level one step carries no success probability rule.
 
 
 
 ```sysml
-constraint def LevelOneStepCarriesNoNumberRule :> MemoConsistencyRule
+constraint def LevelOneStepCarriesNoSuccessProbabilityRule :> MemoConsistencyRule
 ```
 
 | Property | Value |
@@ -2910,13 +3129,13 @@ constraint def LevelOneStepCarriesNoNumberRule :> MemoConsistencyRule
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`LevelOneStepCarriesNoNumberRule`](ontology_invariants.md#levelonestepcarriesnonumberrule) |
-| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`LevelOneStepCarriesNoNumberRule`](ontology_invariants.md#levelonestepcarriesnonumberrule) |
-| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`LevelOneStepCarriesNoNumberRule`](ontology_invariants.md#levelonestepcarriesnonumberrule) |
-| `appliesTo` | attribute | `inferred by SysML` | `1` | `"OperativeAction"` | [`LevelOneStepCarriesNoNumberRule`](ontology_invariants.md#levelonestepcarriesnonumberrule) |
-| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`LevelOneStepCarriesNoNumberRule`](ontology_invariants.md#levelonestepcarriesnonumberrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A step of a level-1 workflow is the shared baseline of every variant and carries no planned number: a gastric pouch takes a different time and succeeds at a different rate on each platform, so a number on the step would belong to no variant. Time and success are set on the level-2 activity that refines it."` | [`LevelOneStepCarriesNoNumberRule`](ontology_invariants.md#levelonestepcarriesnonumberrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"(attributes.expectedDuration == '' and attributes.plannedSuccessProbability == '') or not((upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))))))"` | [`LevelOneStepCarriesNoNumberRule`](ontology_invariants.md#levelonestepcarriesnonumberrule) |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`LevelOneStepCarriesNoSuccessProbabilityRule`](ontology_invariants.md#levelonestepcarriesnosuccessprobabilityrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`LevelOneStepCarriesNoSuccessProbabilityRule`](ontology_invariants.md#levelonestepcarriesnosuccessprobabilityrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`LevelOneStepCarriesNoSuccessProbabilityRule`](ontology_invariants.md#levelonestepcarriesnosuccessprobabilityrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"ScenarioStep"` | [`LevelOneStepCarriesNoSuccessProbabilityRule`](ontology_invariants.md#levelonestepcarriesnosuccessprobabilityrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`LevelOneStepCarriesNoSuccessProbabilityRule`](ontology_invariants.md#levelonestepcarriesnosuccessprobabilityrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"How likely a step is to succeed depends on the system it is done with, so a step of a level-1 workflow carries no success probability; it is set on the level-2 activity that refines it. A level-1 step may state its typical time and difficulty: those describe the work, and only the level-2 values are rolled up."` | [`LevelOneStepCarriesNoSuccessProbabilityRule`](ontology_invariants.md#levelonestepcarriesnosuccessprobabilityrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"attributes.plannedSuccessProbability == '' or not((upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)))) or upstream(variant)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)))))))"` | [`LevelOneStepCarriesNoSuccessProbabilityRule`](ontology_invariants.md#levelonestepcarriesnosuccessprobabilityrule) |
 
 ### Inherited MEMO features
 
@@ -2953,10 +3172,10 @@ constraint def RealizerOfLevelOneStepIsLevelTwoRule :> MemoConsistencyRule
 | `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::methodology` | [`RealizerOfLevelOneStepIsLevelTwoRule`](ontology_invariants.md#realizeroflevelonestepisleveltworule) |
 | `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`RealizerOfLevelOneStepIsLevelTwoRule`](ontology_invariants.md#realizeroflevelonestepisleveltworule) |
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`RealizerOfLevelOneStepIsLevelTwoRule`](ontology_invariants.md#realizeroflevelonestepisleveltworule) |
-| `appliesTo` | attribute | `inferred by SysML` | `1` | `"OperativeAction"` | [`RealizerOfLevelOneStepIsLevelTwoRule`](ontology_invariants.md#realizeroflevelonestepisleveltworule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"ScenarioStep"` | [`RealizerOfLevelOneStepIsLevelTwoRule`](ontology_invariants.md#realizeroflevelonestepisleveltworule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`RealizerOfLevelOneStepIsLevelTwoRule`](ontology_invariants.md#realizeroflevelonestepisleveltworule) |
 | `rationaleText` | attribute | `inferred by SysML` | `1` | `"Whatever refines a level-1 step is itself at level 2: a level-1 step refined by another level-1 step, or by an activity of no workflow at all, skips the level that names the variant."` | [`RealizerOfLevelOneStepIsLevelTwoRule`](ontology_invariants.md#realizeroflevelonestepisleveltworule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"not(downstream(realizes)->exists((upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))))))) or (upstream(composes)->exists(conformsTo(OperationalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(OperationalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(OperationalWorkflow)))))"` | [`RealizerOfLevelOneStepIsLevelTwoRule`](ontology_invariants.md#realizeroflevelonestepisleveltworule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"not(downstream(realizes)->exists((upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)))) or upstream(variant)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)))))))) or (upstream(composes)->exists(conformsTo(OperationalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(OperationalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(OperationalWorkflow)))) or upstream(variant)->exists(upstream(composes)->exists(conformsTo(OperationalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(OperationalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(OperationalWorkflow))))))"` | [`RealizerOfLevelOneStepIsLevelTwoRule`](ontology_invariants.md#realizeroflevelonestepisleveltworule) |
 
 ### Inherited MEMO features
 
@@ -2993,10 +3212,10 @@ constraint def InternalSystemActivityPerformsAFunctionRule :> MemoConsistencyRul
 | `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::methodology` | [`InternalSystemActivityPerformsAFunctionRule`](ontology_invariants.md#internalsystemactivityperformsafunctionrule) |
 | `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`InternalSystemActivityPerformsAFunctionRule`](ontology_invariants.md#internalsystemactivityperformsafunctionrule) |
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`InternalSystemActivityPerformsAFunctionRule`](ontology_invariants.md#internalsystemactivityperformsafunctionrule) |
-| `appliesTo` | attribute | `inferred by SysML` | `1` | `"OperativeAction"` | [`InternalSystemActivityPerformsAFunctionRule`](ontology_invariants.md#internalsystemactivityperformsafunctionrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"ScenarioStep"` | [`InternalSystemActivityPerformsAFunctionRule`](ontology_invariants.md#internalsystemactivityperformsafunctionrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`InternalSystemActivityPerformsAFunctionRule`](ontology_invariants.md#internalsystemactivityperformsafunctionrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"An activity that a system built by this organisation performs reaches level 3 by performing the system function that carries it out. An external system, a competitor's or a legacy platform, has no level 3 here and is not asked."` | [`InternalSystemActivityPerformsAFunctionRule`](ontology_invariants.md#internalsystemactivityperformsafunctionrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"not(upstream(performs)->exists((conformsTo(System) or conformsTo(SystemOfSystems)) and attributes.origin != 'SystemOriginKind::external')) or downstream(performs)->exists(conformsTo(SystemFunction))"` | [`InternalSystemActivityPerformsAFunctionRule`](ontology_invariants.md#internalsystemactivityperformsafunctionrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"An activity that a system built by this organisation performs reaches level 3 by performing what carries it out: a functional flow, or one system function when one is enough. An external system, a competitor's or a legacy platform, has no level 3 here and is not asked."` | [`InternalSystemActivityPerformsAFunctionRule`](ontology_invariants.md#internalsystemactivityperformsafunctionrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"not(upstream(performs)->exists((conformsTo(System) or conformsTo(SystemOfSystems)) and attributes.origin != 'SystemOriginKind::external')) or downstream(performs)->exists(conformsTo(SystemFunction) or conformsTo(FunctionalFlow))"` | [`InternalSystemActivityPerformsAFunctionRule`](ontology_invariants.md#internalsystemactivityperformsafunctionrule) |
 
 ### Inherited MEMO features
 
@@ -3033,10 +3252,11 @@ constraint def FunctionIsNotPerformedFromLevelOneRule :> MemoConsistencyRule
 | `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::methodology` | [`FunctionIsNotPerformedFromLevelOneRule`](ontology_invariants.md#functionisnotperformedfromlevelonerule) |
 | `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`FunctionIsNotPerformedFromLevelOneRule`](ontology_invariants.md#functionisnotperformedfromlevelonerule) |
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`FunctionIsNotPerformedFromLevelOneRule`](ontology_invariants.md#functionisnotperformedfromlevelonerule) |
-| `appliesTo` | attribute | `inferred by SysML` | `1` | `"SystemFunction"` | [`FunctionIsNotPerformedFromLevelOneRule`](ontology_invariants.md#functionisnotperformedfromlevelonerule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"MemoAction"` | [`FunctionIsNotPerformedFromLevelOneRule`](ontology_invariants.md#functionisnotperformedfromlevelonerule) |
+| `subjectCondition` | attribute | `inferred by SysML` | `1` | `"conformsTo(SystemFunction) or conformsTo(FunctionalFlow)"` | [`FunctionIsNotPerformedFromLevelOneRule`](ontology_invariants.md#functionisnotperformedfromlevelonerule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`FunctionIsNotPerformedFromLevelOneRule`](ontology_invariants.md#functionisnotperformedfromlevelonerule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A system function is performed from a level-2 activity or from a step of a functional flow, never from a level-1 step: level 1 names no product, and a function is what a product does."` | [`FunctionIsNotPerformedFromLevelOneRule`](ontology_invariants.md#functionisnotperformedfromlevelonerule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"upstream(performs)->forAll(not(conformsTo(OperativeAction) and (upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)))))))"` | [`FunctionIsNotPerformedFromLevelOneRule`](ontology_invariants.md#functionisnotperformedfromlevelonerule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A system function or a functional flow is performed from a level-2 activity or from a step of a functional flow, never from a level-1 step: level 1 names no product, and a function is what a product does."` | [`FunctionIsNotPerformedFromLevelOneRule`](ontology_invariants.md#functionisnotperformedfromlevelonerule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"upstream(performs)->forAll(not(conformsTo(ScenarioStep) and (upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)))) or upstream(variant)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))))))))"` | [`FunctionIsNotPerformedFromLevelOneRule`](ontology_invariants.md#functionisnotperformedfromlevelonerule) |
 
 ### Inherited MEMO features
 
@@ -3113,7 +3333,7 @@ constraint def LevelOneScenarioCarriesNoLikelihoodRule :> MemoConsistencyRule
 | `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`LevelOneScenarioCarriesNoLikelihoodRule`](ontology_invariants.md#levelonescenariocarriesnolikelihoodrule) |
 | `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`LevelOneScenarioCarriesNoLikelihoodRule`](ontology_invariants.md#levelonescenariocarriesnolikelihoodrule) |
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`LevelOneScenarioCarriesNoLikelihoodRule`](ontology_invariants.md#levelonescenariocarriesnolikelihoodrule) |
-| `appliesTo` | attribute | `inferred by SysML` | `1` | `"OperativeScenario"` | [`LevelOneScenarioCarriesNoLikelihoodRule`](ontology_invariants.md#levelonescenariocarriesnolikelihoodrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Scenario"` | [`LevelOneScenarioCarriesNoLikelihoodRule`](ontology_invariants.md#levelonescenariocarriesnolikelihoodrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`LevelOneScenarioCarriesNoLikelihoodRule`](ontology_invariants.md#levelonescenariocarriesnolikelihoodrule) |
 | `rationaleText` | attribute | `inferred by SysML` | `1` | `"How likely a path is differs by platform (a robot and a laparoscopic tower do not convert to open at the same rate), so a scenario of a level-1 workflow carries no likelihood; it is set on the level-2 scenario of each variant."` | [`LevelOneScenarioCarriesNoLikelihoodRule`](ontology_invariants.md#levelonescenariocarriesnolikelihoodrule) |
 | `predicateExpression` | attribute | `inferred by SysML` | `1` | `"attributes.likelihood == '' or not(upstream(composes)->exists(conformsTo(ClinicalWorkflow)))"` | [`LevelOneScenarioCarriesNoLikelihoodRule`](ontology_invariants.md#levelonescenariocarriesnolikelihoodrule) |
@@ -3233,10 +3453,50 @@ constraint def WorkflowOwnsNoStepsOutsideScenariosRule :> MemoConsistencyRule
 | `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::methodology` | [`WorkflowOwnsNoStepsOutsideScenariosRule`](ontology_invariants.md#workflowownsnostepsoutsidescenariosrule) |
 | `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`WorkflowOwnsNoStepsOutsideScenariosRule`](ontology_invariants.md#workflowownsnostepsoutsidescenariosrule) |
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`WorkflowOwnsNoStepsOutsideScenariosRule`](ontology_invariants.md#workflowownsnostepsoutsidescenariosrule) |
-| `appliesTo` | attribute | `inferred by SysML` | `1` | `"OperativeAction"` | [`WorkflowOwnsNoStepsOutsideScenariosRule`](ontology_invariants.md#workflowownsnostepsoutsidescenariosrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"ScenarioStep"` | [`WorkflowOwnsNoStepsOutsideScenariosRule`](ontology_invariants.md#workflowownsnostepsoutsidescenariosrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`WorkflowOwnsNoStepsOutsideScenariosRule`](ontology_invariants.md#workflowownsnostepsoutsidescenariosrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A workflow is the analysis of a use case (its equipment, environment and needs); the steps that carry it out are the tasks of a use scenario (IEC 62366-1 5.4). A step owned by the workflow itself belongs to no scenario, so it has no pre- or post-condition and no path it is on."` | [`WorkflowOwnsNoStepsOutsideScenariosRule`](ontology_invariants.md#workflowownsnostepsoutsidescenariosrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"not(upstream(composes)->exists(conformsTo(Workflow))) or upstream(composes)->exists(conformsTo(OperativeScenario))"` | [`WorkflowOwnsNoStepsOutsideScenariosRule`](ontology_invariants.md#workflowownsnostepsoutsidescenariosrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A workflow is the analysis of a use case (its equipment, environment and needs); the steps that carry it out are the tasks of a use scenario (IEC 62366-1 5.4). A step owned by the workflow itself belongs to no scenario, so it has no path it is on and no order among the others."` | [`WorkflowOwnsNoStepsOutsideScenariosRule`](ontology_invariants.md#workflowownsnostepsoutsidescenariosrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"not(upstream(composes)->exists(conformsTo(Workflow))) or upstream(composes)->exists(conformsTo(Scenario))"` | [`WorkflowOwnsNoStepsOutsideScenariosRule`](ontology_invariants.md#workflowownsnostepsoutsidescenariosrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## WorkflowStatesTheConditionsRule
+
+Constraint that checks workflow states the conditions rule.
+
+
+
+```sysml
+constraint def WorkflowStatesTheConditionsRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::methodology` | [`WorkflowStatesTheConditionsRule`](ontology_invariants.md#workflowstatestheconditionsrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`WorkflowStatesTheConditionsRule`](ontology_invariants.md#workflowstatestheconditionsrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`WorkflowStatesTheConditionsRule`](ontology_invariants.md#workflowstatestheconditionsrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Scenario"` | [`WorkflowStatesTheConditionsRule`](ontology_invariants.md#workflowstatestheconditionsrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`WorkflowStatesTheConditionsRule`](ontology_invariants.md#workflowstatestheconditionsrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"What starts the work, what must hold before and after it and what comes out are the workflow's, stated once for all its scenarios. The nominal scenario is the series of steps that leads from one to the other, so it states none of them: written twice, they can disagree. An alternate states only what differs for it, such as the trigger that makes the team leave the nominal path or another ending."` | [`WorkflowStatesTheConditionsRule`](ontology_invariants.md#workflowstatestheconditionsrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"scenarioKind == 'alternate' or not(upstream(composes)->exists(conformsTo(Workflow))) or (attributes.trigger == '' and attributes.preCondition == '' and attributes.expectedResult == '' and attributes.postCondition == '')"` | [`WorkflowStatesTheConditionsRule`](ontology_invariants.md#workflowstatestheconditionsrule) |
 
 ### Inherited MEMO features
 
@@ -3275,8 +3535,129 @@ constraint def WorkflowRealizesUseCaseOfItsLevelRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`WorkflowRealizesUseCaseOfItsLevelRule`](ontology_invariants.md#workflowrealizesusecaseofitslevelrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"Workflow"` | [`WorkflowRealizesUseCaseOfItsLevelRule`](ontology_invariants.md#workflowrealizesusecaseofitslevelrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`WorkflowRealizesUseCaseOfItsLevelRule`](ontology_invariants.md#workflowrealizesusecaseofitslevelrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A workflow is the analysis of a use case and is at its level: a clinical workflow realizes a clinical use case, an operational workflow an operational use case. A workflow of the wrong level would carry a number the use case it serves may not, or hide a product from the baseline every variant is compared against."` | [`WorkflowRealizesUseCaseOfItsLevelRule`](ontology_invariants.md#workflowrealizesusecaseofitslevelrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"(conformsTo(ClinicalWorkflow) and downstream(realizesUseCase)->forAll(conformsTo(ClinicalUseCase))) or (conformsTo(OperationalWorkflow) and downstream(realizesUseCase)->forAll(conformsTo(OperationalUseCase)))"` | [`WorkflowRealizesUseCaseOfItsLevelRule`](ontology_invariants.md#workflowrealizesusecaseofitslevelrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A workflow is the analysis of a use case and is at its level: a clinical workflow realizes a clinical use case, an operational workflow an operational use case, and a test workflow organizes verification scenarios. A workflow of the wrong level would carry a number the use case it serves may not, or hide a product from the baseline every variant is compared against."` | [`WorkflowRealizesUseCaseOfItsLevelRule`](ontology_invariants.md#workflowrealizesusecaseofitslevelrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"conformsTo(TestWorkflow) or (conformsTo(ClinicalWorkflow) and downstream(realizesUseCase)->forAll(conformsTo(ClinicalUseCase))) or (conformsTo(OperationalWorkflow) and downstream(realizesUseCase)->forAll(conformsTo(OperationalUseCase)))"` | [`WorkflowRealizesUseCaseOfItsLevelRule`](ontology_invariants.md#workflowrealizesusecaseofitslevelrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## ScenarioAndStepAreAtTheirLevelRule
+
+Constraint that checks scenario and step are at their level rule.
+
+
+
+```sysml
+constraint def ScenarioAndStepAreAtTheirLevelRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::methodology` | [`ScenarioAndStepAreAtTheirLevelRule`](ontology_invariants.md#scenarioandstepareattheirlevelrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`ScenarioAndStepAreAtTheirLevelRule`](ontology_invariants.md#scenarioandstepareattheirlevelrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`ScenarioAndStepAreAtTheirLevelRule`](ontology_invariants.md#scenarioandstepareattheirlevelrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"MemoAction"` | [`ScenarioAndStepAreAtTheirLevelRule`](ontology_invariants.md#scenarioandstepareattheirlevelrule) |
+| `subjectCondition` | attribute | `inferred by SysML` | `1` | `"conformsTo(Scenario) or conformsTo(ScenarioStep)"` | [`ScenarioAndStepAreAtTheirLevelRule`](ontology_invariants.md#scenarioandstepareattheirlevelrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`ScenarioAndStepAreAtTheirLevelRule`](ontology_invariants.md#scenarioandstepareattheirlevelrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A clinical workflow has clinical scenarios, and those have clinical steps. An operational workflow has operative scenarios, and those have operative actions. The only way from the clinical level to the operational one is a clinical step that an operational workflow refines, so an operative scenario in a clinical workflow, or a clinical step in an operative scenario, joins two levels where there is no link."` | [`ScenarioAndStepAreAtTheirLevelRule`](ontology_invariants.md#scenarioandstepareattheirlevelrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"not(conformsTo(ClinicalScenario) and upstream(composes)->exists(conformsTo(OperationalWorkflow))) and not(conformsTo(OperativeScenario) and upstream(composes)->exists(conformsTo(ClinicalWorkflow))) and not(conformsTo(ClinicalStep) and (upstream(composes)->exists(conformsTo(OperativeScenario) or conformsTo(OperativeAction)) or upstream(performs)->exists(conformsTo(OperativeScenario)))) and not(conformsTo(OperativeAction) and (upstream(composes)->exists(conformsTo(ClinicalScenario) or conformsTo(ClinicalStep)) or upstream(performs)->exists(conformsTo(ClinicalScenario))))"` | [`ScenarioAndStepAreAtTheirLevelRule`](ontology_invariants.md#scenarioandstepareattheirlevelrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## OperationalWorkflowRefinesAClinicalStepRule
+
+Constraint that checks operational workflow refines aclinical step rule.
+
+
+
+```sysml
+constraint def OperationalWorkflowRefinesAClinicalStepRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::methodology` | [`OperationalWorkflowRefinesAClinicalStepRule`](ontology_invariants.md#operationalworkflowrefinesaclinicalsteprule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`OperationalWorkflowRefinesAClinicalStepRule`](ontology_invariants.md#operationalworkflowrefinesaclinicalsteprule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`OperationalWorkflowRefinesAClinicalStepRule`](ontology_invariants.md#operationalworkflowrefinesaclinicalsteprule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"OperationalWorkflow"` | [`OperationalWorkflowRefinesAClinicalStepRule`](ontology_invariants.md#operationalworkflowrefinesaclinicalsteprule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`OperationalWorkflowRefinesAClinicalStepRule`](ontology_invariants.md#operationalworkflowrefinesaclinicalsteprule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"An operational workflow is how one clinical step is done with a system, so what it refines is a clinical step. A workflow that refines a whole clinical workflow or a clinical scenario skips the step, and hides which steps the system takes part in. A clinical step that no operational workflow refines is complete: no system takes part in it."` | [`OperationalWorkflowRefinesAClinicalStepRule`](ontology_invariants.md#operationalworkflowrefinesaclinicalsteprule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"downstream(realizes)->forAll(not(conformsTo(ClinicalWorkflow) or conformsTo(ClinicalScenario) or conformsTo(ClinicalUseCase)))"` | [`OperationalWorkflowRefinesAClinicalStepRule`](ontology_invariants.md#operationalworkflowrefinesaclinicalsteprule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## FunctionalFlowOwnsItsStepsInScenariosRule
+
+Constraint that checks functional flow owns its steps in scenarios rule.
+
+
+
+```sysml
+constraint def FunctionalFlowOwnsItsStepsInScenariosRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::methodology` | [`FunctionalFlowOwnsItsStepsInScenariosRule`](ontology_invariants.md#functionalflowownsitsstepsinscenariosrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`FunctionalFlowOwnsItsStepsInScenariosRule`](ontology_invariants.md#functionalflowownsitsstepsinscenariosrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`FunctionalFlowOwnsItsStepsInScenariosRule`](ontology_invariants.md#functionalflowownsitsstepsinscenariosrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"FunctionalStep"` | [`FunctionalFlowOwnsItsStepsInScenariosRule`](ontology_invariants.md#functionalflowownsitsstepsinscenariosrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`FunctionalFlowOwnsItsStepsInScenariosRule`](ontology_invariants.md#functionalflowownsitsstepsinscenariosrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A functional flow has functional scenarios, and the steps are theirs, as they are at the clinical and operational levels. A functional step owned by the flow itself is on no named path, so an alternate has nothing to differ from."` | [`FunctionalFlowOwnsItsStepsInScenariosRule`](ontology_invariants.md#functionalflowownsitsstepsinscenariosrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"not(upstream(composes)->exists(conformsTo(FunctionalFlow))) or upstream(composes)->exists(conformsTo(FunctionalScenario))"` | [`FunctionalFlowOwnsItsStepsInScenariosRule`](ontology_invariants.md#functionalflowownsitsstepsinscenariosrule) |
 
 ### Inherited MEMO features
 
@@ -3316,8 +3697,8 @@ constraint def SafetyThreadDeployedOnProcessorRule :> MemoConsistencyRule
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"SoftwareThread"` | [`SafetyThreadDeployedOnProcessorRule`](ontology_invariants.md#safetythreaddeployedonprocessorrule) |
 | `subjectCondition` | attribute | `inferred by SysML` | `1` | `"isDefinition != 'true' and construct == 'part' and (attributes.safetyClass == 'SafetyClassKind::B' or attributes.safetyClass == 'SafetyClassKind::C')"` | [`SafetyThreadDeployedOnProcessorRule`](ontology_invariants.md#safetythreaddeployedonprocessorrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`SafetyThreadDeployedOnProcessorRule`](ontology_invariants.md#safetythreaddeployedonprocessorrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A safety-critical software thread (IEC 62304 Class B or C) must be bound via DeployedOn to a ProcessingNode, directly, through stacked RuntimeEnvironments, or via its owning SoftwareProcess (SAE AS5506 §5.4, §11.3; ISO 14971)."` | [`SafetyThreadDeployedOnProcessorRule`](ontology_invariants.md#safetythreaddeployedonprocessorrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"downstream(deployedOn)->exists(conformsTo(ProcessingNode)) or upstream(composes)->exists(conformsTo(SoftwareProcess) and downstream(deployedOn)->exists(conformsTo(ProcessingNode)))"` | [`SafetyThreadDeployedOnProcessorRule`](ontology_invariants.md#safetythreaddeployedonprocessorrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A safety-critical software thread (IEC 62304 Class B or C) must be bound via RunsOn to a ProcessingNode, directly, through stacked RuntimeEnvironments, or via its owning SoftwareProcess (SAE AS5506 §5.4, §11.3; ISO 14971)."` | [`SafetyThreadDeployedOnProcessorRule`](ontology_invariants.md#safetythreaddeployedonprocessorrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"downstream(runsOn)->exists(conformsTo(ProcessingNode)) or upstream(composes)->exists(conformsTo(SoftwareProcess) and downstream(runsOn)->exists(conformsTo(ProcessingNode)))"` | [`SafetyThreadDeployedOnProcessorRule`](ontology_invariants.md#safetythreaddeployedonprocessorrule) |
 | `fix` | attribute | `inferred by SysML` | `1` | `RuleFixKind::allocateTo` | [`SafetyThreadDeployedOnProcessorRule`](ontology_invariants.md#safetythreaddeployedonprocessorrule) |
 
 ### Inherited MEMO features
@@ -3411,14 +3792,14 @@ constraint def SoftwareComponentCategoryRule :> MemoConsistencyRule
 
 
 
-## DeployedOnSourceRule
+## RunsOnSourceRule
 
-Constraint that checks deployed on source rule.
+Constraint that checks runs on source rule.
 
 
 
 ```sysml
-constraint def DeployedOnSourceRule :> MemoConsistencyRule
+constraint def RunsOnSourceRule :> MemoConsistencyRule
 ```
 
 | Property | Value |
@@ -3433,13 +3814,13 @@ constraint def DeployedOnSourceRule :> MemoConsistencyRule
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`DeployedOnSourceRule`](ontology_invariants.md#deployedonsourcerule) |
-| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`DeployedOnSourceRule`](ontology_invariants.md#deployedonsourcerule) |
-| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`DeployedOnSourceRule`](ontology_invariants.md#deployedonsourcerule) |
-| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`DeployedOnSourceRule`](ontology_invariants.md#deployedonsourcerule) |
-| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`DeployedOnSourceRule`](ontology_invariants.md#deployedonsourcerule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"DeployedOn specializes AADL Actual_Processor_Binding (SAE AS5506 §11.3): its source must be a SoftwareComponent or RuntimeEnvironment."` | [`DeployedOnSourceRule`](ontology_invariants.md#deployedonsourcerule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"sourcesOf(deployedOn)->forAll(conformsTo(SoftwareComponent) or conformsTo(RuntimeEnvironment))"` | [`DeployedOnSourceRule`](ontology_invariants.md#deployedonsourcerule) |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`RunsOnSourceRule`](ontology_invariants.md#runsonsourcerule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`RunsOnSourceRule`](ontology_invariants.md#runsonsourcerule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`RunsOnSourceRule`](ontology_invariants.md#runsonsourcerule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`RunsOnSourceRule`](ontology_invariants.md#runsonsourcerule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`RunsOnSourceRule`](ontology_invariants.md#runsonsourcerule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"RunsOn specializes AADL Actual_Processor_Binding (SAE AS5506 §11.3): its source must be a SoftwareComponent or RuntimeEnvironment."` | [`RunsOnSourceRule`](ontology_invariants.md#runsonsourcerule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"sourcesOf(runsOn)->forAll(conformsTo(SoftwareComponent) or conformsTo(RuntimeEnvironment))"` | [`RunsOnSourceRule`](ontology_invariants.md#runsonsourcerule) |
 
 ### Inherited MEMO features
 
@@ -3451,14 +3832,14 @@ constraint def DeployedOnSourceRule :> MemoConsistencyRule
 
 
 
-## DeployedOnTargetRule
+## RunsOnTargetRule
 
-Constraint that checks deployed on target rule.
+Constraint that checks runs on target rule.
 
 
 
 ```sysml
-constraint def DeployedOnTargetRule :> MemoConsistencyRule
+constraint def RunsOnTargetRule :> MemoConsistencyRule
 ```
 
 | Property | Value |
@@ -3473,13 +3854,13 @@ constraint def DeployedOnTargetRule :> MemoConsistencyRule
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`DeployedOnTargetRule`](ontology_invariants.md#deployedontargetrule) |
-| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`DeployedOnTargetRule`](ontology_invariants.md#deployedontargetrule) |
-| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`DeployedOnTargetRule`](ontology_invariants.md#deployedontargetrule) |
-| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`DeployedOnTargetRule`](ontology_invariants.md#deployedontargetrule) |
-| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`DeployedOnTargetRule`](ontology_invariants.md#deployedontargetrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"DeployedOn specializes AADL Actual_Processor_Binding (SAE AS5506 §11.3): its target must be a RuntimeEnvironment or ProcessingNode."` | [`DeployedOnTargetRule`](ontology_invariants.md#deployedontargetrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"targetsOf(deployedOn)->forAll(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))"` | [`DeployedOnTargetRule`](ontology_invariants.md#deployedontargetrule) |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`RunsOnTargetRule`](ontology_invariants.md#runsontargetrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`RunsOnTargetRule`](ontology_invariants.md#runsontargetrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`RunsOnTargetRule`](ontology_invariants.md#runsontargetrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`RunsOnTargetRule`](ontology_invariants.md#runsontargetrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`RunsOnTargetRule`](ontology_invariants.md#runsontargetrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"RunsOn specializes AADL Actual_Processor_Binding (SAE AS5506 §11.3): its target must be a RuntimeEnvironment or ProcessingNode."` | [`RunsOnTargetRule`](ontology_invariants.md#runsontargetrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"targetsOf(runsOn)->forAll(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))"` | [`RunsOnTargetRule`](ontology_invariants.md#runsontargetrule) |
 
 ### Inherited MEMO features
 
@@ -3531,6 +3912,207 @@ constraint def InLayerMemberKindRule :> MemoConsistencyRule
 
 
 
+## InvokesFunctionSourceRule
+
+Constraint that checks invokes function source rule.
+
+
+
+```sysml
+constraint def InvokesFunctionSourceRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`InvokesFunctionSourceRule`](ontology_invariants.md#invokesfunctionsourcerule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`InvokesFunctionSourceRule`](ontology_invariants.md#invokesfunctionsourcerule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`InvokesFunctionSourceRule`](ontology_invariants.md#invokesfunctionsourcerule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`InvokesFunctionSourceRule`](ontology_invariants.md#invokesfunctionsourcerule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`InvokesFunctionSourceRule`](ontology_invariants.md#invokesfunctionsourcerule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A function is invoked by a state, or by an action or condition node of a behavior tree. A component does not invoke its function, it performs it, and a control or decorator node only decides which of its children runs."` | [`InvokesFunctionSourceRule`](ontology_invariants.md#invokesfunctionsourcerule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"sourcesOf(invokesFunction)->forAll(construct == 'state' or conformsTo(BehaviorTreeActionNode) or conformsTo(BehaviorTreeConditionNode))"` | [`InvokesFunctionSourceRule`](ontology_invariants.md#invokesfunctionsourcerule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## BehaviorTreeChildrenRule
+
+`downstream` reaches every level below, so the nodes directly inside are the ones `composes` joins to the subject that have it above them.…
+
+
+
+```sysml
+constraint def BehaviorTreeChildrenRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`BehaviorTreeChildrenRule`](ontology_invariants.md#behaviortreechildrenrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`BehaviorTreeChildrenRule`](ontology_invariants.md#behaviortreechildrenrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`BehaviorTreeChildrenRule`](ontology_invariants.md#behaviortreechildrenrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"MemoAction"` | [`BehaviorTreeChildrenRule`](ontology_invariants.md#behaviortreechildrenrule) |
+| `subjectCondition` | attribute | `inferred by SysML` | `1` | `"conformsTo(BehaviorTree) or conformsTo(BehaviorTreeNode)"` | [`BehaviorTreeChildrenRule`](ontology_invariants.md#behaviortreechildrenrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`BehaviorTreeChildrenRule`](ontology_invariants.md#behaviortreechildrenrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A behavior tree has one root node, a control node has one child or more, and a decorator has exactly one. An action, a condition and a subtree node have none."` | [`BehaviorTreeChildrenRule`](ontology_invariants.md#behaviortreechildrenrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"(conformsTo(BehaviorTreeControlNode) and ((isDefinition == 'true' or attributes.usageType != kind) or downstream(composes)->exists(conformsTo(BehaviorTreeNode)))) or ((conformsTo(BehaviorTree) or conformsTo(BehaviorTreeDecoratorNode)) and (composes->select(conformsTo(BehaviorTreeNode) and upstream(composes)->exists(id == subject.id))->size() == 1 or ((isDefinition == 'true' or attributes.usageType != kind) and composes->select(conformsTo(BehaviorTreeNode) and upstream(composes)->exists(id == subject.id))->isEmpty()))) or ((conformsTo(BehaviorTreeActionNode) or conformsTo(BehaviorTreeConditionNode) or conformsTo(BehaviorTreeSubTree)) and not(downstream(composes)->exists(conformsTo(BehaviorTreeNode))))"` | [`BehaviorTreeChildrenRule`](ontology_invariants.md#behaviortreechildrenrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## LinkRateWithinPortsRule
+
+Constraint that checks link rate within ports rule.
+
+
+
+```sysml
+constraint def LinkRateWithinPortsRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`LinkRateWithinPortsRule`](ontology_invariants.md#linkratewithinportsrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`LinkRateWithinPortsRule`](ontology_invariants.md#linkratewithinportsrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`LinkRateWithinPortsRule`](ontology_invariants.md#linkratewithinportsrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"PhysicalInterface"` | [`LinkRateWithinPortsRule`](ontology_invariants.md#linkratewithinportsrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`LinkRateWithinPortsRule`](ontology_invariants.md#linkratewithinportsrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A link runs no faster than its slower end, so the bit rate of a physical interface is at most the maximum bit rate of each port it joins. A port or a link that states no rate is not judged."` | [`LinkRateWithinPortsRule`](ontology_invariants.md#linkratewithinportsrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"attributes.bitRateBps == '' or (sourceEnd->forAll(attributes.maximumBitRateBps == '' or attributes.maximumBitRateBps >= subject.attributes.bitRateBps) and targetEnd->forAll(attributes.maximumBitRateBps == '' or attributes.maximumBitRateBps >= subject.attributes.bitRateBps))"` | [`LinkRateWithinPortsRule`](ontology_invariants.md#linkratewithinportsrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## LinkEndsSameSignalingRule
+
+Constraint that checks link ends same signaling rule.
+
+
+
+```sysml
+constraint def LinkEndsSameSignalingRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`LinkEndsSameSignalingRule`](ontology_invariants.md#linkendssamesignalingrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`LinkEndsSameSignalingRule`](ontology_invariants.md#linkendssamesignalingrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`LinkEndsSameSignalingRule`](ontology_invariants.md#linkendssamesignalingrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"PhysicalInterface"` | [`LinkEndsSameSignalingRule`](ontology_invariants.md#linkendssamesignalingrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`LinkEndsSameSignalingRule`](ontology_invariants.md#linkendssamesignalingrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A physical interface joins two ports that signal the same way: an analog port does not connect to a digital one without a converter between them, which is a part of its own. A port whose type does not say how it signals is not judged."` | [`LinkEndsSameSignalingRule`](ontology_invariants.md#linkendssamesignalingrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"(not(sourceEnd->exists(conformsTo(AnalogPort))) or targetEnd->forAll(conformsTo(AnalogPort) or (not(conformsTo(AnalogPort)) and not(conformsTo(DigitalPort)) and not(conformsTo(DiscretePort)) and not(conformsTo(PulsePort)) and not(conformsTo(PowerPort))))) and (not(sourceEnd->exists(conformsTo(DigitalPort))) or targetEnd->forAll(conformsTo(DigitalPort) or (not(conformsTo(AnalogPort)) and not(conformsTo(DigitalPort)) and not(conformsTo(DiscretePort)) and not(conformsTo(PulsePort)) and not(conformsTo(PowerPort))))) and (not(sourceEnd->exists(conformsTo(DiscretePort))) or targetEnd->forAll(conformsTo(DiscretePort) or (not(conformsTo(AnalogPort)) and not(conformsTo(DigitalPort)) and not(conformsTo(DiscretePort)) and not(conformsTo(PulsePort)) and not(conformsTo(PowerPort))))) and (not(sourceEnd->exists(conformsTo(PulsePort))) or targetEnd->forAll(conformsTo(PulsePort) or (not(conformsTo(AnalogPort)) and not(conformsTo(DigitalPort)) and not(conformsTo(DiscretePort)) and not(conformsTo(PulsePort)) and not(conformsTo(PowerPort))))) and (not(sourceEnd->exists(conformsTo(PowerPort))) or targetEnd->forAll(conformsTo(PowerPort) or (not(conformsTo(AnalogPort)) and not(conformsTo(DigitalPort)) and not(conformsTo(DiscretePort)) and not(conformsTo(PulsePort)) and not(conformsTo(PowerPort)))))"` | [`LinkEndsSameSignalingRule`](ontology_invariants.md#linkendssamesignalingrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## LinkSignalingMatchesPortsRule
+
+Constraint that checks link signaling matches ports rule.
+
+
+
+```sysml
+constraint def LinkSignalingMatchesPortsRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`LinkSignalingMatchesPortsRule`](ontology_invariants.md#linksignalingmatchesportsrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`LinkSignalingMatchesPortsRule`](ontology_invariants.md#linksignalingmatchesportsrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`LinkSignalingMatchesPortsRule`](ontology_invariants.md#linksignalingmatchesportsrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"PhysicalInterface"` | [`LinkSignalingMatchesPortsRule`](ontology_invariants.md#linksignalingmatchesportsrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`LinkSignalingMatchesPortsRule`](ontology_invariants.md#linksignalingmatchesportsrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"The type of a port already says how it signals, so a physical interface that states a signaling kind states the same one as its ports."` | [`LinkSignalingMatchesPortsRule`](ontology_invariants.md#linksignalingmatchesportsrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"attributes.signalingKind == '' or ((attributes.signalingKind == 'analog' or not(sourceEnd->exists(conformsTo(AnalogPort)) or targetEnd->exists(conformsTo(AnalogPort)))) and (attributes.signalingKind == 'digital' or not(sourceEnd->exists(conformsTo(DigitalPort)) or targetEnd->exists(conformsTo(DigitalPort)))) and (attributes.signalingKind == 'discrete' or not(sourceEnd->exists(conformsTo(DiscretePort)) or targetEnd->exists(conformsTo(DiscretePort)))) and (attributes.signalingKind == 'pulse' or not(sourceEnd->exists(conformsTo(PulsePort)) or targetEnd->exists(conformsTo(PulsePort)))) and (attributes.signalingKind == 'powerTransfer' or not(sourceEnd->exists(conformsTo(PowerPort)) or targetEnd->exists(conformsTo(PowerPort)))))"` | [`LinkSignalingMatchesPortsRule`](ontology_invariants.md#linksignalingmatchesportsrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
 ## Package and source details
 
 Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontology`.
@@ -3561,10 +4143,11 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
     //
     // Operational levels (CR-ONT-093..103). A use case and a workflow are each
     // declared at a level by their type: `ClinicalUseCase` and `ClinicalWorkflow`
-    // are level 1 (clinical, no product, no number), `OperationalUseCase` and
-    // `OperationalWorkflow` level 2 (one variant of a platform, which carries every
-    // number). 093 keeps a use case's type and subject in agreement, 103 a
-    // workflow's type and the use case it `realizesUseCase`. The level of a step is
+    // are level 1 (clinical, no product, no likelihood, success probability or cost), `OperationalUseCase` and
+    // `OperationalWorkflow` level 2 (one variant of a platform, which carries
+    // those numbers). 093 keeps a use case's type and subject in agreement, 103 a
+    // workflow's type and the use case it `realizesUseCase`, 139 the type of a scenario
+    // and of a step with what holds it. The level of a step is
     // the type of the workflow it sits in, reached from the step by `composes` (a
     // step nested in a scenario) or through the scenario that `performs` it (a step
     // declared once and used in several); a step outside any workflow has no level
@@ -3878,8 +4461,8 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "Hazard";
             attribute severity = RuleSeverityKind::warning;
-            attribute rationaleText = "A hazard is tied, through its chain of trace links, to a function or part of the system it concerns. A chain tied to nothing in the system is analysis of no design.";
-            attribute predicateExpression = "traced()->exists(conformsTo(MemoFunction) or conformsTo(LogicalComponent) or conformsTo(SoftwareElement) or conformsTo(PhysicalElement))";
+            attribute rationaleText = "A hazard is tied through its trace links (such as HazardArisesIn, Causes, HasFailureMode, or Mitigates) to a function, operational activity/scenario, or part — not directly to a system. MEMO follows the transitive graph from the function or activity to its system.";
+            attribute predicateExpression = "traced()->exists(conformsTo(MemoFunction) or conformsTo(ScenarioStep) or conformsTo(Scenario) or conformsTo(Workflow) or conformsTo(LogicalComponent) or conformsTo(SoftwareElement) or conformsTo(PhysicalElement))";
             constraint { true }
         }
 
@@ -3926,7 +4509,7 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             // test lives in the predicate alone, so catastrophic tasks are in
             // scope. `testedByUsability` is the relation the human-factors package
             // declares for exactly this link.
-            attribute appliesTo = "OperativeAction";
+            attribute appliesTo = "ScenarioStep";
             attribute severity = RuleSeverityKind::error;
             attribute rationaleText = "Critical tasks (criticality high or catastrophic) must trace to usability validation (FDA HF guidance; IEC 62366-1 summative evaluation).";
             attribute predicateExpression = "not(criticality == 'high' or criticality == 'catastrophic') or testedByUsability->size() >= 1 or validates->size() >= 1";
@@ -4031,8 +4614,8 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "Model";
             attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "A whole in a decomposition is a part, a behaviour, a state machine, or an item made of items, as data is made of its parts. A requirement does not compose anything.";
-            attribute predicateExpression = "sourcesOf(composes)->forAll(conformsTo(MemoPart) or construct == 'action' or construct == 'state' or construct == 'item')";
+            attribute rationaleText = "A whole in a decomposition is a part, a behaviour, a state machine, a use case with what belongs to it alone, or an item made of items, as data is made of its parts. A requirement does not compose anything.";
+            attribute predicateExpression = "sourcesOf(composes)->forAll(conformsTo(MemoPart) or construct == 'action' or construct == 'state' or construct == 'item' or construct == 'use case')";
             constraint { true }
         }
         constraint def ComposesChildKindRule :> MemoConsistencyRule {
@@ -4064,8 +4647,8 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "Model";
             attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "A performer is an operational entity, an actor, or a system action — a part or a behaviour. The end's own documentation said 'or system action' while its MemoPart type forbade one.";
-            attribute predicateExpression = "sourcesOf(performs)->forAll(conformsTo(MemoPart) or construct == 'action' or construct == 'verification')";
+            attribute rationaleText = "What performs a function is what carries it out: a component, an actor, or an action made of it. A state, a behavior tree and a tree node only say when it runs, which is InvokesFunction: write `entry`, `do` or `exit` in the state, or connect the tree leaf to the function.";
+            attribute predicateExpression = "sourcesOf(performs)->forAll(conformsTo(MemoPart) or (construct == 'action' and not(conformsTo(BehaviorTree) or conformsTo(BehaviorTreeNode))) or construct == 'verification')";
             constraint { true }
         }
         constraint def BindsToInterfaceEndKindRule :> MemoConsistencyRule {
@@ -4142,8 +4725,8 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "MemoFunction";
             attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "The functional chain decomposes functions into functions. A function composed of a component, or owned by one, is confusing allocation with decomposition — the component is named by AllocatedTo, never by Composes. A functional flow is a behaviour, not a component: a function step inside one is decomposition.";
-            attribute predicateExpression = "composes->forAll(conformsTo(MemoFunction) or conformsTo(FunctionalFlow) or kind == 'ForkNode' or kind == 'JoinNode' or kind == 'DecisionNode' or kind == 'MergeNode')";
+            attribute rationaleText = "The functional chain decomposes functions into functions. A function composed of a component, or owned by one, is confusing allocation with decomposition — the component is named by AllocatedTo, never by Composes. A functional flow and its scenarios are behaviour, not components: a function step inside one is decomposition.";
+            attribute predicateExpression = "composes->forAll(conformsTo(MemoFunction) or conformsTo(FunctionalFlow) or conformsTo(FunctionalScenario) or conformsTo(FunctionalStep) or kind == 'ForkNode' or kind == 'JoinNode' or kind == 'DecisionNode' or kind == 'MergeNode')";
             constraint { true }
         }
 
@@ -4340,8 +4923,8 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "SoftwareDeploymentUnit";
             attribute severity = RuleSeverityKind::warning;
-            attribute rationaleText = "Each software deployment unit is deployed to a processing node. A unit deployed nowhere is software the product ships without saying what it runs on.";
-            attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or downstream(deploysTo)->notEmpty()";
+            attribute rationaleText = "Each software deployment unit is deployed on a processing node. A unit deployed nowhere is software the product ships without saying what it runs on.";
+            attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or downstream(deployedOn)->notEmpty()";
             attribute fix = RuleFixKind::allocateTo;
             constraint { true }
         }
@@ -4352,9 +4935,9 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "SoftwareModule";
             attribute severity = RuleSeverityKind::warning;
-            attribute rationaleText = "Each software module is built into a deployment unit, itself or through the module it is part of: building a module builds its parts. A module built into nothing is code no released unit contains. A component of a SOUP item is judged with the item.";
+            attribute rationaleText = "Each software module is packaged in a deployment unit, itself or through the module it is part of: packaging a module packages its parts. A module packaged in nothing is code no released unit contains. A component of a SOUP item is judged with the item.";
             attribute subjectCondition = "not(conformsTo(SOUPSoftwareModule) and upstream(composes)->exists(conformsTo(SOUPSoftwareModule)))";
-            attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or downstream(buildsInto)->notEmpty() or upstream(composes)->exists(conformsTo(SoftwareModule) and downstream(buildsInto)->notEmpty())";
+            attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or downstream(packagedIn)->notEmpty() or upstream(composes)->exists(conformsTo(SoftwareModule) and downstream(packagedIn)->notEmpty())";
             attribute fix = RuleFixKind::allocateTo;
             constraint { true }
         }
@@ -4366,8 +4949,8 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute appliesTo = "MemoPart";
             attribute subjectCondition = "conformsTo(ProcessingNode) or conformsTo(MemoryDevice) or conformsTo(RuntimeEnvironment)";
             attribute severity = RuleSeverityKind::warning;
-            attribute rationaleText = "A processing node or memory device is part of a physical element or hosted by one (except a cloud server); a runtime environment is deployed on a processing node or another runtime environment via DeployedOn. One that is neither is execution platform the product never says where it runs.";
-            attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or (conformsTo(RuntimeEnvironment) and downstream(deployedOn)->exists(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))) or ((conformsTo(ProcessingNode) or conformsTo(MemoryDevice)) and (attributes.nodeKind == 'ProcessingNodeKind::cloudServer' or upstream(composes)->exists(conformsTo(PhysicalElement)) or downstream(hostedBy)->exists(conformsTo(PhysicalElement))))";
+            attribute rationaleText = "A processing node or memory device is part of a physical element or contained by one (except a cloud server); a runtime environment runs on a processing node or another runtime environment via RunsOn. One that is neither is execution platform the product never says where it runs.";
+            attribute predicateExpression = "isDefinition == 'true' or construct != 'part' or (conformsTo(RuntimeEnvironment) and downstream(runsOn)->exists(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))) or ((conformsTo(ProcessingNode) or conformsTo(MemoryDevice)) and (attributes.nodeKind == 'ProcessingNodeKind::cloudServer' or upstream(composes)->exists(conformsTo(PhysicalElement)) or upstream(containsPart)->exists(conformsTo(PhysicalElement))))";
             attribute fix = RuleFixKind::allocateTo;
             constraint { true }
         }
@@ -4378,8 +4961,8 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "LogicalComponent";
             attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "The logical hierarchy decomposes into logical components. A logical component containing a software module or a physical part is realization — the implementation element refines the logical one, it is not part of it.";
-            attribute predicateExpression = "downstream(composes)->forAll(construct == 'port' or construct == 'package' or conformsTo(LogicalComponent))";
+            attribute rationaleText = "The logical hierarchy decomposes into logical components, their states and behavior trees, and isolation or fault-containment boundaries. A logical component containing a software module or a physical part is realization — the implementation element refines the logical one, it is not part of it.";
+            attribute predicateExpression = "downstream(composes)->forAll(construct == 'port' or construct == 'package' or construct == 'state' or conformsTo(LogicalComponent) or conformsTo(BehaviorTree) or conformsTo(BehaviorTreeNode) or conformsTo(IsolationBoundary) or conformsTo(FaultContainmentRegion))";
             constraint { true }
         }
         constraint def PhysicalContainsPhysicalRule :> MemoConsistencyRule {
@@ -4580,7 +5163,7 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute tailoring = RuleTailoringKind::invariant;
             attribute domain = RuleDomainKind::modelling;
             attribute obligation = RuleObligationKind::recommended;
-            attribute appliesTo = "OperativeScenario";
+            attribute appliesTo = "Scenario";
             attribute severity = RuleSeverityKind::error;
             attribute rationaleText = "An alternate scenario is a variation of a nominal path, so it belongs to a workflow that has one. An alternate with no nominal sibling is either a workflow with no happy path or a scenario filed under the wrong parent.";
             // A nominal scenario usually says nothing: `nominal` is the default on
@@ -4595,7 +5178,7 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             // (gpca-pump files its alarm responses in a workflow of their own). A
             // scenario with no workflow at all has its package as its parent, so
             // its siblings are the package's other workflow-less scenarios.
-            attribute predicateExpression = "not(scenarioKind == 'alternate') or composes.composes->exists(conformsTo(OperativeScenario) and scenarioKind != 'alternate') or downstream(realizes).realizes->exists(conformsTo(OperativeScenario) and scenarioKind != 'alternate') or (upstream(composes)->isEmpty() and allOfKind('OperativeScenario')->exists(package == subject.package and scenarioKind != 'alternate' and upstream(composes)->isEmpty()))";
+            attribute predicateExpression = "not(scenarioKind == 'alternate') or composes.composes->exists(conformsTo(Scenario) and scenarioKind != 'alternate') or downstream(realizes).realizes->exists(conformsTo(Scenario) and scenarioKind != 'alternate') or (upstream(composes)->isEmpty() and allOfKind('Scenario')->exists(package == subject.package and scenarioKind != 'alternate' and upstream(composes)->isEmpty()))";
             constraint { true }
         }
 
@@ -4634,8 +5217,8 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "Model";
             attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "A cause is a risk-chain element (a failure mode, failure cause, hazard cause or fault-tree event) or a part that originates one (a component, a use error). A requirement or a behaviour causes nothing.";
-            attribute predicateExpression = "sourcesOf(causes)->forAll(conformsTo(RiskItem) or conformsTo(MemoPart))";
+            attribute rationaleText = "A cause is a risk-chain element (a failure mode, failure cause, hazard cause or fault-tree event) or a part that originates one (a component, a use error), never a clinical Benefit. A requirement or a behaviour causes nothing.";
+            attribute predicateExpression = "sourcesOf(causes)->forAll(conformsTo(RiskItem) or (conformsTo(MemoPart) and not(conformsTo(Benefit))))";
             constraint { true }
         }
         constraint def CausesEffectKindRule :> MemoConsistencyRule {
@@ -4667,6 +5250,88 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
 
         }
 
+        // ─── A block diagram belongs to one part ─────────────────────────────
+        //
+        // The link is `subjectElement` on the view, and it names one part: for a
+        // block definition diagram the root of the tree, for an internal block
+        // diagram the part whose inside is shown. The other parts drawn are what
+        // the view exposes and are not linked one by one. A part beside it, such as
+        // an external system at the boundary, is drawn the same way and is not a
+        // second link. A view that states none and exposes one part, with or without
+        // that part's contents, is linked to that part. A part is a usage or a
+        // definition. A package is not a link: what it holds changes, and a reader
+        // who opens the part cannot find the diagram. Each of these rules judges the views whose closest notation
+        // is its `appliesTo`, so a parametric view is judged by neither.
+        constraint def InternalBlockViewHasOnePartRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-147"; }
+            attribute tailoring = RuleTailoringKind::methodology;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "MemoInternalBlockView";
+            attribute evaluator = "views";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "An internal block diagram shows the inside of one part. A diagram linked to no part floats: nobody who opens the part finds it.";
+            attribute predicateExpression = "linkedToOnePart";
+            constraint { true }
+        }
+        constraint def BlockDefinitionViewHasOnePartRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-148"; }
+            attribute tailoring = RuleTailoringKind::methodology;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "MemoBlockDefinitionView";
+            attribute evaluator = "views";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A block definition diagram shows what one part is made of. A diagram linked to no part floats: nobody who opens the part finds it. A tree of functions is a functional tree view.";
+            attribute predicateExpression = "linkedToOnePart";
+            constraint { true }
+        }
+        constraint def NestedSystemViewHasOnePartRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-150"; }
+            attribute tailoring = RuleTailoringKind::methodology;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "MemoNestedSystemView";
+            attribute evaluator = "views";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A nested system view opens one system or part level by level. A view linked to no part has no top level to open, so it draws nothing.";
+            attribute predicateExpression = "linkedToOnePart";
+            constraint { true }
+        }
+
+        constraint def BehaviorTreeViewHasOneTreeRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-151"; }
+            attribute tailoring = RuleTailoringKind::methodology;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "MemoBehaviorTreeView";
+            attribute evaluator = "views";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A behavior tree view draws one tree from its root. A view linked to no tree has no root to start from, so it draws nothing.";
+            attribute predicateExpression = "linkedToOneBehaviorTree";
+            constraint { true }
+        }
+
+        // ─── A part is declared once ─────────────────────────────────────────
+        //
+        // Two parts with one name and one type are the same part declared twice
+        // when they sit in the same whole, or when one of them sits in none. They
+        // are not when both are usages of one definition the model declares, when a
+        // relationship joins them (a component and what realizes it), or when each
+        // sits in a whole of its own (a fan in each of two cabinets).
+        constraint def PartIsDeclaredOnceRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-149"; }
+            attribute tailoring = RuleTailoringKind::methodology;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "MemoPart";
+            attribute evaluator = "parts";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A part is declared once and used where it is needed. A second declaration of the same part takes its own connections, allocations and requirements, so each of the two is incomplete and they drift apart. Use the first one, or give both a shared definition.";
+            attribute predicateExpression = "declaredOnce";
+            constraint { true }
+        }
+
         // ─── Operational levels (see the header) ─────────────────────────────
 
         constraint def UseCaseSubjectIsAtALevelRule :> MemoConsistencyRule {
@@ -4680,15 +5345,15 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute predicateExpression = "(conformsTo(ClinicalUseCase) and downstream(hasSubject)->forAll(conformsTo(OperationalEntity))) or (conformsTo(OperationalUseCase) and downstream(hasSubject)->forAll(conformsTo(System) or conformsTo(SystemOfSystems)))";
             constraint { true }
         }
-        constraint def LevelOneStepCarriesNoNumberRule :> MemoConsistencyRule {
+        constraint def LevelOneStepCarriesNoSuccessProbabilityRule :> MemoConsistencyRule {
             @MemoIdentity { :>> providedId = "CR-ONT-094"; }
             attribute tailoring = RuleTailoringKind::invariant;
             attribute domain = RuleDomainKind::modelling;
             attribute obligation = RuleObligationKind::recommended;
-            attribute appliesTo = "OperativeAction";
+            attribute appliesTo = "ScenarioStep";
             attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "A step of a level-1 workflow is the shared baseline of every variant and carries no planned number: a gastric pouch takes a different time and succeeds at a different rate on each platform, so a number on the step would belong to no variant. Time and success are set on the level-2 activity that refines it.";
-            attribute predicateExpression = "(attributes.expectedDuration == '' and attributes.plannedSuccessProbability == '') or not((upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))))))";
+            attribute rationaleText = "How likely a step is to succeed depends on the system it is done with, so a step of a level-1 workflow carries no success probability; it is set on the level-2 activity that refines it. A level-1 step may state its typical time and difficulty: those describe the work, and only the level-2 values are rolled up.";
+            attribute predicateExpression = "attributes.plannedSuccessProbability == '' or not((upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)))) or upstream(variant)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)))))))";
             constraint { true }
         }
         constraint def RealizerOfLevelOneStepIsLevelTwoRule :> MemoConsistencyRule {
@@ -4696,10 +5361,10 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute tailoring = RuleTailoringKind::methodology;
             attribute domain = RuleDomainKind::modelling;
             attribute obligation = RuleObligationKind::recommended;
-            attribute appliesTo = "OperativeAction";
+            attribute appliesTo = "ScenarioStep";
             attribute severity = RuleSeverityKind::error;
             attribute rationaleText = "Whatever refines a level-1 step is itself at level 2: a level-1 step refined by another level-1 step, or by an activity of no workflow at all, skips the level that names the variant.";
-            attribute predicateExpression = "not(downstream(realizes)->exists((upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))))))) or (upstream(composes)->exists(conformsTo(OperationalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(OperationalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(OperationalWorkflow)))))";
+            attribute predicateExpression = "not(downstream(realizes)->exists((upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)))) or upstream(variant)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)))))))) or (upstream(composes)->exists(conformsTo(OperationalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(OperationalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(OperationalWorkflow)))) or upstream(variant)->exists(upstream(composes)->exists(conformsTo(OperationalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(OperationalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(OperationalWorkflow))))))";
             constraint { true }
         }
         constraint def InternalSystemActivityPerformsAFunctionRule :> MemoConsistencyRule {
@@ -4707,10 +5372,10 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute tailoring = RuleTailoringKind::methodology;
             attribute domain = RuleDomainKind::modelling;
             attribute obligation = RuleObligationKind::recommended;
-            attribute appliesTo = "OperativeAction";
+            attribute appliesTo = "ScenarioStep";
             attribute severity = RuleSeverityKind::warning;
-            attribute rationaleText = "An activity that a system built by this organisation performs reaches level 3 by performing the system function that carries it out. An external system, a competitor's or a legacy platform, has no level 3 here and is not asked.";
-            attribute predicateExpression = "not(upstream(performs)->exists((conformsTo(System) or conformsTo(SystemOfSystems)) and attributes.origin != 'SystemOriginKind::external')) or downstream(performs)->exists(conformsTo(SystemFunction))";
+            attribute rationaleText = "An activity that a system built by this organisation performs reaches level 3 by performing what carries it out: a functional flow, or one system function when one is enough. An external system, a competitor's or a legacy platform, has no level 3 here and is not asked.";
+            attribute predicateExpression = "not(upstream(performs)->exists((conformsTo(System) or conformsTo(SystemOfSystems)) and attributes.origin != 'SystemOriginKind::external')) or downstream(performs)->exists(conformsTo(SystemFunction) or conformsTo(FunctionalFlow))";
             constraint { true }
         }
         constraint def FunctionIsNotPerformedFromLevelOneRule :> MemoConsistencyRule {
@@ -4718,10 +5383,11 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute tailoring = RuleTailoringKind::methodology;
             attribute domain = RuleDomainKind::modelling;
             attribute obligation = RuleObligationKind::recommended;
-            attribute appliesTo = "SystemFunction";
+            attribute appliesTo = "MemoAction";
+            attribute subjectCondition = "conformsTo(SystemFunction) or conformsTo(FunctionalFlow)";
             attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "A system function is performed from a level-2 activity or from a step of a functional flow, never from a level-1 step: level 1 names no product, and a function is what a product does.";
-            attribute predicateExpression = "upstream(performs)->forAll(not(conformsTo(OperativeAction) and (upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)))))))";
+            attribute rationaleText = "A system function or a functional flow is performed from a level-2 activity or from a step of a functional flow, never from a level-1 step: level 1 names no product, and a function is what a product does.";
+            attribute predicateExpression = "upstream(performs)->forAll(not(conformsTo(ScenarioStep) and (upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)))) or upstream(variant)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow)) or upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))) or upstream(composes)->exists(upstream(performs)->exists(upstream(composes)->exists(conformsTo(ClinicalWorkflow))))))))";
             constraint { true }
         }
         constraint def ProjectDeclaresOneCurrencyRule :> MemoConsistencyRule {
@@ -4740,7 +5406,7 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute tailoring = RuleTailoringKind::invariant;
             attribute domain = RuleDomainKind::modelling;
             attribute obligation = RuleObligationKind::recommended;
-            attribute appliesTo = "OperativeScenario";
+            attribute appliesTo = "Scenario";
             attribute severity = RuleSeverityKind::error;
             attribute rationaleText = "How likely a path is differs by platform (a robot and a laparoscopic tower do not convert to open at the same rate), so a scenario of a level-1 workflow carries no likelihood; it is set on the level-2 scenario of each variant.";
             attribute predicateExpression = "attributes.likelihood == '' or not(upstream(composes)->exists(conformsTo(ClinicalWorkflow)))";
@@ -4773,10 +5439,21 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute tailoring = RuleTailoringKind::methodology;
             attribute domain = RuleDomainKind::modelling;
             attribute obligation = RuleObligationKind::recommended;
-            attribute appliesTo = "OperativeAction";
+            attribute appliesTo = "ScenarioStep";
             attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "A workflow is the analysis of a use case (its equipment, environment and needs); the steps that carry it out are the tasks of a use scenario (IEC 62366-1 5.4). A step owned by the workflow itself belongs to no scenario, so it has no pre- or post-condition and no path it is on.";
-            attribute predicateExpression = "not(upstream(composes)->exists(conformsTo(Workflow))) or upstream(composes)->exists(conformsTo(OperativeScenario))";
+            attribute rationaleText = "A workflow is the analysis of a use case (its equipment, environment and needs); the steps that carry it out are the tasks of a use scenario (IEC 62366-1 5.4). A step owned by the workflow itself belongs to no scenario, so it has no path it is on and no order among the others.";
+            attribute predicateExpression = "not(upstream(composes)->exists(conformsTo(Workflow))) or upstream(composes)->exists(conformsTo(Scenario))";
+            constraint { true }
+        }
+        constraint def WorkflowStatesTheConditionsRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-138"; }
+            attribute tailoring = RuleTailoringKind::methodology;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "Scenario";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "What starts the work, what must hold before and after it and what comes out are the workflow's, stated once for all its scenarios. The nominal scenario is the series of steps that leads from one to the other, so it states none of them: written twice, they can disagree. An alternate states only what differs for it, such as the trigger that makes the team leave the nominal path or another ending.";
+            attribute predicateExpression = "scenarioKind == 'alternate' or not(upstream(composes)->exists(conformsTo(Workflow))) or (attributes.trigger == '' and attributes.preCondition == '' and attributes.expectedResult == '' and attributes.postCondition == '')";
             constraint { true }
         }
         constraint def WorkflowRealizesUseCaseOfItsLevelRule :> MemoConsistencyRule {
@@ -4786,8 +5463,42 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "Workflow";
             attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "A workflow is the analysis of a use case and is at its level: a clinical workflow realizes a clinical use case, an operational workflow an operational use case. A workflow of the wrong level would carry a number the use case it serves may not, or hide a product from the baseline every variant is compared against.";
-            attribute predicateExpression = "(conformsTo(ClinicalWorkflow) and downstream(realizesUseCase)->forAll(conformsTo(ClinicalUseCase))) or (conformsTo(OperationalWorkflow) and downstream(realizesUseCase)->forAll(conformsTo(OperationalUseCase)))";
+            attribute rationaleText = "A workflow is the analysis of a use case and is at its level: a clinical workflow realizes a clinical use case, an operational workflow an operational use case, and a test workflow organizes verification scenarios. A workflow of the wrong level would carry a number the use case it serves may not, or hide a product from the baseline every variant is compared against.";
+            attribute predicateExpression = "conformsTo(TestWorkflow) or (conformsTo(ClinicalWorkflow) and downstream(realizesUseCase)->forAll(conformsTo(ClinicalUseCase))) or (conformsTo(OperationalWorkflow) and downstream(realizesUseCase)->forAll(conformsTo(OperationalUseCase)))";
+            constraint { true }
+        }
+        constraint def ScenarioAndStepAreAtTheirLevelRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-139"; }
+            attribute tailoring = RuleTailoringKind::methodology;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "MemoAction";
+            attribute subjectCondition = "conformsTo(Scenario) or conformsTo(ScenarioStep)";
+            attribute severity = RuleSeverityKind::error;
+            attribute rationaleText = "A clinical workflow has clinical scenarios, and those have clinical steps. An operational workflow has operative scenarios, and those have operative actions. The only way from the clinical level to the operational one is a clinical step that an operational workflow refines, so an operative scenario in a clinical workflow, or a clinical step in an operative scenario, joins two levels where there is no link.";
+            attribute predicateExpression = "not(conformsTo(ClinicalScenario) and upstream(composes)->exists(conformsTo(OperationalWorkflow))) and not(conformsTo(OperativeScenario) and upstream(composes)->exists(conformsTo(ClinicalWorkflow))) and not(conformsTo(ClinicalStep) and (upstream(composes)->exists(conformsTo(OperativeScenario) or conformsTo(OperativeAction)) or upstream(performs)->exists(conformsTo(OperativeScenario)))) and not(conformsTo(OperativeAction) and (upstream(composes)->exists(conformsTo(ClinicalScenario) or conformsTo(ClinicalStep)) or upstream(performs)->exists(conformsTo(ClinicalScenario))))";
+            constraint { true }
+        }
+        constraint def OperationalWorkflowRefinesAClinicalStepRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-140"; }
+            attribute tailoring = RuleTailoringKind::methodology;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "OperationalWorkflow";
+            attribute severity = RuleSeverityKind::error;
+            attribute rationaleText = "An operational workflow is how one clinical step is done with a system, so what it refines is a clinical step. A workflow that refines a whole clinical workflow or a clinical scenario skips the step, and hides which steps the system takes part in. A clinical step that no operational workflow refines is complete: no system takes part in it.";
+            attribute predicateExpression = "downstream(realizes)->forAll(not(conformsTo(ClinicalWorkflow) or conformsTo(ClinicalScenario) or conformsTo(ClinicalUseCase)))";
+            constraint { true }
+        }
+        constraint def FunctionalFlowOwnsItsStepsInScenariosRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-141"; }
+            attribute tailoring = RuleTailoringKind::methodology;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "FunctionalStep";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A functional flow has functional scenarios, and the steps are theirs, as they are at the clinical and operational levels. A functional step owned by the flow itself is on no named path, so an alternate has nothing to differ from.";
+            attribute predicateExpression = "not(upstream(composes)->exists(conformsTo(FunctionalFlow))) or upstream(composes)->exists(conformsTo(FunctionalScenario))";
             constraint { true }
         }
         #EnforcesClause dependency from WorkflowOwnsNoStepsOutsideScenariosRule to iec62366_1::iec62366_1Clause5::iec62366_1Clause5_4;
@@ -4802,8 +5513,8 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute appliesTo = "SoftwareThread";
             attribute subjectCondition = "isDefinition != 'true' and construct == 'part' and (attributes.safetyClass == 'SafetyClassKind::B' or attributes.safetyClass == 'SafetyClassKind::C')";
             attribute severity = RuleSeverityKind::warning;
-            attribute rationaleText = "A safety-critical software thread (IEC 62304 Class B or C) must be bound via DeployedOn to a ProcessingNode, directly, through stacked RuntimeEnvironments, or via its owning SoftwareProcess (SAE AS5506 §5.4, §11.3; ISO 14971).";
-            attribute predicateExpression = "downstream(deployedOn)->exists(conformsTo(ProcessingNode)) or upstream(composes)->exists(conformsTo(SoftwareProcess) and downstream(deployedOn)->exists(conformsTo(ProcessingNode)))";
+            attribute rationaleText = "A safety-critical software thread (IEC 62304 Class B or C) must be bound via RunsOn to a ProcessingNode, directly, through stacked RuntimeEnvironments, or via its owning SoftwareProcess (SAE AS5506 §5.4, §11.3; ISO 14971).";
+            attribute predicateExpression = "downstream(runsOn)->exists(conformsTo(ProcessingNode)) or upstream(composes)->exists(conformsTo(SoftwareProcess) and downstream(runsOn)->exists(conformsTo(ProcessingNode)))";
             attribute fix = RuleFixKind::allocateTo;
             constraint { true }
         }
@@ -4834,27 +5545,27 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             constraint { true }
         }
 
-        constraint def DeployedOnSourceRule :> MemoConsistencyRule {
+        constraint def RunsOnSourceRule :> MemoConsistencyRule {
             @MemoIdentity { :>> providedId = "CR-ONT-127"; }
             attribute tailoring = RuleTailoringKind::invariant;
             attribute domain = RuleDomainKind::modelling;
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "Model";
             attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "DeployedOn specializes AADL Actual_Processor_Binding (SAE AS5506 §11.3): its source must be a SoftwareComponent or RuntimeEnvironment.";
-            attribute predicateExpression = "sourcesOf(deployedOn)->forAll(conformsTo(SoftwareComponent) or conformsTo(RuntimeEnvironment))";
+            attribute rationaleText = "RunsOn specializes AADL Actual_Processor_Binding (SAE AS5506 §11.3): its source must be a SoftwareComponent or RuntimeEnvironment.";
+            attribute predicateExpression = "sourcesOf(runsOn)->forAll(conformsTo(SoftwareComponent) or conformsTo(RuntimeEnvironment))";
             constraint { true }
         }
 
-        constraint def DeployedOnTargetRule :> MemoConsistencyRule {
+        constraint def RunsOnTargetRule :> MemoConsistencyRule {
             @MemoIdentity { :>> providedId = "CR-ONT-128"; }
             attribute tailoring = RuleTailoringKind::invariant;
             attribute domain = RuleDomainKind::modelling;
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "Model";
             attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "DeployedOn specializes AADL Actual_Processor_Binding (SAE AS5506 §11.3): its target must be a RuntimeEnvironment or ProcessingNode.";
-            attribute predicateExpression = "targetsOf(deployedOn)->forAll(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))";
+            attribute rationaleText = "RunsOn specializes AADL Actual_Processor_Binding (SAE AS5506 §11.3): its target must be a RuntimeEnvironment or ProcessingNode.";
+            attribute predicateExpression = "targetsOf(runsOn)->forAll(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))";
             constraint { true }
         }
 
@@ -4867,6 +5578,71 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute severity = RuleSeverityKind::error;
             attribute rationaleText = "InLayer (SEI Layered Style) groups architectural components into a Layer without changing their containment tree: its source must be a LogicalComponent, SoftwareElement, or PhysicalElement.";
             attribute predicateExpression = "sourcesOf(inLayer)->forAll(conformsTo(LogicalComponent) or conformsTo(SoftwareElement) or conformsTo(PhysicalElement))";
+            constraint { true }
+        }
+
+        constraint def InvokesFunctionSourceRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-142"; }
+            attribute tailoring = RuleTailoringKind::invariant;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "Model";
+            attribute severity = RuleSeverityKind::error;
+            attribute rationaleText = "A function is invoked by a state, or by an action or condition node of a behavior tree. A component does not invoke its function, it performs it, and a control or decorator node only decides which of its children runs.";
+            attribute predicateExpression = "sourcesOf(invokesFunction)->forAll(construct == 'state' or conformsTo(BehaviorTreeActionNode) or conformsTo(BehaviorTreeConditionNode))";
+            constraint { true }
+        }
+
+        // `downstream` reaches every level below, so the nodes directly inside are the ones
+        // `composes` joins to the subject that have it above them.
+        // A project definition may leave its children to its usages, and a usage of one may have
+        // them from its definition, so neither is asked for a child; each may still have too many.
+        constraint def BehaviorTreeChildrenRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-143"; }
+            attribute tailoring = RuleTailoringKind::invariant;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "MemoAction";
+            attribute subjectCondition = "conformsTo(BehaviorTree) or conformsTo(BehaviorTreeNode)";
+            attribute severity = RuleSeverityKind::error;
+            attribute rationaleText = "A behavior tree has one root node, a control node has one child or more, and a decorator has exactly one. An action, a condition and a subtree node have none.";
+            attribute predicateExpression = "(conformsTo(BehaviorTreeControlNode) and ((isDefinition == 'true' or attributes.usageType != kind) or downstream(composes)->exists(conformsTo(BehaviorTreeNode)))) or ((conformsTo(BehaviorTree) or conformsTo(BehaviorTreeDecoratorNode)) and (composes->select(conformsTo(BehaviorTreeNode) and upstream(composes)->exists(id == subject.id))->size() == 1 or ((isDefinition == 'true' or attributes.usageType != kind) and composes->select(conformsTo(BehaviorTreeNode) and upstream(composes)->exists(id == subject.id))->isEmpty()))) or ((conformsTo(BehaviorTreeActionNode) or conformsTo(BehaviorTreeConditionNode) or conformsTo(BehaviorTreeSubTree)) and not(downstream(composes)->exists(conformsTo(BehaviorTreeNode))))";
+            constraint { true }
+        }
+
+        constraint def LinkRateWithinPortsRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-144"; }
+            attribute tailoring = RuleTailoringKind::invariant;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "PhysicalInterface";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A link runs no faster than its slower end, so the bit rate of a physical interface is at most the maximum bit rate of each port it joins. A port or a link that states no rate is not judged.";
+            attribute predicateExpression = "attributes.bitRateBps == '' or (sourceEnd->forAll(attributes.maximumBitRateBps == '' or attributes.maximumBitRateBps >= subject.attributes.bitRateBps) and targetEnd->forAll(attributes.maximumBitRateBps == '' or attributes.maximumBitRateBps >= subject.attributes.bitRateBps))";
+            constraint { true }
+        }
+
+        constraint def LinkEndsSameSignalingRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-145"; }
+            attribute tailoring = RuleTailoringKind::invariant;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "PhysicalInterface";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A physical interface joins two ports that signal the same way: an analog port does not connect to a digital one without a converter between them, which is a part of its own. A port whose type does not say how it signals is not judged.";
+            attribute predicateExpression = "(not(sourceEnd->exists(conformsTo(AnalogPort))) or targetEnd->forAll(conformsTo(AnalogPort) or (not(conformsTo(AnalogPort)) and not(conformsTo(DigitalPort)) and not(conformsTo(DiscretePort)) and not(conformsTo(PulsePort)) and not(conformsTo(PowerPort))))) and (not(sourceEnd->exists(conformsTo(DigitalPort))) or targetEnd->forAll(conformsTo(DigitalPort) or (not(conformsTo(AnalogPort)) and not(conformsTo(DigitalPort)) and not(conformsTo(DiscretePort)) and not(conformsTo(PulsePort)) and not(conformsTo(PowerPort))))) and (not(sourceEnd->exists(conformsTo(DiscretePort))) or targetEnd->forAll(conformsTo(DiscretePort) or (not(conformsTo(AnalogPort)) and not(conformsTo(DigitalPort)) and not(conformsTo(DiscretePort)) and not(conformsTo(PulsePort)) and not(conformsTo(PowerPort))))) and (not(sourceEnd->exists(conformsTo(PulsePort))) or targetEnd->forAll(conformsTo(PulsePort) or (not(conformsTo(AnalogPort)) and not(conformsTo(DigitalPort)) and not(conformsTo(DiscretePort)) and not(conformsTo(PulsePort)) and not(conformsTo(PowerPort))))) and (not(sourceEnd->exists(conformsTo(PowerPort))) or targetEnd->forAll(conformsTo(PowerPort) or (not(conformsTo(AnalogPort)) and not(conformsTo(DigitalPort)) and not(conformsTo(DiscretePort)) and not(conformsTo(PulsePort)) and not(conformsTo(PowerPort)))))";
+            constraint { true }
+        }
+
+        constraint def LinkSignalingMatchesPortsRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-146"; }
+            attribute tailoring = RuleTailoringKind::invariant;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "PhysicalInterface";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "The type of a port already says how it signals, so a physical interface that states a signaling kind states the same one as its ports.";
+            attribute predicateExpression = "attributes.signalingKind == '' or ((attributes.signalingKind == 'analog' or not(sourceEnd->exists(conformsTo(AnalogPort)) or targetEnd->exists(conformsTo(AnalogPort)))) and (attributes.signalingKind == 'digital' or not(sourceEnd->exists(conformsTo(DigitalPort)) or targetEnd->exists(conformsTo(DigitalPort)))) and (attributes.signalingKind == 'discrete' or not(sourceEnd->exists(conformsTo(DiscretePort)) or targetEnd->exists(conformsTo(DiscretePort)))) and (attributes.signalingKind == 'pulse' or not(sourceEnd->exists(conformsTo(PulsePort)) or targetEnd->exists(conformsTo(PulsePort)))) and (attributes.signalingKind == 'powerTransfer' or not(sourceEnd->exists(conformsTo(PowerPort)) or targetEnd->exists(conformsTo(PowerPort)))))";
             constraint { true }
         }
     }

@@ -1,42 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 966" width="1400" height="966" font-family="Nunito, 'Segoe UI', Arial, sans-serif" role="img" aria-label="Realization layer, step 2: Where runtime executes: a runtime environment and thread deployed on the node, and memory bound to the thread">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 966" width="1400" height="966" font-family="Nunito, 'Segoe UI', Arial, sans-serif" role="img" aria-label="Realization layer, step 2: The thread runs on the runtime environment and uses the assigned memory">
 <defs>
   <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a37"/></marker>
   <marker id="diamond" viewBox="0 0 14 10" refX="13" refY="5" markerWidth="14" markerHeight="10" orient="auto-start-reverse"><path d="M1,5 L7,1 L13,5 L7,9 z" fill="#1f2a37"/></marker>
 </defs>
 <rect width="100%" height="100%" fill="#ffffff"/>
-<text x="40" y="40" font-size="18" font-weight="800" fill="#123b6b">Step 2 of 4 · Where runtime executes: a runtime environment and thread deployed on the node, and memory bound to the thread</text>
+<text x="40" y="40" font-size="18" font-weight="800" fill="#123b6b">Step 2 of 4 · The thread runs on the runtime environment and uses the assigned memory</text>
 <g opacity="0.62">
   <line x1="250" y1="251" x2="410" y2="251" stroke="#1f2a37" stroke-width="1.6"  marker-end="url(#arrow)"/>
   <rect x="286" y="240" width="88" height="20" rx="10" fill="#ffffff" stroke="#1f2a37" stroke-width="0.8"/>
-  <text x="330" y="255" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2a37">BuildsInto</text>
+  <text x="330" y="255" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2a37">PackagedIn</text>
 </g>
 <g opacity="0.62">
   <line x1="515" y1="282" x2="515" y2="370" stroke="#1f2a37" stroke-width="1.6"  marker-end="url(#arrow)"/>
-  <rect x="474.7" y="315" width="80.60000000000001" height="20" rx="10" fill="#ffffff" stroke="#1f2a37" stroke-width="0.8"/>
-  <text x="515" y="330" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2a37">DeploysTo</text>
+  <rect x="471" y="315" width="88" height="20" rx="10" fill="#ffffff" stroke="#1f2a37" stroke-width="0.8"/>
+  <text x="515" y="330" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2a37">DeployedOn</text>
 </g>
 <g opacity="0.62">
-  <line x1="620" y1="401" x2="780" y2="401" stroke="#1f2a37" stroke-width="1.6"  marker-end="url(#arrow)"/>
-  <rect x="663.4" y="390" width="73.2" height="20" rx="10" fill="#ffffff" stroke="#1f2a37" stroke-width="0.8"/>
-  <text x="700" y="405" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2a37">HostedBy</text>
+  <line x1="780" y1="401" x2="620" y2="401" stroke="#1f2a37" stroke-width="1.6"  marker-end="url(#arrow)"/>
+  <rect x="648.6" y="390" width="102.80000000000001" height="20" rx="10" fill="#ffffff" stroke="#1f2a37" stroke-width="0.8"/>
+  <text x="700" y="405" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2a37">ContainsPart</text>
 </g>
 <g opacity="1">
   <line x1="250" y1="401" x2="410" y2="401" stroke="#1f2a37" stroke-width="2.4"  marker-end="url(#arrow)"/>
-  <rect x="286" y="390" width="88" height="20" rx="10" fill="#ffffff" stroke="#1f2a37" stroke-width="0.8"/>
-  <text x="330" y="405" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2a37">DeployedOn</text>
+  <rect x="300.8" y="390" width="58.400000000000006" height="20" rx="10" fill="#ffffff" stroke="#1f2a37" stroke-width="0.8"/>
+  <text x="330" y="405" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2a37">RunsOn</text>
 </g>
 <g opacity="1">
-  <line x1="145" y1="670" x2="145" y2="432" stroke="#1f2a37" stroke-width="2.4"  marker-end="url(#arrow)"/>
-  <rect x="101" y="540" width="88" height="20" rx="10" fill="#ffffff" stroke="#1f2a37" stroke-width="0.8"/>
-  <text x="145" y="555" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2a37">DeployedOn</text>
+  <line x1="145" y1="520" x2="145" y2="432" stroke="#1f2a37" stroke-width="2.4"  marker-end="url(#arrow)"/>
+  <rect x="115.8" y="465" width="58.400000000000006" height="20" rx="10" fill="#ffffff" stroke="#1f2a37" stroke-width="0.8"/>
+  <text x="145" y="480" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2a37">RunsOn</text>
 </g>
 <g opacity="1">
-  <line x1="438.5333333333333" y1="432" x2="221.46666666666667" y2="520" stroke="#4b5866" stroke-width="2.4"  marker-start="url(#diamond)"/>
-  <rect x="293.4" y="465" width="73.2" height="20" rx="10" fill="#ffffff" stroke="#4b5866" stroke-width="0.8"/>
-  <text x="330" y="480" text-anchor="middle" font-size="12" font-style="italic" fill="#4b5866">contains</text>
+  <line x1="476.76666666666665" y1="432" x2="183.23333333333335" y2="670" stroke="#4b5866" stroke-width="2.4"  marker-start="url(#diamond)"/>
+  <rect x="293.4" y="540" width="73.2" height="20" rx="10" fill="#ffffff" stroke="#4b5866" stroke-width="0.8"/>
+  <text x="330" y="555" text-anchor="middle" font-size="12" font-style="italic" fill="#4b5866">contains</text>
 </g>
 <g opacity="1">
-  <line x1="145" y1="670" x2="145" y2="582" stroke="#1f2a37" stroke-width="2.4"  marker-end="url(#arrow)"/>
+  <line x1="145" y1="582" x2="145" y2="670" stroke="#1f2a37" stroke-width="2.4"  marker-end="url(#arrow)"/>
   <rect x="89.9" y="615" width="110.2" height="20" rx="10" fill="#ffffff" stroke="#1f2a37" stroke-width="0.8"/>
   <text x="145" y="630" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2a37">MemoryBinding</text>
 </g>
@@ -81,20 +81,20 @@
   <rect x="206" y="360" width="40" height="18" rx="9" fill="#2f6fc4"/><text x="226" y="373" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">NEW</text>
 </g>
 <g opacity="1">
-  <rect x="40" y="520" width="210" height="62" rx="10" fill="#e8f1fc" stroke="#2f6fc4" stroke-width="3"/>
-  <rect x="40" y="520" width="6" height="62" rx="3" fill="#2f6fc4"/>
-  <text x="145" y="542" text-anchor="middle" font-size="11.5" fill="#123b6b">«MemoryDevice»</text>
-  <text x="145" y="566" text-anchor="middle" font-size="15.5" font-weight="700" fill="#123b6b">sram</text>
-
-  <rect x="206" y="510" width="40" height="18" rx="9" fill="#2f6fc4"/><text x="226" y="523" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">NEW</text>
-</g>
-<g opacity="1">
   <rect x="40" y="670" width="210" height="62" rx="10" fill="#e8f1fc" stroke="#2f6fc4" stroke-width="3"/>
   <rect x="40" y="670" width="6" height="62" rx="3" fill="#2f6fc4"/>
-  <text x="145" y="692" text-anchor="middle" font-size="11.5" fill="#123b6b">«SoftwareThread»</text>
-  <text x="145" y="716" text-anchor="middle" font-size="15.5" font-weight="700" fill="#123b6b">measurementTask</text>
+  <text x="145" y="692" text-anchor="middle" font-size="11.5" fill="#123b6b">«MemoryDevice»</text>
+  <text x="145" y="716" text-anchor="middle" font-size="15.5" font-weight="700" fill="#123b6b">sram</text>
 
   <rect x="206" y="660" width="40" height="18" rx="9" fill="#2f6fc4"/><text x="226" y="673" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">NEW</text>
+</g>
+<g opacity="1">
+  <rect x="40" y="520" width="210" height="62" rx="10" fill="#e8f1fc" stroke="#2f6fc4" stroke-width="3"/>
+  <rect x="40" y="520" width="6" height="62" rx="3" fill="#2f6fc4"/>
+  <text x="145" y="542" text-anchor="middle" font-size="11.5" fill="#123b6b">«SoftwareThread»</text>
+  <text x="145" y="566" text-anchor="middle" font-size="15.5" font-weight="700" fill="#123b6b">measurementTask</text>
+
+  <rect x="206" y="510" width="40" height="18" rx="9" fill="#2f6fc4"/><text x="226" y="523" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">NEW</text>
 </g>
 <rect x="40" y="922" width="16" height="16" rx="3" fill="#e8f1fc" stroke="#2f6fc4" stroke-width="2"/><text x="64" y="935" font-size="13" fill="#2c3640">Architecture</text>
   <line x1="170" y1="930" x2="204" y2="930" stroke="#1f2a37" stroke-width="2"  /><text x="212" y="935" font-size="13" fill="#2c3640"><tspan font-weight="700">MEMO relationship</tspan></text>

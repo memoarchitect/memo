@@ -26,10 +26,12 @@ const ALLOWED_USAGES = [
 ];
 
 function sourceFiles(dir: string): string[] {
-    return readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+    let entries;
+    try { entries = readdirSync(dir, { withFileTypes: true }); } catch { return []; }
+    return entries.flatMap(entry => {
         const full = join(dir, entry.name);
         if (entry.isDirectory()) {
-            if (entry.name === 'generated' || entry.name === 'node_modules') return [];
+            if (entry.name === 'generated' || entry.name === 'node_modules' || entry.name.startsWith('__tmp')) return [];
             return sourceFiles(full);
         }
         return entry.name.endsWith('.ts') && !entry.name.endsWith('.d.ts') ? [full] : [];

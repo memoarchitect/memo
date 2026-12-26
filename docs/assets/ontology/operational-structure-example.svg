@@ -2,7 +2,7 @@
 <title id="title">Use case, workflow, scenarios and steps</title><desc id="desc">The spotCheck clinical workflow realizes checkOxygenation. It contains a nominal and a poor-signal scenario. Each scenario owns ordered action usages. Both paths reuse the same action definitions.</desc>
 <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#50677a" /></marker></defs>
 <rect width="1000" height="900" rx="18" fill="#fff" />
-<text x="30" y="34" text-anchor="start" font-size="26" fill="#15334c" font-weight="700">From the goal to the steps</text>
+<text x="30" y="34" text-anchor="start" font-size="26" fill="#15334c" font-weight="700">From the use case to the steps</text>
 <rect x="280" y="58" width="440" height="100" rx="12" fill="#edf4fc" stroke="#346aa0" stroke-width="2" />
 <text x="500.0" y="78" text-anchor="middle" font-size="17" fill="#15334c" data-memo-type="ClinicalUseCase">«ClinicalUseCase»</text>
 <text x="500.0" y="102" text-anchor="middle" font-size="18" fill="#15334c" font-weight="700">checkOxygenation</text>

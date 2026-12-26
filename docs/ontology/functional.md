@@ -1,63 +1,10 @@
 # Functional layer
 
-<!-- layer-element-overview:start -->
-[![All elements in the functional layer, grouped by purpose, with their SysML kinds and parent types.](../assets/ontology/elements-functional.svg){ .memo-presentation-graphic }](../assets/ontology/elements-functional.svg)
-
-[How to read the diagrams](foundations/index.md#how-to-read-the-figures).
-
-[Open the diagram](../assets/ontology/elements-functional.svg) · [Download the editable diagrams](../assets/ontology/layer-element-overviews.drawio)
-<!-- layer-element-overview:end -->
-
-<!-- element-reference:start -->
-## Element reference
-
-### Functions and routes
-
-| Element | Description | Declaration |
-| --- | --- | --- |
-| [`MemoFunction`](#memofunction) | The abstract action family carrying functional classification, trigger and criticality information. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#memofunction) |
-| [`SystemFunction`](#systemfunction) | Behavior required of the system as a whole, before assigning it to one responsible component. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#systemfunction) |
-| [`ComponentFunction`](#componentfunction) | Behavior assigned to exactly one responsible component. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#componentfunction) |
-| [`FunctionalFlow`](#functionalflow) | A reusable ordered route through usages of existing functions. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#functionalflow) |
-| [`FunctionalRoot`](#functionalroot) | Metadata marking the dependency from a system to its top-level system function. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#functionalroot) |
-
-### Exchanges
-
-| Element | Description | Declaration |
-| --- | --- | --- |
-| [`FunctionalExchange`](#functionalexchange) | The abstract flow family carrying transfer kind, latency, staleness and integrity information. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#functionalexchange) |
-| [`FunctionalTransfer`](#functionaltransfer) | A concrete named flow connecting producing and consuming function parameters. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#functionaltransfer) |
-
-### States and configurations
-
-| Element | Description | Declaration |
-| --- | --- | --- |
-| [`StateMachine`](#statemachine) | A native state hierarchy describing modes and transitions with recorded execution semantics. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#statemachine) |
-| [`ModeConfiguration`](#modeconfiguration) | A selectable configuration referring to its active mode state. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#modeconfiguration) |
-| [`TransitionRecord`](#transitionrecord) | Metadata recording an identifier and descriptive trigger, guard and effect information for a transition. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#transitionrecord) |
-
-### Behavioral and timing requirements
-
-| Element | Description | Declaration |
-| --- | --- | --- |
-| [`BehaviorProperty`](#behaviorproperty) | A requirement expressing an invariant, temporal property, assumption or guarantee about behavior. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#behaviorproperty) |
-| [`Contract`](#contract) | A requirement grouping assumptions and guarantees for its subject component. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#contract) |
-| [`TimingConstraint`](#timingconstraint) | A time budget and verification method associated with a referenced behavior or feature. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#timingconstraint) |
-
-### Quantitative constraint definitions
-
-| Element | Description | Declaration |
-| --- | --- | --- |
-| [`MaxResponseTimeConstraint`](#maxresponsetimeconstraint) | A constraint definition carrying response duration and allowed maximum; the current declaration has no comparison expression. | [API](../sysml-api/architecture/functional/constraints/memo_constraints.md#maxresponsetimeconstraint) |
-| [`LockoutIntervalConstraint`](#lockoutintervalconstraint) | A constraint definition carrying elapsed and lockout durations; the current declaration has no comparison expression. | [API](../sysml-api/architecture/functional/constraints/memo_constraints.md#lockoutintervalconstraint) |
-
-The [SysML reference](../sysml-api/index.md) also lists relationship definitions and enumeration values.
-<!-- element-reference:end -->
-
 The functional layer describes what the system must do. Start with the device actions needed by an operational scenario, then divide them into functions with defined inputs and outputs. Allocation identifies which components will perform those functions.
 
-For a condition monitor, the functions include acquiring a reading, checking it and producing an indication. This page explains their decomposition, exchanges, operating states and behavioral requirements.
+For a condition monitor, the functions include acquiring a reading, checking it and producing an indication. This page explains their decomposition, exchanges and behavioral requirements.
 
+[Element reference and diagram](#element-reference)
 
 ## Decompose and allocate functions
 
@@ -74,6 +21,8 @@ A `SystemFunction` describes responsibility at the system level. Allocation can 
 <a id="functionalroot"></a>
 
 Each system has an explicit parent function identified by `FunctionalRoot`. Write that typed dependency from the system to its root `SystemFunction`. Native nested actions describe the breakdown beneath it. The root link and ordinary function allocations answer different questions.
+
+[![The monitor identifies monitorCondition as its root. The nested action evaluateReading is allocated to processing.](../assets/modeling/function-owner.svg){ .memo-presentation-graphic }](../assets/modeling/function-owner.svg)
 
 ```sysml
 package condition_monitor_functions {
@@ -101,6 +50,26 @@ The nested action belongs to the functional breakdown. The allocation connects i
 <a id="functionalflow"></a>
 
 A functional decomposition identifies the functions, but a particular scenario also needs an order in which they occur. Use `FunctionalFlow` for that route. Each step subsets an existing function, for example `action evaluate :> monitorCondition.evaluateReading;`. Native succession orders the steps. A different route can reuse the function at another named position.
+
+<a id="functionalscenario"></a>
+
+A flow has scenarios, as a workflow does. A `FunctionalScenario` is one ordered path: the nominal path, or an alternate for what the system does when something differs. Nest it in the flow with multiplicity `[0..1]`, because one run of the flow follows one of its scenarios.
+
+<a id="functionalstep"></a>
+
+The steps belong to the scenario. A `FunctionalStep` performs the function that carries it out, and a step that is one function at one position can subset the function instead. `CR-ONT-141` reports a functional step that the flow itself owns.
+
+[![The nominal scenario owns two steps. The sensing step runs before evaluation.](../assets/modeling/function-steps.svg){ .memo-presentation-graphic }](../assets/modeling/function-steps.svg)
+
+```sysml
+action flowTakeReading : FunctionalFlow {
+    action nominal[0..1] : FunctionalScenario {
+        action sense : FunctionalStep { perform fnSense; }
+        action evaluate : FunctionalStep { perform fnEvaluate; }
+        first sense then evaluate;
+    }
+}
+```
 
 <a id="functionalexchange"></a>
 
@@ -131,6 +100,8 @@ How functions are organized (their decomposition) has no bearing on either flow.
 item, not the position inside it and not the message that carries it. Parts are features of the item, at any
 depth:
 
+[![The path trackingData.tipPose selects the pose inside SensorSample. Signal data is a sibling of tracking data.](../assets/modeling/sample-content.svg){ .memo-presentation-graphic }](../assets/modeling/sample-content.svg)
+
 ```sysml
 item def TrackingData { item tipPose : Pose; attribute measuredNs : Integer; }
 item def SensorSample specializes DataItem {
@@ -149,6 +120,8 @@ it on its own.
 
 **Functions operate on exactly what they use.**
 
+[![Acquire supplies a sample. Compensate uses its tracking data. Draw consumes the compensated result.](../assets/modeling/sample-functions.svg){ .memo-presentation-graphic }](../assets/modeling/sample-functions.svg)
+
 ```sysml
 action def Acquire :> ComponentFunction { out item sample : SensorSample; }
 action def Compensate :> ComponentFunction { in item trackingData : TrackingData; out item compensated : CompensatedTracking; }
@@ -158,6 +131,8 @@ action def Draw :> ComponentFunction { in item tracking : CompensatedTracking; }
 **The data flow is worked out.** An output feeds an input when the output's type, or one of its parts at any
 depth, is the input's type or a form of it. Here `Acquire` feeds `Compensate` through the sample's tracking
 part, and `Compensate` feeds `Draw`. Write a flow only where two outputs could feed one input:
+
+[![The transfer selects trackingData from the sample. The signal data stays outside this transfer.](../assets/modeling/sample-transfer.svg){ .memo-presentation-graphic }](../assets/modeling/sample-transfer.svg)
 
 ```sysml
 flow sampleTracking : FunctionalTransfer from acquire.sample.trackingData to compensate.trackingData;
@@ -182,6 +157,8 @@ The topic and its message type belong to the interface. The data flow and the fu
 (`MessagingMessage` specializes `DataItem`). A `DataMapping` pairs the data with the item that carries it, and
 binds each field to the part it holds, at whatever level the field sits:
 
+[![The x coordinate maps to px. The time maps to stampNs.](../assets/modeling/sample-fields.svg){ .memo-presentation-graphic }](../assets/modeling/sample-fields.svg)
+
 ```sysml
 occurrence def TrackingInPoseStamped :> DataMapping {
     item :>> data : TrackingData;
@@ -200,26 +177,6 @@ produces it and the one that last consumes it, and the budget for the path of da
 CR-ONT-137 reports a budget smaller than the sum of the hop budgets along that path. A budget written on a
 `FunctionalFlow` is deprecated, and CR-ONT-131 reports it. The age of the data when it is used is a
 constraint on the data itself.
-
-<a id="state"></a>
-
-## State which behavior is available
-
-<a id="statemachine"></a>
-
-<a id="transition"></a>
-
-A monitor can be in standby, measuring or fault handling. Use `StateMachine` and native transitions to describe such states and their permitted changes. Individual states use `MemoState`; `stateKind` distinguishes modes from logical states. Use native SysML states and transitions.
-
-<a id="transitionrecord"></a>
-
-`TransitionRecord` adds traceable prose to a native transition: an identifier, source reference and summaries of the trigger, guard and effect. Keep executable triggers and guards in native `accept` and `if` clauses. A summary does not execute the transition.
-
-<a id="modeconfiguration"></a>
-
-`ModeConfiguration` identifies the active `MemoState` for a selectable configuration. Its `activeMode` reference points to that state. It does not replace the state machine or establish the transition that reaches the mode.
-
-**Current limitation:** CR-ONT-068 rejects a state that performs a function, although an ontology comment describes that pattern. Use the state model for states and transitions, and keep function allocation in the function model. The conflict is recorded for ontology review.
 
 ## Express obligations on the behavior
 
@@ -245,8 +202,49 @@ Functions inherit native precondition and postcondition constraints through `Mem
 
 ## Connect the responsibilities to the rest of the model
 
-Operational activities perform the system's functions. Logical components accept functional responsibility. [Implementation](implementation.md) identifies what realizes those components, while [assurance](assurance/index.md) supplies the obligations and evidence.
+Operational activities perform the system's functions. Logical components accept functional responsibility, and their [state machines and behavior trees](logical.md#state) say when each function runs. [Implementation](implementation.md) identifies what realizes those components, while [assurance](assurance/index.md) supplies the obligations and evidence.
 
 <a id="function"></a>
 
 Follow the [functional walkthrough](../tutorials/architecture/functional/index.md) to develop a complete example. Use the [functional API](../sysml-api/architecture/functional/functions/memo_functions.md) for exact declarations.
+
+<!-- element-reference:start -->
+## Element reference
+
+<!-- layer-element-overview:start -->
+[![All elements in the functional layer, grouped by purpose, with their SysML kinds and parent types.](../assets/ontology/elements-functional.svg){ .memo-presentation-graphic }](../assets/ontology/elements-functional.svg)
+
+[How to read the diagrams](foundations/index.md#how-to-read-the-figures).
+
+[Open the diagram](../assets/ontology/elements-functional.svg) · [Download the editable diagrams](../assets/ontology/layer-element-overviews.drawio)
+<!-- layer-element-overview:end -->
+
+### Functions and routes
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`MemoFunction`](#memofunction) | The abstract action family carrying functional classification, trigger and criticality information. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#memofunction) |
+| [`SystemFunction`](#systemfunction) | Behavior required of the system as a whole, before assigning it to one responsible component. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#systemfunction) |
+| [`ComponentFunction`](#componentfunction) | Behavior assigned to exactly one responsible component. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#componentfunction) |
+| [`FunctionalFlow`](#functionalflow) | A reusable ordered route through usages of existing functions. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#functionalflow) |
+| [`FunctionalScenario`](#functionalscenario) | One ordered path through a functional flow, nominal or alternate. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#functionalscenario) |
+| [`FunctionalStep`](#functionalstep) | One step of a functional scenario, performed by a function. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#functionalstep) |
+| [`FunctionalRoot`](#functionalroot) | Metadata marking the dependency from a system to its top-level system function. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#functionalroot) |
+
+### Exchanges
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`FunctionalExchange`](#functionalexchange) | The abstract flow family carrying transfer kind, latency, staleness and integrity information. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#functionalexchange) |
+| [`FunctionalTransfer`](#functionaltransfer) | A concrete named flow connecting producing and consuming function parameters. | [API](../sysml-api/architecture/functional/functions/memo_functions.md#functionaltransfer) |
+
+### Behavioral and timing requirements
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| [`BehaviorProperty`](#behaviorproperty) | A requirement expressing an invariant, temporal property, assumption or guarantee about behavior. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#behaviorproperty) |
+| [`Contract`](#contract) | A requirement grouping assumptions and guarantees for its subject component. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#contract) |
+| [`TimingConstraint`](#timingconstraint) | A time budget and verification method associated with a referenced behavior or feature. | [API](../sysml-api/architecture/functional/behavior/memo_behavior.md#timingconstraint) |
+
+The [SysML reference](../sysml-api/index.md) also lists relationship definitions and enumeration values.
+<!-- element-reference:end -->

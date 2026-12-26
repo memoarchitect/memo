@@ -22,6 +22,7 @@ Public namespace: `memo::core::stdlib::analysis`. Declared packages: `memo_core_
     | Visibility | Target |
     | --- | --- |
     | private | `ScalarValues::*` |
+    | public | `AnalysisCases::*` |
     | public | `TradeStudies::*` |
 
 ??? code "core/stdlib/analysis/analysis.sysml"
@@ -36,6 +37,7 @@ Public namespace: `memo::core::stdlib::analysis`. Declared packages: `memo_core_
     package memo_core_stdlib_analysis {
         private import ScalarValues::*;
 
+        public import AnalysisCases::*;
         public import TradeStudies::*;
     }
 

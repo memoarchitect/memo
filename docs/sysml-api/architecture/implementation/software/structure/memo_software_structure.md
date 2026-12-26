@@ -9,6 +9,7 @@ Implementation · [Read the guide](../../../../../ontology/implementation.md)
 
 - [`SoftwareElement`](#softwareelement)
 - [`SoftwareSystem`](#softwaresystem)
+- [`SoftwareSubsystem`](#softwaresubsystem)
 - [`ModuleKind`](#modulekind)
 - [`SoftwareModule`](#softwaremodule)
 - [`SoftwareSubprogram`](#softwaresubprogram)
@@ -21,6 +22,7 @@ Implementation · [Read the guide](../../../../../ontology/implementation.md)
 - [`DocumentationLevelKind`](#documentationlevelkind)
 - [`SOUPSoftwareModule`](#soupsoftwaremodule)
 - [`OTSSoftwareModule`](#otssoftwaremodule)
+- [`APICall`](#apicall)
 - [`SbomFormatKind`](#sbomformatkind)
 - [`SBOMEntry`](#sbomentry)
 - [`SoftwareBillOfMaterials`](#softwarebillofmaterials)
@@ -89,6 +91,57 @@ part def SoftwareSystem specializes SoftwareElement
 
 
 
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `subsystem` | part | [`SoftwareSubsystem`](memo_software_structure.md#softwaresubsystem) | `0..*` | — | [`SoftwareSystem`](memo_software_structure.md#softwaresystem) |
+| `element` | part | [`SoftwareElement`](memo_software_structure.md#softwareelement) | `0..*` | — | [`SoftwareSystem`](memo_software_structure.md#softwaresystem) |
+
+### Inherited MEMO features
+
+??? info "Show 11 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `safetyClass` | attribute | [`SafetyClassKind`](../../../../core/enumerations/memo_enumerations.md#safetyclasskind) | `1` | — | [`SoftwareElement`](memo_software_structure.md#softwareelement) |
+    | `complexity` | attribute | [`ComplexityKind`](../../../../core/enumerations/memo_enumerations.md#complexitykind) | `1` | — | [`SoftwareElement`](memo_software_structure.md#softwareelement) |
+
+
+
+## SoftwareSubsystem
+
+A part of a software system that groups its software and may hold further subsystems.
+
+[How to use SoftwareSubsystem](../../../../../ontology/implementation.md#softwaresubsystem)
+
+```sysml
+part def SoftwareSubsystem specializes SoftwareElement
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`SoftwareElement`](memo_software_structure.md#softwareelement) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `subsystem` | part | [`SoftwareSubsystem`](memo_software_structure.md#softwaresubsystem) | `0..*` | — | [`SoftwareSubsystem`](memo_software_structure.md#softwaresubsystem) |
+| `element` | part | [`SoftwareElement`](memo_software_structure.md#softwareelement) | `0..*` | — | [`SoftwareSubsystem`](memo_software_structure.md#softwaresubsystem) |
 
 ### Inherited MEMO features
 
@@ -383,18 +436,18 @@ abstract item def DataItem specializes MemoItem
 | --- | --- | --- | --- | --- | --- |
 | `schemaIdentifier` | attribute | `String` | `1` | — | [`DataItem`](memo_software_structure.md#dataitem) |
 | `schemaVersion` | attribute | `String` | `1` | — | [`DataItem`](memo_software_structure.md#dataitem) |
+| `semantics` | attribute | `String` | `1` | — | [`DataItem`](memo_software_structure.md#dataitem) |
+| `unit` | attribute | `String` | `1` | — | [`DataItem`](memo_software_structure.md#dataitem) |
 | `encoding` | attribute | `String` | `1` | — | [`DataItem`](memo_software_structure.md#dataitem) |
 | `timestampRequired` | attribute | `Boolean` | `1` | — | [`DataItem`](memo_software_structure.md#dataitem) |
 
 ### Inherited MEMO features
 
-??? info "Show 4 inherited features"
+??? info "Show 2 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../../../core/common/memo_common.md#memoitem) |
 
 
@@ -605,6 +658,35 @@ part def OTSSoftwareModule specializes SOUPSoftwareModule
 
 
 
+## APICall
+
+A call our software makes to the API of a SOUP module, tied to the versions it was checked against and performed by a SOUP function.
+
+[How to use APICall](../../../../../ontology/implementation.md#apicall)
+
+```sysml
+action def APICall specializes MemoAction
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `action def` |
+| Abstract | No |
+| Specializes | [`MemoAction`](../../../../core/common/memo_common.md#memoaction) |
+
+
+
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
+
+
+
 ## SbomFormatKind
 
 Controlled values for sbom format: `spdx`, `cycloneDx`, `other`.
@@ -659,6 +741,7 @@ part def SBOMEntry specializes MemoPart
 | `licenseExpression` | attribute | `String` | `1` | — | [`SBOMEntry`](memo_software_structure.md#sbomentry) |
 | `checksum` | attribute | `String` | `1` | — | [`SBOMEntry`](memo_software_structure.md#sbomentry) |
 | `packageUrl` | attribute | `String` | `1` | — | [`SBOMEntry`](memo_software_structure.md#sbomentry) |
+| `cpe` | attribute | `String` | `0..1` | — | [`SBOMEntry`](memo_software_structure.md#sbomentry) |
 | `bomReference` | attribute | `String` | `1` | — | [`SBOMEntry`](memo_software_structure.md#sbomentry) |
 | `inventoriedElement` | ref | [`SoftwareElement`](memo_software_structure.md#softwareelement) | `0..1` | — | [`SBOMEntry`](memo_software_structure.md#sbomentry) |
 
@@ -753,7 +836,7 @@ connection def DependsOnSoup :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -765,6 +848,7 @@ connection def DependsOnSoup :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -847,6 +931,14 @@ Public namespace: `memo::architecture::implementation::software::structure`. Dec
 
         part def SoftwareSystem specializes SoftwareElement {
             @MemoIdentity { :>> label = "Software system"; }
+            part subsystem : SoftwareSubsystem[0..*];
+            part element : SoftwareElement[0..*];
+        }
+
+        part def SoftwareSubsystem specializes SoftwareElement {
+            @MemoIdentity { :>> label = "Software subsystem"; }
+            part subsystem : SoftwareSubsystem[0..*];
+            part element : SoftwareElement[0..*];
         }
 
         // Module-view element (design responsibility). Runtime properties
@@ -916,8 +1008,10 @@ Public namespace: `memo::architecture::implementation::software::structure`. Dec
             @MemoIdentity { :>> label = "Data item"; }
             attribute schemaIdentifier : String;
             attribute schemaVersion : String;
-            attribute :>> encoding : String;
-            attribute :>> timestampRequired : Boolean;
+            attribute semantics : String;
+            attribute unit : String;
+            attribute encoding : String;
+            attribute timestampRequired : Boolean;
         }
 
         // Which field of one DataItem holds which part of another: how data is
@@ -1013,6 +1107,25 @@ Public namespace: `memo::architecture::implementation::software::structure`. Dec
             attribute packageUrl : String;
         }
 
+        // One call our software makes to the API of a SOUP item. Its label is the
+        // call as the supplier names it.
+        //
+        // What the SOUP item does for our software is a SOUP function: a
+        // `ComponentFunction` allocated to the item, worded as our need. The
+        // function `perform`s the calls that carry it out, and requirements and
+        // failure modes stay on the function, so replacing a call does not touch
+        // them. An API belongs to a version, so the call names each `SOUPVersion` it
+        // was checked against. The item follows from the version, so a call is not
+        // allocated.
+        //
+        //   action sortReadings : ComponentFunction { perform apiSort; }
+        //   allocate sortReadings to numericsLibrary;
+        //   action apiSort : APICall { @MemoIdentity { :>> label = "numerics.sort"; } }
+        //   #CallsVersion dependency from apiSort to numericsLibrary_2_1;
+        action def APICall specializes MemoAction {
+            @MemoIdentity { :>> label = "API call"; }
+        }
+
         enum def SbomFormatKind {
             enum spdx;
             enum cycloneDx;
@@ -1031,6 +1144,9 @@ Public namespace: `memo::architecture::implementation::software::structure`. Dec
             attribute licenseExpression : String;
             attribute checksum : String;
             attribute packageUrl : String;
+            // The Common Platform Enumeration name, which vulnerability databases
+            // are searched by.
+            attribute cpe : String[0..1];
             attribute bomReference : String;
             ref inventoriedElement : SoftwareElement[0..1];
         }

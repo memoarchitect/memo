@@ -17,10 +17,9 @@ viewpoint or view ID, update the corresponding book links. Run `pnpm test` to
 check the packaged examples, then `pnpm tools:build` and `pnpm tools:test` for
 the compiler and validation tests.
 
-Local tests use `MEMO_TEST_COMPILER`, then `MEMO_TOOLCHAIN_COMPILER`, then the
-recommended compiler. To match CI, set `MEMO_TEST_COMPILER=sysml-toolkit` and
+Local tests use `MEMO_TEST_COMPILER`, then `MEMO_TOOLCHAIN_COMPILER`, then SysIDE. To match CI, set `MEMO_TEST_COMPILER=sysml-toolkit` and
 point `MEMO_SYSML_TOOLKIT_WASM` at the extracted WASM package directory.
-Shared tests run with the selected compiler. Dedicated OpenSysML suites are disabled.
+Shared tests run with the selected compiler.
 
 ## Where a change belongs
 
@@ -61,7 +60,7 @@ a documented modeling rule, not a quiet exception:
 
 ## Validate before you open a pull request
 
-Check the base ontology, extensions and changed examples with a SysML v2 compiler. If you use MEMO Tools for this check, follow its [toolchain guide](https://memoarchitect.com/memo-tools/reference/configuration/). Run the repository checks from this checkout:
+Check the base ontology, extensions and changed examples with a SysML v2 compiler. If you use MEMO Tools for this check, see [Choose a compiler](how-to/install/compilers.md). Run the repository checks from this checkout:
 
 ```bash
 node --test test/package.test.mjs
@@ -81,6 +80,9 @@ Nothing here is required: use it only with the compiler you chose.
   [`syside.toml`](https://github.com/memoarchitect/memo/blob/main/syside.toml)
   tells it that `src/` is the library source tree, so its editor and
   `syside check` resolve the ontology without further setup.
+- **SysML Toolkit:** install its WASM package and set `MEMO_SYSML_TOOLKIT_WASM`
+  to the extracted directory. Select it with `MEMO_TOOLCHAIN_COMPILER=sysml-toolkit`.
+  CI uses this compiler. See the [SysML Toolkit guide](how-to/install/compilers.md#install-sysml-toolkit).
 
 ## Documentation rule
 

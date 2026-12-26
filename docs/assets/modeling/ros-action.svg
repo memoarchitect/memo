@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 525" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The navigator accepts the goal, reports 12 m and then 3 m remaining, and confirms arrival at station B.</title>
+<defs>
+<marker id="a087563" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087563"/></marker>
+<marker id="a205ba7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#205ba7"/></marker>
+</defs>
+<rect width="800" height="525" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">Drive to station B</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">/drive_to_station</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="24" y="80" width="226" height="75" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="137" y="114.5" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">dispatcher</text>
+<text x="137" y="137.5" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">Client · travel</text>
+<rect x="550" y="80" width="226" height="75" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="663" y="114.5" font-size="19" fill="#087563" font-weight="700" text-anchor="middle">navigator</text>
+<text x="663" y="137.5" font-size="16" fill="#087563" font-weight="400" text-anchor="middle">Server · drive</text>
+<path d="M137 155V505" stroke="#b9cbd9" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M663 155V505" stroke="#b9cbd9" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<text x="400" y="199" font-size="18" fill="#205ba7" font-weight="600" text-anchor="middle">Goal   ·   stationId = "B"</text>
+<path d="M137 214H661" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<circle cx="137" cy="214" r="4" fill="#205ba7"/>
+<text x="400" y="266" font-size="18" fill="#087563" font-weight="600" text-anchor="middle">Acceptance   ·   accepted = true</text>
+<path d="M663 281H139" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a087563)"/>
+<circle cx="663" cy="281" r="4" fill="#087563"/>
+<text x="400" y="333" font-size="18" fill="#087563" font-weight="600" text-anchor="middle">Feedback   ·   remainingMeters = 12</text>
+<path d="M663 348H139" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a087563)"/>
+<circle cx="663" cy="348" r="4" fill="#087563"/>
+<text x="400" y="400" font-size="18" fill="#087563" font-weight="600" text-anchor="middle">Feedback   ·   remainingMeters = 3</text>
+<path d="M663 415H139" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a087563)"/>
+<circle cx="663" cy="415" r="4" fill="#087563"/>
+<text x="400" y="467" font-size="18" fill="#087563" font-weight="600" text-anchor="middle">Result   ·   reached = true</text>
+<path d="M663 482H139" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a087563)"/>
+<circle cx="663" cy="482" r="4" fill="#087563"/>
+</svg>

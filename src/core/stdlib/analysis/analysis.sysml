@@ -7,5 +7,6 @@
 package memo_core_stdlib_analysis {
     private import ScalarValues::*;
 
+    public import AnalysisCases::*;
     public import TradeStudies::*;
 }

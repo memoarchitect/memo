@@ -9,6 +9,7 @@ package memo_examples_connected_patient_monitor {
     part def ConnectedPatientMonitorSystem specializes memo_architecture_logical_structure::System {
         attribute :>> systemBoundaryDescription = "The connected patient monitor: the system this example models, with the software and hardware that realize it.";
     }
+    part connectedPatientMonitor : ConnectedPatientMonitorSystem;
     part lcMonitor : LogicalComponent {
         @MemoIdentity { :>> providedId = "CPM-LC-001"; :>> label = "Bedside monitor"; }
         attribute :>> responsibility = "Acquire and display vitals; publish measurements.";

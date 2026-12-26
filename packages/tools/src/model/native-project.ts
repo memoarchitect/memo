@@ -22,7 +22,7 @@
 // Design reference: sections 5.1, 5.3, 6.2, 9.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { existsSync, readdirSync, realpathSync, lstatSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, realpathSync, statSync } from 'node:fs';
 import { dirname, extname, join, relative, resolve, sep } from 'node:path';
 import { readPackageManifest } from './package-manifest.js';
 import { satisfiesRange } from './version-range.js';
@@ -135,6 +135,8 @@ export interface NativeRulePolicy {
     targetStandard?: string;
     /** A layer namespace: selects the rules whose subject kind sits in it. */
     targetCategory?: string;
+    /** Optional layer name (e.g. `implementation`, `realization`): scopes `severityOverride` to findings in that layer. */
+    targetLayer?: string;
     replacementRuleType?: string;
     disposition?: 'enabled' | 'disabled' | 'replaced';
     severityOverride?: 'error' | 'warning' | 'info';
@@ -242,10 +244,6 @@ export function findProjectRoot(startDir: string): string | undefined {
  * `/tmp` and `/var`, a linked home) would otherwise never match them, and
  * resolve to nothing.
  */
-function isSymlink(path: string): boolean {
-    try { return lstatSync(path).isSymbolicLink(); } catch { return false; }
-}
-
 export function canonicalPath(path: string): string {
     try {
         return realpathSync.native(resolve(path));
@@ -268,12 +266,13 @@ export function discoverLibraryRoots(
     onShadowed?: (kept: LibraryRoot, ignored: LibraryRoot) => void,
 ): LibraryRoot[] {
     const roots = new Map<string, LibraryRoot>();
+    const sameFolder = (a: LibraryRoot, b: LibraryRoot) => canonicalPath(a.dir) === canonicalPath(b.dir);
 
     const add = (dir: string) => {
-        // The real path: a package installed by symlink (`memo install <path>`) is
-        // reported by the compiler at the directory the link points to, and the
-        // root must be known by that name for its files to be matched to it.
-        const abs = isSymlink(dir) ? canonicalPath(dir) : resolve(dir);
+        // The real path: a package reached through a link, on its own folder or on one
+        // above it, is reported by the compiler at the directory the link points to, and
+        // the root must be known by that name for its files to be matched to it.
+        const abs = canonicalPath(dir);
         if (roots.has(abs)) return;
         const { path, manifest } = readPackageManifest(abs);
         if (!path) return;
@@ -287,9 +286,10 @@ export function discoverLibraryRoots(
         };
         // A package name resolves to one root. Two copies of one package declare every package in it twice,
         // so the first found keeps the name: an explicit override, then the nearest repository, then the
-        // installation. The ones passed over are reported, never merged.
+        // installation. The ones passed over are reported, never merged. One folder reached by two paths, as
+        // when an installation links to a checkout, is one copy, so there is nothing to report.
         const kept = [...roots.values()].find(candidate => candidate.packageName === root.packageName);
-        if (kept) { onShadowed?.(kept, root); return; }
+        if (kept) { if (!sameFolder(kept, root)) onShadowed?.(kept, root); return; }
         roots.set(abs, root);
     };
 
@@ -313,11 +313,11 @@ export function discoverLibraryRoots(
         // External upstream libraries (e.g. sysmlv2-aadl) keep their upstream layout with no
         // MEMO package descriptor, so register their resolved source folder directly.
         for (const [name, subpath] of Object.entries(found.manifest.externals ?? {})) {
-            const abs = resolveManifestPath(found, subpath);
+            const abs = canonicalPath(resolveManifestPath(found, subpath));
             if (!existsSync(abs) || roots.has(abs)) continue;
             const root: LibraryRoot = { dir: abs, sysmlDir: abs, packageName: name };
             const kept = [...roots.values()].find(candidate => candidate.packageName === root.packageName);
-            if (kept) { onShadowed?.(kept, root); continue; }
+            if (kept) { if (!sameFolder(kept, root)) onShadowed?.(kept, root); continue; }
             roots.set(abs, root);
         }
     }

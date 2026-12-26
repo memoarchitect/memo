@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 342" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The UART belongs to the microcontroller. A binding exposes the connection through the board’s service port.</title>
+<rect width="800" height="342" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">The external port and the UART</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">Binding</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="83" width="664" height="233" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="47" y="118" font-size="19" fill="#123451" font-weight="700" text-anchor="start">controller : ControllerBoard</text>
+<rect x="51" y="149" width="262" height="131" rx="8" fill="#fff" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="69" y="181" font-size="19" fill="#123451" font-weight="700" text-anchor="start">mcu</text>
+<text x="69" y="203" font-size="16" fill="#506a80" font-weight="400" text-anchor="start">ElectronicComponent</text>
+<rect x="254" y="195" width="117" height="61" rx="8" fill="#eaf2fc" stroke="#205ba7" stroke-width="1.4"/>
+<text x="312" y="220" font-size="18" fill="#205ba7" font-weight="600" text-anchor="middle">uart</text>
+<text x="312" y="243" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">ServicePort</text>
+<rect x="631" y="195" width="117" height="61" rx="8" fill="#eaf2fc" stroke="#205ba7" stroke-width="1.4"/>
+<text x="689" y="220" font-size="18" fill="#205ba7" font-weight="600" text-anchor="middle">service</text>
+<text x="689" y="243" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">ServicePort</text>
+<path d="M371 225H631" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<circle cx="371" cy="225" r="4" fill="#205ba7"/>
+<circle cx="631" cy="225" r="4" fill="#205ba7"/>
+<text x="501" y="207" font-size="17" fill="#205ba7" font-weight="600" text-anchor="middle">bind service = mcu.uart</text>
+</svg>

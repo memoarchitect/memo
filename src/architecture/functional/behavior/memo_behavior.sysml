@@ -1,5 +1,6 @@
-// Functional behaviour: state machines and mode configurations, behavioural
-// obligations, contracts and timing budgets.
+// Functional behaviour: behavioural obligations, contracts and timing budgets.
+// State machines and behavior trees are how a component behaves, so they are
+// in the logical layer (`memo_architecture_logical_behavior`).
 //
 // A step of the functional layer is a function: a `SystemFunction` or
 // `ComponentFunction`, and in a route a step of a `FunctionalFlow` that
@@ -20,51 +21,6 @@ package memo_architecture_functional_behavior {
 
     private import memo_core_common::*;
     private import memo_core_enumerations::*;
-
-    // State machines and their mode states are SysML v2 states (behaviours), so
-    // they derive from the MemoState foundation, not the part-based
-    // MemoPart family. Transitions stay part-based (below) to keep their
-    // traceable safety attributes.
-    // State machines retain their own execution semantics; individual modes
-    // are MemoState usages selected by stateKind.
-    state def StateMachine :> MemoState {
-        @MemoIdentity { :>> label = "State machine"; }
-        attribute machineKind : String;
-        attribute executionSemantics : String;
-    }
-    // A configuration is the concrete selection made at a `variation` choice
-    // point: it says which mode is active in one selectable arrangement.
-    // The reference is typed to the shared native state family so a consumer
-    // can navigate from the selected configuration to its governing mode.
-    //
-    // What is available in a mode is not listed here. A state performs the
-    // functions available in it (`do fnX;` or `perform fnX;` inside the state),
-    // which is SysML's own way and is checked by the compiler; a second list of
-    // active elements on the configuration said the same thing again. ARCADIA's
-    // Configuration, the set of items available in an active mode or state, is
-    // that performing.
-    part def ModeConfiguration specializes MemoPart {
-        @MemoIdentity { :>> label = "Mode configuration"; }
-        ref activeMode : MemoState[1];
-    }
-    // Transitions are native SysML v2 `transition` usages inside the owning
-    // state — there is no `part def Transition`, and its `transition` keyword
-    // collision is why. A transition usage's definition is always implicit, so
-    // it has no MEMO supertype to carry the identification core; this record
-    // carries it instead, applied with `@TransitionRecord`.
-    //
-    // `trigger`, `guardSummary`, and `effectSummary` are prose summaries, not
-    // executable semantics: a guard reading "none in source (MEMO extension
-    // REQ-X-02 additionally gates therapy on POST)" is a citation. Formal
-    // triggers and guards belong in native `accept` and `if`; these stay
-    // records so the two are not confused.
-    metadata def TransitionRecord {
-        attribute id : String;
-        attribute trigger : String;
-        attribute guardSummary : String;
-        attribute effectSummary : String;
-        attribute sourceReference : String;
-    }
 
     // A behavioural obligation, such as an invariant, transition rule, temporal
     // claim, assumption, or guarantee. It is a `requirement def` because that
@@ -93,7 +49,8 @@ package memo_architecture_functional_behavior {
         @MemoIdentity { :>> label = "Contract"; }
         subject component : MemoPart;
     }
-    // UI scenarios are OperativeScenario usages with scenarioKind `ui`.
+    // UI scenarios are OperativeScenario usages (nominal or alternate path)
+    // scoped to a UI InteractionFlow or operational workflow.
 
     // A timing budget is an obligation on what it measures, so it is a
     // requirement like BehaviorProperty.

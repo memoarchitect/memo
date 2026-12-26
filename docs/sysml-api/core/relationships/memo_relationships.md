@@ -21,8 +21,8 @@ Core · [Read the guide](../../../reference/areas/core.md)
 - [`CrossesTrustBoundaryMetadata`](#crossestrustboundarymetadata)
 - [`Validates`](#validates)
 - [`ValidatesMetadata`](#validatesmetadata)
-- [`HostedBy`](#hostedby)
-- [`HostedByMetadata`](#hostedbymetadata)
+- [`ContainsPart`](#containspart)
+- [`ContainsPartMetadata`](#containspartmetadata)
 - [`BindsToInterface`](#bindstointerface)
 - [`BindsToInterfaceMetadata`](#bindstointerfacemetadata)
 
@@ -57,6 +57,7 @@ abstract connection def MemoRelationship :> Connections::BinaryConnection
 | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
 | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
 | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
+| `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
 
 
 
@@ -110,7 +111,7 @@ connection def ScopedTo :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -122,6 +123,7 @@ connection def ScopedTo :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
 
 
 
@@ -175,7 +177,7 @@ connection def DerivesFrom :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 7 inherited features"
+??? info "Show 8 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -186,6 +188,7 @@ connection def DerivesFrom :> MemoRelationship
     | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
 
 
 
@@ -239,7 +242,7 @@ connection def ProducesEvidence :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 7 inherited features"
+??? info "Show 8 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -250,6 +253,7 @@ connection def ProducesEvidence :> MemoRelationship
     | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
 
 
 
@@ -303,7 +307,7 @@ connection def DerivesCyberRequirement :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 7 inherited features"
+??? info "Show 8 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -314,6 +318,7 @@ connection def DerivesCyberRequirement :> MemoRelationship
     | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
 
 
 
@@ -367,7 +372,7 @@ connection def CrossesTrustBoundary :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -379,6 +384,7 @@ connection def CrossesTrustBoundary :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
 
 
 
@@ -432,7 +438,7 @@ connection def Validates :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 7 inherited features"
+??? info "Show 8 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -443,6 +449,7 @@ connection def Validates :> MemoRelationship
     | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
 
 
 
@@ -468,21 +475,21 @@ metadata def <validates> ValidatesMetadata :> SemanticMetadata
 
 
 
-## HostedBy
+## ContainsPart
 
-Typed relationship from `MemoPart` to `MemoPart`.
+Explicit containment between parts when native SysML nesting (`composes`) is not used — e.g., a physical board or enclosure containing a processing node, or an isolation boundary / fault containment region enclosing parts.…
 
 
 
 ```sysml
-allocation def HostedBy :> MemoRelationship, Allocations::Allocation
+connection def ContainsPart :> MemoRelationship
 ```
 
 | Property | Value |
 | --- | --- |
-| Kind | `allocation def` |
+| Kind | `connection def` |
 | Abstract | No |
-| Specializes | [`MemoRelationship`](memo_relationships.md#memorelationship), `Allocations::Allocation` |
+| Specializes | [`MemoRelationship`](memo_relationships.md#memorelationship) |
 
 
 
@@ -490,12 +497,12 @@ allocation def HostedBy :> MemoRelationship, Allocations::Allocation
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `processingNode` | end | [`MemoPart`](../common/memo_common.md#memopart) | `1` | — | [`HostedBy`](memo_relationships.md#hostedby) |
-| `hostAssembly` | end | [`MemoPart`](../common/memo_common.md#memopart) | `1` | — | [`HostedBy`](memo_relationships.md#hostedby) |
+| `container` | end | [`MemoPart`](../common/memo_common.md#memopart) | `1` | — | [`ContainsPart`](memo_relationships.md#containspart) |
+| `contained` | end | [`MemoPart`](../common/memo_common.md#memopart) | `1` | — | [`ContainsPart`](memo_relationships.md#containspart) |
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -507,17 +514,18 @@ allocation def HostedBy :> MemoRelationship, Allocations::Allocation
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
 
 
 
-## HostedByMetadata
+## ContainsPartMetadata
 
-Hosted by metadata definition specializing `SemanticMetadata`.
+Contains part metadata definition specializing `SemanticMetadata`.
 
 
 
 ```sysml
-metadata def <hostedBy> HostedByMetadata :> SemanticMetadata
+metadata def <containsPart> ContainsPartMetadata :> SemanticMetadata
 ```
 
 | Property | Value |
@@ -559,7 +567,7 @@ connection def BindsToInterface :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -571,6 +579,7 @@ connection def BindsToInterface :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
 
 
 
@@ -687,6 +696,11 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
                  * surfaces offer these as traces, and a coverage report reads them as traceability. Structure,
                  * allocation, deployment and context links are not. Unset is read as false. */
             attribute isTrace : Boolean;
+            doc /* The reference feature that states this relation, by name. A step that lists its `instruments`
+                 * states a `Uses` link to each: the element that owns the feature is the source, and every
+                 * element listed there that conforms to the target end is a target. Unset means the relation
+                 * is written as a connection. */
+            attribute statedBy : String;
         }
 
         // ─── Typed dependencies ─────────────────────────────────────────────
@@ -754,7 +768,7 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
         }
 
         connection def DerivesFrom :> MemoRelationship {
-            @MemoIdentity { :>> label = "Derives from"; }
+            @MemoIdentity { :>> label = "Derives"; }
             attribute :>> isTrace = true;
             // Drivers span metaclasses — a need is a requirement def, a hazard an
             // item, a threat an item — so the source end stays untyped. The target
@@ -830,19 +844,23 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
         // An enabling system or function enabling a workflow or activity is a
         // native `dependency`: write `dependency from <enabling> to <enabled>;`.
 
-        // A processing node hosted by an assembly is allocated to it. The builder
-        // binds ends by position, so write them in this order. See the
-        // reversed-end-name lint in memo-tools.
-        allocation def HostedBy :> MemoRelationship, Allocations::Allocation {
-            @MemoIdentity { :>> label = "Hosted by"; }
-            end processingNode : MemoPart :>> source;
-            end hostAssembly : MemoPart :>> target;
+        // Explicit containment between parts when native SysML nesting (`composes`)
+        // is not used — e.g., a physical board or enclosure containing a processing
+        // node, or an isolation boundary / fault containment region enclosing parts.
+        // Deployment of software or runtimes onto execution hardware uses
+        // `DeployedOn` / `RunsOn`, not containment.
+        // Named `ContainsPart` so it does not collide with `#Contains`
+        // (`metadata def Contains` in `memo_configuration_management`).
+        connection def ContainsPart :> MemoRelationship {
+            @MemoIdentity { :>> label = "Contains part"; }
+            end container : MemoPart :>> source;
+            end contained : MemoPart :>> target;
         }
-        abstract connection hostedByLinks : HostedBy[*];
-        metadata def <hostedBy> HostedByMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::AllocationDefinition;
-            :> annotatedElement : SysML::AllocationUsage;
-            :>> baseType = hostedByLinks meta SysML::Usage;
+        abstract connection containsPartLinks : ContainsPart[*];
+        metadata def <containsPart> ContainsPartMetadata :> SemanticMetadata {
+            :> annotatedElement : SysML::ConnectionDefinition;
+            :> annotatedElement : SysML::ConnectionUsage;
+            :>> baseType = containsPartLinks meta SysML::Usage;
         }
 
 

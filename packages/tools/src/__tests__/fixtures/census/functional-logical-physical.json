@@ -2,7 +2,7 @@
   "project": "functional-logical-physical",
   "totals": {
     "files": 4,
-    "elements": 17,
+    "elements": 18,
     "definitions": 1,
     "relationships": 14,
     "packages": 4,
@@ -11,11 +11,12 @@
   },
   "files": {
     "model/catalog/functional_logical_physical.sysml": {
-      "elements": 15,
+      "elements": 16,
       "definitions": 1,
       "kinds": {
         "ActionUsage": 1,
         "FunctionalFlow": 1,
+        "FunctionalLogicalPhysicalSystem": 1,
         "LogicalComponent": 1,
         "MechanicalPart": 1,
         "MemoEvidence": 2,

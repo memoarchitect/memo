@@ -41,6 +41,17 @@ describe.runIf(compilerConfigured && examplesPresent)('the steps of a method, fr
             const architecturalKinds = registry.filter(kind => ['architecture', 'assurance'].includes(kind.namespace?.[0] ?? '') && !['enum def', 'attribute def', 'metadata def'].includes(kind.construct));
             expect(architecturalKinds.length).toBeGreaterThan(100);
             expect(architecturalKinds.filter(kind => !mapped.some(base => kindConformsTo(kind.name, base, hierarchy))).map(kind => kind.name)).toEqual([]);
+            // Full ontology accounting: every registered kind across all namespaces is accounted for as either
+            // mapped to a guided layer row, a value/property/view/rule/metadata type, or declared method/core/compliance/artifact/extension infrastructure.
+            const VALUE_OR_META_CONSTRUCTS = new Set(['enum def', 'attribute def', 'metadata def', 'calc def', 'constraint def', 'view def', 'viewpoint def', 'rendering def']);
+            const INFRASTRUCTURE_NAMESPACES = new Set(['core', 'methodology', 'compliance', 'rules', 'viewpoints', 'artifacts', 'artifact', 'extensions', 'middleware', 'dimensions', 'stdlib']);
+            const unaccounted = registry.filter(kind => {
+                if (mapped.some(base => kindConformsTo(kind.name, base, hierarchy))) return false;
+                if (VALUE_OR_META_CONSTRUCTS.has(kind.construct)) return false;
+                if (INFRASTRUCTURE_NAMESPACES.has(kind.namespace?.[0] ?? '')) return false;
+                return true;
+            });
+            expect(unaccounted.map(kind => `${kind.namespace?.join('/') ?? 'root'}:${kind.name}`)).toEqual([]);
             expect(layers.find(l => l.name === 'layerFunctional')!.elementKinds).toEqual(expect.arrayContaining(['MemoFunction', 'ComponentFunction', 'FunctionalFlow']));
             expect(layers.find(l => l.name === 'layerFunctional')).toMatchObject({ workbench: 'functional', tasks: [
                 { kind: 'decomposition', primary: true, subjectKind: 'SystemFunction', allocationKinds: ['System', 'SystemOfSystems', 'LogicalComponent'] },
@@ -48,16 +59,16 @@ describe.runIf(compilerConfigured && examplesPresent)('the steps of a method, fr
                 { kind: 'realization', primary: false, implementationKind: 'ComponentFunction', allocationKinds: ['SoftwareComponent', 'HardwareComponent'], relationshipKind: 'realizes' },
             ] });
             expect(layers.find(l => l.name === 'layerOperational')).toMatchObject({ workbench: 'operational', tasks: [
-                { level: 'clinical', subjectKind: 'ClinicalUseCase', workflowKind: 'ClinicalWorkflow', scenarioKind: 'OperativeScenario', stepKind: 'OperativeAction' },
+                { level: 'clinical', subjectKind: 'ClinicalUseCase', workflowKind: 'ClinicalWorkflow', scenarioKind: 'ClinicalScenario', stepKind: 'ClinicalStep' },
                 { level: 'operational', subjectKind: 'OperationalUseCase', workflowKind: 'OperationalWorkflow', scenarioKind: 'OperativeScenario', stepKind: 'OperativeAction' },
             ] });
-            expect(layers.find(l => l.name === 'layerOperational')!.elementKinds).toEqual(expect.arrayContaining(['ClinicalUseCase', 'OperationalUseCase', 'ClinicalWorkflow', 'OperationalWorkflow', 'OperativeScenario']));
+            expect(layers.find(l => l.name === 'layerOperational')!.elementKinds).toEqual(expect.arrayContaining(['ClinicalUseCase', 'OperationalUseCase', 'ClinicalWorkflow', 'OperationalWorkflow', 'ClinicalScenario', 'OperativeScenario']));
             expect(layers.find(l => l.name === 'layerLogical')).toMatchObject({
                 purpose: 'How the system will work.', stages: ['logical'], workbench: 'architecture', treeKinds: [],
             });
             expect(layers.find(l => l.name === 'layerImplementation')).toMatchObject({ workbench: 'architecture', treeKinds: ['PhysicalElement', 'SoftwareElement'] });
             expect(layers.find(l => l.name === 'layerImplementation')!.placedBy).toEqual([]);
-            expect(layers.find(l => l.name === 'layerRealization')).toMatchObject({ workbench: 'architecture', placedBy: ['hostedBy', 'deploysTo', 'buildsInto', 'deployedOn'] });
+            expect(layers.find(l => l.name === 'layerRealization')).toMatchObject({ workbench: 'architecture', placedBy: ['deployedOn', 'packagedIn', 'runsOn'] });
             expect(layers.find(l => l.name === 'layerLogical')!.viewpoints).toEqual([
                 { id: 'memo_viewpoints_catalog::vpLogicalArchitecture', name: 'vpLogicalArchitecture', label: 'Logical architecture', viewKind: 'general' },
                 { id: 'memo_viewpoints_catalog::vpInternalInterconnection', name: 'vpInternalInterconnection', label: 'Internal interconnection', viewKind: 'interconnection' },

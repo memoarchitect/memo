@@ -899,6 +899,35 @@ export function capture(fixture) {
  * | gpca | −48 warnings (CR-ONT-111 −15, 091 −14, 117 −8, 112 −5, 118 −3, 114 −2, 104 −1) | All cleared by the rows above; 8 MC-001 infos remain. |
  */
 
+/*
+ * BASELINE RE-FROZEN 2026-12-22 — extension-clinical only, for the procedure as an element that has a workflow.
+ * The other fixtures did not move. Compared by leaf name: three elements added, none removed.
+ *
+ * | Fixture | Difference | Why |
+ * | --- | --- | --- |
+ * | extension-clinical | +`laparoscopicSleeveGastrectomy` (`ClinicalProcedure`), +`severeObesity`, +`intactStapleLine`, `wfSleeveGastrectomy` is a `ClinicalWorkflow` | A procedure has a workflow and is not one; it states its indication and endpoint. |
+ * | extension-clinical | +`clinicalTreatsIndication`, +`clinicalHasWorkflow`, +`clinicalChecksEndpoint`, +`composes` | The links those three elements state. |
+ */
+
+/**
+ * BASELINE RE-FROZEN 2026-12-22 — extension-clinical, for scenarios and steps typed by level. Compared by leaf
+ * name; elements, edges, violations and completeness are unchanged.
+ *
+ * | Difference | Why |
+ * | --- | --- |
+ * | 2 elements `OperativeScenario` → `ClinicalScenario`, 13 `OperativeAction` → `ClinicalStep` | They are the scenarios and steps of a `ClinicalWorkflow`. An operative scenario belongs to an operational workflow (CR-ONT-139). |
+ */
+
+/**
+ * BASELINE RE-FROZEN 2026-12-23 — extension-clinical, for a clinical procedure that is a kind of clinical use case.
+ * Compared by leaf name; the violations are unchanged.
+ *
+ * | Difference | Why |
+ * | --- | --- |
+ * | −`ucPerformSleeveGastrectomy`; `laparoscopicSleeveGastrectomy` is a `use case` | One element, not two: the procedure states the goal, trigger, outcome and actors itself. |
+ * | The links to the use case name the procedure; −1 `realizesUseCase` | The procedure's `workflow` is the one link to its workflow. |
+ */
+
 if (import.meta.url === `file://${process.argv[1]}`) {
     if (!existsSync(cli)) {
         console.error(`CLI not built: ${cli}\nRun: pnpm build`);

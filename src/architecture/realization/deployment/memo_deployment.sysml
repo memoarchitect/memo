@@ -1,12 +1,11 @@
-// Deployment (allocation) view: SoftwareElement buildsInto SoftwareDeploymentUnit;
-// SoftwareDeploymentUnit deploysTo ProcessingNode. CR-ONT-113 and CR-ONT-114 report a
-// unit deployed nowhere and a module built into nothing; nothing checks that a node can
+// Deployment (allocation) view: SoftwareElement packagedIn SoftwareDeploymentUnit;
+// SoftwareDeploymentUnit deployedOn ProcessingNode. CR-ONT-113 and CR-ONT-114 report a
+// unit deployed nowhere and a module packaged into nothing; nothing checks that a node can
 // run what is deployed to it.
 //
-// `HostedBy` is NOT part of that chain. It is `processingNode : ProcessingNode
-// -> hostAssembly : PhysicalAssembly`: physical hosting of a node by the
-// assembly it is mounted in, running the other way and between different
-// things. Software reaches a node through DeploysTo.
+// Physical containment of a node in a board or enclosure uses native nesting
+// (`composes`) or `ContainsPart`. Software reaches a node or runtime through
+// `DeployedOn` / `RunsOn`.
 package memo_architecture_realization_deployment {
     private import memo_core_stdlib_quantities::*;
     private import Metaobjects::SemanticMetadata;
@@ -35,7 +34,7 @@ package memo_architecture_realization_deployment {
     }
 
     // OCI container image — a reproducible packaged deployment artifact built
-    // from software modules (`BuildsInto`) and deployed to a node (`DeploysTo`).
+    // from software modules (`PackagedIn`) and deployed on a node (`DeployedOn`).
     part def ContainerImage specializes SoftwareDeploymentUnit {
         @MemoIdentity { :>> label = "Container image"; }
         // Pullable reference, e.g. "registry.example.com/screening:1.4.0".
@@ -46,16 +45,24 @@ package memo_architecture_realization_deployment {
         attribute baseImage : String;
     }
 
+    // A step in assembling, integrating, flashing, or packaging a deliverable unit on Realization.
+    action def BuildStep specializes MemoAction {
+        @MemoIdentity { :>> label = "Build step"; }
+        attribute stepOrder : Integer;
+        attribute workInstruction : String;
+        attribute inspectionRequired : Boolean;
+    }
+
     // Execution environment (OS, kernel, hypervisor, ARINC 653 / RTOS partition,
     // container runtime, or container), specializing AADL::VirtualProcessor
-    // (SAE AS5506 §6.2). Stacked recursively via DeployedOn onto another
+    // (SAE AS5506 §6.2). Stacked recursively via RunsOn onto another
     // RuntimeEnvironment or a ProcessingNode.
     part def RuntimeEnvironment specializes MemoPart, AADL::VirtualProcessor {
         @MemoIdentity { :>> label = "Runtime environment"; }
         attribute environmentKind : String;
         attribute osOrRtos : String;
         attribute providedServices : String;
-        attribute certificationEvidence : String;
+        ref certificationEvidence : MemoEvidence[0..*];
     }
 
     // Shared or dedicated OS kernel providing scheduling, namespaces, cgroups,
@@ -103,7 +110,7 @@ package memo_architecture_realization_deployment {
 
     // Running OCI container instance with its isolated user space (e.g. Alpine
     // or Ubuntu user space), sharing the host OS kernel and executing one or
-    // more SoftwareProcesses via DeployedOn.
+    // more SoftwareProcesses via RunsOn.
     part def Container specializes RuntimeEnvironment {
         @MemoIdentity { :>> label = "Container"; }
         attribute containerName : String;
@@ -112,21 +119,21 @@ package memo_architecture_realization_deployment {
         ref part image : ContainerImage[0..1];
     }
 
-    // Software BUILDS INTO a deployment unit: that is an allocation, and the
+    // Software is PACKAGED IN a deployment unit: that is an allocation, and the
     // language has one. Rooted like MemoryBinding / ConnectionBinding below,
-    // so the whole deployment family spells allocation the same way. What
-    // builds in is any software element (IEC 62304's software item): a
-    // module, or a runtime component built as itself into the image.
-    allocation def BuildsInto :> MemoRelationship, Allocations::Allocation {
-        @MemoIdentity { :>> label = "Builds into"; }
+    // so the whole deployment family spells allocation the same way. What is
+    // packaged in is any software element (IEC 62304's software item): a
+    // module, or a runtime component packaged as itself into the image.
+    allocation def PackagedIn :> MemoRelationship, Allocations::Allocation {
+        @MemoIdentity { :>> label = "Packaged in"; }
         end softwareItem : SoftwareElement :>> source;
         end deploymentUnit : SoftwareDeploymentUnit :>> target;
     }
-    abstract connection buildsIntoLinks : BuildsInto[*];
-    metadata def <buildsInto> BuildsIntoMetadata :> SemanticMetadata {
+    abstract connection packagedInLinks : PackagedIn[*];
+    metadata def <packagedIn> PackagedInMetadata :> SemanticMetadata {
         :> annotatedElement : SysML::AllocationDefinition;
         :> annotatedElement : SysML::AllocationUsage;
-        :>> baseType = buildsIntoLinks meta SysML::Usage;
+        :>> baseType = packagedInLinks meta SysML::Usage;
     }
     // A logical component is REALIZED BY the hardware or software that implements it. The
     // logical and the implementation architectures are separate structures and stay
@@ -134,7 +141,7 @@ package memo_architecture_realization_deployment {
     // physical part, CR-ONT-078); the two are joined by an allocation, as the language
     // joins structures across domains (SysML-textual-bnf.kebnf:792-801, AllocationDefinition and AllocationUsage) and as SYSMOD
     // does with its `logical2product` allocation, logical architecture to product
-    // architecture, logical as the source. The target is any part, as HostedBy's ends are:
+    // architecture, logical as the source. The target is any part:
     // a hardware assembly and a software system are both MemoParts.
     allocation def RealizedBy :> MemoRelationship, Allocations::Allocation {
         @MemoIdentity { :>> label = "Realized by"; }
@@ -147,47 +154,47 @@ package memo_architecture_realization_deployment {
         :> annotatedElement : SysML::AllocationUsage;
         :>> baseType = realizedByLinks meta SysML::Usage;
     }
-    // Written `allocation x : DeploysTo allocate a to b;`.
-    allocation def DeploysTo :> MemoRelationship, Allocations::Allocation {
-        @MemoIdentity { :>> label = "Deploys to"; }
+    // Written `allocation x : DeployedOn allocate a to b;`.
+    allocation def DeployedOn :> MemoRelationship, Allocations::Allocation {
+        @MemoIdentity { :>> label = "Deployed on"; }
         attribute deploymentKind : DeploymentKind;
         end deploymentUnit : SoftwareDeploymentUnit :>> source;
         end node : ProcessingNode :>> target;
-    }
-    abstract connection deploysToLinks : DeploysTo[*];
-    metadata def <deploysTo> DeploysToMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::AllocationDefinition;
-        :> annotatedElement : SysML::AllocationUsage;
-        :>> baseType = deploysToLinks meta SysML::Usage;
-    }
-    // ─── AADL bindings (SAE AS5506) ────────────────────────────
-    //
-    // AADL's analytic power is that EVERYTHING is bound to something, and the
-    // binding is where latency, bandwidth and fault propagation accrue.
-    // `DeployedOn` is `Actual_Processor_Binding` (recursive: software component
-    // or runtime environment → runtime environment or processing node).
-    // `DeploysTo` remains the build-artifact installation link
-    // (`SoftwareDeploymentUnit` → `ProcessingNode`, including FPGA bitstreams).
-    //
-    // Both `DeployedOn` and `MemoryBinding` specialize the AADL library's
-    // `Deployment_Properties::Actual_*_Binding` alongside `MemoRelationship`
-    // (merging the diamond ends explicitly).
-
-    // AADL `Actual_Processor_Binding` (SAE AS5506 §11.3): binds a runtime
-    // software component or a nested runtime environment to the runtime
-    // environment or processing node that executes it. Replaces the former
-    // `ProvidesEnvironment` relation. Ends stay `AADL::Component` to conform to
-    // the upstream library; CR-ONT-127 restricts them to the allowed MEMO kinds.
-    allocation def DeployedOn :> MemoRelationship, Deployment_Properties::Actual_Processor_Binding {
-        @MemoIdentity { :>> label = "Deployed on"; }
-        end part boundElement : AADL::Component :>> MemoRelationship::source, Deployment_Properties::Actual_Processor_Binding::sw;
-        end part executionHost : AADL::Component :>> MemoRelationship::target, Deployment_Properties::Actual_Processor_Binding::hw;
     }
     abstract connection deployedOnLinks : DeployedOn[*];
     metadata def <deployedOn> DeployedOnMetadata :> SemanticMetadata {
         :> annotatedElement : SysML::AllocationDefinition;
         :> annotatedElement : SysML::AllocationUsage;
         :>> baseType = deployedOnLinks meta SysML::Usage;
+    }
+    // ─── AADL bindings (SAE AS5506) ────────────────────────────
+    //
+    // AADL's analytic power is that EVERYTHING is bound to something, and the
+    // binding is where latency, bandwidth and fault propagation accrue.
+    // `RunsOn` is `Actual_Processor_Binding` (recursive: software component
+    // or runtime environment → runtime environment or processing node).
+    // `DeployedOn` is the build-artifact installation link
+    // (`SoftwareDeploymentUnit` → `ProcessingNode`, including FPGA bitstreams).
+    //
+    // Both `RunsOn` and `MemoryBinding` specialize the AADL library's
+    // `Deployment_Properties::Actual_*_Binding` alongside `MemoRelationship`
+    // (merging the diamond ends explicitly).
+
+    // AADL `Actual_Processor_Binding` (SAE AS5506 §11.3): binds a runtime
+    // software component or a nested runtime environment to the runtime
+    // environment or processing node that executes it. Ends stay
+    // `AADL::Component` to conform to the upstream library; CR-ONT-127 and
+    // CR-ONT-128 restrict them to the allowed MEMO kinds.
+    allocation def RunsOn :> MemoRelationship, Deployment_Properties::Actual_Processor_Binding {
+        @MemoIdentity { :>> label = "Runs on"; }
+        end part boundElement : AADL::Component :>> MemoRelationship::source, Deployment_Properties::Actual_Processor_Binding::sw;
+        end part executionHost : AADL::Component :>> MemoRelationship::target, Deployment_Properties::Actual_Processor_Binding::hw;
+    }
+    abstract connection runsOnLinks : RunsOn[*];
+    metadata def <runsOn> RunsOnMetadata :> SemanticMetadata {
+        :> annotatedElement : SysML::AllocationDefinition;
+        :> annotatedElement : SysML::AllocationUsage;
+        :>> baseType = runsOnLinks meta SysML::Usage;
     }
 
     // AADL `Actual_Memory_Binding` (SAE AS5506 §11.3). Which memory a software
@@ -285,7 +292,7 @@ package memo_architecture_realization_deployment {
         :> annotatedElement : SysML::ConnectionUsage;
         :>> baseType = flowComprisesSpecLinks meta SysML::Usage;
     }
-    // The flow traverses a software→hardware binding (either a DeployedOn
+    // The flow traverses a software→hardware binding (either a RunsOn
     // allocation or a SoftwareDeploymentUnit); latency accrues here.
     allocation def FlowTraversesBinding :> MemoRelationship, Allocations::Allocation {
         @MemoIdentity { :>> label = "Flow traverses binding"; }

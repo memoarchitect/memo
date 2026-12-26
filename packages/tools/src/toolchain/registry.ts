@@ -223,6 +223,12 @@ export interface CompileModelOptions {
     cacheDir?: string;
     /** Compile even when a cached result is fresh. */
     force?: boolean;
+    /**
+     * Text that stands in for project files, by absolute path: the compile reads it instead of the disk, so an
+     * edit is checked before it is written. A result is cached under the text it read, so once the edit is
+     * written the next compile reuses it. Only a compiler whose descriptor sets `compilesSources` honours it.
+     */
+    sources?: ReadonlyMap<string, string>;
 }
 
 /** A stage 1 compile: the verdict, its diagnostics, and the model only when clean. */
@@ -270,6 +276,8 @@ export interface ProviderDescriptor<R extends ProviderRunResult = ProviderRunRes
      * too. False when a setting only the validator honours is in effect.
      */
     compileServesValidator?(config: MEMOConfig): boolean;
+    /** Whether `compileModel` reads `sources` in place of the files they name. */
+    compilesSources?: boolean;
     /**
      * Export a library set once and write it into `outDir` as the files a
      * package ships (`shipped-library.ts`); returns the files written.

@@ -60,8 +60,9 @@ package memo_examples_sysml_diagram_samples_samples_action_flow_view {
     // and a plain `dependency` is the right construct.
     //
     // The target is the action *usage*, not the `ProcessInput` definition.
-    // Binding a value to a definition is not portable — SysIDE rejects it,
-    // because a value must be a feature and a definition is not.
+    // Per SysML v2 (`ValuePart` -> `OwnedExpression`, BNF 321-330; `KerML.kerml`
+    // feature reference referent is `Feature[1..1]`), a value binding must
+    // reference a feature, not a definition.
     doc /* Lane B is the swimlane that carries the ProcessInput behaviour. The
          * association crosses the part/action metaclass boundary, so no typed
          * relation can express it — which is precisely what a bare `dependency`

@@ -104,8 +104,9 @@ for (const { proj, name, usage, version: projectVersion, license: explicitLicens
         }
         const descriptor = proj !== '.' && existsSync(join(dir, 'memo.package.yaml')) ? readFileSync(join(dir, 'memo.package.yaml'), 'utf8') : '';
         const license = explicitLicense ?? (/^license:\s*(.+)$/m.exec(descriptor)?.[1].trim().replace(/^['"]|['"]$/g, '') ?? 'MIT');
+        const publisher = name.startsWith('memo-') ? ',\n  "publisher": "memoarchitect"' : '';
         writeFileSync(join(staging, '.project.json'),
-            `{\n  "name": "${name}",\n  "version": "${projectVersion ?? version}",\n  "license": "${license}",\n  "usage": ${usage}\n}\n`);
+            `{\n  "name": "${name}"${publisher},\n  "version": "${projectVersion ?? version}",\n  "license": "${license}",\n  "usage": ${usage}\n}\n`);
 
         // Index sources in batches: a command line has a length limit, and Windows' is the smallest.
         for (let i = 0; i < files.length; i += 100) {

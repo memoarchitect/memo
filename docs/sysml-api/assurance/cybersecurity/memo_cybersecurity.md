@@ -8,7 +8,11 @@ Cybersecurity · [Read the guide](../../../ontology/cybersecurity.md)
 [Table notation](../../index.md#how-to-read-a-definition)
 
 - [`CybersecurityAsset`](#cybersecurityasset)
+- [`StoredInformation`](#storedinformation)
+- [`InformationDomainKind`](#informationdomainkind)
+- [`SecurityAssessmentScope`](#securityassessmentscope)
 - [`AttackSurface`](#attacksurface)
+- [`AttackSurfaceExclusion`](#attacksurfaceexclusion)
 - [`Threat`](#threat)
 - [`Vulnerability`](#vulnerability)
 - [`CyberHazard`](#cyberhazard)
@@ -22,7 +26,8 @@ Cybersecurity · [Read the guide](../../../ontology/cybersecurity.md)
 - [`AttackTechniqueFrameworkKind`](#attacktechniqueframeworkkind)
 - [`SecurityObjectiveKind`](#securityobjectivekind)
 - [`CyberAssumptionValidityKind`](#cyberassumptionvaliditykind)
-- [`VulnerabilityDispositionKind`](#vulnerabilitydispositionkind)
+- [`ExploitabilityStatusKind`](#exploitabilitystatuskind)
+- [`NotAffectedReasonKind`](#notaffectedreasonkind)
 - [`SecurityFindingStatusKind`](#securityfindingstatuskind)
 - [`PostmarketProcessKind`](#postmarketprocesskind)
 - [`CyberRiskAssessmentStageKind`](#cyberriskassessmentstagekind)
@@ -37,6 +42,7 @@ Cybersecurity · [Read the guide](../../../ontology/cybersecurity.md)
 - [`SecurityAssessmentReport`](#securityassessmentreport)
 - [`PostmarketProcess`](#postmarketprocess)
 - [`CyberRiskAssessment`](#cyberriskassessment)
+- [`VulnerabilityAssessment`](#vulnerabilityassessment)
 - [`ThreatenedBy`](#threatenedby)
 - [`ThreatenedByMetadata`](#threatenedbymetadata)
 - [`Exploits`](#exploits)
@@ -59,6 +65,10 @@ Cybersecurity · [Read the guide](../../../ontology/cybersecurity.md)
 - [`RealizesCyberHazardMetadata`](#realizescyberhazardmetadata)
 - [`AssessesCyberRisk`](#assessescyberrisk)
 - [`AssessesCyberRiskMetadata`](#assessescyberriskmetadata)
+- [`AssessesVulnerability`](#assessesvulnerability)
+- [`AssessesVulnerabilityMetadata`](#assessesvulnerabilitymetadata)
+- [`AssessesSoftware`](#assessessoftware)
+- [`AssessesSoftwareMetadata`](#assessessoftwaremetadata)
 - [`IdentifiesVulnerability`](#identifiesvulnerability)
 - [`IdentifiesVulnerabilityMetadata`](#identifiesvulnerabilitymetadata)
 - [`AffectsSBOMEntry`](#affectssbomentry)
@@ -69,6 +79,8 @@ Cybersecurity · [Read the guide](../../../ontology/cybersecurity.md)
 - [`SupportsMitigationEffectivenessMetadata`](#supportsmitigationeffectivenessmetadata)
 - [`ConditionsCyberElement`](#conditionscyberelement)
 - [`ConditionsCyberElementMetadata`](#conditionscyberelementmetadata)
+- [`SpectraDataClassificationKind`](#spectradataclassificationkind)
+- [`SpectraFlowAssertion`](#spectraflowassertion)
 - [`MonitorsSBOMEntry`](#monitorssbomentry)
 - [`MonitorsSBOMEntryMetadata`](#monitorssbomentrymetadata)
 
@@ -103,7 +115,124 @@ part def CybersecurityAsset specializes MemoPart
 | `safetyRelevant` | attribute | `Boolean` | `1` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
 | `assetOwner` | attribute | `String` | `1` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
 | `classification` | attribute | `String` | `1` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
+| `informationDomain` | attribute | [`InformationDomainKind`](memo_cybersecurity.md#informationdomainkind) | `0..1` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
 | `holder` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `0..*` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
+| `protectedItem` | ref | [`MemoItem`](../../core/common/memo_common.md#memoitem) | `0..*` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
+
+### Inherited MEMO features
+
+??? info "Show 9 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+
+
+
+## StoredInformation
+
+Information kept in a part of the system, and whether it is encrypted there.
+
+[How to use StoredInformation](../../../ontology/cybersecurity.md#storedinformation)
+
+```sysml
+part def StoredInformation specializes MemoPart
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `storedItem` | ref | [`MemoItem`](../../core/common/memo_common.md#memoitem) | `1..*` | — | [`StoredInformation`](memo_cybersecurity.md#storedinformation) |
+| `storedIn` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `1..*` | — | [`StoredInformation`](memo_cybersecurity.md#storedinformation) |
+| `encryptedAtRest` | attribute | `Boolean` | `0..1` | — | [`StoredInformation`](memo_cybersecurity.md#storedinformation) |
+
+### Inherited MEMO features
+
+??? info "Show 9 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+
+
+
+## InformationDomainKind
+
+What the information is for, which decides who may read or change it. Carrier information is what a protocol adds to move the rest.
+
+
+
+```sysml
+enum def InformationDomainKind
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `enum def` |
+| Abstract | No |
+| Specializes | — |
+
+### Allowed values
+
+- `application`
+- `security`
+- `maintenance`
+- `carrier`
+
+
+
+
+
+## SecurityAssessmentScope
+
+The system an assessment covers, the units it looks at and what it leaves outside.
+
+[How to use SecurityAssessmentScope](../../../ontology/cybersecurity.md#securityassessmentscope)
+
+```sysml
+part def SecurityAssessmentScope specializes MemoPart
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `assessedSystem` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `1..*` | — | [`SecurityAssessmentScope`](memo_cybersecurity.md#securityassessmentscope) |
+| `assessedUnit` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `0..*` | — | [`SecurityAssessmentScope`](memo_cybersecurity.md#securityassessmentscope) |
+| `outsideElement` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `0..*` | — | [`SecurityAssessmentScope`](memo_cybersecurity.md#securityassessmentscope) |
 
 ### Inherited MEMO features
 
@@ -148,7 +277,56 @@ part def AttackSurface specializes MemoPart
 | `entryPointKind` | attribute | [`InterfaceKind`](../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | — | [`AttackSurface`](memo_cybersecurity.md#attacksurface) |
 | `exposureLevel` | attribute | `String` | `1` | — | [`AttackSurface`](memo_cybersecurity.md#attacksurface) |
 | `reachableFrom` | attribute | `String` | `1` | — | [`AttackSurface`](memo_cybersecurity.md#attacksurface) |
+| `reachableBy` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `0..*` | — | [`AttackSurface`](memo_cybersecurity.md#attacksurface) |
 | `authenticationExpected` | attribute | `Boolean` | `1` | — | [`AttackSurface`](memo_cybersecurity.md#attacksurface) |
+| `wireless` | attribute | `Boolean` | `0..1` | — | [`AttackSurface`](memo_cybersecurity.md#attacksurface) |
+| `encrypted` | attribute | `Boolean` | `0..1` | — | [`AttackSurface`](memo_cybersecurity.md#attacksurface) |
+| `exposedElement` | ref | [`MemoElement`](../../core/common/memo_common.md#memoelement) | `0..*` | — | [`AttackSurface`](memo_cybersecurity.md#attacksurface) |
+
+### Inherited MEMO features
+
+??? info "Show 9 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+
+
+
+## AttackSurfaceExclusion
+
+A place left open that is not a way in, with the reason.
+
+[How to use AttackSurfaceExclusion](../../../ontology/cybersecurity.md#attacksurfaceexclusion)
+
+```sysml
+part def AttackSurfaceExclusion specializes MemoPart
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `excludedElement` | ref | [`MemoElement`](../../core/common/memo_common.md#memoelement) | `1..*` | — | [`AttackSurfaceExclusion`](memo_cybersecurity.md#attacksurfaceexclusion) |
+| `exclusionReason` | attribute | `String` | `1` | — | [`AttackSurfaceExclusion`](memo_cybersecurity.md#attacksurfaceexclusion) |
+| `assessor` | attribute | `String` | `0..1` | — | [`AttackSurfaceExclusion`](memo_cybersecurity.md#attacksurfaceexclusion) |
+| `assessmentDate` | attribute | `String` | `0..1` | — | [`AttackSurfaceExclusion`](memo_cybersecurity.md#attacksurfaceexclusion) |
 
 ### Inherited MEMO features
 
@@ -190,7 +368,7 @@ part def Threat specializes RiskDriver
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `threatCategory` | attribute | [`ThreatCategoryKind`](../../core/enumerations/memo_enumerations.md#threatcategorykind) | `1` | — | [`Threat`](memo_cybersecurity.md#threat) |
+| `threatCategory` | attribute | [`ThreatCategoryKind`](../../core/enumerations/memo_enumerations.md#threatcategorykind) | `1..*` | — | [`Threat`](memo_cybersecurity.md#threat) |
 | `attackVector` | attribute | `String` | `1` | — | [`Threat`](memo_cybersecurity.md#threat) |
 | `threatSource` | attribute | `String` | `1` | — | [`Threat`](memo_cybersecurity.md#threat) |
 | `precondition` | attribute | `String` | `1` | — | [`Threat`](memo_cybersecurity.md#threat) |
@@ -217,7 +395,7 @@ part def Threat specializes RiskDriver
 
 ## Vulnerability
 
-An exploitable weakness, with affected elements, discovery information and disposition.
+An exploitable weakness, with the elements and software versions it is in, its published identifiers and its CVSS rating.
 
 [How to use Vulnerability](../../../ontology/cybersecurity.md#vulnerability)
 
@@ -238,27 +416,22 @@ item def Vulnerability specializes RiskItem
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `weakness` | attribute | `String` | `1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
-| `exploitability` | attribute | `String` | `1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
-| `discoveryMethod` | attribute | `String` | `1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
-| `cweReference` | attribute | `String` | `1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
-| `cveReference` | attribute | `String` | `1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
-| `remediable` | attribute | `Boolean` | `1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
-| `vulnerabilityDisposition` | attribute | [`VulnerabilityDispositionKind`](memo_cybersecurity.md#vulnerabilitydispositionkind) | `1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
-| `cvssBaseScore` | attribute | `Real` | `1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
-| `cvssVector` | attribute | `String` | `1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
+| `exploitability` | attribute | `String` | `0..1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
+| `discoveryMethod` | attribute | `String` | `0..1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
+| `cweReference` | attribute | `String` | `0..*` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
+| `cveReference` | attribute | `String` | `0..1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
+| `remediable` | attribute | `Boolean` | `0..1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
+| `cvssBaseScore` | attribute | `Real` | `0..1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
+| `cvssVector` | attribute | `String` | `0..1` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
 | `affectedElement` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `0..*` | — | [`Vulnerability`](memo_cybersecurity.md#vulnerability) |
 
 ### Inherited MEMO features
 
-??? info "Show 6 inherited features"
+??? info "Show 2 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `encoding` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `timestampRequired` | attribute | `Boolean` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
 
 
@@ -292,17 +465,15 @@ item def CyberHazard specializes Hazard
 
 ### Inherited MEMO features
 
-??? info "Show 9 inherited features"
+??? info "Show 7 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `encoding` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `timestampRequired` | attribute | `Boolean` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `hazardType` | attribute | [`HazardTypeKind`](../../core/enumerations/memo_enumerations.md#hazardtypekind) | `1` | — | [`Hazard`](../safety_risk/memo_risk.md#hazard) |
+    | `subcategory` | attribute | `String` | `0..1` | — | [`Hazard`](../safety_risk/memo_risk.md#hazard) |
+    | `energyOrAgent` | attribute | `String` | `0..1` | — | [`Hazard`](../safety_risk/memo_risk.md#hazard) |
     | `severity` | attribute | [`SeverityKind`](../../core/enumerations/memo_enumerations.md#severitykind) | `1` | — | [`Hazard`](../safety_risk/memo_risk.md#hazard) |
     | `foreseeable` | attribute | `Boolean` | `1` | — | [`Hazard`](../safety_risk/memo_risk.md#hazard) |
 
@@ -338,7 +509,7 @@ part def CyberRisk specializes Risk
 
 ### Inherited MEMO features
 
-??? info "Show 20 inherited features"
+??? info "Show 29 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -354,14 +525,23 @@ part def CyberRisk specializes Risk
     | `driverKind` | attribute | `String` | `1` | — | [`RiskDriver`](../requirements/memo_requirements.md#riskdriver) |
     | `probabilityEstimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations.md#probabilitykind) | `1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
     | `severityEstimate` | attribute | [`SeverityKind`](../../core/enumerations/memo_enumerations.md#severitykind) | `1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
+    | `p1Estimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations.md#probabilitykind) | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
+    | `p2Estimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations.md#probabilitykind) | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
     | `riskLevel` | attribute | [`CriticalityKind`](../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
+    | `riskZone` | attribute | `String` | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
     | `acceptability` | attribute | [`RiskAcceptabilityKind`](../../core/enumerations/memo_enumerations.md#riskacceptabilitykind) | `1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
     | `estimationBasis` | attribute | `String` | `1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
     | `analysisContext` | attribute | `String` | `1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
     | `foreseeableMisuseIncluded` | attribute | `Boolean` | `1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
     | `residualProbabilityEstimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations.md#probabilitykind) | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
     | `residualSeverityEstimate` | attribute | [`SeverityKind`](../../core/enumerations/memo_enumerations.md#severitykind) | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
+    | `residualRiskZone` | attribute | `String` | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
     | `residualBenefitRiskRequired` | attribute | `Boolean` | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
+    | `reducedAsFarAsPossible` | attribute | `Boolean` | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
+    | `benefitOutweighsRisk` | attribute | `Boolean` | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
+    | `discloseToUser` | attribute | `Boolean` | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
+    | `disclosureLocation` | attribute | `String` | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
+    | `applicableVersions` | attribute | `String` | `0..*` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
 
 
 
@@ -391,10 +571,13 @@ part def CyberMitigation specializes RiskControlMeasure
 | `securityMechanism` | attribute | `String` | `1` | — | [`CyberMitigation`](memo_cybersecurity.md#cybermitigation) |
 | `verificationExpectation` | attribute | `String` | `1` | — | [`CyberMitigation`](memo_cybersecurity.md#cybermitigation) |
 | `hardeningScope` | attribute | `String` | `1` | — | [`CyberMitigation`](memo_cybersecurity.md#cybermitigation) |
+| `controlCatalog` | attribute | `String` | `0..1` | — | [`CyberMitigation`](memo_cybersecurity.md#cybermitigation) |
+| `controlReference` | attribute | `String` | `0..*` | — | [`CyberMitigation`](memo_cybersecurity.md#cybermitigation) |
+| `protectedElement` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `0..*` | — | [`CyberMitigation`](memo_cybersecurity.md#cybermitigation) |
 
 ### Inherited MEMO features
 
-??? info "Show 12 inherited features"
+??? info "Show 16 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -409,7 +592,11 @@ part def CyberMitigation specializes RiskControlMeasure
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `controlKind` | attribute | [`RiskControlKind`](../../core/enumerations/memo_enumerations.md#riskcontrolkind) | `1` | — | [`RiskControlMeasure`](../safety_risk/memo_risk.md#riskcontrolmeasure) |
     | `implementationKind` | attribute | [`RiskControlImplementationKind`](../../core/enumerations/memo_enumerations.md#riskcontrolimplementationkind) | `1` | — | [`RiskControlMeasure`](../safety_risk/memo_risk.md#riskcontrolmeasure) |
+    | `priorityRationale` | attribute | `String` | `0..1` | — | [`RiskControlMeasure`](../safety_risk/memo_risk.md#riskcontrolmeasure) |
     | `verificationStatus` | attribute | `String` | `1` | — | [`RiskControlMeasure`](../safety_risk/memo_risk.md#riskcontrolmeasure) |
+    | `implementationStatus` | attribute | `String` | `0..1` | — | [`RiskControlMeasure`](../safety_risk/memo_risk.md#riskcontrolmeasure) |
+    | `effectivenessStatus` | attribute | `String` | `0..1` | — | [`RiskControlMeasure`](../safety_risk/memo_risk.md#riskcontrolmeasure) |
+    | `introducesNewRisk` | attribute | `Boolean` | `0..1` | — | [`RiskControlMeasure`](../safety_risk/memo_risk.md#riskcontrolmeasure) |
 
 
 
@@ -489,6 +676,7 @@ part def TrustBoundary specializes InterfaceElement
 | `boundaryType` | attribute | `String` | `1` | — | [`TrustBoundary`](memo_cybersecurity.md#trustboundary) |
 | `crossingConstraint` | attribute | `String` | `1` | — | [`TrustBoundary`](memo_cybersecurity.md#trustboundary) |
 | `trustAssumption` | attribute | `String` | `1` | — | [`TrustBoundary`](memo_cybersecurity.md#trustboundary) |
+| `enclosedElement` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `0..*` | — | [`TrustBoundary`](memo_cybersecurity.md#trustboundary) |
 
 ### Inherited MEMO features
 
@@ -676,14 +864,14 @@ enum def CyberAssumptionValidityKind
 
 
 
-## VulnerabilityDispositionKind
+## ExploitabilityStatusKind
 
-Controlled values for vulnerability disposition: `open`, `mitigated`, `accepted`, `closed`.
+Controlled values for exploitability status: `underInvestigation`, `notAffected`, `affected`, `fixed`.
 
 
 
 ```sysml
-enum def VulnerabilityDispositionKind
+enum def ExploitabilityStatusKind
 ```
 
 | Property | Value |
@@ -694,10 +882,38 @@ enum def VulnerabilityDispositionKind
 
 ### Allowed values
 
-- `open`
-- `mitigated`
-- `accepted`
-- `closed`
+- `underInvestigation`
+- `notAffected`
+- `affected`
+- `fixed`
+
+
+
+
+
+## NotAffectedReasonKind
+
+Why a product is not affected: the five reasons VEX accepts.
+
+
+
+```sysml
+enum def NotAffectedReasonKind
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `enum def` |
+| Abstract | No |
+| Specializes | — |
+
+### Allowed values
+
+- `componentNotPresent`
+- `vulnerableCodeNotPresent`
+- `vulnerableCodeNotInExecutePath`
+- `vulnerableCodeNotControllableByAdversary`
+- `inlineMitigationsExist`
 
 
 
@@ -1001,15 +1217,15 @@ action def AttackPath specializes OperativeScenario
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
     | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../core/common/memo_common.md#memoconstrainedoccurrence) |
     | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../core/common/memo_common.md#memoconstrainedoccurrence) |
-    | `scenarioKind` | attribute | [`ScenarioKind`](../../architecture/operational/scenarios/memo_scenarios.md#scenariokind) | `1` | `ScenarioKind::nominal` | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `initialState` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `trigger` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `preCondition` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `expectedResult` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `postCondition` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `pathSummary` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
+    | `scenarioKind` | attribute | [`ScenarioKind`](../../architecture/operational/scenarios/memo_scenarios.md#scenariokind) | `1` | `ScenarioKind::nominal` | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
+    | `initialState` | attribute | `String` | `1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
+    | `trigger` | attribute | `String` | `1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
+    | `preCondition` | attribute | `String` | `1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
+    | `expectedResult` | attribute | `String` | `1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
+    | `postCondition` | attribute | `String` | `1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
+    | `pathSummary` | attribute | `String` | `1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
+    | `useContext` | ref | [`UseContext`](../../architecture/operational/context/use_context/memo_use_context.md#usecontext) | `0..1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
     | `likelihood` | attribute | [`ProbabilityValue`](../../architecture/operational/activities/memo_activities.md#probabilityvalue) | `0..1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `useContext` | ref | [`UseContext`](../../architecture/operational/context/use_context/memo_use_context.md#usecontext) | `0..1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
     | `actorDescription` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
     | `assumptionSummary` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
     | `guaranteeSummary` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
@@ -1072,19 +1288,20 @@ verification def SecurityAssessmentCase :> VerificationCase
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `assessmentMethod` | attribute | [`SecurityAssessmentMethodKind`](memo_cybersecurity.md#securityassessmentmethodkind) | `1` | — | [`SecurityAssessmentCase`](memo_cybersecurity.md#securityassessmentcase) |
-| `assessmentScope` | attribute | `String` | `1` | — | [`SecurityAssessmentCase`](memo_cybersecurity.md#securityassessmentcase) |
+| `assessmentScope` | ref | [`SecurityAssessmentScope`](memo_cybersecurity.md#securityassessmentscope) | `0..1` | — | [`SecurityAssessmentCase`](memo_cybersecurity.md#securityassessmentcase) |
 | `toolName` | attribute | `String` | `1` | — | [`SecurityAssessmentCase`](memo_cybersecurity.md#securityassessmentcase) |
 | `toolVersion` | attribute | `String` | `1` | — | [`SecurityAssessmentCase`](memo_cybersecurity.md#securityassessmentcase) |
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
     | `methodKind` | attribute | [`MemoVerificationMethodKind`](../../core/enumerations/memo_enumerations.md#memoverificationmethodkind) | `1` | — | [`VerificationCase`](../verification_validation/memo_assurance.md#verificationcase) |
     | `acceptanceCriteria` | attribute | `String` | `1` | — | [`VerificationCase`](../verification_validation/memo_assurance.md#verificationcase) |
+    | `testCategory` | attribute | [`TestCategoryKind`](../../core/enumerations/memo_enumerations.md#testcategorykind) | `0..1` | — | [`VerificationCase`](../verification_validation/memo_assurance.md#verificationcase) |
     | `testLevel` | attribute | [`TestLevelKind`](../../core/enumerations/memo_enumerations.md#testlevelkind) | `0..1` | — | [`VerificationCase`](../verification_validation/memo_assurance.md#verificationcase) |
     | `testEnvironment` | attribute | [`TestEnvironmentKind`](../../core/enumerations/memo_enumerations.md#testenvironmentkind) | `0..1` | — | [`VerificationCase`](../verification_validation/memo_assurance.md#verificationcase) |
     | `sampleSize` | attribute | `Integer` | `0..1` | — | [`VerificationCase`](../verification_validation/memo_assurance.md#verificationcase) |
@@ -1298,6 +1515,54 @@ part def CyberRiskAssessment specializes MemoPart
 
 
 
+## VulnerabilityAssessment
+
+One decision on whether a vulnerability can be exploited in one software version and system.
+
+[How to use VulnerabilityAssessment](../../../ontology/cybersecurity.md#vulnerabilityassessment)
+
+```sysml
+part def VulnerabilityAssessment specializes MemoPart
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `exploitabilityStatus` | attribute | [`ExploitabilityStatusKind`](memo_cybersecurity.md#exploitabilitystatuskind) | `1` | — | [`VulnerabilityAssessment`](memo_cybersecurity.md#vulnerabilityassessment) |
+| `notAffectedReason` | attribute | [`NotAffectedReasonKind`](memo_cybersecurity.md#notaffectedreasonkind) | `0..1` | — | [`VulnerabilityAssessment`](memo_cybersecurity.md#vulnerabilityassessment) |
+| `decisionStatement` | attribute | `String` | `0..1` | — | [`VulnerabilityAssessment`](memo_cybersecurity.md#vulnerabilityassessment) |
+| `fixedInVersion` | attribute | `String` | `0..1` | — | [`VulnerabilityAssessment`](memo_cybersecurity.md#vulnerabilityassessment) |
+| `assessor` | attribute | `String` | `0..1` | — | [`VulnerabilityAssessment`](memo_cybersecurity.md#vulnerabilityassessment) |
+| `assessmentDate` | attribute | `String` | `0..1` | — | [`VulnerabilityAssessment`](memo_cybersecurity.md#vulnerabilityassessment) |
+| `earlierAssessment` | ref | [`VulnerabilityAssessment`](memo_cybersecurity.md#vulnerabilityassessment) | `0..1` | — | [`VulnerabilityAssessment`](memo_cybersecurity.md#vulnerabilityassessment) |
+
+### Inherited MEMO features
+
+??? info "Show 9 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+
+
+
 ## ThreatenedBy
 
 Typed relationship from `CybersecurityAsset` to `Threat`.
@@ -1326,7 +1591,7 @@ connection def ThreatenedBy :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1338,6 +1603,7 @@ connection def ThreatenedBy :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1390,7 +1656,7 @@ connection def Exploits :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1402,6 +1668,7 @@ connection def Exploits :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1454,7 +1721,7 @@ connection def RealizedByScenario :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1466,6 +1733,7 @@ connection def RealizedByScenario :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1520,7 +1788,7 @@ connection def ImpactsSafety :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 7 inherited features"
+??? info "Show 8 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1531,6 +1799,7 @@ connection def ImpactsSafety :> MemoRelationship
     | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1583,7 +1852,7 @@ connection def HasSecurityProperty :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1595,6 +1864,7 @@ connection def HasSecurityProperty :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1647,7 +1917,7 @@ connection def ExposesAsset :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1659,6 +1929,7 @@ connection def ExposesAsset :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1711,7 +1982,7 @@ connection def AttributedToThreatActor :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1723,6 +1994,7 @@ connection def AttributedToThreatActor :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1775,7 +2047,7 @@ connection def UsesAttackTechnique :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1787,6 +2059,7 @@ connection def UsesAttackTechnique :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1839,7 +2112,7 @@ connection def IncludesAttackTechnique :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1851,6 +2124,7 @@ connection def IncludesAttackTechnique :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1903,7 +2177,7 @@ connection def RealizesCyberHazard :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1915,6 +2189,7 @@ connection def RealizesCyberHazard :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1967,7 +2242,7 @@ connection def AssessesCyberRisk :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1979,6 +2254,7 @@ connection def AssessesCyberRisk :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1990,6 +2266,136 @@ Assesses cyber risk metadata definition specializing `SemanticMetadata`.
 
 ```sysml
 metadata def <assessesCyberRisk> AssessesCyberRiskMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+
+
+
+
+
+
+
+## AssessesVulnerability
+
+Typed relationship from `VulnerabilityAssessment` to `Vulnerability`.
+
+
+
+```sysml
+connection def AssessesVulnerability :> MemoRelationship
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `connection def` |
+| Abstract | No |
+| Specializes | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `isTrace` | attribute | `Boolean` | `1` | `true` | [`AssessesVulnerability`](memo_cybersecurity.md#assessesvulnerability) |
+| `vulnerabilityAssessment` | end | [`VulnerabilityAssessment`](memo_cybersecurity.md#vulnerabilityassessment) | `1` | — | [`AssessesVulnerability`](memo_cybersecurity.md#assessesvulnerability) |
+| `assessedVulnerability` | end | [`Vulnerability`](memo_cybersecurity.md#vulnerability) | `1` | — | [`AssessesVulnerability`](memo_cybersecurity.md#assessesvulnerability) |
+
+### Inherited MEMO features
+
+??? info "Show 8 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+## AssessesVulnerabilityMetadata
+
+Assesses vulnerability metadata definition specializing `SemanticMetadata`.
+
+
+
+```sysml
+metadata def <assessesVulnerability> AssessesVulnerabilityMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+
+
+
+
+
+
+
+## AssessesSoftware
+
+The software, software version or bill of materials entry it is judged in.
+
+
+
+```sysml
+connection def AssessesSoftware :> MemoRelationship
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `connection def` |
+| Abstract | No |
+| Specializes | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `isTrace` | attribute | `Boolean` | `1` | `true` | [`AssessesSoftware`](memo_cybersecurity.md#assessessoftware) |
+| `vulnerabilityAssessment` | end | [`VulnerabilityAssessment`](memo_cybersecurity.md#vulnerabilityassessment) | `1` | — | [`AssessesSoftware`](memo_cybersecurity.md#assessessoftware) |
+| `assessedSoftware` | end | [`MemoPart`](../../core/common/memo_common.md#memopart) | `1` | — | [`AssessesSoftware`](memo_cybersecurity.md#assessessoftware) |
+
+### Inherited MEMO features
+
+??? info "Show 8 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+## AssessesSoftwareMetadata
+
+Assesses software metadata definition specializing `SemanticMetadata`.
+
+
+
+```sysml
+metadata def <assessesSoftware> AssessesSoftwareMetadata :> SemanticMetadata
 ```
 
 | Property | Value |
@@ -2031,7 +2437,7 @@ connection def IdentifiesVulnerability :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -2043,6 +2449,7 @@ connection def IdentifiesVulnerability :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -2095,7 +2502,7 @@ connection def AffectsSBOMEntry :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -2107,6 +2514,7 @@ connection def AffectsSBOMEntry :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -2159,7 +2567,7 @@ connection def DemonstratesAttackPath :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -2171,6 +2579,7 @@ connection def DemonstratesAttackPath :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -2223,7 +2632,7 @@ connection def SupportsMitigationEffectiveness :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -2235,6 +2644,7 @@ connection def SupportsMitigationEffectiveness :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -2287,7 +2697,7 @@ connection def ConditionsCyberElement :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -2299,6 +2709,7 @@ connection def ConditionsCyberElement :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -2320,6 +2731,62 @@ metadata def <conditionsCyberElement> ConditionsCyberElementMetadata :> Semantic
 
 
 
+
+
+
+
+## SpectraDataClassificationKind
+
+Controlled values for spectra data classification: `publicData`, `internalData`, `confidentialData`, `protectedHealthInformation`.
+
+
+
+```sysml
+enum def SpectraDataClassificationKind
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `enum def` |
+| Abstract | No |
+| Specializes | — |
+
+### Allowed values
+
+- `publicData`
+- `internalData`
+- `confidentialData`
+- `protectedHealthInformation`
+
+
+
+
+
+## SpectraFlowAssertion
+
+What a security assessment has to know about information on the move, stated on the flow, connection or interface that moves it, or on the definition that types it. What moves, between which parts, over which protocol is already there.…
+
+
+
+```sysml
+metadata def SpectraFlowAssertion
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | — |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `dataClassification` | attribute | [`SpectraDataClassificationKind`](memo_cybersecurity.md#spectradataclassificationkind) | `0..1` | — | [`SpectraFlowAssertion`](memo_cybersecurity.md#spectraflowassertion) |
+| `encryptedInTransit` | attribute | `Boolean` | `0..1` | — | [`SpectraFlowAssertion`](memo_cybersecurity.md#spectraflowassertion) |
+| `authenticated` | attribute | `Boolean` | `0..1` | — | [`SpectraFlowAssertion`](memo_cybersecurity.md#spectraflowassertion) |
 
 
 
@@ -2351,7 +2818,7 @@ connection def MonitorsSBOMEntry :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -2363,6 +2830,7 @@ connection def MonitorsSBOMEntry :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -2445,8 +2913,44 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
             attribute safetyRelevant : Boolean;
             attribute assetOwner : String;
             attribute classification : String;
+            attribute informationDomain : InformationDomainKind[0..1];
             // The architecture elements that store, process or are this asset.
             ref holder : MemoPart[0..*];
+            // The items this asset stands for, where it is information: the same
+            // items the flows between ports carry.
+            ref protectedItem : MemoItem[0..*];
+        }
+
+        // Information at rest: which items an element keeps, and whether they are
+        // encrypted there. An asset's `holder` can also process the information or
+        // be the asset, so it does not say that something is stored.
+        part def StoredInformation specializes MemoPart {
+            @MemoIdentity { :>> label = "Stored information"; }
+            ref storedItem : MemoItem[1..*];
+            ref storedIn : MemoPart[1..*];
+            // Left unset while not known: unset is not the same as no.
+            attribute encryptedAtRest : Boolean[0..1];
+        }
+
+        // What the information is for, which decides who may read or change it.
+        // Carrier information is what a protocol adds to move the rest.
+        enum def InformationDomainKind {
+            enum application;
+            enum security;
+            enum maintenance;
+            enum carrier;
+        }
+
+        // Where one assessment draws its line. The architecture is not marked, so
+        // two assessments of the same system can draw it differently. An assessed
+        // unit is judged as a whole: what is inside it is not an entry point of its
+        // own. Everything not inside the assessed system is outside; an element
+        // that is modeled inside it but not assessed is named in `outsideElement`.
+        part def SecurityAssessmentScope specializes MemoPart {
+            @MemoIdentity { :>> label = "Security assessment scope"; }
+            ref assessedSystem : MemoPart[1..*];
+            ref assessedUnit : MemoPart[0..*];
+            ref outsideElement : MemoPart[0..*];
         }
 
         part def AttackSurface specializes MemoPart {
@@ -2454,12 +2958,33 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
             attribute entryPointKind : InterfaceKind;
             attribute exposureLevel : String;
             attribute reachableFrom : String;
+            // The people, systems and threat actors that can reach it.
+            ref reachableBy : MemoPart[0..*];
             attribute authenticationExpected : Boolean;
+            // Left unset while not known: unset is not the same as no.
+            attribute wireless : Boolean[0..1];
+            attribute encrypted : Boolean[0..1];
+            // The ports or interfaces of the architecture this entry point is.
+            ref exposedElement : MemoElement[0..*];
+        }
+
+        // A place the architecture leaves open that the team looked at and decided
+        // is not a way in, with the reason. One decision can cover several ports,
+        // such as every end of a passive cable.
+        part def AttackSurfaceExclusion specializes MemoPart {
+            @MemoIdentity { :>> label = "Attack surface exclusion"; }
+            ref excludedElement : MemoElement[1..*];
+            attribute exclusionReason : String;
+            attribute assessor : String[0..1];
+            attribute assessmentDate : String[0..1];
         }
 
         part def Threat specializes RiskDriver {
             @MemoIdentity { :>> label = "Threat"; }
-            attribute threatCategory : ThreatCategoryKind;
+            // The STRIDE categories, and the two MEMO adds to them. One threat can
+            // be in several: unsigned firmware is tampering, and elevation of
+            // privilege when it then runs with more rights.
+            attribute threatCategory : ThreatCategoryKind[1..*];
             attribute attackVector : String;
             attribute threatSource : String;
             attribute precondition : String;
@@ -2469,18 +2994,19 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
         item def Vulnerability specializes RiskItem {
             @MemoIdentity { :>> label = "Vulnerability"; }
             attribute weakness : String;
-            attribute exploitability : String;
-            attribute discoveryMethod : String;
-            attribute cweReference : String;
-            attribute cveReference : String;
-            attribute remediable : Boolean;
-            attribute vulnerabilityDisposition : VulnerabilityDispositionKind;
-            // CVSS v3.1 quantitative rating — the core output of a vulnerability
-            // analysis (e.g. RSK-00058). `cvssBaseScore` is the 0.0-10.0 numeric
-            // score; `cvssVector` the source vector string (AV:.../AC:.../...).
-            attribute cvssBaseScore : Real;
-            attribute cvssVector : String;
-            // The architecture elements the weakness is in.
+            attribute exploitability : String[0..1];
+            attribute discoveryMethod : String[0..1];
+            // The published identifiers: `CWE-347` for the kind of weakness, `CVE-2024-12345`
+            // for the record. A weakness found in the product's own code has no CVE.
+            attribute cweReference : String[0..*];
+            attribute cveReference : String[0..1];
+            attribute remediable : Boolean[0..1];
+            // The CVSS rating: `cvssBaseScore` is the 0.0-10.0 numeric score and
+            // `cvssVector` the vector string, which starts with the CVSS version.
+            attribute cvssBaseScore : Real[0..1];
+            attribute cvssVector : String[0..1];
+            // The architecture elements and software versions the weakness is in.
+            // Whether it can be exploited there is a `VulnerabilityAssessment`.
             ref affectedElement : MemoPart[0..*];
         }
 
@@ -2507,6 +3033,13 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
             attribute securityMechanism : String;
             attribute verificationExpectation : String;
             attribute hardeningScope : String;
+            // The control of a published catalog this mitigation corresponds to:
+            // the catalog with its edition, and the identifiers in it.
+            attribute controlCatalog : String[0..1];
+            attribute controlReference : String[0..*];
+            // The elements this mitigation protects. The element that carries it
+            // out is linked by `ControlImplementedBy`, and is often another one.
+            ref protectedElement : MemoPart[0..*];
         }
 
         requirement def SecurityRequirement :> Requirement {
@@ -2519,6 +3052,9 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
             attribute boundaryType : String;
             attribute crossingConstraint : String;
             attribute trustAssumption : String;
+            // The elements inside the boundary: those that share its controls. One
+            // element can be inside several, such as a network and a room.
+            ref enclosedElement : MemoPart[0..*];
         }
 
         // ── Product-security and threat-intelligence extensions ─────────
@@ -2564,11 +3100,22 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
             enum invalid;
             enum retired;
         }
-        enum def VulnerabilityDispositionKind {
-            enum open;
-            enum mitigated;
-            enum accepted;
-            enum closed;
+        // The answer to: can this vulnerability be exploited in this software, in
+        // this system? The four statuses of VEX (Vulnerability Exploitability
+        // eXchange).
+        enum def ExploitabilityStatusKind {
+            enum underInvestigation;
+            enum notAffected;
+            enum affected;
+            enum fixed;
+        }
+        // Why a product is not affected: the five reasons VEX accepts.
+        enum def NotAffectedReasonKind {
+            enum componentNotPresent;
+            enum vulnerableCodeNotPresent;
+            enum vulnerableCodeNotInExecutePath;
+            enum vulnerableCodeNotControllableByAdversary;
+            enum inlineMitigationsExist;
         }
         enum def SecurityFindingStatusKind {
             enum open;
@@ -2650,7 +3197,7 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
         verification def SecurityAssessmentCase :> VerificationCase {
             @MemoIdentity { :>> label = "Security assessment case"; }
             attribute assessmentMethod : SecurityAssessmentMethodKind;
-            attribute assessmentScope : String;
+            ref assessmentScope : SecurityAssessmentScope[0..1];
             attribute toolName : String;
             attribute toolVersion : String;
         }
@@ -2696,6 +3243,22 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
             attribute assessmentDate : String;
             attribute assessor : String;
             attribute approver : String;
+        }
+
+        // One decision about a vulnerability, for one software version and system.
+        // The Vulnerability stays one element however many it is judged for. A
+        // decision is not edited: a later one names it in `earlierAssessment`.
+        part def VulnerabilityAssessment specializes MemoPart {
+            @MemoIdentity { :>> label = "Vulnerability assessment"; }
+            attribute exploitabilityStatus : ExploitabilityStatusKind;
+            attribute notAffectedReason : NotAffectedReasonKind[0..1];
+            // Why the product is not affected, what is done about it where it is,
+            // or what is being looked at.
+            attribute decisionStatement : String[0..1];
+            attribute fixedInVersion : String[0..1];
+            attribute assessor : String[0..1];
+            attribute assessmentDate : String[0..1];
+            ref earlierAssessment : VulnerabilityAssessment[0..1];
         }
 
         // ── Relations owned by this package ─────────────────────────────
@@ -2833,6 +3396,32 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
             :>> baseType = assessesCyberRiskLinks meta SysML::Usage;
         }
 
+        connection def AssessesVulnerability :> MemoRelationship {
+            @MemoIdentity { :>> label = "Assesses vulnerability"; }
+            attribute :>> isTrace = true;
+            end vulnerabilityAssessment : VulnerabilityAssessment :>> source;
+            end assessedVulnerability : Vulnerability :>> target;
+        }
+        abstract connection assessesVulnerabilityLinks : AssessesVulnerability[*];
+        metadata def <assessesVulnerability> AssessesVulnerabilityMetadata :> SemanticMetadata {
+            :> annotatedElement : SysML::ConnectionDefinition;
+            :> annotatedElement : SysML::ConnectionUsage;
+            :>> baseType = assessesVulnerabilityLinks meta SysML::Usage;
+        }
+        // The software, software version or bill of materials entry it is judged in.
+        connection def AssessesSoftware :> MemoRelationship {
+            @MemoIdentity { :>> label = "Assesses software"; }
+            attribute :>> isTrace = true;
+            end vulnerabilityAssessment : VulnerabilityAssessment :>> source;
+            end assessedSoftware : MemoPart :>> target;
+        }
+        abstract connection assessesSoftwareLinks : AssessesSoftware[*];
+        metadata def <assessesSoftware> AssessesSoftwareMetadata :> SemanticMetadata {
+            :> annotatedElement : SysML::ConnectionDefinition;
+            :> annotatedElement : SysML::ConnectionUsage;
+            :>> baseType = assessesSoftwareLinks meta SysML::Usage;
+        }
+
         connection def IdentifiesVulnerability :> MemoRelationship {
             @MemoIdentity { :>> label = "Identifies vulnerability"; }
             end finding : SecurityFinding :>> source;
@@ -2891,6 +3480,30 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
             :> annotatedElement : SysML::ConnectionDefinition;
             :> annotatedElement : SysML::ConnectionUsage;
             :>> baseType = conditionsCyberElementLinks meta SysML::Usage;
+        }
+
+        // ── Facts an assessment reads, based on SPECTRA 1.0 beta 1 ──────
+        enum def SpectraDataClassificationKind {
+            enum publicData;
+            enum internalData;
+            enum confidentialData;
+            enum protectedHealthInformation;
+        }
+
+        // What a security assessment has to know about information on the move,
+        // stated on the flow, connection or interface that moves it, or on the
+        // definition that types it. What moves, between which parts, over which
+        // protocol is already there. Left unset while not known: unset is not the
+        // same as no. Where a flow and its interface both state a fact, the flow's
+        // is the one that holds for what it carries.
+        metadata def SpectraFlowAssertion {
+            :> annotatedElement : SysML::FlowUsage;
+            :> annotatedElement : SysML::ConnectionUsage;
+            :> annotatedElement : SysML::FlowDefinition;
+            :> annotatedElement : SysML::ConnectionDefinition;
+            attribute dataClassification : SpectraDataClassificationKind[0..1];
+            attribute encryptedInTransit : Boolean[0..1];
+            attribute authenticated : Boolean[0..1];
         }
 
         connection def MonitorsSBOMEntry :> MemoRelationship {

@@ -6,9 +6,6 @@ package memo_assurance_safety_risk {
     private import memo_core_common::*;
     private import memo_core_enumerations::*;
     private import memo_assurance_requirements::*;
-    // For HazardRelatedScenario below. Assurance may depend on architecture;
-    // the reverse is not allowed.
-    private import memo_architecture_operational_scenarios::*;
 
     // ISO 14971 / IEC 62366-1 risk-analysis input. A model element so hazards,
     // scenarios, requirements, and DHF records can trace to the foreseeable
@@ -22,11 +19,30 @@ package memo_assurance_safety_risk {
         attribute affectedUseContext : String;
     }
 
+    // Fault condition under which a cause or failure mode occurs (IEC 60601-1 §4.7).
+    enum def FaultConditionKind {
+        enum normalUse;
+        enum singleFault;
+        enum multipleFaults;
+    }
+
+    // Which risk parameter a control reduces on a specific Risk (ISO 14971 §7.1).
+    enum def RiskControlEffectKind {
+        enum probability;
+        enum severity;
+        enum both;
+        enum none;
+    }
+
     part def Risk specializes RiskDriver {
         @MemoIdentity { :>> label = "Risk"; }
         attribute probabilityEstimate : ProbabilityKind;
         attribute severityEstimate : SeverityKind;
+        // Optional ISO 14971 Annex C split: P1 (situation occurs) and P2 (situation leads to harm).
+        attribute p1Estimate : ProbabilityKind[0..1];
+        attribute p2Estimate : ProbabilityKind[0..1];
         attribute riskLevel : CriticalityKind;
+        attribute riskZone : String[0..1];
         attribute acceptability : RiskAcceptabilityKind;
         attribute estimationBasis : String;
         attribute analysisContext : String;
@@ -36,7 +52,13 @@ package memo_assurance_safety_risk {
              * ResidualRisk part is for a model that evaluates it as an element of its own. */
         attribute residualProbabilityEstimate : ProbabilityKind[0..1];
         attribute residualSeverityEstimate : SeverityKind[0..1];
+        attribute residualRiskZone : String[0..1];
         attribute residualBenefitRiskRequired : Boolean[0..1];
+        attribute reducedAsFarAsPossible : Boolean[0..1];
+        attribute benefitOutweighsRisk : Boolean[0..1];
+        attribute discloseToUser : Boolean[0..1];
+        attribute disclosureLocation : String[0..1];
+        attribute applicableVersions : String[0..*];
     }
     part def ResidualRisk specializes Risk {
         @MemoIdentity { :>> label = "Residual risk"; }
@@ -46,8 +68,12 @@ package memo_assurance_safety_risk {
         @MemoIdentity { :>> label = "Risk matrix"; }
         attribute probabilityScaleDefinition : String;
         attribute severityScaleDefinition : String;
+        attribute detectionScaleDefinition : String[0..1];
+        attribute scoringMethod : String[0..1];
         attribute riskLevelMapping : String;
         attribute acceptabilityThresholds : String;
+        attribute zoneActions : String[0..1];
+        attribute effectiveDate : String[0..1];
     }
     // A risk decomposes into the ISO 14971 chain below: a Hazard,
     // SequenceOfEvents, HazardousSituation and Harm are independent elements,
@@ -63,6 +89,10 @@ package memo_assurance_safety_risk {
         attribute safetyImpact : String;
         attribute normalUseRelevant : Boolean;
         attribute faultConditionRelevant : Boolean;
+        // ISO/TR 24971 Annex A screening checklist fields.
+        attribute applicable : Boolean[0..1];
+        attribute response : String[0..1];
+        attribute limits : String[0..1];
     }
     // ─── Risk-element base ──────────────────────────────────────────
     // The common supertype of the item-based elements an ISO 14971 / FMEA /
@@ -89,6 +119,8 @@ package memo_assurance_safety_risk {
     item def Hazard specializes RiskItem {
         @MemoIdentity { :>> label = "Hazard"; }
         attribute hazardType : HazardTypeKind;
+        attribute subcategory : String[0..1];
+        attribute energyOrAgent : String[0..1];
         attribute severity : SeverityKind;
         attribute foreseeable : Boolean;
     }
@@ -103,26 +135,36 @@ package memo_assurance_safety_risk {
     item def HazardCause specializes RiskItem {
         @MemoIdentity { :>> label = "Hazard cause"; }
         attribute causeSource : CauseSourceKind;
+        attribute conditionType : FaultConditionKind[0..1];
         attribute contributingFactors : String;
     }
     item def HazardousSituation specializes RiskItem {
         @MemoIdentity { :>> label = "Hazardous situation"; }
         attribute exposedPersons : String;
         attribute operatingCondition : String;
+        attribute clinicalPhase : String[0..1];
         // ISO 14971 P1: probability that the hazardous situation occurs.
         attribute probabilityOfOccurrence : ProbabilityKind;
     }
     item def Harm specializes RiskItem {
         @MemoIdentity { :>> label = "Harm"; }
+        attribute harmCategory : String[0..1];
         attribute clinicalImpact : String;
         attribute reversibility : String;
+        attribute interventionRequired : String[0..1];
         attribute severity : SeverityKind;
     }
     part def RiskControlMeasure specializes VerifiableElement {
         @MemoIdentity { :>> label = "Risk control measure"; }
         attribute controlKind : RiskControlKind;
         attribute implementationKind : RiskControlImplementationKind;
+        attribute priorityRationale : String[0..1];
         attribute verificationStatus : String;
+        // ISO 14971 §7.2 separates implementation verification from effectiveness verification.
+        attribute implementationStatus : String[0..1];
+        attribute effectivenessStatus : String[0..1];
+        // ISO 14971 §7.5: explicit assessment of whether the control introduces a new risk.
+        attribute introducesNewRisk : Boolean[0..1];
     }
     part def Benefit specializes MemoPart {
         @MemoIdentity { :>> label = "Benefit"; }
@@ -167,21 +209,22 @@ package memo_assurance_safety_risk {
         :> annotatedElement : SysML::ConnectionUsage;
         :>> baseType = leadsToHarmLinks meta SysML::Usage;
     }
-    // IEC 62366-1 3.9's hazard-related use scenario: the scenario a hazard can
-    // arise in. It is declared HERE because assurance may depend on
-    // architecture, and the scenario package cannot see `Hazard`. On this side
-    // both ends are visible.
-    connection def HazardRelatedScenario :> MemoRelationship {
-        @MemoIdentity { :>> label = "Hazard related scenario"; }
+    // Where in the work a hazard can arise: the step, or the scenario when it is
+    // the order of the steps that causes it (IEC 62366-1 3.9's hazard-related use
+    // scenario). The hazards of a scenario are its own and its steps'. The target
+    // is any action, so a step of a clinical, operational or functional flow. It is
+    // declared HERE because assurance may depend on architecture and not the reverse.
+    connection def HazardArisesIn :> MemoRelationship {
+        @MemoIdentity { :>> label = "Hazard arises in"; }
         attribute :>> isTrace = true;
         end hazard : RiskItem :>> source;
-        end scenario : OperativeScenario :>> target;
+        end hazardousAction : MemoAction :>> target;
     }
-    abstract connection hazardRelatedScenarioLinks : HazardRelatedScenario[*];
-    metadata def <hazardRelatedScenario> HazardRelatedScenarioMetadata :> SemanticMetadata {
+    abstract connection hazardArisesInLinks : HazardArisesIn[*];
+    metadata def <hazardArisesIn> HazardArisesInMetadata :> SemanticMetadata {
         :> annotatedElement : SysML::ConnectionDefinition;
         :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = hazardRelatedScenarioLinks meta SysML::Usage;
+        :>> baseType = hazardArisesInLinks meta SysML::Usage;
     }
     connection def AssessedAgainst :> MemoRelationship {
         @MemoIdentity { :>> label = "Assessed against"; }
@@ -212,7 +255,12 @@ package memo_assurance_safety_risk {
     }
     connection def ReducedBy :> MemoRelationship {
         @MemoIdentity { :>> label = "Reduced by"; }
-        end residualRisk : ResidualRisk :>> source;
+        // Effect of this specific control on this specific risk (ISO 14971 §7.1):
+        // the same control may reduce one risk and leave another unchanged.
+        attribute parameterChanged : RiskControlEffectKind[0..1];
+        attribute reductionAmount : String[0..1];
+        attribute reductionRationale : String[0..1];
+        end residualRisk : Risk :>> source;
         end control : RiskControlMeasure :>> target;
     }
     abstract connection reducedByLinks : ReducedBy[*];
@@ -239,6 +287,7 @@ package memo_assurance_safety_risk {
     // control/action; mitigatedElement is the hazard/vulnerability/failure/cut set.
     enum def MitigationKind {
         enum hazard;
+        enum threat;
         enum vulnerability;
         enum failureMode;
         enum cutSet;
@@ -248,9 +297,10 @@ package memo_assurance_safety_risk {
         @MemoIdentity { :>> label = "Mitigates"; }
         attribute :>> isTrace = true;
         attribute mitigationKind : MitigationKind;
-        // Untyped: controls/hazards may be item defs (RiskControlMeasure, Hazard, …).
+        // Untyped: controls/hazards may be item defs (RiskControlMeasure, Hazard, …)
+        // or part-based threats (Threat specializes RiskDriver).
         end control :>> source;
-        end mitigatedElement : RiskItem :>> target;
+        end mitigatedElement :>> target;
     }
     abstract connection mitigatesLinks : Mitigates[*];
     metadata def <mitigates> MitigatesMetadata :> SemanticMetadata {

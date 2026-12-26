@@ -7,6 +7,8 @@ repo_name: memoarchitect/memo
 
 theme:
   name: material
+  favicon: assets/memo-mark.svg
+  logo: assets/memo-mark.svg
   custom_dir: overrides
   font:
     text: Nunito
@@ -25,14 +27,17 @@ theme:
         icon: material/brightness-7
         name: Use light mode
   features:
+    - navigation.footer
     # navigation.sections is deliberately absent: it renders second-level
     # groups as flat bold headers. Without it the groups collapse and expand,
     # which is what lets Tutorials, Reference, and Case Studies nest.
     - navigation.tabs
+    - navigation.tabs.sticky
     - navigation.indexes
     - navigation.top
     - toc.follow
     - content.code.copy
+    - content.code.annotate
     - search.highlight
     - search.suggest
   icon:
@@ -42,9 +47,13 @@ extra_css:
   - stylesheets/extra.css
 
 extra_javascript:
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js
   - javascripts/image-zoom.js
 
 markdown_extensions:
+  - pymdownx.arithmatex:
+      generic: true
+  - footnotes
   - admonition
   - attr_list
   - md_in_html
@@ -59,6 +68,9 @@ markdown_extensions:
       custom_fences:
         - name: sysml
           class: sysml
+          format: !!python/name:sysml_highlight.sysml_fence_format
+        - name: kerml
+          class: kerml
           format: !!python/name:sysml_highlight.sysml_fence_format
         - name: mermaid
           class: mermaid
@@ -81,9 +93,24 @@ nav:
       - Why MEMO: why/index.md
       - What is MEMO: what/index.md
       - Getting Started: getting-started.md
-      - Move to 0.26: reference/migration-0.26.md
+      - Move to 1.0: reference/migration-1.0.md
+      - What stays the same in 1.x: reference/stability.md
   - The Ontology:
       - Overview: ontology/index.md
+      - Worked examples:
+          - examples/index.md
+          - Temperature Alarm: examples/temperature-alarm.md
+          - Manual Surgical Instrument: examples/manual-surgical-instrument.md
+          - Reusable Instrument: examples/reusable-instrument.md
+          - Gastric Bypass Variants: examples/gastric-bypass-variants.md
+          - Functional, Logical, Physical: examples/functional-logical-physical.md
+          - Software-Only Medical Device: examples/software-only-medical-device.md
+          - Embedded Infusion Pump: examples/embedded-infusion-pump.md
+          - Connected Patient Monitor: examples/connected-patient-monitor.md
+          - IVD Laboratory System: examples/ivd-laboratory-system.md
+          - Surgical Robot: examples/surgical-robot.md
+          - Multidimensional Layers: examples/multidimensional-layers.md
+          - Standard SysML Diagram Samples: examples/sysml-diagram-samples.md
       - Architecture:
           - ontology/architecture/index.md
           - Operational: ontology/operational.md
@@ -97,6 +124,7 @@ nav:
           - Requirements: ontology/requirements.md
           - Safety and risk: ontology/safety-risk.md
           - Cybersecurity: ontology/cybersecurity.md
+          - Mapping to SPECTRA: ontology/spectra-mapping.md
           - Human factors: ontology/human-factors.md
           - Verification and validation: ontology/verification-validation.md
       - Foundations:
@@ -106,13 +134,13 @@ nav:
           - Viewpoints: reference/areas/viewpoints.md
           - Methodology: reference/areas/methodology.md
           - Rules: reference/areas/rules.md
-      - Middleware:
-          - Messaging: ontology/middleware/messaging.md
-          - ROS 2: ontology/middleware/ros.md
       - Extensions:
           - ontology/extensions/index.md
           - Clinical: ontology/extensions/clinical.md
           - Anatomy: ontology/extensions/anatomy.md
+          - Risk analysis: ontology/extensions/risk-analysis.md
+          - Messaging: ontology/middleware/messaging.md
+          - ROS 2: ontology/middleware/ros.md
           - Create an extension: ontology/extensions/authoring.md
   - Reference:
       - Source layout: reference/index.md
@@ -120,6 +148,7 @@ nav:
       - Naming and native constructs: reference/naming-and-native-constructs.md
       - Definition, usage, and context: reference/definition-usage-and-context.md
       - Building blocks: reference/building-blocks.md
+      - External references: reference/external-references.md
       - SysML reference:
           - sysml-api/index.md
           - Elements: sysml-api/elements.md
@@ -147,6 +176,7 @@ nav:
                   - "memo_architecture_functional_functions": sysml-api/architecture/functional/functions/memo_functions.md
                   - "memo_architecture_functional": sysml-api/architecture/functional/memo_architecture_functional.md
               - "Architecture — Logical":
+                  - "memo_architecture_logical_behavior": sysml-api/architecture/logical/behavior/memo_logical_behavior.md
                   - "memo_architecture_logical": sysml-api/architecture/logical/memo_architecture_logical.md
                   - "memo_architecture_logical_structure": sysml-api/architecture/logical/structure/memo_logical_structure.md
               - "Architecture — Implementation":
@@ -209,17 +239,25 @@ nav:
                   - "memo_artifacts_core": sysml-api/artifacts/core/memo_controlled_artifacts.md
                   - "memo_artifacts_definitions": sysml-api/artifacts/definitions/memo_artifact_definitions.md
                   - "memo_artifacts_documents_risk_management": sysml-api/artifacts/documents/risk_management/memo_risk_management.md
+                  - "memo_artifacts_glossary": sysml-api/artifacts/glossary/memo_glossary.md
+                  - "memo_artifacts_standards_cfr_21_801": sysml-api/artifacts/standards/cfr_21_801.md
                   - "memo_artifacts_standards_cfr_21_820": sysml-api/artifacts/standards/cfr_21_820.md
-                  - "memo_artifacts_standards_fda_cybersecurity_2023": sysml-api/artifacts/standards/fda_cybersecurity_2023.md
+                  - "memo_artifacts_standards_eu_2017_745": sysml-api/artifacts/standards/eu_2017_745.md
+                  - "memo_artifacts_standards_fda_cybersecurity": sysml-api/artifacts/standards/fda_cybersecurity.md
                   - "memo_artifacts_standards_iec_60601_1": sysml-api/artifacts/standards/iec_60601_1.md
                   - "memo_artifacts_standards_iec_60601_1_2": sysml-api/artifacts/standards/iec_60601_1_2.md
                   - "memo_artifacts_standards_iec_60812": sysml-api/artifacts/standards/iec_60812.md
+                  - "memo_artifacts_standards_iec_61025": sysml-api/artifacts/standards/iec_61025.md
                   - "memo_artifacts_standards_iec_62304": sysml-api/artifacts/standards/iec_62304.md
                   - "memo_artifacts_standards_iec_62366_1": sysml-api/artifacts/standards/iec_62366_1.md
                   - "memo_artifacts_standards_iec_81001_5_1": sysml-api/artifacts/standards/iec_81001_5_1.md
+                  - "memo_artifacts_standards_iec_tr_80002_1": sysml-api/artifacts/standards/iec_tr_80002_1.md
                   - "memo_artifacts_standards_iso_13485": sysml-api/artifacts/standards/iso_13485.md
+                  - "memo_artifacts_standards_iso_14155": sysml-api/artifacts/standards/iso_14155.md
                   - "memo_artifacts_standards_iso_14971": sysml-api/artifacts/standards/iso_14971.md
                   - "memo_artifacts_standards_iso_iec_ieee_42010": sysml-api/artifacts/standards/iso_iec_ieee_42010.md
+                  - "memo_artifacts_standards_iso_tr_20416": sysml-api/artifacts/standards/iso_tr_20416.md
+                  - "memo_artifacts_standards_iso_tr_24971": sysml-api/artifacts/standards/iso_tr_24971.md
                   - "memo_artifacts_standards_traceability": sysml-api/artifacts/standards/memo_artifacts_standards_traceability.md
               - "Foundations — Viewpoints":
                   - "memo_viewpoints_catalog": sysml-api/viewpoints/catalog/memo_viewpoint_catalog.md
@@ -282,12 +320,16 @@ nav:
                   - "memo_middleware_ros": sysml-api/middleware/ros/memo_middleware_ros.md
               - "Extensions — Clinical":
                   - "memo_extension_clinical": sysml-api/extensions/clinical/src/clinical_extension.md
+                  - "memo_extension_clinical_instruments": sysml-api/extensions/clinical/src/instruments/memo_clinical_instruments.md
                   - "memo_extension_clinical_procedures": sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md
               - "Extensions — Anatomy":
                   - "memo_extension_anatomy": sysml-api/extensions/anatomy/src/anatomy_extension.md
                   - "memo_extension_anatomy_presets": sysml-api/extensions/anatomy/src/presets/memo_extension_anatomy_presets.md
                   - "memo_extension_anatomy_selector": sysml-api/extensions/anatomy/src/selector/memo_extension_anatomy_selector.md
                   - "memo_extension_anatomy_vocabulary": sysml-api/extensions/anatomy/src/vocabulary/memo_extension_anatomy_vocabulary.md
+              - "Extensions — Risk analysis":
+                  - "memo_extension_risk_analysis_extended": sysml-api/extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md
+                  - "memo_extension_risk_analysis": sysml-api/extensions/risk_analysis/src/risk_analysis_extension.md
           # api-source-pages:end
   - How-to Guides:
       - how-to/index.md
@@ -297,7 +339,10 @@ nav:
           - With npm: how-to/install/npm.md
           - As a KerML archive: how-to/install/kpar.md
           - From a source checkout: how-to/install/source.md
+          - Choose a compiler: how-to/install/compilers.md
       - Adopt MEMO on a project: how-to/adopt.md
+      - Query a model (GQL & memo-query): how-to/queries.md
+      - Query a model from Python: how-to/query-from-python.md
       - Choose an element: modeling/elements.md
       - Write a relationship: modeling/relationships.md
       - Model hardware: modeling/hardware.md
@@ -328,7 +373,7 @@ nav:
           - Model the use, step by step:
               - tutorials/operational/index.md
               - "1 · The setting": tutorials/operational/01-the-setting.md
-              - "2 · The goal": tutorials/operational/02-the-goal.md
+              - "2 · The use case": tutorials/operational/02-the-use-case.md
               - "3 · The steps, defined once": tutorials/operational/03-the-steps.md
               - "4 · The workflow": tutorials/operational/04-the-workflow.md
               - "5 · The nominal scenario": tutorials/operational/05-the-nominal-scenario.md
@@ -345,7 +390,7 @@ nav:
               - "5 · Safety and its tests": tutorials/functional-flow/05-safety.md
               - "6 · Recap: the function, opened up": tutorials/functional-flow/06-recap.md
           - Surgical workflow modelling: examples/surgical-closure-workflow.md
-      - Architecture walkthroughs:
+      - Layer-by-layer reference walkthroughs:
           - Operational:
               - tutorials/architecture/operational/index.md
               - "Step 1 · The work": tutorials/architecture/operational/01.md
@@ -382,20 +427,6 @@ nav:
               - "Step 3 · End to end": tutorials/architecture/realization/03.md
               - "Step 4 · The physical boundary": tutorials/architecture/realization/04.md
               - Complete example: tutorials/architecture/realization/recap.md
-      - Worked examples:
-          - examples/index.md
-          - Temperature Alarm: examples/temperature-alarm.md
-          - Manual Surgical Instrument: examples/manual-surgical-instrument.md
-          - Reusable Instrument: examples/reusable-instrument.md
-          - Gastric Bypass Variants: examples/gastric-bypass-variants.md
-          - Functional, Logical, Physical: examples/functional-logical-physical.md
-          - Software-Only Medical Device: examples/software-only-medical-device.md
-          - Embedded Infusion Pump: examples/embedded-infusion-pump.md
-          - Connected Patient Monitor: examples/connected-patient-monitor.md
-          - IVD Laboratory System: examples/ivd-laboratory-system.md
-          - Surgical Robot: examples/surgical-robot.md
-          - Multidimensional Layers: examples/multidimensional-layers.md
-          - Standard SysML Diagram Samples: examples/sysml-diagram-samples.md
   - Case Studies:
       - case-studies/index.md
       - GPCA Pump:
@@ -413,35 +444,46 @@ nav:
           - Viewpoints: case-studies/gpca/viewpoints.md
           - Views: case-studies/gpca/views.md
           - Correspondences: case-studies/gpca/correspondences.md
+      - Surgical Robot: case-studies/surgical-robot/index.md
   - Contribute:
       - contributing.md
   - MEMO Family:
+      - Engineering blog: https://memoarchitect.com/blog/
+      - Community: https://memoarchitect.com/community/
       - Product website: https://memoarchitect.com/
       - Ontology documentation: https://memoarchitect.com/memo/
       - Tools documentation: https://memoarchitect.com/memo-tools/
       - Architect documentation: https://memoarchitect.com/memo-architect/
   - Release notes:
       - release-notes/index.md
-      - "0.26.2": release-notes/0.26.2.md
-      - "0.26.1": release-notes/0.26.1.md
-      - "0.26.0": release-notes/0.26.0.md
-      - "0.24.0": release-notes/0.24.0.md
-      - "0.23.0": release-notes/0.23.0.md
-      - "0.22.0": release-notes/0.22.0.md
-      - "0.21.0": release-notes/0.21.0.md
-      - "0.20.3": release-notes/0.20.3.md
-      - "0.20.2": release-notes/0.20.2.md
-      - "0.20.1": release-notes/0.20.1.md
-      - "0.20.0": release-notes/0.20.0.md
-      - "0.19.0": release-notes/0.19.0.md
-      - "0.18.0": release-notes/0.18.0.md
-      - "0.17.1": release-notes/0.17.1.md
-      - "0.17.0": release-notes/0.17.0.md
-      - "0.16.5": release-notes/0.16.5.md
-      - "0.16.4": release-notes/0.16.4.md
-      - "0.16.2": release-notes/0.16.2.md
-      - "0.16.0": release-notes/0.16.0.md
-      - "0.15.3": release-notes/0.15.3.md
-      - "0.15.2": release-notes/0.15.2.md
-      - "0.15.1": release-notes/0.15.1.md
-      - "0.15.0 (experimental release)": release-notes/0.15.0.md
+      - "1.0.0": release-notes/1.0.0.md
+      - "0.30.2": release-notes/0.30.2.md
+      - Pre-1.0 archive:
+          - "Move to 0.26": reference/migration-0.26.md
+          - "0.30.1": release-notes/0.30.1.md
+          - "0.30.0": release-notes/0.30.0.md
+          - "0.27.1": release-notes/0.27.1.md
+          - "0.27.0": release-notes/0.27.0.md
+          - "0.26.2": release-notes/0.26.2.md
+          - "0.26.1": release-notes/0.26.1.md
+          - "0.26.0": release-notes/0.26.0.md
+          - "0.24.0": release-notes/0.24.0.md
+          - "0.23.0": release-notes/0.23.0.md
+          - "0.22.0": release-notes/0.22.0.md
+          - "0.21.0": release-notes/0.21.0.md
+          - "0.20.3": release-notes/0.20.3.md
+          - "0.20.2": release-notes/0.20.2.md
+          - "0.20.1": release-notes/0.20.1.md
+          - "0.20.0": release-notes/0.20.0.md
+          - "0.19.0": release-notes/0.19.0.md
+          - "0.18.0": release-notes/0.18.0.md
+          - "0.17.1": release-notes/0.17.1.md
+          - "0.17.0": release-notes/0.17.0.md
+          - "0.16.5": release-notes/0.16.5.md
+          - "0.16.4": release-notes/0.16.4.md
+          - "0.16.2": release-notes/0.16.2.md
+          - "0.16.0": release-notes/0.16.0.md
+          - "0.15.3": release-notes/0.15.3.md
+          - "0.15.2": release-notes/0.15.2.md
+          - "0.15.1": release-notes/0.15.1.md
+          - "0.15.0 (experimental release)": release-notes/0.15.0.md

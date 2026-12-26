@@ -12,6 +12,7 @@ package memo_examples_temperature_alarm {
     part def TemperatureAlarmSystem specializes memo_architecture_logical_structure::System {
         attribute :>> systemBoundaryDescription = "The patient-temperature monitor and alarm: the system this example models, with the software and hardware that realize it.";
     }
+    part temperatureAlarm : TemperatureAlarmSystem;
     // ── Operational intent ──────────────────────────────────────
     // --8<-- [start:operational]
     part icuNurse : User {
@@ -21,7 +22,7 @@ package memo_examples_temperature_alarm {
     use case ucMonitorTemp : OperationalUseCase {
         attribute :>> useCaseKind = UseCaseKind::care;
         @MemoIdentity { :>> providedId = "TA-UC-001"; :>> label = "Monitor patient temperature"; }
-        attribute :>> goalStatement = "Continuously monitor core temperature and be alerted when it leaves the safe range.";
+        attribute :>> useCaseStatement = "Continuously monitor core temperature and be alerted when it leaves the safe range.";
         subject supportingSystem;
         actor icuNurseInitiator = icuNurse;
     }
@@ -188,7 +189,7 @@ package memo_examples_temperature_alarm {
         @MemoIdentity { :>> providedId = "TA-HM-A01"; :>> label = "Hz undetected deviation harm"; }
         attribute :>> clinicalImpact = "Illustrative: injury to the patient that needs clinical intervention.";
     }
-    connection : TracesRisk connect hsAuthoredHzUndetectedDeviation to harmAuthoredHzUndetectedDeviation;
+    connection : LeadsToHarm connect hsAuthoredHzUndetectedDeviation to harmAuthoredHzUndetectedDeviation;
     // Illustrative: authored for this example.
     requirement reqAuthoredDetectDeviation : Requirement {
         attribute :>> requirementType = RequirementTypeKind::system;

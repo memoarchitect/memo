@@ -61,7 +61,7 @@ export const OVERVIEW = {
       question: 'What is it built from?',
       folder: 'architecture/implementation',
       down: [
-        { from: 'SoftwareComponent', rel: 'BuildsInto', to: ['SoftwareDeploymentUnit'] },
+        { from: 'SoftwareComponent', rel: 'PackagedIn', to: ['SoftwareDeploymentUnit'] },
         { from: 'SoftwareComponent', rel: 'MemoryBinding', to: ['MemoryDevice'] },
       ],
       assurance: [
@@ -108,12 +108,12 @@ export const LAYER_FIGURES = [
     title: 'Operational layer',
     steps: [
       {
-        title: 'The work: a goal, the workflow that realises it, its scenarios, their actions',
+        title: 'The work: a use case, the workflow that realises it, its scenarios, their actions',
         nodes: [
           { id: 'uc', type: 'UseCase', col: 2, row: 0 },
           { id: 'wf', type: 'Workflow', col: 2, row: 1 },
-          { id: 'sc', type: 'OperativeScenario', col: 2, row: 2 },
-          { id: 'ac', type: 'OperativeAction', col: 2, row: 3 },
+          { id: 'sc', type: 'Scenario', col: 2, row: 2 },
+          { id: 'ac', type: 'ScenarioStep', col: 2, row: 3 },
         ],
         edges: [
           { from: 'wf', to: 'uc', rel: 'RealizesUseCase' },
@@ -122,7 +122,7 @@ export const LAYER_FIGURES = [
         ],
       },
       {
-        title: 'Who and why: the users, the need behind the goal, the intended use',
+        title: 'Who and why: the users, the need behind the use case, the intended use',
         nodes: [
           { id: 'user', type: 'User', col: 3, row: 2 },
           { id: 'need', type: 'Need', col: 3, row: 0 },
@@ -193,15 +193,12 @@ export const LAYER_FIGURES = [
         ],
       },
       {
-        title: 'Behaviour and reuse: the modes, and a route whose steps are positions of the functions',
+        title: 'Reuse: a route whose steps are positions of the functions',
         nodes: [
-          { id: 'sm', name: 'oximeterModes', type: 'StateMachine', col: 3, row: 0 },
-          { id: 'st', name: 'measuring', type: 'MemoState', col: 3, row: 1 },
           { id: 'ff', name: 'fcSpotReading', type: 'FunctionalFlow', col: 0, row: 2 },
           { id: 'step', name: 'sense', type: 'ComponentFunction', subsets: true, col: 1, row: 2 },
         ],
         edges: [
-          { from: 'sm', to: 'st', contains: true },
           { from: 'ff', to: 'step', contains: true },
           { from: 'step', to: 'cf', native: 'subsets' },
         ],
@@ -236,13 +233,26 @@ export const LAYER_FIGURES = [
         edges: [
           { from: 'lc', to: 'lp', contains: true },
           { from: 'lc2', to: 'lp2', contains: true },
-          { from: 'lp', to: 'lp2', rel: 'ComponentExchange', label: 'ceSignal : ComponentExchange' },
+          { from: 'lp', to: 'lp2', rel: 'LogicalInterface', label: 'ceSignal : LogicalInterface' },
         ],
       },
       {
         title: 'Independence: a monitor channel states that it fails apart from the channel it watches',
         nodes: [{ id: 'mon', name: 'monitor', type: 'LogicalComponent', col: 1, row: 3 }],
         edges: [{ from: 'mon', to: 'lc2', rel: 'IndependentOf' }],
+      },
+      {
+        title: 'State: the component performs a function, and its state says when the function runs',
+        nodes: [
+          { id: 'sm', name: 'processingModes', type: 'StateMachine', col: 2, row: 4 },
+          { id: 'st', name: 'measuring', type: 'MemoState', col: 2, row: 5 },
+          { id: 'fn', name: 'fnComputeSpO2', type: 'ComponentFunction', col: 1, row: 5 },
+        ],
+        edges: [
+          { from: 'lc2', to: 'sm', contains: true },
+          { from: 'sm', to: 'st', contains: true },
+          { from: 'st', to: 'fn', rel: 'InvokesFunction' },
+        ],
       },
     ],
   },
@@ -327,7 +337,7 @@ export const LAYER_FIGURES = [
     colWidth: 370,
     steps: [
       {
-        title: 'The deployment chain: a module builds into a unit, the unit deploys to a node, the node is hosted by its board',
+        title: 'Packaging and installation on the processor inside the board',
         nodes: [
           { id: 'sm', name: 'spo2Item', type: 'SoftwareModule', col: 0, row: 1 },
           { id: 'sdu', name: 'firmwareImage', type: 'SoftwareDeploymentUnit', col: 1, row: 1 },
@@ -335,21 +345,21 @@ export const LAYER_FIGURES = [
           { id: 'board', name: 'mainBoard', type: 'HardwareAssembly', col: 2, row: 2 },
         ],
         edges: [
-          { from: 'sm', to: 'sdu', rel: 'BuildsInto' },
-          { from: 'sdu', to: 'pn', rel: 'DeploysTo' },
-          { from: 'pn', to: 'board', rel: 'HostedBy' },
+          { from: 'sm', to: 'sdu', rel: 'PackagedIn' },
+          { from: 'sdu', to: 'pn', rel: 'DeployedOn' },
+          { from: 'board', to: 'pn', rel: 'ContainsPart' },
         ],
       },
       {
-        title: 'Where runtime executes: a runtime environment and thread deployed on the node, and memory bound to the thread',
+        title: 'The thread runs on the runtime environment and uses the assigned memory',
         nodes: [
           { id: 're', name: 'kernelRuntime', type: 'RuntimeEnvironment', col: 0, row: 2 },
-          { id: 'mem', name: 'sram', type: 'MemoryDevice', col: 0, row: 3 },
-          { id: 'task', name: 'measurementTask', type: 'SoftwareThread', col: 0, row: 4 },
+          { id: 'mem', name: 'sram', type: 'MemoryDevice', col: 0, row: 4 },
+          { id: 'task', name: 'measurementTask', type: 'SoftwareThread', col: 0, row: 3 },
         ],
         edges: [
-          { from: 're', to: 'pn', rel: 'DeployedOn' },
-          { from: 'task', to: 're', rel: 'DeployedOn' },
+          { from: 're', to: 'pn', rel: 'RunsOn' },
+          { from: 'task', to: 're', rel: 'RunsOn' },
           { from: 'pn', to: 'mem', contains: true },
           { from: 'task', to: 'mem', rel: 'MemoryBinding' },
         ],
@@ -558,9 +568,9 @@ export const LAYER_FIGURES = [
     title: 'Human factors',
     steps: [
       {
-        title: 'The core: an operative action is where a use error is committed',
+        title: 'The core: a step is where a use error is committed',
         nodes: [
-          { id: 'ac', type: 'OperativeAction', col: 1, row: 0 },
+          { id: 'ac', type: 'ScenarioStep', col: 1, row: 0 },
           { id: 'ue', type: 'UseError', col: 1, row: 1 },
         ],
         edges: [{ from: 'ac', to: 'ue', rel: 'CommitsUseError' }],
@@ -613,7 +623,7 @@ export const LAYER_FIGURES = [
       {
         title: 'Validation: a case validates the use, and produces evidence too',
         nodes: [
-          { id: 'ac', type: 'OperativeAction', col: 0, row: 0 },
+          { id: 'ac', type: 'ScenarioStep', col: 0, row: 0 },
           { id: 'val', type: 'ValidationCase', col: 1, row: 0 },
         ],
         edges: [
@@ -628,7 +638,7 @@ export const LAYER_FIGURES = [
     title: 'Assurance disciplines',
     steps: [
       {
-        title: 'Requirements: a need motivates the goal and drives the requirements the design satisfies',
+        title: 'Requirements: a need motivates the use case and drives the requirements the design satisfies',
         nodes: [
           { id: 'uc', type: 'UseCase', col: 0, row: 0 },
           { id: 'fn', type: 'SystemFunction', col: 1, row: 0 },
@@ -644,7 +654,7 @@ export const LAYER_FIGURES = [
       {
         title: 'Human factors and safety: a use error causes a hazard, a control mitigates it',
         nodes: [
-          { id: 'ac', type: 'OperativeAction', col: 2, row: 0 },
+          { id: 'ac', type: 'ScenarioStep', col: 2, row: 0 },
           { id: 'sm', type: 'SoftwareModule', col: 3, row: 0 },
           { id: 'ue', type: 'UseError', col: 2, row: 1 },
           { id: 'hz', type: 'Hazard', col: 2, row: 2 },
@@ -731,7 +741,7 @@ export const FIGURES = [
       { id: 'need', type: 'Need', col: 0, row: 0 },
       { id: 'uc', type: 'UseCase', col: 1, row: 0 },
       { id: 'wf', type: 'Workflow', col: 2, row: 0 },
-      { id: 'sc', type: 'OperativeScenario', col: 3, row: 0 },
+      { id: 'sc', type: 'Scenario', col: 3, row: 0 },
       { id: 'req', type: 'Requirement', col: 0, row: 1 },
       { id: 'sf', type: 'SystemFunction', col: 1, row: 1 },
       { id: 'ff', type: 'FunctionalFlow', col: 2, row: 1 },
@@ -792,7 +802,7 @@ export const FIGURES = [
       { id: 'sc', type: 'SoftwareComponent', col: 2, row: 2 },
       { id: 'val', type: 'ValidationCase', col: 0, row: 3 },
       { id: 'uev', type: 'MemoEvidence', col: 1, row: 3 },
-      { id: 'act', type: 'OperativeAction', col: 2, row: 3 },
+      { id: 'act', type: 'ScenarioStep', col: 2, row: 3 },
       { id: 'vc', type: 'VerificationCase', col: 0, row: 4 },
       { id: 'sf', type: 'SystemFunction', col: 2, row: 4 },
     ],

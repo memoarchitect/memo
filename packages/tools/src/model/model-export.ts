@@ -11,6 +11,7 @@ import { ownProjectFiles } from './native-project.js';
 import { deriveModelViews } from './view-deriver.js';
 import type { MEMOConfig } from './config.js';
 import { modelToDTO, type ArchLayerDTO, type MemoModel, type MemoModelDTO, type ViewpointDTO } from './semantic.js';
+import type { KindRegistry } from './kind-registry.js';
 import { withToolchainOverrides } from '../toolchain/schema.js';
 import { defaultRegistry } from '../toolchain/default-registry.js';
 import { loadProjectModel } from '../toolchain/project-model.js';
@@ -21,6 +22,8 @@ export interface ModelForExport {
     projectRoot: string;
     config: MEMOConfig;
     model: MemoModel;
+    /** The kinds the project resolves, so an element is judged as what its type specializes. */
+    kindRegistry?: KindRegistry;
     viewpoints?: ViewpointDTO[];
     architectureLayers?: ArchLayerDTO[];
 }
@@ -36,7 +39,7 @@ export async function loadModelForExport(projectRoot: string, toolchainOptions: 
     const config = withToolchainOverrides(loadProjectSettings(projectRoot), toolchainOptions, defaultRegistry);
     const { model, registries } = await loadProjectModel({ projectRoot, config, files: ownProjectFiles(projectRoot), cache: false });
     const derived = deriveModelViews(model, registries?.kindRegistry);
-    return { projectRoot, config, model, viewpoints: derived.viewpoints, architectureLayers: undefined };
+    return { projectRoot, config, model, kindRegistry: registries?.kindRegistry, viewpoints: derived.viewpoints, architectureLayers: undefined };
 }
 
 export interface ModelExportDocument {
@@ -52,7 +55,7 @@ export interface ModelExportDocument {
 
 /** The JSON document a model export writes: the model, its validation and its completeness. */
 export function modelExportDocument(loaded: ModelForExport): ModelExportDocument {
-    const validation = validateModel(loaded.model);
+    const validation = validateModel(loaded.model, [], loaded.kindRegistry);
     const completeness = computeCompleteness(loaded.model, validation);
     return {
         modelName: loaded.config.modelName,

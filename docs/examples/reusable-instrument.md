@@ -7,9 +7,11 @@ asset history.
 The model separates three operational concepts:
 
 - A `ClinicalWorkflow` defines the reusable sequence of work.
-- An `OperativeScenario` inside it selects the nominal path: it performs the
+- A `ClinicalScenario` inside it selects the nominal path: it performs the
   three activities and orders them with native `first … then` successions.
 - An actual or hypothetical execution of a scenario is a native usage of it, not a separate element.
+
+[![The nominal scenario orders cleaning, inspection and sterilization within one workflow.](../assets/modeling/reprocess.svg){ .memo-presentation-graphic }](../assets/modeling/reprocess.svg)
 
 The code is included from the example's source.
 
@@ -36,7 +38,7 @@ records with the occurrence. Those record schemas are outside MEMO.
 
 | Part of the ontology | Definitions it uses | Reference |
 | --- | --- | --- |
-| Operational | `ClinicalUseCase`, `ClinicalWorkflow`, `OperativeAction`, `OperativeScenario`, `User` | [Operational](../ontology/operational.md) |
+| Operational | `ClinicalUseCase`, `ClinicalWorkflow`, `ClinicalStep`, `ClinicalScenario`, `User` | [Operational](../ontology/operational.md) |
 | Logical | `System` | [Logical](../ontology/logical.md) |
 | Verification and validation | `ValidationCase` | [Verification and validation](../ontology/verification-validation.md) |
 | Views and methodology | `MemoOperationalFlowView`, `ModelMethodBinding` | [Views and methodology](../reference/areas/viewpoints.md) |

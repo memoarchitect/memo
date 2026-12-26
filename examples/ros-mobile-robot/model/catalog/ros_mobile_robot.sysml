@@ -7,8 +7,8 @@
 //      inherited and every base rule still applies to it.
 //   2. ROS communication uses native item definitions/usages, directional
 //      ports, interfaces, and flows — no publish/subscribe relation is added.
-//   3. Deployment reuses the BASE relations unchanged — `BuildsInto`,
-//      `DeploysTo`, `DeployedOn` — across host OS, shared kernel, container
+//   3. Deployment reuses the BASE relations unchanged — `PackagedIn`,
+//      `DeployedOn`, `RunsOn` — across host OS, shared kernel, container
 //      runtime, containers, and physical CPU/GPU/RAM/NIC hardware, plus SEI
 //      `Layer` / `InLayer` / `AllowedToUse` grouping.
 package memo_examples_ros_mobile_robot {
@@ -20,6 +20,7 @@ package memo_examples_ros_mobile_robot {
     part def RosMobileRobotSystem specializes memo_architecture_logical_structure::System {
         attribute :>> systemBoundaryDescription = "The ROS mobile robot: the system this example models, with the software and hardware that realize it.";
     }
+    part rosMobileRobot : RosMobileRobotSystem;
     // ── Message definitions and named topic instances ──────────────────
     // The definition is the ROS message contract. A named usage is the topic
     // deployed in this system; publisher/subscriber ports reference that same
@@ -156,7 +157,6 @@ package memo_examples_ros_mobile_robot {
         attribute :>> Deadline = 20 [milli*s];
         attribute :>> Priority = 90 as Thread_Properties::Priority;
         attribute :>> safetyClass = SafetyClassKind::C;
-        attribute :>> faultContainment = "separate process; watchdog-fed; stops the base on its own timeout";
         in port scanSubscriber : RosSubscriber {
             ref :>> topic = topicScan;
             attribute :>> deliverySemantics = MessagingDeliveryKind::atMostOnce;
@@ -257,9 +257,9 @@ package memo_examples_ros_mobile_robot {
         attribute :>> workspaceOverlay = "/opt/safety_ws";
         attribute :>> integrityProtection = "image signature + SBOM attestation";
     }
-    allocation : BuildsInto allocate swPerception to imageRuntime;
-    allocation : BuildsInto allocate swNavigation to imageRuntime;
-    allocation : BuildsInto allocate swSafety to imageSafety;
+    allocation : PackagedIn allocate swPerception to imageRuntime;
+    allocation : PackagedIn allocate swNavigation to imageRuntime;
+    allocation : PackagedIn allocate swSafety to imageSafety;
 
     // Physical hardware on the onboard compute node (CPU, GPU, RAM, NIC).
     part nodeComputeUnit : ProcessingNode {
@@ -288,15 +288,15 @@ package memo_examples_ros_mobile_robot {
         attribute :>> protocol = "1000BASE-T / DDS multicast";
         attribute :>> linkSpeedSummary = "1 Gbps";
     }
-    allocation runtimeImageDeployment : DeploysTo allocate imageRuntime to nodeComputeUnit {
+    allocation runtimeImageDeployment : DeployedOn allocate imageRuntime to nodeComputeUnit {
         attribute :>> deploymentKind = DeploymentKind::containerized;
     }
-    allocation safetyImageDeployment : DeploysTo allocate imageSafety to nodeComputeUnit {
+    allocation safetyImageDeployment : DeployedOn allocate imageSafety to nodeComputeUnit {
         attribute :>> deploymentKind = DeploymentKind::containerized;
     }
 
     // Host OS, shared kernel, host daemons, container runtime, and containers
-    // stacked recursively via DeployedOn.
+    // stacked recursively via RunsOn.
     part hostUbuntuOs : OperatingSystem {
         @MemoIdentity { :>> providedId = "RMR-OS-001"; :>> label = "Ubuntu Host OS"; }
         attribute :>> environmentKind = "host operating system";
@@ -347,15 +347,15 @@ package memo_examples_ros_mobile_robot {
         attribute :>> isolationProfile = "pinned RT CPU cores + read-only rootfs";
         ref :>> image = imageSafety;
     }
-    allocation : DeployedOn allocate hostUbuntuOs to nodeComputeUnit;
-    allocation : DeployedOn allocate procSystemd to hostUbuntuOs;
-    allocation : DeployedOn allocate procDockerDaemon to hostUbuntuOs;
-    allocation : DeployedOn allocate rosRuntime to hostUbuntuOs;
-    allocation : DeployedOn allocate mappingContainer to rosRuntime;
-    allocation : DeployedOn allocate safetyContainer to rosRuntime;
-    allocation : DeployedOn allocate nodeLidar to mappingContainer;
-    allocation : DeployedOn allocate nodeNavigation to mappingContainer;
-    allocation : DeployedOn allocate nodeSafetyMonitor to safetyContainer;
+    allocation : RunsOn allocate hostUbuntuOs to nodeComputeUnit;
+    allocation : RunsOn allocate procSystemd to hostUbuntuOs;
+    allocation : RunsOn allocate procDockerDaemon to hostUbuntuOs;
+    allocation : RunsOn allocate rosRuntime to hostUbuntuOs;
+    allocation : RunsOn allocate mappingContainer to rosRuntime;
+    allocation : RunsOn allocate safetyContainer to rosRuntime;
+    allocation : RunsOn allocate nodeLidar to mappingContainer;
+    allocation : RunsOn allocate nodeNavigation to mappingContainer;
+    allocation : RunsOn allocate nodeSafetyMonitor to safetyContainer;
 
     // SEI Layered Style: logical layers grouping the ROS nodes without
     // changing their containment or deployment trees.

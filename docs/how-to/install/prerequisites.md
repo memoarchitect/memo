@@ -10,8 +10,17 @@ MEMO is SysML v2 source. What you need depends on how you use it.
 | `.kpar` archive | A SysML v2 environment that can load KerML package archives |
 | Source checkout | Git and a SysML v2 environment configured to read `src/` |
 
-SysIDE, SysON, and `sysand` are examples of SysML v2 environments. MEMO does
-not require one specific modeling environment.
+SysIDE, SysML Toolkit, SysON, and `sysand` are examples of SysML v2
+tools. MEMO does not require one specific modeling environment.
+
+MEMO Tools and MEMO Architect compile a model with one of two supported compilers:
+
+| Compiler | Setting | Installation |
+| --- | --- | --- |
+| [SysML Toolkit](compilers.md#install-sysml-toolkit) | `sysml-toolkit` | Open source; installed separately |
+| [SysIDE Pro](compilers.md#install-syside-pro) | `syside` | Commercial; installed separately |
+
+[Choose a compiler](compilers.md) gives the default order, the settings and the installation steps.
 
 After installation, the environment must resolve this import:
 

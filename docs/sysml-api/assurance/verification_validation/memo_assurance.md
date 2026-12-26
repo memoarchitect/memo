@@ -10,7 +10,12 @@ Verification and validation · [Read the guide](../../../ontology/verification-v
 - [`TestStep`](#teststep)
 - [`VerificationCase`](#verificationcase)
 - [`MeasuredValue`](#measuredvalue)
+- [`TelemetryFormatKind`](#telemetryformatkind)
 - [`TestRun`](#testrun)
+- [`TestWorkflow`](#testworkflow)
+- [`TestScenario`](#testscenario)
+- [`ExercisesFunction`](#exercisesfunction)
+- [`ExercisesFunctionMetadata`](#exercisesfunctionmetadata)
 - [`PerformsStep`](#performsstep)
 - [`PerformsStepMetadata`](#performsstepmetadata)
 - [`ValidationCase`](#validationcase)
@@ -76,6 +81,7 @@ verification def VerificationCase :> MemoVerificationCase, VerificationCases::Ve
 | --- | --- | --- | --- | --- | --- |
 | `methodKind` | attribute | [`MemoVerificationMethodKind`](../../core/enumerations/memo_enumerations.md#memoverificationmethodkind) | `1` | — | [`VerificationCase`](memo_assurance.md#verificationcase) |
 | `acceptanceCriteria` | attribute | `String` | `1` | — | [`VerificationCase`](memo_assurance.md#verificationcase) |
+| `testCategory` | attribute | [`TestCategoryKind`](../../core/enumerations/memo_enumerations.md#testcategorykind) | `0..1` | — | [`VerificationCase`](memo_assurance.md#verificationcase) |
 | `testLevel` | attribute | [`TestLevelKind`](../../core/enumerations/memo_enumerations.md#testlevelkind) | `0..1` | — | [`VerificationCase`](memo_assurance.md#verificationcase) |
 | `testEnvironment` | attribute | [`TestEnvironmentKind`](../../core/enumerations/memo_enumerations.md#testenvironmentkind) | `0..1` | — | [`VerificationCase`](memo_assurance.md#verificationcase) |
 | `sampleSize` | attribute | `Integer` | `0..1` | — | [`VerificationCase`](memo_assurance.md#verificationcase) |
@@ -120,6 +126,35 @@ attribute def MeasuredValue
 
 
 
+## TelemetryFormatKind
+
+Telemetry / time-series log format attached to a test execution (e.g. PlotJuggler / MCAP).
+
+
+
+```sysml
+enum def TelemetryFormatKind
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `enum def` |
+| Abstract | No |
+| Specializes | — |
+
+### Allowed values
+
+- `mcap`
+- `parquet`
+- `csv`
+- `hdf5`
+- `rosbag`
+- `json`
+
+
+
+
+
 ## TestRun
 
 Evidence from one verification execution, including verdict, tested item, configuration and observations.
@@ -146,6 +181,10 @@ part def TestRun specializes MemoEvidence
 | `executedAt` | attribute | `Iso8601DateTime` | `0..1` | — | [`TestRun`](memo_assurance.md#testrun) |
 | `softwareVersion` | attribute | `String` | `0..1` | — | [`TestRun`](memo_assurance.md#testrun) |
 | `measuredValues` | attribute | [`MeasuredValue`](memo_assurance.md#measuredvalue) | `0..*` | — | [`TestRun`](memo_assurance.md#testrun) |
+| `telemetryUri` | attribute | `String` | `0..1` | — | [`TestRun`](memo_assurance.md#testrun) |
+| `telemetryFormat` | attribute | [`TelemetryFormatKind`](memo_assurance.md#telemetryformatkind) | `0..1` | — | [`TestRun`](memo_assurance.md#testrun) |
+| `plotLayoutRef` | attribute | `String` | `0..1` | — | [`TestRun`](memo_assurance.md#testrun) |
+| `anomalySummary` | attribute | `String` | `0..1` | — | [`TestRun`](memo_assurance.md#testrun) |
 | `testedItem` | ref | `Base::Anything` | `0..*` | — | [`TestRun`](memo_assurance.md#testrun) |
 | `testedConfiguration` | ref | [`ReleaseRecord`](../../artifacts/configuration_management/memo_configuration_management.md#releaserecord) | `0..*` | — | [`TestRun`](memo_assurance.md#testrun) |
 
@@ -179,6 +218,174 @@ part def TestRun specializes MemoEvidence
 
 
 
+## TestWorkflow
+
+A test suite or verification module organized around functional flows and categorized by `TestCategoryKind` and `TestLevelKind`.
+
+[How to use TestWorkflow](../../../ontology/verification-validation.md#testworkflow)
+
+```sysml
+part def TestWorkflow specializes Workflow
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`Workflow`](../../architecture/operational/workflows/memo_workflows.md#workflow) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `testCategory` | attribute | [`TestCategoryKind`](../../core/enumerations/memo_enumerations.md#testcategorykind) | `0..1` | — | [`TestWorkflow`](memo_assurance.md#testworkflow) |
+| `testLevel` | attribute | [`TestLevelKind`](../../core/enumerations/memo_enumerations.md#testlevelkind) | `0..1` | — | [`TestWorkflow`](memo_assurance.md#testworkflow) |
+| `testEnvironment` | attribute | [`TestEnvironmentKind`](../../core/enumerations/memo_enumerations.md#testenvironmentkind) | `0..1` | — | [`TestWorkflow`](memo_assurance.md#testworkflow) |
+| `automated` | attribute | `Boolean` | `1` | `false` | [`TestWorkflow`](memo_assurance.md#testworkflow) |
+| `runnerReference` | attribute | `String` | `0..1` | — | [`TestWorkflow`](memo_assurance.md#testworkflow) |
+
+### Inherited MEMO features
+
+??? info "Show 18 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../core/common/memo_common.md#memoconstrainedoccurrence) |
+    | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../core/common/memo_common.md#memoconstrainedoccurrence) |
+    | `trigger` | attribute | `String` | `1` | — | [`Workflow`](../../architecture/operational/workflows/memo_workflows.md#workflow) |
+    | `preCondition` | attribute | `String` | `1` | — | [`Workflow`](../../architecture/operational/workflows/memo_workflows.md#workflow) |
+    | `expectedResult` | attribute | `String` | `1` | — | [`Workflow`](../../architecture/operational/workflows/memo_workflows.md#workflow) |
+    | `postCondition` | attribute | `String` | `1` | — | [`Workflow`](../../architecture/operational/workflows/memo_workflows.md#workflow) |
+    | `perProcedureCost` | attribute | [`MoneyValue`](../../core/stdlib/money/money.md#moneyvalue) | `0..1` | — | [`Workflow`](../../architecture/operational/workflows/memo_workflows.md#workflow) |
+    | `useContext` | ref | [`UseContext`](../../architecture/operational/context/use_context/memo_use_context.md#usecontext) | `0..1` | — | [`Workflow`](../../architecture/operational/workflows/memo_workflows.md#workflow) |
+    | `useEnvironment` | ref | [`UseEnvironment`](../../architecture/operational/context/use_context/memo_use_context.md#useenvironment) | `0..1` | — | [`Workflow`](../../architecture/operational/workflows/memo_workflows.md#workflow) |
+
+
+
+## TestScenario
+
+An executable nominal or fault-injection test scenario whose steps exercise product functions (`ExercisesFunction`).
+
+[How to use TestScenario](../../../ontology/verification-validation.md#testscenario)
+
+```sysml
+action def TestScenario specializes Scenario
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `action def` |
+| Abstract | No |
+| Specializes | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `testCategory` | attribute | [`TestCategoryKind`](../../core/enumerations/memo_enumerations.md#testcategorykind) | `0..1` | — | [`TestScenario`](memo_assurance.md#testscenario) |
+| `testLevel` | attribute | [`TestLevelKind`](../../core/enumerations/memo_enumerations.md#testlevelkind) | `0..1` | — | [`TestScenario`](memo_assurance.md#testscenario) |
+| `automated` | attribute | `Boolean` | `1` | `false` | [`TestScenario`](memo_assurance.md#testscenario) |
+| `verificationEnvironment` | attribute | `String` | `0..1` | — | [`TestScenario`](memo_assurance.md#testscenario) |
+| `stimulusSummary` | attribute | `String` | `0..1` | — | [`TestScenario`](memo_assurance.md#testscenario) |
+
+### Inherited MEMO features
+
+??? info "Show 11 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../core/common/memo_common.md#memoconstrainedoccurrence) |
+    | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../core/common/memo_common.md#memoconstrainedoccurrence) |
+    | `scenarioKind` | attribute | [`ScenarioKind`](../../architecture/operational/scenarios/memo_scenarios.md#scenariokind) | `1` | `ScenarioKind::nominal` | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
+    | `initialState` | attribute | `String` | `1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
+    | `trigger` | attribute | `String` | `1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
+    | `preCondition` | attribute | `String` | `1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
+    | `expectedResult` | attribute | `String` | `1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
+    | `postCondition` | attribute | `String` | `1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
+    | `pathSummary` | attribute | `String` | `1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
+    | `useContext` | ref | [`UseContext`](../../architecture/operational/context/use_context/memo_use_context.md#usecontext) | `0..1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
+
+
+
+## ExercisesFunction
+
+Typed relationship from `any element` to `MemoFunction`.
+
+
+
+```sysml
+connection def ExercisesFunction :> MemoRelationship
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `connection def` |
+| Abstract | No |
+| Specializes | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `isTrace` | attribute | `Boolean` | `1` | `true` | [`ExercisesFunction`](memo_assurance.md#exercisesfunction) |
+| `testElement` | end | `inferred by SysML` | `1` | — | [`ExercisesFunction`](memo_assurance.md#exercisesfunction) |
+| `exercisedFunction` | end | [`MemoFunction`](../../architecture/functional/functions/memo_functions.md#memofunction) | `1` | — | [`ExercisesFunction`](memo_assurance.md#exercisesfunction) |
+
+### Inherited MEMO features
+
+??? info "Show 8 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+## ExercisesFunctionMetadata
+
+Exercises function metadata definition specializing `SemanticMetadata`.
+
+
+
+```sysml
+metadata def <exercisesFunction> ExercisesFunctionMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+
+
+
+
+
+
+
 ## PerformsStep
 
 Typed relationship from `MemoVerificationCase` to `TestStep`.
@@ -207,7 +414,7 @@ connection def PerformsStep :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -219,6 +426,7 @@ connection def PerformsStep :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -266,6 +474,8 @@ verification def ValidationCase :> MemoVerificationCase
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
+| `testCategory` | attribute | [`TestCategoryKind`](../../core/enumerations/memo_enumerations.md#testcategorykind) | `0..1` | — | [`ValidationCase`](memo_assurance.md#validationcase) |
+| `testLevel` | attribute | [`TestLevelKind`](../../core/enumerations/memo_enumerations.md#testlevelkind) | `0..1` | — | [`ValidationCase`](memo_assurance.md#validationcase) |
 | `validationMethod` | attribute | [`ValidationMethodKind`](../../core/enumerations/memo_enumerations.md#validationmethodkind) | `1` | — | [`ValidationCase`](memo_assurance.md#validationcase) |
 | `userParticipation` | attribute | `String` | `1` | — | [`ValidationCase`](memo_assurance.md#validationcase) |
 | `acceptanceCriteria` | attribute | `String` | `1` | — | [`ValidationCase`](memo_assurance.md#validationcase) |
@@ -298,6 +508,7 @@ Public namespace: `memo::assurance::verification_validation`. Declared packages:
     | private | `memo_core_relationships::*` |
     | private | `memo_core_stdlib_time::*` |
     | private | `memo_artifacts_configuration_management::*` |
+    | private | `memo_architecture_operational_workflows::*` |
     | private | `memo_architecture_operational_scenarios::*` |
     | private | `memo_architecture_operational_use_cases::*` |
     | private | `memo_architecture_functional_functions::*` |
@@ -314,6 +525,7 @@ Public namespace: `memo::assurance::verification_validation`. Declared packages:
         private import memo_core_relationships::*;
         private import memo_core_stdlib_time::*;
         private import memo_artifacts_configuration_management::*;   // ReleaseRecord
+        private import memo_architecture_operational_workflows::*;
         private import memo_architecture_operational_scenarios::*;
         private import memo_architecture_operational_use_cases::*;
         private import memo_architecture_functional_functions::*;
@@ -338,6 +550,7 @@ Public namespace: `memo::assurance::verification_validation`. Declared packages:
             attribute methodKind : MemoVerificationMethodKind;
             attribute acceptanceCriteria : String;
             // The protocol: what is tested and how, before any run. A run records what happened (TestRun).
+            attribute testCategory : TestCategoryKind[0..1];
             attribute testLevel : TestLevelKind[0..1];
             attribute testEnvironment : TestEnvironmentKind[0..1];
             attribute sampleSize : Integer[0..1];
@@ -349,6 +562,15 @@ Public namespace: `memo::assurance::verification_validation`. Declared packages:
             attribute criterion : String;
             attribute value : Quantities::ScalarQuantityValue;
         }
+        // Telemetry / time-series log format attached to a test execution (e.g. PlotJuggler / MCAP).
+        enum def TelemetryFormatKind {
+            enum mcap;
+            enum parquet;
+            enum csv;
+            enum hdf5;
+            enum rosbag;
+            enum json;
+        }
         // One execution of a verification case, and what came of it. A case is the plan and a run is the
         // record, so a run is evidence the case produces (`ProducesEvidence`), one case to many runs. The
         // verdict is the standard library's (VerificationCases.sysml:58), not a string.
@@ -358,9 +580,51 @@ Public namespace: `memo::assurance::verification_validation`. Declared packages:
             attribute executedAt : Iso8601DateTime[0..1];
             attribute softwareVersion : String[0..1];
             attribute measuredValues : MeasuredValue[0..*];
+            // Telemetry / log evidence captured during the run (e.g., MCAP or Parquet for PlotJuggler).
+            attribute telemetryUri : String[0..1];
+            attribute telemetryFormat : TelemetryFormatKind[0..1];
+            attribute plotLayoutRef : String[0..1];
+            attribute anomalySummary : String[0..1];
             // What was tested, and the release or variant it was tested in.
             ref testedItem : Base::Anything[0..*];
             ref testedConfiguration : ReleaseRecord[0..*];
+        }
+        // A test workflow organizes a verification or validation test suite or test module around
+        // functional flows and scenarios, distinct from an operational or clinical workflow. A suite
+        // may contain nested TestWorkflow modules and owns TestScenario paths (nominal and alternate).
+        part def TestWorkflow specializes Workflow {
+            @MemoIdentity { :>> label = "Test workflow"; }
+            attribute testCategory : TestCategoryKind[0..1];
+            attribute testLevel : TestLevelKind[0..1];
+            attribute testEnvironment : TestEnvironmentKind[0..1];
+            attribute automated : Boolean default false;
+            attribute runnerReference : String[0..1];
+        }
+        // One executable test scenario (nominal or alternate/fault-injection path) within a
+        // TestWorkflow or standalone. Its steps perform product functions or functional flows,
+        // enabling transitive Test -> Function -> Requirement traceability.
+        action def TestScenario specializes Scenario {
+            @MemoIdentity { :>> label = "Test scenario"; }
+            attribute testCategory : TestCategoryKind[0..1];
+            attribute testLevel : TestLevelKind[0..1];
+            attribute automated : Boolean default false;
+            attribute verificationEnvironment : String[0..1];
+            attribute stimulusSummary : String[0..1];
+        }
+        // Links a test element (VerificationCase, TestWorkflow, TestScenario, or TestStep) to a
+        // product Function it exercises. Combined with Function -> Requirement (`satisfy`), this
+        // provides transitive Test -> Function -> Requirement verification traceability.
+        connection def ExercisesFunction :> MemoRelationship {
+            @MemoIdentity { :>> label = "Exercises function"; }
+            attribute :>> isTrace = true;
+            end testElement :>> source;
+            end exercisedFunction : MemoFunction :>> target;
+        }
+        abstract connection exercisesFunctionLinks : ExercisesFunction[*];
+        metadata def <exercisesFunction> ExercisesFunctionMetadata :> SemanticMetadata {
+            :> annotatedElement : SysML::ConnectionDefinition;
+            :> annotatedElement : SysML::ConnectionUsage;
+            :>> baseType = exercisesFunctionLinks meta SysML::Usage;
         }
         // Orders a reusable TestStep within a verification or validation case.
         connection def PerformsStep :> MemoRelationship {
@@ -377,12 +641,14 @@ Public namespace: `memo::assurance::verification_validation`. Declared packages:
         }
         verification def ValidationCase :> MemoVerificationCase {
             @MemoIdentity { :>> label = "Validation case"; }
+            attribute testCategory : TestCategoryKind[0..1];
+            attribute testLevel : TestLevelKind[0..1];
             attribute validationMethod : ValidationMethodKind;
             attribute userParticipation : String;
             attribute acceptanceCriteria : String;
             attribute clinicalContext : String;
         }
-        // Operational validation confirms the user's goal is achieved in the use
+        // Operational validation confirms that what the user wants to do is achieved in the use
         // environment: ValidationCase validates a UseCase. Safety-critical
         // functions must trace to verification (rules/coverage). `ExecutesScenario`
         // is native `perform`: OperativeScenario is an `action def`, so write

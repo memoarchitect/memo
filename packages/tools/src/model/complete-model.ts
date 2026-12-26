@@ -184,6 +184,10 @@ export function completeModel(input: CompleteModelInput): MemoModel {
                 // A native action usage with no MEMO type (`action step :> fnX`, a chain step) is an action: SysML
                 // lets it be performed, and it has no kind to conform with. An end typed with an action kind takes it.
                 if (el.construct === 'action' && el.kind === 'ActionUsage' && conformsTo(end.type, 'MemoAction')) continue;
+                // SysML's verification case is an action, so a test case may perform the unit tests it relies on. MEMO's
+                // `VerificationCase` specializes the library's case, not `MemoAction`, and only an end that takes any
+                // action takes it: a test is not a `SystemFunction`.
+                if (el.construct === 'verification' && end.type === 'MemoAction') continue;
                 if (!conformsTo(el.kind, end.type)) {
                     errors.push({
                         code: RELATIONSHIP_END_KIND,
@@ -348,21 +352,29 @@ function usageDefinitions(elements: ElementIndex): Map<string, MemoElement> {
 function idFamilyResolver(elements: ElementIndex): (element: MemoElement) => string {
     const projectDefinitions = new Map<string, MemoElement>();
     for (const el of elements.values()) {
-        if (el.isDefinition && el.provenance?.declaration.origin !== 'dependency') projectDefinitions.set(el.shortName ?? el.name, el);
+        if (el.isDefinition && el.provenance?.declaration.origin !== 'dependency') {
+            projectDefinitions.set(el.id, el);
+            const declared = el.id.split('::').pop();
+            if (declared) projectDefinitions.set(declared, el);
+            if (el.shortName) projectDefinitions.set(el.shortName, el);
+            if (!projectDefinitions.has(el.name)) projectDefinitions.set(el.name, el);
+        }
     }
     const memo = new Map<string, string>();
     const familyOfKind = (kind: string): string => {
         const cached = memo.get(kind);
         if (cached) return cached;
+        let current = kind;
         let name = kind.split('::').pop() ?? kind;
         const seen = new Set<string>();
         let found: string | undefined;
         while (!seen.has(name)) {
             seen.add(name);
-            const def = projectDefinitions.get(name);
+            const def = projectDefinitions.get(current) ?? projectDefinitions.get(name);
             if (!def) break;
             const chosen = familyPrefix(def.attributes.idPrefix);
             if (chosen) { found = chosen; break; }
+            current = def.kind;
             name = def.kind.split('::').pop() ?? def.kind;
         }
         const family = found ?? kindToPrefix(name);

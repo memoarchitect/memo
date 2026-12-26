@@ -6,5 +6,6 @@ package memo_extension_clinical {
     @memo_core_common::MemoIdentity { :>> label = "Clinical"; }
 
     public import memo_extension_clinical_procedures::*;
+    public import memo_extension_clinical_instruments::*;
     public import memo_extension_anatomy::*;
 }

@@ -9,6 +9,8 @@ Implementation · [Read the guide](../../../../../ontology/implementation.md)
 
 - [`MechanicalPart`](#mechanicalpart)
 - [`Enclosure`](#enclosure)
+- [`ManufacturingFixture`](#manufacturingfixture)
+- [`ManufacturingTooling`](#manufacturingtooling)
 
 
 ## MechanicalPart
@@ -37,7 +39,7 @@ part def MechanicalPart specializes PhysicalComponent
 
 ### Inherited MEMO features
 
-??? info "Show 13 inherited features"
+??? info "Show 14 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -51,9 +53,10 @@ part def MechanicalPart specializes PhysicalComponent
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `manufacturingProcess` | attribute | [`ManufacturingProcessKind`](../common/memo_hardware_common.md#manufacturingprocesskind) | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
-    | `contactDuration` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
 
 
 
@@ -84,7 +87,7 @@ part def Enclosure specializes MechanicalPart
 
 ### Inherited MEMO features
 
-??? info "Show 14 inherited features"
+??? info "Show 15 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -98,9 +101,107 @@ part def Enclosure specializes MechanicalPart
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `manufacturingProcess` | attribute | [`ManufacturingProcessKind`](../common/memo_hardware_common.md#manufacturingprocesskind) | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
-    | `contactDuration` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `mechanicalFunction` | attribute | `String` | `1` | — | [`MechanicalPart`](memo_hardware_mechanical.md#mechanicalpart) |
+
+
+
+## ManufacturingFixture
+
+A fixture holding or aligning a part during fabrication, assembly, or test.
+
+[How to use ManufacturingFixture](../../../../../ontology/implementation.md#manufacturingfixture)
+
+```sysml
+part def ManufacturingFixture specializes MechanicalPart
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`MechanicalPart`](memo_hardware_mechanical.md#mechanicalpart) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `fixturePurpose` | attribute | `String` | `1` | — | [`ManufacturingFixture`](memo_hardware_mechanical.md#manufacturingfixture) |
+
+### Inherited MEMO features
+
+??? info "Show 15 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `manufacturingProcess` | attribute | [`ManufacturingProcessKind`](../common/memo_hardware_common.md#manufacturingprocesskind) | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `mechanicalFunction` | attribute | `String` | `1` | — | [`MechanicalPart`](memo_hardware_mechanical.md#mechanicalpart) |
+
+
+
+## ManufacturingTooling
+
+Production tooling (molds, dies, jigs) used to manufacture parts.
+
+[How to use ManufacturingTooling](../../../../../ontology/implementation.md#manufacturingtooling)
+
+```sysml
+part def ManufacturingTooling specializes MechanicalPart
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`MechanicalPart`](memo_hardware_mechanical.md#mechanicalpart) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `toolingKind` | attribute | `String` | `1` | — | [`ManufacturingTooling`](memo_hardware_mechanical.md#manufacturingtooling) |
+| `expectedCycleLife` | attribute | `Integer` | `0..1` | — | [`ManufacturingTooling`](memo_hardware_mechanical.md#manufacturingtooling) |
+
+### Inherited MEMO features
+
+??? info "Show 15 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `manufacturingProcess` | attribute | [`ManufacturingProcessKind`](../common/memo_hardware_common.md#manufacturingprocesskind) | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `mechanicalFunction` | attribute | `String` | `1` | — | [`MechanicalPart`](memo_hardware_mechanical.md#mechanicalpart) |
 
 
@@ -137,6 +238,17 @@ Public namespace: `memo::architecture::implementation::hardware::mechanical`. De
             @MemoIdentity { :>> label = "Enclosure"; }
             attribute ingressProtection : String;
             attribute cleanability : String;
+        }
+        // Manufacturing fixture holding or aligning a part during fabrication, assembly or test.
+        part def ManufacturingFixture specializes MechanicalPart {
+            @MemoIdentity { :>> label = "Manufacturing fixture"; }
+            attribute fixturePurpose : String;
+        }
+        // Production tooling (molds, dies, jigs, crimping dies) used to manufacture parts.
+        part def ManufacturingTooling specializes MechanicalPart {
+            @MemoIdentity { :>> label = "Manufacturing tooling"; }
+            attribute toolingKind : String;
+            attribute expectedCycleLife : Integer[0..1];
         }
     }
 

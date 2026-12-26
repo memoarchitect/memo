@@ -74,7 +74,7 @@ function buildModel(elements: MemoElement[], relationships: MemoRelationship[], 
         relationshipsByType: relsByType,
         outgoing,
         incoming,
-        declaredRelationTypes: new Set(['composes', 'deployedOn', 'hostedBy', 'deploysTo', 'buildsInto', 'inLayer', 'allowedToUse']),
+        declaredRelationTypes: new Set(['composes', 'runsOn', 'hostedBy', 'deployedOn', 'packagedIn', 'inLayer', 'allowedToUse']),
         errors: [],
     } as unknown as MemoModel;
 }
@@ -113,7 +113,7 @@ describe('humanizeIdentifier', () => {
     });
 });
 
-describe('DeployedOn AADL::Component end conformance and scoping', () => {
+describe('RunsOn AADL::Component end conformance and scoping', () => {
     const registry = aadlKindRegistry();
     const dtos: KindDefinitionDTO[] = registry.entries().map(e => ({
         name: e.name, label: e.label, layer: e.layer, construct: 'part',
@@ -129,27 +129,27 @@ describe('DeployedOn AADL::Component end conformance and scoping', () => {
         expect(kindConformsTo('LogicalComponent', 'Component', dtos)).toBe(false);
     });
 
-    it('scopes deployedOn source and target ends via CR-ONT-127 and CR-ONT-128', () => {
+    it('scopes runsOn source and target ends via CR-ONT-127 and CR-ONT-128', () => {
         const sourceRule = makeRule(
             'CR-ONT-127', 'Model',
-            'sourcesOf(deployedOn)->forAll(conformsTo(SoftwareComponent) or conformsTo(RuntimeEnvironment))',
+            'sourcesOf(runsOn)->forAll(conformsTo(SoftwareComponent) or conformsTo(RuntimeEnvironment))',
         );
         const targetRule = makeRule(
             'CR-ONT-128', 'Model',
-            'targetsOf(deployedOn)->forAll(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))',
+            'targetsOf(runsOn)->forAll(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))',
         );
         const scopes = relationshipEndScopes([sourceRule, targetRule], registry);
 
-        expect(endAllowedByRules(scopes, 'deployedOn', 'source', 'SoftwareProcess')).toBe(true);
-        expect(endAllowedByRules(scopes, 'deployedOn', 'source', 'SoftwareThread')).toBe(true);
-        expect(endAllowedByRules(scopes, 'deployedOn', 'source', 'RuntimeEnvironment')).toBe(true);
-        expect(endAllowedByRules(scopes, 'deployedOn', 'source', 'ProcessingNode')).toBe(false);
-        expect(endAllowedByRules(scopes, 'deployedOn', 'source', 'MemoryDevice')).toBe(false);
+        expect(endAllowedByRules(scopes, 'runsOn', 'source', 'SoftwareProcess')).toBe(true);
+        expect(endAllowedByRules(scopes, 'runsOn', 'source', 'SoftwareThread')).toBe(true);
+        expect(endAllowedByRules(scopes, 'runsOn', 'source', 'RuntimeEnvironment')).toBe(true);
+        expect(endAllowedByRules(scopes, 'runsOn', 'source', 'ProcessingNode')).toBe(false);
+        expect(endAllowedByRules(scopes, 'runsOn', 'source', 'MemoryDevice')).toBe(false);
 
-        expect(endAllowedByRules(scopes, 'deployedOn', 'target', 'RuntimeEnvironment')).toBe(true);
-        expect(endAllowedByRules(scopes, 'deployedOn', 'target', 'ProcessingNode')).toBe(true);
-        expect(endAllowedByRules(scopes, 'deployedOn', 'target', 'SoftwareProcess')).toBe(false);
-        expect(endAllowedByRules(scopes, 'deployedOn', 'target', 'MemoryDevice')).toBe(false);
+        expect(endAllowedByRules(scopes, 'runsOn', 'target', 'RuntimeEnvironment')).toBe(true);
+        expect(endAllowedByRules(scopes, 'runsOn', 'target', 'ProcessingNode')).toBe(true);
+        expect(endAllowedByRules(scopes, 'runsOn', 'target', 'SoftwareProcess')).toBe(false);
+        expect(endAllowedByRules(scopes, 'runsOn', 'target', 'MemoryDevice')).toBe(false);
     });
 });
 
@@ -176,9 +176,9 @@ describe('AADL ontology invariants fire on deliberate violations and pass on val
         expect(flagged).toEqual(['p::mod', 'p::proc']);
     });
 
-    it('CR-ONT-124 fires when a safety-critical SoftwareThread has no DeployedOn path to a ProcessingNode', () => {
+    it('CR-ONT-124 fires when a safety-critical SoftwareThread has no RunsOn path to a ProcessingNode', () => {
         const cond = "isDefinition != 'true' and construct == 'part' and (attributes.safetyClass == 'SafetyClassKind::B' or attributes.safetyClass == 'SafetyClassKind::C')";
-        const expr = 'downstream(deployedOn)->exists(conformsTo(ProcessingNode)) or upstream(composes)->exists(conformsTo(SoftwareProcess) and downstream(deployedOn)->exists(conformsTo(ProcessingNode)))';
+        const expr = 'downstream(runsOn)->exists(conformsTo(ProcessingNode)) or upstream(composes)->exists(conformsTo(SoftwareProcess) and downstream(runsOn)->exists(conformsTo(ProcessingNode)))';
         const proc = part('p::ctrlProc', 'SoftwareProcess');
         const thrBound = part('p::thrBound', 'SoftwareThread', { safetyClass: 'SafetyClassKind::C' });
         const thrUnbound = part('p::thrUnbound', 'SoftwareThread', { safetyClass: 'SafetyClassKind::B' });
@@ -190,9 +190,9 @@ describe('AADL ontology invariants fire on deliberate violations and pass on val
             [proc, thrBound, thrUnbound, container, linux, cpu],
             [
                 rel('composes', proc.id, thrBound.id),
-                rel('deployedOn', proc.id, container.id),
-                rel('deployedOn', container.id, linux.id),
-                rel('deployedOn', linux.id, cpu.id),
+                rel('runsOn', proc.id, container.id),
+                rel('runsOn', container.id, linux.id),
+                rel('runsOn', linux.id, cpu.id),
             ],
             registry,
         );
@@ -217,18 +217,18 @@ describe('AADL ontology invariants fire on deliberate violations and pass on val
         expect(evalRule('CR-ONT-126', 'SoftwareComponent', expr, m).map(v => v.elementId)).toEqual(['p::badComp']);
     });
 
-    it('CR-ONT-127 and CR-ONT-128 fire on invalid DeployedOn ends', () => {
-        const srcExpr = 'sourcesOf(deployedOn)->forAll(conformsTo(SoftwareComponent) or conformsTo(RuntimeEnvironment))';
-        const tgtExpr = 'targetsOf(deployedOn)->forAll(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))';
+    it('CR-ONT-127 and CR-ONT-128 fire on invalid RunsOn ends', () => {
+        const srcExpr = 'sourcesOf(runsOn)->forAll(conformsTo(SoftwareComponent) or conformsTo(RuntimeEnvironment))';
+        const tgtExpr = 'targetsOf(runsOn)->forAll(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))';
         const proc = part('p::proc', 'SoftwareProcess');
         const node = part('p::node', 'ProcessingNode');
         const mem = part('p::mem', 'MemoryDevice');
 
-        const valid = buildModel([proc, node], [rel('deployedOn', proc.id, node.id)], registry);
+        const valid = buildModel([proc, node], [rel('runsOn', proc.id, node.id)], registry);
         expect(evalRule('CR-ONT-127', 'Model', srcExpr, valid)).toHaveLength(0);
         expect(evalRule('CR-ONT-128', 'Model', tgtExpr, valid)).toHaveLength(0);
 
-        const bad = buildModel([node, mem], [rel('deployedOn', node.id, mem.id)], registry);
+        const bad = buildModel([node, mem], [rel('runsOn', node.id, mem.id)], registry);
         expect(evalRule('CR-ONT-127', 'Model', srcExpr, bad)).toHaveLength(1);
         expect(evalRule('CR-ONT-128', 'Model', tgtExpr, bad)).toHaveLength(1);
     });

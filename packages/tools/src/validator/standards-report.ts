@@ -498,7 +498,7 @@ function dedupeEvidence(evidence: EvidenceRef[]): EvidenceRef[] {
  * Clause numbers sort numerically segment by segment, so §8 precedes §14.
  * `localeCompare` put IEC 60601-1 clause 14 above clause 8 in the Phase 3.0
  * conformance matrix; a compliance table ordered 10, 11, 14, 8, 9 reads as
- * broken long before a reader works out why. Non-numeric segments — 820.30(c),
+ * broken long before a reader works out why. Non-numeric segments — 820.10(c),
  * V.A — fall back to a string compare within the segment.
  */
 export function byClauseNumber(a: { clauseNumber: string }, b: { clauseNumber: string }): number {

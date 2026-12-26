@@ -21,16 +21,20 @@ The build produces the base ontology, the default methodology and a separate arc
 Compiled archives are build output and are not stored under `src/` or committed
 to the repository.
 
-## 1. Install `sysand`
+## 1. Download prebuilt archives (recommended)
 
-Get it from [docs.sysand.org](https://docs.sysand.org/) and confirm it is on
-your `PATH`:
+Every GitHub Release (`v1.0.0` and later) attaches the prebuilt `.kpar` archives directly as release assets (`memo-ontology-<ver>.kpar`, `memo-methodology-default-<ver>.kpar`, `sysmlv2-aadl-0.0.1.kpar`, and each `memo-extension-<name>-<ver>.kpar`):
+
+- Browse releases: [github.com/memoarchitect/memo/releases](https://github.com/memoarchitect/memo/releases)
+- Download the `.kpar` files you need (at minimum `sysmlv2-aadl-0.0.1.kpar`, `memo-ontology-1.0.0.kpar`, and `memo-methodology-default-1.0.0.kpar`, plus any optional extensions) and add them to your `sysand` project or SysML v2 tool's library path.
+
+## 2. Or build the archives locally with `sysand`
+
+Install [`sysand`](https://docs.sysand.org/) and confirm it is on your `PATH`:
 
 ```bash
 sysand --version
 ```
-
-## 2. Build the archives
 
 From a source checkout, run:
 

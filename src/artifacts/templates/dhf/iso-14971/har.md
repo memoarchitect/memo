@@ -2,6 +2,8 @@
 id: har
 title: Hazard Analysis Report
 category: Risk & Safety
+disciplines: ["disciplineSafetyRisk"]
+document_kind: riskRecord
 standard: ISO 14971:2019
 clauses: ["5", "6", "7"]
 required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]
@@ -13,15 +15,26 @@ required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]
 
 ---
 
-## 1. Purpose
+## 1. Purpose and Document Scope
 
-This Hazard Analysis Report documents the systematic identification of hazards, hazardous situations, and harms associated with **{{project.product}}**, along with the associated risk estimation and risk control measures.
+This Hazard Analysis Report (HAR) records the hazards of **{{project.product}}**, the situations and harms they can lead to, the risk of each, and the measures that control it.
+
+### 1.1 What Belongs in This Document
+- Characteristics that affect safety, and foreseeable misuse.
+- Hazards in normal use and in fault conditions.
+- The chain from hazard to hazardous situation to harm.
+- The estimate and evaluation of each risk, before and after control.
+- The controls, and how each was verified.
+
+### 1.2 Explicitly Out of Scope (Where It Lives)
+- **Scales and acceptance criteria** → *Risk Management Plan* (`iso-14971/rmp`).
+- **Failure modes of single parts** → *FMEA* (`iso-14971/fmea`).
+- **Use errors in detail** → *Use-Related Risk Analysis* (`iec-62366/urra`).
+- **The overall conclusion** → *Risk Management Report* (`iso-14971/rmr`).
 
 ---
 
 ## 2. Hazard Summary
-
-The following metric is computed live from the model:
 
 ```memo-query
 kind: Hazard
@@ -36,6 +49,12 @@ label: Hazardous situations
 ```
 
 ```memo-query
+kind: Risk
+display: count
+label: Risks estimated
+```
+
+```memo-query
 kind: RiskControlMeasure
 display: count
 label: Risk control measures
@@ -45,30 +64,59 @@ label: Risk control measures
 
 ## 3. Hazard Identification
 
-All foreseeable hazards arising from the device, its intended use, and reasonably foreseeable misuse are listed below.
+### 3.1 Safety-Related Characteristics
 
-### 3.1 Energy Hazards
+```memo-query
+kind: SafetyRelatedCharacteristic
+display: table
+columns: name, characteristic, safetyImpact, normalUseRelevant, faultConditionRelevant, limits
+sort: name
+empty: "No SafetyRelatedCharacteristic defined."
+```
+
+### 3.2 Foreseeable Misuse
+
+```memo-query
+kind: ReasonablyForeseeableMisuse
+display: table
+columns: name, misuseContext, foreseeableBasis, doc
+sort: name
+empty: "No ReasonablyForeseeableMisuse defined."
+```
+
+### 3.3 Energy Hazards
 
 ```memo-query
 kind: Hazard
 where: hazardType == "HazardTypeKind::energyExposure"
 display: table
-columns: name, doc, layer
+columns: name, energyOrAgent, severity, doc, layer
 sort: name
 empty: "No energy hazards identified."
 ```
 
-### 3.2 Biological and Chemical Hazards
+### 3.4 Biological Hazards
 
 ```memo-query
 kind: Hazard
 where: hazardType == "HazardTypeKind::biologicalContamination"
 display: table
-columns: name, doc, layer
-empty: "No biological/chemical hazards identified."
+columns: name, energyOrAgent, severity, doc, layer
+sort: name
+empty: "No biological hazards identified."
 ```
 
-### 3.3 Operational Hazards
+### 3.5 All Hazards
+
+```memo-query
+kind: Hazard
+display: table
+columns: name, hazardType, severity, layer, doc
+sort: name
+empty: "No hazards defined. Add Hazard elements to the model."
+```
+
+The same hazards, by layer of the model:
 
 ```memo-query
 kind: Hazard
@@ -76,35 +124,89 @@ display: grouped
 group_by: layer
 columns: name, doc
 sort: name
-empty: "No hazards defined. Add Hazard elements to model/risk/*.sysml."
+empty: "No hazards defined. Add Hazard elements to the model."
 ```
+
+### 3.6 Completeness of the Search
+
+| Hazard group | Considered? | Result or reason it does not apply |
+| --- | --- | --- |
+| _Electrical, mechanical, thermal, radiation, acoustic_ | _TBD_ | _TBD_ |
+| _Biological and chemical_ | _TBD_ | _TBD_ |
+| _Wrong, late or missing information or function_ | _TBD_ | _TBD_ |
+| _Use error and misuse_ | _TBD_ | _TBD_ |
+| _Security breach_ | _TBD_ | _TBD_ |
+| _Surroundings and other equipment_ | _TBD_ | _TBD_ |
 
 ---
 
 ## 4. Hazardous Situations
 
-This section is generated from the system model. The table below lists the **Hazardous Situations** elements currently defined:
-
 ```memo-query
 kind: HazardousSituation
 display: table
-columns: name, doc, layer
+columns: name, exposedPersons, operatingCondition, probabilityOfOccurrence, layer, doc
 sort: name
 empty: "No hazardous situations defined. Add HazardousSituation elements."
+```
+
+### 4.1 From Hazard to Hazardous Situation
+
+```memo-query
+select: relationships
+kind: tracesRisk
+display: table
+columns: source, source.kind, target, target.kind
+sort: source
+empty: "No TracesRisk link defined."
 ```
 
 ---
 
 ## 5. Risk Estimation
 
-<!-- [GUIDANCE] For each hazardous situation, estimate probability of occurrence and severity of harm per ISO 14971:2019 §5. -->
+### 5.1 Harms
 
 ```memo-query
 kind: Harm
 display: table
-columns: name, doc, layer
+columns: name, severity, clinicalImpact, reversibility, layer, doc
 sort: name
 empty: "No harm elements defined. Add Harm elements linked to HazardousSituation."
+```
+
+### 5.2 From Hazardous Situation to Harm
+
+```memo-query
+select: relationships
+kind: leadsToHarm
+display: table
+columns: source, target
+sort: source
+empty: "No hazardous situation is linked to a harm."
+```
+
+### 5.3 Initial Risk
+
+The risk before the controls of Section 6.
+
+```memo-query
+kind: Risk
+display: table
+columns: name, probabilityEstimate, severityEstimate, riskLevel, acceptability, estimationBasis
+sort: name
+empty: "No Risk defined."
+```
+
+### 5.4 What Each Risk Was Estimated For
+
+```memo-query
+select: relationships
+kind: estimatedFor
+display: table
+columns: source, target, target.kind
+sort: source
+empty: "No risk is linked to a hazardous situation or harm."
 ```
 
 ---
@@ -117,7 +219,8 @@ empty: "No harm elements defined. Add Harm elements linked to HazardousSituation
 kind: RiskControlMeasure
 where: controlKind == "RiskControlKind::inherentSafeDesign"
 display: table
-columns: name, doc, layer
+columns: name, implementationKind, verificationStatus, layer, doc
+sort: name
 empty: "No inherent safety controls."
 ```
 
@@ -125,37 +228,104 @@ empty: "No inherent safety controls."
 
 ```memo-query
 kind: RiskControlMeasure
+where: controlKind == "RiskControlKind::protectiveMeasure"
 display: table
-columns: name, doc, layer
+columns: name, implementationKind, verificationStatus, layer, doc
 sort: name
-empty: "No risk controls defined. Add RiskControlMeasure elements."
+empty: "No protective measures."
 ```
 
 ### 6.3 Information for Safety
 
-_[TODO: List all warnings, cautions, and contraindications in labeling]_
+```memo-query
+kind: RiskControlMeasure
+where: controlKind == "RiskControlKind::informationForSafety"
+display: table
+columns: name, implementationKind, verificationStatus, layer, doc
+sort: name
+empty: "No information-for-safety controls."
+```
+
+> **Authoring guidance:** For a risk controlled only by information, say why design and protective measures were not practicable.
+
+### 6.4 All Controls and Their Verification
+
+This table also holds alarms, interlocks, monitoring and plausibility checks.
+
+```memo-query
+kind: RiskControlMeasure
+display: table
+columns: name, controlKind, implementationKind, implementationStatus, verificationStatus, effectivenessStatus, layer, doc
+sort: name
+empty: "No risk controls defined. Add RiskControlMeasure elements."
+```
+
+### 6.5 What Each Control Mitigates
+
+```memo-query
+select: relationships
+kind: mitigates
+display: table
+columns: source, target, target.kind
+sort: source
+empty: "No risk control is linked to what it mitigates."
+```
+
+### 6.6 New Risks Brought by Controls
+
+```memo-query
+kind: RiskControlMeasure
+where: introducesNewRisk == true
+display: table
+columns: name, doc
+sort: name
+empty: "No control is marked as bringing a new risk."
+```
 
 ---
 
 ## 7. Residual Risk Evaluation
 
-This section is generated from the system model. The table below lists the **Residual Risk Evaluation** elements currently defined:
+### 7.1 Risk After Control
+
+```memo-query
+kind: Risk
+display: table
+columns: name, residualProbabilityEstimate, residualSeverityEstimate, residualRiskZone, reducedAsFarAsPossible, benefitOutweighsRisk
+sort: name
+empty: "No Risk defined."
+```
+
+### 7.2 Which Control Reduced Which Risk
+
+```memo-query
+select: relationships
+kind: reducedBy
+display: table
+columns: source, target
+sort: source
+empty: "No risk is linked to a control that reduces it."
+```
+
+### 7.3 Hazards to Check Against the Tables Above
+
+Each hazard must have a risk, a decision and, where needed, a control.
 
 ```memo-query
 kind: Hazard
 display: table
 columns: name, layer, doc
 sort: name
-empty: "All hazards have been evaluated."
+empty: "No hazards defined."
 ```
 
 ---
 
 ## 8. Benefit-Risk Analysis
 
-<!-- [GUIDANCE] Per ISO 14971:2019 §8, if residual risks remain after all control measures, the overall residual risk must be judged acceptable relative to medical benefits. -->
-
-_[TODO: Document benefit-risk justification if any residual risks remain]_
+| Risk not acceptable by the plan's criteria | Can it be reduced further? | Benefit-risk result |
+| --- | --- | --- |
+| _TBD_ | _TBD_ | _Ref: Risk-Benefit Analysis_ |
 
 ---
 
@@ -164,3 +334,5 @@ _[TODO: Document benefit-risk justification if any residual risks remain]_
 {{include:shared/snippets/approval-block.md}}
 
 {{include:shared/snippets/references-section.md}}
+
+{{include:shared/snippets/attributions.md}}

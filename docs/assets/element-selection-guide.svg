@@ -1,37 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="1248" viewBox="0 0 1140 1248" role="img" aria-labelledby="title desc"><title id="title">Choose a MEMO element</title><desc id="desc">Match the information you need to record with a definition from the current ontology. Alternatives separated by a slash are different modeling choices.</desc><rect width="1140" height="1248" fill="#fff"/><g font-family="Arial,sans-serif" fill="#19354b"><text x="30" y="45" font-size="27" font-weight="700">What are you recording?</text><text x="590" y="45" font-size="22" font-weight="700">MEMO definition</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="1342" viewBox="0 0 1140 1342" role="img" aria-labelledby="title desc"><title id="title">Choose a MEMO element</title><desc id="desc">Match the information you need to record with a definition from the current ontology. Alternatives separated by a slash are different modeling choices.</desc><rect width="1140" height="1342" fill="#fff"/><g font-family="Arial,sans-serif" fill="#19354b"><text x="30" y="45" font-size="27" font-weight="700">What are you recording?</text><text x="590" y="45" font-size="22" font-weight="700">MEMO definition</text>
 <rect x="20" y="75" width="1100" height="82" rx="6" fill="#ffffff" stroke="#c8d4df"/><text x="35" y="110" font-size="17">A person / a non-human participant</text>
 <text x="590" y="98" font-size="18" font-weight="700">User</text>
 <text x="590" y="121" font-size="18" font-weight="700">MemoActor</text>
 <text x="590" y="144" font-size="18" font-weight="700">OperationalEntity</text>
-<rect x="20" y="169" width="1100" height="82" rx="6" fill="#f2f5f8" stroke="#c8d4df"/><text x="35" y="204" font-size="17">A clinical goal / a goal using a selected system</text>
+<rect x="20" y="169" width="1100" height="82" rx="6" fill="#f2f5f8" stroke="#c8d4df"/><text x="35" y="204" font-size="17">A clinical use case / a use case with a selected system</text>
 <text x="590" y="192" font-size="18" font-weight="700">ClinicalUseCase</text>
 <text x="590" y="215" font-size="18" font-weight="700">OperationalUseCase</text>
-<rect x="20" y="263" width="1100" height="82" rx="6" fill="#ffffff" stroke="#c8d4df"/><text x="35" y="298" font-size="17">The work supporting a goal / one path through it</text>
+<rect x="20" y="263" width="1100" height="82" rx="6" fill="#ffffff" stroke="#c8d4df"/><text x="35" y="298" font-size="17">The work that carries out a use case</text>
 <text x="590" y="286" font-size="18" font-weight="700">ClinicalWorkflow</text>
 <text x="590" y="309" font-size="18" font-weight="700">OperationalWorkflow</text>
-<text x="590" y="332" font-size="18" font-weight="700">OperativeScenario</text>
-<rect x="20" y="357" width="1100" height="82" rx="6" fill="#f2f5f8" stroke="#c8d4df"/><text x="35" y="392" font-size="17">A step in that path</text>
-<text x="590" y="380" font-size="18" font-weight="700">OperativeAction</text>
-<rect x="20" y="451" width="1100" height="82" rx="6" fill="#ffffff" stroke="#c8d4df"/><text x="35" y="486" font-size="17">A stakeholder expectation / a design obligation</text>
-<text x="590" y="474" font-size="18" font-weight="700">Need</text>
-<text x="590" y="497" font-size="18" font-weight="700">Requirement</text>
-<rect x="20" y="545" width="1100" height="82" rx="6" fill="#f2f5f8" stroke="#c8d4df"/><text x="35" y="580" font-size="17">Required system behavior / behavior assigned to a component</text>
-<text x="590" y="568" font-size="18" font-weight="700">SystemFunction</text>
-<text x="590" y="591" font-size="18" font-weight="700">ComponentFunction</text>
-<rect x="20" y="639" width="1100" height="82" rx="6" fill="#ffffff" stroke="#c8d4df"/><text x="35" y="674" font-size="17">A solution block and its responsibility</text>
-<text x="590" y="662" font-size="18" font-weight="700">LogicalComponent</text>
-<rect x="20" y="733" width="1100" height="82" rx="6" fill="#f2f5f8" stroke="#c8d4df"/><text x="35" y="768" font-size="17">Code structure / runtime behavior</text>
-<text x="590" y="756" font-size="18" font-weight="700">SoftwareModule</text>
-<text x="590" y="779" font-size="18" font-weight="700">SoftwareComponent</text>
-<rect x="20" y="827" width="1100" height="82" rx="6" fill="#ffffff" stroke="#c8d4df"/><text x="35" y="862" font-size="17">A built unit / its execution target</text>
-<text x="590" y="850" font-size="18" font-weight="700">SoftwareDeploymentUnit</text>
-<text x="590" y="873" font-size="18" font-weight="700">ProcessingNode</text>
-<rect x="20" y="921" width="1100" height="82" rx="6" fill="#f2f5f8" stroke="#c8d4df"/><text x="35" y="956" font-size="17">A potential source of harm / a risk control</text>
-<text x="590" y="944" font-size="18" font-weight="700">Hazard</text>
-<text x="590" y="967" font-size="18" font-weight="700">RiskControlMeasure</text>
-<rect x="20" y="1015" width="1100" height="82" rx="6" fill="#ffffff" stroke="#c8d4df"/><text x="35" y="1050" font-size="17">A verification plan / an execution result</text>
-<text x="590" y="1038" font-size="18" font-weight="700">VerificationCase</text>
-<text x="590" y="1061" font-size="18" font-weight="700">TestRun</text>
-<rect x="20" y="1109" width="1100" height="82" rx="6" fill="#f2f5f8" stroke="#c8d4df"/><text x="35" y="1144" font-size="17">Another supporting evidence record</text>
-<text x="590" y="1132" font-size="18" font-weight="700">MemoEvidence</text>
+<rect x="20" y="357" width="1100" height="82" rx="6" fill="#f2f5f8" stroke="#c8d4df"/><text x="35" y="392" font-size="17">One path through that work</text>
+<text x="590" y="380" font-size="18" font-weight="700">ClinicalScenario</text>
+<text x="590" y="403" font-size="18" font-weight="700">OperativeScenario</text>
+<rect x="20" y="451" width="1100" height="82" rx="6" fill="#ffffff" stroke="#c8d4df"/><text x="35" y="486" font-size="17">A step in that path</text>
+<text x="590" y="474" font-size="18" font-weight="700">ClinicalStep</text>
+<text x="590" y="497" font-size="18" font-weight="700">OperativeAction</text>
+<rect x="20" y="545" width="1100" height="82" rx="6" fill="#f2f5f8" stroke="#c8d4df"/><text x="35" y="580" font-size="17">A stakeholder expectation / a design obligation</text>
+<text x="590" y="568" font-size="18" font-weight="700">Need</text>
+<text x="590" y="591" font-size="18" font-weight="700">Requirement</text>
+<rect x="20" y="639" width="1100" height="82" rx="6" fill="#ffffff" stroke="#c8d4df"/><text x="35" y="674" font-size="17">Required system behavior / behavior assigned to a component</text>
+<text x="590" y="662" font-size="18" font-weight="700">SystemFunction</text>
+<text x="590" y="685" font-size="18" font-weight="700">ComponentFunction</text>
+<rect x="20" y="733" width="1100" height="82" rx="6" fill="#f2f5f8" stroke="#c8d4df"/><text x="35" y="768" font-size="17">A solution block and its responsibility</text>
+<text x="590" y="756" font-size="18" font-weight="700">LogicalComponent</text>
+<rect x="20" y="827" width="1100" height="82" rx="6" fill="#ffffff" stroke="#c8d4df"/><text x="35" y="862" font-size="17">Code structure / runtime behavior</text>
+<text x="590" y="850" font-size="18" font-weight="700">SoftwareModule</text>
+<text x="590" y="873" font-size="18" font-weight="700">SoftwareComponent</text>
+<rect x="20" y="921" width="1100" height="82" rx="6" fill="#f2f5f8" stroke="#c8d4df"/><text x="35" y="956" font-size="17">A built unit / its execution target</text>
+<text x="590" y="944" font-size="18" font-weight="700">SoftwareDeploymentUnit</text>
+<text x="590" y="967" font-size="18" font-weight="700">ProcessingNode</text>
+<rect x="20" y="1015" width="1100" height="82" rx="6" fill="#ffffff" stroke="#c8d4df"/><text x="35" y="1050" font-size="17">A potential source of harm / a risk control</text>
+<text x="590" y="1038" font-size="18" font-weight="700">Hazard</text>
+<text x="590" y="1061" font-size="18" font-weight="700">RiskControlMeasure</text>
+<rect x="20" y="1109" width="1100" height="82" rx="6" fill="#f2f5f8" stroke="#c8d4df"/><text x="35" y="1144" font-size="17">A verification plan / an execution result</text>
+<text x="590" y="1132" font-size="18" font-weight="700">VerificationCase</text>
+<text x="590" y="1155" font-size="18" font-weight="700">TestRun</text>
+<rect x="20" y="1203" width="1100" height="82" rx="6" fill="#ffffff" stroke="#c8d4df"/><text x="35" y="1238" font-size="17">Another supporting evidence record</text>
+<text x="590" y="1226" font-size="18" font-weight="700">MemoEvidence</text>
 </g></svg>

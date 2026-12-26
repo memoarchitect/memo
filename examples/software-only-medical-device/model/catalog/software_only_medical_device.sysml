@@ -10,6 +10,7 @@ package memo_examples_software_only_medical_device {
     part def SoftwareOnlyMedicalDeviceSystem specializes memo_architecture_logical_structure::System {
         attribute :>> systemBoundaryDescription = "The software-only medical device: the system this example models, with the software and hardware that realize it.";
     }
+    part softwareOnlyMedicalDevice : SoftwareOnlyMedicalDeviceSystem;
     part swScreeningApp : SoftwareSystem {
         @MemoIdentity { :>> providedId = "SMD-SW-001"; :>> label = "Screening application"; }
         attribute :>> safetyClass = SafetyClassKind::B;
@@ -75,13 +76,13 @@ package memo_examples_software_only_medical_device {
         attribute :>> isolationProfile = "seccomp + read-only rootfs";
         ref :>> image = duContainerImage;
     }
-    allocation : BuildsInto allocate swGradingModule to duContainerImage;
-    allocation duContainerImageDeployment : DeploysTo allocate duContainerImage to nodeCloud {
+    allocation : PackagedIn allocate swGradingModule to duContainerImage;
+    allocation duContainerImageDeployment : DeployedOn allocate duContainerImage to nodeCloud {
         attribute :>> deploymentKind = DeploymentKind::containerized;
     }
-    allocation : DeployedOn allocate cloudContainerRuntime to nodeCloud;
-    allocation : DeployedOn allocate gradingContainer to cloudContainerRuntime;
-    allocation : DeployedOn allocate svcGrading to gradingContainer;
+    allocation : RunsOn allocate cloudContainerRuntime to nodeCloud;
+    allocation : RunsOn allocate gradingContainer to cloudContainerRuntime;
+    allocation : RunsOn allocate svcGrading to gradingContainer;
     // Illustrative: authored for this example.
     requirement reqAuthoredSwGradingModule : Requirement {
         attribute :>> requirementType = RequirementTypeKind::system;

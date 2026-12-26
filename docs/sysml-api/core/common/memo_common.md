@@ -32,6 +32,7 @@ Core · [Read the guide](../../../reference/areas/core.md)
 - [`MemoRequirement`](#memorequirement)
 - [`MemoMission`](#memomission)
 - [`MemoVerificationCase`](#memoverificationcase)
+- [`MemoAnalysisCase`](#memoanalysiscase)
 - [`StateKind`](#statekind)
 - [`MemoState`](#memostate)
 - [`Citation`](#citation)
@@ -442,13 +443,13 @@ Behavioral foundation: operational activities, tasks, system actions, and intera
 
 
 ```sysml
-action def MemoAction specializes MemoElement
+abstract action def MemoAction specializes MemoElement
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `action def` |
-| Abstract | No |
+| Abstract | Yes |
 | Specializes | [`MemoElement`](memo_common.md#memoelement) |
 
 
@@ -528,13 +529,13 @@ Boundary feature foundation for typed ports.
 
 
 ```sysml
-port def MemoPort specializes MemoElement
+abstract port def MemoPort specializes MemoElement
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `port def` |
-| Abstract | No |
+| Abstract | Yes |
 | Specializes | [`MemoElement`](memo_common.md#memoelement) |
 
 
@@ -637,7 +638,7 @@ abstract interface def Interface specializes MemoInterface, Interfaces::Interfac
 
 ## MemoItem
 
-Single item foundation. Standards, hazards, stored software data, and message payloads are all item-native concepts. Whether an item is exchanged is expressed by its use in a port or flow, not by a second ontology root.
+Single item foundation. Standards, hazards, stored software data, and message payloads are all item-native concepts. Whether an item is exchanged is expressed by its use in a port or flow, not by a second ontology root.…
 
 
 
@@ -657,10 +658,6 @@ abstract item def MemoItem specializes MemoElement
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `semantics` | attribute | `String` | `1` | — | [`MemoItem`](memo_common.md#memoitem) |
-| `unit` | attribute | `String` | `1` | — | [`MemoItem`](memo_common.md#memoitem) |
-| `encoding` | attribute | `String` | `1` | — | [`MemoItem`](memo_common.md#memoitem) |
-| `timestampRequired` | attribute | `Boolean` | `1` | — | [`MemoItem`](memo_common.md#memoitem) |
 | `codes` | attribute | [`TerminologyCode`](../terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](memo_common.md#memoitem) |
 
 ### Inherited MEMO features
@@ -691,6 +688,11 @@ abstract use case def MemoUseCase specializes MemoElement
 
 
 
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `codes` | attribute | [`TerminologyCode`](../terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoUseCase`](memo_common.md#memousecase) |
 
 ### Inherited MEMO features
 
@@ -872,13 +874,42 @@ Memo verification case definition specializing `MemoElement`.
 
 
 ```sysml
-verification def MemoVerificationCase specializes MemoElement
+abstract verification def MemoVerificationCase specializes MemoElement
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `verification def` |
-| Abstract | No |
+| Abstract | Yes |
+| Specializes | [`MemoElement`](memo_common.md#memoelement) |
+
+
+
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](memo_common.md#memoelement) |
+
+
+
+## MemoAnalysisCase
+
+Memo analysis case definition specializing `MemoElement`.
+
+
+
+```sysml
+abstract analysis def MemoAnalysisCase specializes MemoElement
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `analysis def` |
+| Abstract | Yes |
 | Specializes | [`MemoElement`](memo_common.md#memoelement) |
 
 
@@ -1047,7 +1078,7 @@ Public namespace: `memo::core::common`. Declared packages: `memo_core_common`.
     // resource: what an hour of its capacity costs (staff pay, or an instrument's purchase,
     // service and practical capacity) and what one use costs (a consumable). The activity
     // that uses the resource supplies the time. Both are money in the project's one currency
-    // (memo_core_stdlib_money) and, by the principle that level 1 carries no numbers, are set
+    // (memo_core_stdlib_money) and, because a cost belongs to one variant, are set
     // per variant on level 2.
     //
     // What remains on a base is domain semantics — `status`, and whatever that
@@ -1218,7 +1249,7 @@ Public namespace: `memo::core::common`. Declared packages: `memo_core_common`.
 
         // Behavioral foundation: operational activities, tasks, system actions,
         // and interaction steps specialize MemoAction.
-        action def MemoAction specializes MemoElement {
+        abstract action def MemoAction specializes MemoElement {
             @MemoIdentity { :>> label = "Action"; }
         }
 
@@ -1253,7 +1284,7 @@ Public namespace: `memo::core::common`. Declared packages: `memo_core_common`.
         }
 
         // Boundary feature foundation for typed ports.
-        port def MemoPort specializes MemoElement {
+        abstract port def MemoPort specializes MemoElement {
             @MemoIdentity { :>> label = "Port"; }
             @MemoDirectionWords { :>> inWord = "receives"; :>> outWord = "sends"; :>> inoutWord = "exchanges"; }
         }
@@ -1292,27 +1323,20 @@ Public namespace: `memo::core::common`. Declared packages: `memo_core_common`.
         // Single item foundation. Standards, hazards, stored software data, and
         // message payloads are all item-native concepts. Whether an item is
         // exchanged is expressed by its use in a port or flow, not by a second
-        // ontology root.
+        // ontology root. Data-carrying attributes (`semantics`, `unit`, `encoding`,
+        // `timestampRequired`) live on data-bearing item kinds (`DataItem`,
+        // `InterfaceItem`, `LogicalExchangeItem`), not on non-data items such as
+        // hazards.
         abstract item def MemoItem specializes MemoElement {
             @MemoIdentity { :>> label = "Item"; }
-            // What the item CARRIES, as distinct from what it is called. Removed
-            // by `595bfac` while modelling native wrappers; nothing replaced them,
-            // and every exchange item in the examples went on setting them. A
-            // measured value without its unit, its range, or its terminology code
-            // is not a regulated data item — an IVD result is "5.5 mg/dL, LOINC
-            // 2345-7", not "5.5".
-            attribute semantics : String;
-            // A range is not a field here: it is a constraint on the type of the attribute holding the value.
-            attribute unit : String;
-            attribute encoding : String;
-            attribute timestampRequired : Boolean;
             attribute codes : TerminologyCode[0..*];
         }
 
-        // Use-case foundation. The domain UseCase adds its goal and actor
+        // Use-case foundation. The domain UseCase adds its statement and actor
         // references; identity is `@MemoIdentity`, as everywhere else.
         abstract use case def MemoUseCase specializes MemoElement {
             @MemoIdentity { :>> label = "MEMO use case"; }
+            attribute codes : TerminologyCode[0..*];
         }
 
         // General constraint foundation. Executable consistency rules and
@@ -1341,7 +1365,7 @@ Public namespace: `memo::core::common`. Declared packages: `memo_core_common`.
             attribute acceptanceCriteria : String;
         }
 
-        // Top-level goal a system or operation exists to fulfil, with its success
+        // Top-level purpose a system or operation exists to fulfil, with its success
         // criteria and context. Domain layers specialize it; the medical-device
         // intended use (memo_architecture_operational_structure::IntendedUse) is a
         // MemoMission. It is a `requirement def` because a mission is the top
@@ -1359,15 +1383,22 @@ Public namespace: `memo::core::common`. Declared packages: `memo_core_common`.
         // (it checks requirements), and KerML forbids a behaviour from specializing
         // the part-based MemoPart — so, like MemoAction, it stands on its own and
         // takes its identity from `@MemoIdentity`.
-        verification def MemoVerificationCase specializes MemoElement {
+        abstract verification def MemoVerificationCase specializes MemoElement {
             @MemoIdentity { :>> label = "MEMO verification case"; }
+        }
+
+        // Analysis-case foundation (SysML v2 `analysis def`). Like `MemoVerificationCase`,
+        // an analysis case is a behaviour that computes engineering margins, budgets, or
+        // trade studies (`calc` + `objective`), so it specializes `MemoElement` directly.
+        abstract analysis def MemoAnalysisCase specializes MemoElement {
+            @MemoIdentity { :>> label = "MEMO analysis case"; }
         }
 
         // State foundation. SysML v2 states (state machines and their mode states)
         // are behaviours, so — like MemoAction and MemoVerificationCase — they
         // cannot specialize MemoPart and are annotated instead.
-        // Transitions stay part-based to keep their traceable safety
-        // attributes (id, sourceReference, priority, sameStepCritical).
+        // Transitions are native SysML `transition` statements annotated with
+        // `@TransitionRecord` metadata for safety attributes (priority, sameStepCritical).
         enum def StateKind { enum mode; enum logical; }
 
         state def MemoState specializes MemoElement {

@@ -10,6 +10,7 @@ package memo_examples_functional_logical_physical {
     part def FunctionalLogicalPhysicalSystem specializes memo_architecture_logical_structure::System {
         attribute :>> systemBoundaryDescription = "The device whose functional, logical and physical design this example separates: the system this example models, with the software and hardware that realize it.";
     }
+    part functionalLogicalPhysical : FunctionalLogicalPhysicalSystem;
     // Operational world: what the clinician does.
     action actOcclusionResponse : OperativeAction {
         @MemoIdentity { :>> providedId = "FLP-ACT-001"; :>> label = "Respond to line occlusion"; }

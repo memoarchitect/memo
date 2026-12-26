@@ -8,7 +8,7 @@ part jawAssembly : MechanicalPart {
     attribute :>> mechanicalFunction = "serrated needle grip";
     attribute :>> patientContact = true;
     attribute :>> contactNature = "intact tissue / surgical site, indirect";
-    attribute :>> contactDuration = "limited (<24 h)";
+    attribute :>> contactDuration = 24 [h];
 }
 
 part ratchetLock : MechanicalPart {

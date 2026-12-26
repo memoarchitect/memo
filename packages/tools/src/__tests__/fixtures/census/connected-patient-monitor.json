@@ -2,7 +2,7 @@
   "project": "connected-patient-monitor",
   "totals": {
     "files": 4,
-    "elements": 12,
+    "elements": 13,
     "definitions": 1,
     "relationships": 5,
     "packages": 4,
@@ -11,9 +11,10 @@
   },
   "files": {
     "model/catalog/connected_patient_monitor.sysml": {
-      "elements": 10,
+      "elements": 11,
       "definitions": 1,
       "kinds": {
+        "ConnectedPatientMonitorSystem": 1,
         "LogicalComponent": 3,
         "LogicalExchangeItem": 1,
         "LogicalPort": 4,

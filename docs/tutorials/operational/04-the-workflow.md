@@ -4,7 +4,7 @@
 
 ## The idea
 
-A workflow is the analysis of one body of work toward the goal: where it starts
+A workflow is the analysis of one body of work toward the use case: where it starts
 and ends, in which context, with what equipment. It is IEC 62366-1's use
 specification scoped to one piece of work. Its paths, the scenarios, come in
 the next two lessons.
@@ -18,6 +18,8 @@ After the step definitions:
 ```sysml
 part wfSpotCheck : ClinicalWorkflow {
     @MemoIdentity { :>> providedId = "WF-1"; :>> label = "Spot-check oxygenation"; }
+    attribute :>> preCondition = "patient at rest, probe at hand";
+    attribute :>> postCondition = "saturation recorded";
     ref :>> useContext = generalWard;
 }
 connection : RealizesUseCase connect wfSpotCheck to ucCheckOxygenation;
@@ -31,7 +33,7 @@ part wfSpotCheck : ClinicalWorkflow {
 ```
 
 - **Notation.** A part usage.
-- **What it says.** There is a clinical workflow, the spot check. It has no pre- or postcondition: each of its scenarios says where its own path starts and ends (lesson 5).
+- **What it says.** There is a clinical workflow, the spot check.
 - **Why.** `ClinicalWorkflow` is the level-1 workflow, and it must realize a level-1 use case (CR-ONT-103 reports a clinical workflow that realizes an operational use case). A part because its scenarios are alternatives, as the idea above explains.
 
 ```sysml
@@ -40,6 +42,15 @@ part wfSpotCheck : ClinicalWorkflow {
 
 - [Identity notation](../hardware/00-reading-the-notation.md).
 - **What it says.** Its engineering id and the name people read.
+
+```sysml
+attribute :>> preCondition = "patient at rest, probe at hand";
+attribute :>> postCondition = "saturation recorded";
+```
+
+- **Notation.** Two text values.
+- **What it says.** What must hold before the work, and what holds after it.
+- **Why.** They are the workflow's, not a scenario's: every path through the work starts from the same place, so they are stated once. `trigger` (what starts the work) and `expectedResult` (what comes out of it) belong here too; this workflow leaves the trigger to its use case.
 
 ```sysml
 ref :>> useContext = generalWard;
@@ -59,10 +70,10 @@ connection : RealizesUseCase connect wfSpotCheck to ucCheckOxygenation;
 ```
 
 - **Notation.** A typed connection.
-- **What it says.** The spot-check workflow realizes the oxygenation goal.
-- **Why.** Workflow first, use case second. The link points from the workflow to the goal.
-Several workflows, such as spot checking and continuous monitoring, can realize one goal.
-The goal does not own them.
+- **What it says.** The spot-check workflow realizes the oxygenation use case.
+- **Why.** Workflow first, use case second. The link points from the workflow to the use case.
+Several workflows, such as spot checking and continuous monitoring, can realize one use case.
+The use case does not own them.
 
 ## Good to know
 
@@ -89,7 +100,7 @@ package pulse_oximeter_use {
     use case ucCheckOxygenation : ClinicalUseCase {
         @MemoIdentity { :>> providedId = "UC-1"; :>> label = "Check a patient's oxygenation"; }
         attribute :>> useCaseKind = UseCaseKind::care;
-        attribute :>> goalStatement = "Know whether the patient is adequately oxygenated.";
+        attribute :>> useCaseStatement = "Know whether the patient is adequately oxygenated.";
         attribute :>> trigger = "routine observation round, or the patient looks unwell";
         attribute :>> successOutcome = "a trustworthy saturation value is recorded";
         attribute :>> failureOutcome = "no reliable value, so the clinician escalates";
@@ -99,24 +110,26 @@ package pulse_oximeter_use {
     }
     connection : Motivates connect needTrustworthyReading to ucCheckOxygenation;
 
-    action def AttachProbe specializes OperativeAction {
+    action def AttachProbe specializes ClinicalStep {
         @MemoIdentity { :>> label = "Attach the probe"; }
         doc /* Place the probe on a finger with good perfusion. */
     }
-    action def ReadSaturation specializes OperativeAction {
+    action def ReadSaturation specializes ClinicalStep {
         @MemoIdentity { :>> label = "Read the saturation"; }
         doc /* Wait for a stable value and read it. */
     }
-    action def RecordReading specializes OperativeAction {
+    action def RecordReading specializes ClinicalStep {
         @MemoIdentity { :>> label = "Record the reading"; }
     }
-    action def RepositionProbe specializes OperativeAction {
+    action def RepositionProbe specializes ClinicalStep {
         @MemoIdentity { :>> label = "Reposition the probe"; }
         doc /* Move the probe to another finger, warm the hand if it is cold. */
     }
 
     part wfSpotCheck : ClinicalWorkflow {
         @MemoIdentity { :>> providedId = "WF-1"; :>> label = "Spot-check oxygenation"; }
+        attribute :>> preCondition = "patient at rest, probe at hand";
+        attribute :>> postCondition = "saturation recorded";
         ref :>> useContext = generalWard;
     }
     connection : RealizesUseCase connect wfSpotCheck to ucCheckOxygenation;

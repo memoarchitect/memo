@@ -11,7 +11,7 @@ package memo_assurance_requirements {
     // What a requirement is about: the system, the software, the hardware, or
     // the instructions for use. One axis, and the members are its values.
     //
-    // The design-control ROLE — input versus output, 21 CFR 820.30(c)/(d) and
+    // The design-control ROLE — input versus output,
     // ISO 13485 §7.3.3/§7.3.4 — is a different axis and is not here: multiplied
     // into the subject, a requirement could not say "software" without also
     // committing to a role. A role, if a project needs one, is its own
@@ -22,12 +22,25 @@ package memo_assurance_requirements {
     // module, and it is verified by reviewing the IFU rather than by testing a
     // build (EU MDR Annex I §23.4, ISO 20417, IEC 62366-1 §7.2).
     enum def RequirementTypeKind {
+        enum userNeed;
         enum system;
         enum software;
+        enum soup;
         enum hardware;
+        enum firmware;
+        enum security;
+        enum usability;
         enum ifu;
+        enum labeling;
+        enum regulatory;
     }
 
+    // Executable requirements (SysML v2 native):
+    // - Use `assume constraint { ... }` inside a Requirement to state the operating envelope
+    //   or precondition under which the requirement applies (if false, the requirement is
+    //   not applicable rather than failed).
+    // - Use `require constraint { ... }` to state the checkable quantitative predicate that
+    //   MEMO evaluates against bound model values alongside `satisfy` traceability.
     requirement def Requirement specializes MemoRequirement {
         @MemoIdentity { :>> label = "Requirement"; }
         attribute requirementType : RequirementTypeKind;

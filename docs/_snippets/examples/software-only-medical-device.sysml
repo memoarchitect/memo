@@ -53,10 +53,10 @@ part nodeCloud : ProcessingNode {
 dependency swGradingModule to soupInference;
 connection : DependsOnSoup connect component ::> swScreeningApp to soupItem ::> soupInference;
 #refinement dependency svcGrading to swGradingModule;
-allocation : BuildsInto allocate swGradingModule to duContainerImage;
-allocation : DeployedOn allocate cloudContainerRuntime to nodeCloud;
-allocation : DeployedOn allocate gradingContainer to cloudContainerRuntime;
-allocation : DeployedOn allocate svcGrading to gradingContainer;
+allocation : PackagedIn allocate swGradingModule to duContainerImage;
+allocation : RunsOn allocate cloudContainerRuntime to nodeCloud;
+allocation : RunsOn allocate gradingContainer to cloudContainerRuntime;
+allocation : RunsOn allocate svcGrading to gradingContainer;
 satisfy reqAuthoredSwGradingModule by swGradingModule;
 satisfy reqAuthoredSoupInference by soupInference;
 connection : DerivesFrom connect needAuthoredSafeOperation to reqAuthoredSwGradingModule;

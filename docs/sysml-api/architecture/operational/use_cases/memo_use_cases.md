@@ -44,7 +44,7 @@ enum def UseCaseKind
 
 ## UseCase
 
-The abstract base for a goal that a user or other participant wants to achieve.
+The abstract base for what a user or other participant wants to achieve.
 
 [How to use UseCase](../../../../ontology/operational.md#usecase)
 
@@ -64,7 +64,7 @@ abstract use case def UseCase :> MemoUseCase, UseCases::UseCase
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `goalStatement` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
+| `useCaseStatement` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
 | `trigger` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
 | `preCondition` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
 | `successOutcome` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
@@ -76,17 +76,18 @@ abstract use case def UseCase :> MemoUseCase, UseCases::UseCase
 
 ### Inherited MEMO features
 
-??? info "Show 1 inherited features"
+??? info "Show 2 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoUseCase`](../../../core/common/memo_common.md#memousecase) |
 
 
 
 ## ClinicalUseCase
 
-A clinical goal defined without choosing a device.
+A use case of the care team, described without choosing a device.
 
 [How to use ClinicalUseCase](../../../../ontology/operational.md#clinicalusecase)
 
@@ -105,12 +106,13 @@ use case def ClinicalUseCase :> UseCase
 
 ### Inherited MEMO features
 
-??? info "Show 10 inherited features"
+??? info "Show 11 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `goalStatement` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoUseCase`](../../../core/common/memo_common.md#memousecase) |
+    | `useCaseStatement` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
     | `trigger` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
     | `preCondition` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
     | `successOutcome` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
@@ -124,7 +126,7 @@ use case def ClinicalUseCase :> UseCase
 
 ## OperationalUseCase
 
-A goal pursued using a particular system, such as taking a reading with a monitor.
+A use case carried out with a particular system, such as taking a reading with a monitor.
 
 [How to use OperationalUseCase](../../../../ontology/operational.md#operationalusecase)
 
@@ -143,12 +145,13 @@ use case def OperationalUseCase :> UseCase
 
 ### Inherited MEMO features
 
-??? info "Show 10 inherited features"
+??? info "Show 11 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `goalStatement` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoUseCase`](../../../core/common/memo_common.md#memousecase) |
+    | `useCaseStatement` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
     | `trigger` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
     | `preCondition` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
     | `successOutcome` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
@@ -188,7 +191,7 @@ connection def Motivates :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 7 inherited features"
+??? info "Show 8 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -199,6 +202,7 @@ connection def Motivates :> MemoRelationship
     | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -246,16 +250,17 @@ Public namespace: `memo::architecture::operational::use_cases`. Declared package
 ??? code "architecture/operational/use_cases/memo_use_cases.sysml"
 
     ```sysml
-    // Use cases. A UseCase is a goal a person or organization wants to achieve with
-    // system support — there is no separate Goal class. Clinical, service,
+    // Use cases. A UseCase is what a person or organization wants to achieve with
+    // system support. Clinical, service,
     // manufacturing, and development use cases specialize the same base.
     //
     // A use case is at one of two levels, and the level is its own type (`ClinicalUseCase` or
     // `OperationalUseCase`), kept in agreement with its subject by CR-ONT-093.
     // Level 1 is clinical: the subject is an `OperationalEntity` (the care team, the setting), the
-    // use case names no product, and nothing on its workflow, scenarios or steps carries a number.
+    // use case names no product, and nothing under it carries a likelihood, a success probability or a
+    // cost.
     // Level 2 is a black box: the subject is a `System` or `SystemOfSystems`, one variant of a
-    // platform, and its procedure flow carries every number (time, cost, success, likelihood) for
+    // platform, and its procedure flow carries the planned numbers (time, cost, success, likelihood) for
     // that variant. A level-2 activity refines the level-1 step it carries out by upward
     // `#refinement`, so one level-1 use case is the shared baseline of every variant. Reusable
     // services of the system (dock, teleoperate) are level-2 use cases that a procedure flow
@@ -287,8 +292,8 @@ Public namespace: `memo::architecture::operational::use_cases`. Declared package
         // lifecycle status; identity comes from `@MemoIdentity`.
         abstract use case def UseCase :> MemoUseCase, UseCases::UseCase {
             @MemoIdentity { :>> label = "Use case"; }
-            // Text of this use case's goal; this is not a separate Goal element.
-            attribute goalStatement : String;
+            // What the use case achieves, in one sentence.
+            attribute useCaseStatement : String;
             attribute trigger : String;
             attribute preCondition : String;
             attribute successOutcome : String;
@@ -297,9 +302,10 @@ Public namespace: `memo::architecture::operational::use_cases`. Declared package
             // clinical / service / manufacturing / development
             attribute useCaseKind : UseCaseKind;
 
-            // The device or system under consideration supports the goal. Native
-            // `subject`, not `ref`: a use case needs an explicit subject before it
-            // can declare `actor` (the subject parameter comes first), and "the
+            // The device or system under consideration supports the use case. Native
+            // `subject`, not `ref`: SysIDE requires an explicit subject before
+            // declaring `actor` (the BNF `CaseBodyItem` allows either order, and
+            // stating `subject` explicitly is valid under every compiler), and "the
             // device/system under consideration" is exactly what a case's subject
             // means.
             subject supportingSystem : MemoPart[0..1];
@@ -310,8 +316,7 @@ Public namespace: `memo::architecture::operational::use_cases`. Declared package
         }
 
         // The two levels are types, declared and not derived. A clinical use case has an
-        // `OperationalEntity` (the care team, the setting) as its subject, names no product and carries
-        // no number; an operational use case has a `System` or `SystemOfSystems`, one variant of a platform.
+        // `OperationalEntity` (the care team, the setting) as its subject, names no product; an operational use case has a `System` or `SystemOfSystems`, one variant of a platform.
         // CR-ONT-093 keeps the declared type and the subject in agreement. `UseCase` is abstract: a
         // project states which level each use case is at.
         use case def ClinicalUseCase :> UseCase {

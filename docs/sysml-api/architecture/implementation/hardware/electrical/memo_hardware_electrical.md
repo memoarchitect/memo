@@ -7,14 +7,78 @@ Implementation · [Read the guide](../../../../../ontology/implementation.md)
 
 [Table notation](../../../../index.md#how-to-read-a-definition)
 
+- [`IsolationClassKind`](#isolationclasskind)
+- [`CableCategoryKind`](#cablecategorykind)
 - [`ElectricalComponent`](#electricalcomponent)
 - [`ElectronicComponent`](#electroniccomponent)
 - [`PowerSupply`](#powersupply)
 - [`Battery`](#battery)
 - [`Cable`](#cable)
+- [`ConnectorPin`](#connectorpin)
 - [`PhysicalConnectorPart`](#physicalconnectorpart)
 - [`NetworkMedium`](#networkmedium)
 - [`NetworkInterface`](#networkinterface)
+
+
+## IsolationClassKind
+
+Electrical insulation / means of protection class (IEC 60601-1).
+
+
+
+```sysml
+enum def IsolationClassKind
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `enum def` |
+| Abstract | No |
+| Specializes | — |
+
+### Allowed values
+
+- `none`
+- `functional`
+- `basic`
+- `supplementary`
+- `double`
+- `reinforced`
+- `mopp`
+- `moop`
+
+
+
+
+
+## CableCategoryKind
+
+Functional cable / harness category.
+
+
+
+```sysml
+enum def CableCategoryKind
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `enum def` |
+| Abstract | No |
+| Specializes | — |
+
+### Allowed values
+
+- `power`
+- `signal`
+- `data`
+- `coaxial`
+- `fiberOptic`
+- `hybrid`
+- `harness`
+
+
+
 
 
 ## ElectricalComponent
@@ -39,12 +103,13 @@ part def ElectricalComponent specializes PhysicalComponent
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `ratedVoltageV` | attribute | `String` | `1` | — | [`ElectricalComponent`](memo_hardware_electrical.md#electricalcomponent) |
-| `ratedCurrentA` | attribute | `String` | `1` | — | [`ElectricalComponent`](memo_hardware_electrical.md#electricalcomponent) |
+| `ratedVoltageV` | attribute | `ElectricPotentialDifferenceValue` | `0..1` | — | [`ElectricalComponent`](memo_hardware_electrical.md#electricalcomponent) |
+| `ratedCurrentA` | attribute | `ElectricCurrentValue` | `0..1` | — | [`ElectricalComponent`](memo_hardware_electrical.md#electricalcomponent) |
+| `isolationClass` | attribute | [`IsolationClassKind`](memo_hardware_electrical.md#isolationclasskind) | `0..1` | — | [`ElectricalComponent`](memo_hardware_electrical.md#electricalcomponent) |
 
 ### Inherited MEMO features
 
-??? info "Show 13 inherited features"
+??? info "Show 14 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -58,9 +123,10 @@ part def ElectricalComponent specializes PhysicalComponent
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `manufacturingProcess` | attribute | [`ManufacturingProcessKind`](../common/memo_hardware_common.md#manufacturingprocesskind) | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
-    | `contactDuration` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
 
 
 
@@ -90,7 +156,7 @@ part def ElectronicComponent specializes PhysicalComponent
 
 ### Inherited MEMO features
 
-??? info "Show 13 inherited features"
+??? info "Show 14 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -104,9 +170,10 @@ part def ElectronicComponent specializes PhysicalComponent
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `manufacturingProcess` | attribute | [`ManufacturingProcessKind`](../common/memo_hardware_common.md#manufacturingprocesskind) | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
-    | `contactDuration` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
 
 
 
@@ -137,7 +204,7 @@ part def PowerSupply specializes ElectricalComponent
 
 ### Inherited MEMO features
 
-??? info "Show 15 inherited features"
+??? info "Show 17 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -151,11 +218,13 @@ part def PowerSupply specializes ElectricalComponent
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `manufacturingProcess` | attribute | [`ManufacturingProcessKind`](../common/memo_hardware_common.md#manufacturingprocesskind) | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
-    | `contactDuration` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
-    | `ratedVoltageV` | attribute | `String` | `1` | — | [`ElectricalComponent`](memo_hardware_electrical.md#electricalcomponent) |
-    | `ratedCurrentA` | attribute | `String` | `1` | — | [`ElectricalComponent`](memo_hardware_electrical.md#electricalcomponent) |
+    | `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `ratedVoltageV` | attribute | `ElectricPotentialDifferenceValue` | `0..1` | — | [`ElectricalComponent`](memo_hardware_electrical.md#electricalcomponent) |
+    | `ratedCurrentA` | attribute | `ElectricCurrentValue` | `0..1` | — | [`ElectricalComponent`](memo_hardware_electrical.md#electricalcomponent) |
+    | `isolationClass` | attribute | [`IsolationClassKind`](memo_hardware_electrical.md#isolationclasskind) | `0..1` | — | [`ElectricalComponent`](memo_hardware_electrical.md#electricalcomponent) |
 
 
 
@@ -182,12 +251,12 @@ part def Battery specializes ElectricalComponent
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `chemistry` | attribute | `String` | `1` | — | [`Battery`](memo_hardware_electrical.md#battery) |
-| `capacity` | attribute | `String` | `1` | — | [`Battery`](memo_hardware_electrical.md#battery) |
+| `capacity` | attribute | `ElectricChargeValue` | `0..1` | — | [`Battery`](memo_hardware_electrical.md#battery) |
 | `rechargeable` | attribute | `Boolean` | `1` | — | [`Battery`](memo_hardware_electrical.md#battery) |
 
 ### Inherited MEMO features
 
-??? info "Show 15 inherited features"
+??? info "Show 17 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -201,11 +270,13 @@ part def Battery specializes ElectricalComponent
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `manufacturingProcess` | attribute | [`ManufacturingProcessKind`](../common/memo_hardware_common.md#manufacturingprocesskind) | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
-    | `contactDuration` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
-    | `ratedVoltageV` | attribute | `String` | `1` | — | [`ElectricalComponent`](memo_hardware_electrical.md#electricalcomponent) |
-    | `ratedCurrentA` | attribute | `String` | `1` | — | [`ElectricalComponent`](memo_hardware_electrical.md#electricalcomponent) |
+    | `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `ratedVoltageV` | attribute | `ElectricPotentialDifferenceValue` | `0..1` | — | [`ElectricalComponent`](memo_hardware_electrical.md#electricalcomponent) |
+    | `ratedCurrentA` | attribute | `ElectricCurrentValue` | `0..1` | — | [`ElectricalComponent`](memo_hardware_electrical.md#electricalcomponent) |
+    | `isolationClass` | attribute | [`IsolationClassKind`](memo_hardware_electrical.md#isolationclasskind) | `0..1` | — | [`ElectricalComponent`](memo_hardware_electrical.md#electricalcomponent) |
 
 
 
@@ -231,12 +302,13 @@ part def Cable specializes PhysicalComponent
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
+| `cableCategory` | attribute | [`CableCategoryKind`](memo_hardware_electrical.md#cablecategorykind) | `0..1` | — | [`Cable`](memo_hardware_electrical.md#cable) |
 | `conductorCount` | attribute | `String` | `1` | — | [`Cable`](memo_hardware_electrical.md#cable) |
 | `shielding` | attribute | `String` | `1` | — | [`Cable`](memo_hardware_electrical.md#cable) |
 
 ### Inherited MEMO features
 
-??? info "Show 13 inherited features"
+??? info "Show 14 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -250,9 +322,59 @@ part def Cable specializes PhysicalComponent
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `manufacturingProcess` | attribute | [`ManufacturingProcessKind`](../common/memo_hardware_common.md#manufacturingprocesskind) | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
-    | `contactDuration` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+
+
+
+## ConnectorPin
+
+A physical pin or contact within a connector part, carrying a pin number and signal name.
+
+[How to use ConnectorPin](../../../../../ontology/implementation.md#connectorpin)
+
+```sysml
+part def ConnectorPin specializes PhysicalComponent
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `pinNumber` | attribute | `String` | `1` | — | [`ConnectorPin`](memo_hardware_electrical.md#connectorpin) |
+| `signalName` | attribute | `String` | `1` | — | [`ConnectorPin`](memo_hardware_electrical.md#connectorpin) |
+| `pinRole` | attribute | `String` | `0..1` | — | [`ConnectorPin`](memo_hardware_electrical.md#connectorpin) |
+
+### Inherited MEMO features
+
+??? info "Show 14 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `manufacturingProcess` | attribute | [`ManufacturingProcessKind`](../common/memo_hardware_common.md#manufacturingprocesskind) | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
 
 
 
@@ -280,10 +402,11 @@ part def PhysicalConnectorPart specializes PhysicalComponent
 | --- | --- | --- | --- | --- | --- |
 | `connectorStandard` | attribute | `String` | `1` | — | [`PhysicalConnectorPart`](memo_hardware_electrical.md#physicalconnectorpart) |
 | `matingCycles` | attribute | `String` | `1` | — | [`PhysicalConnectorPart`](memo_hardware_electrical.md#physicalconnectorpart) |
+| `pins` | part | [`ConnectorPin`](memo_hardware_electrical.md#connectorpin) | `0..*` | — | [`PhysicalConnectorPart`](memo_hardware_electrical.md#physicalconnectorpart) |
 
 ### Inherited MEMO features
 
-??? info "Show 13 inherited features"
+??? info "Show 14 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -297,9 +420,10 @@ part def PhysicalConnectorPart specializes PhysicalComponent
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `manufacturingProcess` | attribute | [`ManufacturingProcessKind`](../common/memo_hardware_common.md#manufacturingprocesskind) | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
-    | `contactDuration` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
 
 
 
@@ -330,7 +454,7 @@ part def NetworkMedium specializes PhysicalComponent, AADL::Bus
 
 ### Inherited MEMO features
 
-??? info "Show 13 inherited features"
+??? info "Show 14 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -344,9 +468,10 @@ part def NetworkMedium specializes PhysicalComponent, AADL::Bus
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `manufacturingProcess` | attribute | [`ManufacturingProcessKind`](../common/memo_hardware_common.md#manufacturingprocesskind) | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
-    | `contactDuration` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
 
 
 
@@ -378,7 +503,7 @@ part def NetworkInterface specializes PhysicalComponent, AADL::Device
 
 ### Inherited MEMO features
 
-??? info "Show 13 inherited features"
+??? info "Show 14 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -392,9 +517,10 @@ part def NetworkInterface specializes PhysicalComponent, AADL::Device
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `manufacturingProcess` | attribute | [`ManufacturingProcessKind`](../common/memo_hardware_common.md#manufacturingprocesskind) | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
     | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
-    | `contactDuration` | attribute | `String` | `1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
+    | `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](../common/memo_hardware_common.md#physicalcomponent) |
 
 
 
@@ -408,6 +534,7 @@ Public namespace: `memo::architecture::implementation::hardware::electrical`. De
 
     | Visibility | Target |
     | --- | --- |
+    | private | `memo_core_stdlib_quantities::*` |
     | private | `ScalarValues::*` |
     | private | `memo_core_common::MemoIdentity` |
     | private | `memo_architecture_implementation_hardware_common::*` |
@@ -419,14 +546,39 @@ Public namespace: `memo::architecture::implementation::hardware::electrical`. De
     // parts, plus cabling and connectivity media, specialize the physical roots in
     // memo_architecture_implementation_hardware_common.
     package memo_architecture_implementation_hardware_electrical {
+        private import memo_core_stdlib_quantities::*;
         private import ScalarValues::*;
         private import memo_core_common::MemoIdentity;
         private import memo_architecture_implementation_hardware_common::*;
 
+        // Electrical insulation / means of protection class (IEC 60601-1).
+        enum def IsolationClassKind {
+            enum none;
+            enum functional;
+            enum basic;
+            enum supplementary;
+            enum double;
+            enum reinforced;
+            enum mopp;
+            enum moop;
+        }
+
+        // Functional cable / harness category.
+        enum def CableCategoryKind {
+            enum power;
+            enum signal;
+            enum data;
+            enum coaxial;
+            enum fiberOptic;
+            enum hybrid;
+            enum harness;
+        }
+
         part def ElectricalComponent specializes PhysicalComponent {
             @MemoIdentity { :>> label = "Electrical component"; }
-            attribute ratedVoltageV : String;
-            attribute ratedCurrentA : String;
+            attribute ratedVoltageV : ElectricPotentialDifferenceValue[0..1];
+            attribute ratedCurrentA : ElectricCurrentValue[0..1];
+            attribute isolationClass : IsolationClassKind[0..1];
         }
         part def ElectronicComponent specializes PhysicalComponent {
             @MemoIdentity { :>> label = "Electronic component"; }
@@ -440,18 +592,26 @@ Public namespace: `memo::architecture::implementation::hardware::electrical`. De
         part def Battery specializes ElectricalComponent {
             @MemoIdentity { :>> label = "Battery"; }
             attribute chemistry : String;
-            attribute capacity : String;
+            attribute capacity : ElectricChargeValue[0..1];
             attribute rechargeable : Boolean;
         }
         part def Cable specializes PhysicalComponent {
             @MemoIdentity { :>> label = "Cable"; }
+            attribute cableCategory : CableCategoryKind[0..1];
             attribute conductorCount : String;
             attribute shielding : String;
+        }
+        part def ConnectorPin specializes PhysicalComponent {
+            @MemoIdentity { :>> label = "Connector pin"; }
+            attribute pinNumber : String;
+            attribute signalName : String;
+            attribute pinRole : String[0..1];
         }
         part def PhysicalConnectorPart specializes PhysicalComponent {
             @MemoIdentity { :>> label = "Physical connector part"; }
             attribute connectorStandard : String;
             attribute matingCycles : String;
+            part pins : ConnectorPin[0..*];
         }
         part def NetworkMedium specializes PhysicalComponent, AADL::Bus {
             @MemoIdentity { :>> label = "Network medium"; }

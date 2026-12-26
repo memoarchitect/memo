@@ -26,6 +26,10 @@ package memo_architecture_implementation_software_interfaces {
     item def InterfaceItem specializes MemoItem {
         @MemoIdentity { :>> label = "Interface item"; }
         attribute itemKind : InterfaceItemKind;
+        attribute semantics : String;
+        attribute unit : String;
+        attribute encoding : String;
+        attribute timestampRequired : Boolean;
         attribute confidentialityClass : String;
         attribute integrityClass : String;
         attribute availabilityClass : String;

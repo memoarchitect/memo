@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 324" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The monitoring system owns the alarm subsystem. Its recordsOut port connects to recordsIn on the external records system.</title>
+<rect width="800" height="324" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">The monitoring system and its external interface</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">clinic</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="82" width="334" height="216" rx="8" fill="#eaf2fc" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="47" y="115" font-size="21" fill="#205ba7" font-weight="700" text-anchor="start">monitoring</text>
+<text x="47" y="141" font-size="17" fill="#203d56" font-weight="400" text-anchor="start">MonitoringSystem · internal</text>
+<rect x="46" y="163" width="170" height="107" rx="8" fill="#fff" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="131" y="198" font-size="18" fill="#205ba7" font-weight="600" text-anchor="middle">alarms</text>
+<text x="131" y="224" font-size="16" fill="#203d56" font-weight="400" text-anchor="middle">AlarmSubsystem</text>
+<text x="131" y="252" font-size="16" fill="#506a80" font-weight="400" text-anchor="middle">alarmFeed</text>
+<rect x="124" y="263" width="14" height="14" rx="1" fill="#fff" stroke="#205ba7" stroke-width="1.4"/>
+<rect x="567" y="82" width="207" height="216" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="586" y="115" font-size="21" fill="#123451" font-weight="700" text-anchor="start">records</text>
+<text x="586" y="141" font-size="17" fill="#203d56" font-weight="400" text-anchor="start">HospitalRecords</text>
+<text x="586" y="164" font-size="16" fill="#506a80" font-weight="400" text-anchor="start">external</text>
+<path d="M360 216H567" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="353" y="209" width="14" height="14" rx="1" fill="#fff" stroke="#123451" stroke-width="1.4"/>
+<rect x="560" y="209" width="14" height="14" rx="1" fill="#fff" stroke="#123451" stroke-width="1.4"/>
+<text x="463" y="185" font-size="16" fill="#123451" font-weight="600" text-anchor="middle">monitoringToRecords</text>
+<text x="463" y="204" font-size="15" fill="#506a80" font-weight="400" text-anchor="middle">LogicalInterface</text>
+<text x="344" y="222" font-size="17" fill="#205ba7" font-weight="600" text-anchor="end">recordsOut</text>
+<text x="584" y="222" font-size="17" fill="#123451" font-weight="600" text-anchor="start">recordsIn</text>
+</svg>

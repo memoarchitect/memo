@@ -27,6 +27,7 @@ package memo {
     public import memo_architecture_functional_functions::*;
     public import memo_architecture_logical_structure::*;
     public import memo_architecture_functional_behavior::*;
+    public import memo_architecture_logical_behavior::*;
     public import memo_architecture_implementation_software_structure::*;
     public import memo_architecture_implementation_software_runtime::*;
     public import memo_architecture_implementation_software_interfaces::*;
@@ -81,20 +82,28 @@ package memo {
 
     public import memo_artifacts_definitions::*;
     public import memo_artifacts_core::*;
+    public import memo_artifacts_glossary::*;
     public import memo_artifacts_configuration_management::*;
     public import memo_artifacts_documents_risk_management::*;
     public import memo_artifacts_standards_traceability::*;
+    public import memo_artifacts_standards_cfr_21_801::*;
     public import memo_artifacts_standards_cfr_21_820::*;
-    public import memo_artifacts_standards_fda_cybersecurity_2023::*;
+    public import memo_artifacts_standards_eu_2017_745::*;
+    public import memo_artifacts_standards_fda_cybersecurity::*;
     public import memo_artifacts_standards_iec_60601_1::*;
     public import memo_artifacts_standards_iec_60601_1_2::*;
     public import memo_artifacts_standards_iec_60812::*;
+    public import memo_artifacts_standards_iec_61025::*;
     public import memo_artifacts_standards_iec_62304::*;
     public import memo_artifacts_standards_iec_62366_1::*;
     public import memo_artifacts_standards_iec_81001_5_1::*;
+    public import memo_artifacts_standards_iec_tr_80002_1::*;
     public import memo_artifacts_standards_iso_13485::*;
+    public import memo_artifacts_standards_iso_14155::*;
     public import memo_artifacts_standards_iso_14971::*;
     public import memo_artifacts_standards_iso_iec_ieee_42010::*;
+    public import memo_artifacts_standards_iso_tr_20416::*;
+    public import memo_artifacts_standards_iso_tr_24971::*;
 
     public import memo_methodology_core::*;
     public import memo_methodology_rules::*;
@@ -274,6 +283,7 @@ package memo_namespace_architecture {
 package memo_namespace_artifacts {
     alias definitions for memo_namespace_artifacts_definitions;
     alias core for memo_namespace_artifacts_core;
+    alias glossary for memo_namespace_artifacts_glossary;
     alias configuration_management for memo_namespace_artifacts_configuration_management;
     alias documents for memo_namespace_artifacts_documents;
     alias standards for memo_namespace_artifacts_standards;
@@ -342,6 +352,7 @@ package memo_namespace_assurance_verification_validation {
 
 package memo_namespace_architecture_behavior {
     public import memo_architecture_functional_behavior::*;
+    public import memo_architecture_logical_behavior::*;
 }
 
 package memo_namespace_architecture_constraints {
@@ -396,6 +407,10 @@ package memo_namespace_artifacts_core {
     public import memo_artifacts_core::*;
 }
 
+package memo_namespace_artifacts_glossary {
+    public import memo_artifacts_glossary::*;
+}
+
 package memo_namespace_artifacts_configuration_management {
     public import memo_artifacts_configuration_management::*;
 }
@@ -412,17 +427,24 @@ package memo_namespace_artifacts_standards {
     public import memo_artifacts_standards_traceability::*;
     // The library itself: one package per standard, concrete clause instances.
     // Adding a standard is one file next to these and no change anywhere else.
+    public import memo_artifacts_standards_cfr_21_801::*;
     public import memo_artifacts_standards_cfr_21_820::*;
-    public import memo_artifacts_standards_fda_cybersecurity_2023::*;
+    public import memo_artifacts_standards_eu_2017_745::*;
+    public import memo_artifacts_standards_fda_cybersecurity::*;
     public import memo_artifacts_standards_iec_60601_1::*;
     public import memo_artifacts_standards_iec_60601_1_2::*;
     public import memo_artifacts_standards_iec_60812::*;
+    public import memo_artifacts_standards_iec_61025::*;
     public import memo_artifacts_standards_iec_62304::*;
     public import memo_artifacts_standards_iec_62366_1::*;
     public import memo_artifacts_standards_iec_81001_5_1::*;
+    public import memo_artifacts_standards_iec_tr_80002_1::*;
     public import memo_artifacts_standards_iso_13485::*;
+    public import memo_artifacts_standards_iso_14155::*;
     public import memo_artifacts_standards_iso_14971::*;
     public import memo_artifacts_standards_iso_iec_ieee_42010::*;
+    public import memo_artifacts_standards_iso_tr_20416::*;
+    public import memo_artifacts_standards_iso_tr_24971::*;
 }
 
 package memo_namespace_assurance_verification_validation_clinical_evaluation {

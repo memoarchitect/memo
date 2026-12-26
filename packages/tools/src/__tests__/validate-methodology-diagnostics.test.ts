@@ -70,6 +70,17 @@ describe.runIf(examplesPresent)('a selection that names a package nothing declar
             expect(misspelled.status).toBe(1);
         });
     }, 120_000);
+
+    it('warns when a project file declares a package not imported by the entrypoint', () => {
+        withCopy('temperature-alarm', root => {
+            writeFileSync(
+                join(root, 'model/catalog/unimported_extra.sysml'),
+                'package unimported_extra_pkg {\n    private import memo::*;\n    part stray : LogicalComponent;\n}\n',
+            );
+            const res = validate(root);
+            expect(res.stdout).toContain('Package "unimported_extra_pkg" is not imported by the entrypoint');
+        });
+    }, 120_000);
 });
 
 // A methodology that narrows via public imports selects the packages of its

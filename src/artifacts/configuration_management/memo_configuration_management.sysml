@@ -5,6 +5,7 @@ package memo_artifacts_configuration_management {
 
     private import memo_core_common::*;
     private import memo_core_enumerations::*;
+    private import memo_artifacts_core::*;
 
     part def ChangeRequest :> MemoPart {
         @MemoIdentity { :>> label = "Change request"; }
@@ -95,7 +96,11 @@ package memo_artifacts_configuration_management {
     //
     // The design history of relPumpD is then every document in the design history of PumpSystem, each at the
     // revision relPumpD contains.
-    part def DocumentDefinition :> MemoPart {
+    // Canonical configuration-managed document authority: DocumentDefinition + DocumentRevision
+    // hold the document list of a release (`#InDesignHistoryOf`, `#ReleaseOf`, `#Contains`).
+    // Specializes MemoArtifact (which specializes MemoPart) so `TracesToDocument` and clause
+    // claims can point directly at a DocumentDefinition without duplicating ControlledArtifact.
+    part def DocumentDefinition :> MemoArtifact {
         @MemoIdentity { :>> label = "Document definition"; }
         // The number the document is controlled under, in whichever system controls it.
         attribute documentNumber : String[0..1];
@@ -123,6 +128,10 @@ package memo_artifacts_configuration_management {
     metadata def ReleaseOf :> MemoTypedDependency {
         doc /* `#ReleaseOf dependency from <record> to <item definition>;` The record is a release of this item. One record, one item. A SOUP item is a part, because the requirements and failure modes it carries cannot end at a definition, so a record of a SOUP version names that part. */
         @MemoIdentity { :>> label = "Release of"; }
+    }
+    metadata def CallsVersion :> MemoTypedDependency {
+        doc /* `#CallsVersion dependency from <API call> to <SOUP version>, <SOUP version>;` The call uses the API of these versions of a SOUP item. */
+        @MemoIdentity { :>> label = "Calls version"; }
     }
     metadata def Contains :> MemoTypedDependency {
         doc /* `#Contains dependency from <record> to <record>, <record>;` The release pins these releases: a system of systems version its systems, a system release its components, SOUP versions and document revisions. */
@@ -178,6 +187,10 @@ package memo_artifacts_configuration_management {
     metadata def Covers :> MemoTypedDependency {
         doc /* `#Covers dependency from <device>, to <record>, <record>;` The approval covers these system releases. */
         @MemoIdentity { :>> label = "Covers"; }
+    }
+    metadata def ApprovalOf :> MemoTypedDependency {
+        doc /* `#ApprovalOf dependency from <device> to <system>;` The regulated device is the approval for this system (or system of systems), before or alongside any release records it covers. */
+        @MemoIdentity { :>> label = "Approval of"; }
     }
     metadata def IntendedUseOf :> MemoTypedDependency {
         doc /* `#IntendedUseOf dependency from <intended use> to <device>;` The intended use (a requirement) states what this device is for. */

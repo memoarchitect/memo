@@ -26,6 +26,7 @@ Core · [Read the guide](../../../reference/areas/core.md)
 - [`ComplexityKind`](#complexitykind)
 - [`LifecycleStateKind`](#lifecyclestatekind)
 - [`TestLevelKind`](#testlevelkind)
+- [`TestCategoryKind`](#testcategorykind)
 - [`TestEnvironmentKind`](#testenvironmentkind)
 - [`MemoVerificationMethodKind`](#memoverificationmethodkind)
 - [`RegulatoryRegimeKind`](#regulatoryregimekind)
@@ -60,6 +61,7 @@ Core · [Read the guide](../../../reference/areas/core.md)
 - [`AssetKind`](#assetkind)
 - [`SecurityNeedKind`](#securityneedkind)
 - [`ViewOutputKind`](#viewoutputkind)
+- [`NestedStructureKind`](#nestedstructurekind)
 - [`MemoDiagramKind`](#memodiagramkind)
 - [`PresentationKind`](#presentationkind)
 - [`DeploymentKind`](#deploymentkind)
@@ -623,6 +625,42 @@ enum def TestLevelKind
 - `subassembly`
 - `system`
 - `systemWithAccessories`
+
+
+
+
+
+## TestCategoryKind
+
+Controlled values for test category: `software`, `hardware`, `firmware`, `system`, `systemOfSystems`, `mechanical`, `electrical`, `cybersecurity`, `usability`, `performance`, `reliability`, `regulatoryCompliance`, `other`.
+
+
+
+```sysml
+enum def TestCategoryKind
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `enum def` |
+| Abstract | No |
+| Specializes | — |
+
+### Allowed values
+
+- `software`
+- `hardware`
+- `firmware`
+- `system`
+- `systemOfSystems`
+- `mechanical`
+- `electrical`
+- `cybersecurity`
+- `usability`
+- `performance`
+- `reliability`
+- `regulatoryCompliance`
+- `other`
 
 
 
@@ -1471,7 +1509,7 @@ enum def MethodAxisKind
 
 ## ThreatCategoryKind
 
-Controlled values for threat category: `spoofing`, `tampering`, `repudiation`, `informationDisclosure`, `denialOfService`, `elevationOfPrivilege`, `privacyLoss`, `supplyChain`.
+The first six are STRIDE. `privacyLoss` and `supplyChain` are MEMO's own.
 
 
 
@@ -1621,6 +1659,32 @@ enum def ViewOutputKind
 
 
 
+## NestedStructureKind
+
+Which parts a nested system view keeps, with the parts that lead down to them. A view that states none keeps all three.
+
+
+
+```sysml
+enum def NestedStructureKind
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `enum def` |
+| Abstract | No |
+| Specializes | — |
+
+### Allowed values
+
+- `logical`
+- `hardware`
+- `software`
+
+
+
+
+
 ## MemoDiagramKind
 
 The drawing family is independent of the standard SysML view kind.
@@ -1653,7 +1717,7 @@ enum def MemoDiagramKind
 
 ## PresentationKind
 
-Controlled values for presentation: `blockDiagram`, `contextDiagram`, `internalDiagram`, `activityDiagram`, `stateDiagram`, `sequenceDiagram`, `riskTable`, `traceMatrix`, `narrativeSection`, `screenLayout`, `custom`.
+Controlled values for presentation: `blockDiagram`, `contextDiagram`, `internalDiagram`, `activityDiagram`, `stateDiagram`, `behaviorTree`, `sequenceDiagram`, `riskTable`, `traceMatrix`, `narrativeSection`, `screenLayout`, `custom`.
 
 
 
@@ -1674,6 +1738,7 @@ enum def PresentationKind
 - `internalDiagram`
 - `activityDiagram`
 - `stateDiagram`
+- `behaviorTree`
 - `sequenceDiagram`
 - `riskTable`
 - `traceMatrix`
@@ -2689,6 +2754,21 @@ Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enum
             enum system;
             enum systemWithAccessories;
         }
+        enum def TestCategoryKind {
+            enum software;
+            enum hardware;
+            enum firmware;
+            enum system;
+            enum systemOfSystems;
+            enum mechanical;
+            enum electrical;
+            enum cybersecurity;
+            enum usability;
+            enum performance;
+            enum reliability;
+            enum regulatoryCompliance;
+            enum other;
+        }
         enum def TestEnvironmentKind {
             enum bench;
             enum inSilico;
@@ -2978,6 +3058,7 @@ Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enum
             enum architecture;
             enum assurance;
         }
+        // The first six are STRIDE. `privacyLoss` and `supplyChain` are MEMO's own.
         enum def ThreatCategoryKind {
             enum spoofing;
             enum tampering;
@@ -3028,6 +3109,17 @@ Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enum
             enum documentSection;
             enum dashboard;
         }
+        // Which parts a nested system view keeps, with the parts that lead down to
+        // them. A view that states none keeps all three.
+        enum def NestedStructureKind {
+            // `LogicalComponent` and its specializations.
+            enum logical;
+            // `PhysicalElement` and its specializations.
+            enum hardware;
+            // `SoftwareElement` and its specializations.
+            enum software;
+        }
+
         // The drawing family is independent of the standard SysML view kind.
         enum def MemoDiagramKind {
             enum 'context';
@@ -3045,6 +3137,7 @@ Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enum
             enum internalDiagram;
             enum activityDiagram;
             enum stateDiagram;
+            enum behaviorTree;
             enum sequenceDiagram;
             enum riskTable;
             enum traceMatrix;

@@ -2,7 +2,7 @@
 
 This tutorial builds a model of a bedside alarm that detects a high temperature and alerts a clinician. It starts with the clinical need, adds the required behavior and design, and defines a verification case for the alarm. The temperatures and timing values are illustrative design values for this example.
 
-Use the [first-model setup](first-model-setup.md) to create the directory, install the pinned library and configure library resolution before starting. The tutorial is checked with the published 0.24.0 library and the 0.26.0 development source.
+Use the [first-model setup](first-model-setup.md) to create the directory, install the pinned library and configure library resolution before starting. The tutorial is checked against MEMO 1.0.0.
 
 Create `temperature_alarm.sysml`. Start with section 1, then add each subsequent snippet above the package's final `}`. The complete file appears at the end. Compile the completed file to check its declarations and references.
 
@@ -76,16 +76,16 @@ Add this snippet above the closing `}`.
 ```sysml
     use case keepTemperatureSafe : ClinicalUseCase {
         attribute :>> useCaseKind = UseCaseKind::care;
-        attribute :>> goalStatement = "Keep the monitored patient's temperature within a safe range.";
+        attribute :>> useCaseStatement = "Keep the monitored patient's temperature within a safe range.";
         subject supportingSystem;
         actor clinicianActor = clinician;
     }
     connection : Motivates connect maintainSafePatientTemperature to keepTemperatureSafe;
 
-    action monitorTemperatureStatus : OperativeAction;
-    action respondToTemperatureAlert : OperativeAction;
+    action monitorTemperatureStatus : ClinicalStep;
+    action respondToTemperatureAlert : ClinicalStep;
     part temperatureCare : ClinicalWorkflow {
-        action highTemperatureScenario : OperativeScenario {
+        action highTemperatureScenario : ClinicalScenario {
             attribute :>> scenarioKind = ScenarioKind::nominal;
             attribute :>> pathSummary = "The clinician observes status and responds to a high-temperature alert.";
             perform monitorTemperatureStatus;
@@ -96,7 +96,7 @@ Add this snippet above the closing `}`.
     connection : RealizesUseCase connect temperatureCare to keepTemperatureSafe;
 ```
 
-The use case identifies the clinician's goal and names the clinician as its actor. The workflow groups the work supporting that goal. Its scenario orders two clinical actions: observe the temperature and respond to the alert. `RealizesUseCase` links the workflow to the use case, while `Motivates` identifies the need that led to the goal.
+The use case states what the clinician wants to achieve and names the clinician as its actor. The workflow groups the work supporting that use case. Its scenario orders two clinical actions: observe the temperature and respond to the alert. `RealizesUseCase` links the workflow to the use case, while `Motivates` identifies the need that led to the use case.
 
 ## 3. Functions
 
@@ -242,16 +242,16 @@ package temperature_alarm {
 
     use case keepTemperatureSafe : ClinicalUseCase {
         attribute :>> useCaseKind = UseCaseKind::care;
-        attribute :>> goalStatement = "Keep the monitored patient's temperature within a safe range.";
+        attribute :>> useCaseStatement = "Keep the monitored patient's temperature within a safe range.";
         subject supportingSystem;
         actor clinicianActor = clinician;
     }
     connection : Motivates connect maintainSafePatientTemperature to keepTemperatureSafe;
 
-    action monitorTemperatureStatus : OperativeAction;
-    action respondToTemperatureAlert : OperativeAction;
+    action monitorTemperatureStatus : ClinicalStep;
+    action respondToTemperatureAlert : ClinicalStep;
     part temperatureCare : ClinicalWorkflow {
-        action highTemperatureScenario : OperativeScenario {
+        action highTemperatureScenario : ClinicalScenario {
             attribute :>> scenarioKind = ScenarioKind::nominal;
             attribute :>> pathSummary = "The clinician observes status and responds to a high-temperature alert.";
             perform monitorTemperatureStatus;
@@ -347,7 +347,7 @@ package temperature_alarm {
 }
 ```
 
-A clean compiler result checks SysML syntax, types and references. It does not mean that the device has passed verification or that every methodology rule has been satisfied. For rule-checking procedures, use the [MEMO Tools documentation](https://memoarchitect.com/memo-tools/).
+A clean compiler result checks SysML syntax, types and references. It does not mean that the device has passed verification or that every methodology rule has been satisfied. For rule-checking procedures, use the [MEMO Architect CLI Reference](https://memoarchitect.com/memo-architect/cli/commands/).
 
 Use your editor's reference navigation to follow these paths:
 

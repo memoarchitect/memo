@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 362" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The navigator can receive new poses. The recorder requests transient local durability and cannot match the volatile publisher.</title>
+<defs>
+<marker id="a087563" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087563"/></marker>
+</defs>
+<rect width="800" height="362" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">One publisher, two subscriptions</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">topicPose</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="24" y="156" width="219" height="100" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="133.5" y="203" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">localizer.posePub</text>
+<text x="133.5" y="226" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">Offers volatile</text>
+<rect x="531" y="85" width="244" height="98" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="653" y="131" font-size="19" fill="#087563" font-weight="700" text-anchor="middle">navigator.poseSub</text>
+<text x="653" y="154" font-size="16" fill="#087563" font-weight="400" text-anchor="middle">Requests volatile</text>
+<rect x="531" y="237" width="244" height="98" rx="8" fill="#fff1eb" stroke="none" stroke-width="1.4"/>
+<text x="653" y="283" font-size="19" fill="#a04432" font-weight="700" text-anchor="middle">recorder.poseSub</text>
+<text x="653" y="306" font-size="16" fill="#a04432" font-weight="400" text-anchor="middle">Requests transient local</text>
+<path d="M243 206H286V134" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<path d="M286 134H529" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a087563)"/>
+<text x="405" y="116" font-size="17" fill="#087563" font-weight="600" text-anchor="middle">New poses</text>
+<path d="M286 206V286H462" stroke="#a04432" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="5 4"/>
+<path d="M465 278l16 16M481 278l-16 16" stroke="#a04432" stroke-width="3" fill="none" stroke-linejoin="round"/>
+<text x="402" y="264" font-size="17" fill="#a04432" font-weight="600" text-anchor="middle">No match</text>
+<circle cx="286" cy="206" r="4" fill="#205ba7"/>
+</svg>

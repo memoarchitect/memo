@@ -19,7 +19,7 @@ package memo_examples_reusable_instrument {
     use case ucSterilize : ClinicalUseCase {
         attribute :>> useCaseKind = UseCaseKind::care;
         @MemoIdentity { :>> providedId = "RI-UC-001"; :>> label = "Sterilize reusable instrument"; }
-        attribute :>> goalStatement = "Return a used instrument to sterile, functional condition for the next case.";
+        attribute :>> useCaseStatement = "Return a used instrument to sterile, functional condition for the next case.";
         attribute :>> preCondition = "instrument collected from the OR; gross soil removed at point of use";
         attribute :>> successOutcome = "instrument cleaned, inspected, sterilized, and released to sterile storage";
         subject supportingSystem;
@@ -31,10 +31,10 @@ package memo_examples_reusable_instrument {
     // --8<-- [start:workflow]
     part wfReprocess : ClinicalWorkflow {
         @MemoIdentity { :>> providedId = "RI-WF-001"; :>> label = "Instrument reprocessing workflow"; }
-        action scNominalCycle : OperativeScenario {
+        attribute :>> preCondition = "used instrument received in decontamination";
+        attribute :>> postCondition = "sterile pack released to storage";
+        action scNominalCycle : ClinicalScenario {
             @MemoIdentity { :>> providedId = "RI-SC-001"; :>> label = "Nominal reprocessing cycle"; }
-            attribute :>> postCondition = "sterile pack released to storage";
-            attribute :>> preCondition = "used instrument received in decontamination";
 
             perform actClean;
             perform actInspect;
@@ -44,15 +44,15 @@ package memo_examples_reusable_instrument {
         }
     }
     // --8<-- [end:workflow]
-    action actClean : OperativeAction {
+    action actClean : ClinicalStep {
         @MemoIdentity { :>> providedId = "RI-ACT-001"; :>> label = "Clean and disinfect"; }
         attribute :>> criticality = CriticalityKind::high;
     }
-    action actInspect : OperativeAction {
+    action actInspect : ClinicalStep {
         @MemoIdentity { :>> providedId = "RI-ACT-002"; :>> label = "Inspect and function test"; }
         attribute :>> criticality = CriticalityKind::high;
     }
-    action actSterilizeLoad : OperativeAction {
+    action actSterilizeLoad : ClinicalStep {
         @MemoIdentity { :>> providedId = "RI-ACT-003"; :>> label = "Pack and autoclave"; }
         attribute :>> criticality = CriticalityKind::high;
     }

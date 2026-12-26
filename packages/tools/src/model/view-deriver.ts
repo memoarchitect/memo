@@ -20,6 +20,7 @@ import type { RelationshipDefinitionDTO } from './relationship-legality.js';
 import type { KindRegistry } from './kind-registry.js';
 import { type DiagramNotation, diagramNotation, DiagramKind, CONTEXT_VIEW, ContextSide, resolveViewKind, VIEW_KIND_SHORT_ID_PREFIX, type ViewKind } from './view-kinds.js';
 import { assignSequentialShortIds } from './short-id.js';
+import { drawnSubject, nestedStructure } from './view-subject.js';
 
 /** Kinds whose instances are treated as model-defined views. */
 function isViewElement(el: MemoElement, kindRegistry?: KindRegistry): boolean {
@@ -42,9 +43,13 @@ function isRendererSampleView(el: MemoElement): boolean {
 
 /**
  * The id a view routes by and a saved layout keys on. It uses the view's SHORT name, not its qualified
- * path, because it is user-facing: the path would put the whole package chain in a URL.
+ * path, because it is user-facing: the path would put the whole package chain in a URL. A view declared inside
+ * another carries the outer one's name, since each may hold a view of the same name.
  */
 function diagramIdOf(el: MemoElement): string {
+    if (el.owner && !el.attributes['providedId'] && !el.attributes['id']) {
+        return (el.package && el.id.startsWith(`${el.package}::`) ? el.id.slice(el.package.length + 2) : el.id).replace(/::/g, '.');
+    }
     return isRendererSampleView(el)
         ? `diag-sample-${el.shortName ?? el.id}`
         : el.attributes['providedId'] || el.attributes['id'] || el.shortName || el.id;
@@ -129,10 +134,11 @@ export function contextRelationTypes(definitions: readonly RelationshipDefinitio
 // A view may narrow its relationship selection. Project relationship definitions
 // inherit eligibility from their nearest permitted ancestor.
 const hierarchy = ['composes', 'composedOf', 'decomposedBy', 'aggregation', 'specialization', 'subsets'];
+const connectors = ['composes', 'interface', 'logicalConnector', 'flow', 'connect', 'connection', 'bind', 'binding', 'independentOf'];
 const familyRelations: Partial<Record<DiagramKind, readonly string[]>> = {
     [DiagramKind.Tree]: hierarchy,
     [DiagramKind.Activity]: ['composes', 'performs', 'succession', 'flow', 'bind', 'subsets', 'allocatedTo'],
-    [DiagramKind.InternalBlock]: ['composes', 'interface', 'logicalConnector', 'flow', 'connect', 'connection', 'bind', 'binding', 'independentOf'],
+    [DiagramKind.InternalBlock]: connectors,
     [DiagramKind.StateMachine]: ['composes', 'transition', 'succession'],
     [DiagramKind.Sequence]: ['message', 'flow', 'succession', 'dependency', 'realizes'],
 };
@@ -140,11 +146,12 @@ const notationRelations: Partial<Record<import('./view-kinds.js').DiagramKey, re
     ftd: [...hierarchy, 'elementTriggersAction', 'performs', 'allocatedTo'],
     ucd: ['participatesIn', 'hasSubject', 'includesStep', 'specialization', 'includes', 'extends'],
     alloc: ['allocatedTo'],
+    containment: [...connectors, 'groupedIn'],
     trace: ['derivesFrom', 'satisfiedBy', 'verifiedBy', 'validates', 'testedByUsability', 'producesEvidence', 'refines', 'tracesTo'],
-    risk: ['tracesRisk', 'mitigates', 'causes', 'estimatedFor', 'reducedBy', 'evaluatedIn', 'assessedAgainst',
-        'errorAtElement', 'controlImplementedBy', 'derivesFrom', 'verifiedBy', 'producesEvidence', 'leadsTo', 'resultsIn'],
+    risk: ['tracesRisk', 'mitigates', 'causes', 'estimatedFor', 'reducedBy', 'evaluatedIn', 'assessedAgainst', 'weighedAgainst',
+        'errorAtElement', 'controlImplementedBy', 'derivesFrom', 'verifiedBy', 'producesEvidence', 'leadsTo', 'leadsToHarm', 'resultsIn'],
     'threat-model': ['threatenedBy', 'exploits', 'realizedByScenario', 'crossesTrustBoundary', 'mitigates',
-        'derivesCyberRequirement', 'impactsSafety', 'verifiedBy'],
+        'derivesCyberRequirement', 'exposesAsset', 'impactsSafety', 'verifiedBy'],
 };
 
 /** Shared by the writer and VW-005. General graphs can show any registered relationship. */
@@ -160,11 +167,23 @@ export function diagramRelationshipError(
         byName.set(relationName(entry.name), entry);
         byName.set(relationName(entry.sysmlName), entry);
     }
+    const layerForNotation: Partial<Record<import('./view-kinds.js').DiagramKey, readonly string[]>> = {
+        risk: ['risk'],
+        'threat-model': ['cybersecurity'],
+        trace: ['requirements', 'verification', 'human-factors'],
+    };
+    const permittedLayers = new Set(layerForNotation[notation.diagramType] ?? []);
     for (const selection of selected) {
         let key = relationName(selection);
         if (!permitted) {
             if (definitions && !byName.has(key) && !['flow', 'connect', 'connection', 'specialization', 'dependency', 'message', 'transition'].includes(key))
                 return `Unknown relationship "${selection}" in ${notation.definition}.`;
+            continue;
+        }
+        // Any registered ontology relationship declared in the diagram's own domain layer is automatically
+        // permitted without needing to hardcode its name in TypeScript.
+        const directDef = byName.get(key);
+        if (directDef && permittedLayers.size > 0 && directDef.layer && permittedLayers.has(directDef.layer)) {
             continue;
         }
         const seen = new Set<string>();
@@ -321,13 +340,12 @@ function resolveExposePath(path: string, model: MemoModel, fromPackage?: string)
     if (!found) return [];
     const id = found.id;
 
-    // A SysML v2 compiler rejects a bare `expose SomeDefinition;` (it expects
-    // a feature and finds a definition) because a definition is not
-    // itself a feature, only its members are. `X::**`/`X::*` on a definition
-    // is legal, and it means exactly that: the definition's owned features,
-    // never the definition itself. A usage, by contrast, IS a feature, so it
-    // belongs in its own exposed set the same way `coffeeMachine::**`
-    // includes `coffeeMachine`.
+    // MEMO's exposed-set convention: a definition is not added to the exposed
+    // element list on its own, only its owned features (`X::*` / `X::**`). A
+    // usage is a feature and belongs in its own exposed set, as
+    // `coffeeMachine::**` includes `coffeeMachine`. (SysML BNF `MembershipExpose`
+    // admits a bare definition name syntactically; omitting the definition
+    // itself is MEMO's view-selection choice.)
     // Asked of the element and not of its kind's name: a part typed by `DocumentDefinition` is a usage.
     const ids: string[] = found.isDefinition ? [] : [id];
     if (suffix) {
@@ -396,15 +414,6 @@ function matchesMetaclass(element: MemoElement | undefined, metaclass: string): 
     return true;
 }
 
-/**
- * Resolve the element ids a view selects.
- *
- * Membership comes from two declared sources, both owned by the model:
- *   1. `selectionQuery.includeElementKinds` (specializations included); when no
- *      kinds are given, `includeLayers` selects whole layers instead
- *   2. native `expose` members (see `resolveExposeIds`) — the sole source of
- *      explicit per-element membership since R10-S4 retired `IncludedIn`
- */
 /**
  * The element a view is the view OF.
  *
@@ -506,11 +515,34 @@ function expandByDepth(
     }
 }
 
+/**
+ * Resolve the element ids a view selects.
+ *
+ * Membership comes from two declared sources, both owned by the model:
+ *   1. `selectionQuery.includeElementKinds` (specializations included); when no
+ *      kinds are given, `includeLayers` selects whole layers instead
+ *   2. native `expose` members (see `resolveExposeIds`) — the sole source of
+ *      explicit per-element membership since R10-S4 retired `IncludedIn`
+ *
+ * What the views inside it select is part of it too (see `containedViews`).
+ */
 export function resolveViewElementIds(
     view: MemoElement,
     model: MemoModel,
     kindRegistry?: KindRegistry
 ): string[] {
+    const ids = new Set(ownElementIds(view, model, kindRegistry));
+    for (const inner of containedViews(view, model)) {
+        for (const id of ownElementIds(inner, model, kindRegistry)) if (id !== view.id) ids.add(id);
+        // A view drawn from its subject states it and exposes nothing.
+        const subject = drawnSubject(inner, model, kindRegistry);
+        if (subject && 'part' in subject) ids.add(subject.part.id);
+    }
+    return [...ids];
+}
+
+/** What a view selects itself, leaving out the views inside it. */
+function ownElementIds(view: MemoElement, model: MemoModel, kindRegistry?: KindRegistry): string[] {
     const kindList = splitList(view.attributes['selectionQuery.includeElementKinds']);
     const explicitIdList = splitList(view.attributes['selectionQuery.includeElementIds']);
     const layerList = splitList(view.attributes['selectionQuery.includeLayers']);
@@ -547,6 +579,33 @@ export function resolveViewElementIds(
     return [...ids];
 }
 
+/**
+ * The views inside a view, at any depth: those its body declares, and those it reuses
+ * (`ref view detail :> driveInside;`). Each once, so a view that leads back to itself ends there.
+ */
+function containedViews(view: MemoElement, model: MemoModel): MemoElement[] {
+    const found = new Set([view]);
+    for (const outer of found) {
+        for (const element of model.elements.values()) if (element.construct === 'view' && element.owner === outer.id) found.add(element);
+        for (const name of splitList(outer.attributes['subviews'])) {
+            const reused = model.elements.lookup(name, { packageName: outer.package });
+            if (reused?.construct === 'view') found.add(reused);
+        }
+    }
+    found.delete(view);
+    return [...found];
+}
+
+/**
+ * The relationship types a view draws: its own selection with that of the views inside it. A view that states none
+ * draws every type, whatever is inside it.
+ */
+export function drawnRelationshipKinds(view: MemoElement, model: MemoModel): string[] {
+    const selected = (of: MemoElement) => splitList(of.attributes['selectionQuery.includeRelationshipKinds']);
+    const own = selected(view);
+    return own.length === 0 ? own : [...new Set([...own, ...containedViews(view, model).flatMap(selected)])];
+}
+
 /** The name a viewpoint reference ends in: `vpSoS.vpPump` and `pkg::vpPump` are both `vpPump`. */
 const nameOfRef = (ref: string): string => {
     const tail = ref.slice(ref.lastIndexOf('.') + 1);
@@ -571,6 +630,7 @@ interface ResolvedViewpoint {
     /** False for a viewpoint a library declares: read-only, so it cannot be deleted from here. */
     writable?: boolean;
     stakeholders: string[];
+    framedConcerns: string[];
 }
 
 /**
@@ -610,6 +670,16 @@ function viewpointStakeholders(
     return [...new Set(names.map(leaf))];
 }
 
+function viewpointConcerns(
+    authored: MemoElement | undefined, ref: string, kindRegistry?: KindRegistry,
+): string[] {
+    const leaf = (name: string) => name.split(/::|\./).pop() ?? name;
+    const names = authored
+        ? splitList(authored.attributes['framedConcerns'])
+        : kindRegistry?.getViewpointConcerns(leaf(ref)) ?? [];
+    return [...new Set(names.map(leaf))];
+}
+
 /** A resolved viewpoint as the list carries it, before any view adds what it shows. */
 function viewpointEntry(resolved: ResolvedViewpoint): ViewpointDTO {
     return {
@@ -623,6 +693,7 @@ function viewpointEntry(resolved: ResolvedViewpoint): ViewpointDTO {
         ...(resolved.parentId ? { parentId: resolved.parentId } : {}),
         ...(resolved.elementId ? { elementId: resolved.elementId, writable: resolved.writable } : {}),
         stakeholders: resolved.stakeholders,
+        ...(resolved.framedConcerns.length > 0 ? { framedConcerns: resolved.framedConcerns } : {}),
         visibleKinds: [],
         visibleRelationships: [],
         visibleLayers: [],
@@ -655,6 +726,7 @@ function readViewpoint(
         ...(parent ? { parentId: viewpointId(parent, parent.id) } : {}),
         ...(authored ? { elementId: authored.id, writable: authored.provenance?.declaration.writable !== false } : {}),
         stakeholders: viewpointStakeholders(authored, ref, kindRegistry),
+        framedConcerns: viewpointConcerns(authored, ref, kindRegistry),
         ref,
     };
 }
@@ -766,7 +838,7 @@ export function deriveModelViews(model: MemoModel, kindRegistry?: KindRegistry):
         const vpId = vpIds[0];
         for (const authoredViewpoint of authoredViewpoints.length > 0
             ? authoredViewpoints
-            : [{ id: '__unassigned', label: 'Unassigned Views', ref: '__unassigned', stakeholders: [] }]) {
+            : [{ id: '__unassigned', label: 'Unassigned Views', ref: '__unassigned', stakeholders: [], framedConcerns: [] }]) {
             if (!usesRendererSampleFallback && !viewpointsById.has(authoredViewpoint.id)) {
                 viewpointsById.set(authoredViewpoint.id, viewpointEntry(authoredViewpoint));
             }
@@ -813,18 +885,28 @@ export function deriveModelViews(model: MemoModel, kindRegistry?: KindRegistry):
         for (const hint of [
             'layoutHint', 'styleHint', 'presentationKind',
             'portDisplay', 'connectionDisplay', 'showPortText', 'showConnectionText',
-            'flowAnimation', 'rendererProfile',
+            'flowAnimation', 'bypassBindings', 'rendererProfile',
         ] as const) {
             const value = attr(hint);
             if (value) properties[hint] = value;
         }
+        // A view that lists its own elements says so, or a canvas that fills a view from the model draws all of them.
+        if (attr('autoPopulate') === 'false') properties.autoPopulate = 'false';
 
         const subject = attr('subjectElement');
         if (subject) properties.subjectElement = resolveViewReference(subject, model, el.package)?.id ?? subject;
         const notation = diagramNotation(el.kind, kindRegistry);
+        // A nested system view and a behavior tree view are drawn from their subject alone, so it is resolved here for every canvas.
+        const drawn = drawnSubject(el, model, kindRegistry);
+        const structure = notation?.diagramType === 'nested' ? nestedStructure(el, kindRegistry) : undefined;
+        if (drawn && 'part' in drawn) properties.subjectElement = drawn.part.id;
+        if (structure) properties.nestedStructure = structure;
         if (notation?.diagramKind === DiagramKind.Tree) properties.layoutHint ??= 'tree';
         if (notation?.diagramType === 'general') properties.layoutHint = 'graph';
         const viewKind = viewKindOf(el, kindRegistry);
+        const elementIds = drawn ? ('part' in drawn ? [drawn.part.id] : []) : resolveViewElementIds(el, model, kindRegistry);
+        const own = new Set(drawn ? elementIds : ownElementIds(el, model, kindRegistry));
+        const contained = elementIds.filter(id => !own.has(id));
         const groups = groupsByView.get(el.id) ?? [];
         const matrix = readMatrixDefinition(el.attributes, groups);
 
@@ -848,8 +930,9 @@ export function deriveModelViews(model: MemoModel, kindRegistry?: KindRegistry):
             auto: true,
             description: el.attributes['shortDescription'] || el.doc,
             ...(Object.keys(properties).length > 0 ? { properties } : {}),
-            elementIds: resolveViewElementIds(el, model, kindRegistry),
-            relationshipTypes: queryRels,
+            elementIds,
+            ...(contained.length > 0 ? { containedElementIds: contained } : {}),
+            relationshipTypes: drawnRelationshipKinds(el, model),
             // This view's own admitted kinds, not the viewpoint's. A viewpoint
             // accumulates the kinds of every view under it, so an IBD sharing the
             // logical viewpoint with a state-machine view would otherwise offer

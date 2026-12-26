@@ -263,6 +263,7 @@ export class UsageReader {
                     targetRuleType: this.refType(policy, 'targetRule'),
                     targetStandard: this.refQualified(policy, 'targetStandard'),
                     targetCategory: this.attr(policy, 'targetCategory'),
+                    targetLayer: this.attr(policy, 'targetLayer'),
                     replacementRuleType: this.refType(policy, 'replacementRule'),
                     disposition: disposition === 'enabled' || disposition === 'disabled' || disposition === 'replaced'
                         ? disposition : undefined,

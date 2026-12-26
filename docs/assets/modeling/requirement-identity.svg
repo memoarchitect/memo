@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 307" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The SysML name, provided ID and display label all identify the same system requirement.</title>
+<rect width="800" height="307" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">One requirement, three identifiers</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">Requirement</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="82" width="748" height="199" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="50" y="120" font-size="22" fill="#205ba7" font-weight="700" text-anchor="start">reqOcclusionAlarm</text>
+<text x="750" y="120" font-size="16" fill="#205ba7" font-weight="400" text-anchor="end">requirementType = system</text>
+<path d="M50 139H750" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="50" y="176" font-size="16" fill="#506a80" font-weight="400" text-anchor="start">providedId</text>
+<text x="50" y="203" font-size="18" fill="#123451" font-weight="700" text-anchor="start">REQ-042</text>
+<text x="287" y="176" font-size="16" fill="#506a80" font-weight="400" text-anchor="start">label</text>
+<text x="287" y="203" font-size="18" fill="#123451" font-weight="700" text-anchor="start">Occlusion alarm</text>
+<text x="524" y="176" font-size="16" fill="#506a80" font-weight="400" text-anchor="start">SysML name</text>
+<text x="524" y="203" font-size="18" fill="#123451" font-weight="700" text-anchor="start">reqOcclusionAlarm</text>
+<text x="50" y="252" font-size="18" fill="#203d56" font-weight="400" text-anchor="start">The pump shall issue a high-priority alarm after detecting occlusion.</text>
+</svg>

@@ -11,7 +11,7 @@ The tutorials build a model in steps. Start with the first model, then choose a 
 | Lesson | What you build |
 | --- | --- |
 | [Hardware](hardware/index.md) | Parts, ports, connections and exchanged items |
-| [Operational modeling](operational/index.md) | Users, goals, steps and scenario paths |
+| [Operational modeling](operational/index.md) | Users, use cases, steps and scenario paths |
 | [Functional flow](functional-flow/index.md) | Functions, parameters and transfers |
 | [Surgical workflow](../examples/surgical-closure-workflow.md) | A clinical workflow with scenarios and steps |
 

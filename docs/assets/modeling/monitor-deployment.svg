@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 465" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The module is packaged in the image installed on executionNode. The evaluation process runs on the operating system, which runs on the same processor.</title>
+<defs>
+<marker id="a087563" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087563"/></marker>
+<marker id="a205ba7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#205ba7"/></marker>
+</defs>
+<rect width="800" height="465" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">One processor, two kinds of placement</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">Realization</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="82" width="308" height="78" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="180" y="118" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">evaluationModule</text>
+<text x="180" y="141" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">SoftwareModule</text>
+<path d="M180 160v59" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<text x="195" y="196" font-size="17" fill="#205ba7" font-weight="600" text-anchor="start">PackagedIn</text>
+<rect x="26" y="221" width="308" height="78" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="180" y="257" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">controllerImage</text>
+<text x="180" y="280" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">SoftwareDeploymentUnit</text>
+<path d="M180 299v59" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<text x="195" y="335" font-size="17" fill="#205ba7" font-weight="600" text-anchor="start">DeployedOn</text>
+<rect x="26" y="360" width="308" height="78" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="180" y="396" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">executionNode</text>
+<text x="180" y="419" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">ProcessingNode</text>
+<rect x="467" y="82" width="307" height="78" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="620.5" y="118" font-size="19" fill="#087563" font-weight="700" text-anchor="middle">evaluationProcess</text>
+<text x="620.5" y="141" font-size="16" fill="#087563" font-weight="400" text-anchor="middle">SoftwareProcess</text>
+<rect x="467" y="221" width="307" height="78" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="620.5" y="257" font-size="19" fill="#087563" font-weight="700" text-anchor="middle">controllerOs</text>
+<text x="620.5" y="280" font-size="16" fill="#087563" font-weight="400" text-anchor="middle">OperatingSystem</text>
+<path d="M620 160V219" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a087563)"/>
+<text x="635" y="196" font-size="17" fill="#087563" font-weight="600" text-anchor="start">RunsOn</text>
+<path d="M620 299V399H336" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a087563)"/>
+<text x="635" y="348" font-size="17" fill="#087563" font-weight="600" text-anchor="start">RunsOn</text>
+</svg>

@@ -16,7 +16,7 @@ steps were defined once in lesson 3.
 Inside `wfSpotCheck`, after `scNominal`:
 
 ```sysml
-action scPoorSignal : OperativeScenario {
+action scPoorSignal : ClinicalScenario {
     @MemoIdentity { :>> providedId = "SC-2"; :>> label = "Poor signal, probe repositioned"; }
     attribute :>> scenarioKind = ScenarioKind::alternate;
     attribute :>> trigger = "the oximeter shows poor signal";
@@ -35,7 +35,7 @@ action scPoorSignal : OperativeScenario {
 
 
 ```sysml
-action scPoorSignal : OperativeScenario {
+action scPoorSignal : ClinicalScenario {
 ```
 
 - **Notation.** As in lesson 5.
@@ -71,6 +71,7 @@ attribute :>> postCondition = "saturation recorded after repositioning";
 
 - **Notation.** A text value.
 - **What it says.** How this path ends.
+- **Why.** The workflow already says where the work ends. An alternate states only what differs from that, here that the probe was repositioned.
 
 ```sysml
 action attach : AttachProbe;
@@ -119,7 +120,7 @@ package pulse_oximeter_use {
     use case ucCheckOxygenation : ClinicalUseCase {
         @MemoIdentity { :>> providedId = "UC-1"; :>> label = "Check a patient's oxygenation"; }
         attribute :>> useCaseKind = UseCaseKind::care;
-        attribute :>> goalStatement = "Know whether the patient is adequately oxygenated.";
+        attribute :>> useCaseStatement = "Know whether the patient is adequately oxygenated.";
         attribute :>> trigger = "routine observation round, or the patient looks unwell";
         attribute :>> successOutcome = "a trustworthy saturation value is recorded";
         attribute :>> failureOutcome = "no reliable value, so the clinician escalates";
@@ -129,30 +130,30 @@ package pulse_oximeter_use {
     }
     connection : Motivates connect needTrustworthyReading to ucCheckOxygenation;
 
-    action def AttachProbe specializes OperativeAction {
+    action def AttachProbe specializes ClinicalStep {
         @MemoIdentity { :>> label = "Attach the probe"; }
         doc /* Place the probe on a finger with good perfusion. */
     }
-    action def ReadSaturation specializes OperativeAction {
+    action def ReadSaturation specializes ClinicalStep {
         @MemoIdentity { :>> label = "Read the saturation"; }
         doc /* Wait for a stable value and read it. */
     }
-    action def RecordReading specializes OperativeAction {
+    action def RecordReading specializes ClinicalStep {
         @MemoIdentity { :>> label = "Record the reading"; }
     }
-    action def RepositionProbe specializes OperativeAction {
+    action def RepositionProbe specializes ClinicalStep {
         @MemoIdentity { :>> label = "Reposition the probe"; }
         doc /* Move the probe to another finger, warm the hand if it is cold. */
     }
 
     part wfSpotCheck : ClinicalWorkflow {
         @MemoIdentity { :>> providedId = "WF-1"; :>> label = "Spot-check oxygenation"; }
+        attribute :>> preCondition = "patient at rest, probe at hand";
+        attribute :>> postCondition = "saturation recorded";
         ref :>> useContext = generalWard;
 
-        action scNominal : OperativeScenario {
+        action scNominal : ClinicalScenario {
             @MemoIdentity { :>> providedId = "SC-1"; :>> label = "Reading obtained first time"; }
-            attribute :>> preCondition = "patient at rest, probe at hand";
-            attribute :>> postCondition = "saturation recorded";
             action attach : AttachProbe;
             action read : ReadSaturation;
             action record : RecordReading;
@@ -160,7 +161,7 @@ package pulse_oximeter_use {
             first read then record;
         }
 
-        action scPoorSignal : OperativeScenario {
+        action scPoorSignal : ClinicalScenario {
             @MemoIdentity { :>> providedId = "SC-2"; :>> label = "Poor signal, probe repositioned"; }
             attribute :>> scenarioKind = ScenarioKind::alternate;
             attribute :>> trigger = "the oximeter shows poor signal";

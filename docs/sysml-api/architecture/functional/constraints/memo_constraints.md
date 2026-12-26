@@ -7,77 +7,7 @@ Functional · [Read the guide](../../../../ontology/functional.md)
 
 [Table notation](../../../index.md#how-to-read-a-definition)
 
-- [`MaxResponseTimeConstraint`](#maxresponsetimeconstraint)
-- [`LockoutIntervalConstraint`](#lockoutintervalconstraint)
-
-
-## MaxResponseTimeConstraint
-
-A constraint definition carrying response duration and allowed maximum; the current declaration has no comparison expression.
-
-[How to use MaxResponseTimeConstraint](../../../../ontology/functional.md#maxresponsetimeconstraint)
-
-```sysml
-constraint def MaxResponseTimeConstraint :> MemoConstraint
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `constraint def` |
-| Abstract | No |
-| Specializes | [`MemoConstraint`](../../../core/common/memo_common.md#memoconstraint) |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `responseTimeMs` | attribute | `DurationValue` | `1` | — | [`MaxResponseTimeConstraint`](memo_constraints.md#maxresponsetimeconstraint) |
-| `maxAllowedMs` | attribute | `DurationValue` | `1` | — | [`MaxResponseTimeConstraint`](memo_constraints.md#maxresponsetimeconstraint) |
-
-### Inherited MEMO features
-
-??? info "Show 1 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-
-
-
-## LockoutIntervalConstraint
-
-A constraint definition carrying elapsed and lockout durations; the current declaration has no comparison expression.
-
-[How to use LockoutIntervalConstraint](../../../../ontology/functional.md#lockoutintervalconstraint)
-
-```sysml
-constraint def LockoutIntervalConstraint :> MemoConstraint
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `constraint def` |
-| Abstract | No |
-| Specializes | [`MemoConstraint`](../../../core/common/memo_common.md#memoconstraint) |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `elapsedMs` | attribute | `DurationValue` | `1` | — | [`LockoutIntervalConstraint`](memo_constraints.md#lockoutintervalconstraint) |
-| `lockoutMs` | attribute | `DurationValue` | `1` | — | [`LockoutIntervalConstraint`](memo_constraints.md#lockoutintervalconstraint) |
-
-### Inherited MEMO features
-
-??? info "Show 1 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+This file imports packages or declares model content. It introduces no new types.
 
 
 
@@ -104,15 +34,6 @@ Public namespace: `memo::architecture::functional::constraints`. Declared packag
         private import memo_core_common::*;
 
         doc /* Reusable quantitative constraint definitions. */
-
-        constraint def MaxResponseTimeConstraint :> MemoConstraint {
-            attribute responseTimeMs : DurationValue;
-            attribute maxAllowedMs : DurationValue;
-        }
-        constraint def LockoutIntervalConstraint :> MemoConstraint {
-            attribute elapsedMs : DurationValue;
-            attribute lockoutMs : DurationValue;
-        }
     }
 
     ```

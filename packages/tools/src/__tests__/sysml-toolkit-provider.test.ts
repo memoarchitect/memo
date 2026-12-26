@@ -149,4 +149,34 @@ describe.skipIf(!HAS_WASM || process.env.MEMO_TOOLCHAIN_COMPILER !== 'sysml-tool
             rmSync(tmpDir, { recursive: true, force: true });
         }
     }, 30_000);
+
+    it('compiles text that is not written yet, and caches it under that text', async () => {
+        const dir = mkdtempSync(join(tmpdir(), 'memo-toolkit-sources-'));
+        const cacheDir = join(dir, '.cache');
+        const file = join(dir, 'a.sysml');
+        try {
+            writeFileSync(file, 'package A {\n    part def P;\n}\n', 'utf8');
+            const edited = 'package A {\n    part def P;\n    part def Q;\n}\n';
+            const opts = {
+                config: config({ compiler: SYSML_TOOLKIT_PROVIDER_ID }),
+                projectDir: dir,
+                libraryDirs: [],
+                projectFiles: new Set(['a.sysml']),
+                cacheDir,
+            };
+            const checked = await compileWithSysmlToolkit({ ...opts, sources: new Map([[file, edited]]) });
+            expect(checked.accepted).toBe(true);
+            expect(readFileSync(file, 'utf8')).not.toContain('Q');
+            const declared = (api: typeof checked.api) => api?.ofType('PartDefinition')
+                .find(d => api.declaredName(d['@id']) === 'Q');
+            expect(checked.api?.source(declared(checked.api)!['@id'])?.line).toBe(3);
+
+            writeFileSync(file, edited, 'utf8');
+            const written = await compileWithSysmlToolkit(opts);
+            expect(written.cached).toBe(true);
+            expect(written.api?.source(declared(written.api)!['@id'])?.line).toBe(3);
+        } finally {
+            rmSync(dir, { recursive: true, force: true });
+        }
+    });
 });

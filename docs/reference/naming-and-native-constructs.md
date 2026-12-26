@@ -24,7 +24,7 @@ Use the declared type name, such as `DerivesFrom`, in SysML source. Its capitali
 
 Before adding a relationship definition, check the OMG SysML v2 specification and standard library. A new definition should add meaning or properties that the available construct does not provide.
 
-For example, native `allocate` assigns a function to a component. `DeploysTo` specializes allocation to identify software deployment and its allowed endpoints. `Mitigates` records a risk-control relationship that has no equivalent general SysML keyword.
+For example, native `allocate` assigns a function to a component. `DeployedOn` specializes allocation to identify software deployment and its allowed endpoints. `Mitigates` records a risk-control relationship that has no equivalent general SysML keyword.
 
 The choice also affects validation. Replacing a native interface with a generic connection can lose interface-specific endpoint checks. Replacing a typed domain relationship with an untyped dependency can lose its declared endpoint types and properties. Review those effects before making either change.
 
@@ -33,10 +33,10 @@ The choice also affects validation. Replacing a native interface with a generic 
 Use a definition of the appropriate SysML kind. A deployment is a typed allocation:
 
 ```sysml
-allocation runtimeImageDeployment : DeploysTo allocate swImage to node;
+allocation runtimeImageDeployment : DeployedOn allocate swImage to node;
 ```
 
-`DeploysTo` is an `allocation def` based on `Allocations::Allocation`. Its source is a software deployment unit and its target is a processing node. Likewise, `FunctionalTransfer` types a flow and `ComponentExchange` types an interface. `LogicalConnector` types a connection.
+`DeployedOn` is an `allocation def` based on `Allocations::Allocation`. Its source is a software deployment unit and its target is a processing node. Likewise, `FunctionalTransfer` types a flow and `ComponentExchange` types an interface. `LogicalConnector` types a connection.
 
 `allocate`, `connect`, `flow` and `interface` can therefore retain native semantics while carrying a domain type. A binding can have a name and body but cannot use `: Type`; succession usages also cannot be typed that way. Keep these syntax differences when choosing a representation.
 
@@ -61,13 +61,13 @@ This example describes immediate delegation from the software boundary to the in
 
 ### Relationship endpoints
 
-Match each endpoint to the role and type declared by the relationship. `HostedBy`, for example, assigns a processing node to its host assembly:
+Match each endpoint to the role and type declared by the relationship. `DeployedOn`, for example, places a deployment unit on a processing node:
 
 ```sysml
-allocation host : HostedBy allocate processingNode to hostAssembly;
+allocation placement : DeployedOn allocate deploymentUnit to processingNode;
 ```
 
-The processing node is the source and the assembly is the target. Check the [relationship declaration](../sysml-api/core/relationships/memo_relationships.md#hostedby) when the direction is unclear.
+The deployment unit is the source and the processing node is the target. Check the [relationship declaration](../sysml-api/core/relationships/memo_relationships.md) when the direction is unclear.
 
 <a id="the-relationship-is-the-authority-an-end-must-not-mirror-it"></a>
 
@@ -106,7 +106,7 @@ Import `ModelingMetadata::*` to resolve `Rationale`. Inside the metadata body, r
 
 The OMG specification defines valid SysML. Check the declarations with a conforming compiler, then check the applicable MEMO rules. These are different checks: valid SysML can still omit an allocation or required trace identified by a model rule.
 
-Command options and compiler configuration belong in the [MEMO Tools documentation](https://memoarchitect.com/memo-tools/).
+Command options and compiler configuration belong in the [MEMO Architect CLI Reference](https://memoarchitect.com/memo-architect/cli/commands/).
 
 <a id="what-is-genuinely-memos"></a>
 

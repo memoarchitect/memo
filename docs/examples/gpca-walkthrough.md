@@ -12,7 +12,7 @@ supported by three workflows and several scenarios:
 
 | Model element | GPCA content | Why it is present |
 | --- | --- | --- |
-| Use case | `ucDeliverPcaTherapy` | States the clinical goal once. |
+| Use case | `ucDeliverPcaTherapy` | States the clinical use case once. |
 | Workflow | `wfPrepareAndStartTherapy` | Covers programming and starting a prescription. |
 | Workflow | `wfManageActiveTherapy` | Covers therapy while the patient can request boluses. |
 | Workflow | `wfRespondToTherapyAlarm` | Covers degraded conditions and recovery to a safe state. |
@@ -75,7 +75,7 @@ one review question.
 
 ### 1. One use case, realized by several workflows
 
-The use case is the goal. It is not duplicated as a separate "user goal"
+The use case says what the user wants to achieve. It is not duplicated as a separate "user goal"
 element. Its actors are native SysML `actor` features, and the system that
 supports it is its `subject`.
 
@@ -83,7 +83,7 @@ supports it is its `subject`.
 use case ucDeliverPcaTherapy : OperationalUseCase {
     attribute :>> useCaseKind = UseCaseKind::care;
     @MemoIdentity { :>> providedId = "UC-001"; :>> label = "Deliver patient controlled analgesia"; }
-    attribute :>> goalStatement = "Deliver prescribed analgesia safely while allowing patient-controlled bolus requests within configured limits.";
+    attribute :>> useCaseStatement = "Deliver prescribed analgesia safely while allowing patient-controlled bolus requests within configured limits.";
     attribute :>> trigger = "A clinician starts prescribed patient-controlled analgesia therapy.";
     attribute :>> successOutcome = "The patient receives prescribed analgesia without exceeding dose, lockout, or safety limits.";
     ref :>> useContext = hospitalWardContext;
@@ -95,7 +95,7 @@ use case ucDeliverPcaTherapy : OperationalUseCase {
 }
 ```
 
-Three workflows realize that one goal, each with `RealizesUseCase`:
+Three workflows realize that one use case, each with `RealizesUseCase`:
 
 ```sysml
 connection : RealizesUseCase connect wfPrepareAndStartTherapy to ucDeliverPcaTherapy;
@@ -144,7 +144,6 @@ the next one's input.
 action fcPatientBolus : FunctionalFlow {
     @MemoIdentity { :>> providedId = "FC-001"; :>> label = "Patient bolus chain"; }
     attribute :>> flowCategory = FunctionalFlowKind::nominal;
-    attribute :>> endToEndLatencyBudgetMs = 100 [milli*s];
     attribute :>> safetyRelevant = true;
     attribute :>> securityRelevant = false;
     doc /* Bolus button press through lockout/max-dose check to pump actuation and logging. */
@@ -243,8 +242,8 @@ elements. The views select and present those elements for a review question.
 | Part of the ontology | Definitions it uses | Reference |
 | --- | --- | --- |
 | Operational | `IntendedUse`, `OperationalCapability`, `OperationalEntity`, `OperativeAction`, `OperativeScenario`, `OperationalUseCase`, `OperationalWorkflow`, `UseCase`, `UseContext`, `User` | [Operational](../ontology/operational.md) |
-| Functional | `BehaviorProperty`, `ComponentFunction`, `Contract`, `FunctionalFlow`, `ModeConfiguration`, `StateMachine`, `SystemFunction`, `TimingConstraint` | [Functional](../ontology/functional.md) |
-| Logical | `LogicalComponent`, `System` | [Logical](../ontology/logical.md) |
+| Functional | `BehaviorProperty`, `ComponentFunction`, `Contract`, `FunctionalFlow`, `SystemFunction`, `TimingConstraint` | [Functional](../ontology/functional.md) |
+| Logical | `LogicalComponent`, `ModeConfiguration`, `StateMachine`, `System` | [Logical](../ontology/logical.md) |
 | Implementation | `HardwareAssembly`, `InterfaceItem`, `PhysicalAssembly`, `PhysicalPort`, `SoftwareDataPort`, `SoftwareModule`, `SoftwarePort`, `SoftwareSystem` | [Implementation](../ontology/implementation.md) |
 | Realization | `MemoryDevice`, `ProcessingNode`, `RuntimeEnvironment`, `SoftwareDeploymentUnit` | [Realization](../ontology/realization.md) |
 | Requirements | `Need`, `NotificationSpec`, `Requirement`, `SystemConstant` | [Requirements](../ontology/requirements.md) |
@@ -260,7 +259,7 @@ elements. The views select and present those elements for a review question.
 - `AppliesInContext`
 - `AssessedAgainst`
 - `BindsToInterface`
-- `BuildsInto`
+- `PackagedIn`
 - `Causes`
 - `CommitsUseError`
 - `ComponentExchange`
@@ -268,7 +267,7 @@ elements. The views select and present those elements for a review question.
 - `ContainsEvent`
 - `CrossesTrustBoundary`
 - `DataInterface`
-- `DeploysTo`
+- `DeployedOn`
 - `DerivesCyberRequirement`
 - `DerivesFrom`
 - `DetectedBy`
@@ -279,7 +278,7 @@ elements. The views select and present those elements for a review question.
 - `FunctionalTransfer`
 - `Governs`
 - `HasFailureMode`
-- `HostedBy`
+- `ContainsPart` (board to processor, when declared separately)
 - `ImpactsSafety`
 - `InputToGate`
 - `Interface`

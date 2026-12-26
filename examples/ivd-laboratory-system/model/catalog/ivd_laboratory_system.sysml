@@ -9,6 +9,7 @@ package memo_examples_ivd_laboratory_system {
     part def IvdLaboratorySystem specializes memo_architecture_logical_structure::System {
         attribute :>> systemBoundaryDescription = "The IVD laboratory system: the system this example models, with the software and hardware that realize it.";
     }
+    part ivdLaboratory : IvdLaboratorySystem;
     part analyzer : PhysicalAssembly {
         @MemoIdentity { :>> providedId = "IVD-DEV-001"; :>> label = "Chem analyzer"; }
         attribute :>> responsibility = "automate clinical chemistry measurements";

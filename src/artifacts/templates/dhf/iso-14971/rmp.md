@@ -2,8 +2,9 @@
 id: rmp
 title: Risk Management Plan
 category: Project Management & Planning
+disciplines: ["disciplineSafetyRisk"]
 standard: ISO 14971:2019
-clauses: ["4.4"]
+clauses: ["4.4", "4.1", "4.2", "4.3", "7.4", "8", "10"]
 required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]
 ---
 
@@ -15,72 +16,127 @@ required_for: ["CE", "FDA_510k", "FDA_PMA", "MDR"]
 
 ## 1. Purpose and Scope
 
-This Risk Management Plan (RMP) defines the risk management activities for **{{project.product}}** developed by **{{project.company}}**. This plan is maintained throughout the product lifecycle in accordance with ISO 14971:2019.
+This Risk Management Plan (RMP) sets out the risk management activities for **{{project.product}}**, developed by **{{project.company}}**. It is kept up to date from the first concept until the last device is taken out of use.
 
-### 1.1 Intended Use
+### 1.1 What Belongs in This Document
+- The device and the life cycle phases the plan covers.
+- Who does what, and who has the authority to accept a risk.
+- The criteria for accepting a risk, also when its probability cannot be estimated.
+- The method and criteria for judging the overall residual risk.
+- How risk controls are verified, both in place and effective.
+- How information from production and use is collected and reviewed.
 
-<!-- [GUIDANCE] Describe the intended use of the device, intended users, and intended use environment. -->
+### 1.2 Explicitly Out of Scope (Where It Lives)
+- **The hazards, estimates and controls** → *Hazard Analysis Report* (`iso-14971/har`).
+- **The company's policy for acceptable risk** → a top management document, named in Section 4.
+- **The final conclusion** → *Risk Management Report* (`iso-14971/rmr`).
+- **Security risk assessment** → *Threat Model* (`fda-cybersecurity/threat-model`).
 
-_[TODO: Describe intended use, intended users, and intended use environment]_
+### 1.3 Intended Use
 
-### 1.2 Scope of Risk Management
+```memo-query
+kind: IntendedUse
+display: table
+columns: name, indication, contraindication, patientPopulation, clinicalBenefit, regulatoryClassification
+sort: name
+empty: "No IntendedUse defined."
+```
 
-This plan applies to all phases of the product lifecycle: design, development, manufacture, post-market surveillance, and eventual decommission.
+```memo-query
+kind: User
+display: table
+columns: name, userPopulation, intendedQualification, intendedTraining, doc
+sort: name
+empty: "No User defined."
+```
+
+### 1.4 Scope of Risk Management
+
+This plan covers design, development, manufacture, use, post-market surveillance and disposal.
+
+| Item | Covered | Left out, and why |
+| --- | --- | --- |
+| _Variants and accessories_ | _TBD_ | _TBD_ |
+| _Life cycle phases_ | _TBD_ | _TBD_ |
 
 ---
 
 ## 2. Regulatory Context
 
-Complete the table below for **{{project.product}}**:
+| Requirement | Reference | Where it is met |
+| --- | --- | --- |
+| Risk management process | ISO 14971:2019 §4.1 | _This plan_ |
+| Management responsibilities | ISO 14971:2019 §4.2 | _TBD_ |
+| Competence | ISO 14971:2019 §4.3 | _Section 3_ |
+| Risk management plan | ISO 14971:2019 §4.4 | _This plan_ |
+| Risk management file | ISO 14971:2019 §4.5 | _Section 6_ |
+| Risk analysis | ISO 14971:2019 §5 | HAR |
+| Risk evaluation | ISO 14971:2019 §6 | HAR |
+| Risk control | ISO 14971:2019 §7 | HAR |
+| Overall residual risk | ISO 14971:2019 §8 | RMR |
+| Risk management review | ISO 14971:2019 §9 | RMR |
+| Production and post-production | ISO 14971:2019 §10 | _Section 7_ |
 
-| Requirement | Reference |
-| --- | --- |
-| Risk Management Process | ISO 14971:2019 §4.1 |
-| Risk Management Plan | ISO 14971:2019 §4.4 |
-| Risk Estimation | ISO 14971:2019 §5 |
-| Risk Evaluation | ISO 14971:2019 §6 |
-| Risk Control | ISO 14971:2019 §7 |
-| Overall Residual Risk | ISO 14971:2019 §8 |
-| Risk Management Review | ISO 14971:2019 §9 |
-| Post-production | ISO 14971:2019 §10 |
+> **Authoring guidance for the EU:** The MDR asks for risks to be reduced as far as possible without making the benefit-risk ratio worse (Annex I, Section 2). A criterion that stops at "as low as reasonably practicable" on economic grounds does not meet it.
 
 ---
 
 ## 3. Risk Management Team
 
-<!-- [GUIDANCE] List all personnel involved in risk management activities. -->
-
-| Role | Name | Responsibilities |
-| --- | --- | --- |
-| Risk Management Lead | | Overall RM coordination |
-| Clinical Representative | | Clinical risk input |
-| Software Engineer | | Software FMEA and SOUP risk |
-| Regulatory Affairs | | Standards compliance |
-| Quality Engineer | | Process compliance |
+| Role | Name | Responsibilities | Competence and evidence |
+| --- | --- | --- | --- |
+| Risk Management Lead | | Overall coordination; keeps the file | _TBD_ |
+| Clinical Representative | | Severity and clinical effect of each harm | _TBD_ |
+| Software Engineer | | Software failure modes and SOUP | _TBD_ |
+| Hardware Engineer | | Hardware failure modes | _TBD_ |
+| Usability Engineer | | Use errors and foreseeable misuse | _TBD_ |
+| Regulatory Affairs | | Regulatory requirements | _TBD_ |
+| Quality Engineer | | Process conformity and review | _TBD_ |
+| _Person who may accept a risk_ | | _Authority given by management_ | _TBD_ |
 
 ---
 
 ## 4. Risk Acceptability Criteria
 
-### 4.1 Severity Levels
+### 4.1 Scales and Matrix
 
 ```memo-query
-kind: Requirement
+kind: RiskMatrix
 display: table
-columns: name, doc, layer
-empty: "No risk acceptability criteria defined. Add RiskAcceptabilityCriteria elements to the model."
+columns: name, severityScaleDefinition, probabilityScaleDefinition, riskLevelMapping, acceptabilityThresholds, zoneActions
+sort: name
+empty: "No RiskMatrix defined."
 ```
 
-### 4.2 Risk Policy
+| Severity | Meaning for this device |
+| --- | --- |
+| Catastrophic | _TBD_ |
+| Critical | _TBD_ |
+| Serious | _TBD_ |
+| Minor | _TBD_ |
+| Negligible | _TBD_ |
 
-<!-- [GUIDANCE] Define the risk policy: ALARP, broadly acceptable, or unacceptable regions. -->
+| Probability | Range (for each use, hour or device-year) |
+| --- | --- |
+| Frequent | _TBD_ |
+| Probable | _TBD_ |
+| Occasional | _TBD_ |
+| Remote | _TBD_ |
+| Improbable | _TBD_ |
+| Incredible | _TBD_ |
 
-_[TODO: Define risk acceptability matrix — probability vs. severity]_
+### 4.2 Risk Policy and Criteria
 
-Residual risk is acceptable when:
-- All individual risks are reduced to ALARP or broadly acceptable level
-- Overall residual risk is acceptable per §8 of ISO 14971:2019
-- Unmitigated hazards:
+| Topic | Criterion |
+| --- | --- |
+| **Policy it follows** | _Document, revision_ |
+| **Individual risk is acceptable when** | _TBD_ |
+| **Probability cannot be estimated** | _Judge on severity alone; state the rule. This often applies to software and security_ |
+| **Benefit-risk analysis is needed when** | _TBD_ |
+| **Overall residual risk: method** | _e.g., all residual risks seen together, compared with similar devices, clinical review_ |
+| **Overall residual risk: criterion** | _TBD_ |
+
+Hazards now in the model:
 
 ```memo-query
 kind: Hazard
@@ -95,71 +151,95 @@ label: Total hazards in model
 
 ### 5.1 Hazard Identification
 
-All hazard identification activities are documented in the Hazard Analysis Report (HAR).
+Methods: _preliminary hazard analysis, FMEA, fault tree analysis, use-related risk analysis, security threat model_. The result is recorded in the Hazard Analysis Report (HAR).
 
 ```memo-query
 kind: Hazard
 display: table
-columns: name, layer, doc
+columns: name, hazardType, severity, layer, doc
 sort: name
-empty: "No hazards defined. Add Hazard elements to model/risk/*.sysml."
+empty: "No hazards defined. Add Hazard elements to the model."
 ```
 
 ### 5.2 Risk Estimation and Evaluation
 
-Risk estimation is performed for each hazardous situation per ISO 14971:2019 §5–6.
-
 ```memo-query
 kind: HazardousSituation
 display: table
-columns: name, layer, doc
+columns: name, exposedPersons, operatingCondition, probabilityOfOccurrence, layer, doc
 sort: name
 empty: "No hazardous situations defined."
 ```
 
+State where the estimates come from: _field data, tests, literature, standards, expert judgement_.
+
 ### 5.3 Risk Control Measures
+
+Choose controls in this order: safe design, then protective measures, then information for safety and training.
 
 ```memo-query
 kind: RiskControlMeasure
 display: table
-columns: name, layer, doc
+columns: name, controlKind, implementationKind, implementationStatus, verificationStatus, effectivenessStatus, layer, doc
 sort: name
 empty: "No risk controls defined."
 ```
 
-### 5.4 Residual Risk Evaluation
+### 5.4 Verification of Risk Controls
 
-Unmitigated hazards (hazards without associated risk controls):
+| Question | Method | Record |
+| --- | --- | --- |
+| **Is the control in place?** | _Inspection, test, review_ | _TBD_ |
+| **Is it effective?** | _Test under the fault or use condition; usability test_ | _TBD_ |
+| **Does it bring a new risk?** | _Review of each control_ | _TBD_ |
+
+### 5.5 Hazards and Their Controls
+
+A hazard in Section 5.1 that is not a target in this table, directly or through its hazardous situations, has no control yet.
 
 ```memo-query
-kind: Hazard
+select: relationships
+kind: mitigates
 display: table
-columns: name, doc
-empty: "All hazards have associated risk controls."
+columns: source, target, target.kind
+sort: source
+empty: "No risk control is linked to what it mitigates."
 ```
 
 ---
 
 ## 6. Risk Management Documentation
 
-Complete the table below for **{{project.product}}**:
-
 | Document | Purpose | Reference |
 | --- | --- | --- |
-| Hazard Analysis Report (HAR) | Hazard identification and estimation | HAR |
-| FMEA | Failure mode analysis | FMEA |
-| Risk Benefit Analysis | Benefit-risk justification | N/A |
-| Risk Management Report | Overall residual risk summary | N/A |
+| Hazard Analysis Report (HAR) | Hazards, estimates and controls | `iso-14971/har` |
+| FMEA | Failure modes of parts and software | `iso-14971/fmea` |
+| Fault Tree Analysis | Combinations that lead to a top event | `iso-14971/fta` |
+| Use-Related Risk Analysis | Use errors | `iec-62366/urra` |
+| Risk-Benefit Analysis | Benefits against remaining risks | `iso-14971/risk-benefit` |
+| Risk Management Report | Review and overall conclusion | `iso-14971/rmr` |
 
 ---
 
-## 7. Plan Maintenance
+## 7. Production and Post-Production Information
 
-This plan shall be reviewed:
-- At each major design change
-- Following post-market surveillance findings
-- Prior to each design review gate
-- At least annually during active development
+| Source | Who reviews it | How often | What starts a risk review |
+| --- | --- | --- | --- |
+| _Production nonconformances_ | _TBD_ | _TBD_ | _TBD_ |
+| _Complaints and incidents_ | _TBD_ | _TBD_ | _TBD_ |
+| _Published reports on similar devices_ | _TBD_ | _TBD_ | _TBD_ |
+| _Changes in standards and state of the art_ | _TBD_ | _TBD_ | _TBD_ |
+
+---
+
+## 8. Plan Maintenance
+
+Review this plan:
+
+- at each major design change;
+- before each design review gate;
+- after a finding from post-market surveillance;
+- at least once a year during development.
 
 ---
 
@@ -168,3 +248,5 @@ This plan shall be reviewed:
 {{include:shared/snippets/approval-block.md}}
 
 {{include:shared/snippets/references-section.md}}
+
+{{include:shared/snippets/attributions.md}}

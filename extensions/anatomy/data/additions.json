@@ -1,0 +1,23 @@
+{
+  "about": "Structures a model can need that FMA 5.1.0 does not name. They are MEMO's, not FMA's: each id starts with `memo`. A class specializes the FMA class nearest to it and points at FMA's own classes, so it reads like any other. Check FMA first (`preferred_name` and synonyms); add only a structure it has no class for. Never edit an FMA class here.",
+  "classes": {
+    "memo0001": {
+      "name": "Cavotricuspid isthmus",
+      "specializes": "fma49216",
+      "definition": "Region of wall of right atrium between the orifice of the inferior vena cava and the attachment of the tricuspid valve.",
+      "relations": [["bounded_by", "fma10951"], ["bounded_by", "fma7234"], ["adjacent_to", "fma4706"]]
+    },
+    "memo0002": {
+      "name": "Slow pathway of atrioventricular node",
+      "specializes": "fma6266",
+      "definition": "Atrial approach to the atrioventricular node that conducts more slowly than the fast pathway. It runs along the tricuspid valve near the orifice of the coronary sinus, in the lower part of the triangle of Koch.",
+      "relations": [["continuous_with", "fma9478"], ["located_in", "fma0329292"], ["adjacent_to", "fma4706"]]
+    },
+    "memo0003": {
+      "name": "Fast pathway of atrioventricular node",
+      "specializes": "fma6266",
+      "definition": "Atrial approach to the atrioventricular node that conducts faster than the slow pathway. It reaches the node from above, near the apex of the triangle of Koch.",
+      "relations": [["continuous_with", "fma9478"], ["adjacent_to", "fma0329292"]]
+    }
+  }
+}

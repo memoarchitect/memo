@@ -1,8 +1,7 @@
 // User interface and interaction. A small semantic hierarchy: concrete widget
 // forms (button, knob, chart …) are enum classifications, not classes. UI state
-// is distinct from system state (memo_architecture_functional_behavior) and
-// from device modes (memo_architecture_logical_structure::LogicalMode). UI is
-// an implementation concern (rendered UI is software; physical controls are
+// is distinct from the states and modes of a logical component
+// (memo_architecture_logical_behavior). UI is an implementation concern (rendered UI is software; physical controls are
 // hardware), so it lives in the implementation layer, not operational.
 package memo_architecture_implementation_ui {
     private import Metaobjects::SemanticMetadata;
@@ -261,17 +260,9 @@ package memo_architecture_implementation_ui {
         attribute captureContext : String;
     }
 
-    // UI state is presentation state — distinct from system/device state.
-    part def UIState specializes MemoPart {
-        @MemoIdentity { :>> label = "UI state"; }
-        attribute displayedInformation : String;
-        attribute availableActions : String;
-    }
-    part def UIEvent specializes MemoPart {
-        @MemoIdentity { :>> label = "UI event"; }
-        attribute eventSource : String;
-        attribute intent : InteractionIntentKind;
-    }
+    // Presentation states use native SysML `state def` / `MemoState`
+    // (exhibited on UI elements with `exhibit state`), and UI triggers use
+    // native signals/items rather than part-based wrappers.
 
     // Clicking a button IS an operative action: it has a trigger, a
     // precondition, a criticality, a potential harm and a frequency of use,
@@ -289,18 +280,12 @@ package memo_architecture_implementation_ui {
     }
 
     // A reusable dialogue structure through the UI; a selected path through
-    // it is a OperativeScenario with scenarioKind `ui`.
+    // it is an OperativeScenario (nominal or alternate).
     action def InteractionFlow specializes MemoAction {
         @MemoIdentity { :>> label = "Interaction flow"; }
         attribute entryPoint : String;
         attribute exitPoint : String;
     }
-
-    // `UIState` is a `part def` with plain string attributes, not a `state
-    // def`, so `exhibit state` cannot name it: a SysML v2 compiler rejects
-    // `exhibit` referencing anything that does not conform to
-    // `States::StateAction`. If `UIState` is restructured onto a real state
-    // machine, `exhibit state` becomes available.
 
     // ── Screen layout relations ──────────────────────────────────
     // Which modelled screen an image is a rendering of.

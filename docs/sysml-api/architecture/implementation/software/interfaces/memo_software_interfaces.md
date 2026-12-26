@@ -92,6 +92,10 @@ item def InterfaceItem specializes MemoItem
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `itemKind` | attribute | [`InterfaceItemKind`](../../../../core/enumerations/memo_enumerations.md#interfaceitemkind) | `1` | — | [`InterfaceItem`](memo_software_interfaces.md#interfaceitem) |
+| `semantics` | attribute | `String` | `1` | — | [`InterfaceItem`](memo_software_interfaces.md#interfaceitem) |
+| `unit` | attribute | `String` | `1` | — | [`InterfaceItem`](memo_software_interfaces.md#interfaceitem) |
+| `encoding` | attribute | `String` | `1` | — | [`InterfaceItem`](memo_software_interfaces.md#interfaceitem) |
+| `timestampRequired` | attribute | `Boolean` | `1` | — | [`InterfaceItem`](memo_software_interfaces.md#interfaceitem) |
 | `confidentialityClass` | attribute | `String` | `1` | — | [`InterfaceItem`](memo_software_interfaces.md#interfaceitem) |
 | `integrityClass` | attribute | `String` | `1` | — | [`InterfaceItem`](memo_software_interfaces.md#interfaceitem) |
 | `availabilityClass` | attribute | `String` | `1` | — | [`InterfaceItem`](memo_software_interfaces.md#interfaceitem) |
@@ -101,15 +105,11 @@ item def InterfaceItem specializes MemoItem
 
 ### Inherited MEMO features
 
-??? info "Show 6 inherited features"
+??? info "Show 2 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../../../core/common/memo_common.md#memoitem) |
-    | `encoding` | attribute | `String` | `1` | — | [`MemoItem`](../../../../core/common/memo_common.md#memoitem) |
-    | `timestampRequired` | attribute | `Boolean` | `1` | — | [`MemoItem`](../../../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../../../core/common/memo_common.md#memoitem) |
 
 
@@ -368,6 +368,10 @@ Public namespace: `memo::architecture::implementation::software::interfaces`. De
         item def InterfaceItem specializes MemoItem {
             @MemoIdentity { :>> label = "Interface item"; }
             attribute itemKind : InterfaceItemKind;
+            attribute semantics : String;
+            attribute unit : String;
+            attribute encoding : String;
+            attribute timestampRequired : Boolean;
             attribute confidentialityClass : String;
             attribute integrityClass : String;
             attribute availabilityClass : String;

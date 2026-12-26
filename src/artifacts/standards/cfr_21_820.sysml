@@ -1,14 +1,14 @@
-// 21 CFR Part 820 — FDA Quality System Regulation, design controls.
+// 21 CFR Part 820 — FDA Quality Management System Regulation (QMSR), design and development.
 //
-// Only §820.30 (design controls) and its paragraphs are represented: those are
-// the provisions a design history file traces to. The production, purchasing
-// and records subparts are QMS scope that no model element claims.
+// Part 820 applies ISO 13485:2016 by reference. Paragraph 820.10(c) applies its
+// clause 7.3 to the design of class II and III devices, and of the class I
+// devices it lists, so the provisions a design document traces to are the
+// clauses of the ISO 13485 pack. Only what Part 820 itself says about design,
+// and the complaint, servicing and labeling provisions that MEMO documents
+// cite, is represented here.
 //
-// Terminology: under QMSR (effective February 2026) Part 820 incorporates
-// ISO 13485:2016 by reference, so a project may end up claiming both this pack
-// and the 13485 one for the same document. That is two claims about one
-// artifact, which is exactly what ConformsTo is for — it is not a duplicate
-// registry.
+// A document claims both this pack and the ISO 13485 one. That is two claims
+// about one artifact, which is what ConformsTo is for.
 package memo_artifacts_standards_cfr_21_820 {
     private import ScalarValues::*;
     private import memo_core_enumerations::*;
@@ -21,74 +21,35 @@ package memo_artifacts_standards_cfr_21_820 {
         attribute :>> designation = "21 CFR Part 820";
         attribute :>> issuer = "FDA";
         attribute :>> appliesToRegime = (RegulatoryRegimeKind::FDA_510k, RegulatoryRegimeKind::FDA_PMA);
-        part cfr820_30 : StandardClause {
-            @MemoIdentity { :>> providedId = "STD-21-CFR-820-30"; }
-            attribute :>> clauseNumber = "820.30";
-            attribute :>> title = "design controls";
+        part cfr820_10 : StandardClause {
+            @MemoIdentity { :>> providedId = "STD-21-CFR-820-10"; }
+            attribute :>> clauseNumber = "820.10";
+            attribute :>> title = "requirements for a quality management system";
             attribute :>> normativeStrength = "shall";
-            part cfr820_30a : StandardClause {
-                @MemoIdentity { :>> providedId = "STD-21-CFR-820-30-A"; }
-                attribute :>> clauseNumber = "820.30(a)";
-                attribute :>> title = "general design control applicability";
-                attribute :>> normativeStrength = "shall";
-            }
-            part cfr820_30b : StandardClause {
-                @MemoIdentity { :>> providedId = "STD-21-CFR-820-30-B"; }
-                attribute :>> clauseNumber = "820.30(b)";
-                attribute :>> title = "design and development planning";
-                attribute :>> normativeStrength = "shall";
-            }
-            part cfr820_30c : StandardClause {
-                @MemoIdentity { :>> providedId = "STD-21-CFR-820-30-C"; }
-                attribute :>> clauseNumber = "820.30(c)";
-                attribute :>> title = "design input";
-                attribute :>> normativeStrength = "shall";
-            }
-            part cfr820_30d : StandardClause {
-                @MemoIdentity { :>> providedId = "STD-21-CFR-820-30-D"; }
-                attribute :>> clauseNumber = "820.30(d)";
-                attribute :>> title = "design output";
-                attribute :>> normativeStrength = "shall";
-            }
-            part cfr820_30e : StandardClause {
-                @MemoIdentity { :>> providedId = "STD-21-CFR-820-30-E"; }
-                attribute :>> clauseNumber = "820.30(e)";
-                attribute :>> title = "design review";
-                attribute :>> normativeStrength = "shall";
-            }
-            part cfr820_30f : StandardClause {
-                @MemoIdentity { :>> providedId = "STD-21-CFR-820-30-F"; }
-                attribute :>> clauseNumber = "820.30(f)";
-                attribute :>> title = "design verification";
-                attribute :>> normativeStrength = "shall";
-            }
-            part cfr820_30g : StandardClause {
-                @MemoIdentity { :>> providedId = "STD-21-CFR-820-30-G"; }
-                attribute :>> clauseNumber = "820.30(g)";
-                attribute :>> title = "design validation";
-                attribute :>> normativeStrength = "shall";
-            }
-            part cfr820_30h : StandardClause {
-                @MemoIdentity { :>> providedId = "STD-21-CFR-820-30-H"; }
-                attribute :>> clauseNumber = "820.30(h)";
-                attribute :>> title = "design transfer";
-                attribute :>> normativeStrength = "shall";
-            }
-            part cfr820_30i : StandardClause {
-                @MemoIdentity { :>> providedId = "STD-21-CFR-820-30-I"; }
-                attribute :>> clauseNumber = "820.30(i)";
-                attribute :>> title = "design changes";
-                attribute :>> normativeStrength = "shall";
-            }
-            part cfr820_30j : StandardClause {
-                @MemoIdentity { :>> providedId = "STD-21-CFR-820-30-J"; }
-                attribute :>> clauseNumber = "820.30(j)";
-                attribute :>> title = "design history file";
+            part cfr820_10c : StandardClause {
+                @MemoIdentity { :>> providedId = "STD-21-CFR-820-10-C"; }
+                attribute :>> clauseNumber = "820.10(c)";
+                attribute :>> title = "design and development";
                 attribute :>> normativeStrength = "shall";
             }
         }
+        part cfr820_35a : StandardClause {
+            @MemoIdentity { :>> providedId = "STD-21-CFR-820-35-A"; }
+            attribute :>> clauseNumber = "820.35(a)";
+            attribute :>> title = "records of complaints";
+            attribute :>> normativeStrength = "shall";
+        }
+        part cfr820_35b : StandardClause {
+            @MemoIdentity { :>> providedId = "STD-21-CFR-820-35-B"; }
+            attribute :>> clauseNumber = "820.35(b)";
+            attribute :>> title = "records of servicing";
+            attribute :>> normativeStrength = "shall";
+        }
+        part cfr820_45 : StandardClause {
+            @MemoIdentity { :>> providedId = "STD-21-CFR-820-45"; }
+            attribute :>> clauseNumber = "820.45";
+            attribute :>> title = "control of labeling and packaging";
+            attribute :>> normativeStrength = "shall";
+        }
     }
-
-
-
 }

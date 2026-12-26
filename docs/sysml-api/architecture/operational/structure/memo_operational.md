@@ -14,6 +14,7 @@ Operational · [Read the guide](../../../../ontology/operational.md)
 - [`RequiresCapabilityMetadata`](#requirescapabilitymetadata)
 - [`EnablesUseCase`](#enablesusecase)
 - [`EnablesUseCaseMetadata`](#enablesusecasemetadata)
+- [`RealizesCapability`](#realizescapability)
 
 
 ## IntendedUse
@@ -172,7 +173,7 @@ connection def RequiresCapability :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -184,6 +185,7 @@ connection def RequiresCapability :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -211,7 +213,7 @@ metadata def <requiresCapability> RequiresCapabilityMetadata :> SemanticMetadata
 
 ## EnablesUseCase
 
-An operational capability enables a use case (the ability the actor draws on to accomplish the goal). Capability is tied to the use case, not to individual activities.
+An operational capability enables a use case (the ability the actor draws on to carry it out). Capability is tied to the use case, not to individual activities.
 
 
 
@@ -236,7 +238,7 @@ connection def EnablesUseCase :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -248,6 +250,7 @@ connection def EnablesUseCase :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -266,6 +269,28 @@ metadata def <enablesUseCase> EnablesUseCaseMetadata :> SemanticMetadata
 | Kind | `metadata def` |
 | Abstract | No |
 | Specializes | `SemanticMetadata` |
+
+
+
+
+
+
+
+## RealizesCapability
+
+`#RealizesCapability dependency from <system\|component> to <capability>;` The system or component provides/implements this operational capability.
+
+
+
+```sysml
+metadata def RealizesCapability :> MemoTypedDependency
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | [`MemoTypedDependency`](../../../core/relationships/memo_relationships.md#memotypeddependency) |
 
 
 
@@ -344,7 +369,7 @@ Public namespace: `memo::architecture::operational::structure`. Declared package
         }
 
         // An operational capability enables a use case (the ability the actor draws
-        // on to accomplish the goal). Capability is tied to the use case, not to
+        // on to carry it out). Capability is tied to the use case, not to
         // individual activities.
         connection def EnablesUseCase :> MemoRelationship {
             @MemoIdentity { :>> label = "Enables use case"; }
@@ -356,6 +381,12 @@ Public namespace: `memo::architecture::operational::structure`. Declared package
             :> annotatedElement : SysML::ConnectionDefinition;
             :> annotatedElement : SysML::ConnectionUsage;
             :>> baseType = enablesUseCaseLinks meta SysML::Usage;
+        }
+
+        // A system or component realizes/implements an operational capability.
+        metadata def RealizesCapability :> MemoTypedDependency {
+            doc /* `#RealizesCapability dependency from <system|component> to <capability>;` The system or component provides/implements this operational capability. */
+            @MemoIdentity { :>> label = "Realizes capability"; }
         }
 
     }

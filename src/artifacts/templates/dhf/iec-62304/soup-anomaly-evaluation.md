@@ -1,9 +1,10 @@
 ---
 id: soup-anomaly-evaluation
 title: SOUP Anomaly Evaluation
-category: Risk Management
+category: Risk & Safety
+disciplines: ["disciplineSafetyRisk"]
 standard: IEC 62304:2006+AMD1:2015
-clauses: ["7.1.3"]
+clauses: ["6.1", "7.1.3", "7.1.4"]
 required_for: []
 ---
 
@@ -13,9 +14,23 @@ required_for: []
 
 ---
 
-## 1. Purpose
+## 1. Purpose and Document Scope
 
-This record evaluates known anomalies published by suppliers of Software of Unknown Provenance (SOUP) components used in **{{project.product}}** per IEC 62304 §7.1.3, determining whether any published defect can contribute to a hazardous situation in this system.
+This record evaluates the anomalies that suppliers have published for the software of unknown provenance (SOUP) in **{{project.product}}**. It decides whether any of them can lead to a hazardous situation.
+
+### 1.1 What Belongs in This Document
+- The versions evaluated, and the sources checked.
+- Each published anomaly that can matter, and its evaluation.
+- Failure modes of SOUP and their controls.
+- The conclusion for the release.
+
+### 1.2 Explicitly Out of Scope (Where It Lives)
+- **The list of components** → *SOUP List (Software of Unknown Provenance)* (`iec-62304/soup`).
+- **Security vulnerabilities and their scores** → *Vulnerability Assessment and Penetration Testing Report* (`fda-cybersecurity/vuln-assessment`).
+- **Anomalies of the device's own software** → *Software System Test Plan* (`iec-62304/system-test`).
+- **Risk acceptance** → *Risk Management Report* (`iso-14971/rmr`).
+
+> **Regulatory basis:** IEC 62304 §7.1.3, for software items of class B and C: look at the published anomaly list when a failure of the SOUP item could contribute to a hazardous situation.
 
 ---
 
@@ -94,10 +109,18 @@ empty: "No mitigation is linked to a SOUP failure mode."
 
 ## 6. Review Summary and Conclusion
 
-_[TODO: Summarize the anomaly sources checked, review date, and conclusion on residual risk]_
+| Component and version | Anomaly list, and its date | Anomalies published | Anomalies that can matter here | Conclusion | Reviewer, date |
+| --- | --- | --- | --- | --- | --- |
+| _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+
+> **Authoring guidance:** Evaluate the version in the release. If a supplier publishes no anomaly list, record that, and say what you used in its place. An anomaly in a function the device does not use still needs one line that says so.
 
 ---
 
 {{include:shared/snippets/revision-history-table.md}}
 
 {{include:shared/snippets/approval-block.md}}
+
+{{include:shared/snippets/references-section.md}}
+
+{{include:shared/snippets/attributions.md}}

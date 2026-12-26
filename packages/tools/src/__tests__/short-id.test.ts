@@ -160,5 +160,19 @@ describe('the id of a usage', () => {
         expect(kindToPrefix('OperationalUseCase')).toBe(kindToPrefix('UseCase'));
         expect(kindToPrefix('ClinicalWorkflow')).toBe(kindToPrefix('Workflow'));
         expect(kindToPrefix('OperationalWorkflow')).toBe(kindToPrefix('Workflow'));
+        expect(kindToPrefix('ClinicalScenario')).toBe(kindToPrefix('OperativeScenario'));
+        expect(kindToPrefix('ClinicalStep')).toBe(kindToPrefix('OperativeAction'));
+    });
+
+    it('walks labeled project item definitions up to DataItem so all item forms share one family', () => {
+        const model = build([
+            element('pkg::RawSignal', 'DataItem', { isDefinition: true, name: 'Raw signal', shortName: undefined }),
+            element('pkg::FilteredSignal', 'RawSignal', { isDefinition: true, name: 'Filtered signal', shortName: undefined }),
+            element('pkg::EncodedSignal', 'pkg::FilteredSignal', { isDefinition: true, name: 'Encoded signal', shortName: undefined }),
+        ]);
+        const expected = kindToPrefix('DataItem');
+        expect(model.elements.get('pkg::RawSignal')!.shortId?.split('-')[0]).toBe(expected);
+        expect(model.elements.get('pkg::FilteredSignal')!.shortId?.split('-')[0]).toBe(expected);
+        expect(model.elements.get('pkg::EncodedSignal')!.shortId?.split('-')[0]).toBe(expected);
     });
 });

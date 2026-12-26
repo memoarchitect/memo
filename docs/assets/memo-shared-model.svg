@@ -20,7 +20,7 @@
       <rect x="42" y="322" width="275" height="86" rx="15" fill="#f0edff" stroke="#ddd5f6"/>
     </g>
     <text x="66" y="123" font-size="13" font-weight="900" letter-spacing="1.4" fill="#168c72">CLINICAL INTENT</text>
-    <text x="66" y="151" font-size="18" font-weight="800" fill="#082744">users · context · goals</text>
+    <text x="66" y="151" font-size="18" font-weight="800" fill="#082744">users · context · use cases</text>
     <text x="66" y="238" font-size="13" font-weight="900" letter-spacing="1.4" fill="#438ed0">SYSTEM BEHAVIOR</text>
     <text x="66" y="266" font-size="18" font-weight="800" fill="#082744">scenarios · functions</text>
     <text x="66" y="353" font-size="13" font-weight="900" letter-spacing="1.4" fill="#8971dc">ARCHITECTURE</text>

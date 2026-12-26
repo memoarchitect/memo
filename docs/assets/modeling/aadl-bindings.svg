@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 432" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The manager uses local RAM on the control side. Both exchanges use panelBus. The panel runs on a second processor.</title>
+<defs>
+<marker id="a123451" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#123451"/></marker>
+<marker id="a087563" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087563"/></marker>
+<marker id="a205ba7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#205ba7"/></marker>
+</defs>
+<rect width="800" height="432" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">Where the two processes run</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">Bindings</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="91" width="215" height="76" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="133.5" y="126" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">manager</text>
+<text x="133.5" y="149" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">SoftwareProcess</text>
+<rect x="559" y="91" width="215" height="76" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="666.5" y="126" font-size="19" fill="#087563" font-weight="700" text-anchor="middle">panel</text>
+<text x="666.5" y="149" font-size="16" fill="#087563" font-weight="400" text-anchor="middle">SoftwareProcess</text>
+<path d="M241 113H557" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<path d="M559 147H243" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a087563)"/>
+<text x="400" y="99" font-size="16" fill="#205ba7" font-weight="600" text-anchor="middle">notification</text>
+<text x="400" y="171" font-size="16" fill="#087563" font-weight="600" text-anchor="middle">acknowledgment</text>
+<path d="M133 167V193M133 224V249" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<path d="M666 167V193M666 224V249" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<text x="133" y="216" font-size="16" fill="#203d56" font-weight="600" text-anchor="middle">RunsOn</text>
+<text x="666" y="216" font-size="16" fill="#203d56" font-weight="600" text-anchor="middle">RunsOn</text>
+<path d="M400 179V193M400 224V249" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<text x="400" y="216" font-size="16" fill="#203d56" font-weight="600" text-anchor="middle">ConnectionBinding</text>
+<rect x="26" y="251" width="215" height="79" rx="8" fill="#f3f6f9" stroke="none" stroke-width="1.4"/>
+<text x="133.5" y="287.5" font-size="19" fill="#123451" font-weight="700" text-anchor="middle">controlCpu</text>
+<text x="133.5" y="310.5" font-size="16" fill="#123451" font-weight="400" text-anchor="middle">ProcessingNode</text>
+<rect x="292" y="251" width="215" height="79" rx="8" fill="#f3f6f9" stroke="none" stroke-width="1.4"/>
+<text x="399.5" y="287.5" font-size="19" fill="#123451" font-weight="700" text-anchor="middle">panelBus</text>
+<text x="399.5" y="310.5" font-size="16" fill="#123451" font-weight="400" text-anchor="middle">NetworkMedium</text>
+<rect x="559" y="251" width="215" height="79" rx="8" fill="#f3f6f9" stroke="none" stroke-width="1.4"/>
+<text x="666.5" y="287.5" font-size="19" fill="#123451" font-weight="700" text-anchor="middle">panelCpu</text>
+<text x="666.5" y="310.5" font-size="16" fill="#123451" font-weight="400" text-anchor="middle">ProcessingNode</text>
+<rect x="26" y="355" width="748" height="54" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="400" y="388" font-size="17" fill="#205ba7" font-weight="600" text-anchor="middle">MemoryBinding     ·     manager uses localRam</text>
+</svg>

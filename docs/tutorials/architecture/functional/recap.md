@@ -1,6 +1,6 @@
 # Functional: complete example
 
-The example decomposes oxygen-saturation measurement into sensing and computation, connects their parameters and records behavioral and timing requirements. A state machine describes operating modes, while a functional flow reuses the functions at named positions.
+The example decomposes oxygen-saturation measurement into sensing and computation, connects their parameters and records behavioral and timing requirements. A functional flow reuses the functions at named positions.
 
 ```sysml
 package layer_functional {
@@ -62,22 +62,6 @@ package layer_functional {
         attribute :>> maxMs = 1 [s];
         ref :>> referenceElement = fnMeasureSpO2;
         attribute :>> verificationMethod = MemoVerificationMethodKind::test;
-    }
-
-    state oximeterModes : StateMachine {
-        @MemoIdentity { :>> label = "Oximeter modes"; }
-        state standby : MemoState {
-            attribute :>> stateKind = StateKind::mode;
-        }
-        state measuring : MemoState {
-            attribute :>> stateKind = StateKind::mode;
-        }
-        transition tStart first standby then measuring {
-            @TransitionRecord { :>> trigger = "finger detected"; }
-        }
-        transition tStop first measuring then standby {
-            @TransitionRecord { :>> trigger = "finger removed"; }
-        }
     }
 
     action fcSpotReading : FunctionalFlow {

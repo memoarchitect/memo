@@ -95,6 +95,10 @@ export interface KindRegistryEntry {
     extension?: { name: string; label: string };
     /** The colour a `KindRendering` gives this kind itself; `colorOf` resolves the one it is drawn in. */
     color?: string;
+    /** What other formats call this kind: its own `ExchangeTerm`s (see KindDefinitionDTO.exchangeTerms). */
+    exchangeTerms?: KindDefinitionDTO['exchangeTerms'];
+    /** On the `ExchangeField` kind (see KindDefinitionDTO.exchangeFields). */
+    exchangeFields?: KindDefinitionDTO['exchangeFields'];
     /**
      * Names of the attributes the definition's own body declares.
      *
@@ -107,6 +111,10 @@ export interface KindRegistryEntry {
     attributeNames?: string[];
     /** The item features the definition's own body declares (see KindDefinitionDTO.items). */
     items?: KindItemDTO[];
+    /** The parts the definition's own body says it is made of (see KindDefinitionDTO.parts). */
+    parts?: { name: string; type?: string }[];
+    /** The attribute values the definition's own body states, which every usage of the kind has unless it states its own. */
+    values?: Record<string, string>;
     /** Its own `@MemoDirectionWords` (see KindDefinitionDTO.directionWords). */
     directionWords?: DirectionWordsDTO;
 }
@@ -149,6 +157,7 @@ export class KindRegistry {
     private readonly viewSuperTypes = new Map<string, string>();
     /** Library `viewpoint` usage name → the stakeholders it names (see `ApiViewpointUsage`). */
     private readonly viewpointStakeholders = new Map<string, string[]>();
+    private readonly viewpointConcerns = new Map<string, string[]>();
     /** short name → the qualified name it currently resolves to. */
     private readonly byQualifiedName = new Map<string, string>();
     /** qualified name → declaring file, for collision diagnostics. */
@@ -234,14 +243,20 @@ export class KindRegistry {
         if (superType) this.viewSuperTypes.set(name, superType);
     }
 
-    /** Record the stakeholders a library `viewpoint` usage is written for. */
-    registerViewpoint(name: string, stakeholders: string[]): void {
+    /** Record the stakeholders and framed concerns a library `viewpoint` usage is written for. */
+    registerViewpoint(name: string, stakeholders: string[], framedConcerns: string[] = []): void {
         this.viewpointStakeholders.set(name, stakeholders);
+        this.viewpointConcerns.set(name, framedConcerns);
     }
 
     /** The stakeholders a library viewpoint names, or undefined for one the library does not declare. */
     getViewpointStakeholders(name: string): string[] | undefined {
         return this.viewpointStakeholders.get(name);
+    }
+
+    /** The framed concerns a library viewpoint names, or undefined for one the library does not declare. */
+    getViewpointConcerns(name: string): string[] | undefined {
+        return this.viewpointConcerns.get(name);
     }
 
     /**
@@ -355,6 +370,9 @@ export class KindRegistry {
         for (const [name, stakeholders] of this.viewpointStakeholders) {
             result.viewpointStakeholders.set(name, [...stakeholders]);
         }
+        for (const [name, concerns] of this.viewpointConcerns) {
+            result.viewpointConcerns.set(name, [...concerns]);
+        }
 
         let pending = discovered.entries().filter(entry => !result.has(entry.name));
 
@@ -435,6 +453,22 @@ export class KindRegistry {
         return undefined;
     }
 
+    /** The attribute values a usage of the kind has from its type: the kind's own, then each supertype's, nearest first. */
+    valuesOf(name: string): Record<string, string> {
+        const values: Record<string, string> = {};
+        const seen = new Set<string>();
+        const queue = [name];
+        while (queue.length) {
+            const at = queue.shift()!.split('::').pop()!;
+            const entry = seen.has(at) ? undefined : this.kinds.get(at);
+            seen.add(at);
+            if (!entry) continue;
+            for (const [key, value] of Object.entries(entry.values ?? {})) if (!(key in values)) values[key] = value;
+            queue.push(...[entry.superType, ...(entry.additionalSuperTypes ?? [])].filter((next): next is string => Boolean(next)));
+        }
+        return values;
+    }
+
     toDefinitionDTOs(): KindDefinitionDTO[] {
         return Array.from(this.kinds.values()).map(entry => ({
             name: entry.name,
@@ -448,8 +482,12 @@ export class KindRegistry {
             origin: entry.origin ?? 'ontology',
             ...(this.extensionOf(entry.name) ? { extension: this.extensionOf(entry.name) } : {}),
             ...(this.colorOf(entry.name) ? { color: this.colorOf(entry.name) } : {}),
+            ...(entry.exchangeTerms?.length ? { exchangeTerms: entry.exchangeTerms } : {}),
+            ...(entry.exchangeFields?.length ? { exchangeFields: entry.exchangeFields } : {}),
             ...(entry.attributes?.length ? { attributes: entry.attributes } : {}),
             ...(entry.items?.length ? { items: entry.items } : {}),
+            ...(entry.parts?.length ? { parts: entry.parts } : {}),
+            ...(entry.values ? { values: entry.values } : {}),
             ...(entry.directionWords ? { directionWords: entry.directionWords } : {}),
         }));
     }
@@ -591,7 +629,7 @@ export class KindRegistry {
     ): void {
         const { kinds, views, viewpoints } = apiKindEntries(api, fileOf, role, include);
         for (const view of views) this.registerViewDefinition(view.name, view.defaults, view.superType);
-        for (const viewpoint of viewpoints) this.registerViewpoint(viewpoint.name, viewpoint.stakeholders);
+        for (const viewpoint of viewpoints) this.registerViewpoint(viewpoint.name, viewpoint.stakeholders, viewpoint.framedConcerns);
         // What the project itself declares is marked as such, so a picker can offer the ontology's own types.
         for (const kind of kinds) this.register(role === 'project' ? { ...kind, origin: 'project' } : kind);
     }

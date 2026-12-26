@@ -113,7 +113,7 @@ guarding.
 > **An extension's definition names all begin with the PascalCase form of its
 > directory name.**
 
-`clinical/` gives `ClinicalProcedureWorkflow`, `ros/` gives `RosNode`, `cloud/`
+`clinical/` gives `ClinicalProcedure`, `ros/` gives `RosNode`, `cloud/`
 gives `CloudService`. Definition names share one flat namespace with the base and
 with every other extension, so without a prefix two independent extensions could
 both declare `Node` and a project could not include both. The uniqueness check

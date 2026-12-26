@@ -170,11 +170,28 @@ export interface KindDefinitionDTO {
      * source order; a supertype's are on the supertype. What a port of the kind carries is read from these.
      */
     items?: KindItemDTO[];
+    /** The parts the definition's own body says it is made of, in declaration order: `part endpoints : ClinicalEndpoint[0..*]`. */
+    parts?: { name: string; type?: string }[];
+    /** The attribute values the kind's own body states; a usage has them, and each supertype's, unless it states its own. */
+    values?: Record<string, string>;
     /**
      * How the kind's own `@MemoDirectionWords` reads each direction (`out` → "publishes"); a word it does not state
      * comes from its supertypes.
      */
     directionWords?: DirectionWordsDTO;
+    /**
+     * What other formats call the kind, from the ontology's `ExchangeTerm`s: its own, not its supertypes'. With `when`,
+     * the word is for an element that states that value.
+     */
+    exchangeTerms?: { format: string; column: string; value: string; when?: string; importDefault?: boolean }[];
+    /**
+     * On the `ExchangeField` kind: the fields of other formats the ontology declares, in the order it lists them, with
+     * what in MEMO states each one or why it stays blank.
+     */
+    exchangeFields?: {
+        format: string; table: string; column: string; sources: string[];
+        derivation?: string; importedKind?: string; blankReason?: string; added?: boolean;
+    }[];
 }
 
 /** An item feature a kind declares: what a port of the kind sends, receives, or names. */

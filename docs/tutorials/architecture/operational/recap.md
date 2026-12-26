@@ -1,6 +1,6 @@
 # Operational: complete example
 
-The example describes a clinical goal, spot-check workflow, nominal and poor-signal paths, their participants and use conditions. A product-specific workflow refines the clinical work and connects device-performed activities to functions.
+The example describes a clinical use case, spot-check workflow, nominal and poor-signal paths, their participants and use conditions. A product-specific workflow refines the clinical work and connects device-performed activities to functions.
 
 ```sysml
 package layer_operational {
@@ -14,26 +14,26 @@ package layer_operational {
     }
     use case ucCheckOxygenation : ClinicalUseCase {
         @MemoIdentity { :>> providedId = "UC-1"; :>> label = "Check a patient's oxygenation"; }
-        attribute :>> goalStatement = "Know whether the patient is adequately oxygenated.";
+        attribute :>> useCaseStatement = "Know whether the patient is adequately oxygenated.";
         subject :>> supportingSystem = careTeam;
         actor clinicianActor = clinician;
         ref :>> useContext = generalWard;
     }
 
-    action def AttachProbe specializes OperativeAction;
-    action def ReadSaturation specializes OperativeAction;
-    action def RepositionProbe specializes OperativeAction;
+    action def AttachProbe specializes ClinicalStep;
+    action def ReadSaturation specializes ClinicalStep;
+    action def RepositionProbe specializes ClinicalStep;
 
     part wfSpotCheck : ClinicalWorkflow {
         @MemoIdentity { :>> providedId = "WF-1"; :>> label = "Spot-check oxygenation"; }
         ref :>> useContext = generalWard;
-        action scNominal : OperativeScenario {
+        action scNominal : ClinicalScenario {
             @MemoIdentity { :>> label = "Reading obtained first time"; }
             action attach : AttachProbe;
             action read : ReadSaturation;
             first attach then read;
         }
-        action scPoorSignal : OperativeScenario {
+        action scPoorSignal : ClinicalScenario {
             @MemoIdentity { :>> label = "Poor signal, probe repositioned"; }
             attribute :>> scenarioKind = ScenarioKind::alternate;
             action attach : AttachProbe;
@@ -108,10 +108,12 @@ package layer_operational {
     part wfWithOximeter : OperationalWorkflow {
         @MemoIdentity { :>> providedId = "WF-2"; :>> label = "Spot-check with the oximeter"; }
         action scNominal : OperativeScenario {
-            action attach : AttachProbe {
+            action attach : OperativeAction {
+                @MemoIdentity { :>> label = "Attach the probe"; }
                 attribute :>> expectedDuration = 10 [s];
             }
-            action read : ReadSaturation {
+            action read : OperativeAction {
+                @MemoIdentity { :>> label = "Read the saturation"; }
                 attribute :>> expectedDuration = 15 [s];
                 perform fnMeasureSpO2;
             }

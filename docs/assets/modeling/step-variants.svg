@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 326" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The treat step offers two mutually exclusive variants of energy, heat and cold.</title>
+<rect width="800" height="326" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">One variation, two alternatives</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">ClinicalStep</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="82" width="748" height="218" rx="8" fill="#f3f6f9" stroke="none" stroke-width="1.4"/>
+<text x="49" y="117" font-size="19" fill="#123451" font-weight="700" text-anchor="start">treat</text>
+<text x="400" y="118" font-size="19" fill="#205ba7" font-weight="600" text-anchor="middle">energy · variation</text>
+<path d="M400 133V165H222V196M400 165H578V196" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="91" y="196" width="262" height="77" rx="8" fill="#fff1eb" stroke="none" stroke-width="1.4"/>
+<text x="222" y="231.5" font-size="19" fill="#a04432" font-weight="700" text-anchor="middle">heat</text>
+<text x="222" y="254.5" font-size="16" fill="#a04432" font-weight="400" text-anchor="middle">Variant</text>
+<rect x="447" y="196" width="262" height="77" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="578" y="231.5" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">cold</text>
+<text x="578" y="254.5" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">Variant</text>
+<text x="400" y="242" font-size="17" fill="#203d56" font-weight="600" text-anchor="middle">or</text>
+</svg>

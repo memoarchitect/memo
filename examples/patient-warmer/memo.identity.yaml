@@ -1,0 +1,89 @@
+# memo.identity.yaml — element identity registry (auto-generated)
+# Assigned once and never reassigned. COMMIT THIS FILE: deleting it does
+# not regenerate the same identities, it mints new ones, and every
+# external reference to a shortId or uuid then points at nothing.
+# Entries for deleted elements are retained so their numbers stay retired.
+
+elements:
+  "memo_examples_patient_warmer::PatientWarmerSystem":
+    shortId: "SYS-1"
+    uuid: "101c57c1-95f4-5b7d-871a-7a24a8ecd433"
+  "memo_examples_patient_warmer::TemperatureSensorBoard":
+    shortId: "HRD-1"
+    uuid: "366d2010-effe-57b4-b743-10fafa51fd7b"
+  "memo_examples_patient_warmer::TemperatureSensorBoard::bus":
+    shortId: "SPI-1"
+    uuid: "8c70bb1e-778d-5f03-9cdb-8168a41f009d"
+  "memo_examples_patient_warmer::TemperatureSensorBoard::probe":
+    shortId: "VLT-1"
+    uuid: "bcd11222-422e-5166-9bce-d26c6cb113f8"
+  "memo_examples_patient_warmer::hazOverheating":
+    shortId: "HZD-1"
+    uuid: "4010d8ef-fa15-50e5-affd-625a9b244326"
+  "memo_examples_patient_warmer::hazUnderheating":
+    shortId: "HZD-2"
+    uuid: "d53edf31-ce44-5499-a9ba-b489bb6d6203"
+  "memo_examples_patient_warmer::overTemperatureCutoff":
+    shortId: "SFT-1"
+    uuid: "8c951897-6865-5251-96b5-82cbbcebaa53"
+  "memo_examples_patient_warmer::rcmCutOff":
+    shortId: "RSK-1"
+    uuid: "934af297-65ac-5746-a14c-1fb51ad13b90"
+  "memo_examples_patient_warmer::reqCutOff":
+    shortId: "REQ-1"
+    uuid: "839c7a88-b848-5b37-bd53-3b565f0e43a8"
+  "memo_examples_patient_warmer::reqHoldTemperature":
+    shortId: "REQ-2"
+    uuid: "ecc20156-e070-5070-b9e8-f98f120a8406"
+  "memo_examples_patient_warmer::reqSensorFault":
+    shortId: "REQ-3"
+    uuid: "56bede88-07d7-540f-a924-f78b9c688c9e"
+  "memo_examples_patient_warmer::temperatureControl":
+    shortId: "SFT-2"
+    uuid: "e4090b9d-4c3c-5b13-a160-b026ec8cb250"
+  "memo_examples_patient_warmer::vcTemperature":
+    shortId: "VRF-1"
+    uuid: "26d40629-ee57-5c1a-abfa-f8cb384ae721"
+  "memo_examples_patient_warmer::warmerHardware":
+    shortId: "HRD-2"
+    uuid: "bc459a5c-4555-5f4b-8cc3-7e7dd8a5fcd0"
+  "memo_examples_patient_warmer::warmerHardware::airSensor":
+    shortId: "HRD-1:1"
+    uuid: "ab488928-54bb-5916-b568-f7fbd632cf93"
+  "memo_examples_patient_warmer::warmerHardware::controller":
+    shortId: "ELC-1"
+    uuid: "6c79023f-de5c-5341-b52f-9f287cd63b6a"
+  "memo_examples_patient_warmer::warmerHardware::controller::airBus":
+    shortId: "SPI-2"
+    uuid: "09b86b98-a5eb-5057-8e8f-7679a68aa668"
+  "memo_examples_patient_warmer::warmerHardware::controller::heaterDrive":
+    shortId: "PLS-1"
+    uuid: "22f381e5-d4bc-565f-8474-34e2ee38622d"
+  "memo_examples_patient_warmer::warmerHardware::controller::service":
+    shortId: "USB-1"
+    uuid: "d33c58dd-895e-5836-a73e-66112cb4628a"
+  "memo_examples_patient_warmer::warmerHardware::controller::skinBus":
+    shortId: "SPI-3"
+    uuid: "37dedaa8-3bd0-5284-9a0b-2153319f29f3"
+  "memo_examples_patient_warmer::warmerHardware::controller::supply":
+    shortId: "DCX-1"
+    uuid: "876e8ba7-a60b-5126-a843-525f847b0769"
+  "memo_examples_patient_warmer::warmerHardware::heater":
+    shortId: "ELC-2"
+    uuid: "9e7b7dbc-d1f4-5eeb-888f-fcc764841a39"
+  "memo_examples_patient_warmer::warmerHardware::heater::drive":
+    shortId: "PLS-2"
+    uuid: "e465a423-8723-54fc-9970-b72c3e59cb78"
+  "memo_examples_patient_warmer::warmerHardware::heater::mains":
+    shortId: "MNS-1"
+    uuid: "e345bafa-6bcd-5168-9938-091e50cf0d99"
+  "memo_examples_patient_warmer::warmerHardware::skinSensor":
+    shortId: "HRD-1:2"
+    uuid: "ca5e1a81-38ae-50e0-8042-613f139ee720"
+  "memo_examples_patient_warmer_project::projectBinding":
+    shortId: "PRJ-1"
+    uuid: "b51d89ec-e46e-5ad8-8951-85f1ef7eafb9"
+  "memo_examples_patient_warmer_viewpoints_logical_views_patient_warmer_overview::patientWarmerOverview":
+    shortId: "MMX-1"
+    uuid: "8a351f53-c9fa-521b-aa9c-52843519ae1e"
+    viewShortId: "INT-1"

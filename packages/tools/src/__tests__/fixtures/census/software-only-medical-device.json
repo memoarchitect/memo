@@ -2,7 +2,7 @@
   "project": "software-only-medical-device",
   "totals": {
     "files": 4,
-    "elements": 16,
+    "elements": 17,
     "definitions": 1,
     "relationships": 14,
     "packages": 4,
@@ -11,7 +11,7 @@
   },
   "files": {
     "model/catalog/software_only_medical_device.sysml": {
-      "elements": 14,
+      "elements": 15,
       "definitions": 1,
       "kinds": {
         "Algorithm": 1,
@@ -24,20 +24,21 @@
         "ProcessingNode": 1,
         "Requirement": 2,
         "SoftwareModule": 1,
+        "SoftwareOnlyMedicalDeviceSystem": 1,
         "SoftwareSystem": 1,
         "SOUPVersion": 1,
         "System": 1
       },
       "relationships": 14,
       "relationshipTypes": {
-        "buildsInto": 1,
         "dependency": 2,
         "dependsOnSoup": 1,
-        "deployedOn": 3,
-        "deploysTo": 1,
+        "deployedOn": 1,
         "derivesFrom": 2,
+        "packagedIn": 1,
         "realizes": 1,
         "releaseOf": 1,
+        "runsOn": 3,
         "satisfiedBy": 2
       },
       "packages": 1,

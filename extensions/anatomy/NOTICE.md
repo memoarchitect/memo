@@ -16,5 +16,9 @@ anatomy a project generates from them with `memo anatomy generate` carries the s
 in each generated file. Inverse relations, anonymous class expressions, attribute and temporal
 entities, deprecated terms, synonyms and non-English names were not converted.
 
+**Additions:** a few structures the FMA has no class for were added by MEMO. They are listed in
+`data/additions.json`, and each has an id that starts with `memo` instead of `fma`. They are not part
+of the FMA, and the University of Washington has not reviewed them.
+
 The University of Washington does not endorse MEMO or this conversion. The rest of the extension
 is MIT-licensed, like MEMO.

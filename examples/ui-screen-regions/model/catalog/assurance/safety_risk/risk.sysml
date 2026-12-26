@@ -114,25 +114,25 @@ package memo_examples_ui_screen_regions_assurance_safety_risk {
         @MemoIdentity { :>> providedId = "USR-HM-A01"; :>> label = "Hz wrong rate harm"; }
         attribute :>> clinicalImpact = "Illustrative: injury to the patient that needs clinical intervention.";
     }
-    connection : TracesRisk connect hsAuthoredHzWrongRate to harmAuthoredHzWrongRate;
+    connection : LeadsToHarm connect hsAuthoredHzWrongRate to harmAuthoredHzWrongRate;
     item harmAuthoredHzWrongDrug : Harm {
         @MemoIdentity { :>> providedId = "USR-HM-A02"; :>> label = "Hz wrong drug harm"; }
         attribute :>> clinicalImpact = "Illustrative: injury to the patient that needs clinical intervention.";
     }
-    connection : TracesRisk connect hsAuthoredHzWrongDrug to harmAuthoredHzWrongDrug;
+    connection : LeadsToHarm connect hsAuthoredHzWrongDrug to harmAuthoredHzWrongDrug;
     item harmAuthoredHzUnexpectedPowerLoss : Harm {
         @MemoIdentity { :>> providedId = "USR-HM-A03"; :>> label = "Hz unexpected power loss harm"; }
         attribute :>> clinicalImpact = "Illustrative: injury to the patient that needs clinical intervention.";
     }
-    connection : TracesRisk connect hsAuthoredHzUnexpectedPowerLoss to harmAuthoredHzUnexpectedPowerLoss;
+    connection : LeadsToHarm connect hsAuthoredHzUnexpectedPowerLoss to harmAuthoredHzUnexpectedPowerLoss;
     item harmAuthoredHzIncorrectDeliveredVolumeAssessment : Harm {
         @MemoIdentity { :>> providedId = "USR-HM-A04"; :>> label = "Hz incorrect delivered volume assessment harm"; }
         attribute :>> clinicalImpact = "Illustrative: injury to the patient that needs clinical intervention.";
     }
-    connection : TracesRisk connect hsAuthoredHzIncorrectDeliveredVolumeAssessment to harmAuthoredHzIncorrectDeliveredVolumeAssessment;
+    connection : LeadsToHarm connect hsAuthoredHzIncorrectDeliveredVolumeAssessment to harmAuthoredHzIncorrectDeliveredVolumeAssessment;
     item harmAuthoredHzIncorrectEventChronology : Harm {
         @MemoIdentity { :>> providedId = "USR-HM-A05"; :>> label = "Hz incorrect event chronology harm"; }
         attribute :>> clinicalImpact = "Illustrative: injury to the patient that needs clinical intervention.";
     }
-    connection : TracesRisk connect hsAuthoredHzIncorrectEventChronology to harmAuthoredHzIncorrectEventChronology;
+    connection : LeadsToHarm connect hsAuthoredHzIncorrectEventChronology to harmAuthoredHzIncorrectEventChronology;
 }

@@ -111,6 +111,37 @@ describe('KK-1: deriveModelViews view kinds', () => {
         expect(deriveModelViews(model, registry).diagrams[0].viewKind).toBe('geometry');
     });
 
+    it('derives a nested system view as its part and the one structure it keeps', () => {
+        const registry = new KindRegistry();
+        registry.registerViewDefinition('MemoNestedSystemView', {}, 'MemoDiagramView');
+        registry.registerViewDefinition('HardwareTour', { nestedStructure: 'NestedStructureKind::hardware' }, 'MemoNestedSystemView');
+        const model = modelOf(
+            el('Kiln', 'System'), el('kiln', 'System'),
+            el('stated', 'MemoNestedSystemView', { subjectElement: 'kiln', nestedStructure: 'NestedStructureKind::software' }),
+            el('exposed', 'HardwareTour', { expose: 'Kiln::**' }),
+            el('floating', 'MemoNestedSystemView'),
+        );
+        const drawn = new Map(deriveModelViews(model, registry).diagrams.map(d => [d.name, d]));
+
+        expect(drawn.get('stated')).toMatchObject({ diagramType: 'nested', viewKind: 'interconnection', elementIds: ['TestViews::kiln'],
+            properties: { subjectElement: 'TestViews::kiln', nestedStructure: 'software' } });
+        expect(drawn.get('exposed')).toMatchObject({ diagramType: 'nested', elementIds: ['TestViews::Kiln'],
+            properties: { subjectElement: 'TestViews::Kiln', nestedStructure: 'hardware' } });
+        expect(drawn.get('floating')).toMatchObject({ diagramType: 'nested', elementIds: [] });
+        expect(drawn.get('floating')?.properties?.subjectElement).toBeUndefined();
+    });
+
+    it('derives a behavior tree view as the tree it names', () => {
+        const registry = new KindRegistry();
+        registry.registerViewDefinition('MemoBehaviorTreeView', {}, 'MemoDiagramView');
+        const model = modelOf(el('recover', 'BehaviorTree'), el('spin', 'SystemFunction'),
+            el('tree', 'MemoBehaviorTreeView', { subjectElement: 'recover' }), el('other', 'MemoBehaviorTreeView', { subjectElement: 'spin' }));
+        const drawn = new Map(deriveModelViews(model, registry).diagrams.map(d => [d.name, d]));
+
+        expect(drawn.get('tree')).toMatchObject({ diagramType: 'btree', viewKind: 'general', elementIds: ['TestViews::recover'], properties: { subjectElement: 'TestViews::recover' } });
+        expect(drawn.get('other')).toMatchObject({ diagramType: 'btree', elementIds: [] });
+    });
+
     it.runIf(compilerConfigured && examplesPresent)('derives the shipped UI screen-region views as geometry', async () => {
         const project = await compiledExample('ui-screen-regions');
         const diagrams = deriveModelViews(project.model, project.registries?.kindRegistry).diagrams;
@@ -287,6 +318,13 @@ describe('view selection rules', () => {
         ['MemoStateTransitionView', 'AllocatedTo'],
     ])('rejects incompatible relationships in %s', (kind, type) => {
         expect(validateViews(modelOf(selection(kind, type))).map(v => v.ruleId)).toEqual(['VW-005']);
+    });
+    it.each([
+        ['MemoRiskView', 'LeadsToHarm'],
+        ['MemoThreatModelView', 'ExposesAsset'],
+        ['MemoContainmentView', 'GroupedIn'],
+    ])('accepts the relationship %s is for', (kind, type) => {
+        expect(validateViews(modelOf(selection(kind, type))).filter(v => v.ruleId === 'VW-005')).toEqual([]);
     });
     it('checks inherited selectors while leaving a free graph available', () => {
         const registry = new KindRegistry();

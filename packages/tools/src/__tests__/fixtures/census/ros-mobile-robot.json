@@ -2,7 +2,7 @@
   "project": "ros-mobile-robot",
   "totals": {
     "files": 4,
-    "elements": 47,
+    "elements": 48,
     "definitions": 4,
     "relationships": 40,
     "packages": 4,
@@ -11,7 +11,7 @@
   },
   "files": {
     "model/catalog/ros_mobile_robot.sysml": {
-      "elements": 45,
+      "elements": 46,
       "definitions": 4,
       "kinds": {
         "Container": 2,
@@ -31,6 +31,7 @@
         "RosContainerImage": 2,
         "RosContainerRuntime": 1,
         "RosMessage": 3,
+        "RosMobileRobotSystem": 1,
         "RosNode": 3,
         "RosPublisher": 3,
         "RosServiceClient": 1,
@@ -45,16 +46,16 @@
       "relationships": 40,
       "relationshipTypes": {
         "allowedToUse": 1,
-        "buildsInto": 3,
         "composes": 2,
         "dependency": 3,
-        "deployedOn": 9,
-        "deploysTo": 2,
+        "deployedOn": 2,
         "derivesFrom": 3,
         "inLayer": 3,
         "interface": 6,
+        "packagedIn": 3,
         "producesEvidence": 1,
         "realizes": 3,
+        "runsOn": 9,
         "satisfiedBy": 3,
         "verifiedBy": 1
       },

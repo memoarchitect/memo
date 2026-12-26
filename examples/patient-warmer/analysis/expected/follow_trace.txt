@@ -1,0 +1,7 @@
+Hold the set temperature
+  satisfied by Temperature control
+Cut off the heater
+  satisfied by Over-temperature cutoff
+    which implements Independent heater cutoff
+      which mitigates Patient overheated
+Report a sensor fault

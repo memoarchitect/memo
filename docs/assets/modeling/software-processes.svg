@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">Acquisition shares the latest VitalSample with the alarm manager. A separate queue delivers AlarmEvent messages to the display.</title>
+<defs>
+<marker id="a087563" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087563"/></marker>
+<marker id="a205ba7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#205ba7"/></marker>
+</defs>
+<rect width="800" height="460" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">How a sample becomes an alarm</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">monitoringSoftware</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="80" width="341" height="90" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="46" y="109" font-size="20" fill="#123451" font-weight="700" text-anchor="start">acquisition</text>
+<text x="46" y="134" font-size="16" fill="#203d56" font-weight="400" text-anchor="start">samplerThread</text>
+<text x="46" y="157" font-size="16" fill="#506a80" font-weight="400" text-anchor="start">samples</text>
+<path d="M367 125H413V241H376" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<rect x="360" y="118" width="14" height="14" rx="1" fill="#fff" stroke="#205ba7" stroke-width="1.4"/>
+<text x="438" y="154" font-size="19" fill="#205ba7" font-weight="700" text-anchor="start">sampleChannel</text>
+<text x="438" y="182" font-size="17" fill="#203d56" font-weight="400" text-anchor="start">VitalSample</text>
+<text x="438" y="208" font-size="16" fill="#506a80" font-weight="400" text-anchor="start">Shared memory · latest value</text>
+<rect x="26" y="212" width="341" height="90" rx="8" fill="#eaf2fc" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="46" y="241" font-size="20" fill="#123451" font-weight="700" text-anchor="start">alarmManager</text>
+<text x="46" y="266" font-size="16" fill="#203d56" font-weight="400" text-anchor="start">evaluatorThread · notifierThread</text>
+<text x="46" y="289" font-size="16" fill="#506a80" font-weight="400" text-anchor="start">samples   /   alarmsOut</text>
+<path d="M367 257H413V393H376" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a087563)"/>
+<rect x="360" y="250" width="14" height="14" rx="1" fill="#fff" stroke="#087563" stroke-width="1.4"/>
+<text x="438" y="286" font-size="19" fill="#087563" font-weight="700" text-anchor="start">alarmQueue</text>
+<text x="438" y="314" font-size="17" fill="#203d56" font-weight="400" text-anchor="start">AlarmEvent</text>
+<text x="438" y="340" font-size="16" fill="#506a80" font-weight="400" text-anchor="start">POSIX message queue · depth 16</text>
+<rect x="26" y="344" width="341" height="90" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="46" y="373" font-size="20" fill="#123451" font-weight="700" text-anchor="start">display</text>
+<text x="46" y="398" font-size="16" fill="#203d56" font-weight="400" text-anchor="start">Receives events</text>
+<text x="46" y="421" font-size="16" fill="#506a80" font-weight="400" text-anchor="start">alarmsIn</text>
+<rect x="360" y="234" width="14" height="14" rx="1" fill="#fff" stroke="#205ba7" stroke-width="1.4"/>
+<rect x="360" y="386" width="14" height="14" rx="1" fill="#fff" stroke="#087563" stroke-width="1.4"/>
+</svg>

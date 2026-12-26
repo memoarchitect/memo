@@ -41,6 +41,7 @@ package memo_methodology_core {
         ref targetRule : MemoConsistencyRule[0..1];
         ref targetStandard : RegulatoryStandard[0..1];
         attribute targetCategory : String[0..1];
+        attribute targetLayer : String[0..1];
         // A replacement must be another native constraint. A methodology
         // cannot replace a predicate with a string expression stored here.
         ref replacementRule : MemoConsistencyRule[0..1];
@@ -135,14 +136,6 @@ package memo_methodology_core {
         // The approvals this model targets are `RegulatedDevice` parts (one jurisdiction each), not a setting here:
         // `memo standards check`, the standards checklist and the Architect gap badges read their jurisdictions.
         part rulePolicy : RulePolicy[0..*];
-    }
-
-    // The deprecated spelling of ModelMethodBinding, kept so a model written
-    // with it still binds. MEMO reads `projectName` when `modelName` is absent
-    // and warns on either.
-    part def ProjectMethodBinding :> ModelMethodBinding {
-        @MemoIdentity { :>> label = "Project method binding"; }
-        attribute projectName : String;
     }
 
     part def DhfDocumentBinding :> MemoPart {

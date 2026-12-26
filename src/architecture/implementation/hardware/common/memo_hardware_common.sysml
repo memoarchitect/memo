@@ -40,14 +40,43 @@ package memo_architecture_implementation_hardware_common {
     part def HardwareAssembly specializes PhysicalAssembly {
         @MemoIdentity { :>> label = "Hardware assembly"; }
     }
+    // The top of one system's hardware tree, as SoftwareSystem is of its software.
+    // The system itself is defined once, in the logical architecture, and is joined
+    // to this part by RealizedBy.
+    part def HardwareSystem specializes PhysicalAssembly {
+        @MemoIdentity { :>> label = "Hardware system"; }
+        part subsystem : HardwareSubsystem[0..*];
+        part element : PhysicalElement[0..*];
+    }
+
+    part def HardwareSubsystem specializes PhysicalAssembly {
+        @MemoIdentity { :>> label = "Hardware subsystem"; }
+        part subsystem : HardwareSubsystem[0..*];
+        part element : PhysicalElement[0..*];
+    }
+
+    // How a physical part is fabricated or assembled (IEC/ISO manufacturing transfer).
+    enum def ManufacturingProcessKind {
+        enum machining;
+        enum injectionMolding;
+        enum sheetMetal;
+        enum additive;
+        enum pcbFabrication;
+        enum pcbaAssembly;
+        enum cableAssembly;
+        enum sterilePackaging;
+        enum finalAssembly;
+        enum other;
+    }
 
     part def PhysicalComponent specializes PhysicalElement {
         @MemoIdentity { :>> label = "Physical component"; }
         attribute materialSummary : String;
+        attribute manufacturingProcess : ManufacturingProcessKind[0..1];
         // ISO 10993-1 contact characterization; required when true.
         attribute patientContact : Boolean;
         attribute contactNature : String;
-        attribute contactDuration : String;
+        attribute contactDuration : DurationValue[0..1];
     }
 
     part def HardwareComponent specializes PhysicalComponent {

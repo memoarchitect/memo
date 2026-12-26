@@ -1,27 +1,29 @@
 <p align="center">
   <strong>MEMO Tools</strong><br>
-  <em>SysML v2 compilation, semantic model builder, rule validator, and CLI for MEMO</em>
+  <em>A compiler for your medical-device assurance stack</em>
 </p>
 
 <p align="center">
-  Compile a SysML v2 model, build MEMO's semantic model from it, and check it
-  against the ontology's rules: <code>memo validate</code>, locally or in CI.
+  Compile your Git-versioned medical-device architecture model (SysML v2 under the hood),
+  compute typed traceability, and enforce ISO 14971, IEC 62304, IEC 62366, and FDA cybersecurity
+  closure rules locally or in CI with <code>memo validate</code>.
 </p>
 
 <p align="center">
-  <code>@memoarchitect/tools</code> &middot; MIT &middot; SysML v2 &middot; ISO 14971 &middot; IEC 62304 &middot; ISO/IEC/IEEE 42010
+  <code>@memoarchitect/tools 1.0.0</code> &middot; MIT &middot; System-as-Code MBSE &middot; ISO 14971 &middot; IEC 62304 &middot; IEC 62366 &middot; ISO/IEC/IEEE 42010
 </p>
 
 <p align="center">
-  <a href="https://memoarchitect.com/memo-tools/">Documentation</a> &middot;
+  <a href="https://memoarchitect.com/memo/">Documentation</a> &middot;
+  <a href="https://memoarchitect.com/memo-architect/cli/commands/">CLI Reference</a> &middot;
   <a href="https://github.com/memoarchitect/memo/tree/main/packages/tools">GitHub repository</a> &middot;
-  <a href="https://www.npmjs.com/package/@memoarchitect/tools">npm package</a>
+  <a href="https://www.npmjs.com/package/@memoarchitect/tools">npm package</a> &middot;
+  <a href="https://memoarchitect.com/community/">Community</a>
 </p>
 
 ---
 
-> **Pre-1.0.** The CLI flags, the library API and the model semantics may still
-> change. Pin an exact version.
+> **1.0.0 Stable Release (SemVer).** CLI commands, compiled JSON schemas, and validation rules remain backwards-compatible across `1.x`. Pin an exact version for reproducible regulatory CI builds.
 
 ## What this package is
 
@@ -55,11 +57,11 @@ exact version.
 Requires Node.js 26 or later.
 
 ```bash
-npm install --save-dev --save-exact @memoarchitect/tools
+npm install --save-dev --save-exact @memoarchitect/tools@1.0.0
 ```
 
 `memo` needs a SysML v2 compiler. Which ones are supported, and how to install
-each, is in [Compilers](https://memoarchitect.com/memo-tools/start/compilers/).
+each, is in [Compilers](https://memoarchitect.com/memo/how-to/install/compilers/).
 
 ## The `memo` CLI
 
@@ -104,10 +106,9 @@ pnpm tools:build
 pnpm tools:test
 ```
 
-Local tests use `MEMO_TEST_COMPILER`, then `MEMO_TOOLCHAIN_COMPILER`, then the
-recommended compiler. To match CI, set `MEMO_TEST_COMPILER=sysml-toolkit` and
+Local tests use `MEMO_TEST_COMPILER`, then `MEMO_TOOLCHAIN_COMPILER`, then SysIDE. To match CI, set `MEMO_TEST_COMPILER=sysml-toolkit` and
 point `MEMO_SYSML_TOOLKIT_WASM` at the extracted WASM package directory.
-Shared tests run with the selected compiler. Dedicated OpenSysML suites are disabled.
+Shared tests run with the selected compiler.
 The suite stops during setup if the selected compiler is unavailable.
 
 ## License

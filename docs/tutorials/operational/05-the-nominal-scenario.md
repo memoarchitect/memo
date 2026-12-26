@@ -5,7 +5,8 @@
 ## The idea
 
 A scenario is one path through the workflow: a sequence of steps by a user in a
-context, with a start and an end. IEC 62366-1 calls it a use scenario. The
+context. Where the work starts and ends is the workflow's (lesson 4); the scenario is
+the series of steps in between. IEC 62366-1 calls it a use scenario. The
 **nominal** scenario is the path where everything goes as expected.
 
 The scenario uses the step definitions from lesson 3. Each step in it is a
@@ -16,10 +17,8 @@ usage, an occurrence of that step on this path.
 Inside `wfSpotCheck`, after `useContext`:
 
 ```sysml
-action scNominal : OperativeScenario {
+action scNominal : ClinicalScenario {
     @MemoIdentity { :>> providedId = "SC-1"; :>> label = "Reading obtained first time"; }
-    attribute :>> preCondition = "patient at rest, probe at hand";
-    attribute :>> postCondition = "saturation recorded";
     action attach : AttachProbe;
     action read : ReadSaturation;
     action record : RecordReading;
@@ -32,7 +31,7 @@ action scNominal : OperativeScenario {
 
 
 ```sysml
-action scNominal : OperativeScenario {
+action scNominal : ClinicalScenario {
 ```
 
 - **Notation.** An action usage, declared inside the workflow's body.
@@ -45,15 +44,6 @@ action scNominal : OperativeScenario {
 
 - [Identity notation](../hardware/00-reading-the-notation.md).
 - **What it says.** Its engineering id and the name people read.
-
-```sysml
-attribute :>> preCondition = "patient at rest, probe at hand";
-attribute :>> postCondition = "saturation recorded";
-```
-
-- **Notation.** Two text values.
-- **What it says.** What must hold before the path, and what holds after it.
-- **Why.** A summative usability test is run against scenarios; pre- and post-conditions are what make a scenario testable.
 
 ```sysml
 action attach : AttachProbe;
@@ -101,8 +91,9 @@ first read then record;
 ## Good to know
 
 Steps live **inside scenarios**, never directly in the workflow. A step owned by
-the workflow belongs to no path, so it has no pre- or post-condition, and the
-validator reports it (CR-ONT-102). A level-1 scenario also carries no
+the workflow belongs to no path, and the validator reports it (CR-ONT-102). The
+conditions go the other way: a nominal scenario that repeats one of the workflow's
+is reported (CR-ONT-138). A level-1 scenario also carries no
 `likelihood`: how often a path happens depends on the product (CR-ONT-099).
 
 ## The operational file so far
@@ -125,7 +116,7 @@ package pulse_oximeter_use {
     use case ucCheckOxygenation : ClinicalUseCase {
         @MemoIdentity { :>> providedId = "UC-1"; :>> label = "Check a patient's oxygenation"; }
         attribute :>> useCaseKind = UseCaseKind::care;
-        attribute :>> goalStatement = "Know whether the patient is adequately oxygenated.";
+        attribute :>> useCaseStatement = "Know whether the patient is adequately oxygenated.";
         attribute :>> trigger = "routine observation round, or the patient looks unwell";
         attribute :>> successOutcome = "a trustworthy saturation value is recorded";
         attribute :>> failureOutcome = "no reliable value, so the clinician escalates";
@@ -135,30 +126,30 @@ package pulse_oximeter_use {
     }
     connection : Motivates connect needTrustworthyReading to ucCheckOxygenation;
 
-    action def AttachProbe specializes OperativeAction {
+    action def AttachProbe specializes ClinicalStep {
         @MemoIdentity { :>> label = "Attach the probe"; }
         doc /* Place the probe on a finger with good perfusion. */
     }
-    action def ReadSaturation specializes OperativeAction {
+    action def ReadSaturation specializes ClinicalStep {
         @MemoIdentity { :>> label = "Read the saturation"; }
         doc /* Wait for a stable value and read it. */
     }
-    action def RecordReading specializes OperativeAction {
+    action def RecordReading specializes ClinicalStep {
         @MemoIdentity { :>> label = "Record the reading"; }
     }
-    action def RepositionProbe specializes OperativeAction {
+    action def RepositionProbe specializes ClinicalStep {
         @MemoIdentity { :>> label = "Reposition the probe"; }
         doc /* Move the probe to another finger, warm the hand if it is cold. */
     }
 
     part wfSpotCheck : ClinicalWorkflow {
         @MemoIdentity { :>> providedId = "WF-1"; :>> label = "Spot-check oxygenation"; }
+        attribute :>> preCondition = "patient at rest, probe at hand";
+        attribute :>> postCondition = "saturation recorded";
         ref :>> useContext = generalWard;
 
-        action scNominal : OperativeScenario {
+        action scNominal : ClinicalScenario {
             @MemoIdentity { :>> providedId = "SC-1"; :>> label = "Reading obtained first time"; }
-            attribute :>> preCondition = "patient at rest, probe at hand";
-            attribute :>> postCondition = "saturation recorded";
             action attach : AttachProbe;
             action read : ReadSaturation;
             action record : RecordReading;

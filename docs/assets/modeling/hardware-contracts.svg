@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">Both interfaces are digital and electrical. SerialLink specifies TIA-232-F. EtherCatLink specifies 100BASE-TX and a connector standard.</title>
+<rect width="800" height="340" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">Two interfaces share the same physical medium</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">PhysicalInterface</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="206" y="83" width="388" height="54" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="400" y="116" font-size="18" fill="#203d56" font-weight="600" text-anchor="middle">Digital signaling · electrical medium</text>
+<path d="M400 137V162H206V185M400 162H594V185" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="185" width="360" height="128" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="206" y="219" font-size="20" fill="#205ba7" font-weight="700" text-anchor="middle">SerialLink</text>
+<text x="206" y="252" font-size="18" fill="#203d56" font-weight="600" text-anchor="middle">TIA-232-F</text>
+<text x="206" y="284" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">Port type · ServicePort</text>
+<rect x="414" y="185" width="360" height="128" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="594" y="219" font-size="20" fill="#087563" font-weight="700" text-anchor="middle">EtherCatLink</text>
+<text x="594" y="252" font-size="18" fill="#203d56" font-weight="600" text-anchor="middle">100BASE-TX</text>
+<text x="594" y="284" font-size="16" fill="#087563" font-weight="400" text-anchor="middle">Connector standard · IEC 61076-3-106</text>
+</svg>

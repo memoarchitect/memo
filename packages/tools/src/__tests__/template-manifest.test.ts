@@ -12,8 +12,8 @@ describe('ontology template manifest', () => {
         // The native entrypoint is what makes the scaffold a project: it
         // carries the imports and the ProjectMethodBinding.
         expect(existsSync(`${root}/model/methodology/project.sysml`)).toBe(true);
-        expect(existsSync(`${root}/model/catalog/architecture/system.sysml`)).toBe(true);
-        expect(existsSync(`${root}/model/catalog/assurance/requirements.sysml`)).toBe(true);
-        expect(existsSync(`${root}/model/catalog/artifacts/catalog.sysml`)).toBe(true);
+        expect(existsSync(`${root}/model/systems/product/arch/logical/system.sysml`)).toBe(true);
+        expect(existsSync(`${root}/model/systems/product/assurance/requirements/requirements.sysml`)).toBe(true);
+        expect(existsSync(`${root}/model/systems/product/dhf/catalog.sysml`)).toBe(true);
     });
 });

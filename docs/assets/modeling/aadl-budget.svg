@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 264" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The 10 ms notification budget leaves 7 ms for all delays other than the assumed 3 ms bus latency.</title>
+<rect width="800" height="264" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">How much time remains for software?</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">EndToEndFlow</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="40" y="111" width="216" height="66" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<rect x="256" y="111" width="504" height="66" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="148" y="151" font-size="19" fill="#205ba7" font-weight="600" text-anchor="middle">Bus · 3 ms</text>
+<text x="508" y="151" font-size="19" fill="#087563" font-weight="600" text-anchor="middle">Other delays · up to 7 ms</text>
+<path d="M40 190v12H760v-12" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<text x="400" y="235" font-size="19" fill="#123451" font-weight="600" text-anchor="middle">Notification budget · 10 ms</text>
+</svg>

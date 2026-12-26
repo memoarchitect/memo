@@ -64,36 +64,36 @@ describe('the layers a command sees', () => {
     });
     it('a project names its compiler, and that is what runs when the user says nothing', () => {
         user('toolchain: {}\n');
-        expect(lowering(project('toolchain:\n  compiler: opensysml\n'))).toBe('opensysml');
+        expect(lowering(project('toolchain:\n  compiler: sysml-toolkit\n'))).toBe('sysml-toolkit');
     });
     it('the project\'s compiler beats the user\'s settings file, which is the default for projects that name none', () => {
         user('toolchain:\n  compiler: syside\n');
-        expect(lowering(project('toolchain:\n  compiler: opensysml\n'))).toBe('opensysml');
+        expect(lowering(project('toolchain:\n  compiler: sysml-toolkit\n'))).toBe('sysml-toolkit');
         expect(lowering(project(''))).toBe('syside');
     });
     it('a project that names its roles one by one beats the user\'s compiler', () => {
         user('toolchain:\n  compiler: syside\n');
-        const dir = project('toolchain:\n  validator: opensysml\n  lowering: opensysml\n');
+        const dir = project('toolchain:\n  validator: sysml-toolkit\n  lowering: sysml-toolkit\n');
         const effective = resolveToolchain(loadProjectSettings(dir), defaultRegistry);
-        expect([effective.validator, effective.lowering]).toEqual(['opensysml', 'opensysml']);
+        expect([effective.validator, effective.lowering]).toEqual(['sysml-toolkit', 'sysml-toolkit']);
     });
     it('the variable beats the project, and so does the user\'s file only where the project says nothing', () => {
         user('toolchain:\n  compiler: syside\n');
-        process.env[USER_COMPILER_ENV] = 'opensysml';
-        expect(userToolchain().compiler).toBe('opensysml');
-        expect(lowering(project('toolchain:\n  compiler: syside\n'))).toBe('opensysml');
+        process.env[USER_COMPILER_ENV] = 'sysml-toolkit';
+        expect(userToolchain().compiler).toBe('sysml-toolkit');
+        expect(lowering(project('toolchain:\n  compiler: syside\n'))).toBe('sysml-toolkit');
     });
     it('the command line beats the user and the project', () => {
         user('toolchain:\n  compiler: syside\n');
         const dir = project('toolchain:\n  compiler: syside\n');
-        setCommandLineToolchain({ compiler: 'opensysml' });
+        setCommandLineToolchain({ compiler: 'sysml-toolkit' });
         const effective = resolveToolchain(loadProjectSettings(dir), defaultRegistry);
-        expect([effective.validator, effective.lowering]).toEqual(['opensysml', 'opensysml']);
+        expect([effective.validator, effective.lowering]).toEqual(['sysml-toolkit', 'sysml-toolkit']);
     });
     it('a project\'s checked-in file may not say where a tool is on one machine', () => {
         user('toolchain:\n  compiler: syside\n');
         for (const pinned of [
-            'toolchain:\n  opensysml:\n    binary: /usr/local/bin/sysml-grpc\n',
+            'toolchain:\n  sysml-toolkit:\n    wasm: /usr/local/share/sysml-wasm/package\n',
             'toolchain:\n  syside:\n    python: /usr/bin/python3\n',
         ]) {
             expect(() => lowering(project(pinned)), pinned).toThrow(ProjectNamesUserSettingError);

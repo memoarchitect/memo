@@ -52,7 +52,15 @@ describe('the regulatory regime axis', () => {
             .filter(s => s.regimes.length === 0)
             .map(s => s.designation)
             .sort();
-        expect(regimeFree).toEqual(['IEC 60812:2018', 'ISO/IEC/IEEE 42010:2022']);
+        expect(regimeFree).toEqual([
+            'IEC 60812:2018',
+            'IEC 61025:2006',
+            'IEC/TR 80002-1:2009',
+            'ISO 14155:2026',
+            'ISO/IEC/IEEE 42010:2022',
+            'ISO/TR 20416:2020',
+            'ISO/TR 24971:2020',
+        ]);
     });
 
     it('cites only members the enum declares', () => {
@@ -68,7 +76,12 @@ describe('the regulatory regime axis', () => {
         // is the case that makes a CE-only project's report shorter than a
         // 510(k) project's.
         expect(library.standards.get('21 CFR Part 820')?.regimes).toEqual(['FDA_510k', 'FDA_PMA']);
-        expect(library.standards.get('ISO 13485:2016')?.regimes).toEqual(['CE', 'MDR', 'UKCA']);
+        expect(library.standards.get('ISO 13485:2016')?.regimes).toEqual(['CE', 'MDR', 'UKCA', 'FDA_510k', 'FDA_PMA']);
+    });
+
+    it('scopes the EU MDR and the FDA labeling rule to their own market', () => {
+        expect(library.standards.get('Regulation (EU) 2017/745')?.regimes).toEqual(['CE', 'MDR']);
+        expect(library.standards.get('21 CFR Part 801')?.regimes).toEqual(['FDA_510k', 'FDA_PMA']);
     });
 });
 
@@ -85,6 +98,11 @@ describe('clause reference grammar', () => {
         expect(ref).toMatchObject({
             designation: 'ISO 14971:2019', clauseNumber: '7', qualified: true,
         });
+    });
+
+    it('reads an annex section, which holds a section sign itself', () => {
+        const result = resolveClause(library, 'Regulation (EU) 2017/745 §Annex I §23.4(j)');
+        expect(result).toMatchObject({ ok: true, clause: { clauseNumber: 'Annex I §23.4(j)' } });
     });
 
     it('keeps amendments in the designation it matches on', () => {

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 285" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The evaluation thread calls evaluateReading in the evaluation module. The process refines that module.</title>
+<defs>
+<marker id="a123451" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#123451"/></marker>
+<marker id="a205ba7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#205ba7"/></marker>
+</defs>
+<rect width="800" height="285" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">The thread calls a routine in the library</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">Implementation</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="83" width="303" height="178" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="177" y="119" font-size="19" fill="#123451" font-weight="700" text-anchor="middle">evaluationProcess</text>
+<rect x="38" y="147" width="279" height="92" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="177.5" y="190" font-size="19" fill="#087563" font-weight="700" text-anchor="middle">evaluationThread</text>
+<text x="177.5" y="213" font-size="16" fill="#087563" font-weight="400" text-anchor="middle">20 ms period · 4 ms execution</text>
+<rect x="471" y="83" width="303" height="178" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="622" y="119" font-size="19" fill="#123451" font-weight="700" text-anchor="middle">evaluationModule</text>
+<rect x="483" y="147" width="279" height="92" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="622.5" y="190" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">evaluateReading</text>
+<text x="622.5" y="213" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">SoftwareSubprogram</text>
+<path d="M317 193H480" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<text x="399" y="181" font-size="16" fill="#205ba7" font-weight="600" text-anchor="middle">calls</text>
+<path d="M329 112H470" stroke="#123451" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#a123451)"/>
+<text x="399" y="100" font-size="16" fill="#203d56" font-weight="600" text-anchor="middle">refinement</text>
+</svg>

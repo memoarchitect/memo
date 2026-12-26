@@ -51,7 +51,7 @@ describe.runIf(compilerConfigured && existsSync(ROS_PROJECT))('a project that im
 
         // A real domain extension (extensions/clinical) still carries its extension metadata.
         const clinical = await compiledExample('surgical-closure-workflow');
-        expect(clinical.registries?.kindRegistry?.getKind('ClinicalProcedureWorkflow')?.extension?.name).toBe('clinical');
+        expect(clinical.registries?.kindRegistry?.getKind('ClinicalProcedure')?.extension?.name).toBe('clinical');
 
         // ROS communication uses native item/port/interface families rather
         // than custom publish/subscribe relations.
@@ -85,7 +85,7 @@ describe.runIf(compilerConfigured && existsSync(ROS_PROJECT))('a project that im
         expect(names).not.toContain('rosPublishesTo');
         expect(names).not.toContain('rosSubscribesTo');
         // And the base relations the ROS deployment chain reuses unchanged.
-        for (const base of ['buildsInto', 'deploysTo', 'deployedOn']) {
+        for (const base of ['packagedIn', 'deployedOn', 'runsOn']) {
             expect(names).toContain(base);
         }
     });

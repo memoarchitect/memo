@@ -6,7 +6,7 @@ The same device appears in all five layers. The model relates the descriptions t
 
 ## What each layer describes
 
-The [Operational layer](../operational.md) describes goals, participants, use conditions and work. A use case states a goal. A workflow analyzes the work needed to achieve it. Scenarios describe individual paths through that work, including alternate paths. For a monitor, this includes the clinician attaching a probe, obtaining a reading and responding to an abnormal result.
+The [Operational layer](../operational.md) describes use cases, participants, use conditions and work. A use case states what someone wants to achieve. A workflow analyzes the work needed to achieve it. Scenarios describe individual paths through that work, including alternate paths. For a monitor, this includes the clinician attaching a probe, obtaining a reading and responding to an abnormal result.
 
 The [Functional layer](../functional.md) describes the behavior required of the system. Functions decompose into smaller functions. Inputs, outputs and flows describe what those functions exchange. For the monitor, acquiring a reading, evaluating its limit and producing an indication are functions. This description can be written before selecting their hardware or software implementation.
 
@@ -22,7 +22,7 @@ The [Realization layer](../realization.md) describes the built and deployed conf
 
 Suppose the functional model contains `evaluateReading`, and the logical model contains an evaluation component. Native `allocate` records that the component is responsible for the function. This allocation does not make the function a child of the component. The function retains its position in the functional decomposition.
 
-`RealizedBy` connects that logical component to its software or hardware implementation. A software module can then contribute to a built image through `BuildsInto`. `DeploysTo` places the image on a `ProcessingNode`, and `HostedBy` identifies the assembly hosting the node.
+`RealizedBy` connects that logical component to its software or hardware implementation. A software module can then contribute to a built image through `PackagedIn`. `DeployedOn` identifies the `ProcessingNode` where the image is installed. `RunsOn` links each running component to its execution host. The assembly contains the processor through nesting or `ContainsPart`. See [packaging, installation and execution](../realization.md#packaging-installation-and-execution).
 
 Each relationship records a specific design decision. If the code moves to a different processor, the deployment changes. The functional decomposition need not change unless the required behavior also changes. A [design decision record](../logical.md#design-decisions) can identify the alternatives considered and explain the selected arrangement.
 

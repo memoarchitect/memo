@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 487" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The recorder receives the original heading, the navigator gets the smoothed heading and the supervisor gets the battery charge.</title>
+<defs>
+<marker id="a123451" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#123451"/></marker>
+<marker id="a087563" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087563"/></marker>
+<marker id="a205ba7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#205ba7"/></marker>
+</defs>
+<rect width="800" height="487" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">One estimate, three destinations</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">Illustrative values</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="29" y="94" font-size="16" fill="#506a80" font-weight="700" text-anchor="start">Source on localizer</text>
+<text x="298" y="94" font-size="16" fill="#506a80" font-weight="700" text-anchor="start">Topic and field</text>
+<text x="567" y="94" font-size="16" fill="#506a80" font-weight="700" text-anchor="start">Consumer</text>
+<rect x="26" y="119" width="748" height="91" rx="8" fill="#f3f6f9" stroke="none" stroke-width="1.4"/>
+<text x="43" y="155" font-size="19" fill="#123451" font-weight="700" text-anchor="start">estimate</text>
+<text x="43" y="182" font-size="16" fill="#123451" font-weight="400" text-anchor="start">Heading 1.20 rad</text>
+<path d="M199 164h54" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<text x="394" y="155" font-size="17" fill="#123451" font-weight="600" text-anchor="middle">topicState.theta</text>
+<text x="394" y="183" font-size="18" fill="#123451" font-weight="400" text-anchor="middle">1.20 rad</text>
+<path d="M523 164h52" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<text x="598" y="155" font-size="19" fill="#123451" font-weight="700" text-anchor="start">recorder</text>
+<text x="598" y="183" font-size="17" fill="#123451" font-weight="400" text-anchor="start">logState</text>
+<rect x="26" y="227" width="748" height="91" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="43" y="263" font-size="19" fill="#205ba7" font-weight="700" text-anchor="start">smooth</text>
+<text x="43" y="290" font-size="16" fill="#205ba7" font-weight="400" text-anchor="start">Heading 1.18 rad</text>
+<path d="M199 272h54" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<text x="394" y="263" font-size="17" fill="#205ba7" font-weight="600" text-anchor="middle">topicPose.theta</text>
+<text x="394" y="291" font-size="18" fill="#205ba7" font-weight="400" text-anchor="middle">1.18 rad</text>
+<path d="M523 272h52" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<text x="598" y="263" font-size="19" fill="#205ba7" font-weight="700" text-anchor="start">navigator</text>
+<text x="598" y="291" font-size="17" fill="#205ba7" font-weight="400" text-anchor="start">plan</text>
+<rect x="26" y="335" width="748" height="91" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="43" y="371" font-size="19" fill="#087563" font-weight="700" text-anchor="start">estimate</text>
+<text x="43" y="398" font-size="16" fill="#087563" font-weight="400" text-anchor="start">Charge 64%</text>
+<path d="M199 380h54" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a087563)"/>
+<text x="394" y="371" font-size="17" fill="#087563" font-weight="600" text-anchor="middle">topicBattery.percentage</text>
+<text x="394" y="399" font-size="18" fill="#087563" font-weight="400" text-anchor="middle">64%</text>
+<path d="M523 380h52" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a087563)"/>
+<text x="598" y="371" font-size="19" fill="#087563" font-weight="700" text-anchor="start">supervisor</text>
+<text x="598" y="399" font-size="17" fill="#087563" font-weight="400" text-anchor="start">watch</text>
+<text x="28" y="461" font-size="17" fill="#203d56" font-weight="400" text-anchor="start">The recorder also receives the charge and the timestamp in the same StateMsg.</text>
+</svg>

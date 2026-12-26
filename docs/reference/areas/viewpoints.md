@@ -55,7 +55,9 @@ Tools accepts. A project can specialize a definition and inherit its rules.
 | Context | `MemoContextView` | A single system of interest and the participants that interact with it |
 | Activity | `MemoActionFlowView`, `MemoOperationalFlowView`, `MemoFunctionalFlowView` | Actions or functions in execution order |
 | Tree | `MemoBlockDefinitionView`, `MemoFunctionalTreeView`, `MemoPackageView` | A hierarchy of parts, functions or packages |
+| Behavior tree | `MemoBehaviorTreeView` | One behavior tree, its nodes in tick order, and the subtrees and functions it invokes |
 | Internal block | `MemoInternalBlockView`, `MemoParametricView` | Internal parts, ports, connections or bindings |
+| Internal block | `MemoNestedSystemView` | One system or part, opened level by level |
 | General | `MemoGeneralView` | A free-form graph of selected elements and relationships |
 | Sequence | `MemoSequenceView` | Ordered interactions between lifelines |
 | State machine | `MemoStateTransitionView` | States and their transitions |
@@ -68,6 +70,8 @@ A functional tree follows decomposition. A functional flow follows the steps tha
 
 The [diagram samples](../../examples/sysml-diagram-samples.md) declare a connection
 from each participant to the subject. This excerpt shows one participant and its interaction.
+
+[![The clinician programs therapy on the infusion system. The view shows only the external interaction.](../../assets/modeling/context-view.svg){ .memo-presentation-graphic }](../../assets/modeling/context-view.svg)
 
 ```sysml
 connection clinicianToInfusionSystem : InteractsInContext connect clinician to infusionSystem {
@@ -89,6 +93,137 @@ view systemContextDiagram : MemoContextView {
 The view includes the subject and the participant. Only `InteractsInContext` and its
 specializations describe boundary interactions. Use an internal block view to inspect
 the ports and connections inside the system.
+
+### The part a block diagram belongs to
+
+An internal block diagram and a block definition diagram each belong to one part.
+`MemoInternalBlockView` and `MemoBlockDefinitionView` declare it as
+`ref part subjectElement : MemoPart[1]`, so the link is part of the model,
+whichever tool or editor the diagram is written in.
+
+- For a block definition diagram, it is the root of the tree. The tree can go down any number of levels.
+- For an internal block diagram, it is the part whose inside the diagram details. An inner part can be opened to show its own inside.
+
+The other parts in the diagram come from what the view exposes, so you do not link them one by one. A block definition diagram with two
+separate wholes needs the part that holds both as its root. If no part holds both, use one diagram for
+each, or a `MemoGeneralView`.
+
+To link a diagram, bind `subjectElement` to a part usage. Other parts can be drawn beside it:
+
+```sysml
+view chargingStationIBD : MemoInternalBlockView {
+    expose chargingStation::**;
+    expose vehicle::**;
+    ref :>> subjectElement = chargingStation;
+    ref :>> viewpointDefinition = logicalArchitectureViewpoint;
+}
+```
+
+Name a nested part with a feature chain:
+
+```sysml
+ref :>> subjectElement = chargingStation.powerModule;
+```
+
+A diagram that exposes one part and nothing beside it needs no `subjectElement`.
+Write a diagram of a part definition this way, because a reference names a usage and not a definition:
+
+```sysml
+view gearboxInside : MemoInternalBlockView {
+    expose DrillGearbox::**;
+    ref :>> viewpointDefinition = logicalArchitectureViewpoint;
+}
+```
+
+A package is not a link: `expose plant::*;` alone does not say which part the diagram is about.
+
+`memo validate` checks the link, and its findings are warnings:
+
+| Rule | Reports |
+| --- | --- |
+| `CR-ONT-147` | an internal block diagram linked to no single part |
+| `CR-ONT-148` | a block definition diagram linked to no single part |
+| `CR-ONT-150` | a nested system view linked to no single part |
+
+One part can have many diagrams, and a diagram can show content that a bigger diagram also shows.
+
+A methodology can change the severity of these rules or disable them.
+
+### A nested system view
+
+A nested system view opens one system or part level by level. Each level shows the parts
+inside, their ports and connections, and the way down into each part. The levels follow
+containment and `RealizedBy`, so a system leads to the hardware and software that realize it.
+
+Write the part and the viewpoint. The view needs nothing else:
+
+```sysml
+view kilnNested : MemoNestedSystemView {
+    ref :>> subjectElement = kiln;
+    ref :>> viewpointDefinition = logicalArchitectureViewpoint;
+}
+```
+
+To show one structure alone, add `nestedStructure`. The parts that lead down to it stay, so
+the hardware of a system is still reached from the system:
+
+```sysml
+attribute :>> nestedStructure = NestedStructureKind::hardware;
+```
+
+| Value | Shows |
+| --- | --- |
+| not stated | every structure |
+| `logical` | logical components |
+| `hardware` | physical elements |
+| `software` | software elements |
+
+To start at a part definition, expose that definition and leave `subjectElement` out:
+
+```sysml
+view driveNested : MemoNestedSystemView {
+    expose DrillDrive::**;
+    ref :>> viewpointDefinition = logicalArchitectureViewpoint;
+}
+```
+
+The drawing is worked out from the model each time, so a part added to the system appears
+without a change to the view, and there is no layout to save. Use `MemoInternalBlockView`
+for one level that you arrange by hand.
+
+### A view inside a bigger view
+
+Write a small view once and put it in a bigger one. The bigger view then shows what the small
+view shows, together with what it exposes itself:
+
+```sysml
+view firingControlIBD : MemoInternalBlockView {
+    expose kiln::firingControl::**;
+    ref :>> subjectElement = kiln.firingControl;
+    ref :>> viewpointDefinition = logicalArchitectureViewpoint;
+}
+
+view kilnIBD : MemoInternalBlockView {
+    expose kiln;
+    ref :>> subjectElement = kiln;
+    ref :>> viewpointDefinition = logicalArchitectureViewpoint;
+    ref view controlDetail :> firingControlIBD;
+}
+```
+
+There are two forms:
+
+| Form | Use |
+| --- | --- |
+| `ref view controlDetail :> firingControlIBD;` | reuse a view that is written elsewhere |
+| `view chamberDetail : MemoInternalBlockView { … }` in the body of the bigger view | write the small view where it is used |
+
+- Each view names its own part. The small view is also a view of its own in the view list. One
+  written inside another has the outer name in its id, such as `kilnIBD.chamberDetail`.
+- A small view can hold smaller views. A view that leads back to itself is read once.
+- When the bigger view selects relationships, the selection of the small view is added to it.
+- Only the content is shared. Each view keeps its own layout.
+- A nested system view shows its part alone, so a view inside one adds nothing.
 
 ### Migrating an existing diagram
 

@@ -42,11 +42,11 @@ part def SoftwareComponent specializes SoftwareElement, AADL::Component
 | `responsibility` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
 | `activation` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
 | `synchronizationMechanism` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-| `sharedResources` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+| `sharedResources` | ref | [`MemoPart`](../../../../core/common/memo_common.md#memopart) | `0..*` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
 | `memoryBudget` | attribute | `StorageCapacityValue` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
 | `healthMonitoring` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
 | `restartPolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-| `faultContainment` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+| `faultContainment` | ref | [`FaultContainmentRegion`](../../../logical/structure/memo_logical_structure.md#faultcontainmentregion) | `0..1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
 | `version` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
 | `cybersecurityCriticality` | attribute | [`CriticalityKind`](../../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
 | `auditable` | attribute | `Boolean` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
@@ -117,11 +117,11 @@ part def SoftwareProcess specializes SoftwareComponent, AADL::Process
     | `responsibility` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `activation` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `synchronizationMechanism` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-    | `sharedResources` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `sharedResources` | ref | [`MemoPart`](../../../../core/common/memo_common.md#memopart) | `0..*` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `memoryBudget` | attribute | `StorageCapacityValue` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `healthMonitoring` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `restartPolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-    | `faultContainment` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `faultContainment` | ref | [`FaultContainmentRegion`](../../../logical/structure/memo_logical_structure.md#faultcontainmentregion) | `0..1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `version` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `cybersecurityCriticality` | attribute | [`CriticalityKind`](../../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `auditable` | attribute | `Boolean` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
@@ -174,11 +174,11 @@ part def SoftwareThread specializes SoftwareComponent, AADL::Thread
     | `responsibility` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `activation` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `synchronizationMechanism` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-    | `sharedResources` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `sharedResources` | ref | [`MemoPart`](../../../../core/common/memo_common.md#memopart) | `0..*` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `memoryBudget` | attribute | `StorageCapacityValue` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `healthMonitoring` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `restartPolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-    | `faultContainment` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `faultContainment` | ref | [`FaultContainmentRegion`](../../../logical/structure/memo_logical_structure.md#faultcontainmentregion) | `0..1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `version` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `cybersecurityCriticality` | attribute | [`CriticalityKind`](../../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `auditable` | attribute | `Boolean` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
@@ -231,11 +231,11 @@ part def FirmwareComponent specializes SoftwareComponent
     | `responsibility` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `activation` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `synchronizationMechanism` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-    | `sharedResources` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `sharedResources` | ref | [`MemoPart`](../../../../core/common/memo_common.md#memopart) | `0..*` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `memoryBudget` | attribute | `StorageCapacityValue` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `healthMonitoring` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `restartPolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-    | `faultContainment` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `faultContainment` | ref | [`FaultContainmentRegion`](../../../logical/structure/memo_logical_structure.md#faultcontainmentregion) | `0..1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `version` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `cybersecurityCriticality` | attribute | [`CriticalityKind`](../../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `auditable` | attribute | `Boolean` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
@@ -318,11 +318,11 @@ part def CloudService specializes SoftwareComponent
     | `responsibility` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `activation` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `synchronizationMechanism` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-    | `sharedResources` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `sharedResources` | ref | [`MemoPart`](../../../../core/common/memo_common.md#memopart) | `0..*` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `memoryBudget` | attribute | `StorageCapacityValue` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `healthMonitoring` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `restartPolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-    | `faultContainment` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `faultContainment` | ref | [`FaultContainmentRegion`](../../../logical/structure/memo_logical_structure.md#faultcontainmentregion) | `0..1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `version` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `cybersecurityCriticality` | attribute | [`CriticalityKind`](../../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `auditable` | attribute | `Boolean` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
@@ -376,11 +376,11 @@ part def CloudDataStore specializes SoftwareComponent
     | `responsibility` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `activation` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `synchronizationMechanism` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-    | `sharedResources` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `sharedResources` | ref | [`MemoPart`](../../../../core/common/memo_common.md#memopart) | `0..*` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `memoryBudget` | attribute | `StorageCapacityValue` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `healthMonitoring` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `restartPolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-    | `faultContainment` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `faultContainment` | ref | [`FaultContainmentRegion`](../../../logical/structure/memo_logical_structure.md#faultcontainmentregion) | `0..1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `version` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `cybersecurityCriticality` | attribute | [`CriticalityKind`](../../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `auditable` | attribute | `Boolean` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
@@ -433,11 +433,11 @@ part def OTSSoftwareComponent specializes SoftwareComponent
     | `responsibility` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `activation` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `synchronizationMechanism` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-    | `sharedResources` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `sharedResources` | ref | [`MemoPart`](../../../../core/common/memo_common.md#memopart) | `0..*` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `memoryBudget` | attribute | `StorageCapacityValue` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `healthMonitoring` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `restartPolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-    | `faultContainment` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `faultContainment` | ref | [`FaultContainmentRegion`](../../../logical/structure/memo_logical_structure.md#faultcontainmentregion) | `0..1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `version` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `cybersecurityCriticality` | attribute | [`CriticalityKind`](../../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `auditable` | attribute | `Boolean` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
@@ -462,6 +462,7 @@ Public namespace: `memo::architecture::implementation::software::runtime`. Decla
     | private | `memo_core_common::*` |
     | private | `memo_core_enumerations::*` |
     | private | `memo_core_relationships::*` |
+    | private | `memo_architecture_logical_structure::FaultContainmentRegion` |
     | private | `memo_architecture_implementation_software_structure::*` |
 
 ??? code "architecture/implementation/software/runtime/memo_software_runtime.sysml"
@@ -482,6 +483,7 @@ Public namespace: `memo::architecture::implementation::software::runtime`. Decla
         private import memo_core_common::*;
         private import memo_core_enumerations::*;
         private import memo_core_relationships::*;
+        private import memo_architecture_logical_structure::FaultContainmentRegion;
         private import memo_architecture_implementation_software_structure::*;
 
         // Runtime software component root (SEI C&C view). Specializes AADL::Component
@@ -495,14 +497,14 @@ Public namespace: `memo::architecture::implementation::software::runtime`. Decla
             attribute responsibility : String;
             attribute activation : String;
             attribute synchronizationMechanism : String;
-            attribute sharedResources : String;
+            ref sharedResources : MemoPart[0..*];
             // Maximum resident memory allocation in megabytes.  The public name
             // predates MEMO's unit-suffixed scalar convention, so document the
             // unit here rather than silently changing the published feature name.
             attribute memoryBudget : StorageCapacityValue;
             attribute healthMonitoring : String;
             attribute restartPolicy : String;
-            attribute faultContainment : String;
+            ref faultContainment : FaultContainmentRegion[0..1];
             attribute version : String;
             attribute cybersecurityCriticality : CriticalityKind;
             attribute auditable : Boolean;

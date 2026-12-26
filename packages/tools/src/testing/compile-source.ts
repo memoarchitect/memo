@@ -22,24 +22,6 @@ import { compileModelWithSelected, probeToolchain } from '../toolchain/operation
 import { loadProjectModel, type ProjectModel } from '../toolchain/project-model.js';
 import { MULTI_SYSTEM_FILES } from './multi-system-fixture.js';
 
-/**
- * OpenSysML as this run configures it: the `sysml-grpc` to start, and a Node
- * client module only when one overrides the pinned `@openmbee/opensysml`
- * dependency (MEMO_OPENSYSML_CLIENT). Undefined without a service binary.
- */
-export const openSysMLUnderTest: { binary: string; client?: string } | undefined = process.env.OPENSYSML_BINARY
-    ? { binary: process.env.OPENSYSML_BINARY, ...(process.env.MEMO_OPENSYSML_CLIENT ? { client: process.env.MEMO_OPENSYSML_CLIENT } : {}) }
-    : undefined;
-
-/** The `memo` flags that select OpenSysML as this run configures it. */
-export function openSysMLFlags(opensysml: { binary: string; client?: string }): string[] {
-    return [
-        '--toolchain.compiler=opensysml',
-        `--toolchain.opensysml.binary=${opensysml.binary}`,
-        ...(opensysml.client ? [`--toolchain.opensysml.client=${opensysml.client}`] : []),
-    ];
-}
-
 /** One source document: its text, and the project-relative file it is written to. */
 export interface SourceDocument {
     source: string;
@@ -225,7 +207,7 @@ export const examplesPresent = existsSync(join(EXAMPLES, 'temperature-alarm'));
 export function suiteCannotRun(compiler: string | undefined): string | undefined {
     const problems: string[] = [];
     const unavailable = compilerUnavailable(compiler);
-    if (unavailable) problems.push(`The suite's compiler, ${compiler}, cannot run (${unavailable}). docs/test-environment.md in memo-meta says how to set it up.`);
+    if (unavailable) problems.push(`The suite's compiler, ${compiler}, cannot run (${unavailable}). See the compiler installation guide for setup.`);
     if (!examplesPresent) problems.push(`The @memoarchitect/ontology examples are not at ${EXAMPLES}.`);
     return problems.length ? problems.join('\n') : undefined;
 }

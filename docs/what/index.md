@@ -18,7 +18,7 @@ constructs for medical-device engineering:
 | SysML v2 capability | MEMO specialization | Engineering use |
 |---|---|---|
 | parts, actions, requirements, items, and ports | medical-device domain definitions with required properties | represent users, scenarios, functions, components, hazards, controls, products, verification, and evidence consistently |
-| `connection def`, `allocation def` | typed relationships such as `Mitigates`, `ControlImplementedBy`, `RealizedBy`, and `DeploysTo`, used where SysML's own relationships (`allocate`, `satisfy`, `perform`, `subject`) would lose a meaning a medical-device argument needs | record the engineering claim and constrain the element types at each endpoint |
+| `connection def`, `allocation def` | typed relationships such as `Mitigates`, `ControlImplementedBy`, `RealizedBy`, and `DeployedOn`, used where SysML's own relationships (`allocate`, `satisfy`, `perform`, `subject`) would lose a meaning a medical-device argument needs | record the engineering claim and constrain the element types at each endpoint |
 | constraints | closure, coverage, lifecycle, quantitative, and ontology-consistency rules | evaluate whether required model paths and conditions are complete |
 | views and viewpoints | architecture and assurance review viewpoints | select relevant facts from the same model for different engineering roles |
 | packages and imports | a versioned public medical-device library | reuse the ontology across device projects and project-specific extensions |
@@ -35,7 +35,7 @@ The relationships carry different information. Moving a function to another comp
 
 ## Scenario-driven modeling
 
-A scenario describes one path through operational work, with a trigger, conditions, actions and an expected outcome. It provides the context for analyzing system behavior and possible failures. A bolus request during an active lockout, for example, requires a different response from a request after the lockout expires.
+A scenario describes one path through operational work: a series of actions. Its workflow says what starts the work, what must hold before and after it and what should come out; an alternate path adds what makes it differ. It provides the context for analyzing system behavior and possible failures. A bolus request during an active lockout, for example, requires a different response from a request after the lockout expires.
 
 ![A use case has supporting workflows. A workflow has nominal and alternate scenario paths, including exceptions. Each scenario uses the functions needed for its path.](../assets/scenario-driven-modeling.png){ .memo-presentation-graphic }
 
@@ -43,9 +43,9 @@ A scenario describes one path through operational work, with a trigger, conditio
 
 For a new operational model, the following order introduces the required context before the device behavior:
 
-1. **Use case** — the goal of the work being modeled.
+1. **Use case** — what the work being modeled must achieve.
 2. **Workflow** — the analysis of the clinical or operational work that supports
-   that goal: its context, resources and alternative paths.
+   that use case: its context, resources and alternative paths.
 3. **Operative scenario** — one concrete nominal or alternate path through
    the workflow, including exception and recovery paths.
 4. **Functions** — what the system has to do on that path, reached through its
@@ -64,8 +64,8 @@ The same operational description can be used when comparing mechanical, electron
 |---|---|---|
 | Use case | `UseCase` | `use_cases` |
 | Workflow | `Workflow` | `workflows` |
-| Scenario | `OperativeScenario` | `scenarios` |
-| Activity on a path | `OperativeAction` | `activities` |
+| Scenario | `ClinicalScenario`, `OperativeScenario` | `scenarios` |
+| Step on a path | `ClinicalStep`, `OperativeAction` | `activities` |
 
 ## Architecture and assurance
 

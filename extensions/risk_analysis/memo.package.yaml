@@ -1,0 +1,15 @@
+# Application/distribution descriptor for this MEMO extension package.
+#
+# Identity and location only. Opt in from a project's binding package with:
+#   public import memo_extension_risk_analysis::*;
+name: '@memoarchitect/extension-risk-analysis'
+version: 1.0.0
+description: Optional risk analysis extension for essential performance, clinical adverse events, clinical study hazards, and control-introduced risk tracing (ISO 14971, ISO/TR 24971, IEC 60601-1, ISO 14155)
+license: MIT
+tags:
+- memo
+- methodology
+- extension
+- risk-analysis
+- iso-14971
+sysmlDir: ./src

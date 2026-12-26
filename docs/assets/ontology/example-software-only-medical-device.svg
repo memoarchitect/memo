@@ -6,53 +6,53 @@
 <rect width="100%" height="100%" fill="#ffffff"/>
 <text x="40" y="40" font-size="18" font-weight="800" fill="#123b6b">Code, service and deployment</text>
 <g opacity="1">
-  <line x1="250" y1="101" x2="450" y2="101" stroke="#4b5866" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+  <line x1="450" y1="101" x2="250" y2="101" stroke="#4b5866" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
   <rect x="306" y="90" width="88" height="20" rx="10" fill="#ffffff" stroke="#4b5866" stroke-width="0.8"/>
   <text x="350" y="105" text-anchor="middle" font-size="12" font-style="italic" fill="#4b5866">dependency</text>
 </g>
 <g opacity="1">
-  <line x1="250" y1="101" x2="860" y2="101" stroke="#1f2a37" stroke-width="1.6"  marker-end="url(#arrow)"/>
-  <rect x="511" y="90" width="88" height="20" rx="10" fill="#ffffff" stroke="#1f2a37" stroke-width="0.8"/>
-  <text x="555" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2a37">BuildsInto</text>
+  <line x1="660" y1="101" x2="860" y2="101" stroke="#1f2a37" stroke-width="1.6"  marker-end="url(#arrow)"/>
+  <rect x="716" y="90" width="88" height="20" rx="10" fill="#ffffff" stroke="#1f2a37" stroke-width="0.8"/>
+  <text x="760" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2a37">PackagedIn</text>
 </g>
 <g opacity="1">
-  <line x1="145" y1="220" x2="145" y2="132" stroke="#4b5866" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
-  <rect x="97.3" y="165" width="95.4" height="20" rx="10" fill="#ffffff" stroke="#4b5866" stroke-width="0.8"/>
-  <text x="145" y="180" text-anchor="middle" font-size="12" font-style="italic" fill="#4b5866">#refinement</text>
+  <line x1="555" y1="220" x2="555" y2="132" stroke="#4b5866" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+  <rect x="507.3" y="165" width="95.4" height="20" rx="10" fill="#ffffff" stroke="#4b5866" stroke-width="0.8"/>
+  <text x="555" y="180" text-anchor="middle" font-size="12" font-style="italic" fill="#4b5866">#refinement</text>
 </g>
 <g opacity="1">
-  <line x1="965" y1="132" x2="965" y2="370" stroke="#1f2a37" stroke-width="1.6"  marker-end="url(#arrow)"/>
-  <rect x="924.7" y="240" width="80.60000000000001" height="20" rx="10" fill="#ffffff" stroke="#1f2a37" stroke-width="0.8"/>
-  <text x="965" y="255" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2a37">DeploysTo</text>
+  <line x1="965" y1="132" x2="965" y2="220" stroke="#1f2a37" stroke-width="1.6"  marker-end="url(#arrow)"/>
+  <rect x="921" y="165" width="88" height="20" rx="10" fill="#ffffff" stroke="#1f2a37" stroke-width="0.8"/>
+  <text x="965" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2a37">DeployedOn</text>
 </g>
 <g opacity="1">
-  <line x1="250" y1="251" x2="450" y2="251" stroke="#1f2a37" stroke-width="1.6"  marker-end="url(#arrow)"/>
-  <rect x="306" y="240" width="88" height="20" rx="10" fill="#ffffff" stroke="#1f2a37" stroke-width="0.8"/>
-  <text x="350" y="255" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2a37">DeployedOn</text>
+  <line x1="555" y1="282" x2="555" y2="370" stroke="#1f2a37" stroke-width="1.6"  marker-end="url(#arrow)"/>
+  <rect x="525.8" y="315" width="58.400000000000006" height="20" rx="10" fill="#ffffff" stroke="#1f2a37" stroke-width="0.8"/>
+  <text x="555" y="330" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2a37">RunsOn</text>
 </g>
 <g opacity="1">
-  <line x1="660" y1="251" x2="860" y2="251" stroke="#1f2a37" stroke-width="1.6"  marker-end="url(#arrow)"/>
-  <rect x="716" y="240" width="88" height="20" rx="10" fill="#ffffff" stroke="#1f2a37" stroke-width="0.8"/>
-  <text x="760" y="255" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2a37">DeployedOn</text>
+  <line x1="660" y1="401" x2="860" y2="401" stroke="#1f2a37" stroke-width="1.6"  marker-end="url(#arrow)"/>
+  <rect x="730.8" y="390" width="58.400000000000006" height="20" rx="10" fill="#ffffff" stroke="#1f2a37" stroke-width="0.8"/>
+  <text x="760" y="405" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2a37">RunsOn</text>
 </g>
 <g opacity="1">
-  <line x1="965" y1="282" x2="965" y2="370" stroke="#1f2a37" stroke-width="1.6"  marker-end="url(#arrow)"/>
-  <rect x="921" y="315" width="88" height="20" rx="10" fill="#ffffff" stroke="#1f2a37" stroke-width="0.8"/>
-  <text x="965" y="330" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2a37">DeployedOn</text>
-</g>
-<g opacity="1">
-  <rect x="40" y="70" width="210" height="62" rx="10" fill="#e8f1fc" stroke="#2f6fc4" stroke-width="1.5"/>
-  <rect x="40" y="70" width="6" height="62" rx="3" fill="#2f6fc4"/>
-  <text x="145" y="92" text-anchor="middle" font-size="11.5" fill="#123b6b">«SoftwareModule»</text>
-  <text x="145" y="116" text-anchor="middle" font-size="15.5" font-weight="700" fill="#123b6b">swGradingModule</text>
-
-  
+  <line x1="965" y1="370" x2="965" y2="282" stroke="#1f2a37" stroke-width="1.6"  marker-end="url(#arrow)"/>
+  <rect x="935.8" y="315" width="58.400000000000006" height="20" rx="10" fill="#ffffff" stroke="#1f2a37" stroke-width="0.8"/>
+  <text x="965" y="330" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2a37">RunsOn</text>
 </g>
 <g opacity="1">
   <rect x="450" y="70" width="210" height="62" rx="10" fill="#e8f1fc" stroke="#2f6fc4" stroke-width="1.5"/>
   <rect x="450" y="70" width="6" height="62" rx="3" fill="#2f6fc4"/>
-  <text x="555" y="92" text-anchor="middle" font-size="11.5" fill="#123b6b">«OTSSoftwareModule»</text>
-  <text x="555" y="116" text-anchor="middle" font-size="15.5" font-weight="700" fill="#123b6b">soupInference</text>
+  <text x="555" y="92" text-anchor="middle" font-size="11.5" fill="#123b6b">«SoftwareModule»</text>
+  <text x="555" y="116" text-anchor="middle" font-size="15.5" font-weight="700" fill="#123b6b">swGradingModule</text>
+
+  
+</g>
+<g opacity="1">
+  <rect x="40" y="70" width="210" height="62" rx="10" fill="#e8f1fc" stroke="#2f6fc4" stroke-width="1.5"/>
+  <rect x="40" y="70" width="6" height="62" rx="3" fill="#2f6fc4"/>
+  <text x="145" y="92" text-anchor="middle" font-size="11.5" fill="#123b6b">«OTSSoftwareModule»</text>
+  <text x="145" y="116" text-anchor="middle" font-size="15.5" font-weight="700" fill="#123b6b">soupInference</text>
 
   
 </g>
@@ -65,34 +65,34 @@
   
 </g>
 <g opacity="1">
-  <rect x="40" y="220" width="210" height="62" rx="10" fill="#e8f1fc" stroke="#2f6fc4" stroke-width="1.5"/>
-  <rect x="40" y="220" width="6" height="62" rx="3" fill="#2f6fc4"/>
-  <text x="145" y="242" text-anchor="middle" font-size="11.5" fill="#123b6b">«CloudService»</text>
-  <text x="145" y="266" text-anchor="middle" font-size="15.5" font-weight="700" fill="#123b6b">svcGrading</text>
+  <rect x="450" y="220" width="210" height="62" rx="10" fill="#e8f1fc" stroke="#2f6fc4" stroke-width="1.5"/>
+  <rect x="450" y="220" width="6" height="62" rx="3" fill="#2f6fc4"/>
+  <text x="555" y="242" text-anchor="middle" font-size="11.5" fill="#123b6b">«CloudService»</text>
+  <text x="555" y="266" text-anchor="middle" font-size="15.5" font-weight="700" fill="#123b6b">svcGrading</text>
 
   
 </g>
 <g opacity="1">
-  <rect x="450" y="220" width="210" height="62" rx="10" fill="#e8f1fc" stroke="#2f6fc4" stroke-width="1.5"/>
-  <rect x="450" y="220" width="6" height="62" rx="3" fill="#2f6fc4"/>
-  <text x="555" y="242" text-anchor="middle" font-size="11.5" fill="#123b6b">«Container»</text>
-  <text x="555" y="266" text-anchor="middle" font-size="15.5" font-weight="700" fill="#123b6b">gradingContainer</text>
+  <rect x="450" y="370" width="210" height="62" rx="10" fill="#e8f1fc" stroke="#2f6fc4" stroke-width="1.5"/>
+  <rect x="450" y="370" width="6" height="62" rx="3" fill="#2f6fc4"/>
+  <text x="555" y="392" text-anchor="middle" font-size="11.5" fill="#123b6b">«Container»</text>
+  <text x="555" y="416" text-anchor="middle" font-size="15.5" font-weight="700" fill="#123b6b">gradingContainer</text>
 
   
 </g>
 <g opacity="1">
   <rect x="860" y="220" width="210" height="62" rx="10" fill="#e8f1fc" stroke="#2f6fc4" stroke-width="1.5"/>
   <rect x="860" y="220" width="6" height="62" rx="3" fill="#2f6fc4"/>
-  <text x="965" y="242" text-anchor="middle" font-size="11.5" fill="#123b6b">«ContainerRuntime»</text>
-  <text x="965" y="266" text-anchor="middle" font-size="14.285714285714286" font-weight="700" fill="#123b6b">cloudContainerRuntime</text>
+  <text x="965" y="242" text-anchor="middle" font-size="11.5" fill="#123b6b">«ProcessingNode»</text>
+  <text x="965" y="266" text-anchor="middle" font-size="15.5" font-weight="700" fill="#123b6b">nodeCloud</text>
 
   
 </g>
 <g opacity="1">
   <rect x="860" y="370" width="210" height="62" rx="10" fill="#e8f1fc" stroke="#2f6fc4" stroke-width="1.5"/>
   <rect x="860" y="370" width="6" height="62" rx="3" fill="#2f6fc4"/>
-  <text x="965" y="392" text-anchor="middle" font-size="11.5" fill="#123b6b">«ProcessingNode»</text>
-  <text x="965" y="416" text-anchor="middle" font-size="15.5" font-weight="700" fill="#123b6b">nodeCloud</text>
+  <text x="965" y="392" text-anchor="middle" font-size="11.5" fill="#123b6b">«ContainerRuntime»</text>
+  <text x="965" y="416" text-anchor="middle" font-size="14.285714285714286" font-weight="700" fill="#123b6b">cloudContainerRuntime</text>
 
   
 </g>

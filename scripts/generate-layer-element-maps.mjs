@@ -19,11 +19,11 @@ const wrap = (value, limit = 45) => {
   return lines;
 };
 const middleware = ['messaging', 'ros'];
-const extensions = ['clinical', 'anatomy'];
+const extensions = ['clinical', 'anatomy', 'risk_analysis'];
 const pageSpecs = [
   ...slugs.map((slug, index) => ({slug, index, path: `docs/ontology/${slug}.md`, extension: false, middleware: false})),
   ...middleware.map((name) => ({slug: `middleware-${name}`, name, path: `docs/ontology/middleware/${name}.md`, extension: true, middleware: true})),
-  ...extensions.map((name) => ({slug: `extension-${name}`, name, path: `docs/ontology/extensions/${name}.md`, extension: true, middleware: false})),
+  ...extensions.map((name) => ({slug: `extension-${name.replaceAll('_', '-')}`, name, path: `docs/ontology/extensions/${name.replaceAll('_', '-')}.md`, extension: true, middleware: false})),
 ];
 const pages = pageSpecs.map(({slug, index, path, extension, middleware: isMiddleware, name}) => {
   const page = readFileSync(join(root, path), 'utf8');
@@ -54,8 +54,8 @@ const pages = pageSpecs.map(({slug, index, path, extension, middleware: isMiddle
     && (element.record.relativeSource.startsWith(sourcePrefix)
       || (slug === 'logical' && element.record.relativeSource.startsWith('architecture/decisions/'))))
     .map((element) => element.name);
-  if (slug === 'functional') expected.push('FunctionalRoot', 'TransitionRecord');
-  if (slug === 'logical') expected.push('ProductFeature');
+  if (slug === 'functional') expected.push('FunctionalRoot');
+  if (slug === 'logical') expected.push('ProductFeature', 'TransitionRecord');
   if (slug === 'human-factors') expected.push('ReasonablyForeseeableMisuse');
   const missing = expected.filter((name) => !names.includes(name));
   const extra = names.filter((name) => !expected.includes(name));
@@ -68,7 +68,7 @@ const declaredParents = (element) => (element.signature.match(/(?:specializes|:>
   .split(',').map((name) => name.trim()).filter(Boolean);
 const assessmentLink = byName.get('AssessesDifficulty');
 if (assessmentLink?.relationEnds.map((end) => `${end.role}:${end.type}`).join(',')
-    !== 'source:TaskDifficultyAssessment,target:OperativeAction') {
+    !== 'source:TaskDifficultyAssessment,target:ScenarioStep') {
   throw new Error('AssessesDifficulty source or target changed; review the explanatory map.');
 }
 const abstractFill = '#fff2cc', abstractStroke = '#946200';
@@ -97,7 +97,7 @@ for (const page of pages) {
       visiting.add(node.element.name);
       const parentNames = node.reference ? [] : declaredParents(node.element);
       // Place the assessed action below the assessment, without implying inheritance.
-      if (slug === 'operational' && node.element.name === 'OperativeAction') parentNames.push('TaskDifficultyAssessment');
+      if (slug === 'operational' && node.element.name === 'ScenarioStep') parentNames.push('TaskDifficultyAssessment');
       const parents = parentNames.filter((name) => byNodeName.has(name)).map((name) => byNodeName.get(name));
       node.depth = parents.length ? 1 + Math.max(...parents.map((parent) => depthOf(parent, new Set(visiting)))) : 0;
       return node.depth;
@@ -111,7 +111,7 @@ for (const page of pages) {
       }
     }
     if (slug === 'operational' && byNodeName.has('TaskDifficultyAssessment')) {
-      connected.add('TaskDifficultyAssessment'); connected.add('OperativeAction');
+      connected.add('TaskDifficultyAssessment'); connected.add('ScenarioStep');
     }
     // Keep unrelated cards below each family, so arrows do not detour around them.
     if (connected.size) {
@@ -141,7 +141,7 @@ for (const page of pages) {
     const edges = cards.filter((card) => !card.reference).flatMap((child) => declaredParents(child.element)
       .filter((name) => cardByName.has(name)).map((name) => ({ child, parent: cardByName.get(name) })));
     if (slug === 'operational' && cardByName.has('TaskDifficultyAssessment')) {
-      edges.push({ child: cardByName.get('TaskDifficultyAssessment'), parent: cardByName.get('OperativeAction'), relation: 'AssessesDifficulty' });
+      edges.push({ child: cardByName.get('TaskDifficultyAssessment'), parent: cardByName.get('ScenarioStep'), relation: 'AssessesDifficulty' });
     }
     const height = cursor - y;
     cursor += 22;
@@ -203,7 +203,7 @@ for (const page of pages) {
       svg.push(`<g data-element="${xml(element.name)}" data-reference="${reference}" data-abstract="${element.abstract}"><title>${xml(reference ? `Reference to ${element.name} in ${groupOf.get(element.name) ?? sectionFor(element.record).title}` : element.name)}</title>`,
         `<rect x="${x}" y="${y}" width="${cardWidth}" height="${h}" rx="6" fill="${cardFill}" stroke="${cardStroke}" stroke-width="1.5"${reference ? ' stroke-dasharray="6 4"' : ''}/>`,
         `<text x="${x + 14}" y="${y + 23}" class="kind">${xml(kind)}</text>`,
-        `<text x="${x + 14}" y="${y + 49}" class="name">${xml(element.name)}</text>`);
+        `<text x="${x + 14}" y="${y + 49}" class="name"${element.name.length > 27 ? ` textLength="${cardWidth - 28}" lengthAdjust="spacingAndGlyphs"` : ''}>${xml(element.name)}</text>`);
       parentLines.forEach((line, l) => svg.push(`<text x="${x + 14}" y="${y + 72 + l * 17}" class="parent">${xml(line)}</text>`));
       svg.push('</g>');
       const label = `<span style="font-size:14px">${xml(kind)}</span><br><b>${xml(element.name)}</b><br><span style="font-size:13px">${parentLines.map(xml).join('<br>')}</span>`;

@@ -13,7 +13,6 @@ Methodology · [Read the guide](../../../reference/areas/methodology.md)
 - [`RoleView`](#roleview)
 - [`ResolvedMethodology`](#resolvedmethodology)
 - [`ModelMethodBinding`](#modelmethodbinding)
-- [`ProjectMethodBinding`](#projectmethodbinding)
 - [`DhfDocumentBinding`](#dhfdocumentbinding)
 - [`Archetype`](#archetype)
 
@@ -86,6 +85,7 @@ part def RulePolicy :> MemoPart
 | `targetRule` | ref | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) | `0..1` | — | [`RulePolicy`](memo_core.md#rulepolicy) |
 | `targetStandard` | ref | [`RegulatoryStandard`](../../artifacts/standards/memo_artifacts_standards_traceability.md#regulatorystandard) | `0..1` | — | [`RulePolicy`](memo_core.md#rulepolicy) |
 | `targetCategory` | attribute | `String` | `0..1` | — | [`RulePolicy`](memo_core.md#rulepolicy) |
+| `targetLayer` | attribute | `String` | `0..1` | — | [`RulePolicy`](memo_core.md#rulepolicy) |
 | `replacementRule` | ref | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) | `0..1` | — | [`RulePolicy`](memo_core.md#rulepolicy) |
 | `disposition` | attribute | [`RuleDispositionKind`](../../core/enumerations/memo_enumerations.md#ruledispositionkind) | `1` | — | [`RulePolicy`](memo_core.md#rulepolicy) |
 | `severityOverride` | attribute | [`RuleSeverityKind`](../../core/enumerations/memo_enumerations.md#ruleseveritykind) | `0..1` | — | [`RulePolicy`](memo_core.md#rulepolicy) |
@@ -292,52 +292,6 @@ part def ModelMethodBinding :> MemoPart
 
 
 
-## ProjectMethodBinding
-
-Project method binding definition specializing `ModelMethodBinding`.
-
-
-
-```sysml
-part def ProjectMethodBinding :> ModelMethodBinding
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `part def` |
-| Abstract | No |
-| Specializes | [`ModelMethodBinding`](memo_core.md#modelmethodbinding) |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `projectName` | attribute | `String` | `1` | — | [`ProjectMethodBinding`](memo_core.md#projectmethodbinding) |
-
-### Inherited MEMO features
-
-??? info "Show 13 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `modelName` | attribute | `String` | `1` | — | [`ModelMethodBinding`](memo_core.md#modelmethodbinding) |
-    | `selectedMethodology` | ref | [`MethodologyDefinition`](memo_core.md#methodologydefinition) | `1` | — | [`ModelMethodBinding`](memo_core.md#modelmethodbinding) |
-    | `scopeMode` | attribute | [`ScopeModeKind`](../../core/enumerations/memo_enumerations.md#scopemodekind) | `1` | — | [`ModelMethodBinding`](memo_core.md#modelmethodbinding) |
-    | `rulePolicy` | part | [`RulePolicy`](memo_core.md#rulepolicy) | `0..*` | — | [`ModelMethodBinding`](memo_core.md#modelmethodbinding) |
-
-
-
 ## DhfDocumentBinding
 
 Dhf document binding definition specializing `MemoPart`.
@@ -498,6 +452,7 @@ Public namespace: `memo::methodology::core`. Declared packages: `memo_methodolog
             ref targetRule : MemoConsistencyRule[0..1];
             ref targetStandard : RegulatoryStandard[0..1];
             attribute targetCategory : String[0..1];
+            attribute targetLayer : String[0..1];
             // A replacement must be another native constraint. A methodology
             // cannot replace a predicate with a string expression stored here.
             ref replacementRule : MemoConsistencyRule[0..1];
@@ -592,14 +547,6 @@ Public namespace: `memo::methodology::core`. Declared packages: `memo_methodolog
             // The approvals this model targets are `RegulatedDevice` parts (one jurisdiction each), not a setting here:
             // `memo standards check`, the standards checklist and the Architect gap badges read their jurisdictions.
             part rulePolicy : RulePolicy[0..*];
-        }
-
-        // The deprecated spelling of ModelMethodBinding, kept so a model written
-        // with it still binds. MEMO reads `projectName` when `modelName` is absent
-        // and warns on either.
-        part def ProjectMethodBinding :> ModelMethodBinding {
-            @MemoIdentity { :>> label = "Project method binding"; }
-            attribute projectName : String;
         }
 
         part def DhfDocumentBinding :> MemoPart {

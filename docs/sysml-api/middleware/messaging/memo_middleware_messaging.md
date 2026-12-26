@@ -72,11 +72,11 @@ item def MessagingMessage specializes DataItem
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
     | `schemaIdentifier` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `schemaVersion` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
+    | `semantics` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
+    | `unit` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `encoding` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `timestampRequired` | attribute | `Boolean` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
 
@@ -259,11 +259,11 @@ part def MessagingBroker specializes SoftwareComponent
     | `responsibility` | attribute | `String` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
     | `activation` | attribute | `String` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
     | `synchronizationMechanism` | attribute | `String` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
-    | `sharedResources` | attribute | `String` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
+    | `sharedResources` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `0..*` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
     | `memoryBudget` | attribute | `StorageCapacityValue` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
     | `healthMonitoring` | attribute | `String` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
     | `restartPolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
-    | `faultContainment` | attribute | `String` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
+    | `faultContainment` | ref | [`FaultContainmentRegion`](../../architecture/logical/structure/memo_logical_structure.md#faultcontainmentregion) | `0..1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
     | `version` | attribute | `String` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
     | `cybersecurityCriticality` | attribute | [`CriticalityKind`](../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
     | `auditable` | attribute | `Boolean` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |

@@ -14,6 +14,8 @@ Operational · [Read the guide](../../../../ontology/operational.md)
 - [`RealizesUseCaseMetadata`](#realizesusecasemetadata)
 - [`ResourceKind`](#resourcekind)
 - [`WorkflowResource`](#workflowresource)
+- [`Uses`](#uses)
+- [`UsesMetadata`](#usesmetadata)
 
 
 ## Workflow
@@ -23,14 +25,14 @@ The abstract base for clinical and operational workflows, grouping their setting
 [How to use Workflow](../../../../ontology/operational.md#workflow)
 
 ```sysml
-abstract part def Workflow specializes MemoPart
+abstract part def Workflow specializes MemoPart, MemoConstrainedOccurrence
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `part def` |
 | Abstract | Yes |
-| Specializes | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+| Specializes | [`MemoPart`](../../../core/common/memo_common.md#memopart), [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
 
 
 
@@ -38,13 +40,17 @@ abstract part def Workflow specializes MemoPart
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
+| `trigger` | attribute | `String` | `1` | — | [`Workflow`](memo_workflows.md#workflow) |
+| `preCondition` | attribute | `String` | `1` | — | [`Workflow`](memo_workflows.md#workflow) |
+| `expectedResult` | attribute | `String` | `1` | — | [`Workflow`](memo_workflows.md#workflow) |
+| `postCondition` | attribute | `String` | `1` | — | [`Workflow`](memo_workflows.md#workflow) |
 | `perProcedureCost` | attribute | [`MoneyValue`](../../../core/stdlib/money/money.md#moneyvalue) | `0..1` | — | [`Workflow`](memo_workflows.md#workflow) |
 | `useContext` | ref | [`UseContext`](../context/use_context/memo_use_context.md#usecontext) | `0..1` | — | [`Workflow`](memo_workflows.md#workflow) |
 | `useEnvironment` | ref | [`UseEnvironment`](../context/use_context/memo_use_context.md#useenvironment) | `0..1` | — | [`Workflow`](memo_workflows.md#workflow) |
 
 ### Inherited MEMO features
 
-??? info "Show 9 inherited features"
+??? info "Show 11 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -57,6 +63,8 @@ abstract part def Workflow specializes MemoPart
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
+    | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
 
 
 
@@ -81,7 +89,7 @@ part def ClinicalWorkflow specializes Workflow
 
 ### Inherited MEMO features
 
-??? info "Show 12 inherited features"
+??? info "Show 18 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -94,6 +102,12 @@ part def ClinicalWorkflow specializes Workflow
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
+    | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
+    | `trigger` | attribute | `String` | `1` | — | [`Workflow`](memo_workflows.md#workflow) |
+    | `preCondition` | attribute | `String` | `1` | — | [`Workflow`](memo_workflows.md#workflow) |
+    | `expectedResult` | attribute | `String` | `1` | — | [`Workflow`](memo_workflows.md#workflow) |
+    | `postCondition` | attribute | `String` | `1` | — | [`Workflow`](memo_workflows.md#workflow) |
     | `perProcedureCost` | attribute | [`MoneyValue`](../../../core/stdlib/money/money.md#moneyvalue) | `0..1` | — | [`Workflow`](memo_workflows.md#workflow) |
     | `useContext` | ref | [`UseContext`](../context/use_context/memo_use_context.md#usecontext) | `0..1` | — | [`Workflow`](memo_workflows.md#workflow) |
     | `useEnvironment` | ref | [`UseEnvironment`](../context/use_context/memo_use_context.md#useenvironment) | `0..1` | — | [`Workflow`](memo_workflows.md#workflow) |
@@ -121,7 +135,7 @@ part def OperationalWorkflow specializes Workflow
 
 ### Inherited MEMO features
 
-??? info "Show 12 inherited features"
+??? info "Show 18 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -134,6 +148,12 @@ part def OperationalWorkflow specializes Workflow
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
+    | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
+    | `trigger` | attribute | `String` | `1` | — | [`Workflow`](memo_workflows.md#workflow) |
+    | `preCondition` | attribute | `String` | `1` | — | [`Workflow`](memo_workflows.md#workflow) |
+    | `expectedResult` | attribute | `String` | `1` | — | [`Workflow`](memo_workflows.md#workflow) |
+    | `postCondition` | attribute | `String` | `1` | — | [`Workflow`](memo_workflows.md#workflow) |
     | `perProcedureCost` | attribute | [`MoneyValue`](../../../core/stdlib/money/money.md#moneyvalue) | `0..1` | — | [`Workflow`](memo_workflows.md#workflow) |
     | `useContext` | ref | [`UseContext`](../context/use_context/memo_use_context.md#usecontext) | `0..1` | — | [`Workflow`](memo_workflows.md#workflow) |
     | `useEnvironment` | ref | [`UseEnvironment`](../context/use_context/memo_use_context.md#useenvironment) | `0..1` | — | [`Workflow`](memo_workflows.md#workflow) |
@@ -167,7 +187,7 @@ connection def RealizesUseCase :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -179,6 +199,7 @@ connection def RealizesUseCase :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -279,6 +300,71 @@ part def WorkflowResource specializes MemoResource
 
 
 
+## Uses
+
+What a step uses to do its work: the passive counterpart of `perform`. A person or a system performs a step; an instrument, equipment, a consumable or a room is used by it. Written once, on the step, as `ref :>> instruments = (mappingCatheter, sheath);`.
+
+
+
+```sysml
+connection def Uses :> MemoRelationship
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `connection def` |
+| Abstract | No |
+| Specializes | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `statedBy` | attribute | `String` | `1` | `"instruments"` | [`Uses`](memo_workflows.md#uses) |
+| `usingStep` | end | [`ScenarioStep`](../activities/memo_activities.md#scenariostep) | `1` | — | [`Uses`](memo_workflows.md#uses) |
+| `usedResource` | end | [`WorkflowResource`](memo_workflows.md#workflowresource) | `1` | — | [`Uses`](memo_workflows.md#uses) |
+
+### Inherited MEMO features
+
+??? info "Show 8 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+## UsesMetadata
+
+Uses metadata definition specializing `SemanticMetadata`.
+
+
+
+```sysml
+metadata def <uses> UsesMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+
+
+
+
+
+
+
 ## Package and source details
 
 Public namespace: `memo::architecture::operational::workflows`. Declared packages: `memo_architecture_operational_workflows`.
@@ -304,7 +390,7 @@ Public namespace: `memo::architecture::operational::workflows`. Declared package
 ??? code "architecture/operational/workflows/memo_workflows.sysml"
 
     ```sysml
-    // First-class workflows. A use case is the user's goal; a
+    // First-class workflows. A use case is what the user wants to achieve; a
     // Workflow is the ANALYSIS of one body of work that pursues it: who
     // does it, where, with what equipment, and
     // conditions, and (from the needs that point at it) what is needed and what
@@ -341,11 +427,20 @@ Public namespace: `memo::architecture::operational::workflows`. Declared package
         private import memo_architecture_operational_activities::*;
         private import memo_architecture_operational_use_cases::*;
 
-        abstract part def Workflow specializes MemoPart {
+        // A workflow says what holds around a piece of work: what starts it, what must hold before and
+        // after, what comes out, and the context, equipment and cost of it. The work itself is the ordered
+        // steps of its scenarios. It is a `MemoConstrainedOccurrence`, so a condition that can be checked is
+        // the native `precondition` or `postcondition` constraint; the attributes below are the same in words.
+        abstract part def Workflow specializes MemoPart, MemoConstrainedOccurrence {
             @MemoIdentity { :>> label = "Workflow"; }
-            // A workflow has no pre- or postcondition: where a path starts and ends is its
-            // scenario's (`preCondition`, `postCondition`), because each path starts and ends
-            // on its own terms.
+            // Stated once here for every scenario of the workflow. The use case says why the work is
+            // done and what it achieves; these say where this way of doing it begins and ends. The
+            // nominal scenario repeats none of them, and an alternate states only what differs for it
+            // (CR-ONT-138).
+            attribute trigger : String;
+            attribute preCondition : String;
+            attribute expectedResult : String;
+            attribute postCondition : String;
             // What one procedure costs apart from its activities (set-up, capital per case); a number,
             // so it is set on a level-2 variant's workflow, never on level 1.
             attribute perProcedureCost : MoneyValue[0..1];
@@ -356,19 +451,19 @@ Public namespace: `memo::architecture::operational::workflows`. Declared package
             ref useEnvironment : UseEnvironment[0..1];
             // The equipment and other resources the work needs are the workflow's
             // own `WorkflowResource` parts. Users are not listed: they are who
-            // `perform`s its scenarios' steps. Needs point here (Need.workflow);
+            // `perform`s its scenarios' steps. Needs point here (`Need.arisesIn`);
             // the workflow does not list them, because assurance may depend on
             // architecture and not the reverse.
         }
 
         // A workflow is at the level of the use case it realizes, and says so by its type: a
-        // `ClinicalWorkflow` realizes a `ClinicalUseCase` (no product, no number); an `OperationalWorkflow`
-        // realizes an `OperationalUseCase` (one variant, every number). CR-ONT-103 keeps the two in step.
+        // `ClinicalWorkflow` realizes a `ClinicalUseCase` (no product, no cost); an `OperationalWorkflow`
+        // realizes an `OperationalUseCase` (one variant, its planned numbers). CR-ONT-103 keeps the two in step.
         part def ClinicalWorkflow specializes Workflow {
             @MemoIdentity { :>> label = "Clinical workflow"; }
         }
         part def OperationalWorkflow specializes Workflow {
-            @MemoIdentity { :>> label = "Operational workflow"; }
+            @MemoIdentity { :>> label = "Operative workflow"; }
         }
 
         // The use case a workflow realizes. Many workflows may trace to one use
@@ -406,10 +501,26 @@ Public namespace: `memo::architecture::operational::workflows`. Declared package
             attribute reprocessingDuration : DurationValue[0..1];
         }
 
+        // What a step uses to do its work: the passive counterpart of `perform`. A person or a system
+        // performs a step; an instrument, equipment, a consumable or a room is used by it. Written once, on
+        // the step, as `ref :>> instruments = (mappingCatheter, sheath);`.
+        connection def Uses :> MemoRelationship {
+            @MemoIdentity { :>> label = "Uses"; }
+            attribute :>> statedBy = "instruments";
+            end usingStep : ScenarioStep :>> source;
+            end usedResource : WorkflowResource :>> target;
+        }
+        abstract connection usesLinks : Uses[*];
+        metadata def <uses> UsesMetadata :> SemanticMetadata {
+            :> annotatedElement : SysML::ConnectionDefinition;
+            :> annotatedElement : SysML::ConnectionUsage;
+            :>> baseType = usesLinks meta SysML::Usage;
+        }
+
         // ── Workflow-level relationships ─────────────────────────────
         // An element supports (affords, enables) an action — e.g. a UI element that
         // affords a user task. Use-case and capability tracing are direct refs
-        // (Workflow.useCase, OperativeAction.contributesToCapabilities),
+        // (Workflow.useCase, ScenarioStep.contributesToCapabilities),
         // so this is one plain relation.
 
     }

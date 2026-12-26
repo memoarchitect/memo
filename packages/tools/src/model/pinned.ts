@@ -62,6 +62,11 @@ export interface PinnedInfo {
      * today's ontology, not the one the commit was made with, so rules and kinds may differ from then.
      */
     ontologyDrift?: { name: string; locked: string; used: string }[];
+    /**
+     * Present when the commit's lock recorded a compiler id or version that differs from the one
+     * used to rebuild it.
+     */
+    compilerDrift?: { locked: { id: string; version: string }; used: { id: string; version?: string } };
 }
 
 const git = promisify(execFile);
@@ -193,7 +198,17 @@ export interface BuildOptions {
 
 function settings(projectDir: string, override: Partial<MEMOConfig> | undefined): MEMOConfig {
     const loaded = loadProjectSettings(projectDir);
-    return { ...loaded, ...override, toolchain: { ...loaded.toolchain, ...override?.toolchain } } as MEMOConfig;
+    const lockedCompiler = readLockFile(projectDir)?.compiler?.id;
+    const compiler = override?.toolchain?.compiler ?? loaded.toolchain?.compiler ?? lockedCompiler;
+    return {
+        ...loaded,
+        ...override,
+        toolchain: {
+            ...loaded.toolchain,
+            ...override?.toolchain,
+            ...(compiler ? { compiler } : {}),
+        },
+    } as MEMOConfig;
 }
 
 /** The model at one commit or ref: a release's `modelCommit`, a tag, a branch. */
@@ -582,6 +597,22 @@ export function ontologyDrift(pinnedProjectDir: string): { name: string; locked:
         }
     }
     return drift;
+}
+
+/**
+ * Whether the commit's lock recorded a compiler id or version that differs from the one used to build it.
+ * Returns undefined when the lock predates compiler recording or matches the build's compiler.
+ */
+export function compilerDrift(
+    pinnedProjectDir: string,
+    used: { id: string; version?: string },
+): PinnedInfo['compilerDrift'] {
+    const locked = readLockFile(pinnedProjectDir)?.compiler;
+    if (!locked?.id) return undefined;
+    if (locked.id === used.id && (!locked.version || !used.version || locked.version === used.version)) {
+        return undefined;
+    }
+    return { locked, used };
 }
 
 // ─── A release record, built; its previous release ───────────────────────────

@@ -2,7 +2,7 @@
 //
 // Models ROS 2 nodes, messages, topics, quality of service, services, actions,
 // and ROS-specific container deployment without adding a single new base
-// relation: `BuildsInto`, `DeploysTo`, and `DeployedOn` are reused directly
+// relation: `PackagedIn`, `DeployedOn`, and `RunsOn` are reused directly
 // from `memo_architecture_realization_deployment`.
 //
 // Import explicitly (`public import memo_middleware_ros::*;` or
@@ -16,7 +16,6 @@ package memo_middleware_ros {
 
     private import memo_core_common::*;
     private import memo_core_enumerations::*;
-    private import memo_architecture_functional_behavior::*;
     private import memo_architecture_implementation_software_interfaces::*;
     private import memo_architecture_implementation_software_structure::*;
     private import memo_architecture_implementation_software_runtime::*;

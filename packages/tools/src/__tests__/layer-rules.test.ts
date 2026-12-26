@@ -75,9 +75,9 @@ const fixture = (kept: boolean) => `package fixture_p14 {
         part swB : SoftwareComponent;
         ${kept ? '' : 'part strayScreen : UIElement;'}
     }
-    // R10: any software element builds into a deployment unit, a runtime component as well as a module.
+    // R10: any software element packages in a deployment unit, a runtime component as well as a module.
     part p14Image : SoftwareDeploymentUnit;
-    allocation : BuildsInto allocate p14Software.swA to p14Image;
+    allocation : PackagedIn allocate p14Software.swA to p14Image;
     // R9: a system of systems holds systems; a user interface holds its own elements.
     part def P14Cell specializes SystemOfSystems { part member : P14System; }
     // A virtual system names systems and virtual systems by reference; it owns no part.
@@ -101,7 +101,7 @@ const fixture = (kept: boolean) => `package fixture_p14 {
         part probe : HardwareComponent {
             port tip : P14HwPort;
             attribute :>> patientContact = true;
-            ${kept ? 'attribute :>> contactNature = "intact skin"; attribute :>> contactDuration = "limited";' : ''}
+            ${kept ? 'attribute :>> contactNature = "intact skin"; attribute :>> contactDuration = 3600 [s];' : ''}
         }
         part board : HardwareComponent ${kept ? '{ attribute :>> patientContact = false; }' : ';'}
         part hand : P14Hand;
@@ -196,10 +196,7 @@ for (const { name, flags } of rulesCompilers) {
             expect(stated(kept)).toEqual([]);
         }, 480_000);
 
-        // Known gap (board row "A value bound on a part def does not reach its usages"): the model keeps only a
-        // usage's own attribute values, so `hand : P14Hand` reads as unstated though its definition answers no.
-        // Fails until the builder carries a definition's bound values to its usages.
-        it.fails('R4: an answer stated on the definition is its usages\' answer', () => {
+        it('R4: an answer stated on the definition is its usages\' answer', () => {
             const { kept } = reports();
             expect(flagged(kept, 'CR-ONT-116')).not.toContain('hand');
         }, 480_000);
@@ -261,12 +258,12 @@ for (const { name, flags } of rulesCompilers) {
             expect(kept.ruleResults?.['CR-ONT-121']?.subjects).toBeGreaterThanOrEqual(2);
         }, 480_000);
 
-        it('R10: a software component builds into a deployment unit', () => {
+        it('R10: a software component is packaged in a deployment unit', () => {
             const { broken, kept } = reports();
             type Full = RuleReport & { modelFindings?: { code: string; message: string }[]; diagnostics?: { message: string }[] };
             for (const report of [broken, kept] as Full[]) {
-                // Neither MEMO's end check nor the compiler's conformance check refuses `swA` as what builds in.
-                expect((report.modelFindings ?? []).filter(f => f.code === 'relationship-end-kind' && f.message.includes('buildsInto'))).toEqual([]);
+                // Neither MEMO's end check nor the compiler's conformance check refuses `swA` as what packages in.
+                expect((report.modelFindings ?? []).filter(f => f.code === 'relationship-end-kind' && f.message.includes('packagedIn'))).toEqual([]);
                 expect((report.diagnostics ?? []).filter(d => d.message.includes('p14Software::swA'))).toEqual([]);
             }
         }, 480_000);

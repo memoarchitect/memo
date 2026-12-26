@@ -9,8 +9,7 @@ package memo_rules_closure {
 
     private import memo_core_common::*;
     private import memo_artifacts_standards_traceability::EnforcesClause;
-    private import memo_artifacts_standards_cfr_21_820::*;
-    private import memo_artifacts_standards_fda_cybersecurity_2023::*;
+    private import memo_artifacts_standards_fda_cybersecurity::*;
     private import memo_artifacts_standards_iec_62304::*;
     private import memo_artifacts_standards_iec_62366_1::*;
     private import memo_artifacts_standards_iso_13485::*;
@@ -55,6 +54,7 @@ package memo_rules_closure {
         attribute severity = RuleSeverityKind::error;
         attribute rationaleText = "Risk controls shall be verified per ISO 14971 clause 7.2.";
         attribute predicateExpression = "verifiedBy->size() >= 1";
+        attribute fix = RuleFixKind::createAndLink;
         constraint { true }
     }
     #EnforcesClause dependency from RiskControlVerificationRule to iso14971::iso14971Clause7::iso14971Clause7_2;
@@ -69,6 +69,7 @@ package memo_rules_closure {
         attribute severity = RuleSeverityKind::warning;
         attribute rationaleText = "Pre-mitigation risk must be assessed against a risk acceptability matrix.";
         attribute predicateExpression = "assessedAgainst->size() >= 1";
+        attribute fix = RuleFixKind::createAndLink;
         constraint { true }
     }
     #EnforcesClause dependency from InitialRiskMatrixRule to iso14971::iso14971Clause6;
@@ -220,8 +221,8 @@ package memo_rules_closure {
         attribute obligation = RuleObligationKind::recommended;
         attribute appliesTo = "VerificationCase";
         attribute severity = RuleSeverityKind::error;
-        attribute rationaleText = "Verification cases must be linked to verifiable items.";
-        attribute predicateExpression = "verifiedBy->size() >= 1";
+        attribute rationaleText = "Verification cases must be linked to verifiable items directly (VerifiedBy) or transitively through exercised functions.";
+        attribute predicateExpression = "verifiedBy->size() >= 1 or downstream(exercisesFunction)->size() >= 1 or downstream(performs)->exists(conformsTo(MemoFunction))";
         constraint { true }
     }
 
@@ -237,6 +238,68 @@ package memo_rules_closure {
         constraint { true }
     }
 
+    constraint def TestRunSingleCaseRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-MED-033"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::medicalDevice;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "TestRun";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "Each test run executes exactly one verification or validation case, linked via ProducesEvidence.";
+        attribute predicateExpression = "upstream(producesEvidence)->size() == 1";
+        constraint { true }
+    }
+
+    constraint def VerificationCaseSampleSizeRationaleRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-MED-034"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::medicalDevice;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "VerificationCase";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "When a verification case states a sample size, it should also state the rationale for that sample size.";
+        attribute predicateExpression = "attributes.sampleSize == '' or attributes.sampleSizeRationale != ''";
+        constraint { true }
+    }
+
+    constraint def VerificationCasePassingRunRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-MED-035"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::medicalDevice;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "VerificationCase";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "A verification case with recorded test runs should have at least one passing test run.";
+        attribute predicateExpression = "not(downstream(producesEvidence)->exists(conformsTo(TestRun))) or downstream(producesEvidence)->exists(conformsTo(TestRun) and (attributes.verdict == 'pass' or attributes.verdict == 'VerdictKind::pass'))";
+        constraint { true }
+    }
+
+    constraint def SoftwareSegregationIsolationRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-MED-036"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::medicalDevice;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "SoftwareModule";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "A Class B or C software item implementing a risk control should be segregated in an IsolationBoundary or FaultContainmentRegion (IEC 62304 clause 5.3.5).";
+        attribute predicateExpression = "not((attributes.safetyClass == 'B' or attributes.safetyClass == 'C') and upstream(controlImplementedBy)->notEmpty()) or downstream(allocatedTo)->exists(conformsTo(IsolationBoundary) or conformsTo(FaultContainmentRegion)) or upstream(contains)->exists(conformsTo(IsolationBoundary) or conformsTo(FaultContainmentRegion))";
+        constraint { true }
+    }
+    #EnforcesClause dependency from SoftwareSegregationIsolationRule to iec62304::iec62304Clause5::iec62304Clause5_3::iec62304Clause5_3_5;
+
+    constraint def SoftwareRiskControlTraceRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-MED-037"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::medicalDevice;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "SoftwareModule";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "A Class C software item should trace to risk analysis, either as a cause of a hazardous situation/hazard or as an implementation of a risk control (IEC 62304 clauses 7.1.1 and 7.1.2).";
+        attribute predicateExpression = "not(attributes.safetyClass == 'C') or downstream(causes)->exists(conformsTo(HazardCause) or conformsTo(Hazard)) or upstream(controlImplementedBy)->notEmpty()";
+        constraint { true }
+    }
+    #EnforcesClause dependency from SoftwareRiskControlTraceRule to iec62304::iec62304Clause7::iec62304Clause7_1::iec62304Clause7_1_1, iec62304::iec62304Clause7::iec62304Clause7_1::iec62304Clause7_1_2;
+
     // ─── Cybersecurity Layer Rules ───────────────────────────────────────
 
     constraint def ThreatMitigationRule :> MemoConsistencyRule {
@@ -247,11 +310,11 @@ package memo_rules_closure {
         // To confirm: inferred from the section scope; confirm.
         attribute appliesTo = "Threat";
         attribute severity = RuleSeverityKind::error;
-        attribute rationaleText = "FDA cybersecurity guidance requires threat mitigation.";
-        attribute predicateExpression = "derivesCyberRequirement->size() >= 1";
+        attribute rationaleText = "FDA cybersecurity guidance requires every threat to derive a security requirement and have a mitigation.";
+        attribute predicateExpression = "derivesCyberRequirement->size() >= 1 and upstream(mitigates)->size() >= 1";
         constraint { true }
     }
-    #EnforcesClause dependency from ThreatMitigationRule to fdaCybersecurity2023::fdaCyberSection5::fdaCyberSection5A;
+    #EnforcesClause dependency from ThreatMitigationRule to fdaCybersecurity::fdaCyberSection5::fdaCyberSection5A;
 
     constraint def AssetThreatLinkRule :> MemoConsistencyRule {
         @MemoIdentity { :>> providedId = "CR-MED-041"; }
@@ -265,7 +328,33 @@ package memo_rules_closure {
         attribute predicateExpression = "threatenedBy->size() >= 1";
         constraint { true }
     }
-    #EnforcesClause dependency from AssetThreatLinkRule to fdaCybersecurity2023::fdaCyberSection5::fdaCyberSection5A;
+    #EnforcesClause dependency from AssetThreatLinkRule to fdaCybersecurity::fdaCyberSection5::fdaCyberSection5A;
+
+    constraint def VulnerabilityAssessedRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-MED-042"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::medicalDevice;
+        attribute obligation = RuleObligationKind::required;
+        attribute appliesTo = "Vulnerability";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "A known vulnerability is assessed for the software and system it is in, so that its effect on the device is decided and not left open.";
+        attribute predicateExpression = "upstream(assessesVulnerability)->notEmpty()";
+        constraint { true }
+    }
+    #EnforcesClause dependency from VulnerabilityAssessedRule to fdaCybersecurity::fdaCyberSection6;
+
+    constraint def VulnerabilityDecisionReasonRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-MED-043"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::medicalDevice;
+        attribute obligation = RuleObligationKind::required;
+        attribute appliesTo = "VulnerabilityAssessment";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "A decision can be reviewed only with its reason: why the device is not affected, what is done where it is, or the version that fixes it.";
+        attribute predicateExpression = "attributes.exploitabilityStatus == 'underInvestigation' or (attributes.exploitabilityStatus == 'notAffected' and (attributes.notAffectedReason != '' or attributes.decisionStatement != '')) or (attributes.exploitabilityStatus == 'affected' and attributes.decisionStatement != '') or (attributes.exploitabilityStatus == 'fixed' and attributes.fixedInVersion != '')";
+        constraint { true }
+    }
+    #EnforcesClause dependency from VulnerabilityDecisionReasonRule to fdaCybersecurity::fdaCyberSection5::fdaCyberSection5A;
 
     // ─── Conditional Rules ───────────────────────────────────────────────
 
@@ -378,7 +467,7 @@ package memo_rules_closure {
         attribute appliesTo = "HazardousSituation";
         attribute severity = RuleSeverityKind::warning;
         attribute rationaleText = "A hazardous situation is described by the harm it can cause; one that reaches no harm leaves the severity of the risk unestimated.";
-        attribute predicateExpression = "downstream(tracesRisk)->exists(conformsTo(Harm))";
+        attribute predicateExpression = "downstream(leadsToHarm)->exists(conformsTo(Harm))";
         constraint { true }
     }
     #EnforcesClause dependency from SituationLeadsToHarmRule to iso14971::iso14971Clause5::iso14971Clause5_4;
@@ -513,11 +602,23 @@ package memo_rules_closure {
         attribute obligation = RuleObligationKind::required;
         attribute appliesTo = "SOUPSoftwareModule";
         attribute severity = RuleSeverityKind::warning;
-        attribute rationaleText = "The functional and performance a software item needs from a SOUP item are stated as requirements, so a SOUP item, or a component of it, is the subject of at least one requirement.";
-        attribute predicateExpression = "upstream(composes)->exists(conformsTo(SOUPSoftwareModule)) or (isDefinition == 'true' and typedUsages->notEmpty()) or satisfiedBy->size() >= 1 or downstream(composes)->exists(satisfiedBy->size() >= 1)";
+        attribute rationaleText = "The functional and performance a software item needs from a SOUP item are stated as requirements, so a SOUP item, a component of it, or a function allocated to it satisfies at least one requirement.";
+        attribute predicateExpression = "upstream(composes)->exists(conformsTo(SOUPSoftwareModule)) or (isDefinition == 'true' and typedUsages->notEmpty()) or satisfiedBy->size() >= 1 or downstream(composes)->exists(satisfiedBy->size() >= 1) or upstream(allocatedTo)->exists(satisfiedBy->size() >= 1)";
         constraint { true }
     }
     #EnforcesClause dependency from SoupRequirementRule to iec62304::iec62304Clause5::iec62304Clause5_3::iec62304Clause5_3_3;
+
+    constraint def ApiCallTracedRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-MED-117"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::medicalDevice;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "APICall";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "An API call names the SOUP versions it was checked against, and is performed by a SOUP function, which is a component function allocated to a SOUP item or a component of it. Without a version, a new version of the item does not show which calls it affects. Without a function, nothing says what the call is for.";
+        attribute predicateExpression = "isDefinition == 'true' or (downstream(callsVersion)->notEmpty() and downstream(callsVersion)->forAll(conformsTo(SOUPVersion)) and upstream(performs)->exists(conformsTo(ComponentFunction) and downstream(allocatedTo)->exists(conformsTo(SOUPSoftwareModule))))";
+        constraint { true }
+    }
 
     // Judged on a released or approved record only, as CR-ONT-088 is: a draft release is allowed to be unfinished.
     constraint def ReleaseContainsSoupRule :> MemoConsistencyRule {
@@ -560,7 +661,7 @@ package memo_rules_closure {
         attribute predicateExpression = "not(attributes.status == 'ElementStatusKind::approved' or attributes.status == 'ElementStatusKind::released') or downstream(releaseOf)->forAll(upstream(inDesignHistoryOf)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))))";
         constraint { true }
     }
-    #EnforcesClause dependency from ReleaseContainsDocumentsRule to cfr21Part820::cfr820_30::cfr820_30j;
+    #EnforcesClause dependency from ReleaseContainsDocumentsRule to iso13485::iso13485Clause7::iso13485Clause7_3::iso13485Clause7_3_10;
 
     constraint def UnitDecompositionRule :> MemoConsistencyRule {
         @MemoIdentity { :>> providedId = "CR-MED-018"; }

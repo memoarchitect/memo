@@ -16,7 +16,9 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`ActivitiesOf`](architecture/operational/rollups/memo_rollups.md#activitiesof) | Lists operational actions within a behavior. Stops at system functions. | `calc def` |
 | [`ActivityCost`](architecture/operational/rollups/memo_rollups.md#activitycost) | Calculates an action's cost from duration, resource cost rates and per-use costs. | `calc def` |
 | [`ArchitectureDescription`](architecture/operational/context/stakeholders/memo_stakeholders.md#architecturedescription) | Records what an architecture description covers and who it is for. | `part def` |
-| [`ClinicalUseCase`](architecture/operational/use_cases/memo_use_cases.md#clinicalusecase) | A clinical goal defined without choosing a device. | `use case def` |
+| [`ClinicalScenario`](architecture/operational/scenarios/memo_scenarios.md#clinicalscenario) | One path through a clinical workflow, made of clinical steps. | `action def` |
+| [`ClinicalStep`](architecture/operational/activities/memo_activities.md#clinicalstep) | A step of a clinical scenario, the same whatever system is used. | `action def` |
+| [`ClinicalUseCase`](architecture/operational/use_cases/memo_use_cases.md#clinicalusecase) | A use case of the care team, described without choosing a device. | `use case def` |
 | [`ClinicalWorkflow`](architecture/operational/workflows/memo_workflows.md#clinicalworkflow) | Clinical work described without selecting a device or assigning product-specific estimates. | `part def` |
 | [`CorrespondenceRule`](architecture/operational/context/stakeholders/memo_stakeholders.md#correspondencerule) | States what must agree between models or views. | `part def` |
 | [`FinishTime`](architecture/operational/rollups/memo_rollups.md#finishtime) | Calculates when an action finishes, using its duration and the finish times of preceding actions. | `calc def` |
@@ -28,19 +30,21 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`OperationalCapability`](architecture/operational/structure/memo_operational.md#operationalcapability) | An ability the device or care team needs to provide, such as detecting a change in patient condition. | `part def` |
 | [`OperationalEntity`](architecture/operational/structure/memo_operational.md#operationalentity) | An organization, team, external system or device represented in the operational model. | `part def` |
 | [`OperationalParticipant`](architecture/operational/context/actors/memo_actors.md#operationalparticipant) (abstract) | The abstract base for people and non-human participants in a use case. | `part def` |
-| [`OperationalUseCase`](architecture/operational/use_cases/memo_use_cases.md#operationalusecase) | A goal pursued using a particular system, such as taking a reading with a monitor. | `use case def` |
+| [`OperationalUseCase`](architecture/operational/use_cases/memo_use_cases.md#operationalusecase) | A use case carried out with a particular system, such as taking a reading with a monitor. | `use case def` |
 | [`OperationalWorkflow`](architecture/operational/workflows/memo_workflows.md#operationalworkflow) | How work is done using a selected system, including its resources, duration and success estimates. | `part def` |
-| [`OperativeAction`](architecture/operational/activities/memo_activities.md#operativeaction) | An action used as a step in a scenario, such as attaching a probe. | `action def` |
-| [`OperativeScenario`](architecture/operational/scenarios/memo_scenarios.md#operativescenario) | One path through a workflow, with start conditions, ordered steps and an expected result. | `action def` |
+| [`OperativeAction`](architecture/operational/activities/memo_activities.md#operativeaction) | A step of an operative scenario, done with a system, such as attaching a probe. | `action def` |
+| [`OperativeScenario`](architecture/operational/scenarios/memo_scenarios.md#operativescenario) | One path through an operational workflow, made of operative actions. | `action def` |
 | [`ProbabilityValue`](architecture/operational/activities/memo_activities.md#probabilityvalue) | A probability between zero and one. | `attribute def` |
 | [`ProcedureCost`](architecture/operational/rollups/memo_rollups.md#procedurecost) | Adds weighted scenario costs and any per-procedure cost. | `calc def` |
 | [`ProcedureDuration`](architecture/operational/rollups/memo_rollups.md#procedureduration) | Adds scenario durations multiplied by their scenario weights. | `calc def` |
+| [`Scenario`](architecture/operational/scenarios/memo_scenarios.md#scenario) (abstract) | The abstract base for one path through a workflow, with its ordered steps. | `action def` |
 | [`ScenarioCost`](architecture/operational/rollups/memo_rollups.md#scenariocost) | Adds the costs of a scenario's actions. | `calc def` |
 | [`ScenarioDuration`](architecture/operational/rollups/memo_rollups.md#scenarioduration) | Calculates how long a scenario takes, accounting for parallel actions. | `calc def` |
+| [`ScenarioStep`](architecture/operational/activities/memo_activities.md#scenariostep) (abstract) | The abstract base for a step of a scenario. | `action def` |
 | [`ScenarioSuccess`](architecture/operational/rollups/memo_rollups.md#scenariosuccess) | Calculates planned scenario success by multiplying its actions' success probabilities. | `calc def` |
 | [`ScenarioWeight`](architecture/operational/rollups/memo_rollups.md#scenarioweight) | Returns one for a nominal scenario or the recorded likelihood for an alternate scenario. | `calc def` |
 | [`TaskDifficultyAssessment`](architecture/operational/activities/memo_activities.md#taskdifficultyassessment) | An assessment of how hard a task is for particular users in a stated environment. | `part def` |
-| [`UseCase`](architecture/operational/use_cases/memo_use_cases.md#usecase) (abstract) | The abstract base for a goal that a user or other participant wants to achieve. | `use case def` |
+| [`UseCase`](architecture/operational/use_cases/memo_use_cases.md#usecase) (abstract) | The abstract base for what a user or other participant wants to achieve. | `use case def` |
 | [`UseContext`](architecture/operational/context/use_context/memo_use_context.md#usecontext) | Where the device is used, which jurisdiction applies, and whether it connects to other systems. | `part def` |
 | [`UseEnvironment`](architecture/operational/context/use_context/memo_use_context.md#useenvironment) | Physical conditions during use, such as lighting, noise, temperature and movement. | `part def` |
 | [`User`](architecture/operational/context/actors/memo_actors.md#user) | A person who uses the device, with their role, training and user characteristics. | `part def` |
@@ -58,9 +62,9 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`ComponentFunction`](architecture/functional/functions/memo_functions.md#componentfunction) | Behavior assigned to exactly one responsible component. | `action def` |
 | [`Contract`](architecture/functional/behavior/memo_behavior.md#contract) | A requirement grouping assumptions and guarantees for its subject component. | `requirement def` |
 | [`FunctionalFlow`](architecture/functional/functions/memo_functions.md#functionalflow) | A reusable ordered route through usages of existing functions. | `action def` |
+| [`FunctionalScenario`](architecture/functional/functions/memo_functions.md#functionalscenario) | One ordered path through a functional flow, nominal or alternate. | `action def` |
+| [`FunctionalStep`](architecture/functional/functions/memo_functions.md#functionalstep) | One step of a functional scenario, performed by a function. | `action def` |
 | [`MemoFunction`](architecture/functional/functions/memo_functions.md#memofunction) (abstract) | The abstract action family carrying functional classification, trigger and criticality information. | `action def` |
-| [`ModeConfiguration`](architecture/functional/behavior/memo_behavior.md#modeconfiguration) | A selectable configuration referring to its active mode state. | `part def` |
-| [`StateMachine`](architecture/functional/behavior/memo_behavior.md#statemachine) | A native state hierarchy describing modes and transitions with recorded execution semantics. | `state def` |
 | [`SystemFunction`](architecture/functional/functions/memo_functions.md#systemfunction) | Behavior required of the system as a whole, before assigning it to one responsible component. | `action def` |
 | [`TimingConstraint`](architecture/functional/behavior/memo_behavior.md#timingconstraint) | A time budget and verification method associated with a referenced behavior or feature. | `requirement def` |
 
@@ -71,12 +75,22 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
+| [`BehaviorTree`](architecture/logical/behavior/memo_logical_behavior.md#behaviortree) | A tree of control, decorator, action and condition nodes, run at a stated tick rate. | `action def` |
+| [`BehaviorTreeActionNode`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreeactionnode) | A leaf node that runs a function. | `action def` |
+| [`BehaviorTreeConditionNode`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreeconditionnode) | A leaf node that checks a condition. | `action def` |
+| [`BehaviorTreeControlNode`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreecontrolnode) | A node that decides the order of its children, such as a sequence or a fallback. | `action def` |
+| [`BehaviorTreeDecoratorNode`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreedecoratornode) | A node that changes the result or the repetition of one child. | `action def` |
+| [`BehaviorTreeNode`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreenode) (abstract) | The abstract node family, with the name its implementation is registered under. | `action def` |
+| [`BehaviorTreeSubTree`](architecture/logical/behavior/memo_logical_behavior.md#behaviortreesubtree) | A node that runs another behavior tree. | `action def` |
+| [`ComponentContainer`](architecture/logical/structure/memo_logical_structure.md#componentcontainer) | A group of components with its own boundary and interfaces. It leaves each component's parent as it is. | `part def` |
 | [`FaultContainmentRegion`](architecture/logical/structure/memo_logical_structure.md#faultcontainmentregion) | A record of the intended limit of fault propagation and its rationale. | `part def` |
 | [`IsolationBoundary`](architecture/logical/structure/memo_logical_structure.md#isolationboundary) | A record of a separation mechanism between design regions. | `part def` |
 | [`Layer`](architecture/logical/structure/memo_logical_structure.md#layer) | A logical architectural tier (SEI Layered Style) grouping logical, software, or hardware elements via `InLayer` without taking ownership. | `part def` |
 | [`LogicalComponent`](architecture/logical/structure/memo_logical_structure.md#logicalcomponent) | A solution block with an assigned responsibility and a logical role. | `part def` |
 | [`LogicalExchangeItem`](architecture/logical/structure/memo_logical_structure.md#logicalexchangeitem) | The typed content of a logical interaction, including information, energy or material. | `item def` |
 | [`LogicalPort`](architecture/logical/structure/memo_logical_structure.md#logicalport) | A logical component's boundary feature for typed inputs, outputs or interactions. | `port def` |
+| [`ModeConfiguration`](architecture/logical/behavior/memo_logical_behavior.md#modeconfiguration) | A selectable configuration referring to its active mode state. | `part def` |
+| [`StateMachine`](architecture/logical/behavior/memo_logical_behavior.md#statemachine) | A native state hierarchy describing modes and transitions with recorded execution semantics. | `state def` |
 | [`Subsystem`](architecture/logical/structure/memo_logical_structure.md#subsystem) | An internal boundary grouping related subsystems and components. | `part def` |
 | [`System`](architecture/logical/structure/memo_logical_structure.md#system) | A system boundary containing the subsystems and components that make up the solution. | `part def` |
 | [`SystemOfSystems`](architecture/logical/structure/memo_logical_structure.md#systemofsystems) | A collaboration of independently operated and managed constituent systems. | `part def` |
@@ -92,26 +106,56 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`AcousticComponent`](architecture/implementation/hardware/common/memo_hardware_common.md#acousticcomponent) | A component providing an acoustic function. | `part def` |
 | [`Actuator`](architecture/implementation/hardware/sensing/memo_hardware_sensing.md#actuator) | Hardware producing a physical action. | `part def` |
 | [`Algorithm`](architecture/implementation/software/structure/memo_software_structure.md#algorithm) | A descriptive record of a computation, its inputs, outputs and performance claims. | `part def` |
+| [`AnalogAudioPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#analogaudioport) | Analog audio port definition specializing `AnalogPort`. | `port def` |
+| [`AnalogPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#analogport) | Analog port definition specializing `PhysicalPort`. | `port def` |
+| [`APICall`](architecture/implementation/software/structure/memo_software_structure.md#apicall) | A call our software makes to the API of a SOUP module, tied to the versions it was checked against and performed by a SOUP function. | `action def` |
 | [`Battery`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#battery) | A component storing electrical energy. | `part def` |
+| [`BluetoothPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#bluetoothport) | Bluetooth port definition specializing `WirelessPort`. | `port def` |
 | [`Cable`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#cable) | A physical cable carrying an interface between components or assemblies. | `part def` |
+| [`CanFdPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#canfdport) | Can fd port definition specializing `CanPort`. | `port def` |
+| [`CanPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#canport) | Can port definition specializing `SerialPort`. | `port def` |
 | [`CloudDataStore`](architecture/implementation/software/runtime/memo_software_runtime.md#clouddatastore) | A managed data store with a storage category and regulated retention policy. | `part def` |
 | [`CloudService`](architecture/implementation/software/runtime/memo_software_runtime.md#cloudservice) | A networked software service with an explicit service contract and discovery mechanism. | `part def` |
 | [`ConfigurationArtifact`](architecture/implementation/software/structure/memo_software_structure.md#configurationartifact) | A versioned configuration input used by the implementation. | `part def` |
+| [`ConnectorPin`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#connectorpin) | A physical pin or contact within a connector part, carrying a pin number and signal name. | `part def` |
+| [`CurrentLoopPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#currentloopport) | Current loop port definition specializing `AnalogPort`. | `port def` |
 | [`DataItem`](architecture/implementation/software/structure/memo_software_structure.md#dataitem) (abstract) | The abstract item family for stored or exchanged software data. | `item def` |
 | [`DataMapping`](architecture/implementation/software/structure/memo_software_structure.md#datamapping) (abstract) | Data mapping definition specializing `MemoElement`. | `occurrence def` |
 | [`DataModel`](architecture/implementation/software/structure/memo_software_structure.md#datamodel) | A schema and its persistence scope. | `part def` |
+| [`DcSupplyPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#dcsupplyport) | Dc supply port definition specializing `PowerPort`. | `port def` |
+| [`DigitalPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#digitalport) | Digital port definition specializing `PhysicalPort`. | `port def` |
+| [`DiscretePort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#discreteport) | Discrete port definition specializing `PhysicalPort`. | `port def` |
+| [`DisplayPortPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#displayportport) | Display port port definition specializing `VideoPort`. | `port def` |
+| [`DviPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#dviport) | Dvi port definition specializing `VideoPort`. | `port def` |
 | [`ElectricalComponent`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#electricalcomponent) | A component whose electrical function and ratings need to be recorded. | `part def` |
 | [`ElectronicComponent`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#electroniccomponent) | An electronic component with implementation-specific hardware properties. | `part def` |
 | [`Enclosure`](architecture/implementation/hardware/mechanical/memo_hardware_mechanical.md#enclosure) | The physical housing protecting or containing other elements. | `part def` |
+| [`EtherCatPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethercatport) | Ether cat port definition specializing `EthernetPort`. | `port def` |
+| [`Ethernet1000BaseTPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethernet1000basetport) | Ethernet1000 base tport definition specializing `EthernetPort`. | `port def` |
+| [`Ethernet100BaseTxPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethernet100basetxport) | Ethernet100 base tx port definition specializing `EthernetPort`. | `port def` |
+| [`Ethernet10GBaseTPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethernet10gbasetport) | Ethernet10 gbase tport definition specializing `EthernetPort`. | `port def` |
+| [`EtherNetIpPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethernetipport) | Ether net ip port definition specializing `EthernetPort`. | `port def` |
+| [`EthernetPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#ethernetport) | Ethernet port definition specializing `DigitalPort`. | `port def` |
 | [`FirmwareComponent`](architecture/implementation/software/runtime/memo_software_runtime.md#firmwarecomponent) | A bare-metal, bootloader, or supervisor firmware runtime executing on a processing node. | `part def` |
 | [`FluidicComponent`](architecture/implementation/hardware/fluidic/memo_hardware_fluidic.md#fluidiccomponent) | A component handling fluid movement or containment. | `part def` |
 | [`HardwareAssembly`](architecture/implementation/hardware/common/memo_hardware_common.md#hardwareassembly) | A physical assembly classified as hardware. | `part def` |
 | [`HardwareComponent`](architecture/implementation/hardware/common/memo_hardware_common.md#hardwarecomponent) | A general hardware component, specialized further when a more specific physical role applies. | `part def` |
+| [`HardwareSubsystem`](architecture/implementation/hardware/common/memo_hardware_common.md#hardwaresubsystem) | A part of a hardware system that groups its hardware and may hold further subsystems. | `part def` |
+| [`HardwareSystem`](architecture/implementation/hardware/common/memo_hardware_common.md#hardwaresystem) | The top-level hardware item containing one system's hardware. | `part def` |
+| [`HdmiPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#hdmiport) | Hdmi port definition specializing `VideoPort`. | `port def` |
+| [`I2cControllerPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#i2ccontrollerport) | I2c controller port definition specializing `I2cPort`. | `port def` |
+| [`I2cPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#i2cport) | I2c port definition specializing `SerialPort`. | `port def` |
+| [`I2cTargetPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#i2ctargetport) | I2c target port definition specializing `I2cPort`. | `port def` |
 | [`InteractionFlow`](architecture/implementation/ui/memo_ui.md#interactionflow) | A reusable ordered interaction sequence associated with a use case. | `action def` |
 | [`InterfaceItem`](architecture/implementation/software/interfaces/memo_software_interfaces.md#interfaceitem) | Reusable boundary content with classification and command-related properties. | `item def` |
+| [`MainsPowerPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#mainspowerport) | Mains power port definition specializing `PowerPort`. | `port def` |
+| [`ManufacturingFixture`](architecture/implementation/hardware/mechanical/memo_hardware_mechanical.md#manufacturingfixture) | A fixture holding or aligning a part during fabrication, assembly, or test. | `part def` |
+| [`ManufacturingTooling`](architecture/implementation/hardware/mechanical/memo_hardware_mechanical.md#manufacturingtooling) | Production tooling (molds, dies, jigs) used to manufacture parts. | `part def` |
 | [`MechanicalPart`](architecture/implementation/hardware/mechanical/memo_hardware_mechanical.md#mechanicalpart) | A component providing mechanical structure or function. | `part def` |
+| [`MipiDsiPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#mipidsiport) | Mipi dsi port definition specializing `VideoPort`. | `port def` |
 | [`NetworkInterface`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#networkinterface) | A physical network interface device (`AADL::Device`), such as an Ethernet NIC or CAN controller. | `part def` |
 | [`NetworkMedium`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#networkmedium) | A physical medium (`AADL::Bus`) used to carry network communication. | `part def` |
+| [`NfcPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#nfcport) | Nfc port definition specializing `WirelessPort`. | `port def` |
 | [`OperatorInterfaceElement`](architecture/implementation/ui/memo_ui.md#operatorinterfaceelement) | A physical operator control or indication, such as a molded button. | `part def` |
 | [`OpticalComponent`](architecture/implementation/hardware/optical/memo_hardware_optical.md#opticalcomponent) | A component with a specified optical function or wavelength characteristics. | `part def` |
 | [`OTSSoftwareComponent`](architecture/implementation/software/runtime/memo_software_runtime.md#otssoftwarecomponent) | A runtime component supplied as off-the-shelf software. | `part def` |
@@ -123,11 +167,17 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`PhysicalPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#physicalport) | A physical boundary feature (`AADL::Feature`) with native direction and typed content. | `port def` |
 | [`PhysicalSubassembly`](architecture/implementation/hardware/common/memo_hardware_common.md#physicalsubassembly) | A physical assembly forming part of a larger assembly. | `part def` |
 | [`PneumaticComponent`](architecture/implementation/hardware/fluidic/memo_hardware_fluidic.md#pneumaticcomponent) | A fluidic component handling gas pressure or flow. | `part def` |
+| [`PowerPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#powerport) | Power port definition specializing `PhysicalPort`. | `port def` |
 | [`PowerSupply`](architecture/implementation/hardware/electrical/memo_hardware_electrical.md#powersupply) | A component that supplies or converts electrical power. | `part def` |
+| [`ProfinetPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#profinetport) | Profinet port definition specializing `EthernetPort`. | `port def` |
+| [`PulsePort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#pulseport) | Pulse port definition specializing `PhysicalPort`. | `port def` |
 | [`RegionBounds`](architecture/implementation/ui/memo_ui.md#regionbounds) | A structured value describing the bounds of a UI region. | `attribute def` |
+| [`Rs232Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#rs232port) | Rs232 port definition specializing `SerialPort`. | `port def` |
+| [`Rs485Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#rs485port) | Rs485 port definition specializing `SerialPort`. | `port def` |
 | [`SBOMEntry`](architecture/implementation/software/structure/memo_software_structure.md#sbomentry) | An inventory entry identifying one software element and its supplied version or package information. | `part def` |
 | [`ScreenCapture`](architecture/implementation/ui/memo_ui.md#screencapture) | Evidence of the appearance of a particular user-interface version. | `part def` |
 | [`Sensor`](architecture/implementation/hardware/sensing/memo_hardware_sensing.md#sensor) | Hardware acquiring a measured quantity or condition, with range and accuracy descriptors. | `part def` |
+| [`SerialPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#serialport) | Serial port definition specializing `DigitalPort`. | `port def` |
 | [`SoftwareBillOfMaterials`](architecture/implementation/software/structure/memo_software_structure.md#softwarebillofmaterials) | A versioned inventory identifying the software composition in scope. | `part def` |
 | [`SoftwareComponent`](architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) | The runtime component root (`AADL::Component`) for executing and interacting software elements. | `part def` |
 | [`SoftwareDataPort`](architecture/implementation/software/interfaces/memo_software_interfaces.md#softwaredataport) | A sampled data port (`AADL::DataPort`, alias `DataPort`) carrying the latest value without queueing. | `port def` |
@@ -138,15 +188,30 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`SoftwarePort`](architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareport) | A software boundary port (`AADL::Feature`) specialized by delivery semantics. | `port def` |
 | [`SoftwareProcess`](architecture/implementation/software/runtime/memo_software_runtime.md#softwareprocess) | A protected address space (`AADL::Process`) containing threads. | `part def` |
 | [`SoftwareSubprogram`](architecture/implementation/software/structure/memo_software_structure.md#softwaresubprogram) | A callable sequential code unit (`AADL::Subprogram`), owned by the module that defines it. | `part def` |
+| [`SoftwareSubsystem`](architecture/implementation/software/structure/memo_software_structure.md#softwaresubsystem) | A part of a software system that groups its software and may hold further subsystems. | `part def` |
 | [`SoftwareSystem`](architecture/implementation/software/structure/memo_software_structure.md#softwaresystem) | The top-level software item containing its software decomposition. | `part def` |
 | [`SoftwareThread`](architecture/implementation/software/runtime/memo_software_runtime.md#softwarethread) | A schedulable concurrent thread (`AADL::Thread`) with AADL timing and dispatch properties. | `part def` |
 | [`SOUPSoftwareModule`](architecture/implementation/software/structure/memo_software_structure.md#soupsoftwaremodule) | A software module of unknown provenance, with supplier and risk information. Its versions are release records. | `part def` |
+| [`SpiControllerPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#spicontrollerport) | Spi controller port definition specializing `SpiPort`. | `port def` |
+| [`SpiPeripheralPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#spiperipheralport) | Spi peripheral port definition specializing `SpiPort`. | `port def` |
+| [`SpiPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#spiport) | Spi port definition specializing `SerialPort`. | `port def` |
 | [`ThermalComponent`](architecture/implementation/hardware/common/memo_hardware_common.md#thermalcomponent) | A component providing a thermal function. | `part def` |
+| [`UartPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#uartport) | Uart port definition specializing `SerialPort`. | `port def` |
 | [`UIAction`](architecture/implementation/ui/memo_ui.md#uiaction) | An operational action specialized for user-interface interaction. | `action def` |
 | [`UIElement`](architecture/implementation/ui/memo_ui.md#uielement) | A rendered screen, region or control, classified by its form. | `part def` |
-| [`UIEvent`](architecture/implementation/ui/memo_ui.md#uievent) | A descriptive record of a user-interface event. | `part def` |
-| [`UIState`](architecture/implementation/ui/memo_ui.md#uistate) | A descriptive user-interface state record. | `part def` |
+| [`Usb2Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb2port) | Usb2 port definition specializing `UsbPort`. | `port def` |
+| [`Usb3Gen1Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb3gen1port) | Usb3 gen1 port definition specializing `Usb3Port`. | `port def` |
+| [`Usb3Gen2Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb3gen2port) | Usb3 gen2 port definition specializing `Usb3Port`. | `port def` |
+| [`Usb3Gen2x2Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb3gen2x2port) | Usb3 gen2x2 port definition specializing `Usb3Port`. | `port def` |
+| [`Usb3Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb3port) | Usb3 port definition specializing `UsbPort`. | `port def` |
+| [`Usb4Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usb4port) | Usb4 port definition specializing `UsbPort`. | `port def` |
+| [`UsbPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#usbport) | Usb port definition specializing `DigitalPort`. | `port def` |
 | [`UserInterface`](architecture/implementation/ui/memo_ui.md#userinterface) | The implemented interaction surface, including its modality and technology. | `part def` |
+| [`VgaPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#vgaport) | Vga port definition specializing `AnalogPort`. | `port def` |
+| [`VideoPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#videoport) | Video port definition specializing `DigitalPort`. | `port def` |
+| [`VoltageSignalPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#voltagesignalport) | Voltage signal port definition specializing `AnalogPort`. | `port def` |
+| [`WifiPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#wifiport) | Wifi port definition specializing `WirelessPort`. | `port def` |
+| [`WirelessPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#wirelessport) | Wireless port definition specializing `DigitalPort`. | `port def` |
 
 
 ### Realization
@@ -155,6 +220,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
+| [`BuildStep`](architecture/realization/deployment/memo_deployment.md#buildstep) | A step in assembling, integrating, flashing, or packaging a deliverable unit (`stepOrder`, `workInstruction`, `inspectionRequired`). | `action def` |
 | [`Container`](architecture/realization/deployment/memo_deployment.md#container) | A running OCI container instance with its isolated user space and image reference. | `part def` |
 | [`ContainerImage`](architecture/realization/deployment/memo_deployment.md#containerimage) | An OCI container image identified by its image reference, registry, digest and base image. | `part def` |
 | [`ContainerRuntime`](architecture/realization/deployment/memo_deployment.md#containerruntime) | A container daemon or orchestrator runtime (Docker, containerd, CRI-O, Kubernetes). | `part def` |
@@ -166,7 +232,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`OperatingSystemKernel`](architecture/realization/deployment/memo_deployment.md#operatingsystemkernel) | A shared or dedicated OS kernel providing scheduling, namespaces, cgroups and drivers. | `part def` |
 | [`ProcessingNode`](architecture/realization/physical/memo_physical_architecture.md#processingnode) | An execution target (`AADL::Processor`) representing a CPU, GPU, MCU, FPGA, SoC, or cloud host. | `part def` |
 | [`RTOSPartition`](architecture/realization/deployment/memo_deployment.md#rtospartition) | A time- and space-partitioned RTOS execution environment (e.g. ARINC 653 or MPU partition). | `part def` |
-| [`RuntimeEnvironment`](architecture/realization/deployment/memo_deployment.md#runtimeenvironment) | An execution environment (`AADL::VirtualProcessor`) stacked recursively via `DeployedOn`. | `part def` |
+| [`RuntimeEnvironment`](architecture/realization/deployment/memo_deployment.md#runtimeenvironment) | An execution environment (`AADL::VirtualProcessor`) stacked recursively via `RunsOn`. | `part def` |
 | [`SoftwareDeploymentUnit`](architecture/realization/deployment/memo_deployment.md#softwaredeploymentunit) | A built, installable software unit with its own version and integrity information. | `part def` |
 
 
@@ -246,6 +312,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | --- | --- | --- |
 | [`AttackPath`](assurance/cybersecurity/memo_cybersecurity.md#attackpath) | An ordered operational scenario describing how an attack can proceed. | `action def` |
 | [`AttackSurface`](assurance/cybersecurity/memo_cybersecurity.md#attacksurface) | An exposed entry point, its reachability and the expected authentication. | `part def` |
+| [`AttackSurfaceExclusion`](assurance/cybersecurity/memo_cybersecurity.md#attacksurfaceexclusion) | A place left open that is not a way in, with the reason. | `part def` |
 | [`AttackTechnique`](assurance/cybersecurity/memo_cybersecurity.md#attacktechnique) | A reusable attack technique or reference to an external technique catalog. | `part def` |
 | [`CyberHazard`](assurance/cybersecurity/memo_cybersecurity.md#cyberhazard) | A hazard with security-related safety, privacy or operational consequences. | `item def` |
 | [`CyberMitigation`](assurance/cybersecurity/memo_cybersecurity.md#cybermitigation) | A risk control specialized for a security mechanism, hardening scope and verification expectation. | `part def` |
@@ -256,13 +323,16 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`PostmarketProcess`](assurance/cybersecurity/memo_cybersecurity.md#postmarketprocess) | A reusable process for monitoring and responding to post-release security findings. | `action def` |
 | [`SecurityAssessmentCase`](assurance/cybersecurity/memo_cybersecurity.md#securityassessmentcase) | A planned assessment of a security claim, including its method and acceptance criteria. | `verification def` |
 | [`SecurityAssessmentReport`](assurance/cybersecurity/memo_cybersecurity.md#securityassessmentreport) | A report of assessment scope and conclusions supported by cases and findings. | `part def` |
+| [`SecurityAssessmentScope`](assurance/cybersecurity/memo_cybersecurity.md#securityassessmentscope) | The system an assessment covers, the units it looks at and what it leaves outside. | `part def` |
 | [`SecurityFinding`](assurance/cybersecurity/memo_cybersecurity.md#securityfinding) | An assessment observation with an affected weakness and status or disposition. | `part def` |
 | [`SecurityProperty`](assurance/cybersecurity/memo_cybersecurity.md#securityproperty) | A property the security design is intended to preserve. | `part def` |
 | [`SecurityRequirement`](assurance/cybersecurity/memo_cybersecurity.md#securityrequirement) | A testable design obligation with a security objective. | `requirement def` |
+| [`StoredInformation`](assurance/cybersecurity/memo_cybersecurity.md#storedinformation) | Information kept in a part of the system, and whether it is encrypted there. | `part def` |
 | [`Threat`](assurance/cybersecurity/memo_cybersecurity.md#threat) | A potential adverse action or circumstance, with its source, vector and preconditions. | `part def` |
 | [`ThreatActor`](assurance/cybersecurity/memo_cybersecurity.md#threatactor) | An actor's capabilities and motivation relevant to an attack. | `part def` |
 | [`TrustBoundary`](assurance/cybersecurity/memo_cybersecurity.md#trustboundary) | A boundary across which trust assumptions or access constraints change. | `part def` |
-| [`Vulnerability`](assurance/cybersecurity/memo_cybersecurity.md#vulnerability) | An exploitable weakness, with affected elements, discovery information and disposition. | `item def` |
+| [`Vulnerability`](assurance/cybersecurity/memo_cybersecurity.md#vulnerability) | An exploitable weakness, with the elements and software versions it is in, its published identifiers and its CVSS rating. | `item def` |
+| [`VulnerabilityAssessment`](assurance/cybersecurity/memo_cybersecurity.md#vulnerabilityassessment) | One decision on whether a vulnerability can be exploited in one software version and system. | `part def` |
 
 
 ### Human factors
@@ -283,7 +353,9 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`ClinicalEvaluation`](assurance/verification_validation/clinical_evaluation/memo_clinical_evaluation.md#clinicalevaluation) | A record of evaluation stage, clinical data source and conclusion; its current base is MemoPart rather than MemoEvidence. | `part def` |
 | [`MeasuredValue`](assurance/verification_validation/memo_assurance.md#measuredvalue) | A measured quantity paired with the criterion it assesses. | `attribute def` |
 | [`TestRun`](assurance/verification_validation/memo_assurance.md#testrun) | Evidence from one verification execution, including verdict, tested item, configuration and observations. | `part def` |
+| [`TestScenario`](assurance/verification_validation/memo_assurance.md#testscenario) | An executable nominal or fault-injection test scenario whose steps exercise product functions (`ExercisesFunction`). | `action def` |
 | [`TestStep`](assurance/verification_validation/memo_assurance.md#teststep) | A reusable protocol action with an expected result and referenced test item. | `action def` |
+| [`TestWorkflow`](assurance/verification_validation/memo_assurance.md#testworkflow) | A test suite or verification module organized around functional flows and categorized by `TestCategoryKind` and `TestLevelKind`. | `part def` |
 | [`ValidationCase`](assurance/verification_validation/memo_assurance.md#validationcase) | A planned assessment of user needs or intended use in a stated clinical context. | `verification def` |
 | [`VerificationCase`](assurance/verification_validation/memo_assurance.md#verificationcase) | A planned check of specified requirements or design properties, with method and acceptance criteria. | `verification def` |
 
@@ -308,21 +380,22 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`ElementKindAlias`](core/methodology_scope/methodology_scope.md#elementkindalias) | Element kind alias definition specializing `MemoPart`. | `part def` |
 | [`ExternalReference`](core/terminology/terminology.md#externalreference) | A reference into an external registry or document (regulatory listing, standard clause, catalog page) with enough context to resolve it.… | `attribute def` |
 | [`InterfaceElement`](core/common/memo_common.md#interfaceelement) | Interface element definition specializing `MemoPart`. | `part def` |
-| [`MemoAction`](core/common/memo_common.md#memoaction) | Behavioral foundation: operational activities, tasks, system actions, and interaction steps specialize MemoAction. | `action def` |
+| [`MemoAction`](core/common/memo_common.md#memoaction) (abstract) | Behavioral foundation: operational activities, tasks, system actions, and interaction steps specialize MemoAction. | `action def` |
+| [`MemoAnalysisCase`](core/common/memo_common.md#memoanalysiscase) (abstract) | Memo analysis case definition specializing `MemoElement`. | `analysis def` |
 | [`MemoConstrainedOccurrence`](core/common/memo_common.md#memoconstrainedoccurrence) (abstract) | An occurrence whose start is guarded by a precondition and whose end by a postcondition: it starts only once the precondition holds and is done only once the postcondition does.… | `occurrence def` |
 | [`MemoElement`](core/common/memo_common.md#memoelement) (abstract) | Memo element definition. | `occurrence def` |
 | [`MemoEvidence`](core/common/memo_common.md#memoevidence) | Memo evidence definition specializing `MemoPart`. | `part def` |
-| [`MemoItem`](core/common/memo_common.md#memoitem) (abstract) | Single item foundation. Standards, hazards, stored software data, and message payloads are all item-native concepts. Whether an item is exchanged is expressed by its use in a port or flow, not by a second ontology root. | `item def` |
+| [`MemoItem`](core/common/memo_common.md#memoitem) (abstract) | Single item foundation. Standards, hazards, stored software data, and message payloads are all item-native concepts. Whether an item is exchanged is expressed by its use in a port or flow, not by a second ontology root.… | `item def` |
 | [`MemoMission`](core/common/memo_common.md#memomission) (abstract) | Memo mission definition specializing `MemoRequirementElement`. | `requirement def` |
 | [`MemoNeed`](core/common/memo_common.md#memoneed) | Memo need definition specializing `MemoRequirementElement`. | `requirement def` |
 | [`MemoPart`](core/common/memo_common.md#memopart) (abstract) | Memo part definition specializing `MemoElement`. | `part def` |
-| [`MemoPort`](core/common/memo_common.md#memoport) | Boundary feature foundation for typed ports. | `port def` |
+| [`MemoPort`](core/common/memo_common.md#memoport) (abstract) | Boundary feature foundation for typed ports. | `port def` |
 | [`MemoRequirement`](core/common/memo_common.md#memorequirement) | Memo requirement definition specializing `MemoRequirementElement`. | `requirement def` |
 | [`MemoRequirementElement`](core/common/memo_common.md#memorequirementelement) (abstract) | Memo requirement element definition specializing `MemoElement`. | `requirement def` |
 | [`MemoResource`](core/common/memo_common.md#memoresource) (abstract) | A resource a body of work spends: an instrument, a person, a consumable or the platform. It carries what an hour of its capacity costs and what one use of it costs. | `part def` |
 | [`MemoState`](core/common/memo_common.md#memostate) | Memo state definition specializing `MemoElement`. | `state def` |
 | [`MemoUseCase`](core/common/memo_common.md#memousecase) (abstract) | Memo use case definition specializing `MemoElement`. | `use case def` |
-| [`MemoVerificationCase`](core/common/memo_common.md#memoverificationcase) | Memo verification case definition specializing `MemoElement`. | `verification def` |
+| [`MemoVerificationCase`](core/common/memo_common.md#memoverificationcase) (abstract) | Memo verification case definition specializing `MemoElement`. | `verification def` |
 | [`ModelAnnotation`](core/annotations/memo_annotations.md#modelannotation) (abstract) | Model annotation definition specializing `MemoPart`. | `part def` |
 | [`ModelComment`](core/annotations/memo_annotations.md#modelcomment) | Model comment definition specializing `ModelAnnotation`. | `part def` |
 | [`ModelNote`](core/annotations/memo_annotations.md#modelnote) | Model note definition specializing `ModelAnnotation`. | `part def` |
@@ -342,15 +415,17 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
+| [`Abbreviation`](artifacts/glossary/memo_glossary.md#abbreviation) | Abbreviation definition specializing `MemoArtifact`. | `part def` |
 | [`ADRArtifact`](artifacts/core/memo_controlled_artifacts.md#adrartifact) | Adrartifact definition specializing `ModelOwnedArtifact`. | `part def` |
 | [`AnalysisNotebook`](artifacts/core/memo_controlled_artifacts.md#analysisnotebook) | Analysis notebook definition specializing `ModelOwnedArtifact`. | `part def` |
 | [`ArtifactKindDef`](artifacts/definitions/memo_artifact_definitions.md#artifactkinddef) | Artifact kind def definition specializing `MemoPart`. | `part def` |
 | [`ChangeRequest`](artifacts/configuration_management/memo_configuration_management.md#changerequest) | Change request definition specializing `MemoPart`. | `part def` |
 | [`ConfigurationItem`](artifacts/configuration_management/memo_configuration_management.md#configurationitem) | Configuration item definition specializing `MemoPart`. | `part def` |
 | [`ControlledArtifact`](artifacts/core/memo_controlled_artifacts.md#controlledartifact) | Controlled artifact definition specializing `MemoArtifact`. | `part def` |
-| [`DocumentDefinition`](artifacts/configuration_management/memo_configuration_management.md#documentdefinition) | Document definition definition specializing `MemoPart`. | `part def` |
+| [`DocumentDefinition`](artifacts/configuration_management/memo_configuration_management.md#documentdefinition) | Document definition definition specializing `MemoArtifact`. | `part def` |
 | [`DocumentRevision`](artifacts/configuration_management/memo_configuration_management.md#documentrevision) | Document revision definition specializing `ReleaseRecord`. | `part def` |
 | [`GeneratedReport`](artifacts/core/memo_controlled_artifacts.md#generatedreport) | Generated report definition specializing `ModelOwnedArtifact`. | `part def` |
+| [`GlossaryTerm`](artifacts/glossary/memo_glossary.md#glossaryterm) | Glossary term definition specializing `MemoArtifact`. | `part def` |
 | [`MarkdownDocumentSource`](artifacts/core/memo_controlled_artifacts.md#markdowndocumentsource) | Markdown document source definition specializing `ModelOwnedArtifact`. | `part def` |
 | [`MemoArtifact`](artifacts/core/memo_controlled_artifacts.md#memoartifact) (abstract) | An artifact is a part: a document, a standard, a clause of one. A relationship end typed MemoArtifact (TracesToDocument) takes all of them. | `part def` |
 | [`ModelDataset`](artifacts/core/memo_controlled_artifacts.md#modeldataset) | Model dataset definition specializing `ModelOwnedArtifact`. | `part def` |
@@ -378,6 +453,8 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`CybersecurityConcern`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#cybersecurityconcern) | Resistance to compromise of the device, its data, or the network it participates in. | `concern def` |
 | [`DiagramIntentMapping`](viewpoints/catalog/memo_viewpoint_catalog.md#diagramintentmapping) | Diagram intent mapping definition specializing `MemoPart`. | `part def` |
 | [`EnumRendering`](viewpoints/rendering/memo_rendering.md#enumrendering) | The display identity of one enumeration value. `enumValue` is the FULLY QUALIFIED value as the model stores it ("StatusKind::tbd"), which is the only spelling that identifies a member unambiguously.… | `part def` |
+| [`ExchangeField`](viewpoints/rendering/memo_rendering.md#exchangefield) | Exchange field definition specializing `MemoPart`. | `part def` |
+| [`ExchangeTerm`](viewpoints/rendering/memo_rendering.md#exchangeterm) | What another format calls one kind of element, so an export reads its vocabulary here and holds no list of its own. A term for `kindName` also covers the kinds that specialize it, until one has a term of its own in the same column.… | `part def` |
 | [`ExplorerClassification`](viewpoints/rendering/memo_rendering.md#explorerclassification) | Where a source namespace's kinds appear in the Model Explorer tree. `sourceNamespace` names the ontology namespace or kind group the classification applies to; `explorerDomain` and `explorerGroup` name its place in MEMO's V-model taxonomy. | `part def` |
 | [`HardwareEngineer`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#hardwareengineer) | Hardware engineer definition specializing `MemoStakeholder`. | `part def` |
 | [`Interoperability`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#interoperability) | Interoperability definition specializing `MemoQualityAttribute`. | `part def` |
@@ -387,10 +464,12 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`MemoActionFlowView`](viewpoints/definitions/memo_viewpoint_definitions.md#memoactionflowview) | Memo action flow view definition specializing `MemoActivityView`. | `view def` |
 | [`MemoActivityView`](viewpoints/definitions/memo_viewpoint_definitions.md#memoactivityview) | Memo activity view definition specializing `MemoDiagramView`. | `view def` |
 | [`MemoAllocationView`](viewpoints/definitions/memo_viewpoint_definitions.md#memoallocationview) | Memo allocation view definition specializing `MemoGridView`. | `view def` |
+| [`MemoBehaviorTreeView`](viewpoints/definitions/memo_viewpoint_definitions.md#memobehaviortreeview) | Memo behavior tree view definition specializing `MemoDiagramView`. | `view def` |
 | [`MemoBlockDefinitionView`](viewpoints/definitions/memo_viewpoint_definitions.md#memoblockdefinitionview) | Memo block definition view definition specializing `MemoTreeView`. | `view def` |
 | [`MemoBrowserView`](viewpoints/definitions/memo_viewpoint_definitions.md#memobrowserview) | Memo browser view definition specializing `MemoDiagramView`. | `view def` |
 | [`MemoClinicalEvidenceView`](viewpoints/clinical/views/clinical_evidence_view/clinical_evidence_view.md#memoclinicalevidenceview) | Memo clinical evidence view definition specializing `MemoDocumentView`. | `view def` |
 | [`MemoConcern`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#memoconcern) (abstract) | A concern is an interest in the system held by one or more stakeholders. `concern def` is the native SysML construct for it; a viewpoint frames the concerns it addresses.… | `concern def` |
+| [`MemoContainmentView`](viewpoints/definitions/memo_viewpoint_definitions.md#memocontainmentview) | Memo containment view definition specializing `MemoDiagramView`. | `view def` |
 | [`MemoContextView`](viewpoints/definitions/memo_viewpoint_definitions.md#memocontextview) | Memo context view definition specializing `MemoDiagramView`. | `view def` |
 | [`MemoCybersecurityAssessmentView`](viewpoints/cybersecurity/views/cybersecurity_assessment_view/cybersecurity_assessment_view.md#memocybersecurityassessmentview) | Memo cybersecurity assessment view definition specializing `MemoDocumentView`. | `view def` |
 | [`MemoCybersecurityThreatModelView`](viewpoints/cybersecurity/views/threat_model_view/threat_model_view.md#memocybersecuritythreatmodelview) | Memo cybersecurity threat model view definition specializing `MemoDocumentView`. | `view def` |
@@ -408,6 +487,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`MemoLegendSwatch`](viewpoints/definitions/memo_viewpoint_definitions.md#memolegendswatch) | A legend maps values of one attribute or enumeration to colours. A view selects one legend to define how those colours are interpreted. Each MemoLegendSwatch records a value, label and colour within that key. The name avoids the reserved SysML keyword entry. | `part def` |
 | [`MemoMatrixAxis`](viewpoints/matrix/memo_matrix_views.md#memomatrixaxis) | Memo matrix axis definition specializing `ViewSelectionQuery`. | `part def` |
 | [`MemoMatrixGroup`](viewpoints/matrix/memo_matrix_views.md#memomatrixgroup) | Memo matrix group definition specializing `MemoPart`. | `part def` |
+| [`MemoNestedSystemView`](viewpoints/definitions/memo_viewpoint_definitions.md#memonestedsystemview) | Memo nested system view definition specializing `MemoDiagramView`. | `view def` |
 | [`MemoOperationalFlowView`](viewpoints/definitions/memo_viewpoint_definitions.md#memooperationalflowview) | Memo operational flow view definition specializing `MemoActivityView`. | `view def` |
 | [`MemoPackageView`](viewpoints/definitions/memo_viewpoint_definitions.md#memopackageview) | Memo package view definition specializing `MemoTreeView`. | `view def` |
 | [`MemoParametricView`](viewpoints/definitions/memo_viewpoint_definitions.md#memoparametricview) | Memo parametric view definition specializing `MemoInternalBlockView`. | `view def` |
@@ -469,7 +549,6 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`MethodWorkTask`](methodology/workflow/memo_workflow.md#methodworktask) | Method work task definition specializing `MemoPart`. | `part def` |
 | [`ModelingPattern`](methodology/patterns/memo_patterns.md#modelingpattern) | Modeling pattern definition specializing `MemoPart`. | `part def` |
 | [`ModelMethodBinding`](methodology/core/memo_core.md#modelmethodbinding) | What a model is bound to: its name, the methodology it is governed by, and the rule policies it adds. "Model" is what Architect opens, one repository and one compile; "project" means a change set in an iteration. | `part def` |
-| [`ProjectMethodBinding`](methodology/core/memo_core.md#projectmethodbinding) | Project method binding definition specializing `ModelMethodBinding`. | `part def` |
 | [`QualityGate`](methodology/gates/memo_gates.md#qualitygate) | Quality gate definition specializing `MemoPart`. | `part def` |
 | [`RelationUsageRule`](methodology/rules/memo_rules.md#relationusagerule) | Relation usage rule definition specializing `ConsistencyRule`. | `part def` |
 | [`ResolvedMethodology`](methodology/core/memo_core.md#resolvedmethodology) | Derived, never authored. The resolver projects this from a binding and its methodology chain. If it is serialized for review it is generated output that records its input hashes; it does not compete with the authored methodology and binding, and ontology source declares no ins… | `part def` |
@@ -535,7 +614,15 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
-| [`ClinicalProcedureWorkflow`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalprocedureworkflow) | A clinical procedure workflow with its objective, anesthesia requirement and optional procedure code. Its scenarios and actions use the base Operational types. | `part def` |
+| [`ClinicalCatheter`](extensions/clinical/src/instruments/memo_clinical_instruments.md#clinicalcatheter) | A tube placed in a vessel, duct or cavity. | `part def` |
+| [`ClinicalChallenge`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalchallenge) | Something that is hard, slow or risky about the procedure today. | `part def` |
+| [`ClinicalEndpoint`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalendpoint) | The result that says the treatment is complete, with the criterion it is judged by. | `part def` |
+| [`ClinicalIndication`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalindication) | The condition that is the reason for a procedure. The coded diagnosis goes in `codes`. | `part def` |
+| [`ClinicalInsight`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalinsight) (abstract) | Abstract parent for what is said about a procedure as it is practised today. | `part def` |
+| [`ClinicalInstrument`](extensions/clinical/src/instruments/memo_clinical_instruments.md#clinicalinstrument) | A passive thing a step uses. Specialize it for each type of instrument. | `part def` |
+| [`ClinicalOpportunity`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalopportunity) | Something about the procedure that could be better than it is today. | `part def` |
+| [`ClinicalProcedure`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalprocedure) | One way to treat an indication: a clinical use case that has a clinical workflow and states its indications, target anatomy, endpoints, challenges and opportunities. It names no product. | `use case def` |
+| [`ClinicalStapler`](extensions/clinical/src/instruments/memo_clinical_instruments.md#clinicalstapler) | An instrument that joins or closes tissue with staples. | `part def` |
 
 
 ### Anatomy
@@ -546,3 +633,15 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | --- | --- | --- |
 | [`AnatomyEntity`](extensions/anatomy/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) (abstract) | Abstract parent for anatomical structures in a generated anatomy library. It supplies the common anatomical part and reference features. | `part def` |
 | [`AnatomySelector`](extensions/anatomy/src/selector/memo_extension_anatomy_selector.md#anatomyselector) | A selection of FMA identifiers and a depth for including their anatomical parts in a project library. | `part def` |
+
+
+### Risk analysis
+
+[Risk analysis guide](../ontology/extensions/risk-analysis.md)
+
+| Definition | Description | SysML kind |
+| --- | --- | --- |
+| [`RiskAnalysisAdverseEvent`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysisadverseevent) | A clinical adverse event with its relatedness, severity, probability and evidence source. | `part def` |
+| [`RiskAnalysisClinicalStudyHazard`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysisclinicalstudyhazard) | A hazard of a clinical investigation, with the study control and the difference from the commercial configuration. | `part def` |
+| [`RiskAnalysisEssentialPerformance`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysisessentialperformance) | An assessment of whether losing or degrading a clinical function results in unacceptable risk. | `part def` |
+| [`RiskAnalysisPostMarketSignal`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysispostmarketsignal) | A post-market feedback signal that compares an observed rating with the estimated one. | `part def` |

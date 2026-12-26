@@ -31,7 +31,7 @@ Each layer page explains the relevant relationships in context.
 | Operational context | `actor`, `subject` | `AppliesInContext`, `SituatedIn`, `InteractsInContext`, `Governs` |
 | Use cases and workflow | `include use case`, `succession` | `Motivates`, `RequiresCapability`, `EnablesUseCase`, `RealizesUseCase` |
 | Function and architecture | `allocate`, `perform`, `#refinement dependency`, `flow`, `bind` | `IndependentOf`, `BindsToInterface`, `ConnectionBinding` |
-| Implementation and deployment | `dependency` | `BuildsInto`, `DeploysTo`, `DeployedOn`, `HostedBy`, `MemoryBinding`, `FlowTraversesBinding`, `DependsOnSoup` |
+| Implementation and deployment | `dependency` | `PackagedIn`, `DeployedOn`, `RunsOn`, `ContainsPart`, `MemoryBinding`, `FlowTraversesBinding`, `DependsOnSoup` |
 | Requirements and risk | `satisfy` | `DerivesFrom`, `Causes`, `LeadsToHarm`, `IdentifiesHazard`, `Mitigates`, `ControlImplementedBy` |
 | Cybersecurity and safety | | `ThreatenedBy`, `Exploits`, `CrossesTrustBoundary`, `ImpactsSafety`, `DerivesCyberRequirement` |
 | Verification and evidence | `subject`, `perform` | `Validates`, `ProducesEvidence`, `PerformsStep`, `TestedByUsability`, `EvaluatesTask` |

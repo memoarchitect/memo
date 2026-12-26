@@ -2,7 +2,7 @@
   "project": "multidimensional-layers",
   "totals": {
     "files": 4,
-    "elements": 9,
+    "elements": 10,
     "definitions": 1,
     "relationships": 6,
     "packages": 4,
@@ -11,10 +11,11 @@
   },
   "files": {
     "model/catalog/multidimensional_layers.sysml": {
-      "elements": 7,
+      "elements": 8,
       "definitions": 1,
       "kinds": {
         "MemoEvidence": 1,
+        "MultidimensionalLayersSystem": 1,
         "Need": 1,
         "Requirement": 1,
         "SoftwareModule": 1,

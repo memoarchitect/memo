@@ -32,7 +32,8 @@ env:
   MEMO_TEST_COMPILER: sysml-toolkit
   MEMO_TOOLCHAIN_COMPILER: sysml-toolkit
   MEMO_VALIDATOR: sysml-toolkit
-  SYSML_TOOLKIT_VERSION: 0.13.1
+  SYSML_TOOLKIT_VERSION: 0.14.0
+  SYSAND_VERSION: 0.1.7
 
 jobs:
   ci:
@@ -115,6 +116,18 @@ jobs:
             node -e 'const fs=require("fs");const p="packages/tools/package.json";const j=JSON.parse(fs.readFileSync(p,"utf8"));j.dependencies["@memoarchitect/ontology"]=j.version;fs.writeFileSync(p,JSON.stringify(j,null,2)+"\n");'
             (cd packages/tools && npm publish --access public $tag)
           fi
+      - name: Build Sysand .kpar archives
+        run: |
+          python3 -m venv "$RUNNER_TEMP/sysand-venv"
+          "$RUNNER_TEMP/sysand-venv/bin/pip" install --quiet "sysand==$SYSAND_VERSION"
+          export PATH="$RUNNER_TEMP/sysand-venv/bin:$PATH"
+          sysand --version
+          mkdir -p "$RUNNER_TEMP/sysml-wasm"
+          curl -fsSL "https://github.com/Open-MBEE/sysml-toolkit/releases/download/v$SYSML_TOOLKIT_VERSION/sysml-wasm-$SYSML_TOOLKIT_VERSION.tgz" | tar -xz -C "$RUNNER_TEMP/sysml-wasm"
+          export MEMO_SYSML_TOOLKIT_WASM="$RUNNER_TEMP/sysml-wasm/package"
+          pnpm run tools:build
+          export MEMO_CLI="node $PWD/packages/tools/lib/bin/memo.js"
+          node scripts/build-kpar.mjs
       - name: Create git tag and GitHub Release if missing
         env:
           GH_TOKEN: ${{ github.token }}
@@ -122,17 +135,30 @@ jobs:
           version="$(node -p 'require("./package.json").version')"
           tag="v$version"
           if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null 2>&1; then
-            echo "Tag $tag already exists; skipping."
+            echo "Tag $tag already exists."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git tag -a "$tag" -m "Release $tag"
             git push origin "refs/tags/$tag"
+          fi
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "GitHub Release $tag already exists; uploading any missing .kpar assets."
+            gh release upload "$tag" output/kpar/*/*.kpar --clobber
+          else
             notes_args=(--generate-notes)
             if [ -f "docs/release-notes/$version.md" ]; then
               notes_args=(--notes-file "docs/release-notes/$version.md")
             fi
             prerelease_args=()
             case "$version" in *-*) prerelease_args=(--prerelease) ;; esac
-            gh release create "$tag" --title "$tag" "${notes_args[@]}" "${prerelease_args[@]}"
+            gh release create "$tag" --title "$tag" "${notes_args[@]}" "${prerelease_args[@]}" output/kpar/*/*.kpar
           fi
+      - name: Publish .kpar archives to sysand.com (Trusted Publishing)
+        if: vars.SYSAND_PUBLISH == 'true'
+        run: |
+          export PATH="$RUNNER_TEMP/sysand-venv/bin:$PATH"
+          for kpar in output/kpar/memo-*/*.kpar; do
+            echo "Publishing $(basename "$kpar") to https://sysand.com..."
+            sysand publish --index https://sysand.com --trusted-publishing auto "$kpar"
+          done

@@ -1,6 +1,6 @@
 # Logical: complete example
 
-The example contains the oximeter boundary, measurement subsystem, display and monitoring channel. Ports, interfaces and transfers describe their interactions. The independence relationship records the basis of the channel-separation claim.
+The example contains the oximeter boundary, measurement subsystem, display and monitoring channel. Ports, interfaces and transfers describe their interactions. The independence relationship records the basis of the channel-separation claim. The state machine of the processing channel says when its function runs.
 
 ```sysml
 package layer_logical {
@@ -14,6 +14,11 @@ package layer_logical {
         @MemoIdentity { :>> label = "SpO2 reading"; }
         attribute :>> contentKind = FlowContentKind::measurement;
     }
+
+    action fnComputeSpO2 : ComponentFunction {
+        @MemoIdentity { :>> label = "Compute SpO2"; }
+    }
+    allocate fnComputeSpO2 to oximeter.measurement.processing;
 
     part def OximeterSystem specializes System;
     part oximeter : OximeterSystem {
@@ -38,8 +43,26 @@ package layer_logical {
                 attribute :>> systemType = SystemTypeKind::software;
                 attribute :>> responsibility = "Compute SpO2 from the signal";
                 attribute :>> channelRole = ChannelRoleKind::primary;
-                in port signalIn : LogicalPort { in item photoSignal : PhotoSignal; }
+                in port signalIn : ~LogicalPort { in item photoSignal : PhotoSignal; }
                 out port readingOut : LogicalPort { out item spo2 : Spo2Reading; }
+
+                perform fnComputeSpO2;
+                state processingModes : StateMachine {
+                    @MemoIdentity { :>> label = "Processing modes"; }
+                    state standby : MemoState {
+                        attribute :>> stateKind = StateKind::mode;
+                    }
+                    state measuring : MemoState {
+                        attribute :>> stateKind = StateKind::mode;
+                        do fnComputeSpO2;
+                    }
+                    transition tStart first standby then measuring {
+                        @TransitionRecord { :>> trigger = "finger detected"; }
+                    }
+                    transition tStop first measuring then standby {
+                        @TransitionRecord { :>> trigger = "finger removed"; }
+                    }
+                }
             }
             part monitor : LogicalComponent {
                 @MemoIdentity { :>> label = "Signal-quality monitor"; }
@@ -48,18 +71,18 @@ package layer_logical {
                 attribute :>> responsibility = "Withhold a reading the raw signal cannot support";
                 attribute :>> channelRole = ChannelRoleKind::monitor;
                 attribute :>> diversityBasis = "Judges the raw signal against its own threshold, not by the processing algorithm";
-                in port signalIn : LogicalPort { in item photoSignal : PhotoSignal; }
+                in port signalIn : ~LogicalPort { in item photoSignal : PhotoSignal; }
             }
 
-            interface ceSignal : ComponentExchange connect sensing.signalOut to processing.signalIn {
+            interface ceSignal : LogicalInterface connect sensing.signalOut to processing.signalIn {
                 @MemoIdentity { :>> label = "Signal to processing"; }
-                attribute :>> exchangeKind = FlowKind::measurement;
+                attribute :>> contentKind = FlowContentKind::measurement;
             }
             flow fxSignal : LogicalTransfer from sensing.signalOut.photoSignal to processing.signalIn.photoSignal;
             bind readingOut = processing.readingOut;
 
-            interface ceSignalToMonitor : ComponentExchange connect sensing.signalOut to monitor.signalIn {
-                attribute :>> exchangeKind = FlowKind::measurement;
+            interface ceSignalToMonitor : LogicalInterface connect sensing.signalOut to monitor.signalIn {
+                attribute :>> contentKind = FlowContentKind::measurement;
             }
             flow fxSignalToMonitor : LogicalTransfer from sensing.signalOut.photoSignal to monitor.signalIn.photoSignal;
 
@@ -72,12 +95,12 @@ package layer_logical {
             @MemoIdentity { :>> label = "Display"; }
             attribute :>> componentRole = ComponentRoleKind::userInterface;
             attribute :>> systemType = SystemTypeKind::logical;
-            in port readingIn : LogicalPort { in item spo2 : Spo2Reading; }
+            in port readingIn : ~LogicalPort { in item spo2 : Spo2Reading; }
         }
 
-        interface ceReading : ComponentExchange connect measurement.readingOut to display.readingIn {
+        interface ceReading : LogicalInterface connect measurement.readingOut to display.readingIn {
             @MemoIdentity { :>> label = "Reading to display"; }
-            attribute :>> exchangeKind = FlowKind::measurement;
+            attribute :>> contentKind = FlowContentKind::measurement;
         }
         flow fxReading : LogicalTransfer from measurement.readingOut.spo2 to display.readingIn.spo2 {
             attribute :>> contentKind = FlowContentKind::measurement;

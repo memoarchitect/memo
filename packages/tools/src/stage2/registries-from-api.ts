@@ -13,7 +13,7 @@ import { KindRegistry, type KindRegistryEntry } from '../model/kind-registry.js'
 import { resolveLayerFromPath, resolveNamespaceFromPath, resolveStandardFromPath } from '../model/layer-resolver.js';
 import type { RelationshipEnd, RelationshipRegistryEntry } from '../model/relationship-registry.js';
 import { pascalToCamelCase, RelationshipRegistry } from '../model/relationship-registry.js';
-import type { DirectionWordsDTO, KindAttributeDTO, KindItemDTO, MultiplicityDTO } from '../model/relationship-legality.js';
+import type { DirectionWordsDTO, KindAttributeDTO, KindDefinitionDTO, KindItemDTO, MultiplicityDTO } from '../model/relationship-legality.js';
 import { quantityValueTypes } from '../model/quantity.js';
 import { humanizeIdentifier } from '../model/humanize.js';
 import type { ApiElement, ApiModel } from './api-model.js';
@@ -98,6 +98,7 @@ export interface ApiViewDefinition {
 export interface ApiViewpointUsage {
     name: string;
     stakeholders: string[];
+    framedConcerns: string[];
 }
 
 /**
@@ -171,7 +172,7 @@ function isExternalLibraryElement(api: ApiModel, element: ApiElement): boolean {
  * When a direct supertype comes from an external library excluded from the kind
  * registry (such as `AADL::Processor :> AADL::Component`), its external library
  * ancestors are appended so conformance checks (`kindConformsTo`) can still
- * match external base types on relationship ends (such as `DeployedOn`'s
+ * match external base types on relationship ends (such as `RunsOn`'s
  * `AADL::Component` ends).
  */
 function superTypes(api: ApiModel, definition: ApiElement): string[] {
@@ -231,14 +232,26 @@ function itemSchema(api: ApiModel, definition: ApiElement): KindItemDTO[] {
         if (!name || api.redefined(member['@id']).length) continue;
         const type = api.types(member['@id'])[0];
         const typeName = type ? api.declaredName(type['@id']) : undefined;
-        // A ReferenceUsage typed by an attribute definition is an attribute reference, not an item.
-        if (member['@type'] === 'ReferenceUsage' && type && type['@type'] !== 'ItemDefinition' && type['@type'] !== 'PartDefinition') continue;
+        // A ReferenceUsage typed by an attribute definition is an attribute reference, not an item. One typed by an
+        // occurrence definition can name any element (`ref exposedElement : MemoElement`).
+        if (member['@type'] === 'ReferenceUsage' && type && !['ItemDefinition', 'PartDefinition', 'OccurrenceDefinition'].includes(type['@type'])) continue;
         const direction = typeof member.direction === 'string' ? member.direction as KindItemDTO['direction'] : undefined;
         // `ref item` is a non-composite item usage; SysIDE leaves `isComposite` out on one rather than writing false.
         const isReference = member['@type'] === 'ReferenceUsage' || member.isReference === true || member.isComposite !== true;
         items.push({ name, ...(direction ? { direction } : {}), ...(isReference && !direction ? { isReference: true } : {}), ...(typeName ? { type: typeName } : {}) });
     }
     return items;
+}
+
+/** The part features a definition body declares, in declaration order. A redefinition declares nothing new. */
+function partSchema(api: ApiModel, definition: ApiElement): { name: string; type?: string }[] {
+    return api.ownedMembers(definition['@id']).filter(member => member['@type'] === 'PartUsage').flatMap(member => {
+        const name = api.declaredName(member['@id']);
+        if (!name || api.redefined(member['@id']).length) return [];
+        const type = api.types(member['@id'])[0];
+        const typeName = type ? api.declaredName(type['@id']) : undefined;
+        return [{ name, ...(typeName ? { type: typeName } : {}) }];
+    });
 }
 
 /** A definition's own `@MemoDirectionWords`, from its flattened facts. */
@@ -286,6 +299,17 @@ function attributeSchema(api: ApiModel, attribute: ApiElement): KindAttributeDTO
         ...(quantity ? { quantity } : {}), ...(doc ? { doc } : {}) }];
 }
 
+/** The attribute values a definition's own body states, by attribute name. */
+function statedValues(api: ApiModel, definition: ApiElement): Record<string, string> {
+    const facts = apiDefinitionFacts(api, definition).attributes;
+    const values: Record<string, string> = {};
+    for (const attribute of attributeMembers(api, definition)) {
+        const key = api.name(attribute['@id']);
+        if (key && api.value(attribute['@id']) && facts[key] !== undefined) values[key] = facts[key];
+    }
+    return values;
+}
+
 /** Every kind and view definition the handoff declares under a package. */
 export function apiKindEntries(
     api: ApiModel,
@@ -299,6 +323,8 @@ export function apiKindEntries(
 } {
     const kinds: KindRegistryEntry[] = [];
     const colors = new Map<string, string>();
+    const terms = new Map<string, NonNullable<KindDefinitionDTO['exchangeTerms']>>();
+    const fields: NonNullable<KindDefinitionDTO['exchangeFields']> = [];
     const views: ApiViewDefinition[] = [];
     const viewpoints: ApiViewpointUsage[] = [];
     const walk = (pkg: ApiElement, path: string[], file: string, extension?: KindRegistryEntry['extension']) => {
@@ -313,18 +339,25 @@ export function apiKindEntries(
             const memberName = api.declaredName(member['@id']);
             if (type === 'ViewDefinition') {
                 if (!memberName) continue;
-                const facts = apiDefinitionFacts(api, member).attributes;
-                const defaults: Record<string, string> = {};
-                for (const attribute of attributeMembers(api, member)) {
-                    const key = api.name(attribute['@id']);
-                    if (key && api.value(attribute['@id']) && facts[key] !== undefined) defaults[key] = facts[key];
-                }
-                views.push({ name: memberName, qualifiedName: [...here, memberName].join('::'), defaults, superType: superTypes(api, member)[0] });
+                views.push({ name: memberName, qualifiedName: [...here, memberName].join('::'), defaults: statedValues(api, member), superType: superTypes(api, member)[0] });
                 continue;
             }
             if (type === 'PartUsage') {
                 const typeElement = api.types(member['@id'])[0];
-                if (typeElement && api.name(typeElement['@id']) === 'KindRendering') {
+                const typeName = typeElement && api.name(typeElement['@id']);
+                if (typeName === 'ExchangeTerm') {
+                    const { exchangeFormat: format, exchangeColumn: column, kindName, attributeValue: when, exchangeValue: value, importDefault } = apiDefinitionFacts(api, member).attributes;
+                    if (format && column && kindName && value) terms.set(kindName, [...(terms.get(kindName) ?? []), { format, column, value, ...(when ? { when } : {}), ...(importDefault === 'true' ? { importDefault: true } : {}) }]);
+                }
+                if (typeName === 'ExchangeField') {
+                    const { exchangeFormat: format, exchangeColumn, sourceFeature = '', derivation, importedKind, blankReason, addedColumn } = apiDefinitionFacts(api, member).attributes;
+                    const [table, column] = (exchangeColumn ?? '').split('.');
+                    if (format && table && column) fields.push({
+                        format, table, column, sources: sourceFeature.replace(/^\(|\)$/g, '').split(',').map(source => source.trim().replace(/^"|"$/g, '')).filter(Boolean),
+                        ...(derivation ? { derivation } : {}), ...(importedKind ? { importedKind } : {}), ...(blankReason ? { blankReason } : {}), ...(addedColumn === 'true' ? { added: true } : {}),
+                    });
+                }
+                if (typeName === 'KindRendering') {
                     const facts = apiDefinitionFacts(api, member).attributes;
                     if (facts.kindName && facts.kindColor) colors.set(facts.kindName, facts.kindColor);
                 }
@@ -332,9 +365,12 @@ export function apiKindEntries(
             }
             if (type === 'ViewpointUsage') {
                 if (!memberName) continue;
-                const stakeholders = (apiDefinitionFacts(api, member).attributes['memoStakeholders'] ?? '')
+                const attrs = apiDefinitionFacts(api, member).attributes;
+                const stakeholders = (attrs['memoStakeholders'] ?? '')
                     .split(',').map(name => name.trim()).filter(Boolean);
-                viewpoints.push({ name: memberName, stakeholders });
+                const framedConcerns = (attrs['framedConcerns'] ?? '')
+                    .split(',').map(name => name.trim()).filter(Boolean);
+                viewpoints.push({ name: memberName, stakeholders, framedConcerns });
                 continue;
             }
             const construct = KIND_CONSTRUCTS[type];
@@ -347,6 +383,8 @@ export function apiKindEntries(
             const [superType, ...additional] = superTypes(api, member);
             const schema = attributeMembers(api, member).flatMap(attribute => attributeSchema(api, attribute));
             const items = itemSchema(api, member);
+            const parts = partSchema(api, member);
+            const values = statedValues(api, member);
             const directionWords = directionWordsOf(apiDefinitionFacts(api, member).attributes);
             kinds.push({
                 name: memberName,
@@ -367,6 +405,8 @@ export function apiKindEntries(
                 attributeNames: declared.length ? declared : undefined,
                 attributes: schema.length ? schema : undefined,
                 ...(items.length ? { items } : {}),
+                ...(parts.length ? { parts } : {}),
+                ...(Object.keys(values).length ? { values } : {}),
                 ...(directionWords ? { directionWords } : {}),
                 ...(extension ? { extension } : {}),
             });
@@ -378,6 +418,9 @@ export function apiKindEntries(
     for (const kind of kinds) {
         const color = colors.get(kind.name);
         if (color) kind.color = color;
+        const named = terms.get(kind.name);
+        if (named) kind.exchangeTerms = named;
+        if (kind.name === 'ExchangeField' && fields.length) kind.exchangeFields = fields;
     }
     return { kinds, views, viewpoints, colors };
 }
@@ -422,6 +465,7 @@ export function apiRelationshipEntries(
             let isUnique: boolean | undefined;
             let isConnector: boolean | undefined;
             let isTrace: boolean | undefined;
+            let statedBy: string | undefined;
             for (const owned of api.ownedMembers(member['@id'])) {
                 if (owned.isEnd === true) {
                     // `end consumerPort : ~LogicalPort` is typed by the conjugate of LogicalPort, which `types` does not return.
@@ -442,6 +486,7 @@ export function apiRelationshipEntries(
                     else if (name === 'isUnique') isUnique = flag ?? isUnique;
                     else if (name === 'isConnector') isConnector = flag ?? isConnector;
                     else if (name === 'isTrace') isTrace = flag ?? isTrace;
+                    else if (name === 'statedBy' && value?.kind === 'string') statedBy = value.value;
                 }
             }
             if (ends.length === 0) ends.push(...(DEFAULT_ENDS[construct] ?? []));
@@ -459,6 +504,7 @@ export function apiRelationshipEntries(
                 isUnique,
                 isConnector,
                 isTrace,
+                ...(statedBy ? { statedBy } : {}),
                 ends,
                 attributes,
             });

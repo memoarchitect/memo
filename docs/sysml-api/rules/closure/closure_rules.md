@@ -21,8 +21,15 @@ Rules · [Read the guide](../../../reference/areas/rules.md)
 - [`VerificationCaseMethodRule`](#verificationcasemethodrule)
 - [`VerificationCaseTargetRule`](#verificationcasetargetrule)
 - [`EvidenceProductionRule`](#evidenceproductionrule)
+- [`TestRunSingleCaseRule`](#testrunsinglecaserule)
+- [`VerificationCaseSampleSizeRationaleRule`](#verificationcasesamplesizerationalerule)
+- [`VerificationCasePassingRunRule`](#verificationcasepassingrunrule)
+- [`SoftwareSegregationIsolationRule`](#softwaresegregationisolationrule)
+- [`SoftwareRiskControlTraceRule`](#softwareriskcontroltracerule)
 - [`ThreatMitigationRule`](#threatmitigationrule)
 - [`AssetThreatLinkRule`](#assetthreatlinkrule)
+- [`VulnerabilityAssessedRule`](#vulnerabilityassessedrule)
+- [`VulnerabilityDecisionReasonRule`](#vulnerabilitydecisionreasonrule)
 - [`SafetyClassCVerificationRule`](#safetyclasscverificationrule)
 - [`UiElementDesignRecordRule`](#uielementdesignrecordrule)
 - [`ControlInvokesFunctionRule`](#controlinvokesfunctionrule)
@@ -40,6 +47,7 @@ Rules · [Read the guide](../../../reference/areas/rules.md)
 - [`SoupAnomaliesRule`](#soupanomaliesrule)
 - [`SoupIdentifiedRule`](#soupidentifiedrule)
 - [`SoupRequirementRule`](#souprequirementrule)
+- [`ApiCallTracedRule`](#apicalltracedrule)
 - [`ReleaseContainsSoupRule`](#releasecontainssouprule)
 - [`ReleaseOneSoupVersionRule`](#releaseonesoupversionrule)
 - [`ReleaseContainsDocumentsRule`](#releasecontainsdocumentsrule)
@@ -158,6 +166,7 @@ constraint def RiskControlVerificationRule :> MemoConsistencyRule
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`RiskControlVerificationRule`](closure_rules.md#riskcontrolverificationrule) |
 | `rationaleText` | attribute | `inferred by SysML` | `1` | `"Risk controls shall be verified per ISO 14971 clause 7.2."` | [`RiskControlVerificationRule`](closure_rules.md#riskcontrolverificationrule) |
 | `predicateExpression` | attribute | `inferred by SysML` | `1` | `"verifiedBy->size() >= 1"` | [`RiskControlVerificationRule`](closure_rules.md#riskcontrolverificationrule) |
+| `fix` | attribute | `inferred by SysML` | `1` | `RuleFixKind::createAndLink` | [`RiskControlVerificationRule`](closure_rules.md#riskcontrolverificationrule) |
 
 ### Inherited MEMO features
 
@@ -198,6 +207,7 @@ constraint def InitialRiskMatrixRule :> MemoConsistencyRule
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`InitialRiskMatrixRule`](closure_rules.md#initialriskmatrixrule) |
 | `rationaleText` | attribute | `inferred by SysML` | `1` | `"Pre-mitigation risk must be assessed against a risk acceptability matrix."` | [`InitialRiskMatrixRule`](closure_rules.md#initialriskmatrixrule) |
 | `predicateExpression` | attribute | `inferred by SysML` | `1` | `"assessedAgainst->size() >= 1"` | [`InitialRiskMatrixRule`](closure_rules.md#initialriskmatrixrule) |
+| `fix` | attribute | `inferred by SysML` | `1` | `RuleFixKind::createAndLink` | [`InitialRiskMatrixRule`](closure_rules.md#initialriskmatrixrule) |
 
 ### Inherited MEMO features
 
@@ -559,8 +569,8 @@ constraint def VerificationCaseTargetRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`VerificationCaseTargetRule`](closure_rules.md#verificationcasetargetrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"VerificationCase"` | [`VerificationCaseTargetRule`](closure_rules.md#verificationcasetargetrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`VerificationCaseTargetRule`](closure_rules.md#verificationcasetargetrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"Verification cases must be linked to verifiable items."` | [`VerificationCaseTargetRule`](closure_rules.md#verificationcasetargetrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"verifiedBy->size() >= 1"` | [`VerificationCaseTargetRule`](closure_rules.md#verificationcasetargetrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"Verification cases must be linked to verifiable items directly (VerifiedBy) or transitively through exercised functions."` | [`VerificationCaseTargetRule`](closure_rules.md#verificationcasetargetrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"verifiedBy->size() >= 1 or downstream(exercisesFunction)->size() >= 1 or downstream(performs)->exists(conformsTo(MemoFunction))"` | [`VerificationCaseTargetRule`](closure_rules.md#verificationcasetargetrule) |
 
 ### Inherited MEMO features
 
@@ -612,6 +622,206 @@ constraint def EvidenceProductionRule :> MemoConsistencyRule
 
 
 
+## TestRunSingleCaseRule
+
+Constraint that checks test run single case rule.
+
+
+
+```sysml
+constraint def TestRunSingleCaseRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`TestRunSingleCaseRule`](closure_rules.md#testrunsinglecaserule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::medicalDevice` | [`TestRunSingleCaseRule`](closure_rules.md#testrunsinglecaserule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`TestRunSingleCaseRule`](closure_rules.md#testrunsinglecaserule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"TestRun"` | [`TestRunSingleCaseRule`](closure_rules.md#testrunsinglecaserule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`TestRunSingleCaseRule`](closure_rules.md#testrunsinglecaserule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"Each test run executes exactly one verification or validation case, linked via ProducesEvidence."` | [`TestRunSingleCaseRule`](closure_rules.md#testrunsinglecaserule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"upstream(producesEvidence)->size() == 1"` | [`TestRunSingleCaseRule`](closure_rules.md#testrunsinglecaserule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## VerificationCaseSampleSizeRationaleRule
+
+Constraint that checks verification case sample size rationale rule.
+
+
+
+```sysml
+constraint def VerificationCaseSampleSizeRationaleRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`VerificationCaseSampleSizeRationaleRule`](closure_rules.md#verificationcasesamplesizerationalerule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::medicalDevice` | [`VerificationCaseSampleSizeRationaleRule`](closure_rules.md#verificationcasesamplesizerationalerule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`VerificationCaseSampleSizeRationaleRule`](closure_rules.md#verificationcasesamplesizerationalerule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"VerificationCase"` | [`VerificationCaseSampleSizeRationaleRule`](closure_rules.md#verificationcasesamplesizerationalerule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`VerificationCaseSampleSizeRationaleRule`](closure_rules.md#verificationcasesamplesizerationalerule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"When a verification case states a sample size, it should also state the rationale for that sample size."` | [`VerificationCaseSampleSizeRationaleRule`](closure_rules.md#verificationcasesamplesizerationalerule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"attributes.sampleSize == '' or attributes.sampleSizeRationale != ''"` | [`VerificationCaseSampleSizeRationaleRule`](closure_rules.md#verificationcasesamplesizerationalerule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## VerificationCasePassingRunRule
+
+Constraint that checks verification case passing run rule.
+
+
+
+```sysml
+constraint def VerificationCasePassingRunRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`VerificationCasePassingRunRule`](closure_rules.md#verificationcasepassingrunrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::medicalDevice` | [`VerificationCasePassingRunRule`](closure_rules.md#verificationcasepassingrunrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`VerificationCasePassingRunRule`](closure_rules.md#verificationcasepassingrunrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"VerificationCase"` | [`VerificationCasePassingRunRule`](closure_rules.md#verificationcasepassingrunrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`VerificationCasePassingRunRule`](closure_rules.md#verificationcasepassingrunrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A verification case with recorded test runs should have at least one passing test run."` | [`VerificationCasePassingRunRule`](closure_rules.md#verificationcasepassingrunrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"not(downstream(producesEvidence)->exists(conformsTo(TestRun))) or downstream(producesEvidence)->exists(conformsTo(TestRun) and (attributes.verdict == 'pass' or attributes.verdict == 'VerdictKind::pass'))"` | [`VerificationCasePassingRunRule`](closure_rules.md#verificationcasepassingrunrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## SoftwareSegregationIsolationRule
+
+Constraint that checks software segregation isolation rule.
+
+
+
+```sysml
+constraint def SoftwareSegregationIsolationRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`SoftwareSegregationIsolationRule`](closure_rules.md#softwaresegregationisolationrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::medicalDevice` | [`SoftwareSegregationIsolationRule`](closure_rules.md#softwaresegregationisolationrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`SoftwareSegregationIsolationRule`](closure_rules.md#softwaresegregationisolationrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"SoftwareModule"` | [`SoftwareSegregationIsolationRule`](closure_rules.md#softwaresegregationisolationrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`SoftwareSegregationIsolationRule`](closure_rules.md#softwaresegregationisolationrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A Class B or C software item implementing a risk control should be segregated in an IsolationBoundary or FaultContainmentRegion (IEC 62304 clause 5.3.5)."` | [`SoftwareSegregationIsolationRule`](closure_rules.md#softwaresegregationisolationrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"not((attributes.safetyClass == 'B' or attributes.safetyClass == 'C') and upstream(controlImplementedBy)->notEmpty()) or downstream(allocatedTo)->exists(conformsTo(IsolationBoundary) or conformsTo(FaultContainmentRegion)) or upstream(contains)->exists(conformsTo(IsolationBoundary) or conformsTo(FaultContainmentRegion))"` | [`SoftwareSegregationIsolationRule`](closure_rules.md#softwaresegregationisolationrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## SoftwareRiskControlTraceRule
+
+Constraint that checks software risk control trace rule.
+
+
+
+```sysml
+constraint def SoftwareRiskControlTraceRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`SoftwareRiskControlTraceRule`](closure_rules.md#softwareriskcontroltracerule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::medicalDevice` | [`SoftwareRiskControlTraceRule`](closure_rules.md#softwareriskcontroltracerule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`SoftwareRiskControlTraceRule`](closure_rules.md#softwareriskcontroltracerule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"SoftwareModule"` | [`SoftwareRiskControlTraceRule`](closure_rules.md#softwareriskcontroltracerule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`SoftwareRiskControlTraceRule`](closure_rules.md#softwareriskcontroltracerule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A Class C software item should trace to risk analysis, either as a cause of a hazardous situation/hazard or as an implementation of a risk control (IEC 62304 clauses 7.1.1 and 7.1.2)."` | [`SoftwareRiskControlTraceRule`](closure_rules.md#softwareriskcontroltracerule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"not(attributes.safetyClass == 'C') or downstream(causes)->exists(conformsTo(HazardCause) or conformsTo(Hazard)) or upstream(controlImplementedBy)->notEmpty()"` | [`SoftwareRiskControlTraceRule`](closure_rules.md#softwareriskcontroltracerule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
 ## ThreatMitigationRule
 
 Constraint that checks threat mitigation rule.
@@ -639,8 +849,8 @@ constraint def ThreatMitigationRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::required` | [`ThreatMitigationRule`](closure_rules.md#threatmitigationrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"Threat"` | [`ThreatMitigationRule`](closure_rules.md#threatmitigationrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`ThreatMitigationRule`](closure_rules.md#threatmitigationrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"FDA cybersecurity guidance requires threat mitigation."` | [`ThreatMitigationRule`](closure_rules.md#threatmitigationrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"derivesCyberRequirement->size() >= 1"` | [`ThreatMitigationRule`](closure_rules.md#threatmitigationrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"FDA cybersecurity guidance requires every threat to derive a security requirement and have a mitigation."` | [`ThreatMitigationRule`](closure_rules.md#threatmitigationrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"derivesCyberRequirement->size() >= 1 and upstream(mitigates)->size() >= 1"` | [`ThreatMitigationRule`](closure_rules.md#threatmitigationrule) |
 
 ### Inherited MEMO features
 
@@ -681,6 +891,86 @@ constraint def AssetThreatLinkRule :> MemoConsistencyRule
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`AssetThreatLinkRule`](closure_rules.md#assetthreatlinkrule) |
 | `rationaleText` | attribute | `inferred by SysML` | `1` | `"Assets should have threat analysis per FDA cybersecurity guidance."` | [`AssetThreatLinkRule`](closure_rules.md#assetthreatlinkrule) |
 | `predicateExpression` | attribute | `inferred by SysML` | `1` | `"threatenedBy->size() >= 1"` | [`AssetThreatLinkRule`](closure_rules.md#assetthreatlinkrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## VulnerabilityAssessedRule
+
+Constraint that checks vulnerability assessed rule.
+
+
+
+```sysml
+constraint def VulnerabilityAssessedRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`VulnerabilityAssessedRule`](closure_rules.md#vulnerabilityassessedrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::medicalDevice` | [`VulnerabilityAssessedRule`](closure_rules.md#vulnerabilityassessedrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::required` | [`VulnerabilityAssessedRule`](closure_rules.md#vulnerabilityassessedrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Vulnerability"` | [`VulnerabilityAssessedRule`](closure_rules.md#vulnerabilityassessedrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`VulnerabilityAssessedRule`](closure_rules.md#vulnerabilityassessedrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A known vulnerability is assessed for the software and system it is in, so that its effect on the device is decided and not left open."` | [`VulnerabilityAssessedRule`](closure_rules.md#vulnerabilityassessedrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"upstream(assessesVulnerability)->notEmpty()"` | [`VulnerabilityAssessedRule`](closure_rules.md#vulnerabilityassessedrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## VulnerabilityDecisionReasonRule
+
+Constraint that checks vulnerability decision reason rule.
+
+
+
+```sysml
+constraint def VulnerabilityDecisionReasonRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`VulnerabilityDecisionReasonRule`](closure_rules.md#vulnerabilitydecisionreasonrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::medicalDevice` | [`VulnerabilityDecisionReasonRule`](closure_rules.md#vulnerabilitydecisionreasonrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::required` | [`VulnerabilityDecisionReasonRule`](closure_rules.md#vulnerabilitydecisionreasonrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"VulnerabilityAssessment"` | [`VulnerabilityDecisionReasonRule`](closure_rules.md#vulnerabilitydecisionreasonrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`VulnerabilityDecisionReasonRule`](closure_rules.md#vulnerabilitydecisionreasonrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A decision can be reviewed only with its reason: why the device is not affected, what is done where it is, or the version that fixes it."` | [`VulnerabilityDecisionReasonRule`](closure_rules.md#vulnerabilitydecisionreasonrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"attributes.exploitabilityStatus == 'underInvestigation' or (attributes.exploitabilityStatus == 'notAffected' and (attributes.notAffectedReason != '' or attributes.decisionStatement != '')) or (attributes.exploitabilityStatus == 'affected' and attributes.decisionStatement != '') or (attributes.exploitabilityStatus == 'fixed' and attributes.fixedInVersion != '')"` | [`VulnerabilityDecisionReasonRule`](closure_rules.md#vulnerabilitydecisionreasonrule) |
 
 ### Inherited MEMO features
 
@@ -960,7 +1250,7 @@ constraint def SituationLeadsToHarmRule :> MemoConsistencyRule
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"HazardousSituation"` | [`SituationLeadsToHarmRule`](closure_rules.md#situationleadstoharmrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`SituationLeadsToHarmRule`](closure_rules.md#situationleadstoharmrule) |
 | `rationaleText` | attribute | `inferred by SysML` | `1` | `"A hazardous situation is described by the harm it can cause; one that reaches no harm leaves the severity of the risk unestimated."` | [`SituationLeadsToHarmRule`](closure_rules.md#situationleadstoharmrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"downstream(tracesRisk)->exists(conformsTo(Harm))"` | [`SituationLeadsToHarmRule`](closure_rules.md#situationleadstoharmrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"downstream(leadsToHarm)->exists(conformsTo(Harm))"` | [`SituationLeadsToHarmRule`](closure_rules.md#situationleadstoharmrule) |
 
 ### Inherited MEMO features
 
@@ -1359,8 +1649,48 @@ constraint def SoupRequirementRule :> MemoConsistencyRule
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::required` | [`SoupRequirementRule`](closure_rules.md#souprequirementrule) |
 | `appliesTo` | attribute | `inferred by SysML` | `1` | `"SOUPSoftwareModule"` | [`SoupRequirementRule`](closure_rules.md#souprequirementrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`SoupRequirementRule`](closure_rules.md#souprequirementrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"The functional and performance a software item needs from a SOUP item are stated as requirements, so a SOUP item, or a component of it, is the subject of at least one requirement."` | [`SoupRequirementRule`](closure_rules.md#souprequirementrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"upstream(composes)->exists(conformsTo(SOUPSoftwareModule)) or (isDefinition == 'true' and typedUsages->notEmpty()) or satisfiedBy->size() >= 1 or downstream(composes)->exists(satisfiedBy->size() >= 1)"` | [`SoupRequirementRule`](closure_rules.md#souprequirementrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"The functional and performance a software item needs from a SOUP item are stated as requirements, so a SOUP item, a component of it, or a function allocated to it satisfies at least one requirement."` | [`SoupRequirementRule`](closure_rules.md#souprequirementrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"upstream(composes)->exists(conformsTo(SOUPSoftwareModule)) or (isDefinition == 'true' and typedUsages->notEmpty()) or satisfiedBy->size() >= 1 or downstream(composes)->exists(satisfiedBy->size() >= 1) or upstream(allocatedTo)->exists(satisfiedBy->size() >= 1)"` | [`SoupRequirementRule`](closure_rules.md#souprequirementrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## ApiCallTracedRule
+
+Constraint that checks api call traced rule.
+
+
+
+```sysml
+constraint def ApiCallTracedRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`ApiCallTracedRule`](closure_rules.md#apicalltracedrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::medicalDevice` | [`ApiCallTracedRule`](closure_rules.md#apicalltracedrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`ApiCallTracedRule`](closure_rules.md#apicalltracedrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"APICall"` | [`ApiCallTracedRule`](closure_rules.md#apicalltracedrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`ApiCallTracedRule`](closure_rules.md#apicalltracedrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"An API call names the SOUP versions it was checked against, and is performed by a SOUP function, which is a component function allocated to a SOUP item or a component of it. Without a version, a new version of the item does not show which calls it affects. Without a function, nothing says what the call is for."` | [`ApiCallTracedRule`](closure_rules.md#apicalltracedrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"isDefinition == 'true' or (downstream(callsVersion)->notEmpty() and downstream(callsVersion)->forAll(conformsTo(SOUPVersion)) and upstream(performs)->exists(conformsTo(ComponentFunction) and downstream(allocatedTo)->exists(conformsTo(SOUPSoftwareModule))))"` | [`ApiCallTracedRule`](closure_rules.md#apicalltracedrule) |
 
 ### Inherited MEMO features
 
@@ -1667,8 +1997,7 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
     | private | `memo_core_enumerations::*` |
     | private | `memo_core_common::*` |
     | private | `memo_artifacts_standards_traceability::EnforcesClause` |
-    | private | `memo_artifacts_standards_cfr_21_820::*` |
-    | private | `memo_artifacts_standards_fda_cybersecurity_2023::*` |
+    | private | `memo_artifacts_standards_fda_cybersecurity::*` |
     | private | `memo_artifacts_standards_iec_62304::*` |
     | private | `memo_artifacts_standards_iec_62366_1::*` |
     | private | `memo_artifacts_standards_iso_13485::*` |
@@ -1688,8 +2017,7 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
 
         private import memo_core_common::*;
         private import memo_artifacts_standards_traceability::EnforcesClause;
-        private import memo_artifacts_standards_cfr_21_820::*;
-        private import memo_artifacts_standards_fda_cybersecurity_2023::*;
+        private import memo_artifacts_standards_fda_cybersecurity::*;
         private import memo_artifacts_standards_iec_62304::*;
         private import memo_artifacts_standards_iec_62366_1::*;
         private import memo_artifacts_standards_iso_13485::*;
@@ -1734,6 +2062,7 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
             attribute severity = RuleSeverityKind::error;
             attribute rationaleText = "Risk controls shall be verified per ISO 14971 clause 7.2.";
             attribute predicateExpression = "verifiedBy->size() >= 1";
+            attribute fix = RuleFixKind::createAndLink;
             constraint { true }
         }
         #EnforcesClause dependency from RiskControlVerificationRule to iso14971::iso14971Clause7::iso14971Clause7_2;
@@ -1748,6 +2077,7 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
             attribute severity = RuleSeverityKind::warning;
             attribute rationaleText = "Pre-mitigation risk must be assessed against a risk acceptability matrix.";
             attribute predicateExpression = "assessedAgainst->size() >= 1";
+            attribute fix = RuleFixKind::createAndLink;
             constraint { true }
         }
         #EnforcesClause dependency from InitialRiskMatrixRule to iso14971::iso14971Clause6;
@@ -1899,8 +2229,8 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
             attribute obligation = RuleObligationKind::recommended;
             attribute appliesTo = "VerificationCase";
             attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "Verification cases must be linked to verifiable items.";
-            attribute predicateExpression = "verifiedBy->size() >= 1";
+            attribute rationaleText = "Verification cases must be linked to verifiable items directly (VerifiedBy) or transitively through exercised functions.";
+            attribute predicateExpression = "verifiedBy->size() >= 1 or downstream(exercisesFunction)->size() >= 1 or downstream(performs)->exists(conformsTo(MemoFunction))";
             constraint { true }
         }
 
@@ -1916,6 +2246,68 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
             constraint { true }
         }
 
+        constraint def TestRunSingleCaseRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-MED-033"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::medicalDevice;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "TestRun";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "Each test run executes exactly one verification or validation case, linked via ProducesEvidence.";
+            attribute predicateExpression = "upstream(producesEvidence)->size() == 1";
+            constraint { true }
+        }
+
+        constraint def VerificationCaseSampleSizeRationaleRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-MED-034"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::medicalDevice;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "VerificationCase";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "When a verification case states a sample size, it should also state the rationale for that sample size.";
+            attribute predicateExpression = "attributes.sampleSize == '' or attributes.sampleSizeRationale != ''";
+            constraint { true }
+        }
+
+        constraint def VerificationCasePassingRunRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-MED-035"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::medicalDevice;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "VerificationCase";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A verification case with recorded test runs should have at least one passing test run.";
+            attribute predicateExpression = "not(downstream(producesEvidence)->exists(conformsTo(TestRun))) or downstream(producesEvidence)->exists(conformsTo(TestRun) and (attributes.verdict == 'pass' or attributes.verdict == 'VerdictKind::pass'))";
+            constraint { true }
+        }
+
+        constraint def SoftwareSegregationIsolationRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-MED-036"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::medicalDevice;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "SoftwareModule";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A Class B or C software item implementing a risk control should be segregated in an IsolationBoundary or FaultContainmentRegion (IEC 62304 clause 5.3.5).";
+            attribute predicateExpression = "not((attributes.safetyClass == 'B' or attributes.safetyClass == 'C') and upstream(controlImplementedBy)->notEmpty()) or downstream(allocatedTo)->exists(conformsTo(IsolationBoundary) or conformsTo(FaultContainmentRegion)) or upstream(contains)->exists(conformsTo(IsolationBoundary) or conformsTo(FaultContainmentRegion))";
+            constraint { true }
+        }
+        #EnforcesClause dependency from SoftwareSegregationIsolationRule to iec62304::iec62304Clause5::iec62304Clause5_3::iec62304Clause5_3_5;
+
+        constraint def SoftwareRiskControlTraceRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-MED-037"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::medicalDevice;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "SoftwareModule";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A Class C software item should trace to risk analysis, either as a cause of a hazardous situation/hazard or as an implementation of a risk control (IEC 62304 clauses 7.1.1 and 7.1.2).";
+            attribute predicateExpression = "not(attributes.safetyClass == 'C') or downstream(causes)->exists(conformsTo(HazardCause) or conformsTo(Hazard)) or upstream(controlImplementedBy)->notEmpty()";
+            constraint { true }
+        }
+        #EnforcesClause dependency from SoftwareRiskControlTraceRule to iec62304::iec62304Clause7::iec62304Clause7_1::iec62304Clause7_1_1, iec62304::iec62304Clause7::iec62304Clause7_1::iec62304Clause7_1_2;
+
         // ─── Cybersecurity Layer Rules ───────────────────────────────────────
 
         constraint def ThreatMitigationRule :> MemoConsistencyRule {
@@ -1926,11 +2318,11 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
             // To confirm: inferred from the section scope; confirm.
             attribute appliesTo = "Threat";
             attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "FDA cybersecurity guidance requires threat mitigation.";
-            attribute predicateExpression = "derivesCyberRequirement->size() >= 1";
+            attribute rationaleText = "FDA cybersecurity guidance requires every threat to derive a security requirement and have a mitigation.";
+            attribute predicateExpression = "derivesCyberRequirement->size() >= 1 and upstream(mitigates)->size() >= 1";
             constraint { true }
         }
-        #EnforcesClause dependency from ThreatMitigationRule to fdaCybersecurity2023::fdaCyberSection5::fdaCyberSection5A;
+        #EnforcesClause dependency from ThreatMitigationRule to fdaCybersecurity::fdaCyberSection5::fdaCyberSection5A;
 
         constraint def AssetThreatLinkRule :> MemoConsistencyRule {
             @MemoIdentity { :>> providedId = "CR-MED-041"; }
@@ -1944,7 +2336,33 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
             attribute predicateExpression = "threatenedBy->size() >= 1";
             constraint { true }
         }
-        #EnforcesClause dependency from AssetThreatLinkRule to fdaCybersecurity2023::fdaCyberSection5::fdaCyberSection5A;
+        #EnforcesClause dependency from AssetThreatLinkRule to fdaCybersecurity::fdaCyberSection5::fdaCyberSection5A;
+
+        constraint def VulnerabilityAssessedRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-MED-042"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::medicalDevice;
+            attribute obligation = RuleObligationKind::required;
+            attribute appliesTo = "Vulnerability";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A known vulnerability is assessed for the software and system it is in, so that its effect on the device is decided and not left open.";
+            attribute predicateExpression = "upstream(assessesVulnerability)->notEmpty()";
+            constraint { true }
+        }
+        #EnforcesClause dependency from VulnerabilityAssessedRule to fdaCybersecurity::fdaCyberSection6;
+
+        constraint def VulnerabilityDecisionReasonRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-MED-043"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::medicalDevice;
+            attribute obligation = RuleObligationKind::required;
+            attribute appliesTo = "VulnerabilityAssessment";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A decision can be reviewed only with its reason: why the device is not affected, what is done where it is, or the version that fixes it.";
+            attribute predicateExpression = "attributes.exploitabilityStatus == 'underInvestigation' or (attributes.exploitabilityStatus == 'notAffected' and (attributes.notAffectedReason != '' or attributes.decisionStatement != '')) or (attributes.exploitabilityStatus == 'affected' and attributes.decisionStatement != '') or (attributes.exploitabilityStatus == 'fixed' and attributes.fixedInVersion != '')";
+            constraint { true }
+        }
+        #EnforcesClause dependency from VulnerabilityDecisionReasonRule to fdaCybersecurity::fdaCyberSection5::fdaCyberSection5A;
 
         // ─── Conditional Rules ───────────────────────────────────────────────
 
@@ -2057,7 +2475,7 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
             attribute appliesTo = "HazardousSituation";
             attribute severity = RuleSeverityKind::warning;
             attribute rationaleText = "A hazardous situation is described by the harm it can cause; one that reaches no harm leaves the severity of the risk unestimated.";
-            attribute predicateExpression = "downstream(tracesRisk)->exists(conformsTo(Harm))";
+            attribute predicateExpression = "downstream(leadsToHarm)->exists(conformsTo(Harm))";
             constraint { true }
         }
         #EnforcesClause dependency from SituationLeadsToHarmRule to iso14971::iso14971Clause5::iso14971Clause5_4;
@@ -2192,11 +2610,23 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
             attribute obligation = RuleObligationKind::required;
             attribute appliesTo = "SOUPSoftwareModule";
             attribute severity = RuleSeverityKind::warning;
-            attribute rationaleText = "The functional and performance a software item needs from a SOUP item are stated as requirements, so a SOUP item, or a component of it, is the subject of at least one requirement.";
-            attribute predicateExpression = "upstream(composes)->exists(conformsTo(SOUPSoftwareModule)) or (isDefinition == 'true' and typedUsages->notEmpty()) or satisfiedBy->size() >= 1 or downstream(composes)->exists(satisfiedBy->size() >= 1)";
+            attribute rationaleText = "The functional and performance a software item needs from a SOUP item are stated as requirements, so a SOUP item, a component of it, or a function allocated to it satisfies at least one requirement.";
+            attribute predicateExpression = "upstream(composes)->exists(conformsTo(SOUPSoftwareModule)) or (isDefinition == 'true' and typedUsages->notEmpty()) or satisfiedBy->size() >= 1 or downstream(composes)->exists(satisfiedBy->size() >= 1) or upstream(allocatedTo)->exists(satisfiedBy->size() >= 1)";
             constraint { true }
         }
         #EnforcesClause dependency from SoupRequirementRule to iec62304::iec62304Clause5::iec62304Clause5_3::iec62304Clause5_3_3;
+
+        constraint def ApiCallTracedRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-MED-117"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::medicalDevice;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "APICall";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "An API call names the SOUP versions it was checked against, and is performed by a SOUP function, which is a component function allocated to a SOUP item or a component of it. Without a version, a new version of the item does not show which calls it affects. Without a function, nothing says what the call is for.";
+            attribute predicateExpression = "isDefinition == 'true' or (downstream(callsVersion)->notEmpty() and downstream(callsVersion)->forAll(conformsTo(SOUPVersion)) and upstream(performs)->exists(conformsTo(ComponentFunction) and downstream(allocatedTo)->exists(conformsTo(SOUPSoftwareModule))))";
+            constraint { true }
+        }
 
         // Judged on a released or approved record only, as CR-ONT-088 is: a draft release is allowed to be unfinished.
         constraint def ReleaseContainsSoupRule :> MemoConsistencyRule {
@@ -2239,7 +2669,7 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
             attribute predicateExpression = "not(attributes.status == 'ElementStatusKind::approved' or attributes.status == 'ElementStatusKind::released') or downstream(releaseOf)->forAll(upstream(inDesignHistoryOf)->forAll(upstream(releaseOf)->exists(upstream(contains)->exists(id == subject.id))))";
             constraint { true }
         }
-        #EnforcesClause dependency from ReleaseContainsDocumentsRule to cfr21Part820::cfr820_30::cfr820_30j;
+        #EnforcesClause dependency from ReleaseContainsDocumentsRule to iso13485::iso13485Clause7::iso13485Clause7_3::iso13485Clause7_3_10;
 
         constraint def UnitDecompositionRule :> MemoConsistencyRule {
             @MemoIdentity { :>> providedId = "CR-MED-018"; }

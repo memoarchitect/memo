@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 309" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">The sample defines a message schema and a node. It declares no communication path yet.</title>
+<rect width="800" height="309" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">A message definition and a node</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">observation_ros</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="80" width="362" height="171" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="45" y="115" font-size="20" fill="#123451" font-weight="700" text-anchor="start">ObservationMessage</text>
+<text x="45" y="142" font-size="17" fill="#506a80" font-weight="400" text-anchor="start">RosMessage</text>
+<path d="M45 156h324" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="45" y="189" font-size="17" fill="#203d56" font-weight="400" text-anchor="start">example_msgs/msg/Observation</text>
+<text x="45" y="219" font-size="17" fill="#203d56" font-weight="400" text-anchor="start">observation-v1</text>
+<rect x="412" y="80" width="362" height="171" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="431" y="115" font-size="20" fill="#123451" font-weight="700" text-anchor="start">observationNode</text>
+<text x="431" y="142" font-size="17" fill="#506a80" font-weight="400" text-anchor="start">RosNode · SoftwareThread</text>
+<path d="M431 156h324" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="431" y="189" font-size="17" fill="#203d56" font-weight="400" text-anchor="start">/observations</text>
+<text x="431" y="219" font-size="17" fill="#203d56" font-weight="400" text-anchor="start">Single-threaded executor</text>
+<text x="400" y="285" font-size="17" fill="#506a80" font-weight="400" text-anchor="middle">No port or topic connects the two declarations yet.</text>
+</svg>

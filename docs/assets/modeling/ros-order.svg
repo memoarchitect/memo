@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 458" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">All three flows reuse driveRobot.estimate. The path flow then smooths and plans. The charge flow then checks the battery.</title>
+<defs>
+<marker id="a123451" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#123451"/></marker>
+<marker id="a087563" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087563"/></marker>
+<marker id="a205ba7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#205ba7"/></marker>
+</defs>
+<rect width="800" height="458" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">Execution order in each functional flow</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">FunctionalFlow</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="26" y="129" font-size="18" fill="#205ba7" font-weight="700" text-anchor="start">followPath</text>
+<rect x="200" y="96" width="157" height="54" rx="27" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="278" y="130" font-size="18" fill="#123451" font-weight="600" text-anchor="middle">estimate</text>
+<rect x="405" y="96" width="157" height="54" rx="27" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="483" y="130" font-size="18" fill="#205ba7" font-weight="600" text-anchor="middle">smooth</text>
+<path d="M357 123h45" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<rect x="610" y="96" width="157" height="54" rx="27" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="688" y="130" font-size="18" fill="#205ba7" font-weight="600" text-anchor="middle">plan</text>
+<path d="M562 123h45" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<text x="26" y="247" font-size="18" fill="#087563" font-weight="700" text-anchor="start">watchCharge</text>
+<rect x="200" y="214" width="157" height="54" rx="27" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="278" y="248" font-size="18" fill="#123451" font-weight="600" text-anchor="middle">estimate</text>
+<rect x="405" y="214" width="157" height="54" rx="27" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="483" y="248" font-size="18" fill="#087563" font-weight="600" text-anchor="middle">watch</text>
+<path d="M357 241h45" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a087563)"/>
+<text x="26" y="365" font-size="18" fill="#123451" font-weight="700" text-anchor="start">recordSnapshot</text>
+<rect x="200" y="332" width="157" height="54" rx="27" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="278" y="366" font-size="18" fill="#123451" font-weight="600" text-anchor="middle">estimate</text>
+<rect x="405" y="332" width="157" height="54" rx="27" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="483" y="366" font-size="18" fill="#123451" font-weight="600" text-anchor="middle">logState</text>
+<path d="M357 359h45" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<path d="M278 150V214M278 268V332" stroke="#506a80" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<text x="292" y="187" font-size="15" fill="#506a80" font-weight="400" text-anchor="start">Same function in all three flows</text>
+<path d="M26 181H171M26 300H171" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<text x="26" y="429" font-size="17" fill="#203d56" font-weight="400" text-anchor="start">Each arrow means “then”. The flows specify no order between watch, plan and logState.</text>
+</svg>

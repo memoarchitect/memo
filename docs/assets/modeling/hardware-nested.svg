@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 368" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">Inside service, tx sends SerialFrame items and rx receives them. Both are nested ports of type SerialLine.</title>
+<defs>
+<marker id="a087563" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087563"/></marker>
+<marker id="a205ba7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#205ba7"/></marker>
+</defs>
+<rect width="800" height="368" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">One connector contains two nested ports</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">controller.service</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="79" width="525" height="264" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="47" y="115" font-size="19" fill="#123451" font-weight="700" text-anchor="start">controller</text>
+<rect x="134" y="132" width="418" height="190" rx="8" fill="#fff" stroke="#205ba7" stroke-width="1.4"/>
+<text x="153" y="162" font-size="19" fill="#205ba7" font-weight="700" text-anchor="start">service : ServicePort</text>
+<rect x="157" y="180" width="408" height="54" rx="8" fill="#eaf2fc" stroke="#205ba7" stroke-width="1.4"/>
+<text x="174" y="213" font-size="17" fill="#205ba7" font-weight="700" text-anchor="start">out port tx : SerialLine</text>
+<text x="549" y="213" font-size="16" fill="#205ba7" font-weight="400" text-anchor="end">payload : SerialFrame</text>
+<path d="M565 207H767" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<text x="668" y="194" font-size="16" fill="#205ba7" font-weight="600" text-anchor="middle">Sends a frame</text>
+<rect x="157" y="253" width="408" height="54" rx="8" fill="#e4f6f1" stroke="#087563" stroke-width="1.4"/>
+<text x="174" y="286" font-size="17" fill="#087563" font-weight="700" text-anchor="start">in port rx : SerialLine</text>
+<text x="549" y="286" font-size="16" fill="#087563" font-weight="400" text-anchor="end">payload : SerialFrame</text>
+<path d="M767 280H568" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a087563)"/>
+<text x="668" y="267" font-size="16" fill="#087563" font-weight="600" text-anchor="middle">Receives a frame</text>
+</svg>

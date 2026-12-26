@@ -138,6 +138,15 @@ export function apiDefinitionFacts(api: ApiModel, definition: ApiElement): { att
     return { attributes: builder.attributesOf(definition), doc: builder.docOf(definition) };
 }
 
+/** The elements a value names, each as its path of features: one for a reference or a chain, several for a sequence. */
+function valueSteps(api: ApiModel, value: ApiValue | undefined): ApiElement[][] {
+    if (!value) return [];
+    if (value.kind === 'reference') return [[api.resolve(value.qualifiedName)].filter(Boolean) as ApiElement[]];
+    if (value.kind === 'chain') return [value.steps.map(q => api.resolve(q)).filter(Boolean) as ApiElement[]];
+    if (value.kind === 'sequence') return value.items.flatMap(item => valueSteps(api, item));
+    return [];
+}
+
 class ElementBuilder {
     readonly elements = new ElementIndex();
     readonly relationships: MemoRelationship[] = [];
@@ -298,10 +307,8 @@ class ElementBuilder {
             construct, layer: resolved?.layer || 'unknown', file: this.file(def), package: packageName || undefined,
             attributes, doc: this.doc(def), isDefinition: true, owner: ownerId,
         }, def);
-        if (['part', 'port', 'interface', 'connection'].includes(construct)) {
-            this.ports(def, packageName, id);
-            this.nestedParts(def, packageName, id);
-        }
+        if (['part', 'port', 'interface', 'connection'].includes(construct)) this.ports(def, packageName, id);
+        if (['part', 'port', 'interface', 'connection', 'use case'].includes(construct)) this.nestedParts(def, packageName, id);
         if (construct === 'part') this.nestedStates(def, packageName, id);
     }
 
@@ -347,7 +354,7 @@ class ElementBuilder {
         const shortName = this.api.name(usage['@id'])!;
         const id = qualifiedId(shortName, packageName, ownerId);
         const typeName = this.typeName(usage);
-        const resolved = typeName ? this.resolveKind(typeName) : undefined;
+        const resolved = typeName ? this.resolveKind(this.libraryKindOf(usage) ?? typeName) : undefined;
         const attributes = this.attributes(usage);
         if (typeName) attributes.usageType = typeName;
         // Read from the handoff's own flag: SysIDE also sets `isAbstract` on a variation and OpenSysML does not.
@@ -364,12 +371,15 @@ class ElementBuilder {
             || (construct === 'part' && usage['@type'] === 'PartUsage' && usage.isComposite !== true && !variant))) attributes.isReference = 'true';
         if (construct === 'view') Object.assign(attributes, this.exposes(usage));
         Object.assign(attributes, this.viewMetadata(usage));
+        if (construct === 'view') Object.assign(attributes, this.reusedViews(usage));
 
         const element: MemoElement = {
             id, shortName, name: displayNameOf(attributes, shortName),
             kind: resolved?.kind ?? 'Unknown', construct, layer: resolved?.layer || 'unknown',
             file: this.file(usage), package: packageName || undefined, attributes, doc: this.doc(usage), owner: ownerId,
         };
+        const bounds = multiplicityOf(this.api, usage);
+        if (bounds) element.multiplicity = bounds.lower === bounds.upper ? `${bounds.lower}` : `${bounds.lower}..${bounds.upper ?? '*'}`;
         if (construct === 'port') {
             const directed = this.directedFeatures(usage);
             const directions = new Set(directed.map(f => f.direction));
@@ -385,7 +395,9 @@ class ElementBuilder {
         if (construct === 'port') this.ports(usage, packageName, id);
         // A view contains the typed parts it declares too: a matrix's named groups are `part g : MemoMatrixGroup`
         // members of the view (ViewBodyItem takes any DefinitionBodyItem, SysML-textual-bnf.kebnf:1618-1622).
-        if (construct === 'part' || construct === 'item' || construct === 'view') this.nestedParts(usage, packageName, id);
+        // A use case contains the parts it declares in the same way, such as the endpoints it is judged by.
+        if (construct === 'part' || construct === 'item' || construct === 'view' || construct === 'use case') this.nestedParts(usage, packageName, id);
+        if (construct === 'view') this.nestedViews(usage, packageName, id);
         if (construct === 'part') this.ports(usage, packageName, id);
         for (const member of this.api.ownedMembers(usage['@id'])) {
             if (member['@type'] === 'TransitionUsage') this.transition(member, packageName, id);
@@ -414,12 +426,15 @@ class ElementBuilder {
     }
 
     /**
-     * The states a part declares. A state is a behaviour of its part, and what it performs is what is
-     * available in that mode, so it has to be an element for `do fnX;` to say which state does.
+     * The states a part declares. A state is a behaviour of its part, and it has to be an element for
+     * `do fnX;` to say which state runs the function.
      */
     private nestedStates(owner: ApiElement, packageName: string, ownerId: string): void {
         for (const member of this.api.ownedMembers(owner['@id'])) {
-            if (member['@type'] === 'StateUsage' && this.api.name(member['@id'])) this.usage(member, 'state', packageName, ownerId);
+            // `exhibit state modes : StateMachine {…}` declares the state here; `exhibit modes;` names one declared elsewhere.
+            const declares = member['@type'] === 'StateUsage' ? this.api.name(member['@id'])
+                : member['@type'] === 'ExhibitStateUsage' && this.api.declaredName(member['@id']);
+            if (declares) this.usage(member, 'state', packageName, ownerId);
         }
     }
 
@@ -440,7 +455,7 @@ class ElementBuilder {
         let kind = behaviorKind === 'function' ? 'FunctionUsage' : 'ActionUsage';
         let layer = resolveLayerFromPath(this.file(usage));
         if (typeName) {
-            const resolved = this.resolveKind(typeName);
+            const resolved = this.resolveKind(this.libraryKindOf(usage) ?? typeName);
             if (resolved.layer && resolved.layer !== 'unknown') { kind = resolved.kind!; layer = resolved.layer; }
         }
         const subsetted = this.api.subsetted(usage['@id'])[0];
@@ -505,7 +520,6 @@ class ElementBuilder {
 
     private transition(transition: ApiElement, packageName: string, ownerId: string | undefined): void {
         const shortName = this.api.name(transition['@id']);
-        if (!shortName) return; // an anonymous transition is a control statement, not an element
         // The source is the transition's first member (`FeatureChainMember`,
         // SysML-textual-bnf.kebnf:1283): a Membership naming the state, or an
         // owned chain feature for `first a.b`. The target is the end of the
@@ -533,13 +547,27 @@ class ElementBuilder {
             : undefined;
         if (source) attributes.sourceState = source;
         if (target) attributes.targetState = target;
+        if (!shortName && !(source && target)) {
+            this.diagnostics.push(`a transition without a name in '${ownerId ?? packageName}' does not say which two states it joins`);
+            return;
+        }
         const typeName = this.typeName(transition);
         const resolved = typeName ? this.resolveKind(typeName) : undefined;
+        // `transition first a then b;` has no name to be found by, so its id comes from the states it joins, and a
+        // second one between the same two is told apart by its order.
+        const id = qualifiedId(shortName ?? this.unnamedTransition(source, target, qualifiedId('', packageName, ownerId)), packageName, ownerId);
         this.define({
-            id: qualifiedId(shortName, packageName, ownerId), shortName, name: attributes.name || shortName,
+            id, ...(shortName ? { shortName } : {}), name: attributes.name || shortName || `${source} to ${target}`,
             kind: resolved?.kind ?? 'Unknown', construct: 'transition', layer: resolved?.layer || 'unknown',
             file: this.file(transition), package: packageName || undefined, attributes, doc: this.doc(transition), owner: ownerId,
         }, transition);
+    }
+
+    private unnamedTransition(source: string | undefined, target: string | undefined, owner: string): string {
+        for (let occurrence = 0; ; occurrence++) {
+            const name = `transition-${createHash('sha256').update(`${source}|${target}#${occurrence}`).digest('hex').slice(0, 12)}`;
+            if (!this.elements.has(`${owner}${name}`)) return name;
+        }
     }
 
     /** Port usages an owner declares, each an element owned by it. */
@@ -564,6 +592,9 @@ class ElementBuilder {
             if (!isPart && !isItem) continue;
             // A connection definition's `end part source : T` is an end, not a part it contains.
             if (member.isEnd === true) continue;
+            // An actor or a stakeholder is a role in the case, bound to somebody who is an element elsewhere.
+            const membership = (member.owningRelationship as { '@id': string } | undefined)?.['@id'];
+            if (membership && ['ActorMembership', 'StakeholderMembership'].includes(this.api.element(membership)?.['@type'] ?? '')) continue;
             if (!this.api.name(member['@id'])) continue;
             // An untyped part inside a part is containment like any other (`part u { port m : Pd; }`). Inside a view it
             // is metadata, flattened onto the view; an item needs a type to say what it is.
@@ -579,6 +610,27 @@ class ElementBuilder {
             if (this.api.redefined(member['@id']).length > 0) continue;
             if (this.isBinding(member) && this.elements.get(ownerId)?.layer === 'methodology') continue;
             this.usage(member, isPart ? 'part' : 'item', packageName, ownerId);
+        }
+    }
+
+    /** The views a view's body names from elsewhere: `ref view detail :> driveInside;` subsets the view it reuses. */
+    private reusedViews(view: ApiElement): Record<string, string> {
+        const names = this.api.ownedMembers(view['@id']).filter(member => member['@type'] === 'ViewUsage')
+            .flatMap(member => this.subsettedViews(member)).map(target => this.api.qualifiedName(target['@id']));
+        return names.length > 0 ? { subviews: [...new Set(names)].join(',') } : {};
+    }
+
+    private subsettedViews(view: ApiElement): ApiElement[] {
+        return this.api.subsetted(view['@id']).filter(target => target['@type'] === 'ViewUsage');
+    }
+
+    /** The views a view declares in its body, each a view of its own. One that only names another view is not. */
+    private nestedViews(owner: ApiElement, packageName: string, ownerId: string): void {
+        for (const member of this.api.ownedMembers(owner['@id'])) {
+            if (member['@type'] !== 'ViewUsage' || !this.api.name(member['@id'])) continue;
+            if (this.api.redefined(member['@id']).length > 0) continue;
+            if (this.subsettedViews(member).length > 0 && !this.exposes(member).expose) continue;
+            this.usage(member, 'view', packageName, ownerId);
         }
     }
 
@@ -943,6 +995,7 @@ class ElementBuilder {
         }
         for (const c of scoped(['AllocationUsage'], 'package')) this.allocation(c.node, c.packageName);
         this.nativeTraces(project);
+        this.statedByFeature(project);
         this.composition();
         this.settleAnonymousIds();
     }
@@ -1325,6 +1378,28 @@ class ElementBuilder {
         return chain.length ? chain : [performed];
     }
 
+    /** Whether a performance is a state's `entry`, `do` or `exit` action (StateSubactionMembership, SysML-textual-bnf.kebnf:1215-1225). */
+    private isStateAction(node: ApiElement): boolean {
+        const owner = this.api.owner(node['@id']);
+        return owner !== undefined && this.api.ownedRelationships(owner['@id']).some(r => r['@type'] === 'StateSubactionMembership'
+            && ((r.ownedRelatedElement as { '@id': string }[] | undefined) ?? []).some(member => member['@id'] === node['@id']));
+    }
+
+    /**
+     * `entry fnX;`, `do fnX;` and `exit fnX;`: the state says when the function runs, and performs nothing
+     * itself. `do action run :> fnX;` names the function it runs by subsetting it. An action the state
+     * declares for itself, with no type and no function named, invokes no function.
+     */
+    private invokedByState(node: ApiElement, owner: string | undefined, target: string | undefined,
+        endpointOf: (steps: ApiElement[], node: ApiElement) => string | undefined, file: string): void {
+        const subset = this.api.subsetted(node['@id'])[0];
+        const invoked = (subset ? endpointOf(this.performedSteps(this.steps(subset)), node) : undefined) ?? target;
+        const declaredHere = invoked !== undefined && invoked === this.api.qualifiedName(node['@id']);
+        if (!owner || !invoked || (declaredHere && !this.typeName(node))) return;
+        this.relationships.push({ id: this.nextId(), type: 'invokesFunction', sourceId: owner, sourceEnd: 'invokingBehavior',
+            targetId: invoked, targetEnd: 'invokedFunction', file });
+    }
+
     /** The MEMO elements declared immediately before and after a member of its owner. */
     private neighbours(node: ApiElement): [string | undefined, string | undefined] {
         const owner = this.api.owner(node['@id']);
@@ -1421,8 +1496,8 @@ class ElementBuilder {
         if (!source.id || !target.id) return;
         const sourceElement = this.elements.get(source.id);
         if (sourceElement) sourceElement.allocatedTo = target.id;
-        // A typed allocation keeps which allocation it is (`DeploysTo`,
-        // `BuildsInto`); an unknown or absent type is the base allocation.
+        // A typed allocation keeps which allocation it is (`DeployedOn`,
+        // `PackagedIn`, `RunsOn`); an unknown or absent type is the base allocation.
         const typeName = this.typeName(node);
         const typed = typeName ? pascalToCamelCase(typeName) : undefined;
         const registry = this.registries?.relationshipRegistry;
@@ -1452,6 +1527,41 @@ class ElementBuilder {
     }
 
     /**
+     * Relations a reference feature states (`statedBy` on the connection def): `ref :>> instruments =
+     * (catheter, sheath);` in a step is one `uses` edge to each. The ends are the ontology's, so a listed
+     * element that does not conform to the target end (a person listed for the cost) makes no edge.
+     */
+    private statedByFeature(project: ApiElement[]): void {
+        const relations = (this.registries?.relationshipRegistry?.entries() ?? []).filter(relation => relation.statedBy);
+        if (relations.length === 0) return;
+        const conforms = (feature: ApiElement, type: string | undefined, seen = new Set<string>()): boolean => {
+            if (!type) return true;
+            if (seen.has(feature['@id'])) return false;
+            seen.add(feature['@id']);
+            return specializesByName(this.api, feature, type)
+                || this.api.types(feature['@id']).some(t => this.api.name(t['@id']) === type || specializesByName(this.api, t, type))
+                || [...this.api.redefined(feature['@id']), ...this.api.subsetted(feature['@id'])].some(general => conforms(general, type, seen));
+        };
+        for (const node of project) {
+            const name = this.api.name(node['@id']);
+            const relation = name ? relations.find(candidate => candidate.statedBy === name) : undefined;
+            const [sourceEnd, targetEnd] = relation?.ends ?? [];
+            const owner = relation ? this.api.owner(node['@id']) : undefined;
+            const sourceId = owner ? this.nearestElement(node) : undefined;
+            if (!relation || !sourceEnd || !targetEnd || !owner || !sourceId || !conforms(owner, sourceEnd.type)) continue;
+            for (const steps of valueSteps(this.api, this.api.value(node['@id']))) {
+                const last = steps.at(-1);
+                if (!last || !conforms(last, targetEnd.type)) continue;
+                const targetId = this.endpoint(steps, { packageName: this.packageOf(node) }, { throughTypes: true }).id;
+                if (targetId) this.relationships.push({
+                    id: this.nextId(), type: relation.name, sourceId, sourceEnd: sourceEnd.name,
+                    targetId, targetEnd: targetEnd.name, file: this.file(node),
+                });
+            }
+        }
+    }
+
+    /**
      * The action a `perform` declares in place. `perform action n : T;` has no
      * reference subsetting (SysML-textual-bnf.kebnf:952-955, the second
      * alternative of PerformActionUsageDeclaration), so the usage is itself the
@@ -1476,13 +1586,7 @@ class ElementBuilder {
     /** `satisfy`, `verify`, `perform`, subjects, actors, dependencies, variants, constraints. */
     private nativeTraces(project: ApiElement[]): void {
         const endpointOf = (steps: ApiElement[], node: ApiElement) => this.endpoint(steps, { packageName: this.packageOf(node) }, { throughTypes: true }).id;
-        const valueSteps = (value: ApiValue | undefined): ApiElement[][] => {
-            if (!value) return [];
-            if (value.kind === 'reference') return [[this.api.resolve(value.qualifiedName)].filter(Boolean) as ApiElement[]];
-            if (value.kind === 'chain') return [value.steps.map(q => this.api.resolve(q)).filter(Boolean) as ApiElement[]];
-            if (value.kind === 'sequence') return value.items.flatMap(valueSteps);
-            return [];
-        };
+        const valuesOf = (value: ApiValue | undefined) => valueSteps(this.api, value);
         for (const node of project) {
             const type = node['@type'];
             const file = this.file(node);
@@ -1491,7 +1595,7 @@ class ElementBuilder {
                 const requirement = endpointOf(this.steps(this.api.referenced(node['@id'])[0] && this.api.related(node['@id'], ['ReferenceSubsetting'], 'referencedFeature')[0]), node);
                 const subject = this.api.ownedRelationships(node['@id']).find(r => r['@type'] === 'SubjectMembership');
                 const subjectFeature = subject ? this.api.element(((subject.ownedRelatedElement as { '@id': string }[] | undefined) ?? [])[0]?.['@id'] ?? '') : undefined;
-                const by = subjectFeature ? valueSteps(this.api.value(subjectFeature['@id']))[0] : undefined;
+                const by = subjectFeature ? valuesOf(this.api.value(subjectFeature['@id']))[0] : undefined;
                 const satisfying = by ? endpointOf(by, node) : undefined;
                 if (requirement && satisfying) this.native('satisfiedBy', requirement, satisfying, file, this.metadata(node), node);
             } else if (type === 'RequirementVerificationMembership') {
@@ -1508,8 +1612,13 @@ class ElementBuilder {
             } else if (type === 'PerformActionUsage' || type === 'IncludeUseCaseUsage' || type === 'ExhibitStateUsage') {
                 const referenced = this.api.related(node['@id'], ['ReferenceSubsetting'], 'referencedFeature')[0];
                 const owner = this.nearestElement(node);
-                const target = referenced ? endpointOf(this.steps(referenced), node)
+                // A name that a `perform` in reach also carries names that performance; what it performs is the target.
+                const target = referenced ? endpointOf(this.performedSteps(this.steps(referenced)), node)
                     : type === 'PerformActionUsage' ? this.performedHere(node, owner) : undefined;
+                if (type === 'PerformActionUsage' && this.isStateAction(node)) {
+                    this.invokedByState(node, owner, target, endpointOf, file);
+                    continue;
+                }
                 const edge = type === 'PerformActionUsage' ? 'performs' : type === 'IncludeUseCaseUsage' ? 'includesStep' : 'exhibitsMode';
                 if (owner && target) this.native(edge, owner, target, file);
                 // A named in-place performance may also subset a catalog action. Preserve both identities.
@@ -1533,13 +1642,20 @@ class ElementBuilder {
                 // And the step itself subsets it: a rule about a step reaches the function through this edge.
                 const step = this.api.qualifiedName(node['@id']);
                 if (step && target && this.elements.has(step)) this.native('subsets', step, target, file);
+            } else if (type === 'UseCaseUsage' && this.api.subsetted(node['@id']).length > 0) {
+                // `use case isolateVeins :> treatFibrillation;` is a kind of treatFibrillation.
+                const useCase = this.api.qualifiedName(node['@id']);
+                for (const feature of this.api.subsetted(node['@id'])) {
+                    const general = endpointOf(this.steps(feature), node);
+                    if (useCase && general && this.elements.has(useCase) && this.elements.get(general)?.construct === 'use case') this.native('specialization', useCase, general, file);
+                }
             } else if (type === 'SubjectMembership') {
                 const ownerNode = this.api.owner(node['@id']);
                 const ownerId = ownerNode ? this.api.qualifiedName(ownerNode['@id']) : undefined;
                 if (!ownerNode || !ownerId || !this.elements.has(ownerId)) continue; // a satisfy's subject, say
                 const subject = this.api.element(((node.ownedRelatedElement as { '@id': string }[] | undefined) ?? [])[0]?.['@id'] ?? '');
                 if (!subject) continue;
-                const bound = [...valueSteps(this.api.value(subject['@id'])),
+                const bound = [...valuesOf(this.api.value(subject['@id'])),
                     ...this.api.subsetted(subject['@id']).map(f => this.steps(f)),
                     ...this.api.related(subject['@id'], ['ReferenceSubsetting'], 'referencedFeature').map(f => this.steps(f))];
                 // A requirement and a use case are ABOUT their subject; a
@@ -1569,10 +1685,30 @@ class ElementBuilder {
                 }
             } else if (type === 'ActorMembership') {
                 const actor = this.api.element(((node.ownedRelatedElement as { '@id': string }[] | undefined) ?? [])[0]?.['@id'] ?? '');
-                const bound = actor ? valueSteps(this.api.value(actor['@id']))[0] : undefined;
+                const bound = actor ? valuesOf(this.api.value(actor['@id']))[0] : undefined;
                 const owner = this.nearestElement(node);
                 const source = bound ? endpointOf(bound, node) : undefined;
                 if (source && owner) this.native('participatesIn', source, owner, file);
+            } else if (type === 'ReferenceUsage' || type === 'Feature') {
+                // `TestRun.testedItem` and `TestRun.testedConfiguration` are `ref` features pointing
+                // to the tested elements and ReleaseRecords; emit native trace edges so SOUP/test
+                // reports can follow them directly.
+                const refName = this.api.name(node['@id']);
+                if (refName === 'testedItem' || refName === 'testedConfiguration') {
+                    const owner = this.nearestElement(node);
+                    for (const steps of valuesOf(this.api.value(node['@id']))) {
+                        const target = endpointOf(steps, node);
+                        if (owner && target) this.relationships.push({
+                            id: this.nextId(),
+                            type: refName,
+                            sourceId: owner,
+                            sourceEnd: 'testRun',
+                            targetId: target,
+                            targetEnd: refName,
+                            file,
+                        });
+                    }
+                }
             } else if (type === 'Dependency') {
                 const refinement = this.api.ownedRelationships(node['@id'])
                     .filter(r => r['@type'] === 'Annotation')
@@ -1642,12 +1778,12 @@ class ElementBuilder {
         return undefined;
     }
 
-    /** `composes` edges from native nesting: parts, items and states by owner, a `ref` usage excepted; actions by
+    /** `composes` edges from native nesting: parts, items and states by owner, a use case included and a `ref` usage excepted; actions by
      *  parent action, or by the part whose own body declares them. */
     private composition(): void {
-        const containing = new Set(['part', 'item', 'state']);
+        const contained = new Set(['part', 'item', 'state']), containing = new Set([...contained, 'use case']);
         for (const element of this.elements.values()) {
-            if (!containing.has(element.construct) || !element.owner) continue;
+            if (!contained.has(element.construct) || !element.owner) continue;
             // A reference names something held elsewhere: its owner does not contain it.
             if (element.attributes.isReference === 'true') continue;
             const parent = this.elements.get(element.owner);
@@ -1771,6 +1907,26 @@ class ElementBuilder {
         return undefined;
     }
 
+    /**
+     * The ontology kind of a usage typed by a definition of a library that is no part of the ontology (an anatomy
+     * generated from FMA): the nearest kind that definition specializes, as for a definition of the project's own.
+     */
+    private libraryKindOf(usage: ApiElement): string | undefined {
+        const registry = this.registries?.kindRegistry;
+        const type = this.api.types(usage['@id'])[0];
+        const name = type ? this.api.name(type['@id']) : undefined;
+        if (!registry || !type || !name || registry.getKind(name) || this.api.source(type['@id'])?.role !== 'library') return undefined;
+        const seen = new Set<string>();
+        for (let level = [type]; level.length > 0; level = level.flatMap(at => this.api.superclassifiers(at['@id']))) {
+            for (const at of level) {
+                const kind = this.api.name(at['@id']);
+                if (kind && registry.getKind(kind)) return kind;
+            }
+            level = level.filter(at => !seen.has(at['@id']) && seen.add(at['@id']));
+        }
+        return undefined;
+    }
+
     /** A usage typed by a local definition takes the ontology kind that definition resolved to. */
     private inheritKindsFromLocalDefinitions(): void {
         const registry = this.registries?.kindRegistry;
@@ -1785,7 +1941,9 @@ class ElementBuilder {
             let progressed = false;
             for (const element of this.elements.values()) {
                 if (!element.kind || registry.getKind(element.kind)) continue;
-                const def = byName.get(lastSegment(element.kind));
+                // An action has its metaclass for a kind until its type, or what it specializes, gives it one.
+                const above = element.kind === 'ActionUsage' ? element.typedBy : element.kind === 'ActionDefinition' ? element.specializes?.[0] : undefined;
+                const def = above ? this.elements.get(above) : byName.get(lastSegment(element.kind));
                 // Only a MEMO kind is passed down. A definition that specializes none is a
                 // `RequirementDefinition` or a `PartDefinition`, which says what the definition is,
                 // not what its usage is; the usage keeps the name of the type it is typed by.

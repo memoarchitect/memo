@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 405" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">Both processes run in alarmContainer. The container references alarmImage and runs on containerEngine.</title>
+<defs>
+<marker id="a123451" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#123451"/></marker>
+<marker id="a087563" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087563"/></marker>
+</defs>
+<rect width="800" height="405" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">Running the alarm software</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">Container</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="82" width="488" height="170" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="48" y="116" font-size="20" fill="#123451" font-weight="700" text-anchor="start">alarmContainer</text>
+<rect x="46" y="137" width="207" height="89" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="149.5" y="178.5" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">acquisition</text>
+<text x="149.5" y="201.5" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">Process</text>
+<rect x="273" y="137" width="221" height="89" rx="8" fill="#eaf2fc" stroke="none" stroke-width="1.4"/>
+<text x="383.5" y="178.5" font-size="19" fill="#205ba7" font-weight="700" text-anchor="middle">alarmManager</text>
+<text x="383.5" y="201.5" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">Process</text>
+<rect x="608" y="119" width="166" height="96" rx="8" fill="#e4f6f1" stroke="none" stroke-width="1.4"/>
+<text x="691" y="164" font-size="19" fill="#087563" font-weight="700" text-anchor="middle">alarmImage</text>
+<text x="691" y="187" font-size="16" fill="#087563" font-weight="400" text-anchor="middle">1.0.0</text>
+<path d="M514 167H605" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="4 4" marker-end="url(#a087563)"/>
+<text x="560" y="152" font-size="16" fill="#087563" font-weight="600" text-anchor="middle">image</text>
+<path d="M270 252V310" stroke="#123451" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a123451)"/>
+<text x="282" y="285" font-size="16" fill="#203d56" font-weight="400" text-anchor="start">RunsOn</text>
+<rect x="26" y="313" width="488" height="70" rx="8" fill="#f3f6f9" stroke="none" stroke-width="1.4"/>
+<text x="270" y="345" font-size="19" fill="#123451" font-weight="700" text-anchor="middle">containerEngine</text>
+<text x="270" y="368" font-size="16" fill="#123451" font-weight="400" text-anchor="middle">containerd</text>
+</svg>

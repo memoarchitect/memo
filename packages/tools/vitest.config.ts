@@ -1,5 +1,5 @@
 import { mkdtempSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { availableParallelism, tmpdir, totalmem } from 'node:os';
 import { join } from 'node:path';
 import { defineConfig } from 'vitest/config';
 import { RECOMMENDED_COMPILER } from './src/toolchain/providers/recommended.js';
@@ -8,11 +8,12 @@ const compiler = process.env.MEMO_TEST_COMPILER ?? process.env.MEMO_TOOLCHAIN_CO
 
 export default defineConfig({
     test: {
+        // Each worker is given 3 GB for a test and the compiler it starts: more workers than memory holds make tests time out.
+        // `--maxWorkers` or VITEST_MAX_WORKERS chooses another number.
+        maxWorkers: Math.max(1, Math.min(availableParallelism() - 1, Math.floor(totalmem() / 2 ** 30 / 3))),
         include: ['src/**/*.{test,spec}.{ts,tsx}'],
         exclude: [
             'lib/**', 'node_modules/**',
-            // Shared tests can use OpenSysML, but its dedicated suites stay disabled.
-            '**/opensysml-*.test.ts',
             ...(compiler === 'syside' ? [] : ['**/syside-*.test.ts', '**/stage1-cache.test.ts']),
         ],
         globalSetup: ['./vitest.global-setup.ts'],

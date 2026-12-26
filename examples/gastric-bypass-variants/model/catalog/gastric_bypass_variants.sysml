@@ -59,43 +59,60 @@ package memo_examples_gastric_bypass_variants {
     }
 
     // ── Tier 1: the clinical workflow ───────────────────────────
-    use case ucRouxEnY : ClinicalUseCase {
-        attribute :>> useCaseKind = UseCaseKind::care;
-        @MemoIdentity { :>> label = "Perform Roux-en-Y gastric bypass"; }
-        attribute :>> goalStatement = "Create the gastric pouch and its anastomosis and confirm that it does not leak, whatever the platform.";
-        subject :>> supportingSystem = surgicalTeam;
+    // The procedure is the use case. It says what the team sets out to do, what is treated, on which
+    // anatomy, and how the team knows it is done. The workflow says how.
+    part severeObesity : ClinicalIndication {
+        @MemoIdentity { :>> label = "Severe obesity"; }
     }
-    part wfRouxEnY : ClinicalProcedureWorkflow {
+    use case rouxEnYGastricBypass : ClinicalProcedure {
+        attribute :>> useCaseKind = UseCaseKind::care;
+        @MemoIdentity { :>> label = "Roux-en-Y gastric bypass"; }
+        attribute :>> useCaseStatement = "Create the gastric pouch and its anastomosis and confirm that it does not leak, whatever the platform.";
+        subject :>> supportingSystem = surgicalTeam;
+        ref :>> indications = severeObesity;
+        ref :>> targetAnatomy = (stomach, jejunum);
+        ref :>> workflow = wfRouxEnY;
+        part leakTight : ClinicalEndpoint :> endpoints {
+            @MemoIdentity { :>> label = "Leak-tight anastomosis"; }
+            attribute :>> criterion = "no leak on the leak test";
+        }
+    }
+    part wfRouxEnY : ClinicalWorkflow {
         @MemoIdentity { :>> label = "Clinical workflow: Roux-en-Y gastric bypass"; }
-        action scNominal : OperativeScenario {
+        attribute :>> preCondition = "patient prepared; time-out complete";
+        attribute :>> postCondition = "pouch and anastomosis created and leak-tested";
+        action scNominal : ClinicalScenario {
             @MemoIdentity { :>> label = "Nominal path"; }
-            attribute :>> postCondition = "pouch and anastomosis created and leak-tested";
-            attribute :>> preCondition = "patient prepared; time-out complete";
-            action establishAccess : EstablishPneumoperitoneumAndAccess {
+            action establishAccess : ClinicalStep {
                 @MemoIdentity { :>> label = "Establish access"; }
+                ref :>> targets = stomach;
             }
-            action createPouch : CreateGastricPouch {
+            action createPouch : ClinicalStep {
                 @MemoIdentity { :>> label = "Create pouch"; }
+                ref :>> targets = stomach;
             }
-            action createGastrojejunostomy : CreateGastrojejunostomy {
+            action createGastrojejunostomy : ClinicalStep {
                 @MemoIdentity { :>> label = "Gastrojejunostomy"; }
+                ref :>> targets = jejunum;
             }
-            action performLeakTest : PerformLeakTest {
+            action performLeakTest : ClinicalStep {
                 @MemoIdentity { :>> label = "Leak test"; }
+                ref :>> targets = stomach;
             }
             first establishAccess then createPouch;
             first createPouch then createGastrojejunostomy;
             first createGastrojejunostomy then performLeakTest;
         }
-        action scConversion : OperativeScenario {
+        action scConversion : ClinicalScenario {
             attribute :>> scenarioKind = ScenarioKind::alternate;
             @MemoIdentity { :>> label = "Conversion to open"; }
-            action convertToOpen : ConvertToOpenSurgery {
+            action convertToOpen : ClinicalStep {
                 @MemoIdentity { :>> label = "Convert to open"; }
+                ref :>> targets = stomach;
             }
         }
     }
-    connection : RealizesUseCase connect wfRouxEnY to ucRouxEnY;
+    connection : ClinicalChecksEndpoint connect wfRouxEnY.scNominal.performLeakTest to rouxEnYGastricBypass.leakTight;
 
     // ── Staff and functions ──────────────────────────────────────
     // Illustrative rates, authored for this example.
@@ -136,7 +153,6 @@ package memo_examples_gastric_bypass_variants {
 
     // ── The platforms: variants of one variation ─────────────────
     abstract part def SurgicalPlatform specializes System, MemoResource;
-    part def Stapler specializes WorkflowResource;
     variation part platform : SurgicalPlatform {
         @MemoIdentity { :>> label = "Surgical platform"; }
         variant part laparoscopicTower {
@@ -178,16 +194,16 @@ package memo_examples_gastric_bypass_variants {
     }
     part wfRouxEnYLap : OperationalWorkflow {
         @MemoIdentity { :>> label = "System workflow: Roux-en-Y gastric bypass (laparoscopic)"; }
+        attribute :>> preCondition = "patient prepared; time-out complete";
+        attribute :>> postCondition = "pouch and anastomosis created and leak-tested";
         attribute :>> perProcedureCost = 450 [EUR];
-        part staplerLap : Stapler {
+        part staplerLap : ClinicalStapler {
             @MemoIdentity { :>> label = "Stapler (laparoscopic)"; }
             attribute :>> resourceKind = ResourceKind::consumable;
             attribute :>> unitCost = 180 [EUR];
         }
         action scLapNominal : OperativeScenario {
             @MemoIdentity { :>> label = "Nominal path (laparoscopic)"; }
-            attribute :>> postCondition = "pouch and anastomosis created and leak-tested";
-            attribute :>> preCondition = "patient prepared; time-out complete";
             action establishAccess : EstablishPneumoperitoneumAndAccess {
                 @MemoIdentity { :>> label = "Establish access"; }
                 attribute :>> expectedDuration = 20 [min];
@@ -243,16 +259,16 @@ package memo_examples_gastric_bypass_variants {
     }
     part wfRouxEnYOur : OperationalWorkflow {
         @MemoIdentity { :>> label = "System workflow: Roux-en-Y gastric bypass (our robot)"; }
+        attribute :>> preCondition = "patient prepared; time-out complete";
+        attribute :>> postCondition = "pouch and anastomosis created and leak-tested";
         attribute :>> perProcedureCost = 900 [EUR];
-        part staplerOur : Stapler {
+        part staplerOur : ClinicalStapler {
             @MemoIdentity { :>> label = "Stapler (our robot)"; }
             attribute :>> resourceKind = ResourceKind::consumable;
             attribute :>> unitCost = 310 [EUR];
         }
         action scOurNominal : OperativeScenario {
             @MemoIdentity { :>> label = "Nominal path (our robot)"; }
-            attribute :>> postCondition = "pouch and anastomosis created and leak-tested";
-            attribute :>> preCondition = "patient prepared; time-out complete";
             action establishAccess : EstablishPneumoperitoneumAndAccess {
                 @MemoIdentity { :>> label = "Establish access"; }
                 attribute :>> expectedDuration = 30 [min];
@@ -313,16 +329,16 @@ package memo_examples_gastric_bypass_variants {
     }
     part wfRouxEnYCmp : OperationalWorkflow {
         @MemoIdentity { :>> label = "System workflow: Roux-en-Y gastric bypass (competitor robot)"; }
+        attribute :>> preCondition = "patient prepared; time-out complete";
+        attribute :>> postCondition = "pouch and anastomosis created and leak-tested";
         attribute :>> perProcedureCost = 1100 [EUR];
-        part staplerCmp : Stapler {
+        part staplerCmp : ClinicalStapler {
             @MemoIdentity { :>> label = "Stapler (competitor robot)"; }
             attribute :>> resourceKind = ResourceKind::consumable;
             attribute :>> unitCost = 340 [EUR];
         }
         action scCmpNominal : OperativeScenario {
             @MemoIdentity { :>> label = "Nominal path (competitor robot)"; }
-            attribute :>> postCondition = "pouch and anastomosis created and leak-tested";
-            attribute :>> preCondition = "patient prepared; time-out complete";
             action establishAccess : EstablishPneumoperitoneumAndAccess {
                 @MemoIdentity { :>> label = "Establish access"; }
                 attribute :>> expectedDuration = 35 [min];

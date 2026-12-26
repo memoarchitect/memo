@@ -62,7 +62,7 @@ part def UseError specializes MemoPart
 
 ## CommitsUseError
 
-Typed relationship from `OperativeAction` to `UseError`.
+Typed relationship from `ScenarioStep` to `UseError`.
 
 
 
@@ -83,12 +83,12 @@ connection def CommitsUseError :> MemoRelationship
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `isTrace` | attribute | `Boolean` | `1` | `true` | [`CommitsUseError`](memo_human_factors.md#commitsuseerror) |
-| `task` | end | [`OperativeAction`](../../architecture/operational/activities/memo_activities.md#operativeaction) | `1` | — | [`CommitsUseError`](memo_human_factors.md#commitsuseerror) |
+| `task` | end | [`ScenarioStep`](../../architecture/operational/activities/memo_activities.md#scenariostep) | `1` | — | [`CommitsUseError`](memo_human_factors.md#commitsuseerror) |
 | `useError` | end | [`UseError`](memo_human_factors.md#useerror) | `1` | — | [`CommitsUseError`](memo_human_factors.md#commitsuseerror) |
 
 ### Inherited MEMO features
 
-??? info "Show 7 inherited features"
+??? info "Show 8 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -99,6 +99,7 @@ connection def CommitsUseError :> MemoRelationship
     | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -126,7 +127,7 @@ metadata def <commitsUseError> CommitsUseErrorMetadata :> SemanticMetadata
 
 ## EvaluatesTask
 
-Typed relationship from `MemoEvidence` to `OperativeAction`.
+Typed relationship from `MemoEvidence` to `ScenarioStep`.
 
 
 
@@ -148,11 +149,11 @@ connection def EvaluatesTask :> MemoRelationship
 | --- | --- | --- | --- | --- | --- |
 | `isTrace` | attribute | `Boolean` | `1` | `true` | [`EvaluatesTask`](memo_human_factors.md#evaluatestask) |
 | `evaluation` | end | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) | `1` | — | [`EvaluatesTask`](memo_human_factors.md#evaluatestask) |
-| `task` | end | [`OperativeAction`](../../architecture/operational/activities/memo_activities.md#operativeaction) | `1` | — | [`EvaluatesTask`](memo_human_factors.md#evaluatestask) |
+| `task` | end | [`ScenarioStep`](../../architecture/operational/activities/memo_activities.md#scenariostep) | `1` | — | [`EvaluatesTask`](memo_human_factors.md#evaluatestask) |
 
 ### Inherited MEMO features
 
-??? info "Show 7 inherited features"
+??? info "Show 8 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -163,6 +164,7 @@ connection def EvaluatesTask :> MemoRelationship
     | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -216,7 +218,7 @@ connection def TestedByUsability :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 7 inherited features"
+??? info "Show 8 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -227,6 +229,7 @@ connection def TestedByUsability :> MemoRelationship
     | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -298,7 +301,7 @@ Public namespace: `memo::assurance::human_factors`. Declared packages: `memo_ass
         connection def CommitsUseError :> MemoRelationship {
             @MemoIdentity { :>> label = "Commits use error"; }
             attribute :>> isTrace = true;
-            end task : OperativeAction :>> source;
+            end task : ScenarioStep :>> source;
             end useError : UseError :>> target;
         }
         abstract connection commitsUseErrorLinks : CommitsUseError[*];
@@ -311,7 +314,7 @@ Public namespace: `memo::assurance::human_factors`. Declared packages: `memo_ass
             @MemoIdentity { :>> label = "Evaluates task"; }
             attribute :>> isTrace = true;
             end evaluation : MemoEvidence :>> source;
-            end task : OperativeAction :>> target;
+            end task : ScenarioStep :>> target;
         }
         abstract connection evaluatesTaskLinks : EvaluatesTask[*];
         metadata def <evaluatesTask> EvaluatesTaskMetadata :> SemanticMetadata {

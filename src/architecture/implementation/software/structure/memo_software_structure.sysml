@@ -35,6 +35,14 @@ package memo_architecture_implementation_software_structure {
 
     part def SoftwareSystem specializes SoftwareElement {
         @MemoIdentity { :>> label = "Software system"; }
+        part subsystem : SoftwareSubsystem[0..*];
+        part element : SoftwareElement[0..*];
+    }
+
+    part def SoftwareSubsystem specializes SoftwareElement {
+        @MemoIdentity { :>> label = "Software subsystem"; }
+        part subsystem : SoftwareSubsystem[0..*];
+        part element : SoftwareElement[0..*];
     }
 
     // Module-view element (design responsibility). Runtime properties
@@ -104,8 +112,10 @@ package memo_architecture_implementation_software_structure {
         @MemoIdentity { :>> label = "Data item"; }
         attribute schemaIdentifier : String;
         attribute schemaVersion : String;
-        attribute :>> encoding : String;
-        attribute :>> timestampRequired : Boolean;
+        attribute semantics : String;
+        attribute unit : String;
+        attribute encoding : String;
+        attribute timestampRequired : Boolean;
     }
 
     // Which field of one DataItem holds which part of another: how data is
@@ -201,6 +211,25 @@ package memo_architecture_implementation_software_structure {
         attribute packageUrl : String;
     }
 
+    // One call our software makes to the API of a SOUP item. Its label is the
+    // call as the supplier names it.
+    //
+    // What the SOUP item does for our software is a SOUP function: a
+    // `ComponentFunction` allocated to the item, worded as our need. The
+    // function `perform`s the calls that carry it out, and requirements and
+    // failure modes stay on the function, so replacing a call does not touch
+    // them. An API belongs to a version, so the call names each `SOUPVersion` it
+    // was checked against. The item follows from the version, so a call is not
+    // allocated.
+    //
+    //   action sortReadings : ComponentFunction { perform apiSort; }
+    //   allocate sortReadings to numericsLibrary;
+    //   action apiSort : APICall { @MemoIdentity { :>> label = "numerics.sort"; } }
+    //   #CallsVersion dependency from apiSort to numericsLibrary_2_1;
+    action def APICall specializes MemoAction {
+        @MemoIdentity { :>> label = "API call"; }
+    }
+
     enum def SbomFormatKind {
         enum spdx;
         enum cycloneDx;
@@ -219,6 +248,9 @@ package memo_architecture_implementation_software_structure {
         attribute licenseExpression : String;
         attribute checksum : String;
         attribute packageUrl : String;
+        // The Common Platform Enumeration name, which vulnerability databases
+        // are searched by.
+        attribute cpe : String[0..1];
         attribute bomReference : String;
         ref inventoriedElement : SoftwareElement[0..1];
     }

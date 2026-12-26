@@ -6,7 +6,7 @@
 // so both are flagged as warnings.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { contextRelationTypes, diagramContractError, diagramRelationshipError, isContextViewpoint, resolveViewReference, resolveViewElementIds } from '../model/view-deriver.js';
+import { contextRelationTypes, diagramContractError, diagramRelationshipError, drawnRelationshipKinds, isContextViewpoint, resolveViewReference, resolveViewElementIds } from '../model/view-deriver.js';
 import type { RelationshipRegistry } from '../model/relationship-registry.js';
 import type { KindRegistry } from '../model/kind-registry.js';
 import type { MemoModel } from '../model/semantic.js';
@@ -64,14 +64,14 @@ export function validateViews(model: MemoModel, kinds?: KindRegistry, registry?:
                 if (elementIds.length) {
                     const selected = new Set(elementIds);
                     const has = (construct: string) => elementIds.some(id => model.elements.get(id)?.construct === construct);
-                    const filters = new Set(relationshipTypes.map(type => type.split('::').pop()!.toLowerCase()));
+                    const filters = new Set(drawnRelationshipKinds(el, model).map(type => type.split('::').pop()!.toLowerCase()));
                     const hasAction = (...expected: string[]) => elementIds.some(id => {
                         const action = model.elements.get(id);
                         if (action?.construct !== 'action') return false;
                         const lineage = kinds ? kindAndAncestors(action.kind, kinds) : [action.kind];
                         return lineage.some(kind => expected.includes(kind));
                     });
-                    const functional = () => hasAction('FunctionalFlow', 'MemoFunction', 'SystemFunction', 'ComponentFunction');
+                    const functional = () => hasAction('FunctionalFlow', 'FunctionalScenario', 'FunctionalStep', 'MemoFunction', 'SystemFunction', 'ComponentFunction');
                     const visible = (type: string) => !filters.size || filters.has(type.toLowerCase());
                     if (notation.diagramKind === DiagramKind.Activity) {
                         const hasOrder = model.relationships.some(edge => selected.has(edge.sourceId) && selected.has(edge.targetId)
@@ -80,7 +80,7 @@ export function validateViews(model: MemoModel, kinds?: KindRegistry, registry?:
                             issue('VW-006', 'Expose the actions and the successions or flows linking their steps.');
                         else if (notation.diagramType === 'ffd' && !functional())
                             issue('VW-006', 'A functional flow must expose a functional flow or its functions.');
-                        else if (notation.diagramType === 'ofd' && !hasAction('OperativeScenario', 'OperativeAction', 'OperationalWorkflow'))
+                        else if (notation.diagramType === 'ofd' && !hasAction('Scenario', 'ScenarioStep', 'OperationalWorkflow'))
                             issue('VW-006', 'An operational flow must expose a scenario or its operative actions.');
                     } else if (notation.diagramKind === DiagramKind.InternalBlock) {
                         const connectors = model.relationships.filter(edge => selected.has(edge.sourceId) && selected.has(edge.targetId)

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 273" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">A VitalSample enters the samples port. An AlarmEvent can leave through alarmsOut.</title>
+<defs>
+<marker id="a087563" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#087563"/></marker>
+<marker id="a205ba7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#205ba7"/></marker>
+</defs>
+<rect width="800" height="273" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">Data at the process boundary</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">alarmManager</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="257" y="80" width="286" height="166" rx="8" fill="#f3f6f9" stroke="#b9cbd9" stroke-width="1.4"/>
+<text x="400" y="115" font-size="20" fill="#123451" font-weight="600" text-anchor="middle">alarmManager</text>
+<text x="400" y="151" font-size="17" fill="#205ba7" font-weight="600" text-anchor="middle">samples</text>
+<text x="400" y="211" font-size="17" fill="#087563" font-weight="600" text-anchor="middle">alarmsOut</text>
+<rect x="250" y="138" width="14" height="14" rx="1" fill="#fff" stroke="#205ba7" stroke-width="1.4"/>
+<rect x="536" y="198" width="14" height="14" rx="1" fill="#fff" stroke="#087563" stroke-width="1.4"/>
+<path d="M27 145H248" stroke="#205ba7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a205ba7)"/>
+<path d="M550 205H771" stroke="#087563" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a087563)"/>
+<text x="137" y="125" font-size="18" fill="#205ba7" font-weight="600" text-anchor="middle">VitalSample</text>
+<text x="137" y="174" font-size="16" fill="#506a80" font-weight="400" text-anchor="middle">reading : Real</text>
+<text x="662" y="184" font-size="18" fill="#087563" font-weight="600" text-anchor="middle">AlarmEvent</text>
+<text x="662" y="232" font-size="16" fill="#506a80" font-weight="400" text-anchor="middle">description : String</text>
+</svg>

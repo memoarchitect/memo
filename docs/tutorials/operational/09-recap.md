@@ -7,7 +7,7 @@
 The operational model answers these questions for the spot check:
 
 - Who performs it? The clinician acts for the ward team.
-- What is the goal? Learn the patient's oxygenation.
+- What is the use case? Learn the patient's oxygenation.
 - Where does it occur? In the general ward.
 - Which path applies? The first attempt, or another attempt after the clinician repositions the probe.
 - With the oximeter, how long does each step take?
@@ -19,6 +19,7 @@ The operational model answers these questions for the spot check:
 |---|---|---|
 | need (hardware series) | `Motivates` | clinical use case |
 | clinical workflow | `RealizesUseCase` | clinical use case |
+| clinical workflow | states | what holds before and after the work |
 | clinical workflow | owns | nominal and alternate scenarios |
 | scenario | owns, ordered by `first … then` | step usages, typed by step definitions |
 | clinician | `perform action … references` | each step usage |
@@ -35,12 +36,13 @@ validator reports it:
 | Mistake | Rule |
 |---|---|
 | clinical use case whose subject is the system | CR-ONT-093 |
-| number on a level-1 step | CR-ONT-094 |
+| `plannedSuccessProbability` on a level-1 step | CR-ONT-094 |
 | system-performed activity that performs no function | CR-ONT-096 |
 | function performed from a level-1 step | CR-ONT-097 |
 | `likelihood` on a level-1 scenario | CR-ONT-099 |
 | step owned by the workflow instead of a scenario | CR-ONT-102 |
 | clinical workflow realizing an operational use case | CR-ONT-103 |
+| precondition or postcondition on the nominal scenario instead of the workflow | CR-ONT-138 |
 
 ## Where to go next
 
@@ -68,7 +70,7 @@ package pulse_oximeter_use {
     use case ucCheckOxygenation : ClinicalUseCase {
         @MemoIdentity { :>> providedId = "UC-1"; :>> label = "Check a patient's oxygenation"; }
         attribute :>> useCaseKind = UseCaseKind::care;
-        attribute :>> goalStatement = "Know whether the patient is adequately oxygenated.";
+        attribute :>> useCaseStatement = "Know whether the patient is adequately oxygenated.";
         attribute :>> trigger = "routine observation round, or the patient looks unwell";
         attribute :>> successOutcome = "a trustworthy saturation value is recorded";
         attribute :>> failureOutcome = "no reliable value, so the clinician escalates";
@@ -78,30 +80,30 @@ package pulse_oximeter_use {
     }
     connection : Motivates connect needTrustworthyReading to ucCheckOxygenation;
 
-    action def AttachProbe specializes OperativeAction {
+    action def AttachProbe specializes ClinicalStep {
         @MemoIdentity { :>> label = "Attach the probe"; }
         doc /* Place the probe on a finger with good perfusion. */
     }
-    action def ReadSaturation specializes OperativeAction {
+    action def ReadSaturation specializes ClinicalStep {
         @MemoIdentity { :>> label = "Read the saturation"; }
         doc /* Wait for a stable value and read it. */
     }
-    action def RecordReading specializes OperativeAction {
+    action def RecordReading specializes ClinicalStep {
         @MemoIdentity { :>> label = "Record the reading"; }
     }
-    action def RepositionProbe specializes OperativeAction {
+    action def RepositionProbe specializes ClinicalStep {
         @MemoIdentity { :>> label = "Reposition the probe"; }
         doc /* Move the probe to another finger, warm the hand if it is cold. */
     }
 
     part wfSpotCheck : ClinicalWorkflow {
         @MemoIdentity { :>> providedId = "WF-1"; :>> label = "Spot-check oxygenation"; }
+        attribute :>> preCondition = "patient at rest, probe at hand";
+        attribute :>> postCondition = "saturation recorded";
         ref :>> useContext = generalWard;
 
-        action scNominal : OperativeScenario {
+        action scNominal : ClinicalScenario {
             @MemoIdentity { :>> providedId = "SC-1"; :>> label = "Reading obtained first time"; }
-            attribute :>> preCondition = "patient at rest, probe at hand";
-            attribute :>> postCondition = "saturation recorded";
             action attach : AttachProbe;
             action read : ReadSaturation;
             action record : RecordReading;
@@ -109,7 +111,7 @@ package pulse_oximeter_use {
             first read then record;
         }
 
-        action scPoorSignal : OperativeScenario {
+        action scPoorSignal : ClinicalScenario {
             @MemoIdentity { :>> providedId = "SC-2"; :>> label = "Poor signal, probe repositioned"; }
             attribute :>> scenarioKind = ScenarioKind::alternate;
             attribute :>> trigger = "the oximeter shows poor signal";
@@ -139,14 +141,17 @@ package pulse_oximeter_use {
         @MemoIdentity { :>> providedId = "WF-2"; :>> label = "Spot-check with the oximeter"; }
         action scNominal : OperativeScenario {
             @MemoIdentity { :>> label = "Reading obtained first time, with the oximeter"; }
-            action attach : AttachProbe {
+            action attach : OperativeAction {
+                @MemoIdentity { :>> label = "Attach the probe"; }
                 attribute :>> expectedDuration = 10 [s];
             }
-            action read : ReadSaturation {
+            action read : OperativeAction {
+                @MemoIdentity { :>> label = "Read the saturation"; }
                 attribute :>> expectedDuration = 15 [s];
                 perform fnMeasureSpO2;
             }
-            action record : RecordReading {
+            action record : OperativeAction {
+                @MemoIdentity { :>> label = "Record the reading"; }
                 attribute :>> expectedDuration = 20 [s];
             }
             first attach then read;

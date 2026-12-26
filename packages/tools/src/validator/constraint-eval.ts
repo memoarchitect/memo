@@ -793,6 +793,26 @@ const STRUCTURAL: Record<string, (element: MemoElement, model: MemoModel) => Mem
         : [],
 };
 
+/** The value an element states for an attribute, else the one its definition or ontology kind gives usages of it, else empty. */
+function statedOrInherited(element: MemoElement, key: string, model: MemoModel): string {
+    if (element.attributes[key]) return element.attributes[key];
+    // Walk the project definition this usage is typed by (and its specializes chain)
+    // so a value bound on a `part def` reaches all usages typed by it.
+    const seen = new Set<string>([element.id]);
+    let defId = element.isDefinition ? undefined : definitionOfUsage(model, element);
+    while (defId && !seen.has(defId)) {
+        seen.add(defId);
+        const def = model.elements.get(defId);
+        if (!def) break;
+        if (def.attributes[key]) return def.attributes[key];
+        const nextSpec = (def.specializes ?? [])
+            .map(s => model.elements.get(s) ?? [...model.elements.values()].find(e => e.isDefinition && (e.shortName === s || e.id.endsWith(`::${s}`))))
+            .find(e => e && !seen.has(e.id));
+        defId = nextSpec?.id;
+    }
+    return model.typeValues?.(element.kind)[key] ?? '';
+}
+
 /** Resolve a feature chain starting from `start`. See navigation semantics in header. */
 function resolveFeature(start: MemoElement, segments: string[], model: MemoModel): Value {
     return resolveSegments(start, segments, model);
@@ -807,7 +827,7 @@ function resolveSegments(start: Value, segments: string[], model: MemoModel): Va
             if (seg === 'attributes') {
                 const key = segments[++k];
                 if (key === undefined) throw new Error("'attributes' must be followed by an attribute key");
-                val = val.attributes[key] ?? '';
+                val = statedOrInherited(val, key, model);
             } else if ((seg === 'sourceEnd' || seg === 'targetEnd') && !model.elements.get(val.id)) {
                 // `subject.sourceEnd`: the same end the bare `sourceEnd`
                 // primary answers, reachable from the root subject inside a
@@ -822,7 +842,7 @@ function resolveSegments(start: Value, segments: string[], model: MemoModel): Va
                 const typed = (val as unknown as Record<string, string | boolean | undefined>)[seg];
                 val = typeof typed === 'boolean' ? String(typed) : typed ?? '';
             } else {
-                val = val.attributes[seg] ?? '';
+                val = statedOrInherited(val, seg, model);
             }
         } else if (Array.isArray(val)) {
             if (!Object.hasOwn(STRUCTURAL, seg) && !isRelType(model, seg)) {

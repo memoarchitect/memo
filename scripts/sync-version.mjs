@@ -30,6 +30,7 @@ if (packageName === '@memoarchitect/ontology') {
     // under the same check rather than under the next person's memory.
     'extensions/anatomy/memo.package.yaml',
     'extensions/clinical/memo.package.yaml',
+    'extensions/risk_analysis/memo.package.yaml',
     // These files are emitted by a YAML dumper that quotes only what YAML
     // requires, so a semantic version is always bare. Matching that one form
     // keeps the check honest: if a file ever drifts to another shape, syncing

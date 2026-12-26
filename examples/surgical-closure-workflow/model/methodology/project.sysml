@@ -11,7 +11,7 @@ package memo_examples_surgical_closure_workflow_project {
     // closure from a single entrypoint.
     private import memo_examples_surgical_closure_workflow_viewpoints_logical_views_surgical_closure_workflow_overview::*;
 
-    // The workflow is a ClinicalProcedureWorkflow, so the project brings in
+    // The model declares a ClinicalProcedure, so the project brings in
     // the clinical extension, by importing it publicly here.
     public import memo_extension_clinical::*;
     part projectBinding : ModelMethodBinding {

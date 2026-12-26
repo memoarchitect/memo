@@ -16,7 +16,7 @@ const model = (): MemoModelDTO => ({
     ].map(element => [element.id, element])),
     relationships: [edge('includesStep', 'clinCase', 'clinSub'), edge('realizesUseCase', 'mineFlow', 'mineCase'), edge('realizes', 'mineCase', 'clinCase')],
     registries: { kinds: [{ name: 'UseCase' }, { name: 'ClinicalUseCase', superType: 'UseCase' }, { name: 'OperationalUseCase', superType: 'UseCase' },
-        { name: 'Workflow' }, { name: 'ClinicalWorkflow', superType: 'Workflow' }, { name: 'OperationalWorkflow', superType: 'Workflow' }, { name: 'OperativeScenario' }], relationships: [] },
+        { name: 'Workflow' }, { name: 'ClinicalWorkflow', superType: 'Workflow' }, { name: 'OperationalWorkflow', superType: 'Workflow' }, { name: 'Scenario' }, { name: 'ClinicalScenario', superType: 'Scenario' }, { name: 'OperativeScenario', superType: 'Scenario' }], relationships: [] },
     workspaceMembership: { workspaces: [{ root: 'SYS', scope: 'system' }], definitionOf: {}, unassigned: [],
         membership: { mineCase: ['SYS'], mineFlow: ['SYS'], lonelyFlow: ['SYS'], alt: ['SYS'], nominal: ['SYS'], plainCase: ['SYS'] } },
 } as unknown as MemoModelDTO);

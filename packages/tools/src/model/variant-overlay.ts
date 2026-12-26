@@ -7,7 +7,7 @@
 // overlay instead: for each base step, what every variant does with it.
 //
 // A refining step belongs to a variant through the workflow that owns it: the workflow
-// `realizesUseCase`, and that use case's `hasSubject` is the variant part. It
+// carries out a use case, and that use case's `hasSubject` is the variant part. It
 // does not go through the variant's own `perform` list, which is allowed to name
 // fewer steps than its workflow owns.
 //
@@ -15,14 +15,15 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import type { MemoModelDTO } from './semantic.js';
+import { workflowCaseLinks } from './operational-work.js';
 import { relationshipsOfType } from './relation-selection.js';
 
 /** One variant's version of a base step. */
 export interface VariantStepRow {
     variantId: string;
-    /** The refining step in the variant's workflow. */
+    /** The refining step in the variant's workflow, the first of them when there are several. */
     stepId: string;
-    /** `expectedDuration` as the model writes it, e.g. `30 [minute]`. */
+    /** `expectedDuration` as the model writes it, e.g. `30 [minute]`, when one step refines the base step. */
     duration?: string;
 }
 
@@ -57,7 +58,7 @@ function variantOf(stepId: string, parentOf: Map<string, string>, subjectOf: Map
  */
 export function variantOverlay(model: MemoModelDTO, baseStepIds: Iterable<string>): VariantOverlay {
     const base = new Set(baseStepIds);
-    const useCaseOf = new Map(relationshipsOfType(model, 'realizesUseCase').map(r => [r.sourceId, r.targetId] as const));
+    const useCaseOf = new Map(workflowCaseLinks(model).map(link => [link.workflowId, link.useCaseId] as const));
     const parentOf = new Map(relationshipsOfType(model, 'composes').map(r => [r.targetId, r.sourceId] as const));
     const subjectOf = new Map(relationshipsOfType(model, 'hasSubject').map(r => [r.sourceId, r.targetId] as const));
 
@@ -76,6 +77,9 @@ export function variantOverlay(model: MemoModelDTO, baseStepIds: Iterable<string
             });
         }
         const list = rows.get(r.targetId) ?? [];
+        const row = list.find(item => item.variantId === variantId);
+        // Several steps of one variant refine this one: none of their durations is the whole step's.
+        if (row) { delete row.duration; continue; }
         list.push({ variantId, stepId: r.sourceId, duration: model.elements[r.sourceId]?.attributes.expectedDuration });
         rows.set(r.targetId, list);
     }

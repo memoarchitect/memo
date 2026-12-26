@@ -89,7 +89,7 @@ connection def RequiresFeature :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -101,6 +101,7 @@ connection def RequiresFeature :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -153,7 +154,7 @@ connection def ExcludesFeature :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -165,6 +166,7 @@ connection def ExcludesFeature :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -192,7 +194,7 @@ metadata def <excludesFeature> ExcludesFeatureMetadata :> SemanticMetadata
 
 ## RealizesFeature
 
-`#RealizesFeature dependency from <variant> to <feature>;` The variant exists to give the family this feature.
+`#RealizesFeature dependency from <system\|component\|variant> to <feature>;` The system, component, or variant implements this feature.
 
 
 
@@ -353,10 +355,10 @@ Public namespace: `memo::architecture::variability`. Declared packages: `memo_ar
             :>> baseType = excludesFeatureLinks meta SysML::Usage;
         }
 
-        // Typed dependencies (memo_core_relationships::MemoTypedDependency): the variant
-        // is nested in its variation, so it is a dependency's client by qualified name.
+        // Typed dependencies (memo_core_relationships::MemoTypedDependency): a system,
+        // component, or variant realizes a feature by qualified name.
         metadata def RealizesFeature :> MemoTypedDependency {
-            doc /* `#RealizesFeature dependency from <variant> to <feature>;` The variant exists to give the family this feature. */
+            doc /* `#RealizesFeature dependency from <system|component|variant> to <feature>;` The system, component, or variant implements this feature. */
             @MemoIdentity { :>> label = "Realizes feature"; }
         }
         metadata def SelectsFeature :> MemoTypedDependency {

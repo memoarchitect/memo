@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 404" role="img" aria-labelledby="title" font-family="Arial, sans-serif">
+<title id="title">All five fields of RobotState map to StateMsg on topicState. The recorder receives the original pose, battery level and timestamp.</title>
+<rect width="800" height="404" fill="#fff"/>
+<text x="26" y="38" font-size="22" fill="#123451" font-weight="700" text-anchor="start">One message preserves the complete estimate</text>
+<text x="774" y="37" font-size="15" fill="#506a80" font-weight="600" text-anchor="end">StateInStateMsg</text>
+<path d="M26 57H774" stroke="#b9cbd9" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<rect x="26" y="81" width="282" height="298" rx="8" fill="#f3f6f9" stroke="none" stroke-width="1.4"/>
+<rect x="489" y="81" width="285" height="298" rx="8" fill="#f3f6f9" stroke="none" stroke-width="1.4"/>
+<text x="45" y="114" font-size="20" fill="#123451" font-weight="700" text-anchor="start">RobotState</text>
+<text x="508" y="114" font-size="20" fill="#123451" font-weight="700" text-anchor="start">StateMsg</text>
+<text x="754" y="114" font-size="16" fill="#506a80" font-weight="400" text-anchor="end">topicState</text>
+<text x="46" y="158" font-size="18" fill="#205ba7" font-weight="600" text-anchor="start">pose.x</text>
+<text x="529" y="158" font-size="18" fill="#205ba7" font-weight="600" text-anchor="start">px</text>
+<path d="M284 152H512" stroke="#205ba7" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<circle cx="284" cy="152" r="4" fill="#205ba7"/>
+<circle cx="512" cy="152" r="4" fill="#205ba7"/>
+<rect x="371" y="138" width="56" height="28" rx="8" fill="#fff" stroke="none" stroke-width="1.4"/>
+<text x="399" y="158" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">bind</text>
+<text x="46" y="205" font-size="18" fill="#205ba7" font-weight="600" text-anchor="start">pose.y</text>
+<text x="529" y="205" font-size="18" fill="#205ba7" font-weight="600" text-anchor="start">py</text>
+<path d="M284 199H512" stroke="#205ba7" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<circle cx="284" cy="199" r="4" fill="#205ba7"/>
+<circle cx="512" cy="199" r="4" fill="#205ba7"/>
+<rect x="371" y="185" width="56" height="28" rx="8" fill="#fff" stroke="none" stroke-width="1.4"/>
+<text x="399" y="205" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">bind</text>
+<text x="46" y="252" font-size="18" fill="#205ba7" font-weight="600" text-anchor="start">pose.heading</text>
+<text x="529" y="252" font-size="18" fill="#205ba7" font-weight="600" text-anchor="start">theta</text>
+<path d="M284 246H512" stroke="#205ba7" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<circle cx="284" cy="246" r="4" fill="#205ba7"/>
+<circle cx="512" cy="246" r="4" fill="#205ba7"/>
+<rect x="371" y="232" width="56" height="28" rx="8" fill="#fff" stroke="none" stroke-width="1.4"/>
+<text x="399" y="252" font-size="16" fill="#205ba7" font-weight="400" text-anchor="middle">bind</text>
+<text x="46" y="299" font-size="18" fill="#087563" font-weight="600" text-anchor="start">battery.chargePercent</text>
+<text x="529" y="299" font-size="18" fill="#087563" font-weight="600" text-anchor="start">chargePercent</text>
+<path d="M284 293H512" stroke="#087563" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<circle cx="284" cy="293" r="4" fill="#087563"/>
+<circle cx="512" cy="293" r="4" fill="#087563"/>
+<rect x="371" y="279" width="56" height="28" rx="8" fill="#fff" stroke="none" stroke-width="1.4"/>
+<text x="399" y="299" font-size="16" fill="#087563" font-weight="400" text-anchor="middle">bind</text>
+<text x="46" y="346" font-size="18" fill="#123451" font-weight="600" text-anchor="start">measuredNs</text>
+<text x="529" y="346" font-size="18" fill="#123451" font-weight="600" text-anchor="start">stampNs</text>
+<path d="M284 340H512" stroke="#123451" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
+<circle cx="284" cy="340" r="4" fill="#123451"/>
+<circle cx="512" cy="340" r="4" fill="#123451"/>
+<rect x="371" y="326" width="56" height="28" rx="8" fill="#fff" stroke="none" stroke-width="1.4"/>
+<text x="399" y="346" font-size="16" fill="#123451" font-weight="400" text-anchor="middle">bind</text>
+</svg>

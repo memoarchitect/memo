@@ -35,7 +35,7 @@ part def ProcessingNode specializes PhysicalElement, AADL::Processor
 | --- | --- | --- | --- | --- | --- |
 | `nodeKind` | attribute | [`ProcessingNodeKind`](../../../core/enumerations/memo_enumerations.md#processingnodekind) | `1` | — | [`ProcessingNode`](memo_physical_architecture.md#processingnode) |
 | `processorArchitecture` | attribute | `String` | `1` | — | [`ProcessingNode`](memo_physical_architecture.md#processingnode) |
-| `safetyPartition` | attribute | `Boolean` | `1` | — | [`ProcessingNode`](memo_physical_architecture.md#processingnode) |
+| `safetyPartition` | ref | [`IsolationBoundary`](../../logical/structure/memo_logical_structure.md#isolationboundary) | `0..1` | — | [`ProcessingNode`](memo_physical_architecture.md#processingnode) |
 | `redundancyKind` | attribute | `String` | `1` | — | [`ProcessingNode`](memo_physical_architecture.md#processingnode) |
 | `supportsContainerization` | attribute | `Boolean` | `1` | — | [`ProcessingNode`](memo_physical_architecture.md#processingnode) |
 | `realTimeCapable` | attribute | `Boolean` | `1` | — | [`ProcessingNode`](memo_physical_architecture.md#processingnode) |
@@ -117,6 +117,7 @@ Public namespace: `memo::architecture::realization::physical`. Declared packages
     | private | `memo_core_common::*` |
     | private | `memo_core_enumerations::*` |
     | private | `memo_architecture_implementation_hardware_common::PhysicalElement` |
+    | private | `memo_architecture_logical_structure::IsolationBoundary` |
 
 ??? code "architecture/realization/physical/memo_physical_architecture.sysml"
 
@@ -137,16 +138,17 @@ Public namespace: `memo::architecture::realization::physical`. Declared packages
         // one. Their home package reflects their ROLE (deployment target), not
         // their nature.
         private import memo_architecture_implementation_hardware_common::PhysicalElement;
+        private import memo_architecture_logical_structure::IsolationBoundary;
 
         // Physical compute node (CPU, MCU, FPGA, SoC, cloud host), specializing
         // AADL::Processor (SAE AS5506 §6.1). Operating systems, hypervisors, and
-        // RTOS partitions are modeled as RuntimeEnvironments DeployedOn the node,
+        // RTOS partitions are modeled as RuntimeEnvironments bound via RunsOn to the node,
         // and physical RAM/flash as nested or hosted MemoryDevices.
         part def ProcessingNode specializes PhysicalElement, AADL::Processor {
             @MemoIdentity { :>> label = "Processing node"; }
             attribute nodeKind : ProcessingNodeKind;
             attribute processorArchitecture : String;
-            attribute safetyPartition : Boolean;
+            ref safetyPartition : IsolationBoundary[0..1];
             attribute redundancyKind : String;
             // Capabilities relevant to deployment feasibility checks.
             attribute supportsContainerization : Boolean;

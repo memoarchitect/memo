@@ -17,6 +17,8 @@ Logical · [Read the guide](../../../../ontology/logical.md)
 - [`VirtualSystem`](#virtualsystem)
 - [`Subsystem`](#subsystem)
 - [`LogicalComponent`](#logicalcomponent)
+- [`ComponentContainer`](#componentcontainer)
+- [`GroupedIn`](#groupedin)
 - [`LogicalPort`](#logicalport)
 - [`LogicalInterface`](#logicalinterface)
 - [`LogicalExchangeItem`](#logicalexchangeitem)
@@ -210,7 +212,7 @@ part def SystemOfSystems specializes LogicalComponent
 
 ### Inherited MEMO features
 
-??? info "Show 22 inherited features"
+??? info "Show 23 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -227,7 +229,7 @@ part def SystemOfSystems specializes LogicalComponent
     | `systemType` | attribute | [`SystemTypeKind`](memo_logical_structure.md#systemtypekind) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `responsibility` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `decompositionLevel` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
-    | `safetyPartition` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
+    | `safetyPartition` | ref | [`IsolationBoundary`](memo_logical_structure.md#isolationboundary) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `channelRole` | attribute | [`ChannelRoleKind`](memo_logical_structure.md#channelrolekind) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `diversityBasis` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `persistenceRequirement` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
@@ -236,6 +238,7 @@ part def SystemOfSystems specializes LogicalComponent
     | `controlledVariable` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `interactionSummary` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `externalOwner` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
+    | `component` | part | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) | `0..*` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
 
 
 
@@ -265,11 +268,10 @@ part def System specializes LogicalComponent
 | `origin` | attribute | [`SystemOriginKind`](memo_logical_structure.md#systemoriginkind) | `0..1` | — | [`System`](memo_logical_structure.md#system) |
 | `system` | part | [`System`](memo_logical_structure.md#system) | `0..*` | — | [`System`](memo_logical_structure.md#system) |
 | `subsystem` | part | [`Subsystem`](memo_logical_structure.md#subsystem) | `0..*` | — | [`System`](memo_logical_structure.md#system) |
-| `component` | part | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) | `0..*` | — | [`System`](memo_logical_structure.md#system) |
 
 ### Inherited MEMO features
 
-??? info "Show 22 inherited features"
+??? info "Show 23 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -286,7 +288,7 @@ part def System specializes LogicalComponent
     | `systemType` | attribute | [`SystemTypeKind`](memo_logical_structure.md#systemtypekind) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `responsibility` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `decompositionLevel` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
-    | `safetyPartition` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
+    | `safetyPartition` | ref | [`IsolationBoundary`](memo_logical_structure.md#isolationboundary) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `channelRole` | attribute | [`ChannelRoleKind`](memo_logical_structure.md#channelrolekind) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `diversityBasis` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `persistenceRequirement` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
@@ -295,6 +297,7 @@ part def System specializes LogicalComponent
     | `controlledVariable` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `interactionSummary` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `externalOwner` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
+    | `component` | part | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) | `0..*` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
 
 
 
@@ -327,7 +330,7 @@ part def VirtualSystem specializes LogicalComponent
 
 ### Inherited MEMO features
 
-??? info "Show 22 inherited features"
+??? info "Show 23 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -344,7 +347,7 @@ part def VirtualSystem specializes LogicalComponent
     | `systemType` | attribute | [`SystemTypeKind`](memo_logical_structure.md#systemtypekind) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `responsibility` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `decompositionLevel` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
-    | `safetyPartition` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
+    | `safetyPartition` | ref | [`IsolationBoundary`](memo_logical_structure.md#isolationboundary) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `channelRole` | attribute | [`ChannelRoleKind`](memo_logical_structure.md#channelrolekind) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `diversityBasis` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `persistenceRequirement` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
@@ -353,6 +356,7 @@ part def VirtualSystem specializes LogicalComponent
     | `controlledVariable` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `interactionSummary` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `externalOwner` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
+    | `component` | part | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) | `0..*` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
 
 
 
@@ -380,11 +384,10 @@ part def Subsystem specializes LogicalComponent
 | --- | --- | --- | --- | --- | --- |
 | `systemBoundaryDescription` | attribute | `String` | `1` | — | [`Subsystem`](memo_logical_structure.md#subsystem) |
 | `subsystem` | part | [`Subsystem`](memo_logical_structure.md#subsystem) | `0..*` | — | [`Subsystem`](memo_logical_structure.md#subsystem) |
-| `component` | part | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) | `0..*` | — | [`Subsystem`](memo_logical_structure.md#subsystem) |
 
 ### Inherited MEMO features
 
-??? info "Show 22 inherited features"
+??? info "Show 23 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -401,7 +404,7 @@ part def Subsystem specializes LogicalComponent
     | `systemType` | attribute | [`SystemTypeKind`](memo_logical_structure.md#systemtypekind) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `responsibility` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `decompositionLevel` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
-    | `safetyPartition` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
+    | `safetyPartition` | ref | [`IsolationBoundary`](memo_logical_structure.md#isolationboundary) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `channelRole` | attribute | [`ChannelRoleKind`](memo_logical_structure.md#channelrolekind) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `diversityBasis` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `persistenceRequirement` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
@@ -410,6 +413,7 @@ part def Subsystem specializes LogicalComponent
     | `controlledVariable` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `interactionSummary` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
     | `externalOwner` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
+    | `component` | part | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) | `0..*` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
 
 
 
@@ -439,7 +443,7 @@ part def LogicalComponent specializes MemoPart
 | `systemType` | attribute | [`SystemTypeKind`](memo_logical_structure.md#systemtypekind) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
 | `responsibility` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
 | `decompositionLevel` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
-| `safetyPartition` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
+| `safetyPartition` | ref | [`IsolationBoundary`](memo_logical_structure.md#isolationboundary) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
 | `channelRole` | attribute | [`ChannelRoleKind`](memo_logical_structure.md#channelrolekind) | `0..1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
 | `diversityBasis` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
 | `persistenceRequirement` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
@@ -448,6 +452,7 @@ part def LogicalComponent specializes MemoPart
 | `controlledVariable` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
 | `interactionSummary` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
 | `externalOwner` | attribute | `String` | `1` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
+| `component` | part | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) | `0..*` | — | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) |
 
 ### Inherited MEMO features
 
@@ -467,6 +472,70 @@ part def LogicalComponent specializes MemoPart
 
 
 
+## ComponentContainer
+
+A group of components with its own boundary and interfaces. It leaves each component's parent as it is.
+
+[How to use ComponentContainer](../../../../ontology/logical.md#componentcontainer)
+
+```sysml
+part def ComponentContainer specializes MemoPart
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `groupingBasis` | attribute | `String` | `1` | — | [`ComponentContainer`](memo_logical_structure.md#componentcontainer) |
+
+### Inherited MEMO features
+
+??? info "Show 9 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+
+
+
+## GroupedIn
+
+`#GroupedIn dependency from <component> to <container>;` Associates a component with a ComponentContainer that groups it and exposes container-level interfaces, separate from parent-child composition (`Composes`).
+
+
+
+```sysml
+metadata def GroupedIn :> MemoTypedDependency
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | [`MemoTypedDependency`](../../../core/relationships/memo_relationships.md#memotypeddependency) |
+
+
+
+
+
+
+
 ## LogicalPort
 
 A logical component's boundary feature for typed inputs, outputs or interactions.
@@ -474,14 +543,14 @@ A logical component's boundary feature for typed inputs, outputs or interactions
 [How to use LogicalPort](../../../../ontology/logical.md#logicalport)
 
 ```sysml
-port def LogicalPort specializes MemoPort
+port def LogicalPort specializes MemoPort, AADL::Feature
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `port def` |
 | Abstract | No |
-| Specializes | [`MemoPort`](../../../core/common/memo_common.md#memoport) |
+| Specializes | [`MemoPort`](../../../core/common/memo_common.md#memoport), `AADL::Feature` |
 
 
 
@@ -572,18 +641,18 @@ item def LogicalExchangeItem specializes MemoItem
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `contentKind` | attribute | [`FlowContentKind`](memo_logical_structure.md#flowcontentkind) | `1` | — | [`LogicalExchangeItem`](memo_logical_structure.md#logicalexchangeitem) |
+| `semantics` | attribute | `String` | `1` | — | [`LogicalExchangeItem`](memo_logical_structure.md#logicalexchangeitem) |
+| `unit` | attribute | `String` | `1` | — | [`LogicalExchangeItem`](memo_logical_structure.md#logicalexchangeitem) |
+| `encoding` | attribute | `String` | `1` | — | [`LogicalExchangeItem`](memo_logical_structure.md#logicalexchangeitem) |
+| `timestampRequired` | attribute | `Boolean` | `1` | — | [`LogicalExchangeItem`](memo_logical_structure.md#logicalexchangeitem) |
 
 ### Inherited MEMO features
 
-??? info "Show 6 inherited features"
+??? info "Show 2 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `semantics` | attribute | `String` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
-    | `unit` | attribute | `String` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
-    | `encoding` | attribute | `String` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
-    | `timestampRequired` | attribute | `Boolean` | `1` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../../core/common/memo_common.md#memoitem) |
 
 
@@ -618,7 +687,7 @@ connection def LogicalConnector :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 7 inherited features"
+??? info "Show 8 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -629,6 +698,7 @@ connection def LogicalConnector :> MemoRelationship
     | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -831,7 +901,7 @@ connection def IndependentOf :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -843,6 +913,7 @@ connection def IndependentOf :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -940,7 +1011,7 @@ connection def InLayer :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -952,6 +1023,7 @@ connection def InLayer :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1004,7 +1076,7 @@ connection def AllowedToUse :> MemoRelationship
 
 ### Inherited MEMO features
 
-??? info "Show 8 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1016,6 +1088,7 @@ connection def AllowedToUse :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -1051,6 +1124,7 @@ Public namespace: `memo::architecture::logical::structure`. Declared packages: `
 
     | Visibility | Target |
     | --- | --- |
+    | private | `AADL` |
     | private | `Metaobjects::SemanticMetadata` |
     | private | `ScalarValues::*` |
     | private | `memo_core_common::*` |
@@ -1066,6 +1140,7 @@ Public namespace: `memo::architecture::logical::structure`. Declared packages: `
     // plus independence constraints — never by duplicating identically named
     // components.
     package memo_architecture_logical_structure {
+        private import AADL;
         private import Metaobjects::SemanticMetadata;
         private import ScalarValues::*;
 
@@ -1182,7 +1257,6 @@ Public namespace: `memo::architecture::logical::structure`. Declared packages: `
             attribute origin : SystemOriginKind[0..1];
             part system : System[0..*];
             part subsystem : Subsystem[0..*];
-            part component : LogicalComponent[0..*];
         }
 
         // A group of systems that belong together for a reason the model states
@@ -1209,7 +1283,6 @@ Public namespace: `memo::architecture::logical::structure`. Declared packages: `
             @MemoIdentity { :>> label = "Subsystem"; }
             attribute systemBoundaryDescription : String;
             part subsystem : Subsystem[0..*];
-            part component : LogicalComponent[0..*];
         }
 
         // One logical component. `componentRole` selects what it is, `systemType`
@@ -1223,7 +1296,7 @@ Public namespace: `memo::architecture::logical::structure`. Declared packages: `
             attribute systemType : SystemTypeKind[0..1];
             attribute responsibility : String;
             attribute decompositionLevel : String;
-            attribute safetyPartition : String;
+            ref safetyPartition : IsolationBoundary[0..1];
             // channel (safety role + diversity)
             attribute channelRole : ChannelRoleKind[0..1];
             attribute diversityBasis : String;
@@ -1237,10 +1310,27 @@ Public namespace: `memo::architecture::logical::structure`. Declared packages: `
             attribute interactionSummary : String;
             // external system
             attribute externalOwner : String;
+            // Recursive parent-child decomposition: a logical component may be
+            // broken down into child logical components.
+            part component : LogicalComponent[0..*];
+        }
+
+        // A grouping container for components that exposes its own boundary and
+        // interfaces without changing parent-child ownership (`Composes`).
+        // Components are associated with a container via `#GroupedIn`.
+        part def ComponentContainer specializes MemoPart {
+            @MemoIdentity { :>> label = "Component container"; }
+            /** Why these components are grouped into this container. */
+            attribute groupingBasis : String;
+        }
+
+        metadata def GroupedIn :> MemoTypedDependency {
+            doc /* `#GroupedIn dependency from <component> to <container>;` Associates a component with a ComponentContainer that groups it and exposes container-level interfaces, separate from parent-child composition (`Composes`). */
+            @MemoIdentity { :>> label = "Grouped in"; }
         }
 
         // Boundary features and contracts.
-        port def LogicalPort specializes MemoPort {
+        port def LogicalPort specializes MemoPort, AADL::Feature {
             @MemoIdentity { :>> label = "Logical port"; }
         }
         interface def LogicalInterface specializes Interface {
@@ -1252,6 +1342,10 @@ Public namespace: `memo::architecture::logical::structure`. Declared packages: `
         item def LogicalExchangeItem specializes MemoItem {
             @MemoIdentity { :>> label = "Logical exchange item"; }
             attribute contentKind : FlowContentKind;
+            attribute semantics : String;
+            attribute unit : String;
+            attribute encoding : String;
+            attribute timestampRequired : Boolean;
         }
 
         // A typed logical connection between two components' ports.

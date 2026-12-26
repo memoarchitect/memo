@@ -11,6 +11,9 @@ Implementation · [Read the guide](../../../../../ontology/implementation.md)
 - [`PhysicalAssembly`](#physicalassembly)
 - [`PhysicalSubassembly`](#physicalsubassembly)
 - [`HardwareAssembly`](#hardwareassembly)
+- [`HardwareSystem`](#hardwaresystem)
+- [`HardwareSubsystem`](#hardwaresubsystem)
+- [`ManufacturingProcessKind`](#manufacturingprocesskind)
 - [`PhysicalComponent`](#physicalcomponent)
 - [`HardwareComponent`](#hardwarecomponent)
 - [`AcousticComponent`](#acousticcomponent)
@@ -184,6 +187,135 @@ part def HardwareAssembly specializes PhysicalAssembly
 
 
 
+## HardwareSystem
+
+The top-level hardware item containing one system's hardware.
+
+[How to use HardwareSystem](../../../../../ontology/implementation.md#hardwaresystem)
+
+```sysml
+part def HardwareSystem specializes PhysicalAssembly
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`PhysicalAssembly`](memo_hardware_common.md#physicalassembly) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `subsystem` | part | [`HardwareSubsystem`](memo_hardware_common.md#hardwaresubsystem) | `0..*` | — | [`HardwareSystem`](memo_hardware_common.md#hardwaresystem) |
+| `element` | part | [`PhysicalElement`](memo_hardware_common.md#physicalelement) | `0..*` | — | [`HardwareSystem`](memo_hardware_common.md#hardwaresystem) |
+
+### Inherited MEMO features
+
+??? info "Show 14 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `responsibility` | attribute | `String` | `1` | — | [`PhysicalAssembly`](memo_hardware_common.md#physicalassembly) |
+    | `safetyRole` | attribute | `String` | `1` | — | [`PhysicalAssembly`](memo_hardware_common.md#physicalassembly) |
+    | `mtbfHours` | attribute | `DurationValue` | `1` | — | [`PhysicalAssembly`](memo_hardware_common.md#physicalassembly) |
+    | `protectionClass` | attribute | `String` | `1` | — | [`PhysicalAssembly`](memo_hardware_common.md#physicalassembly) |
+    | `ipRating` | attribute | `String` | `1` | — | [`PhysicalAssembly`](memo_hardware_common.md#physicalassembly) |
+
+
+
+## HardwareSubsystem
+
+A part of a hardware system that groups its hardware and may hold further subsystems.
+
+[How to use HardwareSubsystem](../../../../../ontology/implementation.md#hardwaresubsystem)
+
+```sysml
+part def HardwareSubsystem specializes PhysicalAssembly
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`PhysicalAssembly`](memo_hardware_common.md#physicalassembly) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `subsystem` | part | [`HardwareSubsystem`](memo_hardware_common.md#hardwaresubsystem) | `0..*` | — | [`HardwareSubsystem`](memo_hardware_common.md#hardwaresubsystem) |
+| `element` | part | [`PhysicalElement`](memo_hardware_common.md#physicalelement) | `0..*` | — | [`HardwareSubsystem`](memo_hardware_common.md#hardwaresubsystem) |
+
+### Inherited MEMO features
+
+??? info "Show 14 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `responsibility` | attribute | `String` | `1` | — | [`PhysicalAssembly`](memo_hardware_common.md#physicalassembly) |
+    | `safetyRole` | attribute | `String` | `1` | — | [`PhysicalAssembly`](memo_hardware_common.md#physicalassembly) |
+    | `mtbfHours` | attribute | `DurationValue` | `1` | — | [`PhysicalAssembly`](memo_hardware_common.md#physicalassembly) |
+    | `protectionClass` | attribute | `String` | `1` | — | [`PhysicalAssembly`](memo_hardware_common.md#physicalassembly) |
+    | `ipRating` | attribute | `String` | `1` | — | [`PhysicalAssembly`](memo_hardware_common.md#physicalassembly) |
+
+
+
+## ManufacturingProcessKind
+
+How a physical part is fabricated or assembled (IEC/ISO manufacturing transfer).
+
+
+
+```sysml
+enum def ManufacturingProcessKind
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `enum def` |
+| Abstract | No |
+| Specializes | — |
+
+### Allowed values
+
+- `machining`
+- `injectionMolding`
+- `sheetMetal`
+- `additive`
+- `pcbFabrication`
+- `pcbaAssembly`
+- `cableAssembly`
+- `sterilePackaging`
+- `finalAssembly`
+- `other`
+
+
+
+
+
 ## PhysicalComponent
 
 A physical implementation component carrying material and patient-contact information.
@@ -207,9 +339,10 @@ part def PhysicalComponent specializes PhysicalElement
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
+| `manufacturingProcess` | attribute | [`ManufacturingProcessKind`](memo_hardware_common.md#manufacturingprocesskind) | `0..1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
 | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
 | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
-| `contactDuration` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
+| `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
 
 ### Inherited MEMO features
 
@@ -250,7 +383,7 @@ part def HardwareComponent specializes PhysicalComponent
 
 ### Inherited MEMO features
 
-??? info "Show 13 inherited features"
+??? info "Show 14 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -264,9 +397,10 @@ part def HardwareComponent specializes PhysicalComponent
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
+    | `manufacturingProcess` | attribute | [`ManufacturingProcessKind`](memo_hardware_common.md#manufacturingprocesskind) | `0..1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
     | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
     | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
-    | `contactDuration` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
+    | `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
 
 
 
@@ -296,7 +430,7 @@ part def AcousticComponent specializes PhysicalComponent
 
 ### Inherited MEMO features
 
-??? info "Show 13 inherited features"
+??? info "Show 14 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -310,9 +444,10 @@ part def AcousticComponent specializes PhysicalComponent
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
+    | `manufacturingProcess` | attribute | [`ManufacturingProcessKind`](memo_hardware_common.md#manufacturingprocesskind) | `0..1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
     | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
     | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
-    | `contactDuration` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
+    | `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
 
 
 
@@ -343,7 +478,7 @@ part def ThermalComponent specializes PhysicalComponent
 
 ### Inherited MEMO features
 
-??? info "Show 13 inherited features"
+??? info "Show 14 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -357,9 +492,10 @@ part def ThermalComponent specializes PhysicalComponent
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
+    | `manufacturingProcess` | attribute | [`ManufacturingProcessKind`](memo_hardware_common.md#manufacturingprocesskind) | `0..1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
     | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
     | `contactNature` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
-    | `contactDuration` | attribute | `String` | `1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
+    | `contactDuration` | attribute | `DurationValue` | `0..1` | — | [`PhysicalComponent`](memo_hardware_common.md#physicalcomponent) |
 
 
 
@@ -424,14 +560,43 @@ Public namespace: `memo::architecture::implementation::hardware::common`. Declar
         part def HardwareAssembly specializes PhysicalAssembly {
             @MemoIdentity { :>> label = "Hardware assembly"; }
         }
+        // The top of one system's hardware tree, as SoftwareSystem is of its software.
+        // The system itself is defined once, in the logical architecture, and is joined
+        // to this part by RealizedBy.
+        part def HardwareSystem specializes PhysicalAssembly {
+            @MemoIdentity { :>> label = "Hardware system"; }
+            part subsystem : HardwareSubsystem[0..*];
+            part element : PhysicalElement[0..*];
+        }
+
+        part def HardwareSubsystem specializes PhysicalAssembly {
+            @MemoIdentity { :>> label = "Hardware subsystem"; }
+            part subsystem : HardwareSubsystem[0..*];
+            part element : PhysicalElement[0..*];
+        }
+
+        // How a physical part is fabricated or assembled (IEC/ISO manufacturing transfer).
+        enum def ManufacturingProcessKind {
+            enum machining;
+            enum injectionMolding;
+            enum sheetMetal;
+            enum additive;
+            enum pcbFabrication;
+            enum pcbaAssembly;
+            enum cableAssembly;
+            enum sterilePackaging;
+            enum finalAssembly;
+            enum other;
+        }
 
         part def PhysicalComponent specializes PhysicalElement {
             @MemoIdentity { :>> label = "Physical component"; }
             attribute materialSummary : String;
+            attribute manufacturingProcess : ManufacturingProcessKind[0..1];
             // ISO 10993-1 contact characterization; required when true.
             attribute patientContact : Boolean;
             attribute contactNature : String;
-            attribute contactDuration : String;
+            attribute contactDuration : DurationValue[0..1];
         }
 
         part def HardwareComponent specializes PhysicalComponent {

@@ -39,10 +39,13 @@ package memo_examples_surgical_closure_workflow {
         doc /* The surgical team needs to perform gastric resection with controlled anatomy, haemostasis, and a checked staple line. */
     }
     // --8<-- [start:use-case]
-    use case ucPerformSleeveGastrectomy : ClinicalUseCase {
+    part severeObesity : ClinicalIndication {
+        @MemoIdentity { :>> label = "Severe obesity"; }
+    }
+    use case laparoscopicSleeveGastrectomy : ClinicalProcedure {
         attribute :>> useCaseKind = UseCaseKind::care;
-        @MemoIdentity { :>> providedId = "LSG-UC-001"; :>> label = "Perform laparoscopic sleeve gastrectomy"; }
-        attribute :>> goalStatement = "Complete the planned laparoscopic sleeve gastrectomy and transfer the patient with the staple line assessed.";
+        @MemoIdentity { :>> providedId = "LSG-UC-001"; :>> label = "Laparoscopic sleeve gastrectomy"; }
+        attribute :>> useCaseStatement = "Complete the planned laparoscopic sleeve gastrectomy and transfer the patient with the staple line assessed.";
         attribute :>> trigger = "patient prepared and surgical time-out complete";
         attribute :>> successOutcome = "gastric sleeve created, haemostasis and integrity assessed, patient handed over";
         attribute :>> failureOutcome = "uncontrolled bleeding, suspected staple-line issue, or conversion/escalation";
@@ -51,47 +54,54 @@ package memo_examples_surgical_closure_workflow {
         actor bariatricSurgeonInitiator = bariatricSurgeon;
         actor scrubNurseActor = scrubNurse;
         actor anesthetistActor = anesthetist;
+        ref :>> indications = severeObesity;
+        ref :>> workflow = wfSleeveGastrectomy;
+        part intactStapleLine : ClinicalEndpoint :> endpoints {
+            @MemoIdentity { :>> label = "Intact staple line"; }
+            attribute :>> criterion = "no bleeding and no leak along the staple line";
+        }
     }
     // --8<-- [end:use-case]
-    connection : Motivates connect needControlledGastricResection to ucPerformSleeveGastrectomy;
+    connection : Motivates connect needControlledGastricResection to laparoscopicSleeveGastrectomy;
 
     // ── Procedure workflow ──────────────────────────────────────
-    action actTimeOutAndPosition : OperativeAction { @MemoIdentity { :>> providedId = "LSG-ACT-001"; :>> label = "Confirm time out and position"; } }
-    action actEstablishAccess : OperativeAction { @MemoIdentity { :>> providedId = "LSG-ACT-002"; :>> label = "Establish laparoscopic access"; } }
-    action actMobilizeStomach : OperativeAction { @MemoIdentity { :>> providedId = "LSG-ACT-003"; :>> label = "Mobilize stomach"; } }
+    action actTimeOutAndPosition : ClinicalStep { @MemoIdentity { :>> providedId = "LSG-ACT-001"; :>> label = "Confirm time out and position"; } }
+    action actEstablishAccess : ClinicalStep { @MemoIdentity { :>> providedId = "LSG-ACT-002"; :>> label = "Establish laparoscopic access"; } }
+    action actMobilizeStomach : ClinicalStep { @MemoIdentity { :>> providedId = "LSG-ACT-003"; :>> label = "Mobilize stomach"; } }
     // --8<-- [start:critical-task]
-    action actSizeAndCreateSleeve : OperativeAction {
+    action actSizeAndCreateSleeve : ClinicalStep {
         @MemoIdentity { :>> providedId = "LSG-ACT-004"; :>> label = "Size and create sleeve"; } attribute :>> criticality = CriticalityKind::high;
 
-        action taskCreateStapleLine : OperativeAction {
+        action taskCreateStapleLine : ClinicalStep {
             attribute :>> criticality = CriticalityKind::high;
             @MemoIdentity { :>> providedId = "LSG-TASK-001"; :>> label = "Create and inspect staple line"; }
             attribute :>> taskGoal = "create the planned sleeve and identify bleeding or integrity concerns before completion";
             attribute :>> potentialHarm = "bleeding or staple-line complication not recognized before handover";
             attribute :>> severityIfFailed = SeverityKind::serious;
 
-            action stConfirmAnatomy : OperativeAction { @MemoIdentity { :>> providedId = "LSG-ST-001"; :>> label = "Confirm anatomy"; } }
-            action stCreateStapleLine : OperativeAction { @MemoIdentity { :>> providedId = "LSG-ST-002"; :>> label = "Create staple line"; } }
-            action stInspectBleeding : OperativeAction { @MemoIdentity { :>> providedId = "LSG-ST-003"; :>> label = "Inspect for bleeding"; } }
-            action stAssessIntegrity : OperativeAction { @MemoIdentity { :>> providedId = "LSG-ST-004"; :>> label = "Assess staple line integrity"; } }
+            action stConfirmAnatomy : ClinicalStep { @MemoIdentity { :>> providedId = "LSG-ST-001"; :>> label = "Confirm anatomy"; } }
+            action stCreateStapleLine : ClinicalStep { @MemoIdentity { :>> providedId = "LSG-ST-002"; :>> label = "Create staple line"; } }
+            action stInspectBleeding : ClinicalStep { @MemoIdentity { :>> providedId = "LSG-ST-003"; :>> label = "Inspect for bleeding"; } }
+            action stAssessIntegrity : ClinicalStep { @MemoIdentity { :>> providedId = "LSG-ST-004"; :>> label = "Assess staple line integrity"; } }
             first stConfirmAnatomy then stCreateStapleLine;
             first stCreateStapleLine then stInspectBleeding;
             first stInspectBleeding then stAssessIntegrity;
         }
     }
     // --8<-- [end:critical-task]
-    action actAssessStapleLine : OperativeAction { @MemoIdentity { :>> providedId = "LSG-ACT-005"; :>> label = "Assess staple line"; } attribute :>> criticality = CriticalityKind::high; }
-    action actExtractSpecimenAndClose : OperativeAction { @MemoIdentity { :>> providedId = "LSG-ACT-006"; :>> label = "Extract specimen and close ports"; } }
-    action actHandover : OperativeAction { @MemoIdentity { :>> providedId = "LSG-ACT-007"; :>> label = "Complete postoperative handover"; } }
+    action actAssessStapleLine : ClinicalStep { @MemoIdentity { :>> providedId = "LSG-ACT-005"; :>> label = "Assess staple line"; } attribute :>> criticality = CriticalityKind::high; }
+    action actExtractSpecimenAndClose : ClinicalStep { @MemoIdentity { :>> providedId = "LSG-ACT-006"; :>> label = "Extract specimen and close ports"; } }
+    action actHandover : ClinicalStep { @MemoIdentity { :>> providedId = "LSG-ACT-007"; :>> label = "Complete postoperative handover"; } }
+
+    connection : ClinicalChecksEndpoint connect actAssessStapleLine to laparoscopicSleeveGastrectomy.intactStapleLine;
 
     // --8<-- [start:workflow]
-    part wfSleeveGastrectomy : ClinicalProcedureWorkflow {
+    part wfSleeveGastrectomy : ClinicalWorkflow {
         @MemoIdentity { :>> providedId = "LSG-WF-001"; :>> label = "Laparoscopic sleeve gastrectomy workflow"; }
-        attribute :>> clinicalObjective = "create a gastric sleeve after controlled mobilisation and staple-line assessment";
-        action scNominalSleeveProcedure : OperativeScenario {
+        attribute :>> preCondition = "patient prepared; time-out ready";
+        attribute :>> postCondition = "staple line assessed; postoperative handover complete";
+        action scNominalSleeveProcedure : ClinicalScenario {
             @MemoIdentity { :>> providedId = "LSG-SC-001"; :>> label = "Nominal sleeve gastrectomy"; }
-            attribute :>> postCondition = "staple line assessed; postoperative handover complete";
-            attribute :>> preCondition = "patient prepared; time-out ready";
             attribute :>> pathSummary = "Time-out, access, mobilisation, sleeve creation, staple-line assessment, closure, and handover complete without rework.";
 
             perform actTimeOutAndPosition;
@@ -108,12 +118,12 @@ package memo_examples_surgical_closure_workflow {
             first actAssessStapleLine then actExtractSpecimenAndClose;
             first actExtractSpecimenAndClose then actHandover;
         }
-        action scStapleLineBleeding : OperativeScenario {
+        action scStapleLineBleeding : ClinicalScenario {
             attribute :>> scenarioKind = ScenarioKind::alternate;
             @MemoIdentity { :>> providedId = "LSG-SC-002"; :>> label = "Staple line bleeding recovery"; }
             attribute :>> pathSummary = "Recognize bleeding, apply the selected control, reassess the staple line, and escalate if the condition remains unresolved.";
 
-            action oaControlStapleLineBleeding : OperativeAction {
+            action oaControlStapleLineBleeding : ClinicalStep {
                 @MemoIdentity { :>> label = "Control staple line bleeding"; }
                 action recognizeBleeding; action controlBleeding; action reassessStapleLine; action escalateIfNeeded;
                 first start then recognizeBleeding; first recognizeBleeding then controlBleeding; first controlBleeding then reassessStapleLine; first reassessStapleLine then escalateIfNeeded; first escalateIfNeeded then done;
@@ -124,10 +134,9 @@ package memo_examples_surgical_closure_workflow {
 
     // ── Scenario paths, each with its own activity/action flow ──
     // --8<-- [start:refines]
-    #refinement dependency wfSleeveGastrectomy::scNominalSleeveProcedure to ucPerformSleeveGastrectomy;
-    #refinement dependency wfSleeveGastrectomy::scStapleLineBleeding to ucPerformSleeveGastrectomy;
+    #refinement dependency wfSleeveGastrectomy::scNominalSleeveProcedure to laparoscopicSleeveGastrectomy;
+    #refinement dependency wfSleeveGastrectomy::scStapleLineBleeding to laparoscopicSleeveGastrectomy;
 
-    connection : RealizesUseCase connect wfSleeveGastrectomy to ucPerformSleeveGastrectomy;
     // --8<-- [end:refines]
 
 

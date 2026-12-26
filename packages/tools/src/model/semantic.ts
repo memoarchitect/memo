@@ -161,6 +161,8 @@ export interface MemoElement {
     isDefinition?: boolean;
     /** Declared multiplicities of this element's attributes, by attribute name (`0..1`, `2..*`). Only those written. */
     attributeMultiplicity?: Record<string, string>;
+    /** How many of it its owner has, where the usage says (`3`, `0..*`). */
+    multiplicity?: string;
     /** An enumeration's members, in declared order. */
     enumMembers?: string[];
     /** A definition's direct supertypes, by qualified name: project definitions as well as ontology kinds. */
@@ -346,6 +348,11 @@ export interface MemoModel {
     declaredRelationTypes?: ReadonlySet<string>;
     /** The relations the ontology declares traces (`isTrace`), lowercased. Absent without the registry. */
     traceRelationTypes?: ReadonlySet<string>;
+    /**
+     * The attribute values an element has from its type, by kind. `attributes` holds only what the element itself
+     * states, so a rule falls back to these. Present only on the model a rule is evaluated against.
+     */
+    typeValues?: (kind: string) => Readonly<Record<string, string>>;
     /** Outgoing relationships from element id */
     outgoing: Map<string, MemoRelationship[]>;
     /** Incoming relationships to element id */
@@ -384,6 +391,8 @@ export interface ViewpointDTO {
      * picks its viewpoints through `viewpointsForRole`.
      */
     stakeholders?: string[];
+    /** Concerns this viewpoint frames (`ref :>> framedConcerns`), by usage name. */
+    framedConcerns?: string[];
     visibleKinds: string[];
     visibleRelationships: string[];
     visibleLayers: string[];
@@ -478,6 +487,8 @@ export interface DiagramDTO {
     description?: string;
     properties?: Record<string, string>;
     elementIds?: string[];
+    /** Those of `elementIds` that only a view inside this one selects: they are added and removed there. */
+    containedElementIds?: string[];
     relationshipTypes?: string[];
     /**
      * Kinds this view admits, from its own `selectionQuery.includeElementKinds`

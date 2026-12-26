@@ -6,17 +6,6 @@
 SysML `constraint def` declarations in the base ontology and optional extensions.
 
 
-## Architecture
-
-### Functional
-
-[Functional guide](../ontology/functional.md)
-
-| Definition | Description | SysML kind |
-| --- | --- | --- |
-| [`LockoutIntervalConstraint`](architecture/functional/constraints/memo_constraints.md#lockoutintervalconstraint) | A constraint definition carrying elapsed and lockout durations; the current declaration has no comparison expression. | `constraint def` |
-| [`MaxResponseTimeConstraint`](architecture/functional/constraints/memo_constraints.md#maxresponsetimeconstraint) | A constraint definition carrying response duration and allowed maximum; the current declaration has no comparison expression. | `constraint def` |
-
 
 
 
@@ -52,10 +41,14 @@ SysML `constraint def` declarations in the base ontology and optional extensions
 | [`AllocatedToSourceKindRule`](rules/ontology/ontology_invariants.md#allocatedtosourcekindrule) | Constraint that checks allocated to source kind rule. | `constraint def` |
 | [`AllocatedToTargetKindRule`](rules/ontology/ontology_invariants.md#allocatedtotargetkindrule) | Constraint that checks allocated to target kind rule. | `constraint def` |
 | [`AlternateScenarioHasBaseRule`](rules/ontology/ontology_invariants.md#alternatescenariohasbaserule) | The predicate here named three features that do not exist — `variantKind`, `baseScenario`, `variationPoint` — so it could never fail, and a rule that cannot fail is coverage on paper only.… | `constraint def` |
+| [`ApiCallTracedRule`](rules/closure/closure_rules.md#apicalltracedrule) | Constraint that checks api call traced rule. | `constraint def` |
 | [`AssetThreatLinkRule`](rules/closure/closure_rules.md#assetthreatlinkrule) | Constraint that checks asset threat link rule. | `constraint def` |
+| [`BehaviorTreeChildrenRule`](rules/ontology/ontology_invariants.md#behaviortreechildrenrule) | `downstream` reaches every level below, so the nodes directly inside are the ones `composes` joins to the subject that have it above them.… | `constraint def` |
+| [`BehaviorTreeViewHasOneTreeRule`](rules/ontology/ontology_invariants.md#behaviortreeviewhasonetreerule) | Constraint that checks behavior tree view has one tree rule. | `constraint def` |
 | [`BenefitRiskWeighedRule`](rules/closure/closure_rules.md#benefitriskweighedrule) | Constraint that checks benefit risk weighed rule. | `constraint def` |
 | [`BindingEndsAgreeInDirectionRule`](rules/ontology/ontology_invariants.md#bindingendsagreeindirectionrule) | A port says `in` or `out` (or `inout`), and a `~` conjugates it. That is the only place direction is written. These two rules check the exchange against its ports, so a contradiction cannot be written.… | `constraint def` |
 | [`BindsToInterfaceEndKindRule`](rules/ontology/ontology_invariants.md#bindstointerfaceendkindrule) | Constraint that checks binds to interface end kind rule. | `constraint def` |
+| [`BlockDefinitionViewHasOnePartRule`](rules/ontology/ontology_invariants.md#blockdefinitionviewhasonepartrule) | Constraint that checks block definition view has one part rule. | `constraint def` |
 | [`BoundaryCrossingDelegatesThroughPortRule`](rules/ontology/ontology_invariants.md#boundarycrossingdelegatesthroughportrule) | Constraint that checks boundary crossing delegates through port rule. | `constraint def` |
 | [`BoundsDetectionConfirmedRule`](rules/closure/closure_rules.md#boundsdetectionconfirmedrule) | Automatically detected UI bounds require reviewer confirmation. This rule warns when detectionMethod is automatic and confirmedBy is empty. | `constraint def` |
 | [`CausesCauseKindRule`](rules/ontology/ontology_invariants.md#causescausekindrule) | Causes' ends are untyped because its CauseKind spans parts and items (memo_fmea.sysml). These carry what the types cannot. | `constraint def` |
@@ -78,8 +71,6 @@ SysML `constraint def` declarations in the base ontology and optional extensions
 | [`DataInputFedRule`](rules/ontology/ontology_invariants.md#datainputfedrule) | Constraint that checks data input fed rule. | `constraint def` |
 | [`DataMappingFieldMappedRule`](rules/ontology/ontology_invariants.md#datamappingfieldmappedrule) | A field of the carrying DataItem that a DataMapping says nothing of. | `constraint def` |
 | [`DataProducerUnambiguousRule`](rules/ontology/ontology_invariants.md#dataproducerunambiguousrule) | An input that two or more outputs could feed by type, with no written flow saying which. | `constraint def` |
-| [`DeployedOnSourceRule`](rules/ontology/ontology_invariants.md#deployedonsourcerule) | Constraint that checks deployed on source rule. | `constraint def` |
-| [`DeployedOnTargetRule`](rules/ontology/ontology_invariants.md#deployedontargetrule) | Constraint that checks deployed on target rule. | `constraint def` |
 | [`DeploymentUnitDeployedRule`](rules/ontology/ontology_invariants.md#deploymentunitdeployedrule) | Constraint that checks deployment unit deployed rule. | `constraint def` |
 | [`DerivationGapRule`](rules/ontology/ontology_invariants.md#derivationgaprule) | A WARNING, not an error: it describes a trace graph that is suspicious rather than invalid, and a regulated model has legitimate exceptions. It reads `upstream` / `downstream` because the bare relation name is bidirectional.… | `constraint def` |
 | [`EndToEndBudgetMetByHopsRule`](rules/ontology/ontology_invariants.md#endtoendbudgetmetbyhopsrule) | An end-to-end budget (EndToEndFlow) that is smaller than the sum of the budgets of the written hops on its data path, where every hop has one. | `constraint def` |
@@ -89,6 +80,7 @@ SysML `constraint def` declarations in the base ontology and optional extensions
 | [`ExchangeLeavesOutEntersInRule`](rules/ontology/ontology_invariants.md#exchangeleavesoutentersinrule) | Constraint that checks exchange leaves out enters in rule. | `constraint def` |
 | [`ExecutionPlatformPlacedRule`](rules/ontology/ontology_invariants.md#executionplatformplacedrule) | Constraint that checks execution platform placed rule. | `constraint def` |
 | [`FunctionalFlowBudgetOnDataPathRule`](rules/ontology/ontology_invariants.md#functionalflowbudgetondatapathrule) | An end-to-end budget is a property of the path one piece of data takes through the data flow, not of an order of functions: a functional flow may include steps that exchange no data, and the same data path can be walked by several functional flows.… | `constraint def` |
+| [`FunctionalFlowOwnsItsStepsInScenariosRule`](rules/ontology/ontology_invariants.md#functionalflowownsitsstepsinscenariosrule) | Constraint that checks functional flow owns its steps in scenarios rule. | `constraint def` |
 | [`FunctionDecomposesIntoFunctionsRule`](rules/ontology/ontology_invariants.md#functiondecomposesintofunctionsrule) | Constraint that checks function decomposes into functions rule. | `constraint def` |
 | [`FunctionInChainRule`](rules/closure/closure_rules.md#functioninchainrule) | A function that no edge reaches is not in the chain. It is declared here: scoped by the ontology to the family it is about, tailorable by a methodology, and readable next to the rule that requires the allocation. | `constraint def` |
 | [`FunctionIsNotPerformedFromLevelOneRule`](rules/ontology/ontology_invariants.md#functionisnotperformedfromlevelonerule) | Constraint that checks function is not performed from level one rule. | `constraint def` |
@@ -100,10 +92,15 @@ SysML `constraint def` declarations in the base ontology and optional extensions
 | [`ImplementationConnectionTypedRule`](rules/ontology/ontology_invariants.md#implementationconnectiontypedrule) | A rough connection is a Logical statement ("these two talk"); between built items it has to say how, with an interface def. The subject is the connection: an untyped one is a ConnectionUsage, named or not. Each end is an implementation part, or a port of one.… | `constraint def` |
 | [`InitialRiskMatrixRule`](rules/closure/closure_rules.md#initialriskmatrixrule) | Constraint that checks initial risk matrix rule. | `constraint def` |
 | [`InLayerMemberKindRule`](rules/ontology/ontology_invariants.md#inlayermemberkindrule) | Constraint that checks in layer member kind rule. | `constraint def` |
+| [`InternalBlockViewHasOnePartRule`](rules/ontology/ontology_invariants.md#internalblockviewhasonepartrule) | The link is `subjectElement` on the view, and it names one part: for a block definition diagram the root of the tree, for an internal block diagram the part whose inside is shown. The other parts drawn are what the view exposes and are not linked one by one.… | `constraint def` |
 | [`InternalSystemActivityPerformsAFunctionRule`](rules/ontology/ontology_invariants.md#internalsystemactivityperformsafunctionrule) | Constraint that checks internal system activity performs afunction rule. | `constraint def` |
+| [`InvokesFunctionSourceRule`](rules/ontology/ontology_invariants.md#invokesfunctionsourcerule) | Constraint that checks invokes function source rule. | `constraint def` |
 | [`LevelOneScenarioCarriesNoLikelihoodRule`](rules/ontology/ontology_invariants.md#levelonescenariocarriesnolikelihoodrule) | Constraint that checks level one scenario carries no likelihood rule. | `constraint def` |
-| [`LevelOneStepCarriesNoNumberRule`](rules/ontology/ontology_invariants.md#levelonestepcarriesnonumberrule) | Constraint that checks level one step carries no number rule. | `constraint def` |
+| [`LevelOneStepCarriesNoSuccessProbabilityRule`](rules/ontology/ontology_invariants.md#levelonestepcarriesnosuccessprobabilityrule) | Constraint that checks level one step carries no success probability rule. | `constraint def` |
 | [`LevelOneWorkflowCarriesNoCostRule`](rules/ontology/ontology_invariants.md#leveloneworkflowcarriesnocostrule) | Constraint that checks level one workflow carries no cost rule. | `constraint def` |
+| [`LinkEndsSameSignalingRule`](rules/ontology/ontology_invariants.md#linkendssamesignalingrule) | Constraint that checks link ends same signaling rule. | `constraint def` |
+| [`LinkRateWithinPortsRule`](rules/ontology/ontology_invariants.md#linkratewithinportsrule) | Constraint that checks link rate within ports rule. | `constraint def` |
+| [`LinkSignalingMatchesPortsRule`](rules/ontology/ontology_invariants.md#linksignalingmatchesportsrule) | Constraint that checks link signaling matches ports rule. | `constraint def` |
 | [`LogicalComponentPlacedRule`](rules/ontology/ontology_invariants.md#logicalcomponentplacedrule) | Constraint that checks logical component placed rule. | `constraint def` |
 | [`LogicalComponentRealizedRule`](rules/ontology/ontology_invariants.md#logicalcomponentrealizedrule) | Constraint that checks logical component realized rule. | `constraint def` |
 | [`LogicalContainsLogicalRule`](rules/ontology/ontology_invariants.md#logicalcontainslogicalrule) | Constraint that checks logical contains logical rule. | `constraint def` |
@@ -113,6 +110,9 @@ SysML `constraint def` declarations in the base ontology and optional extensions
 | [`ModelConstraintHoldsRule`](rules/quantitative/quantitative_rules.md#modelconstraintholdsrule) | Constraint that checks model constraint holds rule. | `constraint def` |
 | [`ModelDeclaresSystemRule`](rules/ontology/ontology_invariants.md#modeldeclaressystemrule) | Constraint that checks model declares system rule. | `constraint def` |
 | [`NestedPartConnectedRule`](rules/ontology/ontology_invariants.md#nestedpartconnectedrule) | Constraint that checks nested part connected rule. | `constraint def` |
+| [`NestedSystemViewHasOnePartRule`](rules/ontology/ontology_invariants.md#nestedsystemviewhasonepartrule) | Constraint that checks nested system view has one part rule. | `constraint def` |
+| [`OperationalWorkflowRefinesAClinicalStepRule`](rules/ontology/ontology_invariants.md#operationalworkflowrefinesaclinicalsteprule) | Constraint that checks operational workflow refines aclinical step rule. | `constraint def` |
+| [`PartIsDeclaredOnceRule`](rules/ontology/ontology_invariants.md#partisdeclaredoncerule) | Two parts with one name and one type are the same part declared twice when they sit in the same whole, or when one of them sits in none.… | `constraint def` |
 | [`PatientContactCharacterizedRule`](rules/ontology/ontology_invariants.md#patientcontactcharacterizedrule) | Constraint that checks patient contact characterized rule. | `constraint def` |
 | [`PatientContactStatedRule`](rules/ontology/ontology_invariants.md#patientcontactstatedrule) | `patientContact` has no default: "not stated" must never read as "no contact". The question is a finding of its own until it is answered. A warning on every layer: the method can override a rule's severity, but not per layer, so it cannot be an error in Realization alone. | `constraint def` |
 | [`PerformsPerformerKindRule`](rules/ontology/ontology_invariants.md#performsperformerkindrule) | Constraint that checks performs performer kind rule. | `constraint def` |
@@ -136,6 +136,8 @@ SysML `constraint def` declarations in the base ontology and optional extensions
 | [`RiskControlVerificationRule`](rules/closure/closure_rules.md#riskcontrolverificationrule) | Constraint that checks risk control verification rule. | `constraint def` |
 | [`RiskEstimateRule`](rules/closure/closure_rules.md#riskestimaterule) | Constraint that checks risk estimate rule. | `constraint def` |
 | [`RiskToReqTraceRule`](rules/crosslayer/cross_layer_rules.md#risktoreqtracerule) | Constraint that checks risk to req trace rule. | `constraint def` |
+| [`RunsOnSourceRule`](rules/ontology/ontology_invariants.md#runsonsourcerule) | Constraint that checks runs on source rule. | `constraint def` |
+| [`RunsOnTargetRule`](rules/ontology/ontology_invariants.md#runsontargetrule) | Constraint that checks runs on target rule. | `constraint def` |
 | [`RuntimeTracesToModuleRule`](rules/ontology/ontology_invariants.md#runtimetracestomodulerule) | Constraint that checks runtime traces to module rule. | `constraint def` |
 | [`SafetyClassCVerificationRule`](rules/closure/closure_rules.md#safetyclasscverificationrule) | Constraint that checks safety class cverification rule. | `constraint def` |
 | [`SafetyCriticalFunctionVerifiedRule`](rules/ontology/ontology_invariants.md#safetycriticalfunctionverifiedrule) | Constraint that checks safety critical function verified rule. | `constraint def` |
@@ -143,6 +145,7 @@ SysML `constraint def` declarations in the base ontology and optional extensions
 | [`SafetyThreadDeployedOnProcessorRule`](rules/ontology/ontology_invariants.md#safetythreaddeployedonprocessorrule) | Constraint that checks safety thread deployed on processor rule. | `constraint def` |
 | [`SatisfiedBySourceKindRule`](rules/ontology/ontology_invariants.md#satisfiedbysourcekindrule) | These rules carry the constraints on `connection def` ends that a type cannot state: KerML forbids a port or a behaviour from specializing a part-based type, so a `MemoPart`-typed end would force every endpoint to be a part.… | `constraint def` |
 | [`SatisfiedByTargetKindRule`](rules/ontology/ontology_invariants.md#satisfiedbytargetkindrule) | Constraint that checks satisfied by target kind rule. | `constraint def` |
+| [`ScenarioAndStepAreAtTheirLevelRule`](rules/ontology/ontology_invariants.md#scenarioandstepareattheirlevelrule) | Constraint that checks scenario and step are at their level rule. | `constraint def` |
 | [`ScreenCaptureProvenanceRule`](rules/closure/closure_rules.md#screencaptureprovenancerule) | A screen capture must identify the software build it documents so reviewers can determine which interface version the image represents. | `constraint def` |
 | [`SituationLeadsToHarmRule`](rules/closure/closure_rules.md#situationleadstoharmrule) | Constraint that checks situation leads to harm rule. | `constraint def` |
 | [`SoftwareComponentCategoryRule`](rules/ontology/ontology_invariants.md#softwarecomponentcategoryrule) | Constraint that checks software component category rule. | `constraint def` |
@@ -150,6 +153,8 @@ SysML `constraint def` declarations in the base ontology and optional extensions
 | [`SoftwareElementPlacedRule`](rules/ontology/ontology_invariants.md#softwareelementplacedrule) | Constraint that checks software element placed rule. | `constraint def` |
 | [`SoftwareElementRealizesRule`](rules/ontology/ontology_invariants.md#softwareelementrealizesrule) | The other direction of CR-ONT-112: what is built carries a responsibility of the logical architecture. Judged below a tree root (the root realizes the system itself), on parts only: a port is judged with its part. A UI element is the user interface's, not the software tree's. | `constraint def` |
 | [`SoftwareModuleBuiltRule`](rules/ontology/ontology_invariants.md#softwaremodulebuiltrule) | Constraint that checks software module built rule. | `constraint def` |
+| [`SoftwareRiskControlTraceRule`](rules/closure/closure_rules.md#softwareriskcontroltracerule) | Constraint that checks software risk control trace rule. | `constraint def` |
+| [`SoftwareSegregationIsolationRule`](rules/closure/closure_rules.md#softwaresegregationisolationrule) | Constraint that checks software segregation isolation rule. | `constraint def` |
 | [`SoftwareThreadExecutionWithinDeadlineRule`](rules/quantitative/quantitative_rules.md#softwarethreadexecutionwithindeadlinerule) | Constraint that checks software thread execution within deadline rule. | `constraint def` |
 | [`SosUseCaseIncludesSystemUseCaseRule`](rules/ontology/ontology_invariants.md#sosusecaseincludessystemusecaserule) | The level of a use case is its declared type (`ClinicalUseCase`, `OperationalUseCase`), and CR-ONT-093 keeps it in agreement with the subject (`hasSubject`). Rule 085 reads the subject for what it says about composition, not for the level.… | `constraint def` |
 | [`SoupAnomaliesRule`](rules/closure/closure_rules.md#soupanomaliesrule) | A project extends a SOUP item or a SOUP version with its own attributes by specializing the kind. The rules judge the items typed by that kind, not the kind itself. | `constraint def` |
@@ -165,6 +170,7 @@ SysML `constraint def` declarations in the base ontology and optional extensions
 | [`SystemHeldBySystemOfSystemsRule`](rules/ontology/ontology_invariants.md#systemheldbysystemofsystemsrule) | Containment read from the part held, so the finding is on what has to move. A system of systems holds systems; nothing else holds a system or a system of systems, though both are logical components and CR-ONT-078 lets a logical component hold logical components.… | `constraint def` |
 | [`SystemOfSystemsUsageHasDefinitionRule`](rules/ontology/ontology_invariants.md#systemofsystemsusagehasdefinitionrule) | Constraint that checks system of systems usage has definition rule. | `constraint def` |
 | [`SystemUsageHasDefinitionRule`](rules/ontology/ontology_invariants.md#systemusagehasdefinitionrule) | A usage typed by the System or SystemOfSystems kind itself states a system the model never defines. It is valid SysML, but no workspace starts at it and nothing else can be typed by it. | `constraint def` |
+| [`TestRunSingleCaseRule`](rules/closure/closure_rules.md#testrunsinglecaserule) | Constraint that checks test run single case rule. | `constraint def` |
 | [`ThreatMitigationRule`](rules/closure/closure_rules.md#threatmitigationrule) | Constraint that checks threat mitigation rule. | `constraint def` |
 | [`TradeStudyVariantRefinesEveryStepRule`](rules/ontology/ontology_invariants.md#tradestudyvariantrefineseverysteprule) | Constraint that checks trade study variant refines every step rule. | `constraint def` |
 | [`UiElementDesignRecordRule`](rules/closure/closure_rules.md#uielementdesignrecordrule) | A UI element must satisfy a requirement or trigger an action unless its formKind is explicitly decoration. An unclassified element must also have a design link. | `constraint def` |
@@ -174,9 +180,14 @@ SysML `constraint def` declarations in the base ontology and optional extensions
 | [`UseErrorTracesToHazardRule`](rules/ontology/ontology_invariants.md#useerrortracestohazardrule) | Constraint that checks use error traces to hazard rule. | `constraint def` |
 | [`UserNeedIdentifiesUserRule`](rules/closure/closure_rules.md#userneedidentifiesuserrule) | A user need names the user whose need it is. IEC 62366-1's user profile is typed on the User element — population, impairments, training, qualification — so the need points at that element rather than restating any of it in prose. | `constraint def` |
 | [`VerificationCaseMethodRule`](rules/closure/closure_rules.md#verificationcasemethodrule) | Constraint that checks verification case method rule. | `constraint def` |
+| [`VerificationCasePassingRunRule`](rules/closure/closure_rules.md#verificationcasepassingrunrule) | Constraint that checks verification case passing run rule. | `constraint def` |
+| [`VerificationCaseSampleSizeRationaleRule`](rules/closure/closure_rules.md#verificationcasesamplesizerationalerule) | Constraint that checks verification case sample size rationale rule. | `constraint def` |
 | [`VerificationCaseTargetRule`](rules/closure/closure_rules.md#verificationcasetargetrule) | Constraint that checks verification case target rule. | `constraint def` |
 | [`VerifiedByTargetKindRule`](rules/ontology/ontology_invariants.md#verifiedbytargetkindrule) | Constraint that checks verified by target kind rule. | `constraint def` |
 | [`ViewTracesToViewpointRule`](rules/ontology/ontology_invariants.md#viewtracestoviewpointrule) | ISO 42010 conformance is many-to-many, but never empty: `MemoView.viewpointDefinition` is `[1..*]`. A view that traces to a viewpoint is filed under it in Architect; one that traces to none has nowhere to be found. | `constraint def` |
 | [`VirtualSystemHoldsSystemsRule`](rules/ontology/ontology_invariants.md#virtualsystemholdssystemsrule) | What a virtual system holds, read from the part held as CR-ONT-121 is: references to systems and other virtual systems, never a part of its own. A system it owned would be taken out of the structure it belongs to, and a component in it belongs to no system that is built.… | `constraint def` |
+| [`VulnerabilityAssessedRule`](rules/closure/closure_rules.md#vulnerabilityassessedrule) | Constraint that checks vulnerability assessed rule. | `constraint def` |
+| [`VulnerabilityDecisionReasonRule`](rules/closure/closure_rules.md#vulnerabilitydecisionreasonrule) | Constraint that checks vulnerability decision reason rule. | `constraint def` |
 | [`WorkflowOwnsNoStepsOutsideScenariosRule`](rules/ontology/ontology_invariants.md#workflowownsnostepsoutsidescenariosrule) | Constraint that checks workflow owns no steps outside scenarios rule. | `constraint def` |
 | [`WorkflowRealizesUseCaseOfItsLevelRule`](rules/ontology/ontology_invariants.md#workflowrealizesusecaseofitslevelrule) | Constraint that checks workflow realizes use case of its level rule. | `constraint def` |
+| [`WorkflowStatesTheConditionsRule`](rules/ontology/ontology_invariants.md#workflowstatestheconditionsrule) | Constraint that checks workflow states the conditions rule. | `constraint def` |

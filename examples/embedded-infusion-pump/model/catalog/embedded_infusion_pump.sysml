@@ -1,8 +1,8 @@
 // Focused example: embedded programmable device — the SEI module and C&C
 // views in Implementation plus packaging and AADL execution-platform bindings
 // in Realization on a neutral infusion pump (MCU + CPU + FPGA, RTOS partition,
-// Linux, container, process/thread/subprogram/firmware, DeployedOn, BuildsInto,
-// DeploysTo, and ISO 14971 risk trace to the safety-critical control thread).
+// Linux, container, process/thread/subprogram/firmware, RunsOn, PackagedIn,
+// DeployedOn, and ISO 14971 risk trace to the safety-critical control thread).
 package memo_examples_embedded_infusion_pump {
     private import memo::*;
     private import ScalarValues::*;
@@ -12,6 +12,7 @@ package memo_examples_embedded_infusion_pump {
     part def EmbeddedInfusionPumpSystem specializes memo_architecture_logical_structure::System {
         attribute :>> systemBoundaryDescription = "The embedded infusion pump: the system this example models, with the software and hardware that realize it.";
     }
+    part embeddedInfusionPump : EmbeddedInfusionPumpSystem;
     // Module view (IEC 62304).
     part swInfusionControl : SoftwareModule {
         attribute :>> moduleKind = ModuleKind::'item';
@@ -61,7 +62,6 @@ package memo_examples_embedded_infusion_pump {
         attribute :>> Priority = 90 as Thread_Properties::Priority;
         attribute :>> memoryBudget = 96 [mega*B];
         attribute :>> restartPolicy = "watchdog reset to safe state (pump stopped)";
-        attribute :>> faultContainment = "MPU-protected RTOS partition; safe-state on overrun";
         ref :>> calledSubprograms = (swInfusionControl.subComputeDose);
     }
     #refinement dependency rtControlLoop to swInfusionControl;
@@ -86,7 +86,7 @@ package memo_examples_embedded_infusion_pump {
     }
     #refinement dependency procUiService to swUiApplication;
 
-    // Realization: packaging (BuildsInto -> DeploysTo) and execution platform (DeployedOn).
+    // Realization: packaging (PackagedIn -> DeployedOn) and execution platform (RunsOn).
     part duControlImage : SoftwareDeploymentUnit {
         @MemoIdentity { :>> providedId = "EIP-DU-001"; :>> label = "Control firmware image"; }
         attribute :>> unitKind = "signed firmware image";
@@ -188,25 +188,25 @@ package memo_examples_embedded_infusion_pump {
     connection : InLayer connect swMotorDriver to layerHal;
     connection : InLayer connect swFpgaInterlock to layerHal;
     connection : AllowedToUse connect layerApplication to layerHal;
-    allocation swInfusionControlBuild : BuildsInto allocate swInfusionControl to duControlImage;
-    allocation swMotorDriverBuild : BuildsInto allocate swMotorDriver to duControlImage;
-    allocation swUiApplicationBuild : BuildsInto allocate swUiApplication to duUiContainerImage;
-    allocation swFpgaInterlockBuild : BuildsInto allocate swFpgaInterlock to duFpgaBitstream;
-    allocation duControlImageDeployment : DeploysTo allocate duControlImage to mcuSafety {
+    allocation swInfusionControlBuild : PackagedIn allocate swInfusionControl to duControlImage;
+    allocation swMotorDriverBuild : PackagedIn allocate swMotorDriver to duControlImage;
+    allocation swUiApplicationBuild : PackagedIn allocate swUiApplication to duUiContainerImage;
+    allocation swFpgaInterlockBuild : PackagedIn allocate swFpgaInterlock to duFpgaBitstream;
+    allocation duControlImageDeployment : DeployedOn allocate duControlImage to mcuSafety {
         attribute :>> deploymentKind = DeploymentKind::embedded;
     }
-    allocation duUiContainerDeployment : DeploysTo allocate duUiContainerImage to cpuHost {
+    allocation duUiContainerDeployment : DeployedOn allocate duUiContainerImage to cpuHost {
         attribute :>> deploymentKind = DeploymentKind::containerized;
     }
-    allocation duFpgaBitstreamDeployment : DeploysTo allocate duFpgaBitstream to fpgaSafety {
+    allocation duFpgaBitstreamDeployment : DeployedOn allocate duFpgaBitstream to fpgaSafety {
         attribute :>> deploymentKind = DeploymentKind::embedded;
     }
-    allocation rteBareMetalOnMcu : DeployedOn allocate rteBareMetal to mcuSafety;
-    allocation rtControlLoopOnRtos : DeployedOn allocate rtControlLoop to rteBareMetal;
-    allocation fwBootloaderOnMcu : DeployedOn allocate fwBootloader to mcuSafety;
-    allocation rteLinuxOnCpu : DeployedOn allocate rteLinux to cpuHost;
-    allocation rteUiContainerOnLinux : DeployedOn allocate rteUiContainer to rteLinux;
-    allocation procUiServiceOnContainer : DeployedOn allocate procUiService to rteUiContainer;
+    allocation rteBareMetalOnMcu : RunsOn allocate rteBareMetal to mcuSafety;
+    allocation rtControlLoopOnRtos : RunsOn allocate rtControlLoop to rteBareMetal;
+    allocation fwBootloaderOnMcu : RunsOn allocate fwBootloader to mcuSafety;
+    allocation rteLinuxOnCpu : RunsOn allocate rteLinux to cpuHost;
+    allocation rteUiContainerOnLinux : RunsOn allocate rteUiContainer to rteLinux;
+    allocation procUiServiceOnContainer : RunsOn allocate procUiService to rteUiContainer;
     allocation rtControlLoopMemory : MemoryBinding allocate rtControlLoop to mcuSafety.mcuSafetyFlash;
 
     // ISO 14971 safety trace to the safety-critical control thread.

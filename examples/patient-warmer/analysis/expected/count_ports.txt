@@ -1,0 +1,10 @@
+Patient warmer hardware: 11 ports
+  AnalogPort: 2 {'VoltageSignalPort': 2}
+  DigitalPort: 5 {'SpiPeripheralPort': 2, 'Usb2Port': 1, 'SpiControllerPort': 2}
+  DiscretePort: 0 {}
+  PulsePort: 2 {'PulsePort': 2}
+  PowerPort: 2 {'MainsPowerPort': 1, 'DcSupplyPort': 1}
+Links
+  skinLink: skinBus to bus, digital
+  airLink: airBus to bus, digital
+  heaterLink: heaterDrive to drive, pulse
