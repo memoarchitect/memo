@@ -81,6 +81,7 @@
     "src/memo_namespaces.sysml",
     "templates/",
     "examples/",
+    "!examples/**/.memo/",
     "extensions/",
     "externals/sysmlv2-aadl/aadl.library/",
     "externals/sysmlv2-aadl/LICENSE.txt",
