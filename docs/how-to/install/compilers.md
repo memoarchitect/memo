@@ -40,9 +40,9 @@ The first of these that names a compiler decides:
 MEMO Architect writes the two files:
 
 ```bash
-memo-architect config set compiler sysml-toolkit --project   # the project's file
-memo-architect config set compiler sysml-toolkit             # your own file
-memo-architect config get                                    # which layer decided
+memo config set compiler sysml-toolkit --project   # the project's file
+memo config set compiler sysml-toolkit             # your own file
+memo config get                                    # which layer decided
 ```
 
 MEMO Tools reads these settings and does not write them. To see the compilers that MEMO finds on your computer, run:
@@ -71,7 +71,7 @@ To install it once for all projects, extract the archive and give MEMO its `pack
     mkdir -p "$HOME/.local/share/sysml-wasm"
     curl -fsSL https://github.com/Open-MBEE/sysml-toolkit/releases/download/v0.14.0/sysml-wasm-0.14.0.tgz \
       | tar -xz -C "$HOME/.local/share/sysml-wasm"
-    memo-architect config set sysml-toolkit.wasm "$HOME/.local/share/sysml-wasm/package"
+    memo config set sysml-toolkit.wasm "$HOME/.local/share/sysml-wasm/package"
     ```
 
 === "Windows (PowerShell)"
@@ -82,7 +82,7 @@ To install it once for all projects, extract the archive and give MEMO its `pack
     $archive = Join-Path $env:TEMP "sysml-wasm-0.14.0.tgz"
     Invoke-WebRequest -Uri "https://github.com/Open-MBEE/sysml-toolkit/releases/download/v0.14.0/sysml-wasm-0.14.0.tgz" -OutFile $archive
     tar -xzf $archive -C $dest
-    memo-architect config set sysml-toolkit.wasm (Join-Path $dest "package")
+    memo config set sysml-toolkit.wasm (Join-Path $dest "package")
     ```
 
 Without MEMO Architect, set `MEMO_SYSML_TOOLKIT_WASM` to the same directory.
@@ -102,7 +102,7 @@ SysIDE reads the licence key itself. Keep the key outside the repository, in a f
 MEMO uses the `syside` command to check the model and SysIDE's Python package to read it. It looks for that Python in the active virtual environment, then in `.syside-venv`, `.venv` or `venv` in the project and up to three directories above it, then in `~/.venvs/syside`, then where `uv tool install` puts it, and then on `PATH`. If yours is in another place, name the interpreter:
 
 ```bash
-memo-architect config set syside.python /path/to/venv/bin/python
+memo config set syside.python /path/to/venv/bin/python
 ```
 
 `MEMO_SYSIDE_PYTHON` does the same for one shell.
@@ -124,4 +124,4 @@ toolchain:
 | --- | --- |
 | `sysml-toolkit` is unavailable | `@sysml/wasm` is in the project's `node_modules`, or the setting names the extracted `package` directory. |
 | `syside` is unavailable | `syside version` runs in the same shell, and MEMO finds a Python that can import `syside`. |
-| MEMO uses a compiler you did not expect | `memo-architect config get` shows which layer decided. |
+| MEMO uses a compiler you did not expect | `memo config get` shows which layer decided. |

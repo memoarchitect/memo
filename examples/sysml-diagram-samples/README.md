@@ -11,7 +11,7 @@ expected.
 Open it read-only in the Architect UI:
 
 ```sh
-memo-architect --example standard-sysml-diagrams
+memo --example standard-sysml-diagrams
 ```
 
 Each view uses a specialized diagram definition declared in

@@ -37,7 +37,7 @@ This Model Health and Completeness Report summarizes the structural integrity, t
 | **Architecture-to-Requirements Coverage** | _TBD_ | _Systems Eng_ | _All SyRS/SRS/HRS allocated & satisfied_ |
 | **Risk Control Closure (ISO 14971)** | _TBD_ | _Risk Mgr_ | _0 unmitigated hazards; all controls verified_ |
 | **SOUP & SBOM Completeness (IEC 62304)** | _TBD_ | _SW Lead_ | _All SOUP versions & anomalies evaluated_ |
-| **DHF Template Lint (`memo-architect dhf lint`)** | _TBD_ | _QA / RA_ | _0 template query or frontmatter findings_ |
+| **DHF Template Lint (`memo dhf lint`)** | _TBD_ | _QA / RA_ | _0 template query or frontmatter findings_ |
 
 ---
 

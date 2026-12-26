@@ -2,13 +2,13 @@
 
 Versioned under [semantic versioning](https://semver.org/). From 1.0 a breaking change raises the major number, an addition raises the minor and a correction raises the patch. [What stays the same in 1.x](../reference/stability.md) has the details. Before 1.0 a breaking change raised the minor number. Every release is tagged in the repository. These notes cover the ontology library, its examples and its documentation.
 
-**Documentation version: [1.0.2](1.0.2.md) (development)**
+**Documentation version: [1.1.0](1.1.0.md) (development)**
 
 Each release has its own page. Select a version for its changes and migration instructions.
 
 | Release | Notes |
 | --- | --- |
-| [1.0.2](1.0.2.md) | Action parameter values, corrected templates and examples |
+| [1.1.0](1.1.0.md) | One command line, action parameter values, corrected templates and examples |
 | [1.0.1](1.0.1.md) | Queries in the document templates |
 | <a id="100"></a>[1.0.0](1.0.0.md) | The first stable release. Breaking changes and [migration](../reference/migration-1.0.md) |
 | [0.30.2](0.30.2.md) | Typed diagram families and view validation |

@@ -635,6 +635,7 @@
       "rebaseProvidedIds",
       "rebaseRegistry",
       "refInfo",
+      "registerToolsCommands",
       "registerValidateCommand",
       "relationsRead",
       "relationshipEndScopes",

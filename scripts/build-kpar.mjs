@@ -215,7 +215,7 @@ if (fail) {
 // ─── Name resolution gate ────────────────────────────────────────────────────
 // `sysand build` packages files; it does NOT resolve names. So the build asks the validator — SysIDE, the
 // compatibility check, unless another is selected — whether every reference resolves. SCOPE: src + extensions
-// + examples, everything MEMO ships: `examples/` reaches users via `memo-architect init --example`.
+// + examples, everything MEMO ships: `examples/` reaches users via `memo init --example`.
 console.log('── name resolution: memo toolchain check ──');
 const cli = resolveMemoCli(REPO_ROOT);
 if (!cli) process.exit(127);

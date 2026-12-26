@@ -91,6 +91,7 @@ export * from './validator/standards-report.js';
 export { buildStandardsReport, standardsCheckCommand, type DocumentClaims, type StandardsCheckOptions } from './commands/standards.js';
 export { loadModelForExport, modelExportDocument, type ModelForExport, type ModelExportDocument } from './model/model-export.js';
 export { planProjectConversion, conversionPlanReport } from './model/project-conversion-plan.js';
+export { registerToolsCommands } from './commands/tools-commands.js';
 export { registerValidateCommand, type ValidateCommandOptions } from './commands/validate-command.js';
 export { MEMO_MODEL_MODULE } from './commands/compile.js';
 

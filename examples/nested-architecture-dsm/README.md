@@ -35,7 +35,7 @@ the model rather than from a naming convention.
 ## Suggested run
 
 ```bash
-memo-architect --example nested-architecture-dsm
+memo --example nested-architecture-dsm
 ```
 
 In **DSM**: set rows and columns to `SystemFunction`, dependency to
