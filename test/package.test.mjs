@@ -397,7 +397,7 @@ test('extensions are ontology, beside src — not examples', () => {
   const buildScript = read('scripts', 'build-kpar.mjs');
   // Each extension is its own KPAR, and its usage is read from its imports.
   assert.match(buildScript, /proj: 'src\/methodology'/);
-  assert.match(buildScript, /name: `memo-extension-\$\{ext\}`/);
+  assert.match(buildScript, /`memo-extension-\$\{ext\.replace\([^)]+\)\}`/);
   assert.match(buildScript, /import memo_extension_\$\{other\}/);
   assert.match(buildScript, /toolchainCheck\(cli, REPO_ROOT, \['src', 'extensions', 'examples'\]\)/);
   assert.match(buildScript, /proj === '\.' \? join\(dir, 'src'\) : dir/);

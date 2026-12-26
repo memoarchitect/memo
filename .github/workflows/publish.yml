@@ -154,11 +154,67 @@ jobs:
             case "$version" in *-*) prerelease_args=(--prerelease) ;; esac
             gh release create "$tag" --title "$tag" "${notes_args[@]}" "${prerelease_args[@]}" output/kpar/*/*.kpar
           fi
-      - name: Publish .kpar archives to sysand.com (Trusted Publishing)
-        if: vars.SYSAND_PUBLISH == 'true'
+      - name: Upload built .kpar archives for Sysand job
+        uses: actions/upload-artifact@v4
+        with:
+          name: kpar-archives
+          path: output/kpar/
+          retention-days: 1
+
+  publish-sysand:
+    needs: [ci, publish]
+    if: >-
+      always()
+      && needs.ci.result == 'success'
+      && (needs.publish.result == 'success' || needs.publish.result == 'skipped')
+      && (needs.ci.outputs.new_version == 'true' || github.event_name == 'workflow_dispatch')
+      && vars.SYSAND_PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    environment: sysand
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - name: Set up sysand
         run: |
-          export PATH="$RUNNER_TEMP/sysand-venv/bin:$PATH"
-          for kpar in output/kpar/memo-*/*.kpar; do
+          python3 -m venv "$RUNNER_TEMP/sysand-venv"
+          "$RUNNER_TEMP/sysand-venv/bin/pip" install --quiet "sysand==$SYSAND_VERSION"
+          echo "$RUNNER_TEMP/sysand-venv/bin" >> "$GITHUB_PATH"
+      - name: Download .kpar archives from publish job (if available)
+        if: needs.publish.result == 'success'
+        uses: actions/download-artifact@v4
+        with:
+          name: kpar-archives
+          path: output/kpar
+      - name: Build .kpar archives if not uploaded by publish job
+        run: |
+          if [ ! -f output/kpar/publish-order.txt ]; then
+            pnpm install --no-frozen-lockfile
+            mkdir -p "$RUNNER_TEMP/sysml-wasm"
+            curl -fsSL "https://github.com/Open-MBEE/sysml-toolkit/releases/download/v$SYSML_TOOLKIT_VERSION/sysml-wasm-$SYSML_TOOLKIT_VERSION.tgz" | tar -xz -C "$RUNNER_TEMP/sysml-wasm"
+            export MEMO_SYSML_TOOLKIT_WASM="$RUNNER_TEMP/sysml-wasm/package"
+            pnpm run tools:build
+            export MEMO_CLI="node $PWD/packages/tools/lib/bin/memo.js"
+            node scripts/build-kpar.mjs
+          fi
+      - name: Publish .kpar archives to sysand.com in dependency order
+        run: |
+          while IFS= read -r kpar; do
+            [ -n "$kpar" ] || continue
             echo "Publishing $(basename "$kpar") to https://sysand.com..."
-            sysand publish --index https://sysand.com --trusted-publishing auto "$kpar"
-          done
+            if ! out="$(sysand publish --index https://sysand.com --trusted-publishing always "$kpar" 2>&1)"; then
+              if echo "$out" | grep -qiE "409|already exists|already published"; then
+                echo "  $(basename "$kpar") already published; skipping."
+              else
+                echo "$out"
+                exit 1
+              fi
+            else
+              echo "$out"
+            fi
+          done < output/kpar/publish-order.txt
