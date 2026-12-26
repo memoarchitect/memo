@@ -31,7 +31,6 @@
     "sysml-ir/ir.ts",
     "toolchain/project-config.ts",
     "toolchain/project-validation.ts",
-    "toolchain/providers/recommended.ts",
     "toolchain/user-settings-status.ts",
     "validator/rule-tailoring.ts",
     "validator/types.ts"
