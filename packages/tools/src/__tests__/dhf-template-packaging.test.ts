@@ -55,7 +55,9 @@ describe.runIf(available)('DHF template packaging', () => {
         const pkg = JSON.parse(readFileSync(join(memoRoot, 'package.json'), 'utf-8'));
         // `stage1/` is written at release by `memo ship-library` and ignored by git,
         // so a checkout has none; that is the one entry allowed to be absent.
+        // An entry that starts with `!` leaves files out, so it names nothing that has to exist.
         const missing = (pkg.files as string[])
+            .filter(entry => !entry.startsWith('!'))
             .filter(entry => entry !== 'stage1/')
             .filter(entry => !existsSync(join(memoRoot, entry.replace(/\/$/, ''))));
         expect(missing).toEqual([]);
