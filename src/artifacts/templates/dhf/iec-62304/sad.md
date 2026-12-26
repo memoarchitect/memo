@@ -54,6 +54,7 @@ empty: "No SoftwareSystem or SoftwareSubsystem elements defined."
 
 ```memo-query
 kind: [SoftwareSystem, SoftwareSubsystem, SoftwareModule]
+except: SOUPSoftwareModule
 display: count
 label: Total software structural elements
 ```
@@ -66,6 +67,7 @@ Static decomposition of **{{project.product}}** software into software items/mod
 
 ```memo-query
 kind: SoftwareModule
+except: SOUPSoftwareModule
 display: table
 columns: name, moduleKind, safetyClass, complexity, implementationLanguage, responsibility, doc
 sort: name

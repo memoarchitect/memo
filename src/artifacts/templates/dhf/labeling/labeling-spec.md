@@ -66,6 +66,7 @@ empty: "No RegulatedDevice defined."
 
 ```memo-query
 kind: ReleaseRecord
+except: [DocumentRevision, SOUPVersion]
 display: table
 columns: name, partNumber, revision, softwareVersion, releaseDate
 sort: name
@@ -108,6 +109,7 @@ A warning that carries out a risk control must be traced and verified like any o
 
 ```memo-query
 kind: RiskControlMeasure
+except: CyberMitigation
 where: controlKind == "RiskControlKind::informationForSafety"
 display: table
 columns: name, implementationKind, doc, verificationStatus

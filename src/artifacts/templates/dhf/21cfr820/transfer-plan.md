@@ -53,7 +53,8 @@ This plan sets out how the design of **{{project.product}}** becomes production 
 ### 3.1 Design Outputs to Transfer
 
 ```memo-query
-kind: [HardwareComponent, HardwareAssembly, SoftwareSystem, SoftwareComponent, SoftwareModule]
+kind: [PhysicalAssembly, PhysicalComponent, SoftwareSystem, SoftwareComponent, SoftwareModule]
+except: [ManufacturingFixture, ManufacturingTooling, ConnectorPin]
 display: table
 columns: name, kind, layer, doc
 sort: name
@@ -100,6 +101,7 @@ ISO 13485 §7.5.6 asks for validation where later inspection cannot, or does not
 
 ```memo-query
 kind: ReleaseRecord
+except: [DocumentRevision, SOUPVersion]
 display: table
 columns: name, partNumber, revision, softwareVersion, releaseDate
 sort: name

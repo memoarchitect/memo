@@ -48,6 +48,7 @@ empty: "No UseError defined."
 
 ```memo-query
 kind: RiskControlMeasure
+except: CyberMitigation
 where: controlKind == "RiskControlKind::informationForSafety"
 display: table
 columns: name, implementationKind, doc, verificationStatus

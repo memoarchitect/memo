@@ -91,6 +91,7 @@ Record the reason also when the answer is that no submission is needed.
 
 ```memo-query
 kind: RiskControlMeasure
+except: CyberMitigation
 display: table
 columns: name, controlKind, verificationStatus, implementationStatus
 sort: name

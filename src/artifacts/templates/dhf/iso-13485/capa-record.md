@@ -111,6 +111,7 @@ Decide this first. The time limits run while the cause is still unknown.
 
 ```memo-query
 kind: RiskControlMeasure
+except: CyberMitigation
 display: table
 columns: name, controlKind, verificationStatus, effectivenessStatus
 sort: name

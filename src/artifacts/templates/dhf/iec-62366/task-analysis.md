@@ -71,7 +71,7 @@ empty: "No tasks are allocated to an interface element. Add AllocatedTo links fr
 ### 2.3 Operator-Facing Boundary Elements
 
 ```memo-query
-kind: [UserInterface, OperatorInterfaceElement, LogicalInterface, PhysicalInterface, MemoPort, PhysicalPort]
+kind: [UserInterface, OperatorInterfaceElement, LogicalInterface, PhysicalInterface, PhysicalPort]
 display: table
 columns: name, kind, layer, doc
 sort: name
@@ -119,6 +119,7 @@ Show the order of the tasks, the decisions, and what the user does in parallel. 
 
 ```memo-query
 kind: [ClinicalScenario, OperativeScenario]
+except: AttackPath
 display: table
 columns: name, kind, layer, doc
 sort: name

@@ -48,6 +48,7 @@ empty: "No system or subsystem elements defined in the model."
 
 ```memo-query
 kind: [UseContext, UseEnvironment, User, MemoActor]
+except: ThreatActor
 display: table
 columns: name, kind, doc
 sort: kind

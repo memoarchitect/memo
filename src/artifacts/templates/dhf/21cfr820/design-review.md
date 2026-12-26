@@ -77,7 +77,8 @@ empty: "No QualityGate defined."
 The counts come from the model when this document is generated. Generate it from the version that was reviewed.
 
 ```memo-query
-kind: [Requirement, HardwareComponent, HardwareAssembly, SoftwareSystem, SoftwareComponent, SoftwareModule]
+kind: [PhysicalAssembly, PhysicalComponent, Requirement, SoftwareSystem, SoftwareComponent, SoftwareModule]
+except: [ManufacturingFixture, ManufacturingTooling, ConnectorPin]
 display: count
 label: Total design elements at last review
 ```
@@ -90,6 +91,7 @@ label: Requirements
 
 ```memo-query
 kind: RiskControlMeasure
+except: CyberMitigation
 display: count
 label: Risk controls
 ```

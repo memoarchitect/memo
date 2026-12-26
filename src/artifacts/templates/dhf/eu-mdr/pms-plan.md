@@ -98,6 +98,7 @@ Take each limit from the probability used in the risk file, so that field data c
 
 ```memo-query
 kind: Risk
+except: CyberRisk
 display: table
 columns: name, residualSeverityEstimate, residualProbabilityEstimate, residualRiskZone, benefitOutweighsRisk, disclosureLocation
 sort: name

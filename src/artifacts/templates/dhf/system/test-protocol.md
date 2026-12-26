@@ -56,6 +56,7 @@ empty: "No Requirement elements defined."
 
 ```memo-query
 kind: RiskControlMeasure
+except: CyberMitigation
 display: table
 columns: name, doc
 sort: name

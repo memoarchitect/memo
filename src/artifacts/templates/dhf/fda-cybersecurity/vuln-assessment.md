@@ -46,7 +46,8 @@ empty: "No SecurityAssessmentScope defined."
 ```
 
 ```memo-query
-kind: [HardwareComponent, HardwareAssembly, SoftwareSystem, SoftwareComponent, SoftwareModule, InterfaceElement, MemoPort]
+kind: [PhysicalAssembly, PhysicalComponent, SoftwareSystem, SoftwareComponent, SoftwareModule, InterfaceElement, MemoPort]
+except: [TrustBoundary, ManufacturingFixture, ManufacturingTooling, ConnectorPin]
 display: table
 columns: name, kind, layer
 sort: name

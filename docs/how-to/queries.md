@@ -191,6 +191,19 @@ empty: "No hazards found."
 ```
 ````
 
+`kind:` names one kind or a list of kinds. Each kind also reads every kind that specializes it, the kinds your own model declares included. `Requirement` reads a `SecurityRequirement`, and `PhysicalPort` reads a `Usb2Port` and your own port types. A node label in a graph query and `where: kind is PhysicalPort` read the same elements.
+
+To leave kinds out, name them in `except:`. The kinds that specialize them are left out too:
+
+````markdown
+```memo-query
+kind: SoftwareModule
+except: SOUPSoftwareModule
+display: table
+columns: name, moduleKind, safetyClass
+```
+````
+
 Special selectors are also supported for dedicated document sections:
 
 - `select: relationships` — query links directly (`source.*` and `target.*` columns)

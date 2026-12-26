@@ -156,6 +156,7 @@ Hazards of the device:
 
 ```memo-query
 kind: Hazard
+except: CyberHazard
 display: table
 columns: name, layer, severity, doc
 sort: name
@@ -166,6 +167,7 @@ Risk controls that software carries out:
 
 ```memo-query
 kind: RiskControlMeasure
+except: CyberMitigation
 where: implementationKind == "RiskControlImplementationKind::softwareDesign"
 display: table
 columns: name, controlKind, verificationStatus, doc

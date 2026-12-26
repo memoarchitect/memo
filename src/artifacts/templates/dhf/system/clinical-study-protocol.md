@@ -94,6 +94,7 @@ empty: "No ClinicalEvaluation elements defined."
 
 ```memo-query
 kind: [Hazard, Benefit]
+except: CyberHazard
 display: table
 columns: name, kind, doc
 sort: kind

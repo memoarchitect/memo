@@ -58,6 +58,7 @@ label: Test runs
 
 ```memo-query
 kind: ReleaseRecord
+except: [DocumentRevision, SOUPVersion]
 display: table
 columns: name, partNumber, revision, softwareVersion, releaseDate
 sort: name

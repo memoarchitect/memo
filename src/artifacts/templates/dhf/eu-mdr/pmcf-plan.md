@@ -75,6 +75,7 @@ empty: "No Benefit defined."
 
 ```memo-query
 kind: Risk
+except: CyberRisk
 display: table
 columns: name, residualSeverityEstimate, residualProbabilityEstimate, residualRiskZone, benefitOutweighsRisk, disclosureLocation
 sort: name

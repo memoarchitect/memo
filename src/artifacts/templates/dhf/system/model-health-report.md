@@ -53,6 +53,7 @@ label: Logical & system elements
 
 ```memo-query
 kind: [SoftwareSystem, SoftwareSubsystem, SoftwareModule, SoftwareComponent]
+except: SOUPSoftwareModule
 display: count
 label: Software elements
 ```
@@ -79,12 +80,14 @@ label: Requirements (SyRS / SRS / HRS)
 
 ```memo-query
 kind: [Hazard, HazardousSituation, Harm]
+except: CyberHazard
 display: count
 label: Hazards, situations, and harms
 ```
 
 ```memo-query
 kind: RiskControlMeasure
+except: CyberMitigation
 display: count
 label: Risk control measures
 ```

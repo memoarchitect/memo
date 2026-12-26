@@ -35,6 +35,7 @@ This Risk Management Report (RMR) records the review of risk management for **{{
 
 ```memo-query
 kind: Hazard
+except: CyberHazard
 display: count
 label: Total hazards identified
 ```
@@ -47,12 +48,14 @@ label: Hazardous situations analyzed
 
 ```memo-query
 kind: Risk
+except: [CyberRisk, ResidualRisk]
 display: count
 label: Risks estimated
 ```
 
 ```memo-query
 kind: RiskControlMeasure
+except: CyberMitigation
 display: count
 label: Risk control measures defined
 ```
@@ -61,6 +64,7 @@ label: Risk control measures defined
 
 ```memo-query
 kind: ReleaseRecord
+except: [DocumentRevision, SOUPVersion]
 display: table
 columns: name, partNumber, revision, softwareVersion, releaseDate
 sort: name
@@ -90,6 +94,7 @@ empty: "No ReleaseRecord defined."
 
 ```memo-query
 kind: RiskControlMeasure
+except: CyberMitigation
 display: table
 columns: name, controlKind, implementationKind, implementationStatus, verificationStatus, effectivenessStatus, layer, doc
 sort: name
@@ -104,6 +109,7 @@ empty: "No risk controls defined."
 
 ```memo-query
 kind: Risk
+except: CyberRisk
 display: table
 columns: name, residualProbabilityEstimate, residualSeverityEstimate, residualRiskZone, reducedAsFarAsPossible, benefitOutweighsRisk
 sort: name
@@ -114,6 +120,7 @@ empty: "No Risk defined."
 
 ```memo-query
 kind: Hazard
+except: CyberHazard
 display: table
 columns: name, layer, doc
 sort: name
@@ -146,6 +153,7 @@ _State whether the overall residual risk is acceptable against the criteria of t
 
 ```memo-query
 kind: Risk
+except: CyberRisk
 where: discloseToUser == true
 display: table
 columns: name, doc, residualRiskZone, disclosureLocation

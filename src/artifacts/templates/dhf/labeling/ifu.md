@@ -118,6 +118,7 @@ Put each warning again at the step where it applies. State the hazard, what can 
 
 ```memo-query
 kind: Risk
+except: CyberRisk
 where: discloseToUser == true
 display: table
 columns: name, doc, residualRiskZone, disclosureLocation
@@ -131,6 +132,7 @@ Every row must appear in the text of this IFU. Record the section in the *Labeli
 
 ```memo-query
 kind: RiskControlMeasure
+except: CyberMitigation
 where: controlKind == "RiskControlKind::informationForSafety"
 display: table
 columns: name, implementationKind, doc, verificationStatus

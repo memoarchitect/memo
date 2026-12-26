@@ -71,6 +71,7 @@ empty: "No CybersecurityAsset defined."
 
 ```memo-query
 kind: [SoftwareSystem, InterfaceElement, SoftwareModule]
+except: TrustBoundary
 display: table
 columns: name, kind, layer, doc
 sort: name
@@ -245,6 +246,7 @@ empty: "No security control is linked to what it mitigates."
 
 ```memo-query
 kind: RiskControlMeasure
+except: CyberMitigation
 display: table
 columns: name, layer, doc
 sort: name

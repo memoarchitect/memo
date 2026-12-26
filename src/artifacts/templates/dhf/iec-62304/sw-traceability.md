@@ -168,6 +168,7 @@ Risk controls that software carries out:
 
 ```memo-query
 kind: RiskControlMeasure
+except: CyberMitigation
 where: implementationKind == "RiskControlImplementationKind::softwareDesign"
 display: table
 columns: name, controlKind, verificationStatus, effectivenessStatus, doc

@@ -49,6 +49,7 @@ empty: "No IntendedUse defined."
 
 ```memo-query
 kind: ReleaseRecord
+except: [DocumentRevision, SOUPVersion]
 display: table
 columns: name, partNumber, revision, softwareVersion, releaseDate
 sort: name
@@ -117,6 +118,7 @@ Compare the rates seen in the data with the estimates in the risk file. Where th
 
 ```memo-query
 kind: Risk
+except: CyberRisk
 display: table
 columns: name, residualSeverityEstimate, residualProbabilityEstimate, residualRiskZone, benefitOutweighsRisk, disclosureLocation
 sort: name

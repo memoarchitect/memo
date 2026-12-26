@@ -135,6 +135,7 @@ empty: "No RiskMatrix defined."
 
 ```memo-query
 kind: [RiskControlMeasure, Requirement]
+except: CyberMitigation
 display: table
 columns: name, kind, layer, doc
 sort: name
