@@ -87,7 +87,7 @@ empty: "No software failure modes defined. Link FailureMode elements to software
 ### 3.3 Interface Failure Modes
 
 ```memo-query
-kind: [InterfaceElement, MemoPort]
+kind: [InterfaceElement, LogicalPort, PhysicalPort, SoftwarePort]
 traverse: outgoing hasFailureMode
 display: table
 columns: name, effect, severityRating, probability, detectionRating, doc
@@ -98,7 +98,7 @@ empty: "No interface failure modes defined. Link FailureMode elements to interfa
 ### 3.4 Interface Inventory
 
 ```memo-query
-kind: [InterfaceElement, MemoPort]
+kind: [InterfaceElement, LogicalPort, PhysicalPort, SoftwarePort]
 display: table
 columns: name, kind, layer, doc
 sort: name

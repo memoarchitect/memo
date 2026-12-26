@@ -1,6 +1,6 @@
 {
   "name": "@memoarchitect/tools",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A compiler for your medical-device assurance stack — compiles SysML v2 architecture models, evaluates ISO 14971 / IEC 62304 / IEC 62366 closure rules, and runs in CI",
   "homepage": "https://memoarchitect.com/memo/",
   "keywords": [
