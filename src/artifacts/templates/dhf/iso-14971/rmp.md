@@ -140,6 +140,7 @@ Hazards now in the model:
 
 ```memo-query
 kind: Hazard
+except: CyberHazard
 where: layer == "safety_risk"
 display: count
 label: Total hazards in model
@@ -155,6 +156,7 @@ Methods: _preliminary hazard analysis, FMEA, fault tree analysis, use-related ri
 
 ```memo-query
 kind: Hazard
+except: CyberHazard
 display: table
 columns: name, hazardType, severity, layer, doc
 sort: name
@@ -179,6 +181,7 @@ Choose controls in this order: safe design, then protective measures, then infor
 
 ```memo-query
 kind: RiskControlMeasure
+except: CyberMitigation
 display: table
 columns: name, controlKind, implementationKind, implementationStatus, verificationStatus, effectivenessStatus, layer, doc
 sort: name

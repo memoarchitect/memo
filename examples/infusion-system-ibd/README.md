@@ -14,7 +14,7 @@ The model is illustrative: it is not a description of any real device.
 Open it with:
 
 ```bash
-memo-architect --example infusion-system-ibd
+memo --example infusion-system-ibd
 ```
 
 and open **Infusion system interconnection**.

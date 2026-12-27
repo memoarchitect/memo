@@ -1,6 +1,7 @@
-import { describe, it, expect } from 'vitest';
+import { beforeAll, describe, it, expect } from 'vitest';
 import { deriveModelViews } from '../model/view-deriver.js';
 import { KindRegistry } from '../model/kind-registry.js';
+import type { RelationshipRegistry } from '../model/relationship-registry.js';
 import { validateViews } from '../validator/view-validator.js';
 import {
     DiagramKind, diagramNotation, diagramNotations, VIEW_KINDS,
@@ -299,7 +300,15 @@ describe('MEMO diagram families', () => {
     });
 });
 
-describe('view selection rules', () => {
+describe.skipIf(!compilerConfigured || !examplesPresent)('view selection rules', () => {
+    // What each view may select is stated in the ontology.
+    let kinds: KindRegistry;
+    let relations: RelationshipRegistry;
+    beforeAll(async () => {
+        const { registries } = await compiledExample();
+        kinds = registries!.kindRegistry!;
+        relations = registries!.relationshipRegistry!;
+    }, 200_000);
     const selection = (definition: string, types: string, expose = '') => el('drawing', definition, {
         viewpointDefinition: 'reviewPoint', expose, 'selectionQuery.includeRelationshipKinds': types,
     }, 'view');
@@ -317,17 +326,36 @@ describe('view selection rules', () => {
         ['MemoAllocationView', 'Succession'],
         ['MemoStateTransitionView', 'AllocatedTo'],
     ])('rejects incompatible relationships in %s', (kind, type) => {
-        expect(validateViews(modelOf(selection(kind, type))).map(v => v.ruleId)).toEqual(['VW-005']);
+        expect(validateViews(modelOf(selection(kind, type)), kinds, relations).map(v => v.ruleId)).toEqual(['VW-005']);
     });
     it.each([
         ['MemoRiskView', 'LeadsToHarm'],
         ['MemoThreatModelView', 'ExposesAsset'],
         ['MemoContainmentView', 'GroupedIn'],
+        ['MemoActionFlowView', 'Succession'],
+        ['MemoRequirementsView', 'Mitigates'],
+        // By its layer.
+        ['MemoRequirementsTraceView', 'HeldBy'],
     ])('accepts the relationship %s is for', (kind, type) => {
-        expect(validateViews(modelOf(selection(kind, type))).filter(v => v.ruleId === 'VW-005')).toEqual([]);
+        expect(validateViews(modelOf(selection(kind, type)), kinds, relations).filter(v => v.ruleId === 'VW-005')).toEqual([]);
+    });
+    it('names only relationships the ontology or the language has', () => {
+        const known = new Set(relations.toDefinitionDTOs().flatMap(d => [d.name, d.sysmlName]));
+        const native = ['flow', 'connect', 'connection', 'bind', 'binding', 'message', 'transition'];
+        const named = diagramNotations(kinds).flatMap(n => n.permittedRelationshipKinds ?? []);
+        expect(named.length).toBeGreaterThan(0);
+        expect(named.filter(name => !known.has(name) && !native.includes(name))).toEqual([]);
+    });
+    it('takes the list a project states for its own view', () => {
+        const registry = new KindRegistry();
+        registry.registerViewDefinition('MemoTreeView', { permittedRelationshipKinds: 'Composes' }, 'MemoDiagramView');
+        registry.registerViewDefinition('ControlTree', { permittedRelationshipKinds: 'Mitigates' }, 'MemoTreeView');
+        expect(diagramNotation('ControlTree', registry)?.permittedRelationshipKinds).toEqual(['Mitigates']);
+        expect(validateViews(modelOf(selection('ControlTree', 'Composes')), registry)[0].ruleId).toBe('VW-005');
     });
     it('checks inherited selectors while leaving a free graph available', () => {
         const registry = new KindRegistry();
+        registry.registerViewDefinition('MemoInternalBlockView', { permittedRelationshipKinds: 'Composes, connect' }, 'MemoDiagramView');
         registry.registerViewDefinition('ReviewDiagram', {}, 'MemoInternalBlockView');
         expect(validateViews(modelOf(selection('ReviewDiagram', 'Succession')), registry)[0].ruleId).toBe('VW-005');
         expect(validateViews(modelOf(selection('MemoGeneralView', 'Succession,Mitigates')))).toEqual([]);

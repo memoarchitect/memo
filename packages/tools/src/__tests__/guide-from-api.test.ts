@@ -40,6 +40,8 @@ describe.runIf(compilerConfigured && examplesPresent)('the steps of a method, fr
             const mapped = layers.flatMap(layer => layer.elementKinds ?? []);
             const architecturalKinds = registry.filter(kind => ['architecture', 'assurance'].includes(kind.namespace?.[0] ?? '') && !['enum def', 'attribute def', 'metadata def'].includes(kind.construct));
             expect(architecturalKinds.length).toBeGreaterThan(100);
+            // Every kind inherits what the root occurrence declares.
+            expect(registry.find(kind => kind.name === 'MemoElement')?.attributeNames).toContain('status');
             expect(architecturalKinds.filter(kind => !mapped.some(base => kindConformsTo(kind.name, base, hierarchy))).map(kind => kind.name)).toEqual([]);
             // Full ontology accounting: every registered kind across all namespaces is accounted for as either
             // mapped to a guided layer row, a value/property/view/rule/metadata type, or declared method/core/compliance/artifact/extension infrastructure.

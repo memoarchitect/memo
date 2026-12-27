@@ -150,6 +150,7 @@ empty: "No CyberMitigation defined."
 
 ```memo-query
 kind: RiskControlMeasure
+except: CyberMitigation
 display: table
 columns: name, layer, doc
 sort: name

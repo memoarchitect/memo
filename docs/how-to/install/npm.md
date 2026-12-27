@@ -12,7 +12,7 @@ The command below pins the verified npm release. For changes marked as developme
 ## 1. Add the dependency
 
 ```bash
-npm install --save-exact @memoarchitect/ontology@1.0.0
+npm install --save-exact @memoarchitect/ontology@1.0.1
 ```
 
 For pnpm, use `pnpm add`.

@@ -48,6 +48,7 @@ empty: "No system or subsystem elements defined in the model."
 
 ```memo-query
 kind: [UseContext, UseEnvironment, User, MemoActor]
+except: ThreatActor
 display: table
 columns: name, kind, doc
 sort: kind
@@ -117,6 +118,15 @@ columns: name, kind, doc
 sort: kind
 empty: "No logical or software interfaces/ports defined."
 ```
+
+```memo-query
+kind: MemoPort
+except: [LogicalPort, PhysicalPort, SoftwarePort]
+display: count
+label: Ports not listed, because their type does not say whether they are physical, logical or software
+```
+
+> **Authoring guidance:** The count must be 0 before release. Give each of these ports a type under `PhysicalPort`, `LogicalPort` or `SoftwarePort`, so that it appears in section 3.2 or in the table above.
 
 ### 4.2 Protocol, Timing, and Lifecycle Contract
 

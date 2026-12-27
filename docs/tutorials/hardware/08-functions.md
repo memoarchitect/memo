@@ -216,7 +216,7 @@ package pulse_oximeter {
             @MemoIdentity { :>> providedId = "HW-6"; :>> label = "Finger pad"; }
             attribute :>> patientContact = true;
             attribute :>> contactNature = "intact skin, surface device";
-            attribute :>> contactDuration = "limited, up to 24 h";
+            attribute :>> contactDuration = 24 [h];
         }
 
         bind probePlug.ledDrive = ledPair.driveIn;
@@ -231,14 +231,12 @@ package pulse_oximeter {
 
     flow ledDriveCurrent : PhysicalTransfer
         from oximeter.probeSocket.ledDrive to fingerProbe.probePlug.ledDrive {
-        attribute :>> quantity = "LED drive current";
-        attribute :>> unit = "mA";
-        attribute :>> nominalValue = "50";
+        doc /* The current that drives the LEDs. */
+        attribute :>> nominalValue = 50 [milli*A];
     }
     flow photoCurrent : PhysicalTransfer
         from fingerProbe.probePlug.photoSignal to oximeter.probeSocket.photoSignal {
-        attribute :>> quantity = "photodiode current";
-        attribute :>> unit = "uA";
+        doc /* The photodiode's current, in microamperes. */
     }
 
     action fnMeasureSpO2 : SystemFunction {

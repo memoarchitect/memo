@@ -39,6 +39,7 @@ Software developed in-house for this system is listed below from the model:
 
 ```memo-query
 kind: [SoftwareSystem, SoftwareComponent, SoftwareModule]
+except: [SOUPSoftwareModule, OTSSoftwareComponent]
 display: table
 columns: name, kind, layer, doc
 sort: name

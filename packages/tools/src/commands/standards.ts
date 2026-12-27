@@ -41,7 +41,7 @@ export interface StandardsCheckOptions {
     documentClauses?: DocumentClaims;
 }
 
-/** The clauses a project's documents cite, resolved against the library. MEMO Tools reads no documents. */
+/** The clauses a project's documents cite, those the library does not have included. MEMO Tools reads no documents. */
 export type DocumentClaims = (library: StandardsLibrary, projectRoot: string) => DocumentClauseCitation[];
 
 // ─── Model loading ────────────────────────────────────────────────────────────
@@ -239,7 +239,12 @@ function printReport(report: StandardsReport, ctx: PrintContext): void {
         console.log(chalk.red(
             `  ✖ clause ${orphan.clauseNumber} (${orphan.name}) composes into no standard — pack defect.`));
     }
-    if (report.unknownRegimes.length + report.orphanClauses.length > 0) console.log('');
+    for (const cite of report.unknownCitations) {
+        console.log(chalk.red(
+            `  ✖ document "${cite.documentTitle}" (${cite.documentId}) cites ${cite.designation} §${cite.clauseNumber}, `
+            + 'which the clause library does not have — not counted.'));
+    }
+    if (report.unknownRegimes.length + report.orphanClauses.length + report.unknownCitations.length > 0) console.log('');
 
     printTable(report.standards, ctx);
 

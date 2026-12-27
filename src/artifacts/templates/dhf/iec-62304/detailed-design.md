@@ -51,6 +51,7 @@ empty: "No SoftwareSubsystem elements defined."
 
 ```memo-query
 kind: SoftwareModule
+except: SOUPSoftwareModule
 display: table
 columns: name, moduleKind, safetyClass, implementationLanguage, namespacePath, responsibility, doc
 sort: name

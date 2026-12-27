@@ -456,6 +456,8 @@ nav:
       - Architect documentation: https://memoarchitect.com/memo-architect/
   - Release notes:
       - release-notes/index.md
+      - "1.1.0": release-notes/1.1.0.md
+      - "1.0.1": release-notes/1.0.1.md
       - "1.0.0": release-notes/1.0.0.md
       - "0.30.2": release-notes/0.30.2.md
       - Pre-1.0 archive:

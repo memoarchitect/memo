@@ -91,3 +91,4 @@ connection : DerivesFrom connect needAuthoredSafeOperation to reqAuthoredSwMotor
 connection : DerivesFrom connect needAuthoredSafeOperation to reqControlLoopDeadline;
 satisfy reqAuthoredSwInfusionControl by swInfusionControl.swDoseCommandUnit;
 connection : ProducesEvidence connect vcAuthoredSwDoseCommandUnit to evAuthoredSwDoseCommandUnit;
+connection : ProducesEvidence connect vcAuthoredSwFpgaInterlock to evAuthoredSwFpgaInterlock;

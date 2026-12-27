@@ -64,6 +64,7 @@ empty: "No hardware requirements defined. Add Requirement elements with requirem
 
 ```memo-query
 kind: [PhysicalAssembly, HardwareAssembly, PhysicalSubassembly, PhysicalComponent, HardwareComponent, PhysicalConnectorPart]
+except: [ManufacturingFixture, ManufacturingTooling, ConnectorPin]
 display: table
 columns: name, kind, layer, doc
 sort: name

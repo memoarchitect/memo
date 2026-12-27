@@ -145,6 +145,15 @@ describe('filtering', () => {
     });
 });
 
+describe('a citation the library does not have', () => {
+    it('is reported, and claims nothing', () => {
+        const cite = { documentId: 'DOC-1', documentTitle: 'Plan', designation: 'ISO 14971:2019', clauseNumber: '44' };
+        const report = computeStandardsReport({ library: loadStandardsLibrary(), documentClauses: [cite] });
+        expect(report.unknownCitations).toEqual([cite]);
+        expect(report.totals.claimed).toBe(0);
+    });
+});
+
 // ─── Clause ordering ──────────────────────────────────────────────────────────
 
 describe('clause ordering', () => {

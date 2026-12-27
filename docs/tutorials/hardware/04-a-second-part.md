@@ -57,7 +57,7 @@ After the closing `}` of `part oximeter`, a second top-level part:
             @MemoIdentity { :>> providedId = "HW-6"; :>> label = "Finger pad"; }
             attribute :>> patientContact = true;
             attribute :>> contactNature = "intact skin, surface device";
-            attribute :>> contactDuration = "limited, up to 24 h";
+            attribute :>> contactDuration = 24 [h];
         }
     }
 ```
@@ -240,12 +240,12 @@ attribute :>> patientContact = true;
 
 ```sysml
 attribute :>> contactNature = "intact skin, surface device";
-attribute :>> contactDuration = "limited, up to 24 h";
+attribute :>> contactDuration = 24 [h];
 ```
 
-- **Notation.** Two text values.
+- **Notation.** A text value, then a number with its unit in brackets. `h` is the hour.
 - **What it says.** …on intact skin, for up to 24 hours.
-- **Why.** With `true`, CR-ONT-032 needs both. They are the two inputs ISO 10993-1 uses to choose which biocompatibility tests apply.
+- **Why.** With `true`, CR-ONT-032 needs both. They are the two inputs ISO 10993-1 uses to choose which biocompatibility tests apply. Contact of up to 24 hours is in its *limited* category.
 
 ```sysml
 }
@@ -334,7 +334,7 @@ package pulse_oximeter {
             @MemoIdentity { :>> providedId = "HW-6"; :>> label = "Finger pad"; }
             attribute :>> patientContact = true;
             attribute :>> contactNature = "intact skin, surface device";
-            attribute :>> contactDuration = "limited, up to 24 h";
+            attribute :>> contactDuration = 24 [h];
         }
     }
 }

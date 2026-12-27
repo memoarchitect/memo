@@ -6,7 +6,8 @@
  * type or a form of it (a definition that specializes it). A link is worked out from the types where exactly
  * one output can feed the input; where several can, a written flow says which, and an input with several
  * candidates and no written flow is ambiguous. A written flow always wins, and it may start or end inside a
- * part (`flow from acquire.sample.trackingData to compensate.trackingData`).
+ * part (`flow from acquire.sample.trackingData to compensate.trackingData`). An item that states no type is
+ * linked by a written flow only, and an input without one is not judged.
  *
  * Links are worked out among functions in one context: the steps of one route (a functional flow or an
  * operative scenario), or every function outside any route. A route's steps are a closed world. How the other
@@ -58,6 +59,8 @@ export interface DataFlow {
     resolve(name: string, from?: string): string;
 }
 
+/** The type of an item that states none: every item is one, so it says nothing of what is carried. */
+const UNTYPED = 'Item';
 const MAX_DEPTH = 8;
 const cache = new WeakMap<MemoModel, DataFlow>();
 
@@ -189,7 +192,7 @@ export function dataFlow(model: MemoModel): DataFlow {
     for (const members of byContext.values()) {
         const outputs = members.flatMap(f => params.get(f.id)!.filter(p => p.direction === 'out').map(p => ({ f, p })));
         for (const consumer of members) for (const input of params.get(consumer.id)!.filter(p => p.direction === 'in')) {
-            if (written.has(`${consumer.id}|${input.name}`)) continue;
+            if (written.has(`${consumer.id}|${input.name}`) || input.type === UNTYPED) continue;
             const target: FlowEnd = { function: consumer.id, parameter: input.name, path: [], type: input.type, parameterType: input.type };
             const producers: FlowEnd[] = [];
             for (const { f, p } of outputs) {

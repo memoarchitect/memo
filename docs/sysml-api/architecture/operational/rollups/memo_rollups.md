@@ -183,7 +183,7 @@ calc def ScenarioSuccess
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `scenario` | in parameter | [`MemoAction`](../../../core/common/memo_common.md#memoaction) | `1` | — | [`ScenarioSuccess`](memo_rollups.md#scenariosuccess) |
-| `success` | return parameter | [`ProbabilityValue`](../activities/memo_activities.md#probabilityvalue) | `1` | `QuantityCalculations::product( ActivitiesOf(scenario).plannedSuccessProbability)` | [`ScenarioSuccess`](memo_rollups.md#scenariosuccess) |
+| `success` | return parameter | [`ProbabilityValue`](../activities/memo_activities.md#probabilityvalue) | `1` | `QuantityCalculations::product( ActivitiesOf(scenario)->collect { in activity : OperativeAction[1]; activity.plannedSuccessProbability })` | [`ScenarioSuccess`](memo_rollups.md#scenariosuccess) |
 
 
 
@@ -376,7 +376,7 @@ Public namespace: `memo::architecture::operational::rollups`. Declared packages:
     // paid for. Time is the longest path (`ScenarioDuration`), so a fork whose branches
     // overlap takes its longest branch; a cost is still the sum, because each branch is paid for.
     //
-    // `memo-architect evaluate` runs them from these bodies over the built model (analysis/calc), and a
+    // `memo evaluate` runs them from these bodies over the built model (analysis/calc), and a
     // `TradeStudy` reads the results, so no figure is written twice. Units follow the SysML library's own
     // conversions, so minutes and hours add and a rate times a duration is an amount.
     package memo_architecture_operational_rollups {
@@ -437,7 +437,7 @@ Public namespace: `memo::architecture::operational::rollups`. Declared packages:
         calc def ScenarioSuccess {
             in scenario : MemoAction[1];
             return success : ProbabilityValue[1] = QuantityCalculations::product(
-                ActivitiesOf(scenario).plannedSuccessProbability);
+                ActivitiesOf(scenario)->collect { in activity : OperativeAction[1]; activity.plannedSuccessProbability });
         }
 
         calc def ProcedureCost {

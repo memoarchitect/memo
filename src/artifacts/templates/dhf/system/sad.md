@@ -54,8 +54,9 @@ empty: "No System or Subsystem elements defined."
 
 ```memo-query
 kind: LogicalComponent
+except: [System, Subsystem, SystemOfSystems, VirtualSystem]
 display: table
-columns: name, componentRole, responsibility, channelRole, doc
+columns: name, componentRole, responsibility, safetyPartition, channelRole, doc
 sort: name
 empty: "No LogicalComponent elements defined."
 ```

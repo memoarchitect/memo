@@ -82,7 +82,7 @@ export interface DocumentClauseCitation {
     /** Document id as the project knows it, e.g. "DOC-RMP-001". */
     documentId: string;
     documentTitle: string;
-    /** Resolved standard designation. */
+    /** The standard and clause as the document cites them; the report says which the library does not have. */
     designation: string;
     clauseNumber: string;
 }
@@ -178,6 +178,8 @@ export interface StandardsReport {
     /** Defects in the packs themselves, surfaced rather than swallowed. */
     unknownRegimes: UnknownRegimeCitation[];
     orphanClauses: StandardClauseInfo[];
+    /** What the documents cite and the library does not have: a mistyped clause, or a standard without a pack. */
+    unknownCitations: DocumentClauseCitation[];
     /** True when the library could not be located at all. */
     libraryMissing: boolean;
     /**
@@ -244,11 +246,12 @@ export function computeStandardsReport(input: StandardsReportInput): StandardsRe
     }
 
     // ── claimed(): the documents' citations the caller supplied ────────────────────
+    const unknownCitations: DocumentClauseCitation[] = [];
     const docsByClause = new Map<string, Array<{ documentId: string; documentTitle: string }>>();
     for (const cite of documentClauses) {
         const std = library.standards.get(cite.designation);
         const clause = std?.clauses.get(cite.clauseNumber);
-        if (!clause) continue;
+        if (!clause) { unknownCitations.push(cite); continue; }
         const list = docsByClause.get(clause.name) ?? [];
         if (!list.some(d => d.documentId === cite.documentId)) {
             list.push({ documentId: cite.documentId, documentTitle: cite.documentTitle });
@@ -358,6 +361,7 @@ export function computeStandardsReport(input: StandardsReportInput): StandardsRe
         }), { clauses: 0, claimed: 0, evidenced: 0, gaps: 0 }),
         unknownRegimes: library.unknownRegimes,
         orphanClauses: library.orphanClauses,
+        unknownCitations,
         libraryMissing: library.sourceDir === null,
         // True when the kind registry was available and the evidence closure
         // could widen anchors to their subtypes. False means we under-state

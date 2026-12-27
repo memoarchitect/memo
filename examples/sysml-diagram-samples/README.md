@@ -5,12 +5,13 @@ diagram MEMO defines, and what each kind can draw**, on small self-contained
 samples. Together the views do not describe a product or reference architecture:
 each exists only to exercise one kind of drawing. The samples model only what a
 drawing needs, so the model rules report gaps in them, such as a risk control
-with no verification.
+with no verification. `memo validate` therefore ends with errors here. They are
+expected.
 
 Open it read-only in the Architect UI:
 
 ```sh
-memo-architect --example standard-sysml-diagrams
+memo --example standard-sysml-diagrams
 ```
 
 Each view uses a specialized diagram definition declared in
@@ -70,8 +71,6 @@ view it presents, and `PresentationKind` is how it appears in a document. The
 samples cover every literal of the first two. A context diagram is its own
 family but a `general` SysML view; grid, browser and geometry are SysML views
 with no family of their own.
-
-Behavior trees have no diagram definition yet, so there is no sample of one.
 
 ## Read in Architect
 

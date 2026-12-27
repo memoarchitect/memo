@@ -38,8 +38,6 @@ These parts are in 1.0 so that you can use them, but they are not covered by the
 | Behavior trees: `BehaviorTree` and its nodes | New in 1.0 |
 | The `risk_analysis` extension | New in 1.0 |
 | `ControlledArtifact`, `DocumentDefinition` and `DhfDocumentBinding` | They overlap. One way to record a document will replace them |
-| `UIState` and `UIEvent` | Native SysML states will replace them |
-| `sharedResources`, `faultContainment`, `safetyPartition` and `certificationEvidence` | They are text. References to model elements will replace them |
 | The `memo-query` block in documents and dashboards, and the `memo.dhf.yaml` file | A standard query language and one way to choose documents will replace them |
 
 ## Standards and regulations

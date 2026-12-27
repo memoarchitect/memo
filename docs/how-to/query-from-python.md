@@ -33,7 +33,7 @@ You need Python 3.9 or later, Node, and a project that `memo compile` can compil
     npx memo compile
     ```
 
-3. Copy the module next to your scripts. A project created by `memo-architect init` already has it in `analysis/`.
+3. Copy the module next to your scripts. A project created by `memo init` already has it in `analysis/`.
 
     ```bash
     mkdir -p analysis

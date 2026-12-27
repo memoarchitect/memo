@@ -68,6 +68,7 @@ empty: "No change request or defect is linked to the release it affects."
 
 ```memo-query
 kind: ReleaseRecord
+except: [DocumentRevision, SOUPVersion]
 display: table
 columns: name, softwareVersion, revision, codeTag, releaseDate, status
 sort: name

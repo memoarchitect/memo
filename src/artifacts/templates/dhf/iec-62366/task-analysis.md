@@ -71,12 +71,21 @@ empty: "No tasks are allocated to an interface element. Add AllocatedTo links fr
 ### 2.3 Operator-Facing Boundary Elements
 
 ```memo-query
-kind: [UserInterface, OperatorInterfaceElement, LogicalInterface, PhysicalInterface, LogicalPort, PhysicalPort, SoftwarePort]
+kind: [UserInterface, OperatorInterfaceElement, LogicalInterface, PhysicalInterface, PhysicalPort]
 display: table
 columns: name, kind, layer, doc
 sort: name
 empty: "No user interface or operator interface elements defined."
 ```
+
+```memo-query
+kind: MemoPort
+except: [LogicalPort, PhysicalPort, SoftwarePort]
+display: count
+label: Ports not listed, because their type does not say whether they are physical, logical or software
+```
+
+> **Authoring guidance:** The count must be 0 before release. Give each of these ports a type under `PhysicalPort` if a person can touch or see it, and one under `LogicalPort` or `SoftwarePort` if not.
 
 ---
 
@@ -119,6 +128,7 @@ Show the order of the tasks, the decisions, and what the user does in parallel. 
 
 ```memo-query
 kind: [ClinicalScenario, OperativeScenario]
+except: AttackPath
 display: table
 columns: name, kind, layer, doc
 sort: name

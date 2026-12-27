@@ -76,6 +76,7 @@ empty: "No RegulatedDevice defined."
 
 ```memo-query
 kind: ReleaseRecord
+except: [DocumentRevision, SOUPVersion]
 display: table
 columns: name, partNumber, revision, softwareVersion, releaseDate
 sort: name

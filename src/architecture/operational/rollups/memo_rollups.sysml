@@ -23,7 +23,7 @@
 // paid for. Time is the longest path (`ScenarioDuration`), so a fork whose branches
 // overlap takes its longest branch; a cost is still the sum, because each branch is paid for.
 //
-// `memo-architect evaluate` runs them from these bodies over the built model (analysis/calc), and a
+// `memo evaluate` runs them from these bodies over the built model (analysis/calc), and a
 // `TradeStudy` reads the results, so no figure is written twice. Units follow the SysML library's own
 // conversions, so minutes and hours add and a rate times a duration is an amount.
 package memo_architecture_operational_rollups {
@@ -84,7 +84,7 @@ package memo_architecture_operational_rollups {
     calc def ScenarioSuccess {
         in scenario : MemoAction[1];
         return success : ProbabilityValue[1] = QuantityCalculations::product(
-            ActivitiesOf(scenario).plannedSuccessProbability);
+            ActivitiesOf(scenario)->collect { in activity : OperativeAction[1]; activity.plannedSuccessProbability });
     }
 
     calc def ProcedureCost {

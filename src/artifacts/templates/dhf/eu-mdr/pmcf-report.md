@@ -39,6 +39,7 @@ This report gives the results of the *PMCF Plan* for **{{project.product}}** and
 
 ```memo-query
 kind: ReleaseRecord
+except: [DocumentRevision, SOUPVersion]
 display: table
 columns: name, partNumber, revision, softwareVersion, releaseDate
 sort: name
@@ -101,6 +102,7 @@ Answer each question in Section 3 of the plan. "Not yet known" is a valid answer
 
 ```memo-query
 kind: Risk
+except: CyberRisk
 display: table
 columns: name, residualSeverityEstimate, residualProbabilityEstimate, residualRiskZone, benefitOutweighsRisk, disclosureLocation
 sort: name

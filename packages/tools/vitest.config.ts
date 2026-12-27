@@ -2,7 +2,7 @@ import { mkdtempSync } from 'node:fs';
 import { availableParallelism, tmpdir, totalmem } from 'node:os';
 import { join } from 'node:path';
 import { defineConfig } from 'vitest/config';
-import { RECOMMENDED_COMPILER } from './src/toolchain/providers/recommended.js';
+import { RECOMMENDED_COMPILER } from './src/toolchain/providers/default-compiler.js';
 
 const compiler = process.env.MEMO_TEST_COMPILER ?? process.env.MEMO_TOOLCHAIN_COMPILER ?? RECOMMENDED_COMPILER;
 
@@ -22,7 +22,7 @@ export default defineConfig({
         // The examples and templates name no compiler; the suite says which one
         // it runs under, as a user's own settings would. Commands it spawns inherit it.
         // Nor does the suite read or write the developer's own settings file
-        // (`memo-architect init` puts a compiler there): it gets a directory of its own.
+        // (`memo init` puts a compiler there): it gets a directory of its own.
         env: {
             MEMO_TEST_COMPILER: compiler,
             MEMO_TOOLCHAIN_COMPILER: compiler,

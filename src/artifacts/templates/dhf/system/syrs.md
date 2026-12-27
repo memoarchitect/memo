@@ -155,6 +155,7 @@ Hazards to control:
 
 ```memo-query
 kind: [Hazard, HazardousSituation]
+except: CyberHazard
 display: table
 columns: name, layer, doc
 sort: name
@@ -165,6 +166,7 @@ Risk controls:
 
 ```memo-query
 kind: RiskControlMeasure
+except: CyberMitigation
 display: table
 columns: name, layer, doc
 sort: name

@@ -39,6 +39,7 @@ Training is the weakest kind of protection: people forget, and staff change. Use
 
 ```memo-query
 kind: RiskControlMeasure
+except: CyberMitigation
 where: implementationKind == "RiskControlImplementationKind::training"
 display: table
 columns: name, doc, verificationStatus, effectivenessStatus

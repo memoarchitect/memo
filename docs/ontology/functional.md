@@ -194,12 +194,6 @@ For a boolean condition expressible in SysML, use a native constraint in the req
 
 Functions inherit native precondition and postcondition constraints through `MemoConstrainedOccurrence`. Use expressions over parameters for conditions that SysML can evaluate. Keep descriptive condition text separate from those executable constraints.
 
-<a id="maxresponsetimeconstraint"></a>
-
-<a id="lockoutintervalconstraint"></a>
-
-`MaxResponseTimeConstraint` declares response and allowed-maximum durations. `LockoutIntervalConstraint` declares elapsed and lockout durations. Their current definitions contain no comparison expressions, so using these types alone does not state or evaluate the required timing condition. The missing expressions are recorded for ontology review.
-
 ## Connect the responsibilities to the rest of the model
 
 Operational activities perform the system's functions. Logical components accept functional responsibility, and their [state machines and behavior trees](logical.md#state) say when each function runs. [Implementation](implementation.md) identifies what realizes those components, while [assurance](assurance/index.md) supplies the obligations and evidence.

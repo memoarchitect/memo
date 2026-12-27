@@ -38,7 +38,8 @@ This document lists the design outputs of **{{project.product}}**: the results o
 ### 2.1 Hardware and Software in the Implementation Layer
 
 ```memo-query
-kind: [HardwareComponent, HardwareAssembly, SoftwareComponent, SoftwareSystem]
+kind: [PhysicalAssembly, PhysicalComponent, SoftwareComponent, SoftwareSystem]
+except: [ManufacturingFixture, ManufacturingTooling, ConnectorPin]
 where: layer == "implementation"
 display: table
 columns: name, kind, layer, doc
@@ -60,7 +61,8 @@ empty: "No software design outputs defined."
 ### 2.3 All Design Outputs
 
 ```memo-query
-kind: [HardwareComponent, HardwareAssembly, SoftwareSystem, SoftwareComponent, SoftwareModule]
+kind: [PhysicalAssembly, PhysicalComponent, SoftwareSystem, SoftwareComponent, SoftwareModule]
+except: [ManufacturingFixture, ManufacturingTooling, ConnectorPin]
 display: table
 columns: name, kind, layer, doc
 sort: name

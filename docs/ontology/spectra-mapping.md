@@ -9,13 +9,13 @@ The mapping is based on SPECTRA 1.0 beta 1. It is a draft and makes no claim of 
 The commands are part of MEMO Architect. Run them in the folder of your project.
 
 ```bash
-memo-architect export spectra --of assessmentScope --output assessment.zip
+memo export spectra --of assessmentScope --output assessment.zip
 ```
 
 `--of` names a `SecurityAssessmentScope` or a system. You can leave it out when the model has only one. `--format` is `csv` (one ZIP file of tables), `json` or `sysml`. The command lists what the model does not state. It fills no gap with a guess.
 
 ```bash
-memo-architect import spectra assessment.zip --output model/imported.sysml
+memo import spectra assessment.zip --output model/imported.sysml
 ```
 
 The import reads a ZIP file or a folder of CSV files, or a JSON file that MEMO wrote. It writes one new SysML file with MEMO elements, and it never changes a file that is there. The file is written only when it compiles with your project. Use `--dry-run` to see the result first.

@@ -47,6 +47,7 @@ empty: "No RiskMatrix defined."
 
 ```memo-query
 kind: Risk
+except: [CyberRisk, ResidualRisk]
 display: matrix
 row_kind: probabilityEstimate
 col_kind: severityEstimate
@@ -57,6 +58,7 @@ empty: "No Risk defined."
 
 ```memo-query
 kind: Risk
+except: CyberRisk
 display: matrix
 row_kind: residualProbabilityEstimate
 col_kind: residualSeverityEstimate
@@ -67,6 +69,7 @@ empty: "No Risk defined."
 
 ```memo-query
 kind: Risk
+except: CyberRisk
 display: table
 columns: name, probabilityEstimate, severityEstimate, riskLevel, acceptability, estimationBasis
 sort: name
@@ -75,6 +78,7 @@ empty: "No Risk defined."
 
 ```memo-query
 kind: Risk
+except: CyberRisk
 display: table
 columns: name, residualProbabilityEstimate, residualSeverityEstimate, residualRiskZone, reducedAsFarAsPossible, benefitOutweighsRisk
 sort: name
@@ -89,6 +93,7 @@ empty: "No Risk defined."
 
 ```memo-query
 kind: Hazard
+except: CyberHazard
 display: matrix
 row_kind: kind
 col_kind: layer
@@ -99,6 +104,7 @@ empty: "No hazards defined."
 
 ```memo-query
 kind: [Hazard, HazardousSituation, Harm]
+except: CyberHazard
 display: grouped
 group_by: layer
 columns: name, kind, doc
@@ -111,6 +117,7 @@ empty: "No risk elements defined."
 
 ```memo-query
 kind: RiskControlMeasure
+except: CyberMitigation
 display: table
 columns: name, controlKind, implementationKind, implementationStatus, verificationStatus, effectivenessStatus, layer, doc
 sort: name

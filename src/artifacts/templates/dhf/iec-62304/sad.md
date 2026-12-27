@@ -54,6 +54,7 @@ empty: "No SoftwareSystem or SoftwareSubsystem elements defined."
 
 ```memo-query
 kind: [SoftwareSystem, SoftwareSubsystem, SoftwareModule]
+except: SOUPSoftwareModule
 display: count
 label: Total software structural elements
 ```
@@ -66,6 +67,7 @@ Static decomposition of **{{project.product}}** software into software items/mod
 
 ```memo-query
 kind: SoftwareModule
+except: SOUPSoftwareModule
 display: table
 columns: name, moduleKind, safetyClass, complexity, implementationLanguage, responsibility, doc
 sort: name
@@ -102,7 +104,7 @@ Dynamic execution structure: active processes, real-time threads, firmware compo
 ```memo-query
 kind: [SoftwareComponent, SoftwareProcess, SoftwareThread, FirmwareComponent, CloudService, CloudDataStore]
 display: table
-columns: name, kind, safetyClass, activation, cybersecurityCriticality, doc
+columns: name, kind, safetyClass, activation, faultContainment, cybersecurityCriticality, doc
 sort: kind
 empty: "No runtime SoftwareComponent elements defined."
 ```

@@ -20,14 +20,12 @@ After `interface probeLink`:
 ```sysml
     flow ledDriveCurrent : PhysicalTransfer
         from oximeter.probeSocket.ledDrive to fingerProbe.probePlug.ledDrive {
-        attribute :>> quantity = "LED drive current";
-        attribute :>> unit = "mA";
-        attribute :>> nominalValue = "50";
+        doc /* The current that drives the LEDs. */
+        attribute :>> nominalValue = 50 [milli*A];
     }
     flow photoCurrent : PhysicalTransfer
         from fingerProbe.probePlug.photoSignal to oximeter.probeSocket.photoSignal {
-        attribute :>> quantity = "photodiode current";
-        attribute :>> unit = "uA";
+        doc /* The photodiode's current, in microamperes. */
     }
 ```
 
@@ -52,20 +50,20 @@ from oximeter.probeSocket.ledDrive to fingerProbe.probePlug.ledDrive {
   Lesson 3 therefore gave each pin a direction. The flow ends at the plug, not at the LEDs inside the probe: the bind from lesson 5 carries it on.
 
 ```sysml
-attribute :>> quantity = "LED drive current";
+doc /* The current that drives the LEDs. */
 ```
 
-- **Notation.** As before.
+- **Notation.** `doc` holds the description of the element it is in.
 - **What it says.** What moves is the LED drive current.
-- **Why.** `PhysicalFlow` declares `quantity`, `unit` and `nominalValue`, so a reviewer can read what crosses the interface without opening a schematic.
+- **Why.** A reviewer can read what crosses the interface without opening a schematic.
 
 ```sysml
-attribute :>> unit = "mA";
-attribute :>> nominalValue = "50";
+attribute :>> nominalValue = 50 [milli*A];
 ```
 
-- **Notation.** Two text values.
+- **Notation.** A number with its unit in brackets. `milli*A` is the milliampere.
 - **What it says.** Nominally 50 mA.
+- **Why.** `PhysicalFlow` declares `nominalValue` as a quantity, so the value and its unit stay together.
 
 ```sysml
 }
@@ -83,13 +81,12 @@ flow photoCurrent : PhysicalTransfer
 - **Why.** `from` and `to` swap because the direction swaps: the plug's `photoSignal` is the `out` end here.
 
 ```sysml
-attribute :>> quantity = "photodiode current";
-attribute :>> unit = "uA";
+doc /* The photodiode's current, in microamperes. */
 }
 ```
 
 - **Notation.** As above; `}` closes the flow.
-- **What it says.** Measured in microamps.
+- **What it says.** What moves is the photodiode's current, measured in microamperes.
 - **Why.** The example leaves the nominal value unset because it is not specified. A project must supply values required by its selected rules and analyses.
 
 ## Good to know
@@ -171,7 +168,7 @@ package pulse_oximeter {
             @MemoIdentity { :>> providedId = "HW-6"; :>> label = "Finger pad"; }
             attribute :>> patientContact = true;
             attribute :>> contactNature = "intact skin, surface device";
-            attribute :>> contactDuration = "limited, up to 24 h";
+            attribute :>> contactDuration = 24 [h];
         }
 
         bind probePlug.ledDrive = ledPair.driveIn;
@@ -186,14 +183,12 @@ package pulse_oximeter {
 
     flow ledDriveCurrent : PhysicalTransfer
         from oximeter.probeSocket.ledDrive to fingerProbe.probePlug.ledDrive {
-        attribute :>> quantity = "LED drive current";
-        attribute :>> unit = "mA";
-        attribute :>> nominalValue = "50";
+        doc /* The current that drives the LEDs. */
+        attribute :>> nominalValue = 50 [milli*A];
     }
     flow photoCurrent : PhysicalTransfer
         from fingerProbe.probePlug.photoSignal to oximeter.probeSocket.photoSignal {
-        attribute :>> quantity = "photodiode current";
-        attribute :>> unit = "uA";
+        doc /* The photodiode's current, in microamperes. */
     }
 }
 ```

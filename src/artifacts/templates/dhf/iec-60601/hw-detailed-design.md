@@ -54,6 +54,7 @@ empty: "No HardwareSubsystem or PhysicalSubassembly elements defined."
 
 ```memo-query
 kind: [ElectricalComponent, ElectronicComponent, HardwareComponent, PhysicalComponent]
+except: [MechanicalPart, ThermalComponent, AcousticComponent, FluidicComponent, PneumaticComponent, OpticalComponent, OperatorInterfaceElement, Sensor, Actuator, Cable, PhysicalConnectorPart, ConnectorPin, NetworkMedium]
 display: table
 columns: name, kind, materialSummary, patientContact, doc
 sort: kind
@@ -106,6 +107,7 @@ Include the domain subsections applicable to this hardware subsystem.
 
 ```memo-query
 kind: [MechanicalPart, ThermalComponent, AcousticComponent]
+except: [ManufacturingFixture, ManufacturingTooling]
 display: table
 columns: name, kind, materialSummary, patientContact, doc
 sort: kind

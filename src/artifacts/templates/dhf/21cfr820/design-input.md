@@ -72,6 +72,7 @@ A risk control that the design must carry out is a design input.
 
 ```memo-query
 kind: RiskControlMeasure
+except: CyberMitigation
 display: table
 columns: name, controlKind, implementationKind, doc
 sort: name

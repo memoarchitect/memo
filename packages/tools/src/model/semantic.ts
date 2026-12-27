@@ -31,6 +31,8 @@ export interface ActionParameter {
     direction: ParameterDirection;
     /** Type name (qualified) */
     type: string;
+    /** The value it is given where it is declared: `in goal : String = "dock";`. Empty for an expression that is not a plain value. */
+    value?: string;
 }
 
 /** A model element (part, requirement, action, port, item, etc.) */
@@ -171,6 +173,11 @@ export interface MemoElement {
     typedBy?: string;
     /** Action parameters (for ActionDefinition elements) */
     parameters?: ActionParameter[];
+    /**
+     * What an action's parameters are bound to, by parameter name: the qualified name of the feature that
+     * `bind step.route = route;` or `in route : String = route;` joins it with.
+     */
+    parameterBindings?: Record<string, string>;
     /** Parent action ID (for nested action usages) */
     parentAction?: string;
     /** Structural part this action is allocated to (from allocate statements) */

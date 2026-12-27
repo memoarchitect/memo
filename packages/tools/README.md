@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <code>@memoarchitect/tools 1.0.0</code> &middot; MIT &middot; System-as-Code MBSE &middot; ISO 14971 &middot; IEC 62304 &middot; IEC 62366 &middot; ISO/IEC/IEEE 42010
+  <code>@memoarchitect/tools 1.1.0</code> &middot; MIT &middot; System-as-Code MBSE &middot; ISO 14971 &middot; IEC 62304 &middot; IEC 62366 &middot; ISO/IEC/IEEE 42010
 </p>
 
 <p align="center">
@@ -38,8 +38,8 @@ It is a CLI for CI and scripts, and the library behind it: the compiler
 integration, the semantic model, rule evaluation and the standards report.
 
 Everything else a person does with a model is
-[MEMO Architect](https://www.npmjs.com/package/@memoarchitect/architect)
-(`memo-architect`): creating a project, the workbench and the viewer, authoring,
+[MEMO Architect](https://www.npmjs.com/package/@memoarchitect/architect),
+which adds its commands to `memo` when it is installed beside this package: creating a project, the workbench and the viewer, authoring,
 import and export, packaging (`pack`, `publish`), evaluating calculations, the
 design history file and its documents, and the AI tools.
 
@@ -47,7 +47,7 @@ design history file and its documents, and the AI tools.
 |---|---|
 | [`@memoarchitect/ontology`](https://www.npmjs.com/package/@memoarchitect/ontology) | The ontology and methodology, as SysML v2 libraries |
 | **`@memoarchitect/tools`** | **Compile and validate, and the `memo` CLI: this package** |
-| [`@memoarchitect/architect`](https://www.npmjs.com/package/@memoarchitect/architect) | The workbench, the viewer and the `memo-architect` command |
+| [`@memoarchitect/architect`](https://www.npmjs.com/package/@memoarchitect/architect) | The workbench, the viewer and the other `memo` commands |
 
 The three share a `MAJOR.MINOR` line, and each pins the one before it at an
 exact version.
@@ -57,7 +57,7 @@ exact version.
 Requires Node.js 26 or later.
 
 ```bash
-npm install --save-dev --save-exact @memoarchitect/tools@1.0.0
+npm install --save-dev --save-exact @memoarchitect/tools@1.1.0
 ```
 
 `memo` needs a SysML v2 compiler. Which ones are supported, and how to install

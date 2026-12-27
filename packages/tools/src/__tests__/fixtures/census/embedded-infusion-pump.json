@@ -2,16 +2,16 @@
   "project": "embedded-infusion-pump",
   "totals": {
     "files": 4,
-    "elements": 45,
+    "elements": 47,
     "definitions": 1,
-    "relationships": 50,
+    "relationships": 53,
     "packages": 4,
     "parseErrors": 0,
     "builderFindings": 0
   },
   "files": {
     "model/catalog/embedded_infusion_pump.sysml": {
-      "elements": 43,
+      "elements": 45,
       "definitions": 1,
       "kinds": {
         "AssertConstraintUsage": 1,
@@ -22,7 +22,7 @@
         "FirmwareComponent": 1,
         "Hazard": 1,
         "Layer": 2,
-        "MemoEvidence": 4,
+        "MemoEvidence": 5,
         "MemoryDevice": 2,
         "Need": 1,
         "OperatingSystem": 1,
@@ -38,9 +38,9 @@
         "SoftwareThread": 2,
         "System": 1,
         "TestRun": 1,
-        "VerificationCase": 4
+        "VerificationCase": 5
       },
-      "relationships": 50,
+      "relationships": 53,
       "relationshipTypes": {
         "allowedToUse": 1,
         "composes": 6,
@@ -52,12 +52,12 @@
         "memoryBinding": 1,
         "mitigates": 1,
         "packagedIn": 4,
-        "producesEvidence": 5,
+        "producesEvidence": 6,
         "realizes": 3,
         "runsOn": 6,
         "satisfiedBy": 4,
         "testedItem": 1,
-        "verifiedBy": 4
+        "verifiedBy": 6
       },
       "packages": 1,
       "parseErrors": 0,

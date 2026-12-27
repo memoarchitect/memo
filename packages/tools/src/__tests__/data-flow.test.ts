@@ -122,6 +122,18 @@ describe.runIf(compilerConfigured && examplesPresent)('the data flow of a compil
         });
     });
 
+    it('links items that state no type by a written flow only', async () => {
+        const source = `package untyped_flow { private import memo::*;
+            action make : SystemFunction { out item note; } action other : SystemFunction { out item note; }
+            action take : SystemFunction { in item note; } action read : SystemFunction { in item note; }
+            flow makeToTake from make.note to take.note; }`;
+        await withExample({ 'model/catalog/untyped_flow.sysml': source }, ({ model }) => {
+            const flow = dataFlow(model);
+            expect(flow.links.map(link => [link.source.function, link.target.function])).toEqual([['untyped_flow::make', 'untyped_flow::take']]);
+            expect([flow.unfed, flow.ambiguous]).toEqual([[], []]);
+        });
+    });
+
     it('keeps a bind between a definition\'s own ports on the ports', async () => {
         await compiled(model => {
             const bind = model.relationships.find(r => r.type === 'bind' && r.sourceId === `${P}Board::outer`);

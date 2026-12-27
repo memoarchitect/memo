@@ -48,6 +48,7 @@ This FMEA asks, for each part of **{{project.product}}**: how can it fail, what 
 
 ```memo-query
 kind: [PhysicalAssembly, HardwareAssembly, PhysicalComponent, HardwareComponent, SoftwareSystem, SoftwareComponent, SoftwareModule]
+except: [ManufacturingFixture, ManufacturingTooling, ConnectorPin]
 display: table
 columns: name, kind, layer, doc
 sort: name
@@ -64,6 +65,7 @@ A failure mode is listed under hardware, software or interface by **what it is a
 
 ```memo-query
 kind: [PhysicalAssembly, HardwareAssembly, PhysicalSubassembly, PhysicalComponent, HardwareComponent, ElectricalComponent, ElectronicComponent, ThermalComponent, FluidicComponent]
+except: [ManufacturingFixture, ManufacturingTooling]
 traverse: outgoing hasFailureMode
 display: table
 columns: name, effect, severityRating, probability, occurrenceRating, detectionRating, rpn, doc
@@ -87,7 +89,8 @@ empty: "No software failure modes defined. Link FailureMode elements to software
 ### 3.3 Interface Failure Modes
 
 ```memo-query
-kind: [InterfaceElement, LogicalPort, PhysicalPort, SoftwarePort]
+kind: [InterfaceElement, MemoPort]
+except: TrustBoundary
 traverse: outgoing hasFailureMode
 display: table
 columns: name, effect, severityRating, probability, detectionRating, doc
@@ -98,7 +101,8 @@ empty: "No interface failure modes defined. Link FailureMode elements to interfa
 ### 3.4 Interface Inventory
 
 ```memo-query
-kind: [InterfaceElement, LogicalPort, PhysicalPort, SoftwarePort]
+kind: [InterfaceElement, MemoPort]
+except: TrustBoundary
 display: table
 columns: name, kind, layer, doc
 sort: name
@@ -146,6 +150,7 @@ empty: "No failure mode is linked to a detection method."
 
 ```memo-query
 kind: RiskControlMeasure
+except: CyberMitigation
 display: table
 columns: name, controlKind, implementationKind, implementationStatus, verificationStatus, effectivenessStatus, layer, doc
 sort: name

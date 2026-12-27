@@ -90,6 +90,7 @@ empty: "No OperationalEntity or OperationalCapability elements defined."
 
 ```memo-query
 kind: [User, MemoActor]
+except: ThreatActor
 display: table
 columns: name, kind, doc
 sort: kind

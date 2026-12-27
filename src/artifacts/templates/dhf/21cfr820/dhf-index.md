@@ -136,6 +136,7 @@ label: Total requirements
 
 ```memo-query
 kind: Hazard
+except: CyberHazard
 display: count
 label: Total hazards
 ```

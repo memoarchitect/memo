@@ -15,6 +15,7 @@ package memo_examples_software_only_medical_device {
         @MemoIdentity { :>> providedId = "SMD-SW-001"; :>> label = "Screening application"; }
         attribute :>> safetyClass = SafetyClassKind::B;
     }
+    allocation softwareLink : RealizedBy allocate softwareOnlyMedicalDevice to swScreeningApp;
     part algGrading : Algorithm {
         @MemoIdentity { :>> providedId = "SMD-ALG-001"; :>> label = "Retinopathy grading model"; }
         attribute :>> algorithmKind = "convolutional neural network, locked (non-adaptive)";

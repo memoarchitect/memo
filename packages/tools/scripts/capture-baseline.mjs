@@ -19,12 +19,12 @@ import { mkdirSync, writeFileSync, readFileSync, existsSync, rmSync } from 'node
 import { resolve, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
-import { RECOMMENDED_COMPILER } from '../lib/toolchain/providers/recommended.js';
+import { RECOMMENDED_COMPILER } from '../lib/toolchain/providers/default-compiler.js';
 
 // The baselines were frozen under a stage 1 compiler, and the projects name no
 // compiler of their own, so the capture says which one it runs under (a caller
 // may still set another and expect a divergence). The recommended compiler is set in one
-// place, packages/tools/src/toolchain/providers/recommended.ts.
+// place, packages/tools/src/toolchain/providers/default-compiler.ts.
 process.env.MEMO_TOOLCHAIN_COMPILER = process.env.MEMO_TEST_COMPILER ?? process.env.MEMO_TOOLCHAIN_COMPILER ?? RECOMMENDED_COMPILER;
 
 // Re-frozen 2026-12-06 (AADL ontology integration), `gpca` and `robot-cell-family` only:

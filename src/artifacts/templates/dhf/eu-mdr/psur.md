@@ -47,6 +47,7 @@ empty: "No RegulatedDevice defined."
 
 ```memo-query
 kind: ReleaseRecord
+except: [DocumentRevision, SOUPVersion]
 display: table
 columns: name, partNumber, revision, softwareVersion, releaseDate
 sort: name
@@ -172,6 +173,7 @@ Compare the rates seen with the estimates in the risk file.
 
 ```memo-query
 kind: Risk
+except: CyberRisk
 display: table
 columns: name, residualSeverityEstimate, residualProbabilityEstimate, residualRiskZone, benefitOutweighsRisk, disclosureLocation
 sort: name

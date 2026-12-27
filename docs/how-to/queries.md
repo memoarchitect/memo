@@ -8,7 +8,7 @@ You can query a model directly inside Design History File (DHF) templates, dashb
 
 ## Graph Queries (ISO GQL / openCypher)
 
-Put a `query:` field starting with `MATCH` inside any ` ```memo-query ` block. MEMO parses and evaluates the query in-memory in TypeScript, so CLI exports and Architect's live document preview return identical results. Unrecognized syntax fails fast with a parse error rather than returning an unfiltered table.
+Put a `query:` field starting with `MATCH` inside any ` ```memo-query ` block. MEMO parses and evaluates the query in-memory in TypeScript, so CLI exports and Architect's live document preview return identical results. Syntax that MEMO does not recognize gives an error, and so does a kind, a relationship, an attribute or a variable that nothing declares. An empty table therefore means that the model has no such element.
 
 ### Grammar Summary
 
@@ -24,8 +24,8 @@ LIMIT <n>
 | --- | --- |
 | `MATCH` | Matches node patterns `(var)` / `(var:Kind)` and directed or undirected hops `-[r:RelType]->`, `<-[:RelType]-`, `-[:RelType]-`. Multiple comma-separated patterns join on shared variables. |
 | **Ontology specialization** | A node label like `(r:Requirement)` matches `Requirement` **and** every specialization (`SafetyRequirement`, `SystemRequirement`, `SoftwareRequirement`, …). |
-| `WHERE` | Filters bindings with `=`, `!=`, `<`, `<=`, `>`, `>=`, `CONTAINS`, `STARTS WITH`, `ENDS WITH`, `IS NULL`, `IS NOT NULL`, `AND`, `OR`, `NOT`, parentheses, and parameters like `$device`. Enum qualifiers (`SafetyClassKind::C`) are automatically normalized so `r.safetyClass = 'C'` works directly. |
-| `RETURN` | Projects properties (`r.name AS Requirement`, `r.status AS Status`), aggregates (`COUNT(r) AS Total`, `COUNT(*) AS Links`), and optional `DISTINCT`. |
+| `WHERE` | Filters bindings with `=`, `!=`, `<`, `<=`, `>`, `>=`, `CONTAINS`, `STARTS WITH`, `ENDS WITH`, `IS NULL`, `IS NOT NULL`, `AND`, `OR`, `NOT` and parentheses. Text is written in quotes. As in ISO GQL, a comparison with a missing value selects nothing: `r.status <> 'draft'` leaves out a requirement without a status, and `r.status <> 'draft' OR r.status IS NULL` includes it. Enum qualifiers (`SafetyClassKind::C`) are automatically normalized so `r.safetyClass = 'C'` works directly. |
+| `RETURN` | Projects properties (`r.name AS Requirement`, `r.status AS Status`), aggregates and optional `DISTINCT`. `COUNT(r)` counts each element once, also when two have the same name. `COUNT(r.status)` counts the elements that have a status, `COUNT(DISTINCT r.status)` the different values, and `COUNT(*)` the rows. |
 | `ORDER BY` / `LIMIT` | Sorts by any returned column or expression (`ASC` or `DESC`) and caps the row count. |
 
 ---
@@ -100,7 +100,7 @@ Every `memo-query` block chooses its presentation with `display:`. The same quer
 | `grouped` | Organizing by hazard, layer, or subsystem | Renders a `### <group>` heading per distinct value of `group_by:` with a table underneath. |
 | `matrix` | Traceability and coverage matrices | Pivots the first two columns into rows × columns, placing the third column (or `✓`) in each intersecting cell. |
 | `cards` | Detailed per-item sheets | Renders each row as a `#### <title>` heading followed by labeled bullets for the remaining fields. |
-| `count` | KPI callouts and section totals | Renders a single bold count (e.g. `**Open hazards:** 4` when `label:` is set). |
+| `count` | KPI callouts and section totals | Renders a single bold count (e.g. `**Open hazards:** 4` when `label:` is set): the number a single `COUNT(...)` returns, or else the number of rows. |
 | `metric` *(YAML queries)* | Single scalar/quantity values | Displays a labeled value extracted from the matched row. |
 | `json` | Machine-readable snapshots and debugging | Emits a formatted `json` fenced code block of the result rows. |
 | `csv` | Spreadsheet exports | Emits RFC 4180 comma-separated values. |
@@ -155,26 +155,6 @@ display: cards
 
 ---
 
-## Section-Level Clause Traceability & Safety Class Scoping
-
-A `memo-query` block in a DHF template can declare which regulatory clauses that section satisfies and which software/product safety classes it applies to:
-
-````markdown
-```memo-query
-clauses:
-  - STD-IEC-62304-5-3
-  - STD-ISO-14971-7-1
-safety_classes: [B, C]
-query: >
-  MATCH (sw:SoftwareModule)
-  WHERE sw.safetyClass = 'B' OR sw.safetyClass = 'C'
-  RETURN sw.name AS Module, sw.safetyClass AS Class, sw.status AS Status
-display: table
-```
-````
-
----
-
 ## Structured YAML `memo-query` Syntax
 
 Existing structured YAML `memo-query` blocks continue to work alongside GQL queries:
@@ -188,6 +168,19 @@ display: table
 columns: name, layer, doc
 sort: name
 empty: "No hazards found."
+```
+````
+
+`kind:` names one kind or a list of kinds. Each kind also reads every kind that specializes it, the kinds your own model declares included. `Requirement` reads a `SecurityRequirement`, and `PhysicalPort` reads a `Usb2Port` and your own port types. A node label in a graph query and `where: kind is PhysicalPort` read the same elements.
+
+To leave kinds out, name them in `except:`. The kinds that specialize them are left out too:
+
+````markdown
+```memo-query
+kind: SoftwareModule
+except: SOUPSoftwareModule
+display: table
+columns: name, moduleKind, safetyClass
 ```
 ````
 
