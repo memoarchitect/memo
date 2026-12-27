@@ -7,7 +7,7 @@
   "scripts": {
     "build": "node scripts/build-kpar.mjs",
     "check": "node scripts/build-kpar.mjs",
-    "test": "node --test test/package.test.mjs",
+    "test": "node --test test/*.test.mjs",
     "tools:build": "pnpm --filter @memoarchitect/tools build",
     "tools:type-check": "pnpm --filter @memoarchitect/tools type-check",
     "tools:test": "pnpm --filter @memoarchitect/tools test",
