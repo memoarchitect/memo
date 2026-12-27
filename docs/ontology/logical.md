@@ -210,6 +210,24 @@ Use `LogicalExchangeItem` to define the content crossing a boundary. For the mon
 
 `LogicalExchange` is the abstract transfer family. The concrete `LogicalTransfer` carries content between producing and consuming features. The interface states the contract; the flow states the transfer. A `LogicalConnector` records a structural connection between logical components when that form matches the claim.
 
+### Add an interface type for a project
+
+A project can define its own kind of logical interface. Specialize `LogicalInterface` and give each end a port type of the project. This example defines an image link:
+
+```sysml
+--8<-- "docs/assets/modeling/logical-link.sysml:types"
+```
+
+`LogicalPort::'~LogicalPort'` is the name of the conjugate of `LogicalPort`. The consumer end of `LogicalInterface` has this type, so the port type for the consumer specializes it. State the items of the consumer port again, with the opposite direction. MEMO counts `ImageInPort` as a logical port in rules, tables and views.
+
+Do not type the consumer end by `~ImagePort`. The conjugate of `ImagePort` does not specialize the conjugate of `LogicalPort`, so the end has two types and the model does not compile.
+
+Use the interface between two components:
+
+```sysml
+--8<-- "docs/assets/modeling/logical-link.sysml:use"
+```
+
 Software and data ports, software interfaces, and `ComponentExchange` live in [Implementation](implementation.md#connect-software-and-hardware-boundaries), and the abstract `Interface` root lives in Core.
 
 ## Group components into architectural layers

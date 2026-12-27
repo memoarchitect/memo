@@ -386,7 +386,7 @@ class ElementBuilder {
             element.portSpec = {
                 type: typeName,
                 direction: (this.direction(usage) ?? (directions.size === 1 ? directed[0]?.direction : undefined)) as PortSpec['direction'],
-                isConjugated: this.api.ownedRelationships(usage['@id']).some(r => r['@type'] === 'ConjugatedPortTyping'),
+                isConjugated: this.api.conjugatedOriginal(usage['@id']) !== undefined,
             };
             element.parameters = directed;
         }
