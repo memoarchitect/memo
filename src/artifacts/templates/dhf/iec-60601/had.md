@@ -113,7 +113,8 @@ empty: "No Battery elements defined."
 
 ```memo-query
 kind: [PowerPort, MainsPowerPort, DcSupplyPort]
-display: table
+display: grouped
+group_by: component
 columns: name, kind, doc
 sort: kind
 empty: "No power ports defined."

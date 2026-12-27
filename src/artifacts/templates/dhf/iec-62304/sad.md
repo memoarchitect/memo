@@ -115,7 +115,8 @@ Interfaces between software items, and between software items and external hardw
 
 ```memo-query
 kind: [SoftwarePort, SoftwareDataPort, SoftwareEventPort, SoftwareEventDataPort, ComponentExchange]
-display: table
+display: grouped
+group_by: component
 columns: name, kind, doc
 sort: kind
 empty: "No software ports or component exchanges defined."

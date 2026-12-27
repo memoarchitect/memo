@@ -46,12 +46,24 @@ empty: "No SecurityAssessmentScope defined."
 ```
 
 ```memo-query
-kind: [PhysicalAssembly, PhysicalComponent, SoftwareSystem, SoftwareComponent, SoftwareModule, InterfaceElement, MemoPort]
-except: [TrustBoundary, ManufacturingFixture, ManufacturingTooling, ConnectorPin]
+kind: [PhysicalAssembly, PhysicalComponent, SoftwareSystem, SoftwareComponent, SoftwareModule]
+except: [ManufacturingFixture, ManufacturingTooling, ConnectorPin]
 display: table
 columns: name, kind, layer
 sort: name
-empty: "No elements in scope defined."
+empty: "No components in scope defined."
+```
+
+The interfaces and ports, by the component that has them:
+
+```memo-query
+kind: [InterfaceElement, MemoPort]
+except: TrustBoundary
+display: grouped
+group_by: component
+columns: name, kind, layer
+sort: name
+empty: "No interfaces or ports in scope defined."
 ```
 
 | Topic | Answer |

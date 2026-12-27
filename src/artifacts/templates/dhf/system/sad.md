@@ -117,7 +117,8 @@ empty: "No HardwareSystem or SoftwareSystem elements defined."
 
 ```memo-query
 kind: [LogicalInterface, LogicalPort]
-display: table
+display: grouped
+group_by: component
 columns: name, kind, doc
 sort: kind
 empty: "No LogicalInterface or LogicalPort elements defined."
