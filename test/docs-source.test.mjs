@@ -71,7 +71,7 @@ test('version synchronization updates development and published Home labels toge
   const { root } = await import('../scripts/lib/sysml-source.mjs');
   const directory = mkdtempSync(join(tmpdir(), 'memo-doc-version-'));
   try {
-    const files = ['VERSION', 'package.json', 'packages/tools/package.json', 'pyproject.toml', 'README.md',
+    const files = ['VERSION', 'package.json', 'packages/tools/package.json', 'pyproject.toml', 'README.md', 'packages/tools/README.md',
       'ontology/memo.package.yaml', 'profile/memo.package.yaml',
       'methodologies/default/memo.package.yaml',
       ...['anatomy','clinical','risk_analysis'].map((name) => `extensions/${name}/memo.package.yaml`),
