@@ -1661,7 +1661,7 @@ enum def ViewOutputKind
 
 ## NestedStructureKind
 
-Which parts a nested system view keeps, with the parts that lead down to them. A view that states none keeps all three.
+Which parts a nested system view keeps. Hardware and software open on what realizes the part. A view that states none keeps all three.
 
 
 
@@ -3109,8 +3109,8 @@ Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enum
             enum documentSection;
             enum dashboard;
         }
-        // Which parts a nested system view keeps, with the parts that lead down to
-        // them. A view that states none keeps all three.
+        // Which parts a nested system view keeps. Hardware and software open on what
+        // realizes the part. A view that states none keeps all three.
         enum def NestedStructureKind {
             // `LogicalComponent` and its specializations.
             enum logical;
