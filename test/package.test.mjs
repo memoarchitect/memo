@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import test from 'node:test';
+import { splitNamespaceFacade } from '../scripts/lib.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const read = (...parts) => readFileSync(join(root, ...parts), 'utf8');
@@ -794,4 +795,15 @@ test('external sysmlv2-aadl library carries verbatim upstream files (SHA-256), a
     const sha = createHash('sha256').update(bytes).digest('hex');
     assert.equal(sha, digest, `external AADL file ${file} must remain byte-for-byte verbatim upstream`);
   }
+});
+
+// `memo-ontology` does not depend on `memo-methodology-default`, so its archive may not name it.
+test('the archives split the namespace facade between the ontology and the methodology', () => {
+  const source = read('src', 'memo_namespaces.sysml');
+  const { ontology, methodology } = splitNamespaceFacade(source);
+  assert.doesNotMatch(ontology, /memo_methodology_|memo_namespace_methodology/);
+  const names = (text) => namespaceMembers(text).filter(({ kind }) => kind === 'package').map(({ name }) => name);
+  assert.deepEqual([...names(ontology), ...names(methodology)].sort(), names(source).sort(), 'no package is lost');
+  assert.ok(names(methodology).every((name) => name.startsWith('memo_namespace_methodology')));
+  assert.throws(() => splitNamespaceFacade('package memo {\n}\n'), /splitNamespaceFacade/);
 });

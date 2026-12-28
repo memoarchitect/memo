@@ -98,11 +98,34 @@ export function resolveMemoCli(root = REPO_ROOT) {
 
 export const MEMO_VALIDATOR = process.env.MEMO_VALIDATOR || 'syside';
 
-/** Run `memo toolchain check`; returns { ok, output }. */
-export function toolchainCheck(cli, project, paths) {
+/**
+ * Run `memo toolchain check`; returns { ok, output }. With `libraries`, names resolve in those directories
+ * only, in place of the libraries MEMO Tools finds around the project.
+ */
+export function toolchainCheck(cli, project, paths, { libraries } = {}) {
     const result = run(cli.command, [...cli.args, 'toolchain', 'check', '--project', project,
-        `--toolchain.validator=${MEMO_VALIDATOR}`, ...paths]);
+        `--toolchain.validator=${MEMO_VALIDATOR}`, ...paths,
+        ...(libraries ? ['--library', ...libraries] : [])]);
     return { ok: result.status === 0, output: result.output };
+}
+
+/**
+ * Split `src/memo_namespaces.sysml` for the archives. In the repository the file also names the default
+ * methodology, whose packages are not in the ontology archive: a name of theirs would not resolve there.
+ * Returns the facade without them, and the `memo_namespace_methodology` packages for the methodology archive.
+ */
+export function splitNamespaceFacade(source) {
+    const moved = [];
+    const ontology = source
+        .replace(/^package memo_namespace_methodology\w* \{\n(?:[^}]*\n)?\}\n\n?/gm, (block) => {
+            moved.push(block.trimEnd());
+            return '';
+        })
+        .replace(/^ *(?:public import memo_methodology_\w+::\*|alias methodology for memo_namespace_methodology);\n/gm, '');
+    if (moved.length === 0 || /memo_(?:namespace_)?methodology_|memo_namespace_methodology\b/.test(ontology)) {
+        throw new Error('src/memo_namespaces.sysml names the methodology in a form splitNamespaceFacade does not know');
+    }
+    return { ontology, methodology: `${moved.join('\n\n')}\n` };
 }
 
 export const ERROR_LINE = /^error:|: error/im;

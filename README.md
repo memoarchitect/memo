@@ -97,6 +97,12 @@ python3 -m pip install "zensical==0.1.8"
 pnpm run docs:build
 ```
 
+## Third-party content
+
+MEMO includes the [SysML v2 Library for AADL](https://github.com/Systems-Modeling/SysML-v2-AADL-Release) in `externals/sysmlv2-aadl/`, by Jerome Hugues (Galois Inc.), Joe Seibel and Lutz Wrage (CMU/SEI) and Pierre Dissaux (Ellidiss), of the OMG Real-Time, Embedded, and Safety-Critical Systems Working Group.
+Its SysML files are unmodified copies, licensed under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/). The [notice](https://github.com/memoarchitect/memo/blob/main/externals/sysmlv2-aadl/NOTICE.md) names the exact version.
+The authors do not endorse MEMO.
+
 ## Versions and releases
 
 The `VERSION` file sets the version of `@memoarchitect/ontology` and `@memoarchitect/tools`.
