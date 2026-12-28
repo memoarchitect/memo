@@ -12,7 +12,6 @@ description: Human anatomy from the Foundational Model of Anatomy (FMA), selecte
 license: MIT AND CC-BY-4.0
 tags:
 - memo
-- methodology
 - extension
 - anatomy
 sysmlDir: ./src

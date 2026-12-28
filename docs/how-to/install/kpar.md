@@ -16,7 +16,7 @@ The build produces the base ontology, the default methodology and a separate arc
 | --- | --- |
 | `memo-ontology` | The ontology: core, architecture, assurance, artifacts, rules and viewpoints. It includes the AADL library, unmodified. |
 | `memo-methodology-default` | The default methodology, which depends on `memo-ontology` |
-| `memo-extension-<name>` | One optional extension: clinical, anatomy, aadl, cloud, container, messaging or ros. It depends on the base, default methodology and any extensions it imports. |
+| `memo-extension-<name>` | One optional extension: clinical, anatomy, aadl, cloud, container, messaging or ros. It depends on the base ontology and any extensions it imports, not on the methodology. |
 
 Compiled archives are build output and are not stored under `src/` or committed
 to the repository.

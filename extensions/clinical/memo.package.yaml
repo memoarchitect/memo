@@ -8,11 +8,10 @@
 # removed at the native semantic flip and are now rejected if present.
 name: '@memoarchitect/example-extension-clinical'
 version: 1.1.1
-description: Example methodology extension for clinical-procedure vocabulary
+description: Clinical procedure vocabulary that extends the MEMO ontology
 license: MIT
 tags:
 - memo
-- methodology
 - extension
 - clinical
 sysmlDir: ./src

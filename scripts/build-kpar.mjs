@@ -7,8 +7,9 @@
 // Independently round-tripped projects: the ontology, the default methodology, and EACH extension as its own
 // KPAR. An extension is ontology — a reusable package that specializes the base — and is shipped, versioned
 // and depended on by itself. If an extension does not build and resolve against only what it declares, the
-// extension point is not real, and the build is where that has to show. An extension's usage is the base plus
-// the OTHER extensions it imports, read from its own `import memo_extension_<name>` lines.
+// extension point is not real, and the build is where that has to show. An extension's usage is the base,
+// and the methodology and OTHER extensions only where its source imports them: read from its own
+// `import memo_methodology_<name>` and `import memo_extension_<name>` lines.
 //
 // Reproduce:  node scripts/build-kpar.mjs   (or: pnpm run build)
 // Requires:   sysand on PATH or MEMO_SYSAND_BIN (https://docs.sysand.org/)
@@ -93,10 +94,17 @@ const visitExt = (ext) => {
 };
 for (const ext of extensionDirs) visitExt(ext);
 
+// An extension adds vocabulary to the ontology. It depends on the methodology only if it names it.
+const importsMethodology = (ext) => {
+    const dir = join(extensionsRoot, ext);
+    return walk(dir, { keep: (_rel, file) => file.endsWith('.sysml') })
+        .some(file => /^\s*(?:public |private )?import memo_methodology_\w+::/m.test(readFileSync(join(dir, file), 'utf8')));
+};
+
 for (const ext of orderedExtensions) {
     const usage = [
         sysandUsage('memo-ontology'),
-        sysandUsage('memo-methodology-default'),
+        ...(importsMethodology(ext) ? [sysandUsage('memo-methodology-default')] : []),
         ...(extDeps.get(ext) ?? []).map(dep => sysandUsage(normalizeExtName(dep))),
     ];
     projects.push({
