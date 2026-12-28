@@ -79,7 +79,8 @@ export function registerToolsCommands(program: Command): void {
             .description('Run the selected validator over these SysML paths, less the listed exceptions')
             .argument('[paths...]', 'Files or directories, relative to the model directory', [])
             .option('-p, --project <dir>', 'Model directory: settings, exceptions and relative paths', '.')
-            .option('--exceptions <file>', 'Exceptions register, relative to the model (default validator-exceptions.json)'),
+            .option('--exceptions <file>', 'Exceptions register, relative to the model (default validator-exceptions.json)')
+            .option('--library <dir...>', 'Resolve names in these directories only, not in the libraries found around the model'),
     ).action(async (paths: string[], opts: Record<string, unknown>) => {
         await toolchainCheckCommand(paths, opts);
     });

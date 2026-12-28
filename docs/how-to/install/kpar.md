@@ -14,7 +14,7 @@ The build produces the base ontology, the default methodology and a separate arc
 
 | Archive | Contains |
 | --- | --- |
-| `memo-ontology` | The ontology: core, architecture, assurance, artifacts, rules and viewpoints |
+| `memo-ontology` | The ontology: core, architecture, assurance, artifacts, rules and viewpoints. It includes the AADL library, unmodified. |
 | `memo-methodology-default` | The default methodology, which depends on `memo-ontology` |
 | `memo-extension-<name>` | One optional extension: clinical, anatomy, aadl, cloud, container, messaging or ros. It depends on the base, default methodology and any extensions it imports. |
 
@@ -72,6 +72,8 @@ If you also want the default methodology, add
 `{ "resource": "urn:kpar:memo-methodology-default" }`.
 
 For an optional extension, register its archive and dependencies too. Clinical requires Anatomy; ROS requires Messaging and Containers. See [Extensions](../../ontology/extensions/index.md) before choosing the archives.
+
+The methodology is outside `memo::` in the archives, because `memo-ontology` does not depend on it. `import memo::*;` gives the ontology only. Import the methodology packages you use, such as `memo_methodology_core::*`. `memo_namespace_methodology` lists them all.
 
 ## 4. Confirm the import resolves
 

@@ -18,7 +18,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, 
 import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import {
-    ERROR_LINE, MEMO_VALIDATOR, REPO_ROOT, findBinary, resolveMemoCli, run, toolchainCheck, walk, zipEntryNames,
+    ERROR_LINE, MEMO_VALIDATOR, REPO_ROOT, findBinary, resolveMemoCli, run, splitNamespaceFacade, toolchainCheck, walk, zipEntryNames,
 } from './lib.mjs';
 
 const PUBLISHER = 'memoarchitect';
@@ -49,6 +49,15 @@ const projects = [
         usage: [sysandUsage('memo-ontology')],
     },
 ];
+
+// The facade names the methodology, which is its own archive: each archive gets the part it can resolve.
+const NAMESPACE_FACADE = 'src/memo_namespaces.sysml';
+const METHODOLOGY_FACADE = 'memo_namespace_methodology.sysml';
+const facade = splitNamespaceFacade(readFileSync(join(REPO_ROOT, NAMESPACE_FACADE), 'utf8'));
+const generated = {
+    'memo-ontology': { [NAMESPACE_FACADE]: facade.ontology },
+    'memo-methodology-default': { [METHODOLOGY_FACADE]: facade.methodology },
+};
 
 const extensionsRoot = join(REPO_ROOT, 'extensions');
 const extensionDirs = existsSync(extensionsRoot)
@@ -108,6 +117,8 @@ console.log(`── memo-sysmlv2 build: external SysML v2 parse via ${run(sysand
 
 let fail = false;
 const publishedKpars = [];
+// What each archive holds, kept until every one is checked against the archives it depends on.
+const contentsRoot = mkdtempSync(join(tmpdir(), 'memo-kpar-contents-'));
 
 for (const { proj, name, usage, version: projectVersion, license: explicitLicense, description: explicitDescription, website, bundleAadl } of projects) {
     const dir = join(REPO_ROOT, proj);
@@ -126,7 +137,7 @@ for (const { proj, name, usage, version: projectVersion, license: explicitLicens
             keep: (_rel, file) => file.endsWith('.sysml'),
         }).map(rel => `externals/sysmlv2-aadl/aadl.library/${rel}`)
         : [];
-    const allSources = [...files, ...aadlFiles];
+    const allSources = [...new Set([...files, ...aadlFiles, ...Object.keys(generated[name] ?? {})])];
     console.log(`  sources: ${allSources.length} .sysml files`);
 
     const staging = mkdtempSync(join(tmpdir(), 'memo-kpar-'));
@@ -138,6 +149,13 @@ for (const { proj, name, usage, version: projectVersion, license: explicitLicens
         for (const source of aadlFiles) {
             mkdirSync(dirname(join(staging, source)), { recursive: true });
             cpSync(join(REPO_ROOT, source), join(staging, source));
+        }
+        for (const [source, text] of Object.entries(generated[name] ?? {})) {
+            writeFileSync(join(staging, source), text);
+        }
+        for (const source of allSources) {
+            mkdirSync(dirname(join(contentsRoot, name, source)), { recursive: true });
+            cpSync(join(staging, source), join(contentsRoot, name, source));
         }
         // SysAnd resolves the project license from LICENSES/<SPDX-ID>.txt relative to .project.json.
         // MIT packages carry MEMO's MIT.txt plus any bundled/extension-owned licences.
@@ -226,4 +244,33 @@ if (!checked.ok) {
     process.exit(1);
 }
 console.log('  ✔ every reference resolves');
+
+// The check above sees the whole repository. Sysand checks one archive with its declared usages, so a name
+// from an archive that is not among them has to show here, before the release.
+console.log('── each archive with only what it depends on ──');
+const usagesOf = new Map(projects.map(({ name, usage }) => [name, usage.map(({ resource }) => resource.split('/').pop())]));
+const dependenciesOf = (name, found = new Set()) => {
+    for (const dep of usagesOf.get(name) ?? []) {
+        if (!found.has(dep)) { found.add(dep); dependenciesOf(dep, found); }
+    }
+    return [...found];
+};
+let incomplete = false;
+for (const { name, bundleAadl } of projects) {
+    // The AADL library is not ours and its licence allows no changed copy, so it is read as a library and its
+    // own findings are left out: Sysand reports its eight `standard library package` declarations until its
+    // authors change them.
+    const aadl = bundleAadl ? [join(contentsRoot, name, 'externals', 'sysmlv2-aadl', 'aadl.library')] : [];
+    // No library is still an explicit choice: without one, MEMO Tools would add the ontology beside it.
+    const none = join(contentsRoot, 'no-library');
+    mkdirSync(none, { recursive: true });
+    const libraries = [...aadl, ...dependenciesOf(name).map(dep => join(contentsRoot, dep))];
+    const result = toolchainCheck(cli, join(contentsRoot, name), ['.'], { libraries: libraries.length ? libraries : [none] });
+    if (result.ok) { console.log(`  ✔ ${name}`); continue; }
+    process.stdout.write(result.output);
+    console.log(`  ✖ ${name} does not resolve against what it depends on`);
+    incomplete = true;
+}
+rmSync(contentsRoot, { recursive: true, force: true });
+if (incomplete) process.exit(1);
 console.log('✔ build PASSED — memo-sysmlv2 is portable SysML v2.');

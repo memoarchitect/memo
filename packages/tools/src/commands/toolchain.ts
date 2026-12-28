@@ -110,6 +110,8 @@ export const warningsFail = (provider: string): boolean =>
 export interface ToolchainCheckOptions extends Record<string, unknown> {
     project?: string;
     exceptions?: string;
+    /** The only library directories, relative to the project, in place of the discovered ones. */
+    library?: string[];
 }
 
 /**
@@ -168,7 +170,10 @@ export async function toolchainCheckCommand(paths: string[], options: ToolchainC
 
     let run;
     try {
-        run = await runValidator({ config, projectDir, files, registry: defaultRegistry });
+        run = await runValidator({
+            config, projectDir, files, registry: defaultRegistry,
+            ...(options.library ? { includeDirs: options.library.map(dir => resolve(projectDir, dir)) } : {}),
+        });
     } catch (error) {
         console.error(chalk.red(`✖ ${error instanceof Error ? error.message : error}`));
         process.exitCode = 1;

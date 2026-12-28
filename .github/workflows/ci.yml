@@ -12,6 +12,7 @@ env:
   MEMO_TOOLCHAIN_COMPILER: sysml-toolkit
   MEMO_VALIDATOR: sysml-toolkit
   SYSML_TOOLKIT_VERSION: 0.14.0
+  SYSAND_VERSION: 0.1.7
 
 jobs:
   # `test` is a required check, so the workflow must always run. A change to the README or to the documentation
@@ -61,3 +62,8 @@ jobs:
         run: pnpm run tools:test
       - name: Verify baselines with sysml-toolkit
         run: pnpm run check:baselines
+      - name: Build the Sysand archives and check each one on its own
+        run: |
+          python3 -m venv "$RUNNER_TEMP/sysand-venv"
+          "$RUNNER_TEMP/sysand-venv/bin/pip" install --quiet "sysand==$SYSAND_VERSION"
+          PATH="$RUNNER_TEMP/sysand-venv/bin:$PATH" node scripts/build-kpar.mjs
