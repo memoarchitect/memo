@@ -103,7 +103,8 @@ empty: "No interface failure modes defined. Link FailureMode elements to interfa
 ```memo-query
 kind: [InterfaceElement, MemoPort]
 except: TrustBoundary
-display: table
+display: grouped
+group_by: component
 columns: name, kind, layer, doc
 sort: name
 empty: "No interfaces or ports defined."
@@ -150,9 +151,8 @@ empty: "No failure mode is linked to a detection method."
 
 ```memo-query
 kind: RiskControlMeasure
-except: CyberMitigation
 display: table
-columns: name, controlKind, implementationKind, implementationStatus, verificationStatus, effectivenessStatus, layer, doc
+columns: name, kind, controlKind, implementationKind, implementationStatus, verificationStatus, effectivenessStatus, layer, doc
 sort: name
 empty: "No risk controls defined."
 ```

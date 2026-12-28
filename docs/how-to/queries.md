@@ -97,7 +97,7 @@ Every `memo-query` block chooses its presentation with `display:`. The same quer
 | `chart` / `bar` | Counts, budgets, and distributions | Renders a Mermaid `xychart-beta` bar chart from a label column and a numeric column (e.g. `COUNT(...)`). |
 | `line` | Trends and ordered numeric series | Renders a Mermaid `xychart-beta` line chart from a label column and a numeric column. |
 | `list` | Compact summaries, glossaries | Bullet list with the first column bolded and remaining columns inline. |
-| `grouped` | Organizing by hazard, layer, or subsystem | Renders a `### <group>` heading per distinct value of `group_by:` with a table underneath. |
+| `grouped` | Organizing by hazard, layer, or subsystem | Renders a heading per distinct value of `group_by:` with a table underneath. In a YAML query, `group_by: component` puts each port and interface under the component that has it. |
 | `matrix` | Traceability and coverage matrices | Pivots the first two columns into rows × columns, placing the third column (or `✓`) in each intersecting cell. |
 | `cards` | Detailed per-item sheets | Renders each row as a `#### <title>` heading followed by labeled bullets for the remaining fields. |
 | `count` | KPI callouts and section totals | Renders a single bold count (e.g. `**Open hazards:** 4` when `label:` is set): the number a single `COUNT(...)` returns, or else the number of rows. |

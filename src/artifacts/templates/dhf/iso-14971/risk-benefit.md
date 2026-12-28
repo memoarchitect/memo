@@ -53,9 +53,8 @@ empty: "No Benefit defined."
 
 ```memo-query
 kind: Risk
-except: CyberRisk
 display: table
-columns: name, residualProbabilityEstimate, residualSeverityEstimate, residualRiskZone, reducedAsFarAsPossible, benefitOutweighsRisk
+columns: name, kind, residualProbabilityEstimate, residualSeverityEstimate, residualRiskZone, reducedAsFarAsPossible, benefitOutweighsRisk
 sort: name
 empty: "No Risk defined."
 ```
@@ -64,9 +63,8 @@ empty: "No Risk defined."
 
 ```memo-query
 kind: Hazard
-except: CyberHazard
 display: table
-columns: name, hazardType, doc, layer
+columns: name, kind, hazardType, doc, layer
 sort: name
 empty: "No hazards defined."
 ```

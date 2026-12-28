@@ -29,6 +29,7 @@ This Hazard Analysis Report (HAR) records the hazards of **{{project.product}}**
 ### 1.2 Explicitly Out of Scope (Where It Lives)
 - **Scales and acceptance criteria** → *Risk Management Plan* (`iso-14971/rmp`).
 - **Failure modes of single parts** → *FMEA* (`iso-14971/fmea`).
+- **Threats and attack paths** → *Threat Model* (`fda-cybersecurity/threat-model`). The hazards, risks and controls that come from it are listed here with the others.
 - **Use errors in detail** → *Use-Related Risk Analysis* (`iec-62366/urra`).
 - **The overall conclusion** → *Risk Management Report* (`iso-14971/rmr`).
 
@@ -38,7 +39,6 @@ This Hazard Analysis Report (HAR) records the hazards of **{{project.product}}**
 
 ```memo-query
 kind: Hazard
-except: CyberHazard
 display: count
 label: Total hazards identified
 ```
@@ -51,14 +51,13 @@ label: Hazardous situations
 
 ```memo-query
 kind: Risk
-except: [CyberRisk, ResidualRisk]
+except: ResidualRisk
 display: count
 label: Risks estimated
 ```
 
 ```memo-query
 kind: RiskControlMeasure
-except: CyberMitigation
 display: count
 label: Risk control measures
 ```
@@ -91,7 +90,6 @@ empty: "No ReasonablyForeseeableMisuse defined."
 
 ```memo-query
 kind: Hazard
-except: CyberHazard
 where: hazardType == "HazardTypeKind::energyExposure"
 display: table
 columns: name, energyOrAgent, severity, doc, layer
@@ -103,7 +101,6 @@ empty: "No energy hazards identified."
 
 ```memo-query
 kind: Hazard
-except: CyberHazard
 where: hazardType == "HazardTypeKind::biologicalContamination"
 display: table
 columns: name, energyOrAgent, severity, doc, layer
@@ -115,9 +112,8 @@ empty: "No biological hazards identified."
 
 ```memo-query
 kind: Hazard
-except: CyberHazard
 display: table
-columns: name, hazardType, severity, layer, doc
+columns: name, kind, hazardType, severity, layer, doc
 sort: name
 empty: "No hazards defined. Add Hazard elements to the model."
 ```
@@ -126,7 +122,6 @@ The same hazards, by layer of the model:
 
 ```memo-query
 kind: Hazard
-except: CyberHazard
 display: grouped
 group_by: layer
 columns: name, doc
@@ -199,12 +194,14 @@ The risk before the controls of Section 6.
 
 ```memo-query
 kind: Risk
-except: [CyberRisk, ResidualRisk]
+except: ResidualRisk
 display: table
-columns: name, probabilityEstimate, severityEstimate, riskLevel, acceptability, estimationBasis
+columns: name, kind, probabilityEstimate, severityEstimate, riskLevel, acceptability, estimationBasis
 sort: name
 empty: "No Risk defined."
 ```
+
+> **Authoring guidance:** The probability of an attack can seldom be estimated. For a cybersecurity risk without one, apply the rule of the Risk Management Plan for a probability that cannot be estimated, and refer to the exploitability in the Threat Model.
 
 ### 5.4 What Each Risk Was Estimated For
 
@@ -225,7 +222,6 @@ empty: "No risk is linked to a hazardous situation or harm."
 
 ```memo-query
 kind: RiskControlMeasure
-except: CyberMitigation
 where: controlKind == "RiskControlKind::inherentSafeDesign"
 display: table
 columns: name, implementationKind, verificationStatus, layer, doc
@@ -237,7 +233,6 @@ empty: "No inherent safety controls."
 
 ```memo-query
 kind: RiskControlMeasure
-except: CyberMitigation
 where: controlKind == "RiskControlKind::protectiveMeasure"
 display: table
 columns: name, implementationKind, verificationStatus, layer, doc
@@ -249,7 +244,6 @@ empty: "No protective measures."
 
 ```memo-query
 kind: RiskControlMeasure
-except: CyberMitigation
 where: controlKind == "RiskControlKind::informationForSafety"
 display: table
 columns: name, implementationKind, verificationStatus, layer, doc
@@ -265,9 +259,8 @@ This table also holds alarms, interlocks, monitoring and plausibility checks.
 
 ```memo-query
 kind: RiskControlMeasure
-except: CyberMitigation
 display: table
-columns: name, controlKind, implementationKind, implementationStatus, verificationStatus, effectivenessStatus, layer, doc
+columns: name, kind, controlKind, implementationKind, implementationStatus, verificationStatus, effectivenessStatus, layer, doc
 sort: name
 empty: "No risk controls defined. Add RiskControlMeasure elements."
 ```
@@ -287,7 +280,6 @@ empty: "No risk control is linked to what it mitigates."
 
 ```memo-query
 kind: RiskControlMeasure
-except: CyberMitigation
 where: introducesNewRisk == true
 display: table
 columns: name, doc
@@ -303,9 +295,8 @@ empty: "No control is marked as bringing a new risk."
 
 ```memo-query
 kind: Risk
-except: CyberRisk
 display: table
-columns: name, residualProbabilityEstimate, residualSeverityEstimate, residualRiskZone, reducedAsFarAsPossible, benefitOutweighsRisk
+columns: name, kind, residualProbabilityEstimate, residualSeverityEstimate, residualRiskZone, reducedAsFarAsPossible, benefitOutweighsRisk
 sort: name
 empty: "No Risk defined."
 ```
@@ -327,9 +318,8 @@ Each hazard must have a risk, a decision and, where needed, a control.
 
 ```memo-query
 kind: Hazard
-except: CyberHazard
 display: table
-columns: name, layer, doc
+columns: name, kind, layer, doc
 sort: name
 empty: "No hazards defined."
 ```

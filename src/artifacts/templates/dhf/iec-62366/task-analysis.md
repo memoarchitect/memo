@@ -72,7 +72,8 @@ empty: "No tasks are allocated to an interface element. Add AllocatedTo links fr
 
 ```memo-query
 kind: [UserInterface, OperatorInterfaceElement, LogicalInterface, PhysicalInterface, PhysicalPort]
-display: table
+display: grouped
+group_by: component
 columns: name, kind, layer, doc
 sort: name
 empty: "No user interface or operator interface elements defined."

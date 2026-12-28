@@ -85,7 +85,8 @@ empty: "No physical interfaces, connectors, cables, or network media defined."
 
 ```memo-query
 kind: [PowerPort, MainsPowerPort, DcSupplyPort, IsolationBoundary, FaultContainmentRegion]
-display: table
+display: grouped
+group_by: component
 columns: name, kind, doc
 sort: kind
 empty: "No power ports or isolation boundaries defined."
@@ -114,7 +115,8 @@ empty: "No power ports or isolation boundaries defined."
 
 ```memo-query
 kind: [LogicalInterface, SoftwareDataPort, SoftwareEventPort, SoftwareEventDataPort, ComponentExchange]
-display: table
+display: grouped
+group_by: component
 columns: name, kind, doc
 sort: kind
 empty: "No logical or software interfaces defined."

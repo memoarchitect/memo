@@ -156,7 +156,8 @@ Define the exact input/output data types, units, ranges, call/event semantics, a
 
 ```memo-query
 kind: [SoftwareDataPort, SoftwareEventPort, SoftwareEventDataPort, ComponentExchange]
-display: table
+display: grouped
+group_by: component
 columns: name, kind, doc
 sort: kind
 empty: "No detailed software ports or component exchanges defined."

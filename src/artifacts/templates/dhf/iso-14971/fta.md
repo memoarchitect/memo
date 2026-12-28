@@ -56,7 +56,6 @@ empty: "No harm elements defined. Add Harm elements to the model."
 
 ```memo-query
 kind: [Hazard, HazardousSituation]
-except: CyberHazard
 display: grouped
 group_by: layer
 columns: name, kind, doc

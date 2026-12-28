@@ -30,7 +30,7 @@ This Risk Management Plan (RMP) sets out the risk management activities for **{{
 - **The hazards, estimates and controls** → *Hazard Analysis Report* (`iso-14971/har`).
 - **The company's policy for acceptable risk** → a top management document, named in Section 4.
 - **The final conclusion** → *Risk Management Report* (`iso-14971/rmr`).
-- **Security risk assessment** → *Threat Model* (`fda-cybersecurity/threat-model`).
+- **Threats, attack paths and how easily they can be exploited** → *Threat Model* (`fda-cybersecurity/threat-model`). The hazards, risks and controls that come from it are part of this risk file.
 
 ### 1.3 Intended Use
 
@@ -140,8 +140,6 @@ Hazards now in the model:
 
 ```memo-query
 kind: Hazard
-except: CyberHazard
-where: layer == "safety_risk"
 display: count
 label: Total hazards in model
 ```
@@ -156,9 +154,8 @@ Methods: _preliminary hazard analysis, FMEA, fault tree analysis, use-related ri
 
 ```memo-query
 kind: Hazard
-except: CyberHazard
 display: table
-columns: name, hazardType, severity, layer, doc
+columns: name, kind, hazardType, severity, layer, doc
 sort: name
 empty: "No hazards defined. Add Hazard elements to the model."
 ```
@@ -181,9 +178,8 @@ Choose controls in this order: safe design, then protective measures, then infor
 
 ```memo-query
 kind: RiskControlMeasure
-except: CyberMitigation
 display: table
-columns: name, controlKind, implementationKind, implementationStatus, verificationStatus, effectivenessStatus, layer, doc
+columns: name, kind, controlKind, implementationKind, implementationStatus, verificationStatus, effectivenessStatus, layer, doc
 sort: name
 empty: "No risk controls defined."
 ```

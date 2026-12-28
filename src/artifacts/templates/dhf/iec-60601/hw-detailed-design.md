@@ -160,7 +160,8 @@ empty: "No Cable elements defined."
 
 ```memo-query
 kind: [PhysicalPort, AnalogPort, DigitalPort, SerialPort, WirelessPort, DiscretePort, PulsePort, PowerPort]
-display: table
+display: grouped
+group_by: component
 columns: name, kind, doc
 sort: kind
 empty: "No hardware ports defined."

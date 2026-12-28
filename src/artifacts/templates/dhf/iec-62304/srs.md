@@ -87,7 +87,8 @@ empty: "No requirements carry a `shall` obligation. Set `obligation` on Requirem
 
 ```memo-query
 kind: [SoftwarePort, SoftwareDataPort, SoftwareEventPort, SoftwareEventDataPort, ComponentExchange]
-display: table
+display: grouped
+group_by: component
 columns: name, kind, layer, doc
 sort: kind
 empty: "No software ports or component exchanges defined."

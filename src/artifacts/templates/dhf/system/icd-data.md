@@ -39,7 +39,8 @@ Identify the producing and consuming systems/components, the clinical or operati
 
 ```memo-query
 kind: [LogicalInterface, SoftwareDataPort, SoftwareEventDataPort, ComponentExchange]
-display: table
+display: grouped
+group_by: component
 columns: name, kind, doc
 sort: kind
 empty: "No logical or software data interfaces defined."

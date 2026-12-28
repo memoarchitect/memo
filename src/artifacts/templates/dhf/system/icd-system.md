@@ -84,7 +84,8 @@ empty: "No physical interfaces, connectors, cables, or network media defined."
 
 ```memo-query
 kind: [PowerPort, MainsPowerPort, DcSupplyPort, AnalogPort, DigitalPort, SerialPort, WirelessPort, DiscretePort, PulsePort, PhysicalPort]
-display: table
+display: grouped
+group_by: component
 columns: name, kind, doc
 sort: kind
 empty: "No hardware ports defined."
@@ -113,7 +114,8 @@ Define every software port, network endpoint, API, and component exchange at the
 
 ```memo-query
 kind: [LogicalInterface, LogicalPort, SoftwarePort, SoftwareDataPort, SoftwareEventPort, SoftwareEventDataPort, ComponentExchange]
-display: table
+display: grouped
+group_by: component
 columns: name, kind, doc
 sort: kind
 empty: "No logical or software interfaces/ports defined."
