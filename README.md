@@ -27,7 +27,7 @@ The visual workbench is in a different repository: [memo-architect](https://gith
 ## Install
 
 ```bash
-npm install --save-exact @memoarchitect/ontology@1.1.0
+npm install --save-exact @memoarchitect/ontology@1.1.1
 ```
 
 **MEMO 1.0.0** follows [Semantic Versioning](https://semver.org/): models written against `1.0.0` remain compatible across `1.x`. Read the [1.0.0 release notes](https://memoarchitect.com/memo/release-notes/1.0.0/) and [stability guarantee](https://memoarchitect.com/memo/reference/stability/).
