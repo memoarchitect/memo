@@ -369,6 +369,10 @@ class ElementBuilder {
         const variant = membership ? this.api.element(membership)?.['@type'] === 'VariantMembership' : false;
         if (ownerId !== undefined && (usage.isReference === true || usage.isComposite === false
             || (construct === 'part' && usage['@type'] === 'PartUsage' && usage.isComposite !== true && !variant))) attributes.isReference = 'true';
+        // `ref part board = unit.board;` says which part it names: the last step of the value it is bound to.
+        const named = construct === 'part' && attributes.isReference === 'true' ? this.api.value(usage['@id']) : undefined;
+        const refersTo = named?.kind === 'chain' ? named.steps.at(-1) : named?.kind === 'reference' ? named.qualifiedName : undefined;
+        if (refersTo) attributes.refersTo = refersTo;
         if (construct === 'view') Object.assign(attributes, this.exposes(usage));
         Object.assign(attributes, this.viewMetadata(usage));
         if (construct === 'view') Object.assign(attributes, this.reusedViews(usage));
