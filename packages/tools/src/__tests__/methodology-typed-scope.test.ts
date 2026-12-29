@@ -8,6 +8,7 @@ import { compilerConfigured, examplesPresent, withExample } from '../testing/com
 
 const SEEDED_METHOD = `package seeded_typed_scope_method {
     private import memo::*;
+    private import memo_methodology::*;
 
     part seededMethod : MethodologyDefinition {
         ref :>> includedStandard = (iso14971, iec62304);

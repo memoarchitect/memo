@@ -10,7 +10,57 @@
     "builderFindings": 0
   },
   "files": {
-    "model/catalog/samples/action_flow_view.sysml": {
+    "model/methodology/project.sysml": {
+      "elements": 1,
+      "definitions": 0,
+      "kinds": {
+        "ModelMethodBinding": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/systems/sysml_diagram_samples/arch/logical/sysml_diagram_samples_system.sysml": {
+      "elements": 1,
+      "definitions": 1,
+      "kinds": {
+        "System": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/systems/sysml_diagram_samples/arch/logical/sysml_v2_activity_example.sysml": {
+      "elements": 36,
+      "definitions": 6,
+      "kinds": {
+        "AcceptActionUsage": 1,
+        "ActionDefinition": 3,
+        "ActionUsage": 16,
+        "ActivityFinalNodeUsage": 4,
+        "DecisionNode": 4,
+        "ForkNode": 1,
+        "ItemDefinition": 2,
+        "JoinNode": 1,
+        "MergeNode": 2,
+        "PartDefinition": 1,
+        "SendActionUsage": 1
+      },
+      "relationships": 64,
+      "relationshipTypes": {
+        "composes": 30,
+        "flow": 1,
+        "succession": 33
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/systems/sysml_diagram_samples/viewpoints/samples/action_flow_view.sysml": {
       "elements": 17,
       "definitions": 7,
       "kinds": {
@@ -34,7 +84,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/samples/activity_lanes_view.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/samples/activity_lanes_view.sysml": {
       "elements": 14,
       "definitions": 2,
       "kinds": {
@@ -56,7 +106,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/samples/behavior_tree_view.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/samples/behavior_tree_view.sysml": {
       "elements": 17,
       "definitions": 0,
       "kinds": {
@@ -78,7 +128,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/samples/browser_view.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/samples/browser_view.sysml": {
       "elements": 10,
       "definitions": 0,
       "kinds": {
@@ -95,7 +145,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/samples/connector_view.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/samples/connector_view.sysml": {
       "elements": 47,
       "definitions": 5,
       "kinds": {
@@ -119,7 +169,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/samples/containment_view.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/samples/containment_view.sysml": {
       "elements": 14,
       "definitions": 0,
       "kinds": {
@@ -137,7 +187,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/samples/context_sides_view.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/samples/context_sides_view.sysml": {
       "elements": 7,
       "definitions": 0,
       "kinds": {
@@ -153,7 +203,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/samples/context_view.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/samples/context_view.sysml": {
       "elements": 8,
       "definitions": 0,
       "kinds": {
@@ -172,7 +222,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/samples/drill_down_view.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/samples/drill_down_view.sysml": {
       "elements": 35,
       "definitions": 6,
       "kinds": {
@@ -197,7 +247,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/samples/functional_flow_view.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/samples/functional_flow_view.sysml": {
       "elements": 35,
       "definitions": 12,
       "kinds": {
@@ -226,7 +276,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/samples/grid_view.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/samples/grid_view.sysml": {
       "elements": 3,
       "definitions": 0,
       "kinds": {
@@ -238,7 +288,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/samples/interconnection_view.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/samples/interconnection_view.sysml": {
       "elements": 30,
       "definitions": 0,
       "kinds": {
@@ -255,7 +305,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/samples/nested_system_view.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/samples/nested_system_view.sysml": {
       "elements": 19,
       "definitions": 0,
       "kinds": {
@@ -278,7 +328,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/samples/operational_behaviour_view.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/samples/operational_behaviour_view.sysml": {
       "elements": 28,
       "definitions": 6,
       "kinds": {
@@ -304,7 +354,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/samples/package_view.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/samples/package_view.sysml": {
       "elements": 16,
       "definitions": 0,
       "kinds": {
@@ -317,7 +367,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/samples/parametric_view.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/samples/parametric_view.sysml": {
       "elements": 5,
       "definitions": 1,
       "kinds": {
@@ -333,7 +383,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/samples/requirements_view.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/samples/requirements_view.sysml": {
       "elements": 6,
       "definitions": 0,
       "kinds": {
@@ -350,7 +400,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/samples/risk_view.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/samples/risk_view.sysml": {
       "elements": 6,
       "definitions": 0,
       "kinds": {
@@ -371,7 +421,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/samples/screen_view.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/samples/screen_view.sysml": {
       "elements": 6,
       "definitions": 0,
       "kinds": {
@@ -388,7 +438,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/samples/sequence_fragments_view.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/samples/sequence_fragments_view.sysml": {
       "elements": 20,
       "definitions": 1,
       "kinds": {
@@ -412,7 +462,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/samples/sequence_view.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/samples/sequence_view.sysml": {
       "elements": 15,
       "definitions": 0,
       "kinds": {
@@ -432,7 +482,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/samples/standard_activity_view.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/samples/standard_activity_view.sysml": {
       "elements": 0,
       "definitions": 0,
       "kinds": {},
@@ -442,7 +492,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/samples/state_labels_view.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/samples/state_labels_view.sysml": {
       "elements": 15,
       "definitions": 0,
       "kinds": {
@@ -458,7 +508,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/samples/state_transition_view.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/samples/state_transition_view.sysml": {
       "elements": 17,
       "definitions": 0,
       "kinds": {
@@ -474,7 +524,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/samples/structure_view.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/samples/structure_view.sysml": {
       "elements": 19,
       "definitions": 4,
       "kinds": {
@@ -494,7 +544,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/samples/threat_model_view.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/samples/threat_model_view.sysml": {
       "elements": 6,
       "definitions": 0,
       "kinds": {
@@ -517,7 +567,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/samples/trace_view.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/samples/trace_view.sysml": {
       "elements": 10,
       "definitions": 0,
       "kinds": {
@@ -540,7 +590,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/samples/tree_view.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/samples/tree_view.sysml": {
       "elements": 9,
       "definitions": 0,
       "kinds": {
@@ -554,7 +604,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/samples/use_case_levels_view.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/samples/use_case_levels_view.sysml": {
       "elements": 9,
       "definitions": 0,
       "kinds": {
@@ -572,7 +622,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/samples/use_case_view.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/samples/use_case_view.sysml": {
       "elements": 10,
       "definitions": 1,
       "kinds": {
@@ -591,45 +641,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/sysml_diagram_samples_system.sysml": {
-      "elements": 1,
-      "definitions": 1,
-      "kinds": {
-        "System": 1
-      },
-      "relationships": 0,
-      "relationshipTypes": {},
-      "packages": 1,
-      "parseErrors": 0,
-      "builderFindings": 0
-    },
-    "model/catalog/sysml_v2_activity_example.sysml": {
-      "elements": 36,
-      "definitions": 6,
-      "kinds": {
-        "AcceptActionUsage": 1,
-        "ActionDefinition": 3,
-        "ActionUsage": 16,
-        "ActivityFinalNodeUsage": 4,
-        "DecisionNode": 4,
-        "ForkNode": 1,
-        "ItemDefinition": 2,
-        "JoinNode": 1,
-        "MergeNode": 2,
-        "PartDefinition": 1,
-        "SendActionUsage": 1
-      },
-      "relationships": 64,
-      "relationshipTypes": {
-        "composes": 30,
-        "flow": 1,
-        "succession": 33
-      },
-      "packages": 1,
-      "parseErrors": 0,
-      "builderFindings": 0
-    },
-    "model/catalog/viewpoints/shared/viewpoint.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/shared/viewpoint.sysml": {
       "elements": 0,
       "definitions": 0,
       "kinds": {},
@@ -639,7 +651,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/viewpoints/shared/views/diagram_samples.sysml": {
+    "model/systems/sysml_diagram_samples/viewpoints/shared/views/diagram_samples.sysml": {
       "elements": 65,
       "definitions": 0,
       "kinds": {
@@ -674,18 +686,6 @@
         "MemoTreeView": 1,
         "MemoUseCaseView": 5,
         "PeopleContextView": 1
-      },
-      "relationships": 0,
-      "relationshipTypes": {},
-      "packages": 1,
-      "parseErrors": 0,
-      "builderFindings": 0
-    },
-    "model/methodology/project.sysml": {
-      "elements": 1,
-      "definitions": 0,
-      "kinds": {
-        "ModelMethodBinding": 1
       },
       "relationships": 0,
       "relationshipTypes": {},

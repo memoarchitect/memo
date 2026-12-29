@@ -137,12 +137,15 @@ function rootPackages(
 }
 
 /**
- * The extensions the root packages belong to: an extension is a folder `extensions/<name>/` of a MEMO package, as
- * the manifest lays extensions out, and may hold several root packages (a vocabulary beside the main package).
+ * The extensions the root packages belong to: an extension is a package of its own, in a folder named
+ * for it (`extensions/<name>/` in the repository, `@memoarchitect/extension-<name>/` from npm,
+ * `memoarchitect-memo-extension-<name>_<version>/` from Sysand), and may hold several root packages (a vocabulary beside the main package).
  * It is named by its folder and labelled by the `@MemoIdentity` label one of its packages states.
  */
 function extensionsOf(api: ApiModel, roots: readonly ApiElement[], fileOf: (element: ApiElement) => string): Map<ApiElement, NonNullable<KindRegistryEntry['extension']>> {
-    const folderOf = (pkg: ApiElement) => /(?:^|\/)extensions\/([^/]+)\//.exec(fileOf(pkg).replace(/\\/g, '/'))?.[1];
+    const folderOf = (pkg: ApiElement) => 
+        /(?:^|\/)(?:extensions\/|@memoarchitect\/extension-|memoarchitect-memo-extension-)([^/]+?)(?:_\d[^/]*)?\//
+            .exec(fileOf(pkg).replace(/\\/g, '/'))?.[1].replaceAll('-', '_');
     const labels = new Map<string, string>();
     for (const pkg of roots) {
         const folder = folderOf(pkg);

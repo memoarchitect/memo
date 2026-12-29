@@ -1,0 +1,180 @@
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
+import { resolveLayerFromPath, resolveNamespaceFromPath } from '../model/layer-resolver.js';
+import { discoverLibraryRoots, discoverProjectSources, type LibraryRoot } from '../model/native-project.js';
+import { applyPackageMigration, planPackageMigration } from '../model/package-migration.js';
+import { libraryDirectories, loadLibrary, originalPath } from '../model/reference-library.js';
+
+// From 1.2 the methodology and each extension are packages of their own, installed from npm or Sysand.
+
+let base = '';
+afterEach(() => { if (base) rmSync(base, { recursive: true, force: true }); base = ''; });
+
+/** A project on disk: its files by path. */
+function project(files: Record<string, string>): string {
+    base = realpathSync(mkdtempSync(join(tmpdir(), 'memo-packages-')));
+    mkdirSync(join(base, '.git'));
+    const root = join(base, 'device');
+    for (const [path, text] of Object.entries({ 'memo.package.yaml': 'name: device\nentrypoint: model/methodology/project.sysml\ninclude: [model]\n', ...files })) {
+        mkdirSync(dirname(join(root, path)), { recursive: true });
+        writeFileSync(join(root, path), text);
+    }
+    return root;
+}
+
+/** An environment as `sysand sync` writes it. */
+const environment = (...packages: { publisher: string; name: string; version: string; folder: string }[]) =>
+    ['version = "0.1"', ...packages.map(p => `\n[[project]]\npublisher = "${p.publisher}"\nname = "${p.name}"\nversion = "${p.version}"\npath = "lib/${p.folder}"\nidentifiers = [\n    "pkg:sysand/${p.publisher}/${p.name}",\n]`)].join('\n');
+const npmPackage = (name: string, version: string) => ({
+    [`node_modules/${name}/package.json`]: JSON.stringify({ name, version }),
+    [`node_modules/${name}/memo.package.yaml`]: `name: '${name}'\nversion: ${version}\nsysmlDir: ./src\n`,
+    [`node_modules/${name}/src/p.sysml`]: `package ${name.replace(/\W/g, '_')} { }\n`,
+});
+const ENTRY = 'model/methodology/project.sysml';
+
+describe('packages installed by Sysand', () => {
+    it('are library roots, MEMO\'s under their npm name and any other publisher\'s under its own', () => {
+        const root = project({
+            [ENTRY]: 'package device { }\n',
+            '.sysand/env.toml': environment(
+                { publisher: 'memoarchitect', name: 'memo-extension-clinical', version: '1.2.0', folder: 'clinical' },
+                { publisher: 'acme', name: 'pumps', version: '0.3.0', folder: 'pumps' }),
+            '.sysand/lib/clinical/src/clinical.sysml': 'package memo_extension_clinical { }\n',
+            '.sysand/lib/pumps/pumps.sysml': 'package pumps { }\n',
+        });
+        const roots = new Map(discoverLibraryRoots(root).map(r => [r.packageName, r]));
+        expect(roots.get('@memoarchitect/extension-clinical')).toMatchObject({ packageVersion: '1.2.0', sysmlDir: join(root, '.sysand/lib/clinical/src') });
+        expect(roots.get('acme/pumps')).toMatchObject({ packageVersion: '0.3.0', sysmlDir: join(root, '.sysand/lib/pumps') });
+    });
+
+    it('win over the same package from npm, and a warning names both versions only when they differ', () => {
+        const files = (npm: string) => ({
+            [ENTRY]: 'package device { }\n',
+            'package.json': JSON.stringify({ name: 'device', dependencies: { '@memoarchitect/extension-clinical': npm } }),
+            ...npmPackage('@memoarchitect/extension-clinical', npm),
+            '.sysand/env.toml': environment({ publisher: 'memoarchitect', name: 'memo-extension-clinical', version: '1.2.0', folder: 'clinical' }),
+            '.sysand/lib/clinical/src/clinical.sysml': 'package memo_extension_clinical { }\n',
+        });
+        const warnings = (root: string) => discoverProjectSources(root).diagnostics.map(d => d.message).filter(m => m.includes('extension-clinical'));
+        const root = project(files('1.3.0'));
+        expect(discoverLibraryRoots(root).filter((r: LibraryRoot) => r.packageName === '@memoarchitect/extension-clinical').map(r => r.dir)).toEqual([join(root, '.sysand/lib/clinical')]);
+        expect(warnings(root)).toHaveLength(1);
+        expect(warnings(root)[0]).toContain('1.2.0');
+        expect(warnings(root)[0]).toContain('1.3.0');
+        rmSync(base, { recursive: true, force: true });
+        expect(warnings(project(files('1.2.0')))).toEqual([]);
+    });
+});
+
+describe('memo migrate-packages', () => {
+    const OLD = `package device {
+    private import memo::*;
+    // Not a use: MethodologyDefinition
+    part binding : ModelMethodBinding { ref :>> selectedMethodology = mdDefaultDefinition; }
+}
+`;
+    it('adds the import and the dependencies, and nothing on a second run', () => {
+        const root = project({
+            [ENTRY]: OLD,
+            'model/plain.sysml': 'package plain {\n    private import memo::*; // MethodologyDefinition\n    part user : User;\n}\n',
+            'package.json': JSON.stringify({ name: 'device', dependencies: { '@memoarchitect/ontology': '^1.1.0', other: '2.0.0' } }),
+        });
+        applyPackageMigration(planPackageMigration(root, '1.2.0'));
+        expect(readFileSync(join(root, ENTRY), 'utf8')).toBe(OLD.replace('memo::*;\n', 'memo::*;\n    private import memo_methodology::*;\n'));
+        expect(readFileSync(join(root, 'model/plain.sysml'), 'utf8')).not.toContain('memo_methodology');
+        expect(JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).dependencies)
+            .toEqual({ '@memoarchitect/methodology-default': '^1.2.0', '@memoarchitect/ontology': '^1.2.0', other: '2.0.0' });
+        expect(planPackageMigration(root, '1.2.0').changes).toEqual([]);
+    });
+
+    it('lists the packages in a Sysand project\'s .project.json', () => {
+        const root = project({
+            [ENTRY]: OLD.replace('memo::*;', 'memo::*;\n    public import memo_extension_clinical::*;'),
+            '.project.json': JSON.stringify({ name: 'device', version: '0.1.0', usage: [{ resource: 'pkg:sysand/memoarchitect/memo-ontology', versionConstraint: '^1.1.0' }] }),
+        });
+        const plan = planPackageMigration(root, '1.2.0');
+        applyPackageMigration(plan);
+        expect(plan.install).toBe('sysand sync');
+        expect(JSON.parse(readFileSync(join(root, '.project.json'), 'utf8')).usage).toEqual([
+            { resource: 'pkg:sysand/memoarchitect/memo-ontology', versionConstraint: '^1.2.0' },
+            { resource: 'pkg:sysand/memoarchitect/memo-methodology-default', versionConstraint: '^1.2.0' },
+            { resource: 'pkg:sysand/memoarchitect/memo-extension-clinical', versionConstraint: '^1.2.0' },
+        ]);
+        expect(existsSync(join(root, 'package.json'))).toBe(false);
+    });
+
+    const GENERATED = '// GENERATED by `memo anatomy generate`. Do not edit.\n';
+    it('replaces generated anatomy with the package, and deletes only what MEMO generated', () => {
+        const files = {
+            [ENTRY]: OLD.replace('memo::*;', 'memo::*;\n    public import device_anatomy_fma::*;'),
+            'memo_packages/device-anatomy-fma/memo.package.yaml': 'name: device-anatomy-fma\nsysmlDir: .\n',
+            'memo_packages/device-anatomy-fma/device_anatomy_fma.sysml': `${GENERATED}package device_anatomy_fma { }\n`,
+        };
+        const root = project(files);
+        applyPackageMigration(planPackageMigration(root, '1.2.0'));
+        expect(readFileSync(join(root, ENTRY), 'utf8')).toContain('public import memo_extension_anatomy_fma::*;');
+        expect(Object.keys(JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).dependencies)).toContain('@memoarchitect/extension-anatomy');
+        expect(existsSync(join(root, 'memo_packages'))).toBe(false);
+        rmSync(base, { recursive: true, force: true });
+
+        // One file somebody wrote, and the whole folder stays, imported as before.
+        const edited = project({ ...files, 'memo_packages/device-anatomy-fma/own.sysml': 'package own { }\n' });
+        const plan = planPackageMigration(edited, '1.2.0');
+        expect(plan.folders).toEqual([]);
+        applyPackageMigration(plan);
+        expect(readFileSync(join(edited, ENTRY), 'utf8')).toContain('device_anatomy_fma::*');
+    });
+
+    it('names a copy of a MEMO package and leaves it, and says nothing of the project\'s own package', () => {
+        const root = project({
+            [ENTRY]: OLD,
+            'memo_packages/clinical/memo.package.yaml': "name: '@memoarchitect/example-extension-clinical'\nsysmlDir: .\n",
+            'memo_packages/robot-platform/memo.package.yaml': 'name: robot-platform\nsysmlDir: .\n',
+        });
+        const plan = planPackageMigration(root, '1.2.0');
+        applyPackageMigration(plan);
+        expect(plan.copies).toEqual([join(root, 'memo_packages/clinical')]);
+        expect(plan.changes.join('\n')).not.toContain('robot-platform');
+        expect(existsSync(join(root, 'memo_packages/clinical'))).toBe(true);
+    });
+});
+
+describe('the methodology\'s files, wherever it is installed', () => {
+    it.each(['methodologies/default', 'node_modules/@memoarchitect/methodology-default', '.sysand/lib/memoarchitect-memo-methodology-default_1.2.0'])('are one layer in %s', folder => {
+        const file = `/work/${folder}/src/core/memo_core.sysml`;
+        expect(resolveLayerFromPath(file)).toBe('methodology');
+        expect(resolveNamespaceFromPath(file)).toEqual(['methodology', 'core']);
+    });
+    it('and the ontology\'s own core is not', () => expect(resolveLayerFromPath('/work/memo/src/core/common/memo_common.sysml')).toBe('core'));
+});
+
+describe('a reference library', () => {
+    const HEADER = '// memo:reference-library\n';
+    const library = {
+        'lib/fma.sysml': `${HEADER}package fma {\n    public import fma_organs::*;\n    public import fma_cells::*;\n}\n`,
+        'lib/fma_organs.sysml': `${HEADER}package fma_organs {\n    private import fma::*;\n    part def <fma1> Organ;\n    part def <fma2> Stomach :> Organ {\n        part wall : Wall;\n        ref part near : Liver;\n    }\n    part def <fma3> Wall :> Organ;\n    part def <fma4> Liver :> Organ {\n        part lobe : Lobe;\n    }\n    part def <fma5> Lobe :> Organ;\n}\n`,
+        'lib/fma_cells.sysml': `${HEADER}package fma_cells {\n    private import fma::*;\n    part def <fma6> Cell;\n}\n`,
+    };
+    it('loads what a model reaches, on the same lines, and leaves out the rest', () => {
+        const root = project(library);
+        const files = Object.keys(library).map(file => join(root, file));
+        const { files: loaded, texts } = loadLibrary(files, ['package m { import fma::*; part s : Stomach; }']);
+        const organs = texts.get(files[1])!.split('\n');
+        expect(organs[4]).toContain('Stomach');
+        expect(organs[8]).toContain('Wall');
+        // The liver is only near the stomach: it is named, and its lobe is not loaded.
+        expect(organs[9].trim()).toBe('part def <fma4> Liver :> Organ;');
+        expect(organs.join('\n')).not.toContain('Lobe');
+        expect(loaded).not.toContain(files[2]);
+        expect(texts.get(files[0])).not.toContain('fma_cells');
+    });
+    it('is a stand-in directory for a compiler that takes directories, named as the original in what it reports', () => {
+        const root = project({ ...library, 'm.sysml': 'package m { import fma::*; part s : Stomach; }' });
+        const { dirs, originals } = libraryDirectories([join(root, 'lib')], [join(root, 'm.sysml')], join(base, 'work'));
+        expect(dirs[0]).not.toBe(join(root, 'lib'));
+        expect(existsSync(join(dirs[0], 'fma_cells.sysml'))).toBe(false);
+        expect(originalPath(join(dirs[0], 'fma_organs.sysml'), originals)).toBe(join(root, 'lib', 'fma_organs.sysml'));
+    });
+});

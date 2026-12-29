@@ -22,12 +22,12 @@ export interface RuleReport {
 
 export const rulesCompilers = [{ name: process.env.MEMO_TOOLCHAIN_COMPILER!, flags: [`--toolchain.compiler=${process.env.MEMO_TOOLCHAIN_COMPILER}`] }];
 
-/** The example with `fixture` written as `model/catalog/<name>.sysml`, validated; the report's violations and rule counts. */
+/** The example with `fixture` written as `model/<name>.sysml`, validated; the report's violations and rule counts. */
 export function validateWithFixture(name: string, fixture: string, flags: string[]): RuleReport {
     const root = realpathSync(mkdtempSync(join(tmpdir(), `memo-${name}-`)));
     try {
         cpSync(example, root, { recursive: true, filter: source => !source.includes(`${example}/.memo`) });
-        writeFileSync(join(root, `model/catalog/${name}.sysml`), fixture);
+        writeFileSync(join(root, `model/${name}.sysml`), fixture);
         try {
             return JSON.parse(execFileSync(process.execPath, [cli, 'validate', '.', '--format', 'json', ...flags], { cwd: root, encoding: 'utf8', env: process.env }));
         } catch (error) {

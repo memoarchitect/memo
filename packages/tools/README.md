@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <code>@memoarchitect/tools 1.1.1</code> &middot; MIT &middot; System-as-Code MBSE &middot; ISO 14971 &middot; IEC 62304 &middot; IEC 62366 &middot; ISO/IEC/IEEE 42010
+  <code>@memoarchitect/tools 1.2.0</code> &middot; MIT &middot; System-as-Code MBSE &middot; ISO 14971 &middot; IEC 62304 &middot; IEC 62366 &middot; ISO/IEC/IEEE 42010
 </p>
 
 <p align="center">
@@ -45,7 +45,7 @@ design history file and its documents, and the AI tools.
 
 | Package | What it is |
 |---|---|
-| [`@memoarchitect/ontology`](https://www.npmjs.com/package/@memoarchitect/ontology) | The ontology and methodology, as SysML v2 libraries |
+| [`@memoarchitect/ontology`](https://www.npmjs.com/package/@memoarchitect/ontology) | The ontology, as SysML v2 libraries. The methodology and each extension are packages beside it |
 | **`@memoarchitect/tools`** | **Compile and validate, and the `memo` CLI: this package** |
 | [`@memoarchitect/architect`](https://www.npmjs.com/package/@memoarchitect/architect) | The workbench, the viewer and the other `memo` commands |
 
@@ -57,7 +57,7 @@ exact version.
 Requires Node.js 26 or later.
 
 ```bash
-npm install --save-dev --save-exact @memoarchitect/tools@1.1.1
+npm install --save-dev --save-exact @memoarchitect/tools@1.2.0
 ```
 
 `memo` needs a SysML v2 compiler. Which ones are supported, and how to install
@@ -110,6 +110,12 @@ Local tests use `MEMO_TEST_COMPILER`, then `MEMO_TOOLCHAIN_COMPILER`, then SysID
 point `MEMO_SYSML_TOOLKIT_WASM` at the extracted WASM package directory.
 Shared tests run with the selected compiler.
 The suite stops during setup if the selected compiler is unavailable.
+
+## Third-party content
+
+MEMO Tools includes the quantity and unit libraries (ISQ and SI) and the graphical grammar of the [SysML v2 Release](https://github.com/Systems-Modeling/SysML-v2-Release).
+They are unmodified copies, licensed under the [Eclipse Public License 2.0](https://www.eclipse.org/legal/epl-2.0/). `NOTICE.md` names the exact version.
+The authors do not endorse MEMO.
 
 ## License
 

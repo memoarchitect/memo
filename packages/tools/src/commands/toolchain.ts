@@ -117,7 +117,7 @@ export interface ToolchainCheckOptions extends Record<string, unknown> {
 /**
  * The `.sysml` files a named directory puts in front of the validator: what the
  * walk finds, plus the libraries each project in it keeps inside itself, such as
- * an anatomy generated into its `memo_packages/`. The walk skips `memo_packages/`
+ * a package of its own in `memo_packages/`. The walk skips `memo_packages/`
  * because a vendored copy is not authored, but the project imports its own
  * library, so without it every reference into that library fails to resolve.
  */
@@ -137,7 +137,7 @@ export function filesToCheck(dir: string): string[] {
     };
     walk(dir);
     // A library installed from a project this walk already checks is that project: checked once, as itself, or
-    // its packages would be declared twice (robot-cell-family installs the robot-platform example).
+    // its packages would be declared twice.
     const checkedNames = new Set(projects.map(root => readManifest(manifestOf(root)!).name).filter(Boolean));
     const libraryOf = (file: string): string | undefined => {
         const at = file.split(sep).lastIndexOf('memo_packages');

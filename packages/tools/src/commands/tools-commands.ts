@@ -3,6 +3,7 @@
 //   memo compile          — is this valid SysML (stage 1)
 //   memo toolchain check  — the validator over files that are not a model
 //   memo ship-library     — a package's compiled library, for the package to carry
+//   memo migrate-packages — move a project made with MEMO 1.1 to the separate packages
 //   memo prune            — the cached pinned worktrees and assemblies
 //
 // `memo validate` is registered on its own (validate-command.ts), because a
@@ -15,6 +16,7 @@ import { inspectCommand } from './inspect.js';
 import { configEffectiveCommand, toolchainCheckCommand, toolchainProbeCommand } from './toolchain.js';
 import { compileCommand } from './compile.js';
 import { pinnedTarget } from './pinned-target.js';
+import { migratePackagesCommand } from './migrate-packages.js';
 import { pruneCommand } from './prune.js';
 import { shipLibraryCommand } from './ship-library.js';
 import { applyToolchainCliOptions } from '../toolchain/schema.js';
@@ -66,6 +68,13 @@ export function registerToolsCommands(program: Command): void {
         if (pinned) console.error(chalk.gray(`(${pinned.label})`));
         await compileCommand(pinned ? pinned.dir : dir, pinned ? { ...opts, at: undefined, release: undefined } : opts);
     });
+
+    program
+        .command('migrate-packages')
+        .description('Move a project made with MEMO 1.1 or earlier to separate packages: add the imports and dependencies it needs')
+        .argument('[dir]', 'Model directory', '.')
+        .option('--dry-run', 'Print the changes and make none')
+        .action((dir: string, opts: { dryRun?: boolean }) => migratePackagesCommand(dir, opts));
 
     // ─── memo toolchain ─────────────────────────────────────────────────────────
 

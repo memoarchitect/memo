@@ -137,7 +137,7 @@ describe.skipIf(!HAS_WASM || process.env.MEMO_TOOLCHAIN_COMPILER !== 'sysml-tool
             expect(cached.model?.relationships.length).toBe(relCount);
 
             // Warm value edit reuses PreparedLibrary + settledOutcomes.
-            const modelFile = join(projectCopy, 'model/catalog/temperature_alarm.sysml');
+            const modelFile = join(projectCopy, 'model/systems/temperature_alarm/arch/logical/temperature_alarm.sysml');
             const orig = readFileSync(modelFile, 'utf8');
             writeFileSync(modelFile, `${orig}\n// warm edit comment\n`, 'utf8');
             const warm = await compileWithSysmlToolkit(opts);

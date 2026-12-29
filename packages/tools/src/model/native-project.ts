@@ -22,12 +22,16 @@
 // Design reference: sections 5.1, 5.3, 6.2, 9.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { existsSync, readdirSync, realpathSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from 'node:fs';
 import { dirname, extname, join, relative, resolve, sep } from 'node:path';
 import { readPackageManifest } from './package-manifest.js';
 import { satisfiesRange } from './version-range.js';
 import { discoverMemoManifests, findMemoManifests, resolveManifestPath } from './manifest.js';
 import { importKpar } from './kpar.js';
+import {
+    MEMO_PACKAGES, archiveFolders, bundledPackageFolders, declaredPackages, foldersUpFrom, npmNameOf, npmPackageFolders, sysandPackages,
+    type InstalledPackage,
+} from './installed-packages.js';
 import type { SemanticOrigin } from './source-provenance.js';
 
 /**
@@ -181,6 +185,7 @@ export interface NativeDiagnostic {
         | 'dependency-missing'
         | 'dependency-version'
         | 'deprecated-binding-spelling'
+        | 'package-not-listed'
         | 'library-root-shadowed';
     message: string;
     file?: string;
@@ -267,6 +272,20 @@ export function discoverLibraryRoots(
 ): LibraryRoot[] {
     const roots = new Map<string, LibraryRoot>();
     const sameFolder = (a: LibraryRoot, b: LibraryRoot) => canonicalPath(a.dir) === canonicalPath(b.dir);
+    const place = (dir: string, root: LibraryRoot): void => {
+        // A package name resolves to one root. Two copies of one package declare every package in it twice,
+        // so the first found keeps the name. The ones passed over are reported, never merged. One folder
+        // reached by two paths, as when an installation links to a checkout, is one copy, so there is
+        // nothing to report.
+        const kept = [...roots.values()].find(candidate => candidate.packageName === root.packageName);
+        if (kept) { if (!sameFolder(kept, root)) onShadowed?.(kept, root); return; }
+        roots.set(dir, root);
+    };
+    /** A package a package manager unpacked: its own name and version say what it is. */
+    const addArchive = ({ dir, sysmlDir, packageName, packageVersion }: InstalledPackage): void => {
+        const abs = canonicalPath(dir);
+        if (!roots.has(abs)) place(abs, { dir: abs, sysmlDir: canonicalPath(sysmlDir ?? dir), packageName, packageVersion });
+    };
 
     const add = (dir: string) => {
         // The real path: a package reached through a link, on its own folder or on one
@@ -284,14 +303,13 @@ export function discoverLibraryRoots(
             packageName: manifest.name ?? abs.split(sep).pop() ?? abs,
             packageVersion: manifest.version,
         };
-        // A package name resolves to one root. Two copies of one package declare every package in it twice,
-        // so the first found keeps the name: an explicit override, then the nearest repository, then the
-        // installation. The ones passed over are reported, never merged. One folder reached by two paths, as
-        // when an installation links to a checkout, is one copy, so there is nothing to report.
-        const kept = [...roots.values()].find(candidate => candidate.packageName === root.packageName);
-        if (kept) { if (!sameFolder(kept, root)) onShadowed?.(kept, root); return; }
-        roots.set(abs, root);
+        place(abs, root);
     };
+
+    // What the project asked Sysand for comes first: it was added to this project by name, and a MEMO
+    // installation carries the same packages for every project. Only an explicit override is nearer.
+    const fromSysand = () => { for (const installed of sysandPackages(projectRoot)) addArchive(installed); };
+    if (!process.env.MEMO_ONTOLOGY_PATH) fromSysand();
 
     // Distribution manifests map a package name to a directory. They are an
     // application/distribution setting: they make a package available, they do
@@ -315,12 +333,11 @@ export function discoverLibraryRoots(
         for (const [name, subpath] of Object.entries(found.manifest.externals ?? {})) {
             const abs = canonicalPath(resolveManifestPath(found, subpath));
             if (!existsSync(abs) || roots.has(abs)) continue;
-            const root: LibraryRoot = { dir: abs, sysmlDir: abs, packageName: name };
-            const kept = [...roots.values()].find(candidate => candidate.packageName === root.packageName);
-            if (kept) { if (!sameFolder(kept, root)) onShadowed?.(kept, root); continue; }
-            roots.set(abs, root);
+            place(abs, { dir: abs, sysmlDir: abs, packageName: name });
         }
     }
+
+    if (process.env.MEMO_ONTOLOGY_PATH) fromSysand();
 
     // Imported KPARs are immutable, restart-scoped library roots.  Their cache
     // is intentionally not part of the project source walk; only an explicit
@@ -334,15 +351,21 @@ export function discoverLibraryRoots(
                 // KPARs that use a SysAnd descriptor instead of a MEMO package
                 // descriptor are still searchable at their extraction root.
                 const { path, manifest } = readPackageManifest(dir);
-                const sysmlDir = path && manifest.sysmlDir ? resolve(dir, manifest.sysmlDir) : dir;
-                if (!existsSync(sysmlDir)) continue;
-                roots.set(dir, { dir, sysmlDir, packageName: manifest.name ?? entry.name, packageVersion: manifest.version });
+                if (path && manifest.sysmlDir) {
+                    const sysmlDir = resolve(dir, manifest.sysmlDir);
+                    if (existsSync(sysmlDir)) place(dir, { dir, sysmlDir, packageName: manifest.name ?? entry.name, packageVersion: manifest.version });
+                    continue;
+                }
+                let described: { name?: string; publisher?: string; version?: string } = {};
+                try { described = JSON.parse(readFileSync(join(dir, '.project.json'), 'utf8')); } catch { /* named by its folder */ }
+                const name = described.name ? npmNameOf(described.publisher, described.name) : manifest.name ?? entry.name;
+                for (const folder of archiveFolders(dir, name, described.version ?? manifest.version)) addArchive(folder);
             }
         } catch { /* unavailable cache is simply an empty library source */ }
     }
 
-    let dir = resolve(projectRoot);
-    while (true) {
+    for (const folder of npmPackageFolders(projectRoot)) add(folder);
+    for (const dir of foldersUpFrom(projectRoot)) {
         for (const container of ['node_modules/@memoarchitect', 'packages', 'memo_packages']) {
             const base = join(dir, container);
             if (!existsSync(base)) continue;
@@ -352,13 +375,23 @@ export function discoverLibraryRoots(
                 }
             } catch { /* unreadable container */ }
         }
-        if (existsSync(join(dir, '.git'))) break;
-        const parent = dirname(dir);
-        if (parent === dir) break;
-        dir = parent;
     }
+    // Last, the copies MEMO Tools carries: a project that installed none of its own still compiles, and
+    // `finishResolution` says which packages it uses and does not list.
+    for (const folder of bundledPackageFolders()) add(folder);
 
     return [...roots.values()];
+}
+
+const MEMO_PACKAGE_NAMES: ReadonlySet<string> = new Set(MEMO_PACKAGES.map(({ name }) => name));
+
+/** Whether a package depends on another, by what its npm or Sysand descriptor says, directly or through a third. */
+function dependsOn(root: LibraryRoot, name: string, roots: readonly LibraryRoot[], seen = new Set<string>()): boolean {
+    if (seen.has(root.packageName)) return false;
+    seen.add(root.packageName);
+    const direct = declaredPackages(root.dir);
+    if (!direct) return false;
+    return direct.has(name) || roots.some(r => direct.has(r.packageName) && dependsOn(r, name, roots, seen));
 }
 
 // ─── Import closure ───────────────────────────────────────────────────────────
@@ -443,7 +476,7 @@ export function resolveDependencies(
             diagnostics.push({
                 code: 'dependency-missing',
                 message: `The dependency "${name}" (${range}) is listed in memo.package.yaml but no package of that name was found. `
-                    + 'Install it with the `install` command, or place it under memo_packages/.',
+                    + 'Install it with npm or Sysand, or with the `install` command.',
             });
         } else if (!satisfiesRange(root.packageVersion, range)) {
             diagnostics.push({
@@ -508,14 +541,18 @@ export function discoverProjectSources(projectRoot: string): ProjectSources {
     }
 
     const shadowed: { kept: LibraryRoot; ignored: LibraryRoot }[] = [];
-    const libraryRoots = discoverLibraryRoots(root, (kept, ignored) => shadowed.push({ kept, ignored }));
+    // Two copies at one version are the same package, so which is read makes no difference.
+    const libraryRoots = discoverLibraryRoots(root, (kept, ignored) => {
+        if (!kept.packageVersion || kept.packageVersion !== ignored.packageVersion) shadowed.push({ kept, ignored });
+    });
     if (shadowed.length > 0) {
-        const names = shadowed.map(s => s.ignored.packageName);
+        const version = (r: LibraryRoot) => r.packageVersion ?? 'no version';
+        const names = shadowed.map(s => `${s.kept.packageName} (${version(s.kept)}, not ${version(s.ignored)})`);
         diagnostics.push({
             code: 'library-root-shadowed',
             severity: 'warning',
             message: `${names.length} package(s) were found in two places and the first is used: ${names.slice(0, 3).join(', ')}${names.length > 3 ? ', …' : ''}. `
-                + `Using ${dirname(shadowed[0].kept.dir)}, not ${dirname(shadowed[0].ignored.dir)}. The order is MEMO_ONTOLOGY_PATH, then the nearest repository, then the installation; `
+                + `Using ${dirname(shadowed[0].kept.dir)}, not ${dirname(shadowed[0].ignored.dir)}. The order is MEMO_ONTOLOGY_PATH, then what Sysand installed for the project, then the nearest repository, then the installation; `
                 + 'two copies would declare every package twice.',
         });
     }
@@ -652,6 +689,23 @@ export function finishResolution(
     );
     const selectedRoots = libraryRoots.filter(r => usedRootDirs.has(r.dir));
     const unusedRoots = libraryRoots.filter(r => !usedRootDirs.has(r.dir));
+
+    // A MEMO package the model imports and the project does not list is found only because this installation
+    // carries a copy, so its version is whatever is installed, and another tool does not find it at all.
+    const declared = declaredPackages(root);
+    if (declared) {
+        const listed = (name: string): boolean => declared.has(name)
+            || libraryRoots.some(r => declared.has(r.packageName) && dependsOn(r, name, libraryRoots));
+        const missing = selectedRoots.map(r => r.packageName).filter(name => MEMO_PACKAGE_NAMES.has(name) && !listed(name));
+        if (missing.length > 0) {
+            diagnostics.push({
+                code: 'package-not-listed',
+                severity: 'warning',
+                message: `The model imports from ${missing.join(' and ')}, which the project does not list as a dependency. `
+                    + 'Run `memo migrate-packages` to add it.',
+            });
+        }
+    }
 
     // ── The binding ──────────────────────────────────────────────────────────
     const projectBindings = bindings.filter(b => b.sourceFile === entrypoint);

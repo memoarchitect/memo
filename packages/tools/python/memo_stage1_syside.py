@@ -83,7 +83,7 @@ def classify(project_root: Path, library_roots: list[Path], files: list[str] | N
     """The library files and the project files, each loaded once. `files` are the
     project's files as the caller resolved them (an `include` root may sit outside
     the project directory); without them the project directory is walked."""
-    # Roots may nest (`src` and `src/methodology`): each file is loaded once.
+    # Roots may nest (a library and a folder inside it): each file is loaded once.
     library_files = list(dict.fromkeys(f for root in library_roots for f in sysml_files(root)))
     # A library root may sit inside the project (a project's own methodology):
     # its files load once, as library, or every namespace in them is declared twice.

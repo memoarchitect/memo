@@ -10,7 +10,19 @@
     "builderFindings": 0
   },
   "files": {
-    "model/catalog/surgical_closure_workflow.sysml": {
+    "model/methodology/project.sysml": {
+      "elements": 1,
+      "definitions": 0,
+      "kinds": {
+        "ModelMethodBinding": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/sos/clinical/surgical_closure_workflow.sysml": {
       "elements": 32,
       "definitions": 1,
       "kinds": {
@@ -46,7 +58,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/viewpoints/logical/viewpoint.sysml": {
+    "model/sos/viewpoints/logical/viewpoint.sysml": {
       "elements": 0,
       "definitions": 0,
       "kinds": {},
@@ -56,23 +68,11 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/viewpoints/logical/views/surgical_closure_workflow_overview.sysml": {
+    "model/sos/viewpoints/logical/views/surgical_closure_workflow_overview.sysml": {
       "elements": 1,
       "definitions": 0,
       "kinds": {
         "MemoOperationalFlowView": 1
-      },
-      "relationships": 0,
-      "relationshipTypes": {},
-      "packages": 1,
-      "parseErrors": 0,
-      "builderFindings": 0
-    },
-    "model/methodology/project.sysml": {
-      "elements": 1,
-      "definitions": 0,
-      "kinds": {
-        "ModelMethodBinding": 1
       },
       "relationships": 0,
       "relationshipTypes": {},

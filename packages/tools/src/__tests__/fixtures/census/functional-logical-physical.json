@@ -10,7 +10,19 @@
     "builderFindings": 0
   },
   "files": {
-    "model/catalog/functional_logical_physical.sysml": {
+    "model/methodology/project.sysml": {
+      "elements": 1,
+      "definitions": 0,
+      "kinds": {
+        "ModelMethodBinding": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/systems/functional_logical_physical/arch/logical/functional_logical_physical.sysml": {
       "elements": 16,
       "definitions": 1,
       "kinds": {
@@ -46,7 +58,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/viewpoints/logical/viewpoint.sysml": {
+    "model/systems/functional_logical_physical/viewpoints/logical/viewpoint.sysml": {
       "elements": 0,
       "definitions": 0,
       "kinds": {},
@@ -56,23 +68,11 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/viewpoints/logical/views/functional_logical_physical_overview.sysml": {
+    "model/systems/functional_logical_physical/viewpoints/logical/views/functional_logical_physical_overview.sysml": {
       "elements": 1,
       "definitions": 0,
       "kinds": {
         "MemoBlockDefinitionView": 1
-      },
-      "relationships": 0,
-      "relationshipTypes": {},
-      "packages": 1,
-      "parseErrors": 0,
-      "builderFindings": 0
-    },
-    "model/methodology/project.sysml": {
-      "elements": 1,
-      "definitions": 0,
-      "kinds": {
-        "ModelMethodBinding": 1
       },
       "relationships": 0,
       "relationshipTypes": {},
