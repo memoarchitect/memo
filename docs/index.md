@@ -10,9 +10,9 @@ A typed, architecture-centric SysML v2 library covering clinical use, functions,
 subsystems, software, hardware, requirements, ISO 14971 risk, IEC 62304 SOUP,
 cybersecurity, and verification evidence.
 
-**Documentation version: 1.2.0 (development)** · [Version notes](release-notes/1.2.0.md)
+**Documentation version: 1.2.0 (published)** · [Version notes](release-notes/1.2.0.md)
 
-**Published npm release: 1.1.0** · [Install this release](how-to/install/npm.md) · [npm package](https://www.npmjs.com/package/@memoarchitect/ontology/v/1.1.0)
+**Published npm release: 1.2.0** · [Install this release](how-to/install/npm.md) · [npm package](https://www.npmjs.com/package/@memoarchitect/ontology/v/1.2.0)
 
 </div>
 
