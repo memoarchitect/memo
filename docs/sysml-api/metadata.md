@@ -19,6 +19,7 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | [`EnablesUseCaseMetadata`](architecture/operational/structure/memo_operational.md#enablesusecasemetadata) | Enables use case metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`GovernsMetadata`](architecture/operational/context/stakeholders/memo_stakeholders.md#governsmetadata) | Governs metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`InteractsInContextMetadata`](architecture/operational/context/use_context/memo_use_context.md#interactsincontextmetadata) | Interacts in context metadata definition specializing `SemanticMetadata`. | `metadata def` |
+| [`MotivatesMetadata`](architecture/operational/use_cases/memo_use_cases.md#motivatesmetadata) | Motivates metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`RealizesCapability`](architecture/operational/structure/memo_operational.md#realizescapability) | `#RealizesCapability dependency from <system\|component> to <capability>;` The system or component provides/implements this operational capability. | `metadata def` |
 | [`RealizesUseCaseMetadata`](architecture/operational/workflows/memo_workflows.md#realizesusecasemetadata) | Realizes use case metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`RequiresCapabilityMetadata`](architecture/operational/structure/memo_operational.md#requirescapabilitymetadata) | Requires capability metadata definition specializing `SemanticMetadata`. | `metadata def` |
@@ -57,8 +58,10 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | Definition | Description | SysML kind |
 | --- | --- | --- |
 | [`CapturesScreenMetadata`](architecture/implementation/ui/memo_ui.md#capturesscreenmetadata) | Captures screen metadata definition specializing `SemanticMetadata`. | `metadata def` |
+| [`ControlImplementedByMetadata`](architecture/implementation/ui/memo_ui.md#controlimplementedbymetadata) | Control implemented by metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`DependsOnSoupMetadata`](architecture/implementation/software/structure/memo_software_structure.md#dependsonsoupmetadata) | Depends on soup metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`ElementTriggersActionMetadata`](architecture/implementation/ui/memo_ui.md#elementtriggersactionmetadata) | Element triggers action metadata definition specializing `SemanticMetadata`. | `metadata def` |
+| [`ErrorAtElementMetadata`](architecture/implementation/ui/memo_ui.md#erroratelementmetadata) | Error at element metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`FlowServesUseCaseMetadata`](architecture/implementation/ui/memo_ui.md#flowservesusecasemetadata) | Flow serves use case metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`NavigatesToMetadata`](architecture/implementation/ui/memo_ui.md#navigatestometadata) | Navigates to metadata definition specializing `SemanticMetadata`. | `metadata def` |
 
@@ -114,7 +117,6 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | --- | --- | --- |
 | [`ArisesInMetadata`](assurance/requirements/needs/memo_needs.md#arisesinmetadata) | Arises in metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`HeldByMetadata`](assurance/requirements/needs/memo_needs.md#heldbymetadata) | Held by metadata definition specializing `SemanticMetadata`. | `metadata def` |
-| [`MotivatesMetadata`](assurance/requirements/needs/memo_needs.md#motivatesmetadata) | Motivates metadata definition specializing `SemanticMetadata`. | `metadata def` |
 
 
 ### Safety and risk
@@ -126,7 +128,6 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | [`AssessedAgainstMetadata`](assurance/safety_risk/memo_risk.md#assessedagainstmetadata) | Assessed against metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`CausesMetadata`](assurance/safety_risk/analysis/memo_fmea.md#causesmetadata) | Causes metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`ContainsEventMetadata`](assurance/safety_risk/analysis/memo_fmea.md#containseventmetadata) | Contains event metadata definition specializing `SemanticMetadata`. | `metadata def` |
-| [`ControlImplementedByMetadata`](assurance/safety_risk/memo_risk.md#controlimplementedbymetadata) | Control implemented by metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`DetectedByMetadata`](assurance/safety_risk/analysis/memo_fmea.md#detectedbymetadata) | Detected by metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`EstimatedForMetadata`](assurance/safety_risk/memo_risk.md#estimatedformetadata) | Estimated for metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`EvaluatedInMetadata`](assurance/safety_risk/memo_risk.md#evaluatedinmetadata) | Evaluated in metadata definition specializing `SemanticMetadata`. | `metadata def` |
@@ -158,9 +159,7 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | [`AssessesVulnerabilityMetadata`](assurance/cybersecurity/memo_cybersecurity.md#assessesvulnerabilitymetadata) | Assesses vulnerability metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`AttributedToThreatActorMetadata`](assurance/cybersecurity/memo_cybersecurity.md#attributedtothreatactormetadata) | Attributed to threat actor metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`ConditionsCyberElementMetadata`](assurance/cybersecurity/memo_cybersecurity.md#conditionscyberelementmetadata) | Conditions cyber element metadata definition specializing `SemanticMetadata`. | `metadata def` |
-| [`CrossesTrustBoundaryMetadata`](assurance/cybersecurity/memo_cybersecurity.md#crossestrustboundarymetadata) | Crosses trust boundary metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`DemonstratesAttackPathMetadata`](assurance/cybersecurity/memo_cybersecurity.md#demonstratesattackpathmetadata) | Demonstrates attack path metadata definition specializing `SemanticMetadata`. | `metadata def` |
-| [`DerivesCyberRequirementMetadata`](assurance/cybersecurity/memo_cybersecurity.md#derivescyberrequirementmetadata) | Derives cyber requirement metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`ExploitsMetadata`](assurance/cybersecurity/memo_cybersecurity.md#exploitsmetadata) | Exploits metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`ExposesAssetMetadata`](assurance/cybersecurity/memo_cybersecurity.md#exposesassetmetadata) | Exposes asset metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`HasSecurityPropertyMetadata`](assurance/cybersecurity/memo_cybersecurity.md#hassecuritypropertymetadata) | Has security property metadata definition specializing `SemanticMetadata`. | `metadata def` |
@@ -183,7 +182,6 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | Definition | Description | SysML kind |
 | --- | --- | --- |
 | [`CommitsUseErrorMetadata`](assurance/human_factors/memo_human_factors.md#commitsuseerrormetadata) | Commits use error metadata definition specializing `SemanticMetadata`. | `metadata def` |
-| [`ErrorAtElementMetadata`](assurance/human_factors/memo_human_factors.md#erroratelementmetadata) | Error at element metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`EvaluatesTaskMetadata`](assurance/human_factors/memo_human_factors.md#evaluatestaskmetadata) | Evaluates task metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`TestedByUsabilityMetadata`](assurance/human_factors/memo_human_factors.md#testedbyusabilitymetadata) | Tested by usability metadata definition specializing `SemanticMetadata`. | `metadata def` |
 
@@ -210,6 +208,8 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | [`CommentsOnMetadata`](core/annotations/memo_annotations.md#commentsonmetadata) | Comments on metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`ContainsPartMetadata`](core/relationships/memo_relationships.md#containspartmetadata) | Contains part metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`CrossCuttingClassification`](core/dimensions/dimensions.md#crosscuttingclassification) | Cross cutting classification definition. | `metadata def` |
+| [`CrossesTrustBoundaryMetadata`](core/relationships/memo_relationships.md#crossestrustboundarymetadata) | Crosses trust boundary metadata definition specializing `SemanticMetadata`. | `metadata def` |
+| [`DerivesCyberRequirementMetadata`](core/relationships/memo_relationships.md#derivescyberrequirementmetadata) | Derives cyber requirement metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`DerivesFromMetadata`](core/relationships/memo_relationships.md#derivesfrommetadata) | Derives from metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`ExternalSource`](core/semantics/semantics.md#externalsource) | An element imported from another system (a requirements tool, a PLM, a quality system, a test-result export). It annotates an element of ANY metaclass, because imported records span them: a requirement def is not a MemoPart.… | `metadata def` |
 | [`ImportSource`](core/semantics/semantics.md#importsource) | Import source definition. | `metadata def` |

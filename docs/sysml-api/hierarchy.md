@@ -396,6 +396,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`ComposesChildKindRule`](rules/ontology/ontology_invariants_core.md#composeschildkindrule) |
 | Foundations: Rules | [`ComposesParentKindRule`](rules/ontology/ontology_invariants_core.md#composesparentkindrule) |
 | Foundations: Rules | [`ContainmentAcyclicRule`](rules/ontology/ontology_invariants_core.md#containmentacyclicrule) |
+| Foundations: Rules | [`ControlImplementedBySourceKindRule`](rules/ontology/ontology_invariants_risk.md#controlimplementedbysourcekindrule) |
 | Foundations: Rules | [`ControlInvokesFunctionRule`](rules/closure/closure_rules_implementation.md#controlinvokesfunctionrule) |
 | Foundations: Rules | [`CriticalTaskValidatedRule`](rules/ontology/ontology_invariants_human_factors.md#criticaltaskvalidatedrule) |
 | Foundations: Rules | [`CrossesTrustBoundaryEndKindRule`](rules/ontology/ontology_invariants_core.md#crossestrustboundaryendkindrule) |
@@ -407,6 +408,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`DeploymentUnitDeployedRule`](rules/ontology/ontology_invariants_realization.md#deploymentunitdeployedrule) |
 | Foundations: Rules | [`DerivationGapRule`](rules/ontology/ontology_invariants_core.md#derivationgaprule) |
 | Foundations: Rules | [`EndToEndBudgetMetByHopsRule`](rules/ontology/ontology_invariants_core.md#endtoendbudgetmetbyhopsrule) |
+| Foundations: Rules | [`ErrorAtElementSourceKindRule`](rules/ontology/ontology_invariants_human_factors.md#erroratelementsourcekindrule) |
 | Foundations: Rules | [`EvidenceProductionRule`](rules/closure/closure_rules_verification.md#evidenceproductionrule) |
 | Foundations: Rules | [`ExchangeEndsInBehaviourRule`](rules/ontology/ontology_invariants_functional.md#exchangeendsinbehaviourrule) |
 | Foundations: Rules | [`ExchangeHasFlowRule`](rules/ontology/ontology_invariants_implementation.md#exchangehasflowrule) |
@@ -777,7 +779,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Extensions: Clinical | [`ClinicalIndication`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalindication) |
 | Extensions: Clinical | [`ClinicalInsight`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalinsight) (abstract) |
 | Extensions: Anatomy | [`AnatomyEntity`](extensions/anatomy_base/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) (abstract) |
-| Extensions: Anatomy | [`AnatomySelector`](extensions/anatomy/src/selector/memo_extension_anatomy_selector.md#anatomyselector) |
+| Extensions: Anatomy | [`AnatomySelector`](extensions/anatomy_base/src/selector/memo_extension_anatomy_selector.md#anatomyselector) |
 
 ## MemoPort
 
@@ -809,6 +811,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Operational | [`EnablesUseCase`](architecture/operational/structure/memo_operational.md#enablesusecase) |
 | Architecture: Operational | [`Governs`](architecture/operational/context/stakeholders/memo_stakeholders.md#governs) |
 | Architecture: Operational | [`InteractsInContext`](architecture/operational/context/use_context/memo_use_context.md#interactsincontext) |
+| Architecture: Operational | [`Motivates`](architecture/operational/use_cases/memo_use_cases.md#motivates) |
 | Architecture: Operational | [`RealizesUseCase`](architecture/operational/workflows/memo_workflows.md#realizesusecase) |
 | Architecture: Operational | [`RequiresCapability`](architecture/operational/structure/memo_operational.md#requirescapability) |
 | Architecture: Operational | [`SituatedIn`](architecture/operational/context/use_context/memo_use_context.md#situatedin) |
@@ -819,8 +822,10 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Logical | [`InvokesFunction`](architecture/logical/behavior/memo_logical_behavior.md#invokesfunction) |
 | Architecture: Logical | [`LogicalConnector`](architecture/logical/structure/memo_logical_structure.md#logicalconnector) |
 | Architecture: Implementation | [`CapturesScreen`](architecture/implementation/ui/memo_ui.md#capturesscreen) |
+| Architecture: Implementation | [`ControlImplementedBy`](architecture/implementation/ui/memo_ui.md#controlimplementedby) |
 | Architecture: Implementation | [`DependsOnSoup`](architecture/implementation/software/structure/memo_software_structure.md#dependsonsoup) |
 | Architecture: Implementation | [`ElementTriggersAction`](architecture/implementation/ui/memo_ui.md#elementtriggersaction) |
+| Architecture: Implementation | [`ErrorAtElement`](architecture/implementation/ui/memo_ui.md#erroratelement) |
 | Architecture: Implementation | [`FlowServesUseCase`](architecture/implementation/ui/memo_ui.md#flowservesusecase) |
 | Architecture: Implementation | [`NavigatesTo`](architecture/implementation/ui/memo_ui.md#navigatesto) |
 | Architecture: Realization | [`ConnectionBinding`](architecture/realization/deployment/memo_deployment.md#connectionbinding) |
@@ -837,11 +842,9 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Variability | [`RequiresFeature`](architecture/variability/memo_variability.md#requiresfeature) |
 | Assurance: Requirements | [`ArisesIn`](assurance/requirements/needs/memo_needs.md#arisesin) |
 | Assurance: Requirements | [`HeldBy`](assurance/requirements/needs/memo_needs.md#heldby) |
-| Assurance: Requirements | [`Motivates`](assurance/requirements/needs/memo_needs.md#motivates) |
 | Assurance: Safety and risk | [`AssessedAgainst`](assurance/safety_risk/memo_risk.md#assessedagainst) |
 | Assurance: Safety and risk | [`Causes`](assurance/safety_risk/analysis/memo_fmea.md#causes) |
 | Assurance: Safety and risk | [`ContainsEvent`](assurance/safety_risk/analysis/memo_fmea.md#containsevent) |
-| Assurance: Safety and risk | [`ControlImplementedBy`](assurance/safety_risk/memo_risk.md#controlimplementedby) |
 | Assurance: Safety and risk | [`DetectedBy`](assurance/safety_risk/analysis/memo_fmea.md#detectedby) |
 | Assurance: Safety and risk | [`EstimatedFor`](assurance/safety_risk/memo_risk.md#estimatedfor) |
 | Assurance: Safety and risk | [`EvaluatedIn`](assurance/safety_risk/memo_risk.md#evaluatedin) |
@@ -865,9 +868,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Assurance: Cybersecurity | [`AssessesVulnerability`](assurance/cybersecurity/memo_cybersecurity.md#assessesvulnerability) |
 | Assurance: Cybersecurity | [`AttributedToThreatActor`](assurance/cybersecurity/memo_cybersecurity.md#attributedtothreatactor) |
 | Assurance: Cybersecurity | [`ConditionsCyberElement`](assurance/cybersecurity/memo_cybersecurity.md#conditionscyberelement) |
-| Assurance: Cybersecurity | [`CrossesTrustBoundary`](assurance/cybersecurity/memo_cybersecurity.md#crossestrustboundary) |
 | Assurance: Cybersecurity | [`DemonstratesAttackPath`](assurance/cybersecurity/memo_cybersecurity.md#demonstratesattackpath) |
-| Assurance: Cybersecurity | [`DerivesCyberRequirement`](assurance/cybersecurity/memo_cybersecurity.md#derivescyberrequirement) |
 | Assurance: Cybersecurity | [`Exploits`](assurance/cybersecurity/memo_cybersecurity.md#exploits) |
 | Assurance: Cybersecurity | [`ExposesAsset`](assurance/cybersecurity/memo_cybersecurity.md#exposesasset) |
 | Assurance: Cybersecurity | [`HasSecurityProperty`](assurance/cybersecurity/memo_cybersecurity.md#hassecurityproperty) |
@@ -881,7 +882,6 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Assurance: Cybersecurity | [`ThreatenedBy`](assurance/cybersecurity/memo_cybersecurity.md#threatenedby) |
 | Assurance: Cybersecurity | [`UsesAttackTechnique`](assurance/cybersecurity/memo_cybersecurity.md#usesattacktechnique) |
 | Assurance: Human factors | [`CommitsUseError`](assurance/human_factors/memo_human_factors.md#commitsuseerror) |
-| Assurance: Human factors | [`ErrorAtElement`](assurance/human_factors/memo_human_factors.md#erroratelement) |
 | Assurance: Human factors | [`EvaluatesTask`](assurance/human_factors/memo_human_factors.md#evaluatestask) |
 | Assurance: Human factors | [`TestedByUsability`](assurance/human_factors/memo_human_factors.md#testedbyusability) |
 | Assurance: Verification and validation | [`ExercisesFunction`](assurance/verification_validation/memo_assurance.md#exercisesfunction) |
@@ -889,6 +889,8 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Core | [`BindsToInterface`](core/relationships/memo_relationships.md#bindstointerface) |
 | Foundations: Core | [`CommentsOn`](core/annotations/memo_annotations.md#commentson) |
 | Foundations: Core | [`ContainsPart`](core/relationships/memo_relationships.md#containspart) |
+| Foundations: Core | [`CrossesTrustBoundary`](core/relationships/memo_relationships.md#crossestrustboundary) |
+| Foundations: Core | [`DerivesCyberRequirement`](core/relationships/memo_relationships.md#derivescyberrequirement) |
 | Foundations: Core | [`DerivesFrom`](core/relationships/memo_relationships.md#derivesfrom) |
 | Foundations: Core | [`NotesOn`](core/annotations/memo_annotations.md#noteson) |
 | Foundations: Core | [`ProducesEvidence`](core/relationships/memo_relationships.md#producesevidence) |
@@ -1043,7 +1045,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Architecture: Design decisions | [`ADRArtifact`](architecture/decisions/memo_decisions.md#adrartifact) |
+| Foundations: Artifacts | [`ADRArtifact`](artifacts/core/memo_controlled_artifacts.md#adrartifact) |
 | Foundations: Artifacts | [`AnalysisNotebook`](artifacts/core/memo_controlled_artifacts.md#analysisnotebook) |
 | Foundations: Artifacts | [`GeneratedReport`](artifacts/core/memo_controlled_artifacts.md#generatedreport) |
 | Foundations: Artifacts | [`MarkdownDocumentSource`](artifacts/core/memo_controlled_artifacts.md#markdowndocumentsource) |
@@ -1169,7 +1171,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Assurance: Safety and risk | [`RiskDriver`](assurance/safety_risk/memo_risk.md#riskdriver) |
+| Foundations: Core | [`RiskDriver`](core/common/memo_common.md#riskdriver) |
 
 ## Risk
 
@@ -1253,7 +1255,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Architecture: Operational | [`ClinicalScenario`](architecture/operational/scenarios/memo_scenarios_clinical.md#clinicalscenario) |
+| Architecture: Operational | [`ClinicalScenario`](architecture/operational/scenarios/memo_scenarios.md#clinicalscenario) |
 | Architecture: Operational | [`OperativeScenario`](architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
 | Assurance: Verification and validation | [`TestScenario`](assurance/verification_validation/memo_assurance.md#testscenario) |
 
@@ -1261,7 +1263,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Architecture: Operational | [`ClinicalStep`](architecture/operational/activities/memo_activities_clinical.md#clinicalstep) |
+| Architecture: Operational | [`ClinicalStep`](architecture/operational/activities/memo_activities.md#clinicalstep) |
 | Architecture: Operational | [`OperativeAction`](architecture/operational/activities/memo_activities.md#operativeaction) |
 | Assurance: Human factors | [`CriticalTask`](assurance/human_factors/memo_human_factors.md#criticaltask) |
 
@@ -1275,6 +1277,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Operational | [`EnablesUseCaseMetadata`](architecture/operational/structure/memo_operational.md#enablesusecasemetadata) |
 | Architecture: Operational | [`GovernsMetadata`](architecture/operational/context/stakeholders/memo_stakeholders.md#governsmetadata) |
 | Architecture: Operational | [`InteractsInContextMetadata`](architecture/operational/context/use_context/memo_use_context.md#interactsincontextmetadata) |
+| Architecture: Operational | [`MotivatesMetadata`](architecture/operational/use_cases/memo_use_cases.md#motivatesmetadata) |
 | Architecture: Operational | [`RealizesUseCaseMetadata`](architecture/operational/workflows/memo_workflows.md#realizesusecasemetadata) |
 | Architecture: Operational | [`RequiresCapabilityMetadata`](architecture/operational/structure/memo_operational.md#requirescapabilitymetadata) |
 | Architecture: Operational | [`SituatedInMetadata`](architecture/operational/context/use_context/memo_use_context.md#situatedinmetadata) |
@@ -1285,8 +1288,10 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Logical | [`InvokesFunctionMetadata`](architecture/logical/behavior/memo_logical_behavior.md#invokesfunctionmetadata) |
 | Architecture: Logical | [`LogicalConnectorMetadata`](architecture/logical/structure/memo_logical_structure.md#logicalconnectormetadata) |
 | Architecture: Implementation | [`CapturesScreenMetadata`](architecture/implementation/ui/memo_ui.md#capturesscreenmetadata) |
+| Architecture: Implementation | [`ControlImplementedByMetadata`](architecture/implementation/ui/memo_ui.md#controlimplementedbymetadata) |
 | Architecture: Implementation | [`DependsOnSoupMetadata`](architecture/implementation/software/structure/memo_software_structure.md#dependsonsoupmetadata) |
 | Architecture: Implementation | [`ElementTriggersActionMetadata`](architecture/implementation/ui/memo_ui.md#elementtriggersactionmetadata) |
+| Architecture: Implementation | [`ErrorAtElementMetadata`](architecture/implementation/ui/memo_ui.md#erroratelementmetadata) |
 | Architecture: Implementation | [`FlowServesUseCaseMetadata`](architecture/implementation/ui/memo_ui.md#flowservesusecasemetadata) |
 | Architecture: Implementation | [`NavigatesToMetadata`](architecture/implementation/ui/memo_ui.md#navigatestometadata) |
 | Architecture: Realization | [`ConnectionBindingMetadata`](architecture/realization/deployment/memo_deployment.md#connectionbindingmetadata) |
@@ -1303,11 +1308,9 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Variability | [`RequiresFeatureMetadata`](architecture/variability/memo_variability.md#requiresfeaturemetadata) |
 | Assurance: Requirements | [`ArisesInMetadata`](assurance/requirements/needs/memo_needs.md#arisesinmetadata) |
 | Assurance: Requirements | [`HeldByMetadata`](assurance/requirements/needs/memo_needs.md#heldbymetadata) |
-| Assurance: Requirements | [`MotivatesMetadata`](assurance/requirements/needs/memo_needs.md#motivatesmetadata) |
 | Assurance: Safety and risk | [`AssessedAgainstMetadata`](assurance/safety_risk/memo_risk.md#assessedagainstmetadata) |
 | Assurance: Safety and risk | [`CausesMetadata`](assurance/safety_risk/analysis/memo_fmea.md#causesmetadata) |
 | Assurance: Safety and risk | [`ContainsEventMetadata`](assurance/safety_risk/analysis/memo_fmea.md#containseventmetadata) |
-| Assurance: Safety and risk | [`ControlImplementedByMetadata`](assurance/safety_risk/memo_risk.md#controlimplementedbymetadata) |
 | Assurance: Safety and risk | [`DetectedByMetadata`](assurance/safety_risk/analysis/memo_fmea.md#detectedbymetadata) |
 | Assurance: Safety and risk | [`EstimatedForMetadata`](assurance/safety_risk/memo_risk.md#estimatedformetadata) |
 | Assurance: Safety and risk | [`EvaluatedInMetadata`](assurance/safety_risk/memo_risk.md#evaluatedinmetadata) |
@@ -1331,9 +1334,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Assurance: Cybersecurity | [`AssessesVulnerabilityMetadata`](assurance/cybersecurity/memo_cybersecurity.md#assessesvulnerabilitymetadata) |
 | Assurance: Cybersecurity | [`AttributedToThreatActorMetadata`](assurance/cybersecurity/memo_cybersecurity.md#attributedtothreatactormetadata) |
 | Assurance: Cybersecurity | [`ConditionsCyberElementMetadata`](assurance/cybersecurity/memo_cybersecurity.md#conditionscyberelementmetadata) |
-| Assurance: Cybersecurity | [`CrossesTrustBoundaryMetadata`](assurance/cybersecurity/memo_cybersecurity.md#crossestrustboundarymetadata) |
 | Assurance: Cybersecurity | [`DemonstratesAttackPathMetadata`](assurance/cybersecurity/memo_cybersecurity.md#demonstratesattackpathmetadata) |
-| Assurance: Cybersecurity | [`DerivesCyberRequirementMetadata`](assurance/cybersecurity/memo_cybersecurity.md#derivescyberrequirementmetadata) |
 | Assurance: Cybersecurity | [`ExploitsMetadata`](assurance/cybersecurity/memo_cybersecurity.md#exploitsmetadata) |
 | Assurance: Cybersecurity | [`ExposesAssetMetadata`](assurance/cybersecurity/memo_cybersecurity.md#exposesassetmetadata) |
 | Assurance: Cybersecurity | [`HasSecurityPropertyMetadata`](assurance/cybersecurity/memo_cybersecurity.md#hassecuritypropertymetadata) |
@@ -1347,7 +1348,6 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Assurance: Cybersecurity | [`ThreatenedByMetadata`](assurance/cybersecurity/memo_cybersecurity.md#threatenedbymetadata) |
 | Assurance: Cybersecurity | [`UsesAttackTechniqueMetadata`](assurance/cybersecurity/memo_cybersecurity.md#usesattacktechniquemetadata) |
 | Assurance: Human factors | [`CommitsUseErrorMetadata`](assurance/human_factors/memo_human_factors.md#commitsuseerrormetadata) |
-| Assurance: Human factors | [`ErrorAtElementMetadata`](assurance/human_factors/memo_human_factors.md#erroratelementmetadata) |
 | Assurance: Human factors | [`EvaluatesTaskMetadata`](assurance/human_factors/memo_human_factors.md#evaluatestaskmetadata) |
 | Assurance: Human factors | [`TestedByUsabilityMetadata`](assurance/human_factors/memo_human_factors.md#testedbyusabilitymetadata) |
 | Assurance: Verification and validation | [`ExercisesFunctionMetadata`](assurance/verification_validation/memo_assurance.md#exercisesfunctionmetadata) |
@@ -1355,6 +1355,8 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Core | [`BindsToInterfaceMetadata`](core/relationships/memo_relationships.md#bindstointerfacemetadata) |
 | Foundations: Core | [`CommentsOnMetadata`](core/annotations/memo_annotations.md#commentsonmetadata) |
 | Foundations: Core | [`ContainsPartMetadata`](core/relationships/memo_relationships.md#containspartmetadata) |
+| Foundations: Core | [`CrossesTrustBoundaryMetadata`](core/relationships/memo_relationships.md#crossestrustboundarymetadata) |
+| Foundations: Core | [`DerivesCyberRequirementMetadata`](core/relationships/memo_relationships.md#derivescyberrequirementmetadata) |
 | Foundations: Core | [`DerivesFromMetadata`](core/relationships/memo_relationships.md#derivesfrommetadata) |
 | Foundations: Core | [`NotesOnMetadata`](core/annotations/memo_annotations.md#notesonmetadata) |
 | Foundations: Core | [`ProducesEvidenceMetadata`](core/relationships/memo_relationships.md#producesevidencemetadata) |
@@ -1478,7 +1480,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Architecture: Operational | [`ClinicalUseCase`](architecture/operational/use_cases/memo_use_cases_clinical.md#clinicalusecase) |
+| Architecture: Operational | [`ClinicalUseCase`](architecture/operational/use_cases/memo_use_cases.md#clinicalusecase) |
 | Architecture: Operational | [`OperationalUseCase`](architecture/operational/use_cases/memo_use_cases.md#operationalusecase) |
 
 ## UseCases::UseCase
@@ -1545,7 +1547,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Architecture: Operational | [`ClinicalWorkflow`](architecture/operational/workflows/memo_workflows_clinical.md#clinicalworkflow) |
+| Architecture: Operational | [`ClinicalWorkflow`](architecture/operational/workflows/memo_workflows.md#clinicalworkflow) |
 | Architecture: Operational | [`OperationalWorkflow`](architecture/operational/workflows/memo_workflows.md#operationalworkflow) |
 | Assurance: Verification and validation | [`TestWorkflow`](assurance/verification_validation/memo_assurance.md#testworkflow) |
 

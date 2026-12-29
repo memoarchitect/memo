@@ -181,7 +181,7 @@ package memo_methodology_profiles {
     }
     part layerLogical : MethodLayer {
         attribute :>> workbench = "architecture";
-        attribute :>> elementKinds = ("DesignDecision", "ADRArtifact", "ComponentFunction", "StateMachine", "ModeConfiguration", "BehaviorTree", "BehaviorTreeNode", "BehaviorTreeControlNode", "BehaviorTreeDecoratorNode", "BehaviorTreeActionNode", "BehaviorTreeConditionNode", "BehaviorTreeSubTree", "SystemOfSystems", "System", "VirtualSystem", "Subsystem", "LogicalComponent", "ComponentContainer", "Layer", "LogicalPort", "LogicalInterface", "LogicalExchangeItem", "LogicalExchange", "LogicalTransfer", "IsolationBoundary", "FaultContainmentRegion");
+        attribute :>> elementKinds = ("DesignDecision", "ComponentFunction", "StateMachine", "ModeConfiguration", "BehaviorTree", "BehaviorTreeNode", "BehaviorTreeControlNode", "BehaviorTreeDecoratorNode", "BehaviorTreeActionNode", "BehaviorTreeConditionNode", "BehaviorTreeSubTree", "SystemOfSystems", "System", "VirtualSystem", "Subsystem", "LogicalComponent", "ComponentContainer", "Layer", "LogicalPort", "LogicalInterface", "LogicalExchangeItem", "LogicalExchange", "LogicalTransfer", "IsolationBoundary", "FaultContainmentRegion");
         @MemoIdentity { :>> providedId = "ROW-ARC-3"; :>> label = "Logical"; }
         doc /* How the system will work. */
         attribute :>> axis = MethodAxisKind::architecture;

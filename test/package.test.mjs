@@ -270,8 +270,7 @@ test('ontology namespace facade references no example packages', () => {
 });
 
 test('use cases use one standard type with a context kind, and two level types', () => {
-  const useCases = readOntology('architecture', 'operational', 'use_cases', 'memo_use_cases.sysml')
-    + read('extensions', 'clinical', 'src', 'architecture', 'operational', 'use_cases', 'memo_use_cases_clinical.sysml');
+  const useCases = readOntology('architecture', 'operational', 'use_cases', 'memo_use_cases.sysml');
   assert.match(useCases, /use case def UseCase/);
   assert.match(useCases, /use case def ClinicalUseCase :> UseCase/);
   assert.match(useCases, /use case def OperationalUseCase :> UseCase/);
@@ -615,9 +614,10 @@ test('an extension facade publicly imports every package it ships, and the exten
       // All of anatomy is imported by its own name, so that a model that needs the vocabulary only does not take it in.
       .filter((name) => name !== `memo_extension_${dir}` && name !== 'memo_extension_anatomy_fma');
     const others = extensions().filter((other) => other !== dir
-      // `AnatomyEntity` alone comes from the anatomy-base package, which every project has. It does not bring anatomy in.
-      && new RegExp(`import memo_extension_${other}(?!_vocabulary)(_[a-z_]+)?(::|;)`).test(content))
+      // The packages of anatomy-base, which every project has, are imported by name. They do not bring anatomy in.
+      && new RegExp(`import memo_extension_${other}(?!_vocabulary|_selector|_presets)(_[a-z_]+)?(::|;)`).test(content))
       .map((other) => `memo_extension_${other}`);
+    if (dir === 'clinical') others.push(...['presets', 'selector', 'vocabulary'].map((name) => `memo_extension_anatomy_${name}`));
     // Deprecated: what it declared is in the risk package, and its facade keeps the old import working.
     if (dir === 'risk_analysis') { assert.deepEqual(publicImports, ['memo_assurance_safety_risk_extended']); continue; }
     assert.deepEqual(publicImports, [...own, ...others].sort(),

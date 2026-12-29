@@ -16,6 +16,7 @@ Operational · [Read the guide](../../../../ontology/operational.md)
 - [`ActsOnMetadata`](#actsonmetadata)
 - [`AssessesDifficulty`](#assessesdifficulty)
 - [`AssessesDifficultyMetadata`](#assessesdifficultymetadata)
+- [`ClinicalStep`](#clinicalstep)
 
 
 ## DemandLevelKind
@@ -100,6 +101,8 @@ abstract action def ScenarioStep specializes MemoAction
 | `instruments` | ref | [`MemoResource`](../../../core/common/memo_common.md#memoresource) | `0..*` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
 | `targets` | ref | [`MemoPart`](../../../core/common/memo_common.md#memopart) | `0..*` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
 | `frequencyOfUse` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
+| `potentialHarm` | attribute | `String` | `0..1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
+| `severityIfFailed` | attribute | [`SeverityKind`](../../../core/enumerations/memo_enumerations_core.md#severitykind) | `0..1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
 | `automated` | attribute | `Boolean` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
 | `perceptualCue` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
 | `feedbackExpected` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
@@ -140,7 +143,7 @@ action def OperativeAction specializes ScenarioStep
 
 ### Inherited MEMO features
 
-??? info "Show 14 inherited features"
+??? info "Show 16 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -155,6 +158,8 @@ action def OperativeAction specializes ScenarioStep
     | `instruments` | ref | [`MemoResource`](../../../core/common/memo_common.md#memoresource) | `0..*` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
     | `targets` | ref | [`MemoPart`](../../../core/common/memo_common.md#memopart) | `0..*` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
     | `frequencyOfUse` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
+    | `potentialHarm` | attribute | `String` | `0..1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
+    | `severityIfFailed` | attribute | [`SeverityKind`](../../../core/enumerations/memo_enumerations_core.md#severitykind) | `0..1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
     | `automated` | attribute | `Boolean` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
     | `perceptualCue` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
     | `feedbackExpected` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
@@ -348,6 +353,50 @@ metadata def <assessesDifficulty> AssessesDifficultyMetadata :> SemanticMetadata
 
 
 
+## ClinicalStep
+
+A step of a clinical scenario, the same whatever system is used.
+
+[How to use ClinicalStep](../../../../ontology/operational.md#clinicalstep)
+
+```sysml
+action def ClinicalStep specializes ScenarioStep
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `action def` |
+| Abstract | No |
+| Specializes | [`ScenarioStep`](memo_activities.md#scenariostep) |
+
+
+
+
+### Inherited MEMO features
+
+??? info "Show 16 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `trigger` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
+    | `preCondition` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
+    | `postCondition` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
+    | `criticality` | attribute | [`CriticalityKind`](../../../core/enumerations/memo_enumerations_core.md#criticalitykind) | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
+    | `taskGoal` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
+    | `expectedDuration` | attribute | `DurationValue` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
+    | `expectedDifficulty` | attribute | [`DemandLevelKind`](memo_activities.md#demandlevelkind) | `0..1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
+    | `instruments` | ref | [`MemoResource`](../../../core/common/memo_common.md#memoresource) | `0..*` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
+    | `targets` | ref | [`MemoPart`](../../../core/common/memo_common.md#memopart) | `0..*` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
+    | `frequencyOfUse` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
+    | `potentialHarm` | attribute | `String` | `0..1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
+    | `severityIfFailed` | attribute | [`SeverityKind`](../../../core/enumerations/memo_enumerations_core.md#severitykind) | `0..1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
+    | `automated` | attribute | `Boolean` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
+    | `perceptualCue` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
+    | `feedbackExpected` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
+
+
+
 ## Package and source details
 
 Public namespace: `memo::architecture::operational::activities`. Declared packages: `memo_architecture_operational_activities`.
@@ -469,6 +518,10 @@ Public namespace: `memo::architecture::operational::activities`. Declared packag
             ref instruments : MemoResource[0..*];
             ref targets : MemoPart[0..*];
             attribute frequencyOfUse : String;
+            // Deprecated in 1.3, removed in 2.0: a step whose failure can cause harm is a `CriticalTask` (human factors),
+            // which states these two.
+            attribute potentialHarm : String[0..1];
+            attribute severityIfFailed : SeverityKind[0..1];
             attribute automated : Boolean;
             attribute perceptualCue : String;
             attribute feedbackExpected : String;
@@ -527,6 +580,12 @@ Public namespace: `memo::architecture::operational::activities`. Declared packag
             :> annotatedElement : SysML::ConnectionDefinition;
             :> annotatedElement : SysML::ConnectionUsage;
             :>> baseType = assessesDifficultyLinks meta SysML::Usage;
+        }
+
+        // A step of the procedure: high level, and the same whatever system is used. It opens into an
+        // `OperationalWorkflow` only where a system takes part in it. A step without one is complete.
+        action def ClinicalStep specializes ScenarioStep {
+            @MemoIdentity { :>> label = "Clinical step"; }
         }
     }
 

@@ -1,14 +1,13 @@
 // The clinical extension's public facade: it publicly imports every package
-// the extension ships, so importing it brings in the whole extension. It also brings in the anatomy
-// extension, which clinical work refers to (a step's `targets`) and does not contain.
+// the extension ships, so importing it brings in the whole extension. It also brings in the root of anatomy,
+// which clinical work refers to (a step's `targets`), and none of the body systems.
 package memo_extension_clinical {
 
     public import memo_extension_clinical_procedures::*;
     public import memo_extension_clinical_instruments::*;
-    public import memo_architecture_operational_activities_clinical::*;
-    public import memo_architecture_operational_scenarios_clinical::*;
-    public import memo_architecture_operational_use_cases_clinical::*;
-    public import memo_architecture_operational_workflows_clinical::*;
+    public import memo_extension_anatomy_vocabulary::*;
+    public import memo_extension_anatomy_selector::*;
+    public import memo_extension_anatomy_presets::*;
     public import memo_core_relationships_workspace_membership_clinical::*;
     public import memo_rules_ontology_clinical::*;
     public import memo_viewpoints_catalog_clinical::*;

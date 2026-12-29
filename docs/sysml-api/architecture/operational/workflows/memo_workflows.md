@@ -15,6 +15,7 @@ Operational · [Read the guide](../../../../ontology/operational.md)
 - [`WorkflowResource`](#workflowresource)
 - [`Uses`](#uses)
 - [`UsesMetadata`](#usesmetadata)
+- [`ClinicalWorkflow`](#clinicalworkflow)
 
 
 ## Workflow
@@ -318,6 +319,52 @@ metadata def <uses> UsesMetadata :> SemanticMetadata
 
 
 
+## ClinicalWorkflow
+
+Clinical work described without selecting a device or assigning product-specific estimates.
+
+[How to use ClinicalWorkflow](../../../../ontology/operational.md#clinicalworkflow)
+
+```sysml
+part def ClinicalWorkflow specializes Workflow
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`Workflow`](memo_workflows.md#workflow) |
+
+
+
+
+### Inherited MEMO features
+
+??? info "Show 18 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
+    | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
+    | `trigger` | attribute | `String` | `1` | — | [`Workflow`](memo_workflows.md#workflow) |
+    | `preCondition` | attribute | `String` | `1` | — | [`Workflow`](memo_workflows.md#workflow) |
+    | `expectedResult` | attribute | `String` | `1` | — | [`Workflow`](memo_workflows.md#workflow) |
+    | `postCondition` | attribute | `String` | `1` | — | [`Workflow`](memo_workflows.md#workflow) |
+    | `perProcedureCost` | attribute | [`MoneyValue`](../../../core/stdlib/money/money.md#moneyvalue) | `0..1` | — | [`Workflow`](memo_workflows.md#workflow) |
+    | `useContext` | ref | [`UseContext`](../context/use_context/memo_use_context.md#usecontext) | `0..1` | — | [`Workflow`](memo_workflows.md#workflow) |
+    | `useEnvironment` | ref | [`UseEnvironment`](../context/use_context/memo_use_context.md#useenvironment) | `0..1` | — | [`Workflow`](memo_workflows.md#workflow) |
+
+
+
 ## Package and source details
 
 Public namespace: `memo::architecture::operational::workflows`. Declared packages: `memo_architecture_operational_workflows`.
@@ -466,6 +513,12 @@ Public namespace: `memo::architecture::operational::workflows`. Declared package
         // (Workflow.useCase, ScenarioStep.contributesToCapabilities),
         // so this is one plain relation.
 
+        // A workflow is at the level of the use case it realizes, and says so by its type: a
+        // `ClinicalWorkflow` realizes a `ClinicalUseCase` (no product, no cost); an `OperationalWorkflow`
+        // realizes an `OperationalUseCase` (one variant, its planned numbers). CR-ONT-103 keeps the two in step.
+        part def ClinicalWorkflow specializes Workflow {
+            @MemoIdentity { :>> label = "Clinical workflow"; }
+        }
     }
 
     ```

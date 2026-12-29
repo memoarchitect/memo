@@ -42,9 +42,6 @@ Safety and risk · [Read the guide](../../../ontology/safety-risk.md)
 - [`MitigatesMetadata`](#mitigatesmetadata)
 - [`WeighedAgainst`](#weighedagainst)
 - [`WeighedAgainstMetadata`](#weighedagainstmetadata)
-- [`ControlImplementedBy`](#controlimplementedby)
-- [`ControlImplementedByMetadata`](#controlimplementedbymetadata)
-- [`RiskDriver`](#riskdriver)
 
 
 ## ReasonablyForeseeableMisuse
@@ -158,7 +155,7 @@ part def Risk specializes RiskDriver
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`RiskDriver`](memo_risk.md#riskdriver) |
+| Specializes | [`RiskDriver`](../../core/common/memo_common.md#riskdriver) |
 
 
 
@@ -201,7 +198,7 @@ part def Risk specializes RiskDriver
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `driverKind` | attribute | `String` | `1` | — | [`RiskDriver`](memo_risk.md#riskdriver) |
+    | `driverKind` | attribute | `String` | `1` | — | [`RiskDriver`](../../core/common/memo_common.md#riskdriver) |
 
 
 
@@ -244,7 +241,7 @@ part def ResidualRisk specializes Risk
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `driverKind` | attribute | `String` | `1` | — | [`RiskDriver`](memo_risk.md#riskdriver) |
+    | `driverKind` | attribute | `String` | `1` | — | [`RiskDriver`](../../core/common/memo_common.md#riskdriver) |
     | `probabilityEstimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations_risk.md#probabilitykind) | `1` | — | [`Risk`](memo_risk.md#risk) |
     | `severityEstimate` | attribute | [`SeverityKind`](../../core/enumerations/memo_enumerations_core.md#severitykind) | `1` | — | [`Risk`](memo_risk.md#risk) |
     | `p1Estimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations_risk.md#probabilitykind) | `0..1` | — | [`Risk`](memo_risk.md#risk) |
@@ -1338,113 +1335,6 @@ metadata def <weighedAgainst> WeighedAgainstMetadata :> SemanticMetadata
 
 
 
-## ControlImplementedBy
-
-A risk control implemented by a UI element or by task design (confirmation dialog, lockout, guarded control).
-
-
-
-```sysml
-connection def ControlImplementedBy :> MemoRelationship
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `connection def` |
-| Abstract | No |
-| Specializes | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `isTrace` | attribute | `Boolean` | `1` | `true` | [`ControlImplementedBy`](memo_risk.md#controlimplementedby) |
-| `riskControl` | end | [`RiskControlMeasure`](memo_risk.md#riskcontrolmeasure) | `1` | — | [`ControlImplementedBy`](memo_risk.md#controlimplementedby) |
-| `implementingElement` | end | `inferred by SysML` | `1` | — | [`ControlImplementedBy`](memo_risk.md#controlimplementedby) |
-
-### Inherited MEMO features
-
-??? info "Show 8 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-
-
-
-## ControlImplementedByMetadata
-
-Control implemented by metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <controlImplementedBy> ControlImplementedByMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
-## RiskDriver
-
-Risk driver definition specializing `RequirementDriver`.
-
-
-
-```sysml
-part def RiskDriver specializes RequirementDriver
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `part def` |
-| Abstract | No |
-| Specializes | [`RequirementDriver`](../../core/common/memo_common.md#requirementdriver) |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `driverKind` | attribute | `String` | `1` | — | [`RiskDriver`](memo_risk.md#riskdriver) |
-
-### Inherited MEMO features
-
-??? info "Show 9 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-
-
-
 ## Package and source details
 
 Public namespace: `memo::assurance::safety_risk`. Declared packages: `memo_assurance_safety_risk`.
@@ -1791,22 +1681,6 @@ Public namespace: `memo::assurance::safety_risk`. Declared packages: `memo_assur
             :> annotatedElement : SysML::ConnectionUsage;
             :>> baseType = weighedAgainstLinks meta SysML::Usage;
         }
-        // A risk control implemented by a UI element or by task design
-        // (confirmation dialog, lockout, guarded control).
-        connection def ControlImplementedBy :> MemoRelationship {
-            @MemoIdentity { :>> label = "Control implemented by"; }
-            attribute :>> isTrace = true;
-            end riskControl : RiskControlMeasure :>> source;
-            end implementingElement :>> target;
-        }
-        abstract connection controlImplementedByLinks : ControlImplementedBy[*];
-        metadata def <controlImplementedBy> ControlImplementedByMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = controlImplementedByLinks meta SysML::Usage;
-        }
-        part def RiskDriver specializes RequirementDriver {
-            @MemoIdentity { :>> label = "Risk driver"; } attribute driverKind : String; }
     }
 
     ```

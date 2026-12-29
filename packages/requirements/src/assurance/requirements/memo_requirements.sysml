@@ -8,6 +8,9 @@ package memo_assurance_requirements {
     // StakeholderNeed and the needs hierarchy now live in memo_assurance_requirements_needs.
     private import memo_assurance_requirements_needs::*;
 
+    // Declared in core. The name here is kept for the models that use it.
+    public import memo_core_common::RiskDriver;
+
     // What a requirement is about: the system, the software, the hardware, or
     // the instructions for use. One axis, and the members are its values.
     //

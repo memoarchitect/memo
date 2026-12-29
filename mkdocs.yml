@@ -94,7 +94,7 @@ nav:
       - What is MEMO: what/index.md
       - Getting Started: getting-started.md
       - Move to 1.0: reference/migration-1.0.md
-      - What stays the same in 2.x: reference/stability.md
+      - What stays the same in 1.x: reference/stability.md
       - Versions and releases: reference/versions.md
   - The Ontology:
       - Overview: ontology/index.md
@@ -175,10 +175,6 @@ nav:
           # api-source-pages:start
           - Source declarations:
               - "Architecture — Operational":
-                  - "memo_architecture_operational_activities_clinical": sysml-api/architecture/operational/activities/memo_activities_clinical.md
-                  - "memo_architecture_operational_scenarios_clinical": sysml-api/architecture/operational/scenarios/memo_scenarios_clinical.md
-                  - "memo_architecture_operational_use_cases_clinical": sysml-api/architecture/operational/use_cases/memo_use_cases_clinical.md
-                  - "memo_architecture_operational_workflows_clinical": sysml-api/architecture/operational/workflows/memo_workflows_clinical.md
                   - "memo_architecture_operational_activities": sysml-api/architecture/operational/activities/memo_activities.md
                   - "memo_architecture_operational_context_actors": sysml-api/architecture/operational/context/actors/memo_actors.md
                   - "memo_architecture_operational_context_stakeholders": sysml-api/architecture/operational/context/stakeholders/memo_stakeholders.md
@@ -432,10 +428,11 @@ nav:
               - "Extensions — Anatomy":
                   - "memo_extension_anatomy": sysml-api/extensions/anatomy/src/anatomy_extension.md
                   - "memo_extension_anatomy_fma": sysml-api/extensions/anatomy/src/memo_extension_anatomy_fma.md
-                  - "memo_extension_anatomy_presets": sysml-api/extensions/anatomy/src/presets/memo_extension_anatomy_presets.md
-                  - "memo_extension_anatomy_selector": sysml-api/extensions/anatomy/src/selector/memo_extension_anatomy_selector.md
+                  - "memo_extension_anatomy_presets": sysml-api/extensions/anatomy_base/src/presets/memo_extension_anatomy_presets.md
+                  - "memo_extension_anatomy_selector": sysml-api/extensions/anatomy_base/src/selector/memo_extension_anatomy_selector.md
                   - "memo_extension_anatomy_vocabulary": sysml-api/extensions/anatomy_base/src/vocabulary/memo_extension_anatomy_vocabulary.md
               - "Extensions — Risk analysis":
+                  - "memo_extension_risk_analysis_extended": sysml-api/extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md
                   - "memo_extension_risk_analysis": sysml-api/extensions/risk_analysis/src/risk_analysis_extension.md
           # api-source-pages:end
   - How-to Guides:

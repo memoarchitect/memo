@@ -52,9 +52,4 @@ package memo_architecture_decisions {
         :> annotatedElement : SysML::ConnectionUsage;
         :>> baseType = decidesLinks meta SysML::Usage;
     }
-
-    part def ADRArtifact :> ModelOwnedArtifact {
-        @MemoIdentity { :>> label = "ADR artifact"; }
-        attribute decisionId : String;
-    }
 }

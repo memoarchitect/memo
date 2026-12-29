@@ -20,7 +20,6 @@ Cybersecurity · [Read the guide](../../../ontology/cybersecurity.md)
 - [`CyberMitigation`](#cybermitigation)
 - [`SecurityRequirement`](#securityrequirement)
 - [`TrustBoundary`](#trustboundary)
-- [`ThreatCategoryKind`](#threatcategorykind)
 - [`ThreatActorKind`](#threatactorkind)
 - [`ThreatCapabilityKind`](#threatcapabilitykind)
 - [`ThreatAccessKind`](#threataccesskind)
@@ -84,10 +83,6 @@ Cybersecurity · [Read the guide](../../../ontology/cybersecurity.md)
 - [`SpectraFlowAssertion`](#spectraflowassertion)
 - [`MonitorsSBOMEntry`](#monitorssbomentry)
 - [`MonitorsSBOMEntryMetadata`](#monitorssbomentrymetadata)
-- [`DerivesCyberRequirement`](#derivescyberrequirement)
-- [`DerivesCyberRequirementMetadata`](#derivescyberrequirementmetadata)
-- [`CrossesTrustBoundary`](#crossestrustboundary)
-- [`CrossesTrustBoundaryMetadata`](#crossestrustboundarymetadata)
 
 
 ## CybersecurityAsset
@@ -365,7 +360,7 @@ part def Threat specializes RiskDriver
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`RiskDriver`](../safety_risk/memo_risk.md#riskdriver) |
+| Specializes | [`RiskDriver`](../../core/common/memo_common.md#riskdriver) |
 
 
 
@@ -373,7 +368,7 @@ part def Threat specializes RiskDriver
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `threatCategory` | attribute | [`ThreatCategoryKind`](memo_cybersecurity.md#threatcategorykind) | `1..*` | — | [`Threat`](memo_cybersecurity.md#threat) |
+| `threatCategory` | attribute | [`ThreatCategoryKind`](../../core/enumerations/memo_enumerations_cybersecurity.md#threatcategorykind) | `1..*` | — | [`Threat`](memo_cybersecurity.md#threat) |
 | `attackVector` | attribute | `String` | `1` | — | [`Threat`](memo_cybersecurity.md#threat) |
 | `threatSource` | attribute | `String` | `1` | — | [`Threat`](memo_cybersecurity.md#threat) |
 | `precondition` | attribute | `String` | `1` | — | [`Threat`](memo_cybersecurity.md#threat) |
@@ -394,7 +389,7 @@ part def Threat specializes RiskDriver
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `driverKind` | attribute | `String` | `1` | — | [`RiskDriver`](../safety_risk/memo_risk.md#riskdriver) |
+    | `driverKind` | attribute | `String` | `1` | — | [`RiskDriver`](../../core/common/memo_common.md#riskdriver) |
 
 
 
@@ -527,7 +522,7 @@ part def CyberRisk specializes Risk
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `driverKind` | attribute | `String` | `1` | — | [`RiskDriver`](../safety_risk/memo_risk.md#riskdriver) |
+    | `driverKind` | attribute | `String` | `1` | — | [`RiskDriver`](../../core/common/memo_common.md#riskdriver) |
     | `probabilityEstimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations_risk.md#probabilitykind) | `1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
     | `severityEstimate` | attribute | [`SeverityKind`](../../core/enumerations/memo_enumerations_core.md#severitykind) | `1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
     | `p1Estimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations_risk.md#probabilitykind) | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
@@ -698,37 +693,6 @@ part def TrustBoundary specializes InterfaceElement
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-
-
-
-## ThreatCategoryKind
-
-The first six are STRIDE. `privacyLoss` and `supplyChain` are MEMO's own.
-
-
-
-```sysml
-enum def ThreatCategoryKind
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `enum def` |
-| Abstract | No |
-| Specializes | — |
-
-### Allowed values
-
-- `spoofing`
-- `tampering`
-- `repudiation`
-- `informationDisclosure`
-- `denialOfService`
-- `elevationOfPrivilege`
-- `privacyLoss`
-- `supplyChain`
-
-
 
 
 
@@ -1243,13 +1207,13 @@ action def AttackPath specializes OperativeScenario
 | --- | --- | --- | --- | --- | --- |
 | `entryPoint` | attribute | `String` | `1` | — | [`AttackPath`](memo_cybersecurity.md#attackpath) |
 | `attackGoal` | attribute | `String` | `1` | — | [`AttackPath`](memo_cybersecurity.md#attackpath) |
-| `defaultCategory` | attribute | [`ThreatCategoryKind`](memo_cybersecurity.md#threatcategorykind) | `0..1` | — | [`AttackPath`](memo_cybersecurity.md#attackpath) |
+| `defaultCategory` | attribute | [`ThreatCategoryKind`](../../core/enumerations/memo_enumerations_cybersecurity.md#threatcategorykind) | `0..1` | — | [`AttackPath`](memo_cybersecurity.md#attackpath) |
 | `securityObjective` | attribute | `String` | `1` | — | [`AttackPath`](memo_cybersecurity.md#attackpath) |
 | `abuseCase` | ref | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) | `0..1` | — | [`AttackPath`](memo_cybersecurity.md#attackpath) |
 
 ### Inherited MEMO features
 
-??? info "Show 12 inherited features"
+??? info "Show 18 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1265,6 +1229,12 @@ action def AttackPath specializes OperativeScenario
     | `pathSummary` | attribute | `String` | `1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
     | `useContext` | ref | [`UseContext`](../../architecture/operational/context/use_context/memo_use_context.md#usecontext) | `0..1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
     | `likelihood` | attribute | [`ProbabilityValue`](../../architecture/operational/activities/memo_activities.md#probabilityvalue) | `0..1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
+    | `actorDescription` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
+    | `assumptionSummary` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
+    | `guaranteeSummary` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
+    | `verificationEnvironment` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
+    | `stimulusSummary` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
+    | `selectionRationale` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
 
 
 
@@ -2886,137 +2856,6 @@ metadata def <monitorsSBOMEntry> MonitorsSBOMEntryMetadata :> SemanticMetadata
 
 
 
-## DerivesCyberRequirement
-
-The ends are the basic types, so that a risk of safety can lead to a security requirement too, and any connector, flow or port can cross a boundary.
-
-
-
-```sysml
-connection def DerivesCyberRequirement :> MemoRelationship
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `connection def` |
-| Abstract | No |
-| Specializes | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `isTrace` | attribute | `Boolean` | `1` | `true` | [`DerivesCyberRequirement`](memo_cybersecurity.md#derivescyberrequirement) |
-| `sourceThreatOrRisk` | end | [`RequirementDriver`](../../core/common/memo_common.md#requirementdriver) | `1` | — | [`DerivesCyberRequirement`](memo_cybersecurity.md#derivescyberrequirement) |
-| `targetRequirement` | end | [`MemoRequirementElement`](../../core/common/memo_common.md#memorequirementelement) | `1` | — | [`DerivesCyberRequirement`](memo_cybersecurity.md#derivescyberrequirement) |
-
-### Inherited MEMO features
-
-??? info "Show 8 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-
-
-
-## DerivesCyberRequirementMetadata
-
-Derives cyber requirement metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <derivesCyberRequirement> DerivesCyberRequirementMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
-## CrossesTrustBoundary
-
-Typed relationship from `any element` to `any element`.
-
-
-
-```sysml
-connection def CrossesTrustBoundary :> MemoRelationship
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `connection def` |
-| Abstract | No |
-| Specializes | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `crossingKind` | attribute | [`InterfaceKind`](../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`CrossesTrustBoundary`](memo_cybersecurity.md#crossestrustboundary) |
-| `boundary` | end | `inferred by SysML` | `1` | — | [`CrossesTrustBoundary`](memo_cybersecurity.md#crossestrustboundary) |
-| `crossingItem` | end | `inferred by SysML` | `1` | — | [`CrossesTrustBoundary`](memo_cybersecurity.md#crossestrustboundary) |
-
-### Inherited MEMO features
-
-??? info "Show 9 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-    | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-
-
-
-## CrossesTrustBoundaryMetadata
-
-Crosses trust boundary metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <crossesTrustBoundary> CrossesTrustBoundaryMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
 ## Package and source details
 
 Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_assurance_cybersecurity`.
@@ -3222,19 +3061,6 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
             ref enclosedElement : MemoPart[0..*];
         }
 
-        // ── Product-security and threat-intelligence extensions ─────────
-        // The first six are STRIDE. `privacyLoss` and `supplyChain` are MEMO's own.
-        enum def ThreatCategoryKind {
-            enum spoofing;
-            enum tampering;
-            enum repudiation;
-            enum informationDisclosure;
-            enum denialOfService;
-            enum elevationOfPrivilege;
-            enum privacyLoss;
-            enum supplyChain;
-        }
-
         enum def ThreatActorKind {
             enum insider;
             enum serviceTechnician;
@@ -3353,9 +3179,9 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
             @MemoIdentity { :>> label = "Attack path"; }
             attribute entryPoint : String;
             attribute attackGoal : String;
-            attribute defaultCategory : ThreatCategoryKind[0..1];
-            attribute securityObjective : String;
-            ref abuseCase : OperativeScenario[0..1];
+            attribute :>> defaultCategory : ThreatCategoryKind[0..1];
+            attribute :>> securityObjective : String;
+            ref :>> abuseCase : OperativeScenario[0..1];
         }
 
         // Security assessment: a case is the planned activity (penetration test,
@@ -3696,33 +3522,6 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
             :> annotatedElement : SysML::ConnectionDefinition;
             :> annotatedElement : SysML::ConnectionUsage;
             :>> baseType = monitorsSBOMEntryLinks meta SysML::Usage;
-        }
-
-        // The ends are the basic types, so that a risk of safety can lead to a security requirement too, and any
-        // connector, flow or port can cross a boundary.
-        connection def DerivesCyberRequirement :> MemoRelationship {
-            @MemoIdentity { :>> label = "Derives cyber requirement"; }
-            attribute :>> isTrace = true;
-            end sourceThreatOrRisk : RequirementDriver :>> source;
-            end targetRequirement : MemoRequirementElement :>> target;
-        }
-        abstract connection derivesCyberRequirementLinks : DerivesCyberRequirement[*];
-        metadata def <derivesCyberRequirement> DerivesCyberRequirementMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = derivesCyberRequirementLinks meta SysML::Usage;
-        }
-        connection def CrossesTrustBoundary :> MemoRelationship {
-            @MemoIdentity { :>> label = "Crosses trust boundary"; }
-            attribute crossingKind : InterfaceKind;
-            end boundary :>> source;
-            end crossingItem :>> target;
-        }
-        abstract connection crossesTrustBoundaryLinks : CrossesTrustBoundary[*];
-        metadata def <crossesTrustBoundary> CrossesTrustBoundaryMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = crossesTrustBoundaryLinks meta SysML::Usage;
         }
     }
 

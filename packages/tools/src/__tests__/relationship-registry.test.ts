@@ -334,8 +334,7 @@ describe.runIf(compilerConfigured && examplesPresent)('MEMO ontology relationshi
     // metaclass boundary. Six of the seven joined this set in A0.
     const FULLY_UNTYPED = [
         'Realizes', 'AllocatedTo', 'Composes',
-        // `CrossesTrustBoundary` is one too, in the cybersecurity package.
-        'BindsToInterface', 'Dependency',
+        'BindsToInterface', 'CrossesTrustBoundary', 'Dependency',
         // `IncludesStep` states inclusion across three unrelated metaclasses.
         // Native `include` is owner-rooted and `resolveOwnerRootedUsage` is
         // owner-type-agnostic, so it projects UseCase -> UseCase exactly as it

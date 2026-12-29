@@ -188,7 +188,6 @@ package project_risk_analysis {
 
 | Element | Description | Declaration |
 | --- | --- | --- |
-| <span id="riskdriver"></span>[`RiskDriver`](#riskdriver) | A requirement-source family specialized by risk-related elements such as risks and threats. | [API](../sysml-api/assurance/safety_risk/memo_risk.md#riskdriver) |
 | [`Risk`](#risk) | An estimate of probability, severity, risk level and acceptability for an analysis context. | [API](../sysml-api/assurance/safety_risk/memo_risk.md#risk) |
 | [`RiskMatrix`](#riskmatrix) | The classification scheme and acceptance basis used to evaluate risk estimates. | [API](../sysml-api/assurance/safety_risk/memo_risk.md#riskmatrix) |
 | [`ResidualRisk`](#residualrisk) | A separately identified evaluation of risk remaining after controls. | [API](../sysml-api/assurance/safety_risk/memo_risk.md#residualrisk) |

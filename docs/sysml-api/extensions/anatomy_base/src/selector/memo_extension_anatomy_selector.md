@@ -57,7 +57,7 @@ part def AnatomySelector specializes MemoPart
 
 Public namespace: `memo_extension_anatomy_selector`. Declared packages: `memo_extension_anatomy_selector`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/extensions/anatomy/src/selector/memo_extension_anatomy_selector.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/extensions/anatomy_base/src/selector/memo_extension_anatomy_selector.sysml)
 
 ??? info "Imports"
 
@@ -66,7 +66,7 @@ Public namespace: `memo_extension_anatomy_selector`. Declared packages: `memo_ex
     | private | `ScalarValues::*` |
     | private | `memo_core_common::*` |
 
-??? code "extensions/anatomy/src/selector/memo_extension_anatomy_selector.sysml"
+??? code "extensions/anatomy_base/src/selector/memo_extension_anatomy_selector.sysml"
 
     ```sysml
     // What part of human anatomy a project generated for itself with MEMO 1.1. The package now

@@ -10,6 +10,9 @@ Operational · [Read the guide](../../../../ontology/operational.md)
 - [`UseCaseKind`](#usecasekind)
 - [`UseCase`](#usecase)
 - [`OperationalUseCase`](#operationalusecase)
+- [`ClinicalUseCase`](#clinicalusecase)
+- [`Motivates`](#motivates)
+- [`MotivatesMetadata`](#motivatesmetadata)
 
 
 ## UseCaseKind
@@ -121,6 +124,110 @@ use case def OperationalUseCase :> UseCase
 
 
 
+## ClinicalUseCase
+
+A use case of the care team, described without choosing a device.
+
+[How to use ClinicalUseCase](../../../../ontology/operational.md#clinicalusecase)
+
+```sysml
+use case def ClinicalUseCase :> UseCase
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `use case def` |
+| Abstract | No |
+| Specializes | [`UseCase`](memo_use_cases.md#usecase) |
+
+
+
+
+### Inherited MEMO features
+
+??? info "Show 11 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoUseCase`](../../../core/common/memo_common.md#memousecase) |
+    | `useCaseStatement` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
+    | `trigger` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
+    | `preCondition` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
+    | `successOutcome` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
+    | `failureOutcome` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
+    | `postCondition` | attribute | `String` | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
+    | `useCaseKind` | attribute | [`UseCaseKind`](memo_use_cases.md#usecasekind) | `1` | — | [`UseCase`](memo_use_cases.md#usecase) |
+    | `supportingSystem` | subject | [`MemoPart`](../../../core/common/memo_common.md#memopart) | `0..1` | — | [`UseCase`](memo_use_cases.md#usecase) |
+    | `useContext` | ref | [`UseContext`](../context/use_context/memo_use_context.md#usecontext) | `0..1` | — | [`UseCase`](memo_use_cases.md#usecase) |
+
+
+
+## Motivates
+
+The relation moves to memo_assurance_requirements_needs in 2.0.
+
+
+
+```sysml
+connection def Motivates :> MemoRelationship
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `connection def` |
+| Abstract | No |
+| Specializes | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `isTrace` | attribute | `Boolean` | `1` | `true` | [`Motivates`](memo_use_cases.md#motivates) |
+| `motivatingNeed` | end | [`MemoNeed`](../../../core/common/memo_common.md#memoneed) | `1` | — | [`Motivates`](memo_use_cases.md#motivates) |
+| `motivatedUseCase` | end | [`UseCase`](memo_use_cases.md#usecase) | `1` | — | [`Motivates`](memo_use_cases.md#motivates) |
+
+### Inherited MEMO features
+
+??? info "Show 8 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+## MotivatesMetadata
+
+Motivates metadata definition specializing `SemanticMetadata`.
+
+
+
+```sysml
+metadata def <motivates> MotivatesMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+
+
+
+
+
+
+
 ## Package and source details
 
 Public namespace: `memo::architecture::operational::use_cases`. Declared packages: `memo_architecture_operational_use_cases`.
@@ -214,6 +321,28 @@ Public namespace: `memo::architecture::operational::use_cases`. Declared package
         // textual BNF defines IncludeUseCaseUsage and nothing for extend), and MEMO
         // does not add one: an optional path through a use case is an alternate
         // scenario, not a second use case.
+
+        // The two levels are types, declared and not derived. A clinical use case has an
+        // `OperationalEntity` (the care team, the setting) as its subject, names no product; an operational use case has a `System` or `SystemOfSystems`, one variant of a platform.
+        // CR-ONT-093 keeps the declared type and the subject in agreement. `UseCase` is abstract: a
+        // project states which level each use case is at.
+        use case def ClinicalUseCase :> UseCase {
+            @MemoIdentity { :>> label = "Clinical use case"; }
+        }
+
+        // The relation moves to memo_assurance_requirements_needs in 2.0.
+        connection def Motivates :> MemoRelationship {
+            @MemoIdentity { :>> label = "Motivates"; }
+            attribute :>> isTrace = true;
+            end motivatingNeed : MemoNeed :>> source;
+            end motivatedUseCase : UseCase :>> target;
+        }
+        abstract connection motivatesLinks : Motivates[*];
+        metadata def <motivates> MotivatesMetadata :> SemanticMetadata {
+            :> annotatedElement : SysML::ConnectionDefinition;
+            :> annotatedElement : SysML::ConnectionUsage;
+            :>> baseType = motivatesLinks meta SysML::Usage;
+        }
     }
 
     ```

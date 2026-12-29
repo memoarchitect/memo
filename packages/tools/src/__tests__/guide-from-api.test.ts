@@ -48,7 +48,7 @@ describe.runIf(compilerConfigured && examplesPresent)('the steps of a method, fr
             const VALUE_OR_META_CONSTRUCTS = new Set(['enum def', 'attribute def', 'metadata def', 'calc def', 'constraint def', 'view def', 'viewpoint def', 'rendering def']);
             const INFRASTRUCTURE_NAMESPACES = new Set(['core', 'methodology', 'compliance', 'rules', 'viewpoints', 'artifacts', 'artifact', 'extensions', 'middleware', 'dimensions', 'stdlib',
                 // The clinical package and the root of anatomy, which the ontology brings in.
-                'procedures', 'instruments', 'vocabulary']);
+                'procedures', 'instruments', 'vocabulary', 'selector', 'presets']);
             const unaccounted = registry.filter(kind => {
                 if (mapped.some(base => kindConformsTo(kind.name, base, hierarchy))) return false;
                 if (VALUE_OR_META_CONSTRUCTS.has(kind.construct)) return false;

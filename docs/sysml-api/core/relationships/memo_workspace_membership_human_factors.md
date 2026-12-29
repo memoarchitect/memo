@@ -35,8 +35,6 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
         private import memo_core_enumerations_core::*;
         private import memo_core_relationships_workspace_membership::*;
 
-        // A use error follows the element it occurs at.
-        part membershipErrorAtElement : WorkspaceMembershipEntry { attribute :>> relation = "errorAtElement"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
         // A use error follows the task that commits it.
         part membershipCommitsUseError : WorkspaceMembershipEntry { attribute :>> relation = "commitsUseError"; attribute :>> direction = WorkspaceMembershipKind::targetFollowsSource; }
         // An evaluation follows the task it evaluates.

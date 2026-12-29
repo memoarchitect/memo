@@ -29,6 +29,11 @@ package memo_artifacts_core {
         attribute generated : Boolean;
     }
 
+    part def ADRArtifact :> ModelOwnedArtifact {
+        @MemoIdentity { :>> label = "ADR artifact"; }
+        attribute decisionId : String;
+    }
+
     part def MarkdownDocumentSource :> ModelOwnedArtifact {
         @MemoIdentity { :>> label = "Markdown document source"; }}
     part def ModelQueryScript :> ModelOwnedArtifact {

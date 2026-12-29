@@ -8,6 +8,7 @@ Rules · [Read the guide](../../../reference/areas/rules.md)
 [Table notation](../../index.md#how-to-read-a-definition)
 
 - [`CriticalTaskValidatedRule`](#criticaltaskvalidatedrule)
+- [`ErrorAtElementSourceKindRule`](#erroratelementsourcekindrule)
 
 
 ## CriticalTaskValidatedRule
@@ -39,6 +40,46 @@ constraint def CriticalTaskValidatedRule :> MemoConsistencyRule
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`CriticalTaskValidatedRule`](ontology_invariants_human_factors.md#criticaltaskvalidatedrule) |
 | `rationaleText` | attribute | `inferred by SysML` | `1` | `"Critical tasks (criticality high or catastrophic) must trace to usability validation (FDA HF guidance; IEC 62366-1 summative evaluation)."` | [`CriticalTaskValidatedRule`](ontology_invariants_human_factors.md#criticaltaskvalidatedrule) |
 | `predicateExpression` | attribute | `inferred by SysML` | `1` | `"not(criticality == 'high' or criticality == 'catastrophic') or testedByUsability->size() >= 1 or validates->size() >= 1"` | [`CriticalTaskValidatedRule`](ontology_invariants_human_factors.md#criticaltaskvalidatedrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+
+
+
+## ErrorAtElementSourceKindRule
+
+Constraint that checks error at element source kind rule.
+
+
+
+```sysml
+constraint def ErrorAtElementSourceKindRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`ErrorAtElementSourceKindRule`](ontology_invariants_human_factors.md#erroratelementsourcekindrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`ErrorAtElementSourceKindRule`](ontology_invariants_human_factors.md#erroratelementsourcekindrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`ErrorAtElementSourceKindRule`](ontology_invariants_human_factors.md#erroratelementsourcekindrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`ErrorAtElementSourceKindRule`](ontology_invariants_human_factors.md#erroratelementsourcekindrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`ErrorAtElementSourceKindRule`](ontology_invariants_human_factors.md#erroratelementsourcekindrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"Only a use error occurs at an element. The source end of ErrorAtElement must conform to UseError."` | [`ErrorAtElementSourceKindRule`](ontology_invariants_human_factors.md#erroratelementsourcekindrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"sourcesOf(errorAtElement)->forAll(conformsTo(UseError))"` | [`ErrorAtElementSourceKindRule`](ontology_invariants_human_factors.md#erroratelementsourcekindrule) |
 
 ### Inherited MEMO features
 
@@ -99,6 +140,18 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             constraint { true }
         }
         #EnforcesClause dependency from CriticalTaskValidatedRule to iec62366_1::iec62366_1Clause5::iec62366_1Clause5_9;
+
+        constraint def ErrorAtElementSourceKindRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-153"; }
+            attribute tailoring = RuleTailoringKind::invariant;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "Model";
+            attribute severity = RuleSeverityKind::error;
+            attribute rationaleText = "Only a use error occurs at an element. The source end of ErrorAtElement must conform to UseError.";
+            attribute predicateExpression = "sourcesOf(errorAtElement)->forAll(conformsTo(UseError))";
+            constraint { true }
+        }
     }
 
     ```

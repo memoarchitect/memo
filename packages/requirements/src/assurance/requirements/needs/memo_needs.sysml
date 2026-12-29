@@ -91,17 +91,4 @@ package memo_assurance_requirements_needs {
         :> annotatedElement : SysML::ConnectionUsage;
         :>> baseType = heldByLinks meta SysML::Usage;
     }
-
-    connection def Motivates :> MemoRelationship {
-        @MemoIdentity { :>> label = "Motivates"; }
-        attribute :>> isTrace = true;
-        end motivatingNeed : Need :>> source;
-        end motivatedUseCase : UseCase :>> target;
-    }
-    abstract connection motivatesLinks : Motivates[*];
-    metadata def <motivates> MotivatesMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = motivatesLinks meta SysML::Usage;
-    }
 }

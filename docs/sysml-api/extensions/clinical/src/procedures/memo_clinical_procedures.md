@@ -39,7 +39,7 @@ use case def ClinicalProcedure :> ClinicalUseCase
 | --- | --- |
 | Kind | `use case def` |
 | Abstract | No |
-| Specializes | [`ClinicalUseCase`](../../../../architecture/operational/use_cases/memo_use_cases_clinical.md#clinicalusecase) |
+| Specializes | [`ClinicalUseCase`](../../../../architecture/operational/use_cases/memo_use_cases.md#clinicalusecase) |
 
 
 
@@ -49,7 +49,7 @@ use case def ClinicalProcedure :> ClinicalUseCase
 | --- | --- | --- | --- | --- | --- |
 | `indications` | ref | [`ClinicalIndication`](memo_clinical_procedures.md#clinicalindication) | `0..*` | — | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) |
 | `targetAnatomy` | ref | [`AnatomyEntity`](../../../anatomy_base/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) | `0..*` | — | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) |
-| `workflow` | ref | [`ClinicalWorkflow`](../../../../architecture/operational/workflows/memo_workflows_clinical.md#clinicalworkflow) | `0..1` | — | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) |
+| `workflow` | ref | [`ClinicalWorkflow`](../../../../architecture/operational/workflows/memo_workflows.md#clinicalworkflow) | `0..1` | — | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) |
 | `endpoints` | part | [`ClinicalEndpoint`](memo_clinical_procedures.md#clinicalendpoint) | `0..*` | — | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) |
 | `challenges` | part | [`ClinicalChallenge`](memo_clinical_procedures.md#clinicalchallenge) | `0..*` | — | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) |
 | `opportunities` | part | [`ClinicalOpportunity`](memo_clinical_procedures.md#clinicalopportunity) | `0..*` | — | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) |
@@ -418,7 +418,7 @@ connection def ClinicalHasWorkflow :> MemoRelationship
 | --- | --- | --- | --- | --- | --- |
 | `statedBy` | attribute | `String` | `1` | `"workflow"` | [`ClinicalHasWorkflow`](memo_clinical_procedures.md#clinicalhasworkflow) |
 | `procedure` | end | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) | `1` | — | [`ClinicalHasWorkflow`](memo_clinical_procedures.md#clinicalhasworkflow) |
-| `procedureWorkflow` | end | [`ClinicalWorkflow`](../../../../architecture/operational/workflows/memo_workflows_clinical.md#clinicalworkflow) | `1` | — | [`ClinicalHasWorkflow`](memo_clinical_procedures.md#clinicalhasworkflow) |
+| `procedureWorkflow` | end | [`ClinicalWorkflow`](../../../../architecture/operational/workflows/memo_workflows.md#clinicalworkflow) | `1` | — | [`ClinicalHasWorkflow`](memo_clinical_procedures.md#clinicalhasworkflow) |
 
 ### Inherited MEMO features
 
@@ -603,9 +603,7 @@ Public namespace: `memo_extension_clinical_procedures`. Declared packages: `memo
     | private | `ScalarValues::*` |
     | private | `memo_architecture_operational_activities::*` |
     | private | `memo_architecture_operational_workflows::*` |
-    | private | `memo_architecture_operational_workflows_clinical::*` |
     | private | `memo_architecture_operational_use_cases::*` |
-    | private | `memo_architecture_operational_use_cases_clinical::*` |
     | private | `memo_viewpoints_rendering_diagrams::*` |
     | private | `memo_core_common::*` |
     | private | `memo_core_relationships::*` |
@@ -653,9 +651,7 @@ Public namespace: `memo_extension_clinical_procedures`. Declared packages: `memo
 
         private import memo_architecture_operational_activities::*;
         private import memo_architecture_operational_workflows::*;
-        private import memo_architecture_operational_workflows_clinical::*;
         private import memo_architecture_operational_use_cases::*;
-        private import memo_architecture_operational_use_cases_clinical::*;
         private import memo_viewpoints_rendering_diagrams::*;
         private import memo_core_common::*;
         private import memo_core_relationships::*;

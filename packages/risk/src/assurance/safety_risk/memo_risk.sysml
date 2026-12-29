@@ -324,20 +324,4 @@ package memo_assurance_safety_risk {
         :> annotatedElement : SysML::ConnectionUsage;
         :>> baseType = weighedAgainstLinks meta SysML::Usage;
     }
-    // A risk control implemented by a UI element or by task design
-    // (confirmation dialog, lockout, guarded control).
-    connection def ControlImplementedBy :> MemoRelationship {
-        @MemoIdentity { :>> label = "Control implemented by"; }
-        attribute :>> isTrace = true;
-        end riskControl : RiskControlMeasure :>> source;
-        end implementingElement :>> target;
-    }
-    abstract connection controlImplementedByLinks : ControlImplementedBy[*];
-    metadata def <controlImplementedBy> ControlImplementedByMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = controlImplementedByLinks meta SysML::Usage;
-    }
-    part def RiskDriver specializes RequirementDriver {
-        @MemoIdentity { :>> label = "Risk driver"; } attribute driverKind : String; }
 }

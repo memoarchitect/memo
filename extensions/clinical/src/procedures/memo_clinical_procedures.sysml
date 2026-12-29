@@ -37,9 +37,7 @@ package memo_extension_clinical_procedures {
 
     private import memo_architecture_operational_activities::*;
     private import memo_architecture_operational_workflows::*;
-    private import memo_architecture_operational_workflows_clinical::*;
     private import memo_architecture_operational_use_cases::*;
-    private import memo_architecture_operational_use_cases_clinical::*;
     private import memo_viewpoints_rendering_diagrams::*;
     private import memo_core_common::*;
     private import memo_core_relationships::*;

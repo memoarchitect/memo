@@ -14,7 +14,6 @@ Design decisions · [Read the guide](../../../ontology/logical.md)
 - [`DecisionRecordedInADRMetadata`](#decisionrecordedinadrmetadata)
 - [`Decides`](#decides)
 - [`DecidesMetadata`](#decidesmetadata)
-- [`ADRArtifact`](#adrartifact)
 
 
 ## DesignDecision
@@ -127,7 +126,7 @@ connection def DecisionRecordedInADR :> MemoRelationship
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `decision` | end | [`DesignDecision`](memo_decisions.md#designdecision) | `1` | — | [`DecisionRecordedInADR`](memo_decisions.md#decisionrecordedinadr) |
-| `adr` | end | [`ADRArtifact`](memo_decisions.md#adrartifact) | `1` | — | [`DecisionRecordedInADR`](memo_decisions.md#decisionrecordedinadr) |
+| `adr` | end | [`ADRArtifact`](../../artifacts/core/memo_controlled_artifacts.md#adrartifact) | `1` | — | [`DecisionRecordedInADR`](memo_decisions.md#decisionrecordedinadr) |
 
 ### Inherited MEMO features
 
@@ -234,59 +233,6 @@ metadata def <decides> DecidesMetadata :> SemanticMetadata
 
 
 
-## ADRArtifact
-
-Adrartifact definition specializing `ModelOwnedArtifact`.
-
-
-
-```sysml
-part def ADRArtifact :> ModelOwnedArtifact
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `part def` |
-| Abstract | No |
-| Specializes | [`ModelOwnedArtifact`](../../artifacts/core/memo_controlled_artifacts.md#modelownedartifact) |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `decisionId` | attribute | `String` | `1` | — | [`ADRArtifact`](memo_decisions.md#adrartifact) |
-
-### Inherited MEMO features
-
-??? info "Show 20 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `version` | attribute | `String` | `1` | — | [`ControlledArtifact`](../../artifacts/core/memo_controlled_artifacts.md#controlledartifact) |
-    | `artifactKind` | attribute | [`ArtifactKind`](../../core/enumerations/memo_enumerations_core.md#artifactkind) | `1` | — | [`ControlledArtifact`](../../artifacts/core/memo_controlled_artifacts.md#controlledartifact) |
-    | `owner` | attribute | `String` | `1` | — | [`ControlledArtifact`](../../artifacts/core/memo_controlled_artifacts.md#controlledartifact) |
-    | `approvalStatus` | attribute | `String` | `1` | — | [`ControlledArtifact`](../../artifacts/core/memo_controlled_artifacts.md#controlledartifact) |
-    | `uri` | attribute | `String` | `1` | — | [`ModelOwnedArtifact`](../../artifacts/core/memo_controlled_artifacts.md#modelownedartifact) |
-    | `mediaType` | attribute | `String` | `1` | — | [`ModelOwnedArtifact`](../../artifacts/core/memo_controlled_artifacts.md#modelownedartifact) |
-    | `contentHash` | attribute | `String` | `1` | — | [`ModelOwnedArtifact`](../../artifacts/core/memo_controlled_artifacts.md#modelownedartifact) |
-    | `artifactVersion` | attribute | `String` | `0..1` | — | [`ModelOwnedArtifact`](../../artifacts/core/memo_controlled_artifacts.md#modelownedartifact) |
-    | `authoredLanguage` | attribute | `String` | `0..1` | — | [`ModelOwnedArtifact`](../../artifacts/core/memo_controlled_artifacts.md#modelownedartifact) |
-    | `executionEnvironment` | attribute | `String` | `0..1` | — | [`ModelOwnedArtifact`](../../artifacts/core/memo_controlled_artifacts.md#modelownedartifact) |
-    | `generated` | attribute | `Boolean` | `1` | — | [`ModelOwnedArtifact`](../../artifacts/core/memo_controlled_artifacts.md#modelownedartifact) |
-
-
-
 ## Package and source details
 
 Public namespace: `memo::architecture::decisions`. Declared packages: `memo_architecture_decisions`.
@@ -360,11 +306,6 @@ Public namespace: `memo::architecture::decisions`. Declared packages: `memo_arch
             :> annotatedElement : SysML::ConnectionDefinition;
             :> annotatedElement : SysML::ConnectionUsage;
             :>> baseType = decidesLinks meta SysML::Usage;
-        }
-
-        part def ADRArtifact :> ModelOwnedArtifact {
-            @MemoIdentity { :>> label = "ADR artifact"; }
-            attribute decisionId : String;
         }
     }
 

@@ -19,14 +19,14 @@ package memo_assurance_human_factors {
     // guidance). A step of any level becomes one by a second type: `action a : ClinicalStep, CriticalTask`.
     action def CriticalTask specializes ScenarioStep {
         @MemoIdentity { :>> label = "Critical task"; }
-        attribute potentialHarm : String[0..1];
-        attribute severityIfFailed : SeverityKind[0..1];
+        attribute :>> potentialHarm : String[0..1];
+        attribute :>> severityIfFailed : SeverityKind[0..1];
     }
 
     // IEC 62366-1 3.9.
     action def HazardRelatedUseScenario specializes OperativeScenario {
         @MemoIdentity { :>> label = "Hazard-related use scenario"; }
-        attribute selectionRationale : String;
+        attribute :>> selectionRationale : String;
     }
 
     part def UseError specializes MemoPart {
@@ -79,24 +79,5 @@ package memo_assurance_human_factors {
         :> annotatedElement : SysML::ConnectionDefinition;
         :> annotatedElement : SysML::ConnectionUsage;
         :>> baseType = testedByUsabilityLinks meta SysML::Usage;
-    }
-    // A UI scenario realizes a functional scenario one layer up: each is a
-    // OperativeScenario selected by scenarioKind rather than a separate definition.
-    // Target is `MemoPart`. IEC 62366-1 scopes the user interface to every
-    // means of interaction, so a use error lands wherever the user got it
-    // wrong — a mis-keyed connector, a moulded marking, a tube routed
-    // backwards — not only on a control. Narrowing this to an interaction
-    // base made those unmodellable.
-    connection def ErrorAtElement :> MemoRelationship {
-        @MemoIdentity { :>> label = "Error at element"; }
-        attribute :>> isTrace = true;
-        end useError : UseError :>> source;
-        end element : MemoPart :>> target;
-    }
-    abstract connection errorAtElementLinks : ErrorAtElement[*];
-    metadata def <errorAtElement> ErrorAtElementMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = errorAtElementLinks meta SysML::Usage;
     }
 }

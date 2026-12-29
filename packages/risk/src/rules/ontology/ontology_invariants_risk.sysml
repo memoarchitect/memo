@@ -55,4 +55,16 @@ package memo_rules_ontology_risk {
         attribute predicateExpression = "targetsOf(causes)->forAll(conformsTo(RiskItem) or conformsTo(FaultTreeNode))";
         constraint { true }
     }
+
+    constraint def ControlImplementedBySourceKindRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-154"; }
+        attribute tailoring = RuleTailoringKind::invariant;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "Model";
+        attribute severity = RuleSeverityKind::error;
+        attribute rationaleText = "Only a risk control is implemented by an element. The source end of ControlImplementedBy must conform to RiskControlMeasure.";
+        attribute predicateExpression = "sourcesOf(controlImplementedBy)->forAll(conformsTo(RiskControlMeasure))";
+        constraint { true }
+    }
 }

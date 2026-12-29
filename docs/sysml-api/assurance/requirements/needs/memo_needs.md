@@ -13,8 +13,6 @@ Requirements · [Read the guide](../../../../ontology/requirements.md)
 - [`ArisesInMetadata`](#arisesinmetadata)
 - [`HeldBy`](#heldby)
 - [`HeldByMetadata`](#heldbymetadata)
-- [`Motivates`](#motivates)
-- [`MotivatesMetadata`](#motivatesmetadata)
 
 
 ## NeedKind
@@ -221,71 +219,6 @@ metadata def <heldBy> HeldByMetadata :> SemanticMetadata
 
 
 
-## Motivates
-
-Typed relationship from `Need` to `UseCase`.
-
-
-
-```sysml
-connection def Motivates :> MemoRelationship
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `connection def` |
-| Abstract | No |
-| Specializes | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `isTrace` | attribute | `Boolean` | `1` | `true` | [`Motivates`](memo_needs.md#motivates) |
-| `motivatingNeed` | end | [`Need`](memo_needs.md#need) | `1` | — | [`Motivates`](memo_needs.md#motivates) |
-| `motivatedUseCase` | end | [`UseCase`](../../../architecture/operational/use_cases/memo_use_cases.md#usecase) | `1` | — | [`Motivates`](memo_needs.md#motivates) |
-
-### Inherited MEMO features
-
-??? info "Show 8 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-
-
-
-## MotivatesMetadata
-
-Motivates metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <motivates> MotivatesMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
 ## Package and source details
 
 Public namespace: `memo::assurance::requirements::needs`. Declared packages: `memo_assurance_requirements_needs`.
@@ -399,19 +332,6 @@ Public namespace: `memo::assurance::requirements::needs`. Declared packages: `me
             :> annotatedElement : SysML::ConnectionDefinition;
             :> annotatedElement : SysML::ConnectionUsage;
             :>> baseType = heldByLinks meta SysML::Usage;
-        }
-
-        connection def Motivates :> MemoRelationship {
-            @MemoIdentity { :>> label = "Motivates"; }
-            attribute :>> isTrace = true;
-            end motivatingNeed : Need :>> source;
-            end motivatedUseCase : UseCase :>> target;
-        }
-        abstract connection motivatesLinks : Motivates[*];
-        metadata def <motivates> MotivatesMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = motivatesLinks meta SysML::Usage;
         }
     }
 

@@ -31,6 +31,8 @@ const SYSAND_PUBLISHER = 'memoarchitect';
 export const MEMO_PACKAGES: readonly { name: string; prefix: string }[] = [
     { name: `${SCOPE}methodology-default`, prefix: 'memo_methodology' },
     { name: `${SCOPE}extension-anatomy-base`, prefix: 'memo_extension_anatomy_vocabulary' },
+    { name: `${SCOPE}extension-anatomy-base`, prefix: 'memo_extension_anatomy_presets' },
+    { name: `${SCOPE}extension-anatomy-base`, prefix: 'memo_extension_anatomy_selector' },
     { name: `${SCOPE}extension-anatomy-body-regions`, prefix: 'memo_extension_anatomy_body_regions' },
     { name: `${SCOPE}extension-anatomy-cardiovascular`, prefix: 'memo_extension_anatomy_cardiovascular' },
     { name: `${SCOPE}extension-anatomy-digestive`, prefix: 'memo_extension_anatomy_digestive' },

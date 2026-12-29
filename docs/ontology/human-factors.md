@@ -8,7 +8,7 @@ The [Operational layer](operational.md) supplies the task, participant and scena
 
 ## Locate the task and its possible use error
 
-A step (`ScenarioStep`) performed by a `User` is a user task. Its purpose, expected feedback and criticality help explain the interaction. A step whose failure could cause serious harm is also a `CriticalTask`, which records the possible harm and its severity: `action a : ClinicalStep, CriticalTask`. A scenario selected because of a hazard is a `HazardRelatedUseScenario`, which records why it was selected. `TaskDifficultyAssessment` records the physical, cognitive and other demands for a stated population and environment.
+A step (`ScenarioStep`) performed by a `User` is a user task. Its purpose, expected feedback and criticality help explain the interaction. A step whose failure could cause serious harm is also a `CriticalTask`, which records the possible harm and its severity: `action a : ClinicalStep, CriticalTask`. Every step still has these two attributes in 1.x, for models made before 1.3. A scenario selected because of a hazard is a `HazardRelatedUseScenario`, which records why it was selected. `TaskDifficultyAssessment` records the physical, cognitive and other demands for a stated population and environment.
 
 <a id="useerror"></a>
 

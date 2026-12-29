@@ -35,8 +35,6 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
         private import memo_core_enumerations_core::*;
         private import memo_core_relationships_workspace_membership::*;
 
-        // A risk control follows the element that implements it.
-        part membershipControlImplementedBy : WorkspaceMembershipEntry { attribute :>> relation = "controlImplementedBy"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
         // Neither: a benefit and the risk it is weighed against are each placed on their own.
         part membershipWeighedAgainst : WorkspaceMembershipEntry { attribute :>> relation = "weighedAgainst"; attribute :>> direction = WorkspaceMembershipKind::neither; }
         // An effect follows its cause.

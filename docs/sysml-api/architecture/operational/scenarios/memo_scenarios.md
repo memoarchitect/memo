@@ -10,6 +10,7 @@ Operational · [Read the guide](../../../../ontology/operational.md)
 - [`ScenarioKind`](#scenariokind)
 - [`Scenario`](#scenario)
 - [`OperativeScenario`](#operativescenario)
+- [`ClinicalScenario`](#clinicalscenario)
 
 
 ## ScenarioKind
@@ -103,6 +104,54 @@ action def OperativeScenario specializes Scenario
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `likelihood` | attribute | [`ProbabilityValue`](../activities/memo_activities.md#probabilityvalue) | `0..1` | — | [`OperativeScenario`](memo_scenarios.md#operativescenario) |
+| `actorDescription` | attribute | `String` | `1` | — | [`OperativeScenario`](memo_scenarios.md#operativescenario) |
+| `assumptionSummary` | attribute | `String` | `1` | — | [`OperativeScenario`](memo_scenarios.md#operativescenario) |
+| `guaranteeSummary` | attribute | `String` | `1` | — | [`OperativeScenario`](memo_scenarios.md#operativescenario) |
+| `securityObjective` | attribute | `String` | `1` | — | [`OperativeScenario`](memo_scenarios.md#operativescenario) |
+| `abuseCase` | ref | [`OperativeScenario`](memo_scenarios.md#operativescenario) | `0..1` | — | [`OperativeScenario`](memo_scenarios.md#operativescenario) |
+| `defaultCategory` | attribute | `inferred by SysML` | `0..1` | — | [`OperativeScenario`](memo_scenarios.md#operativescenario) |
+| `verificationEnvironment` | attribute | `String` | `1` | — | [`OperativeScenario`](memo_scenarios.md#operativescenario) |
+| `stimulusSummary` | attribute | `String` | `1` | — | [`OperativeScenario`](memo_scenarios.md#operativescenario) |
+| `selectionRationale` | attribute | `String` | `1` | — | [`OperativeScenario`](memo_scenarios.md#operativescenario) |
+
+### Inherited MEMO features
+
+??? info "Show 11 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
+    | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
+    | `scenarioKind` | attribute | [`ScenarioKind`](memo_scenarios.md#scenariokind) | `1` | `ScenarioKind::nominal` | [`Scenario`](memo_scenarios.md#scenario) |
+    | `initialState` | attribute | `String` | `1` | — | [`Scenario`](memo_scenarios.md#scenario) |
+    | `trigger` | attribute | `String` | `1` | — | [`Scenario`](memo_scenarios.md#scenario) |
+    | `preCondition` | attribute | `String` | `1` | — | [`Scenario`](memo_scenarios.md#scenario) |
+    | `expectedResult` | attribute | `String` | `1` | — | [`Scenario`](memo_scenarios.md#scenario) |
+    | `postCondition` | attribute | `String` | `1` | — | [`Scenario`](memo_scenarios.md#scenario) |
+    | `pathSummary` | attribute | `String` | `1` | — | [`Scenario`](memo_scenarios.md#scenario) |
+    | `useContext` | ref | [`UseContext`](../context/use_context/memo_use_context.md#usecontext) | `0..1` | — | [`Scenario`](memo_scenarios.md#scenario) |
+
+
+
+## ClinicalScenario
+
+One path through a clinical workflow, made of clinical steps.
+
+[How to use ClinicalScenario](../../../../ontology/operational.md#clinicalscenario)
+
+```sysml
+action def ClinicalScenario specializes Scenario
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `action def` |
+| Abstract | No |
+| Specializes | [`Scenario`](memo_scenarios.md#scenario) |
+
+
+
 
 ### Inherited MEMO features
 
@@ -214,11 +263,30 @@ Public namespace: `memo::architecture::operational::scenarios`. Declared package
             // How likely this path is, among the workflow's scenarios, for the variant it belongs to
             // (a robot and a laparoscopic tower do not convert to open at the same rate); level 2 only.
             attribute likelihood : ProbabilityValue[0..1];
+            // Deprecated in 1.3, removed in 2.0: a scenario says what every scenario has, and a discipline's own type
+            // says the rest. A `Requirement` states the first three, an `AttackPath` the next three, a `TestScenario`
+            // the two after them, and a `HazardRelatedUseScenario` the last.
+            attribute actorDescription : String;
+            attribute assumptionSummary : String;
+            attribute guaranteeSummary : String;
+            attribute securityObjective : String;
+            ref abuseCase : OperativeScenario[0..1];
+            // A `ThreatCategoryKind`. The type is in cybersecurity, so it is not named here.
+            attribute defaultCategory [0..1];
+            attribute verificationEnvironment : String;
+            attribute stimulusSummary : String;
+            attribute selectionRationale : String;
         }
 
         // A workflow is composed of one or more scenarios (nominal + alternate
         // paths). An actual execution is a native SysML *usage* of the scenario,
         // not a separate def + relation.
+
+        // The clinical procedure as one ordered path of clinical steps, whatever system is used. It names no
+        // product, so it carries no likelihood.
+        action def ClinicalScenario specializes Scenario {
+            @MemoIdentity { :>> label = "Clinical scenario"; }
+        }
     }
 
     ```

@@ -27,6 +27,10 @@ Implementation · [Read the guide](../../../../ontology/implementation.md)
 - [`ElementTriggersActionMetadata`](#elementtriggersactionmetadata)
 - [`FlowServesUseCase`](#flowservesusecase)
 - [`FlowServesUseCaseMetadata`](#flowservesusecasemetadata)
+- [`ErrorAtElement`](#erroratelement)
+- [`ErrorAtElementMetadata`](#erroratelementmetadata)
+- [`ControlImplementedBy`](#controlimplementedby)
+- [`ControlImplementedByMetadata`](#controlimplementedbymetadata)
 
 
 ## UIElementFormKind
@@ -475,7 +479,7 @@ action def UIAction specializes OperativeAction
 
 ### Inherited MEMO features
 
-??? info "Show 15 inherited features"
+??? info "Show 17 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -490,6 +494,8 @@ action def UIAction specializes OperativeAction
     | `instruments` | ref | [`MemoResource`](../../../core/common/memo_common.md#memoresource) | `0..*` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
     | `targets` | ref | [`MemoPart`](../../../core/common/memo_common.md#memopart) | `0..*` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
     | `frequencyOfUse` | attribute | `String` | `1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
+    | `potentialHarm` | attribute | `String` | `0..1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
+    | `severityIfFailed` | attribute | [`SeverityKind`](../../../core/enumerations/memo_enumerations_core.md#severitykind) | `0..1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
     | `automated` | attribute | `Boolean` | `1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
     | `perceptualCue` | attribute | `String` | `1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
     | `feedbackExpected` | attribute | `String` | `1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
@@ -778,6 +784,136 @@ Flow serves use case metadata definition specializing `SemanticMetadata`.
 
 ```sysml
 metadata def <flowServesUseCase> FlowServesUseCaseMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+
+
+
+
+
+
+
+## ErrorAtElement
+
+Typed relationship from `MemoPart` to `MemoPart`.
+
+
+
+```sysml
+connection def ErrorAtElement :> MemoRelationship
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `connection def` |
+| Abstract | No |
+| Specializes | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `isTrace` | attribute | `Boolean` | `1` | `true` | [`ErrorAtElement`](memo_ui.md#erroratelement) |
+| `useError` | end | [`MemoPart`](../../../core/common/memo_common.md#memopart) | `1` | — | [`ErrorAtElement`](memo_ui.md#erroratelement) |
+| `element` | end | [`MemoPart`](../../../core/common/memo_common.md#memopart) | `1` | — | [`ErrorAtElement`](memo_ui.md#erroratelement) |
+
+### Inherited MEMO features
+
+??? info "Show 8 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+## ErrorAtElementMetadata
+
+Error at element metadata definition specializing `SemanticMetadata`.
+
+
+
+```sysml
+metadata def <errorAtElement> ErrorAtElementMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+
+
+
+
+
+
+
+## ControlImplementedBy
+
+A risk control implemented by a UI element or by task design (confirmation dialog, lockout, guarded control). The source is a `RiskControlMeasure`. That type is a discipline's, so CR-ONT-154 checks it. The relation moves to memo_assurance_safety_risk in 2.0.
+
+
+
+```sysml
+connection def ControlImplementedBy :> MemoRelationship
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `connection def` |
+| Abstract | No |
+| Specializes | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `isTrace` | attribute | `Boolean` | `1` | `true` | [`ControlImplementedBy`](memo_ui.md#controlimplementedby) |
+| `riskControl` | end | [`VerifiableElement`](../../../core/common/memo_common.md#verifiableelement) | `1` | — | [`ControlImplementedBy`](memo_ui.md#controlimplementedby) |
+| `implementingElement` | end | `inferred by SysML` | `1` | — | [`ControlImplementedBy`](memo_ui.md#controlimplementedby) |
+
+### Inherited MEMO features
+
+??? info "Show 8 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+## ControlImplementedByMetadata
+
+Control implemented by metadata definition specializing `SemanticMetadata`.
+
+
+
+```sysml
+metadata def <controlImplementedBy> ControlImplementedByMetadata :> SemanticMetadata
 ```
 
 | Property | Value |
@@ -1170,6 +1306,44 @@ Public namespace: `memo::architecture::implementation::ui`. Declared packages: `
             :> annotatedElement : SysML::ConnectionDefinition;
             :> annotatedElement : SysML::ConnectionUsage;
             :>> baseType = flowServesUseCaseLinks meta SysML::Usage;
+        }
+
+        // A UI scenario realizes a functional scenario one layer up: each is a
+        // OperativeScenario selected by scenarioKind rather than a separate definition.
+        // Target is `MemoPart`. IEC 62366-1 scopes the user interface to every
+        // means of interaction, so a use error lands wherever the user got it
+        // wrong — a mis-keyed connector, a moulded marking, a tube routed
+        // backwards — not only on a control. Narrowing this to an interaction
+        // base made those unmodellable.
+        // The source is a `UseError`. That type is a discipline's, so CR-ONT-153 checks it.
+        // The relation moves to memo_assurance_human_factors in 2.0.
+        connection def ErrorAtElement :> MemoRelationship {
+            @MemoIdentity { :>> label = "Error at element"; }
+            attribute :>> isTrace = true;
+            end useError : MemoPart :>> source;
+            end element : MemoPart :>> target;
+        }
+        abstract connection errorAtElementLinks : ErrorAtElement[*];
+        metadata def <errorAtElement> ErrorAtElementMetadata :> SemanticMetadata {
+            :> annotatedElement : SysML::ConnectionDefinition;
+            :> annotatedElement : SysML::ConnectionUsage;
+            :>> baseType = errorAtElementLinks meta SysML::Usage;
+        }
+        // A risk control implemented by a UI element or by task design
+        // (confirmation dialog, lockout, guarded control).
+        // The source is a `RiskControlMeasure`. That type is a discipline's, so CR-ONT-154 checks it.
+        // The relation moves to memo_assurance_safety_risk in 2.0.
+        connection def ControlImplementedBy :> MemoRelationship {
+            @MemoIdentity { :>> label = "Control implemented by"; }
+            attribute :>> isTrace = true;
+            end riskControl : VerifiableElement :>> source;
+            end implementingElement :>> target;
+        }
+        abstract connection controlImplementedByLinks : ControlImplementedBy[*];
+        metadata def <controlImplementedBy> ControlImplementedByMetadata :> SemanticMetadata {
+            :> annotatedElement : SysML::ConnectionDefinition;
+            :> annotatedElement : SysML::ConnectionUsage;
+            :>> baseType = controlImplementedByLinks meta SysML::Usage;
         }
     }
 

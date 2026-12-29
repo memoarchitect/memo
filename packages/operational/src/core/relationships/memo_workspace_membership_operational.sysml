@@ -27,4 +27,6 @@ package memo_core_relationships_workspace_membership_operational {
     part membershipRealizesUseCase : WorkspaceMembershipEntry { attribute :>> relation = "realizesUseCase"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
     // Neither: a capability may be realized by several systems without changing workspace ownership.
     part membershipRealizesCapability : WorkspaceMembershipEntry { attribute :>> relation = "realizesCapability"; attribute :>> direction = WorkspaceMembershipKind::neither; }
+    // A need follows the use case it motivates.
+    part membershipMotivates : WorkspaceMembershipEntry { attribute :>> relation = "motivates"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
 }

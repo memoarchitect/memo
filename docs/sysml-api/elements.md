@@ -16,10 +16,10 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`ActivitiesOf`](architecture/operational/rollups/memo_rollups.md#activitiesof) | Lists operational actions within a behavior. Stops at system functions. | `calc def` |
 | [`ActivityCost`](architecture/operational/rollups/memo_rollups.md#activitycost) | Calculates an action's cost from duration, resource cost rates and per-use costs. | `calc def` |
 | [`ArchitectureDescription`](architecture/operational/context/stakeholders/memo_stakeholders.md#architecturedescription) | Records what an architecture description covers and who it is for. | `part def` |
-| [`ClinicalScenario`](architecture/operational/scenarios/memo_scenarios_clinical.md#clinicalscenario) | One path through a clinical workflow, made of clinical steps. | `action def` |
-| [`ClinicalStep`](architecture/operational/activities/memo_activities_clinical.md#clinicalstep) | A step of a clinical scenario, the same whatever system is used. | `action def` |
-| [`ClinicalUseCase`](architecture/operational/use_cases/memo_use_cases_clinical.md#clinicalusecase) | A use case of the care team, described without choosing a device. | `use case def` |
-| [`ClinicalWorkflow`](architecture/operational/workflows/memo_workflows_clinical.md#clinicalworkflow) | Clinical work described without selecting a device or assigning product-specific estimates. | `part def` |
+| [`ClinicalScenario`](architecture/operational/scenarios/memo_scenarios.md#clinicalscenario) | One path through a clinical workflow, made of clinical steps. | `action def` |
+| [`ClinicalStep`](architecture/operational/activities/memo_activities.md#clinicalstep) | A step of a clinical scenario, the same whatever system is used. | `action def` |
+| [`ClinicalUseCase`](architecture/operational/use_cases/memo_use_cases.md#clinicalusecase) | A use case of the care team, described without choosing a device. | `use case def` |
+| [`ClinicalWorkflow`](architecture/operational/workflows/memo_workflows.md#clinicalworkflow) | Clinical work described without selecting a device or assigning product-specific estimates. | `part def` |
 | [`CorrespondenceRule`](architecture/operational/context/stakeholders/memo_stakeholders.md#correspondencerule) | States what must agree between models or views. | `part def` |
 | [`FinishTime`](architecture/operational/rollups/memo_rollups.md#finishtime) | Calculates when an action finishes, using its duration and the finish times of preceding actions. | `calc def` |
 | [`HighDemandCount`](architecture/operational/rollups/memo_rollups.md#highdemandcount) | Counts task assessments rated high or extreme. | `calc def` |
@@ -242,7 +242,6 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
-| [`ADRArtifact`](architecture/decisions/memo_decisions.md#adrartifact) | Adrartifact definition specializing `ModelOwnedArtifact`. | `part def` |
 | [`DesignDecision`](architecture/decisions/memo_decisions.md#designdecision) | A design choice with status, affected elements, alternatives and a selected variant. | `part def` |
 
 
@@ -302,7 +301,6 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`RiskAnalysisEssentialPerformance`](assurance/safety_risk/extended/memo_risk_extended.md#riskanalysisessentialperformance) | Essential performance determination (IEC 60601-1 §4.3): evaluates whether loss or degradation of a clinical function results in unacceptable risk. | `part def` |
 | [`RiskAnalysisPostMarketSignal`](assurance/safety_risk/extended/memo_risk_extended.md#riskanalysispostmarketsignal) | Post-market feedback signal compared against pre-market estimates (ISO 14971 §10, ISO/TR 20416). | `part def` |
 | [`RiskControlMeasure`](assurance/safety_risk/memo_risk.md#riskcontrolmeasure) | A measure intended to reduce the probability or severity of harm, linked to implementation and assessment. | `part def` |
-| [`RiskDriver`](assurance/safety_risk/memo_risk.md#riskdriver) | Risk driver definition specializing `RequirementDriver`. | `part def` |
 | [`RiskItem`](assurance/safety_risk/memo_risk.md#riskitem) (abstract) | The abstract item family for hazards and related safety-analysis content. | `item def` |
 | [`RiskMatrix`](assurance/safety_risk/memo_risk.md#riskmatrix) | The classification scheme and acceptance basis used to evaluate risk estimates. | `part def` |
 | [`SafetyRelatedCharacteristic`](assurance/safety_risk/memo_risk.md#safetyrelatedcharacteristic) | A device characteristic that can influence safety and needs consideration in risk analysis. | `part def` |
@@ -410,6 +408,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`MoneyValue`](core/stdlib/money/money.md#moneyvalue) | Money value definition specializing `ScalarQuantityValue`. | `attribute def` |
 | [`RelationshipConsistencyRule`](core/consistency_rules/consistency_rules.md#relationshipconsistencyrule) | Relationship consistency rule definition specializing `ConsistencyRule`. | `part def` |
 | [`RequirementDriver`](core/common/memo_common.md#requirementdriver) | Requirement driver definition specializing `MemoPart`. | `part def` |
+| [`RiskDriver`](core/common/memo_common.md#riskdriver) | What a risk or a threat is to a requirement derived from it. Requirements and risk both name it. | `part def` |
 | [`TerminologyCode`](core/terminology/terminology.md#terminologycode) | One coding of a concept in one code system. Mirrors the FHIR Coding datatype (system/version/code/display) so FHIR mappings stay lossless. | `attribute def` |
 | [`UdiCarrier`](core/terminology/terminology.md#udicarrier) | A device-identity carrier per IMDRF UDI guidance: the DI portion belongs to the device definition, PI portions to the instance. | `attribute def` |
 | [`VerifiableElement`](core/common/memo_common.md#verifiableelement) (abstract) | Verifiable element definition specializing `MemoPart`. | `part def` |
@@ -423,6 +422,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | Definition | Description | SysML kind |
 | --- | --- | --- |
 | [`Abbreviation`](artifacts/glossary/memo_glossary.md#abbreviation) | Abbreviation definition specializing `MemoArtifact`. | `part def` |
+| [`ADRArtifact`](artifacts/core/memo_controlled_artifacts.md#adrartifact) | Adrartifact definition specializing `ModelOwnedArtifact`. | `part def` |
 | [`AnalysisNotebook`](artifacts/core/memo_controlled_artifacts.md#analysisnotebook) | Analysis notebook definition specializing `ModelOwnedArtifact`. | `part def` |
 | [`ArtifactKindDef`](artifacts/definitions/memo_artifact_definitions.md#artifactkinddef) | Artifact kind def definition specializing `MemoPart`. | `part def` |
 | [`ChangeRequest`](artifacts/configuration_management/memo_configuration_management_assurance.md#changerequest) | Change request definition specializing `MemoPart`. | `part def` |
@@ -638,4 +638,4 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | Definition | Description | SysML kind |
 | --- | --- | --- |
 | [`AnatomyEntity`](extensions/anatomy_base/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) (abstract) | Abstract parent for anatomical structures in a generated anatomy library. It supplies the common anatomical part and reference features. | `part def` |
-| [`AnatomySelector`](extensions/anatomy/src/selector/memo_extension_anatomy_selector.md#anatomyselector) | A selection of FMA identifiers and a depth for including their anatomical parts in a project library. | `part def` |
+| [`AnatomySelector`](extensions/anatomy_base/src/selector/memo_extension_anatomy_selector.md#anatomyselector) | A selection of FMA identifiers and a depth for including their anatomical parts in a project library. | `part def` |

@@ -122,4 +122,10 @@ package memo_architecture_operational_workflows {
     // (Workflow.useCase, ScenarioStep.contributesToCapabilities),
     // so this is one plain relation.
 
+    // A workflow is at the level of the use case it realizes, and says so by its type: a
+    // `ClinicalWorkflow` realizes a `ClinicalUseCase` (no product, no cost); an `OperationalWorkflow`
+    // realizes an `OperationalUseCase` (one variant, its planned numbers). CR-ONT-103 keeps the two in step.
+    part def ClinicalWorkflow specializes Workflow {
+        @MemoIdentity { :>> label = "Clinical workflow"; }
+    }
 }

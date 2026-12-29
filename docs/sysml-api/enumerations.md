@@ -115,7 +115,6 @@ SysML `enum def` declarations in the base ontology and optional extensions.
 | [`ThreatAccessKind`](assurance/cybersecurity/memo_cybersecurity.md#threataccesskind) | Controlled values for threat access: `physical`, `local`, `network`, `remote`, `supplyChain`. | `enum def` |
 | [`ThreatActorKind`](assurance/cybersecurity/memo_cybersecurity.md#threatactorkind) | Controlled values for threat actor: `insider`, `serviceTechnician`, `opportunistic`, `cybercriminal`, `nationState`, `supplyChain`. | `enum def` |
 | [`ThreatCapabilityKind`](assurance/cybersecurity/memo_cybersecurity.md#threatcapabilitykind) | Controlled values for threat capability: `low`, `moderate`, `high`, `advanced`. | `enum def` |
-| [`ThreatCategoryKind`](assurance/cybersecurity/memo_cybersecurity.md#threatcategorykind) | The first six are STRIDE. `privacyLoss` and `supplyChain` are MEMO's own. | `enum def` |
 
 
 
@@ -218,6 +217,7 @@ SysML `enum def` declarations in the base ontology and optional extensions.
 | [`TestCategoryKind`](core/enumerations/memo_enumerations_verification.md#testcategorykind) | Controlled values for test category: `software`, `hardware`, `firmware`, `system`, `systemOfSystems`, `mechanical`, `electrical`, `cybersecurity`, `usability`, `performance`, `reliability`, `regulatoryCompliance`, `other`. | `enum def` |
 | [`TestEnvironmentKind`](core/enumerations/memo_enumerations_verification.md#testenvironmentkind) | Controlled values for test environment: `bench`, `inSilico`, `exVivo`, `cadaver`, `animal`, `clinical`. | `enum def` |
 | [`TestLevelKind`](core/enumerations/memo_enumerations_verification.md#testlevelkind) | How much of the product a test exercises, and where it is carried out: the protocol of a verification case (FDA's recommended performance-testing information), not a record of a run. | `enum def` |
+| [`ThreatCategoryKind`](core/enumerations/memo_enumerations_cybersecurity.md#threatcategorykind) | The first six are STRIDE. `privacyLoss` and `supplyChain` are MEMO's own. | `enum def` |
 | [`TimingConstraintKind`](core/enumerations/memo_enumerations_functional.md#timingconstraintkind) | Controlled values for timing constraint: `deadline`, `period`, `jitter`, `latency`, `separation`, `burstInterval`. | `enum def` |
 | [`UseErrorCategoryKind`](core/enumerations/memo_enumerations_human_factors.md#useerrorcategorykind) | Controlled values for use error category: `perception`, `cognition`, `actionCategory`, `memoryRecall`. | `enum def` |
 | [`ValidationMethodKind`](core/enumerations/memo_enumerations_verification.md#validationmethodkind) | Controlled values for validation method: `clinicalTrial`, `summativeUsabilityTest`, `comparativeStudy`, `benchmarkTest`, `simulatedUse`. | `enum def` |

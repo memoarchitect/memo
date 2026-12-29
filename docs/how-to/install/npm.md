@@ -56,7 +56,7 @@ The path must point to the package's `src/` directory.
 1. Pin the ontology version in `package.json`.
 2. Commit the package-manager lock file.
 
-Later releases with the same first number stay backward-compatible; see [What stays the same in 2.x](../../reference/stability.md).
+Later releases with the same first number stay backward-compatible; see [What stays the same in 1.x](../../reference/stability.md).
 
 ## Next
 

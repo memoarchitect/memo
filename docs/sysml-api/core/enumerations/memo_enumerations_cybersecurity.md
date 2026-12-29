@@ -10,6 +10,7 @@ Core · [Read the guide](../../../reference/areas/core.md)
 - [`CyberControlKind`](#cybercontrolkind)
 - [`AssetKind`](#assetkind)
 - [`SecurityNeedKind`](#securityneedkind)
+- [`ThreatCategoryKind`](#threatcategorykind)
 
 
 ## CyberControlKind
@@ -105,6 +106,37 @@ enum def SecurityNeedKind
 
 
 
+## ThreatCategoryKind
+
+The first six are STRIDE. `privacyLoss` and `supplyChain` are MEMO's own.
+
+
+
+```sysml
+enum def ThreatCategoryKind
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `enum def` |
+| Abstract | No |
+| Specializes | — |
+
+### Allowed values
+
+- `spoofing`
+- `tampering`
+- `repudiation`
+- `informationDisclosure`
+- `denialOfService`
+- `elevationOfPrivilege`
+- `privacyLoss`
+- `supplyChain`
+
+
+
+
+
 ## Package and source details
 
 Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enumerations_cybersecurity`.
@@ -155,6 +187,19 @@ Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enum
             enum medium;
             enum high;
             enum veryHigh;
+        }
+
+        // ── Product-security and threat-intelligence extensions ─────────
+        // The first six are STRIDE. `privacyLoss` and `supplyChain` are MEMO's own.
+        enum def ThreatCategoryKind {
+            enum spoofing;
+            enum tampering;
+            enum repudiation;
+            enum informationDisclosure;
+            enum denialOfService;
+            enum elevationOfPrivilege;
+            enum privacyLoss;
+            enum supplyChain;
         }
     }
 

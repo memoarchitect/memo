@@ -98,7 +98,7 @@ describe.runIf(compilerConfigured && existsSync(PLAIN_PROJECT))('a project that 
 
         const reached = [...resolution.closure.keys()].filter(name => name.includes('memo_extension')
             // The ontology brings in the clinical package and the root of anatomy.
-            && !/^memo_extension_(clinical|anatomy_vocabulary)/.test(name));
+            && !/^memo_extension_(clinical|anatomy_(?:vocabulary|selector|presets))/.test(name));
         expect(reached).toEqual([]);
 
         // Every extension root is offered by the manifest and reached by no

@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { REPO_ROOT, publishedPackages, run, walk } from './lib.mjs';
 import { LEVELS, SCOPE, highest, readNotes, readVersions } from './lib/versions.mjs';
-import { compareSysml, definitions } from './lib/sysml-diff.mjs';
+import { compareSysml } from './lib/sysml-diff.mjs';
 
 const versions = readVersions(REPO_ROOT);
 const notes = readNotes(REPO_ROOT, versions);
@@ -73,13 +73,16 @@ try {
             || before.has(file) !== after.has(file) && !TEXT_ONLY.test(file));
         const reasons = { major: [], minor: [], patch: [] };
         if (files.some(file => file.endsWith('.sysml') && !file.startsWith('examples/'))) {
-            const available = new Map(broughtIn(item).flatMap(each => [...definitions(sysmlOf(packed(each)))]));
+            const available = broughtIn(item).flatMap(each => sysmlOf(packed(each)));
             const settled = (contents) => sysmlOf(new Map([...contents].map(([file, text]) => [file, file.endsWith('.sysml') ? settle(file, text) : text])));
             const found = compareSysml(settled(before), settled(after), available);
             for (const level of LEVELS) reasons[level].push(...found[level]);
         }
         for (const file of files.filter(file => !file.endsWith('.sysml') || file.startsWith('examples/'))) {
-            if (/^src\/artifacts\/templates\//.test(file)) reasons[after.has(file) ? 'minor' : 'major'].push(`${file} ${after.has(file) ? 'changed' : 'is gone'}`);
+            if (/^src\/artifacts\/templates\//.test(file)) {
+                const now = after.get(file) ?? broughtIn(item).map(each => packed(each).get(file)).find(text => text !== undefined);
+                if (now !== before.get(file)) reasons[now === undefined ? 'major' : 'minor'].push(`${file} ${now === undefined ? 'is gone' : 'changed'}`);
+            }
             else reasons.patch.push(`${file} changed`);
         }
         const needed = highest(LEVELS.filter(level => reasons[level].length > 0));

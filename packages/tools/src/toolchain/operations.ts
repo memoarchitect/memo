@@ -112,16 +112,16 @@ export async function compileModelWithSelected(
     // be missing or the wrong ones, and a reference into it would not resolve.
     const dependency = result.resolution?.diagnostics.find(d => d.code === 'dependency-missing' || d.code === 'dependency-version');
     const message = unresolved?.message ?? empty ?? dependency?.message;
-    // A model of an earlier first number fails on names that moved, so the rejection says what to run. No version is
-    // given: one that is only behind is not why a model is rejected.
-    const behind = !result.accepted && options.resolveProject ? planPackageMigration(options.projectDir, () => '0.0.0') : undefined;
-    if (behind && (behind.files.size > 0 || behind.manual.length > 0)) {
+    // A model of MEMO 1.1 or earlier fails on names `memo::*` no longer brings in, so the rejection says what to run. No
+    // version is given: one that is only behind is not why a model is rejected, and neither are an editor's folders.
+    const plan = !result.accepted && options.resolveProject ? planPackageMigration(options.projectDir, () => '0.0.0') : undefined;
+    if (plan && [...plan.files.keys()].some(file => !file.endsWith('.toml'))) {
         return {
             ...result,
             diagnostics: [{
                 domain: 'sysml', provider: effective.lowering, severity: 'error', code: 'packages-separated',
-                message: 'This model was written for an earlier version of MEMO: some of its types, fields or packages are in another package now. '
-                    + 'Run `memo migrate-packages` in the project to change its imports and dependencies.',
+                message: 'From MEMO 1.2 the methodology and the anatomy are packages of their own, and `import memo::*` brings in the '
+                    + 'ontology only. Run `memo migrate-packages` in the project to add the imports and dependencies it needs.',
             }, ...result.diagnostics],
         };
     }

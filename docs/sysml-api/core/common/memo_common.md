@@ -13,6 +13,7 @@ Core · [Read the guide](../../../reference/areas/core.md)
 - [`MemoPart`](#memopart)
 - [`MemoResource`](#memoresource)
 - [`RequirementDriver`](#requirementdriver)
+- [`RiskDriver`](#riskdriver)
 - [`VerifiableElement`](#verifiableelement)
 - [`InterfaceElement`](#interfaceelement)
 - [`EvidenceKind`](#evidencekind)
@@ -225,6 +226,48 @@ part def RequirementDriver specializes MemoPart
 
 
 
+
+### Inherited MEMO features
+
+??? info "Show 9 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](memo_common.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](memo_common.md#memopart) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](memo_common.md#memopart) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](memo_common.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](memo_common.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](memo_common.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](memo_common.md#memopart) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](memo_common.md#memopart) |
+
+
+
+## RiskDriver
+
+What a risk or a threat is to a requirement derived from it. Requirements and risk both name it.
+
+
+
+```sysml
+part def RiskDriver specializes RequirementDriver
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`RequirementDriver`](memo_common.md#requirementdriver) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `driverKind` | attribute | `String` | `1` | — | [`RiskDriver`](memo_common.md#riskdriver) |
 
 ### Inherited MEMO features
 
@@ -1214,6 +1257,11 @@ Public namespace: `memo::core::common`. Declared packages: `memo_core_common`.
         //     MemoPart so all existing content inherits the dimensions. ───
         part def RequirementDriver specializes MemoPart {
             @MemoIdentity { :>> label = "Requirement driver"; }
+        }
+        // What a risk or a threat is to a requirement derived from it. Requirements and risk both name it.
+        part def RiskDriver specializes RequirementDriver {
+            @MemoIdentity { :>> label = "Risk driver"; }
+            attribute driverKind : String;
         }
         abstract part def VerifiableElement specializes MemoPart {
             @MemoIdentity { :>> label = "Verifiable element"; }

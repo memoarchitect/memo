@@ -160,6 +160,11 @@ package memo_core_common {
     part def RequirementDriver specializes MemoPart {
         @MemoIdentity { :>> label = "Requirement driver"; }
     }
+    // What a risk or a threat is to a requirement derived from it. Requirements and risk both name it.
+    part def RiskDriver specializes RequirementDriver {
+        @MemoIdentity { :>> label = "Risk driver"; }
+        attribute driverKind : String;
+    }
     abstract part def VerifiableElement specializes MemoPart {
         @MemoIdentity { :>> label = "Verifiable element"; }
     }

@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { ONTOLOGY, SCOPE, nextVersions, parseNote, parseVersions, releasedVersions, writeVersions } from '../scripts/lib/versions.mjs';
-import { compareSysml, definitions } from '../scripts/lib/sysml-diff.mjs';
+import { compareSysml } from '../scripts/lib/sysml-diff.mjs';
 
 const text = 'memo: 1.4.0 # the set\n\npackages:\n  core: 1.3.0\n  core-more: 1.3.2\n  risk: 1.4.1\n  outside: 1.2.0\n';
 const versions = parseVersions(text);
@@ -51,8 +51,17 @@ test('the check tells a breaking change from an addition and from a comment', ()
   assert.deepEqual(compare(old.replace('::warning', '::error')).major, ['PumpRule is now error']);
   assert.deepEqual(compare(old.replace('"a;{b"', '"c"')).minor, ['the model text changed']);
   const moved = old.replace(/enum def.*/, '');
-  assert.deepEqual(compare(moved).major, ['Mode is gone']);
-  assert.deepEqual(compare(moved, definitions(['package q { enum def Mode { enum on; enum off; } }'])).major, []);
+  assert.deepEqual(compare(moved).major, ['p::Mode is gone']);
+  // A definition that moved to a package this one brings in is still there, if the old package passes it on.
+  const q = ['package q { enum def Mode { enum on; enum off; } }'];
+  assert.deepEqual(compare(moved, q).major, ['p::Mode is gone']);
+  assert.deepEqual(compare(`public import q::*;\n${moved}`, q).major, []);
+  assert.deepEqual(compare(`public import q::Mode;\n${moved}`, q).major, []);
+  assert.deepEqual(compareSysml(['package r { part def A; }'], model(old)).major, ['the package r is gone']);
+  // A member and a general type can come from a more general definition.
+  const lifted = old.replace('attribute rate : Real;', '').replace(':> Part', ':> Base');
+  assert.deepEqual(compare(`${lifted}\npart def Base { attribute rate : Real; }`).major, ['Pump is no longer a Part']);
+  assert.deepEqual(compare(`${lifted}\npart def Base :> Part { attribute rate : Real; }`).major, []);
 });
 
 test('a package that is new waits for the release that records it', () => {

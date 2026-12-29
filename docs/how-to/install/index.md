@@ -49,7 +49,7 @@ library resolves.
 ## Versioning
 
 Later releases with the same first number stay backward-compatible; see
-[What stays the same in 2.x](../../reference/stability.md). Pin the version used for the build.
+[What stays the same in 1.x](../../reference/stability.md). Pin the version used for the build.
 With npm, retain the package version in the package-manager lock file.
 With Sysand, retain `sysand-lock.toml`.
 With a source checkout, record the commit. See

@@ -231,4 +231,31 @@ package memo_core_relationships {
         :> annotatedElement : SysML::ConnectionUsage;
         :>> baseType = bindsToInterfaceLinks meta SysML::Usage;
     }
+
+    // Deprecated here in 1.3: it moves to memo_assurance_cybersecurity in 2.0.
+    connection def DerivesCyberRequirement :> MemoRelationship {
+        @MemoIdentity { :>> label = "Derives cyber requirement"; }
+        attribute :>> isTrace = true;
+        end sourceThreatOrRisk : RequirementDriver :>> source;
+        end targetRequirement : MemoRequirementElement :>> target;
+    }
+    abstract connection derivesCyberRequirementLinks : DerivesCyberRequirement[*];
+    metadata def <derivesCyberRequirement> DerivesCyberRequirementMetadata :> SemanticMetadata {
+        :> annotatedElement : SysML::ConnectionDefinition;
+        :> annotatedElement : SysML::ConnectionUsage;
+        :>> baseType = derivesCyberRequirementLinks meta SysML::Usage;
+    }
+    // Deprecated here in 1.3: it moves to memo_assurance_cybersecurity in 2.0.
+    connection def CrossesTrustBoundary :> MemoRelationship {
+        @MemoIdentity { :>> label = "Crosses trust boundary"; }
+        attribute crossingKind : InterfaceKind;
+        end boundary :>> source;
+        end crossingItem :>> target;
+    }
+    abstract connection crossesTrustBoundaryLinks : CrossesTrustBoundary[*];
+    metadata def <crossesTrustBoundary> CrossesTrustBoundaryMetadata :> SemanticMetadata {
+        :> annotatedElement : SysML::ConnectionDefinition;
+        :> annotatedElement : SysML::ConnectionUsage;
+        :>> baseType = crossesTrustBoundaryLinks meta SysML::Usage;
+    }
 }

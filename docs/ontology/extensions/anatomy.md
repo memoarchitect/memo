@@ -79,7 +79,7 @@ The vocabulary derives from the Foundational Model of Anatomy 5.1.0, University 
 | Element | Description | Declaration |
 | --- | --- | --- |
 | <span id="anatomyentity"></span>[`AnatomyEntity`](#anatomyentity) | Abstract parent for anatomical structures. It supplies the common anatomical part and reference features. | [API](../../sysml-api/extensions/anatomy_base/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) |
-| <span id="anatomyselector"></span>[`AnatomySelector`](#anatomyselector) | The selection a MEMO 1.1 project generated its anatomy from. It has no effect from 1.2.0. | [API](../../sysml-api/extensions/anatomy/src/selector/memo_extension_anatomy_selector.md#anatomyselector) |
+| <span id="anatomyselector"></span>[`AnatomySelector`](#anatomyselector) | The selection a MEMO 1.1 project generated its anatomy from. It has no effect from 1.2.0. | [API](../../sysml-api/extensions/anatomy_base/src/selector/memo_extension_anatomy_selector.md#anatomyselector) |
 
 The [SysML reference](../../sysml-api/index.md) lists each definition’s direct and inherited features, including its parent types.
 <!-- element-reference:end -->

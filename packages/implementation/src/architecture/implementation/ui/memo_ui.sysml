@@ -352,4 +352,42 @@ package memo_architecture_implementation_ui {
         :> annotatedElement : SysML::ConnectionUsage;
         :>> baseType = flowServesUseCaseLinks meta SysML::Usage;
     }
+
+    // A UI scenario realizes a functional scenario one layer up: each is a
+    // OperativeScenario selected by scenarioKind rather than a separate definition.
+    // Target is `MemoPart`. IEC 62366-1 scopes the user interface to every
+    // means of interaction, so a use error lands wherever the user got it
+    // wrong — a mis-keyed connector, a moulded marking, a tube routed
+    // backwards — not only on a control. Narrowing this to an interaction
+    // base made those unmodellable.
+    // The source is a `UseError`. That type is a discipline's, so CR-ONT-153 checks it.
+    // The relation moves to memo_assurance_human_factors in 2.0.
+    connection def ErrorAtElement :> MemoRelationship {
+        @MemoIdentity { :>> label = "Error at element"; }
+        attribute :>> isTrace = true;
+        end useError : MemoPart :>> source;
+        end element : MemoPart :>> target;
+    }
+    abstract connection errorAtElementLinks : ErrorAtElement[*];
+    metadata def <errorAtElement> ErrorAtElementMetadata :> SemanticMetadata {
+        :> annotatedElement : SysML::ConnectionDefinition;
+        :> annotatedElement : SysML::ConnectionUsage;
+        :>> baseType = errorAtElementLinks meta SysML::Usage;
+    }
+    // A risk control implemented by a UI element or by task design
+    // (confirmation dialog, lockout, guarded control).
+    // The source is a `RiskControlMeasure`. That type is a discipline's, so CR-ONT-154 checks it.
+    // The relation moves to memo_assurance_safety_risk in 2.0.
+    connection def ControlImplementedBy :> MemoRelationship {
+        @MemoIdentity { :>> label = "Control implemented by"; }
+        attribute :>> isTrace = true;
+        end riskControl : VerifiableElement :>> source;
+        end implementingElement :>> target;
+    }
+    abstract connection controlImplementedByLinks : ControlImplementedBy[*];
+    metadata def <controlImplementedBy> ControlImplementedByMetadata :> SemanticMetadata {
+        :> annotatedElement : SysML::ConnectionDefinition;
+        :> annotatedElement : SysML::ConnectionUsage;
+        :>> baseType = controlImplementedByLinks meta SysML::Usage;
+    }
 }

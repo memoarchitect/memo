@@ -1,6 +1,7 @@
 ---
-extension-anatomy: patch
-extension-anatomy-general: major
+extension-anatomy: minor
+extension-anatomy-base: minor
+extension-anatomy-general: minor
 extension-anatomy-cardiovascular: patch
 extension-anatomy-nervous: patch
 extension-anatomy-musculoskeletal: patch

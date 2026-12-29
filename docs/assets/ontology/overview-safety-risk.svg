@@ -39,7 +39,6 @@
   <rect x="577.0999999999999" y="372" width="176.6" height="32" rx="8" fill="#ffffff" stroke="#c7433f" stroke-width="1.4"/><text x="665.3999999999999" y="393" text-anchor="middle" font-size="14.5" font-weight="700" fill="#6b1916">RiskControlMeasure</text>
   <rect x="206" y="412" width="80.9" height="32" rx="8" fill="#ffffff" stroke="#c7433f" stroke-width="1.4"/><text x="246.45" y="433" text-anchor="middle" font-size="14.5" font-weight="700" fill="#6b1916">Benefit</text>
   <rect x="294.9" y="412" width="272.29999999999995" height="32" rx="8" fill="#ffffff" stroke="#c7433f" stroke-width="1.4"/><text x="431.04999999999995" y="433" text-anchor="middle" font-size="14.5" font-weight="700" fill="#6b1916">OverallResidualRiskEvaluation</text>
-  <rect x="575.1999999999999" y="412" width="107" height="32" rx="8" fill="#ffffff" stroke="#c7433f" stroke-width="1.4"/><text x="628.6999999999999" y="433" text-anchor="middle" font-size="14.5" font-weight="700" fill="#6b1916">RiskDriver</text>
   <text x="38" y="477" font-size="12.5" font-weight="800" fill="#c7433f">Postmarket surveillance</text>
   <rect x="206" y="456" width="211.4" height="32" rx="8" fill="#ffffff" stroke="#c7433f" stroke-width="1.4"/><text x="311.7" y="477" text-anchor="middle" font-size="14.5" font-weight="700" fill="#6b1916">PostMarketSurveillance</text>
 </svg>

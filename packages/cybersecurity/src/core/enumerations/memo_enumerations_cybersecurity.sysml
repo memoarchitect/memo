@@ -34,4 +34,17 @@ package memo_core_enumerations_cybersecurity {
         enum high;
         enum veryHigh;
     }
+
+    // ── Product-security and threat-intelligence extensions ─────────
+    // The first six are STRIDE. `privacyLoss` and `supplyChain` are MEMO's own.
+    enum def ThreatCategoryKind {
+        enum spoofing;
+        enum tampering;
+        enum repudiation;
+        enum informationDisclosure;
+        enum denialOfService;
+        enum elevationOfPrivilege;
+        enum privacyLoss;
+        enum supplyChain;
+    }
 }

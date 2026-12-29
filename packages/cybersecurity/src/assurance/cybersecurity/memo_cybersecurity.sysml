@@ -176,19 +176,6 @@ package memo_assurance_cybersecurity {
         ref enclosedElement : MemoPart[0..*];
     }
 
-    // ── Product-security and threat-intelligence extensions ─────────
-    // The first six are STRIDE. `privacyLoss` and `supplyChain` are MEMO's own.
-    enum def ThreatCategoryKind {
-        enum spoofing;
-        enum tampering;
-        enum repudiation;
-        enum informationDisclosure;
-        enum denialOfService;
-        enum elevationOfPrivilege;
-        enum privacyLoss;
-        enum supplyChain;
-    }
-
     enum def ThreatActorKind {
         enum insider;
         enum serviceTechnician;
@@ -307,9 +294,9 @@ package memo_assurance_cybersecurity {
         @MemoIdentity { :>> label = "Attack path"; }
         attribute entryPoint : String;
         attribute attackGoal : String;
-        attribute defaultCategory : ThreatCategoryKind[0..1];
-        attribute securityObjective : String;
-        ref abuseCase : OperativeScenario[0..1];
+        attribute :>> defaultCategory : ThreatCategoryKind[0..1];
+        attribute :>> securityObjective : String;
+        ref :>> abuseCase : OperativeScenario[0..1];
     }
 
     // Security assessment: a case is the planned activity (penetration test,
@@ -650,32 +637,5 @@ package memo_assurance_cybersecurity {
         :> annotatedElement : SysML::ConnectionDefinition;
         :> annotatedElement : SysML::ConnectionUsage;
         :>> baseType = monitorsSBOMEntryLinks meta SysML::Usage;
-    }
-
-    // The ends are the basic types, so that a risk of safety can lead to a security requirement too, and any
-    // connector, flow or port can cross a boundary.
-    connection def DerivesCyberRequirement :> MemoRelationship {
-        @MemoIdentity { :>> label = "Derives cyber requirement"; }
-        attribute :>> isTrace = true;
-        end sourceThreatOrRisk : RequirementDriver :>> source;
-        end targetRequirement : MemoRequirementElement :>> target;
-    }
-    abstract connection derivesCyberRequirementLinks : DerivesCyberRequirement[*];
-    metadata def <derivesCyberRequirement> DerivesCyberRequirementMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = derivesCyberRequirementLinks meta SysML::Usage;
-    }
-    connection def CrossesTrustBoundary :> MemoRelationship {
-        @MemoIdentity { :>> label = "Crosses trust boundary"; }
-        attribute crossingKind : InterfaceKind;
-        end boundary :>> source;
-        end crossingItem :>> target;
-    }
-    abstract connection crossesTrustBoundaryLinks : CrossesTrustBoundary[*];
-    metadata def <crossesTrustBoundary> CrossesTrustBoundaryMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = crossesTrustBoundaryLinks meta SysML::Usage;
     }
 }

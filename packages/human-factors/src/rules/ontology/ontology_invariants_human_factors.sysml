@@ -25,4 +25,16 @@ package memo_rules_ontology_human_factors {
         constraint { true }
     }
     #EnforcesClause dependency from CriticalTaskValidatedRule to iec62366_1::iec62366_1Clause5::iec62366_1Clause5_9;
+
+    constraint def ErrorAtElementSourceKindRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-153"; }
+        attribute tailoring = RuleTailoringKind::invariant;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "Model";
+        attribute severity = RuleSeverityKind::error;
+        attribute rationaleText = "Only a use error occurs at an element. The source end of ErrorAtElement must conform to UseError.";
+        attribute predicateExpression = "sourcesOf(errorAtElement)->forAll(conformsTo(UseError))";
+        constraint { true }
+    }
 }
