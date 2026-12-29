@@ -33,6 +33,9 @@ if (process.argv.includes('--check')) {
     mkdirSync(target, { recursive: true });
     for (const item of packages) console.log(pack(item, target));
 } else {
+    // A version can't be taken back, so nothing is published until every package can be.
+    const absent = packages.filter(({ name }) => run('npm', ['view', name, 'name', '--prefer-online']).output.includes('E404')).map(({ name }) => name);
+    if (absent.length > 0) fail(`npm has no package yet for ${absent.join(', ')}. An owner of @memoarchitect runs \`npm login\` and \`node scripts/npm-new-packages.mjs\`; then run the workflow again. Nothing was published.`);
     for (const item of packages) {
         const { name, manifest } = item;
         if (onNpm(item)) { console.log(`${name}@${manifest.version} is already published; skipping.`); continue; }
