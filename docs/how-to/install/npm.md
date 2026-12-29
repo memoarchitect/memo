@@ -1,8 +1,8 @@
 # Install with npm
 
-MEMO ships as one npm package, `@memoarchitect/ontology`.
-It contains SysML v2 source, a manifest, and the starter template.
-It contains no JavaScript to run.
+The ontology is the npm package `@memoarchitect/ontology`.
+The default methodology and each extension are packages of their own, which depend on it.
+They contain SysML v2 source and no JavaScript to run.
 
 Use this route if your project has a Node toolchain.
 You can also use it when you need a dependency pinned to a version.
@@ -20,22 +20,26 @@ For Yarn, use `yarn add`.
 The package manager installs the package in `node_modules/@memoarchitect/ontology/`.
 That directory contains the SysML source in `src/` and the packaging contract in `memo.manifest.yaml`.
 
+From version 1.2.0, add the other packages your model uses in the same way, at the same version:
+
+| Package | Import | Contains |
+| --- | --- | --- |
+| `@memoarchitect/ontology` | `memo::*` | Elements, relationships, rules and viewpoints |
+| `@memoarchitect/methodology-default` | `memo_methodology::*` | The default methodology |
+| `@memoarchitect/extension-clinical` | `memo_extension_clinical::*` | Clinical procedures |
+| `@memoarchitect/extension-anatomy` | `memo_extension_anatomy_fma::*` | Human anatomy, from the Foundational Model of Anatomy |
+| `@memoarchitect/extension-risk-analysis` | `memo_extension_risk_analysis::*` | Risk analysis |
+
+`memo init` lists the ontology and the methodology in a new project. For a project made with an earlier version, run `memo migrate-packages`: it adds the imports and dependencies the model needs.
+
 ## 2. Point the modeling environment at it
 
-Configure the modeling environment to load this library directory:
+MEMO Tools and MEMO Architect find the installed packages. Configure any other modeling environment to load the `src` directory of each one:
 
 ```text
 node_modules/@memoarchitect/ontology/src/
+node_modules/@memoarchitect/methodology-default/src/
 ```
-
-The npm package also includes `memo.manifest.yaml`. Node-based consumers can
-use it to locate the ontology, profile, methodology, templates, and examples:
-
-| Logical package | Contains |
-| --- | --- |
-| `@memoarchitect/ontology` | The core reusable element, relationship, rule, and viewpoint definitions |
-| `@memoarchitect/medical-modeling-profile` | The default modeling profile — the package a medical project usually imports |
-| `@memoarchitect/methodology-default` | The default methodology |
 
 ## 3. Confirm the import resolves
 

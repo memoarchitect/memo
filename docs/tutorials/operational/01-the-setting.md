@@ -14,7 +14,7 @@ them, so the operational model stays apart from the hardware.
 
 ## Write it
 
-Create `model/catalog/pulse_oximeter_use.sysml`:
+Create `model/sos/arch/operational/pulse_oximeter_use.sysml`:
 
 ```sysml
 package pulse_oximeter_use {

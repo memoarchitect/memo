@@ -4,8 +4,8 @@ The Temperature Alarm example models a nurse responding to an abnormal reading. 
 
 | File | Role |
 | --- | --- |
-| `model/catalog/temperature_alarm.sysml` | model elements and relationships |
-| `model/catalog/viewpoints/logical/views/temperature_alarm_overview.sysml` | view of the catalog |
+| `model/systems/temperature_alarm/arch/logical/temperature_alarm.sysml` | model elements and relationships |
+| `model/systems/temperature_alarm/viewpoints/logical/views/temperature_alarm_overview.sysml` | the diagram view |
 | `model/methodology/project.sysml` | the project's entrypoint and its methodology |
 
 The code below is included from those files, so it is the model as it compiles.
@@ -33,7 +33,7 @@ It states its purpose, possible harm on failure and the harm's severity. A criti
 not a separate kind of element.
 
 ```sysml
---8<-- "examples/temperature-alarm/model/catalog/temperature_alarm.sysml:operational"
+--8<-- "examples/temperature-alarm/model/systems/temperature_alarm/arch/logical/temperature_alarm.sysml:operational"
 ```
 
 ## System responsibility and logical channel
@@ -46,11 +46,11 @@ later realize the channel in software or hardware without changing the
 functional claim.
 
 ```sysml
---8<-- "examples/temperature-alarm/model/catalog/temperature_alarm.sysml:functional"
+--8<-- "examples/temperature-alarm/model/systems/temperature_alarm/arch/logical/temperature_alarm.sysml:functional"
 ```
 
 ```sysml
---8<-- "examples/temperature-alarm/model/catalog/temperature_alarm.sysml:logical"
+--8<-- "examples/temperature-alarm/model/systems/temperature_alarm/arch/logical/temperature_alarm.sysml:logical"
 ```
 
 ## Alarm interaction and safety control
@@ -65,11 +65,11 @@ acknowledge action, and the display supports the nurse's task with a native
 - `ControlImplementedBy` connects the control to the banner.
 
 ```sysml
---8<-- "examples/temperature-alarm/model/catalog/temperature_alarm.sysml:implementation"
+--8<-- "examples/temperature-alarm/model/systems/temperature_alarm/arch/logical/temperature_alarm.sysml:implementation"
 ```
 
 ```sysml
---8<-- "examples/temperature-alarm/model/catalog/temperature_alarm.sysml:risk-chain"
+--8<-- "examples/temperature-alarm/model/systems/temperature_alarm/arch/logical/temperature_alarm.sysml:risk-chain"
 ```
 
 ## Evidence is separate from the design
@@ -82,7 +82,7 @@ elements, and each `ProducesEvidence`: a `MemoEvidence` whose `evidenceKind`
 says what it is.
 
 ```sysml
---8<-- "examples/temperature-alarm/model/catalog/temperature_alarm.sysml:verification-validation"
+--8<-- "examples/temperature-alarm/model/systems/temperature_alarm/arch/logical/temperature_alarm.sysml:verification-validation"
 ```
 
 ## The viewpoint does not duplicate the model
@@ -91,10 +91,10 @@ The overview view exposes the catalog. It selects and presents existing
 elements; it does not introduce a second temperature-alarm architecture.
 
 ```sysml
---8<-- "examples/temperature-alarm/model/catalog/viewpoints/logical/views/temperature_alarm_overview.sysml"
+--8<-- "examples/temperature-alarm/model/systems/temperature_alarm/viewpoints/logical/views/temperature_alarm_overview.sysml"
 ```
 
-The [full catalog source](https://github.com/memoarchitect/memo/tree/main/examples/temperature-alarm/model/catalog)
+The [full model source](https://github.com/memoarchitect/memo/tree/main/examples/temperature-alarm/model)
 also holds the illustrative requirement, hazardous situation, harm and second
 verification case, which these excerpts leave out.
 

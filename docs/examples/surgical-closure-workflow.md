@@ -22,7 +22,7 @@ setting is the `useContext` it references, and a need `Motivates` it. It also sa
 it is done, and which workflow says how.
 
 ```sysml
---8<-- "examples/surgical-closure-workflow/model/catalog/surgical_closure_workflow.sysml:use-case"
+--8<-- "examples/surgical-closure-workflow/model/sos/clinical/surgical_closure_workflow.sysml:use-case"
 ```
 
 ## A critical task inside the operation
@@ -32,7 +32,7 @@ That task is a `ClinicalStep` with high `criticality`, which makes it a critical
 Native `first … then` successions order its four steps: confirm anatomy, create the staple line, inspect for bleeding and assess integrity.
 
 ```sysml
---8<-- "examples/surgical-closure-workflow/model/catalog/surgical_closure_workflow.sysml:critical-task"
+--8<-- "examples/surgical-closure-workflow/model/sos/clinical/surgical_closure_workflow.sysml:critical-task"
 ```
 
 ## The workflow and its scenarios
@@ -44,13 +44,13 @@ recognize, control, reassess, then escalate if needed. It is not a copy of the
 full surgical workflow.
 
 ```sysml
---8<-- "examples/surgical-closure-workflow/model/catalog/surgical_closure_workflow.sysml:workflow"
+--8<-- "examples/surgical-closure-workflow/model/sos/clinical/surgical_closure_workflow.sysml:workflow"
 ```
 
 Each scenario refines the procedure it is a path of:
 
 ```sysml
---8<-- "examples/surgical-closure-workflow/model/catalog/surgical_closure_workflow.sysml:refines"
+--8<-- "examples/surgical-closure-workflow/model/sos/clinical/surgical_closure_workflow.sysml:refines"
 ```
 
 ## What this example deliberately does not model

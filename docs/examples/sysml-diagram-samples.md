@@ -2,8 +2,8 @@
 
 The [standard SysML diagram sample project](https://github.com/memoarchitect/memo/tree/main/examples/sysml-diagram-samples)
 ships with the ontology package. Its views are in
-`model/catalog/viewpoints/shared/views/diagram_samples.sysml`. Each view selects
-elements from the sample files in `model/catalog/samples/`.
+`model/systems/sysml_diagram_samples/viewpoints/shared/views/diagram_samples.sysml`. Each view selects
+elements from the sample files in `model/systems/sysml_diagram_samples/viewpoints/samples/`.
 
 Use the [diagram definitions](../reference/areas/viewpoints.md#choosing-a-diagram-definition)
 to choose a family. The table lists the short codes Architect uses for navigation and

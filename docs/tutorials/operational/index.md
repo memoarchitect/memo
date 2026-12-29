@@ -18,10 +18,10 @@ It introduces an idea, shows the added lines, explains their notation, meaning a
 This series continues [Model hardware, step by step](../hardware/index.md).
 It uses that series' clinician, need and system definition.
 Lesson 7 adds to the hardware file. Have the finished `pulse_oximeter.sysml` in your project's
-`model/catalog/` folder.
+`model/systems/product/arch/logical/` folder.
 
-The new work goes in a second file, `pulse_oximeter_use.sysml`, in the same
-folder, as its own package. Lesson 1 shows how to tell the project about it.
+The new work goes in a second file, `pulse_oximeter_use.sysml`, in
+`model/sos/arch/operational/`, as its own package. Lesson 1 shows how to tell the project about it.
 
 ## Lessons
 

@@ -8,6 +8,8 @@ Copy `extensions/template/` into your own package directory. Replace the descrip
 
 The descriptor records package identity and the location of the SysML source. The template uses `sysmlDir: ./model`; the shipped extensions use `sysmlDir: ./src`. Select model content through SysML imports. Do not add semantic selection fields such as `extends`, `ontologies` or `modules` to the descriptor.
 
+State the packages your extension uses as dependencies: the ontology, and each extension it imports. Use `dependencies` in `package.json` to publish on npm, and `usage` in `.project.json` to publish on Sysand.
+
 ## Specialize the base definitions
 
 Choose the base type that already represents the element. Add fields that apply to every instance of your specialized type. Preserve its inherited meaning and relationships.

@@ -13,7 +13,7 @@ This file imports packages or declares model content. It introduces no new types
 
 ## Package and source details
 
-Public namespace: `memo`. Declared packages: `memo`, `memo_namespace_activities`, `memo_namespace_assurance`, `requirements`, `safety_risk`, `memo_namespace_assurance_human_factors`, `memo_namespace_context`, `memo_namespace_context_actors`, `memo_namespace_context_stakeholders`, `memo_namespace_context_use_context`, `memo_namespace_assurance_requirements_needs`, `memo_namespace_rollups`, `memo_namespace_scenarios`, `memo_namespace_use_cases`, `memo_namespace_workflows`, `memo_namespace_architecture_deployment`, `memo_namespace_architecture_software_runtime`, `memo_namespace_architecture_ui`, `memo_namespace_architecture_hardware_common`, `memo_namespace_architecture_hardware_electrical`, `memo_namespace_architecture_hardware_mechanical`, `memo_namespace_architecture_hardware_fluidic`, `memo_namespace_architecture_hardware_interfaces`, `memo_namespace_architecture_hardware_optical`, `memo_namespace_architecture_hardware_sensing`, `memo_assurance_safety_compatibility`, `memo_namespace_architecture`, `operational`, `functional`, `logical`, `implementation`, `software`, `hardware`, `realization`, `memo_namespace_artifacts`, `memo_namespace_core`, `memo_namespace_methodology`, `memo_namespace_rules`, `memo_namespace_viewpoints`, `memo_namespace_assurance_safety_risk_analysis`, `memo_namespace_assurance_verification_validation`, `memo_namespace_architecture_behavior`, `memo_namespace_architecture_constraints`, `memo_namespace_assurance_cybersecurity`, `memo_namespace_architecture_decisions`, `memo_namespace_architecture_variability`, `memo_namespace_architecture_functions`, `memo_namespace_architecture_hardware_structure`, `memo_namespace_architecture_software_interfaces`, `memo_namespace_architecture_logical_structure`, `memo_namespace_architecture_operational`, `memo_namespace_architecture_physical`, `memo_namespace_architecture_software_structure`, `memo_namespace_artifacts_definitions`, `memo_namespace_artifacts_core`, `memo_namespace_artifacts_glossary`, `memo_namespace_artifacts_configuration_management`, `memo_namespace_artifacts_documents`, `memo_namespace_artifacts_documents_risk_management`, `memo_namespace_artifacts_standards`, `memo_namespace_assurance_verification_validation_clinical_evaluation`, `memo_namespace_assurance_safety_risk_postmarket_surveillance`, `memo_namespace_core_annotations`, `memo_namespace_core_common`, `memo_namespace_core_consistency_rules`, `memo_namespace_core_dimensions`, `memo_namespace_core_enumerations`, `memo_namespace_core_methodology_scope`, `memo_namespace_core_relationships`, `memo_namespace_core_semantics`, `memo_namespace_core_terminology`, `memo_namespace_core_stdlib`, `memo_namespace_methodology_archetypes`, `memo_namespace_methodology_core`, `memo_namespace_methodology_gates`, `memo_namespace_methodology_patterns`, `memo_namespace_methodology_profiles`, `memo_namespace_methodology_rules`, `memo_namespace_methodology_viewpoints`, `memo_namespace_methodology_workflow`, `memo_namespace_rules_closure`, `memo_namespace_rules_coverage`, `memo_namespace_rules_crosslayer`, `memo_namespace_rules_lifecycle`, `memo_namespace_rules_ontology`, `memo_namespace_rules_quantitative`, `memo_namespace_viewpoints_catalog`, `memo_namespace_viewpoints_clinical`, `views`, `memo_namespace_viewpoints_clinical_workflow`, `memo_namespace_viewpoints_context`, `views`, `memo_namespace_viewpoints_cybersecurity`, `views`, `memo_namespace_viewpoints_definitions`, `memo_namespace_viewpoints_functional`, `views`, `memo_namespace_viewpoints_logical`, `views`, `memo_namespace_viewpoints_operational`, `views`, `memo_namespace_viewpoints_physical`, `views`, `memo_namespace_viewpoints_requirements`, `views`, `memo_namespace_viewpoints_risk`, `views`, `memo_namespace_viewpoints_software`, `views`, `memo_namespace_viewpoints_usability`, `views`, `memo_namespace_viewpoints_ui_layout`, `views`, `memo_namespace_viewpoints_verification`, `views`, `memo_namespace_core_stdlib_collections`, `memo_namespace_core_stdlib_functions`, `memo_namespace_core_stdlib_scalars`, `memo_namespace_core_stdlib_quantities`, `memo_namespace_core_stdlib_analysis`, `memo_namespace_core_stdlib_money`, `memo_namespace_core_stdlib_time`, `memo_namespace_viewpoints_clinical_clinical_evidence_view`, `memo_namespace_viewpoints_context_system_context_view`, `memo_namespace_viewpoints_cybersecurity_cybersecurity_assessment_view`, `memo_namespace_viewpoints_cybersecurity_threat_model_view`, `memo_namespace_viewpoints_functional_function_allocation_view`, `memo_namespace_viewpoints_functional_system_functional_tree_view`, `memo_namespace_viewpoints_logical_logical_architecture_view`, `memo_namespace_viewpoints_operational_use_case_view`, `memo_namespace_viewpoints_physical_network_topology_view`, `memo_namespace_viewpoints_physical_physical_bom_view`, `memo_namespace_viewpoints_requirements_requirements_traceability_view`, `memo_namespace_viewpoints_risk_risk_chain_view`, `memo_namespace_viewpoints_software_software_architecture_view`, `memo_namespace_viewpoints_usability_usability_engineering_view`, `memo_namespace_viewpoints_ui_layout_ui_layout_viewpoint`, `memo_namespace_viewpoints_ui_layout_screen_layout_view`, `memo_namespace_viewpoints_verification_verification_coverage_view`, `memo_namespace_middleware`, `memo_namespace_middleware_messaging`, `memo_namespace_middleware_ros`.
+Public namespace: `memo`. Declared packages: `memo`, `memo_namespace_activities`, `memo_namespace_assurance`, `requirements`, `safety_risk`, `memo_namespace_assurance_human_factors`, `memo_namespace_context`, `memo_namespace_context_actors`, `memo_namespace_context_stakeholders`, `memo_namespace_context_use_context`, `memo_namespace_assurance_requirements_needs`, `memo_namespace_rollups`, `memo_namespace_scenarios`, `memo_namespace_use_cases`, `memo_namespace_workflows`, `memo_namespace_architecture_deployment`, `memo_namespace_architecture_software_runtime`, `memo_namespace_architecture_ui`, `memo_namespace_architecture_hardware_common`, `memo_namespace_architecture_hardware_electrical`, `memo_namespace_architecture_hardware_mechanical`, `memo_namespace_architecture_hardware_fluidic`, `memo_namespace_architecture_hardware_interfaces`, `memo_namespace_architecture_hardware_optical`, `memo_namespace_architecture_hardware_sensing`, `memo_assurance_safety_compatibility`, `memo_namespace_architecture`, `operational`, `functional`, `logical`, `implementation`, `software`, `hardware`, `realization`, `memo_namespace_artifacts`, `memo_namespace_core`, `memo_namespace_rules`, `memo_namespace_viewpoints`, `memo_namespace_assurance_safety_risk_analysis`, `memo_namespace_assurance_verification_validation`, `memo_namespace_architecture_behavior`, `memo_namespace_architecture_constraints`, `memo_namespace_assurance_cybersecurity`, `memo_namespace_architecture_decisions`, `memo_namespace_architecture_variability`, `memo_namespace_architecture_functions`, `memo_namespace_architecture_hardware_structure`, `memo_namespace_architecture_software_interfaces`, `memo_namespace_architecture_logical_structure`, `memo_namespace_architecture_operational`, `memo_namespace_architecture_physical`, `memo_namespace_architecture_software_structure`, `memo_namespace_artifacts_definitions`, `memo_namespace_artifacts_core`, `memo_namespace_artifacts_glossary`, `memo_namespace_artifacts_configuration_management`, `memo_namespace_artifacts_documents`, `memo_namespace_artifacts_documents_risk_management`, `memo_namespace_artifacts_standards`, `memo_namespace_assurance_verification_validation_clinical_evaluation`, `memo_namespace_assurance_safety_risk_postmarket_surveillance`, `memo_namespace_core_annotations`, `memo_namespace_core_common`, `memo_namespace_core_consistency_rules`, `memo_namespace_core_dimensions`, `memo_namespace_core_enumerations`, `memo_namespace_core_methodology_scope`, `memo_namespace_core_relationships`, `memo_namespace_core_semantics`, `memo_namespace_core_terminology`, `memo_namespace_core_stdlib`, `memo_namespace_rules_closure`, `memo_namespace_rules_coverage`, `memo_namespace_rules_crosslayer`, `memo_namespace_rules_lifecycle`, `memo_namespace_rules_ontology`, `memo_namespace_rules_quantitative`, `memo_namespace_viewpoints_catalog`, `memo_namespace_viewpoints_clinical`, `views`, `memo_namespace_viewpoints_clinical_workflow`, `memo_namespace_viewpoints_context`, `views`, `memo_namespace_viewpoints_cybersecurity`, `views`, `memo_namespace_viewpoints_definitions`, `memo_namespace_viewpoints_functional`, `views`, `memo_namespace_viewpoints_logical`, `views`, `memo_namespace_viewpoints_operational`, `views`, `memo_namespace_viewpoints_physical`, `views`, `memo_namespace_viewpoints_requirements`, `views`, `memo_namespace_viewpoints_risk`, `views`, `memo_namespace_viewpoints_software`, `views`, `memo_namespace_viewpoints_usability`, `views`, `memo_namespace_viewpoints_ui_layout`, `views`, `memo_namespace_viewpoints_verification`, `views`, `memo_namespace_core_stdlib_collections`, `memo_namespace_core_stdlib_functions`, `memo_namespace_core_stdlib_scalars`, `memo_namespace_core_stdlib_quantities`, `memo_namespace_core_stdlib_analysis`, `memo_namespace_core_stdlib_money`, `memo_namespace_core_stdlib_time`, `memo_namespace_viewpoints_clinical_clinical_evidence_view`, `memo_namespace_viewpoints_context_system_context_view`, `memo_namespace_viewpoints_cybersecurity_cybersecurity_assessment_view`, `memo_namespace_viewpoints_cybersecurity_threat_model_view`, `memo_namespace_viewpoints_functional_function_allocation_view`, `memo_namespace_viewpoints_functional_system_functional_tree_view`, `memo_namespace_viewpoints_logical_logical_architecture_view`, `memo_namespace_viewpoints_operational_use_case_view`, `memo_namespace_viewpoints_physical_network_topology_view`, `memo_namespace_viewpoints_physical_physical_bom_view`, `memo_namespace_viewpoints_requirements_requirements_traceability_view`, `memo_namespace_viewpoints_risk_risk_chain_view`, `memo_namespace_viewpoints_software_software_architecture_view`, `memo_namespace_viewpoints_usability_usability_engineering_view`, `memo_namespace_viewpoints_ui_layout_ui_layout_viewpoint`, `memo_namespace_viewpoints_ui_layout_screen_layout_view`, `memo_namespace_viewpoints_verification_verification_coverage_view`, `memo_namespace_middleware`, `memo_namespace_middleware_messaging`, `memo_namespace_middleware_ros`.
 
 [Open source file](https://github.com/memoarchitect/memo/blob/main/src/memo_namespaces.sysml)
 
@@ -122,12 +122,6 @@ Public namespace: `memo`. Declared packages: `memo`, `memo_namespace_activities`
     | public | `memo_artifacts_standards_iso_iec_ieee_42010::*` |
     | public | `memo_artifacts_standards_iso_tr_20416::*` |
     | public | `memo_artifacts_standards_iso_tr_24971::*` |
-    | public | `memo_methodology_core::*` |
-    | public | `memo_methodology_rules::*` |
-    | public | `memo_methodology_patterns::*` |
-    | public | `memo_methodology_workflow::*` |
-    | public | `memo_methodology_gates::*` |
-    | public | `memo_methodology_profiles::*` |
     | public | `memo_architecture_operational_activities::*` |
     | public | `memo_assurance_requirements::*` |
     | public | `memo_assurance_safety_risk::*` |
@@ -202,14 +196,6 @@ Public namespace: `memo`. Declared packages: `memo`, `memo_namespace_activities`
     | public | `memo_core_relationships::*` |
     | public | `memo_core_semantics::*` |
     | public | `memo_core_terminology::*` |
-    | public | `memo_methodology_archetypes::*` |
-    | public | `memo_methodology_core::*` |
-    | public | `memo_methodology_gates::*` |
-    | public | `memo_methodology_patterns::*` |
-    | public | `memo_methodology_profiles::*` |
-    | public | `memo_methodology_rules::*` |
-    | public | `memo_methodology_viewpoints::*` |
-    | public | `memo_methodology_workflow::*` |
     | public | `memo_rules_closure::*` |
     | public | `memo_rules_coverage::*` |
     | public | `memo_rules_crosslayer::*` |
@@ -370,18 +356,10 @@ Public namespace: `memo`. Declared packages: `memo`, `memo_namespace_activities`
         public import memo_artifacts_standards_iso_tr_20416::*;
         public import memo_artifacts_standards_iso_tr_24971::*;
 
-        public import memo_methodology_core::*;
-        public import memo_methodology_rules::*;
-        public import memo_methodology_patterns::*;
-        public import memo_methodology_workflow::*;
-        public import memo_methodology_gates::*;
-        public import memo_methodology_profiles::*;
-
         alias architecture for memo_namespace_architecture;
         alias assurance for memo_namespace_assurance;
         alias artifacts for memo_namespace_artifacts;
         alias core for memo_namespace_core;
-        alias methodology for memo_namespace_methodology;
         alias middleware for memo_namespace_middleware;
         alias rules for memo_namespace_rules;
         alias viewpoints for memo_namespace_viewpoints;
@@ -565,17 +543,6 @@ Public namespace: `memo`. Declared packages: `memo`, `memo_namespace_activities`
         alias semantics for memo_namespace_core_semantics;
         alias stdlib for memo_namespace_core_stdlib;
         alias terminology for memo_namespace_core_terminology;
-    }
-
-    package memo_namespace_methodology {
-        alias archetypes for memo_namespace_methodology_archetypes;
-        alias core for memo_namespace_methodology_core;
-        alias gates for memo_namespace_methodology_gates;
-        alias patterns for memo_namespace_methodology_patterns;
-        alias profiles for memo_namespace_methodology_profiles;
-        alias rules for memo_namespace_methodology_rules;
-        alias viewpoints for memo_namespace_methodology_viewpoints;
-        alias workflow for memo_namespace_methodology_workflow;
     }
 
     package memo_namespace_rules {
@@ -764,38 +731,6 @@ Public namespace: `memo`. Declared packages: `memo`, `memo_namespace_activities`
         alias money for memo_namespace_core_stdlib_money;
         alias 'analysis' for memo_namespace_core_stdlib_analysis;
         alias time for memo_namespace_core_stdlib_time;
-    }
-
-    package memo_namespace_methodology_archetypes {
-        public import memo_methodology_archetypes::*;
-    }
-
-    package memo_namespace_methodology_core {
-        public import memo_methodology_core::*;
-    }
-
-    package memo_namespace_methodology_gates {
-        public import memo_methodology_gates::*;
-    }
-
-    package memo_namespace_methodology_patterns {
-        public import memo_methodology_patterns::*;
-    }
-
-    package memo_namespace_methodology_profiles {
-        public import memo_methodology_profiles::*;
-    }
-
-    package memo_namespace_methodology_rules {
-        public import memo_methodology_rules::*;
-    }
-
-    package memo_namespace_methodology_viewpoints {
-        public import memo_methodology_viewpoints::*;
-    }
-
-    package memo_namespace_methodology_workflow {
-        public import memo_methodology_workflow::*;
     }
 
     package memo_namespace_rules_closure {

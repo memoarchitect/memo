@@ -109,9 +109,9 @@ part def RelationUsageRule :> ConsistencyRule
 
 ## Package and source details
 
-Public namespace: `memo::methodology::rules`. Declared packages: `memo_methodology_rules`.
+Public namespace: `memo_methodology::rules`. Declared packages: `memo_methodology_rules`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/methodology/rules/memo_rules.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/methodologies/default/src/rules/memo_rules.sysml)
 
 ??? info "Imports"
 

@@ -16,17 +16,17 @@ The model separates three operational concepts:
 The code is included from the example's source.
 
 ```sysml
---8<-- "examples/reusable-instrument/model/catalog/reusable_instrument.sysml:use-case"
+--8<-- "examples/reusable-instrument/model/systems/reusable_instrument/arch/logical/reusable_instrument.sysml:use-case"
 ```
 
 ```sysml
---8<-- "examples/reusable-instrument/model/catalog/reusable_instrument.sysml:workflow"
+--8<-- "examples/reusable-instrument/model/systems/reusable_instrument/arch/logical/reusable_instrument.sysml:workflow"
 ```
 
 The workflow realizes the use case:
 
 ```sysml
---8<-- "examples/reusable-instrument/model/catalog/reusable_instrument.sysml:realizes"
+--8<-- "examples/reusable-instrument/model/systems/reusable_instrument/arch/logical/reusable_instrument.sysml:realizes"
 ```
 
 External manufacturing, QMS, or asset-management systems may associate their

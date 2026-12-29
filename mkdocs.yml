@@ -300,6 +300,7 @@ nav:
                   - "memo_methodology_archetypes": sysml-api/methodology/archetypes/memo_archetypes.md
                   - "memo_methodology_core": sysml-api/methodology/core/memo_core.md
                   - "memo_methodology_gates": sysml-api/methodology/gates/memo_gates.md
+                  - "memo_methodology": sysml-api/methodology/memo_methodology.md
                   - "memo_methodology_patterns": sysml-api/methodology/patterns/memo_patterns.md
                   - "memo_methodology_profiles": sysml-api/methodology/profiles/memo_profiles.md
                   - "memo_methodology_rules": sysml-api/methodology/rules/memo_rules.md
@@ -337,7 +338,7 @@ nav:
           - how-to/install/index.md
           - Prerequisites: how-to/install/prerequisites.md
           - With npm: how-to/install/npm.md
-          - As a KerML archive: how-to/install/kpar.md
+          - With Sysand: how-to/install/kpar.md
           - From a source checkout: how-to/install/source.md
           - Choose a compiler: how-to/install/compilers.md
       - Adopt MEMO on a project: how-to/adopt.md
@@ -456,7 +457,7 @@ nav:
       - Architect documentation: https://memoarchitect.com/memo-architect/
   - Release notes:
       - release-notes/index.md
-      - "1.1.1": release-notes/1.1.1.md
+      - "1.2.0": release-notes/1.2.0.md
       - "1.1.0": release-notes/1.1.0.md
       - "1.0.1": release-notes/1.0.1.md
       - "1.0.0": release-notes/1.0.0.md

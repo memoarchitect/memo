@@ -14,7 +14,7 @@
 <rect x="576" y="101" width="18" height="18" rx="3" fill="#fff" stroke="#668099" stroke-dasharray="4 3"/><text x="603" y="115" font-size="14">Dashed card: parent defined outside this group</text>
 <rect x="28" y="164" width="1084" height="322" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
 <path d="M29 170Q29 165 35 165H1105Q1111 165 1111 170V198H29Z" fill="#e8f0fc"/>
-<text x="46" y="188" font-size="17" font-weight="700">Anatomy definitions and selection (2)</text>
+<text x="46" y="188" font-size="17" font-weight="700">Anatomy definitions (2)</text>
 <path data-child="AnatomyEntity" data-parent="MemoPart" d="M392 372 L392 340 L570 340 L570 308" class="edge"/>
 <path data-child="AnatomySelector" data-parent="MemoPart" d="M748 372 L748 340 L570 340 L570 308" class="edge"/>
 <g data-element="MemoPart" data-reference="true" data-abstract="true"><title>Reference to MemoPart in Core</title>

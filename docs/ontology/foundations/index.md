@@ -69,7 +69,7 @@ Example diagrams identify MEMO types and element names. Definition diagrams show
 | «part def», «action def», … over a definition name | the SysML kind of the definition named below it ([why](#how-memo-builds-on-sysml)) |
 | <span class="memo-swatch" style="background:#e8f1fc;border-color:#2f6fc4"></span> blue box | an **architecture** element: part of the device or its use model (`memo::architecture`) |
 | <span class="memo-swatch" style="background:#fdebea;border-color:#c7433f"></span> red box | an **assurance** element: a requirement, analysis, assessment or evidence record (`memo::assurance`) |
-| <span class="memo-swatch" style="background:#e7f5ea;border-color:#2f8a4a"></span> green box | a **methodology** element: how the work is planned and run (`memo::methodology`) |
+| <span class="memo-swatch" style="background:#e7f5ea;border-color:#2f8a4a"></span> green box | a **methodology** element: how the work is planned and run (`memo_methodology`) |
 | <span class="memo-swatch" style="background:#f1f3f5;border-color:#7a8794"></span> grey box | a **core** element shared by everything (`memo::core`) |
 | solid line, **bold** label | one of MEMO's own relationships, such as `Motivates` |
 | dashed line, *italic* label | a native SysML v2 relationship, such as `actor` or `allocate` |
