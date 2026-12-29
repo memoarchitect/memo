@@ -7,45 +7,38 @@
 // set, and no test noticed, because every test runs in the workspace where the
 // path happens to exist.
 //
-// They now live under `src/artifacts/templates/dhf/`, which is both where the
-// artifacts taxonomy puts document templates and a directory the package
-// actually publishes.
+// They live under `src/artifacts/templates/dhf/` of the layer or discipline that
+// writes the document, which is both where the artifacts taxonomy puts document
+// templates and a directory each package actually publishes.
 
 import { describe, it, expect } from 'vitest';
-import { existsSync, readFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
 
-import { resolveContentPackageRoot } from '../model/paths.js';
+import { contentFolders, resolveContentPackageRoot } from '../model/paths.js';
 const memoRoot = resolveContentPackageRoot();
-const templatesDir = join(memoRoot, 'src/artifacts/templates/dhf');
+const TEMPLATES = 'src/artifacts/templates/dhf';
+const STANDARDS = 'src/artifacts/standards';
 const available = existsSync(memoRoot);
+/** The `files` list of the package that a content folder is in. */
+const published = (folder: string, path: string): string[] =>
+    JSON.parse(readFileSync(join(folder.slice(0, -path.length), 'package.json'), 'utf-8')).files;
 
 describe.runIf(available)('DHF template packaging', () => {
-    it('keeps the templates under the artifacts taxonomy', () => {
-        expect(existsSync(templatesDir)).toBe(true);
-        expect(existsSync(join(memoRoot, 'src/compliance'))).toBe(false);
+    it('keeps each package\'s templates under the artifacts taxonomy', () => {
+        const owners = contentFolders(TEMPLATES).map(folder => folder.slice(0, -TEMPLATES.length - 1).split('/').at(-1));
+        expect(owners).toEqual(expect.arrayContaining(['risk', 'cybersecurity', 'human-factors', 'requirements', 'verification', 'implementation', 'architecture', 'assurance']));
+        expect(readdirSync(join(memoRoot, 'src')).filter(name => !name.endsWith('.sysml'))).toEqual([]);
     });
 
-    it('publishes the directory that holds them', () => {
+    it.each([TEMPLATES, STANDARDS])('publishes every directory that holds %s', path => {
         // The check that actually matters: a `files` entry covering the
-        // templates. Without one they exist in the repo and not in the tarball.
-        const pkg = JSON.parse(readFileSync(join(memoRoot, 'package.json'), 'utf-8'));
-        const covered = (pkg.files as string[]).some(entry =>
-            'src/artifacts/templates/dhf'.startsWith(entry.replace(/\/$/, '')));
-        expect(covered).toBe(true);
-    });
-
-    it('publishes the standards packs the templates cite', () => {
-        // Same bug, one axis over: the clause library was deliberately put
-        // under `src/artifacts/standards/` rather than a new top-level
-        // `src/standards/` precisely because `src/artifacts/` is already a
-        // `files` entry. This asserts that reasoning rather than trusting it.
-        const standardsDir = join(memoRoot, 'src/artifacts/standards');
-        expect(existsSync(standardsDir)).toBe(true);
-        const pkg = JSON.parse(readFileSync(join(memoRoot, 'package.json'), 'utf-8'));
-        const covered = (pkg.files as string[]).some(entry =>
-            'src/artifacts/standards'.startsWith(entry.replace(/\/$/, '')));
-        expect(covered).toBe(true);
+        // folder. Without one it exists in the repo and not in the tarball.
+        const folders = contentFolders(path);
+        expect(folders.length).toBeGreaterThan(0);
+        for (const folder of folders) {
+            expect(published(folder, path).some(entry => path.startsWith(entry.replace(/\/$/, ''))), folder).toBe(true);
+        }
     });
 
     it('lists no path in files that does not exist', () => {

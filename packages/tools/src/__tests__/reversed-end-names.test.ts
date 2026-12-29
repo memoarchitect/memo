@@ -26,7 +26,7 @@ const ONTOLOGY = resolveContentPackageRoot();
 /** Declared (source, target) end names for every connection/allocation def. */
 function declaredEnds(): Map<string, [string, string]> {
     const ends = new Map<string, [string, string]>();
-    for (const rel of globSync('src/**/*.sysml', { cwd: ONTOLOGY })) {
+    for (const rel of globSync('{packages/*,extensions/clinical}/src/**/*.sysml', { cwd: ONTOLOGY })) {
         const source = readFileSync(join(ONTOLOGY, rel), 'utf8');
         const defs = source.matchAll(/(?:connection|allocation) def (\w+)[^{]*\{(.*?)\n {4}\}/gs);
         for (const def of defs) {
@@ -48,7 +48,7 @@ describe('connection usages name their ends in declaration order', () => {
         expect(ends.size).toBeGreaterThan(20); // the scan itself still works
 
         const reversed: string[] = [];
-        const files = globSync('{src,examples,templates,extensions}/**/*.sysml',
+        const files = globSync('{src,packages/*/src,examples,templates,extensions}/**/*.sysml',
             { cwd: ONTOLOGY });
         for (const file of files) {
             const usages = readFileSync(join(ONTOLOGY, file), 'utf8').matchAll(

@@ -46,7 +46,9 @@ describe.runIf(compilerConfigured && examplesPresent)('the steps of a method, fr
             // Full ontology accounting: every registered kind across all namespaces is accounted for as either
             // mapped to a guided layer row, a value/property/view/rule/metadata type, or declared method/core/compliance/artifact/extension infrastructure.
             const VALUE_OR_META_CONSTRUCTS = new Set(['enum def', 'attribute def', 'metadata def', 'calc def', 'constraint def', 'view def', 'viewpoint def', 'rendering def']);
-            const INFRASTRUCTURE_NAMESPACES = new Set(['core', 'methodology', 'compliance', 'rules', 'viewpoints', 'artifacts', 'artifact', 'extensions', 'middleware', 'dimensions', 'stdlib']);
+            const INFRASTRUCTURE_NAMESPACES = new Set(['core', 'methodology', 'compliance', 'rules', 'viewpoints', 'artifacts', 'artifact', 'extensions', 'middleware', 'dimensions', 'stdlib',
+                // The clinical package and the root of anatomy, which the ontology brings in.
+                'procedures', 'instruments', 'vocabulary']);
             const unaccounted = registry.filter(kind => {
                 if (mapped.some(base => kindConformsTo(kind.name, base, hierarchy))) return false;
                 if (VALUE_OR_META_CONSTRUCTS.has(kind.construct)) return false;
@@ -72,10 +74,10 @@ describe.runIf(compilerConfigured && examplesPresent)('the steps of a method, fr
             expect(layers.find(l => l.name === 'layerImplementation')!.placedBy).toEqual([]);
             expect(layers.find(l => l.name === 'layerRealization')).toMatchObject({ workbench: 'architecture', placedBy: ['deployedOn', 'packagedIn', 'runsOn'] });
             expect(layers.find(l => l.name === 'layerLogical')!.viewpoints).toEqual([
-                { id: 'memo_viewpoints_catalog::vpLogicalArchitecture', name: 'vpLogicalArchitecture', label: 'Logical architecture', viewKind: 'general' },
-                { id: 'memo_viewpoints_catalog::vpInternalInterconnection', name: 'vpInternalInterconnection', label: 'Internal interconnection', viewKind: 'interconnection' },
-                { id: 'memo_viewpoints_catalog::vpSequenceInteraction', name: 'vpSequenceInteraction', label: 'Sequence interaction', viewKind: 'sequence' },
-                { id: 'memo_viewpoints_catalog::vpStateMode', name: 'vpStateMode', label: 'State and mode', viewKind: 'statetransition' },
+                { id: 'memo_viewpoints_catalog_logical::vpLogicalArchitecture', name: 'vpLogicalArchitecture', label: 'Logical architecture', viewKind: 'general' },
+                { id: 'memo_viewpoints_catalog_logical::vpInternalInterconnection', name: 'vpInternalInterconnection', label: 'Internal interconnection', viewKind: 'interconnection' },
+                { id: 'memo_viewpoints_catalog_logical::vpSequenceInteraction', name: 'vpSequenceInteraction', label: 'Sequence interaction', viewKind: 'sequence' },
+                { id: 'memo_viewpoints_catalog_logical::vpStateMode', name: 'vpStateMode', label: 'State and mode', viewKind: 'statetransition' },
                 { id: 'memo_viewpoints_logical_logical_viewpoint::logicalArchitectureViewpoint', name: 'logicalArchitectureViewpoint', label: 'Logical architecture views', viewKind: undefined },
             ]);
             expect(layers.find(l => l.name === 'disciplineSafetyRisk')).toMatchObject({ standardReference: 'ISO 14971', stages: ['risk'], importable: true });

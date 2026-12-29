@@ -8,7 +8,9 @@
 
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { createRequire } from 'node:module';
-import { dirname } from 'node:path';
+import { existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { withDependencies } from './installed-packages.js';
 
 const require = createRequire(import.meta.url);
 
@@ -40,6 +42,14 @@ export function resolveContentPackageRoot(): string {
             { cause: error },
         );
     }
+}
+
+/**
+ * A folder of MEMO's content, such as `src/artifacts/templates/dhf`, in every package of the ontology that has it:
+ * each layer and discipline brings its own documents and views. An ontology before 2.0 is one package and has them all.
+ */
+export function contentFolders(path: string): string[] {
+    return withDependencies(resolveContentPackageRoot()).map(root => join(root, path)).filter(folder => existsSync(folder));
 }
 
 /** Relative path (from a legacy tools checkout) to the ontology repository. */

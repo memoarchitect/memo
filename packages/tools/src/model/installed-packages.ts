@@ -23,9 +23,14 @@ import { findSysmlFiles } from './sysml-files.js';
 const SCOPE = '@memoarchitect/';
 const SYSAND_PUBLISHER = 'memoarchitect';
 
-/** The MEMO packages, by the prefix of the SysML packages each one declares; a longer prefix is before the one it starts with. */
+/**
+ * The MEMO packages a project depends on beside the ontology, by the prefix of the SysML packages each one declares;
+ * a longer prefix is before the one it starts with. The packages of the layers and disciplines are not here: a project
+ * that lists the ontology has them (`ontologyPackages`).
+ */
 export const MEMO_PACKAGES: readonly { name: string; prefix: string }[] = [
     { name: `${SCOPE}methodology-default`, prefix: 'memo_methodology' },
+    { name: `${SCOPE}extension-anatomy-base`, prefix: 'memo_extension_anatomy_vocabulary' },
     { name: `${SCOPE}extension-anatomy-body-regions`, prefix: 'memo_extension_anatomy_body_regions' },
     { name: `${SCOPE}extension-anatomy-cardiovascular`, prefix: 'memo_extension_anatomy_cardiovascular' },
     { name: `${SCOPE}extension-anatomy-digestive`, prefix: 'memo_extension_anatomy_digestive' },
@@ -115,7 +120,7 @@ export function sysandPackages(projectRoot: string): InstalledPackage[] {
     return [];
 }
 
-function readPackageJson(dir: string): { name?: string; dependencies?: Record<string, string>; devDependencies?: Record<string, string> } | undefined {
+function readPackageJson(dir: string): { name?: string; version?: string; dependencies?: Record<string, string>; devDependencies?: Record<string, string> } | undefined {
     try { return JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8')); } catch { return undefined; }
 }
 
@@ -151,12 +156,40 @@ export function npmPackageFolders(projectRoot: string): string[] {
     return [...found];
 }
 
+/** An npm package's folder and those of the SysML packages it depends on, directly or through another; its own is first. */
+export function withDependencies(dir: string): string[] {
+    const found = new Set([dir]);
+    for (const folder of found) {
+        for (const name of Object.keys(readPackageJson(folder)?.dependencies ?? {})) {
+            const dependency = resolveNpmPackage(name, folder);
+            if (dependency && isSysmlPackage(dependency)) found.add(dependency);
+        }
+    }
+    return [...found];
+}
+
 /** The MEMO packages this installation of MEMO Tools carries, used for a project that installed none itself. */
 export function bundledPackageFolders(): string[] {
     const require = createRequire(import.meta.url);
-    return MEMO_PACKAGES.flatMap(({ name }) => {
-        try { return [dirname(realpathSync(require.resolve(`${name}/package.json`)))]; } catch { return []; }
-    });
+    return [...new Set([`${SCOPE}ontology`, ...MEMO_PACKAGES.map(({ name }) => name)].flatMap(name => {
+        try { return withDependencies(dirname(realpathSync(require.resolve(`${name}/package.json`)))); } catch { return []; }
+    }))];
+}
+
+/** The packages the ontology brings in, by npm name: a project that lists the ontology has them. */
+export function ontologyPackages(): Set<string> {
+    try {
+        const dir = dirname(realpathSync(createRequire(import.meta.url).resolve(`${SCOPE}ontology/package.json`)));
+        return new Set(withDependencies(dir).slice(1).flatMap(folder => readPackageJson(folder)?.name ?? []));
+    } catch { return new Set(); }
+}
+
+/** The version of each MEMO package this installation of MEMO Tools carries. */
+export function bundledVersions(): Map<string, string> {
+    return new Map(bundledPackageFolders().flatMap(folder => {
+        const { name, version } = readPackageJson(folder) ?? {};
+        return name && version ? [[name, version] as const] : [];
+    }));
 }
 
 /** The MEMO package that declares a SysML package of this name. */
@@ -165,13 +198,13 @@ export function memoPackageOf(sysmlPackage: string): string | undefined {
 }
 
 /** The names of the packages a project says it depends on, in either manager; undefined when it has no such file. */
-export function declaredPackages(projectRoot: string): Set<string> | undefined {
+export function declaredPackages(projectRoot: string, { development = true } = {}): Set<string> | undefined {
     const names = new Set<string>();
     let any = false;
     const npm = readPackageJson(projectRoot);
     if (npm) {
         any = true;
-        for (const name of Object.keys({ ...npm.dependencies, ...npm.devDependencies })) names.add(name);
+        for (const name of Object.keys({ ...npm.dependencies, ...development ? npm.devDependencies : {} })) names.add(name);
     }
     const sysand = join(projectRoot, '.project.json');
     if (existsSync(sysand)) {

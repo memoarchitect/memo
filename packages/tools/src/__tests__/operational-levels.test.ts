@@ -29,6 +29,7 @@ const IMPORTS = `
     private import memo_architecture_operational_activities::*;
     private import memo_architecture_operational_workflows::*;
     private import memo_architecture_operational_scenarios::*;
+    private import memo_extension_clinical::*;
     private import memo_architecture_logical_structure::*;
     private import memo_architecture_functional_functions::*;
     private import memo_core_stdlib_analysis::*;`;

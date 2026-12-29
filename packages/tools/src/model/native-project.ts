@@ -29,7 +29,8 @@ import { satisfiesRange } from './version-range.js';
 import { discoverMemoManifests, findMemoManifests, resolveManifestPath } from './manifest.js';
 import { importKpar } from './kpar.js';
 import {
-    MEMO_PACKAGES, archiveFolders, bundledPackageFolders, declaredPackages, foldersUpFrom, npmNameOf, npmPackageFolders, sysandPackages,
+    MEMO_PACKAGES, archiveFolders, bundledPackageFolders, declaredPackages, foldersUpFrom, npmNameOf, npmPackageFolders, ontologyPackages,
+    sysandPackages,
     type InstalledPackage,
 } from './installed-packages.js';
 import type { SemanticOrigin } from './source-provenance.js';
@@ -304,6 +305,8 @@ export function discoverLibraryRoots(
             packageVersion: manifest.version,
         };
         place(abs, root);
+        // An upstream library the package carries, such as AADL, is a library of its own.
+        for (const folder of archiveFolders(abs, root.packageName).slice(1)) addArchive(folder);
     };
 
     // What the project asked Sysand for comes first: it was added to this project by name, and a MEMO
@@ -389,9 +392,19 @@ const MEMO_PACKAGE_NAMES: ReadonlySet<string> = new Set(MEMO_PACKAGES.map(({ nam
 function dependsOn(root: LibraryRoot, name: string, roots: readonly LibraryRoot[], seen = new Set<string>()): boolean {
     if (seen.has(root.packageName)) return false;
     seen.add(root.packageName);
-    const direct = declaredPackages(root.dir);
+    // What a package needs only for its own development is not installed with it.
+    const direct = declaredPackages(root.dir, { development: false });
     if (!direct) return false;
     return direct.has(name) || roots.some(r => direct.has(r.packageName) && dependsOn(r, name, roots, seen));
+}
+
+/** The MEMO packages among `used` that the project neither lists nor gets with one it lists. */
+export function unlistedPackages(projectRoot: string, used: readonly string[], roots: readonly LibraryRoot[]): string[] {
+    const declared = declaredPackages(projectRoot);
+    if (!declared) return [];
+    const broughtIn = declared.has('@memoarchitect/ontology') ? ontologyPackages() : new Set<string>();
+    return used.filter(name => MEMO_PACKAGE_NAMES.has(name) && !declared.has(name) && !broughtIn.has(name)
+        && !roots.some(r => declared.has(r.packageName) && dependsOn(r, name, roots)));
 }
 
 // ─── Import closure ───────────────────────────────────────────────────────────
@@ -694,19 +707,14 @@ export function finishResolution(
 
     // A MEMO package the model imports and the project does not list is found only because this installation
     // carries a copy, so its version is whatever is installed, and another tool does not find it at all.
-    const declared = declaredPackages(root);
-    if (declared) {
-        const listed = (name: string): boolean => declared.has(name)
-            || libraryRoots.some(r => declared.has(r.packageName) && dependsOn(r, name, libraryRoots));
-        const missing = selectedRoots.map(r => r.packageName).filter(name => MEMO_PACKAGE_NAMES.has(name) && !listed(name));
-        if (missing.length > 0) {
-            diagnostics.push({
-                code: 'package-not-listed',
-                severity: 'warning',
-                message: `The model imports from ${missing.join(' and ')}, which the project does not list as a dependency. `
-                    + 'Run `memo migrate-packages` to add it.',
-            });
-        }
+    const missing = unlistedPackages(root, selectedRoots.map(r => r.packageName), libraryRoots);
+    if (missing.length > 0) {
+        diagnostics.push({
+            code: 'package-not-listed',
+            severity: 'warning',
+            message: `The model imports from ${missing.join(' and ')}, which the project does not list as a dependency. `
+                + 'Run `memo migrate-packages` to add it.',
+        });
     }
 
     // ── The binding ──────────────────────────────────────────────────────────

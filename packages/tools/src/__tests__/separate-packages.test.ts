@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { resolveLayerFromPath, resolveNamespaceFromPath } from '../model/layer-resolver.js';
-import { discoverLibraryRoots, discoverProjectSources, type LibraryRoot } from '../model/native-project.js';
+import { discoverLibraryRoots, discoverProjectSources, unlistedPackages, type LibraryRoot } from '../model/native-project.js';
 import { applyPackageMigration, planPackageMigration } from '../model/package-migration.js';
 import { libraryDirectories, loadLibrary, originalPath } from '../model/reference-library.js';
 
@@ -71,6 +71,7 @@ describe('packages installed by Sysand', () => {
 });
 
 describe('memo migrate-packages', () => {
+    const at = (version: string) => () => version;
     const OLD = `package device {
     private import memo::*;
     // Not a use: MethodologyDefinition
@@ -83,26 +84,26 @@ describe('memo migrate-packages', () => {
             'model/plain.sysml': 'package plain {\n    private import memo::*; // MethodologyDefinition\n    part user : User;\n}\n',
             'package.json': JSON.stringify({ name: 'device', dependencies: { '@memoarchitect/ontology': '^1.1.0', other: '2.0.0' } }),
         });
-        applyPackageMigration(planPackageMigration(root, '1.2.0'));
+        applyPackageMigration(planPackageMigration(root, at('1.2.0')));
         expect(readFileSync(join(root, ENTRY), 'utf8')).toBe(OLD.replace('memo::*;\n', 'memo::*;\n    private import memo_methodology::*;\n'));
         expect(readFileSync(join(root, 'model/plain.sysml'), 'utf8')).not.toContain('memo_methodology');
         expect(JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).dependencies)
             .toEqual({ '@memoarchitect/methodology-default': '^1.2.0', '@memoarchitect/ontology': '^1.2.0', other: '2.0.0' });
-        expect(planPackageMigration(root, '1.2.0').changes).toEqual([]);
+        expect(planPackageMigration(root, at('1.2.0')).changes).toEqual([]);
     });
 
     it('lists the packages in a Sysand project\'s .project.json', () => {
         const root = project({
-            [ENTRY]: OLD.replace('memo::*;', 'memo::*;\n    public import memo_extension_clinical::*;'),
+            [ENTRY]: OLD.replace('memo::*;', 'memo::*;\n    public import memo_extension_anatomy::*;'),
             '.project.json': JSON.stringify({ name: 'device', version: '0.1.0', usage: [{ resource: 'pkg:sysand/memoarchitect/memo-ontology', versionConstraint: '^1.1.0' }] }),
         });
-        const plan = planPackageMigration(root, '1.2.0');
+        const plan = planPackageMigration(root, at('1.2.0'));
         applyPackageMigration(plan);
         expect(plan.install).toBe('sysand sync');
         expect(JSON.parse(readFileSync(join(root, '.project.json'), 'utf8')).usage).toEqual([
             { resource: 'pkg:sysand/memoarchitect/memo-ontology', versionConstraint: '^1.2.0' },
             { resource: 'pkg:sysand/memoarchitect/memo-methodology-default', versionConstraint: '^1.2.0' },
-            { resource: 'pkg:sysand/memoarchitect/memo-extension-clinical', versionConstraint: '^1.2.0' },
+            { resource: 'pkg:sysand/memoarchitect/memo-extension-anatomy', versionConstraint: '^1.2.0' },
         ]);
         expect(existsSync(join(root, 'package.json'))).toBe(false);
     });
@@ -115,7 +116,7 @@ describe('memo migrate-packages', () => {
             'memo_packages/device-anatomy-fma/device_anatomy_fma.sysml': `${GENERATED}package device_anatomy_fma { }\n`,
         };
         const root = project(files);
-        applyPackageMigration(planPackageMigration(root, '1.2.0'));
+        applyPackageMigration(planPackageMigration(root, at('1.2.0')));
         expect(readFileSync(join(root, ENTRY), 'utf8')).toContain('public import memo_extension_anatomy_fma::*;');
         expect(Object.keys(JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).dependencies)).toContain('@memoarchitect/extension-anatomy');
         expect(existsSync(join(root, 'memo_packages'))).toBe(false);
@@ -123,7 +124,7 @@ describe('memo migrate-packages', () => {
 
         // One file somebody wrote, and the whole folder stays, imported as before.
         const edited = project({ ...files, 'memo_packages/device-anatomy-fma/own.sysml': 'package own { }\n' });
-        const plan = planPackageMigration(edited, '1.2.0');
+        const plan = planPackageMigration(edited, at('1.2.0'));
         expect(plan.folders).toEqual([]);
         applyPackageMigration(plan);
         expect(readFileSync(join(edited, ENTRY), 'utf8')).toContain('device_anatomy_fma::*');
@@ -135,11 +136,137 @@ describe('memo migrate-packages', () => {
             'memo_packages/clinical/memo.package.yaml': "name: '@memoarchitect/example-extension-clinical'\nsysmlDir: .\n",
             'memo_packages/robot-platform/memo.package.yaml': 'name: robot-platform\nsysmlDir: .\n',
         });
-        const plan = planPackageMigration(root, '1.2.0');
+        const plan = planPackageMigration(root, at('1.2.0'));
         applyPackageMigration(plan);
         expect(plan.copies).toEqual([join(root, 'memo_packages/clinical')]);
         expect(plan.changes.join('\n')).not.toContain('robot-platform');
         expect(existsSync(join(root, 'memo_packages/clinical'))).toBe(true);
+    });
+});
+
+describe('memo migrate-packages from 1.x to 2.0', () => {
+    const versions: Record<string, string> = { '@memoarchitect/ontology': '2.0.0', '@memoarchitect/methodology-default': '2.1.0', '@memoarchitect/extension-anatomy': '2.0.3' };
+    const versionOf = (name: string) => versions[name] ?? '2.0.0';
+    const migrate = (files: Record<string, string>) => {
+        const root = project(files);
+        const plan = planPackageMigration(root, versionOf);
+        applyPackageMigration(plan);
+        expect(planPackageMigration(root, versionOf).changes).toEqual([]);
+        return { root, plan, read: (path: string) => readFileSync(join(root, path), 'utf8') };
+    };
+    const npm = (dependencies: Record<string, string>) => ({ 'package.json': JSON.stringify({ name: 'device', dependencies }) });
+
+    it('moves each listed MEMO package to its own current version, as it was written', () => {
+        const { read } = migrate({
+            [ENTRY]: 'package device {\n    private import memo::*;\n    private import memo_methodology::*;\n}\n',
+            ...npm({ '@memoarchitect/ontology': '1.2.1', '@memoarchitect/methodology-default': '^1.2.1', '@memoarchitect/extension-clinical': '1.2.1', other: '1.0.0' }),
+        });
+        expect(JSON.parse(read('package.json')).dependencies).toEqual({
+            '@memoarchitect/ontology': '2.0.0', '@memoarchitect/methodology-default': '^2.1.0', '@memoarchitect/extension-clinical': '2.0.0', other: '1.0.0',
+        });
+    });
+
+    it('types a step or a scenario by the discipline whose field it sets', () => {
+        const { read, plan } = migrate({
+            [ENTRY]: 'package device { private import memo::*; }\n',
+            'model/steps.sysml': `package steps {
+    private import memo::*;
+    // attribute :>> potentialHarm = "a comment {";
+    action def Work : ClinicalStep {
+        action cut : ClinicalStep {
+            @MemoIdentity { :>> label = "Cut { here"; }
+            attribute :>> severityIfFailed = SeverityKind::major;
+            attribute :>> potentialHarm = "bleeding";
+        }
+        action rest : ClinicalStep { attribute :>> taskGoal = "rest"; }
+    }
+    action misuse : OperativeScenario { attribute :>> selectionRationale = "severe"; }
+    action def Attack :> OperativeScenario { attribute :>> securityObjective = "integrity"; }
+    action own : OwnScenario { attribute :>> selectionRationale = "own"; }
+    action check : OperativeScenario {
+        attribute :>> stimulusSummary = "a pulse";
+    }
+}
+`,
+            ...npm({ '@memoarchitect/ontology': '2.0.0' }),
+        });
+        const text = read('model/steps.sysml');
+        expect(text).toContain('action cut : ClinicalStep, CriticalTask {');
+        expect(text).toContain('action def Work : ClinicalStep {');
+        expect(text).toContain('action rest : ClinicalStep {');
+        expect(text).toContain('action misuse : HazardRelatedUseScenario {');
+        expect(text).toContain('action def Attack :> AttackPath {');
+        expect(text).toContain('action own : OwnScenario {');
+        expect(text).not.toContain('import memo_assurance');
+        expect(plan.manual).toEqual(['model/steps.sysml:16: `stimulusSummary` is not on a scenario any more. `TestScenario` has it']);
+    });
+
+    it('names the package a type is in now', () => {
+        const { read } = migrate({
+            [ENTRY]: `package device {
+    private import memo_architecture_operational_activities::*;
+    private import memo_assurance_requirements::RiskDriver;
+    private import memo_artifacts_core::*;
+    action close : ClinicalStep { attribute :>> potentialHarm = "leak"; }
+}
+`,
+            ...npm({ '@memoarchitect/ontology': '^1.2.1' }),
+        });
+        const text = read(ENTRY);
+        for (const name of ['memo_architecture_operational_activities_clinical::*', 'memo_assurance_safety_risk::RiskDriver', 'memo_assurance_human_factors::*']) expect(text).toContain(`private import ${name};`);
+        expect(text).not.toContain('memo_architecture_decisions');
+    });
+
+    it('imports the anatomy a model used through the clinical package, and only then', () => {
+        const files = (use: string) => ({
+            [ENTRY]: `package device {\n    private import memo::*;\n    public import memo_extension_clinical::*;\n${use}}\n`,
+            ...npm({ '@memoarchitect/ontology': '1.2.1', '@memoarchitect/extension-clinical': '1.2.1' }),
+        });
+        const selector = migrate(files('    part organs : AnatomySelector;\n'));
+        expect(selector.read(ENTRY)).toContain('    public import memo_extension_anatomy::*;');
+        expect(JSON.parse(selector.read('package.json')).dependencies['@memoarchitect/extension-anatomy']).toBe('2.0.3');
+        rmSync(base, { recursive: true, force: true });
+        // The root of anatomy comes with the ontology, so nothing is listed for it.
+        const root = migrate(files('    part organ : AnatomyEntity;\n'));
+        expect(root.read(ENTRY)).toContain('    public import memo_extension_anatomy_vocabulary::*;');
+        expect(Object.keys(JSON.parse(root.read('package.json')).dependencies)).toEqual(['@memoarchitect/ontology', '@memoarchitect/extension-clinical']);
+        rmSync(base, { recursive: true, force: true });
+        expect(migrate(files('')).read(ENTRY)).not.toContain('anatomy');
+    });
+
+    it('leaves a project alone that lists the ontology and uses what it brings in', () => {
+        const root = project({
+            [ENTRY]: 'package device {\n    private import memo::*;\n    private import memo_extension_clinical::*;\n    private import memo_extension_anatomy::*;\n}\n',
+            ...npm({ '@memoarchitect/ontology': '2.0.0', '@memoarchitect/extension-anatomy': '2.0.3' }),
+        });
+        expect(planPackageMigration(root, versionOf).changes).toEqual([]);
+        // The warning of `memo validate` says the same of the packages a model reaches.
+        const roots = discoverLibraryRoots(root);
+        const reached = roots.map(r => r.packageName).filter(name => /-(clinical|anatomy|anatomy-base)$/.test(name));
+        expect(reached).toHaveLength(3);
+        expect(unlistedPackages(root, reached, roots)).toEqual([]);
+        writeFileSync(join(root, 'package.json'), JSON.stringify({ name: 'device', dependencies: { '@memoarchitect/ontology': '2.0.0' } }));
+        expect(unlistedPackages(root, reached, roots)).toEqual(['@memoarchitect/extension-anatomy']);
+    });
+
+    it('drops the risk analysis extension', () => {
+        const { read } = migrate({
+            [ENTRY]: 'package device {\n    private import memo::*;\n    public import memo_extension_risk_analysis::*;\n}\n',
+            '.project.json': JSON.stringify({ name: 'device', version: '0.1.0', usage: [
+                { resource: 'pkg:sysand/memoarchitect/memo-ontology', versionConstraint: '^1.2.1' },
+                { resource: 'pkg:sysand/memoarchitect/memo-extension-risk-analysis', versionConstraint: '^1.2.1' },
+            ] }),
+        });
+        expect(read(ENTRY)).toContain('public import memo_assurance_safety_risk_extended::*;');
+        expect(JSON.parse(read('.project.json')).usage).toEqual([{ resource: 'pkg:sysand/memoarchitect/memo-ontology', versionConstraint: '^2.0.0' }]);
+    });
+
+    it('does not add the ontology to a project that uses some of its packages alone', () => {
+        const { plan } = migrate({
+            [ENTRY]: 'package device {\n    private import memo_assurance_safety_risk::*;\n}\n',
+            ...npm({ '@memoarchitect/risk': '2.0.0' }),
+        });
+        expect(plan.added).toEqual([]);
     });
 });
 
