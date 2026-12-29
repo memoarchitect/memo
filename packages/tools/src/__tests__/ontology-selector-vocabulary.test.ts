@@ -27,7 +27,7 @@ describe.runIf(compilerConfigured && examplesPresent)('the ontology\'s own selec
         const example = await compiledExample('temperature-alarm');
         const files = [...['src', 'methodologies', 'extensions'].flatMap(folder => findSysmlFiles(resolve(MEMO_ROOT, folder)))]
             // The FMA classes are generated and hold no selector.
-            .filter(file => !/\/anatomy\w*\/src\/fma\//.test(file));
+            .filter(file => !/\/anatomy\w*\/src\/(fma\/|memo_extension_anatomy_fma)/.test(file));
         expect(files.length).toBeGreaterThan(0);
         const compiled = await compileModelWithSelected({
             config: { modelName: 'ontology', toolchain: { compiler: process.env.MEMO_TOOLCHAIN_COMPILER } } as never,

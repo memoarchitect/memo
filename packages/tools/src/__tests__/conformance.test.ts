@@ -179,8 +179,9 @@ describe('DD-4: Syside compatibility — structural invariants', () => {
 
     const allEntries = collectAllSysml();
     // Every declared package FQN (wrappers + leaves) across all files is a valid import target.
-    // The generated FMA facade is one too, and its files are not read here.
-    const declaredPackages = new Set([...allEntries.flatMap(e => e.allPackages), 'memo_extension_anatomy_fma']);
+    // So is the generated facade of each anatomy package, whose files are not read here.
+    const anatomyFacades = readdirSync(EXTENSIONS_ROOT).filter(dir => dir.startsWith('anatomy_')).map(dir => `memo_extension_${dir}`);
+    const declaredPackages = new Set([...allEntries.flatMap(e => e.allPackages), ...anatomyFacades]);
 
     it('C1: every SysML source has a unique package declaration', () => {
         const missing = allEntries
