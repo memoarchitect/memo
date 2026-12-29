@@ -21,6 +21,11 @@ extensions:
   template: ./extensions/template
   clinical: ./extensions/clinical
   anatomy: ./extensions/anatomy
+  anatomy_cardiovascular: ./extensions/anatomy_cardiovascular
+  anatomy_general: ./extensions/anatomy_general
+  anatomy_musculoskeletal: ./extensions/anatomy_musculoskeletal
+  anatomy_nervous: ./extensions/anatomy_nervous
+  anatomy_organs: ./extensions/anatomy_organs
   risk_analysis: ./extensions/risk_analysis
 # External upstream SysML v2 libraries kept separate from `src/` (own KPAR and licence).
 externals:

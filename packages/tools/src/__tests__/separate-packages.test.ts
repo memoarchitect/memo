@@ -50,21 +50,23 @@ describe('packages installed by Sysand', () => {
     });
 
     it('win over the same package from npm, and a warning names both versions only when they differ', () => {
+        // MEMO Tools carries the packages at its own version, so the project's is that one.
+        const version: string = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')).version;
         const files = (npm: string) => ({
             [ENTRY]: 'package device { }\n',
             'package.json': JSON.stringify({ name: 'device', dependencies: { '@memoarchitect/extension-clinical': npm } }),
             ...npmPackage('@memoarchitect/extension-clinical', npm),
-            '.sysand/env.toml': environment({ publisher: 'memoarchitect', name: 'memo-extension-clinical', version: '1.2.0', folder: 'clinical' }),
+            '.sysand/env.toml': environment({ publisher: 'memoarchitect', name: 'memo-extension-clinical', version: version, folder: 'clinical' }),
             '.sysand/lib/clinical/src/clinical.sysml': 'package memo_extension_clinical { }\n',
         });
         const warnings = (root: string) => discoverProjectSources(root).diagnostics.map(d => d.message).filter(m => m.includes('extension-clinical'));
-        const root = project(files('1.3.0'));
+        const root = project(files('99.0.0'));
         expect(discoverLibraryRoots(root).filter((r: LibraryRoot) => r.packageName === '@memoarchitect/extension-clinical').map(r => r.dir)).toEqual([join(root, '.sysand/lib/clinical')]);
         expect(warnings(root)).toHaveLength(1);
-        expect(warnings(root)[0]).toContain('1.2.0');
-        expect(warnings(root)[0]).toContain('1.3.0');
+        expect(warnings(root)[0]).toContain(version);
+        expect(warnings(root)[0]).toContain('99.0.0');
         rmSync(base, { recursive: true, force: true });
-        expect(warnings(project(files('1.2.0')))).toEqual([]);
+        expect(warnings(project(files(version)))).toEqual([]);
     });
 });
 

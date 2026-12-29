@@ -30,6 +30,8 @@ From version 1.2.0, add the other packages your model uses in the same way, at t
 | `@memoarchitect/extension-anatomy` | `memo_extension_anatomy_fma::*` | Human anatomy, from the Foundational Model of Anatomy |
 | `@memoarchitect/extension-risk-analysis` | `memo_extension_risk_analysis::*` | Risk analysis |
 
+Anatomy brings in five packages, one for each body system and one for the types they share. You can add a single one instead: see [Anatomy](../../ontology/extensions/anatomy.md#use-one-body-system).
+
 `memo init` lists the ontology and the methodology in a new project. For a project made with an earlier version, run `memo migrate-packages`: it adds the imports and dependencies the model needs.
 
 ## 2. Point the modeling environment at it

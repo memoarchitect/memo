@@ -327,7 +327,7 @@ nav:
                   - "memo_extension_anatomy": sysml-api/extensions/anatomy/src/anatomy_extension.md
                   - "memo_extension_anatomy_presets": sysml-api/extensions/anatomy/src/presets/memo_extension_anatomy_presets.md
                   - "memo_extension_anatomy_selector": sysml-api/extensions/anatomy/src/selector/memo_extension_anatomy_selector.md
-                  - "memo_extension_anatomy_vocabulary": sysml-api/extensions/anatomy/src/vocabulary/memo_extension_anatomy_vocabulary.md
+                  - "memo_extension_anatomy_vocabulary": sysml-api/extensions/anatomy_general/src/vocabulary/memo_extension_anatomy_vocabulary.md
               - "Extensions — Risk analysis":
                   - "memo_extension_risk_analysis_extended": sysml-api/extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md
                   - "memo_extension_risk_analysis": sysml-api/extensions/risk_analysis/src/risk_analysis_extension.md
@@ -457,6 +457,7 @@ nav:
       - Architect documentation: https://memoarchitect.com/memo-architect/
   - Release notes:
       - release-notes/index.md
+      - "1.2.1": release-notes/1.2.1.md
       - "1.2.0": release-notes/1.2.0.md
       - "1.1.0": release-notes/1.1.0.md
       - "1.0.1": release-notes/1.0.1.md

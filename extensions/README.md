@@ -63,7 +63,8 @@ select:
   under `clinical/src/`, declaring its definitions and rules. A facade that left
   one out would leave it out of every project that imports the extension.
 - **the extensions it builds on.** `clinical` publicly imports
-  `memo_extension_anatomy`.
+  `memo_extension_anatomy`. That one is the exception: it brings in the anatomy
+  vocabulary only, and the classes are imported as `memo_extension_anatomy_fma`.
 
 A test holds each facade's public imports equal to the packages the directory
 declares plus the extensions it imports, and checks that every example using an
@@ -131,7 +132,8 @@ Enumeration literals are not definitions and are not prefixed —
 | --- | --- | --- |
 | `template/` | `Template` | The skeleton to copy. |
 | `clinical/` | `Clinical` | Clinical-procedure data on the base operational workflow. |
-| `anatomy/` | `Anatomy` | Every class of the Foundational Model of Anatomy (`memo_extension_anatomy_fma`) and the vocabulary they specialize. The classes keep their FMA names. |
+| `anatomy/` | `Anatomy` | Every class of the Foundational Model of Anatomy (`memo_extension_anatomy_fma`). It holds the body regions and brings in the packages below. The classes keep their FMA names. |
+| `anatomy_general/`, `anatomy_cardiovascular/`, `anatomy_nervous/`, `anatomy_organs/`, `anatomy_musculoskeletal/` | `Anatomy` | The FMA classes of a body system, and in `anatomy_general/` the types and the vocabulary they share. Each depends on those before it. Their classes and facades are generated. |
 | `risk_analysis/` | `RiskAnalysis` | Essential performance, clinical adverse events, clinical study hazards, and risks a control introduces. |
 
 AADL runtime categories (`SoftwareProcess`, `SoftwareThread`, `SoftwareSubprogram`,

@@ -2,12 +2,13 @@
 
 Versioned under [semantic versioning](https://semver.org/). From 1.0 a breaking change raises the major number, an addition raises the minor and a correction raises the patch. [What stays the same in 1.x](../reference/stability.md) has the details. Before 1.0 a breaking change raised the minor number. Every release is tagged in the repository. These notes cover the ontology library, its examples and its documentation.
 
-**Documentation version: [1.2.0](1.2.0.md) (published)**
+**Documentation version: [1.2.1](1.2.1.md) (development)**
 
 Each release has its own page. Select a version for its changes and migration instructions.
 
 | Release | Notes |
 | --- | --- |
+| [1.2.1](1.2.1.md) | Human anatomy in packages by body system; Anatomy, Clinical and Risk analysis on Sysand |
 | [1.2.0](1.2.0.md) | Separate packages for the methodology and each extension, packages from Sysand, all of human anatomy as a package. Existing projects run `memo migrate-packages` |
 | [1.1.0](1.1.0.md) | One command line, action parameter values, corrected templates and examples |
 | [1.0.1](1.0.1.md) | Queries in the document templates |

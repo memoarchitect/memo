@@ -22,7 +22,7 @@ export const referenceSections = [
   section('Foundations', 'Root namespace', 'memo_namespaces.sysml', 'reference/index.md', 'Public imports of the base ontology.'),
   ...['messaging', 'ros'].map((slug) => section('Middleware', { ros: 'ROS 2' }[slug] ?? slug[0].toUpperCase() + slug.slice(1), `middleware/${slug}/`, `ontology/middleware/${slug}.md`, 'Opt-in middleware definitions inside the ontology.')),
   ...[['Clinical', 'clinical'], ['Anatomy', 'anatomy'], ['Risk analysis', 'risk_analysis']]
-    .map(([title, slug]) => section('Extensions', title, `extensions/${slug}/`, `ontology/extensions/${slug.replaceAll('_', '-')}.md`, 'Optional domain definitions that specialize the base ontology.')),
+    .map(([title, slug]) => section('Extensions', title, `extensions/${slug}`, `ontology/extensions/${slug.replaceAll('_', '-')}.md`, 'Optional domain definitions that specialize the base ontology.')),
 ];
 export function sectionFor(record) {
   const found = referenceSections.find(({ prefix }) => record.relativeSource.startsWith(prefix));

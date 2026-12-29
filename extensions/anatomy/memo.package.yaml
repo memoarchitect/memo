@@ -7,7 +7,7 @@
 # (`type`, `extends`, `usage`, `ontologies`, `methodology`, `modules`) were
 # removed at the native semantic flip and are now rejected if present.
 name: '@memoarchitect/extension-anatomy'
-version: 1.2.0
+version: 1.2.1
 description: "Human anatomy as SysML v2 types: every class of the Foundational Model of Anatomy (FMA)"
 license: MIT AND CC-BY-4.0
 tags:

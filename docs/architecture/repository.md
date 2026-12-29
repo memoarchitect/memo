@@ -6,7 +6,12 @@ The repository holds several packages. Each one is a SysML library of its own, a
 | --- | --- | --- | --- |
 | `@memoarchitect/ontology` | `memoarchitect/memo-ontology` | `src/` | Nothing |
 | `@memoarchitect/methodology-default` | `memoarchitect/memo-methodology-default` | `methodologies/default/` | Ontology |
-| `@memoarchitect/extension-anatomy` | `memoarchitect/memo-extension-anatomy` | `extensions/anatomy/` | Ontology |
+| `@memoarchitect/extension-anatomy-general` | `memoarchitect/memo-extension-anatomy-general` | `extensions/anatomy_general/` | Ontology |
+| `@memoarchitect/extension-anatomy-cardiovascular` | `memoarchitect/memo-extension-anatomy-cardiovascular` | `extensions/anatomy_cardiovascular/` | Ontology, Anatomy general |
+| `@memoarchitect/extension-anatomy-nervous` | `memoarchitect/memo-extension-anatomy-nervous` | `extensions/anatomy_nervous/` | Ontology, Anatomy general, cardiovascular |
+| `@memoarchitect/extension-anatomy-organs` | `memoarchitect/memo-extension-anatomy-organs` | `extensions/anatomy_organs/` | Ontology, Anatomy general, cardiovascular, nervous |
+| `@memoarchitect/extension-anatomy-musculoskeletal` | `memoarchitect/memo-extension-anatomy-musculoskeletal` | `extensions/anatomy_musculoskeletal/` | Ontology, Anatomy general, cardiovascular, nervous, organs |
+| `@memoarchitect/extension-anatomy` | `memoarchitect/memo-extension-anatomy` | `extensions/anatomy/` | Ontology, all other anatomy packages |
 | `@memoarchitect/extension-clinical` | `memoarchitect/memo-extension-clinical` | `extensions/clinical/` | Ontology, Anatomy |
 | `@memoarchitect/extension-risk-analysis` | `memoarchitect/memo-extension-risk-analysis` | `extensions/risk_analysis/` | Ontology |
 | `@memoarchitect/tools` | | `packages/tools/` | All of them |

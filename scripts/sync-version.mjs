@@ -35,6 +35,11 @@ if (packageName === '@memoarchitect/ontology') {
     // They ship from this repo and carry the product's version, so they belong
     // under the same check rather than under the next person's memory.
     'extensions/anatomy/memo.package.yaml',
+    'extensions/anatomy_cardiovascular/memo.package.yaml',
+    'extensions/anatomy_general/memo.package.yaml',
+    'extensions/anatomy_musculoskeletal/memo.package.yaml',
+    'extensions/anatomy_nervous/memo.package.yaml',
+    'extensions/anatomy_organs/memo.package.yaml',
     'extensions/clinical/memo.package.yaml',
     'extensions/risk_analysis/memo.package.yaml',
     // These files are emitted by a YAML dumper that quotes only what YAML

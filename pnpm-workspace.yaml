@@ -3,5 +3,6 @@ packages:
   - "packages/*"
   - "methodologies/*"
   - "extensions/anatomy"
+  - "extensions/anatomy_*"
   - "extensions/clinical"
   - "extensions/risk_analysis"

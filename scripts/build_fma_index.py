@@ -10,13 +10,15 @@ large-file storage: http://purl.org/sig/ont/fma.owl, or fma.zip (11 MB) under
 http://sig.biostr.washington.edu/share/downloads/fma/release/5.1.0/.
 
 FMA 5.1.0 (University of Washington Structural Informatics Group, CC BY 4.0) is a
-frozen release, so this runs once per FMA version or change of the additions, not per build. It writes:
+frozen release, so this runs once per FMA version or change of the additions, not per build. Then run
+`node extensions/anatomy/scripts/assign-systems.mjs`, which adds to the index the body system, and so
+the package, each class is in. This writes:
 
     extensions/anatomy/data/fma-index.json.gz
         every class under Anatomical entity: its SysML name, parent, home file,
         definition and its own relations, and each relation's feature and naming.
-        `memo anatomy generate` reads only this; it knows nothing of OWL.
-    extensions/anatomy/src/vocabulary/memo_extension_anatomy_vocabulary.sysml
+        generate-fma.mjs reads only this; it knows nothing of OWL.
+    extensions/anatomy_general/src/vocabulary/memo_extension_anatomy_vocabulary.sysml
         `AnatomyEntity`, with one abstract feature per FMA relation, subsetting
         as FMA's relation hierarchy does.
 
@@ -68,7 +70,7 @@ transition true until use variant variation verification verify via view viewpoi
 ROOT_DIR = Path(__file__).resolve().parent.parent
 ADDITIONS = ROOT_DIR / "extensions/anatomy/data/additions.json"
 OUT_INDEX = ROOT_DIR / "extensions/anatomy/data/fma-index.json.gz"
-OUT_VOCAB = ROOT_DIR / "extensions/anatomy/src/vocabulary/memo_extension_anatomy_vocabulary.sysml"
+OUT_VOCAB = ROOT_DIR / "extensions/anatomy_general/src/vocabulary/memo_extension_anatomy_vocabulary.sysml"
 
 
 def local(iri):

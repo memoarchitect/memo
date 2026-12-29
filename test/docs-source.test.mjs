@@ -74,9 +74,9 @@ test('version synchronization updates development and published Home labels toge
     const files = ['VERSION', 'package.json', 'packages/tools/package.json', 'pyproject.toml', 'README.md', 'packages/tools/README.md',
       'ontology/memo.package.yaml', 'profile/memo.package.yaml',
       'methodologies/default/memo.package.yaml',
-      ...['anatomy','clinical','risk_analysis'].map((name) => `extensions/${name}/memo.package.yaml`),
+      ...['anatomy','anatomy_cardiovascular','anatomy_general','anatomy_musculoskeletal','anatomy_nervous','anatomy_organs','clinical','risk_analysis'].map((name) => `extensions/${name}/memo.package.yaml`),
       'methodologies/default/src/profiles/memo_profiles.sysml', 'methodologies/default/package.json',
-      ...['anatomy','clinical','risk_analysis'].map((name) => `extensions/${name}/package.json`), 'docs/index.md', 'docs/release-status.json',
+      ...['anatomy','anatomy_cardiovascular','anatomy_general','anatomy_musculoskeletal','anatomy_nervous','anatomy_organs','clinical','risk_analysis'].map((name) => `extensions/${name}/package.json`), 'docs/index.md', 'docs/release-status.json',
       'docs/how-to/install/npm.md', 'docs/release-notes/index.md'];
     for (const file of files) { mkdirSync(dirname(join(directory, file)), { recursive: true }); writeFileSync(join(directory, file), readFileSync(join(root, file))); }
     writeFileSync(join(directory, 'VERSION'), '0.26.0\n');
@@ -123,7 +123,7 @@ test('extension reference preserves package identity, parents, fields and abstra
   const { root, declarationRecords } = await import('../scripts/lib/sysml-source.mjs');
   const descriptions = JSON.parse(readFileSync(root + 'scripts/lib/extension-descriptions.json', 'utf8'));
   for (const declaration of declarationRecords.filter((d) => d.record.sourcePath.startsWith('extensions/'))) {
-    const extension = declaration.record.sourcePath.split('/')[1].replaceAll('_', '-');
+    const extension = declaration.record.sourcePath.split('/')[1].replace(/^anatomy_.*/, 'anatomy').replaceAll('_', '-');
     const guide = readFileSync(root + `docs/ontology/extensions/${extension}.md`, 'utf8');
     assert.ok(descriptions[declaration.name], declaration.name);
     assert.ok(guide.includes(`id="${declaration.name.toLowerCase()}"`), declaration.name);

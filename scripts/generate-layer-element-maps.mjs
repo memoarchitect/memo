@@ -49,7 +49,7 @@ const pages = pageSpecs.map(({slug, index, path, extension, middleware: isMiddle
   const kinds = new Set(['part def', 'item def', 'action def', 'use case def',
     'requirement def', 'verification def', 'state def', 'port def', 'interface def',
     'flow def', 'constraint def', 'calc def', 'attribute def']);
-  const sourcePrefix = isMiddleware ? `middleware/${name}/` : extension ? `extensions/${name}/src/` : `${index < 5 ? 'architecture' : 'assurance'}/${slug.replaceAll('-', '_')}/`;
+  const sourcePrefix = isMiddleware ? `middleware/${name}/` : extension ? `extensions/${name}` : `${index < 5 ? 'architecture' : 'assurance'}/${slug.replaceAll('-', '_')}/`;
   const expected = declarationRecords.filter((element) => (extension || kinds.has(element.kind))
     && (element.record.relativeSource.startsWith(sourcePrefix)
       || (slug === 'logical' && element.record.relativeSource.startsWith('architecture/decisions/'))))

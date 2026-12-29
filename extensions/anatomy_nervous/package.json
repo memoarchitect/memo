@@ -1,0 +1,43 @@
+{
+  "name": "@memoarchitect/extension-anatomy-nervous",
+  "version": "1.2.1",
+  "description": "Human anatomy as SysML v2 types, from the Foundational Model of Anatomy (FMA): the brain, spinal cord, nerves and eyes",
+  "homepage": "https://memoarchitect.com/memo/",
+  "keywords": [
+    "sysml-v2",
+    "mbse",
+    "memo",
+    "anatomy",
+    "fma",
+    "nervous",
+    "medical-device"
+  ],
+  "license": "MIT AND CC-BY-4.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/memoarchitect/memo.git",
+    "directory": "extensions/anatomy_nervous"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "README.md",
+    "NOTICE.md",
+    "LICENSES/",
+    "memo.package.yaml",
+    "src/"
+  ],
+  "dependencies": {
+    "@memoarchitect/extension-anatomy-cardiovascular": "workspace:^",
+    "@memoarchitect/extension-anatomy-general": "workspace:^",
+    "@memoarchitect/ontology": "workspace:^"
+  },
+  "scripts": {
+    "prepare": "node ../anatomy/scripts/generate-fma.mjs nervous"
+  }
+}

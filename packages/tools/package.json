@@ -1,6 +1,6 @@
 {
   "name": "@memoarchitect/tools",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "A compiler for your medical-device assurance stack — compiles SysML v2 architecture models, evaluates ISO 14971 / IEC 62304 / IEC 62366 closure rules, and runs in CI",
   "homepage": "https://memoarchitect.com/memo/",
   "keywords": [
@@ -76,6 +76,11 @@
   },
   "dependencies": {
     "@memoarchitect/extension-anatomy": "workspace:*",
+    "@memoarchitect/extension-anatomy-cardiovascular": "workspace:*",
+    "@memoarchitect/extension-anatomy-general": "workspace:*",
+    "@memoarchitect/extension-anatomy-musculoskeletal": "workspace:*",
+    "@memoarchitect/extension-anatomy-nervous": "workspace:*",
+    "@memoarchitect/extension-anatomy-organs": "workspace:*",
     "@memoarchitect/extension-clinical": "workspace:*",
     "@memoarchitect/extension-risk-analysis": "workspace:*",
     "@memoarchitect/methodology-default": "workspace:*",

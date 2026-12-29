@@ -117,9 +117,9 @@ const endsOf = (body) => {
 const packagePattern = /^\s*package\s+([A-Za-z_][A-Za-z0-9_]*)\s*\{/gm;
 const importPattern = /^\s*(public|private)?\s*import\s+([^;]+);/gm;
 
-// The FMA classes (extensions/anatomy/src/fma) are generated and number more than 100,000: they are described, not listed.
+// The FMA classes (extensions/anatomy*/src/fma) are generated and number more than 100,000: they are described, not listed.
 const extensionSources = readdirSync(join(root, 'extensions')).map((name) => join(root, 'extensions', name, 'src')).filter(existsSync).flatMap(walk)
-  .filter((path) => !posix(path).includes('/anatomy/src/fma/'));
+  .filter((path) => !/\/anatomy\w*\/src\/fma\//.test(posix(path)));
 const sourceFiles = [...walk(sourceRoot), ...walk(methodologyRoot), ...extensionSources]
   .filter((path) => path.endsWith('.sysml'))
   .sort();
