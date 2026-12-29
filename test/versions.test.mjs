@@ -1,0 +1,53 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { ONTOLOGY, SCOPE, nextVersions, parseNote, parseVersions, writeVersions } from '../scripts/lib/versions.mjs';
+import { compareSysml, definitions } from '../scripts/lib/sysml-diff.mjs';
+
+const text = 'memo: 1.4.0 # the set\n\npackages:\n  core: 1.3.0\n  core-more: 1.3.2\n  risk: 1.4.1\n  outside: 1.2.0\n';
+const versions = parseVersions(text);
+const inside = new Map([[ONTOLOGY, [`${SCOPE}risk`]], [`${SCOPE}risk`, [`${SCOPE}core`]]]);
+const note = (levels) => ({ levels: new Map(Object.entries(levels).map(([name, level]) => [SCOPE + name, level])) });
+const after = (...notes) => Object.fromEntries([...nextVersions(versions, notes.map(note), inside)].map(([name, version]) => [name.slice(SCOPE.length), version]));
+
+test('versions.yaml is read, and written back with its comments', () => {
+  assert.equal(versions.get(ONTOLOGY), '1.4.0');
+  assert.equal(writeVersions(text, new Map([[`${SCOPE}core`, '1.3.1']])), text.replace('core: 1.3.0', 'core: 1.3.1'));
+  assert.throws(() => parseVersions('memo: 1.4\n'), /not a semantic version/);
+  assert.throws(() => parseVersions('packages:\n  core: 1.0.0\n'), /`memo` is missing/);
+});
+
+test('only the changed packages move, and MEMO moves with the packages it brings in', () => {
+  assert.deepEqual(after({ risk: 'patch' }), { ontology: '1.4.1', risk: '1.4.2' });
+  assert.deepEqual(after({ core: 'minor' }, { core: 'patch', risk: 'patch' }), { ontology: '1.5.0', core: '1.4.0', risk: '1.4.2' });
+  assert.deepEqual(after({ outside: 'minor' }), { outside: '1.3.0' });
+});
+
+test('a breaking change moves every package to the next first number', () => {
+  assert.deepEqual(after({ outside: 'major' }), { ontology: '2.0.0', core: '2.0.0', 'core-more': '2.0.0', risk: '2.0.0', outside: '2.0.0' });
+});
+
+test('a change note names known packages, a level and what a project notices', () => {
+  const parse = (body) => parseNote(body, 'changes/x.md', versions);
+  assert.deepEqual([...parse('---\nrisk: minor\n---\nA new rule.\n').levels], [[`${SCOPE}risk`, 'minor']]);
+  assert.throws(() => parse('---\nrisky: minor\n---\nText\n'), /no package/);
+  assert.throws(() => parse('---\nrisk: big\n---\nText\n'), /patch, minor, major/);
+  assert.throws(() => parse('---\nrisk: minor\n---\n'), /says nothing/);
+});
+
+test('the check tells a breaking change from an addition and from a comment', () => {
+  const model = (body) => [`// Text\npackage p {\n${body}\n}\n`];
+  const old = 'part def Pump :> Part { attribute rate : Real; attribute label = "a;{b"; }\nconstraint def PumpRule { attribute severity = Kind::warning; }\nenum def Mode { enum on; enum off; }';
+  const compare = (body, available) => compareSysml(model(old), model(body), available);
+  const none = { major: [], minor: [], patch: [] };
+  assert.deepEqual(compare(old), none);
+  assert.deepEqual(compare(`${old} // more`), { ...none, patch: ['comments changed'] });
+  assert.deepEqual(compare(`${old}\npart def Valve;`).minor, ['Valve is new']);
+  assert.deepEqual(compare(old.replace('attribute rate : Real;', '')).major, ['Pump.rate is gone']);
+  assert.deepEqual(compare(old.replace('rate : Real', 'rate : Real[1]')).major, ['Pump.rate is now required']);
+  assert.deepEqual(compare(old.replace('enum off;', '')).major, ['Mode.off is gone']);
+  assert.deepEqual(compare(old.replace('::warning', '::error')).major, ['PumpRule is now error']);
+  assert.deepEqual(compare(old.replace('"a;{b"', '"c"')).minor, ['the model text changed']);
+  const moved = old.replace(/enum def.*/, '');
+  assert.deepEqual(compare(moved).major, ['Mode is gone']);
+  assert.deepEqual(compare(moved, definitions(['package q { enum def Mode { enum on; enum off; } }'])).major, []);
+});

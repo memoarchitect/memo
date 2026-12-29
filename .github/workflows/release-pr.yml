@@ -1,0 +1,54 @@
+# Keep one draft pull request that is the next release: the change notes in changes/ become new versions and
+# release notes. Merging it is the release, and the Publish workflow does the rest. This workflow publishes nothing.
+#
+# It needs "Allow GitHub Actions to create and approve pull requests" in the repository's Actions settings.
+name: Release pull request
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: release-pull-request
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - name: Write the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/release.mjs | tee "$RUNNER_TEMP/release.txt"
+          if [ -z "$(git status --porcelain)" ]; then exit 0; fi
+          version="$(node -p 'require("./package.json").version')"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B release/next
+          git add -A
+          git commit -m "Release MEMO $version"
+          git push --force origin release/next
+          {
+            echo "Merging this pull request publishes these versions to npm and Sysand:"
+            echo
+            grep '→' "$RUNNER_TEMP/release.txt" | sed 's/^/- /'
+            echo
+            echo "Mark it as ready for review to start the tests. A merge to main updates it and makes it a draft again."
+          } > "$RUNNER_TEMP/body.md"
+          number="$(gh pr list --head release/next --base main --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$number" ]; then
+            gh pr edit "$number" --title "Release MEMO $version" --body-file "$RUNNER_TEMP/body.md"
+            gh pr ready "$number" --undo || true
+          else
+            gh pr create --draft --head release/next --base main --title "Release MEMO $version" --body-file "$RUNNER_TEMP/body.md"
+          fi

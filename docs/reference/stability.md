@@ -2,7 +2,7 @@
 
 From version 1.0, MEMO follows [semantic versioning](https://semver.org/). A model that works with 1.0 works with every later 1.x release. A change that breaks a model needs version 2.0.
 
-The ontology, MEMO Tools and MEMO Architect share the first two numbers of their version. Use packages with the same first two numbers together, and pin exact versions in a project under design control.
+The packages of MEMO share the first number of their version, and the other two count for each package on its own. Use packages with the same first number together, and pin exact versions in a project under design control. [Versions and releases](versions.md) lists the versions that were tested together.
 
 ## The exception in 1.2.0
 

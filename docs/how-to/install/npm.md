@@ -20,7 +20,7 @@ For Yarn, use `yarn add`.
 The package manager installs the package in `node_modules/@memoarchitect/ontology/`.
 That directory contains the SysML source in `src/` and the packaging contract in `memo.manifest.yaml`.
 
-From version 1.2.0, add the other packages your model uses in the same way, at the same version:
+From version 1.2.0, add the other packages your model uses in the same way. [Versions and releases](../../reference/versions.md) lists the version of each one:
 
 | Package | Import | Contains |
 | --- | --- | --- |

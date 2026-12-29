@@ -1,0 +1,8 @@
+memo: 1.2.0
+
+packages:
+  extension-anatomy: 1.2.0
+  extension-clinical: 1.2.0
+  extension-risk-analysis: 1.2.0
+  methodology-default: 1.2.0
+  tools: 1.2.0

@@ -3,8 +3,8 @@
 # package), so no npm token is stored here. A new package has to exist on npm first: scripts/npm-new-packages.mjs.
 name: Publish
 
-# The tests run on every merge that changes code or package content. The publish job starts only when VERSION has changed since the last release, which is
-# when npm does not have it yet, so a release whose tests failed is published by the merge that fixes them.
+# The tests run on every merge that changes code or package content. The publish job starts only when npm does not have the version of some package yet,
+# which is when versions.yaml has changed, so a release whose tests failed is published by the merge that fixes them.
 # A merge that changes only the README or the documentation site neither tests nor publishes: docs.yml deploys it.
 on:
   push:
@@ -99,7 +99,7 @@ jobs:
           pnpm run tools:build
           export MEMO_CLI="node $PWD/packages/tools/lib/bin/memo.js"
           node scripts/build-kpar.mjs
-      - name: Create git tag and GitHub Release if missing
+      - name: Create the MEMO tag and GitHub Release if missing
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { deflateRawSync, gunzipSync } from 'node:zlib';
 import test from 'node:test';
 import { publishedPackages } from '../scripts/lib.mjs';
+import { readVersions } from '../scripts/lib/versions.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const read = (...parts) => readFileSync(join(root, ...parts), 'utf8');
@@ -67,11 +68,11 @@ test('manifest declares the three logical packages and content-owned init values
 });
 
 test('logical package descriptors contain identity/location only and no .project.json', () => {
-  const packages = ['ontology', 'profile', 'methodologies/default'];
-  for (const pkg of packages) {
+  const packages = { ontology: 'ontology', profile: 'ontology', 'methodologies/default': 'methodology-default' };
+  for (const [pkg, name] of Object.entries(packages)) {
     const descriptor = read(pkg, 'memo.package.yaml');
     assert.match(descriptor, /^name:/m);
-    assert.match(descriptor, new RegExp(`^version: ["']?${packageVersion}["']?$`, 'm'));
+    assert.match(descriptor, new RegExp(`^version: ["']?${readVersions(root).get(`@memoarchitect/${name}`)}["']?$`, 'm'));
     assert.doesNotMatch(descriptor, /^(?:type|extends|usage|ontologies|methodology|modules):/m);
     assert.equal(existsSync(join(root, pkg, '.project.json')), false);
   }
@@ -104,6 +105,7 @@ test('compiled and generated output is ignored', () => {
 
 test('the ontology, the methodology and each extension are npm packages of their own', () => {
   const packages = new Map(publishedPackages().map((item) => [item.name, item]));
+  const versions = readVersions(root);
   assert.deepEqual([...packages.keys()].sort(), [
     '@memoarchitect/extension-anatomy',
     '@memoarchitect/extension-anatomy-body-regions',
@@ -121,7 +123,8 @@ test('the ontology, the methodology and each extension are npm packages of their
     '@memoarchitect/methodology-default', '@memoarchitect/ontology', '@memoarchitect/tools',
   ]);
   for (const { name, folder, manifest, dependencies } of packages.values()) {
-    assert.equal(manifest.version, packageVersion, `${name} carries the release's version`);
+    assert.equal(manifest.version, versions.get(name), `${name} has its version from versions.yaml`);
+    assert.equal(manifest.version.split('.')[0], packageVersion.split('.')[0], `${name} shares the first number`);
     if (name === '@memoarchitect/ontology') { assert.deepEqual(dependencies, [], 'the ontology depends on no other package'); continue; }
     assert.ok(dependencies.includes('@memoarchitect/ontology'), `${name} depends on the ontology`);
     assert.ok(existsSync(join(root, folder, 'README.md')), `${name} needs a README, which npm and Sysand show`);

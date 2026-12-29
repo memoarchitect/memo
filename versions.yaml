@@ -1,0 +1,28 @@
+# The version of every package in this repository. This is the only place a version is written:
+# `pnpm version:sync` copies each one into its package, and CI fails when one differs.
+# The release pull request changes this file (scripts/release.mjs). Do not edit it in another pull request.
+#
+# The first number is the same for every package, and packages with the same first number work together.
+# How it works: docs/reference/versions.md
+
+# The MEMO version: the version of @memoarchitect/ontology.
+memo: 1.2.2
+
+# @memoarchitect/<name>
+packages:
+  extension-anatomy: 1.2.2
+  extension-anatomy-body-regions: 1.2.2
+  extension-anatomy-cardiovascular: 1.2.2
+  extension-anatomy-digestive: 1.2.2
+  extension-anatomy-endocrine: 1.2.2
+  extension-anatomy-general: 1.2.2
+  extension-anatomy-integumentary: 1.2.2
+  extension-anatomy-musculoskeletal: 1.2.2
+  extension-anatomy-nervous: 1.2.2
+  extension-anatomy-reproductive: 1.2.2
+  extension-anatomy-respiratory: 1.2.2
+  extension-anatomy-urinary: 1.2.2
+  extension-clinical: 1.2.2
+  extension-risk-analysis: 1.2.2
+  methodology-default: 1.2.2
+  tools: 1.2.2

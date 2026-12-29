@@ -18,11 +18,13 @@ import { basename, dirname, join } from 'node:path';
 import {
     ERROR_LINE, MEMO_VALIDATOR, REPO_ROOT, findBinary, publishedPackages, resolveMemoCli, run, toolchainCheck, walk, zipEntryNames,
 } from './lib.mjs';
+import { readVersions } from './lib/versions.mjs';
 
 const PUBLISHER = 'memoarchitect';
 /** `@memoarchitect/extension-anatomy` on npm is `memoarchitect/memo-extension-anatomy` on Sysand. */
 const sysandName = (npmName) => `memo-${npmName.split('/')[1]}`;
 
+const versions = readVersions(REPO_ROOT);
 const projects = publishedPackages().filter(({ folder }) => existsSync(join(REPO_ROOT, folder, 'memo.package.yaml')) || folder === '.')
     .map(({ folder, name, manifest, dependencies }) => ({
         proj: folder,
@@ -34,7 +36,7 @@ const projects = publishedPackages().filter(({ folder }) => existsSync(join(REPO
         bundleAadl: folder === '.',
         usage: dependencies.map(dependency => ({
             resource: `pkg:sysand/${PUBLISHER}/${sysandName(dependency)}`,
-            versionConstraint: `^${manifest.version}`,
+            versionConstraint: `^${versions.get(dependency)}`,
         })),
     }));
 

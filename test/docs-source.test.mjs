@@ -71,7 +71,7 @@ test('version synchronization updates development and published Home labels toge
   const { root } = await import('../scripts/lib/sysml-source.mjs');
   const directory = mkdtempSync(join(tmpdir(), 'memo-doc-version-'));
   try {
-    const files = ['VERSION', 'package.json', 'packages/tools/package.json', 'pyproject.toml', 'README.md', 'packages/tools/README.md',
+    const files = ['versions.yaml', 'docs/reference/versions.md', 'package.json', 'packages/tools/package.json', 'pyproject.toml', 'README.md', 'packages/tools/README.md',
       'ontology/memo.package.yaml', 'profile/memo.package.yaml',
       'methodologies/default/memo.package.yaml',
       ...['anatomy','anatomy_body_regions','anatomy_cardiovascular','anatomy_digestive','anatomy_endocrine','anatomy_general','anatomy_integumentary','anatomy_musculoskeletal','anatomy_nervous','anatomy_reproductive','anatomy_respiratory','anatomy_urinary','clinical','risk_analysis'].map((name) => `extensions/${name}/memo.package.yaml`),
@@ -79,12 +79,15 @@ test('version synchronization updates development and published Home labels toge
       ...['anatomy','anatomy_body_regions','anatomy_cardiovascular','anatomy_digestive','anatomy_endocrine','anatomy_general','anatomy_integumentary','anatomy_musculoskeletal','anatomy_nervous','anatomy_reproductive','anatomy_respiratory','anatomy_urinary','clinical','risk_analysis'].map((name) => `extensions/${name}/package.json`), 'docs/index.md', 'docs/release-status.json',
       'docs/how-to/install/npm.md', 'docs/release-notes/index.md'];
     for (const file of files) { mkdirSync(dirname(join(directory, file)), { recursive: true }); writeFileSync(join(directory, file), readFileSync(join(root, file))); }
-    writeFileSync(join(directory, 'VERSION'), '0.26.0\n');
+    writeFileSync(join(directory, 'versions.yaml'), readFileSync(join(root, 'versions.yaml'), 'utf8').replace(/^memo: .*$/m, 'memo: 0.26.0').replace(/^(  extension-clinical: ).*$/m, '$10.25.4'));
     writeFileSync(join(directory, 'docs/release-status.json'), JSON.stringify({publishedVersion:'0.25.0'}));
     execFileSync(process.execPath, [join(root, 'scripts/sync-version.mjs')], { cwd: directory });
     const home = readFileSync(join(directory, 'docs/index.md'), 'utf8');
     assert.match(home, /Documentation version: 0\.26\.0 \(development\)/);
     assert.match(home, /Published npm release: 0\.25\.0/);
+    assert.match(readFileSync(join(directory, 'extensions/clinical/package.json'), 'utf8'), /"version": "0\.25\.4"/);
+    assert.match(readFileSync(join(directory, 'extensions/clinical/memo.package.yaml'), 'utf8'), /^version: 0\.25\.4$/m);
+    assert.match(readFileSync(join(directory, 'docs/reference/versions.md'), 'utf8'), /\| `extension-clinical` \| 0\.25\.4 \|/);
     execFileSync(process.execPath, [join(root, 'scripts/sync-version.mjs'), '--check'], { cwd: directory });
   } finally { rmSync(directory, { recursive: true, force: true }); }
 });

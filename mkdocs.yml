@@ -95,6 +95,7 @@ nav:
       - Getting Started: getting-started.md
       - Move to 1.0: reference/migration-1.0.md
       - What stays the same in 1.x: reference/stability.md
+      - Versions and releases: reference/versions.md
   - The Ontology:
       - Overview: ontology/index.md
       - Worked examples:
