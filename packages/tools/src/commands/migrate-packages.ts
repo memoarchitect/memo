@@ -5,8 +5,8 @@
 // change; it installs nothing.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import chalk from 'chalk';
 import { applyPackageMigration, planPackageMigration } from '../model/package-migration.js';
 import { findProjectRoot } from '../model/native-project.js';
@@ -31,5 +31,7 @@ export function migratePackagesCommand(dir: string | undefined, options: { dryRu
     if (!options.dryRun) applyPackageMigration(plan);
     console.log(options.dryRun ? 'Would change:' : chalk.green('✔ Changed:'));
     for (const change of plan.changes) console.log(`  ${change}`);
-    if (plan.install) console.log(`Next: run \`${plan.install}\` in ${plan.projectRoot}, then \`memo validate\`.`);
+    // A lock file records the versions the project had, and refuses others until it is written again.
+    const lock = existsSync(join(plan.projectRoot, 'memo.lock.yaml')) ? '`memo lock` (MEMO Architect\'s command), then ' : '';
+    if (plan.install) console.log(`Next: run \`${plan.install}\` in ${plan.projectRoot}, then ${lock}\`memo validate\`.`);
 }
