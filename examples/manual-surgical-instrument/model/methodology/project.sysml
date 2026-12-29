@@ -4,6 +4,7 @@
 // binding names the methodology it is governed by. No YAML file participates.
 package memo_examples_manual_surgical_instrument_project {
     private import memo::*;
+    private import memo_methodology::*;
     private import ScalarValues::*;
 
 

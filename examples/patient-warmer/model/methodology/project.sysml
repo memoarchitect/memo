@@ -1,6 +1,7 @@
 // Patient warmer: model identity and method binding.
 package memo_examples_patient_warmer_project {
     private import memo::*;
+    private import memo_methodology::*;
     private import ScalarValues::*;
 
     // The project's own content, imported so the catalog is one reachable

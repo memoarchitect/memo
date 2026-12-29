@@ -4,6 +4,7 @@
 // binding names the methodology governing it. No YAML file participates.
 package memo_examples_nested_architecture_dsm_project {
     private import memo::*;
+    private import memo_methodology::*;
     private import ScalarValues::*;
 
 

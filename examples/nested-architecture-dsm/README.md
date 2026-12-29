@@ -46,7 +46,7 @@ the logical kinds and dependency to `allocatedTo` for the allocation view.
 In **Traceability**: rows `Requirement`, columns `SystemFunction`, trace via
 `satisfiedBy`. Turn on **Edit links** and click the empty `Status visibility` row
 to author the missing trace; it is written back to
-`model/catalog/traces.sysml`.
+`model/systems/nested_architecture_dsm/assurance/traceability/traces.sysml`.
 
 ## Read in Architect
 

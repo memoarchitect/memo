@@ -17,7 +17,9 @@ example with invented numbers, not a clinical protocol or a cost study.
 - `bypassTradeStudy` is a native `TradeStudy` that scores each platform's workflow by the roll-ups
   of `memo_architecture_operational_rollups`.
 
-`model/catalog/gastric_bypass_variants.sysml` holds the model; `model/catalog/viewpoints/` its flow views.
+`package.json` lists the MEMO packages the model uses; run `npm install` to get them. The esophagus, stomach and jejunum are
+classes of the anatomy extension, imported with `memo_extension_anatomy_fma::*`.
+`model/sos/clinical/gastric_bypass_variants.sysml` holds the model; `model/sos/viewpoints/` its flow views.
 
 ## Read in Architect
 

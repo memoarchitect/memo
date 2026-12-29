@@ -1,3 +1,3 @@
-reqHoldTemperature: Hold the set temperature (model/catalog/patient_warmer.sysml:64)
-reqCutOff: Cut off the heater (model/catalog/patient_warmer.sysml:70)
-reqSensorFault: Report a sensor fault (model/catalog/patient_warmer.sysml:76)
+reqHoldTemperature: Hold the set temperature (model/systems/patient_warmer/arch/logical/patient_warmer.sysml:64)
+reqCutOff: Cut off the heater (model/systems/patient_warmer/arch/logical/patient_warmer.sysml:70)
+reqSensorFault: Report a sensor fault (model/systems/patient_warmer/arch/logical/patient_warmer.sysml:76)

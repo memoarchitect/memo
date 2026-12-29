@@ -4,6 +4,7 @@
 // binding names the methodology it is governed by. No YAML file participates.
 package memo_examples_sysml_diagram_samples_project {
     private import memo::*;
+    private import memo_methodology::*;
     private import ScalarValues::*;
 
 

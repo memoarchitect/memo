@@ -4,9 +4,10 @@ A focused MEMO example for marking up a screenshot so that every functional
 area of the interface is traceable to a function, a specification, and a risk
 control — using the part tree MEMO already has, not a parallel one.
 
+- `package.json` lists the MEMO packages the model uses. Run `npm install` to get them.
 - `model/methodology/project.sysml` selects the methodology and imports the model.
-- `model/catalog/` holds the canonical model elements.
-- `model/catalog/viewpoints/` holds the geometry view and a trace graph of that catalog.
+- `model/systems/ui_screen_regions/` holds the model elements.
+- `model/systems/ui_screen_regions/viewpoints/` holds the geometry view and a trace graph.
 
 ## What it demonstrates
 

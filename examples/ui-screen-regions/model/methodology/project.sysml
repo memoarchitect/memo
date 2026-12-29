@@ -7,6 +7,7 @@
 // from this directory leaves the model unchanged.
 package memo_examples_ui_screen_regions_project {
     private import memo::*;
+    private import memo_methodology::*;
     private import ScalarValues::*;
 
 

@@ -15,12 +15,12 @@ memo --example standard-sysml-diagrams
 ```
 
 Each view uses a specialized diagram definition declared in
-`model/catalog/viewpoints/shared/views/diagram_samples.sysml` (the samples trace to
+`model/systems/sysml_diagram_samples/viewpoints/shared/views/diagram_samples.sysml` (the samples trace to
 different viewpoints, so they are filed under `shared`), exposing its own dummy
-elements, which live in `model/catalog/samples/`. The Architect explorer groups each authored view by the layer
+elements, which live in `model/systems/sysml_diagram_samples/viewpoints/samples/`. The Architect explorer groups each authored view by the layer
 of its model content.
 
-`model/catalog/sysml_v2_activity_example.sysml` is the SysML v2 activity-diagram
+`model/systems/sysml_diagram_samples/arch/logical/sysml_v2_activity_example.sysml` is the SysML v2 activity-diagram
 acceptance fixture, and is the single copy — it sits with the rest of the
 model's SysML rather than in a parallel `reference/` tree. The bundled parser
 accepts its decision, merge, accept/send, termination and guard syntax, and
