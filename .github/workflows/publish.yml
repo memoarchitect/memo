@@ -1,6 +1,6 @@
 # Validate with sysml-toolkit on push to main and publish any new package version to npm.
-# npm trusts this workflow by its file name (trusted publishing, configured on npmjs.com for
-# both @memoarchitect/ontology and @memoarchitect/tools), so no npm token is stored here.
+# npm trusts this workflow by its file name (trusted publishing, configured on npmjs.com for every
+# package), so no npm token is stored here. A new package has to exist on npm first: scripts/npm-new-packages.mjs.
 name: Publish
 
 # The tests run on every merge that changes code or package content. The publish job starts only when VERSION has changed since the last release, which is
@@ -66,14 +66,7 @@ jobs:
         run: pnpm run check:baselines
       - name: Is this version new to npm?
         id: version
-        run: |
-          version="$(cat VERSION)"
-          new=false
-          for name in ontology tools; do
-            npm view "@memoarchitect/$name@$version" version >/dev/null 2>&1 || new=true
-          done
-          echo "$version is new to npm: $new"
-          echo "new=$new" >> "$GITHUB_OUTPUT"
+        run: node scripts/publish-npm.mjs --check >> "$GITHUB_OUTPUT"
 
   publish:
     needs: ci
@@ -90,32 +83,10 @@ jobs:
           node-version: 26
           registry-url: https://registry.npmjs.org
       - run: pnpm install --no-frozen-lockfile
-      - name: Publish @memoarchitect/ontology if version is new
+      - name: Publish the packages npm does not have
         run: |
-          version="$(node -p 'require("./package.json").version')"
-          tag=""
-          case "$version" in *-*) tag="--tag next" ;; esac
-          if npm view "@memoarchitect/ontology@$version" version >/dev/null 2>&1; then
-            echo "@memoarchitect/ontology@$version is already published; skipping."
-          else
-            npm publish --access public $tag
-            for i in $(seq 60); do
-              npm view "@memoarchitect/ontology@$version" version >/dev/null 2>&1 && break
-              sleep 5
-            done
-          fi
-      - name: Publish @memoarchitect/tools if version is new
-        run: |
-          version="$(node -p 'require("./packages/tools/package.json").version')"
-          tag=""
-          case "$version" in *-*) tag="--tag next" ;; esac
-          if npm view "@memoarchitect/tools@$version" version >/dev/null 2>&1; then
-            echo "@memoarchitect/tools@$version is already published; skipping."
-          else
-            pnpm run tools:build
-            node -e 'const fs=require("fs");const p="packages/tools/package.json";const j=JSON.parse(fs.readFileSync(p,"utf8"));j.dependencies["@memoarchitect/ontology"]=j.version;fs.writeFileSync(p,JSON.stringify(j,null,2)+"\n");'
-            (cd packages/tools && npm publish --access public $tag)
-          fi
+          pnpm run tools:build
+          node scripts/publish-npm.mjs
       - name: Build Sysand .kpar archives
         run: |
           python3 -m venv "$RUNNER_TEMP/sysand-venv"

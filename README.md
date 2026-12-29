@@ -18,7 +18,11 @@ Built on open **SysML v2** under the hood, every rule is a native `constraint de
 
 | Part | Location | npm package |
 | --- | --- | --- |
-| Ontology, rules, viewpoints, methodology, templates, extensions, and examples | `src/`, `extensions/`, `templates/`, `examples/` | `@memoarchitect/ontology` |
+| Ontology, rules, viewpoints, templates and examples | `src/`, `templates/`, `examples/` | `@memoarchitect/ontology` |
+| Default methodology | `methodologies/default/` | `@memoarchitect/methodology-default` |
+| Human anatomy (FMA) | `extensions/anatomy/` | `@memoarchitect/extension-anatomy` |
+| Clinical procedures | `extensions/clinical/` | `@memoarchitect/extension-clinical` |
+| Risk analysis | `extensions/risk_analysis/` | `@memoarchitect/extension-risk-analysis` |
 | Compiler integration, rule validator, and `memo` CLI | [`packages/tools/`](packages/tools/) | `@memoarchitect/tools` |
 
 The ontology package contains only SysML content. It contains no JavaScript or TypeScript.
@@ -27,7 +31,7 @@ The visual workbench is in a different repository: [memo-architect](https://gith
 ## Install
 
 ```bash
-npm install --save-exact @memoarchitect/ontology@1.1.0
+npm install --save-exact @memoarchitect/ontology@1.2.0
 ```
 
 **MEMO 1.0.0** follows [Semantic Versioning](https://semver.org/): models written against `1.0.0` remain compatible across `1.x`. Read the [1.0.0 release notes](https://memoarchitect.com/memo/release-notes/1.0.0/) and [stability guarantee](https://memoarchitect.com/memo/reference/stability/).
@@ -84,7 +88,7 @@ You need Node.js 26 or later, pnpm, and [`sysand`](https://docs.sysand.org/) on 
    pnpm test
    ```
 
-Step 3 builds the ontology, the default methodology, each extension, and the external AADL library as separate archives.
+Step 3 builds one archive for each package: the ontology, the default methodology, and each extension.
 Then it runs `memo toolchain check` on `src/`, `extensions/`, and `examples/`.
 The build fails on a compiler error. It also fails on a validator finding that `validator-exceptions.json` does not cover.
 To select the compiler for the tests and match CI, read [Contribute SysML content](https://memoarchitect.com/memo/contributing/).
@@ -101,15 +105,19 @@ pnpm run docs:build
 
 MEMO includes the [SysML v2 Library for AADL](https://github.com/Systems-Modeling/SysML-v2-AADL-Release) in `externals/sysmlv2-aadl/`, by Jerome Hugues (Galois Inc.), Joe Seibel and Lutz Wrage (CMU/SEI) and Pierre Dissaux (Ellidiss), of the OMG Real-Time, Embedded, and Safety-Critical Systems Working Group.
 Its SysML files are unmodified copies, licensed under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/). The [notice](https://github.com/memoarchitect/memo/blob/main/externals/sysmlv2-aadl/NOTICE.md) names the exact version.
+
+MEMO's `MemoConstrainedOccurrence` is adapted from `ConstrainedOccurrence` in the [SYSMOD library for SysML v2](https://github.com/MBSE4U/sysmod-sysmlv2) by Tim Weilkiens, MBSE4U, licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) (`LICENSES/Apache-2.0.txt`).
+MEMO changed it: it was renamed and made abstract, and its documentation was replaced.
+
 The authors do not endorse MEMO.
 
 ## Versions and releases
 
-The `VERSION` file sets the version of `@memoarchitect/ontology` and `@memoarchitect/tools`.
+The `VERSION` file sets the version of all the packages.
 After you change `VERSION`, run `pnpm version:sync`.
 
 CI examines each pull request with `sysml-toolkit`.
-When a new version arrives on `main`, CI publishes the two packages to npm and creates the Git tag and the GitHub release.
+When a new version arrives on `main`, CI publishes the packages to npm and Sysand and creates the Git tag and the GitHub release.
 
 ## License
 

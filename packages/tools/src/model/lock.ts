@@ -237,7 +237,7 @@ export function checkLockFile(
                 + `  Locked:  ${lock.ontology} v${lock.version}\n`
                 + `  Current: ${lock.ontology} v${currentVersion}\n\n`
                 + `  Review the change, then update the lock:\n`
-                + `    the lock command`,
+                + `    memo lock  (MEMO Architect's command)`,
         };
     }
 
@@ -253,7 +253,7 @@ export function checkLockFile(
                 message:
                     `Package "${locked.name}" has changed since the lock was created.\n\n`
                     + `  Review the change, then update the lock:\n`
-                    + `    the lock command`,
+                    + `    memo lock  (MEMO Architect's command)`,
             };
         }
     }
@@ -289,7 +289,7 @@ function checkDependencies(lock: OntologyLock, dependencies: readonly LockableDe
         if (!dep.root) continue;
         const entry = locked.get(dep.name);
         const found = dep.root.packageVersion ?? '0.0.0';
-        const update = `\n\n  Review the change, then update the lock:\n    the lock command`;
+        const update = `\n\n  Review the change, then update the lock:\n    memo lock  (MEMO Architect's command)`;
         if (!entry) {
             return `Dependency "${dep.name}" (${dep.range}) is not in the lock.\n\n  Found: v${found}${update}`;
         }

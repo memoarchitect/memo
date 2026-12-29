@@ -119,6 +119,8 @@ export const sysandPackageDescriptor: PackageDescriptor = {
                             ...invocation, args: [...configArgs, 'include', '--compute-checksum', ...staged.files.slice(i, i + 100)],
                         }, staged.dir);
                     }
+                    // A Sysand index takes only an archive that names its metamodel.
+                    if (result.status === 0) result = captureToolInvocation({ ...invocation, args: [...configArgs, 'info', 'metamodel', '--set', 'sysml'] }, staged.dir);
                     if (result.status === 0) result = captureToolInvocation(invocation, staged.dir);
                 } finally {
                     rmSync(staged.dir, { recursive: true, force: true });

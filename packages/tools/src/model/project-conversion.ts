@@ -575,6 +575,12 @@ export function planConversion(projectRoot: string, options: PlanOptions = {}): 
         facts.set(rel(file), readSourceFacts(content));
     }
 
+    // A project with an entrypoint and everything in the folders a new project gets (`memo init`) is native already.
+    const files = [...facts.keys()].map(path => path.split(sep).join('/')).filter(path => !VENDORED_REUSABLE_DIRS.has(path.split('/')[0]));
+    if (files.includes(PROJECT_ENTRYPOINT.split(sep).join('/')) && files.every(path => /^model\/(?:methodology|sos|systems)\//.test(path))) {
+        return { ...emptyPlan(root, '', collisions, warnings), alreadyConverted: true };
+    }
+
     // 2. The project's namespace prefix.
     const projectPackages = [...facts.entries()]
         .filter(([relPath]) => !VENDORED_REUSABLE_DIRS.has(relPath.split(sep)[0]))

@@ -1,5 +1,4 @@
-// Selectors the extension ships. A project uses one by subsetting it:
-// `part upperGi :> upperGastrointestinal;`.
+// The selectors shipped for MEMO 1.1 (see memo_extension_anatomy_selector). Nothing needs one now.
 package memo_extension_anatomy_presets {
     private import memo_extension_anatomy_selector::*;
 

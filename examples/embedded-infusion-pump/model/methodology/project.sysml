@@ -4,6 +4,7 @@
 // binding names the methodology it is governed by. No YAML file participates.
 package memo_examples_embedded_infusion_pump_project {
     private import memo::*;
+    private import memo_methodology::*;
     private import ScalarValues::*;
 
 

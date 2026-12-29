@@ -69,10 +69,9 @@ Public namespace: `memo_extension_anatomy_selector`. Declared packages: `memo_ex
 ??? code "extensions/anatomy/src/selector/memo_extension_anatomy_selector.sysml"
 
     ```sysml
-    // What part of human anatomy a project uses. A project declares one or more
-    // selectors in its entrypoint; `memo anatomy generate` writes the project's
-    // anatomy package from the union of them, so two selectors never declare the
-    // same class twice.
+    // What part of human anatomy a project generated for itself with MEMO 1.1. The package now
+    // ships every class (`memo_extension_anatomy_fma`), so a selector selects nothing any more. It
+    // stays declared for the projects that still hold one: they keep resolving.
     package memo_extension_anatomy_selector {
         private import ScalarValues::*;
         private import memo_core_common::*;

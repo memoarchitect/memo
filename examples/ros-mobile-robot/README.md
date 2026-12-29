@@ -1,31 +1,28 @@
 # ROS mobile robot
 
-A focused MEMO example that demonstrates **using an extension**. The subject is
+A focused MEMO example that demonstrates **using the opt-in ROS 2 package**. The subject is
 a ROS 2 mobile logistics robot; the point is the mechanism.
 
-Extensions are a way to model, so they live in [`extensions/`](../../extensions),
-beside the ontology. This project is one of their consumers.
-
+- `package.json` lists the MEMO packages the model uses. Run `npm install` to get them. The ROS 2 package is part of the ontology.
 - `model/methodology/project.sysml` — the binding, and one import:
-  `public import memo_extension_ros::*;`. That import is how the project brings
-  the extension in. ROS publicly imports the messaging and container
-  extensions it builds on, so the one import selects all three. The project
-  never retypes an extension's package names.
-- `model/catalog/ros_mobile_robot.sysml` — the model.
-- `model/catalog/viewpoints/` — diagram views over that catalog.
+  `public import memo_middleware_ros::*;`. That import is how the project brings
+  ROS 2 in. It publicly imports the messaging package it builds on, so the one
+  import selects both.
+- `model/systems/ros_mobile_robot/arch/logical/ros_mobile_robot.sysml` — the model.
+- `model/systems/ros_mobile_robot/viewpoints/` — the diagram views.
 
 ## What it shows
 
-1. **Extension types are used exactly like base types.** `RosNode` specializes
+1. **The added types are used exactly like base types.** `RosNode` specializes
    `SoftwareComponent`, so it inherits period, WCET, priority, safety class and
    fault containment, and every base rule still applies to it. The three nodes
    set `runtimeKind` individually — two composed into one container process,
    the safety monitor in its own — because that is a design decision the
-   extension type must not make for the modeller.
+   package's type must not make for the modeller.
 2. **Publish and subscribe use native SysML.** A ROS message is an item
    definition, a named topic is its item usage, nodes own `out` publisher and
    `in` subscriber ports, and native interfaces/flows connect those ports. The
-   extension declares no publish/subscribe relation.
+   package declares no publish/subscribe relation.
 3. **Deployment reuses the base relations unchanged.** `PackagedIn`,
    `DeployedOn` and `RunsOn` carry the whole chain from source
    module to container image to compute unit to ROS runtime, with no

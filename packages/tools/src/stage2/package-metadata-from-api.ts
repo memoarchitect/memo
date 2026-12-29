@@ -15,6 +15,7 @@ import type {
     OntologyRelationshipInfo,
 } from '../model/ontology-loader.js';
 import type { ApiElement, ApiModel } from './api-model.js';
+import { isMethodologySource } from '../model/layer-resolver.js';
 import { apiDefinitionFacts } from './build-from-api.js';
 import { apiRelationshipEntries } from './registries-from-api.js';
 import { handoffFileOf } from './handoff-files.js';
@@ -86,7 +87,9 @@ export function apiPackageMetadata(
         const mine = definitions.filter(d => within(d.file, sysmlDir));
         const rootUsages = usages.filter(u => within(fileOf(u), sysmlDir));
         const rendering = readRendering(api, rootUsages);
-        const layers = applyExplorerClassification(buildLayers(mine, sysmlDir), rendering);
+        // The ontology's own rendering places the methodology's definitions, which are a package beside it.
+        const layers = applyExplorerClassification(buildLayers(mine, sysmlDir),
+            isMethodologySource(`${sysmlDir}/`) ? readRendering(api, usages) : rendering);
         const relationshipTypes = relationshipsOf(api, fileOf, sysmlDir);
         result.push({
             name: manifest.name ?? basename(root.dir),
@@ -161,6 +164,7 @@ function buildLayers(definitions: readonly Declared[], sysmlDir: string): Ontolo
     const derivedBy = new Map<string, string[]>();
     for (const definition of definitions) {
         const segments = definition.file.slice(sysmlDir.length).split(sep).filter(Boolean);
+        if (isMethodologySource(`${sysmlDir}/`)) segments.unshift('methodology');
         // A file directly under the source directory belongs to no layer directory.
         if (segments.length < 2) continue;
         const layerId = segments[0];

@@ -1,4 +1,6 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { publishedPackages } from './lib.mjs';
 
 const checkOnly = process.argv.includes('--check');
 const version = readFileSync('VERSION', 'utf8').trim();
@@ -15,8 +17,12 @@ const replace = (path, pattern, replacement) => {
   if (after !== before) changes.push({ path, after });
 };
 
-replace('package.json', /^(  "version": ")[^"]+(",)$/m, `$1${version}$2`);
-replace('packages/tools/package.json', /^(  "version": ")[^"]+(",)$/m, `$1${version}$2`);
+for (const { folder } of publishedPackages('.')) replace(join(folder, 'package.json'), /^(  "version": ")[^"]+(",)$/m, `$1${version}$2`);
+// An example is a project like any other: it depends on the packages it uses, at the version it ships with.
+for (const name of existsSync('examples') ? readdirSync('examples') : []) {
+  if (!existsSync(join('examples', name, 'package.json'))) continue;
+  replace(join('examples', name, 'package.json'), /^(    "@memoarchitect\/[\w-]+": ")[^"]+(",?)$/gm, `$1${version}$2`);
+}
 replace('pyproject.toml', /^(version = ")[^"]+("$)/m, `$1${version}$2`);
 
 if (packageName === '@memoarchitect/ontology') {
@@ -41,7 +47,7 @@ if (packageName === '@memoarchitect/ontology') {
   // repo and is released with it. They sat at 0.6.5 and 0.7.0 beside a 0.13
   // product, which made `version` say nothing a reader could use.
   for (const path of [
-    'src/methodology/profiles/memo_profiles.sysml',
+    'methodologies/default/src/profiles/memo_profiles.sysml',
   ]) replace(path, /^(\s+attribute :>> version = ")[^"]+(";)$/gm, `$1${version}$2`);
   const { publishedVersion } = JSON.parse(readFileSync('docs/release-status.json', 'utf8'));
   // npm shows the README of the package it ships in, so it names that version. The site names the published one.

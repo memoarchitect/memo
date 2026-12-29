@@ -49,7 +49,7 @@ const fixture = (defects: boolean, pkg = PKG) => `package ${pkg} {
 
 describe.runIf(compilerConfigured && examplesPresent)('typed hardware ports', () => {
     it('counts ports by technology, and gives each link its rate and its limit', async () => {
-        await withExample({ 'model/catalog/port_types_fixture.sysml': fixture(false), 'model/catalog/motion_unit.sysml': guideModel() }, project => {
+        await withExample({ 'model/port_types_fixture.sysml': fixture(false), 'model/motion_unit.sysml': guideModel() }, project => {
             const model = withSpecializationExtents(project.model, project.registries!.kindRegistry!);
             const ports = (kind: string, pkg = PKG, root = 'portRig') => (model.elementsByKind.get(kind) ?? [])
                 .filter(e => !e.isDefinition && e.id.startsWith(`${pkg}::${root}`)).length;

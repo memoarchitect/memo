@@ -1,0 +1,8 @@
+{
+  "name": "pulse-oximeter",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@memoarchitect/ontology": "1.2.0"
+  }
+}

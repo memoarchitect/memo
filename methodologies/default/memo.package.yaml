@@ -7,7 +7,7 @@
 # (`type`, `extends`, `usage`, `ontologies`, `methodology`, `modules`) were
 # removed at the native semantic flip and are now rejected if present.
 name: '@memoarchitect/methodology-default'
-version: 1.1.0
+version: 1.2.0
 description: "MEMO default medical-device methodology \u2014 selects viewpoints/views/DHF documents from @memoarchitect/ontology and adds rules, gates, patterns, profiles, and workflow."
 license: MIT
 tags:
@@ -16,4 +16,4 @@ tags:
 - iso-14971
 - iec-62304
 - memo
-sysmlDir: ../../src/methodology
+sysmlDir: ./src

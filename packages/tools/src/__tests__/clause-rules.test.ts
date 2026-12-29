@@ -168,7 +168,7 @@ function clauseRules(name: string, flags: string[]): void {
             const root = realpathSync(mkdtempSync(join(tmpdir(), 'memo-clause-rules-')));
             try {
                 cpSync(example, root, { recursive: true, filter: source => !source.includes(`${example}/.memo`) });
-                writeFileSync(join(root, 'model/catalog/org_lifecycle.sysml'), MODEL);
+                writeFileSync(join(root, 'model/org_lifecycle.sysml'), MODEL);
                 const report = run(root, ['validate', '.'], flags);
                 const flagged = (rule: string, label: string) => report.includes(`[${rule}] `) && new RegExp(`\\[${rule}\\] [A-Za-z]+/${label}:`).test(report);
 

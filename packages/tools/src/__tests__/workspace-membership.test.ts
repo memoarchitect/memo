@@ -131,6 +131,22 @@ describe.runIf(compilerConfigured && examplesPresent)('workspace membership on E
         }, 'multi-system');
     }, 120_000);
 
+    it('records which part a reference names, a nested one included', async () => {
+        const source = `package named {
+            private import memo_architecture_implementation_hardware_structure::*;
+            part unit : HardwareAssembly { part board : HardwareAssembly { part chip : HardwareAssembly; } }
+            part controls : HardwareAssembly {
+                ref part whole = unit;
+                ref part chip : HardwareAssembly = unit.board.chip;
+                part own : HardwareAssembly;
+            }
+        }`;
+        await withExample({ 'model/catalog/shared/named.sysml': source }, project => {
+            const refersTo = (name: string) => project.model.elements.get(`named::controls::${name}`)?.attributes.refersTo;
+            expect([refersTo('whole'), refersTo('chip'), refersTo('own')]).toEqual(['named::unit', 'named::unit::board::chip', undefined]);
+        }, 'multi-system');
+    }, 120_000);
+
     it('roots a workspace at a virtual system that names its systems by reference, and gives each system its parents', async () => {
         // A pump family (the system of systems) is made of its own pump. A line of pumps, the group, names
         // that pump and a compatible one nobody here holds. A top-level usage (as a trace file declares) adds no parent.

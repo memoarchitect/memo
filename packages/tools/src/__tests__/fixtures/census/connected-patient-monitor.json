@@ -10,7 +10,19 @@
     "builderFindings": 0
   },
   "files": {
-    "model/catalog/connected_patient_monitor.sysml": {
+    "model/methodology/project.sysml": {
+      "elements": 1,
+      "definitions": 0,
+      "kinds": {
+        "ModelMethodBinding": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/systems/connected_patient_monitor/arch/logical/connected_patient_monitor.sysml": {
       "elements": 11,
       "definitions": 1,
       "kinds": {
@@ -32,7 +44,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/viewpoints/logical/viewpoint.sysml": {
+    "model/systems/connected_patient_monitor/viewpoints/logical/viewpoint.sysml": {
       "elements": 0,
       "definitions": 0,
       "kinds": {},
@@ -42,23 +54,11 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/viewpoints/logical/views/connected_patient_monitor_overview.sysml": {
+    "model/systems/connected_patient_monitor/viewpoints/logical/views/connected_patient_monitor_overview.sysml": {
       "elements": 1,
       "definitions": 0,
       "kinds": {
         "MemoInternalBlockView": 1
-      },
-      "relationships": 0,
-      "relationshipTypes": {},
-      "packages": 1,
-      "parseErrors": 0,
-      "builderFindings": 0
-    },
-    "model/methodology/project.sysml": {
-      "elements": 1,
-      "definitions": 0,
-      "kinds": {
-        "ModelMethodBinding": 1
       },
       "relationships": 0,
       "relationshipTypes": {},

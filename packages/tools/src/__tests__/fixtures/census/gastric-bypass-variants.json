@@ -2,7 +2,7 @@
   "project": "gastric-bypass-variants",
   "totals": {
     "files": 8,
-    "elements": 84,
+    "elements": 83,
     "definitions": 6,
     "relationships": 143,
     "packages": 8,
@@ -10,12 +10,23 @@
     "builderFindings": 0
   },
   "files": {
-    "model/catalog/gastric_bypass_variants.sysml": {
+    "model/methodology/project.sysml": {
+      "elements": 1,
+      "definitions": 0,
+      "kinds": {
+        "ModelMethodBinding": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/sos/clinical/gastric_bypass_variants.sysml": {
       "elements": 77,
       "definitions": 6,
       "kinds": {
         "ActionUsage": 4,
-        "AnatomyEntity": 2,
         "ClinicalEndpoint": 1,
         "ClinicalIndication": 1,
         "ClinicalProcedure": 1,
@@ -30,12 +41,14 @@
         "EstablishPneumoperitoneumAndAccess": 3,
         "FunctionalFlow": 1,
         "FunctionUsage": 11,
+        "Jejunum": 1,
         "OperationalEntity": 1,
         "OperationalUseCase": 3,
         "OperationalWorkflow": 3,
         "OperativeAction": 5,
         "OperativeScenario": 6,
         "PerformLeakTest": 3,
+        "Stomach": 1,
         "SurgicalPlatform": 4,
         "System": 1,
         "SystemFunction": 3,
@@ -64,7 +77,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/viewpoints/clinical_workflow/viewpoint.sysml": {
+    "model/sos/viewpoints/clinical_workflow/viewpoint.sysml": {
       "elements": 0,
       "definitions": 0,
       "kinds": {},
@@ -74,7 +87,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/viewpoints/clinical_workflow/views/bypass_flow.sysml": {
+    "model/sos/viewpoints/clinical_workflow/views/bypass_flow.sysml": {
       "elements": 1,
       "definitions": 0,
       "kinds": {
@@ -86,7 +99,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/viewpoints/functional/viewpoint.sysml": {
+    "model/sos/viewpoints/functional/viewpoint.sysml": {
       "elements": 0,
       "definitions": 0,
       "kinds": {},
@@ -96,7 +109,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/viewpoints/functional/views/bypass_flows.sysml": {
+    "model/sos/viewpoints/functional/views/bypass_flows.sysml": {
       "elements": 1,
       "definitions": 0,
       "kinds": {
@@ -108,7 +121,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/viewpoints/operational/viewpoint.sysml": {
+    "model/sos/viewpoints/operational/viewpoint.sysml": {
       "elements": 0,
       "definitions": 0,
       "kinds": {},
@@ -118,24 +131,11 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/viewpoints/operational/views/bypass_flows.sysml": {
+    "model/sos/viewpoints/operational/views/bypass_flows.sysml": {
       "elements": 3,
       "definitions": 0,
       "kinds": {
         "MemoOperationalFlowView": 3
-      },
-      "relationships": 0,
-      "relationshipTypes": {},
-      "packages": 1,
-      "parseErrors": 0,
-      "builderFindings": 0
-    },
-    "model/methodology/project.sysml": {
-      "elements": 2,
-      "definitions": 0,
-      "kinds": {
-        "ModelMethodBinding": 1,
-        "Unknown": 1
       },
       "relationships": 0,
       "relationshipTypes": {},

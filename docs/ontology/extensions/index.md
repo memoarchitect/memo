@@ -1,6 +1,6 @@
 # Extensions
 
-The Clinical, Anatomy and Risk analysis extensions supply additional definitions for a project. The two middleware packages ship with the base ontology. Both require an explicit import.
+The Clinical, Anatomy and Risk analysis extensions supply additional definitions for a project. The two middleware packages ship with the base ontology. Each requires an explicit import.
 
 Use an extension when you need its additional fields or relationships. You can model a workflow, system, requirement or test without importing any extension.
 
@@ -9,7 +9,7 @@ Use an extension when you need its additional fields or relationships. You can m
 | Extension | Where it applies | What it adds | Other extensions imported |
 | --- | --- | --- | --- |
 | [Clinical](clinical.md) | Operational | A clinical use case with an indication, target anatomy, workflow and endpoints. | Anatomy |
-| [Anatomy](anatomy.md) | Operational targets | An abstract anatomy vocabulary, selectors and a supplied selection preset for project anatomy libraries. | None |
+| [Anatomy](anatomy.md) | Operational targets | Every class of the Foundational Model of Anatomy as a SysML type. | None |
 | [Risk analysis](risk-analysis.md) | Safety and risk | Essential performance assessments, clinical adverse events, clinical study hazards and post-market signals. | None |
 
 ## Middleware
@@ -27,7 +27,7 @@ Clinical use cases, actions, scenarios and resources are already part of the [Op
 
 ## Add an extension to a model
 
-Make the base ontology and the selected extension sources available to your SysML compiler. Import the extension's public package, also called its *facade*. This package imports the extension's own packages and any extensions on which it depends.
+Each extension is a package of its own that depends on the ontology. Add it to your project's dependencies, from [npm](../../how-to/install/npm.md) or [Sysand](../../how-to/install/kpar.md). Import the extension's public package, also called its *facade*. This package imports the extension's own packages and any extensions on which it depends.
 
 [![The model imports the base privately and Clinical publicly. Clinical imports Anatomy.](../../assets/modeling/clinical-import.svg){ .memo-presentation-graphic }](../../assets/modeling/clinical-import.svg)
 

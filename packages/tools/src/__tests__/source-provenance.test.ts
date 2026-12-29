@@ -157,7 +157,7 @@ describe('KindRegistry qualified identity', () => {
         registry.register({
             name: 'WorkflowStep', label: 'WorkflowStep', layer: 'methodology', sysmlConstruct: 'action def',
             qualifiedName: 'memo_methodology_workflow::WorkflowStep',
-            sourceFile: 'src/methodology/workflow/memo_workflow.sysml',
+            sourceFile: 'methodologies/default/src/workflow/memo_workflow.sysml',
         });
         registry.register({
             name: 'WorkflowStep', label: 'WorkflowStep', layer: 'operational', sysmlConstruct: 'action def',

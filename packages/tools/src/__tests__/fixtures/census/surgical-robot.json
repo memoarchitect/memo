@@ -10,7 +10,19 @@
     "builderFindings": 0
   },
   "files": {
-    "model/catalog/surgical_robot.sysml": {
+    "model/methodology/project.sysml": {
+      "elements": 1,
+      "definitions": 0,
+      "kinds": {
+        "ModelMethodBinding": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/systems/surgical_robot/arch/logical/surgical_robot.sysml": {
       "elements": 10,
       "definitions": 1,
       "kinds": {
@@ -32,7 +44,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/viewpoints/logical/viewpoint.sysml": {
+    "model/systems/surgical_robot/viewpoints/logical/viewpoint.sysml": {
       "elements": 0,
       "definitions": 0,
       "kinds": {},
@@ -42,23 +54,11 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/viewpoints/logical/views/surgical_robot_overview.sysml": {
+    "model/systems/surgical_robot/viewpoints/logical/views/surgical_robot_overview.sysml": {
       "elements": 1,
       "definitions": 0,
       "kinds": {
         "MemoInternalBlockView": 1
-      },
-      "relationships": 0,
-      "relationshipTypes": {},
-      "packages": 1,
-      "parseErrors": 0,
-      "builderFindings": 0
-    },
-    "model/methodology/project.sysml": {
-      "elements": 1,
-      "definitions": 0,
-      "kinds": {
-        "ModelMethodBinding": 1
       },
       "relationships": 0,
       "relationshipTypes": {},

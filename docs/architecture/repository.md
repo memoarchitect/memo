@@ -1,17 +1,28 @@
 # Repository and Packaging
 
-One npm package — `@memoarchitect/ontology` — carries all MEMO content. The root manifest declares four *logical* packages as subpaths.
-These package names remain stable for projects even if the directories change.
+The repository holds several packages. Each one is a SysML library of its own, and depends only on the packages it uses.
+
+| Package on npm | Package on Sysand | Source | Depends on |
+| --- | --- | --- | --- |
+| `@memoarchitect/ontology` | `memoarchitect/memo-ontology` | `src/` | Nothing |
+| `@memoarchitect/methodology-default` | `memoarchitect/memo-methodology-default` | `methodologies/default/` | Ontology |
+| `@memoarchitect/extension-anatomy` | `memoarchitect/memo-extension-anatomy` | `extensions/anatomy/` | Ontology |
+| `@memoarchitect/extension-clinical` | `memoarchitect/memo-extension-clinical` | `extensions/clinical/` | Ontology, Anatomy |
+| `@memoarchitect/extension-risk-analysis` | `memoarchitect/memo-extension-risk-analysis` | `extensions/risk_analysis/` | Ontology |
+| `@memoarchitect/tools` | | `packages/tools/` | All of them |
+
+A project lists the packages it uses as dependencies, in `package.json` or in Sysand's `.project.json`. The package manager installs them. MEMO Tools and MEMO Architect read them where they are installed, and copy nothing into the project. If a project has a package from both, the Sysand copy is used, and a warning names both versions if they differ.
+
+A package's `package.json` states its dependencies once. The Sysand archive is built from it.
 
 ## Source and packaging
 
 [Source layout](../reference/index.md) owns the source-directory map. The
-manifest locates the logical packages, initialization template, examples and
-optional extensions carried by the npm package.
+manifest locates the template and the examples that the ontology's npm package carries.
 
 ## The manifest
 
-`memo.manifest.yaml` records the library subpaths, templates, examples and extensions consumed by the tools:
+`memo.manifest.yaml` records the subpaths that the tools read, in the repository and in the npm package:
 
 ```yaml
 --8<-- "memo.manifest.yaml"

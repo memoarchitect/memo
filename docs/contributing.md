@@ -33,7 +33,7 @@ Shared tests run with the selected compiler.
 | Demonstrate using an extension | a focused example under `examples/` whose binding package publicly imports the extension facade |
 | Extend UI or interaction definitions | `src/architecture/implementation/ui` |
 | Add a device-specific mode, interface, control, or kind | `profile/` or a project package — **not** the core |
-| Add or adjust a workflow, gate, or viewpoint binding | `src/methodology/`, `src/viewpoints/`, or `methodologies/` |
+| Add or adjust a workflow, gate, or viewpoint binding | `methodologies/default/src/` or `src/viewpoints/` |
 | Change or add a starter project | `templates/<template-id>/` and the `templates` map in `memo.manifest.yaml` |
 | Demonstrate a modeling pattern | a focused example under `examples/` (see [the examples guide](examples/index.md)) |
 

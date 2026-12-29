@@ -24,7 +24,7 @@ to the hardware file. The [operational series](../operational/index.md) is not
 needed for it, but it is the reason the function matters to the user.
 
 The new work goes in a third file, `pulse_oximeter_flow.sysml`, in
-`model/catalog/`. Lesson 1 shows how to tell the project about it.
+`model/systems/product/arch/functional/`. Lesson 1 shows how to tell the project about it.
 
 ## Lessons
 

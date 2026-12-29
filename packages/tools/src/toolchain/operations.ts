@@ -7,6 +7,7 @@
 
 import type { BuilderRegistries } from '../model/complete-model.js';
 import type { MEMOConfig } from '../model/config.js';
+import { planPackageMigration } from '../model/package-migration.js';
 import { canonicalPath, discoverLibraryRoots, discoverProjectSources } from '../model/native-project.js';
 import { relative } from 'node:path';
 import type { Diagnostic } from './diagnostic.js';
@@ -111,6 +112,17 @@ export async function compileModelWithSelected(
     // be missing or the wrong ones, and a reference into it would not resolve.
     const dependency = result.resolution?.diagnostics.find(d => d.code === 'dependency-missing' || d.code === 'dependency-version');
     const message = unresolved?.message ?? empty ?? dependency?.message;
+    // A model of MEMO 1.1 or earlier fails on names `memo::*` no longer brings in, so the rejection says what to run.
+    if (!result.accepted && options.resolveProject && planPackageMigration(options.projectDir, '').files.size > 0) {
+        return {
+            ...result,
+            diagnostics: [{
+                domain: 'sysml', provider: effective.lowering, severity: 'error', code: 'packages-separated',
+                message: 'From MEMO 1.2 the methodology and the extensions are packages of their own, and `import memo::*` brings in the '
+                    + 'ontology only. Run `memo migrate-packages` in the project to add the imports and dependencies it needs.',
+            }, ...result.diagnostics],
+        };
+    }
     if (result.accepted && message) {
         const { model: _model, ...rest } = result;
         return {

@@ -4,6 +4,10 @@ From version 1.0, MEMO follows [semantic versioning](https://semver.org/). A mod
 
 The ontology, MEMO Tools and MEMO Architect share the first two numbers of their version. Use packages with the same first two numbers together, and pin exact versions in a project under design control.
 
+## The exception in 1.2.0
+
+Version 1.2.0 breaks this promise once. The default methodology and the extensions became packages of their own, so `import memo::*` no longer brings in the methodology. A model made with 1.0 or 1.1 needs `import memo_methodology::*` and its packages as dependencies. MEMO reports this and names the command that makes the change, `memo migrate-packages`. See the [1.2.0 release notes](../release-notes/1.2.0.md).
+
 ## What the promise covers
 
 | Part | What does not change in 1.x |

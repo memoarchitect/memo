@@ -56,9 +56,9 @@ part def ModelingPattern :> MemoPart
 
 ## Package and source details
 
-Public namespace: `memo::methodology::patterns`. Declared packages: `memo_methodology_patterns`.
+Public namespace: `memo_methodology::patterns`. Declared packages: `memo_methodology_patterns`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/methodology/patterns/memo_patterns.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/methodologies/default/src/patterns/memo_patterns.sysml)
 
 ??? info "Imports"
 

@@ -22,7 +22,7 @@ function pathSegments(dir: string, file: string): string[] {
 
 function collectSysmlFiles(dir: string): string[] {
     return findSysmlFiles(dir).filter(
-        file => !pathSegments(dir, file).some(segment => VENDOR_SKIP_DIRS.has(segment)));
+        file => !file.startsWith(GENERATED_SOURCE) && !pathSegments(dir, file).some(segment => VENDOR_SKIP_DIRS.has(segment)));
 }
 
 const EXAMPLES_ROOT = resolve(CONTENT_ROOT, 'examples');
@@ -31,6 +31,9 @@ const EXAMPLES_ROOT = resolve(CONTENT_ROOT, 'examples');
 // source and are held to the same conformance rules — and a project that
 // imports one resolves its package from here.
 const EXTENSIONS_ROOT = resolve(CONTENT_ROOT, 'extensions');
+const METHODOLOGIES_ROOT = resolve(CONTENT_ROOT, 'methodologies');
+// The FMA classes are generated from the index: 18 MB in which there is nothing authored to check.
+const GENERATED_SOURCE = resolve(EXTENSIONS_ROOT, 'anatomy', 'src', 'fma');
 const STDLIB_WRAPPER_DIR = resolve(ONTOLOGY_ROOT, 'core', 'stdlib');
 
 const STANDARD_LIBRARY_PACKAGES = [
@@ -65,6 +68,7 @@ const KERNEL_IMPORT_RE = new RegExp(
 
 const sysmlFiles = [
     ...collectSysmlFiles(ONTOLOGY_ROOT),
+    ...collectSysmlFiles(METHODOLOGIES_ROOT),
     ...collectSysmlFiles(EXTENSIONS_ROOT),
     ...collectSysmlFiles(EXAMPLES_ROOT),
 ];
@@ -145,11 +149,10 @@ describe('DD-4: Syside compatibility — structural invariants', () => {
     }
 
     function collectAllSysml(): { relPath: string; text: string; allPackages: string[]; leafPackages: string[]; imports: string[] }[] {
-        // The examples are read as `memo toolchain check` reads them (`filesToCheck`): with the library each keeps
-        // in its own `memo_packages/` (the anatomy it selects), which the walk skips, and a library installed from
-        // another example checked once, as that example.
+        // The examples are read as `memo toolchain check` reads them (`filesToCheck`): with any library a project
+        // keeps in its own `memo_packages/`, which the walk skips.
         const files = [
-            ...[ONTOLOGY_ROOT, EXTENSIONS_ROOT].filter(dir => existsSync(dir)).flatMap(collectSysmlFiles),
+            ...[ONTOLOGY_ROOT, METHODOLOGIES_ROOT, EXTENSIONS_ROOT].filter(dir => existsSync(dir)).flatMap(collectSysmlFiles),
             ...(existsSync(EXAMPLES_ROOT) ? filesToCheck(EXAMPLES_ROOT) : []),
         ];
         const entries: { relPath: string; text: string; allPackages: string[]; leafPackages: string[]; imports: string[] }[] = [];
@@ -176,7 +179,8 @@ describe('DD-4: Syside compatibility — structural invariants', () => {
 
     const allEntries = collectAllSysml();
     // Every declared package FQN (wrappers + leaves) across all files is a valid import target.
-    const declaredPackages = new Set(allEntries.flatMap(e => e.allPackages));
+    // The generated FMA facade is one too, and its 77 files are not read here.
+    const declaredPackages = new Set([...allEntries.flatMap(e => e.allPackages), 'memo_extension_anatomy_fma']);
 
     it('C1: every SysML source has a unique package declaration', () => {
         const missing = allEntries
@@ -312,7 +316,7 @@ describe('DD-5: sysand publish dry-run — publishable packages', () => {
     const PACKAGE_MAP: { name: string; level: string; dirs: string[]; rootFiles?: string[] }[] = [
         { name: '@memoarchitect/sysml-base', level: 'L0', dirs: ['base', 'core'] },
         { name: '@memoarchitect/ontology', level: 'L1', dirs: ['architecture', 'compliance', 'viewpoints', 'views'], rootFiles: ['medical_device_library.sysml'] },
-        { name: '@memoarchitect/methodology-default', level: 'L2', dirs: ['methodology'] },
+        { name: '@memoarchitect/methodology-default', level: 'L2', dirs: ['../methodologies/default/src'] },
     ];
 
     function collectPackageFiles(pkg: typeof PACKAGE_MAP[0]): string[] {

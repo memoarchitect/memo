@@ -11,7 +11,7 @@ your items are kinds of it.
 
 ## Write it
 
-Create `model/catalog/pulse_oximeter_flow.sysml`:
+Create `model/systems/product/arch/functional/pulse_oximeter_flow.sysml`:
 
 ```sysml
 package pulse_oximeter_flow {

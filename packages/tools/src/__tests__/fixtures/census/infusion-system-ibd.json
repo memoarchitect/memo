@@ -10,7 +10,19 @@
     "builderFindings": 0
   },
   "files": {
-    "model/catalog/infusion_system.sysml": {
+    "model/methodology/project.sysml": {
+      "elements": 1,
+      "definitions": 0,
+      "kinds": {
+        "ModelMethodBinding": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/systems/infusion_system_ibd/arch/logical/infusion_system.sysml": {
       "elements": 97,
       "definitions": 1,
       "kinds": {
@@ -29,23 +41,11 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/views.sysml": {
+    "model/systems/infusion_system_ibd/viewpoints/views.sysml": {
       "elements": 1,
       "definitions": 0,
       "kinds": {
         "MemoInternalBlockView": 1
-      },
-      "relationships": 0,
-      "relationshipTypes": {},
-      "packages": 1,
-      "parseErrors": 0,
-      "builderFindings": 0
-    },
-    "model/methodology/project.sysml": {
-      "elements": 1,
-      "definitions": 0,
-      "kinds": {
-        "ModelMethodBinding": 1
       },
       "relationships": 0,
       "relationshipTypes": {},

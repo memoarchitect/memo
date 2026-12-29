@@ -43,6 +43,7 @@ import type {
 import { SYSIDE_PROVIDER_ID, parseSysideDiagnostics } from './syside.js';
 import { describeSysidePythonSearch, findSysidePython } from './syside-python.js';
 import { discoverProjectSources } from '../../model/native-project.js';
+import { libraryDirectories, originalPath } from '../../model/reference-library.js';
 import {
     findShipped, readShipped, readShippedIds, shippedLibraryKey, writeShipped, writeShippedIds,
     type LibraryRootFiles,
@@ -200,6 +201,20 @@ function joined(handoff: SysideHandoff): SysideHandoff {
     };
 }
 
+/** A handoff naming each library at its own directory, where a stand-in for it was compiled. */
+function inOriginalDirectories(handoff: SysideHandoff, originals: ReadonlyMap<string, string>): SysideHandoff {
+    if (originals.size === 0) return handoff;
+    const placed = <T extends { root?: string }>(entry: T): T => {
+        const original = entry.root === undefined ? undefined : originals.get(entry.root);
+        return original === undefined ? entry : { ...entry, root: original };
+    };
+    return {
+        ...handoff,
+        documents: handoff.documents?.map(placed),
+        index: handoff.index && Object.fromEntries(Object.entries(handoff.index).map(([id, entry]) => [id, placed(entry)])),
+    };
+}
+
 /** A project's stage 1 from the worker: every document whole, with its own index. */
 interface Served {
     handoff: SysideHandoff;
@@ -313,13 +328,14 @@ function stored(cacheDir: string): SysideHandoff | undefined {
  */
 export async function compileWithSyside(options: CompileModelOptions): Promise<CompileModelResult> {
     const projectDir = resolve(options.projectDir);
-    const { libraryDirs, projectFiles, registries, filePackages } = options;
+    const { projectFiles, registries, filePackages } = options;
+    const cacheDir = options.cacheDir;
+    const files = [...projectFiles].map(file => resolve(projectDir, file));
+    const { dirs: libraryDirs, originals } = libraryDirectories(options.libraryDirs, files, cacheDir ?? scratchDir());
 
     const interpreter = python(options.config, options.projectDir);
     const libraryKey = sysideLibraryKey(interpreter, libraryDirs);
-    const files = [...projectFiles].map(file => resolve(projectDir, file));
     const key = sysideInputKey(interpreter, projectDir, libraryKey, files);
-    const cacheDir = options.cacheDir;
     const keyFile = cacheDir ? join(cacheDir, `${SYSIDE_PROVIDER_ID}.json.key`) : undefined;
     let handoff: SysideHandoff | undefined;
     let reused = false;
@@ -345,9 +361,10 @@ export async function compileWithSyside(options: CompileModelOptions): Promise<C
         }
     }
     const diagnostics = parseSysideDiagnostics(
-        (handoff.diagnostics ?? []).map(d => d.text).join('\n'), handoff.providerVersion);
+        (handoff.diagnostics ?? []).map(d => d.text).join('\n'), handoff.providerVersion)
+        .map(d => d.file ? { ...d, file: originalPath(d.file, originals) } : d);
     if (!handoff.clean) return { accepted: false, diagnostics, providerVersion: handoff.providerVersion, cached: reused };
-    const api = new ApiModel(joined(handoff));
+    const api = new ApiModel(inOriginalDirectories(joined(handoff), originals));
     // The ontology is the handoff's, not MEMO's parse of it.
     const stage2 = stage2FromHandoff(api, {
         config: options.config, projectDir, projectFiles, resolveProject: options.resolveProject, provenance: options.provenance, registries, filePackages,

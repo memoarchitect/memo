@@ -1,9 +1,12 @@
 # Methodology
 
-**Source:** `src/methodology/`  
-**Namespace:** `memo::methodology`
+**Package:** `@memoarchitect/methodology-default` on npm, `memoarchitect/memo-methodology-default` on Sysand  
+**Source:** `methodologies/default/src/`  
+**Import:** `import memo_methodology::*;`
 
 [Source layout](../index.md#source-layout)
+
+The default methodology is a package of its own that depends on the ontology. `import memo::*` does not bring it in. A model that names a methodology imports both.
 
 A methodology specifies the library scope and rule policies used by a project. The package declaring a `MethodologyDefinition` selects ontology packages through public imports. A project's `ModelMethodBinding` references that methodology. The selected definitions remain the same library types; the methodology determines which packages and policies are included for this project.
 
@@ -16,7 +19,7 @@ Rule policies record permitted tailoring, including the affected rule, dispositi
 ## Namespace structure
 
 ```text
-methodology/
+memo_methodology/
 ├── core/
 ├── archetypes/
 ├── profiles/

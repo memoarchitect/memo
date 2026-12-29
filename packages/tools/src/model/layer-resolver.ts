@@ -6,6 +6,15 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 /**
+ * Whether a file is a methodology package's own source: `methodologies/<name>/src/` in the MEMO repository,
+ * `@memoarchitect/methodology-default/src/` from npm, `memoarchitect-memo-methodology-default_1.2.0/src/` from
+ * Sysand. Its folders are groups of the one methodology layer, not layers beside the ontology's.
+ */
+export function isMethodologySource(filePath: string): boolean {
+    return /(?:^|\/)(?:methodologies\/[^/]+|[^/]*methodology[^/]*)\/src\//.test(filePath.replace(/\\/g, '/'));
+}
+
+/**
  * Resolve the architecture layer from a SysML file path.
  *
  * Uses the Apollo-11 convention: the immediate subdirectory under `sysml/`
@@ -21,6 +30,8 @@
 export function resolveLayerFromPath(filePath: string): string {
     // Normalize to forward slashes
     const normalized = filePath.replace(/\\/g, '/');
+
+    if (isMethodologySource(normalized)) return 'methodology';
 
     // Handle both "sysml/..." (relative) and ".../sysml/..." (absolute)
     let afterSysml: string | undefined;
@@ -106,7 +117,7 @@ export function resolveNamespaceFromPath(filePath: string): string[] {
     const segments = remainder.split('/').filter(Boolean);
     if (segments.length === 0) return [];
     if (segments[segments.length - 1].endsWith('.sysml')) segments.pop();
-    return segments;
+    return isMethodologySource(normalized) ? ['methodology', ...segments] : segments;
 }
 
 /**

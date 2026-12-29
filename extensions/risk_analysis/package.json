@@ -1,0 +1,36 @@
+{
+  "name": "@memoarchitect/extension-risk-analysis",
+  "version": "1.2.0",
+  "description": "Risk analysis extension of the MEMO ontology: essential performance, clinical adverse events, study hazards and risks from controls",
+  "homepage": "https://memoarchitect.com/memo/",
+  "keywords": [
+    "sysml-v2",
+    "mbse",
+    "memo",
+    "risk-analysis",
+    "iso-14971",
+    "medical-device"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/memoarchitect/memo.git",
+    "directory": "extensions/risk_analysis"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "README.md",
+    "LICENSES/",
+    "memo.package.yaml",
+    "src/"
+  ],
+  "dependencies": {
+    "@memoarchitect/ontology": "workspace:^"
+  }
+}

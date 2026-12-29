@@ -546,6 +546,7 @@
       "isInScope",
       "isInSystemFolder",
       "isMethodBindingKind",
+      "isMethodologySource",
       "isMirroringPackageName",
       "isPackageInScope",
       "isProjectSource",

@@ -6,13 +6,12 @@
 # ProjectMethodBinding decide what is in the model. Semantic fields
 # (`type`, `extends`, `usage`, `ontologies`, `methodology`, `modules`) were
 # removed at the native semantic flip and are now rejected if present.
-name: '@memoarchitect/example-extension-clinical'
-version: 1.1.0
-description: Example methodology extension for clinical-procedure vocabulary
+name: '@memoarchitect/extension-clinical'
+version: 1.2.0
+description: Clinical procedure vocabulary that extends the MEMO ontology
 license: MIT
 tags:
 - memo
-- methodology
 - extension
 - clinical
 sysmlDir: ./src

@@ -12,12 +12,13 @@
 // it imports (which are usages, not content) are not bundled.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { findConfigFile } from '../../model/config-loader.js';
 import type { MEMOConfig } from '../../model/config.js';
-import { canonicalPath, discoverLibraryRoots, projectEntrypoint } from '../../model/native-project.js';
+import { sysandResourceOf } from '../../model/installed-packages.js';
+import { canonicalPath, discoverLibraryRoots, projectEntrypoint, type LibraryRoot } from '../../model/native-project.js';
 import { readSourceFacts } from '../../model/project-conversion.js';
 import { readManifest, readPackageManifest } from '../../model/package-manifest.js';
 import { findSysmlFiles } from '../../model/sysml-files.js';
@@ -58,8 +59,7 @@ export function sysandProjectIdentity(projectDir: string, config: MEMOConfig): S
  * package its imports actually reach from outside the project (the compile's
  * `selectedRoots`: the ontology, its profile, the methodology and any extension
  * the project imports, not every package a locator could offer), as
- * `urn:kpar:<package>` with a Cargo-style `^version` constraint, the way
- * the SysAnd ontology export names them.
+ * Sysand names them (`usageOf`).
  */
 export async function sysandProjectInfo(projectDir: string, config: MEMOConfig): Promise<SysandProjectInfo> {
     const root = resolve(projectDir);
@@ -71,19 +71,27 @@ export async function sysandProjectInfo(projectDir: string, config: MEMOConfig):
         const why = compiled.diagnostics.filter(d => d.severity === 'error').map(d => d.message).slice(0, 3).join('; ');
         throw new Error(`The libraries this project uses could not be determined, so it cannot be packaged: ${why || 'the compile resolved no project'}.`);
     }
-    const outside = (dir: string) => relative(root, resolve(dir)).startsWith('..');
-    const usage = compiled.resolution.selectedRoots
-        .filter(library => outside(library.dir))
-        .map(library => ({
-            resource: `urn:kpar:${library.packageName}`,
-            ...(library.packageVersion ? { versionConstraint: `^${library.packageVersion}` } : {}),
-        }));
+    // A package manager installs into the project's folder, so inside it an installed package is still another package.
+    const another = (dir: string) => /^\.\.|(?:^|[\\/])(?:node_modules|\.sysand)[\\/]/.test(relative(root, resolve(dir)));
+    const usage = compiled.resolution.selectedRoots.filter(library => another(library.dir)).flatMap(usageOf);
     return { ...sysandProjectIdentity(root, config), usage };
 }
 
 /**
+ * A library as a Sysand usage: `pkg:sysand/<publisher>/<name>` for one MEMO or another publisher has on Sysand,
+ * and `urn:kpar:<package>` for a package that is on no index, with a `^version` constraint. The AADL library and
+ * MEMO's modeling profile are inside the ontology's archive, so the ontology's usage covers them.
+ */
+function usageOf({ packageName, packageVersion }: Pick<LibraryRoot, 'packageName' | 'packageVersion'>): SysandProjectInfo['usage'] {
+    if (packageName === '@memoarchitect/medical-modeling-profile' || packageName === 'sysmlv2-aadl') return [];
+    const resource = sysandResourceOf(packageName)
+        ?? (/^[^@/]+\/[^/]+$/.test(packageName) ? `pkg:sysand/${packageName}` : `urn:kpar:${packageName}`);
+    return [{ resource, ...(packageVersion ? { versionConstraint: `^${packageVersion}` } : {}) }];
+}
+
+/**
  * The packages a package depends on: each library root, other than its own, that declares a
- * package one of its sources imports, as `urn:kpar:<package>` with a `^version` constraint.
+ * package one of its sources imports, as `usageOf` names it.
  *
  * `memo.package.yaml` cannot say it (a `usage` or `extends` there is rejected since the native
  * flip), so the sources do: an `import` names a package, the library roots the manifest offers
@@ -110,10 +118,7 @@ export function packageUsages(packageDir: string): SysandProjectInfo['usage'] {
     }
     const usages = new Map<string, SysandProjectInfo['usage'][number]>();
     for (const library of declaredBy.values()) {
-        usages.set(library.packageName, {
-            resource: `urn:kpar:${library.packageName}`,
-            ...(library.packageVersion ? { versionConstraint: `^${library.packageVersion}` } : {}),
-        });
+        for (const usage of usageOf(library)) usages.set(usage.resource, usage);
     }
     return [...usages.values()].sort((a, b) => a.resource.localeCompare(b.resource));
 }
@@ -170,6 +175,13 @@ export async function stageSysandProject(projectDir: string, config: MEMOConfig)
         mkdirSync(dirname(target), { recursive: true });
         copyFileSync(join(base, file), target);
     }
+    // Sysand reads the text of each licence from LICENSES/<SPDX id>.txt, and shows the README.
+    if (existsSync(join(root, 'LICENSES'))) cpSync(join(root, 'LICENSES'), join(dir, 'LICENSES'), { recursive: true });
+    if (info.license && /^[\w.+-]+$/.test(info.license) && existsSync(join(root, 'LICENSE')) && !existsSync(join(dir, 'LICENSES', `${info.license}.txt`))) {
+        mkdirSync(join(dir, 'LICENSES'), { recursive: true });
+        copyFileSync(join(root, 'LICENSE'), join(dir, 'LICENSES', `${info.license}.txt`));
+    }
+    if (existsSync(join(root, 'README.md'))) copyFileSync(join(root, 'README.md'), join(dir, 'README.md'));
     writeFileSync(join(dir, '.project.json'), `${JSON.stringify(info, null, 2)}\n`);
     writeFileSync(join(dir, '.meta.json'), `${JSON.stringify({ index: {}, created: new Date().toISOString() }, null, 2)}\n`);
     return { dir, files, info };

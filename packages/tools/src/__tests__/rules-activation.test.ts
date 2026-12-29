@@ -56,7 +56,7 @@ function activation(name: string, flags: string[]): void {
             const root = realpathSync(mkdtempSync(join(tmpdir(), 'memo-rules-activation-')));
             try {
                 cpSync(example, root, { recursive: true, filter: source => !source.includes(`${example}/.memo`) });
-                writeFileSync(join(root, 'model/catalog/org_rules.sysml'), OWN_RULE);
+                writeFileSync(join(root, 'model/org_rules.sysml'), OWN_RULE);
 
                 const listed = JSON.parse(run(root, ['rules', 'list', '.', '--format', 'json'], flags)) as {
                     tailorable: { sourceRuleId: string }[]; inactive: unknown[];

@@ -14,6 +14,7 @@ import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import type { MEMOConfig } from '../../model/config.js';
+import { loadLibrary } from '../../model/reference-library.js';
 import { findSysmlFiles } from '../../model/sysml-files.js';
 import type { Diagnostic, DiagnosticSeverity } from '../diagnostic.js';
 import { providerSettings } from '../effective.js';
@@ -170,12 +171,12 @@ export async function loadSysmlToolkitRuntime(config: MEMOConfig): Promise<Sysml
 
 const preparedLibraries = new Map<string, WasmPreparedLibrary>();
 
-export function sysmlToolkitLibraryKey(config: MEMOConfig, libraryFiles: readonly string[]): string {
+export function sysmlToolkitLibraryKey(config: MEMOConfig, libraryFiles: readonly string[], texts?: ReadonlyMap<string, string>): string {
     const hash = createHash('sha256');
     hash.update(`${SYSML_TOOLKIT_PROVIDER_ID}-library\0${sysmlToolkitSettingsKey(config)}\0`);
     for (const file of [...new Set(libraryFiles)].sort()) {
         hash.update(`\0${file}\0`);
-        hash.update(readFileSync(file));
+        hash.update(texts?.get(file) ?? readFileSync(file));
     }
     return hash.digest('hex');
 }
@@ -185,11 +186,12 @@ export function getPreparedLibrary(
     runtime: SysmlToolkitRuntime,
     libraryKey: string,
     libraryFiles: readonly string[],
+    texts?: ReadonlyMap<string, string>,
 ): WasmPreparedLibrary {
     if (libraryFiles.length === 0) return runtime.omgLib;
     let prepared = preparedLibraries.get(libraryKey);
     if (!prepared) {
-        const memoUnits = libraryFiles.map(file => ({ name: file, text: readFileSync(file, 'utf8') }));
+        const memoUnits = libraryFiles.map(file => ({ name: file, text: texts?.get(file) ?? readFileSync(file, 'utf8') }));
         const combinedJson = JSON.stringify([...runtime.omgUnits, ...memoUnits]);
         prepared = new runtime.PreparedLibrary(combinedJson, null);
         // Keep the cache bounded to the two most recent library sets.
@@ -313,16 +315,17 @@ export const sysmlToolkitValidatorDescriptor: ValidatorDescriptor = {
             invocation: () => undefined,
             async run(): Promise<ProviderRunResult> {
                 const runtime = await loadSysmlToolkitRuntime(context.config);
-                const libraryFiles = [...new Set((context.includeDirs ?? []).flatMap(dir => findSysmlFiles(dir)).map(f => resolve(f)))];
-                const librarySet = new Set(libraryFiles);
+                const offered = [...new Set((context.includeDirs ?? []).flatMap(dir => findSysmlFiles(dir)).map(f => resolve(f)))];
+                const librarySet = new Set(offered);
                 const projectFiles = (context.files && context.files.length > 0
                     ? context.files.map(file => resolve(context.projectDir, file))
                     : findSysmlFiles(context.projectDir).map(file => resolve(file))
                 ).filter(file => !librarySet.has(file));
 
-                const libraryKey = sysmlToolkitLibraryKey(context.config, libraryFiles);
-                const prepared = getPreparedLibrary(runtime, libraryKey, libraryFiles);
                 const projectUnits = projectFiles.map(file => ({ name: file, text: readFileSync(file, 'utf8') }));
+                const { files: libraryFiles, texts } = loadLibrary(offered, projectUnits.map(unit => unit.text));
+                const libraryKey = sysmlToolkitLibraryKey(context.config, libraryFiles, texts);
+                const prepared = getPreparedLibrary(runtime, libraryKey, libraryFiles, texts);
                 const session = runtime.Session.fromSourcesWithPreparedLibrary(JSON.stringify(projectUnits), prepared);
                 try {
                     const libUnitCount = runtime.omgUnits.length + libraryFiles.length;

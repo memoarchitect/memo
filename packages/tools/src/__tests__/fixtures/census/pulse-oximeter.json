@@ -20,7 +20,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/pulse_oximeter.sysml": {
+    "model/systems/pulse_oximeter/arch/logical/pulse_oximeter.sysml": {
       "elements": 16,
       "definitions": 1,
       "kinds": {

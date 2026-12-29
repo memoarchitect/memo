@@ -1,0 +1,40 @@
+{
+  "name": "@memoarchitect/extension-anatomy",
+  "version": "1.2.0",
+  "description": "Human anatomy as SysML v2 types: every class of the Foundational Model of Anatomy (FMA)",
+  "homepage": "https://memoarchitect.com/memo/",
+  "keywords": [
+    "sysml-v2",
+    "mbse",
+    "memo",
+    "anatomy",
+    "fma",
+    "medical-device"
+  ],
+  "license": "MIT AND CC-BY-4.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/memoarchitect/memo.git",
+    "directory": "extensions/anatomy"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "README.md",
+    "NOTICE.md",
+    "LICENSES/",
+    "memo.package.yaml",
+    "src/"
+  ],
+  "dependencies": {
+    "@memoarchitect/ontology": "workspace:^"
+  },
+  "scripts": {
+    "prepare": "node scripts/generate-fma.mjs"
+  }
+}

@@ -32,6 +32,7 @@ import { fileURLToPath } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import type { MEMOConfig } from '../../model/config.js';
 import { discoverProjectSources } from '../../model/native-project.js';
+import { loadLibrary } from '../../model/reference-library.js';
 import { modelToDTO } from '../../model/semantic.js';
 import { findSysmlFiles } from '../../model/sysml-files.js';
 import { SYSML_IR_VERSION } from '../../model/sysml-ir.js';
@@ -319,12 +320,13 @@ function getOrExportLibraries(
     libraryFiles: readonly string[],
     projectDir: string,
     libraryRoots: readonly string[],
+    texts: ReadonlyMap<string, string>,
 ): CachedLibraryExport {
     if (libraryFiles.length === 0) return { documents: [], index: {} };
     let cached = libraryExports.get(libraryKey);
     if (cached) return cached;
 
-    const memoUnits = libraryFiles.map(file => ({ name: file, text: readFileSync(file, 'utf8') }));
+    const memoUnits = libraryFiles.map(file => ({ name: file, text: texts.get(file) ?? readFileSync(file, 'utf8') }));
     const session = runtime.Session.fromSourcesWithPreparedLibrary(JSON.stringify(memoUnits), runtime.omgLib);
     try {
         const elements = JSON.parse(session.toCompactJson()) as ApiElement[];
@@ -337,7 +339,7 @@ function getOrExportLibraries(
             const qn = rows[i]?.qualifiedName;
             if (typeof qn === 'string' && !qnMap.has(qn)) qnMap.set(qn, elements[i]['@id']);
         }
-        cached = buildDocumentsAndIndex(elements, rows, libraryFiles, projectDir, libraryRoots, qnMap);
+        cached = buildDocumentsAndIndex(elements, rows, libraryFiles, projectDir, libraryRoots, qnMap, texts);
         if (libraryExports.size >= 2) {
             const oldest = libraryExports.keys().next().value;
             if (oldest !== undefined) libraryExports.delete(oldest);
@@ -493,16 +495,18 @@ function writeCachedStage1(cacheDir: string, key: string, stored: StoredStage1):
 export async function compileWithSysmlToolkit(options: CompileModelOptions): Promise<SysmlToolkitCompileResult> {
     const projectDir = resolve(options.projectDir);
     const libraryRoots = options.libraryDirs.map(dir => resolve(dir));
-    const libraryFiles = [...new Set(libraryRoots.flatMap(dir => findSysmlFiles(dir)).map(file => resolve(file)))];
-    const librarySet = new Set(libraryFiles);
+    const offered = [...new Set(libraryRoots.flatMap(dir => findSysmlFiles(dir)).map(file => resolve(file)))];
+    const librarySet = new Set(offered);
     const ownFiles = [...options.projectFiles]
         .map(file => resolve(projectDir, file))
         .filter(file => !librarySet.has(file))
         .sort();
+    const sources = options.sources && new Map([...options.sources].map(([file, text]) => [resolve(file), text] as const));
+    const projectUnits = ownFiles.map(file => ({ name: file, text: sources?.get(file) ?? readFileSync(file, 'utf8') }));
+    const { files: libraryFiles, texts } = loadLibrary(offered, projectUnits.map(unit => unit.text));
     const allFiles = [...new Set([...libraryFiles, ...ownFiles])];
 
-    const sources = options.sources && new Map([...options.sources].map(([file, text]) => [resolve(file), text] as const));
-    const key = options.cacheDir ? inputCacheKey(options.config, allFiles, sources) : undefined;
+    const key = options.cacheDir ? inputCacheKey(options.config, allFiles, new Map([...texts, ...(sources ?? [])])) : undefined;
     if (options.cacheDir && key && !options.force) {
         const cached = readCachedStage1(options.cacheDir, key);
         if (cached) {
@@ -538,11 +542,10 @@ export async function compileWithSysmlToolkit(options: CompileModelOptions): Pro
     }
 
     const runtime = await loadSysmlToolkitRuntime(options.config);
-    const libraryKey = sysmlToolkitLibraryKey(options.config, libraryFiles);
-    const prepared = getPreparedLibrary(runtime, libraryKey, libraryFiles);
-    const libExport = getOrExportLibraries(runtime, libraryKey, libraryFiles, projectDir, libraryRoots);
+    const libraryKey = sysmlToolkitLibraryKey(options.config, libraryFiles, texts);
+    const prepared = getPreparedLibrary(runtime, libraryKey, libraryFiles, texts);
+    const libExport = getOrExportLibraries(runtime, libraryKey, libraryFiles, projectDir, libraryRoots, texts);
 
-    const projectUnits = ownFiles.map(file => ({ name: file, text: sources?.get(file) ?? readFileSync(file, 'utf8') }));
     const sessionKey = `${sysmlToolkitSettingsKey(options.config)}\0${projectDir}`;
     const prevWarm = warmSessions.get(sessionKey);
 

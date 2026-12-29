@@ -11,6 +11,11 @@
 // settings block, and the parser for its diagnostic format.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { libraryDirectories, originalPath } from '../../model/reference-library.js';
+import { findSysmlFiles } from '../../model/sysml-files.js';
 import { captureToolInvocation, probeVersion, resolveExecutable, resolveProjectPath, whichExecutable } from '../process.js';
 import type { Diagnostic, DiagnosticSeverity } from '../diagnostic.js';
 import type {
@@ -223,10 +228,18 @@ export const sysideValidatorDescriptor: ValidatorDescriptor = {
             transport: 'process' as const,
             invocation: () => buildSysideInvocation(context),
             async run(): Promise<ProviderRunResult> {
-                const invocation = buildSysideInvocation(context);
-                const result = captureToolInvocation(invocation, context.projectDir);
+                // SysIDE takes library directories, so it gets a stand-in for a reference library (human
+                // anatomy) that holds the classes these files reach.
+                const work = mkdtempSync(join(tmpdir(), 'memo-syside-'));
+                const { dirs: includeDirs, originals } = libraryDirectories(
+                    context.includeDirs ?? [], context.files ?? findSysmlFiles(context.projectDir), work);
+                const invocation = buildSysideInvocation({ ...context, includeDirs });
+                let result;
+                try { result = captureToolInvocation(invocation, context.projectDir); }
+                finally { rmSync(work, { recursive: true, force: true }); }
                 const version = cachedVersion(invocation.command);
-                const diagnostics = parseSysideDiagnostics(`${result.stdout}\n${result.stderr}`, version);
+                const diagnostics = parseSysideDiagnostics(`${result.stdout}\n${result.stderr}`, version)
+                    .map(d => d.file ? { ...d, file: originalPath(d.file, originals) } : d);
                 // A non-zero exit that parsed into nothing is a refusal we do
                 // not understand — a licence check, an unreadable path. Report
                 // it rather than record a rejection with no stated reason.

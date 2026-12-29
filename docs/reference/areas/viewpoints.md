@@ -164,8 +164,8 @@ view kilnNested : MemoNestedSystemView {
 }
 ```
 
-To show one structure alone, add `nestedStructure`. The parts that lead down to it stay, so
-the hardware of a system is still reached from the system:
+To show one structure alone, add `nestedStructure`. Hardware and software realize a logical
+part and are not inside it, so the view opens on what realizes the part it names:
 
 ```sysml
 attribute :>> nestedStructure = NestedStructureKind::hardware;

@@ -74,7 +74,7 @@ describe.runIf(examplesPresent)('a selection that names a package nothing declar
     it('warns when a project file declares a package not imported by the entrypoint', () => {
         withCopy('temperature-alarm', root => {
             writeFileSync(
-                join(root, 'model/catalog/unimported_extra.sysml'),
+                join(root, 'model/unimported_extra.sysml'),
                 'package unimported_extra_pkg {\n    private import memo::*;\n    part stray : LogicalComponent;\n}\n',
             );
             const res = validate(root);
@@ -90,6 +90,7 @@ describe.runIf(compilerConfigured && examplesPresent)('a methodology selected by
     it('selects every package of its layers and the packages it imports, and nothing it does not', async () => {
         const method = `package seeded_explicit_method {
             private import memo::*;
+            private import memo_methodology::*;
             public import memo_architecture_operational::*;
             public import memo_architecture_logical::*;
             public import memo_assurance_safety_risk::*;
@@ -102,6 +103,7 @@ describe.runIf(compilerConfigured && examplesPresent)('a methodology selected by
         }`;
         const project = `package memo_examples_temperature_alarm_project {
             private import memo::*;
+            private import memo_methodology::*;
             private import seeded_explicit_method::*;
             private import memo_examples_temperature_alarm_viewpoints_logical_views_temperature_alarm_overview::*;
 

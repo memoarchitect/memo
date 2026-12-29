@@ -1,6 +1,6 @@
 // ─── The ontology source, read once for every docs generator ─────────────
 //
-// A lightweight reading of src/**/*.sysml: each file's packages, imports and
+// A lightweight reading of every package's src/**/*.sysml: each file's packages, imports and
 // definitions, with each definition's kind, supertypes, relationship ends
 // (source first), enumeration values and description. generate-sysml-api.mjs
 // and generate-ontology-figures.mjs both read the ontology through this, so
@@ -13,6 +13,8 @@ import { fileURLToPath } from 'node:url';
 
 export const root = fileURLToPath(new URL('../../', import.meta.url));
 const sourceRoot = join(root, 'src');
+// The methodology is a package of its own. Its pages and figures keep their place beside the ontology's.
+const methodologyRoot = join(root, 'methodologies', 'default', 'src');
 
 export const walk = (directory) => readdirSync(directory)
   .flatMap((name) => {
@@ -115,7 +117,10 @@ const endsOf = (body) => {
 const packagePattern = /^\s*package\s+([A-Za-z_][A-Za-z0-9_]*)\s*\{/gm;
 const importPattern = /^\s*(public|private)?\s*import\s+([^;]+);/gm;
 
-const sourceFiles = [...walk(sourceRoot), ...walk(join(root, 'extensions')).filter((path) => posix(relative(join(root, 'extensions'), path)).split('/')[1] === 'src')]
+// The FMA classes (extensions/anatomy/src/fma) are generated and number more than 100,000: they are described, not listed.
+const extensionSources = readdirSync(join(root, 'extensions')).map((name) => join(root, 'extensions', name, 'src')).filter(existsSync).flatMap(walk)
+  .filter((path) => !posix(path).includes('/anatomy/src/fma/'));
+const sourceFiles = [...walk(sourceRoot), ...walk(methodologyRoot), ...extensionSources]
   .filter((path) => path.endsWith('.sysml'))
   .sort();
 
@@ -123,11 +128,13 @@ export const records = sourceFiles.map((path) => {
   const source = readFileSync(path, 'utf8');
   const sourcePath = posix(relative(root, path));
   const isExtension = sourcePath.startsWith('extensions/');
-  const relativeSource = isExtension ? sourcePath : posix(relative(sourceRoot, path));
+  const isMethodology = sourcePath.startsWith('methodologies/');
+  const relativeSource = isExtension ? sourcePath : isMethodology ? `methodology/${posix(relative(methodologyRoot, path))}` : posix(relative(sourceRoot, path));
   const outputPath = relativeSource.replace(/\.sysml$/, '.md');
   const directoryParts = relativeSource.split('/').slice(0, -1);
   const publicNamespace = isExtension ? [...source.matchAll(packagePattern)][0]?.[1] : relativeSource === 'memo_namespaces.sysml'
     ? 'memo'
+    : isMethodology ? ['memo_methodology', ...directoryParts.slice(1)].join('::')
     : ['memo', ...directoryParts].join('::');
   const packages = [...source.matchAll(packagePattern)].map((match) => match[1]);
   const imports = [...source.matchAll(importPattern)].map((match) => ({

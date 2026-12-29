@@ -10,7 +10,19 @@
     "builderFindings": 0
   },
   "files": {
-    "model/catalog/architecture/functional/functions.sysml": {
+    "model/methodology/project.sysml": {
+      "elements": 1,
+      "definitions": 0,
+      "kinds": {
+        "ModelMethodBinding": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/systems/ui_screen_regions/arch/functional/functions.sysml": {
       "elements": 6,
       "definitions": 0,
       "kinds": {
@@ -26,7 +38,19 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/architecture/implementation/ui.sysml": {
+    "model/systems/ui_screen_regions/arch/logical/ui_screen_regions_system.sysml": {
+      "elements": 1,
+      "definitions": 1,
+      "kinds": {
+        "System": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/systems/ui_screen_regions/arch/software/ui.sysml": {
       "elements": 11,
       "definitions": 0,
       "kinds": {
@@ -44,57 +68,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/artifacts/assets/catalog.sysml": {
-      "elements": 3,
-      "definitions": 0,
-      "kinds": {
-        "ScreenCapture": 3
-      },
-      "relationships": 0,
-      "relationshipTypes": {},
-      "packages": 1,
-      "parseErrors": 0,
-      "builderFindings": 0
-    },
-    "model/catalog/artifacts/reviews/comments.sysml": {
-      "elements": 3,
-      "definitions": 0,
-      "kinds": {
-        "ModelComment": 3
-      },
-      "relationships": 1,
-      "relationshipTypes": {
-        "composes": 1
-      },
-      "packages": 1,
-      "parseErrors": 0,
-      "builderFindings": 0
-    },
-    "model/catalog/artifacts/reviews/notes.sysml": {
-      "elements": 1,
-      "definitions": 0,
-      "kinds": {
-        "ModelNote": 1
-      },
-      "relationships": 0,
-      "relationshipTypes": {},
-      "packages": 1,
-      "parseErrors": 0,
-      "builderFindings": 0
-    },
-    "model/catalog/artifacts/reviews/rationales.sysml": {
-      "elements": 1,
-      "definitions": 0,
-      "kinds": {
-        "ModelRationale": 1
-      },
-      "relationships": 0,
-      "relationshipTypes": {},
-      "packages": 1,
-      "parseErrors": 0,
-      "builderFindings": 0
-    },
-    "model/catalog/assurance/human_factors/human_factors.sysml": {
+    "model/systems/ui_screen_regions/assurance/human_factors/human_factors.sysml": {
       "elements": 5,
       "definitions": 0,
       "kinds": {
@@ -106,7 +80,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/assurance/requirements/needs.sysml": {
+    "model/systems/ui_screen_regions/assurance/requirements/needs.sysml": {
       "elements": 1,
       "definitions": 0,
       "kinds": {
@@ -118,7 +92,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/assurance/requirements/requirements.sysml": {
+    "model/systems/ui_screen_regions/assurance/requirements/requirements.sysml": {
       "elements": 12,
       "definitions": 0,
       "kinds": {
@@ -130,7 +104,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/assurance/safety_risk/risk.sysml": {
+    "model/systems/ui_screen_regions/assurance/risk/risk.sysml": {
       "elements": 20,
       "definitions": 0,
       "kinds": {
@@ -148,22 +122,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/assurance/verification_validation/verification_validation.sysml": {
-      "elements": 6,
-      "definitions": 0,
-      "kinds": {
-        "MemoEvidence": 3,
-        "VerificationCase": 3
-      },
-      "relationships": 18,
-      "relationshipTypes": {
-        "verifiedBy": 18
-      },
-      "packages": 1,
-      "parseErrors": 0,
-      "builderFindings": 0
-    },
-    "model/catalog/traces.sysml": {
+    "model/systems/ui_screen_regions/assurance/traceability/traces.sysml": {
       "elements": 0,
       "definitions": 0,
       "kinds": {},
@@ -186,11 +145,26 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/ui_screen_regions_system.sysml": {
-      "elements": 1,
-      "definitions": 1,
+    "model/systems/ui_screen_regions/assurance/verification/verification_validation.sysml": {
+      "elements": 6,
+      "definitions": 0,
       "kinds": {
-        "System": 1
+        "MemoEvidence": 3,
+        "VerificationCase": 3
+      },
+      "relationships": 18,
+      "relationshipTypes": {
+        "verifiedBy": 18
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/systems/ui_screen_regions/dhf/captures.sysml": {
+      "elements": 3,
+      "definitions": 0,
+      "kinds": {
+        "ScreenCapture": 3
       },
       "relationships": 0,
       "relationshipTypes": {},
@@ -198,7 +172,45 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/viewpoints/functional/viewpoint.sysml": {
+    "model/systems/ui_screen_regions/dhf/reviews/comments.sysml": {
+      "elements": 3,
+      "definitions": 0,
+      "kinds": {
+        "ModelComment": 3
+      },
+      "relationships": 1,
+      "relationshipTypes": {
+        "composes": 1
+      },
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/systems/ui_screen_regions/dhf/reviews/notes.sysml": {
+      "elements": 1,
+      "definitions": 0,
+      "kinds": {
+        "ModelNote": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/systems/ui_screen_regions/dhf/reviews/rationales.sysml": {
+      "elements": 1,
+      "definitions": 0,
+      "kinds": {
+        "ModelRationale": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/systems/ui_screen_regions/viewpoints/functional/viewpoint.sysml": {
       "elements": 0,
       "definitions": 0,
       "kinds": {},
@@ -208,7 +220,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/viewpoints/functional/views/ui_functional_tree.sysml": {
+    "model/systems/ui_screen_regions/viewpoints/functional/views/ui_functional_tree.sysml": {
       "elements": 1,
       "definitions": 0,
       "kinds": {
@@ -220,7 +232,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/viewpoints/requirements/viewpoint.sysml": {
+    "model/systems/ui_screen_regions/viewpoints/requirements/viewpoint.sysml": {
       "elements": 0,
       "definitions": 0,
       "kinds": {},
@@ -230,7 +242,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/viewpoints/requirements/views/ui_requirements_trace.sysml": {
+    "model/systems/ui_screen_regions/viewpoints/requirements/views/ui_requirements_trace.sysml": {
       "elements": 1,
       "definitions": 0,
       "kinds": {
@@ -242,7 +254,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/viewpoints/risk/viewpoint.sysml": {
+    "model/systems/ui_screen_regions/viewpoints/risk/viewpoint.sysml": {
       "elements": 0,
       "definitions": 0,
       "kinds": {},
@@ -252,7 +264,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/viewpoints/risk/views/ui_risk_chain.sysml": {
+    "model/systems/ui_screen_regions/viewpoints/risk/views/ui_risk_chain.sysml": {
       "elements": 1,
       "definitions": 0,
       "kinds": {
@@ -264,7 +276,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/viewpoints/ui_layout/viewpoint.sysml": {
+    "model/systems/ui_screen_regions/viewpoints/ui_layout/viewpoint.sysml": {
       "elements": 0,
       "definitions": 0,
       "kinds": {},
@@ -274,7 +286,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/viewpoints/ui_layout/views/main_screen_layout.sysml": {
+    "model/systems/ui_screen_regions/viewpoints/ui_layout/views/main_screen_layout.sysml": {
       "elements": 1,
       "definitions": 0,
       "kinds": {
@@ -286,7 +298,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/viewpoints/ui_layout/views/settings_screen_layout.sysml": {
+    "model/systems/ui_screen_regions/viewpoints/ui_layout/views/settings_screen_layout.sysml": {
       "elements": 1,
       "definitions": 0,
       "kinds": {
@@ -298,23 +310,11 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/viewpoints/ui_layout/views/ui_region_trace.sysml": {
+    "model/systems/ui_screen_regions/viewpoints/ui_layout/views/ui_region_trace.sysml": {
       "elements": 1,
       "definitions": 0,
       "kinds": {
         "MemoGeneralView": 1
-      },
-      "relationships": 0,
-      "relationshipTypes": {},
-      "packages": 1,
-      "parseErrors": 0,
-      "builderFindings": 0
-    },
-    "model/methodology/project.sysml": {
-      "elements": 1,
-      "definitions": 0,
-      "kinds": {
-        "ModelMethodBinding": 1
       },
       "relationships": 0,
       "relationshipTypes": {},

@@ -28,10 +28,10 @@ Public namespace: `memo_extension_anatomy`. Declared packages: `memo_extension_a
 ??? code "extensions/anatomy/src/anatomy_extension.sysml"
 
     ```sysml
-    // The anatomy extension's public facade: it publicly imports every package the
-    // extension ships, so importing it brings in the whole extension. None of those
-    // packages holds an FMA class: a project's anatomy is generated into the
-    // project, from the selectors it declares (`memo anatomy generate`).
+    // The anatomy extension's public facade: the vocabulary every FMA class is written with.
+    // The classes themselves, more than 100,000, are in `memo_extension_anatomy_fma`, which a
+    // model that names a structure imports beside this one. The facade leaves it out, so that a
+    // model that needs the vocabulary only does not take in all of anatomy.
     package memo_extension_anatomy {
         // The name the extension is shown by, in the sidebar and wherever Architect lists extensions.
         @memo_core_common::MemoIdentity { :>> label = "Anatomy"; }

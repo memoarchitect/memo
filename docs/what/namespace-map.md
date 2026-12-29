@@ -32,7 +32,7 @@ The root namespace currently exposes these aliases:
 | `memo::viewpoints` | viewpoint and view definitions by review concern |
 | `memo::rules` | closure, coverage, cross-layer, lifecycle, quantitative, and ontology-invariant rules |
 | `memo::artifacts` | regulated artifacts, ADRs, configuration-management records, and ISO 14971 concepts |
-| `memo::methodology` | archetypes, profiles, patterns, workflow, gates, and methodology rules |
+| `memo_methodology` (package `@memoarchitect/methodology-default`) | archetypes, profiles, patterns, workflow, gates, and methodology rules |
 
 Operational packages are nested below `memo::architecture::operational` rather
 than repeated as root aliases. Examples live outside the ontology and import

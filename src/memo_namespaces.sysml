@@ -105,18 +105,10 @@ package memo {
     public import memo_artifacts_standards_iso_tr_20416::*;
     public import memo_artifacts_standards_iso_tr_24971::*;
 
-    public import memo_methodology_core::*;
-    public import memo_methodology_rules::*;
-    public import memo_methodology_patterns::*;
-    public import memo_methodology_workflow::*;
-    public import memo_methodology_gates::*;
-    public import memo_methodology_profiles::*;
-
     alias architecture for memo_namespace_architecture;
     alias assurance for memo_namespace_assurance;
     alias artifacts for memo_namespace_artifacts;
     alias core for memo_namespace_core;
-    alias methodology for memo_namespace_methodology;
     alias middleware for memo_namespace_middleware;
     alias rules for memo_namespace_rules;
     alias viewpoints for memo_namespace_viewpoints;
@@ -300,17 +292,6 @@ package memo_namespace_core {
     alias semantics for memo_namespace_core_semantics;
     alias stdlib for memo_namespace_core_stdlib;
     alias terminology for memo_namespace_core_terminology;
-}
-
-package memo_namespace_methodology {
-    alias archetypes for memo_namespace_methodology_archetypes;
-    alias core for memo_namespace_methodology_core;
-    alias gates for memo_namespace_methodology_gates;
-    alias patterns for memo_namespace_methodology_patterns;
-    alias profiles for memo_namespace_methodology_profiles;
-    alias rules for memo_namespace_methodology_rules;
-    alias viewpoints for memo_namespace_methodology_viewpoints;
-    alias workflow for memo_namespace_methodology_workflow;
 }
 
 package memo_namespace_rules {
@@ -499,38 +480,6 @@ package memo_namespace_core_stdlib {
     alias money for memo_namespace_core_stdlib_money;
     alias 'analysis' for memo_namespace_core_stdlib_analysis;
     alias time for memo_namespace_core_stdlib_time;
-}
-
-package memo_namespace_methodology_archetypes {
-    public import memo_methodology_archetypes::*;
-}
-
-package memo_namespace_methodology_core {
-    public import memo_methodology_core::*;
-}
-
-package memo_namespace_methodology_gates {
-    public import memo_methodology_gates::*;
-}
-
-package memo_namespace_methodology_patterns {
-    public import memo_methodology_patterns::*;
-}
-
-package memo_namespace_methodology_profiles {
-    public import memo_methodology_profiles::*;
-}
-
-package memo_namespace_methodology_rules {
-    public import memo_methodology_rules::*;
-}
-
-package memo_namespace_methodology_viewpoints {
-    public import memo_methodology_viewpoints::*;
-}
-
-package memo_namespace_methodology_workflow {
-    public import memo_methodology_workflow::*;
 }
 
 package memo_namespace_rules_closure {

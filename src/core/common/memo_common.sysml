@@ -207,7 +207,9 @@ package memo_core_common {
     //         constraint :>> precondition { rate >= 0 }
     //     }
     //
-    // The shape is the SYSMOD method's `ConstrainedOccurrence`. It is declared on an `occurrence def`
+    // Adapted from `ConstrainedOccurrence` in the SYSMOD library for SysML v2
+    // (https://github.com/MBSE4U/sysmod-sysmlv2) by Tim Weilkiens, MBSE4U, under the Apache License 2.0.
+    // MEMO changed it: it was renamed and made abstract, and its documentation was replaced. It is declared on an `occurrence def`
     // because `startShot` and `endShot` are found through one; `MemoFunction` specializes it.
     abstract occurrence def MemoConstrainedOccurrence {
         @MemoIdentity { :>> label = "Constrained occurrence"; }

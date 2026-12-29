@@ -10,7 +10,32 @@
     "builderFindings": 0
   },
   "files": {
-    "model/catalog/architecture/functional/functions.sysml": {
+    "model/methodology/project.sysml": {
+      "elements": 1,
+      "definitions": 0,
+      "kinds": {
+        "ModelMethodBinding": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/sos/arch/operational/context.sysml": {
+      "elements": 2,
+      "definitions": 0,
+      "kinds": {
+        "UseContext": 1,
+        "User": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/systems/nested_architecture_dsm/arch/functional/functions.sysml": {
       "elements": 18,
       "definitions": 0,
       "kinds": {
@@ -26,7 +51,19 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/architecture/logical/structure.sysml": {
+    "model/systems/nested_architecture_dsm/arch/logical/nested_architecture_dsm_system.sysml": {
+      "elements": 1,
+      "definitions": 1,
+      "kinds": {
+        "System": 1
+      },
+      "relationships": 0,
+      "relationshipTypes": {},
+      "packages": 1,
+      "parseErrors": 0,
+      "builderFindings": 0
+    },
+    "model/systems/nested_architecture_dsm/arch/logical/structure.sysml": {
       "elements": 19,
       "definitions": 0,
       "kinds": {
@@ -44,20 +81,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/architecture/operational/context.sysml": {
-      "elements": 2,
-      "definitions": 0,
-      "kinds": {
-        "UseContext": 1,
-        "User": 1
-      },
-      "relationships": 0,
-      "relationshipTypes": {},
-      "packages": 1,
-      "parseErrors": 0,
-      "builderFindings": 0
-    },
-    "model/catalog/assurance/requirements/needs.sysml": {
+    "model/systems/nested_architecture_dsm/assurance/requirements/needs.sysml": {
       "elements": 4,
       "definitions": 0,
       "kinds": {
@@ -72,7 +96,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/assurance/requirements/requirements.sysml": {
+    "model/systems/nested_architecture_dsm/assurance/requirements/requirements.sysml": {
       "elements": 7,
       "definitions": 0,
       "kinds": {
@@ -84,35 +108,7 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/catalog/assurance/verification_validation/verification_validation.sysml": {
-      "elements": 16,
-      "definitions": 0,
-      "kinds": {
-        "MemoEvidence": 8,
-        "VerificationCase": 8
-      },
-      "relationships": 33,
-      "relationshipTypes": {
-        "producesEvidence": 8,
-        "verifiedBy": 25
-      },
-      "packages": 1,
-      "parseErrors": 0,
-      "builderFindings": 0
-    },
-    "model/catalog/nested_architecture_dsm_system.sysml": {
-      "elements": 1,
-      "definitions": 1,
-      "kinds": {
-        "System": 1
-      },
-      "relationships": 0,
-      "relationshipTypes": {},
-      "packages": 1,
-      "parseErrors": 0,
-      "builderFindings": 0
-    },
-    "model/catalog/traces.sysml": {
+    "model/systems/nested_architecture_dsm/assurance/traceability/traces.sysml": {
       "elements": 0,
       "definitions": 0,
       "kinds": {},
@@ -124,14 +120,18 @@
       "parseErrors": 0,
       "builderFindings": 0
     },
-    "model/methodology/project.sysml": {
-      "elements": 1,
+    "model/systems/nested_architecture_dsm/assurance/verification/verification_validation.sysml": {
+      "elements": 16,
       "definitions": 0,
       "kinds": {
-        "ModelMethodBinding": 1
+        "MemoEvidence": 8,
+        "VerificationCase": 8
       },
-      "relationships": 0,
-      "relationshipTypes": {},
+      "relationships": 33,
+      "relationshipTypes": {
+        "producesEvidence": 8,
+        "verifiedBy": 25
+      },
       "packages": 1,
       "parseErrors": 0,
       "builderFindings": 0

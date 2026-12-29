@@ -382,7 +382,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`InterfaceElement`](core/common/memo_common.md#interfaceelement) | Interface element definition specializing `MemoPart`. | `part def` |
 | [`MemoAction`](core/common/memo_common.md#memoaction) (abstract) | Behavioral foundation: operational activities, tasks, system actions, and interaction steps specialize MemoAction. | `action def` |
 | [`MemoAnalysisCase`](core/common/memo_common.md#memoanalysiscase) (abstract) | Memo analysis case definition specializing `MemoElement`. | `analysis def` |
-| [`MemoConstrainedOccurrence`](core/common/memo_common.md#memoconstrainedoccurrence) (abstract) | An occurrence whose start is guarded by a precondition and whose end by a postcondition: it starts only once the precondition holds and is done only once the postcondition does.… | `occurrence def` |
+| [`MemoConstrainedOccurrence`](core/common/memo_common.md#memoconstrainedoccurrence) (abstract) | Memo constrained occurrence definition. | `occurrence def` |
 | [`MemoElement`](core/common/memo_common.md#memoelement) (abstract) | Memo element definition. | `occurrence def` |
 | [`MemoEvidence`](core/common/memo_common.md#memoevidence) | Memo evidence definition specializing `MemoPart`. | `part def` |
 | [`MemoItem`](core/common/memo_common.md#memoitem) (abstract) | Single item foundation. Standards, hazards, stored software data, and message payloads are all item-native concepts. Whether an item is exchanged is expressed by its use in a port or flow, not by a second ontology root.… | `item def` |
