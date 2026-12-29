@@ -1,0 +1,37 @@
+{
+  "name": "@memoarchitect/methodology-default",
+  "version": "1.2.0",
+  "description": "Default MEMO medical-device methodology: rules, gates, patterns, profiles and workflow over the MEMO ontology",
+  "homepage": "https://memoarchitect.com/memo/",
+  "keywords": [
+    "sysml-v2",
+    "mbse",
+    "memo",
+    "methodology",
+    "medical-device",
+    "iso-14971",
+    "iec-62304"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/memoarchitect/memo.git",
+    "directory": "methodologies/default"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "README.md",
+    "LICENSES/",
+    "memo.package.yaml",
+    "src/"
+  ],
+  "dependencies": {
+    "@memoarchitect/ontology": "workspace:^"
+  }
+}

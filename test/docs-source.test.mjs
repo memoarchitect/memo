@@ -75,7 +75,8 @@ test('version synchronization updates development and published Home labels toge
       'ontology/memo.package.yaml', 'profile/memo.package.yaml',
       'methodologies/default/memo.package.yaml',
       ...['anatomy','clinical','risk_analysis'].map((name) => `extensions/${name}/memo.package.yaml`),
-      'src/methodology/profiles/memo_profiles.sysml', 'docs/index.md', 'docs/release-status.json',
+      'methodologies/default/src/profiles/memo_profiles.sysml', 'methodologies/default/package.json',
+      ...['anatomy','clinical','risk_analysis'].map((name) => `extensions/${name}/package.json`), 'docs/index.md', 'docs/release-status.json',
       'docs/how-to/install/npm.md', 'docs/release-notes/index.md'];
     for (const file of files) { mkdirSync(dirname(join(directory, file)), { recursive: true }); writeFileSync(join(directory, file), readFileSync(join(root, file))); }
     writeFileSync(join(directory, 'VERSION'), '0.26.0\n');

@@ -4,12 +4,9 @@
 // Archives (.kpar) using the EXTERNAL, conformant SysML v2 tool Sensmetry `sysand`. A clean build with zero
 // `error:` lines proves the ontology is portable content, not engine config.
 //
-// Independently round-tripped projects: the ontology, the default methodology, and EACH extension as its own
-// KPAR. An extension is ontology — a reusable package that specializes the base — and is shipped, versioned
-// and depended on by itself. If an extension does not build and resolve against only what it declares, the
-// extension point is not real, and the build is where that has to show. An extension's usage is the base,
-// and the methodology and OTHER extensions only where its source imports them: read from its own
-// `import memo_methodology_<name>` and `import memo_extension_<name>` lines.
+// One archive per package: the ontology, the default methodology, and EACH extension. Each is shipped, versioned
+// and depended on by itself, and what it depends on is what its package.json lists. An archive that does not
+// resolve against only that is not a package of its own, and the build is where that has to show.
 //
 // Reproduce:  node scripts/build-kpar.mjs   (or: pnpm run build)
 // Requires:   sysand on PATH or MEMO_SYSAND_BIN (https://docs.sysand.org/)
@@ -19,101 +16,27 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, 
 import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import {
-    ERROR_LINE, MEMO_VALIDATOR, REPO_ROOT, findBinary, resolveMemoCli, run, splitNamespaceFacade, toolchainCheck, walk, zipEntryNames,
+    ERROR_LINE, MEMO_VALIDATOR, REPO_ROOT, findBinary, publishedPackages, resolveMemoCli, run, toolchainCheck, walk, zipEntryNames,
 } from './lib.mjs';
 
 const PUBLISHER = 'memoarchitect';
-const version = JSON.parse(readFileSync(join(REPO_ROOT, 'package.json'), 'utf8')).version;
-const pkgDescription = JSON.parse(readFileSync(join(REPO_ROOT, 'package.json'), 'utf8')).description;
+/** `@memoarchitect/extension-anatomy` on npm is `memoarchitect/memo-extension-anatomy` on Sysand. */
+const sysandName = (npmName) => `memo-${npmName.split('/')[1]}`;
 
-const sysandUsage = (name, ver = version) => ({
-    resource: `pkg:sysand/${PUBLISHER}/${name}`,
-    versionConstraint: `^${ver}`,
-});
-const normalizeExtName = (ext) => `memo-extension-${ext.replace(/_/g, '-')}`;
-
-const projects = [
-    {
-        proj: '.',
-        name: 'memo-ontology',
-        license: 'MIT AND CC-BY-ND-4.0',
-        description: pkgDescription,
-        website: 'https://memoarchitect.com/memo/',
-        bundleAadl: true,
-        usage: [],
-    },
-    {
-        proj: 'src/methodology',
-        name: 'memo-methodology-default',
-        description: 'Default MEMO medical-device modeling methodology (layers, profiles, workflow gates, and rules).',
-        website: 'https://memoarchitect.com/memo/',
-        usage: [sysandUsage('memo-ontology')],
-    },
-];
-
-// The facade names the methodology, which is its own archive: each archive gets the part it can resolve.
-const NAMESPACE_FACADE = 'src/memo_namespaces.sysml';
-const METHODOLOGY_FACADE = 'memo_namespace_methodology.sysml';
-const facade = splitNamespaceFacade(readFileSync(join(REPO_ROOT, NAMESPACE_FACADE), 'utf8'));
-const generated = {
-    'memo-ontology': { [NAMESPACE_FACADE]: facade.ontology },
-    'memo-methodology-default': { [METHODOLOGY_FACADE]: facade.methodology },
-};
-
-const extensionsRoot = join(REPO_ROOT, 'extensions');
-const extensionDirs = existsSync(extensionsRoot)
-    ? readdirSync(extensionsRoot, { withFileTypes: true })
-        .filter(entry => entry.isDirectory() && existsSync(join(extensionsRoot, entry.name, 'src')))
-        .map(entry => entry.name)
-        .sort()
-    : [];
-
-// Resolve inter-extension dependencies and sort topologically so publish-order.txt
-// publishes dependencies before dependents (e.g. anatomy before clinical).
-const extDeps = new Map();
-for (const ext of extensionDirs) {
-    const dir = join(extensionsRoot, ext);
-    const deps = [];
-    for (const other of extensionDirs) {
-        if (other === ext) continue;
-        // `import memo_extension_<other>` or `memo_extension_<other>_<sub>`.
-        const importsOther = new RegExp(`import memo_extension_${other}(_[a-z_]+)?(::|;)`);
-        if (walk(dir).some(file => importsOther.test(readFileSync(join(dir, file), 'utf8')))) {
-            deps.push(other);
-        }
-    }
-    extDeps.set(ext, deps);
-}
-const orderedExtensions = [];
-const visited = new Set();
-const visitExt = (ext) => {
-    if (visited.has(ext)) return;
-    visited.add(ext);
-    for (const dep of extDeps.get(ext) ?? []) visitExt(dep);
-    orderedExtensions.push(ext);
-};
-for (const ext of extensionDirs) visitExt(ext);
-
-// An extension adds vocabulary to the ontology. It depends on the methodology only if it names it.
-const importsMethodology = (ext) => {
-    const dir = join(extensionsRoot, ext);
-    return walk(dir, { keep: (_rel, file) => file.endsWith('.sysml') })
-        .some(file => /^\s*(?:public |private )?import memo_methodology_\w+::/m.test(readFileSync(join(dir, file), 'utf8')));
-};
-
-for (const ext of orderedExtensions) {
-    const usage = [
-        sysandUsage('memo-ontology'),
-        ...(importsMethodology(ext) ? [sysandUsage('memo-methodology-default')] : []),
-        ...(extDeps.get(ext) ?? []).map(dep => sysandUsage(normalizeExtName(dep))),
-    ];
-    projects.push({
-        proj: `extensions/${ext}`,
-        name: normalizeExtName(ext),
-        website: 'https://memoarchitect.com/memo/',
-        usage,
-    });
-}
+const projects = publishedPackages().filter(({ folder }) => existsSync(join(REPO_ROOT, folder, 'memo.package.yaml')) || folder === '.')
+    .map(({ folder, name, manifest, dependencies }) => ({
+        proj: folder,
+        name: sysandName(name),
+        version: manifest.version,
+        license: manifest.license,
+        description: manifest.description,
+        website: manifest.homepage ?? 'https://memoarchitect.com/memo/',
+        bundleAadl: folder === '.',
+        usage: dependencies.map(dependency => ({
+            resource: `pkg:sysand/${PUBLISHER}/${sysandName(dependency)}`,
+            versionConstraint: `^${manifest.version}`,
+        })),
+    }));
 
 const sysand = findBinary('sysand', 'MEMO_SYSAND_BIN');
 if (!sysand) {
@@ -128,24 +51,19 @@ const publishedKpars = [];
 // What each archive holds, kept until every one is checked against the archives it depends on.
 const contentsRoot = mkdtempSync(join(tmpdir(), 'memo-kpar-contents-'));
 
-for (const { proj, name, usage, version: projectVersion, license: explicitLicense, description: explicitDescription, website, bundleAadl } of projects) {
+for (const { proj, name, usage, version, license, description, website, bundleAadl } of projects) {
     const dir = join(REPO_ROOT, proj);
     console.log(`\n▶ ${proj}`);
 
-    // This project's own .sysml files. The ontology build excludes the methodology sources, which are
-    // independently round-tripped, and bundles the verbatim upstream sysmlv2-aadl library.
-    const sourceRoot = proj === '.' ? join(dir, 'src') : dir;
-    const files = walk(sourceRoot, {
-        keep: (rel, file) => file.endsWith('.sysml')
-            && !(proj === '.' && (rel === 'methodology' || rel.startsWith('methodology/'))),
-    }).map(rel => (proj === '.' ? `src/${rel}` : rel));
+    // The ontology's archive also bundles the verbatim upstream sysmlv2-aadl library.
+    const files = walk(join(dir, 'src'), { keep: (_rel, file) => file.endsWith('.sysml') }).map(rel => `src/${rel}`);
 
     const aadlFiles = bundleAadl
         ? walk(join(REPO_ROOT, 'externals', 'sysmlv2-aadl', 'aadl.library'), {
             keep: (_rel, file) => file.endsWith('.sysml'),
         }).map(rel => `externals/sysmlv2-aadl/aadl.library/${rel}`)
         : [];
-    const allSources = [...new Set([...files, ...aadlFiles, ...Object.keys(generated[name] ?? {})])];
+    const allSources = [...new Set([...files, ...aadlFiles])];
     console.log(`  sources: ${allSources.length} .sysml files`);
 
     const staging = mkdtempSync(join(tmpdir(), 'memo-kpar-'));
@@ -158,9 +76,6 @@ for (const { proj, name, usage, version: projectVersion, license: explicitLicens
             mkdirSync(dirname(join(staging, source)), { recursive: true });
             cpSync(join(REPO_ROOT, source), join(staging, source));
         }
-        for (const [source, text] of Object.entries(generated[name] ?? {})) {
-            writeFileSync(join(staging, source), text);
-        }
         for (const source of allSources) {
             mkdirSync(dirname(join(contentsRoot, name, source)), { recursive: true });
             cpSync(join(staging, source), join(contentsRoot, name, source));
@@ -168,8 +83,8 @@ for (const { proj, name, usage, version: projectVersion, license: explicitLicens
         // SysAnd resolves the project license from LICENSES/<SPDX-ID>.txt relative to .project.json.
         // MIT packages carry MEMO's MIT.txt plus any bundled/extension-owned licences.
         mkdirSync(join(staging, 'LICENSES'), { recursive: true });
-        if (!explicitLicense || explicitLicense.includes('MIT')) {
-            cpSync(join(REPO_ROOT, 'LICENSES', 'MIT.txt'), join(staging, 'LICENSES', 'MIT.txt'));
+        for (const name of ['MIT', 'Apache-2.0'].filter(name => license.includes(name))) {
+            cpSync(join(REPO_ROOT, 'LICENSES', `${name}.txt`), join(staging, 'LICENSES', `${name}.txt`));
         }
         if (bundleAadl) {
             cpSync(join(REPO_ROOT, 'externals', 'sysmlv2-aadl', 'LICENSES', 'CC-BY-ND-4.0.txt'),
@@ -190,16 +105,13 @@ for (const { proj, name, usage, version: projectVersion, license: explicitLicens
         if (existsSync(join(REPO_ROOT, 'CHANGELOG.md'))) {
             cpSync(join(REPO_ROOT, 'CHANGELOG.md'), join(staging, 'CHANGELOG.md'));
         }
-        const descriptor = proj !== '.' && existsSync(join(dir, 'memo.package.yaml')) ? readFileSync(join(dir, 'memo.package.yaml'), 'utf8') : '';
-        const license = explicitLicense ?? (/^license:\s*(.+)$/m.exec(descriptor)?.[1].trim().replace(/^['"]|['"]$/g, '') ?? 'MIT');
-        const description = explicitDescription ?? (/^description:\s*(.+)$/m.exec(descriptor)?.[1].trim().replace(/^['"]|['"]$/g, '') ?? undefined);
         const projectJson = {
             publisher: PUBLISHER,
             name,
-            version: projectVersion ?? version,
-            ...(description ? { description } : {}),
+            version,
+            description,
             license,
-            ...(website ? { website } : {}),
+            website,
             usage,
         };
         writeFileSync(join(staging, '.project.json'), `${JSON.stringify(projectJson, null, 2)}\n`);
@@ -240,12 +152,12 @@ if (fail) {
 
 // ─── Name resolution gate ────────────────────────────────────────────────────
 // `sysand build` packages files; it does NOT resolve names. So the build asks the validator — SysIDE, the
-// compatibility check, unless another is selected — whether every reference resolves. SCOPE: src + extensions
-// + examples, everything MEMO ships: `examples/` reaches users via `memo init --example`.
+// compatibility check, unless another is selected — whether every reference resolves. SCOPE: the packages
+// and the examples, everything MEMO ships: `examples/` reaches users via `memo init --example`.
 console.log('── name resolution: memo toolchain check ──');
 const cli = resolveMemoCli(REPO_ROOT);
 if (!cli) process.exit(127);
-const checked = toolchainCheck(cli, REPO_ROOT, ['src', 'extensions', 'examples']);
+const checked = toolchainCheck(cli, REPO_ROOT, ['src', 'methodologies', 'extensions', 'examples']);
 if (!checked.ok) {
     process.stdout.write(checked.output);
     console.log(`✖ build FAILED — the ${MEMO_VALIDATOR} validator reports a diagnostic validator-exceptions.json does not cover.`);

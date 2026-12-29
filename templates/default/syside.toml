@@ -3,6 +3,7 @@
 include = [
     "model",
     "node_modules/@memoarchitect/ontology/src",
+    "node_modules/@memoarchitect/methodology-default/src",
 ]
 
 exclude = [

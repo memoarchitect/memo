@@ -110,22 +110,22 @@ export function toolchainCheck(cli, project, paths, { libraries } = {}) {
 }
 
 /**
- * Split `src/memo_namespaces.sysml` for the archives. In the repository the file also names the default
- * methodology, whose packages are not in the ontology archive: a name of theirs would not resolve there.
- * Returns the facade without them, and the `memo_namespace_methodology` packages for the methodology archive.
+ * The packages this repository publishes, each after the ones it depends on. A package is a folder with a
+ * package.json, and its `dependencies` there are the one place that says what it needs: npm reads them, and
+ * the Sysand archives are built from them.
  */
-export function splitNamespaceFacade(source) {
-    const moved = [];
-    const ontology = source
-        .replace(/^package memo_namespace_methodology\w* \{\n(?:[^}]*\n)?\}\n\n?/gm, (block) => {
-            moved.push(block.trimEnd());
-            return '';
-        })
-        .replace(/^ *(?:public import memo_methodology_\w+::\*|alias methodology for memo_namespace_methodology);\n/gm, '');
-    if (moved.length === 0 || /memo_(?:namespace_)?methodology_|memo_namespace_methodology\b/.test(ontology)) {
-        throw new Error('src/memo_namespaces.sysml names the methodology in a form splitNamespaceFacade does not know');
-    }
-    return { ontology, methodology: `${moved.join('\n\n')}\n` };
+export function publishedPackages(root = REPO_ROOT) {
+    const folders = ['.', ...['methodologies', 'extensions', 'packages'].filter(parent => existsSync(join(root, parent))).flatMap(parent => readdirSync(join(root, parent))
+        .map(name => `${parent}/${name}`)).filter(folder => existsSync(join(root, folder, 'package.json')))];
+    const found = new Map(folders.map(folder => {
+        const manifest = JSON.parse(readFileSync(join(root, folder, 'package.json'), 'utf8'));
+        return [manifest.name, { folder, name: manifest.name, manifest }];
+    }));
+    for (const item of found.values()) item.dependencies = Object.keys(item.manifest.dependencies ?? {}).filter(name => found.has(name));
+    const ordered = new Set();
+    const visit = (item) => { for (const name of item.dependencies) visit(found.get(name)); ordered.add(item); };
+    for (const item of found.values()) visit(item);
+    return [...ordered];
 }
 
 export const ERROR_LINE = /^error:|: error/im;

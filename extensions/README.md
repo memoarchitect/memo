@@ -25,19 +25,15 @@ is plain SysML packages:
 The facade **is** the extension as the model sees it: a project imports it,
 another extension imports it, and nothing else identifies an extension.
 
-`template/` is the skeleton. The build round-trips every extension into its own
-KPAR (`memo-extension-<directory>`) and resolves the whole tree with `syside check`,
-exactly as it does the base.
+`template/` is the skeleton.
 
 ## Each extension is its own package
 
-An extension is built, versioned and depended on by itself. Its KPAR declares
-what it uses: the base ontology and **every other extension its source imports**
-(`import memo_extension_<name>` is read from the files, not listed twice). It does not depend on a methodology,
-unless its source imports one.
-`clinical` therefore declares `memo-extension-anatomy`. Add an `import` of
-another extension and the next build records the dependency; remove it and the
-dependency goes.
+An extension is built, versioned and depended on by itself, on npm (`@memoarchitect/extension-<name>`) and on
+Sysand (`memoarchitect/memo-extension-<name>`). Its `package.json` lists what it uses: the base ontology and every
+other extension its source imports. It does not depend on a methodology, unless its source imports one. The Sysand
+archive is built from the same list, and the build resolves each archive with only what it lists, so a missing
+dependency fails there. `clinical` therefore lists `@memoarchitect/extension-anatomy`.
 
 ## One import brings an extension in
 
@@ -67,9 +63,7 @@ select:
   under `clinical/src/`, declaring its definitions and rules. A facade that left
   one out would leave it out of every project that imports the extension.
 - **the extensions it builds on.** `clinical` publicly imports
-  `memo_extension_anatomy`. The dependency is declared once, by that import, and
-  it is the same line the KPAR build reads to record the dependency, so the two
-  cannot disagree.
+  `memo_extension_anatomy`.
 
 A test holds each facade's public imports equal to the packages the directory
 declares plus the extensions it imports, and checks that every example using an
@@ -137,11 +131,8 @@ Enumeration literals are not definitions and are not prefixed —
 | --- | --- | --- |
 | `template/` | `Template` | The skeleton to copy. |
 | `clinical/` | `Clinical` | Clinical-procedure data on the base operational workflow. |
-| `anatomy/` | `Anatomy` | Anatomy vocabulary, FMA selectors and a supplied preset. |
-| `container/` | `Container` | Container images and runtime environments. |
-| `messaging/` | `Messaging` | Message payloads, publisher/subscriber ports, topic interfaces and brokers. |
-| `cloud/` | `Cloud` | Networked services and managed data stores. |
-| `ros/` | `Ros` | ROS 2: nodes, messages, directional ports, topic/service/action interfaces, QoS, and containerized deployment. |
+| `anatomy/` | `Anatomy` | Every class of the Foundational Model of Anatomy (`memo_extension_anatomy_fma`) and the vocabulary they specialize. The classes keep their FMA names. |
+| `risk_analysis/` | `RiskAnalysis` | Essential performance, clinical adverse events, clinical study hazards, and risks a control introduces. |
 
 AADL runtime categories (`SoftwareProcess`, `SoftwareThread`, `SoftwareSubprogram`,
 `ProcessingNode`, `MemoryDevice`, `RuntimeEnvironment`, `NetworkMedium`, and

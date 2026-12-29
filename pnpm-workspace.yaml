@@ -1,3 +1,7 @@
 packages:
   - "."
   - "packages/*"
+  - "methodologies/*"
+  - "extensions/anatomy"
+  - "extensions/clinical"
+  - "extensions/risk_analysis"

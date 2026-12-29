@@ -2,7 +2,7 @@ export const WORKED_EXAMPLES = [
   {
     "slug": "manual-surgical-instrument",
     "title": "Needle-holder parts and refinements",
-    "source": "examples/manual-surgical-instrument/model/catalog/manual_surgical_instrument.sysml",
+    "source": "examples/manual-surgical-instrument/model/systems/manual_surgical_instrument/arch/logical/manual_surgical_instrument.sysml",
     "nodes": [
       {
         "id": "needleHolder",
@@ -48,7 +48,7 @@ export const WORKED_EXAMPLES = [
   {
     "slug": "functional-logical-physical",
     "title": "One responsibility, two implementations",
-    "source": "examples/functional-logical-physical/model/catalog/functional_logical_physical.sysml",
+    "source": "examples/functional-logical-physical/model/systems/functional_logical_physical/arch/logical/functional_logical_physical.sysml",
     "nodes": [
       {
         "id": "actOcclusionResponse",
@@ -119,7 +119,7 @@ export const WORKED_EXAMPLES = [
   {
     "slug": "software-only-medical-device",
     "title": "Code, service and deployment",
-    "source": "examples/software-only-medical-device/model/catalog/software_only_medical_device.sysml",
+    "source": "examples/software-only-medical-device/model/systems/software_only_medical_device/arch/logical/software_only_medical_device.sysml",
     "nodes": [
       {
         "id": "swGradingModule",
@@ -222,7 +222,7 @@ export const WORKED_EXAMPLES = [
   {
     "slug": "embedded-infusion-pump",
     "title": "From module to installed image",
-    "source": "examples/embedded-infusion-pump/model/catalog/embedded_infusion_pump.sysml",
+    "source": "examples/embedded-infusion-pump/model/systems/embedded_infusion_pump/arch/logical/embedded_infusion_pump.sysml",
     "nodes": [
       {
         "id": "swInfusionControl",
@@ -299,7 +299,7 @@ export const WORKED_EXAMPLES = [
   {
     "slug": "connected-patient-monitor",
     "title": "Gateway connections and security boundary",
-    "source": "examples/connected-patient-monitor/model/catalog/connected_patient_monitor.sysml",
+    "source": "examples/connected-patient-monitor/model/systems/connected_patient_monitor/arch/logical/connected_patient_monitor.sysml",
     "nodes": [
       {
         "id": "lcMonitor",
@@ -366,7 +366,7 @@ export const WORKED_EXAMPLES = [
   {
     "slug": "ivd-laboratory-system",
     "title": "Specimen transfer between physical ports",
-    "source": "examples/ivd-laboratory-system/model/catalog/ivd_laboratory_system.sysml",
+    "source": "examples/ivd-laboratory-system/model/systems/ivd_laboratory_system/arch/logical/ivd_laboratory_system.sysml",
     "nodes": [
       {
         "id": "pSpecimenOut",
@@ -403,7 +403,7 @@ export const WORKED_EXAMPLES = [
   {
     "slug": "surgical-robot",
     "title": "Independent monitoring and force transfer",
-    "source": "examples/surgical-robot/model/catalog/surgical_robot.sysml",
+    "source": "examples/surgical-robot/model/systems/surgical_robot/arch/logical/surgical_robot.sysml",
     "nodes": [
       {
         "id": "chMotionMonitor",
@@ -459,7 +459,7 @@ export const WORKED_EXAMPLES = [
   {
     "slug": "multidimensional-layers",
     "title": "One module used by design and verification",
-    "source": "examples/multidimensional-layers/model/catalog/multidimensional_layers.sysml",
+    "source": "examples/multidimensional-layers/model/systems/multidimensional_layers/arch/logical/multidimensional_layers.sysml",
     "nodes": [
       {
         "id": "vcLimitEnforcement",

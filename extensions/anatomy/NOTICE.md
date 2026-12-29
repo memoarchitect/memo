@@ -11,9 +11,10 @@ The FMA is licensed under the **Creative Commons Attribution 4.0 International**
 **Changes made:** the FMA's OWL classes, class hierarchy and `someValuesFrom` restrictions were
 converted to SysML v2 — part definitions, specialization, and part and reference features — by
 `scripts/build_fma_index.py` in the MEMO ontology repository. The result is
-`data/fma-index.json.gz` and `src/vocabulary/memo_extension_anatomy_vocabulary.sysml`; the
-anatomy a project generates from them with `memo anatomy generate` carries the same attribution
-in each generated file. Inverse relations, anonymous class expressions, attribute and temporal
+`data/fma-index.json.gz` in that repository and `src/vocabulary/memo_extension_anatomy_vocabulary.sysml`;
+`scripts/generate-fma.mjs` writes the classes in `src/fma/` from them, each file with the same
+attribution. Classes other than organ systems, body parts, organs, arteries, veins, nerves and their
+parts are declared without relations. Inverse relations, anonymous class expressions, attribute and temporal
 entities, deprecated terms, synonyms and non-English names were not converted.
 
 **Additions:** a few structures the FMA has no class for were added by MEMO. They are listed in

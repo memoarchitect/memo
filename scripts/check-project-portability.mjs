@@ -19,6 +19,7 @@ import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import {
     ERROR_LINE, MEMO_VALIDATOR, REPO_ROOT, findBinary, resolveMemoCli, run, toolchainCheck, walk,
+    publishedPackages,
 } from './lib.mjs';
 
 const arg = process.argv[2];
@@ -58,24 +59,20 @@ if (!existsSync(join(projectDir, 'model', 'methodology', 'project.sysml'))) {
 }
 
 // ── Reusable roots the project imports ───────────────────────────────────────
-// The ontology `src/` is always in the closure. An extension ships as its own package outside `src/`, so
-// only the extensions the project actually names are added: staging all of them would make each project's
+// The ontology `src/` is always in the closure. The methodology and each extension are packages of their own, so
+// only those the project actually names are added: staging all of them would make each project's
 // check non-hermetic.
 const reusableRoots = [join(REPO_ROOT, 'src')];
 const sysmlFiles = walk(projectDir, { keep: (_rel, file) => file.endsWith('.sysml') });
 const imported = new Set();
 for (const file of sysmlFiles) {
-    for (const match of readFileSync(join(projectDir, file), 'utf8').matchAll(/import\s+(memo_extension_[A-Za-z0-9_]+)/g)) imported.add(match[1]);
+    for (const match of readFileSync(join(projectDir, file), 'utf8').matchAll(/import\s+(memo_(?:extension|methodology)[A-Za-z0-9_]*)/g)) imported.add(match[1]);
 }
-const extensionsRoot = join(REPO_ROOT, 'extensions');
-for (const pkg of imported) {
-    for (const ext of existsSync(extensionsRoot) ? readdirSync(extensionsRoot) : []) {
-        const candidate = join(extensionsRoot, ext, 'src');
-        if (!existsSync(candidate)) continue;
-        const declares = new RegExp(`^package\\s+${pkg}\\s*\\{`, 'm');
-        if (walk(candidate, { keep: (_r, f) => f.endsWith('.sysml') }).some(f => declares.test(readFileSync(join(candidate, f), 'utf8')))
-            && !reusableRoots.includes(candidate)) reusableRoots.push(candidate);
-    }
+const packages = publishedPackages();
+for (const { folder } of packages.filter(({ folder }) => folder !== '.' && existsSync(join(REPO_ROOT, folder, 'src')))) {
+    const candidate = join(REPO_ROOT, folder, 'src');
+    const text = walk(candidate, { keep: (_r, f) => f.endsWith('.sysml') }).map(f => readFileSync(join(candidate, f), 'utf8')).join('\n');
+    if ([...imported].some(pkg => new RegExp(`^package\\s+${pkg}\\s*\\{`, 'm').test(text))) reusableRoots.push(candidate);
 }
 
 // ── 2. The validator, through memo toolchain check ───────────────────────────

@@ -6,9 +6,9 @@
 include = [
     "externals/sysmlv2-aadl/aadl.library",
     "src",
-    # Extensions are ontology, not examples: reusable packages that specialize
-    # the base and are selected by a methodology or a project binding. They
-    # resolve against `src`, so the editor has to see both as one model.
+    # The methodology and the extensions are packages of their own that resolve
+    # against `src`, so the editor has to see them as one model.
+    "methodologies",
     "extensions",
 ]
 
