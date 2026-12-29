@@ -419,7 +419,7 @@ metadata def MemoLayoutNote
 
 Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_viewpoints_definitions_layout`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/viewpoints/definitions/memo_view_layout.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/diagrams/src/viewpoints/definitions/memo_view_layout.sysml)
 
 ??? info "Imports"
 

@@ -98,6 +98,8 @@ Public namespace: `memo`. Declared packages: `memo`, `memo_namespace_activities`
     | public | `memo_viewpoints_usability_views_usability_engineering_view::*` |
     | public | `memo_viewpoints_ui_layout_ui_layout_viewpoint::*` |
     | public | `memo_viewpoints_ui_layout_views_screen_layout_view::*` |
+    | public | `memo_assurance_safety_risk_extended::*` |
+    | public | `memo_extension_clinical::*` |
     | public | `memo_artifacts_definitions::*` |
     | public | `memo_artifacts_core::*` |
     | public | `memo_artifacts_glossary::*` |
@@ -330,6 +332,9 @@ Public namespace: `memo`. Declared packages: `memo`, `memo_namespace_activities`
         public import memo_viewpoints_usability_views_usability_engineering_view::*;
         public import memo_viewpoints_ui_layout_ui_layout_viewpoint::*;
         public import memo_viewpoints_ui_layout_views_screen_layout_view::*;
+
+        public import memo_assurance_safety_risk_extended::*;
+        public import memo_extension_clinical::*;
 
         public import memo_artifacts_definitions::*;
         public import memo_artifacts_core::*;

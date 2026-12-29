@@ -217,10 +217,10 @@ part def SystemOfSystems specializes LogicalComponent
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -276,10 +276,10 @@ part def System specializes LogicalComponent
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -335,10 +335,10 @@ part def VirtualSystem specializes LogicalComponent
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -392,10 +392,10 @@ part def Subsystem specializes LogicalComponent
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -461,10 +461,10 @@ part def LogicalComponent specializes MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -503,10 +503,10 @@ part def ComponentContainer specializes MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -600,8 +600,8 @@ interface def LogicalInterface specializes Interface
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
     | `source` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../../core/common/memo_common.md#memointerface) |
     | `target` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../../core/common/memo_common.md#memointerface) |
-    | `interfaceKind` | attribute | [`InterfaceKind`](../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | — | [`Interface`](../../../core/common/memo_common.md#interface) |
-    | `direction` | attribute | [`DirectionKind`](../../../core/enumerations/memo_enumerations.md#directionkind) | `1` | — | [`Interface`](../../../core/common/memo_common.md#interface) |
+    | `interfaceKind` | attribute | [`InterfaceKind`](../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`Interface`](../../../core/common/memo_common.md#interface) |
+    | `direction` | attribute | [`DirectionKind`](../../../core/enumerations/memo_enumerations_core.md#directionkind) | `1` | — | [`Interface`](../../../core/common/memo_common.md#interface) |
     | `protocol` | attribute | `String` | `1` | — | [`Interface`](../../../core/common/memo_common.md#interface) |
     | `protocolSemantics` | attribute | `String` | `1` | — | [`Interface`](../../../core/common/memo_common.md#interface) |
     | `timeoutMs` | attribute | `DurationValue` | `0..1` | — | [`Interface`](../../../core/common/memo_common.md#interface) |
@@ -613,7 +613,7 @@ interface def LogicalInterface specializes Interface
     | `compatibilitySummary` | attribute | `String` | `1` | — | [`Interface`](../../../core/common/memo_common.md#interface) |
     | `isolationRequirement` | attribute | `String` | `1` | — | [`Interface`](../../../core/common/memo_common.md#interface) |
     | `safetyRelevant` | attribute | `Boolean` | `1` | — | [`Interface`](../../../core/common/memo_common.md#interface) |
-    | `securityCriticality` | attribute | [`CriticalityKind`](../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`Interface`](../../../core/common/memo_common.md#interface) |
+    | `securityCriticality` | attribute | [`CriticalityKind`](../../../core/enumerations/memo_enumerations_core.md#criticalitykind) | `1` | — | [`Interface`](../../../core/common/memo_common.md#interface) |
     | `patientContactInterface` | attribute | `Boolean` | `1` | — | [`Interface`](../../../core/common/memo_common.md#interface) |
 
 
@@ -681,7 +681,7 @@ connection def LogicalConnector :> MemoRelationship
 | --- | --- | --- | --- | --- | --- |
 | `isConnector` | attribute | `Boolean` | `1` | `true` | [`LogicalConnector`](memo_logical_structure.md#logicalconnector) |
 | `contentKind` | attribute | [`FlowContentKind`](memo_logical_structure.md#flowcontentkind) | `1` | — | [`LogicalConnector`](memo_logical_structure.md#logicalconnector) |
-| `direction` | attribute | [`DirectionKind`](../../../core/enumerations/memo_enumerations.md#directionkind) | `1` | — | [`LogicalConnector`](memo_logical_structure.md#logicalconnector) |
+| `direction` | attribute | [`DirectionKind`](../../../core/enumerations/memo_enumerations_core.md#directionkind) | `1` | — | [`LogicalConnector`](memo_logical_structure.md#logicalconnector) |
 | `sourceComponent` | end | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) | `1` | — | [`LogicalConnector`](memo_logical_structure.md#logicalconnector) |
 | `targetComponent` | end | [`LogicalComponent`](memo_logical_structure.md#logicalcomponent) | `1` | — | [`LogicalConnector`](memo_logical_structure.md#logicalconnector) |
 
@@ -820,10 +820,10 @@ part def IsolationBoundary specializes MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -862,10 +862,10 @@ part def FaultContainmentRegion specializes MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -973,10 +973,10 @@ part def Layer specializes MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -1118,7 +1118,7 @@ metadata def <allowedToUse> AllowedToUseMetadata :> SemanticMetadata
 
 Public namespace: `memo::architecture::logical::structure`. Declared packages: `memo_architecture_logical_structure`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/logical/structure/memo_logical_structure.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/logical/src/architecture/logical/structure/memo_logical_structure.sysml)
 
 ??? info "Imports"
 
@@ -1128,7 +1128,7 @@ Public namespace: `memo::architecture::logical::structure`. Declared packages: `
     | private | `Metaobjects::SemanticMetadata` |
     | private | `ScalarValues::*` |
     | private | `memo_core_common::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_core_enumerations_core::*` |
     | private | `memo_core_relationships::*` |
 
 ??? code "architecture/logical/structure/memo_logical_structure.sysml"
@@ -1145,7 +1145,7 @@ Public namespace: `memo::architecture::logical::structure`. Declared packages: `
         private import ScalarValues::*;
 
         private import memo_core_common::*;
-        private import memo_core_enumerations::*;
+        private import memo_core_enumerations_core::*;
         private import memo_core_relationships::*;
 
         // What a logical connection carries: information and control, but also

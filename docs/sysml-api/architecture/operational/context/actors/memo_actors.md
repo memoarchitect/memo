@@ -34,7 +34,7 @@ abstract part def OperationalParticipant specializes MemoPart
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `actorKind` | attribute | [`ActorKind`](../../../../core/enumerations/memo_enumerations.md#actorkind) | `1` | — | [`OperationalParticipant`](memo_actors.md#operationalparticipant) |
+| `actorKind` | attribute | [`ActorKind`](../../../../core/enumerations/memo_enumerations_operational.md#actorkind) | `1` | — | [`OperationalParticipant`](memo_actors.md#operationalparticipant) |
 | `trainingLevel` | attribute | `String` | `1` | — | [`OperationalParticipant`](memo_actors.md#operationalparticipant) |
 | `responsibility` | attribute | `String` | `1` | — | [`OperationalParticipant`](memo_actors.md#operationalparticipant) |
 
@@ -45,10 +45,10 @@ abstract part def OperationalParticipant specializes MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
@@ -94,15 +94,15 @@ part def User specializes OperationalParticipant, MemoResource
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `actorKind` | attribute | [`ActorKind`](../../../../core/enumerations/memo_enumerations.md#actorkind) | `1` | — | [`OperationalParticipant`](memo_actors.md#operationalparticipant) |
+    | `actorKind` | attribute | [`ActorKind`](../../../../core/enumerations/memo_enumerations_operational.md#actorkind) | `1` | — | [`OperationalParticipant`](memo_actors.md#operationalparticipant) |
     | `trainingLevel` | attribute | `String` | `1` | — | [`OperationalParticipant`](memo_actors.md#operationalparticipant) |
     | `responsibility` | attribute | `String` | `1` | — | [`OperationalParticipant`](memo_actors.md#operationalparticipant) |
     | `capacityCostRate` | attribute | [`CostRateValue`](../../../../core/stdlib/money/money.md#costratevalue) | `0..1` | — | [`MemoResource`](../../../../core/common/memo_common.md#memoresource) |
@@ -136,15 +136,15 @@ part def MemoActor specializes OperationalParticipant
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `actorKind` | attribute | [`ActorKind`](../../../../core/enumerations/memo_enumerations.md#actorkind) | `1` | — | [`OperationalParticipant`](memo_actors.md#operationalparticipant) |
+    | `actorKind` | attribute | [`ActorKind`](../../../../core/enumerations/memo_enumerations_operational.md#actorkind) | `1` | — | [`OperationalParticipant`](memo_actors.md#operationalparticipant) |
     | `trainingLevel` | attribute | `String` | `1` | — | [`OperationalParticipant`](memo_actors.md#operationalparticipant) |
     | `responsibility` | attribute | `String` | `1` | — | [`OperationalParticipant`](memo_actors.md#operationalparticipant) |
 
@@ -154,7 +154,7 @@ part def MemoActor specializes OperationalParticipant
 
 Public namespace: `memo::architecture::operational::context::actors`. Declared packages: `memo_architecture_operational_context_actors`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/operational/context/actors/memo_actors.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/operational/src/architecture/operational/context/actors/memo_actors.sysml)
 
 ??? info "Imports"
 
@@ -162,7 +162,7 @@ Public namespace: `memo::architecture::operational::context::actors`. Declared p
     | --- | --- |
     | private | `ScalarValues::*` |
     | private | `memo_core_common::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_core_enumerations_operational::*` |
 
 ??? code "architecture/operational/context/actors/memo_actors.sysml"
 
@@ -179,7 +179,8 @@ Public namespace: `memo::architecture::operational::context::actors`. Declared p
         private import ScalarValues::*;
 
         private import memo_core_common::*;
-        private import memo_core_enumerations::*;
+        private import memo_core_enumerations_operational::*;
+
         abstract part def OperationalParticipant specializes MemoPart {
             @MemoIdentity { :>> label = "Operational participant"; }
             attribute actorKind : ActorKind;

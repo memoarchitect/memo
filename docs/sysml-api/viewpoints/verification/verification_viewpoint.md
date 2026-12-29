@@ -15,15 +15,15 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::verification`. Declared packages: `memo_viewpoints_verification_verification_viewpoint`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/viewpoints/verification/verification_viewpoint.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/verification/src/viewpoints/verification/verification_viewpoint.sysml)
 
 ??? info "Imports"
 
     | Visibility | Target |
     | --- | --- |
     | private | `ScalarValues::*` |
-    | private | `memo_viewpoints_definitions::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_viewpoints_definitions_diagrams::*` |
+    | private | `memo_core_enumerations_core::*` |
     | private | `memo_viewpoints_stakeholders_concerns::*` |
     | private | `memo_core_common::*` |
 
@@ -33,11 +33,12 @@ Public namespace: `memo::viewpoints::verification`. Declared packages: `memo_vie
     package memo_viewpoints_verification_verification_viewpoint {
         private import ScalarValues::*;
 
-        private import memo_viewpoints_definitions::*;
-        private import memo_core_enumerations::*;
+        private import memo_viewpoints_definitions_diagrams::*;
+        private import memo_core_enumerations_core::*;
         private import memo_viewpoints_stakeholders_concerns::*;
 
         private import memo_core_common::*;
+
         viewpoint verificationViewpoint : MemoViewpoint {
             @MemoIdentity { :>> providedId = "VP-VER"; :>> label = "Verification views"; }
             doc /* Default viewpoint derived from the requirements and assurance layers for V&V coverage — which requirements are verified/validated, by which case, and what evidence was produced, supporting ISO 13485 §7.3.6/§7.3.7 and IEC 62304 §5.7/§5.8. */

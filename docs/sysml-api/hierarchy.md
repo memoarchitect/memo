@@ -332,9 +332,9 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Foundations: Viewpoints | [`MemoActionFlowView`](viewpoints/definitions/memo_viewpoint_definitions.md#memoactionflowview) |
-| Foundations: Viewpoints | [`MemoFunctionalFlowView`](viewpoints/definitions/memo_viewpoint_definitions.md#memofunctionalflowview) |
-| Foundations: Viewpoints | [`MemoOperationalFlowView`](viewpoints/definitions/memo_viewpoint_definitions.md#memooperationalflowview) |
+| Foundations: Viewpoints | [`MemoActionFlowView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memoactionflowview) |
+| Foundations: Viewpoints | [`MemoFunctionalFlowView`](viewpoints/definitions/memo_viewpoint_definitions_functional.md#memofunctionalflowview) |
+| Foundations: Viewpoints | [`MemoOperationalFlowView`](viewpoints/definitions/memo_viewpoint_definitions_operational.md#memooperationalflowview) |
 
 ## MemoActor
 
@@ -348,7 +348,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | --- | --- |
 | Foundations: Artifacts | [`Abbreviation`](artifacts/glossary/memo_glossary.md#abbreviation) |
 | Foundations: Artifacts | [`ControlledArtifact`](artifacts/core/memo_controlled_artifacts.md#controlledartifact) |
-| Foundations: Artifacts | [`DocumentDefinition`](artifacts/configuration_management/memo_configuration_management.md#documentdefinition) |
+| Foundations: Artifacts | [`DocumentDefinition`](artifacts/configuration_management/memo_configuration_management_documents.md#documentdefinition) |
 | Foundations: Artifacts | [`GlossaryTerm`](artifacts/glossary/memo_glossary.md#glossaryterm) |
 | Foundations: Artifacts | [`RegulatoryStandard`](artifacts/standards/memo_artifacts_standards_traceability.md#regulatorystandard) |
 | Foundations: Artifacts | [`StandardClause`](artifacts/standards/memo_artifacts_standards_traceability.md#standardclause) |
@@ -371,160 +371,160 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Foundations: Rules | [`AllocatedToSourceKindRule`](rules/ontology/ontology_invariants.md#allocatedtosourcekindrule) |
-| Foundations: Rules | [`AllocatedToTargetKindRule`](rules/ontology/ontology_invariants.md#allocatedtotargetkindrule) |
-| Foundations: Rules | [`AlternateScenarioHasBaseRule`](rules/ontology/ontology_invariants.md#alternatescenariohasbaserule) |
-| Foundations: Rules | [`ApiCallTracedRule`](rules/closure/closure_rules.md#apicalltracedrule) |
-| Foundations: Rules | [`AssetThreatLinkRule`](rules/closure/closure_rules.md#assetthreatlinkrule) |
-| Foundations: Rules | [`BehaviorTreeChildrenRule`](rules/ontology/ontology_invariants.md#behaviortreechildrenrule) |
-| Foundations: Rules | [`BehaviorTreeViewHasOneTreeRule`](rules/ontology/ontology_invariants.md#behaviortreeviewhasonetreerule) |
-| Foundations: Rules | [`BenefitRiskWeighedRule`](rules/closure/closure_rules.md#benefitriskweighedrule) |
-| Foundations: Rules | [`BindingEndsAgreeInDirectionRule`](rules/ontology/ontology_invariants.md#bindingendsagreeindirectionrule) |
-| Foundations: Rules | [`BindsToInterfaceEndKindRule`](rules/ontology/ontology_invariants.md#bindstointerfaceendkindrule) |
-| Foundations: Rules | [`BlockDefinitionViewHasOnePartRule`](rules/ontology/ontology_invariants.md#blockdefinitionviewhasonepartrule) |
-| Foundations: Rules | [`BoundaryCrossingDelegatesThroughPortRule`](rules/ontology/ontology_invariants.md#boundarycrossingdelegatesthroughportrule) |
-| Foundations: Rules | [`BoundsDetectionConfirmedRule`](rules/closure/closure_rules.md#boundsdetectionconfirmedrule) |
-| Foundations: Rules | [`CausesCauseKindRule`](rules/ontology/ontology_invariants.md#causescausekindrule) |
-| Foundations: Rules | [`CausesEffectKindRule`](rules/ontology/ontology_invariants.md#causeseffectkindrule) |
-| Foundations: Rules | [`ChangeApprovalRule`](rules/closure/closure_rules.md#changeapprovalrule) |
-| Foundations: Rules | [`ChangeImpactRule`](rules/closure/closure_rules.md#changeimpactrule) |
-| Foundations: Rules | [`ChangeTraceRule`](rules/closure/closure_rules.md#changetracerule) |
-| Foundations: Rules | [`CharacteristicReachesHazardRule`](rules/closure/closure_rules.md#characteristicreacheshazardrule) |
-| Foundations: Rules | [`ComponentExchangeSourceEndpointKindRule`](rules/ontology/ontology_invariants.md#componentexchangesourceendpointkindrule) |
-| Foundations: Rules | [`ComponentExchangeTargetEndpointKindRule`](rules/ontology/ontology_invariants.md#componentexchangetargetendpointkindrule) |
-| Foundations: Rules | [`ComponentFunctionAllocatedRule`](rules/ontology/ontology_invariants.md#componentfunctionallocatedrule) |
-| Foundations: Rules | [`ComposesChildKindRule`](rules/ontology/ontology_invariants.md#composeschildkindrule) |
-| Foundations: Rules | [`ComposesParentKindRule`](rules/ontology/ontology_invariants.md#composesparentkindrule) |
-| Foundations: Rules | [`ContainmentAcyclicRule`](rules/ontology/ontology_invariants.md#containmentacyclicrule) |
-| Foundations: Rules | [`ControlInvokesFunctionRule`](rules/closure/closure_rules.md#controlinvokesfunctionrule) |
-| Foundations: Rules | [`CriticalTaskValidatedRule`](rules/ontology/ontology_invariants.md#criticaltaskvalidatedrule) |
-| Foundations: Rules | [`CrossesTrustBoundaryEndKindRule`](rules/ontology/ontology_invariants.md#crossestrustboundaryendkindrule) |
-| Foundations: Rules | [`CrossPartExchangeCarriedRule`](rules/ontology/ontology_invariants.md#crosspartexchangecarriedrule) |
-| Foundations: Rules | [`DataCrossPartCarriedRule`](rules/ontology/ontology_invariants.md#datacrosspartcarriedrule) |
-| Foundations: Rules | [`DataInputFedRule`](rules/ontology/ontology_invariants.md#datainputfedrule) |
-| Foundations: Rules | [`DataMappingFieldMappedRule`](rules/ontology/ontology_invariants.md#datamappingfieldmappedrule) |
-| Foundations: Rules | [`DataProducerUnambiguousRule`](rules/ontology/ontology_invariants.md#dataproducerunambiguousrule) |
-| Foundations: Rules | [`DeploymentUnitDeployedRule`](rules/ontology/ontology_invariants.md#deploymentunitdeployedrule) |
-| Foundations: Rules | [`DerivationGapRule`](rules/ontology/ontology_invariants.md#derivationgaprule) |
-| Foundations: Rules | [`EndToEndBudgetMetByHopsRule`](rules/ontology/ontology_invariants.md#endtoendbudgetmetbyhopsrule) |
-| Foundations: Rules | [`EvidenceProductionRule`](rules/closure/closure_rules.md#evidenceproductionrule) |
-| Foundations: Rules | [`ExchangeEndsInBehaviourRule`](rules/ontology/ontology_invariants.md#exchangeendsinbehaviourrule) |
-| Foundations: Rules | [`ExchangeHasFlowRule`](rules/ontology/ontology_invariants.md#exchangehasflowrule) |
-| Foundations: Rules | [`ExchangeLeavesOutEntersInRule`](rules/ontology/ontology_invariants.md#exchangeleavesoutentersinrule) |
-| Foundations: Rules | [`ExecutionPlatformPlacedRule`](rules/ontology/ontology_invariants.md#executionplatformplacedrule) |
-| Foundations: Rules | [`FunctionalFlowBudgetOnDataPathRule`](rules/ontology/ontology_invariants.md#functionalflowbudgetondatapathrule) |
-| Foundations: Rules | [`FunctionalFlowOwnsItsStepsInScenariosRule`](rules/ontology/ontology_invariants.md#functionalflowownsitsstepsinscenariosrule) |
-| Foundations: Rules | [`FunctionDecomposesIntoFunctionsRule`](rules/ontology/ontology_invariants.md#functiondecomposesintofunctionsrule) |
-| Foundations: Rules | [`FunctionInChainRule`](rules/closure/closure_rules.md#functioninchainrule) |
-| Foundations: Rules | [`FunctionIsNotPerformedFromLevelOneRule`](rules/ontology/ontology_invariants.md#functionisnotperformedfromlevelonerule) |
-| Foundations: Rules | [`HazardHasSituationRule`](rules/closure/closure_rules.md#hazardhassituationrule) |
-| Foundations: Rules | [`HazardMaxControlsRule`](rules/quantitative/quantitative_rules.md#hazardmaxcontrolsrule) |
-| Foundations: Rules | [`HazardMitigationRule`](rules/closure/closure_rules.md#hazardmitigationrule) |
-| Foundations: Rules | [`HazardReachesSystemRule`](rules/ontology/ontology_invariants.md#hazardreachessystemrule) |
-| Foundations: Rules | [`HazardSeverityRule`](rules/closure/closure_rules.md#hazardseverityrule) |
-| Foundations: Rules | [`ImplementationConnectionTypedRule`](rules/ontology/ontology_invariants.md#implementationconnectiontypedrule) |
-| Foundations: Rules | [`InitialRiskMatrixRule`](rules/closure/closure_rules.md#initialriskmatrixrule) |
-| Foundations: Rules | [`InLayerMemberKindRule`](rules/ontology/ontology_invariants.md#inlayermemberkindrule) |
-| Foundations: Rules | [`InternalBlockViewHasOnePartRule`](rules/ontology/ontology_invariants.md#internalblockviewhasonepartrule) |
-| Foundations: Rules | [`InternalSystemActivityPerformsAFunctionRule`](rules/ontology/ontology_invariants.md#internalsystemactivityperformsafunctionrule) |
-| Foundations: Rules | [`InvokesFunctionSourceRule`](rules/ontology/ontology_invariants.md#invokesfunctionsourcerule) |
-| Foundations: Rules | [`LevelOneScenarioCarriesNoLikelihoodRule`](rules/ontology/ontology_invariants.md#levelonescenariocarriesnolikelihoodrule) |
-| Foundations: Rules | [`LevelOneStepCarriesNoSuccessProbabilityRule`](rules/ontology/ontology_invariants.md#levelonestepcarriesnosuccessprobabilityrule) |
-| Foundations: Rules | [`LevelOneWorkflowCarriesNoCostRule`](rules/ontology/ontology_invariants.md#leveloneworkflowcarriesnocostrule) |
-| Foundations: Rules | [`LinkEndsSameSignalingRule`](rules/ontology/ontology_invariants.md#linkendssamesignalingrule) |
-| Foundations: Rules | [`LinkRateWithinPortsRule`](rules/ontology/ontology_invariants.md#linkratewithinportsrule) |
-| Foundations: Rules | [`LinkSignalingMatchesPortsRule`](rules/ontology/ontology_invariants.md#linksignalingmatchesportsrule) |
-| Foundations: Rules | [`LogicalComponentPlacedRule`](rules/ontology/ontology_invariants.md#logicalcomponentplacedrule) |
-| Foundations: Rules | [`LogicalComponentRealizedRule`](rules/ontology/ontology_invariants.md#logicalcomponentrealizedrule) |
-| Foundations: Rules | [`LogicalContainsLogicalRule`](rules/ontology/ontology_invariants.md#logicalcontainslogicalrule) |
-| Foundations: Rules | [`LogicalFunctionAllocationRule`](rules/closure/closure_rules.md#logicalfunctionallocationrule) |
-| Foundations: Rules | [`LogicalRealizedByAllocationRule`](rules/ontology/ontology_invariants.md#logicalrealizedbyallocationrule) |
-| Foundations: Rules | [`MisuseReachesSituationRule`](rules/closure/closure_rules.md#misusereachessituationrule) |
-| Foundations: Rules | [`ModelConstraintHoldsRule`](rules/quantitative/quantitative_rules.md#modelconstraintholdsrule) |
-| Foundations: Rules | [`ModelDeclaresSystemRule`](rules/ontology/ontology_invariants.md#modeldeclaressystemrule) |
-| Foundations: Rules | [`NestedPartConnectedRule`](rules/ontology/ontology_invariants.md#nestedpartconnectedrule) |
-| Foundations: Rules | [`NestedSystemViewHasOnePartRule`](rules/ontology/ontology_invariants.md#nestedsystemviewhasonepartrule) |
-| Foundations: Rules | [`OperationalWorkflowRefinesAClinicalStepRule`](rules/ontology/ontology_invariants.md#operationalworkflowrefinesaclinicalsteprule) |
-| Foundations: Rules | [`PartIsDeclaredOnceRule`](rules/ontology/ontology_invariants.md#partisdeclaredoncerule) |
-| Foundations: Rules | [`PatientContactCharacterizedRule`](rules/ontology/ontology_invariants.md#patientcontactcharacterizedrule) |
-| Foundations: Rules | [`PatientContactStatedRule`](rules/ontology/ontology_invariants.md#patientcontactstatedrule) |
-| Foundations: Rules | [`PerformsPerformerKindRule`](rules/ontology/ontology_invariants.md#performsperformerkindrule) |
-| Foundations: Rules | [`PeriodicThreadTimingBudgetRule`](rules/ontology/ontology_invariants.md#periodicthreadtimingbudgetrule) |
-| Foundations: Rules | [`PhysicalContainsPhysicalRule`](rules/ontology/ontology_invariants.md#physicalcontainsphysicalrule) |
-| Foundations: Rules | [`PhysicalElementPlacedRule`](rules/ontology/ontology_invariants.md#physicalelementplacedrule) |
-| Foundations: Rules | [`PhysicalElementRealizesRule`](rules/ontology/ontology_invariants.md#physicalelementrealizesrule) |
-| Foundations: Rules | [`PortSaysWhatItIsRule`](rules/ontology/ontology_invariants.md#portsayswhatitisrule) |
-| Foundations: Rules | [`PrecedesEndKindRule`](rules/ontology/ontology_invariants.md#precedesendkindrule) |
-| Foundations: Rules | [`ProjectDeclaresOneCurrencyRule`](rules/ontology/ontology_invariants.md#projectdeclaresonecurrencyrule) |
-| Foundations: Rules | [`RealizerOfLevelOneStepIsLevelTwoRule`](rules/ontology/ontology_invariants.md#realizeroflevelonestepisleveltworule) |
-| Foundations: Rules | [`ReleaseContainsDocumentsRule`](rules/closure/closure_rules.md#releasecontainsdocumentsrule) |
-| Foundations: Rules | [`ReleaseContainsSoupRule`](rules/closure/closure_rules.md#releasecontainssouprule) |
-| Foundations: Rules | [`ReleaseOneSoupVersionRule`](rules/closure/closure_rules.md#releaseonesoupversionrule) |
-| Foundations: Rules | [`ReleaseSelectionConsistentRule`](rules/ontology/ontology_invariants.md#releaseselectionconsistentrule) |
-| Foundations: Rules | [`ReleaseSelectsOneVariantRule`](rules/ontology/ontology_invariants.md#releaseselectsonevariantrule) |
-| Foundations: Rules | [`ReleaseSelectsProposedVariantRule`](rules/ontology/ontology_invariants.md#releaseselectsproposedvariantrule) |
-| Foundations: Rules | [`ReqToArchTraceRule`](rules/crosslayer/cross_layer_rules.md#reqtoarchtracerule) |
-| Foundations: Rules | [`ResidualRiskAcceptabilityRule`](rules/closure/closure_rules.md#residualriskacceptabilityrule) |
-| Foundations: Rules | [`ResidualRiskEvaluatedRule`](rules/closure/closure_rules.md#residualriskevaluatedrule) |
-| Foundations: Rules | [`RiskAcceptabilityRule`](rules/closure/closure_rules.md#riskacceptabilityrule) |
-| Foundations: Rules | [`RiskControlVerificationRule`](rules/closure/closure_rules.md#riskcontrolverificationrule) |
-| Foundations: Rules | [`RiskEstimateRule`](rules/closure/closure_rules.md#riskestimaterule) |
-| Foundations: Rules | [`RiskToReqTraceRule`](rules/crosslayer/cross_layer_rules.md#risktoreqtracerule) |
-| Foundations: Rules | [`RunsOnSourceRule`](rules/ontology/ontology_invariants.md#runsonsourcerule) |
-| Foundations: Rules | [`RunsOnTargetRule`](rules/ontology/ontology_invariants.md#runsontargetrule) |
-| Foundations: Rules | [`RuntimeTracesToModuleRule`](rules/ontology/ontology_invariants.md#runtimetracestomodulerule) |
-| Foundations: Rules | [`SafetyClassCVerificationRule`](rules/closure/closure_rules.md#safetyclasscverificationrule) |
-| Foundations: Rules | [`SafetyCriticalFunctionVerifiedRule`](rules/ontology/ontology_invariants.md#safetycriticalfunctionverifiedrule) |
-| Foundations: Rules | [`SafetyCriticalStepVerifiedRule`](rules/ontology/ontology_invariants.md#safetycriticalstepverifiedrule) |
-| Foundations: Rules | [`SafetyThreadDeployedOnProcessorRule`](rules/ontology/ontology_invariants.md#safetythreaddeployedonprocessorrule) |
-| Foundations: Rules | [`SatisfiedBySourceKindRule`](rules/ontology/ontology_invariants.md#satisfiedbysourcekindrule) |
-| Foundations: Rules | [`SatisfiedByTargetKindRule`](rules/ontology/ontology_invariants.md#satisfiedbytargetkindrule) |
-| Foundations: Rules | [`ScenarioAndStepAreAtTheirLevelRule`](rules/ontology/ontology_invariants.md#scenarioandstepareattheirlevelrule) |
-| Foundations: Rules | [`ScreenCaptureProvenanceRule`](rules/closure/closure_rules.md#screencaptureprovenancerule) |
-| Foundations: Rules | [`SituationLeadsToHarmRule`](rules/closure/closure_rules.md#situationleadstoharmrule) |
-| Foundations: Rules | [`SoftwareComponentCategoryRule`](rules/ontology/ontology_invariants.md#softwarecomponentcategoryrule) |
-| Foundations: Rules | [`SoftwareContainsSoftwareRule`](rules/ontology/ontology_invariants.md#softwarecontainssoftwarerule) |
-| Foundations: Rules | [`SoftwareElementPlacedRule`](rules/ontology/ontology_invariants.md#softwareelementplacedrule) |
-| Foundations: Rules | [`SoftwareElementRealizesRule`](rules/ontology/ontology_invariants.md#softwareelementrealizesrule) |
-| Foundations: Rules | [`SoftwareModuleBuiltRule`](rules/ontology/ontology_invariants.md#softwaremodulebuiltrule) |
-| Foundations: Rules | [`SoftwareRiskControlTraceRule`](rules/closure/closure_rules.md#softwareriskcontroltracerule) |
-| Foundations: Rules | [`SoftwareSegregationIsolationRule`](rules/closure/closure_rules.md#softwaresegregationisolationrule) |
-| Foundations: Rules | [`SoftwareThreadExecutionWithinDeadlineRule`](rules/quantitative/quantitative_rules.md#softwarethreadexecutionwithindeadlinerule) |
-| Foundations: Rules | [`SosUseCaseIncludesSystemUseCaseRule`](rules/ontology/ontology_invariants.md#sosusecaseincludessystemusecaserule) |
-| Foundations: Rules | [`SoupAnomaliesRule`](rules/closure/closure_rules.md#soupanomaliesrule) |
-| Foundations: Rules | [`SoupIdentifiedRule`](rules/closure/closure_rules.md#soupidentifiedrule) |
-| Foundations: Rules | [`SoupRequirementRule`](rules/closure/closure_rules.md#souprequirementrule) |
-| Foundations: Rules | [`StepOrderRespectsDataRule`](rules/ontology/ontology_invariants.md#steporderrespectsdatarule) |
-| Foundations: Rules | [`SwComponentMaxInterfacesRule`](rules/quantitative/quantitative_rules.md#swcomponentmaxinterfacesrule) |
-| Foundations: Rules | [`SwComponentReqRule`](rules/closure/closure_rules.md#swcomponentreqrule) |
-| Foundations: Rules | [`SwComponentSafetyClassRule`](rules/closure/closure_rules.md#swcomponentsafetyclassrule) |
-| Foundations: Rules | [`SwReqTraceRule`](rules/closure/closure_rules.md#swreqtracerule) |
-| Foundations: Rules | [`SysReqTraceRule`](rules/closure/closure_rules.md#sysreqtracerule) |
-| Foundations: Rules | [`SystemDefinitionsInOnePackageRule`](rules/ontology/ontology_invariants.md#systemdefinitionsinonepackagerule) |
-| Foundations: Rules | [`SystemHeldBySystemOfSystemsRule`](rules/ontology/ontology_invariants.md#systemheldbysystemofsystemsrule) |
-| Foundations: Rules | [`SystemOfSystemsUsageHasDefinitionRule`](rules/ontology/ontology_invariants.md#systemofsystemsusagehasdefinitionrule) |
-| Foundations: Rules | [`SystemUsageHasDefinitionRule`](rules/ontology/ontology_invariants.md#systemusagehasdefinitionrule) |
-| Foundations: Rules | [`TestRunSingleCaseRule`](rules/closure/closure_rules.md#testrunsinglecaserule) |
-| Foundations: Rules | [`ThreatMitigationRule`](rules/closure/closure_rules.md#threatmitigationrule) |
-| Foundations: Rules | [`TradeStudyVariantRefinesEveryStepRule`](rules/ontology/ontology_invariants.md#tradestudyvariantrefineseverysteprule) |
-| Foundations: Rules | [`UiElementDesignRecordRule`](rules/closure/closure_rules.md#uielementdesignrecordrule) |
-| Foundations: Rules | [`UIElementOutsideSoftwareTreeRule`](rules/ontology/ontology_invariants.md#uielementoutsidesoftwaretreerule) |
-| Foundations: Rules | [`UnitDecompositionRule`](rules/closure/closure_rules.md#unitdecompositionrule) |
-| Foundations: Rules | [`UseCaseSubjectIsAtALevelRule`](rules/ontology/ontology_invariants.md#usecasesubjectisatalevelrule) |
-| Foundations: Rules | [`UseErrorTracesToHazardRule`](rules/ontology/ontology_invariants.md#useerrortracestohazardrule) |
-| Foundations: Rules | [`UserNeedIdentifiesUserRule`](rules/closure/closure_rules.md#userneedidentifiesuserrule) |
-| Foundations: Rules | [`VerificationCaseMethodRule`](rules/closure/closure_rules.md#verificationcasemethodrule) |
-| Foundations: Rules | [`VerificationCasePassingRunRule`](rules/closure/closure_rules.md#verificationcasepassingrunrule) |
-| Foundations: Rules | [`VerificationCaseSampleSizeRationaleRule`](rules/closure/closure_rules.md#verificationcasesamplesizerationalerule) |
-| Foundations: Rules | [`VerificationCaseTargetRule`](rules/closure/closure_rules.md#verificationcasetargetrule) |
-| Foundations: Rules | [`VerifiedByTargetKindRule`](rules/ontology/ontology_invariants.md#verifiedbytargetkindrule) |
-| Foundations: Rules | [`ViewTracesToViewpointRule`](rules/ontology/ontology_invariants.md#viewtracestoviewpointrule) |
-| Foundations: Rules | [`VirtualSystemHoldsSystemsRule`](rules/ontology/ontology_invariants.md#virtualsystemholdssystemsrule) |
-| Foundations: Rules | [`VulnerabilityAssessedRule`](rules/closure/closure_rules.md#vulnerabilityassessedrule) |
-| Foundations: Rules | [`VulnerabilityDecisionReasonRule`](rules/closure/closure_rules.md#vulnerabilitydecisionreasonrule) |
-| Foundations: Rules | [`WorkflowOwnsNoStepsOutsideScenariosRule`](rules/ontology/ontology_invariants.md#workflowownsnostepsoutsidescenariosrule) |
-| Foundations: Rules | [`WorkflowRealizesUseCaseOfItsLevelRule`](rules/ontology/ontology_invariants.md#workflowrealizesusecaseofitslevelrule) |
-| Foundations: Rules | [`WorkflowStatesTheConditionsRule`](rules/ontology/ontology_invariants.md#workflowstatestheconditionsrule) |
+| Foundations: Rules | [`AllocatedToSourceKindRule`](rules/ontology/ontology_invariants_functional.md#allocatedtosourcekindrule) |
+| Foundations: Rules | [`AllocatedToTargetKindRule`](rules/ontology/ontology_invariants_core.md#allocatedtotargetkindrule) |
+| Foundations: Rules | [`AlternateScenarioHasBaseRule`](rules/ontology/ontology_invariants_operational.md#alternatescenariohasbaserule) |
+| Foundations: Rules | [`ApiCallTracedRule`](rules/closure/closure_rules_implementation.md#apicalltracedrule) |
+| Foundations: Rules | [`AssetThreatLinkRule`](rules/closure/closure_rules_cybersecurity.md#assetthreatlinkrule) |
+| Foundations: Rules | [`BehaviorTreeChildrenRule`](rules/ontology/ontology_invariants_logical.md#behaviortreechildrenrule) |
+| Foundations: Rules | [`BehaviorTreeViewHasOneTreeRule`](rules/ontology/ontology_invariants_logical.md#behaviortreeviewhasonetreerule) |
+| Foundations: Rules | [`BenefitRiskWeighedRule`](rules/closure/closure_rules_risk.md#benefitriskweighedrule) |
+| Foundations: Rules | [`BindingEndsAgreeInDirectionRule`](rules/ontology/ontology_invariants_core.md#bindingendsagreeindirectionrule) |
+| Foundations: Rules | [`BindsToInterfaceEndKindRule`](rules/ontology/ontology_invariants_core.md#bindstointerfaceendkindrule) |
+| Foundations: Rules | [`BlockDefinitionViewHasOnePartRule`](rules/ontology/ontology_invariants_diagrams.md#blockdefinitionviewhasonepartrule) |
+| Foundations: Rules | [`BoundaryCrossingDelegatesThroughPortRule`](rules/ontology/ontology_invariants_logical.md#boundarycrossingdelegatesthroughportrule) |
+| Foundations: Rules | [`BoundsDetectionConfirmedRule`](rules/closure/closure_rules_risk.md#boundsdetectionconfirmedrule) |
+| Foundations: Rules | [`CausesCauseKindRule`](rules/ontology/ontology_invariants_risk.md#causescausekindrule) |
+| Foundations: Rules | [`CausesEffectKindRule`](rules/ontology/ontology_invariants_risk.md#causeseffectkindrule) |
+| Foundations: Rules | [`ChangeApprovalRule`](rules/closure/closure_rules_assurance.md#changeapprovalrule) |
+| Foundations: Rules | [`ChangeImpactRule`](rules/closure/closure_rules_assurance.md#changeimpactrule) |
+| Foundations: Rules | [`ChangeTraceRule`](rules/closure/closure_rules_assurance.md#changetracerule) |
+| Foundations: Rules | [`CharacteristicReachesHazardRule`](rules/closure/closure_rules_risk.md#characteristicreacheshazardrule) |
+| Foundations: Rules | [`ComponentExchangeSourceEndpointKindRule`](rules/ontology/ontology_invariants_implementation.md#componentexchangesourceendpointkindrule) |
+| Foundations: Rules | [`ComponentExchangeTargetEndpointKindRule`](rules/ontology/ontology_invariants_implementation.md#componentexchangetargetendpointkindrule) |
+| Foundations: Rules | [`ComponentFunctionAllocatedRule`](rules/ontology/ontology_invariants_functional.md#componentfunctionallocatedrule) |
+| Foundations: Rules | [`ComposesChildKindRule`](rules/ontology/ontology_invariants_core.md#composeschildkindrule) |
+| Foundations: Rules | [`ComposesParentKindRule`](rules/ontology/ontology_invariants_core.md#composesparentkindrule) |
+| Foundations: Rules | [`ContainmentAcyclicRule`](rules/ontology/ontology_invariants_core.md#containmentacyclicrule) |
+| Foundations: Rules | [`ControlInvokesFunctionRule`](rules/closure/closure_rules_implementation.md#controlinvokesfunctionrule) |
+| Foundations: Rules | [`CriticalTaskValidatedRule`](rules/ontology/ontology_invariants_human_factors.md#criticaltaskvalidatedrule) |
+| Foundations: Rules | [`CrossesTrustBoundaryEndKindRule`](rules/ontology/ontology_invariants_core.md#crossestrustboundaryendkindrule) |
+| Foundations: Rules | [`CrossPartExchangeCarriedRule`](rules/ontology/ontology_invariants_functional.md#crosspartexchangecarriedrule) |
+| Foundations: Rules | [`DataCrossPartCarriedRule`](rules/ontology/ontology_invariants_core.md#datacrosspartcarriedrule) |
+| Foundations: Rules | [`DataInputFedRule`](rules/ontology/ontology_invariants_core.md#datainputfedrule) |
+| Foundations: Rules | [`DataMappingFieldMappedRule`](rules/ontology/ontology_invariants_core.md#datamappingfieldmappedrule) |
+| Foundations: Rules | [`DataProducerUnambiguousRule`](rules/ontology/ontology_invariants_core.md#dataproducerunambiguousrule) |
+| Foundations: Rules | [`DeploymentUnitDeployedRule`](rules/ontology/ontology_invariants_realization.md#deploymentunitdeployedrule) |
+| Foundations: Rules | [`DerivationGapRule`](rules/ontology/ontology_invariants_core.md#derivationgaprule) |
+| Foundations: Rules | [`EndToEndBudgetMetByHopsRule`](rules/ontology/ontology_invariants_core.md#endtoendbudgetmetbyhopsrule) |
+| Foundations: Rules | [`EvidenceProductionRule`](rules/closure/closure_rules_verification.md#evidenceproductionrule) |
+| Foundations: Rules | [`ExchangeEndsInBehaviourRule`](rules/ontology/ontology_invariants_functional.md#exchangeendsinbehaviourrule) |
+| Foundations: Rules | [`ExchangeHasFlowRule`](rules/ontology/ontology_invariants_implementation.md#exchangehasflowrule) |
+| Foundations: Rules | [`ExchangeLeavesOutEntersInRule`](rules/ontology/ontology_invariants_core.md#exchangeleavesoutentersinrule) |
+| Foundations: Rules | [`ExecutionPlatformPlacedRule`](rules/ontology/ontology_invariants_realization.md#executionplatformplacedrule) |
+| Foundations: Rules | [`FunctionalFlowBudgetOnDataPathRule`](rules/ontology/ontology_invariants_realization.md#functionalflowbudgetondatapathrule) |
+| Foundations: Rules | [`FunctionalFlowOwnsItsStepsInScenariosRule`](rules/ontology/ontology_invariants_functional.md#functionalflowownsitsstepsinscenariosrule) |
+| Foundations: Rules | [`FunctionDecomposesIntoFunctionsRule`](rules/ontology/ontology_invariants_functional.md#functiondecomposesintofunctionsrule) |
+| Foundations: Rules | [`FunctionInChainRule`](rules/closure/closure_rules_functional.md#functioninchainrule) |
+| Foundations: Rules | [`FunctionIsNotPerformedFromLevelOneRule`](rules/ontology/ontology_invariants_clinical.md#functionisnotperformedfromlevelonerule) |
+| Foundations: Rules | [`HazardHasSituationRule`](rules/closure/closure_rules_risk.md#hazardhassituationrule) |
+| Foundations: Rules | [`HazardMaxControlsRule`](rules/quantitative/quantitative_rules_risk.md#hazardmaxcontrolsrule) |
+| Foundations: Rules | [`HazardMitigationRule`](rules/closure/closure_rules_risk.md#hazardmitigationrule) |
+| Foundations: Rules | [`HazardReachesSystemRule`](rules/ontology/ontology_invariants_risk.md#hazardreachessystemrule) |
+| Foundations: Rules | [`HazardSeverityRule`](rules/closure/closure_rules_risk.md#hazardseverityrule) |
+| Foundations: Rules | [`ImplementationConnectionTypedRule`](rules/ontology/ontology_invariants_implementation.md#implementationconnectiontypedrule) |
+| Foundations: Rules | [`InitialRiskMatrixRule`](rules/closure/closure_rules_risk.md#initialriskmatrixrule) |
+| Foundations: Rules | [`InLayerMemberKindRule`](rules/ontology/ontology_invariants_implementation.md#inlayermemberkindrule) |
+| Foundations: Rules | [`InternalBlockViewHasOnePartRule`](rules/ontology/ontology_invariants_diagrams.md#internalblockviewhasonepartrule) |
+| Foundations: Rules | [`InternalSystemActivityPerformsAFunctionRule`](rules/ontology/ontology_invariants_logical.md#internalsystemactivityperformsafunctionrule) |
+| Foundations: Rules | [`InvokesFunctionSourceRule`](rules/ontology/ontology_invariants_logical.md#invokesfunctionsourcerule) |
+| Foundations: Rules | [`LevelOneScenarioCarriesNoLikelihoodRule`](rules/ontology/ontology_invariants_clinical.md#levelonescenariocarriesnolikelihoodrule) |
+| Foundations: Rules | [`LevelOneStepCarriesNoSuccessProbabilityRule`](rules/ontology/ontology_invariants_clinical.md#levelonestepcarriesnosuccessprobabilityrule) |
+| Foundations: Rules | [`LevelOneWorkflowCarriesNoCostRule`](rules/ontology/ontology_invariants_clinical.md#leveloneworkflowcarriesnocostrule) |
+| Foundations: Rules | [`LinkEndsSameSignalingRule`](rules/ontology/ontology_invariants_implementation.md#linkendssamesignalingrule) |
+| Foundations: Rules | [`LinkRateWithinPortsRule`](rules/ontology/ontology_invariants_implementation.md#linkratewithinportsrule) |
+| Foundations: Rules | [`LinkSignalingMatchesPortsRule`](rules/ontology/ontology_invariants_implementation.md#linksignalingmatchesportsrule) |
+| Foundations: Rules | [`LogicalComponentPlacedRule`](rules/ontology/ontology_invariants_logical.md#logicalcomponentplacedrule) |
+| Foundations: Rules | [`LogicalComponentRealizedRule`](rules/ontology/ontology_invariants_realization.md#logicalcomponentrealizedrule) |
+| Foundations: Rules | [`LogicalContainsLogicalRule`](rules/ontology/ontology_invariants_logical.md#logicalcontainslogicalrule) |
+| Foundations: Rules | [`LogicalFunctionAllocationRule`](rules/closure/closure_rules_functional.md#logicalfunctionallocationrule) |
+| Foundations: Rules | [`LogicalRealizedByAllocationRule`](rules/ontology/ontology_invariants_realization.md#logicalrealizedbyallocationrule) |
+| Foundations: Rules | [`MisuseReachesSituationRule`](rules/closure/closure_rules_risk.md#misusereachessituationrule) |
+| Foundations: Rules | [`ModelConstraintHoldsRule`](rules/quantitative/quantitative_rules_core.md#modelconstraintholdsrule) |
+| Foundations: Rules | [`ModelDeclaresSystemRule`](rules/ontology/ontology_invariants_logical.md#modeldeclaressystemrule) |
+| Foundations: Rules | [`NestedPartConnectedRule`](rules/ontology/ontology_invariants_logical.md#nestedpartconnectedrule) |
+| Foundations: Rules | [`NestedSystemViewHasOnePartRule`](rules/ontology/ontology_invariants_logical.md#nestedsystemviewhasonepartrule) |
+| Foundations: Rules | [`OperationalWorkflowRefinesAClinicalStepRule`](rules/ontology/ontology_invariants_clinical.md#operationalworkflowrefinesaclinicalsteprule) |
+| Foundations: Rules | [`PartIsDeclaredOnceRule`](rules/ontology/ontology_invariants_core.md#partisdeclaredoncerule) |
+| Foundations: Rules | [`PatientContactCharacterizedRule`](rules/ontology/ontology_invariants_implementation.md#patientcontactcharacterizedrule) |
+| Foundations: Rules | [`PatientContactStatedRule`](rules/ontology/ontology_invariants_implementation.md#patientcontactstatedrule) |
+| Foundations: Rules | [`PerformsPerformerKindRule`](rules/ontology/ontology_invariants_logical.md#performsperformerkindrule) |
+| Foundations: Rules | [`PeriodicThreadTimingBudgetRule`](rules/ontology/ontology_invariants_implementation.md#periodicthreadtimingbudgetrule) |
+| Foundations: Rules | [`PhysicalContainsPhysicalRule`](rules/ontology/ontology_invariants_implementation.md#physicalcontainsphysicalrule) |
+| Foundations: Rules | [`PhysicalElementPlacedRule`](rules/ontology/ontology_invariants_realization.md#physicalelementplacedrule) |
+| Foundations: Rules | [`PhysicalElementRealizesRule`](rules/ontology/ontology_invariants_realization.md#physicalelementrealizesrule) |
+| Foundations: Rules | [`PortSaysWhatItIsRule`](rules/ontology/ontology_invariants_implementation.md#portsayswhatitisrule) |
+| Foundations: Rules | [`PrecedesEndKindRule`](rules/ontology/ontology_invariants_core.md#precedesendkindrule) |
+| Foundations: Rules | [`ProjectDeclaresOneCurrencyRule`](rules/ontology/ontology_invariants_core.md#projectdeclaresonecurrencyrule) |
+| Foundations: Rules | [`RealizerOfLevelOneStepIsLevelTwoRule`](rules/ontology/ontology_invariants_clinical.md#realizeroflevelonestepisleveltworule) |
+| Foundations: Rules | [`ReleaseContainsDocumentsRule`](rules/closure/closure_rules_assurance.md#releasecontainsdocumentsrule) |
+| Foundations: Rules | [`ReleaseContainsSoupRule`](rules/closure/closure_rules_realization.md#releasecontainssouprule) |
+| Foundations: Rules | [`ReleaseOneSoupVersionRule`](rules/closure/closure_rules_implementation.md#releaseonesoupversionrule) |
+| Foundations: Rules | [`ReleaseSelectionConsistentRule`](rules/ontology/ontology_invariants_architecture.md#releaseselectionconsistentrule) |
+| Foundations: Rules | [`ReleaseSelectsOneVariantRule`](rules/ontology/ontology_invariants_architecture.md#releaseselectsonevariantrule) |
+| Foundations: Rules | [`ReleaseSelectsProposedVariantRule`](rules/ontology/ontology_invariants_architecture.md#releaseselectsproposedvariantrule) |
+| Foundations: Rules | [`ReqToArchTraceRule`](rules/crosslayer/cross_layer_rules_requirements.md#reqtoarchtracerule) |
+| Foundations: Rules | [`ResidualRiskAcceptabilityRule`](rules/closure/closure_rules_risk.md#residualriskacceptabilityrule) |
+| Foundations: Rules | [`ResidualRiskEvaluatedRule`](rules/closure/closure_rules_risk.md#residualriskevaluatedrule) |
+| Foundations: Rules | [`RiskAcceptabilityRule`](rules/closure/closure_rules_risk.md#riskacceptabilityrule) |
+| Foundations: Rules | [`RiskControlVerificationRule`](rules/closure/closure_rules_risk.md#riskcontrolverificationrule) |
+| Foundations: Rules | [`RiskEstimateRule`](rules/closure/closure_rules_risk.md#riskestimaterule) |
+| Foundations: Rules | [`RiskToReqTraceRule`](rules/crosslayer/cross_layer_rules_risk.md#risktoreqtracerule) |
+| Foundations: Rules | [`RunsOnSourceRule`](rules/ontology/ontology_invariants_realization.md#runsonsourcerule) |
+| Foundations: Rules | [`RunsOnTargetRule`](rules/ontology/ontology_invariants_realization.md#runsontargetrule) |
+| Foundations: Rules | [`RuntimeTracesToModuleRule`](rules/ontology/ontology_invariants_realization.md#runtimetracestomodulerule) |
+| Foundations: Rules | [`SafetyClassCVerificationRule`](rules/closure/closure_rules_implementation.md#safetyclasscverificationrule) |
+| Foundations: Rules | [`SafetyCriticalFunctionVerifiedRule`](rules/ontology/ontology_invariants_functional.md#safetycriticalfunctionverifiedrule) |
+| Foundations: Rules | [`SafetyCriticalStepVerifiedRule`](rules/ontology/ontology_invariants_functional.md#safetycriticalstepverifiedrule) |
+| Foundations: Rules | [`SafetyThreadDeployedOnProcessorRule`](rules/ontology/ontology_invariants_realization.md#safetythreaddeployedonprocessorrule) |
+| Foundations: Rules | [`SatisfiedBySourceKindRule`](rules/ontology/ontology_invariants_assurance.md#satisfiedbysourcekindrule) |
+| Foundations: Rules | [`SatisfiedByTargetKindRule`](rules/ontology/ontology_invariants_assurance.md#satisfiedbytargetkindrule) |
+| Foundations: Rules | [`ScenarioAndStepAreAtTheirLevelRule`](rules/ontology/ontology_invariants_clinical.md#scenarioandstepareattheirlevelrule) |
+| Foundations: Rules | [`ScreenCaptureProvenanceRule`](rules/closure/closure_rules_implementation.md#screencaptureprovenancerule) |
+| Foundations: Rules | [`SituationLeadsToHarmRule`](rules/closure/closure_rules_risk.md#situationleadstoharmrule) |
+| Foundations: Rules | [`SoftwareComponentCategoryRule`](rules/ontology/ontology_invariants_implementation.md#softwarecomponentcategoryrule) |
+| Foundations: Rules | [`SoftwareContainsSoftwareRule`](rules/ontology/ontology_invariants_implementation.md#softwarecontainssoftwarerule) |
+| Foundations: Rules | [`SoftwareElementPlacedRule`](rules/ontology/ontology_invariants_realization.md#softwareelementplacedrule) |
+| Foundations: Rules | [`SoftwareElementRealizesRule`](rules/ontology/ontology_invariants_realization.md#softwareelementrealizesrule) |
+| Foundations: Rules | [`SoftwareModuleBuiltRule`](rules/ontology/ontology_invariants_realization.md#softwaremodulebuiltrule) |
+| Foundations: Rules | [`SoftwareRiskControlTraceRule`](rules/closure/closure_rules_risk.md#softwareriskcontroltracerule) |
+| Foundations: Rules | [`SoftwareSegregationIsolationRule`](rules/closure/closure_rules_risk.md#softwaresegregationisolationrule) |
+| Foundations: Rules | [`SoftwareThreadExecutionWithinDeadlineRule`](rules/quantitative/quantitative_rules_implementation.md#softwarethreadexecutionwithindeadlinerule) |
+| Foundations: Rules | [`SosUseCaseIncludesSystemUseCaseRule`](rules/ontology/ontology_invariants_logical.md#sosusecaseincludessystemusecaserule) |
+| Foundations: Rules | [`SoupAnomaliesRule`](rules/closure/closure_rules_implementation.md#soupanomaliesrule) |
+| Foundations: Rules | [`SoupIdentifiedRule`](rules/closure/closure_rules_implementation.md#soupidentifiedrule) |
+| Foundations: Rules | [`SoupRequirementRule`](rules/closure/closure_rules_implementation.md#souprequirementrule) |
+| Foundations: Rules | [`StepOrderRespectsDataRule`](rules/ontology/ontology_invariants_core.md#steporderrespectsdatarule) |
+| Foundations: Rules | [`SwComponentMaxInterfacesRule`](rules/quantitative/quantitative_rules_cybersecurity.md#swcomponentmaxinterfacesrule) |
+| Foundations: Rules | [`SwComponentReqRule`](rules/closure/closure_rules_implementation.md#swcomponentreqrule) |
+| Foundations: Rules | [`SwComponentSafetyClassRule`](rules/closure/closure_rules_implementation.md#swcomponentsafetyclassrule) |
+| Foundations: Rules | [`SwReqTraceRule`](rules/closure/closure_rules_requirements.md#swreqtracerule) |
+| Foundations: Rules | [`SysReqTraceRule`](rules/closure/closure_rules_requirements.md#sysreqtracerule) |
+| Foundations: Rules | [`SystemDefinitionsInOnePackageRule`](rules/ontology/ontology_invariants_logical.md#systemdefinitionsinonepackagerule) |
+| Foundations: Rules | [`SystemHeldBySystemOfSystemsRule`](rules/ontology/ontology_invariants_logical.md#systemheldbysystemofsystemsrule) |
+| Foundations: Rules | [`SystemOfSystemsUsageHasDefinitionRule`](rules/ontology/ontology_invariants_logical.md#systemofsystemsusagehasdefinitionrule) |
+| Foundations: Rules | [`SystemUsageHasDefinitionRule`](rules/ontology/ontology_invariants_logical.md#systemusagehasdefinitionrule) |
+| Foundations: Rules | [`TestRunSingleCaseRule`](rules/closure/closure_rules_verification.md#testrunsinglecaserule) |
+| Foundations: Rules | [`ThreatMitigationRule`](rules/closure/closure_rules_cybersecurity.md#threatmitigationrule) |
+| Foundations: Rules | [`TradeStudyVariantRefinesEveryStepRule`](rules/ontology/ontology_invariants_operational.md#tradestudyvariantrefineseverysteprule) |
+| Foundations: Rules | [`UiElementDesignRecordRule`](rules/closure/closure_rules_implementation.md#uielementdesignrecordrule) |
+| Foundations: Rules | [`UIElementOutsideSoftwareTreeRule`](rules/ontology/ontology_invariants_implementation.md#uielementoutsidesoftwaretreerule) |
+| Foundations: Rules | [`UnitDecompositionRule`](rules/closure/closure_rules_implementation.md#unitdecompositionrule) |
+| Foundations: Rules | [`UseCaseSubjectIsAtALevelRule`](rules/ontology/ontology_invariants_clinical.md#usecasesubjectisatalevelrule) |
+| Foundations: Rules | [`UseErrorTracesToHazardRule`](rules/ontology/ontology_invariants_assurance.md#useerrortracestohazardrule) |
+| Foundations: Rules | [`UserNeedIdentifiesUserRule`](rules/closure/closure_rules_requirements.md#userneedidentifiesuserrule) |
+| Foundations: Rules | [`VerificationCaseMethodRule`](rules/closure/closure_rules_verification.md#verificationcasemethodrule) |
+| Foundations: Rules | [`VerificationCasePassingRunRule`](rules/closure/closure_rules_verification.md#verificationcasepassingrunrule) |
+| Foundations: Rules | [`VerificationCaseSampleSizeRationaleRule`](rules/closure/closure_rules_verification.md#verificationcasesamplesizerationalerule) |
+| Foundations: Rules | [`VerificationCaseTargetRule`](rules/closure/closure_rules_verification.md#verificationcasetargetrule) |
+| Foundations: Rules | [`VerifiedByTargetKindRule`](rules/ontology/ontology_invariants_requirements.md#verifiedbytargetkindrule) |
+| Foundations: Rules | [`ViewTracesToViewpointRule`](rules/ontology/ontology_invariants_diagrams.md#viewtracestoviewpointrule) |
+| Foundations: Rules | [`VirtualSystemHoldsSystemsRule`](rules/ontology/ontology_invariants_logical.md#virtualsystemholdssystemsrule) |
+| Foundations: Rules | [`VulnerabilityAssessedRule`](rules/closure/closure_rules_cybersecurity.md#vulnerabilityassessedrule) |
+| Foundations: Rules | [`VulnerabilityDecisionReasonRule`](rules/closure/closure_rules_cybersecurity.md#vulnerabilitydecisionreasonrule) |
+| Foundations: Rules | [`WorkflowOwnsNoStepsOutsideScenariosRule`](rules/ontology/ontology_invariants_operational.md#workflowownsnostepsoutsidescenariosrule) |
+| Foundations: Rules | [`WorkflowRealizesUseCaseOfItsLevelRule`](rules/ontology/ontology_invariants_clinical.md#workflowrealizesusecaseofitslevelrule) |
+| Foundations: Rules | [`WorkflowStatesTheConditionsRule`](rules/ontology/ontology_invariants_operational.md#workflowstatestheconditionsrule) |
 
 ## MemoConstrainedOccurrence
 
@@ -551,27 +551,27 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Foundations: Viewpoints | [`MemoActivityView`](viewpoints/definitions/memo_viewpoint_definitions.md#memoactivityview) |
-| Foundations: Viewpoints | [`MemoBehaviorTreeView`](viewpoints/definitions/memo_viewpoint_definitions.md#memobehaviortreeview) |
-| Foundations: Viewpoints | [`MemoBrowserView`](viewpoints/definitions/memo_viewpoint_definitions.md#memobrowserview) |
-| Foundations: Viewpoints | [`MemoContainmentView`](viewpoints/definitions/memo_viewpoint_definitions.md#memocontainmentview) |
-| Foundations: Viewpoints | [`MemoContextView`](viewpoints/definitions/memo_viewpoint_definitions.md#memocontextview) |
+| Foundations: Viewpoints | [`MemoActivityView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memoactivityview) |
+| Foundations: Viewpoints | [`MemoBehaviorTreeView`](viewpoints/definitions/memo_viewpoint_definitions_logical.md#memobehaviortreeview) |
+| Foundations: Viewpoints | [`MemoBrowserView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memobrowserview) |
+| Foundations: Viewpoints | [`MemoContainmentView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memocontainmentview) |
+| Foundations: Viewpoints | [`MemoContextView`](viewpoints/definitions/memo_viewpoint_definitions_operational.md#memocontextview) |
 | Foundations: Viewpoints | [`MemoDependencyMatrixView`](viewpoints/matrix/memo_matrix_views.md#memodependencymatrixview) |
-| Foundations: Viewpoints | [`MemoGeneralView`](viewpoints/definitions/memo_viewpoint_definitions.md#memogeneralview) |
-| Foundations: Viewpoints | [`MemoGridView`](viewpoints/definitions/memo_viewpoint_definitions.md#memogridview) |
-| Foundations: Viewpoints | [`MemoInternalBlockView`](viewpoints/definitions/memo_viewpoint_definitions.md#memointernalblockview) |
-| Foundations: Viewpoints | [`MemoNestedSystemView`](viewpoints/definitions/memo_viewpoint_definitions.md#memonestedsystemview) |
+| Foundations: Viewpoints | [`MemoGeneralView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memogeneralview) |
+| Foundations: Viewpoints | [`MemoGridView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memogridview) |
+| Foundations: Viewpoints | [`MemoInternalBlockView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memointernalblockview) |
+| Foundations: Viewpoints | [`MemoNestedSystemView`](viewpoints/definitions/memo_viewpoint_definitions_logical.md#memonestedsystemview) |
 | Foundations: Viewpoints | [`MemoScreenLayoutView`](viewpoints/ui_layout/views/screen_layout_view/screen_layout_view.md#memoscreenlayoutview) |
-| Foundations: Viewpoints | [`MemoSequenceView`](viewpoints/definitions/memo_viewpoint_definitions.md#memosequenceview) |
-| Foundations: Viewpoints | [`MemoStateTransitionView`](viewpoints/definitions/memo_viewpoint_definitions.md#memostatetransitionview) |
+| Foundations: Viewpoints | [`MemoSequenceView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memosequenceview) |
+| Foundations: Viewpoints | [`MemoStateTransitionView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memostatetransitionview) |
 | Foundations: Viewpoints | [`MemoTraceabilityMatrixView`](viewpoints/matrix/memo_matrix_views.md#memotraceabilitymatrixview) |
-| Foundations: Viewpoints | [`MemoTreeView`](viewpoints/definitions/memo_viewpoint_definitions.md#memotreeview) |
+| Foundations: Viewpoints | [`MemoTreeView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memotreeview) |
 
 ## MemoDocumentBackedView
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Foundations: Viewpoints | [`MemoDocumentView`](viewpoints/definitions/memo_viewpoint_definitions.md#memodocumentview) |
+| Foundations: Viewpoints | [`MemoDocumentView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memodocumentview) |
 
 ## MemoDocumentView
 
@@ -619,18 +619,18 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Foundations: Viewpoints | [`MemoRequirementsView`](viewpoints/definitions/memo_viewpoint_definitions.md#memorequirementsview) |
-| Foundations: Viewpoints | [`MemoRiskView`](viewpoints/definitions/memo_viewpoint_definitions.md#memoriskview) |
-| Foundations: Viewpoints | [`MemoThreatModelView`](viewpoints/definitions/memo_viewpoint_definitions.md#memothreatmodelview) |
-| Foundations: Viewpoints | [`MemoUseCaseView`](viewpoints/definitions/memo_viewpoint_definitions.md#memousecaseview) |
+| Foundations: Viewpoints | [`MemoRequirementsView`](viewpoints/definitions/memo_viewpoint_definitions_requirements.md#memorequirementsview) |
+| Foundations: Viewpoints | [`MemoRiskView`](viewpoints/definitions/memo_viewpoint_definitions_risk.md#memoriskview) |
+| Foundations: Viewpoints | [`MemoThreatModelView`](viewpoints/definitions/memo_viewpoint_definitions_cybersecurity.md#memothreatmodelview) |
+| Foundations: Viewpoints | [`MemoUseCaseView`](viewpoints/definitions/memo_viewpoint_definitions_operational.md#memousecaseview) |
 
 ## MemoGridView
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Foundations: Viewpoints | [`MemoAllocationView`](viewpoints/definitions/memo_viewpoint_definitions.md#memoallocationview) |
-| Foundations: Viewpoints | [`MemoFmeaView`](viewpoints/definitions/memo_viewpoint_definitions.md#memofmeaview) |
-| Foundations: Viewpoints | [`MemoRequirementsTraceView`](viewpoints/definitions/memo_viewpoint_definitions.md#memorequirementstraceview) |
+| Foundations: Viewpoints | [`MemoAllocationView`](viewpoints/definitions/memo_viewpoint_definitions_functional.md#memoallocationview) |
+| Foundations: Viewpoints | [`MemoFmeaView`](viewpoints/definitions/memo_viewpoint_definitions_risk.md#memofmeaview) |
+| Foundations: Viewpoints | [`MemoRequirementsTraceView`](viewpoints/definitions/memo_viewpoint_definitions_requirements.md#memorequirementstraceview) |
 
 ## MemoInterface
 
@@ -644,7 +644,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Foundations: Viewpoints | [`MemoParametricView`](viewpoints/definitions/memo_viewpoint_definitions.md#memoparametricview) |
+| Foundations: Viewpoints | [`MemoParametricView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memoparametricview) |
 
 ## MemoItem
 
@@ -710,6 +710,9 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Assurance: Safety and risk | [`OverallResidualRiskEvaluation`](assurance/safety_risk/memo_risk.md#overallresidualriskevaluation) |
 | Assurance: Safety and risk | [`PostMarketSurveillance`](assurance/safety_risk/postmarket_surveillance/memo_postmarket_surveillance.md#postmarketsurveillance) |
 | Assurance: Safety and risk | [`ReasonablyForeseeableMisuse`](assurance/safety_risk/memo_risk.md#reasonablyforeseeablemisuse) |
+| Assurance: Safety and risk | [`RiskAnalysisAdverseEvent`](assurance/safety_risk/extended/memo_risk_extended.md#riskanalysisadverseevent) |
+| Assurance: Safety and risk | [`RiskAnalysisClinicalStudyHazard`](assurance/safety_risk/extended/memo_risk_extended.md#riskanalysisclinicalstudyhazard) |
+| Assurance: Safety and risk | [`RiskAnalysisEssentialPerformance`](assurance/safety_risk/extended/memo_risk_extended.md#riskanalysisessentialperformance) |
 | Assurance: Safety and risk | [`RiskMatrix`](assurance/safety_risk/memo_risk.md#riskmatrix) |
 | Assurance: Safety and risk | [`SafetyRelatedCharacteristic`](assurance/safety_risk/memo_risk.md#safetyrelatedcharacteristic) |
 | Assurance: Cybersecurity | [`AttackSurface`](assurance/cybersecurity/memo_cybersecurity.md#attacksurface) |
@@ -736,28 +739,28 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Core | [`VerifiableElement`](core/common/memo_common.md#verifiableelement) (abstract) |
 | Foundations: Core | [`WorkspaceMembershipEntry`](core/relationships/memo_workspace_membership.md#workspacemembershipentry) |
 | Foundations: Artifacts | [`ArtifactKindDef`](artifacts/definitions/memo_artifact_definitions.md#artifactkinddef) |
-| Foundations: Artifacts | [`ChangeRequest`](artifacts/configuration_management/memo_configuration_management.md#changerequest) |
-| Foundations: Artifacts | [`ConfigurationItem`](artifacts/configuration_management/memo_configuration_management.md#configurationitem) |
+| Foundations: Artifacts | [`ChangeRequest`](artifacts/configuration_management/memo_configuration_management_assurance.md#changerequest) |
+| Foundations: Artifacts | [`ConfigurationItem`](artifacts/configuration_management/memo_configuration_management_assurance.md#configurationitem) |
 | Foundations: Artifacts | [`MemoArtifact`](artifacts/core/memo_controlled_artifacts.md#memoartifact) (abstract) |
-| Foundations: Artifacts | [`Project`](artifacts/configuration_management/memo_configuration_management.md#project) |
-| Foundations: Artifacts | [`RegulatedDevice`](artifacts/configuration_management/memo_configuration_management.md#regulateddevice) |
-| Foundations: Artifacts | [`ReleaseRecord`](artifacts/configuration_management/memo_configuration_management.md#releaserecord) |
-| Foundations: Viewpoints | [`ColorStyle`](viewpoints/rendering/memo_rendering.md#colorstyle) |
-| Foundations: Viewpoints | [`DiagramIntentMapping`](viewpoints/catalog/memo_viewpoint_catalog.md#diagramintentmapping) |
-| Foundations: Viewpoints | [`EnumRendering`](viewpoints/rendering/memo_rendering.md#enumrendering) |
-| Foundations: Viewpoints | [`ExchangeField`](viewpoints/rendering/memo_rendering.md#exchangefield) |
-| Foundations: Viewpoints | [`ExchangeTerm`](viewpoints/rendering/memo_rendering.md#exchangeterm) |
-| Foundations: Viewpoints | [`ExplorerClassification`](viewpoints/rendering/memo_rendering.md#explorerclassification) |
-| Foundations: Viewpoints | [`KindRendering`](viewpoints/rendering/memo_rendering.md#kindrendering) |
-| Foundations: Viewpoints | [`LayerRendering`](viewpoints/rendering/memo_rendering.md#layerrendering) |
-| Foundations: Viewpoints | [`MemoLegend`](viewpoints/definitions/memo_viewpoint_definitions.md#memolegend) |
-| Foundations: Viewpoints | [`MemoLegendSwatch`](viewpoints/definitions/memo_viewpoint_definitions.md#memolegendswatch) |
+| Foundations: Artifacts | [`Project`](artifacts/configuration_management/memo_configuration_management_implementation.md#project) |
+| Foundations: Artifacts | [`RegulatedDevice`](artifacts/configuration_management/memo_configuration_management_assurance.md#regulateddevice) |
+| Foundations: Artifacts | [`ReleaseRecord`](artifacts/configuration_management/memo_configuration_management_core.md#releaserecord) |
+| Foundations: Viewpoints | [`ColorStyle`](viewpoints/rendering/memo_rendering_diagrams.md#colorstyle) |
+| Foundations: Viewpoints | [`DiagramIntentMapping`](viewpoints/catalog/memo_viewpoint_catalog_diagrams.md#diagramintentmapping) |
+| Foundations: Viewpoints | [`EnumRendering`](viewpoints/rendering/memo_rendering_diagrams.md#enumrendering) |
+| Foundations: Viewpoints | [`ExchangeField`](viewpoints/rendering/memo_rendering_diagrams.md#exchangefield) |
+| Foundations: Viewpoints | [`ExchangeTerm`](viewpoints/rendering/memo_rendering_diagrams.md#exchangeterm) |
+| Foundations: Viewpoints | [`ExplorerClassification`](viewpoints/rendering/memo_rendering_diagrams.md#explorerclassification) |
+| Foundations: Viewpoints | [`KindRendering`](viewpoints/rendering/memo_rendering_diagrams.md#kindrendering) |
+| Foundations: Viewpoints | [`LayerRendering`](viewpoints/rendering/memo_rendering_diagrams.md#layerrendering) |
+| Foundations: Viewpoints | [`MemoLegend`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memolegend) |
+| Foundations: Viewpoints | [`MemoLegendSwatch`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memolegendswatch) |
 | Foundations: Viewpoints | [`MemoMatrixGroup`](viewpoints/matrix/memo_matrix_views.md#memomatrixgroup) |
 | Foundations: Viewpoints | [`MemoQualityAttribute`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#memoqualityattribute) (abstract) |
-| Foundations: Viewpoints | [`MemoViewpointCategory`](viewpoints/definitions/memo_viewpoint_definitions.md#memoviewpointcategory) |
-| Foundations: Viewpoints | [`ViewInclusionRule`](viewpoints/definitions/memo_viewpoint_definitions.md#viewinclusionrule) |
-| Foundations: Viewpoints | [`ViewRule`](viewpoints/definitions/memo_viewpoint_definitions.md#viewrule) |
-| Foundations: Viewpoints | [`ViewSelectionQuery`](viewpoints/definitions/memo_viewpoint_definitions.md#viewselectionquery) |
+| Foundations: Viewpoints | [`MemoViewpointCategory`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memoviewpointcategory) |
+| Foundations: Viewpoints | [`ViewInclusionRule`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#viewinclusionrule) |
+| Foundations: Viewpoints | [`ViewRule`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#viewrule) |
+| Foundations: Viewpoints | [`ViewSelectionQuery`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#viewselectionquery) |
 | Foundations: Methodology | [`Archetype`](methodology/core/memo_core.md#archetype) |
 | Foundations: Methodology | [`DhfDocumentBinding`](methodology/core/memo_core.md#dhfdocumentbinding) |
 | Foundations: Methodology | [`MethodLayer`](methodology/workflow/memo_workflow.md#methodlayer) |
@@ -773,11 +776,8 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Extensions: Clinical | [`ClinicalEndpoint`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalendpoint) |
 | Extensions: Clinical | [`ClinicalIndication`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalindication) |
 | Extensions: Clinical | [`ClinicalInsight`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalinsight) (abstract) |
-| Extensions: Anatomy | [`AnatomyEntity`](extensions/anatomy_general/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) (abstract) |
+| Extensions: Anatomy | [`AnatomyEntity`](extensions/anatomy_base/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) (abstract) |
 | Extensions: Anatomy | [`AnatomySelector`](extensions/anatomy/src/selector/memo_extension_anatomy_selector.md#anatomyselector) |
-| Extensions: Risk analysis | [`RiskAnalysisAdverseEvent`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysisadverseevent) |
-| Extensions: Risk analysis | [`RiskAnalysisClinicalStudyHazard`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysisclinicalstudyhazard) |
-| Extensions: Risk analysis | [`RiskAnalysisEssentialPerformance`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysisessentialperformance) |
 
 ## MemoPort
 
@@ -809,7 +809,6 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Operational | [`EnablesUseCase`](architecture/operational/structure/memo_operational.md#enablesusecase) |
 | Architecture: Operational | [`Governs`](architecture/operational/context/stakeholders/memo_stakeholders.md#governs) |
 | Architecture: Operational | [`InteractsInContext`](architecture/operational/context/use_context/memo_use_context.md#interactsincontext) |
-| Architecture: Operational | [`Motivates`](architecture/operational/use_cases/memo_use_cases.md#motivates) |
 | Architecture: Operational | [`RealizesUseCase`](architecture/operational/workflows/memo_workflows.md#realizesusecase) |
 | Architecture: Operational | [`RequiresCapability`](architecture/operational/structure/memo_operational.md#requirescapability) |
 | Architecture: Operational | [`SituatedIn`](architecture/operational/context/use_context/memo_use_context.md#situatedin) |
@@ -820,10 +819,8 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Logical | [`InvokesFunction`](architecture/logical/behavior/memo_logical_behavior.md#invokesfunction) |
 | Architecture: Logical | [`LogicalConnector`](architecture/logical/structure/memo_logical_structure.md#logicalconnector) |
 | Architecture: Implementation | [`CapturesScreen`](architecture/implementation/ui/memo_ui.md#capturesscreen) |
-| Architecture: Implementation | [`ControlImplementedBy`](architecture/implementation/ui/memo_ui.md#controlimplementedby) |
 | Architecture: Implementation | [`DependsOnSoup`](architecture/implementation/software/structure/memo_software_structure.md#dependsonsoup) |
 | Architecture: Implementation | [`ElementTriggersAction`](architecture/implementation/ui/memo_ui.md#elementtriggersaction) |
-| Architecture: Implementation | [`ErrorAtElement`](architecture/implementation/ui/memo_ui.md#erroratelement) |
 | Architecture: Implementation | [`FlowServesUseCase`](architecture/implementation/ui/memo_ui.md#flowservesusecase) |
 | Architecture: Implementation | [`NavigatesTo`](architecture/implementation/ui/memo_ui.md#navigatesto) |
 | Architecture: Realization | [`ConnectionBinding`](architecture/realization/deployment/memo_deployment.md#connectionbinding) |
@@ -840,9 +837,11 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Variability | [`RequiresFeature`](architecture/variability/memo_variability.md#requiresfeature) |
 | Assurance: Requirements | [`ArisesIn`](assurance/requirements/needs/memo_needs.md#arisesin) |
 | Assurance: Requirements | [`HeldBy`](assurance/requirements/needs/memo_needs.md#heldby) |
+| Assurance: Requirements | [`Motivates`](assurance/requirements/needs/memo_needs.md#motivates) |
 | Assurance: Safety and risk | [`AssessedAgainst`](assurance/safety_risk/memo_risk.md#assessedagainst) |
 | Assurance: Safety and risk | [`Causes`](assurance/safety_risk/analysis/memo_fmea.md#causes) |
 | Assurance: Safety and risk | [`ContainsEvent`](assurance/safety_risk/analysis/memo_fmea.md#containsevent) |
+| Assurance: Safety and risk | [`ControlImplementedBy`](assurance/safety_risk/memo_risk.md#controlimplementedby) |
 | Assurance: Safety and risk | [`DetectedBy`](assurance/safety_risk/analysis/memo_fmea.md#detectedby) |
 | Assurance: Safety and risk | [`EstimatedFor`](assurance/safety_risk/memo_risk.md#estimatedfor) |
 | Assurance: Safety and risk | [`EvaluatedIn`](assurance/safety_risk/memo_risk.md#evaluatedin) |
@@ -855,6 +854,9 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Assurance: Safety and risk | [`Mitigates`](assurance/safety_risk/memo_risk.md#mitigates) |
 | Assurance: Safety and risk | [`ProducesEvent`](assurance/safety_risk/analysis/memo_fmea.md#producesevent) |
 | Assurance: Safety and risk | [`ReducedBy`](assurance/safety_risk/memo_risk.md#reducedby) |
+| Assurance: Safety and risk | [`RiskAnalysisCorrespondsToHarm`](assurance/safety_risk/extended/memo_risk_extended.md#riskanalysiscorrespondstoharm) |
+| Assurance: Safety and risk | [`RiskAnalysisIntroducesRisk`](assurance/safety_risk/extended/memo_risk_extended.md#riskanalysisintroducesrisk) |
+| Assurance: Safety and risk | [`RiskAnalysisMapsAdverseEvent`](assurance/safety_risk/extended/memo_risk_extended.md#riskanalysismapsadverseevent) |
 | Assurance: Safety and risk | [`TracesRisk`](assurance/safety_risk/memo_risk.md#tracesrisk) |
 | Assurance: Safety and risk | [`WeighedAgainst`](assurance/safety_risk/memo_risk.md#weighedagainst) |
 | Assurance: Cybersecurity | [`AffectsSBOMEntry`](assurance/cybersecurity/memo_cybersecurity.md#affectssbomentry) |
@@ -863,7 +865,9 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Assurance: Cybersecurity | [`AssessesVulnerability`](assurance/cybersecurity/memo_cybersecurity.md#assessesvulnerability) |
 | Assurance: Cybersecurity | [`AttributedToThreatActor`](assurance/cybersecurity/memo_cybersecurity.md#attributedtothreatactor) |
 | Assurance: Cybersecurity | [`ConditionsCyberElement`](assurance/cybersecurity/memo_cybersecurity.md#conditionscyberelement) |
+| Assurance: Cybersecurity | [`CrossesTrustBoundary`](assurance/cybersecurity/memo_cybersecurity.md#crossestrustboundary) |
 | Assurance: Cybersecurity | [`DemonstratesAttackPath`](assurance/cybersecurity/memo_cybersecurity.md#demonstratesattackpath) |
+| Assurance: Cybersecurity | [`DerivesCyberRequirement`](assurance/cybersecurity/memo_cybersecurity.md#derivescyberrequirement) |
 | Assurance: Cybersecurity | [`Exploits`](assurance/cybersecurity/memo_cybersecurity.md#exploits) |
 | Assurance: Cybersecurity | [`ExposesAsset`](assurance/cybersecurity/memo_cybersecurity.md#exposesasset) |
 | Assurance: Cybersecurity | [`HasSecurityProperty`](assurance/cybersecurity/memo_cybersecurity.md#hassecurityproperty) |
@@ -877,6 +881,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Assurance: Cybersecurity | [`ThreatenedBy`](assurance/cybersecurity/memo_cybersecurity.md#threatenedby) |
 | Assurance: Cybersecurity | [`UsesAttackTechnique`](assurance/cybersecurity/memo_cybersecurity.md#usesattacktechnique) |
 | Assurance: Human factors | [`CommitsUseError`](assurance/human_factors/memo_human_factors.md#commitsuseerror) |
+| Assurance: Human factors | [`ErrorAtElement`](assurance/human_factors/memo_human_factors.md#erroratelement) |
 | Assurance: Human factors | [`EvaluatesTask`](assurance/human_factors/memo_human_factors.md#evaluatestask) |
 | Assurance: Human factors | [`TestedByUsability`](assurance/human_factors/memo_human_factors.md#testedbyusability) |
 | Assurance: Verification and validation | [`ExercisesFunction`](assurance/verification_validation/memo_assurance.md#exercisesfunction) |
@@ -884,15 +889,13 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Core | [`BindsToInterface`](core/relationships/memo_relationships.md#bindstointerface) |
 | Foundations: Core | [`CommentsOn`](core/annotations/memo_annotations.md#commentson) |
 | Foundations: Core | [`ContainsPart`](core/relationships/memo_relationships.md#containspart) |
-| Foundations: Core | [`CrossesTrustBoundary`](core/relationships/memo_relationships.md#crossestrustboundary) |
-| Foundations: Core | [`DerivesCyberRequirement`](core/relationships/memo_relationships.md#derivescyberrequirement) |
 | Foundations: Core | [`DerivesFrom`](core/relationships/memo_relationships.md#derivesfrom) |
 | Foundations: Core | [`NotesOn`](core/annotations/memo_annotations.md#noteson) |
 | Foundations: Core | [`ProducesEvidence`](core/relationships/memo_relationships.md#producesevidence) |
 | Foundations: Core | [`RationaleFor`](core/annotations/memo_annotations.md#rationalefor) |
 | Foundations: Core | [`ScopedTo`](core/relationships/memo_relationships.md#scopedto) |
 | Foundations: Core | [`Validates`](core/relationships/memo_relationships.md#validates) |
-| Foundations: Artifacts | [`Changes`](artifacts/configuration_management/memo_configuration_management.md#changes) |
+| Foundations: Artifacts | [`Changes`](artifacts/configuration_management/memo_configuration_management_assurance.md#changes) |
 | Foundations: Artifacts | [`ConformsTo`](artifacts/standards/memo_artifacts_standards_traceability.md#conformsto) |
 | Foundations: Artifacts | [`TracesToDocument`](artifacts/standards/memo_artifacts_standards_traceability.md#tracestodocument) |
 | Extensions: Clinical | [`ClinicalChecksEndpoint`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalchecksendpoint) |
@@ -900,9 +903,6 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Extensions: Clinical | [`ClinicalLeadsToNeed`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalleadstoneed) |
 | Extensions: Clinical | [`ClinicalTargetsAnatomy`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltargetsanatomy) |
 | Extensions: Clinical | [`ClinicalTreatsIndication`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltreatsindication) |
-| Extensions: Risk analysis | [`RiskAnalysisCorrespondsToHarm`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysiscorrespondstoharm) |
-| Extensions: Risk analysis | [`RiskAnalysisIntroducesRisk`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysisintroducesrisk) |
-| Extensions: Risk analysis | [`RiskAnalysisMapsAdverseEvent`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysismapsadverseevent) |
 
 ## MemoRequirement
 
@@ -955,9 +955,9 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Foundations: Viewpoints | [`MemoBlockDefinitionView`](viewpoints/definitions/memo_viewpoint_definitions.md#memoblockdefinitionview) |
-| Foundations: Viewpoints | [`MemoFunctionalTreeView`](viewpoints/definitions/memo_viewpoint_definitions.md#memofunctionaltreeview) |
-| Foundations: Viewpoints | [`MemoPackageView`](viewpoints/definitions/memo_viewpoint_definitions.md#memopackageview) |
+| Foundations: Viewpoints | [`MemoBlockDefinitionView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memoblockdefinitionview) |
+| Foundations: Viewpoints | [`MemoFunctionalTreeView`](viewpoints/definitions/memo_viewpoint_definitions_functional.md#memofunctionaltreeview) |
+| Foundations: Viewpoints | [`MemoPackageView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memopackageview) |
 
 ## MemoTypedDependency
 
@@ -971,19 +971,19 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Variability | [`RealizesFeature`](architecture/variability/memo_variability.md#realizesfeature) |
 | Architecture: Variability | [`SelectsFeature`](architecture/variability/memo_variability.md#selectsfeature) |
 | Architecture: Variability | [`ShowsView`](architecture/variability/memo_variability.md#showsview) |
-| Foundations: Artifacts | [`AffectsRelease`](artifacts/configuration_management/memo_configuration_management.md#affectsrelease) |
-| Foundations: Artifacts | [`ApprovalOf`](artifacts/configuration_management/memo_configuration_management.md#approvalof) |
-| Foundations: Artifacts | [`CallsVersion`](artifacts/configuration_management/memo_configuration_management.md#callsversion) |
-| Foundations: Artifacts | [`Contains`](artifacts/configuration_management/memo_configuration_management.md#contains) |
-| Foundations: Artifacts | [`Covers`](artifacts/configuration_management/memo_configuration_management.md#covers) |
-| Foundations: Artifacts | [`Feeds`](artifacts/configuration_management/memo_configuration_management.md#feeds) |
-| Foundations: Artifacts | [`Implements`](artifacts/configuration_management/memo_configuration_management.md#implements) |
-| Foundations: Artifacts | [`InDesignHistoryOf`](artifacts/configuration_management/memo_configuration_management.md#indesignhistoryof) |
-| Foundations: Artifacts | [`IntendedUseOf`](artifacts/configuration_management/memo_configuration_management.md#intendeduseof) |
-| Foundations: Artifacts | [`IntroducedBy`](artifacts/configuration_management/memo_configuration_management.md#introducedby) |
-| Foundations: Artifacts | [`ReleaseOf`](artifacts/configuration_management/memo_configuration_management.md#releaseof) |
-| Foundations: Artifacts | [`UsedWith`](artifacts/configuration_management/memo_configuration_management.md#usedwith) |
-| Foundations: Artifacts | [`VerifiedByCase`](artifacts/configuration_management/memo_configuration_management.md#verifiedbycase) |
+| Foundations: Artifacts | [`AffectsRelease`](artifacts/configuration_management/memo_configuration_management_assurance.md#affectsrelease) |
+| Foundations: Artifacts | [`ApprovalOf`](artifacts/configuration_management/memo_configuration_management_assurance.md#approvalof) |
+| Foundations: Artifacts | [`CallsVersion`](artifacts/configuration_management/memo_configuration_management_implementation.md#callsversion) |
+| Foundations: Artifacts | [`Contains`](artifacts/configuration_management/memo_configuration_management_core.md#contains) |
+| Foundations: Artifacts | [`Covers`](artifacts/configuration_management/memo_configuration_management_assurance.md#covers) |
+| Foundations: Artifacts | [`Feeds`](artifacts/configuration_management/memo_configuration_management_implementation.md#feeds) |
+| Foundations: Artifacts | [`Implements`](artifacts/configuration_management/memo_configuration_management_implementation.md#implements) |
+| Foundations: Artifacts | [`InDesignHistoryOf`](artifacts/configuration_management/memo_configuration_management_documents.md#indesignhistoryof) |
+| Foundations: Artifacts | [`IntendedUseOf`](artifacts/configuration_management/memo_configuration_management_assurance.md#intendeduseof) |
+| Foundations: Artifacts | [`IntroducedBy`](artifacts/configuration_management/memo_configuration_management_implementation.md#introducedby) |
+| Foundations: Artifacts | [`ReleaseOf`](artifacts/configuration_management/memo_configuration_management_core.md#releaseof) |
+| Foundations: Artifacts | [`UsedWith`](artifacts/configuration_management/memo_configuration_management_assurance.md#usedwith) |
+| Foundations: Artifacts | [`VerifiedByCase`](artifacts/configuration_management/memo_configuration_management_assurance.md#verifiedbycase) |
 | Foundations: Methodology | [`DoneWhen`](methodology/workflow/memo_workflow.md#donewhen) |
 | Foundations: Methodology | [`LinkedWhen`](methodology/workflow/memo_workflow.md#linkedwhen) |
 
@@ -1004,8 +1004,8 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Foundations: Viewpoints | [`MemoDiagramView`](viewpoints/definitions/memo_viewpoint_definitions.md#memodiagramview) |
-| Foundations: Viewpoints | [`MemoDocumentBackedView`](viewpoints/definitions/memo_viewpoint_definitions.md#memodocumentbackedview) |
+| Foundations: Viewpoints | [`MemoDiagramView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memodiagramview) |
+| Foundations: Viewpoints | [`MemoDocumentBackedView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memodocumentbackedview) |
 
 ## MessagingMessage
 
@@ -1043,7 +1043,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Foundations: Artifacts | [`ADRArtifact`](artifacts/core/memo_controlled_artifacts.md#adrartifact) |
+| Architecture: Design decisions | [`ADRArtifact`](architecture/decisions/memo_decisions.md#adrartifact) |
 | Foundations: Artifacts | [`AnalysisNotebook`](artifacts/core/memo_controlled_artifacts.md#analysisnotebook) |
 | Foundations: Artifacts | [`GeneratedReport`](artifacts/core/memo_controlled_artifacts.md#generatedreport) |
 | Foundations: Artifacts | [`MarkdownDocumentSource`](artifacts/core/memo_controlled_artifacts.md#markdowndocumentsource) |
@@ -1069,6 +1069,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Layer or area | Direct specialization |
 | --- | --- |
 | Assurance: Cybersecurity | [`AttackPath`](assurance/cybersecurity/memo_cybersecurity.md#attackpath) |
+| Assurance: Human factors | [`HazardRelatedUseScenario`](assurance/human_factors/memo_human_factors.md#hazardrelatedusescenario) |
 
 ## Parts::Part
 
@@ -1136,7 +1137,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Extensions: Risk analysis | [`RiskAnalysisPostMarketSignal`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysispostmarketsignal) |
+| Assurance: Safety and risk | [`RiskAnalysisPostMarketSignal`](assurance/safety_risk/extended/memo_risk_extended.md#riskanalysispostmarketsignal) |
 
 ## PowerPort
 
@@ -1155,8 +1156,8 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Foundations: Artifacts | [`DocumentRevision`](artifacts/configuration_management/memo_configuration_management.md#documentrevision) |
-| Foundations: Artifacts | [`SOUPVersion`](artifacts/configuration_management/memo_configuration_management.md#soupversion) |
+| Foundations: Artifacts | [`DocumentRevision`](artifacts/configuration_management/memo_configuration_management_documents.md#documentrevision) |
+| Foundations: Artifacts | [`SOUPVersion`](artifacts/configuration_management/memo_configuration_management_implementation.md#soupversion) |
 
 ## Requirement
 
@@ -1168,7 +1169,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Assurance: Requirements | [`RiskDriver`](assurance/requirements/memo_requirements.md#riskdriver) |
+| Assurance: Safety and risk | [`RiskDriver`](assurance/safety_risk/memo_risk.md#riskdriver) |
 
 ## Risk
 
@@ -1252,7 +1253,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Architecture: Operational | [`ClinicalScenario`](architecture/operational/scenarios/memo_scenarios.md#clinicalscenario) |
+| Architecture: Operational | [`ClinicalScenario`](architecture/operational/scenarios/memo_scenarios_clinical.md#clinicalscenario) |
 | Architecture: Operational | [`OperativeScenario`](architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
 | Assurance: Verification and validation | [`TestScenario`](assurance/verification_validation/memo_assurance.md#testscenario) |
 
@@ -1260,8 +1261,9 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Architecture: Operational | [`ClinicalStep`](architecture/operational/activities/memo_activities.md#clinicalstep) |
+| Architecture: Operational | [`ClinicalStep`](architecture/operational/activities/memo_activities_clinical.md#clinicalstep) |
 | Architecture: Operational | [`OperativeAction`](architecture/operational/activities/memo_activities.md#operativeaction) |
+| Assurance: Human factors | [`CriticalTask`](assurance/human_factors/memo_human_factors.md#criticaltask) |
 
 ## SemanticMetadata
 
@@ -1273,7 +1275,6 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Operational | [`EnablesUseCaseMetadata`](architecture/operational/structure/memo_operational.md#enablesusecasemetadata) |
 | Architecture: Operational | [`GovernsMetadata`](architecture/operational/context/stakeholders/memo_stakeholders.md#governsmetadata) |
 | Architecture: Operational | [`InteractsInContextMetadata`](architecture/operational/context/use_context/memo_use_context.md#interactsincontextmetadata) |
-| Architecture: Operational | [`MotivatesMetadata`](architecture/operational/use_cases/memo_use_cases.md#motivatesmetadata) |
 | Architecture: Operational | [`RealizesUseCaseMetadata`](architecture/operational/workflows/memo_workflows.md#realizesusecasemetadata) |
 | Architecture: Operational | [`RequiresCapabilityMetadata`](architecture/operational/structure/memo_operational.md#requirescapabilitymetadata) |
 | Architecture: Operational | [`SituatedInMetadata`](architecture/operational/context/use_context/memo_use_context.md#situatedinmetadata) |
@@ -1284,10 +1285,8 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Logical | [`InvokesFunctionMetadata`](architecture/logical/behavior/memo_logical_behavior.md#invokesfunctionmetadata) |
 | Architecture: Logical | [`LogicalConnectorMetadata`](architecture/logical/structure/memo_logical_structure.md#logicalconnectormetadata) |
 | Architecture: Implementation | [`CapturesScreenMetadata`](architecture/implementation/ui/memo_ui.md#capturesscreenmetadata) |
-| Architecture: Implementation | [`ControlImplementedByMetadata`](architecture/implementation/ui/memo_ui.md#controlimplementedbymetadata) |
 | Architecture: Implementation | [`DependsOnSoupMetadata`](architecture/implementation/software/structure/memo_software_structure.md#dependsonsoupmetadata) |
 | Architecture: Implementation | [`ElementTriggersActionMetadata`](architecture/implementation/ui/memo_ui.md#elementtriggersactionmetadata) |
-| Architecture: Implementation | [`ErrorAtElementMetadata`](architecture/implementation/ui/memo_ui.md#erroratelementmetadata) |
 | Architecture: Implementation | [`FlowServesUseCaseMetadata`](architecture/implementation/ui/memo_ui.md#flowservesusecasemetadata) |
 | Architecture: Implementation | [`NavigatesToMetadata`](architecture/implementation/ui/memo_ui.md#navigatestometadata) |
 | Architecture: Realization | [`ConnectionBindingMetadata`](architecture/realization/deployment/memo_deployment.md#connectionbindingmetadata) |
@@ -1304,9 +1303,11 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Architecture: Variability | [`RequiresFeatureMetadata`](architecture/variability/memo_variability.md#requiresfeaturemetadata) |
 | Assurance: Requirements | [`ArisesInMetadata`](assurance/requirements/needs/memo_needs.md#arisesinmetadata) |
 | Assurance: Requirements | [`HeldByMetadata`](assurance/requirements/needs/memo_needs.md#heldbymetadata) |
+| Assurance: Requirements | [`MotivatesMetadata`](assurance/requirements/needs/memo_needs.md#motivatesmetadata) |
 | Assurance: Safety and risk | [`AssessedAgainstMetadata`](assurance/safety_risk/memo_risk.md#assessedagainstmetadata) |
 | Assurance: Safety and risk | [`CausesMetadata`](assurance/safety_risk/analysis/memo_fmea.md#causesmetadata) |
 | Assurance: Safety and risk | [`ContainsEventMetadata`](assurance/safety_risk/analysis/memo_fmea.md#containseventmetadata) |
+| Assurance: Safety and risk | [`ControlImplementedByMetadata`](assurance/safety_risk/memo_risk.md#controlimplementedbymetadata) |
 | Assurance: Safety and risk | [`DetectedByMetadata`](assurance/safety_risk/analysis/memo_fmea.md#detectedbymetadata) |
 | Assurance: Safety and risk | [`EstimatedForMetadata`](assurance/safety_risk/memo_risk.md#estimatedformetadata) |
 | Assurance: Safety and risk | [`EvaluatedInMetadata`](assurance/safety_risk/memo_risk.md#evaluatedinmetadata) |
@@ -1319,6 +1320,9 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Assurance: Safety and risk | [`MitigatesMetadata`](assurance/safety_risk/memo_risk.md#mitigatesmetadata) |
 | Assurance: Safety and risk | [`ProducesEventMetadata`](assurance/safety_risk/analysis/memo_fmea.md#produceseventmetadata) |
 | Assurance: Safety and risk | [`ReducedByMetadata`](assurance/safety_risk/memo_risk.md#reducedbymetadata) |
+| Assurance: Safety and risk | [`RiskAnalysisCorrespondsToHarmMetadata`](assurance/safety_risk/extended/memo_risk_extended.md#riskanalysiscorrespondstoharmmetadata) |
+| Assurance: Safety and risk | [`RiskAnalysisIntroducesRiskMetadata`](assurance/safety_risk/extended/memo_risk_extended.md#riskanalysisintroducesriskmetadata) |
+| Assurance: Safety and risk | [`RiskAnalysisMapsAdverseEventMetadata`](assurance/safety_risk/extended/memo_risk_extended.md#riskanalysismapsadverseeventmetadata) |
 | Assurance: Safety and risk | [`TracesRiskMetadata`](assurance/safety_risk/memo_risk.md#tracesriskmetadata) |
 | Assurance: Safety and risk | [`WeighedAgainstMetadata`](assurance/safety_risk/memo_risk.md#weighedagainstmetadata) |
 | Assurance: Cybersecurity | [`AffectsSBOMEntryMetadata`](assurance/cybersecurity/memo_cybersecurity.md#affectssbomentrymetadata) |
@@ -1327,7 +1331,9 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Assurance: Cybersecurity | [`AssessesVulnerabilityMetadata`](assurance/cybersecurity/memo_cybersecurity.md#assessesvulnerabilitymetadata) |
 | Assurance: Cybersecurity | [`AttributedToThreatActorMetadata`](assurance/cybersecurity/memo_cybersecurity.md#attributedtothreatactormetadata) |
 | Assurance: Cybersecurity | [`ConditionsCyberElementMetadata`](assurance/cybersecurity/memo_cybersecurity.md#conditionscyberelementmetadata) |
+| Assurance: Cybersecurity | [`CrossesTrustBoundaryMetadata`](assurance/cybersecurity/memo_cybersecurity.md#crossestrustboundarymetadata) |
 | Assurance: Cybersecurity | [`DemonstratesAttackPathMetadata`](assurance/cybersecurity/memo_cybersecurity.md#demonstratesattackpathmetadata) |
+| Assurance: Cybersecurity | [`DerivesCyberRequirementMetadata`](assurance/cybersecurity/memo_cybersecurity.md#derivescyberrequirementmetadata) |
 | Assurance: Cybersecurity | [`ExploitsMetadata`](assurance/cybersecurity/memo_cybersecurity.md#exploitsmetadata) |
 | Assurance: Cybersecurity | [`ExposesAssetMetadata`](assurance/cybersecurity/memo_cybersecurity.md#exposesassetmetadata) |
 | Assurance: Cybersecurity | [`HasSecurityPropertyMetadata`](assurance/cybersecurity/memo_cybersecurity.md#hassecuritypropertymetadata) |
@@ -1341,6 +1347,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Assurance: Cybersecurity | [`ThreatenedByMetadata`](assurance/cybersecurity/memo_cybersecurity.md#threatenedbymetadata) |
 | Assurance: Cybersecurity | [`UsesAttackTechniqueMetadata`](assurance/cybersecurity/memo_cybersecurity.md#usesattacktechniquemetadata) |
 | Assurance: Human factors | [`CommitsUseErrorMetadata`](assurance/human_factors/memo_human_factors.md#commitsuseerrormetadata) |
+| Assurance: Human factors | [`ErrorAtElementMetadata`](assurance/human_factors/memo_human_factors.md#erroratelementmetadata) |
 | Assurance: Human factors | [`EvaluatesTaskMetadata`](assurance/human_factors/memo_human_factors.md#evaluatestaskmetadata) |
 | Assurance: Human factors | [`TestedByUsabilityMetadata`](assurance/human_factors/memo_human_factors.md#testedbyusabilitymetadata) |
 | Assurance: Verification and validation | [`ExercisesFunctionMetadata`](assurance/verification_validation/memo_assurance.md#exercisesfunctionmetadata) |
@@ -1348,15 +1355,13 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Core | [`BindsToInterfaceMetadata`](core/relationships/memo_relationships.md#bindstointerfacemetadata) |
 | Foundations: Core | [`CommentsOnMetadata`](core/annotations/memo_annotations.md#commentsonmetadata) |
 | Foundations: Core | [`ContainsPartMetadata`](core/relationships/memo_relationships.md#containspartmetadata) |
-| Foundations: Core | [`CrossesTrustBoundaryMetadata`](core/relationships/memo_relationships.md#crossestrustboundarymetadata) |
-| Foundations: Core | [`DerivesCyberRequirementMetadata`](core/relationships/memo_relationships.md#derivescyberrequirementmetadata) |
 | Foundations: Core | [`DerivesFromMetadata`](core/relationships/memo_relationships.md#derivesfrommetadata) |
 | Foundations: Core | [`NotesOnMetadata`](core/annotations/memo_annotations.md#notesonmetadata) |
 | Foundations: Core | [`ProducesEvidenceMetadata`](core/relationships/memo_relationships.md#producesevidencemetadata) |
 | Foundations: Core | [`RationaleForMetadata`](core/annotations/memo_annotations.md#rationaleformetadata) |
 | Foundations: Core | [`ScopedToMetadata`](core/relationships/memo_relationships.md#scopedtometadata) |
 | Foundations: Core | [`ValidatesMetadata`](core/relationships/memo_relationships.md#validatesmetadata) |
-| Foundations: Artifacts | [`ChangesMetadata`](artifacts/configuration_management/memo_configuration_management.md#changesmetadata) |
+| Foundations: Artifacts | [`ChangesMetadata`](artifacts/configuration_management/memo_configuration_management_assurance.md#changesmetadata) |
 | Foundations: Artifacts | [`ConformsToMetadata`](artifacts/standards/memo_artifacts_standards_traceability.md#conformstometadata) |
 | Foundations: Artifacts | [`TracesToDocumentMetadata`](artifacts/standards/memo_artifacts_standards_traceability.md#tracestodocumentmetadata) |
 | Extensions: Clinical | [`ClinicalChecksEndpointMetadata`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalchecksendpointmetadata) |
@@ -1364,9 +1369,6 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Extensions: Clinical | [`ClinicalLeadsToNeedMetadata`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalleadstoneedmetadata) |
 | Extensions: Clinical | [`ClinicalTargetsAnatomyMetadata`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltargetsanatomymetadata) |
 | Extensions: Clinical | [`ClinicalTreatsIndicationMetadata`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltreatsindicationmetadata) |
-| Extensions: Risk analysis | [`RiskAnalysisCorrespondsToHarmMetadata`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysiscorrespondstoharmmetadata) |
-| Extensions: Risk analysis | [`RiskAnalysisIntroducesRiskMetadata`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysisintroducesriskmetadata) |
-| Extensions: Risk analysis | [`RiskAnalysisMapsAdverseEventMetadata`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysismapsadverseeventmetadata) |
 
 ## SerialPort
 
@@ -1476,7 +1478,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Architecture: Operational | [`ClinicalUseCase`](architecture/operational/use_cases/memo_use_cases.md#clinicalusecase) |
+| Architecture: Operational | [`ClinicalUseCase`](architecture/operational/use_cases/memo_use_cases_clinical.md#clinicalusecase) |
 | Architecture: Operational | [`OperationalUseCase`](architecture/operational/use_cases/memo_use_cases.md#operationalusecase) |
 
 ## UseCases::UseCase
@@ -1517,13 +1519,13 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Foundations: Viewpoints | [`MemoView`](viewpoints/definitions/memo_viewpoint_definitions.md#memoview) |
+| Foundations: Viewpoints | [`MemoView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
 
 ## Views::ViewpointCheck
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Foundations: Viewpoints | [`MemoViewpoint`](viewpoints/definitions/memo_viewpoint_definitions.md#memoviewpoint) |
+| Foundations: Viewpoints | [`MemoViewpoint`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memoviewpoint) |
 
 ## ViewSelectionQuery
 
@@ -1543,7 +1545,7 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Architecture: Operational | [`ClinicalWorkflow`](architecture/operational/workflows/memo_workflows.md#clinicalworkflow) |
+| Architecture: Operational | [`ClinicalWorkflow`](architecture/operational/workflows/memo_workflows_clinical.md#clinicalworkflow) |
 | Architecture: Operational | [`OperationalWorkflow`](architecture/operational/workflows/memo_workflows.md#operationalworkflow) |
 | Assurance: Verification and validation | [`TestWorkflow`](assurance/verification_validation/memo_assurance.md#testworkflow) |
 

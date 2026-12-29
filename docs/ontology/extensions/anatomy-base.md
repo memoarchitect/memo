@@ -1,0 +1,40 @@
+# Anatomy base
+
+The root of all MEMO anatomy as a SysML v2 type: AnatomyEntity, with one feature for each kind of anatomical relation, from the Foundational Model of Anatomy (FMA). For [MEMO](https://memoarchitect.com/memo/) models.
+
+## What it holds
+
+One type, `AnatomyEntity`. Every anatomical type of the anatomy packages specializes it, and it has one feature for each kind of anatomical relation, such as `arterialSupplyFeatures`. A model or package that refers to anatomy in general needs only this package. The clinical package uses it for the target of a procedure.
+
+It declares no organ or tissue. Those are in the packages for each body system, such as [`extension-anatomy-digestive`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_digestive).
+
+## Install
+
+It comes with the MEMO ontology and with every anatomy package. To use it on its own:
+
+```bash
+npm install @memoarchitect/extension-anatomy-base
+# or
+sysand add memoarchitect/memo-extension-anatomy-base
+```
+
+## Example
+
+```sysml
+package base_example {
+    private import memo_extension_anatomy_vocabulary::*;
+
+    // An anatomical type of your own.
+    part def GraftSite :> AnatomyEntity;
+}
+```
+
+## What it depends on
+
+It depends on `core` only.
+
+## Attribution and license
+
+The anatomy is derived from the **Foundational Model of Anatomy (FMA)**, release 5.1.0, by the Structural Informatics Group, University of Washington (<http://purl.org/sig/ont/fma.owl>, <https://github.com/uw-sig/FMA>), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It was changed: the OWL classes, hierarchy and restrictions were converted to SysML v2, a selection of the relations was kept, and MEMO added a few classes, whose ids do not begin with `fma`.
+
+MEMO's own content is MIT.

@@ -15,15 +15,15 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::risk::views::risk_chain_view`. Declared packages: `memo_viewpoints_risk_views_risk_chain_view`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/viewpoints/risk/views/risk_chain_view/risk_chain_view.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/risk/src/viewpoints/risk/views/risk_chain_view/risk_chain_view.sysml)
 
 ??? info "Imports"
 
     | Visibility | Target |
     | --- | --- |
     | private | `ScalarValues::*` |
-    | private | `memo_viewpoints_definitions::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_viewpoints_definitions_risk::*` |
+    | private | `memo_core_enumerations_core::*` |
     | private | `memo_viewpoints_risk_risk_viewpoint::*` |
     | private | `memo_core_common::*` |
 
@@ -33,11 +33,12 @@ Public namespace: `memo::viewpoints::risk::views::risk_chain_view`. Declared pac
     package memo_viewpoints_risk_views_risk_chain_view {
         private import ScalarValues::*;
 
-        private import memo_viewpoints_definitions::*;
-        private import memo_core_enumerations::*;
+        private import memo_viewpoints_definitions_risk::*;
+        private import memo_core_enumerations_core::*;
         private import memo_viewpoints_risk_risk_viewpoint::*;
 
         private import memo_core_common::*;
+
         view riskChainView : MemoRiskView {
             expose memo_viewpoints_risk_views_risk_chain_view::*;
             attribute depth = 2;

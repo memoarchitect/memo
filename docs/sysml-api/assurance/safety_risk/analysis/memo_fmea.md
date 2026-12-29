@@ -72,10 +72,10 @@ part def FMEAWorksheet specializes AnalysisArtifact
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -140,17 +140,17 @@ item def FailureMode specializes RiskItem
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `failureModeKind` | attribute | [`FailureModeKind`](../../../core/enumerations/memo_enumerations.md#failuremodekind) | `1` | — | [`FailureMode`](memo_fmea.md#failuremode) |
+| `failureModeKind` | attribute | [`FailureModeKind`](../../../core/enumerations/memo_enumerations_risk.md#failuremodekind) | `1` | — | [`FailureMode`](memo_fmea.md#failuremode) |
 | `softwareFailureCategory` | attribute | [`SoftwareFailureCategoryKind`](memo_fmea.md#softwarefailurecategorykind) | `0..1` | — | [`FailureMode`](memo_fmea.md#failuremode) |
 | `faultCondition` | attribute | [`FaultConditionKind`](../memo_risk.md#faultconditionkind) | `0..1` | — | [`FailureMode`](memo_fmea.md#failuremode) |
 | `triggerContext` | attribute | `String` | `0..1` | — | [`FailureMode`](memo_fmea.md#failuremode) |
 | `effect` | attribute | `String` | `0..1` | — | [`FailureMode`](memo_fmea.md#failuremode) |
 | `severityRating` | attribute | `Integer` | `1` | — | [`FailureMode`](memo_fmea.md#failuremode) |
-| `probability` | attribute | [`ProbabilityKind`](../../../core/enumerations/memo_enumerations.md#probabilitykind) | `0..1` | — | [`FailureMode`](memo_fmea.md#failuremode) |
+| `probability` | attribute | [`ProbabilityKind`](../../../core/enumerations/memo_enumerations_risk.md#probabilitykind) | `0..1` | — | [`FailureMode`](memo_fmea.md#failuremode) |
 | `occurrenceRating` | attribute | `Integer` | `1` | — | [`FailureMode`](memo_fmea.md#failuremode) |
 | `detectionRating` | attribute | `Integer` | `1` | — | [`FailureMode`](memo_fmea.md#failuremode) |
 | `rpn` | attribute | `Integer` | `1` | — | [`FailureMode`](memo_fmea.md#failuremode) |
-| `criticality` | attribute | [`CriticalityKind`](../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`FailureMode`](memo_fmea.md#failuremode) |
+| `criticality` | attribute | [`CriticalityKind`](../../../core/enumerations/memo_enumerations_core.md#criticalitykind) | `1` | — | [`FailureMode`](memo_fmea.md#failuremode) |
 | `assessedForNewFailureModes` | attribute | `Boolean` | `0..1` | — | [`FailureMode`](memo_fmea.md#failuremode) |
 | `securityRelated` | attribute | `Boolean` | `0..1` | — | [`FailureMode`](memo_fmea.md#failuremode) |
 | `applicableVersions` | attribute | `String` | `0..*` | — | [`FailureMode`](memo_fmea.md#failuremode) |
@@ -188,11 +188,11 @@ item def FailureEffect specializes RiskItem
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `effectLevel` | attribute | [`FailureEffectLevelKind`](../../../core/enumerations/memo_enumerations.md#failureeffectlevelkind) | `1` | — | [`FailureEffect`](memo_fmea.md#failureeffect) |
+| `effectLevel` | attribute | [`FailureEffectLevelKind`](../../../core/enumerations/memo_enumerations_risk.md#failureeffectlevelkind) | `1` | — | [`FailureEffect`](memo_fmea.md#failureeffect) |
 | `effectOnPatient` | attribute | `String` | `1` | — | [`FailureEffect`](memo_fmea.md#failureeffect) |
 | `effectOnOperator` | attribute | `String` | `1` | — | [`FailureEffect`](memo_fmea.md#failureeffect) |
 | `effectOnSystem` | attribute | `String` | `1` | — | [`FailureEffect`](memo_fmea.md#failureeffect) |
-| `severity` | attribute | [`SeverityKind`](../../../core/enumerations/memo_enumerations.md#severitykind) | `1` | — | [`FailureEffect`](memo_fmea.md#failureeffect) |
+| `severity` | attribute | [`SeverityKind`](../../../core/enumerations/memo_enumerations_core.md#severitykind) | `1` | — | [`FailureEffect`](memo_fmea.md#failureeffect) |
 
 ### Inherited MEMO features
 
@@ -227,9 +227,9 @@ item def FailureCause specializes RiskItem
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `causeCategory` | attribute | [`FailureCauseCategoryKind`](../../../core/enumerations/memo_enumerations.md#failurecausecategorykind) | `1` | — | [`FailureCause`](memo_fmea.md#failurecause) |
+| `causeCategory` | attribute | [`FailureCauseCategoryKind`](../../../core/enumerations/memo_enumerations_risk.md#failurecausecategorykind) | `1` | — | [`FailureCause`](memo_fmea.md#failurecause) |
 | `causeDescription` | attribute | `String` | `1` | — | [`FailureCause`](memo_fmea.md#failurecause) |
-| `occurrenceRating` | attribute | [`ProbabilityKind`](../../../core/enumerations/memo_enumerations.md#probabilitykind) | `1` | — | [`FailureCause`](memo_fmea.md#failurecause) |
+| `occurrenceRating` | attribute | [`ProbabilityKind`](../../../core/enumerations/memo_enumerations_risk.md#probabilitykind) | `1` | — | [`FailureCause`](memo_fmea.md#failurecause) |
 | `preventionMethod` | attribute | `String` | `1` | — | [`FailureCause`](memo_fmea.md#failurecause) |
 
 ### Inherited MEMO features
@@ -265,9 +265,9 @@ part def DetectionMethod specializes MemoPart
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `methodKind` | attribute | [`DetectionMethodKind`](../../../core/enumerations/memo_enumerations.md#detectionmethodkind) | `1` | — | [`DetectionMethod`](memo_fmea.md#detectionmethod) |
+| `methodKind` | attribute | [`DetectionMethodKind`](../../../core/enumerations/memo_enumerations_risk.md#detectionmethodkind) | `1` | — | [`DetectionMethod`](memo_fmea.md#detectionmethod) |
 | `detectionPoint` | attribute | `String` | `1` | — | [`DetectionMethod`](memo_fmea.md#detectionmethod) |
-| `confidence` | attribute | [`DetectionKind`](../../../core/enumerations/memo_enumerations.md#detectionkind) | `1` | — | [`DetectionMethod`](memo_fmea.md#detectionmethod) |
+| `confidence` | attribute | [`DetectionKind`](../../../core/enumerations/memo_enumerations_risk.md#detectionkind) | `1` | — | [`DetectionMethod`](memo_fmea.md#detectionmethod) |
 
 ### Inherited MEMO features
 
@@ -276,10 +276,10 @@ part def DetectionMethod specializes MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -309,7 +309,7 @@ part def FMEAAction specializes VerifiableElement
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `actionKind` | attribute | [`FMEAActionKind`](../../../core/enumerations/memo_enumerations.md#fmeaactionkind) | `1` | — | [`FMEAAction`](memo_fmea.md#fmeaaction) |
+| `actionKind` | attribute | [`FMEAActionKind`](../../../core/enumerations/memo_enumerations_risk.md#fmeaactionkind) | `1` | — | [`FMEAAction`](memo_fmea.md#fmeaaction) |
 | `responsible` | attribute | `String` | `1` | — | [`FMEAAction`](memo_fmea.md#fmeaaction) |
 | `targetCompletionDate` | attribute | `String` | `1` | — | [`FMEAAction`](memo_fmea.md#fmeaaction) |
 | `revisedRpn` | attribute | `Integer` | `1` | — | [`FMEAAction`](memo_fmea.md#fmeaaction) |
@@ -321,10 +321,10 @@ part def FMEAAction specializes VerifiableElement
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -367,10 +367,10 @@ part def FaultTree specializes AnalysisArtifact
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -400,12 +400,12 @@ part def FaultTreeNode specializes MemoPart
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `eventKind` | attribute | [`FaultTreeEventKind`](../../../core/enumerations/memo_enumerations.md#faulttreeeventkind) | `1` | — | [`FaultTreeNode`](memo_fmea.md#faulttreenode) |
+| `eventKind` | attribute | [`FaultTreeEventKind`](../../../core/enumerations/memo_enumerations_risk.md#faulttreeeventkind) | `1` | — | [`FaultTreeNode`](memo_fmea.md#faulttreenode) |
 | `causeBranch` | attribute | `String` | `0..1` | — | [`FaultTreeNode`](memo_fmea.md#faulttreenode) |
 | `probability` | attribute | `Real` | `1` | — | [`FaultTreeNode`](memo_fmea.md#faulttreenode) |
 | `failureRate` | attribute | `Real` | `1` | — | [`FaultTreeNode`](memo_fmea.md#faulttreenode) |
 | `exposureTime` | attribute | `Real` | `1` | — | [`FaultTreeNode`](memo_fmea.md#faulttreenode) |
-| `gateKind` | attribute | [`FaultTreeGateKind`](../../../core/enumerations/memo_enumerations.md#faulttreegatekind) | `1` | — | [`FaultTreeNode`](memo_fmea.md#faulttreenode) |
+| `gateKind` | attribute | [`FaultTreeGateKind`](../../../core/enumerations/memo_enumerations_risk.md#faulttreegatekind) | `1` | — | [`FaultTreeNode`](memo_fmea.md#faulttreenode) |
 | `kValue` | attribute | `Integer` | `1` | — | [`FaultTreeNode`](memo_fmea.md#faulttreenode) |
 | `nValue` | attribute | `Integer` | `1` | — | [`FaultTreeNode`](memo_fmea.md#faulttreenode) |
 
@@ -416,10 +416,10 @@ part def FaultTreeNode specializes MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -499,10 +499,10 @@ part def HAZOPStudy specializes AnalysisArtifact
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -543,10 +543,10 @@ part def HAZOPNode specializes MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -576,13 +576,13 @@ item def HAZOPDeviation specializes RiskItem
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `guideWord` | attribute | [`HAZOPGuideWordKind`](../../../core/enumerations/memo_enumerations.md#hazopguidewordkind) | `1` | — | [`HAZOPDeviation`](memo_fmea.md#hazopdeviation) |
+| `guideWord` | attribute | [`HAZOPGuideWordKind`](../../../core/enumerations/memo_enumerations_risk.md#hazopguidewordkind) | `1` | — | [`HAZOPDeviation`](memo_fmea.md#hazopdeviation) |
 | `parameter` | attribute | `String` | `1` | — | [`HAZOPDeviation`](memo_fmea.md#hazopdeviation) |
 | `cause` | attribute | `String` | `1` | — | [`HAZOPDeviation`](memo_fmea.md#hazopdeviation) |
 | `consequence` | attribute | `String` | `1` | — | [`HAZOPDeviation`](memo_fmea.md#hazopdeviation) |
 | `existingSafeguard` | attribute | `String` | `1` | — | [`HAZOPDeviation`](memo_fmea.md#hazopdeviation) |
-| `severity` | attribute | [`SeverityKind`](../../../core/enumerations/memo_enumerations.md#severitykind) | `1` | — | [`HAZOPDeviation`](memo_fmea.md#hazopdeviation) |
-| `likelihood` | attribute | [`ProbabilityKind`](../../../core/enumerations/memo_enumerations.md#probabilitykind) | `1` | — | [`HAZOPDeviation`](memo_fmea.md#hazopdeviation) |
+| `severity` | attribute | [`SeverityKind`](../../../core/enumerations/memo_enumerations_core.md#severitykind) | `1` | — | [`HAZOPDeviation`](memo_fmea.md#hazopdeviation) |
+| `likelihood` | attribute | [`ProbabilityKind`](../../../core/enumerations/memo_enumerations_risk.md#probabilitykind) | `1` | — | [`HAZOPDeviation`](memo_fmea.md#hazopdeviation) |
 | `recommendation` | attribute | `String` | `1` | — | [`HAZOPDeviation`](memo_fmea.md#hazopdeviation) |
 
 ### Inherited MEMO features
@@ -1085,7 +1085,7 @@ metadata def <hasFailureMode> HasFailureModeMetadata :> SemanticMetadata
 
 Public namespace: `memo::assurance::safety_risk::analysis`. Declared packages: `memo_assurance_safety_risk_analysis`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/safety_risk/analysis/memo_fmea.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/risk/src/assurance/safety_risk/analysis/memo_fmea.sysml)
 
 ??? info "Imports"
 
@@ -1095,7 +1095,8 @@ Public namespace: `memo::assurance::safety_risk::analysis`. Declared packages: `
     | private | `ScalarValues::*` |
     | private | `memo_core_relationships::*` |
     | private | `memo_core_common::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_core_enumerations_core::*` |
+    | private | `memo_core_enumerations_risk::*` |
     | private | `memo_assurance_safety_risk::*` |
 
 ??? code "assurance/safety_risk/analysis/memo_fmea.sysml"
@@ -1107,8 +1108,10 @@ Public namespace: `memo::assurance::safety_risk::analysis`. Declared packages: `
         private import memo_core_relationships::*;   // MemoRelationship
 
         private import memo_core_common::*;
-        private import memo_core_enumerations::*;
+        private import memo_core_enumerations_core::*;
+        private import memo_core_enumerations_risk::*;
         private import memo_assurance_safety_risk::*;   // RiskItem
+
         part def FMEAWorksheet specializes AnalysisArtifact {
             @MemoIdentity { :>> label = "FMEA worksheet"; }
             attribute analysisScope : String;

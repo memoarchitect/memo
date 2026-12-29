@@ -43,10 +43,10 @@ part def ElementKindAlias specializes MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
@@ -58,7 +58,7 @@ part def ElementKindAlias specializes MemoPart
 
 Public namespace: `memo::core::methodology_scope`. Declared packages: `memo_core_methodology_scope`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/methodology_scope/methodology_scope.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/core/src/core/methodology_scope/methodology_scope.sysml)
 
 ??? info "Imports"
 

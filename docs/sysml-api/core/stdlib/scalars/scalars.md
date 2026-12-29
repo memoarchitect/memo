@@ -15,14 +15,13 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::core::stdlib::scalars`. Declared packages: `memo_core_stdlib_scalars`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/stdlib/scalars/scalars.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/core/src/core/stdlib/scalars/scalars.sysml)
 
 ??? info "Imports"
 
     | Visibility | Target |
     | --- | --- |
     | private | `ScalarValues::*` |
-    | public | `ScalarValues::*` |
 
 ??? code "core/stdlib/scalars/scalars.sysml"
 
@@ -30,8 +29,6 @@ Public namespace: `memo::core::stdlib::scalars`. Declared packages: `memo_core_s
     // Re-export-only wrapper. No new types.
     package memo_core_stdlib_scalars {
         private import ScalarValues::*;
-
-        public import ScalarValues::*;
     }
 
     ```

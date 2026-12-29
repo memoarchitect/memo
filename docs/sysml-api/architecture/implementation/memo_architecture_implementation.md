@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::architecture::implementation`. Declared packages: `memo_architecture_implementation`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/implementation/memo_architecture_implementation.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/implementation/src/architecture/implementation/memo_architecture_implementation.sysml)
 
 ??? info "Imports"
 

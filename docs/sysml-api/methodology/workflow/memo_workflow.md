@@ -37,15 +37,15 @@ action def MethodologyWorkflowStep :> MemoAction
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `stage` | attribute | [`WorkflowStageKind`](../../core/enumerations/memo_enumerations.md#workflowstagekind) | `1` | — | [`MethodologyWorkflowStep`](memo_workflow.md#methodologyworkflowstep) |
+| `stage` | attribute | [`WorkflowStageKind`](../../core/enumerations/memo_enumerations_core.md#workflowstagekind) | `1` | — | [`MethodologyWorkflowStep`](memo_workflow.md#methodologyworkflowstep) |
 | `objectiveDescription` | attribute | `String` | `1` | — | [`MethodologyWorkflowStep`](memo_workflow.md#methodologyworkflowstep) |
 | `entryCriteria` | attribute | `String` | `1` | — | [`MethodologyWorkflowStep`](memo_workflow.md#methodologyworkflowstep) |
 | `exitCriteria` | attribute | `String` | `1` | — | [`MethodologyWorkflowStep`](memo_workflow.md#methodologyworkflowstep) |
-| `level` | attribute | [`MethodLevelKind`](../../core/enumerations/memo_enumerations.md#methodlevelkind) | `0..1` | — | [`MethodologyWorkflowStep`](memo_workflow.md#methodologyworkflowstep) |
+| `level` | attribute | [`MethodLevelKind`](../../core/enumerations/memo_enumerations_core.md#methodlevelkind) | `0..1` | — | [`MethodologyWorkflowStep`](memo_workflow.md#methodologyworkflowstep) |
 | `role` | ref | [`MemoStakeholder`](../../viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#memostakeholder) | `0..1` | — | [`MethodologyWorkflowStep`](memo_workflow.md#methodologyworkflowstep) |
 | `inputKinds` | attribute | `String` | `0..*` | — | [`MethodologyWorkflowStep`](memo_workflow.md#methodologyworkflowstep) |
 | `outputKinds` | attribute | `String` | `0..*` | — | [`MethodologyWorkflowStep`](memo_workflow.md#methodologyworkflowstep) |
-| `guideViewpoint` | ref | [`MemoViewpoint`](../../viewpoints/definitions/memo_viewpoint_definitions.md#memoviewpoint) | `0..1` | — | [`MethodologyWorkflowStep`](memo_workflow.md#methodologyworkflowstep) |
+| `guideViewpoint` | ref | [`MemoViewpoint`](../../viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memoviewpoint) | `0..1` | — | [`MethodologyWorkflowStep`](memo_workflow.md#methodologyworkflowstep) |
 
 ### Inherited MEMO features
 
@@ -118,7 +118,7 @@ part def MethodWorkTask :> MemoPart
 | `taskRelationshipKind` | attribute | `String` | `0..1` | — | [`MethodWorkTask`](memo_workflow.md#methodworktask) |
 | `objectiveDescription` | attribute | `String` | `1` | — | [`MethodWorkTask`](memo_workflow.md#methodworktask) |
 | `reviewDescription` | attribute | `String` | `1` | — | [`MethodWorkTask`](memo_workflow.md#methodworktask) |
-| `taskViewpoint` | ref | [`MemoViewpoint`](../../viewpoints/definitions/memo_viewpoint_definitions.md#memoviewpoint) | `0..1` | — | [`MethodWorkTask`](memo_workflow.md#methodworktask) |
+| `taskViewpoint` | ref | [`MemoViewpoint`](../../viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memoviewpoint) | `0..1` | — | [`MethodWorkTask`](memo_workflow.md#methodworktask) |
 
 ### Inherited MEMO features
 
@@ -127,10 +127,10 @@ part def MethodWorkTask :> MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -162,9 +162,9 @@ part def MethodLayer :> MemoPart
 | --- | --- | --- | --- | --- | --- |
 | `workbench` | attribute | `String` | `0..1` | — | [`MethodLayer`](memo_workflow.md#methodlayer) |
 | `workTasks` | ref | [`MethodWorkTask`](memo_workflow.md#methodworktask) | `0..*` | — | [`MethodLayer`](memo_workflow.md#methodlayer) |
-| `axis` | attribute | [`MethodAxisKind`](../../core/enumerations/memo_enumerations.md#methodaxiskind) | `1` | — | [`MethodLayer`](memo_workflow.md#methodlayer) |
-| `stages` | attribute | [`WorkflowStageKind`](../../core/enumerations/memo_enumerations.md#workflowstagekind) | `1..*` | — | [`MethodLayer`](memo_workflow.md#methodlayer) |
-| `layerViewpoints` | ref | [`MemoViewpoint`](../../viewpoints/definitions/memo_viewpoint_definitions.md#memoviewpoint) | `0..*` | — | [`MethodLayer`](memo_workflow.md#methodlayer) |
+| `axis` | attribute | [`MethodAxisKind`](../../core/enumerations/memo_enumerations_core.md#methodaxiskind) | `1` | — | [`MethodLayer`](memo_workflow.md#methodlayer) |
+| `stages` | attribute | [`WorkflowStageKind`](../../core/enumerations/memo_enumerations_core.md#workflowstagekind) | `1..*` | — | [`MethodLayer`](memo_workflow.md#methodlayer) |
+| `layerViewpoints` | ref | [`MemoViewpoint`](../../viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memoviewpoint) | `0..*` | — | [`MethodLayer`](memo_workflow.md#methodlayer) |
 | `elementKinds` | attribute | `String` | `0..*` | — | [`MethodLayer`](memo_workflow.md#methodlayer) |
 | `treeKinds` | attribute | `String` | `0..*` | — | [`MethodLayer`](memo_workflow.md#methodlayer) |
 | `placedBy` | attribute | `String` | `0..*` | — | [`MethodLayer`](memo_workflow.md#methodlayer) |
@@ -179,10 +179,10 @@ part def MethodLayer :> MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |

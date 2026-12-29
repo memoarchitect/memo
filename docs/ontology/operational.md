@@ -208,7 +208,7 @@ The [operational walkthrough](../tutorials/architecture/operational/index.md) sh
 | Element | What it is | Declaration |
 | --- | --- | --- |
 | [`UseCase`](#usecase) | The abstract base for what a user or other participant wants to achieve. | [API](../sysml-api/architecture/operational/use_cases/memo_use_cases.md#usecase) |
-| [`ClinicalUseCase`](#clinicalusecase) | A use case of the care team, described without choosing a device. | [API](../sysml-api/architecture/operational/use_cases/memo_use_cases.md#clinicalusecase) |
+| [`ClinicalUseCase`](#clinicalusecase) | A use case of the care team, described without choosing a device. | [API](../sysml-api/architecture/operational/use_cases/memo_use_cases_clinical.md#clinicalusecase) |
 | [`OperationalUseCase`](#operationalusecase) | A use case carried out with a particular system, such as taking a reading with a monitor. | [API](../sysml-api/architecture/operational/use_cases/memo_use_cases.md#operationalusecase) |
 
 ### Workflows and scenarios
@@ -216,10 +216,10 @@ The [operational walkthrough](../tutorials/architecture/operational/index.md) sh
 | Element | What it is | Declaration |
 | --- | --- | --- |
 | [`Workflow`](#workflow) | The abstract base for clinical and operational workflows, grouping their setting, resources and scenarios. | [API](../sysml-api/architecture/operational/workflows/memo_workflows.md#workflow) |
-| [`ClinicalWorkflow`](#clinicalworkflow) | Clinical work described without selecting a device or assigning product-specific estimates. | [API](../sysml-api/architecture/operational/workflows/memo_workflows.md#clinicalworkflow) |
+| [`ClinicalWorkflow`](#clinicalworkflow) | Clinical work described without selecting a device or assigning product-specific estimates. | [API](../sysml-api/architecture/operational/workflows/memo_workflows_clinical.md#clinicalworkflow) |
 | [`OperationalWorkflow`](#operationalworkflow) | How work is done using a selected system, including its resources, duration and success estimates. | [API](../sysml-api/architecture/operational/workflows/memo_workflows.md#operationalworkflow) |
 | [`Scenario`](#scenario-base) | The abstract base for one path through a workflow, with its ordered steps. | [API](../sysml-api/architecture/operational/scenarios/memo_scenarios.md#scenario) |
-| [`ClinicalScenario`](#clinicalscenario) | One path through a clinical workflow, made of clinical steps. | [API](../sysml-api/architecture/operational/scenarios/memo_scenarios.md#clinicalscenario) |
+| [`ClinicalScenario`](#clinicalscenario) | One path through a clinical workflow, made of clinical steps. | [API](../sysml-api/architecture/operational/scenarios/memo_scenarios_clinical.md#clinicalscenario) |
 | [`OperativeScenario`](#operativescenario) | One path through an operational workflow, made of operative actions. | [API](../sysml-api/architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
 
 ### Steps, resources and assessments
@@ -227,7 +227,7 @@ The [operational walkthrough](../tutorials/architecture/operational/index.md) sh
 | Element | What it is | Declaration |
 | --- | --- | --- |
 | [`ScenarioStep`](#scenariostep) | The abstract base for a step of a scenario. | [API](../sysml-api/architecture/operational/activities/memo_activities.md#scenariostep) |
-| [`ClinicalStep`](#clinicalstep) | A step of a clinical scenario, the same whatever system is used. | [API](../sysml-api/architecture/operational/activities/memo_activities.md#clinicalstep) |
+| [`ClinicalStep`](#clinicalstep) | A step of a clinical scenario, the same whatever system is used. | [API](../sysml-api/architecture/operational/activities/memo_activities_clinical.md#clinicalstep) |
 | [`OperativeAction`](#operativeaction) | A step of an operative scenario, done with a system, such as attaching a probe. | [API](../sysml-api/architecture/operational/activities/memo_activities.md#operativeaction) |
 | [`WorkflowResource`](#workflowresource) | Equipment, materials, information or space used by a workflow's actions. | [API](../sysml-api/architecture/operational/workflows/memo_workflows.md#workflowresource) |
 | [`TaskDifficultyAssessment`](#taskdifficultyassessment) | An assessment of how hard a task is for particular users in a stated environment. | [API](../sysml-api/architecture/operational/activities/memo_activities.md#taskdifficultyassessment) |

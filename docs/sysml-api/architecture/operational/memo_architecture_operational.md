@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::architecture::operational`. Declared packages: `memo_architecture_operational`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/operational/memo_architecture_operational.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/operational/src/architecture/operational/memo_architecture_operational.sysml)
 
 ??? info "Imports"
 

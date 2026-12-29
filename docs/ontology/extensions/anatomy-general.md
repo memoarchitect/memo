@@ -1,10 +1,10 @@
 # Shared anatomy types
 
-The package `@memoarchitect/extension-anatomy-general` declares the types every anatomy package is built on: organ, tissue, cell and cell parts, points, lines and planes, embryonic structures, and the vocabulary of anatomical relations. It is one of the packages of the [Anatomy extension](anatomy.md).
+The package `@memoarchitect/extension-anatomy-general` declares the types every anatomy package is built on: organ, tissue, cell and cell parts, points, lines and planes and embryonic structures. It is one of the packages of the [Anatomy extension](anatomy.md).
 
 ## What it holds
 
-The types that belong to no single organ system: general kinds of structure (organ, organ part, nerve, tendon), tissues, cells and cell parts, anatomical points, lines and planes, and structures of the embryo. It also holds `AnatomyEntity`, the root every anatomical type specializes, with one feature for each kind of anatomical relation. It declares 3,594 structures.
+The types that belong to no single organ system: general kinds of structure (organ, organ part, nerve, tendon), tissues, cells and cell parts, anatomical points, lines and planes, and structures of the embryo. It declares 3,594 structures.
 
 You rarely import this package yourself, because every other anatomy package brings it in. Import it to define anatomical types of your own, or to name a cell or tissue.
 
@@ -57,6 +57,6 @@ These are the ones most often used. Each one also has its parts, down to the sma
 
 ## What it depends on
 
-It depends on the MEMO ontology only.
+It depends on `extension-anatomy-base` only, which holds `AnatomyEntity`.
 
 The anatomy is derived from the Foundational Model of Anatomy (FMA) 5.1.0, University of Washington Structural Informatics Group, under CC BY 4.0. See the [attribution notice](https://github.com/memoarchitect/memo/blob/main/extensions/anatomy_general/NOTICE.md).

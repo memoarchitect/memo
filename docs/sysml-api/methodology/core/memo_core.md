@@ -49,10 +49,10 @@ part def MethodologyLibrary :> MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -87,8 +87,8 @@ part def RulePolicy :> MemoPart
 | `targetCategory` | attribute | `String` | `0..1` | — | [`RulePolicy`](memo_core.md#rulepolicy) |
 | `targetLayer` | attribute | `String` | `0..1` | — | [`RulePolicy`](memo_core.md#rulepolicy) |
 | `replacementRule` | ref | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) | `0..1` | — | [`RulePolicy`](memo_core.md#rulepolicy) |
-| `disposition` | attribute | [`RuleDispositionKind`](../../core/enumerations/memo_enumerations.md#ruledispositionkind) | `1` | — | [`RulePolicy`](memo_core.md#rulepolicy) |
-| `severityOverride` | attribute | [`RuleSeverityKind`](../../core/enumerations/memo_enumerations.md#ruleseveritykind) | `0..1` | — | [`RulePolicy`](memo_core.md#rulepolicy) |
+| `disposition` | attribute | [`RuleDispositionKind`](../../core/enumerations/memo_enumerations_core.md#ruledispositionkind) | `1` | — | [`RulePolicy`](memo_core.md#rulepolicy) |
+| `severityOverride` | attribute | [`RuleSeverityKind`](../../core/enumerations/memo_enumerations_core.md#ruleseveritykind) | `0..1` | — | [`RulePolicy`](memo_core.md#rulepolicy) |
 | `rationaleText` | attribute | `String` | `1` | — | [`RulePolicy`](memo_core.md#rulepolicy) |
 | `authority` | attribute | `String` | `1` | — | [`RulePolicy`](memo_core.md#rulepolicy) |
 | `approvalReference` | attribute | `String` | `0..1` | — | [`RulePolicy`](memo_core.md#rulepolicy) |
@@ -102,10 +102,10 @@ part def RulePolicy :> MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -138,10 +138,10 @@ part def MethodologyDefinition :> MemoPart
 | `version` | attribute | `String` | `1` | — | [`MethodologyDefinition`](memo_core.md#methodologydefinition) |
 | `domain` | attribute | `String` | `1` | — | [`MethodologyDefinition`](memo_core.md#methodologydefinition) |
 | `baseMethodology` | ref | [`MethodologyDefinition`](memo_core.md#methodologydefinition) | `0..1` | — | [`MethodologyDefinition`](memo_core.md#methodologydefinition) |
-| `scopeMode` | attribute | [`ScopeModeKind`](../../core/enumerations/memo_enumerations.md#scopemodekind) | `1` | — | [`MethodologyDefinition`](memo_core.md#methodologydefinition) |
+| `scopeMode` | attribute | [`ScopeModeKind`](../../core/enumerations/memo_enumerations_core.md#scopemodekind) | `1` | — | [`MethodologyDefinition`](memo_core.md#methodologydefinition) |
 | `includedStandard` | ref | [`RegulatoryStandard`](../../artifacts/standards/memo_artifacts_standards_traceability.md#regulatorystandard) | `0..*` | — | [`MethodologyDefinition`](memo_core.md#methodologydefinition) |
-| `includedArtifactKind` | attribute | [`ArtifactKind`](../../core/enumerations/memo_enumerations.md#artifactkind) | `0..*` | — | [`MethodologyDefinition`](memo_core.md#methodologydefinition) |
-| `includedViewpoint` | ref | [`MemoViewpoint`](../../viewpoints/definitions/memo_viewpoint_definitions.md#memoviewpoint) | `0..*` | — | [`MethodologyDefinition`](memo_core.md#methodologydefinition) |
+| `includedArtifactKind` | attribute | [`ArtifactKind`](../../core/enumerations/memo_enumerations_core.md#artifactkind) | `0..*` | — | [`MethodologyDefinition`](memo_core.md#methodologydefinition) |
+| `includedViewpoint` | ref | [`MemoViewpoint`](../../viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memoviewpoint) | `0..*` | — | [`MethodologyDefinition`](memo_core.md#methodologydefinition) |
 | `rulePolicy` | part | [`RulePolicy`](memo_core.md#rulepolicy) | `0..*` | — | [`MethodologyDefinition`](memo_core.md#methodologydefinition) |
 
 ### Inherited MEMO features
@@ -151,10 +151,10 @@ part def MethodologyDefinition :> MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -185,7 +185,7 @@ part def RoleView :> MemoPart
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `forStakeholder` | ref | [`MemoStakeholder`](../../viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#memostakeholder) | `1` | — | [`RoleView`](memo_core.md#roleview) |
-| `shownViewpoint` | ref | [`MemoViewpoint`](../../viewpoints/definitions/memo_viewpoint_definitions.md#memoviewpoint) | `0..*` | — | [`RoleView`](memo_core.md#roleview) |
+| `shownViewpoint` | ref | [`MemoViewpoint`](../../viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memoviewpoint) | `0..*` | — | [`RoleView`](memo_core.md#roleview) |
 
 ### Inherited MEMO features
 
@@ -194,10 +194,10 @@ part def RoleView :> MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -236,10 +236,10 @@ part def ResolvedMethodology :> MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -271,7 +271,7 @@ part def ModelMethodBinding :> MemoPart
 | --- | --- | --- | --- | --- | --- |
 | `modelName` | attribute | `String` | `1` | — | [`ModelMethodBinding`](memo_core.md#modelmethodbinding) |
 | `selectedMethodology` | ref | [`MethodologyDefinition`](memo_core.md#methodologydefinition) | `1` | — | [`ModelMethodBinding`](memo_core.md#modelmethodbinding) |
-| `scopeMode` | attribute | [`ScopeModeKind`](../../core/enumerations/memo_enumerations.md#scopemodekind) | `1` | — | [`ModelMethodBinding`](memo_core.md#modelmethodbinding) |
+| `scopeMode` | attribute | [`ScopeModeKind`](../../core/enumerations/memo_enumerations_core.md#scopemodekind) | `1` | — | [`ModelMethodBinding`](memo_core.md#modelmethodbinding) |
 | `rulePolicy` | part | [`RulePolicy`](memo_core.md#rulepolicy) | `0..*` | — | [`ModelMethodBinding`](memo_core.md#modelmethodbinding) |
 
 ### Inherited MEMO features
@@ -281,10 +281,10 @@ part def ModelMethodBinding :> MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -319,7 +319,7 @@ part def DhfDocumentBinding :> MemoPart
 | `templateId` | attribute | `String` | `1` | — | [`DhfDocumentBinding`](memo_core.md#dhfdocumentbinding) |
 | `viewKind` | attribute | `String` | `1` | — | [`DhfDocumentBinding`](memo_core.md#dhfdocumentbinding) |
 | `regulatoryReference` | attribute | `String` | `1` | — | [`DhfDocumentBinding`](memo_core.md#dhfdocumentbinding) |
-| `lifecycleStage` | attribute | [`WorkflowStageKind`](../../core/enumerations/memo_enumerations.md#workflowstagekind) | `1` | — | [`DhfDocumentBinding`](memo_core.md#dhfdocumentbinding) |
+| `lifecycleStage` | attribute | [`WorkflowStageKind`](../../core/enumerations/memo_enumerations_core.md#workflowstagekind) | `1` | — | [`DhfDocumentBinding`](memo_core.md#dhfdocumentbinding) |
 | `required` | attribute | `Boolean` | `1` | — | [`DhfDocumentBinding`](memo_core.md#dhfdocumentbinding) |
 
 ### Inherited MEMO features
@@ -329,10 +329,10 @@ part def DhfDocumentBinding :> MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -375,10 +375,10 @@ part def Archetype :> MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |

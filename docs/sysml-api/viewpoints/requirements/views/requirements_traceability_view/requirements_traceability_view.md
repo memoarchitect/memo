@@ -15,15 +15,15 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::requirements::views::requirements_traceability_view`. Declared packages: `memo_viewpoints_requirements_views_requirements_traceability_view`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/viewpoints/requirements/views/requirements_traceability_view/requirements_traceability_view.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/requirements/src/viewpoints/requirements/views/requirements_traceability_view/requirements_traceability_view.sysml)
 
 ??? info "Imports"
 
     | Visibility | Target |
     | --- | --- |
     | private | `ScalarValues::*` |
-    | private | `memo_viewpoints_definitions::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_viewpoints_definitions_requirements::*` |
+    | private | `memo_core_enumerations_core::*` |
     | private | `memo_viewpoints_requirements_requirements_viewpoint::*` |
     | private | `memo_core_common::*` |
 
@@ -33,11 +33,12 @@ Public namespace: `memo::viewpoints::requirements::views::requirements_traceabil
     package memo_viewpoints_requirements_views_requirements_traceability_view {
         private import ScalarValues::*;
 
-        private import memo_viewpoints_definitions::*;
-        private import memo_core_enumerations::*;
+        private import memo_viewpoints_definitions_requirements::*;
+        private import memo_core_enumerations_core::*;
         private import memo_viewpoints_requirements_requirements_viewpoint::*;
 
         private import memo_core_common::*;
+
         view requirementsTraceabilityView : MemoRequirementsTraceView {
             expose memo_viewpoints_requirements_views_requirements_traceability_view::*;
             attribute depth = 2;

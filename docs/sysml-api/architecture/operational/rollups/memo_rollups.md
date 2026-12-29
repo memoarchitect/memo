@@ -332,7 +332,7 @@ calc def HighestDemand
 
 Public namespace: `memo::architecture::operational::rollups`. Declared packages: `memo_architecture_operational_rollups`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/operational/rollups/memo_rollups.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/operational/src/architecture/operational/rollups/memo_rollups.sysml)
 
 ??? info "Imports"
 

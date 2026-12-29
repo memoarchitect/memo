@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::core::stdlib::collections`. Declared packages: `memo_core_stdlib_collections`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/stdlib/collections/collections.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/core/src/core/stdlib/collections/collections.sysml)
 
 ??? info "Imports"
 

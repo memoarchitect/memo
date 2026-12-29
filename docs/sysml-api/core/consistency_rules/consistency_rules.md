@@ -67,11 +67,11 @@ part def ConsistencyRule specializes MemoPart
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `appliesTo` | attribute | `String` | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
-| `predicate` | attribute | [`RulePredicateKind`](../enumerations/memo_enumerations.md#rulepredicatekind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
-| `strength` | attribute | [`RuleStrengthKind`](../enumerations/memo_enumerations.md#rulestrengthkind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
-| `severity` | attribute | [`RuleSeverityKind`](../enumerations/memo_enumerations.md#ruleseveritykind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
+| `predicate` | attribute | [`RulePredicateKind`](../enumerations/memo_enumerations_core.md#rulepredicatekind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
+| `strength` | attribute | [`RuleStrengthKind`](../enumerations/memo_enumerations_core.md#rulestrengthkind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
+| `severity` | attribute | [`RuleSeverityKind`](../enumerations/memo_enumerations_core.md#ruleseveritykind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
 | `rationaleText` | attribute | `String` | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
-| `category` | attribute | [`RuleCategoryKind`](../enumerations/memo_enumerations.md#rulecategorykind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
+| `category` | attribute | [`RuleCategoryKind`](../enumerations/memo_enumerations_core.md#rulecategorykind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
 
 ### Inherited MEMO features
 
@@ -80,10 +80,10 @@ part def ConsistencyRule specializes MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
@@ -126,20 +126,20 @@ part def RelationshipConsistencyRule specializes ConsistencyRule
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `appliesTo` | attribute | `String` | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
-    | `predicate` | attribute | [`RulePredicateKind`](../enumerations/memo_enumerations.md#rulepredicatekind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
-    | `strength` | attribute | [`RuleStrengthKind`](../enumerations/memo_enumerations.md#rulestrengthkind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
-    | `severity` | attribute | [`RuleSeverityKind`](../enumerations/memo_enumerations.md#ruleseveritykind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
+    | `predicate` | attribute | [`RulePredicateKind`](../enumerations/memo_enumerations_core.md#rulepredicatekind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
+    | `strength` | attribute | [`RuleStrengthKind`](../enumerations/memo_enumerations_core.md#rulestrengthkind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
+    | `severity` | attribute | [`RuleSeverityKind`](../enumerations/memo_enumerations_core.md#ruleseveritykind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
     | `rationaleText` | attribute | `String` | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
-    | `category` | attribute | [`RuleCategoryKind`](../enumerations/memo_enumerations.md#rulecategorykind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
+    | `category` | attribute | [`RuleCategoryKind`](../enumerations/memo_enumerations_core.md#rulecategorykind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
 
 
 
@@ -174,20 +174,20 @@ part def AttributeConsistencyRule specializes ConsistencyRule
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `appliesTo` | attribute | `String` | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
-    | `predicate` | attribute | [`RulePredicateKind`](../enumerations/memo_enumerations.md#rulepredicatekind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
-    | `strength` | attribute | [`RuleStrengthKind`](../enumerations/memo_enumerations.md#rulestrengthkind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
-    | `severity` | attribute | [`RuleSeverityKind`](../enumerations/memo_enumerations.md#ruleseveritykind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
+    | `predicate` | attribute | [`RulePredicateKind`](../enumerations/memo_enumerations_core.md#rulepredicatekind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
+    | `strength` | attribute | [`RuleStrengthKind`](../enumerations/memo_enumerations_core.md#rulestrengthkind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
+    | `severity` | attribute | [`RuleSeverityKind`](../enumerations/memo_enumerations_core.md#ruleseveritykind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
     | `rationaleText` | attribute | `String` | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
-    | `category` | attribute | [`RuleCategoryKind`](../enumerations/memo_enumerations.md#rulecategorykind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
+    | `category` | attribute | [`RuleCategoryKind`](../enumerations/memo_enumerations_core.md#rulecategorykind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
 
 
 
@@ -224,20 +224,20 @@ part def ConditionalConsistencyRule specializes RelationshipConsistencyRule
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `appliesTo` | attribute | `String` | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
-    | `predicate` | attribute | [`RulePredicateKind`](../enumerations/memo_enumerations.md#rulepredicatekind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
-    | `strength` | attribute | [`RuleStrengthKind`](../enumerations/memo_enumerations.md#rulestrengthkind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
-    | `severity` | attribute | [`RuleSeverityKind`](../enumerations/memo_enumerations.md#ruleseveritykind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
+    | `predicate` | attribute | [`RulePredicateKind`](../enumerations/memo_enumerations_core.md#rulepredicatekind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
+    | `strength` | attribute | [`RuleStrengthKind`](../enumerations/memo_enumerations_core.md#rulestrengthkind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
+    | `severity` | attribute | [`RuleSeverityKind`](../enumerations/memo_enumerations_core.md#ruleseveritykind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
     | `rationaleText` | attribute | `String` | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
-    | `category` | attribute | [`RuleCategoryKind`](../enumerations/memo_enumerations.md#rulecategorykind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
+    | `category` | attribute | [`RuleCategoryKind`](../enumerations/memo_enumerations_core.md#rulecategorykind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
     | `relationshipType` | attribute | `String` | `1` | — | [`RelationshipConsistencyRule`](consistency_rules.md#relationshipconsistencyrule) |
     | `minCount` | attribute | `String` | `1` | — | [`RelationshipConsistencyRule`](consistency_rules.md#relationshipconsistencyrule) |
     | `maxCount` | attribute | `String` | `1` | — | [`RelationshipConsistencyRule`](consistency_rules.md#relationshipconsistencyrule) |
@@ -279,20 +279,20 @@ part def CoverageConsistencyRule specializes ConsistencyRule
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
     | `appliesTo` | attribute | `String` | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
-    | `predicate` | attribute | [`RulePredicateKind`](../enumerations/memo_enumerations.md#rulepredicatekind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
-    | `strength` | attribute | [`RuleStrengthKind`](../enumerations/memo_enumerations.md#rulestrengthkind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
-    | `severity` | attribute | [`RuleSeverityKind`](../enumerations/memo_enumerations.md#ruleseveritykind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
+    | `predicate` | attribute | [`RulePredicateKind`](../enumerations/memo_enumerations_core.md#rulepredicatekind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
+    | `strength` | attribute | [`RuleStrengthKind`](../enumerations/memo_enumerations_core.md#rulestrengthkind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
+    | `severity` | attribute | [`RuleSeverityKind`](../enumerations/memo_enumerations_core.md#ruleseveritykind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
     | `rationaleText` | attribute | `String` | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
-    | `category` | attribute | [`RuleCategoryKind`](../enumerations/memo_enumerations.md#rulecategorykind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
+    | `category` | attribute | [`RuleCategoryKind`](../enumerations/memo_enumerations_core.md#rulecategorykind) | `1` | — | [`ConsistencyRule`](consistency_rules.md#consistencyrule) |
 
 
 
@@ -300,7 +300,7 @@ part def CoverageConsistencyRule specializes ConsistencyRule
 
 Public namespace: `memo::core::consistency_rules`. Declared packages: `memo_core_consistency_rules`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/consistency_rules/consistency_rules.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/core/src/core/consistency_rules/consistency_rules.sysml)
 
 ??? info "Imports"
 
@@ -308,7 +308,7 @@ Public namespace: `memo::core::consistency_rules`. Declared packages: `memo_core
     | --- | --- |
     | private | `ScalarValues::*` |
     | private | `memo_core_common::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_core_enumerations_core::*` |
 
 ??? code "core/consistency_rules/consistency_rules.sysml"
 
@@ -319,7 +319,7 @@ Public namespace: `memo::core::consistency_rules`. Declared packages: `memo_core
         private import ScalarValues::*;
 
         private import memo_core_common::*;
-        private import memo_core_enumerations::*;
+        private import memo_core_enumerations_core::*;
 
         // Common supertype of every executable MEMO rule. It carries no members of
         // its own: a rule's metadata is declared on the rule, and a shared member

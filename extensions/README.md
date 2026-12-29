@@ -7,8 +7,8 @@ Examples *use* extensions; `examples/gastric-bypass-variants` demonstrates
 `clinical` and `anatomy`.
 
 *(Container deployment and cloud services are part of the core ontology under
-`src/architecture/`, and publish/subscribe messaging and ROS 2 live in opt-in
-packages under `src/middleware/`.)*
+`packages/implementation/`, and publish/subscribe messaging and ROS 2 live in opt-in
+SysML packages of `packages/realization/`.)*
 
 MEMO defines no extension metaclass and no extension methodology. An extension
 is plain SysML packages:
@@ -30,10 +30,11 @@ another extension imports it, and nothing else identifies an extension.
 ## Each extension is its own package
 
 An extension is built, versioned and depended on by itself, on npm (`@memoarchitect/extension-<name>`) and on
-Sysand (`memoarchitect/memo-extension-<name>`). Its `package.json` lists what it uses: the base ontology and every
-other extension its source imports. It does not depend on a methodology, unless its source imports one. The Sysand
+Sysand (`memoarchitect/memo-extension-<name>`). Its `package.json` lists what it uses: the ontology, or only the packages of
+the ontology it builds on, and every other extension its source imports. It does not depend on a methodology, unless its source imports one. The Sysand
 archive is built from the same list, and the build resolves each archive with only what it lists, so a missing
-dependency fails there. `clinical` therefore lists `@memoarchitect/extension-anatomy`.
+dependency fails there. `clinical` therefore lists `@memoarchitect/operational` and
+`@memoarchitect/extension-anatomy-base`, and `memo::*` brings `clinical` in.
 
 ## One import brings an extension in
 
@@ -133,10 +134,11 @@ Enumeration literals are not definitions and are not prefixed —
 | `template/` | `Template` | The skeleton to copy. |
 | `clinical/` | `Clinical` | Clinical-procedure data on the base operational workflow. |
 | `anatomy/` | `Anatomy` | Brings in every class of the Foundational Model of Anatomy (`memo_extension_anatomy_fma`) from the packages below, and declares none itself. The classes keep their FMA names. |
-| `anatomy_general/`, `anatomy_cardiovascular/`, `anatomy_nervous/`, `anatomy_musculoskeletal/`, `anatomy_integumentary/`, `anatomy_endocrine/`, `anatomy_digestive/`, `anatomy_respiratory/`, `anatomy_urinary/`, `anatomy_reproductive/`, `anatomy_body_regions/` | `Anatomy` | The FMA classes of an organ system or of the body regions, and in `anatomy_general/` the types and the vocabulary they share. Their classes and facades are generated. |
-| `risk_analysis/` | `RiskAnalysis` | Essential performance, clinical adverse events, clinical study hazards, and risks a control introduces. |
+| `anatomy_base/` | `Anatomy` | `AnatomyEntity`, the root every anatomical type specializes, with the vocabulary of relations. Part of the ontology. |
+| `anatomy_general/`, `anatomy_cardiovascular/`, `anatomy_nervous/`, `anatomy_musculoskeletal/`, `anatomy_integumentary/`, `anatomy_endocrine/`, `anatomy_digestive/`, `anatomy_respiratory/`, `anatomy_urinary/`, `anatomy_reproductive/`, `anatomy_body_regions/` | `Anatomy` | The FMA classes of an organ system or of the body regions, and in `anatomy_general/` the types they share. Their classes and facades are generated. |
+| `risk_analysis/` | `RiskAnalysis` | Deprecated: what it added is in `packages/risk/`. |
 
 AADL runtime categories (`SoftwareProcess`, `SoftwareThread`, `SoftwareSubprogram`,
 `ProcessingNode`, `MemoryDevice`, `RuntimeEnvironment`, `NetworkMedium`, and
-software ports) are built directly into core MEMO via the external
-`externals/sysmlv2-aadl` library rather than shipped as a separate extension.
+software ports) are built directly into MEMO via the external library
+`packages/logical/externals/sysmlv2-aadl` rather than shipped as a separate extension.

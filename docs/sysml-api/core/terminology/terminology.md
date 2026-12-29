@@ -109,7 +109,7 @@ attribute def ExternalReference
 
 Public namespace: `memo::core::terminology`. Declared packages: `memo_core_terminology`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/terminology/terminology.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/core/src/core/terminology/terminology.sysml)
 
 ??? info "Imports"
 

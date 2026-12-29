@@ -15,15 +15,15 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::logical::views::logical_architecture_view`. Declared packages: `memo_viewpoints_logical_views_logical_architecture_view`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/viewpoints/logical/views/logical_architecture_view/logical_architecture_view.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/logical/src/viewpoints/logical/views/logical_architecture_view/logical_architecture_view.sysml)
 
 ??? info "Imports"
 
     | Visibility | Target |
     | --- | --- |
     | private | `ScalarValues::*` |
-    | private | `memo_viewpoints_definitions::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_viewpoints_definitions_diagrams::*` |
+    | private | `memo_core_enumerations_core::*` |
     | private | `memo_viewpoints_logical_logical_viewpoint::*` |
     | private | `memo_core_common::*` |
 
@@ -33,11 +33,12 @@ Public namespace: `memo::viewpoints::logical::views::logical_architecture_view`.
     package memo_viewpoints_logical_views_logical_architecture_view {
         private import ScalarValues::*;
 
-        private import memo_viewpoints_definitions::*;
-        private import memo_core_enumerations::*;
+        private import memo_viewpoints_definitions_diagrams::*;
+        private import memo_core_enumerations_core::*;
         private import memo_viewpoints_logical_logical_viewpoint::*;
 
         private import memo_core_common::*;
+
         view logicalArchitectureView : MemoBlockDefinitionView {
             expose memo_viewpoints_logical_views_logical_architecture_view::*;
             attribute depth = 2;

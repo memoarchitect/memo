@@ -66,6 +66,13 @@ The [human-factors API](../sysml-api/assurance/human_factors/memo_human_factors.
 [Open the diagram](../assets/ontology/elements-human-factors.svg) · [Download the editable diagrams](../assets/ontology/layer-element-overviews.drawio)
 <!-- layer-element-overview:end -->
 
+### Critical tasks and use scenarios
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| <span id="criticaltask"></span>[`CriticalTask`](#criticaltask) | A step whose failure could cause serious harm, with that harm and its severity. | [API](../sysml-api/assurance/human_factors/memo_human_factors.md#criticaltask) |
+| <span id="hazardrelatedusescenario"></span>[`HazardRelatedUseScenario`](#hazardrelatedusescenario) | A use scenario that can lead to a hazardous situation, with the reason it was selected. | [API](../sysml-api/assurance/human_factors/memo_human_factors.md#hazardrelatedusescenario) |
+
 ### Use errors and foreseeable misuse
 
 | Element | Description | Declaration |

@@ -42,7 +42,7 @@ part def RegulatoryStandard :> MemoArtifact
 | `edition` | attribute | `String` | `0..1` | — | [`RegulatoryStandard`](memo_artifacts_standards_traceability.md#regulatorystandard) |
 | `issuer` | attribute | `String` | `0..1` | — | [`RegulatoryStandard`](memo_artifacts_standards_traceability.md#regulatorystandard) |
 | `amendments` | attribute | `String` | `0..*` | — | [`RegulatoryStandard`](memo_artifacts_standards_traceability.md#regulatorystandard) |
-| `appliesToRegime` | attribute | [`RegulatoryRegimeKind`](../../core/enumerations/memo_enumerations.md#regulatoryregimekind) | `0..*` | — | [`RegulatoryStandard`](memo_artifacts_standards_traceability.md#regulatorystandard) |
+| `appliesToRegime` | attribute | [`RegulatoryRegimeKind`](../../core/enumerations/memo_enumerations_documents.md#regulatoryregimekind) | `0..*` | — | [`RegulatoryStandard`](memo_artifacts_standards_traceability.md#regulatorystandard) |
 
 ### Inherited MEMO features
 
@@ -51,10 +51,10 @@ part def RegulatoryStandard :> MemoArtifact
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -95,10 +95,10 @@ part def StandardClause :> MemoArtifact
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -263,7 +263,7 @@ metadata def EnforcesClause
 
 Public namespace: `memo::artifacts::standards`. Declared packages: `memo_artifacts_standards_traceability`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/artifacts/standards/memo_artifacts_standards_traceability.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/documents/src/artifacts/standards/memo_artifacts_standards_traceability.sysml)
 
 ??? info "Imports"
 
@@ -272,7 +272,7 @@ Public namespace: `memo::artifacts::standards`. Declared packages: `memo_artifac
     | private | `Metaobjects::SemanticMetadata` |
     | private | `ScalarValues::*` |
     | private | `memo_core_common::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_core_enumerations_documents::*` |
     | private | `memo_core_relationships::*` |
     | private | `memo_artifacts_core::*` |
 
@@ -321,7 +321,7 @@ Public namespace: `memo::artifacts::standards`. Declared packages: `memo_artifac
         private import Metaobjects::SemanticMetadata;
         private import ScalarValues::*;
         private import memo_core_common::*;
-        private import memo_core_enumerations::*;
+        private import memo_core_enumerations_documents::*;
         private import memo_core_relationships::*;
         private import memo_artifacts_core::*;
 

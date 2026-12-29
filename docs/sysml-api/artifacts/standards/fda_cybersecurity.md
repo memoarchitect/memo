@@ -15,14 +15,14 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::artifacts::standards`. Declared packages: `memo_artifacts_standards_fda_cybersecurity`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/artifacts/standards/fda_cybersecurity.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/standards/src/artifacts/standards/fda_cybersecurity.sysml)
 
 ??? info "Imports"
 
     | Visibility | Target |
     | --- | --- |
     | private | `ScalarValues::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_core_enumerations_documents::*` |
     | private | `memo_core_relationships::*` |
     | private | `memo_artifacts_standards_traceability::*` |
     | private | `memo_core_common::*` |
@@ -47,11 +47,12 @@ Public namespace: `memo::artifacts::standards`. Declared packages: `memo_artifac
     // V.A, …), not a decimal clause numbering — this document has none.
     package memo_artifacts_standards_fda_cybersecurity {
         private import ScalarValues::*;
-        private import memo_core_enumerations::*;
+        private import memo_core_enumerations_documents::*;
         private import memo_core_relationships::*;
         private import memo_artifacts_standards_traceability::*;
 
         private import memo_core_common::*;
+
         part fdaCybersecurity : RegulatoryStandard {
             @MemoIdentity { :>> providedId = "STD-FDA-CYBER"; }
             attribute :>> designation = "FDA Cybersecurity Guidance";

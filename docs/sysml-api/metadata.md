@@ -19,7 +19,6 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | [`EnablesUseCaseMetadata`](architecture/operational/structure/memo_operational.md#enablesusecasemetadata) | Enables use case metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`GovernsMetadata`](architecture/operational/context/stakeholders/memo_stakeholders.md#governsmetadata) | Governs metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`InteractsInContextMetadata`](architecture/operational/context/use_context/memo_use_context.md#interactsincontextmetadata) | Interacts in context metadata definition specializing `SemanticMetadata`. | `metadata def` |
-| [`MotivatesMetadata`](architecture/operational/use_cases/memo_use_cases.md#motivatesmetadata) | Motivates metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`RealizesCapability`](architecture/operational/structure/memo_operational.md#realizescapability) | `#RealizesCapability dependency from <system\|component> to <capability>;` The system or component provides/implements this operational capability. | `metadata def` |
 | [`RealizesUseCaseMetadata`](architecture/operational/workflows/memo_workflows.md#realizesusecasemetadata) | Realizes use case metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`RequiresCapabilityMetadata`](architecture/operational/structure/memo_operational.md#requirescapabilitymetadata) | Requires capability metadata definition specializing `SemanticMetadata`. | `metadata def` |
@@ -58,10 +57,8 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | Definition | Description | SysML kind |
 | --- | --- | --- |
 | [`CapturesScreenMetadata`](architecture/implementation/ui/memo_ui.md#capturesscreenmetadata) | Captures screen metadata definition specializing `SemanticMetadata`. | `metadata def` |
-| [`ControlImplementedByMetadata`](architecture/implementation/ui/memo_ui.md#controlimplementedbymetadata) | Control implemented by metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`DependsOnSoupMetadata`](architecture/implementation/software/structure/memo_software_structure.md#dependsonsoupmetadata) | Depends on soup metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`ElementTriggersActionMetadata`](architecture/implementation/ui/memo_ui.md#elementtriggersactionmetadata) | Element triggers action metadata definition specializing `SemanticMetadata`. | `metadata def` |
-| [`ErrorAtElementMetadata`](architecture/implementation/ui/memo_ui.md#erroratelementmetadata) | Error at element metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`FlowServesUseCaseMetadata`](architecture/implementation/ui/memo_ui.md#flowservesusecasemetadata) | Flow serves use case metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`NavigatesToMetadata`](architecture/implementation/ui/memo_ui.md#navigatestometadata) | Navigates to metadata definition specializing `SemanticMetadata`. | `metadata def` |
 
@@ -117,6 +114,7 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | --- | --- | --- |
 | [`ArisesInMetadata`](assurance/requirements/needs/memo_needs.md#arisesinmetadata) | Arises in metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`HeldByMetadata`](assurance/requirements/needs/memo_needs.md#heldbymetadata) | Held by metadata definition specializing `SemanticMetadata`. | `metadata def` |
+| [`MotivatesMetadata`](assurance/requirements/needs/memo_needs.md#motivatesmetadata) | Motivates metadata definition specializing `SemanticMetadata`. | `metadata def` |
 
 
 ### Safety and risk
@@ -128,6 +126,7 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | [`AssessedAgainstMetadata`](assurance/safety_risk/memo_risk.md#assessedagainstmetadata) | Assessed against metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`CausesMetadata`](assurance/safety_risk/analysis/memo_fmea.md#causesmetadata) | Causes metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`ContainsEventMetadata`](assurance/safety_risk/analysis/memo_fmea.md#containseventmetadata) | Contains event metadata definition specializing `SemanticMetadata`. | `metadata def` |
+| [`ControlImplementedByMetadata`](assurance/safety_risk/memo_risk.md#controlimplementedbymetadata) | Control implemented by metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`DetectedByMetadata`](assurance/safety_risk/analysis/memo_fmea.md#detectedbymetadata) | Detected by metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`EstimatedForMetadata`](assurance/safety_risk/memo_risk.md#estimatedformetadata) | Estimated for metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`EvaluatedInMetadata`](assurance/safety_risk/memo_risk.md#evaluatedinmetadata) | Evaluated in metadata definition specializing `SemanticMetadata`. | `metadata def` |
@@ -140,6 +139,9 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | [`MitigatesMetadata`](assurance/safety_risk/memo_risk.md#mitigatesmetadata) | Mitigates metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`ProducesEventMetadata`](assurance/safety_risk/analysis/memo_fmea.md#produceseventmetadata) | Produces event metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`ReducedByMetadata`](assurance/safety_risk/memo_risk.md#reducedbymetadata) | Reduced by metadata definition specializing `SemanticMetadata`. | `metadata def` |
+| [`RiskAnalysisCorrespondsToHarmMetadata`](assurance/safety_risk/extended/memo_risk_extended.md#riskanalysiscorrespondstoharmmetadata) | Risk analysis corresponds to harm metadata definition specializing `SemanticMetadata`. | `metadata def` |
+| [`RiskAnalysisIntroducesRiskMetadata`](assurance/safety_risk/extended/memo_risk_extended.md#riskanalysisintroducesriskmetadata) | Risk analysis introduces risk metadata definition specializing `SemanticMetadata`. | `metadata def` |
+| [`RiskAnalysisMapsAdverseEventMetadata`](assurance/safety_risk/extended/memo_risk_extended.md#riskanalysismapsadverseeventmetadata) | Risk analysis maps adverse event metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`TracesRiskMetadata`](assurance/safety_risk/memo_risk.md#tracesriskmetadata) | Traces risk metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`WeighedAgainstMetadata`](assurance/safety_risk/memo_risk.md#weighedagainstmetadata) | Weighed against metadata definition specializing `SemanticMetadata`. | `metadata def` |
 
@@ -156,7 +158,9 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | [`AssessesVulnerabilityMetadata`](assurance/cybersecurity/memo_cybersecurity.md#assessesvulnerabilitymetadata) | Assesses vulnerability metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`AttributedToThreatActorMetadata`](assurance/cybersecurity/memo_cybersecurity.md#attributedtothreatactormetadata) | Attributed to threat actor metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`ConditionsCyberElementMetadata`](assurance/cybersecurity/memo_cybersecurity.md#conditionscyberelementmetadata) | Conditions cyber element metadata definition specializing `SemanticMetadata`. | `metadata def` |
+| [`CrossesTrustBoundaryMetadata`](assurance/cybersecurity/memo_cybersecurity.md#crossestrustboundarymetadata) | Crosses trust boundary metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`DemonstratesAttackPathMetadata`](assurance/cybersecurity/memo_cybersecurity.md#demonstratesattackpathmetadata) | Demonstrates attack path metadata definition specializing `SemanticMetadata`. | `metadata def` |
+| [`DerivesCyberRequirementMetadata`](assurance/cybersecurity/memo_cybersecurity.md#derivescyberrequirementmetadata) | Derives cyber requirement metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`ExploitsMetadata`](assurance/cybersecurity/memo_cybersecurity.md#exploitsmetadata) | Exploits metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`ExposesAssetMetadata`](assurance/cybersecurity/memo_cybersecurity.md#exposesassetmetadata) | Exposes asset metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`HasSecurityPropertyMetadata`](assurance/cybersecurity/memo_cybersecurity.md#hassecuritypropertymetadata) | Has security property metadata definition specializing `SemanticMetadata`. | `metadata def` |
@@ -179,6 +183,7 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | Definition | Description | SysML kind |
 | --- | --- | --- |
 | [`CommitsUseErrorMetadata`](assurance/human_factors/memo_human_factors.md#commitsuseerrormetadata) | Commits use error metadata definition specializing `SemanticMetadata`. | `metadata def` |
+| [`ErrorAtElementMetadata`](assurance/human_factors/memo_human_factors.md#erroratelementmetadata) | Error at element metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`EvaluatesTaskMetadata`](assurance/human_factors/memo_human_factors.md#evaluatestaskmetadata) | Evaluates task metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`TestedByUsabilityMetadata`](assurance/human_factors/memo_human_factors.md#testedbyusabilitymetadata) | Tested by usability metadata definition specializing `SemanticMetadata`. | `metadata def` |
 
@@ -205,8 +210,6 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | [`CommentsOnMetadata`](core/annotations/memo_annotations.md#commentsonmetadata) | Comments on metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`ContainsPartMetadata`](core/relationships/memo_relationships.md#containspartmetadata) | Contains part metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`CrossCuttingClassification`](core/dimensions/dimensions.md#crosscuttingclassification) | Cross cutting classification definition. | `metadata def` |
-| [`CrossesTrustBoundaryMetadata`](core/relationships/memo_relationships.md#crossestrustboundarymetadata) | Crosses trust boundary metadata definition specializing `SemanticMetadata`. | `metadata def` |
-| [`DerivesCyberRequirementMetadata`](core/relationships/memo_relationships.md#derivescyberrequirementmetadata) | Derives cyber requirement metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`DerivesFromMetadata`](core/relationships/memo_relationships.md#derivesfrommetadata) | Derives from metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`ExternalSource`](core/semantics/semantics.md#externalsource) | An element imported from another system (a requirements tool, a PLM, a quality system, a test-result export). It annotates an element of ANY metaclass, because imported records span them: a requirement def is not a MemoPart.… | `metadata def` |
 | [`ImportSource`](core/semantics/semantics.md#importsource) | Import source definition. | `metadata def` |
@@ -231,23 +234,23 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
-| [`AffectsRelease`](artifacts/configuration_management/memo_configuration_management.md#affectsrelease) | `#AffectsRelease dependency from <change request or defect> to <record>;` The release a change request is raised against, or a defect (a failure cause) is present in. | `metadata def` |
-| [`ApprovalOf`](artifacts/configuration_management/memo_configuration_management.md#approvalof) | `#ApprovalOf dependency from <device> to <system>;` The regulated device is the approval for this system (or system of systems), before or alongside any release records it covers. | `metadata def` |
-| [`CallsVersion`](artifacts/configuration_management/memo_configuration_management.md#callsversion) | `#CallsVersion dependency from <API call> to <SOUP version>, <SOUP version>;` The call uses the API of these versions of a SOUP item. | `metadata def` |
-| [`ChangesMetadata`](artifacts/configuration_management/memo_configuration_management.md#changesmetadata) | Changes metadata definition specializing `SemanticMetadata`. | `metadata def` |
+| [`AffectsRelease`](artifacts/configuration_management/memo_configuration_management_assurance.md#affectsrelease) | `#AffectsRelease dependency from <change request or defect> to <record>;` The release a change request is raised against, or a defect (a failure cause) is present in. | `metadata def` |
+| [`ApprovalOf`](artifacts/configuration_management/memo_configuration_management_assurance.md#approvalof) | `#ApprovalOf dependency from <device> to <system>;` The regulated device is the approval for this system (or system of systems), before or alongside any release records it covers. | `metadata def` |
+| [`CallsVersion`](artifacts/configuration_management/memo_configuration_management_implementation.md#callsversion) | `#CallsVersion dependency from <API call> to <SOUP version>, <SOUP version>;` The call uses the API of these versions of a SOUP item. | `metadata def` |
+| [`ChangesMetadata`](artifacts/configuration_management/memo_configuration_management_assurance.md#changesmetadata) | Changes metadata definition specializing `SemanticMetadata`. | `metadata def` |
 | [`ConformsToMetadata`](artifacts/standards/memo_artifacts_standards_traceability.md#conformstometadata) | Conforms to metadata definition specializing `SemanticMetadata`. | `metadata def` |
-| [`Contains`](artifacts/configuration_management/memo_configuration_management.md#contains) | `#Contains dependency from <record> to <record>, <record>;` The release pins these releases: a system of systems version its systems, a system release its components, SOUP versions and document revisions. | `metadata def` |
-| [`Covers`](artifacts/configuration_management/memo_configuration_management.md#covers) | `#Covers dependency from <device>, to <record>, <record>;` The approval covers these system releases. | `metadata def` |
+| [`Contains`](artifacts/configuration_management/memo_configuration_management_core.md#contains) | `#Contains dependency from <record> to <record>, <record>;` The release pins these releases: a system of systems version its systems, a system release its components, SOUP versions and document revisions. | `metadata def` |
+| [`Covers`](artifacts/configuration_management/memo_configuration_management_assurance.md#covers) | `#Covers dependency from <device>, to <record>, <record>;` The approval covers these system releases. | `metadata def` |
 | [`EnforcesClause`](artifacts/standards/memo_artifacts_standards_traceability.md#enforcesclause) | A rule's trace to the clause it enforces: `#EnforcesClause dependency from <Rule> to <clause>, <clause>;`. A rule may trace to several clauses, from several standards, or to none (a rule MEMO or a user holds for its own reasons).… | `metadata def` |
-| [`Feeds`](artifacts/configuration_management/memo_configuration_management.md#feeds) | `#Feeds dependency from <project> to <record>, <record>;` The project's work is in these releases. | `metadata def` |
-| [`Implements`](artifacts/configuration_management/memo_configuration_management.md#implements) | `#Implements dependency from <record> to <interface record>;` The release implements this revision of an interface. | `metadata def` |
-| [`InDesignHistoryOf`](artifacts/configuration_management/memo_configuration_management.md#indesignhistoryof) | `#InDesignHistoryOf dependency from <document definition> to <system>;` The design history of each release of this system has the document. One definition can be in the design history of several systems. | `metadata def` |
-| [`IntendedUseOf`](artifacts/configuration_management/memo_configuration_management.md#intendeduseof) | `#IntendedUseOf dependency from <intended use> to <device>;` The intended use (a requirement) states what this device is for. | `metadata def` |
-| [`IntroducedBy`](artifacts/configuration_management/memo_configuration_management.md#introducedby) | `#IntroducedBy dependency from <variant> to <project>;` The project that introduced this variant. | `metadata def` |
-| [`ReleaseOf`](artifacts/configuration_management/memo_configuration_management.md#releaseof) | `#ReleaseOf dependency from <record> to <item definition>;` The record is a release of this item. One record, one item. A SOUP item is a part, because the requirements and failure modes it carries cannot end at a definition, so a record of a SOUP version names that part. | `metadata def` |
+| [`Feeds`](artifacts/configuration_management/memo_configuration_management_implementation.md#feeds) | `#Feeds dependency from <project> to <record>, <record>;` The project's work is in these releases. | `metadata def` |
+| [`Implements`](artifacts/configuration_management/memo_configuration_management_implementation.md#implements) | `#Implements dependency from <record> to <interface record>;` The release implements this revision of an interface. | `metadata def` |
+| [`InDesignHistoryOf`](artifacts/configuration_management/memo_configuration_management_documents.md#indesignhistoryof) | `#InDesignHistoryOf dependency from <document definition> to <system>;` The design history of each release of this system has the document. One definition can be in the design history of several systems. | `metadata def` |
+| [`IntendedUseOf`](artifacts/configuration_management/memo_configuration_management_assurance.md#intendeduseof) | `#IntendedUseOf dependency from <intended use> to <device>;` The intended use (a requirement) states what this device is for. | `metadata def` |
+| [`IntroducedBy`](artifacts/configuration_management/memo_configuration_management_implementation.md#introducedby) | `#IntroducedBy dependency from <variant> to <project>;` The project that introduced this variant. | `metadata def` |
+| [`ReleaseOf`](artifacts/configuration_management/memo_configuration_management_core.md#releaseof) | `#ReleaseOf dependency from <record> to <item definition>;` The record is a release of this item. One record, one item. A SOUP item is a part, because the requirements and failure modes it carries cannot end at a definition, so a record of a SOUP version names that part. | `metadata def` |
 | [`TracesToDocumentMetadata`](artifacts/standards/memo_artifacts_standards_traceability.md#tracestodocumentmetadata) | Traces to document metadata definition specializing `SemanticMetadata`. | `metadata def` |
-| [`UsedWith`](artifacts/configuration_management/memo_configuration_management.md#usedwith) | `#UsedWith dependency from <device> to <device>, <device>;` The device is used with these regulated devices (compatible devices and approved accessories). | `metadata def` |
-| [`VerifiedByCase`](artifacts/configuration_management/memo_configuration_management.md#verifiedbycase) | `#VerifiedByCase dependency from <record> to <verification case>;` The case that verified, or for a system of systems version validated, this release. `verifiedBy` is taken by the native relation from a requirement to its case. | `metadata def` |
+| [`UsedWith`](artifacts/configuration_management/memo_configuration_management_assurance.md#usedwith) | `#UsedWith dependency from <device> to <device>, <device>;` The device is used with these regulated devices (compatible devices and approved accessories). | `metadata def` |
+| [`VerifiedByCase`](artifacts/configuration_management/memo_configuration_management_assurance.md#verifiedbycase) | `#VerifiedByCase dependency from <record> to <verification case>;` The case that verified, or for a system of systems version validated, this release. `verifiedBy` is taken by the native relation from a requirement to its case. | `metadata def` |
 
 
 ### Viewpoints
@@ -263,7 +266,7 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | [`MemoLayoutNote`](viewpoints/definitions/memo_view_layout.md#memolayoutnote) | Memo layout note definition. | `metadata def` |
 | [`MemoLayoutPort`](viewpoints/definitions/memo_view_layout.md#memolayoutport) | Memo layout port definition. | `metadata def` |
 | [`MemoLayoutPortWall`](viewpoints/definitions/memo_view_layout.md#memolayoutportwall) | Memo layout port wall definition. | `metadata def` |
-| [`MemoStyle`](viewpoints/rendering/memo_rendering.md#memostyle) | Memo style definition. | `metadata def` |
+| [`MemoStyle`](viewpoints/rendering/memo_rendering_diagrams.md#memostyle) | Memo style definition. | `metadata def` |
 
 
 ### Methodology
@@ -293,15 +296,3 @@ Metadata definitions supply annotations and semantic keywords. For modeled parts
 | [`ClinicalLeadsToNeedMetadata`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalleadstoneedmetadata) | The keyword `#clinicalLeadsToNeed` for a `ClinicalLeadsToNeed` connection. | `metadata def` |
 | [`ClinicalTargetsAnatomyMetadata`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltargetsanatomymetadata) | The keyword `#clinicalTargetsAnatomy` for a `ClinicalTargetsAnatomy` connection. | `metadata def` |
 | [`ClinicalTreatsIndicationMetadata`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltreatsindicationmetadata) | The keyword `#clinicalTreatsIndication` for a `ClinicalTreatsIndication` connection. | `metadata def` |
-
-
-
-### Risk analysis
-
-[Risk analysis guide](../ontology/extensions/risk-analysis.md)
-
-| Definition | Description | SysML kind |
-| --- | --- | --- |
-| [`RiskAnalysisCorrespondsToHarmMetadata`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysiscorrespondstoharmmetadata) | The user keyword for the harm correspondence. | `metadata def` |
-| [`RiskAnalysisIntroducesRiskMetadata`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysisintroducesriskmetadata) | The user keyword for a risk introduced by a control. | `metadata def` |
-| [`RiskAnalysisMapsAdverseEventMetadata`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysismapsadverseeventmetadata) | The user keyword for the adverse event mapping. | `metadata def` |

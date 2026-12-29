@@ -141,6 +141,25 @@ The [safety-risk API](../sysml-api/assurance/safety_risk/memo_risk.md) records e
 
 Record the use outside the intended purpose in `misuseContext`, and explain in `foreseeableBasis` why it can reasonably be anticipated. `affectedUseContext` identifies the setting concerned. This record describes the misuse; the hazard sequence and risk assessment describe its possible consequences.
 
+## Record clinical adverse events
+
+A clinical adverse event is a `RiskAnalysisAdverseEvent`. `RiskAnalysisMapsAdverseEvent` connects it to the product risk it bears on.
+
+[![The skin irritation event maps to the product risk through RiskAnalysisMapsAdverseEvent.](../assets/modeling/adverse-event.svg){ .memo-presentation-graphic }](../assets/modeling/adverse-event.svg)
+
+```sysml
+package project_risk_analysis {
+    private import memo::*;
+
+    part skinIrritation : RiskAnalysisAdverseEvent {
+        attribute :>> relatedness = RiskAnalysisRelatednessKind::device;
+        attribute :>> evidenceSource = "Clinical literature review";
+    }
+    part irritationRisk : Risk;
+    connection : RiskAnalysisMapsAdverseEvent connect skinIrritation to irritationRisk;
+}
+```
+
 <!-- element-reference:start -->
 ## Element reference
 
@@ -169,6 +188,7 @@ Record the use outside the intended purpose in `misuseContext`, and explain in `
 
 | Element | Description | Declaration |
 | --- | --- | --- |
+| <span id="riskdriver"></span>[`RiskDriver`](#riskdriver) | A requirement-source family specialized by risk-related elements such as risks and threats. | [API](../sysml-api/assurance/safety_risk/memo_risk.md#riskdriver) |
 | [`Risk`](#risk) | An estimate of probability, severity, risk level and acceptability for an analysis context. | [API](../sysml-api/assurance/safety_risk/memo_risk.md#risk) |
 | [`RiskMatrix`](#riskmatrix) | The classification scheme and acceptance basis used to evaluate risk estimates. | [API](../sysml-api/assurance/safety_risk/memo_risk.md#riskmatrix) |
 | [`ResidualRisk`](#residualrisk) | A separately identified evaluation of risk remaining after controls. | [API](../sysml-api/assurance/safety_risk/memo_risk.md#residualrisk) |
@@ -208,6 +228,15 @@ Record the use outside the intended purpose in `misuseContext`, and explain in `
 | [`HAZOPStudy`](#hazopstudy) | The process, scope and review-team record for a HAZOP study. | [API](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#hazopstudy) |
 | [`HAZOPNode`](#hazopnode) | A selected study location with its design intent. | [API](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#hazopnode) |
 | [`HAZOPDeviation`](#hazopdeviation) | A guide-word and parameter deviation with causes, consequences, safeguards and recommendations. | [API](../sysml-api/assurance/safety_risk/analysis/memo_fmea.md#hazopdeviation) |
+
+### Essential performance, clinical events and post-market signals
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| <span id="riskanalysisessentialperformance"></span>[`RiskAnalysisEssentialPerformance`](#riskanalysisessentialperformance) | An assessment of whether losing or degrading a clinical function results in unacceptable risk. | [API](../sysml-api/assurance/safety_risk/extended/memo_risk_extended.md#riskanalysisessentialperformance) |
+| <span id="riskanalysisadverseevent"></span>[`RiskAnalysisAdverseEvent`](#riskanalysisadverseevent) | A clinical adverse event with its relatedness, severity, probability and evidence source. | [API](../sysml-api/assurance/safety_risk/extended/memo_risk_extended.md#riskanalysisadverseevent) |
+| <span id="riskanalysisclinicalstudyhazard"></span>[`RiskAnalysisClinicalStudyHazard`](#riskanalysisclinicalstudyhazard) | A hazard of a clinical investigation, with the study control and the difference from the commercial configuration. | [API](../sysml-api/assurance/safety_risk/extended/memo_risk_extended.md#riskanalysisclinicalstudyhazard) |
+| <span id="riskanalysispostmarketsignal"></span>[`RiskAnalysisPostMarketSignal`](#riskanalysispostmarketsignal) | A post-market feedback signal that compares an observed rating with the estimated one. | [API](../sysml-api/assurance/safety_risk/extended/memo_risk_extended.md#riskanalysispostmarketsignal) |
 
 The [SysML reference](../sysml-api/index.md) also lists relationship definitions and enumeration values.
 <!-- element-reference:end -->

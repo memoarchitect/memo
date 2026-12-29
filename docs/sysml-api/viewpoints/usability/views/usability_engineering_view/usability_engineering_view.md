@@ -24,7 +24,7 @@ view def MemoUsabilityEngineeringView :> MemoDocumentView
 | --- | --- |
 | Kind | `view def` |
 | Abstract | No |
-| Specializes | [`MemoDocumentView`](../../../definitions/memo_viewpoint_definitions.md#memodocumentview) |
+| Specializes | [`MemoDocumentView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memodocumentview) |
 
 
 
@@ -32,10 +32,10 @@ view def MemoUsabilityEngineeringView :> MemoDocumentView
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `viewKind` | attribute | [`DocumentViewKind`](../../../../core/enumerations/memo_enumerations.md#documentviewkind) | `1` | `DocumentViewKind::usability` | [`MemoUsabilityEngineeringView`](usability_engineering_view.md#memousabilityengineeringview) |
+| `viewKind` | attribute | [`DocumentViewKind`](../../../../core/enumerations/memo_enumerations_diagrams.md#documentviewkind) | `1` | `DocumentViewKind::usability` | [`MemoUsabilityEngineeringView`](usability_engineering_view.md#memousabilityengineeringview) |
 | `generationRule` | attribute | `String` | `1` | `"Include actors, use contexts, use errors, and requirements tagged with the usability concern to support the Usability Engineering Report."` | [`MemoUsabilityEngineeringView`](usability_engineering_view.md#memousabilityengineeringview) |
-| `outputKind` | attribute | [`ViewOutputKind`](../../../../core/enumerations/memo_enumerations.md#viewoutputkind) | `*` | `(ViewOutputKind::documentSection)` | [`MemoUsabilityEngineeringView`](usability_engineering_view.md#memousabilityengineeringview) |
-| `presentationKind` | attribute | [`PresentationKind`](../../../../core/enumerations/memo_enumerations.md#presentationkind) | `*` | `(PresentationKind::narrativeSection)` | [`MemoUsabilityEngineeringView`](usability_engineering_view.md#memousabilityengineeringview) |
+| `outputKind` | attribute | [`ViewOutputKind`](../../../../core/enumerations/memo_enumerations_core.md#viewoutputkind) | `*` | `(ViewOutputKind::documentSection)` | [`MemoUsabilityEngineeringView`](usability_engineering_view.md#memousabilityengineeringview) |
+| `presentationKind` | attribute | [`PresentationKind`](../../../../core/enumerations/memo_enumerations_core.md#presentationkind) | `*` | `(PresentationKind::narrativeSection)` | [`MemoUsabilityEngineeringView`](usability_engineering_view.md#memousabilityengineeringview) |
 
 ### Inherited MEMO features
 
@@ -43,25 +43,25 @@ view def MemoUsabilityEngineeringView :> MemoDocumentView
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions.md#memoview) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions.md#memoview) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions.md#memoview) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions.md#memoview) |
-    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions.md#memoview) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions.md#memoview) |
-    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions.md#memoview) |
-    | `filterExpression` | attribute | `String` | `1` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions.md#memoview) |
-    | `queryDescription` | attribute | `String` | `1` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions.md#memoview) |
-    | `dataSourceDescription` | attribute | `String` | `1` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions.md#memoview) |
-    | `autoPopulate` | attribute | `Boolean` | `1` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions.md#memoview) |
-    | `viewpointDefinition` | ref | [`MemoViewpoint`](../../../definitions/memo_viewpoint_definitions.md#memoviewpoint) | `1..*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions.md#memoview) |
-    | `group` | attribute | `String` | `1` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions.md#memoview) |
-    | `subjectElement` | ref | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) | `*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions.md#memoview) |
-    | `exposesElement` | ref | [`MemoPart`](../../../../core/common/memo_common.md#memopart) | `*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions.md#memoview) |
-    | `exposesRelationship` | ref | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) | `*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions.md#memoview) |
-    | `selectionQuery` | part | [`ViewSelectionQuery`](../../../definitions/memo_viewpoint_definitions.md#viewselectionquery) | `*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions.md#memoview) |
-    | `version` | attribute | `String` | `1` | — | [`MemoDocumentBackedView`](../../../definitions/memo_viewpoint_definitions.md#memodocumentbackedview) |
-    | `marketScope` | attribute | `String` | `1` | — | [`MemoDocumentBackedView`](../../../definitions/memo_viewpoint_definitions.md#memodocumentbackedview) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
+    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
+    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
+    | `filterExpression` | attribute | `String` | `1` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
+    | `queryDescription` | attribute | `String` | `1` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
+    | `dataSourceDescription` | attribute | `String` | `1` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
+    | `autoPopulate` | attribute | `Boolean` | `1` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
+    | `viewpointDefinition` | ref | [`MemoViewpoint`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoviewpoint) | `1..*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
+    | `group` | attribute | `String` | `1` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
+    | `subjectElement` | ref | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) | `*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
+    | `exposesElement` | ref | [`MemoPart`](../../../../core/common/memo_common.md#memopart) | `*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
+    | `exposesRelationship` | ref | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) | `*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
+    | `selectionQuery` | part | [`ViewSelectionQuery`](../../../definitions/memo_viewpoint_definitions_diagrams.md#viewselectionquery) | `*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
+    | `version` | attribute | `String` | `1` | — | [`MemoDocumentBackedView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memodocumentbackedview) |
+    | `marketScope` | attribute | `String` | `1` | — | [`MemoDocumentBackedView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memodocumentbackedview) |
 
 
 
@@ -69,7 +69,7 @@ view def MemoUsabilityEngineeringView :> MemoDocumentView
 
 Public namespace: `memo::viewpoints::usability::views::usability_engineering_view`. Declared packages: `memo_viewpoints_usability_views_usability_engineering_view`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/viewpoints/usability/views/usability_engineering_view/usability_engineering_view.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/human-factors/src/viewpoints/usability/views/usability_engineering_view/usability_engineering_view.sysml)
 
 ??? info "Imports"
 
@@ -77,8 +77,9 @@ Public namespace: `memo::viewpoints::usability::views::usability_engineering_vie
     | --- | --- |
     | private | `ScalarValues::*` |
     | private | `memo_core_common::MemoIdentity` |
-    | private | `memo_viewpoints_definitions::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_viewpoints_definitions_diagrams::*` |
+    | private | `memo_core_enumerations_core::*` |
+    | private | `memo_core_enumerations_diagrams::*` |
 
 ??? code "viewpoints/usability/views/usability_engineering_view/usability_engineering_view.sysml"
 
@@ -87,8 +88,9 @@ Public namespace: `memo::viewpoints::usability::views::usability_engineering_vie
         private import ScalarValues::*;
         private import memo_core_common::MemoIdentity;
 
-        private import memo_viewpoints_definitions::*;
-        private import memo_core_enumerations::*;
+        private import memo_viewpoints_definitions_diagrams::*;
+        private import memo_core_enumerations_core::*;
+        private import memo_core_enumerations_diagrams::*;
 
         view def MemoUsabilityEngineeringView :> MemoDocumentView {
             @MemoIdentity { :>> label = "Usability engineering view"; }

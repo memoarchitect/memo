@@ -15,15 +15,15 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::operational::views::use_case_view`. Declared packages: `memo_viewpoints_operational_views_use_case_view`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/viewpoints/operational/views/use_case_view/use_case_view.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/operational/src/viewpoints/operational/views/use_case_view/use_case_view.sysml)
 
 ??? info "Imports"
 
     | Visibility | Target |
     | --- | --- |
     | private | `ScalarValues::*` |
-    | private | `memo_viewpoints_definitions::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_viewpoints_definitions_operational::*` |
+    | private | `memo_core_enumerations_core::*` |
     | private | `memo_viewpoints_operational_operational_viewpoint::*` |
     | private | `memo_core_common::*` |
 
@@ -33,11 +33,12 @@ Public namespace: `memo::viewpoints::operational::views::use_case_view`. Declare
     package memo_viewpoints_operational_views_use_case_view {
         private import ScalarValues::*;
 
-        private import memo_viewpoints_definitions::*;
-        private import memo_core_enumerations::*;
+        private import memo_viewpoints_definitions_operational::*;
+        private import memo_core_enumerations_core::*;
         private import memo_viewpoints_operational_operational_viewpoint::*;
 
         private import memo_core_common::*;
+
         view useCaseView : MemoUseCaseView {
             expose memo_viewpoints_operational_views_use_case_view::*;
             attribute depth = 2;

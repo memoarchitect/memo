@@ -231,7 +231,7 @@ Public namespace: `memo_methodology::profiles`. Declared packages: `memo_methodo
         }
         part layerLogical : MethodLayer {
             attribute :>> workbench = "architecture";
-            attribute :>> elementKinds = ("DesignDecision", "ComponentFunction", "StateMachine", "ModeConfiguration", "BehaviorTree", "BehaviorTreeNode", "BehaviorTreeControlNode", "BehaviorTreeDecoratorNode", "BehaviorTreeActionNode", "BehaviorTreeConditionNode", "BehaviorTreeSubTree", "SystemOfSystems", "System", "VirtualSystem", "Subsystem", "LogicalComponent", "ComponentContainer", "Layer", "LogicalPort", "LogicalInterface", "LogicalExchangeItem", "LogicalExchange", "LogicalTransfer", "IsolationBoundary", "FaultContainmentRegion");
+            attribute :>> elementKinds = ("DesignDecision", "ADRArtifact", "ComponentFunction", "StateMachine", "ModeConfiguration", "BehaviorTree", "BehaviorTreeNode", "BehaviorTreeControlNode", "BehaviorTreeDecoratorNode", "BehaviorTreeActionNode", "BehaviorTreeConditionNode", "BehaviorTreeSubTree", "SystemOfSystems", "System", "VirtualSystem", "Subsystem", "LogicalComponent", "ComponentContainer", "Layer", "LogicalPort", "LogicalInterface", "LogicalExchangeItem", "LogicalExchange", "LogicalTransfer", "IsolationBoundary", "FaultContainmentRegion");
             @MemoIdentity { :>> providedId = "ROW-ARC-3"; :>> label = "Logical"; }
             doc /* How the system will work. */
             attribute :>> axis = MethodAxisKind::architecture;
@@ -269,7 +269,7 @@ Public namespace: `memo_methodology::profiles`. Declared packages: `memo_methodo
             attribute :>> importable = true;
         }
         part disciplineSafetyRisk : MethodLayer {
-            attribute :>> elementKinds = ("FMEAWorksheet", "FailureMode", "FailureEffect", "FailureCause", "DetectionMethod", "FMEAAction", "FaultTree", "FaultTreeNode", "MinimalCutSet", "HAZOPStudy", "HAZOPNode", "HAZOPDeviation", "ReasonablyForeseeableMisuse", "Risk", "ResidualRisk", "RiskMatrix", "SafetyRelatedCharacteristic", "RiskItem", "Hazard", "SequenceOfEvents", "HazardCause", "HazardousSituation", "Harm", "RiskControlMeasure", "Benefit", "OverallResidualRiskEvaluation", "PostMarketSurveillance");
+            attribute :>> elementKinds = ("FMEAWorksheet", "FailureMode", "FailureEffect", "FailureCause", "DetectionMethod", "FMEAAction", "FaultTree", "FaultTreeNode", "MinimalCutSet", "HAZOPStudy", "HAZOPNode", "HAZOPDeviation", "ReasonablyForeseeableMisuse", "Risk", "ResidualRisk", "RiskMatrix", "SafetyRelatedCharacteristic", "RiskItem", "Hazard", "SequenceOfEvents", "HazardCause", "HazardousSituation", "Harm", "RiskControlMeasure", "Benefit", "OverallResidualRiskEvaluation", "PostMarketSurveillance", "RiskAnalysisEssentialPerformance", "RiskAnalysisAdverseEvent", "RiskAnalysisClinicalStudyHazard");
             @MemoIdentity { :>> providedId = "ROW-ASR-2"; :>> label = "Safety and risk"; }
             doc /* What can go wrong, and how it is controlled. */
             attribute :>> axis = MethodAxisKind::assurance;
@@ -289,7 +289,7 @@ Public namespace: `memo_methodology::profiles`. Declared packages: `memo_methodo
             attribute :>> linkDescription = "trust boundaries in Logical · SOUP and SBOM in Implementation · exposed assets in Realization";
         }
         part disciplineHumanFactors : MethodLayer {
-            attribute :>> elementKinds = ("UseError");
+            attribute :>> elementKinds = ("UseError", "CriticalTask", "HazardRelatedUseScenario");
             @MemoIdentity { :>> providedId = "ROW-ASR-4"; :>> label = "Human factors"; }
             doc /* How people use it safely. */
             attribute :>> axis = MethodAxisKind::assurance;

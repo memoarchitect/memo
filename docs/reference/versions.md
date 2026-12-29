@@ -76,4 +76,4 @@ A published version is never changed or removed. A version with a fault is marke
 
 Corrections go to the newest version. After a new first number, the one before it still gets corrections for wrong findings, wrong documents and security, because its users cannot take them without the breaking change. That ends when the next first number comes out.
 
-[What stays the same in 1.x](stability.md) lists what the promise covers.
+[What stays the same in 2.x](stability.md) lists what the promise covers.

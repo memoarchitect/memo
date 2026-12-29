@@ -34,8 +34,8 @@ requirement def BehaviorProperty :> MemoRequirementElement
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `propertyKind` | attribute | [`BehaviorPropertyKind`](../../../core/enumerations/memo_enumerations.md#behaviorpropertykind) | `1` | — | [`BehaviorProperty`](memo_behavior.md#behaviorproperty) |
-| `languageKind` | attribute | [`PropertyLanguageKind`](../../../core/enumerations/memo_enumerations.md#propertylanguagekind) | `1` | — | [`BehaviorProperty`](memo_behavior.md#behaviorproperty) |
+| `propertyKind` | attribute | [`BehaviorPropertyKind`](../../../core/enumerations/memo_enumerations_functional.md#behaviorpropertykind) | `1` | — | [`BehaviorProperty`](memo_behavior.md#behaviorproperty) |
+| `languageKind` | attribute | [`PropertyLanguageKind`](../../../core/enumerations/memo_enumerations_functional.md#propertylanguagekind) | `1` | — | [`BehaviorProperty`](memo_behavior.md#behaviorproperty) |
 | `formalExpression` | attribute | `String` | `1` | — | [`BehaviorProperty`](memo_behavior.md#behaviorproperty) |
 
 ### Inherited MEMO features
@@ -104,11 +104,11 @@ requirement def TimingConstraint :> MemoRequirementElement
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `constraintKind` | attribute | [`TimingConstraintKind`](../../../core/enumerations/memo_enumerations.md#timingconstraintkind) | `1` | — | [`TimingConstraint`](memo_behavior.md#timingconstraint) |
+| `constraintKind` | attribute | [`TimingConstraintKind`](../../../core/enumerations/memo_enumerations_functional.md#timingconstraintkind) | `1` | — | [`TimingConstraint`](memo_behavior.md#timingconstraint) |
 | `minMs` | attribute | `DurationValue` | `1` | — | [`TimingConstraint`](memo_behavior.md#timingconstraint) |
 | `maxMs` | attribute | `DurationValue` | `1` | — | [`TimingConstraint`](memo_behavior.md#timingconstraint) |
 | `referenceElement` | ref | `inferred by SysML` | `1` | — | [`TimingConstraint`](memo_behavior.md#timingconstraint) |
-| `verificationMethod` | attribute | [`MemoVerificationMethodKind`](../../../core/enumerations/memo_enumerations.md#memoverificationmethodkind) | `1` | — | [`TimingConstraint`](memo_behavior.md#timingconstraint) |
+| `verificationMethod` | attribute | [`MemoVerificationMethodKind`](../../../core/enumerations/memo_enumerations_functional.md#memoverificationmethodkind) | `1` | — | [`TimingConstraint`](memo_behavior.md#timingconstraint) |
 
 ### Inherited MEMO features
 
@@ -124,7 +124,7 @@ requirement def TimingConstraint :> MemoRequirementElement
 
 Public namespace: `memo::architecture::functional::behavior`. Declared packages: `memo_architecture_functional_behavior`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/functional/behavior/memo_behavior.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/functional/src/architecture/functional/behavior/memo_behavior.sysml)
 
 ??? info "Imports"
 
@@ -133,7 +133,7 @@ Public namespace: `memo::architecture::functional::behavior`. Declared packages:
     | private | `memo_core_stdlib_quantities::*` |
     | private | `ScalarValues::*` |
     | private | `memo_core_common::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_core_enumerations_functional::*` |
 
 ??? code "architecture/functional/behavior/memo_behavior.sysml"
 
@@ -160,7 +160,7 @@ Public namespace: `memo::architecture::functional::behavior`. Declared packages:
         private import ScalarValues::*;
 
         private import memo_core_common::*;
-        private import memo_core_enumerations::*;
+        private import memo_core_enumerations_functional::*;
 
         // A behavioural obligation, such as an invariant, transition rule, temporal
         // claim, assumption, or guarantee. It is a `requirement def` because that

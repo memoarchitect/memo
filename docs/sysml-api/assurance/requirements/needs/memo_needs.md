@@ -13,6 +13,8 @@ Requirements · [Read the guide](../../../../ontology/requirements.md)
 - [`ArisesInMetadata`](#arisesinmetadata)
 - [`HeldBy`](#heldby)
 - [`HeldByMetadata`](#heldbymetadata)
+- [`Motivates`](#motivates)
+- [`MotivatesMetadata`](#motivatesmetadata)
 
 
 ## NeedKind
@@ -219,11 +221,76 @@ metadata def <heldBy> HeldByMetadata :> SemanticMetadata
 
 
 
+## Motivates
+
+Typed relationship from `Need` to `UseCase`.
+
+
+
+```sysml
+connection def Motivates :> MemoRelationship
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `connection def` |
+| Abstract | No |
+| Specializes | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `isTrace` | attribute | `Boolean` | `1` | `true` | [`Motivates`](memo_needs.md#motivates) |
+| `motivatingNeed` | end | [`Need`](memo_needs.md#need) | `1` | — | [`Motivates`](memo_needs.md#motivates) |
+| `motivatedUseCase` | end | [`UseCase`](../../../architecture/operational/use_cases/memo_use_cases.md#usecase) | `1` | — | [`Motivates`](memo_needs.md#motivates) |
+
+### Inherited MEMO features
+
+??? info "Show 8 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+## MotivatesMetadata
+
+Motivates metadata definition specializing `SemanticMetadata`.
+
+
+
+```sysml
+metadata def <motivates> MotivatesMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+
+
+
+
+
+
+
 ## Package and source details
 
 Public namespace: `memo::assurance::requirements::needs`. Declared packages: `memo_assurance_requirements_needs`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/requirements/needs/memo_needs.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/requirements/src/assurance/requirements/needs/memo_needs.sysml)
 
 ??? info "Imports"
 
@@ -232,10 +299,10 @@ Public namespace: `memo::assurance::requirements::needs`. Declared packages: `me
     | private | `ScalarValues::*` |
     | private | `Metaobjects::SemanticMetadata` |
     | private | `memo_core_common::*` |
-    | private | `memo_core_enumerations::*` |
     | private | `memo_core_relationships::*` |
     | private | `memo_architecture_operational_context_actors::*` |
     | private | `memo_architecture_operational_context_use_context::*` |
+    | private | `memo_architecture_operational_use_cases::*` |
 
 ??? code "assurance/requirements/needs/memo_needs.sysml"
 
@@ -250,12 +317,12 @@ Public namespace: `memo::assurance::requirements::needs`. Declared packages: `me
         private import Metaobjects::SemanticMetadata;
 
         private import memo_core_common::*;
-        private import memo_core_enumerations::*;
         private import memo_core_relationships::*;
         // A need is held by someone and arises in a context, and both are modelled
         // elements. Assurance may depend on architecture; the reverse may not.
         private import memo_architecture_operational_context_actors::*;
         private import memo_architecture_operational_context_use_context::*;
+        private import memo_architecture_operational_use_cases::*;
 
         // The kind of need. Was a subclass branch (StakeholderNeed / UserNeed /
         // ClinicalUserNeed / PatientUserNeed / BusinessNeed / ServiceNeed /
@@ -332,6 +399,19 @@ Public namespace: `memo::assurance::requirements::needs`. Declared packages: `me
             :> annotatedElement : SysML::ConnectionDefinition;
             :> annotatedElement : SysML::ConnectionUsage;
             :>> baseType = heldByLinks meta SysML::Usage;
+        }
+
+        connection def Motivates :> MemoRelationship {
+            @MemoIdentity { :>> label = "Motivates"; }
+            attribute :>> isTrace = true;
+            end motivatingNeed : Need :>> source;
+            end motivatedUseCase : UseCase :>> target;
+        }
+        abstract connection motivatesLinks : Motivates[*];
+        metadata def <motivates> MotivatesMetadata :> SemanticMetadata {
+            :> annotatedElement : SysML::ConnectionDefinition;
+            :> annotatedElement : SysML::ConnectionUsage;
+            :>> baseType = motivatesLinks meta SysML::Usage;
         }
     }
 

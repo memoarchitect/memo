@@ -99,7 +99,6 @@ The [verification and validation page](verification-validation.md) explains how 
 | --- | --- | --- |
 | [`Need`](#need) | A stakeholder expectation or problem, with its source, holder and need category. | [API](../sysml-api/assurance/requirements/needs/memo_needs.md#need) |
 | [`Requirement`](#requirement) | A specified design obligation with source information and acceptance criteria. | [API](../sysml-api/assurance/requirements/memo_requirements.md#requirement) |
-| [`RiskDriver`](#riskdriver) | A requirement-source family specialized by risk-related elements such as risks and threats. | [API](../sysml-api/assurance/requirements/memo_requirements.md#riskdriver) |
 
 ### Supporting specification records
 

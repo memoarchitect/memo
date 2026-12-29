@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::assurance::safety_risk`. Declared packages: `memo_assurance_safety_risk_arch_risk`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/safety_risk/memo_arch_risk.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/assurance/src/assurance/safety_risk/memo_arch_risk.sysml)
 
 ??? info "Imports"
 

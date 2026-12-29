@@ -20,6 +20,7 @@ Cybersecurity · [Read the guide](../../../ontology/cybersecurity.md)
 - [`CyberMitigation`](#cybermitigation)
 - [`SecurityRequirement`](#securityrequirement)
 - [`TrustBoundary`](#trustboundary)
+- [`ThreatCategoryKind`](#threatcategorykind)
 - [`ThreatActorKind`](#threatactorkind)
 - [`ThreatCapabilityKind`](#threatcapabilitykind)
 - [`ThreatAccessKind`](#threataccesskind)
@@ -83,6 +84,10 @@ Cybersecurity · [Read the guide](../../../ontology/cybersecurity.md)
 - [`SpectraFlowAssertion`](#spectraflowassertion)
 - [`MonitorsSBOMEntry`](#monitorssbomentry)
 - [`MonitorsSBOMEntryMetadata`](#monitorssbomentrymetadata)
+- [`DerivesCyberRequirement`](#derivescyberrequirement)
+- [`DerivesCyberRequirementMetadata`](#derivescyberrequirementmetadata)
+- [`CrossesTrustBoundary`](#crossestrustboundary)
+- [`CrossesTrustBoundaryMetadata`](#crossestrustboundarymetadata)
 
 
 ## CybersecurityAsset
@@ -107,10 +112,10 @@ part def CybersecurityAsset specializes MemoPart
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `assetKind` | attribute | [`AssetKind`](../../core/enumerations/memo_enumerations.md#assetkind) | `1` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
-| `confidentialityNeed` | attribute | [`SecurityNeedKind`](../../core/enumerations/memo_enumerations.md#securityneedkind) | `1` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
-| `integrityNeed` | attribute | [`SecurityNeedKind`](../../core/enumerations/memo_enumerations.md#securityneedkind) | `1` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
-| `availabilityNeed` | attribute | [`SecurityNeedKind`](../../core/enumerations/memo_enumerations.md#securityneedkind) | `1` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
+| `assetKind` | attribute | [`AssetKind`](../../core/enumerations/memo_enumerations_cybersecurity.md#assetkind) | `1` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
+| `confidentialityNeed` | attribute | [`SecurityNeedKind`](../../core/enumerations/memo_enumerations_cybersecurity.md#securityneedkind) | `1` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
+| `integrityNeed` | attribute | [`SecurityNeedKind`](../../core/enumerations/memo_enumerations_cybersecurity.md#securityneedkind) | `1` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
+| `availabilityNeed` | attribute | [`SecurityNeedKind`](../../core/enumerations/memo_enumerations_cybersecurity.md#securityneedkind) | `1` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
 | `privacyRelevant` | attribute | `Boolean` | `1` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
 | `safetyRelevant` | attribute | `Boolean` | `1` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
 | `assetOwner` | attribute | `String` | `1` | — | [`CybersecurityAsset`](memo_cybersecurity.md#cybersecurityasset) |
@@ -126,10 +131,10 @@ part def CybersecurityAsset specializes MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -170,10 +175,10 @@ part def StoredInformation specializes MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -241,10 +246,10 @@ part def SecurityAssessmentScope specializes MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -274,7 +279,7 @@ part def AttackSurface specializes MemoPart
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `entryPointKind` | attribute | [`InterfaceKind`](../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | — | [`AttackSurface`](memo_cybersecurity.md#attacksurface) |
+| `entryPointKind` | attribute | [`InterfaceKind`](../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`AttackSurface`](memo_cybersecurity.md#attacksurface) |
 | `exposureLevel` | attribute | `String` | `1` | — | [`AttackSurface`](memo_cybersecurity.md#attacksurface) |
 | `reachableFrom` | attribute | `String` | `1` | — | [`AttackSurface`](memo_cybersecurity.md#attacksurface) |
 | `reachableBy` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `0..*` | — | [`AttackSurface`](memo_cybersecurity.md#attacksurface) |
@@ -290,10 +295,10 @@ part def AttackSurface specializes MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -335,10 +340,10 @@ part def AttackSurfaceExclusion specializes MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -360,7 +365,7 @@ part def Threat specializes RiskDriver
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`RiskDriver`](../requirements/memo_requirements.md#riskdriver) |
+| Specializes | [`RiskDriver`](../safety_risk/memo_risk.md#riskdriver) |
 
 
 
@@ -368,11 +373,11 @@ part def Threat specializes RiskDriver
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `threatCategory` | attribute | [`ThreatCategoryKind`](../../core/enumerations/memo_enumerations.md#threatcategorykind) | `1..*` | — | [`Threat`](memo_cybersecurity.md#threat) |
+| `threatCategory` | attribute | [`ThreatCategoryKind`](memo_cybersecurity.md#threatcategorykind) | `1..*` | — | [`Threat`](memo_cybersecurity.md#threat) |
 | `attackVector` | attribute | `String` | `1` | — | [`Threat`](memo_cybersecurity.md#threat) |
 | `threatSource` | attribute | `String` | `1` | — | [`Threat`](memo_cybersecurity.md#threat) |
 | `precondition` | attribute | `String` | `1` | — | [`Threat`](memo_cybersecurity.md#threat) |
-| `affectedConcern` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `1` | — | [`Threat`](memo_cybersecurity.md#threat) |
+| `affectedConcern` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `1` | — | [`Threat`](memo_cybersecurity.md#threat) |
 
 ### Inherited MEMO features
 
@@ -381,15 +386,15 @@ part def Threat specializes RiskDriver
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `driverKind` | attribute | `String` | `1` | — | [`RiskDriver`](../requirements/memo_requirements.md#riskdriver) |
+    | `driverKind` | attribute | `String` | `1` | — | [`RiskDriver`](../safety_risk/memo_risk.md#riskdriver) |
 
 
 
@@ -471,10 +476,10 @@ item def CyberHazard specializes Hazard
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
-    | `hazardType` | attribute | [`HazardTypeKind`](../../core/enumerations/memo_enumerations.md#hazardtypekind) | `1` | — | [`Hazard`](../safety_risk/memo_risk.md#hazard) |
+    | `hazardType` | attribute | [`HazardTypeKind`](../../core/enumerations/memo_enumerations_risk.md#hazardtypekind) | `1` | — | [`Hazard`](../safety_risk/memo_risk.md#hazard) |
     | `subcategory` | attribute | `String` | `0..1` | — | [`Hazard`](../safety_risk/memo_risk.md#hazard) |
     | `energyOrAgent` | attribute | `String` | `0..1` | — | [`Hazard`](../safety_risk/memo_risk.md#hazard) |
-    | `severity` | attribute | [`SeverityKind`](../../core/enumerations/memo_enumerations.md#severitykind) | `1` | — | [`Hazard`](../safety_risk/memo_risk.md#hazard) |
+    | `severity` | attribute | [`SeverityKind`](../../core/enumerations/memo_enumerations_core.md#severitykind) | `1` | — | [`Hazard`](../safety_risk/memo_risk.md#hazard) |
     | `foreseeable` | attribute | `Boolean` | `1` | — | [`Hazard`](../safety_risk/memo_risk.md#hazard) |
 
 
@@ -503,7 +508,7 @@ part def CyberRisk specializes Risk
 | --- | --- | --- | --- | --- | --- |
 | `exploitabilityEstimate` | attribute | `String` | `1` | — | [`CyberRisk`](memo_cybersecurity.md#cyberrisk) |
 | `attackComplexity` | attribute | `String` | `1` | — | [`CyberRisk`](memo_cybersecurity.md#cyberrisk) |
-| `detectability` | attribute | [`DetectionKind`](../../core/enumerations/memo_enumerations.md#detectionkind) | `1` | — | [`CyberRisk`](memo_cybersecurity.md#cyberrisk) |
+| `detectability` | attribute | [`DetectionKind`](../../core/enumerations/memo_enumerations_risk.md#detectionkind) | `1` | — | [`CyberRisk`](memo_cybersecurity.md#cyberrisk) |
 | `essentialPerformanceImpact` | attribute | `String` | `1` | — | [`CyberRisk`](memo_cybersecurity.md#cyberrisk) |
 | `patientSafetyContribution` | attribute | `String` | `1` | — | [`CyberRisk`](memo_cybersecurity.md#cyberrisk) |
 
@@ -514,27 +519,27 @@ part def CyberRisk specializes Risk
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `driverKind` | attribute | `String` | `1` | — | [`RiskDriver`](../requirements/memo_requirements.md#riskdriver) |
-    | `probabilityEstimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations.md#probabilitykind) | `1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
-    | `severityEstimate` | attribute | [`SeverityKind`](../../core/enumerations/memo_enumerations.md#severitykind) | `1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
-    | `p1Estimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations.md#probabilitykind) | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
-    | `p2Estimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations.md#probabilitykind) | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
-    | `riskLevel` | attribute | [`CriticalityKind`](../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
+    | `driverKind` | attribute | `String` | `1` | — | [`RiskDriver`](../safety_risk/memo_risk.md#riskdriver) |
+    | `probabilityEstimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations_risk.md#probabilitykind) | `1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
+    | `severityEstimate` | attribute | [`SeverityKind`](../../core/enumerations/memo_enumerations_core.md#severitykind) | `1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
+    | `p1Estimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations_risk.md#probabilitykind) | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
+    | `p2Estimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations_risk.md#probabilitykind) | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
+    | `riskLevel` | attribute | [`CriticalityKind`](../../core/enumerations/memo_enumerations_core.md#criticalitykind) | `1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
     | `riskZone` | attribute | `String` | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
-    | `acceptability` | attribute | [`RiskAcceptabilityKind`](../../core/enumerations/memo_enumerations.md#riskacceptabilitykind) | `1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
+    | `acceptability` | attribute | [`RiskAcceptabilityKind`](../../core/enumerations/memo_enumerations_risk.md#riskacceptabilitykind) | `1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
     | `estimationBasis` | attribute | `String` | `1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
     | `analysisContext` | attribute | `String` | `1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
     | `foreseeableMisuseIncluded` | attribute | `Boolean` | `1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
-    | `residualProbabilityEstimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations.md#probabilitykind) | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
-    | `residualSeverityEstimate` | attribute | [`SeverityKind`](../../core/enumerations/memo_enumerations.md#severitykind) | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
+    | `residualProbabilityEstimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations_risk.md#probabilitykind) | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
+    | `residualSeverityEstimate` | attribute | [`SeverityKind`](../../core/enumerations/memo_enumerations_core.md#severitykind) | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
     | `residualRiskZone` | attribute | `String` | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
     | `residualBenefitRiskRequired` | attribute | `Boolean` | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
     | `reducedAsFarAsPossible` | attribute | `Boolean` | `0..1` | — | [`Risk`](../safety_risk/memo_risk.md#risk) |
@@ -567,7 +572,7 @@ part def CyberMitigation specializes RiskControlMeasure
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `cyberControlKind` | attribute | [`CyberControlKind`](../../core/enumerations/memo_enumerations.md#cybercontrolkind) | `1` | — | [`CyberMitigation`](memo_cybersecurity.md#cybermitigation) |
+| `cyberControlKind` | attribute | [`CyberControlKind`](../../core/enumerations/memo_enumerations_cybersecurity.md#cybercontrolkind) | `1` | — | [`CyberMitigation`](memo_cybersecurity.md#cybermitigation) |
 | `securityMechanism` | attribute | `String` | `1` | — | [`CyberMitigation`](memo_cybersecurity.md#cybermitigation) |
 | `verificationExpectation` | attribute | `String` | `1` | — | [`CyberMitigation`](memo_cybersecurity.md#cybermitigation) |
 | `hardeningScope` | attribute | `String` | `1` | — | [`CyberMitigation`](memo_cybersecurity.md#cybermitigation) |
@@ -582,16 +587,16 @@ part def CyberMitigation specializes RiskControlMeasure
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `controlKind` | attribute | [`RiskControlKind`](../../core/enumerations/memo_enumerations.md#riskcontrolkind) | `1` | — | [`RiskControlMeasure`](../safety_risk/memo_risk.md#riskcontrolmeasure) |
-    | `implementationKind` | attribute | [`RiskControlImplementationKind`](../../core/enumerations/memo_enumerations.md#riskcontrolimplementationkind) | `1` | — | [`RiskControlMeasure`](../safety_risk/memo_risk.md#riskcontrolmeasure) |
+    | `controlKind` | attribute | [`RiskControlKind`](../../core/enumerations/memo_enumerations_risk.md#riskcontrolkind) | `1` | — | [`RiskControlMeasure`](../safety_risk/memo_risk.md#riskcontrolmeasure) |
+    | `implementationKind` | attribute | [`RiskControlImplementationKind`](../../core/enumerations/memo_enumerations_risk.md#riskcontrolimplementationkind) | `1` | — | [`RiskControlMeasure`](../safety_risk/memo_risk.md#riskcontrolmeasure) |
     | `priorityRationale` | attribute | `String` | `0..1` | — | [`RiskControlMeasure`](../safety_risk/memo_risk.md#riskcontrolmeasure) |
     | `verificationStatus` | attribute | `String` | `1` | — | [`RiskControlMeasure`](../safety_risk/memo_risk.md#riskcontrolmeasure) |
     | `implementationStatus` | attribute | `String` | `0..1` | — | [`RiskControlMeasure`](../safety_risk/memo_risk.md#riskcontrolmeasure) |
@@ -632,19 +637,19 @@ requirement def SecurityRequirement :> Requirement
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
     | `requirementType` | attribute | [`RequirementTypeKind`](../requirements/memo_requirements.md#requirementtypekind) | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
-    | `sourceKind` | attribute | [`RequirementSourceKind`](../../core/enumerations/memo_enumerations.md#requirementsourcekind) | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
-    | `concernKind` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
+    | `sourceKind` | attribute | [`RequirementSourceKind`](../../core/enumerations/memo_enumerations_requirements.md#requirementsourcekind) | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
+    | `concernKind` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
     | `acceptanceCriteria` | attribute | `String` | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
     | `subjectDescription` | attribute | `String` | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
     | `actorDescription` | attribute | `String` | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
     | `assumptionSummary` | attribute | `String` | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
     | `guaranteeSummary` | attribute | `String` | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
-    | `notation` | attribute | [`RequirementNotationKind`](../../core/enumerations/memo_enumerations.md#requirementnotationkind) | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
-    | `earsPattern` | attribute | [`EarsPatternKind`](../../core/enumerations/memo_enumerations.md#earspatternkind) | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
-    | `obligation` | attribute | [`ObligationKind`](../../core/enumerations/memo_enumerations.md#obligationkind) | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
+    | `notation` | attribute | [`RequirementNotationKind`](../../core/enumerations/memo_enumerations_requirements.md#requirementnotationkind) | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
+    | `earsPattern` | attribute | [`EarsPatternKind`](../../core/enumerations/memo_enumerations_requirements.md#earspatternkind) | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
+    | `obligation` | attribute | [`ObligationKind`](../../core/enumerations/memo_enumerations_requirements.md#obligationkind) | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
     | `conditionClause` | attribute | `String` | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
     | `systemResponse` | attribute | `String` | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
-    | `safetyClass` | attribute | [`SafetyClassKind`](../../core/enumerations/memo_enumerations.md#safetyclasskind) | `0..1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
+    | `safetyClass` | attribute | [`SafetyClassKind`](../../core/enumerations/memo_enumerations_standards.md#safetyclasskind) | `0..1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
     | `electricalSafetyRelevant` | attribute | `Boolean` | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
     | `specificationDomain` | attribute | `String` | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
     | `sourceFolder` | attribute | `String` | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
@@ -685,14 +690,45 @@ part def TrustBoundary specializes InterfaceElement
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+
+
+
+## ThreatCategoryKind
+
+The first six are STRIDE. `privacyLoss` and `supplyChain` are MEMO's own.
+
+
+
+```sysml
+enum def ThreatCategoryKind
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `enum def` |
+| Abstract | No |
+| Specializes | — |
+
+### Allowed values
+
+- `spoofing`
+- `tampering`
+- `repudiation`
+- `informationDisclosure`
+- `denialOfService`
+- `elevationOfPrivilege`
+- `privacyLoss`
+- `supplyChain`
+
+
 
 
 
@@ -1033,15 +1069,15 @@ part def ThreatActor specializes MemoActor
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `actorKind` | attribute | [`ActorKind`](../../core/enumerations/memo_enumerations.md#actorkind) | `1` | — | [`OperationalParticipant`](../../architecture/operational/context/actors/memo_actors.md#operationalparticipant) |
+    | `actorKind` | attribute | [`ActorKind`](../../core/enumerations/memo_enumerations_operational.md#actorkind) | `1` | — | [`OperationalParticipant`](../../architecture/operational/context/actors/memo_actors.md#operationalparticipant) |
     | `trainingLevel` | attribute | `String` | `1` | — | [`OperationalParticipant`](../../architecture/operational/context/actors/memo_actors.md#operationalparticipant) |
     | `responsibility` | attribute | `String` | `1` | — | [`OperationalParticipant`](../../architecture/operational/context/actors/memo_actors.md#operationalparticipant) |
 
@@ -1082,10 +1118,10 @@ part def AttackTechnique specializes MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -1116,7 +1152,7 @@ part def SecurityProperty specializes MemoPart
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `objectiveKind` | attribute | [`SecurityObjectiveKind`](memo_cybersecurity.md#securityobjectivekind) | `1` | — | [`SecurityProperty`](memo_cybersecurity.md#securityproperty) |
-| `impactLevel` | attribute | [`CriticalityKind`](../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`SecurityProperty`](memo_cybersecurity.md#securityproperty) |
+| `impactLevel` | attribute | [`CriticalityKind`](../../core/enumerations/memo_enumerations_core.md#criticalitykind) | `1` | — | [`SecurityProperty`](memo_cybersecurity.md#securityproperty) |
 | `propertyRationale` | attribute | `String` | `1` | — | [`SecurityProperty`](memo_cybersecurity.md#securityproperty) |
 
 ### Inherited MEMO features
@@ -1126,10 +1162,10 @@ part def SecurityProperty specializes MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -1172,10 +1208,10 @@ part def CybersecurityAssumption specializes MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -1207,10 +1243,13 @@ action def AttackPath specializes OperativeScenario
 | --- | --- | --- | --- | --- | --- |
 | `entryPoint` | attribute | `String` | `1` | — | [`AttackPath`](memo_cybersecurity.md#attackpath) |
 | `attackGoal` | attribute | `String` | `1` | — | [`AttackPath`](memo_cybersecurity.md#attackpath) |
+| `defaultCategory` | attribute | [`ThreatCategoryKind`](memo_cybersecurity.md#threatcategorykind) | `0..1` | — | [`AttackPath`](memo_cybersecurity.md#attackpath) |
+| `securityObjective` | attribute | `String` | `1` | — | [`AttackPath`](memo_cybersecurity.md#attackpath) |
+| `abuseCase` | ref | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) | `0..1` | — | [`AttackPath`](memo_cybersecurity.md#attackpath) |
 
 ### Inherited MEMO features
 
-??? info "Show 21 inherited features"
+??? info "Show 12 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -1226,15 +1265,6 @@ action def AttackPath specializes OperativeScenario
     | `pathSummary` | attribute | `String` | `1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
     | `useContext` | ref | [`UseContext`](../../architecture/operational/context/use_context/memo_use_context.md#usecontext) | `0..1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
     | `likelihood` | attribute | [`ProbabilityValue`](../../architecture/operational/activities/memo_activities.md#probabilityvalue) | `0..1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `actorDescription` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `assumptionSummary` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `guaranteeSummary` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `securityObjective` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `abuseCase` | ref | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) | `0..1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `defaultCategory` | attribute | [`ThreatCategoryKind`](../../core/enumerations/memo_enumerations.md#threatcategorykind) | `0..1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `verificationEnvironment` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `stimulusSummary` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `selectionRationale` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
 
 
 
@@ -1299,11 +1329,11 @@ verification def SecurityAssessmentCase :> VerificationCase
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `methodKind` | attribute | [`MemoVerificationMethodKind`](../../core/enumerations/memo_enumerations.md#memoverificationmethodkind) | `1` | — | [`VerificationCase`](../verification_validation/memo_assurance.md#verificationcase) |
+    | `methodKind` | attribute | [`MemoVerificationMethodKind`](../../core/enumerations/memo_enumerations_functional.md#memoverificationmethodkind) | `1` | — | [`VerificationCase`](../verification_validation/memo_assurance.md#verificationcase) |
     | `acceptanceCriteria` | attribute | `String` | `1` | — | [`VerificationCase`](../verification_validation/memo_assurance.md#verificationcase) |
-    | `testCategory` | attribute | [`TestCategoryKind`](../../core/enumerations/memo_enumerations.md#testcategorykind) | `0..1` | — | [`VerificationCase`](../verification_validation/memo_assurance.md#verificationcase) |
-    | `testLevel` | attribute | [`TestLevelKind`](../../core/enumerations/memo_enumerations.md#testlevelkind) | `0..1` | — | [`VerificationCase`](../verification_validation/memo_assurance.md#verificationcase) |
-    | `testEnvironment` | attribute | [`TestEnvironmentKind`](../../core/enumerations/memo_enumerations.md#testenvironmentkind) | `0..1` | — | [`VerificationCase`](../verification_validation/memo_assurance.md#verificationcase) |
+    | `testCategory` | attribute | [`TestCategoryKind`](../../core/enumerations/memo_enumerations_verification.md#testcategorykind) | `0..1` | — | [`VerificationCase`](../verification_validation/memo_assurance.md#verificationcase) |
+    | `testLevel` | attribute | [`TestLevelKind`](../../core/enumerations/memo_enumerations_verification.md#testlevelkind) | `0..1` | — | [`VerificationCase`](../verification_validation/memo_assurance.md#verificationcase) |
+    | `testEnvironment` | attribute | [`TestEnvironmentKind`](../../core/enumerations/memo_enumerations_verification.md#testenvironmentkind) | `0..1` | — | [`VerificationCase`](../verification_validation/memo_assurance.md#verificationcase) |
     | `sampleSize` | attribute | `Integer` | `0..1` | — | [`VerificationCase`](../verification_validation/memo_assurance.md#verificationcase) |
     | `sampleSizeRationale` | attribute | `String` | `0..1` | — | [`VerificationCase`](../verification_validation/memo_assurance.md#verificationcase) |
     | `worstCaseCondition` | attribute | `String` | `0..1` | — | [`VerificationCase`](../verification_validation/memo_assurance.md#verificationcase) |
@@ -1333,7 +1363,7 @@ part def SecurityFinding specializes MemoEvidence
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `findingIdentifier` | attribute | `String` | `1` | — | [`SecurityFinding`](memo_cybersecurity.md#securityfinding) |
-| `severity` | attribute | [`CriticalityKind`](../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`SecurityFinding`](memo_cybersecurity.md#securityfinding) |
+| `severity` | attribute | [`CriticalityKind`](../../core/enumerations/memo_enumerations_core.md#criticalitykind) | `1` | — | [`SecurityFinding`](memo_cybersecurity.md#securityfinding) |
 | `cvssBaseScore` | attribute | `Real` | `1` | — | [`SecurityFinding`](memo_cybersecurity.md#securityfinding) |
 | `cvssVector` | attribute | `String` | `1` | — | [`SecurityFinding`](memo_cybersecurity.md#securityfinding) |
 | `findingStatus` | attribute | [`SecurityFindingStatusKind`](memo_cybersecurity.md#securityfindingstatuskind) | `1` | — | [`SecurityFinding`](memo_cybersecurity.md#securityfinding) |
@@ -1349,17 +1379,17 @@ part def SecurityFinding specializes MemoEvidence
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `evidenceKind` | attribute | [`EvidenceKind`](../../core/common/memo_common.md#evidencekind) | `1` | — | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) |
     | `version` | attribute | `String` | `1` | — | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) |
-    | `artifactKind` | attribute | [`ArtifactKind`](../../core/enumerations/memo_enumerations.md#artifactkind) | `0..1` | — | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) |
+    | `artifactKind` | attribute | [`ArtifactKind`](../../core/enumerations/memo_enumerations_core.md#artifactkind) | `0..1` | — | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) |
     | `resultSummary` | attribute | `String` | `1` | — | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) |
     | `evidenceType` | attribute | `String` | `1` | — | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) |
     | `integrityStatus` | attribute | `String` | `1` | — | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) |
@@ -1405,17 +1435,17 @@ part def SecurityAssessmentReport specializes MemoEvidence
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `evidenceKind` | attribute | [`EvidenceKind`](../../core/common/memo_common.md#evidencekind) | `1` | — | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) |
     | `version` | attribute | `String` | `1` | — | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) |
-    | `artifactKind` | attribute | [`ArtifactKind`](../../core/enumerations/memo_enumerations.md#artifactkind) | `0..1` | — | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) |
+    | `artifactKind` | attribute | [`ArtifactKind`](../../core/enumerations/memo_enumerations_core.md#artifactkind) | `0..1` | — | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) |
     | `resultSummary` | attribute | `String` | `1` | — | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) |
     | `evidenceType` | attribute | `String` | `1` | — | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) |
     | `integrityStatus` | attribute | `String` | `1` | — | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) |
@@ -1488,10 +1518,10 @@ part def CyberRiskAssessment specializes MemoPart
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `assessmentStage` | attribute | [`CyberRiskAssessmentStageKind`](memo_cybersecurity.md#cyberriskassessmentstagekind) | `1` | — | [`CyberRiskAssessment`](memo_cybersecurity.md#cyberriskassessment) |
-| `probabilityEstimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations.md#probabilitykind) | `1` | — | [`CyberRiskAssessment`](memo_cybersecurity.md#cyberriskassessment) |
-| `severityEstimate` | attribute | [`SeverityKind`](../../core/enumerations/memo_enumerations.md#severitykind) | `1` | — | [`CyberRiskAssessment`](memo_cybersecurity.md#cyberriskassessment) |
-| `riskLevel` | attribute | [`CriticalityKind`](../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`CyberRiskAssessment`](memo_cybersecurity.md#cyberriskassessment) |
-| `acceptability` | attribute | [`RiskAcceptabilityKind`](../../core/enumerations/memo_enumerations.md#riskacceptabilitykind) | `1` | — | [`CyberRiskAssessment`](memo_cybersecurity.md#cyberriskassessment) |
+| `probabilityEstimate` | attribute | [`ProbabilityKind`](../../core/enumerations/memo_enumerations_risk.md#probabilitykind) | `1` | — | [`CyberRiskAssessment`](memo_cybersecurity.md#cyberriskassessment) |
+| `severityEstimate` | attribute | [`SeverityKind`](../../core/enumerations/memo_enumerations_core.md#severitykind) | `1` | — | [`CyberRiskAssessment`](memo_cybersecurity.md#cyberriskassessment) |
+| `riskLevel` | attribute | [`CriticalityKind`](../../core/enumerations/memo_enumerations_core.md#criticalitykind) | `1` | — | [`CyberRiskAssessment`](memo_cybersecurity.md#cyberriskassessment) |
+| `acceptability` | attribute | [`RiskAcceptabilityKind`](../../core/enumerations/memo_enumerations_risk.md#riskacceptabilitykind) | `1` | — | [`CyberRiskAssessment`](memo_cybersecurity.md#cyberriskassessment) |
 | `controlsAppliedSummary` | attribute | `String` | `1` | — | [`CyberRiskAssessment`](memo_cybersecurity.md#cyberriskassessment) |
 | `assessmentDate` | attribute | `String` | `1` | — | [`CyberRiskAssessment`](memo_cybersecurity.md#cyberriskassessment) |
 | `assessor` | attribute | `String` | `1` | — | [`CyberRiskAssessment`](memo_cybersecurity.md#cyberriskassessment) |
@@ -1504,10 +1534,10 @@ part def CyberRiskAssessment specializes MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -1552,10 +1582,10 @@ part def VulnerabilityAssessment specializes MemoPart
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
@@ -2856,11 +2886,142 @@ metadata def <monitorsSBOMEntry> MonitorsSBOMEntryMetadata :> SemanticMetadata
 
 
 
+## DerivesCyberRequirement
+
+The ends are the basic types, so that a risk of safety can lead to a security requirement too, and any connector, flow or port can cross a boundary.
+
+
+
+```sysml
+connection def DerivesCyberRequirement :> MemoRelationship
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `connection def` |
+| Abstract | No |
+| Specializes | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `isTrace` | attribute | `Boolean` | `1` | `true` | [`DerivesCyberRequirement`](memo_cybersecurity.md#derivescyberrequirement) |
+| `sourceThreatOrRisk` | end | [`RequirementDriver`](../../core/common/memo_common.md#requirementdriver) | `1` | — | [`DerivesCyberRequirement`](memo_cybersecurity.md#derivescyberrequirement) |
+| `targetRequirement` | end | [`MemoRequirementElement`](../../core/common/memo_common.md#memorequirementelement) | `1` | — | [`DerivesCyberRequirement`](memo_cybersecurity.md#derivescyberrequirement) |
+
+### Inherited MEMO features
+
+??? info "Show 8 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+## DerivesCyberRequirementMetadata
+
+Derives cyber requirement metadata definition specializing `SemanticMetadata`.
+
+
+
+```sysml
+metadata def <derivesCyberRequirement> DerivesCyberRequirementMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+
+
+
+
+
+
+
+## CrossesTrustBoundary
+
+Typed relationship from `any element` to `any element`.
+
+
+
+```sysml
+connection def CrossesTrustBoundary :> MemoRelationship
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `connection def` |
+| Abstract | No |
+| Specializes | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `crossingKind` | attribute | [`InterfaceKind`](../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`CrossesTrustBoundary`](memo_cybersecurity.md#crossestrustboundary) |
+| `boundary` | end | `inferred by SysML` | `1` | — | [`CrossesTrustBoundary`](memo_cybersecurity.md#crossestrustboundary) |
+| `crossingItem` | end | `inferred by SysML` | `1` | — | [`CrossesTrustBoundary`](memo_cybersecurity.md#crossestrustboundary) |
+
+### Inherited MEMO features
+
+??? info "Show 9 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+
+
+
+## CrossesTrustBoundaryMetadata
+
+Crosses trust boundary metadata definition specializing `SemanticMetadata`.
+
+
+
+```sysml
+metadata def <crossesTrustBoundary> CrossesTrustBoundaryMetadata :> SemanticMetadata
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | `SemanticMetadata` |
+
+
+
+
+
+
+
 ## Package and source details
 
 Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_assurance_cybersecurity`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/cybersecurity/memo_cybersecurity.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/cybersecurity/src/assurance/cybersecurity/memo_cybersecurity.sysml)
 
 ??? info "Imports"
 
@@ -2870,7 +3031,9 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
     | private | `ScalarValues::*` |
     | private | `memo_core_relationships::*` |
     | private | `memo_core_common::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_core_enumerations_core::*` |
+    | private | `memo_core_enumerations_risk::*` |
+    | private | `memo_core_enumerations_cybersecurity::*` |
     | private | `memo_architecture_operational_context_actors::*` |
     | private | `memo_assurance_requirements::*` |
     | private | `memo_assurance_safety_risk::*` |
@@ -2895,7 +3058,9 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
         private import memo_core_relationships::*;   // MemoRelationship
 
         private import memo_core_common::*;
-        private import memo_core_enumerations::*;
+        private import memo_core_enumerations_core::*;
+        private import memo_core_enumerations_risk::*;
+        private import memo_core_enumerations_cybersecurity::*;
         private import memo_architecture_operational_context_actors::*;
         private import memo_assurance_requirements::*;
         private import memo_assurance_safety_risk::*;
@@ -3058,6 +3223,18 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
         }
 
         // ── Product-security and threat-intelligence extensions ─────────
+        // The first six are STRIDE. `privacyLoss` and `supplyChain` are MEMO's own.
+        enum def ThreatCategoryKind {
+            enum spoofing;
+            enum tampering;
+            enum repudiation;
+            enum informationDisclosure;
+            enum denialOfService;
+            enum elevationOfPrivilege;
+            enum privacyLoss;
+            enum supplyChain;
+        }
+
         enum def ThreatActorKind {
             enum insider;
             enum serviceTechnician;
@@ -3176,6 +3353,9 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
             @MemoIdentity { :>> label = "Attack path"; }
             attribute entryPoint : String;
             attribute attackGoal : String;
+            attribute defaultCategory : ThreatCategoryKind[0..1];
+            attribute securityObjective : String;
+            ref abuseCase : OperativeScenario[0..1];
         }
 
         // Security assessment: a case is the planned activity (penetration test,
@@ -3516,6 +3696,33 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
             :> annotatedElement : SysML::ConnectionDefinition;
             :> annotatedElement : SysML::ConnectionUsage;
             :>> baseType = monitorsSBOMEntryLinks meta SysML::Usage;
+        }
+
+        // The ends are the basic types, so that a risk of safety can lead to a security requirement too, and any
+        // connector, flow or port can cross a boundary.
+        connection def DerivesCyberRequirement :> MemoRelationship {
+            @MemoIdentity { :>> label = "Derives cyber requirement"; }
+            attribute :>> isTrace = true;
+            end sourceThreatOrRisk : RequirementDriver :>> source;
+            end targetRequirement : MemoRequirementElement :>> target;
+        }
+        abstract connection derivesCyberRequirementLinks : DerivesCyberRequirement[*];
+        metadata def <derivesCyberRequirement> DerivesCyberRequirementMetadata :> SemanticMetadata {
+            :> annotatedElement : SysML::ConnectionDefinition;
+            :> annotatedElement : SysML::ConnectionUsage;
+            :>> baseType = derivesCyberRequirementLinks meta SysML::Usage;
+        }
+        connection def CrossesTrustBoundary :> MemoRelationship {
+            @MemoIdentity { :>> label = "Crosses trust boundary"; }
+            attribute crossingKind : InterfaceKind;
+            end boundary :>> source;
+            end crossingItem :>> target;
+        }
+        abstract connection crossesTrustBoundaryLinks : CrossesTrustBoundary[*];
+        metadata def <crossesTrustBoundary> CrossesTrustBoundaryMetadata :> SemanticMetadata {
+            :> annotatedElement : SysML::ConnectionDefinition;
+            :> annotatedElement : SysML::ConnectionUsage;
+            :>> baseType = crossesTrustBoundaryLinks meta SysML::Usage;
         }
     }
 

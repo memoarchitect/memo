@@ -4,13 +4,11 @@
 
 | Package | Import | Contains |
 | --- | --- | --- |
-| `memoarchitect/memo-ontology` | `memo::*` | Elements, relationships, rules and viewpoints. It includes the AADL library, unmodified |
+| `memoarchitect/memo-ontology` | `memo::*` | Elements, relationships, rules and viewpoints of every layer and discipline, and clinical procedures |
 | `memoarchitect/memo-methodology-default` | `memo_methodology::*` | The default methodology |
-| `memoarchitect/memo-extension-clinical` | `memo_extension_clinical::*` | Clinical procedures |
 | `memoarchitect/memo-extension-anatomy` | `memo_extension_anatomy_fma::*` | Human anatomy, from the Foundational Model of Anatomy |
-| `memoarchitect/memo-extension-risk-analysis` | `memo_extension_risk_analysis::*` | Risk analysis |
 
-Every package depends on the ontology, and Clinical also depends on Anatomy. Anatomy brings in one package per organ system, and you can add a single one instead: see [Anatomy](../../ontology/extensions/anatomy.md#choose-a-package). Sysand installs what a package depends on.
+The ontology brings in a package for each layer and discipline: see [The packages of MEMO](../../architecture/packages.md). One of them, `memo-logical`, includes the AADL library, unmodified. Anatomy brings in one package per organ system, and you can add a single one instead: see [Anatomy](../../ontology/extensions/anatomy.md#choose-a-package). Sysand installs what a package depends on.
 
 ## 1. Add the packages
 

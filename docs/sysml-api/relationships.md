@@ -19,7 +19,6 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 | [`EnablesUseCase`](architecture/operational/structure/memo_operational.md#enablesusecase) | An operational capability enables a use case (the ability the actor draws on to carry it out). Capability is tied to the use case, not to individual activities. | `connection def` |
 | [`Governs`](architecture/operational/context/stakeholders/memo_stakeholders.md#governs) | Typed relationship from `any element` to `MemoPart`. | `connection def` |
 | [`InteractsInContext`](architecture/operational/context/use_context/memo_use_context.md#interactsincontext) | The single relation a system context view draws. A context diagram labels its edges with open-ended verbs — "directs procedure", "electrical power", "fluid supply", "environmental conditions".… | `connection def` |
-| [`Motivates`](architecture/operational/use_cases/memo_use_cases.md#motivates) | Typed relationship from `Need` to `UseCase`. | `connection def` |
 | [`RealizesUseCase`](architecture/operational/workflows/memo_workflows.md#realizesusecase) | The use case a workflow realizes. Many workflows may trace to one use case; the use case does not own its workflows (the trace points upward, workflow → use case). | `connection def` |
 | [`RequiresCapability`](architecture/operational/structure/memo_operational.md#requirescapability) | The intended use requires these operational capabilities (ARCADIA: Mission Requires Capability). | `connection def` |
 | [`SituatedIn`](architecture/operational/context/use_context/memo_use_context.md#situatedin) | Typed relationship from `UseContext` to `UseEnvironment`. | `connection def` |
@@ -60,11 +59,9 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 | --- | --- | --- |
 | [`CapturesScreen`](architecture/implementation/ui/memo_ui.md#capturesscreen) | Which modelled screen an image is a rendering of. | `connection def` |
 | [`ComponentExchange`](architecture/implementation/software/interfaces/memo_software_interfaces.md#componentexchange) | A concrete port connection (`AADL::PortConnection`) joining component ports. | `interface def` |
-| [`ControlImplementedBy`](architecture/implementation/ui/memo_ui.md#controlimplementedby) | A risk control implemented by a UI element or by task design (confirmation dialog, lockout, guarded control). | `connection def` |
 | [`DataInterface`](architecture/implementation/software/interfaces/memo_software_interfaces.md#datainterface) (abstract) | An abstract interface contract for data interaction. | `interface def` |
 | [`DependsOnSoup`](architecture/implementation/software/structure/memo_software_structure.md#dependsonsoup) | Typed relationship from `MemoPart` to `SoftwareElement`. | `connection def` |
 | [`ElementTriggersAction`](architecture/implementation/ui/memo_ui.md#elementtriggersaction) | Typed relationship from `MemoPart` to `UIAction`. | `connection def` |
-| [`ErrorAtElement`](architecture/implementation/ui/memo_ui.md#erroratelement) | Typed relationship from `UseError` to `MemoPart`. | `connection def` |
 | [`FlowServesUseCase`](architecture/implementation/ui/memo_ui.md#flowservesusecase) | Typed relationship from `InteractionFlow` to `UseCase`. | `connection def` |
 | [`NavigatesTo`](architecture/implementation/ui/memo_ui.md#navigatesto) | Typed relationship from `UIElement` to `UIElement`. | `connection def` |
 | [`PhysicalFlow`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#physicalflow) (abstract) | The abstract physical transfer family. | `flow def` |
@@ -119,6 +116,7 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 | --- | --- | --- |
 | [`ArisesIn`](assurance/requirements/needs/memo_needs.md#arisesin) | Typed relationship from `Need` to `MemoElement`. | `connection def` |
 | [`HeldBy`](assurance/requirements/needs/memo_needs.md#heldby) | Whose need this is. The holder is a modelled participant — a User, with the profile IEC 62366-1 asks for, or another operational participant — so "which users does this need serve" is a question the model answers rather than a sentence a reader interprets. | `connection def` |
+| [`Motivates`](assurance/requirements/needs/memo_needs.md#motivates) | Typed relationship from `Need` to `UseCase`. | `connection def` |
 
 
 ### Safety and risk
@@ -130,6 +128,7 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 | [`AssessedAgainst`](assurance/safety_risk/memo_risk.md#assessedagainst) | Typed relationship from `Risk` to `RiskMatrix`. | `connection def` |
 | [`Causes`](assurance/safety_risk/analysis/memo_fmea.md#causes) | Typed relationship from `any element` to `any element`. | `connection def` |
 | [`ContainsEvent`](assurance/safety_risk/analysis/memo_fmea.md#containsevent) | Typed relationship from `MinimalCutSet` to `FaultTreeNode`. | `connection def` |
+| [`ControlImplementedBy`](assurance/safety_risk/memo_risk.md#controlimplementedby) | A risk control implemented by a UI element or by task design (confirmation dialog, lockout, guarded control). | `connection def` |
 | [`DetectedBy`](assurance/safety_risk/analysis/memo_fmea.md#detectedby) | Typed relationship from `FailureMode` to `DetectionMethod`. | `connection def` |
 | [`EstimatedFor`](assurance/safety_risk/memo_risk.md#estimatedfor) | Typed relationship from `Risk` to `RiskItem`. | `connection def` |
 | [`EvaluatedIn`](assurance/safety_risk/memo_risk.md#evaluatedin) | Typed relationship from `ResidualRisk` to `OverallResidualRiskEvaluation`. | `connection def` |
@@ -142,6 +141,9 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 | [`Mitigates`](assurance/safety_risk/memo_risk.md#mitigates) | Typed relationship from `any element` to `any element`. | `connection def` |
 | [`ProducesEvent`](assurance/safety_risk/analysis/memo_fmea.md#producesevent) | Typed relationship from `FaultTreeNode` to `FaultTreeNode`. | `connection def` |
 | [`ReducedBy`](assurance/safety_risk/memo_risk.md#reducedby) | Typed relationship from `Risk` to `RiskControlMeasure`. | `connection def` |
+| [`RiskAnalysisCorrespondsToHarm`](assurance/safety_risk/extended/memo_risk_extended.md#riskanalysiscorrespondstoharm) | Links a clinical adverse event to the Harm entry in the shared risk library. | `connection def` |
+| [`RiskAnalysisIntroducesRisk`](assurance/safety_risk/extended/memo_risk_extended.md#riskanalysisintroducesrisk) | Records a new risk introduced by a risk control measure (ISO 14971 §7.5). | `connection def` |
+| [`RiskAnalysisMapsAdverseEvent`](assurance/safety_risk/extended/memo_risk_extended.md#riskanalysismapsadverseevent) | Maps an observed or expected clinical adverse event to a product Risk (ISO 14971 §10). | `connection def` |
 | [`TracesRisk`](assurance/safety_risk/memo_risk.md#tracesrisk) | Typed relationship from `RiskItem` to `RiskItem`. | `connection def` |
 | [`WeighedAgainst`](assurance/safety_risk/memo_risk.md#weighedagainst) | Typed relationship from `Benefit` to `Risk`. | `connection def` |
 
@@ -158,7 +160,9 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 | [`AssessesVulnerability`](assurance/cybersecurity/memo_cybersecurity.md#assessesvulnerability) | Typed relationship from `VulnerabilityAssessment` to `Vulnerability`. | `connection def` |
 | [`AttributedToThreatActor`](assurance/cybersecurity/memo_cybersecurity.md#attributedtothreatactor) | Typed relationship from `Threat` to `ThreatActor`. | `connection def` |
 | [`ConditionsCyberElement`](assurance/cybersecurity/memo_cybersecurity.md#conditionscyberelement) | Typed relationship from `CybersecurityAssumption` to `any element`. | `connection def` |
+| [`CrossesTrustBoundary`](assurance/cybersecurity/memo_cybersecurity.md#crossestrustboundary) | Typed relationship from `any element` to `any element`. | `connection def` |
 | [`DemonstratesAttackPath`](assurance/cybersecurity/memo_cybersecurity.md#demonstratesattackpath) | Typed relationship from `SecurityFinding` to `AttackPath`. | `connection def` |
+| [`DerivesCyberRequirement`](assurance/cybersecurity/memo_cybersecurity.md#derivescyberrequirement) | The ends are the basic types, so that a risk of safety can lead to a security requirement too, and any connector, flow or port can cross a boundary. | `connection def` |
 | [`Exploits`](assurance/cybersecurity/memo_cybersecurity.md#exploits) | Typed relationship from `Threat` to `Vulnerability`. | `connection def` |
 | [`ExposesAsset`](assurance/cybersecurity/memo_cybersecurity.md#exposesasset) | Typed relationship from `AttackSurface` to `CybersecurityAsset`. | `connection def` |
 | [`HasSecurityProperty`](assurance/cybersecurity/memo_cybersecurity.md#hassecurityproperty) | Typed relationship from `CybersecurityAsset` to `SecurityProperty`. | `connection def` |
@@ -180,6 +184,7 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 | Definition | Description | SysML kind |
 | --- | --- | --- |
 | [`CommitsUseError`](assurance/human_factors/memo_human_factors.md#commitsuseerror) | Typed relationship from `ScenarioStep` to `UseError`. | `connection def` |
+| [`ErrorAtElement`](assurance/human_factors/memo_human_factors.md#erroratelement) | Typed relationship from `UseError` to `MemoPart`. | `connection def` |
 | [`EvaluatesTask`](assurance/human_factors/memo_human_factors.md#evaluatestask) | Typed relationship from `MemoEvidence` to `ScenarioStep`. | `connection def` |
 | [`TestedByUsability`](assurance/human_factors/memo_human_factors.md#testedbyusability) | Typed relationship from `any element` to `MemoVerificationCase`. | `connection def` |
 
@@ -205,8 +210,6 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 | [`BindsToInterface`](core/relationships/memo_relationships.md#bindstointerface) | Typed relationship from `any element` to `any element`. | `connection def` |
 | [`CommentsOn`](core/annotations/memo_annotations.md#commentson) | Replies form a thread through the ordinary Composes relation (parent comment → reply), so CR-ONT-001's acyclicity invariant already covers comment threads and no thread-specific relation is needed.… | `connection def` |
 | [`ContainsPart`](core/relationships/memo_relationships.md#containspart) | Explicit containment between parts when native SysML nesting (`composes`) is not used — e.g., a physical board or enclosure containing a processing node, or an isolation boundary / fault containment region enclosing parts.… | `connection def` |
-| [`CrossesTrustBoundary`](core/relationships/memo_relationships.md#crossestrustboundary) | Typed relationship from `any element` to `any element`. | `connection def` |
-| [`DerivesCyberRequirement`](core/relationships/memo_relationships.md#derivescyberrequirement) | Precedence is native `succession` (`first a then b;`). | `connection def` |
 | [`DerivesFrom`](core/relationships/memo_relationships.md#derivesfrom) | Typed relationship from `any element` to `MemoRequirementElement`. | `connection def` |
 | [`Interface`](core/common/memo_common.md#interface) (abstract) | The common contract of an interface, whatever layer it is on: what crosses, which way, under what timing, and how much it matters to safety and security. Concrete layers specialize it as LogicalInterface, SoftwareInterface, or PhysicalInterface. | `interface def` |
 | [`MemoInterface`](core/common/memo_common.md#memointerface) (abstract) | Interaction-contract foundation for interface definitions between ports. | `interface def` |
@@ -215,7 +218,7 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 | [`ProducesEvidence`](core/relationships/memo_relationships.md#producesevidence) | A realization (realizing/concrete element → realized/abstract element) is native `#refinement dependency`: write `#refinement dependency <realizing> to <realized>;`. `#refinement` places no metaclass restriction on either end. | `connection def` |
 | [`RationaleFor`](core/annotations/memo_annotations.md#rationalefor) | Typed relationship from `ModelRationale` to `any element`. | `connection def` |
 | [`ScopedTo`](core/relationships/memo_relationships.md#scopedto) | Typed relationship from `any element` to `MemoPart`. | `connection def` |
-| [`Validates`](core/relationships/memo_relationships.md#validates) | Typed relationship from `any element` to `MemoVerificationCase`. | `connection def` |
+| [`Validates`](core/relationships/memo_relationships.md#validates) | Precedence is native `succession` (`first a then b;`). | `connection def` |
 
 
 ### Artifacts
@@ -224,7 +227,7 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
-| [`Changes`](artifacts/configuration_management/memo_configuration_management.md#changes) | Typed relationship from `ChangeRequest` to `MemoPart`. | `connection def` |
+| [`Changes`](artifacts/configuration_management/memo_configuration_management_assurance.md#changes) | Typed relationship from `ChangeRequest` to `MemoPart`. | `connection def` |
 | [`ConformsTo`](artifacts/standards/memo_artifacts_standards_traceability.md#conformsto) | Relationships | `connection def` |
 | [`TracesToDocument`](artifacts/standards/memo_artifacts_standards_traceability.md#tracestodocument) | Typed relationship from `MemoArtifact` to `ControlledArtifact`. | `connection def` |
 
@@ -268,15 +271,3 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 | [`ClinicalLeadsToNeed`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalleadstoneed) | Connects a challenge or an opportunity to a need that answers it. | `connection def` |
 | [`ClinicalTargetsAnatomy`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltargetsanatomy) | Links a procedure to the anatomy it treats. It is written as the procedure's `targetAnatomy`. | `connection def` |
 | [`ClinicalTreatsIndication`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltreatsindication) | Links a procedure to an indication it treats. It is written as the procedure's `indications`. | `connection def` |
-
-
-
-### Risk analysis
-
-[Risk analysis guide](../ontology/extensions/risk-analysis.md)
-
-| Definition | Description | SysML kind |
-| --- | --- | --- |
-| [`RiskAnalysisCorrespondsToHarm`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysiscorrespondstoharm) | Connects an adverse event to the matching harm in the risk library. | `connection def` |
-| [`RiskAnalysisIntroducesRisk`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysisintroducesrisk) | Connects a risk control measure to a new risk that it introduces. | `connection def` |
-| [`RiskAnalysisMapsAdverseEvent`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysismapsadverseevent) | Connects an adverse event to the product risk it bears on. | `connection def` |

@@ -366,6 +366,7 @@ The [logical walkthrough](../tutorials/architecture/logical/index.md) develops t
 | Element | Description | Declaration |
 | --- | --- | --- |
 | [`DesignDecision`](#designdecision) | A design choice with status, affected elements, alternatives and a selected variant. | [API](../sysml-api/architecture/decisions/memo_decisions.md#designdecision) |
+| <span id="adrartifact"></span>[`ADRArtifact`](#adrartifact) | The document that explains a design decision. | [API](../sysml-api/architecture/decisions/memo_decisions.md#adrartifact) |
 | [`ProductFeature`](#productfeature) | A selectable capability with required or excluded feature dependencies; declared in the shared variability vocabulary. | [API](../sysml-api/architecture/variability/memo_variability.md#productfeature) |
 
 The [SysML reference](../sysml-api/index.md) also lists relationship definitions and enumeration values.

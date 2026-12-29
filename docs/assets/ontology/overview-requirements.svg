@@ -8,10 +8,9 @@
   <text x="38" y="50" font-size="21" font-weight="800" fill="#6b1916">Requirements</text>
   <text x="38" y="72" font-size="15" font-style="italic" fill="#6b1916" opacity="0.85">What must be true, and why?</text>
   <text x="38" y="105" font-size="12.5" font-weight="800" fill="#c7433f">Requirements</text>
-  <rect x="206" y="84" width="107" height="32" rx="8" fill="#ffffff" stroke="#c7433f" stroke-width="1.4"/><text x="259.5" y="105" text-anchor="middle" font-size="14.5" font-weight="700" fill="#6b1916">RiskDriver</text>
-  <rect x="321" y="84" width="115.7" height="32" rx="8" fill="#ffffff" stroke="#c7433f" stroke-width="1.4"/><text x="378.85" y="105" text-anchor="middle" font-size="14.5" font-weight="700" fill="#6b1916">Requirement</text>
-  <rect x="444.7" y="84" width="141.8" height="32" rx="8" fill="#ffffff" stroke="#c7433f" stroke-width="1.4"/><text x="515.6" y="105" text-anchor="middle" font-size="14.5" font-weight="700" fill="#6b1916">SystemConstant</text>
-  <rect x="594.5" y="84" width="159.2" height="32" rx="8" fill="#ffffff" stroke="#c7433f" stroke-width="1.4"/><text x="674.1" y="105" text-anchor="middle" font-size="14.5" font-weight="700" fill="#6b1916">NotificationSpec</text>
+  <rect x="206" y="84" width="115.7" height="32" rx="8" fill="#ffffff" stroke="#c7433f" stroke-width="1.4"/><text x="263.85" y="105" text-anchor="middle" font-size="14.5" font-weight="700" fill="#6b1916">Requirement</text>
+  <rect x="329.7" y="84" width="141.8" height="32" rx="8" fill="#ffffff" stroke="#c7433f" stroke-width="1.4"/><text x="400.6" y="105" text-anchor="middle" font-size="14.5" font-weight="700" fill="#6b1916">SystemConstant</text>
+  <rect x="479.5" y="84" width="159.2" height="32" rx="8" fill="#ffffff" stroke="#c7433f" stroke-width="1.4"/><text x="559.1" y="105" text-anchor="middle" font-size="14.5" font-weight="700" fill="#6b1916">NotificationSpec</text>
   <text x="38" y="149" font-size="12.5" font-weight="800" fill="#c7433f">Needs</text>
   <rect x="206" y="128" width="54.8" height="32" rx="8" fill="#ffffff" stroke="#c7433f" stroke-width="1.4"/><text x="233.4" y="149" text-anchor="middle" font-size="14.5" font-weight="700" fill="#6b1916">Need</text>
 </svg>

@@ -6,7 +6,7 @@ Use the Clinical extension to describe a procedure: one way to treat an indicati
 
 ## Import the extension
 
-Use the public package `memo_extension_clinical`. Its source is in `extensions/clinical/src/`. Make the base ontology and this source available to your SysML compiler. The Clinical package publicly imports Anatomy.
+Use the public package `memo_extension_clinical`. Its source is in `extensions/clinical/src/`. It is part of the ontology, so `import memo::*` brings it in, and it can be installed on its own as `@memoarchitect/extension-clinical`. It does not bring anatomy in: a target can be any [`AnatomyEntity`](anatomy-base.md), and a project adds the [anatomy packages](anatomy.md#choose-a-package) it uses.
 
 ## Describe the procedure
 

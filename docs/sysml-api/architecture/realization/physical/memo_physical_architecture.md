@@ -33,7 +33,7 @@ part def ProcessingNode specializes PhysicalElement, AADL::Processor
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `nodeKind` | attribute | [`ProcessingNodeKind`](../../../core/enumerations/memo_enumerations.md#processingnodekind) | `1` | — | [`ProcessingNode`](memo_physical_architecture.md#processingnode) |
+| `nodeKind` | attribute | [`ProcessingNodeKind`](../../../core/enumerations/memo_enumerations_realization.md#processingnodekind) | `1` | — | [`ProcessingNode`](memo_physical_architecture.md#processingnode) |
 | `processorArchitecture` | attribute | `String` | `1` | — | [`ProcessingNode`](memo_physical_architecture.md#processingnode) |
 | `safetyPartition` | ref | [`IsolationBoundary`](../../logical/structure/memo_logical_structure.md#isolationboundary) | `0..1` | — | [`ProcessingNode`](memo_physical_architecture.md#processingnode) |
 | `redundancyKind` | attribute | `String` | `1` | — | [`ProcessingNode`](memo_physical_architecture.md#processingnode) |
@@ -47,10 +47,10 @@ part def ProcessingNode specializes PhysicalElement, AADL::Processor
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -91,10 +91,10 @@ part def MemoryDevice specializes PhysicalElement, AADL::Memory
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
@@ -106,7 +106,7 @@ part def MemoryDevice specializes PhysicalElement, AADL::Memory
 
 Public namespace: `memo::architecture::realization::physical`. Declared packages: `memo_architecture_realization_physical`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/realization/physical/memo_physical_architecture.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/realization/src/architecture/realization/physical/memo_physical_architecture.sysml)
 
 ??? info "Imports"
 
@@ -115,7 +115,7 @@ Public namespace: `memo::architecture::realization::physical`. Declared packages
     | private | `memo_core_stdlib_quantities::*` |
     | private | `ScalarValues::*` |
     | private | `memo_core_common::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_core_enumerations_realization::*` |
     | private | `memo_architecture_implementation_hardware_common::PhysicalElement` |
     | private | `memo_architecture_logical_structure::IsolationBoundary` |
 
@@ -131,7 +131,7 @@ Public namespace: `memo::architecture::realization::physical`. Declared packages
         private import ScalarValues::*;
 
         private import memo_core_common::*;
-        private import memo_core_enumerations::*;
+        private import memo_core_enumerations_realization::*;
         // For PhysicalElement: a processing node and a memory device ARE physical
         // things — a board and a chip — and specialized MemoPart directly only
         // because the physical family had no shared root until CR-ONT-079 needed

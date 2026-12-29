@@ -116,7 +116,7 @@ port def MessagingPublisher specializes SoftwarePort
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `portKind` | attribute | [`InterfaceKind`](../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | — | [`SoftwarePort`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`SoftwarePort`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareport) |
     | `dataTypeName` | attribute | `String` | `1` | — | [`SoftwarePort`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareport) |
 
 
@@ -155,7 +155,7 @@ port def MessagingSubscriber specializes SoftwarePort
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `portKind` | attribute | [`InterfaceKind`](../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | — | [`SoftwarePort`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`SoftwarePort`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareport) |
     | `dataTypeName` | attribute | `String` | `1` | — | [`SoftwarePort`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareport) |
 
 
@@ -194,7 +194,7 @@ interface def MessagingTopicInterface specializes SoftwareInterface
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
     | `source` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../core/common/memo_common.md#memointerface) |
     | `target` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../core/common/memo_common.md#memointerface) |
-    | `interfaceKind` | attribute | [`InterfaceKind`](../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
+    | `interfaceKind` | attribute | [`InterfaceKind`](../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
     | `protocol` | attribute | `String` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
     | `protocolSemantics` | attribute | `String` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
     | `timeoutMs` | attribute | `DurationValue` | `0..1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
@@ -206,9 +206,9 @@ interface def MessagingTopicInterface specializes SoftwareInterface
     | `compatibilitySummary` | attribute | `String` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
     | `isolationRequirement` | attribute | `String` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
     | `safetyRelevant` | attribute | `Boolean` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `securityCriticality` | attribute | [`CriticalityKind`](../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
+    | `securityCriticality` | attribute | [`CriticalityKind`](../../core/enumerations/memo_enumerations_core.md#criticalitykind) | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
     | `patientContactInterface` | attribute | `Boolean` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `direction` | attribute | [`DirectionKind`](../../core/enumerations/memo_enumerations.md#directionkind) | `1` | `DirectionKind::inputOutput` | [`SoftwareInterface`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareinterface) |
+    | `direction` | attribute | [`DirectionKind`](../../core/enumerations/memo_enumerations_core.md#directionkind) | `1` | `DirectionKind::inputOutput` | [`SoftwareInterface`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareinterface) |
     | `apiStyle` | attribute | `String` | `1` | — | [`SoftwareInterface`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareinterface) |
     | `schemaReference` | attribute | `String` | `1` | — | [`SoftwareInterface`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareinterface) |
 
@@ -246,16 +246,16 @@ part def MessagingBroker specializes SoftwareComponent
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
     | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `safetyClass` | attribute | [`SafetyClassKind`](../../core/enumerations/memo_enumerations.md#safetyclasskind) | `1` | — | [`SoftwareElement`](../../architecture/implementation/software/structure/memo_software_structure.md#softwareelement) |
-    | `complexity` | attribute | [`ComplexityKind`](../../core/enumerations/memo_enumerations.md#complexitykind) | `1` | — | [`SoftwareElement`](../../architecture/implementation/software/structure/memo_software_structure.md#softwareelement) |
+    | `safetyClass` | attribute | [`SafetyClassKind`](../../core/enumerations/memo_enumerations_standards.md#safetyclasskind) | `1` | — | [`SoftwareElement`](../../architecture/implementation/software/structure/memo_software_structure.md#softwareelement) |
+    | `complexity` | attribute | [`ComplexityKind`](../../core/enumerations/memo_enumerations_implementation.md#complexitykind) | `1` | — | [`SoftwareElement`](../../architecture/implementation/software/structure/memo_software_structure.md#softwareelement) |
     | `responsibility` | attribute | `String` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
     | `activation` | attribute | `String` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
     | `synchronizationMechanism` | attribute | `String` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
@@ -265,7 +265,7 @@ part def MessagingBroker specializes SoftwareComponent
     | `restartPolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
     | `faultContainment` | ref | [`FaultContainmentRegion`](../../architecture/logical/structure/memo_logical_structure.md#faultcontainmentregion) | `0..1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
     | `version` | attribute | `String` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
-    | `cybersecurityCriticality` | attribute | [`CriticalityKind`](../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
+    | `cybersecurityCriticality` | attribute | [`CriticalityKind`](../../core/enumerations/memo_enumerations_core.md#criticalitykind) | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
     | `auditable` | attribute | `Boolean` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
     | `updatePolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
     | `rollbackPolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
@@ -276,7 +276,7 @@ part def MessagingBroker specializes SoftwareComponent
 
 Public namespace: `memo::middleware::messaging`. Declared packages: `memo_middleware_messaging`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/middleware/messaging/memo_middleware_messaging.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/realization/src/middleware/messaging/memo_middleware_messaging.sysml)
 
 ??? info "Imports"
 
@@ -285,7 +285,6 @@ Public namespace: `memo::middleware::messaging`. Declared packages: `memo_middle
     | private | `memo_core_stdlib_quantities::*` |
     | private | `ScalarValues::*` |
     | private | `memo_core_common::*` |
-    | private | `memo_core_enumerations::*` |
     | private | `memo_architecture_implementation_software_interfaces::*` |
     | private | `memo_architecture_implementation_software_structure::*` |
     | private | `memo_architecture_implementation_software_runtime::*` |
@@ -300,16 +299,15 @@ Public namespace: `memo::middleware::messaging`. Declared packages: `memo_middle
     // or `public import memo::middleware::messaging::*;`) when a project models
     // publish/subscribe channels.
     package memo_middleware_messaging {
-        @memo_core_common::MemoIdentity { :>> label = "Messaging"; }
-
         private import memo_core_stdlib_quantities::*;
         private import ScalarValues::*;
 
         private import memo_core_common::*;
-        private import memo_core_enumerations::*;
         private import memo_architecture_implementation_software_interfaces::*;
         private import memo_architecture_implementation_software_structure::*;
         private import memo_architecture_implementation_software_runtime::*;
+
+        @memo_core_common::MemoIdentity { :>> label = "Messaging"; }
 
         // What a broker guarantees about each message. Safety-relevant: an alarm
         // published at-most-once can be silently dropped, and an at-least-once

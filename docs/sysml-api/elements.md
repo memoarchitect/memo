@@ -16,10 +16,10 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`ActivitiesOf`](architecture/operational/rollups/memo_rollups.md#activitiesof) | Lists operational actions within a behavior. Stops at system functions. | `calc def` |
 | [`ActivityCost`](architecture/operational/rollups/memo_rollups.md#activitycost) | Calculates an action's cost from duration, resource cost rates and per-use costs. | `calc def` |
 | [`ArchitectureDescription`](architecture/operational/context/stakeholders/memo_stakeholders.md#architecturedescription) | Records what an architecture description covers and who it is for. | `part def` |
-| [`ClinicalScenario`](architecture/operational/scenarios/memo_scenarios.md#clinicalscenario) | One path through a clinical workflow, made of clinical steps. | `action def` |
-| [`ClinicalStep`](architecture/operational/activities/memo_activities.md#clinicalstep) | A step of a clinical scenario, the same whatever system is used. | `action def` |
-| [`ClinicalUseCase`](architecture/operational/use_cases/memo_use_cases.md#clinicalusecase) | A use case of the care team, described without choosing a device. | `use case def` |
-| [`ClinicalWorkflow`](architecture/operational/workflows/memo_workflows.md#clinicalworkflow) | Clinical work described without selecting a device or assigning product-specific estimates. | `part def` |
+| [`ClinicalScenario`](architecture/operational/scenarios/memo_scenarios_clinical.md#clinicalscenario) | One path through a clinical workflow, made of clinical steps. | `action def` |
+| [`ClinicalStep`](architecture/operational/activities/memo_activities_clinical.md#clinicalstep) | A step of a clinical scenario, the same whatever system is used. | `action def` |
+| [`ClinicalUseCase`](architecture/operational/use_cases/memo_use_cases_clinical.md#clinicalusecase) | A use case of the care team, described without choosing a device. | `use case def` |
+| [`ClinicalWorkflow`](architecture/operational/workflows/memo_workflows_clinical.md#clinicalworkflow) | Clinical work described without selecting a device or assigning product-specific estimates. | `part def` |
 | [`CorrespondenceRule`](architecture/operational/context/stakeholders/memo_stakeholders.md#correspondencerule) | States what must agree between models or views. | `part def` |
 | [`FinishTime`](architecture/operational/rollups/memo_rollups.md#finishtime) | Calculates when an action finishes, using its duration and the finish times of preceding actions. | `calc def` |
 | [`HighDemandCount`](architecture/operational/rollups/memo_rollups.md#highdemandcount) | Counts task assessments rated high or extreme. | `calc def` |
@@ -242,6 +242,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
+| [`ADRArtifact`](architecture/decisions/memo_decisions.md#adrartifact) | Adrartifact definition specializing `ModelOwnedArtifact`. | `part def` |
 | [`DesignDecision`](architecture/decisions/memo_decisions.md#designdecision) | A design choice with status, affected elements, alternatives and a selected variant. | `part def` |
 
 
@@ -265,7 +266,6 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`Need`](assurance/requirements/needs/memo_needs.md#need) | A stakeholder expectation or problem, with its source, holder and need category. | `requirement def` |
 | [`NotificationSpec`](assurance/requirements/memo_requirements.md#notificationspec) | A specification entry describing a notification's conditions and response properties. | `part def` |
 | [`Requirement`](assurance/requirements/memo_requirements.md#requirement) | A specified design obligation with source information and acceptance criteria. | `requirement def` |
-| [`RiskDriver`](assurance/requirements/memo_requirements.md#riskdriver) | A requirement-source family specialized by risk-related elements such as risks and threats. | `part def` |
 | [`SystemConstant`](assurance/requirements/memo_requirements.md#systemconstant) | A named design value shared by requirements or calculations. | `part def` |
 
 
@@ -297,7 +297,12 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`ReasonablyForeseeableMisuse`](assurance/safety_risk/memo_risk.md#reasonablyforeseeablemisuse) | Foreseeable use outside the intended purpose; declared in safety and risk and used in human-factors analysis. | `part def` |
 | [`ResidualRisk`](assurance/safety_risk/memo_risk.md#residualrisk) | A separately identified evaluation of risk remaining after controls. | `part def` |
 | [`Risk`](assurance/safety_risk/memo_risk.md#risk) | An estimate of probability, severity, risk level and acceptability for an analysis context. | `part def` |
+| [`RiskAnalysisAdverseEvent`](assurance/safety_risk/extended/memo_risk_extended.md#riskanalysisadverseevent) | Clinical adverse event register entry (ISO 14971 §5.5 & §10, ISO 14155). | `part def` |
+| [`RiskAnalysisClinicalStudyHazard`](assurance/safety_risk/extended/memo_risk_extended.md#riskanalysisclinicalstudyhazard) | Clinical investigation hazard record (ISO 14155:2026). | `part def` |
+| [`RiskAnalysisEssentialPerformance`](assurance/safety_risk/extended/memo_risk_extended.md#riskanalysisessentialperformance) | Essential performance determination (IEC 60601-1 §4.3): evaluates whether loss or degradation of a clinical function results in unacceptable risk. | `part def` |
+| [`RiskAnalysisPostMarketSignal`](assurance/safety_risk/extended/memo_risk_extended.md#riskanalysispostmarketsignal) | Post-market feedback signal compared against pre-market estimates (ISO 14971 §10, ISO/TR 20416). | `part def` |
 | [`RiskControlMeasure`](assurance/safety_risk/memo_risk.md#riskcontrolmeasure) | A measure intended to reduce the probability or severity of harm, linked to implementation and assessment. | `part def` |
+| [`RiskDriver`](assurance/safety_risk/memo_risk.md#riskdriver) | Risk driver definition specializing `RequirementDriver`. | `part def` |
 | [`RiskItem`](assurance/safety_risk/memo_risk.md#riskitem) (abstract) | The abstract item family for hazards and related safety-analysis content. | `item def` |
 | [`RiskMatrix`](assurance/safety_risk/memo_risk.md#riskmatrix) | The classification scheme and acceptance basis used to evaluate risk estimates. | `part def` |
 | [`SafetyRelatedCharacteristic`](assurance/safety_risk/memo_risk.md#safetyrelatedcharacteristic) | A device characteristic that can influence safety and needs consideration in risk analysis. | `part def` |
@@ -341,6 +346,8 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
+| [`CriticalTask`](assurance/human_factors/memo_human_factors.md#criticaltask) | A step a user performs whose failure could cause serious harm (IEC 62366-1, FDA human factors guidance). A step of any level becomes one by a second type: `action a : ClinicalStep, CriticalTask`. | `action def` |
+| [`HazardRelatedUseScenario`](assurance/human_factors/memo_human_factors.md#hazardrelatedusescenario) | IEC 62366-1 3.9. | `action def` |
 | [`UseError`](assurance/human_factors/memo_human_factors.md#useerror) | An action or omission producing an unintended interaction outcome, linked to the affected task and interface. | `part def` |
 
 
@@ -416,14 +423,13 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | Definition | Description | SysML kind |
 | --- | --- | --- |
 | [`Abbreviation`](artifacts/glossary/memo_glossary.md#abbreviation) | Abbreviation definition specializing `MemoArtifact`. | `part def` |
-| [`ADRArtifact`](artifacts/core/memo_controlled_artifacts.md#adrartifact) | Adrartifact definition specializing `ModelOwnedArtifact`. | `part def` |
 | [`AnalysisNotebook`](artifacts/core/memo_controlled_artifacts.md#analysisnotebook) | Analysis notebook definition specializing `ModelOwnedArtifact`. | `part def` |
 | [`ArtifactKindDef`](artifacts/definitions/memo_artifact_definitions.md#artifactkinddef) | Artifact kind def definition specializing `MemoPart`. | `part def` |
-| [`ChangeRequest`](artifacts/configuration_management/memo_configuration_management.md#changerequest) | Change request definition specializing `MemoPart`. | `part def` |
-| [`ConfigurationItem`](artifacts/configuration_management/memo_configuration_management.md#configurationitem) | Configuration item definition specializing `MemoPart`. | `part def` |
+| [`ChangeRequest`](artifacts/configuration_management/memo_configuration_management_assurance.md#changerequest) | Change request definition specializing `MemoPart`. | `part def` |
+| [`ConfigurationItem`](artifacts/configuration_management/memo_configuration_management_assurance.md#configurationitem) | Configuration item definition specializing `MemoPart`. | `part def` |
 | [`ControlledArtifact`](artifacts/core/memo_controlled_artifacts.md#controlledartifact) | Controlled artifact definition specializing `MemoArtifact`. | `part def` |
-| [`DocumentDefinition`](artifacts/configuration_management/memo_configuration_management.md#documentdefinition) | Document definition definition specializing `MemoArtifact`. | `part def` |
-| [`DocumentRevision`](artifacts/configuration_management/memo_configuration_management.md#documentrevision) | Document revision definition specializing `ReleaseRecord`. | `part def` |
+| [`DocumentDefinition`](artifacts/configuration_management/memo_configuration_management_documents.md#documentdefinition) | Document definition definition specializing `MemoArtifact`. | `part def` |
+| [`DocumentRevision`](artifacts/configuration_management/memo_configuration_management_documents.md#documentrevision) | Document revision definition specializing `ReleaseRecord`. | `part def` |
 | [`GeneratedReport`](artifacts/core/memo_controlled_artifacts.md#generatedreport) | Generated report definition specializing `ModelOwnedArtifact`. | `part def` |
 | [`GlossaryTerm`](artifacts/glossary/memo_glossary.md#glossaryterm) | Glossary term definition specializing `MemoArtifact`. | `part def` |
 | [`MarkdownDocumentSource`](artifacts/core/memo_controlled_artifacts.md#markdowndocumentsource) | Markdown document source definition specializing `ModelOwnedArtifact`. | `part def` |
@@ -431,12 +437,12 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`ModelDataset`](artifacts/core/memo_controlled_artifacts.md#modeldataset) | Model dataset definition specializing `ModelOwnedArtifact`. | `part def` |
 | [`ModelOwnedArtifact`](artifacts/core/memo_controlled_artifacts.md#modelownedartifact) | Model owned artifact definition specializing `ControlledArtifact`. | `part def` |
 | [`ModelQueryScript`](artifacts/core/memo_controlled_artifacts.md#modelqueryscript) | Model query script definition specializing `ModelOwnedArtifact`. | `part def` |
-| [`Project`](artifacts/configuration_management/memo_configuration_management.md#project) | Project definition specializing `MemoPart`. | `part def` |
-| [`RegulatedDevice`](artifacts/configuration_management/memo_configuration_management.md#regulateddevice) | Regulated device definition specializing `MemoPart`. | `part def` |
+| [`Project`](artifacts/configuration_management/memo_configuration_management_implementation.md#project) | Project definition specializing `MemoPart`. | `part def` |
+| [`RegulatedDevice`](artifacts/configuration_management/memo_configuration_management_assurance.md#regulateddevice) | Regulated device definition specializing `MemoPart`. | `part def` |
 | [`RegulatoryStandard`](artifacts/standards/memo_artifacts_standards_traceability.md#regulatorystandard) | A regulatory or consensus standard a project claims conformance to, identified by its full designation including edition and amendments (e.g. "IEC 62366-1:2015+AMD1:2020").… | `part def` |
-| [`ReleaseRecord`](artifacts/configuration_management/memo_configuration_management.md#releaserecord) | Release record definition specializing `MemoPart`. | `part def` |
+| [`ReleaseRecord`](artifacts/configuration_management/memo_configuration_management_core.md#releaserecord) | Release record definition specializing `MemoPart`. | `part def` |
 | [`RiskManagementFile`](artifacts/documents/risk_management/memo_risk_management.md#riskmanagementfile) | Risk management file definition specializing `ModelOwnedArtifact`. | `part def` |
-| [`SOUPVersion`](artifacts/configuration_management/memo_configuration_management.md#soupversion) | Soupversion definition specializing `ReleaseRecord`. | `part def` |
+| [`SOUPVersion`](artifacts/configuration_management/memo_configuration_management_implementation.md#soupversion) | One version of a SOUP item, as its supplier released it. `revision` is the supplier's version. It is a release record, so it is `#ReleaseOf` its item and a product release `#Contains` it like any other.… | `part def` |
 | [`StandardClause`](artifacts/standards/memo_artifacts_standards_traceability.md#standardclause) | One normative clause of a RegulatoryStandard, at the depth at which the standard makes a distinct requirement a MEMO document actually claims.… | `part def` |
 
 
@@ -449,64 +455,64 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`Availability`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#availability) | Availability definition specializing `MemoQualityAttribute`. | `part def` |
 | [`ClinicalConcern`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#clinicalconcern) | Whether the device serves the clinical procedure and its intended use. | `concern def` |
 | [`ClinicalEngineer`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#clinicalengineer) | Clinical engineer definition specializing `MemoStakeholder`. | `part def` |
-| [`ColorStyle`](viewpoints/rendering/memo_rendering.md#colorstyle) | Color style definition specializing `MemoPart`. | `part def` |
+| [`ColorStyle`](viewpoints/rendering/memo_rendering_diagrams.md#colorstyle) | Color style definition specializing `MemoPart`. | `part def` |
 | [`CybersecurityConcern`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#cybersecurityconcern) | Resistance to compromise of the device, its data, or the network it participates in. | `concern def` |
-| [`DiagramIntentMapping`](viewpoints/catalog/memo_viewpoint_catalog.md#diagramintentmapping) | Diagram intent mapping definition specializing `MemoPart`. | `part def` |
-| [`EnumRendering`](viewpoints/rendering/memo_rendering.md#enumrendering) | The display identity of one enumeration value. `enumValue` is the FULLY QUALIFIED value as the model stores it ("StatusKind::tbd"), which is the only spelling that identifies a member unambiguously.… | `part def` |
-| [`ExchangeField`](viewpoints/rendering/memo_rendering.md#exchangefield) | Exchange field definition specializing `MemoPart`. | `part def` |
-| [`ExchangeTerm`](viewpoints/rendering/memo_rendering.md#exchangeterm) | What another format calls one kind of element, so an export reads its vocabulary here and holds no list of its own. A term for `kindName` also covers the kinds that specialize it, until one has a term of its own in the same column.… | `part def` |
-| [`ExplorerClassification`](viewpoints/rendering/memo_rendering.md#explorerclassification) | Where a source namespace's kinds appear in the Model Explorer tree. `sourceNamespace` names the ontology namespace or kind group the classification applies to; `explorerDomain` and `explorerGroup` name its place in MEMO's V-model taxonomy. | `part def` |
+| [`DiagramIntentMapping`](viewpoints/catalog/memo_viewpoint_catalog_diagrams.md#diagramintentmapping) | Diagram intent mapping definition specializing `MemoPart`. | `part def` |
+| [`EnumRendering`](viewpoints/rendering/memo_rendering_diagrams.md#enumrendering) | The display identity of one enumeration value. `enumValue` is the FULLY QUALIFIED value as the model stores it ("StatusKind::tbd"), which is the only spelling that identifies a member unambiguously.… | `part def` |
+| [`ExchangeField`](viewpoints/rendering/memo_rendering_diagrams.md#exchangefield) | Exchange field definition specializing `MemoPart`. | `part def` |
+| [`ExchangeTerm`](viewpoints/rendering/memo_rendering_diagrams.md#exchangeterm) | What another format calls one kind of element, so an export reads its vocabulary here and holds no list of its own. A term for `kindName` also covers the kinds that specialize it, until one has a term of its own in the same column.… | `part def` |
+| [`ExplorerClassification`](viewpoints/rendering/memo_rendering_diagrams.md#explorerclassification) | Where a source namespace's kinds appear in the Model Explorer tree. `sourceNamespace` names the ontology namespace or kind group the classification applies to; `explorerDomain` and `explorerGroup` name its place in MEMO's V-model taxonomy. | `part def` |
 | [`HardwareEngineer`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#hardwareengineer) | Hardware engineer definition specializing `MemoStakeholder`. | `part def` |
 | [`Interoperability`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#interoperability) | Interoperability definition specializing `MemoQualityAttribute`. | `part def` |
 | [`InteroperabilityConcern`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#interoperabilityconcern) | Correct exchange with the equipment and systems the device is used alongside. | `concern def` |
-| [`KindRendering`](viewpoints/rendering/memo_rendering.md#kindrendering) | The colour every view and every application draws one kind of element in. A kind with no `KindRendering` of its own takes its supertype's, so colouring a family's root colours the family.… | `part def` |
-| [`LayerRendering`](viewpoints/rendering/memo_rendering.md#layerrendering) | The presentation identity of one architecture layer. | `part def` |
-| [`MemoActionFlowView`](viewpoints/definitions/memo_viewpoint_definitions.md#memoactionflowview) | Memo action flow view definition specializing `MemoActivityView`. | `view def` |
-| [`MemoActivityView`](viewpoints/definitions/memo_viewpoint_definitions.md#memoactivityview) | Memo activity view definition specializing `MemoDiagramView`. | `view def` |
-| [`MemoAllocationView`](viewpoints/definitions/memo_viewpoint_definitions.md#memoallocationview) | Memo allocation view definition specializing `MemoGridView`. | `view def` |
-| [`MemoBehaviorTreeView`](viewpoints/definitions/memo_viewpoint_definitions.md#memobehaviortreeview) | Memo behavior tree view definition specializing `MemoDiagramView`. | `view def` |
-| [`MemoBlockDefinitionView`](viewpoints/definitions/memo_viewpoint_definitions.md#memoblockdefinitionview) | Memo block definition view definition specializing `MemoTreeView`. | `view def` |
-| [`MemoBrowserView`](viewpoints/definitions/memo_viewpoint_definitions.md#memobrowserview) | Memo browser view definition specializing `MemoDiagramView`. | `view def` |
+| [`KindRendering`](viewpoints/rendering/memo_rendering_diagrams.md#kindrendering) | The colour every view and every application draws one kind of element in. A kind with no `KindRendering` of its own takes its supertype's, so colouring a family's root colours the family.… | `part def` |
+| [`LayerRendering`](viewpoints/rendering/memo_rendering_diagrams.md#layerrendering) | The presentation identity of one architecture layer. | `part def` |
+| [`MemoActionFlowView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memoactionflowview) | Memo action flow view definition specializing `MemoActivityView`. | `view def` |
+| [`MemoActivityView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memoactivityview) | Memo activity view definition specializing `MemoDiagramView`. | `view def` |
+| [`MemoAllocationView`](viewpoints/definitions/memo_viewpoint_definitions_functional.md#memoallocationview) | Memo allocation view definition specializing `MemoGridView`. | `view def` |
+| [`MemoBehaviorTreeView`](viewpoints/definitions/memo_viewpoint_definitions_logical.md#memobehaviortreeview) | Memo behavior tree view definition specializing `MemoDiagramView`. | `view def` |
+| [`MemoBlockDefinitionView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memoblockdefinitionview) | Memo block definition view definition specializing `MemoTreeView`. | `view def` |
+| [`MemoBrowserView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memobrowserview) | Memo browser view definition specializing `MemoDiagramView`. | `view def` |
 | [`MemoClinicalEvidenceView`](viewpoints/clinical/views/clinical_evidence_view/clinical_evidence_view.md#memoclinicalevidenceview) | Memo clinical evidence view definition specializing `MemoDocumentView`. | `view def` |
 | [`MemoConcern`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#memoconcern) (abstract) | A concern is an interest in the system held by one or more stakeholders. `concern def` is the native SysML construct for it; a viewpoint frames the concerns it addresses.… | `concern def` |
-| [`MemoContainmentView`](viewpoints/definitions/memo_viewpoint_definitions.md#memocontainmentview) | Memo containment view definition specializing `MemoDiagramView`. | `view def` |
-| [`MemoContextView`](viewpoints/definitions/memo_viewpoint_definitions.md#memocontextview) | Memo context view definition specializing `MemoDiagramView`. | `view def` |
+| [`MemoContainmentView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memocontainmentview) | Memo containment view definition specializing `MemoDiagramView`. | `view def` |
+| [`MemoContextView`](viewpoints/definitions/memo_viewpoint_definitions_operational.md#memocontextview) | Memo context view definition specializing `MemoDiagramView`. | `view def` |
 | [`MemoCybersecurityAssessmentView`](viewpoints/cybersecurity/views/cybersecurity_assessment_view/cybersecurity_assessment_view.md#memocybersecurityassessmentview) | Memo cybersecurity assessment view definition specializing `MemoDocumentView`. | `view def` |
 | [`MemoCybersecurityThreatModelView`](viewpoints/cybersecurity/views/threat_model_view/threat_model_view.md#memocybersecuritythreatmodelview) | Memo cybersecurity threat model view definition specializing `MemoDocumentView`. | `view def` |
 | [`MemoDependencyMatrixView`](viewpoints/matrix/memo_matrix_views.md#memodependencymatrixview) | Memo dependency matrix view definition specializing `MemoDiagramView`. | `view def` |
-| [`MemoDiagramView`](viewpoints/definitions/memo_viewpoint_definitions.md#memodiagramview) | Memo diagram view definition specializing `MemoView`. | `view def` |
-| [`MemoDocumentBackedView`](viewpoints/definitions/memo_viewpoint_definitions.md#memodocumentbackedview) | Memo document backed view definition specializing `MemoView`. | `view def` |
-| [`MemoDocumentView`](viewpoints/definitions/memo_viewpoint_definitions.md#memodocumentview) | Memo document view definition specializing `MemoDocumentBackedView`. | `view def` |
-| [`MemoFmeaView`](viewpoints/definitions/memo_viewpoint_definitions.md#memofmeaview) | Memo fmea view definition specializing `MemoGridView`. | `view def` |
-| [`MemoFunctionalFlowView`](viewpoints/definitions/memo_viewpoint_definitions.md#memofunctionalflowview) | Memo functional flow view definition specializing `MemoActivityView`. | `view def` |
-| [`MemoFunctionalTreeView`](viewpoints/definitions/memo_viewpoint_definitions.md#memofunctionaltreeview) | Memo functional tree view definition specializing `MemoTreeView`. | `view def` |
-| [`MemoGeneralView`](viewpoints/definitions/memo_viewpoint_definitions.md#memogeneralview) | Specialize a drawing family for a new notation. The family is fixed by its base definition. Browser and tabular presentations do not draw graphs. | `view def` |
-| [`MemoGridView`](viewpoints/definitions/memo_viewpoint_definitions.md#memogridview) | Memo grid view definition specializing `MemoDiagramView`. | `view def` |
-| [`MemoInternalBlockView`](viewpoints/definitions/memo_viewpoint_definitions.md#memointernalblockview) | Memo internal block view definition specializing `MemoDiagramView`. | `view def` |
-| [`MemoLegend`](viewpoints/definitions/memo_viewpoint_definitions.md#memolegend) | Memo legend definition specializing `MemoPart`. | `part def` |
-| [`MemoLegendSwatch`](viewpoints/definitions/memo_viewpoint_definitions.md#memolegendswatch) | A legend maps values of one attribute or enumeration to colours. A view selects one legend to define how those colours are interpreted. Each MemoLegendSwatch records a value, label and colour within that key. The name avoids the reserved SysML keyword entry. | `part def` |
+| [`MemoDiagramView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memodiagramview) | Memo diagram view definition specializing `MemoView`. | `view def` |
+| [`MemoDocumentBackedView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memodocumentbackedview) | Memo document backed view definition specializing `MemoView`. | `view def` |
+| [`MemoDocumentView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memodocumentview) | Memo document view definition specializing `MemoDocumentBackedView`. | `view def` |
+| [`MemoFmeaView`](viewpoints/definitions/memo_viewpoint_definitions_risk.md#memofmeaview) | Memo fmea view definition specializing `MemoGridView`. | `view def` |
+| [`MemoFunctionalFlowView`](viewpoints/definitions/memo_viewpoint_definitions_functional.md#memofunctionalflowview) | Memo functional flow view definition specializing `MemoActivityView`. | `view def` |
+| [`MemoFunctionalTreeView`](viewpoints/definitions/memo_viewpoint_definitions_functional.md#memofunctionaltreeview) | Memo functional tree view definition specializing `MemoTreeView`. | `view def` |
+| [`MemoGeneralView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memogeneralview) | Specialize a drawing family for a new notation. The family is fixed by its base definition. Browser and tabular presentations do not draw graphs. | `view def` |
+| [`MemoGridView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memogridview) | Memo grid view definition specializing `MemoDiagramView`. | `view def` |
+| [`MemoInternalBlockView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memointernalblockview) | Memo internal block view definition specializing `MemoDiagramView`. | `view def` |
+| [`MemoLegend`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memolegend) | Memo legend definition specializing `MemoPart`. | `part def` |
+| [`MemoLegendSwatch`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memolegendswatch) | A legend maps values of one attribute or enumeration to colours. A view selects one legend to define how those colours are interpreted. Each MemoLegendSwatch records a value, label and colour within that key. The name avoids the reserved SysML keyword entry. | `part def` |
 | [`MemoMatrixAxis`](viewpoints/matrix/memo_matrix_views.md#memomatrixaxis) | Memo matrix axis definition specializing `ViewSelectionQuery`. | `part def` |
 | [`MemoMatrixGroup`](viewpoints/matrix/memo_matrix_views.md#memomatrixgroup) | Memo matrix group definition specializing `MemoPart`. | `part def` |
-| [`MemoNestedSystemView`](viewpoints/definitions/memo_viewpoint_definitions.md#memonestedsystemview) | Memo nested system view definition specializing `MemoDiagramView`. | `view def` |
-| [`MemoOperationalFlowView`](viewpoints/definitions/memo_viewpoint_definitions.md#memooperationalflowview) | Memo operational flow view definition specializing `MemoActivityView`. | `view def` |
-| [`MemoPackageView`](viewpoints/definitions/memo_viewpoint_definitions.md#memopackageview) | Memo package view definition specializing `MemoTreeView`. | `view def` |
-| [`MemoParametricView`](viewpoints/definitions/memo_viewpoint_definitions.md#memoparametricview) | Memo parametric view definition specializing `MemoInternalBlockView`. | `view def` |
+| [`MemoNestedSystemView`](viewpoints/definitions/memo_viewpoint_definitions_logical.md#memonestedsystemview) | Memo nested system view definition specializing `MemoDiagramView`. | `view def` |
+| [`MemoOperationalFlowView`](viewpoints/definitions/memo_viewpoint_definitions_operational.md#memooperationalflowview) | Memo operational flow view definition specializing `MemoActivityView`. | `view def` |
+| [`MemoPackageView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memopackageview) | Memo package view definition specializing `MemoTreeView`. | `view def` |
+| [`MemoParametricView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memoparametricview) | Memo parametric view definition specializing `MemoInternalBlockView`. | `view def` |
 | [`MemoQualityAttribute`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#memoqualityattribute) (abstract) | Memo quality attribute definition specializing `MemoPart`. | `part def` |
-| [`MemoRequirementsTraceView`](viewpoints/definitions/memo_viewpoint_definitions.md#memorequirementstraceview) | Memo requirements trace view definition specializing `MemoGridView`. | `view def` |
-| [`MemoRequirementsView`](viewpoints/definitions/memo_viewpoint_definitions.md#memorequirementsview) | Memo requirements view definition specializing `MemoGeneralView`. | `view def` |
-| [`MemoRiskView`](viewpoints/definitions/memo_viewpoint_definitions.md#memoriskview) | Memo risk view definition specializing `MemoGeneralView`. | `view def` |
+| [`MemoRequirementsTraceView`](viewpoints/definitions/memo_viewpoint_definitions_requirements.md#memorequirementstraceview) | Memo requirements trace view definition specializing `MemoGridView`. | `view def` |
+| [`MemoRequirementsView`](viewpoints/definitions/memo_viewpoint_definitions_requirements.md#memorequirementsview) | Memo requirements view definition specializing `MemoGeneralView`. | `view def` |
+| [`MemoRiskView`](viewpoints/definitions/memo_viewpoint_definitions_risk.md#memoriskview) | Memo risk view definition specializing `MemoGeneralView`. | `view def` |
 | [`MemoScreenLayoutView`](viewpoints/ui_layout/views/screen_layout_view/screen_layout_view.md#memoscreenlayoutview) | Memo screen layout view definition specializing `MemoDiagramView`. | `view def` |
-| [`MemoSequenceView`](viewpoints/definitions/memo_viewpoint_definitions.md#memosequenceview) | Memo sequence view definition specializing `MemoDiagramView`. | `view def` |
+| [`MemoSequenceView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memosequenceview) | Memo sequence view definition specializing `MemoDiagramView`. | `view def` |
 | [`MemoStakeholder`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#memostakeholder) (abstract) | A stakeholder holds concerns. These are the engineering and regulatory roles a viewpoint is written FOR; the clinical actors who operate the device are OperationalParticipants and are a different population.… | `part def` |
-| [`MemoStateTransitionView`](viewpoints/definitions/memo_viewpoint_definitions.md#memostatetransitionview) | Memo state transition view definition specializing `MemoDiagramView`. | `view def` |
-| [`MemoThreatModelView`](viewpoints/definitions/memo_viewpoint_definitions.md#memothreatmodelview) | Memo threat model view definition specializing `MemoGeneralView`. | `view def` |
+| [`MemoStateTransitionView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memostatetransitionview) | Memo state transition view definition specializing `MemoDiagramView`. | `view def` |
+| [`MemoThreatModelView`](viewpoints/definitions/memo_viewpoint_definitions_cybersecurity.md#memothreatmodelview) | Memo threat model view definition specializing `MemoGeneralView`. | `view def` |
 | [`MemoTraceabilityMatrixView`](viewpoints/matrix/memo_matrix_views.md#memotraceabilitymatrixview) | Memo traceability matrix view definition specializing `MemoDiagramView`. | `view def` |
-| [`MemoTreeView`](viewpoints/definitions/memo_viewpoint_definitions.md#memotreeview) | Memo tree view definition specializing `MemoDiagramView`. | `view def` |
+| [`MemoTreeView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memotreeview) | Memo tree view definition specializing `MemoDiagramView`. | `view def` |
 | [`MemoUsabilityEngineeringView`](viewpoints/usability/views/usability_engineering_view/usability_engineering_view.md#memousabilityengineeringview) | Memo usability engineering view definition specializing `MemoDocumentView`. | `view def` |
-| [`MemoUseCaseView`](viewpoints/definitions/memo_viewpoint_definitions.md#memousecaseview) | Memo use case view definition specializing `MemoGeneralView`. | `view def` |
-| [`MemoView`](viewpoints/definitions/memo_viewpoint_definitions.md#memoview) | Memo view definition specializing `Views::View`. | `view def` |
-| [`MemoViewpoint`](viewpoints/definitions/memo_viewpoint_definitions.md#memoviewpoint) | Extends the native SysML viewpoint (Views::ViewpointCheck, a RequirementCheck whose subject is a View) with MEMO's catalog attributes.… | `viewpoint def` |
-| [`MemoViewpointCategory`](viewpoints/definitions/memo_viewpoint_definitions.md#memoviewpointcategory) | A kind of viewpoint a project sorts its viewpoints into (global, feature, ...). The category names the family its viewpoints' ids belong to: a viewpoint in it is `<idPrefix>-<idCode>` (`VPF-PACING`). Architect shows one section per category, under its label, in `order`. | `part def` |
+| [`MemoUseCaseView`](viewpoints/definitions/memo_viewpoint_definitions_operational.md#memousecaseview) | Memo use case view definition specializing `MemoGeneralView`. | `view def` |
+| [`MemoView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memoview) | Memo view definition specializing `Views::View`. | `view def` |
+| [`MemoViewpoint`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memoviewpoint) | Extends the native SysML viewpoint (Views::ViewpointCheck, a RequirementCheck whose subject is a View) with MEMO's catalog attributes.… | `viewpoint def` |
+| [`MemoViewpointCategory`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memoviewpointcategory) | A kind of viewpoint a project sorts its viewpoints into (global, feature, ...). The category names the family its viewpoints' ids belong to: a viewpoint in it is `<idPrefix>-<idCode>` (`VPF-PACING`). Architect shows one section per category, under its label, in `order`. | `part def` |
 | [`Modifiability`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#modifiability) | Modifiability definition specializing `MemoQualityAttribute`. | `part def` |
 | [`Performance`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#performance) | Performance definition specializing `MemoQualityAttribute`. | `part def` |
 | [`PerformanceConcern`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#performanceconcern) | Timing, throughput and capacity against what the clinical procedure demands. | `concern def` |
@@ -528,9 +534,9 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`UsabilityConcern`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#usabilityconcern) | Whether the intended user can operate the device correctly under use conditions. | `concern def` |
 | [`UsabilityEngineer`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#usabilityengineer) | Usability engineer definition specializing `MemoStakeholder`. | `part def` |
 | [`VerificationEngineer`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#verificationengineer) | Verification engineer definition specializing `MemoStakeholder`. | `part def` |
-| [`ViewInclusionRule`](viewpoints/definitions/memo_viewpoint_definitions.md#viewinclusionrule) | View inclusion rule definition specializing `MemoPart`. | `part def` |
-| [`ViewRule`](viewpoints/definitions/memo_viewpoint_definitions.md#viewrule) | View rule definition specializing `MemoPart`. | `part def` |
-| [`ViewSelectionQuery`](viewpoints/definitions/memo_viewpoint_definitions.md#viewselectionquery) | View selection query definition specializing `MemoPart`. | `part def` |
+| [`ViewInclusionRule`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#viewinclusionrule) | View inclusion rule definition specializing `MemoPart`. | `part def` |
+| [`ViewRule`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#viewrule) | View rule definition specializing `MemoPart`. | `part def` |
+| [`ViewSelectionQuery`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#viewselectionquery) | View selection query definition specializing `MemoPart`. | `part def` |
 
 
 ### Methodology
@@ -631,17 +637,5 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
-| [`AnatomyEntity`](extensions/anatomy_general/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) (abstract) | Abstract parent for anatomical structures in a generated anatomy library. It supplies the common anatomical part and reference features. | `part def` |
+| [`AnatomyEntity`](extensions/anatomy_base/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) (abstract) | Abstract parent for anatomical structures in a generated anatomy library. It supplies the common anatomical part and reference features. | `part def` |
 | [`AnatomySelector`](extensions/anatomy/src/selector/memo_extension_anatomy_selector.md#anatomyselector) | A selection of FMA identifiers and a depth for including their anatomical parts in a project library. | `part def` |
-
-
-### Risk analysis
-
-[Risk analysis guide](../ontology/extensions/risk-analysis.md)
-
-| Definition | Description | SysML kind |
-| --- | --- | --- |
-| [`RiskAnalysisAdverseEvent`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysisadverseevent) | A clinical adverse event with its relatedness, severity, probability and evidence source. | `part def` |
-| [`RiskAnalysisClinicalStudyHazard`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysisclinicalstudyhazard) | A hazard of a clinical investigation, with the study control and the difference from the commercial configuration. | `part def` |
-| [`RiskAnalysisEssentialPerformance`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysisessentialperformance) | An assessment of whether losing or degrading a clinical function results in unacceptable risk. | `part def` |
-| [`RiskAnalysisPostMarketSignal`](extensions/risk_analysis/src/extended/memo_extension_risk_analysis_extended.md#riskanalysispostmarketsignal) | A post-market feedback signal that compares an observed rating with the estimated one. | `part def` |
