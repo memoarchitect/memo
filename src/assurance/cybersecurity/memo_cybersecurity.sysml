@@ -175,6 +175,18 @@ package memo_assurance_cybersecurity {
     }
 
     // ── Product-security and threat-intelligence extensions ─────────
+    // The first six are STRIDE. `privacyLoss` and `supplyChain` are MEMO's own.
+    enum def ThreatCategoryKind {
+        enum spoofing;
+        enum tampering;
+        enum repudiation;
+        enum informationDisclosure;
+        enum denialOfService;
+        enum elevationOfPrivilege;
+        enum privacyLoss;
+        enum supplyChain;
+    }
+
     enum def ThreatActorKind {
         enum insider;
         enum serviceTechnician;
@@ -293,6 +305,9 @@ package memo_assurance_cybersecurity {
         @MemoIdentity { :>> label = "Attack path"; }
         attribute entryPoint : String;
         attribute attackGoal : String;
+        attribute defaultCategory : ThreatCategoryKind[0..1];
+        attribute securityObjective : String;
+        ref abuseCase : OperativeScenario[0..1];
     }
 
     // Security assessment: a case is the planned activity (penetration test,

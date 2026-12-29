@@ -73,8 +73,8 @@ package memo_architecture_operational_activities {
     // to-be) without changing type. This one type merges the former
     // OperationalActivity, UserTask, SystemAction and TaskStep: a "user task"
     // is simply an OperativeAction a User performs; finer steps are nested
-    // OperativeActions. Human-factors fields (potentialHarm, severityIfFailed,
-    // perceptualCue …) are optional, meaningful when a User is the performer.
+    // OperativeActions. A step whose failure could cause serious harm is also a
+    // `CriticalTask` (memo_assurance_human_factors), which holds that harm.
     //
     // A step is at the level of the scenario it is in, and says so by its type: a `ClinicalStep` is a step
     // of a `ClinicalScenario`, an `OperativeAction` a step of an `OperativeScenario` (CR-ONT-139).
@@ -96,8 +96,6 @@ package memo_architecture_operational_activities {
         ref instruments : MemoResource[0..*];
         ref targets : MemoPart[0..*];
         attribute frequencyOfUse : String;
-        attribute potentialHarm : String[0..1];
-        attribute severityIfFailed : SeverityKind[0..1];
         attribute automated : Boolean;
         attribute perceptualCue : String;
         attribute feedbackExpected : String;

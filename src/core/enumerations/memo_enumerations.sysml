@@ -512,17 +512,6 @@ package memo_core_enumerations {
         enum architecture;
         enum assurance;
     }
-    // The first six are STRIDE. `privacyLoss` and `supplyChain` are MEMO's own.
-    enum def ThreatCategoryKind {
-        enum spoofing;
-        enum tampering;
-        enum repudiation;
-        enum informationDisclosure;
-        enum denialOfService;
-        enum elevationOfPrivilege;
-        enum privacyLoss;
-        enum supplyChain;
-    }
     enum def CyberControlKind {
         enum prevent;
         enum detect;

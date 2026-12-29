@@ -71,18 +71,6 @@ package memo_architecture_operational_scenarios {
         // How likely this path is, among the workflow's scenarios, for the variant it belongs to
         // (a robot and a laparoscopic tower do not convert to open at the same rate); level 2 only.
         attribute likelihood : ProbabilityValue[0..1];
-        // threat scenario
-        attribute actorDescription : String;
-        attribute assumptionSummary : String;
-        attribute guaranteeSummary : String;
-        attribute securityObjective : String;
-        ref abuseCase : OperativeScenario[0..1];
-        attribute defaultCategory : ThreatCategoryKind[0..1];
-        // verification scenario
-        attribute verificationEnvironment : String;
-        attribute stimulusSummary : String;
-        // hazard-related use scenario (IEC 62366-1 3.9)
-        attribute selectionRationale : String;
     }
 
     // A workflow is composed of one or more scenarios (nominal + alternate

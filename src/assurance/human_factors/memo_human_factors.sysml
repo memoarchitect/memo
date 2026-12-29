@@ -13,6 +13,20 @@ package memo_assurance_human_factors {
     private import memo_architecture_operational_activities::*;
     private import memo_architecture_operational_scenarios::*;
 
+    // A step a user performs whose failure could cause serious harm (IEC 62366-1, FDA human factors
+    // guidance). A step of any level becomes one by a second type: `action a : ClinicalStep, CriticalTask`.
+    action def CriticalTask specializes ScenarioStep {
+        @MemoIdentity { :>> label = "Critical task"; }
+        attribute potentialHarm : String[0..1];
+        attribute severityIfFailed : SeverityKind[0..1];
+    }
+
+    // IEC 62366-1 3.9.
+    action def HazardRelatedUseScenario specializes OperativeScenario {
+        @MemoIdentity { :>> label = "Hazard-related use scenario"; }
+        attribute selectionRationale : String;
+    }
+
     part def UseError specializes MemoPart {
         @MemoIdentity { :>> label = "Use error"; }
         attribute errorCategory : UseErrorCategoryKind;
