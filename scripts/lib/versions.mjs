@@ -32,6 +32,15 @@ export function parseVersions(text) {
 
 export const readVersions = (root = '.') => parseVersions(readFileSync(join(root, 'versions.yaml'), 'utf8'));
 
+/**
+ * The versions of the current release, from releases/<MEMO version>.yaml. A package that is in versions.yaml and not
+ * here is new and waits for the next release: a merge that adds it publishes nothing.
+ */
+export function releasedVersions(root = '.') {
+    const record = join(root, 'releases', `${readVersions(root).get(ONTOLOGY)}.yaml`);
+    return existsSync(record) ? parseVersions(readFileSync(record, 'utf8')) : new Map();
+}
+
 /** versions.yaml with new numbers, its comments and order kept. */
 export function writeVersions(text, versions) {
     let result = text;

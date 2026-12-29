@@ -2,7 +2,7 @@
 // and <package>@<version> for each package. Run by CI after a push.
 // Usage: node scripts/tag-version-on-change.mjs [before-sha]
 import { spawnSync } from 'node:child_process';
-import { ONTOLOGY, SCOPE, parseVersions, readVersions } from './lib/versions.mjs';
+import { ONTOLOGY, SCOPE, parseVersions, readVersions, releasedVersions } from './lib/versions.mjs';
 
 const git = (...args) => spawnSync('git', args, { encoding: 'utf8' });
 const before = process.argv[2] ?? '';
@@ -10,7 +10,9 @@ const shown = before && !/^0+$/.test(before) ? git('show', `${before}:versions.y
 // Without a versions.yaml before, the versions were released under the one VERSION file and have their tag.
 if (shown.status !== 0) { console.log('No earlier versions.yaml to compare with; nothing to tag.'); process.exit(0); }
 const previous = parseVersions(shown.stdout);
-const changed = [...readVersions()].filter(([name, version]) => previous.get(name) !== version);
+// A package that is new and not released yet gets its tag with the release.
+const released = releasedVersions();
+const changed = [...readVersions()].filter(([name, version]) => previous.get(name) !== version && released.get(name) === version);
 if (changed.length === 0) process.exit(0);
 
 const tags = changed.flatMap(([name, version]) => name === ONTOLOGY ? [`v${version}`] : [`${name.slice(SCOPE.length)}@${version}`]);

@@ -18,16 +18,18 @@ import { basename, dirname, join } from 'node:path';
 import {
     ERROR_LINE, MEMO_VALIDATOR, REPO_ROOT, findBinary, publishedPackages, resolveMemoCli, run, toolchainCheck, walk, zipEntryNames,
 } from './lib.mjs';
-import { readVersions } from './lib/versions.mjs';
+import { readVersions, releasedVersions } from './lib/versions.mjs';
 
 const PUBLISHER = 'memoarchitect';
 /** `@memoarchitect/extension-anatomy` on npm is `memoarchitect/memo-extension-anatomy` on Sysand. */
 const sysandName = (npmName) => `memo-${npmName.split('/')[1]}`;
 
 const versions = readVersions(REPO_ROOT);
+const released = releasedVersions(REPO_ROOT);
 const projects = publishedPackages().filter(({ folder }) => existsSync(join(REPO_ROOT, folder, 'memo.package.yaml')) || folder === '.')
     .map(({ folder, name, manifest, dependencies }) => ({
         proj: folder,
+        npmName: name,
         name: sysandName(name),
         version: manifest.version,
         license: manifest.license,
@@ -54,7 +56,7 @@ const publishedKpars = [];
 // What each archive holds, kept until every one is checked against the archives it depends on.
 const contentsRoot = mkdtempSync(join(tmpdir(), 'memo-kpar-contents-'));
 
-for (const { proj, name, usage, version, license, description, website, bundleAadl } of projects) {
+for (const { proj, npmName, name, usage, version, license, description, website, bundleAadl } of projects) {
     const dir = join(REPO_ROOT, proj);
     console.log(`\n▶ ${proj}`);
 
@@ -138,7 +140,8 @@ for (const { proj, name, usage, version, license, description, website, bundleAa
         const artifactDir = join(REPO_ROOT, 'output', 'kpar', name);
         mkdirSync(artifactDir, { recursive: true });
         cpSync(join(outDir, kpar), join(artifactDir, kpar));
-        publishedKpars.push(`output/kpar/${name}/${kpar}`);
+        // A package that no release has yet is built and checked, and not published.
+        if (released.get(npmName) === version) publishedKpars.push(`output/kpar/${name}/${kpar}`);
     } finally {
         rmSync(staging, { recursive: true, force: true });
     }

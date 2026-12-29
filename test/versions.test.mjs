@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { ONTOLOGY, SCOPE, nextVersions, parseNote, parseVersions, writeVersions } from '../scripts/lib/versions.mjs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { ONTOLOGY, SCOPE, nextVersions, parseNote, parseVersions, releasedVersions, writeVersions } from '../scripts/lib/versions.mjs';
 import { compareSysml, definitions } from '../scripts/lib/sysml-diff.mjs';
 
 const text = 'memo: 1.4.0 # the set\n\npackages:\n  core: 1.3.0\n  core-more: 1.3.2\n  risk: 1.4.1\n  outside: 1.2.0\n';
@@ -50,4 +53,17 @@ test('the check tells a breaking change from an addition and from a comment', ()
   const moved = old.replace(/enum def.*/, '');
   assert.deepEqual(compare(moved).major, ['Mode is gone']);
   assert.deepEqual(compare(moved, definitions(['package q { enum def Mode { enum on; enum off; } }'])).major, []);
+});
+
+test('a package that is new waits for the release that records it', () => {
+  const root = mkdtempSync(join(tmpdir(), 'memo-released-'));
+  try {
+    writeFileSync(join(root, 'versions.yaml'), 'memo: 1.2.1\npackages:\n  risk: 1.2.1\n  tools: 1.2.1\n');
+    assert.equal(releasedVersions(root).size, 0);
+    mkdirSync(join(root, 'releases'));
+    writeFileSync(join(root, 'releases', '1.2.1.yaml'), 'memo: 1.2.1\npackages:\n  tools: 1.2.1\n');
+    assert.deepEqual([...releasedVersions(root).keys()], [ONTOLOGY, `${SCOPE}tools`]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });

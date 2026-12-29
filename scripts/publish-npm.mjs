@@ -1,4 +1,4 @@
-// Publish every package of this repository whose version npm does not have, each after the ones it depends on.
+// Publish every released package (releases/) whose version npm does not have, each after the ones it depends on.
 //
 //     node scripts/publish-npm.mjs            publish (what the Publish workflow runs)
 //     node scripts/publish-npm.mjs --check    print `new=true` if npm is missing any of them, publish nothing
@@ -11,8 +11,11 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { REPO_ROOT, publishedPackages, run } from './lib.mjs';
+import { releasedVersions } from './lib/versions.mjs';
 
-const packages = publishedPackages();
+const released = releasedVersions(REPO_ROOT);
+const all = publishedPackages();
+const packages = all.filter(({ name, manifest }) => released.get(name) === manifest.version);
 const onNpm = ({ name, manifest }) => run('npm', ['view', `${name}@${manifest.version}`, 'version', '--prefer-online']).output.trim() === manifest.version;
 const fail = (message) => { console.error(message); process.exit(1); };
 
@@ -31,7 +34,7 @@ if (process.argv.includes('--check')) {
 } else if (process.argv.includes('--pack')) {
     const target = resolve(process.argv[process.argv.indexOf('--pack') + 1]);
     mkdirSync(target, { recursive: true });
-    for (const item of packages) console.log(pack(item, target));
+    for (const item of all) console.log(pack(item, target));
 } else {
     // A version can't be taken back, so nothing is published until every package can be.
     const absent = packages.filter(({ name }) => run('npm', ['view', name, 'name', '--prefer-online']).output.includes('E404')).map(({ name }) => name);
