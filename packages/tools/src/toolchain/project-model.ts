@@ -46,7 +46,7 @@ export class Stage1RejectedError extends Error {
     constructor(readonly compiler: string, readonly diagnostics: Diagnostic[]) {
         const errors = diagnostics.filter(d => d.severity === 'error');
         super(`Stage 1 (${compiler}) reported ${errors.length} error(s):\n`
-            + errors.map(d => `  ${d.file}:${d.range?.start.line ?? '?'}:${d.range?.start.column ?? '?'} ${d.code ?? ''} ${d.message}`).join('\n'));
+            + errors.map(d => `  ${d.file ? `${d.file}:${d.range?.start.line ?? '?'}:${d.range?.start.column ?? '?'} ` : ''}${d.code ?? ''} ${d.message}`).join('\n'));
     }
 }
 

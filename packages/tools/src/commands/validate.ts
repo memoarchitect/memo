@@ -155,7 +155,7 @@ export async function runValidation(
         if (!stage1.accepted || !stage1.model) {
             const errors = stage1.diagnostics.filter(d => d.severity === 'error');
             io.err(chalk.red(`\n❌ Stage 1 (${compiler}) reported ${errors.length} error(s); stage 2 and the rules did not run.\n`));
-            for (const d of errors) io.err(chalk.red(`  ${d.file}:${d.range?.start.line ?? '?'}:${d.range?.start.column ?? '?'} ${d.code ?? ''} ${d.message}`));
+            for (const d of errors) io.err(chalk.red(`  ${d.file ? `${d.file}:${d.range?.start.line ?? '?'}:${d.range?.start.column ?? '?'} ` : ''}${d.code ?? ''} ${d.message}`));
             throw new ValidationExit(1);
         }
         resolution = stage1.resolution;

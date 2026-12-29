@@ -35,7 +35,7 @@ export { stage1CacheDir };
 
 function printDiagnostics(diagnostics: readonly Diagnostic[]): void {
     for (const d of diagnostics) {
-        const where = `${d.file ?? ''}:${d.range?.start.line ?? '?'}:${d.range?.start.column ?? '?'}`;
+        const where = d.file ? `${d.file}:${d.range?.start.line ?? '?'}:${d.range?.start.column ?? '?'}` : '';
         const line = `  ${where} ${d.severity}${d.code ? ` (${d.code})` : ''}: ${d.message}`;
         console.log(d.severity === 'error' ? chalk.red(line) : chalk.yellow(line));
     }

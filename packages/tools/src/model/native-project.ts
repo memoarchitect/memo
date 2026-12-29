@@ -543,8 +543,8 @@ export function discoverProjectSources(projectRoot: string): ProjectSources {
     const shadowed: { kept: LibraryRoot; ignored: LibraryRoot }[] = [];
     // Two copies at one version are the same package, so which is read makes no difference.
     const libraryRoots = discoverLibraryRoots(root, (kept, ignored) => {
-        // The template of a new project has no name yet, and no project uses it.
-        if (kept.packageName.includes('{{')) return;
+        // The template of a new project has no name yet, and the AADL library goes with its ontology, which is compared.
+        if (kept.packageName.includes('{{') || kept.packageName === 'sysmlv2-aadl') return;
         if (!kept.packageVersion || kept.packageVersion !== ignored.packageVersion) shadowed.push({ kept, ignored });
     });
     if (shadowed.length > 0) {

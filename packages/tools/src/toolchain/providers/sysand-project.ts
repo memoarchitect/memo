@@ -14,7 +14,7 @@
 
 import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { basename, dirname, join, relative, resolve } from 'node:path';
+import { dirname, join, relative, resolve } from 'node:path';
 import { findConfigFile } from '../../model/config-loader.js';
 import type { MEMOConfig } from '../../model/config.js';
 import { sysandResourceOf } from '../../model/installed-packages.js';
@@ -82,8 +82,8 @@ export async function sysandProjectInfo(projectDir: string, config: MEMOConfig):
  * and `urn:kpar:<package>` for a package that is on no index, with a `^version` constraint. The AADL library and
  * MEMO's modeling profile are inside the ontology's archive, so the ontology's usage covers them.
  */
-function usageOf({ dir, packageName, packageVersion }: Pick<LibraryRoot, 'dir' | 'packageName' | 'packageVersion'>): SysandProjectInfo['usage'] {
-    if (packageName === '@memoarchitect/medical-modeling-profile' || basename(dirname(dir)) === 'externals') return [];
+function usageOf({ packageName, packageVersion }: Pick<LibraryRoot, 'packageName' | 'packageVersion'>): SysandProjectInfo['usage'] {
+    if (packageName === '@memoarchitect/medical-modeling-profile' || packageName === 'sysmlv2-aadl') return [];
     const resource = sysandResourceOf(packageName)
         ?? (/^[^@/]+\/[^/]+$/.test(packageName) ? `pkg:sysand/${packageName}` : `urn:kpar:${packageName}`);
     return [{ resource, ...(packageVersion ? { versionConstraint: `^${packageVersion}` } : {}) }];
