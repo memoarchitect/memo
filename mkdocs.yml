@@ -7,8 +7,8 @@ repo_name: memoarchitect/memo
 
 theme:
   name: material
-  favicon: assets/memo-mark.svg
-  logo: assets/memo-mark.svg
+  favicon: assets/favicon.png
+  logo: assets/memo-mark.png
   custom_dir: overrides
   font:
     text: Nunito
