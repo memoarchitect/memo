@@ -338,7 +338,6 @@ nav:
               - "Extensions — Anatomy":
                   - "memo_extension_anatomy": sysml-api/extensions/anatomy/src/anatomy_extension.md
                   - "memo_extension_anatomy_fma": sysml-api/extensions/anatomy/src/memo_extension_anatomy_fma.md
-                  - "memo_extension_anatomy_fma": sysml-api/extensions/anatomy/src/memo_extension_anatomy_fma.md
                   - "memo_extension_anatomy_presets": sysml-api/extensions/anatomy/src/presets/memo_extension_anatomy_presets.md
                   - "memo_extension_anatomy_selector": sysml-api/extensions/anatomy/src/selector/memo_extension_anatomy_selector.md
                   - "memo_extension_anatomy_vocabulary": sysml-api/extensions/anatomy_general/src/vocabulary/memo_extension_anatomy_vocabulary.md
