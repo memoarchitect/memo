@@ -12,9 +12,14 @@ export const SYSTEMS = [
     { system: 'general', folder: 'anatomy_general' },
     { system: 'cardiovascular', folder: 'anatomy_cardiovascular' },
     { system: 'nervous', folder: 'anatomy_nervous' },
-    { system: 'organs', folder: 'anatomy_organs' },
     { system: 'musculoskeletal', folder: 'anatomy_musculoskeletal' },
-    { system: 'region', folder: 'anatomy' },
+    { system: 'integumentary', folder: 'anatomy_integumentary' },
+    { system: 'endocrine', folder: 'anatomy_endocrine' },
+    { system: 'digestive', folder: 'anatomy_digestive' },
+    { system: 'respiratory', folder: 'anatomy_respiratory' },
+    { system: 'urinary', folder: 'anatomy_urinary' },
+    { system: 'reproductive', folder: 'anatomy_reproductive' },
+    { system: 'body_regions', folder: 'anatomy_body_regions' },
 ];
 /** The classes declared with their relations, with every class below them and every part of those. */
 const WITH_RELATIONS = ['OrganSystem', 'CardinalBodyPart', 'Organ', 'Artery', 'Vein', 'Nerve'];
@@ -58,18 +63,20 @@ const KEYWORDS = new Set(['end', 'part', 'port', 'state', 'item', 'view', 'case'
 const camel = name => name.charAt(0).toLowerCase() + name.slice(1);
 
 /**
- * How a relation is stated from its other end. A class names nothing of a later package, so where FMA states a place
+ * How a relation is stated from its other end. A class names nothing of a later package, so where FMA states a relation
  * that way (the adrenal gland is anterior to the diaphragm), the later class states it (the diaphragm is posterior to
- * the adrenal gland). `surrounded_by`, `attaches_to`, `nerve_supply` and `continuous_distally_with` have no opposite in
- * FMA; the wider relation they are a kind of, or adjacency, is stated for the few there are.
+ * the adrenal gland).
  */
 const OPPOSITE = {
-    anterior_to: 'posterior_to', posterior_to: 'anterior_to', superior_to: 'inferior_to', inferior_to: 'superior_to',
-    direct_left_of: 'direct_right_of', direct_right_of: 'direct_left_of', medial_to: 'lateral_to', lateral_to: 'medial_to',
-    left_lateral_to: 'medial_to', right_lateral_to: 'medial_to', proximal_to: 'distal_to', distal_to: 'proximal_to',
-    adjacent_to: 'adjacent_to', articulates_with: 'articulates_with', connected_to: 'connected_to', continuous_with: 'continuous_with',
-    surrounded_by: 'adjacent_to', attaches_to: 'connected_to', nerve_supply: 'connected_to', continuous_distally_with: 'continuous_with',
+    anterior_to: 'posterior_to', superior_to: 'inferior_to', direct_left_of: 'direct_right_of', medial_to: 'lateral_to',
+    proximal_to: 'distal_to', anteroinferior_to: 'posterosuperior_to', anterosuperior_to: 'posteroinferior_to',
+    anterolateral_to: 'posteromedial_to', anteromedial_to: 'posterolateral_to', superolateral_to: 'inferomedial_to', superomedial_to: 'inferolateral_to',
+    bounded_by: 'is_boundary_of', contained_in: 'contains', surrounded_by: 'surrounds', nerve_supply: 'nerve_supply_of', attaches_to: 'receives_attachment_of',
 };
+for (const [relation, opposite] of Object.entries(OPPOSITE)) OPPOSITE[opposite] = relation;
+for (const both of ['adjacent_to', 'articulates_with', 'connected_to', 'continuous_with']) OPPOSITE[both] = both;
+// These have no opposite, and are stated as the wider relation they are a kind of.
+Object.assign(OPPOSITE, { has_insertion: 'receives_attachment_of', lymphatic_drainage: 'connected_to', continuous_distally_with: 'continuous_with', left_lateral_to: 'medial_to', right_lateral_to: 'medial_to' });
 /** The package a class is in, as its place in SYSTEMS; 0 for all before assign-systems.mjs has run. */
 export const place = id => Math.max(0, SYSTEMS.findIndex(({ system }) => system === classes[id][5]));
 
@@ -79,7 +86,7 @@ function relationsByPackage() {
     for (const [id, own] of [...stated]) {
         const later = own.filter(([relation, target]) => !relations[relation].composite && place(target) > place(id));
         if (later.length === 0) continue;
-        stated.set(id, own.filter(each => !later.includes(each)));
+        stated.set(id, stated.get(id).filter(each => !later.includes(each)));
         for (const [relation, target] of later) {
             const opposite = OPPOSITE[relation];
             if (!opposite) throw new Error(`${classes[id][0]} states ${relation} of ${classes[target][0]}, which is in a later package`);

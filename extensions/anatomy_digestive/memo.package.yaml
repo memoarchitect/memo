@@ -6,9 +6,9 @@
 # ProjectMethodBinding decide what is in the model. Semantic fields
 # (`type`, `extends`, `usage`, `ontologies`, `methodology`, `modules`) were
 # removed at the native semantic flip and are now rejected if present.
-name: '@memoarchitect/extension-anatomy-organs'
+name: '@memoarchitect/extension-anatomy-digestive'
 version: 1.2.1
-description: "Human anatomy as SysML v2 types, from the Foundational Model of Anatomy (FMA): the digestive, respiratory, urinary, reproductive and endocrine organs, and the skin"
+description: "Human anatomy as SysML v2 types, from the Foundational Model of Anatomy (FMA): the mouth, teeth, tongue, salivary glands, pharynx, esophagus, stomach, intestines, liver, gallbladder, pancreas and peritoneum"
 license: MIT AND CC-BY-4.0
 tags:
 - memo

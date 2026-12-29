@@ -7,10 +7,16 @@ The repository holds several packages. Each one is a SysML library of its own, a
 | `@memoarchitect/ontology` | `memoarchitect/memo-ontology` | `src/` | Nothing |
 | `@memoarchitect/methodology-default` | `memoarchitect/memo-methodology-default` | `methodologies/default/` | Ontology |
 | `@memoarchitect/extension-anatomy-general` | `memoarchitect/memo-extension-anatomy-general` | `extensions/anatomy_general/` | Ontology |
-| `@memoarchitect/extension-anatomy-cardiovascular` | `memoarchitect/memo-extension-anatomy-cardiovascular` | `extensions/anatomy_cardiovascular/` | Ontology, Anatomy general |
-| `@memoarchitect/extension-anatomy-nervous` | `memoarchitect/memo-extension-anatomy-nervous` | `extensions/anatomy_nervous/` | Ontology, Anatomy general, cardiovascular |
-| `@memoarchitect/extension-anatomy-organs` | `memoarchitect/memo-extension-anatomy-organs` | `extensions/anatomy_organs/` | Ontology, Anatomy general, cardiovascular, nervous |
-| `@memoarchitect/extension-anatomy-musculoskeletal` | `memoarchitect/memo-extension-anatomy-musculoskeletal` | `extensions/anatomy_musculoskeletal/` | Ontology, Anatomy general, cardiovascular, nervous, organs |
+| `@memoarchitect/extension-anatomy-cardiovascular` | `memoarchitect/memo-extension-anatomy-cardiovascular` | `extensions/anatomy_cardiovascular/` | Ontology, Anatomy: general |
+| `@memoarchitect/extension-anatomy-nervous` | `memoarchitect/memo-extension-anatomy-nervous` | `extensions/anatomy_nervous/` | Ontology, Anatomy: general, cardiovascular |
+| `@memoarchitect/extension-anatomy-musculoskeletal` | `memoarchitect/memo-extension-anatomy-musculoskeletal` | `extensions/anatomy_musculoskeletal/` | Ontology, Anatomy: general, cardiovascular, nervous |
+| `@memoarchitect/extension-anatomy-integumentary` | `memoarchitect/memo-extension-anatomy-integumentary` | `extensions/anatomy_integumentary/` | Ontology, Anatomy: general, cardiovascular, nervous, musculoskeletal |
+| `@memoarchitect/extension-anatomy-endocrine` | `memoarchitect/memo-extension-anatomy-endocrine` | `extensions/anatomy_endocrine/` | Ontology, Anatomy: general, cardiovascular, nervous, musculoskeletal |
+| `@memoarchitect/extension-anatomy-digestive` | `memoarchitect/memo-extension-anatomy-digestive` | `extensions/anatomy_digestive/` | Ontology, Anatomy: general, cardiovascular, nervous, musculoskeletal, integumentary, endocrine |
+| `@memoarchitect/extension-anatomy-respiratory` | `memoarchitect/memo-extension-anatomy-respiratory` | `extensions/anatomy_respiratory/` | Ontology, Anatomy: general, cardiovascular, nervous, musculoskeletal, digestive |
+| `@memoarchitect/extension-anatomy-urinary` | `memoarchitect/memo-extension-anatomy-urinary` | `extensions/anatomy_urinary/` | Ontology, Anatomy: general, cardiovascular, nervous, musculoskeletal, endocrine, digestive |
+| `@memoarchitect/extension-anatomy-reproductive` | `memoarchitect/memo-extension-anatomy-reproductive` | `extensions/anatomy_reproductive/` | Ontology, Anatomy: general, cardiovascular, nervous, musculoskeletal, integumentary, digestive, urinary |
+| `@memoarchitect/extension-anatomy-body-regions` | `memoarchitect/memo-extension-anatomy-body-regions` | `extensions/anatomy_body_regions/` | Ontology, Anatomy: general, cardiovascular, nervous, musculoskeletal, integumentary, endocrine, digestive, respiratory, urinary, reproductive |
 | `@memoarchitect/extension-anatomy` | `memoarchitect/memo-extension-anatomy` | `extensions/anatomy/` | Ontology, all other anatomy packages |
 | `@memoarchitect/extension-clinical` | `memoarchitect/memo-extension-clinical` | `extensions/clinical/` | Ontology, Anatomy |
 | `@memoarchitect/extension-risk-analysis` | `memoarchitect/memo-extension-risk-analysis` | `extensions/risk_analysis/` | Ontology |

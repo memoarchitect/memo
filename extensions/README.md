@@ -132,8 +132,8 @@ Enumeration literals are not definitions and are not prefixed —
 | --- | --- | --- |
 | `template/` | `Template` | The skeleton to copy. |
 | `clinical/` | `Clinical` | Clinical-procedure data on the base operational workflow. |
-| `anatomy/` | `Anatomy` | Every class of the Foundational Model of Anatomy (`memo_extension_anatomy_fma`). It holds the body regions and brings in the packages below. The classes keep their FMA names. |
-| `anatomy_general/`, `anatomy_cardiovascular/`, `anatomy_nervous/`, `anatomy_organs/`, `anatomy_musculoskeletal/` | `Anatomy` | The FMA classes of a body system, and in `anatomy_general/` the types and the vocabulary they share. Each depends on those before it. Their classes and facades are generated. |
+| `anatomy/` | `Anatomy` | Brings in every class of the Foundational Model of Anatomy (`memo_extension_anatomy_fma`) from the packages below, and declares none itself. The classes keep their FMA names. |
+| `anatomy_general/`, `anatomy_cardiovascular/`, `anatomy_nervous/`, `anatomy_musculoskeletal/`, `anatomy_integumentary/`, `anatomy_endocrine/`, `anatomy_digestive/`, `anatomy_respiratory/`, `anatomy_urinary/`, `anatomy_reproductive/`, `anatomy_body_regions/` | `Anatomy` | The FMA classes of an organ system or of the body regions, and in `anatomy_general/` the types and the vocabulary they share. Their classes and facades are generated. |
 | `risk_analysis/` | `RiskAnalysis` | Essential performance, clinical adverse events, clinical study hazards, and risks a control introduces. |
 
 AADL runtime categories (`SoftwareProcess`, `SoftwareThread`, `SoftwareSubprogram`,

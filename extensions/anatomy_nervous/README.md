@@ -1,25 +1,73 @@
 # @memoarchitect/extension-anatomy-nervous
 
-Human anatomy as SysML v2 types for [MEMO](https://memoarchitect.com/memo/) models, from the Foundational Model of Anatomy (FMA): the brain, spinal cord, nerves and eyes.
+Nervous system anatomy as SysML v2 types for [MEMO](https://memoarchitect.com/memo/) models, from the Foundational Model of Anatomy (FMA): the brain, spinal cord, nerves, ganglia and eyeballs.
 
-It is one of the packages [`@memoarchitect/extension-anatomy`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy) is made of. Install that one to have all of anatomy, or this one if it is all you need.
+[Documentation](https://memoarchitect.com/memo/ontology/extensions/anatomy-nervous/) · [Source](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_nervous) · [Issues](https://github.com/memoarchitect/memo/issues)
+
+## What it holds
+
+The brain and its regions, tracts and nuclei, the spinal cord and meninges, the cranial and spinal nerves with their branches, the autonomic nerves and ganglia, and the eyeballs. It declares 23,538 structures.
+
+Use it for neurostimulation, neurosurgery, ophthalmology, or to name a nerve that a procedure must protect.
+
+## Install
 
 ```bash
 npm install @memoarchitect/extension-anatomy-nervous
+# or
 sysand add memoarchitect/memo-extension-anatomy-nervous
 ```
 
-Then import it in the model:
+To have all of anatomy, install [`@memoarchitect/extension-anatomy`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy) instead. It brings in this package and the others.
+
+## Example
 
 ```sysml
-private import memo_extension_anatomy_nervous::*;
+package nervous_example {
+    private import memo_extension_anatomy_nervous::*;
 
-part patientBrain : Brain;
+    part patientBrain : Brain;
+    part protectedNerve : RightPhrenicNerve;
+    part treatedEye : Eyeball;
+}
 ```
 
-It depends on the MEMO ontology and, because its structures name others, on `@memoarchitect/extension-anatomy-general`, `@memoarchitect/extension-anatomy-cardiovascular`. They come with it.
+Every name is the FMA name written in CamelCase, singular, with a left and a right version where the body has two. The FMA id is the short name, so either can be used as the type.
 
-[Documentation](https://memoarchitect.com/memo/) · [Source](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_nervous) · [Issues](https://github.com/memoarchitect/memo/issues)
+## Main structures
+
+These are the ones most often used. Each one also has its parts, down to the smallest that FMA names.
+
+| Type | FMA id | What it is |
+| --- | --- | --- |
+| `Brain` | `fma50801` | Brain |
+| `Cerebellum` | `fma67944` | Cerebellum |
+| `Thalamus` | `fma62007` | Thalamus |
+| `Hippocampus` | `fma275020` | Hippocampus |
+| `SpinalCord` | `fma7647` | Spinal cord |
+| `DuraMater` | `fma9592` | Dura mater |
+| `VagusNerve` | `fma5731` | Vagus nerve |
+| `PhrenicNerve` | `fma6191` | Phrenic nerve |
+| `SciaticNerve` | `fma19034` | Sciatic nerve |
+| `OpticNerve` | `fma50863` | Optic nerve |
+| `Eyeball` | `fma12513` | Eyeball |
+| `Cornea` | `fma58238` | Cornea |
+| `Lens` | `fma58241` | Lens |
+| `Retina` | `fma58301` | Retina |
+| `PinealBody` | `fma62033` | Pineal gland, part of the brain in FMA |
+
+## Structures in other packages
+
+| Looking for | Package |
+| --- | --- |
+| The eye as a region, with its eyelids | [`extension-anatomy-body-regions`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_body_regions) |
+| The ear, including the middle and inner ear | [`extension-anatomy-body-regions`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_body_regions) |
+| The arteries and veins of the brain | [`extension-anatomy-cardiovascular`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_cardiovascular) |
+| The pituitary gland | [`extension-anatomy-endocrine`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_endocrine) |
+
+## What it depends on
+
+It depends on the MEMO ontology and on these packages, because some of its structures name some of theirs. They are installed with it: [`extension-anatomy-general`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_general), [`extension-anatomy-cardiovascular`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_cardiovascular).
 
 ## Attribution and license
 

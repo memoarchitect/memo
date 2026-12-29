@@ -132,6 +132,10 @@ abstract part def AnatomyEntity specializes MemoPart
 | `unionFeatures` | ref part | [`AnatomyEntity`](memo_extension_anatomy_vocabulary.md#anatomyentity) | `0..*` | — | [`AnatomyEntity`](memo_extension_anatomy_vocabulary.md#anatomyentity) |
 | `unitesWithFeatures` | ref part | [`AnatomyEntity`](memo_extension_anatomy_vocabulary.md#anatomyentity) | `0..*` | — | [`AnatomyEntity`](memo_extension_anatomy_vocabulary.md#anatomyentity) |
 | `venousDrainageFeatures` | ref part | [`AnatomyEntity`](memo_extension_anatomy_vocabulary.md#anatomyentity) | `0..*` | — | [`AnatomyEntity`](memo_extension_anatomy_vocabulary.md#anatomyentity) |
+| `containsFeatures` | ref part | [`AnatomyEntity`](memo_extension_anatomy_vocabulary.md#anatomyentity) | `0..*` | — | [`AnatomyEntity`](memo_extension_anatomy_vocabulary.md#anatomyentity) |
+| `nerveSupplyOfFeatures` | ref part | [`AnatomyEntity`](memo_extension_anatomy_vocabulary.md#anatomyentity) | `0..*` | — | [`AnatomyEntity`](memo_extension_anatomy_vocabulary.md#anatomyentity) |
+| `receivesAttachmentOfFeatures` | ref part | [`AnatomyEntity`](memo_extension_anatomy_vocabulary.md#anatomyentity) | `0..*` | — | [`AnatomyEntity`](memo_extension_anatomy_vocabulary.md#anatomyentity) |
+| `surroundsFeatures` | ref part | [`AnatomyEntity`](memo_extension_anatomy_vocabulary.md#anatomyentity) | `0..*` | — | [`AnatomyEntity`](memo_extension_anatomy_vocabulary.md#anatomyentity) |
 
 ### Inherited MEMO features
 
@@ -280,6 +284,14 @@ Public namespace: `memo_extension_anatomy_vocabulary`. Declared packages: `memo_
             abstract ref part unionFeatures : AnatomyEntity[0..*];
             abstract ref part unitesWithFeatures : AnatomyEntity[0..*];
             abstract ref part venousDrainageFeatures : AnatomyEntity[0..*] :> connectedToFeatures;
+            /* The opposite of containedInFeatures, stated where the two structures are in different packages. */
+            abstract ref part containsFeatures : AnatomyEntity[0..*];
+            /* The opposite of nerveSupplyFeatures, stated where the two structures are in different packages. */
+            abstract ref part nerveSupplyOfFeatures : AnatomyEntity[0..*] :> connectedToFeatures;
+            /* The opposite of attachesToFeatures, stated where the two structures are in different packages. */
+            abstract ref part receivesAttachmentOfFeatures : AnatomyEntity[0..*] :> connectedToFeatures;
+            /* The opposite of surroundedByFeatures, stated where the two structures are in different packages. */
+            abstract ref part surroundsFeatures : AnatomyEntity[0..*];
         }
     }
 

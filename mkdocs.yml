@@ -137,7 +137,19 @@ nav:
       - Extensions:
           - ontology/extensions/index.md
           - Clinical: ontology/extensions/clinical.md
-          - Anatomy: ontology/extensions/anatomy.md
+          - Anatomy:
+              - All of anatomy: ontology/extensions/anatomy.md
+              - Shared anatomy types: ontology/extensions/anatomy-general.md
+              - Cardiovascular anatomy: ontology/extensions/anatomy-cardiovascular.md
+              - Nervous system anatomy: ontology/extensions/anatomy-nervous.md
+              - Musculoskeletal anatomy: ontology/extensions/anatomy-musculoskeletal.md
+              - Skin and integument: ontology/extensions/anatomy-integumentary.md
+              - Endocrine anatomy: ontology/extensions/anatomy-endocrine.md
+              - Digestive anatomy: ontology/extensions/anatomy-digestive.md
+              - Respiratory anatomy: ontology/extensions/anatomy-respiratory.md
+              - Urinary anatomy: ontology/extensions/anatomy-urinary.md
+              - Reproductive anatomy: ontology/extensions/anatomy-reproductive.md
+              - Body regions: ontology/extensions/anatomy-body-regions.md
           - Risk analysis: ontology/extensions/risk-analysis.md
           - Messaging: ontology/middleware/messaging.md
           - ROS 2: ontology/middleware/ros.md
@@ -325,6 +337,8 @@ nav:
                   - "memo_extension_clinical_procedures": sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md
               - "Extensions — Anatomy":
                   - "memo_extension_anatomy": sysml-api/extensions/anatomy/src/anatomy_extension.md
+                  - "memo_extension_anatomy_fma": sysml-api/extensions/anatomy/src/memo_extension_anatomy_fma.md
+                  - "memo_extension_anatomy_fma": sysml-api/extensions/anatomy/src/memo_extension_anatomy_fma.md
                   - "memo_extension_anatomy_presets": sysml-api/extensions/anatomy/src/presets/memo_extension_anatomy_presets.md
                   - "memo_extension_anatomy_selector": sysml-api/extensions/anatomy/src/selector/memo_extension_anatomy_selector.md
                   - "memo_extension_anatomy_vocabulary": sysml-api/extensions/anatomy_general/src/vocabulary/memo_extension_anatomy_vocabulary.md

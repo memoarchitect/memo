@@ -74,9 +74,9 @@ test('version synchronization updates development and published Home labels toge
     const files = ['VERSION', 'package.json', 'packages/tools/package.json', 'pyproject.toml', 'README.md', 'packages/tools/README.md',
       'ontology/memo.package.yaml', 'profile/memo.package.yaml',
       'methodologies/default/memo.package.yaml',
-      ...['anatomy','anatomy_cardiovascular','anatomy_general','anatomy_musculoskeletal','anatomy_nervous','anatomy_organs','clinical','risk_analysis'].map((name) => `extensions/${name}/memo.package.yaml`),
+      ...['anatomy','anatomy_body_regions','anatomy_cardiovascular','anatomy_digestive','anatomy_endocrine','anatomy_general','anatomy_integumentary','anatomy_musculoskeletal','anatomy_nervous','anatomy_reproductive','anatomy_respiratory','anatomy_urinary','clinical','risk_analysis'].map((name) => `extensions/${name}/memo.package.yaml`),
       'methodologies/default/src/profiles/memo_profiles.sysml', 'methodologies/default/package.json',
-      ...['anatomy','anatomy_cardiovascular','anatomy_general','anatomy_musculoskeletal','anatomy_nervous','anatomy_organs','clinical','risk_analysis'].map((name) => `extensions/${name}/package.json`), 'docs/index.md', 'docs/release-status.json',
+      ...['anatomy','anatomy_body_regions','anatomy_cardiovascular','anatomy_digestive','anatomy_endocrine','anatomy_general','anatomy_integumentary','anatomy_musculoskeletal','anatomy_nervous','anatomy_reproductive','anatomy_respiratory','anatomy_urinary','clinical','risk_analysis'].map((name) => `extensions/${name}/package.json`), 'docs/index.md', 'docs/release-status.json',
       'docs/how-to/install/npm.md', 'docs/release-notes/index.md'];
     for (const file of files) { mkdirSync(dirname(join(directory, file)), { recursive: true }); writeFileSync(join(directory, file), readFileSync(join(root, file))); }
     writeFileSync(join(directory, 'VERSION'), '0.26.0\n');

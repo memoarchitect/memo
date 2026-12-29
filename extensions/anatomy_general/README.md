@@ -1,25 +1,65 @@
 # @memoarchitect/extension-anatomy-general
 
-Human anatomy as SysML v2 types for [MEMO](https://memoarchitect.com/memo/) models, from the Foundational Model of Anatomy (FMA): the types the other anatomy packages share, such as organ, blood vessel, tissue and cell types, and the vocabulary of relations.
+Shared anatomy types as SysML v2 types for [MEMO](https://memoarchitect.com/memo/) models, from the Foundational Model of Anatomy (FMA): the types every anatomy package is built on: organ, tissue, cell and cell parts, points, lines and planes, embryonic structures, and the vocabulary of anatomical relations.
 
-It is one of the packages [`@memoarchitect/extension-anatomy`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy) is made of. Install that one to have all of anatomy, or this one if it is all you need.
+[Documentation](https://memoarchitect.com/memo/ontology/extensions/anatomy-general/) · [Source](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_general) · [Issues](https://github.com/memoarchitect/memo/issues)
+
+## What it holds
+
+The types that belong to no single organ system: general kinds of structure (organ, organ part, nerve, tendon), tissues, cells and cell parts, anatomical points, lines and planes, and structures of the embryo. It also holds `AnatomyEntity`, the root every anatomical type specializes, with one feature for each kind of anatomical relation. It declares 3,594 structures.
+
+You rarely import this package yourself, because every other anatomy package brings it in. Import it to define anatomical types of your own, or to name a cell or tissue.
+
+## Install
 
 ```bash
 npm install @memoarchitect/extension-anatomy-general
+# or
 sysand add memoarchitect/memo-extension-anatomy-general
 ```
 
-Then import it in the model:
+To have all of anatomy, install [`@memoarchitect/extension-anatomy`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy) instead. It brings in this package and the others.
+
+## Example
 
 ```sysml
-private import memo_extension_anatomy_general::*;
+package general_example {
+    private import memo_extension_anatomy_general::*;
 
-part patientOrgan : Organ;
+    part targetCell : EpithelialCell;
+
+    // A type of your own.
+    part def GraftTissue :> Mucosa;
+}
 ```
 
-It depends on the MEMO ontology, which comes with it.
+Every name is the FMA name written in CamelCase, singular, with a left and a right version where the body has two. The FMA id is the short name, so either can be used as the type.
 
-[Documentation](https://memoarchitect.com/memo/) · [Source](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_general) · [Issues](https://github.com/memoarchitect/memo/issues)
+## Main structures
+
+These are the ones most often used. Each one also has its parts, down to the smallest that FMA names.
+
+| Type | FMA id | What it is |
+| --- | --- | --- |
+| `Organ` | `fma67498` | Any organ |
+| `OrganSystem` | `fma7149` | Any organ system |
+| `Cell` | `fma68646` | Any cell |
+| `EpithelialCell` | `fma66768` | Epithelial cell |
+| `Mucosa` | `fma85355` | Any mucosa |
+| `Nerve` | `fma65132` | Any nerve |
+| `Tendon` | `fma9721` | Any tendon |
+| `Embryo` | `fma296970` | The embryo |
+
+## Structures in other packages
+
+| Looking for | Package |
+| --- | --- |
+| Bones, muscles and joints in general, such as `BoneOrgan` | [`extension-anatomy-musculoskeletal`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_musculoskeletal) |
+| Arteries, veins and lymph nodes in general, such as `Artery` | [`extension-anatomy-cardiovascular`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_cardiovascular) |
+
+## What it depends on
+
+It depends on the MEMO ontology only.
 
 ## Attribution and license
 

@@ -105,8 +105,18 @@ test('compiled and generated output is ignored', () => {
 test('the ontology, the methodology and each extension are npm packages of their own', () => {
   const packages = new Map(publishedPackages().map((item) => [item.name, item]));
   assert.deepEqual([...packages.keys()].sort(), [
-    '@memoarchitect/extension-anatomy', '@memoarchitect/extension-anatomy-cardiovascular', '@memoarchitect/extension-anatomy-general',
-    '@memoarchitect/extension-anatomy-musculoskeletal', '@memoarchitect/extension-anatomy-nervous', '@memoarchitect/extension-anatomy-organs',
+    '@memoarchitect/extension-anatomy',
+    '@memoarchitect/extension-anatomy-body-regions',
+    '@memoarchitect/extension-anatomy-cardiovascular',
+    '@memoarchitect/extension-anatomy-digestive',
+    '@memoarchitect/extension-anatomy-endocrine',
+    '@memoarchitect/extension-anatomy-general',
+    '@memoarchitect/extension-anatomy-integumentary',
+    '@memoarchitect/extension-anatomy-musculoskeletal',
+    '@memoarchitect/extension-anatomy-nervous',
+    '@memoarchitect/extension-anatomy-reproductive',
+    '@memoarchitect/extension-anatomy-respiratory',
+    '@memoarchitect/extension-anatomy-urinary',
     '@memoarchitect/extension-clinical', '@memoarchitect/extension-risk-analysis',
     '@memoarchitect/methodology-default', '@memoarchitect/ontology', '@memoarchitect/tools',
   ]);
@@ -464,8 +474,7 @@ test('the anatomy extension ships every class of a whole, attributed FMA index',
   for (const { feature } of Object.values(index.relations)) assert.match(vocabulary, new RegExp(`\\b${feature} :`));
 
   // Each package holds the classes of its body system, and names only its own and those of the packages it depends on.
-  const packages = extensionDirs().filter((dir) => /^anatomy/.test(dir));
-  assert.equal(packages.length, 6);
+  const packages = extensionDirs().filter((dir) => dir.startsWith('anatomy_'));
   const declared = new Map();
   const homeOf = new Map();
   const texts = new Map();
@@ -500,6 +509,27 @@ test('the anatomy extension ships every class of a whole, attributed FMA index',
   for (const [id, [name]] of Object.entries(index.classes)) assert.equal(declared.get(id), name);
   assert.doesNotMatch(stripComments(read('extensions', 'anatomy', 'src', 'anatomy_extension.sysml')), /memo_extension_anatomy_fma/,
     'the facade does not bring all of anatomy into every model that needs the vocabulary');
+});
+
+// Each anatomy package is documented by its README and its page: what they say it holds, it holds.
+test('every anatomy package has a README and a page whose structures are in it', () => {
+  const index = JSON.parse(gunzipSync(readFileSync(join(root, 'extensions', 'anatomy', 'data', 'fma-index.json.gz'))).toString('utf8'));
+  const systems = extensionDirs().filter((dir) => dir.startsWith('anatomy_')).map((dir) => dir.slice('anatomy_'.length));
+  for (const system of systems) {
+    const count = Object.values(index.classes).filter((each) => each[5] === system).length.toLocaleString('en-US');
+    const slug = system.replaceAll('_', '-');
+    for (const text of [read('extensions', `anatomy_${system}`, 'README.md'), read('docs', 'ontology', 'extensions', `anatomy-${slug}.md`)]) {
+      const rows = [...text.matchAll(/^\| `(\w+)` \| `(\w+)` \|/gm)];
+      assert.ok(rows.length >= 8, `${system} lists its main structures`);
+      for (const [, name, id] of rows) assert.deepEqual([index.classes[id]?.[0], index.classes[id]?.[5]], [name, system]);
+      assert.ok(text.includes(`declares ${count} structures`), `${system} says how many structures it declares: ${count}`);
+      assert.match(text, new RegExp(`import memo_extension_anatomy_${system}::\\*;`), `${system} shows how to import it`);
+    }
+  }
+  // The package over all of them references each, and declares nothing.
+  const all = read('extensions', 'anatomy', 'src', 'memo_extension_anatomy_fma.sysml');
+  assert.deepEqual([...all.matchAll(/public import memo_extension_anatomy_(\w+)::\*;/g)].map(([, name]) => name).sort(), systems.sort());
+  assert.doesNotMatch(all, /\bdef\b/);
 });
 
 test('every extension carries an identity-only descriptor and its facade package', () => {
@@ -545,7 +575,8 @@ test('an extension facade publicly imports every package it ships, and the exten
   for (const dir of extensions()) {
     const { content, public: publicImports } = facadeImports(dir);
     const own = Array.from(content.matchAll(/\bpackage\s+(\w+)/g), (m) => m[1])
-      .filter((name) => name !== `memo_extension_${dir}`);
+      // All of anatomy is imported by its own name, so that a model that needs the vocabulary only does not take it in.
+      .filter((name) => name !== `memo_extension_${dir}` && name !== 'memo_extension_anatomy_fma');
     const others = extensions().filter((other) => other !== dir
       && new RegExp(`import memo_extension_${other}(_[a-z_]+)?(::|;)`).test(content))
       .map((other) => `memo_extension_${other}`);

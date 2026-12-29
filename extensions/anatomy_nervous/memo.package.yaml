@@ -8,7 +8,7 @@
 # removed at the native semantic flip and are now rejected if present.
 name: '@memoarchitect/extension-anatomy-nervous'
 version: 1.2.1
-description: "Human anatomy as SysML v2 types, from the Foundational Model of Anatomy (FMA): the brain, spinal cord, nerves and eyes"
+description: "Human anatomy as SysML v2 types, from the Foundational Model of Anatomy (FMA): the brain, spinal cord, nerves, ganglia and eyeballs"
 license: MIT AND CC-BY-4.0
 tags:
 - memo

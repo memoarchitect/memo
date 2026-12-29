@@ -1,7 +1,7 @@
 {
   "name": "@memoarchitect/extension-anatomy-musculoskeletal",
   "version": "1.2.1",
-  "description": "Human anatomy as SysML v2 types, from the Foundational Model of Anatomy (FMA): the bones, joints, muscles, tendons and ligaments",
+  "description": "Human anatomy as SysML v2 types, from the Foundational Model of Anatomy (FMA): the bones, cartilages, joints, muscles, tendons and ligaments",
   "homepage": "https://memoarchitect.com/memo/",
   "keywords": [
     "sysml-v2",
@@ -36,7 +36,6 @@
     "@memoarchitect/extension-anatomy-cardiovascular": "workspace:^",
     "@memoarchitect/extension-anatomy-general": "workspace:^",
     "@memoarchitect/extension-anatomy-nervous": "workspace:^",
-    "@memoarchitect/extension-anatomy-organs": "workspace:^",
     "@memoarchitect/ontology": "workspace:^"
   },
   "scripts": {

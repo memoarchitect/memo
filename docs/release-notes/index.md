@@ -8,7 +8,7 @@ Each release has its own page. Select a version for its changes and migration in
 
 | Release | Notes |
 | --- | --- |
-| [1.2.1](1.2.1.md) | Human anatomy in packages by body system; Anatomy, Clinical and Risk analysis on Sysand |
+| [1.2.1](1.2.1.md) | Human anatomy in one package per organ system; Anatomy, Clinical and Risk analysis on Sysand |
 | [1.2.0](1.2.0.md) | Separate packages for the methodology and each extension, packages from Sysand, all of human anatomy as a package. Existing projects run `memo migrate-packages` |
 | [1.1.0](1.1.0.md) | One command line, action parameter values, corrected templates and examples |
 | [1.0.1](1.0.1.md) | Queries in the document templates |

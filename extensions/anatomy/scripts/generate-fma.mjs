@@ -13,7 +13,7 @@
 //
 // There is one package per body system (SYSTEMS in fma.mjs), and a class names only classes of its own package and
 // of those before it. Each has a facade, `memo_extension_anatomy_<system>`, over a file per kind of structure. The
-// last package, `extension-anatomy`, holds the body regions and the facade over all of them.
+// package `extension-anatomy` declares no class: its `memo_extension_anatomy_fma` imports them all.
 //
 // `memo:reference-library` in the first line tells MEMO Tools that a model uses a few classes of a very large
 // library: it loads the ones the model reaches (packages/tools/src/model/reference-library.ts). It relies on the
@@ -29,7 +29,6 @@ for (const id of ids) {
     if (later) throw new Error(`${classes[id][0]} names ${classes[later][0]}, which is in a later package. Run assign-systems.mjs.`);
 }
 
-const ALL = 'memo_extension_anatomy_fma';
 const facadeOf = system => `memo_extension_anatomy_${system}`;
 /** A class's file in its package: its kind of structure, without the system FMA files it under. */
 const kindOf = id => classes[id][2].replace(/^(core|cardiovascular|nervous|musculoskeletal)_(?=.)/, '');
@@ -71,15 +70,6 @@ function writeSystem({ system, folder }, at) {
         }
         files.set(`${facade}_${kind}.sysml`, [...lines, '}']);
     }
-    if (at === SYSTEMS.length - 1) files.set(`${ALL}.sysml`, [
-        ...header,
-        '//',
-        '// Human anatomy: every class of the FMA, from the package of each body system.',
-        `package ${ALL} {`,
-        ...SYSTEMS.map(each => `    public import ${facadeOf(each.system)}::*;`),
-        '}',
-    ]);
-
     const directory = join(dirname(root), folder, 'src', 'fma');
     mkdirSync(directory, { recursive: true });
     for (const file of readdirSync(directory)) if (file.endsWith('.sysml') && !files.has(file)) rmSync(join(directory, file));

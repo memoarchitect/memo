@@ -26,11 +26,17 @@ const SYSAND_PUBLISHER = 'memoarchitect';
 /** The MEMO packages, by the prefix of the SysML packages each one declares; a longer prefix is before the one it starts with. */
 export const MEMO_PACKAGES: readonly { name: string; prefix: string }[] = [
     { name: `${SCOPE}methodology-default`, prefix: 'memo_methodology' },
+    { name: `${SCOPE}extension-anatomy-body-regions`, prefix: 'memo_extension_anatomy_body_regions' },
     { name: `${SCOPE}extension-anatomy-cardiovascular`, prefix: 'memo_extension_anatomy_cardiovascular' },
+    { name: `${SCOPE}extension-anatomy-digestive`, prefix: 'memo_extension_anatomy_digestive' },
+    { name: `${SCOPE}extension-anatomy-endocrine`, prefix: 'memo_extension_anatomy_endocrine' },
     { name: `${SCOPE}extension-anatomy-general`, prefix: 'memo_extension_anatomy_general' },
+    { name: `${SCOPE}extension-anatomy-integumentary`, prefix: 'memo_extension_anatomy_integumentary' },
     { name: `${SCOPE}extension-anatomy-musculoskeletal`, prefix: 'memo_extension_anatomy_musculoskeletal' },
     { name: `${SCOPE}extension-anatomy-nervous`, prefix: 'memo_extension_anatomy_nervous' },
-    { name: `${SCOPE}extension-anatomy-organs`, prefix: 'memo_extension_anatomy_organs' },
+    { name: `${SCOPE}extension-anatomy-reproductive`, prefix: 'memo_extension_anatomy_reproductive' },
+    { name: `${SCOPE}extension-anatomy-respiratory`, prefix: 'memo_extension_anatomy_respiratory' },
+    { name: `${SCOPE}extension-anatomy-urinary`, prefix: 'memo_extension_anatomy_urinary' },
     { name: `${SCOPE}extension-anatomy`, prefix: 'memo_extension_anatomy' },
     { name: `${SCOPE}extension-clinical`, prefix: 'memo_extension_clinical' },
     { name: `${SCOPE}extension-risk-analysis`, prefix: 'memo_extension_risk_analysis' },

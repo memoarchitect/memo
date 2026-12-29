@@ -26,25 +26,35 @@ MEMO Tools and MEMO Architect load only the classes that a model reaches, so the
 !!! note "Projects made with MEMO 1.1"
     Before 1.2.0 the extension declared no classes, and `memo anatomy generate` wrote a selection of them into `memo_packages/`. That is no longer needed. `memo migrate-packages` changes the imports to the package and deletes the generated folder. `AnatomySelector` stays declared so that these projects resolve; it selects nothing.
 
-## Use one body system
+## Choose a package
 
-The anatomy is divided into packages by body system. `@memoarchitect/extension-anatomy` brings in all of them. A project that needs less can depend on one and import that one:
+`@memoarchitect/extension-anatomy` declares no structure itself. It brings in the packages below, and `memo_extension_anatomy_fma` imports them all. To use less, depend on a single package and import that one.
 
-| Package | Import | Contains |
+| Package | Import | Holds |
 | --- | --- | --- |
-| `@memoarchitect/extension-anatomy-general` | `memo_extension_anatomy_general::*` | Types that the other anatomy packages share, such as organ, blood vessel, tissue and cell types |
-| `@memoarchitect/extension-anatomy-cardiovascular` | `memo_extension_anatomy_cardiovascular::*` | The heart, arteries, veins, spleen and lymphatic vessels |
-| `@memoarchitect/extension-anatomy-nervous` | `memo_extension_anatomy_nervous::*` | The brain, spinal cord, nerves and eyes |
-| `@memoarchitect/extension-anatomy-organs` | `memo_extension_anatomy_organs::*` | The digestive, respiratory, urinary, reproductive and endocrine organs, and the skin |
-| `@memoarchitect/extension-anatomy-musculoskeletal` | `memo_extension_anatomy_musculoskeletal::*` | The bones, joints, muscles, tendons and ligaments |
-| `@memoarchitect/extension-anatomy` | `memo_extension_anatomy_fma::*` | All of the above, and the body regions, such as head, trunk, limbs, hand and ear |
+| [`extension-anatomy-general`](anatomy-general.md) | `memo_extension_anatomy_general::*` | The types every anatomy package is built on: organ, tissue, cell and cell parts, points, lines and planes, embryonic structures, and the vocabulary of anatomical relations |
+| [`extension-anatomy-cardiovascular`](anatomy-cardiovascular.md) | `memo_extension_anatomy_cardiovascular::*` | The heart, arteries, veins, lymphatic vessels, lymph nodes, spleen and thymus |
+| [`extension-anatomy-nervous`](anatomy-nervous.md) | `memo_extension_anatomy_nervous::*` | The brain, spinal cord, nerves, ganglia and eyeballs |
+| [`extension-anatomy-musculoskeletal`](anatomy-musculoskeletal.md) | `memo_extension_anatomy_musculoskeletal::*` | The bones, cartilages, joints, muscles, tendons and ligaments |
+| [`extension-anatomy-integumentary`](anatomy-integumentary.md) | `memo_extension_anatomy_integumentary::*` | The skin, hair, nails, and the fat layer under the skin |
+| [`extension-anatomy-endocrine`](anatomy-endocrine.md) | `memo_extension_anatomy_endocrine::*` | The thyroid, parathyroid, adrenal and pituitary glands |
+| [`extension-anatomy-digestive`](anatomy-digestive.md) | `memo_extension_anatomy_digestive::*` | The mouth, teeth, tongue, salivary glands, pharynx, esophagus, stomach, intestines, liver, gallbladder, pancreas and peritoneum |
+| [`extension-anatomy-respiratory`](anatomy-respiratory.md) | `memo_extension_anatomy_respiratory::*` | The nasal cavity, larynx, trachea, bronchi, lungs and pleura |
+| [`extension-anatomy-urinary`](anatomy-urinary.md) | `memo_extension_anatomy_urinary::*` | The kidneys, ureters, urinary bladder and urethra |
+| [`extension-anatomy-reproductive`](anatomy-reproductive.md) | `memo_extension_anatomy_reproductive::*` | The uterus, ovaries, vagina, breasts, prostate, testes and external genitals |
+| [`extension-anatomy-body-regions`](anatomy-body-regions.md) | `memo_extension_anatomy_body_regions::*` | The head, neck, trunk and limbs as regions, the ears, the body cavities and the compartments |
 
-On Sysand the names are `memoarchitect/memo-extension-anatomy-cardiovascular` and so on.
+On npm each name starts with `@memoarchitect/`, and on Sysand with `memoarchitect/memo-`. The page of each package lists its main structures, an example and what it depends on.
 
-A package brings in those above it in the table, because its structures name some of theirs: a muscle names the nerve that supplies it. Each class is in one package, with its parts.
+Use all of anatomy when you are not sure: MEMO Tools and MEMO Architect load only what a model reaches. Use one package when you work in another SysML tool, which loads whole libraries.
+
+!!! note "How the structures are divided"
+    The packages follow the organ systems of FMA. FMA has no organ system for the endocrine glands, so MEMO gives them a package. Where a structure belongs to two systems, it is where FMA files it: the pineal gland is part of the brain, the thymus and the spleen are with the lymphatic organs in the cardiovascular package.
+
+    A part is with the structure that has it. About 250 structures are therefore in a package other than the one their name suggests. For example, the fascia of the prostate is with the fasciae of the pelvis.
 
 !!! note "Relations between packages"
-    A package cannot name a structure of a later one. Where FMA states such a relation, the later structure states it, by the opposite relation. For example, FMA places the right adrenal gland in front of the diaphragm, and here the diaphragm is behind the right adrenal gland. For the few relations that have no opposite in FMA, the later structure states a wider one, such as `adjacent_to` or `connected_to`.
+    A package cannot name a structure of one that is built on it. Where FMA states such a relation, the other structure states it, by the opposite relation. For example, FMA places the right adrenal gland in front of the right lobe of the liver, and here that lobe is behind the right adrenal gland.
 
 ## Understand the anatomy vocabulary
 

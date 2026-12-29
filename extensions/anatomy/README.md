@@ -1,35 +1,51 @@
 # @memoarchitect/extension-anatomy
 
-Human anatomy as SysML v2 types for [MEMO](https://memoarchitect.com/memo/) models: every class of the Foundational Model of Anatomy (FMA), under its name and its FMA id. Organ systems, body parts, organs, arteries, veins and nerves, and all of their parts, also carry the relations FMA states for them.
+All of human anatomy as SysML v2 types for [MEMO](https://memoarchitect.com/memo/) models: every class of the Foundational Model of Anatomy (FMA), 103,836 structures, under its name and its FMA id. Organ systems, body parts, organs, arteries, veins and nerves, and all of their parts, also carry the relations FMA states for them.
 
-Install it from npm or from Sysand, whichever your project uses. What it depends on comes with it.
+This package declares no structure itself. It brings in one package per organ system, so that a model can use all of anatomy with one import.
+
+[Documentation](https://memoarchitect.com/memo/ontology/extensions/anatomy/) · [Source](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy) · [Issues](https://github.com/memoarchitect/memo/issues)
+
+## Install
 
 ```bash
 npm install @memoarchitect/extension-anatomy
+# or
 sysand add memoarchitect/memo-extension-anatomy
 ```
 
-Then import it in the model:
+## Example
 
 ```sysml
-private import memo_extension_anatomy_fma::*;
+package anatomy_example {
+    private import memo_extension_anatomy_fma::*;
 
-part patientStomach : Stomach;
+    part patientStomach : Stomach;
+    part patientHeart : Heart;
+}
 ```
 
-[Documentation](https://memoarchitect.com/memo/) · [Source](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy) · [Issues](https://github.com/memoarchitect/memo/issues)
+## The packages it brings in
 
-The library declares more than 100,000 classes. MEMO Tools and MEMO Architect load only those a model reaches. Another SysML tool loads the whole library when it is on its library path, which takes longer.
+| Package | Holds | Structures |
+| --- | --- | --- |
+| [`extension-anatomy-general`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_general) | The types every anatomy package is built on: organ, tissue, cell and cell parts, points, lines and planes, embryonic structures, and the vocabulary of anatomical relations | 3,594 |
+| [`extension-anatomy-cardiovascular`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_cardiovascular) | The heart, arteries, veins, lymphatic vessels, lymph nodes, spleen and thymus | 19,795 |
+| [`extension-anatomy-nervous`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_nervous) | The brain, spinal cord, nerves, ganglia and eyeballs | 23,538 |
+| [`extension-anatomy-musculoskeletal`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_musculoskeletal) | The bones, cartilages, joints, muscles, tendons and ligaments | 37,978 |
+| [`extension-anatomy-integumentary`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_integumentary) | The skin, hair, nails, and the fat layer under the skin | 3,206 |
+| [`extension-anatomy-endocrine`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_endocrine) | The thyroid, parathyroid, adrenal and pituitary glands | 221 |
+| [`extension-anatomy-digestive`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_digestive) | The mouth, teeth, tongue, salivary glands, pharynx, esophagus, stomach, intestines, liver, gallbladder, pancreas and peritoneum | 6,604 |
+| [`extension-anatomy-respiratory`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_respiratory) | The nasal cavity, larynx, trachea, bronchi, lungs and pleura | 2,352 |
+| [`extension-anatomy-urinary`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_urinary) | The kidneys, ureters, urinary bladder and urethra | 1,055 |
+| [`extension-anatomy-reproductive`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_reproductive) | The uterus, ovaries, vagina, breasts, prostate, testes and external genitals | 2,195 |
+| [`extension-anatomy-body-regions`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_body_regions) | The head, neck, trunk and limbs as regions, the ears, the body cavities and the compartments | 3,298 |
 
-It holds the body regions, such as head, trunk, limbs, hand and ear, and brings in these packages, which can also be used on their own:
+Each can also be installed and imported on its own, for example `memo_extension_anatomy_cardiovascular`. Its README lists its main structures.
 
-- `@memoarchitect/extension-anatomy-general`: types that the other anatomy packages share, such as organ, blood vessel, tissue and cell types
-- `@memoarchitect/extension-anatomy-cardiovascular`: the heart, arteries, veins, spleen and lymphatic vessels
-- `@memoarchitect/extension-anatomy-nervous`: the brain, spinal cord, nerves and eyes
-- `@memoarchitect/extension-anatomy-organs`: the digestive, respiratory, urinary, reproductive and endocrine organs, and the skin
-- `@memoarchitect/extension-anatomy-musculoskeletal`: the bones, joints, muscles, tendons and ligaments
+MEMO Tools and MEMO Architect load only the structures a model reaches, so using this package does not slow a model down. Another SysML tool loads the whole library. There, install only the package you need.
 
-`memo_extension_anatomy` provides the vocabulary the classes specialize. It does not import them, so a model that only needs the vocabulary stays small.
+`memo_extension_anatomy` provides the vocabulary the structures specialize. It does not import them, so a model that only needs the vocabulary stays small.
 
 ## Attribution and license
 

@@ -1,25 +1,75 @@
 # @memoarchitect/extension-anatomy-cardiovascular
 
-Human anatomy as SysML v2 types for [MEMO](https://memoarchitect.com/memo/) models, from the Foundational Model of Anatomy (FMA): the heart, arteries, veins, spleen and lymphatic vessels.
+Cardiovascular anatomy as SysML v2 types for [MEMO](https://memoarchitect.com/memo/) models, from the Foundational Model of Anatomy (FMA): the heart, arteries, veins, lymphatic vessels, lymph nodes, spleen and thymus.
 
-It is one of the packages [`@memoarchitect/extension-anatomy`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy) is made of. Install that one to have all of anatomy, or this one if it is all you need.
+[Documentation](https://memoarchitect.com/memo/ontology/extensions/anatomy-cardiovascular/) · [Source](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_cardiovascular) · [Issues](https://github.com/memoarchitect/memo/issues)
+
+## What it holds
+
+The heart with its chambers, valves, walls and conduction system, and the arteries, veins and capillaries of the whole body. FMA counts the lymphatic system as part of the cardiovascular system, so the lymphatic vessels, lymph nodes, spleen and thymus are here too. It declares 19,795 structures.
+
+Use it for vascular access, ablation, valve and coronary devices, or anything that touches blood vessels.
+
+## Install
 
 ```bash
 npm install @memoarchitect/extension-anatomy-cardiovascular
+# or
 sysand add memoarchitect/memo-extension-anatomy-cardiovascular
 ```
 
-Then import it in the model:
+To have all of anatomy, install [`@memoarchitect/extension-anatomy`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy) instead. It brings in this package and the others.
+
+## Example
 
 ```sysml
-private import memo_extension_anatomy_cardiovascular::*;
+package cardiovascular_example {
+    private import memo_extension_anatomy_cardiovascular::*;
 
-part patientHeart : Heart;
+    part patientHeart : Heart;
+    part accessVein : RightFemoralVein;
+
+    // A part of a structure is reached through it.
+    part treatedValve :> patientHeart.mitralValve;
+}
 ```
 
-It depends on the MEMO ontology and, because its structures name others, on `@memoarchitect/extension-anatomy-general`. They come with it.
+Every name is the FMA name written in CamelCase, singular, with a left and a right version where the body has two. The FMA id is the short name, so either can be used as the type.
 
-[Documentation](https://memoarchitect.com/memo/) · [Source](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_cardiovascular) · [Issues](https://github.com/memoarchitect/memo/issues)
+## Main structures
+
+These are the ones most often used. Each one also has its parts, down to the smallest that FMA names.
+
+| Type | FMA id | What it is |
+| --- | --- | --- |
+| `Heart` | `fma7088` | Heart |
+| `LeftAtrium` | `fma7097` | Left atrium |
+| `RightAtrium` | `fma7096` | Right atrium |
+| `LeftVentricle` | `fma7101` | Left ventricle |
+| `RightVentricle` | `fma7098` | Right ventricle |
+| `MitralValve` | `fma7235` | Mitral valve |
+| `AorticValve` | `fma7236` | Aortic valve |
+| `CavotricuspidIsthmus` | `memo0001` | Cavotricuspid isthmus, added by MEMO |
+| `CoronarySinus` | `fma4706` | Coronary sinus |
+| `Aorta` | `fma3734` | Aorta |
+| `InferiorVenaCava` | `fma10951` | Inferior vena cava |
+| `LeftSuperiorPulmonaryVein` | `fma49916` | Left superior pulmonary vein |
+| `RightFemoralVein` | `fma21188` | Right femoral vein |
+| `LymphNode` | `fma5034` | Any lymph node |
+| `Spleen` | `fma7196` | Spleen |
+| `Thymus` | `fma9607` | Thymus |
+
+## Structures in other packages
+
+| Looking for | Package |
+| --- | --- |
+| Nerves near the heart, such as `PhrenicNerve` | [`extension-anatomy-nervous`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_nervous) |
+| The lungs, and the blood vessels inside them | [`extension-anatomy-respiratory`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_respiratory) |
+| The esophagus, which lies behind the left atrium | [`extension-anatomy-digestive`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_digestive) |
+
+## What it depends on
+
+It depends on the MEMO ontology and on these packages, because some of its structures name some of theirs. They are installed with it: [`extension-anatomy-general`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_general).
 
 ## Attribution and license
 

@@ -112,5 +112,13 @@ package memo_extension_anatomy_vocabulary {
         abstract ref part unionFeatures : AnatomyEntity[0..*];
         abstract ref part unitesWithFeatures : AnatomyEntity[0..*];
         abstract ref part venousDrainageFeatures : AnatomyEntity[0..*] :> connectedToFeatures;
+        /* The opposite of containedInFeatures, stated where the two structures are in different packages. */
+        abstract ref part containsFeatures : AnatomyEntity[0..*];
+        /* The opposite of nerveSupplyFeatures, stated where the two structures are in different packages. */
+        abstract ref part nerveSupplyOfFeatures : AnatomyEntity[0..*] :> connectedToFeatures;
+        /* The opposite of attachesToFeatures, stated where the two structures are in different packages. */
+        abstract ref part receivesAttachmentOfFeatures : AnatomyEntity[0..*] :> connectedToFeatures;
+        /* The opposite of surroundedByFeatures, stated where the two structures are in different packages. */
+        abstract ref part surroundsFeatures : AnatomyEntity[0..*];
     }
 }

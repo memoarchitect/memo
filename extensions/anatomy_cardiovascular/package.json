@@ -1,7 +1,7 @@
 {
   "name": "@memoarchitect/extension-anatomy-cardiovascular",
   "version": "1.2.1",
-  "description": "Human anatomy as SysML v2 types, from the Foundational Model of Anatomy (FMA): the heart, arteries, veins, spleen and lymphatic vessels",
+  "description": "Human anatomy as SysML v2 types, from the Foundational Model of Anatomy (FMA): the heart, arteries, veins, lymphatic vessels, lymph nodes, spleen and thymus",
   "homepage": "https://memoarchitect.com/memo/",
   "keywords": [
     "sysml-v2",
