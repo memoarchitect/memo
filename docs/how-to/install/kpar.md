@@ -10,7 +10,7 @@
 | `memoarchitect/memo-extension-anatomy` | `memo_extension_anatomy_fma::*` | Human anatomy, from the Foundational Model of Anatomy |
 | `memoarchitect/memo-extension-risk-analysis` | `memo_extension_risk_analysis::*` | Risk analysis |
 
-Every package depends on the ontology, and Clinical also depends on Anatomy. Sysand installs what a package depends on.
+Every package depends on the ontology, and Clinical also depends on Anatomy. Anatomy brings in one package per organ system, and you can add a single one instead: see [Anatomy](../../ontology/extensions/anatomy.md#choose-a-package). Sysand installs what a package depends on.
 
 ## 1. Add the packages
 

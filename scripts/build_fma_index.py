@@ -10,13 +10,15 @@ large-file storage: http://purl.org/sig/ont/fma.owl, or fma.zip (11 MB) under
 http://sig.biostr.washington.edu/share/downloads/fma/release/5.1.0/.
 
 FMA 5.1.0 (University of Washington Structural Informatics Group, CC BY 4.0) is a
-frozen release, so this runs once per FMA version or change of the additions, not per build. It writes:
+frozen release, so this runs once per FMA version or change of the additions, not per build. Then run
+`node extensions/anatomy/scripts/assign-systems.mjs`, which adds to the index the body system, and so
+the package, each class is in. This writes:
 
     extensions/anatomy/data/fma-index.json.gz
         every class under Anatomical entity: its SysML name, parent, home file,
         definition and its own relations, and each relation's feature and naming.
-        `memo anatomy generate` reads only this; it knows nothing of OWL.
-    extensions/anatomy/src/vocabulary/memo_extension_anatomy_vocabulary.sysml
+        generate-fma.mjs reads only this; it knows nothing of OWL.
+    extensions/anatomy_general/src/vocabulary/memo_extension_anatomy_vocabulary.sysml
         `AnatomyEntity`, with one abstract feature per FMA relation, subsetting
         as FMA's relation hierarchy does.
 
@@ -50,6 +52,13 @@ ROOT = "fma62955"  # Anatomical entity
 # classes in a file of its own; again decided on the whole.
 ORGAN_SYSTEM = "Organ system"
 BODY_PART = "Cardinal body part"
+# The opposite of a kept relation, and the relation it is a kind of.
+OPPOSITES = {
+    "contains": ("contained_in", None),
+    "nerve_supply_of": ("nerve_supply", "connected_to"),
+    "receives_attachment_of": ("attaches_to", "connected_to"),
+    "surrounds": ("surrounded_by", None),
+}
 SPLIT_AT = 5000
 BRANCH_AT = 1000
 
@@ -68,7 +77,7 @@ transition true until use variant variation verification verify via view viewpoi
 ROOT_DIR = Path(__file__).resolve().parent.parent
 ADDITIONS = ROOT_DIR / "extensions/anatomy/data/additions.json"
 OUT_INDEX = ROOT_DIR / "extensions/anatomy/data/fma-index.json.gz"
-OUT_VOCAB = ROOT_DIR / "extensions/anatomy/src/vocabulary/memo_extension_anatomy_vocabulary.sysml"
+OUT_VOCAB = ROOT_DIR / "extensions/anatomy_general/src/vocabulary/memo_extension_anatomy_vocabulary.sysml"
 
 
 def local(iri):
@@ -273,6 +282,17 @@ def main(owl_path):
     feature_of = {p: camel(P[p]["label"]) + "Features" for p in kept}
     keep = set(kept)
 
+    # FMA states a relation at one end, and the conversion keeps that end. Where the two classes are in different anatomy
+    # packages the other end states it, so these four have their opposite as well (OPPOSITE in extensions/anatomy/scripts/fma.mjs).
+    relations = {p: {
+        "feature": feature_of[p],
+        "composite": p in composite,
+        "prefix": camel(P[p]["label"]).rstrip("_"),
+        "suffix": pascal(P[p]["label"]),
+    } for p in kept}
+    for p in OPPOSITES:
+        relations[p] = {"feature": camel(p) + "Features", "composite": False, "prefix": camel(p), "suffix": pascal(p)}
+
     index = {
         "source": {
             "title": "Foundational Model of Anatomy (FMA)",
@@ -286,12 +306,7 @@ def main(owl_path):
         "root": ROOT,
         # relation -> the abstract feature it subsets, whether it is composition, and the words a
         # feature for it is named with (`arterialSupply` + target, `…AsArterialSupply` on a clash).
-        "relations": {p: {
-            "feature": feature_of[p],
-            "composite": p in composite,
-            "prefix": camel(P[p]["label"]).rstrip("_"),
-            "suffix": pascal(P[p]["label"]),
-        } for p in kept},
+        "relations": dict(sorted(relations.items())),
         # id -> [name, parent id, home file, definition, [[relation, target id]...]] — the class's own
         # `some` restrictions, in source order; the generator resolves them against its ancestors.
         "classes": {c: [name[c], parent(c) if c != ROOT else None, home[c], C[c]["def"],
@@ -325,6 +340,9 @@ def main(owl_path):
         subs = "".join(f" :> {feature_of[q]}" for q in sup)
         kind = "part" if p in composite else "ref part"
         lines.append(f"        abstract {kind} {feature_of[p]} : AnatomyEntity[0..*]{subs};")
+    for p, (of, sup) in OPPOSITES.items():
+        lines.append(f"        /* The opposite of {feature_of[of]}, stated where the two structures are in different packages. */")
+        lines.append(f"        abstract ref part {camel(p)}Features : AnatomyEntity[0..*]{f' :> {feature_of[sup]}' if sup else ''};")
     lines += ["    }", "}", ""]
     OUT_VOCAB.write_text("\n".join(lines))
 

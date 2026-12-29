@@ -22,7 +22,7 @@ function pathSegments(dir: string, file: string): string[] {
 
 function collectSysmlFiles(dir: string): string[] {
     return findSysmlFiles(dir).filter(
-        file => !file.startsWith(GENERATED_SOURCE) && !pathSegments(dir, file).some(segment => VENDOR_SKIP_DIRS.has(segment)));
+        file => !GENERATED_SOURCE.test(file) && !pathSegments(dir, file).some(segment => VENDOR_SKIP_DIRS.has(segment)));
 }
 
 const EXAMPLES_ROOT = resolve(CONTENT_ROOT, 'examples');
@@ -33,7 +33,7 @@ const EXAMPLES_ROOT = resolve(CONTENT_ROOT, 'examples');
 const EXTENSIONS_ROOT = resolve(CONTENT_ROOT, 'extensions');
 const METHODOLOGIES_ROOT = resolve(CONTENT_ROOT, 'methodologies');
 // The FMA classes are generated from the index: 18 MB in which there is nothing authored to check.
-const GENERATED_SOURCE = resolve(EXTENSIONS_ROOT, 'anatomy', 'src', 'fma');
+const GENERATED_SOURCE = /[\\/]extensions[\\/]anatomy\w*[\\/]src[\\/]fma[\\/]/;
 const STDLIB_WRAPPER_DIR = resolve(ONTOLOGY_ROOT, 'core', 'stdlib');
 
 const STANDARD_LIBRARY_PACKAGES = [
@@ -179,8 +179,9 @@ describe('DD-4: Syside compatibility — structural invariants', () => {
 
     const allEntries = collectAllSysml();
     // Every declared package FQN (wrappers + leaves) across all files is a valid import target.
-    // The generated FMA facade is one too, and its 77 files are not read here.
-    const declaredPackages = new Set([...allEntries.flatMap(e => e.allPackages), 'memo_extension_anatomy_fma']);
+    // So is the generated facade of each anatomy package, whose files are not read here.
+    const anatomyFacades = readdirSync(EXTENSIONS_ROOT).filter(dir => dir.startsWith('anatomy_')).map(dir => `memo_extension_${dir}`);
+    const declaredPackages = new Set([...allEntries.flatMap(e => e.allPackages), ...anatomyFacades]);
 
     it('C1: every SysML source has a unique package declaration', () => {
         const missing = allEntries

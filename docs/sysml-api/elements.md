@@ -631,7 +631,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
-| [`AnatomyEntity`](extensions/anatomy/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) (abstract) | Abstract parent for anatomical structures in a generated anatomy library. It supplies the common anatomical part and reference features. | `part def` |
+| [`AnatomyEntity`](extensions/anatomy_general/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) (abstract) | Abstract parent for anatomical structures in a generated anatomy library. It supplies the common anatomical part and reference features. | `part def` |
 | [`AnatomySelector`](extensions/anatomy/src/selector/memo_extension_anatomy_selector.md#anatomyselector) | A selection of FMA identifiers and a depth for including their anatomical parts in a project library. | `part def` |
 
 

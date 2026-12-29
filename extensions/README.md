@@ -63,7 +63,8 @@ select:
   under `clinical/src/`, declaring its definitions and rules. A facade that left
   one out would leave it out of every project that imports the extension.
 - **the extensions it builds on.** `clinical` publicly imports
-  `memo_extension_anatomy`.
+  `memo_extension_anatomy`. That one is the exception: it brings in the anatomy
+  vocabulary only, and the classes are imported as `memo_extension_anatomy_fma`.
 
 A test holds each facade's public imports equal to the packages the directory
 declares plus the extensions it imports, and checks that every example using an
@@ -131,7 +132,8 @@ Enumeration literals are not definitions and are not prefixed —
 | --- | --- | --- |
 | `template/` | `Template` | The skeleton to copy. |
 | `clinical/` | `Clinical` | Clinical-procedure data on the base operational workflow. |
-| `anatomy/` | `Anatomy` | Every class of the Foundational Model of Anatomy (`memo_extension_anatomy_fma`) and the vocabulary they specialize. The classes keep their FMA names. |
+| `anatomy/` | `Anatomy` | Brings in every class of the Foundational Model of Anatomy (`memo_extension_anatomy_fma`) from the packages below, and declares none itself. The classes keep their FMA names. |
+| `anatomy_general/`, `anatomy_cardiovascular/`, `anatomy_nervous/`, `anatomy_musculoskeletal/`, `anatomy_integumentary/`, `anatomy_endocrine/`, `anatomy_digestive/`, `anatomy_respiratory/`, `anatomy_urinary/`, `anatomy_reproductive/`, `anatomy_body_regions/` | `Anatomy` | The FMA classes of an organ system or of the body regions, and in `anatomy_general/` the types and the vocabulary they share. Their classes and facades are generated. |
 | `risk_analysis/` | `RiskAnalysis` | Essential performance, clinical adverse events, clinical study hazards, and risks a control introduces. |
 
 AADL runtime categories (`SoftwareProcess`, `SoftwareThread`, `SoftwareSubprogram`,

@@ -175,17 +175,28 @@ jobs:
           fi
       - name: Publish .kpar archives to sysand.com in dependency order
         run: |
+          # One refused archive does not hold back the ones that do not depend on it.
+          refused=()
           while IFS= read -r kpar; do
             [ -n "$kpar" ] || continue
-            echo "Publishing $(basename "$kpar") to https://sysand.com..."
-            if ! out="$(sysand publish --index https://sysand.com --trusted-publishing always "$kpar" 2>&1)"; then
-              if echo "$out" | grep -qiE "409|already exists|already published"; then
-                echo "  $(basename "$kpar") already published; skipping."
-              else
-                echo "$out"
-                exit 1
+            name="$(basename "$(dirname "$kpar")")"
+            usages="$(unzip -p "$kpar" .project.json)"
+            for missing in "${refused[@]}"; do
+              if grep -q "/$missing\"" <<< "$usages"; then
+                echo "::error::$name was not published: it depends on $missing."
+                refused+=("$name")
+                continue 2
               fi
+            done
+            echo "Publishing $(basename "$kpar") to https://sysand.com..."
+            if out="$(sysand publish --index https://sysand.com --trusted-publishing always "$kpar" 2>&1)"; then
+              echo "$out"
+            elif grep -qiE "409|already exists|already published" <<< "$out"; then
+              echo "  $(basename "$kpar") already published; skipping."
             else
               echo "$out"
+              echo "::error::Sysand refused $name."
+              refused+=("$name")
             fi
           done < output/kpar/publish-order.txt
+          [ "${#refused[@]}" -eq 0 ]

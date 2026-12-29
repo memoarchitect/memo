@@ -18,8 +18,8 @@ sysand_env/
 # Keep vendored SysML v2 Release corpus intact (includes .meta.json and .kpar files)
 !packages/tools/corpus/**
 
-# The anatomy library's classes, written by its `prepare` script from data/fma-index.json.gz
-extensions/anatomy/src/fma/
+# The anatomy packages' classes, written by their `prepare` scripts from extensions/anatomy/data/fma-index.json.gz
+extensions/anatomy*/src/fma/
 
 # Package and compiler output
 build/

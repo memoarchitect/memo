@@ -20,7 +20,18 @@ Built on open **SysML v2** under the hood, every rule is a native `constraint de
 | --- | --- | --- |
 | Ontology, rules, viewpoints, templates and examples | `src/`, `templates/`, `examples/` | `@memoarchitect/ontology` |
 | Default methodology | `methodologies/default/` | `@memoarchitect/methodology-default` |
-| Human anatomy (FMA) | `extensions/anatomy/` | `@memoarchitect/extension-anatomy` |
+| All of human anatomy (FMA) | `extensions/anatomy/` | `@memoarchitect/extension-anatomy` |
+| Shared anatomy types | `extensions/anatomy_general/` | `@memoarchitect/extension-anatomy-general` |
+| Cardiovascular anatomy | `extensions/anatomy_cardiovascular/` | `@memoarchitect/extension-anatomy-cardiovascular` |
+| Nervous system anatomy | `extensions/anatomy_nervous/` | `@memoarchitect/extension-anatomy-nervous` |
+| Musculoskeletal anatomy | `extensions/anatomy_musculoskeletal/` | `@memoarchitect/extension-anatomy-musculoskeletal` |
+| Skin and integument | `extensions/anatomy_integumentary/` | `@memoarchitect/extension-anatomy-integumentary` |
+| Endocrine anatomy | `extensions/anatomy_endocrine/` | `@memoarchitect/extension-anatomy-endocrine` |
+| Digestive anatomy | `extensions/anatomy_digestive/` | `@memoarchitect/extension-anatomy-digestive` |
+| Respiratory anatomy | `extensions/anatomy_respiratory/` | `@memoarchitect/extension-anatomy-respiratory` |
+| Urinary anatomy | `extensions/anatomy_urinary/` | `@memoarchitect/extension-anatomy-urinary` |
+| Reproductive anatomy | `extensions/anatomy_reproductive/` | `@memoarchitect/extension-anatomy-reproductive` |
+| Body regions | `extensions/anatomy_body_regions/` | `@memoarchitect/extension-anatomy-body-regions` |
 | Clinical procedures | `extensions/clinical/` | `@memoarchitect/extension-clinical` |
 | Risk analysis | `extensions/risk_analysis/` | `@memoarchitect/extension-risk-analysis` |
 | Compiler integration, rule validator, and `memo` CLI | [`packages/tools/`](packages/tools/) | `@memoarchitect/tools` |
@@ -31,7 +42,7 @@ The visual workbench is in a different repository: [memo-architect](https://gith
 ## Install
 
 ```bash
-npm install --save-exact @memoarchitect/ontology@1.2.0
+npm install --save-exact @memoarchitect/ontology@1.2.1
 ```
 
 **MEMO 1.0.0** follows [Semantic Versioning](https://semver.org/): models written against `1.0.0` remain compatible across `1.x`. Read the [1.0.0 release notes](https://memoarchitect.com/memo/release-notes/1.0.0/) and [stability guarantee](https://memoarchitect.com/memo/reference/stability/).

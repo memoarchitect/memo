@@ -1,0 +1,47 @@
+{
+  "name": "@memoarchitect/extension-anatomy-urinary",
+  "version": "1.2.1",
+  "description": "Human anatomy as SysML v2 types, from the Foundational Model of Anatomy (FMA): the kidneys, ureters, urinary bladder and urethra",
+  "homepage": "https://memoarchitect.com/memo/",
+  "keywords": [
+    "sysml-v2",
+    "mbse",
+    "memo",
+    "anatomy",
+    "fma",
+    "urinary",
+    "medical-device"
+  ],
+  "license": "MIT AND CC-BY-4.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/memoarchitect/memo.git",
+    "directory": "extensions/anatomy_urinary"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "README.md",
+    "NOTICE.md",
+    "LICENSES/",
+    "memo.package.yaml",
+    "src/"
+  ],
+  "dependencies": {
+    "@memoarchitect/extension-anatomy-cardiovascular": "workspace:^",
+    "@memoarchitect/extension-anatomy-digestive": "workspace:^",
+    "@memoarchitect/extension-anatomy-endocrine": "workspace:^",
+    "@memoarchitect/extension-anatomy-general": "workspace:^",
+    "@memoarchitect/extension-anatomy-musculoskeletal": "workspace:^",
+    "@memoarchitect/extension-anatomy-nervous": "workspace:^",
+    "@memoarchitect/ontology": "workspace:^"
+  },
+  "scripts": {
+    "prepare": "node ../anatomy/scripts/generate-fma.mjs urinary"
+  }
+}

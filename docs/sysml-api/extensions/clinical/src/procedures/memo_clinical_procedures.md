@@ -48,7 +48,7 @@ use case def ClinicalProcedure :> ClinicalUseCase
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `indications` | ref | [`ClinicalIndication`](memo_clinical_procedures.md#clinicalindication) | `0..*` | — | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) |
-| `targetAnatomy` | ref | [`AnatomyEntity`](../../../anatomy/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) | `0..*` | — | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) |
+| `targetAnatomy` | ref | [`AnatomyEntity`](../../../anatomy_general/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) | `0..*` | — | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) |
 | `workflow` | ref | [`ClinicalWorkflow`](../../../../architecture/operational/workflows/memo_workflows.md#clinicalworkflow) | `0..1` | — | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) |
 | `endpoints` | part | [`ClinicalEndpoint`](memo_clinical_procedures.md#clinicalendpoint) | `0..*` | — | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) |
 | `challenges` | part | [`ClinicalChallenge`](memo_clinical_procedures.md#clinicalchallenge) | `0..*` | — | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) |
@@ -353,7 +353,7 @@ connection def ClinicalTargetsAnatomy :> MemoRelationship
 | --- | --- | --- | --- | --- | --- |
 | `statedBy` | attribute | `String` | `1` | `"targetAnatomy"` | [`ClinicalTargetsAnatomy`](memo_clinical_procedures.md#clinicaltargetsanatomy) |
 | `targetingProcedure` | end | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) | `1` | — | [`ClinicalTargetsAnatomy`](memo_clinical_procedures.md#clinicaltargetsanatomy) |
-| `targetedAnatomy` | end | [`AnatomyEntity`](../../../anatomy/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) | `1` | — | [`ClinicalTargetsAnatomy`](memo_clinical_procedures.md#clinicaltargetsanatomy) |
+| `targetedAnatomy` | end | [`AnatomyEntity`](../../../anatomy_general/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) | `1` | — | [`ClinicalTargetsAnatomy`](memo_clinical_procedures.md#clinicaltargetsanatomy) |
 
 ### Inherited MEMO features
 

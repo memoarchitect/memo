@@ -25,7 +25,7 @@ const npm = (...args) => {
 if (!dryRun && run('npm', ['whoami']).status !== 0) { console.error('✖ Not signed in to npm. Run `npm login` first.'); process.exit(1); }
 for (const { name, manifest } of publishedPackages()) {
     const version = run('npm', ['view', name, 'version', '--prefer-online']);
-    if (version.status === 0 && version.output.trim() !== '0.0.0') { console.log(`${name}: on npm already.`); continue; }
+    if (version.status === 0 && !version.output.trim().startsWith('0.0.0')) { console.log(`${name}: on npm already.`); continue; }
     if (version.status !== 0 && !version.output.includes('E404')) { console.error(`✖ npm did not answer for ${name}:\n${version.output}`); process.exit(1); }
     if (version.status !== 0) {
         const folder = mkdtempSync(join(tmpdir(), 'memo-new-package-'));

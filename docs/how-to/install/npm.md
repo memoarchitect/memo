@@ -12,7 +12,7 @@ The command below pins the verified npm release. For changes marked as developme
 ## 1. Add the dependency
 
 ```bash
-npm install --save-exact @memoarchitect/ontology@1.1.0
+npm install --save-exact @memoarchitect/ontology@1.2.0
 ```
 
 For pnpm, use `pnpm add`.
@@ -29,6 +29,8 @@ From version 1.2.0, add the other packages your model uses in the same way, at t
 | `@memoarchitect/extension-clinical` | `memo_extension_clinical::*` | Clinical procedures |
 | `@memoarchitect/extension-anatomy` | `memo_extension_anatomy_fma::*` | Human anatomy, from the Foundational Model of Anatomy |
 | `@memoarchitect/extension-risk-analysis` | `memo_extension_risk_analysis::*` | Risk analysis |
+
+Anatomy brings in one package per organ system, and you can add a single one instead: see [Anatomy](../../ontology/extensions/anatomy.md#choose-a-package).
 
 `memo init` lists the ontology and the methodology in a new project. For a project made with an earlier version, run `memo migrate-packages`: it adds the imports and dependencies the model needs.
 

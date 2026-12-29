@@ -1,7 +1,7 @@
 {
   "name": "@memoarchitect/extension-anatomy",
-  "version": "1.2.0",
-  "description": "Human anatomy as SysML v2 types: every class of the Foundational Model of Anatomy (FMA)",
+  "version": "1.2.1",
+  "description": "Human anatomy as SysML v2 types: every class of the Foundational Model of Anatomy (FMA), from one package per organ system",
   "homepage": "https://memoarchitect.com/memo/",
   "keywords": [
     "sysml-v2",
@@ -32,9 +32,17 @@
     "src/"
   ],
   "dependencies": {
+    "@memoarchitect/extension-anatomy-body-regions": "workspace:^",
+    "@memoarchitect/extension-anatomy-cardiovascular": "workspace:^",
+    "@memoarchitect/extension-anatomy-digestive": "workspace:^",
+    "@memoarchitect/extension-anatomy-endocrine": "workspace:^",
+    "@memoarchitect/extension-anatomy-general": "workspace:^",
+    "@memoarchitect/extension-anatomy-integumentary": "workspace:^",
+    "@memoarchitect/extension-anatomy-musculoskeletal": "workspace:^",
+    "@memoarchitect/extension-anatomy-nervous": "workspace:^",
+    "@memoarchitect/extension-anatomy-reproductive": "workspace:^",
+    "@memoarchitect/extension-anatomy-respiratory": "workspace:^",
+    "@memoarchitect/extension-anatomy-urinary": "workspace:^",
     "@memoarchitect/ontology": "workspace:^"
-  },
-  "scripts": {
-    "prepare": "node scripts/generate-fma.mjs"
   }
 }
