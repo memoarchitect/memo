@@ -1,7 +1,7 @@
 {
   "name": "@memoarchitect/extension-risk-analysis",
   "version": "1.2.2",
-  "description": "Risk analysis extension of the MEMO ontology: essential performance, clinical adverse events, study hazards and risks from controls",
+  "description": "Deprecated: the risk analysis extension is part of @memoarchitect/risk. This package keeps the import memo_extension_risk_analysis working",
   "homepage": "https://memoarchitect.com/memo/",
   "keywords": [
     "sysml-v2",
@@ -31,6 +31,6 @@
     "src/"
   ],
   "dependencies": {
-    "@memoarchitect/ontology": "workspace:^"
+    "@memoarchitect/risk": "workspace:^"
   }
 }

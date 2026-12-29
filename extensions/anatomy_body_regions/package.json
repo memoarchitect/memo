@@ -33,6 +33,7 @@
     "src/"
   ],
   "dependencies": {
+    "@memoarchitect/extension-anatomy-base": "workspace:^",
     "@memoarchitect/extension-anatomy-cardiovascular": "workspace:^",
     "@memoarchitect/extension-anatomy-digestive": "workspace:^",
     "@memoarchitect/extension-anatomy-endocrine": "workspace:^",
@@ -42,8 +43,7 @@
     "@memoarchitect/extension-anatomy-nervous": "workspace:^",
     "@memoarchitect/extension-anatomy-reproductive": "workspace:^",
     "@memoarchitect/extension-anatomy-respiratory": "workspace:^",
-    "@memoarchitect/extension-anatomy-urinary": "workspace:^",
-    "@memoarchitect/ontology": "workspace:^"
+    "@memoarchitect/extension-anatomy-urinary": "workspace:^"
   },
   "scripts": {
     "prepare": "node ../anatomy/scripts/generate-fma.mjs body_regions"

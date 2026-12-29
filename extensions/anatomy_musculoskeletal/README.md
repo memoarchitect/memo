@@ -68,7 +68,7 @@ These are the ones most often used. Each one also has its parts, down to the sma
 
 ## What it depends on
 
-It depends on the MEMO ontology and on these packages, because some of its structures name some of theirs. They are installed with it: [`extension-anatomy-general`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_general), [`extension-anatomy-cardiovascular`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_cardiovascular), [`extension-anatomy-nervous`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_nervous).
+It depends on `extension-anatomy-base` and on these packages, because some of its structures name some of theirs. They are installed with it: [`extension-anatomy-general`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_general), [`extension-anatomy-cardiovascular`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_cardiovascular), [`extension-anatomy-nervous`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_nervous).
 
 ## Attribution and license
 

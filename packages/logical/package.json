@@ -1,0 +1,36 @@
+{
+  "name": "@memoarchitect/logical",
+  "version": "1.2.2",
+  "description": "Logical layer of the MEMO ontology: systems, subsystems, components, interfaces, states and behavior trees",
+  "homepage": "https://memoarchitect.com/memo/",
+  "keywords": [
+    "sysml-v2",
+    "mbse",
+    "memo",
+    "logical",
+    "medical-device"
+  ],
+  "license": "MIT AND CC-BY-ND-4.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/memoarchitect/memo.git",
+    "directory": "packages/logical"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "README.md",
+    "LICENSES/",
+    "memo.package.yaml",
+    "src/",
+    "externals/"
+  ],
+  "dependencies": {
+    "@memoarchitect/functional": "workspace:^"
+  }
+}

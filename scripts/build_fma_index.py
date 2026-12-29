@@ -18,7 +18,7 @@ the package, each class is in. This writes:
         every class under Anatomical entity: its SysML name, parent, home file,
         definition and its own relations, and each relation's feature and naming.
         generate-fma.mjs reads only this; it knows nothing of OWL.
-    extensions/anatomy_general/src/vocabulary/memo_extension_anatomy_vocabulary.sysml
+    extensions/anatomy_base/src/vocabulary/memo_extension_anatomy_vocabulary.sysml
         `AnatomyEntity`, with one abstract feature per FMA relation, subsetting
         as FMA's relation hierarchy does.
 
@@ -77,7 +77,7 @@ transition true until use variant variation verification verify via view viewpoi
 ROOT_DIR = Path(__file__).resolve().parent.parent
 ADDITIONS = ROOT_DIR / "extensions/anatomy/data/additions.json"
 OUT_INDEX = ROOT_DIR / "extensions/anatomy/data/fma-index.json.gz"
-OUT_VOCAB = ROOT_DIR / "extensions/anatomy_general/src/vocabulary/memo_extension_anatomy_vocabulary.sysml"
+OUT_VOCAB = ROOT_DIR / "extensions/anatomy_base/src/vocabulary/memo_extension_anatomy_vocabulary.sysml"
 
 
 def local(iri):

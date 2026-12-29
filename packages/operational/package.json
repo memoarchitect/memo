@@ -1,0 +1,37 @@
+{
+  "name": "@memoarchitect/operational",
+  "version": "1.2.2",
+  "description": "Operational layer of the MEMO ontology: use contexts, users, use cases, workflows, scenarios and steps, with the system as a black box",
+  "homepage": "https://memoarchitect.com/memo/",
+  "keywords": [
+    "sysml-v2",
+    "mbse",
+    "memo",
+    "operational",
+    "medical-device"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/memoarchitect/memo.git",
+    "directory": "packages/operational"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "README.md",
+    "LICENSES/",
+    "memo.package.yaml",
+    "src/"
+  ],
+  "dependencies": {
+    "@memoarchitect/diagrams": "workspace:^",
+    "@memoarchitect/documents": "workspace:^",
+    "@memoarchitect/standards": "workspace:^"
+  }
+}

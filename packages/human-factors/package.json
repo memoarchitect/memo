@@ -1,0 +1,36 @@
+{
+  "name": "@memoarchitect/human-factors",
+  "version": "1.2.2",
+  "description": "Human factors for MEMO models (IEC 62366-1): critical tasks, use errors and hazard-related use scenarios",
+  "homepage": "https://memoarchitect.com/memo/",
+  "keywords": [
+    "sysml-v2",
+    "mbse",
+    "memo",
+    "human-factors",
+    "iec-62366",
+    "medical-device"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/memoarchitect/memo.git",
+    "directory": "packages/human-factors"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "README.md",
+    "LICENSES/",
+    "memo.package.yaml",
+    "src/"
+  ],
+  "dependencies": {
+    "@memoarchitect/operational": "workspace:^"
+  }
+}

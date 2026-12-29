@@ -80,6 +80,9 @@ package memo {
     public import memo_viewpoints_ui_layout_ui_layout_viewpoint::*;
     public import memo_viewpoints_ui_layout_views_screen_layout_view::*;
 
+    public import memo_assurance_safety_risk_extended::*;
+    public import memo_extension_clinical::*;
+
     public import memo_artifacts_definitions::*;
     public import memo_artifacts_core::*;
     public import memo_artifacts_glossary::*;

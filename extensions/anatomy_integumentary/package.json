@@ -33,11 +33,11 @@
     "src/"
   ],
   "dependencies": {
+    "@memoarchitect/extension-anatomy-base": "workspace:^",
     "@memoarchitect/extension-anatomy-cardiovascular": "workspace:^",
     "@memoarchitect/extension-anatomy-general": "workspace:^",
     "@memoarchitect/extension-anatomy-musculoskeletal": "workspace:^",
-    "@memoarchitect/extension-anatomy-nervous": "workspace:^",
-    "@memoarchitect/ontology": "workspace:^"
+    "@memoarchitect/extension-anatomy-nervous": "workspace:^"
   },
   "scripts": {
     "prepare": "node ../anatomy/scripts/generate-fma.mjs integumentary"

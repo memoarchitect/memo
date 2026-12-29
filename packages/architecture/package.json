@@ -1,0 +1,35 @@
+{
+  "name": "@memoarchitect/architecture",
+  "version": "1.2.2",
+  "description": "What spans the five layers of the MEMO ontology: architecture decisions, variants and allocation",
+  "homepage": "https://memoarchitect.com/memo/",
+  "keywords": [
+    "sysml-v2",
+    "mbse",
+    "memo",
+    "architecture",
+    "medical-device"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/memoarchitect/memo.git",
+    "directory": "packages/architecture"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "README.md",
+    "LICENSES/",
+    "memo.package.yaml",
+    "src/"
+  ],
+  "dependencies": {
+    "@memoarchitect/realization": "workspace:^"
+  }
+}

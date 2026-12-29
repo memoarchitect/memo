@@ -63,6 +63,8 @@ jobs:
         run: |
           pnpm run tools:build
           pnpm run tools:type-check
+      - name: Compile each package with only what it depends on
+        run: pnpm run check:boundaries
       - name: Test @memoarchitect/tools with sysml-toolkit
         run: pnpm run tools:test
       - name: Verify baselines with sysml-toolkit

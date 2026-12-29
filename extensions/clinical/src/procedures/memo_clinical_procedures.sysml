@@ -37,9 +37,10 @@ package memo_extension_clinical_procedures {
 
     private import memo_architecture_operational_activities::*;
     private import memo_architecture_operational_workflows::*;
+    private import memo_architecture_operational_workflows_clinical::*;
     private import memo_architecture_operational_use_cases::*;
-    private import memo_assurance_requirements_needs::*;
-    private import memo_viewpoints_rendering::*;
+    private import memo_architecture_operational_use_cases_clinical::*;
+    private import memo_viewpoints_rendering_diagrams::*;
     private import memo_core_common::*;
     private import memo_core_relationships::*;
     private import memo_extension_anatomy_vocabulary::*;
@@ -134,7 +135,7 @@ package memo_extension_clinical_procedures {
         @MemoIdentity { :>> label = "Leads to need"; }
         attribute :>> isTrace = true;
         end insight : ClinicalInsight :>> source;
-        end resultingNeed : Need :>> target;
+        end resultingNeed : MemoNeed :>> target;
     }
     abstract connection clinicalLeadsToNeedLinks : ClinicalLeadsToNeed[*];
     metadata def <clinicalLeadsToNeed> ClinicalLeadsToNeedMetadata :> SemanticMetadata {

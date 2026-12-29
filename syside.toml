@@ -4,17 +4,17 @@
 # a SysIDE root marker. Include the canonical source tree explicitly so its
 # namespace-aligned source modules and the memo:: facade resolve as one model.
 include = [
-    "externals/sysmlv2-aadl/aadl.library",
+    "packages",
     "src",
     # The methodology and the extensions are packages of their own that resolve
-    # against `src`, so the editor has to see them as one model.
+    # against `src` and `packages`, so the editor has to see them as one model.
     "methodologies",
     "extensions",
 ]
 
 exclude = [
     "node_modules",
-    "packages",
+    "packages/tools",
     "output",
     ".sysand",
 ]

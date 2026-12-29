@@ -2,7 +2,7 @@
 
 Clinical procedures for [MEMO](https://memoarchitect.com/memo/) models, in SysML v2: procedures as use cases with their workflows, scenarios, steps, instruments and target anatomy.
 
-Install it from npm or from Sysand, whichever your project uses. It depends on the MEMO ontology, which comes with it.
+Install it from npm or from Sysand, whichever your project uses. It is part of the MEMO ontology: `import memo::*` brings it in. On its own it depends on the operational layer and on `extension-anatomy-base`.
 
 ```bash
 npm install @memoarchitect/extension-clinical

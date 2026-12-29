@@ -69,14 +69,16 @@ test('version synchronization updates development and published Home labels toge
   const { tmpdir } = await import('node:os');
   const { execFileSync } = await import('node:child_process');
   const { root } = await import('../scripts/lib/sysml-source.mjs');
+  const { publishedPackages } = await import('../scripts/lib.mjs');
+  const folders = publishedPackages().map(({ folder }) => folder).filter((folder) => folder.startsWith('extensions/') || (folder.startsWith('packages/') && folder !== 'packages/tools'));
   const directory = mkdtempSync(join(tmpdir(), 'memo-doc-version-'));
   try {
     const files = ['versions.yaml', 'docs/reference/versions.md', 'package.json', 'packages/tools/package.json', 'pyproject.toml', 'README.md', 'packages/tools/README.md',
       'ontology/memo.package.yaml', 'profile/memo.package.yaml',
       'methodologies/default/memo.package.yaml',
-      ...['anatomy','anatomy_body_regions','anatomy_cardiovascular','anatomy_digestive','anatomy_endocrine','anatomy_general','anatomy_integumentary','anatomy_musculoskeletal','anatomy_nervous','anatomy_reproductive','anatomy_respiratory','anatomy_urinary','clinical','risk_analysis'].map((name) => `extensions/${name}/memo.package.yaml`),
+      ...folders.map((name) => `${name}/memo.package.yaml`),
       'methodologies/default/src/profiles/memo_profiles.sysml', 'methodologies/default/package.json',
-      ...['anatomy','anatomy_body_regions','anatomy_cardiovascular','anatomy_digestive','anatomy_endocrine','anatomy_general','anatomy_integumentary','anatomy_musculoskeletal','anatomy_nervous','anatomy_reproductive','anatomy_respiratory','anatomy_urinary','clinical','risk_analysis'].map((name) => `extensions/${name}/package.json`), 'docs/index.md', 'docs/release-status.json',
+      ...folders.map((name) => `${name}/package.json`), 'docs/index.md', 'docs/release-status.json',
       'docs/how-to/install/npm.md', 'docs/release-notes/index.md'];
     for (const file of files) { mkdirSync(dirname(join(directory, file)), { recursive: true }); writeFileSync(join(directory, file), readFileSync(join(root, file))); }
     writeFileSync(join(directory, 'versions.yaml'), readFileSync(join(root, 'versions.yaml'), 'utf8').replace(/^memo: .*$/m, 'memo: 0.26.0').replace(/^(  extension-clinical: ).*$/m, '$10.25.4'));
@@ -125,7 +127,7 @@ test('extension reference preserves package identity, parents, fields and abstra
   const { readFileSync } = await import('node:fs');
   const { root, declarationRecords } = await import('../scripts/lib/sysml-source.mjs');
   const descriptions = JSON.parse(readFileSync(root + 'scripts/lib/extension-descriptions.json', 'utf8'));
-  for (const declaration of declarationRecords.filter((d) => d.record.sourcePath.startsWith('extensions/'))) {
+  for (const declaration of declarationRecords.filter((d) => d.record.relativeSource.startsWith('extensions/'))) {
     const extension = declaration.record.sourcePath.split('/')[1].replace(/^anatomy_.*/, 'anatomy').replaceAll('_', '-');
     const guide = readFileSync(root + `docs/ontology/extensions/${extension}.md`, 'utf8');
     assert.ok(descriptions[declaration.name], declaration.name);

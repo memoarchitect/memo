@@ -12,7 +12,6 @@ import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const root = fileURLToPath(new URL('../../', import.meta.url));
-const sourceRoot = join(root, 'src');
 // The methodology is a package of its own. Its pages and figures keep their place beside the ontology's.
 const methodologyRoot = join(root, 'methodologies', 'default', 'src');
 
@@ -21,6 +20,14 @@ export const walk = (directory) => readdirSync(directory)
     const path = join(directory, name);
     return statSync(path).isDirectory() ? walk(path) : [path];
   });
+
+/**
+ * The `src/` folders of the ontology: its own, which only brings the packages together, and one for each package
+ * in `packages/`. A file has the same path in its folder as it has in the `memo::` namespace, so the folders read
+ * as one tree.
+ */
+export const ontologyRoots = [join(root, 'src'), ...readdirSync(join(root, 'packages'))
+  .filter((name) => existsSync(join(root, 'packages', name, 'memo.package.yaml'))).map((name) => join(root, 'packages', name, 'src'))];
 
 export const posix = (path) => path.split(sep).join('/');
 export const escapeCell = (value) => String(value ?? '').replaceAll('|', '\\|').replaceAll('\n', ' ');
@@ -120,19 +127,24 @@ const importPattern = /^\s*(public|private)?\s*import\s+([^;]+);/gm;
 // The FMA classes (extensions/anatomy*/src/fma) are generated and number more than 100,000: they are described, not listed.
 const extensionSources = readdirSync(join(root, 'extensions')).map((name) => join(root, 'extensions', name, 'src')).filter(existsSync).flatMap(walk)
   .filter((path) => !/\/anatomy\w*\/src\/fma\//.test(posix(path)));
-const sourceFiles = [...walk(sourceRoot), ...walk(methodologyRoot), ...extensionSources]
+const sourceFiles = [...ontologyRoots.flatMap(walk), ...walk(methodologyRoot), ...extensionSources]
   .filter((path) => path.endsWith('.sysml'))
   .sort();
+
+const clinicalRoot = join(root, 'extensions', 'clinical', 'src');
 
 export const records = sourceFiles.map((path) => {
   const source = readFileSync(path, 'utf8');
   const sourcePath = posix(relative(root, path));
-  const isExtension = sourcePath.startsWith('extensions/');
+  // The clinical package adds types to folders of the ontology's own tree, such as `architecture/operational/`.
+  const ontologyRoot = [...ontologyRoots, clinicalRoot].find((folder) => path.startsWith(folder + sep));
+  const inTree = ontologyRoot && (ontologyRoot !== clinicalRoot || /^(?:architecture|rules|viewpoints)$/.test(relative(ontologyRoot, path).split(sep)[0]));
+  const isExtension = !inTree && sourcePath.startsWith('extensions/');
   const isMethodology = sourcePath.startsWith('methodologies/');
-  const relativeSource = isExtension ? sourcePath : isMethodology ? `methodology/${posix(relative(methodologyRoot, path))}` : posix(relative(sourceRoot, path));
+  const relativeSource = isExtension ? sourcePath : isMethodology ? `methodology/${posix(relative(methodologyRoot, path))}` : posix(relative(ontologyRoot, path));
   const outputPath = relativeSource.replace(/\.sysml$/, '.md');
   const directoryParts = relativeSource.split('/').slice(0, -1);
-  const publicNamespace = isExtension ? [...source.matchAll(packagePattern)][0]?.[1] : relativeSource === 'memo_namespaces.sysml'
+  const publicNamespace = isExtension ? [...source.matchAll(packagePattern)][0]?.[1] : !directoryParts.length && !isMethodology
     ? 'memo'
     : isMethodology ? ['memo_methodology', ...directoryParts.slice(1)].join('::')
     : ['memo', ...directoryParts].join('::');
@@ -201,7 +213,7 @@ export const declarationRecords = records.flatMap((record) =>
 
 /** Supertypes declared by vendored external libraries (for `conformsTo` checks without registering them as MEMO kinds). */
 const externalSupertypes = new Map();
-const externalAadlDir = join(root, 'externals', 'sysmlv2-aadl', 'aadl.library');
+const externalAadlDir = join(root, 'packages', 'logical', 'externals', 'sysmlv2-aadl', 'aadl.library');
 if (existsSync(externalAadlDir)) {
   for (const name of readdirSync(externalAadlDir).filter((f) => f.endsWith('.sysml'))) {
     const src = readFileSync(join(externalAadlDir, name), 'utf8');

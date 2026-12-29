@@ -11,7 +11,7 @@ The FMA is licensed under the **Creative Commons Attribution 4.0 International**
 converted to SysML v2 — part definitions, specialization, and part and reference features — by
 `scripts/build_fma_index.py` in the MEMO ontology repository. The result is
 `extensions/anatomy/data/fma-index.json.gz` in that repository and
-`memo_extension_anatomy_vocabulary.sysml` in `@memoarchitect/extension-anatomy-general`. The classes
+`memo_extension_anatomy_vocabulary.sysml` in `@memoarchitect/extension-anatomy-base`. The classes
 were divided into packages by body system. A relation between two packages is stated by the class of
 the later one, where needed by its opposite or by the wider relation it is a kind of.
 `extensions/anatomy/scripts/generate-fma.mjs` writes the classes in `src/fma/`, each file with the

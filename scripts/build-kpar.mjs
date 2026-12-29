@@ -4,7 +4,7 @@
 // Archives (.kpar) using the EXTERNAL, conformant SysML v2 tool Sensmetry `sysand`. A clean build with zero
 // `error:` lines proves the ontology is portable content, not engine config.
 //
-// One archive per package: the ontology, the default methodology, and EACH extension. Each is shipped, versioned
+// One archive per package: the ontology, each package it brings in, the default methodology, and EACH extension. Each is shipped, versioned
 // and depended on by itself, and what it depends on is what its package.json lists. An archive that does not
 // resolve against only that is not a package of its own, and the build is where that has to show.
 //
@@ -33,10 +33,11 @@ const projects = publishedPackages().filter(({ folder }) => existsSync(join(REPO
         license: manifest.license,
         description: manifest.description,
         website: manifest.homepage ?? 'https://memoarchitect.com/memo/',
-        bundleAadl: folder === '.',
+        bundleAadl: existsSync(join(REPO_ROOT, folder, 'externals', 'sysmlv2-aadl')),
         usage: dependencies.map(dependency => ({
             resource: `pkg:sysand/${PUBLISHER}/${sysandName(dependency)}`,
-            versionConstraint: `^${versions.get(dependency)}`,
+            // As on npm: the ontology takes exactly the versions it was tested with, any other package a range.
+            versionConstraint: `${manifest.dependencies[dependency] === 'workspace:*' ? '=' : '^'}${versions.get(dependency)}`,
         })),
     }));
 
@@ -57,11 +58,11 @@ for (const { proj, name, usage, version, license, description, website, bundleAa
     const dir = join(REPO_ROOT, proj);
     console.log(`\n▶ ${proj}`);
 
-    // The ontology's archive also bundles the verbatim upstream sysmlv2-aadl library.
+    // The logical package's archive also bundles the verbatim upstream sysmlv2-aadl library.
     const files = walk(join(dir, 'src'), { keep: (_rel, file) => file.endsWith('.sysml') }).map(rel => `src/${rel}`);
 
     const aadlFiles = bundleAadl
-        ? walk(join(REPO_ROOT, 'externals', 'sysmlv2-aadl', 'aadl.library'), {
+        ? walk(join(dir, 'externals', 'sysmlv2-aadl', 'aadl.library'), {
             keep: (_rel, file) => file.endsWith('.sysml'),
         }).map(rel => `externals/sysmlv2-aadl/aadl.library/${rel}`)
         : [];
@@ -76,7 +77,7 @@ for (const { proj, name, usage, version, license, description, website, bundleAa
         }
         for (const source of aadlFiles) {
             mkdirSync(dirname(join(staging, source)), { recursive: true });
-            cpSync(join(REPO_ROOT, source), join(staging, source));
+            cpSync(join(dir, source), join(staging, source));
         }
         for (const source of allSources) {
             mkdirSync(dirname(join(contentsRoot, name, source)), { recursive: true });
@@ -89,9 +90,9 @@ for (const { proj, name, usage, version, license, description, website, bundleAa
             cpSync(join(REPO_ROOT, 'LICENSES', `${name}.txt`), join(staging, 'LICENSES', `${name}.txt`));
         }
         if (bundleAadl) {
-            cpSync(join(REPO_ROOT, 'externals', 'sysmlv2-aadl', 'LICENSES', 'CC-BY-ND-4.0.txt'),
+            cpSync(join(dir, 'externals', 'sysmlv2-aadl', 'LICENSES', 'CC-BY-ND-4.0.txt'),
                 join(staging, 'LICENSES', 'CC-BY-ND-4.0.txt'));
-            cpSync(join(REPO_ROOT, 'externals', 'sysmlv2-aadl', 'NOTICE.md'),
+            cpSync(join(dir, 'externals', 'sysmlv2-aadl', 'NOTICE.md'),
                 join(staging, 'NOTICE.md'));
         }
         const ownLicenses = join(dir, 'LICENSES');
@@ -159,7 +160,7 @@ if (fail) {
 console.log('── name resolution: memo toolchain check ──');
 const cli = resolveMemoCli(REPO_ROOT);
 if (!cli) process.exit(127);
-const checked = toolchainCheck(cli, REPO_ROOT, ['src', 'methodologies', 'extensions', 'examples']);
+const checked = toolchainCheck(cli, REPO_ROOT, ['src', ...projects.map(({ proj }) => proj).filter(proj => proj.startsWith('packages/')), 'methodologies', 'extensions', 'examples']);
 if (!checked.ok) {
     process.stdout.write(checked.output);
     console.log(`✖ build FAILED — the ${MEMO_VALIDATOR} validator reports a diagnostic validator-exceptions.json does not cover.`);

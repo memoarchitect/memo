@@ -11,7 +11,14 @@ MEMO 1.2.2 is this set of packages. Each is `@memoarchitect/<package>` on npm an
 | Package | Version | Changed since 1.2.1 |
 | --- | --- | --- |
 | `ontology` | 1.2.2 | Yes, was 1.2.1 |
+| `architecture` | 1.2.2 | New |
+| `assurance` | 1.2.2 | New |
+| `core` | 1.2.2 | New |
+| `cybersecurity` | 1.2.2 | New |
+| `diagrams` | 1.2.2 | New |
+| `documents` | 1.2.2 | New |
 | `extension-anatomy` | 1.2.2 | Yes, was 1.2.1 |
+| `extension-anatomy-base` | 1.2.2 | New |
 | `extension-anatomy-body-regions` | 1.2.2 | Yes, was 1.2.1 |
 | `extension-anatomy-cardiovascular` | 1.2.2 | Yes, was 1.2.1 |
 | `extension-anatomy-digestive` | 1.2.2 | Yes, was 1.2.1 |
@@ -25,8 +32,18 @@ MEMO 1.2.2 is this set of packages. Each is `@memoarchitect/<package>` on npm an
 | `extension-anatomy-urinary` | 1.2.2 | Yes, was 1.2.1 |
 | `extension-clinical` | 1.2.2 | Yes, was 1.2.1 |
 | `extension-risk-analysis` | 1.2.2 | Yes, was 1.2.1 |
+| `functional` | 1.2.2 | New |
+| `human-factors` | 1.2.2 | New |
+| `implementation` | 1.2.2 | New |
+| `logical` | 1.2.2 | New |
 | `methodology-default` | 1.2.2 | Yes, was 1.2.1 |
+| `operational` | 1.2.2 | New |
+| `realization` | 1.2.2 | New |
+| `requirements` | 1.2.2 | New |
+| `risk` | 1.2.2 | New |
+| `standards` | 1.2.2 | New |
 | `tools` | 1.2.2 | Yes, was 1.2.1 |
+| `verification` | 1.2.2 | New |
 
 <!-- versions:end -->
 

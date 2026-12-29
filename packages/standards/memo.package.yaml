@@ -1,0 +1,18 @@
+# Application/distribution descriptor for this MEMO package.
+#
+# Identity and location only. A project selects what it uses with SysML imports.
+name: '@memoarchitect/standards'
+version: 1.2.2
+description: "The standards MEMO models are checked against, with their clauses: ISO 14971, IEC 62304, IEC 62366-1, ISO 13485, FDA cybersecurity and others"
+license: MIT
+tags:
+- mbse
+- memo
+- standards
+- iso-14971
+- iec-62304
+- iec-62366
+- iso-13485
+- fda-cybersecurity
+- medical-device
+sysmlDir: ./src

@@ -1,0 +1,35 @@
+{
+  "name": "@memoarchitect/diagrams",
+  "version": "1.2.2",
+  "description": "Diagram types of the MEMO ontology: viewpoints, view definitions, layout, matrices and the appearance of elements in a diagram",
+  "homepage": "https://memoarchitect.com/memo/",
+  "keywords": [
+    "sysml-v2",
+    "mbse",
+    "memo",
+    "diagrams",
+    "medical-device"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/memoarchitect/memo.git",
+    "directory": "packages/diagrams"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "README.md",
+    "LICENSES/",
+    "memo.package.yaml",
+    "src/"
+  ],
+  "dependencies": {
+    "@memoarchitect/core": "workspace:^"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "@memoarchitect/verification",
+  "version": "1.2.2",
+  "description": "Verification and validation for MEMO models: test workflows, cases, evidence and coverage",
+  "homepage": "https://memoarchitect.com/memo/",
+  "keywords": [
+    "sysml-v2",
+    "mbse",
+    "memo",
+    "verification",
+    "medical-device"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/memoarchitect/memo.git",
+    "directory": "packages/verification"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "README.md",
+    "LICENSES/",
+    "memo.package.yaml",
+    "src/"
+  ],
+  "dependencies": {
+    "@memoarchitect/functional": "workspace:^",
+    "@memoarchitect/requirements": "workspace:^"
+  }
+}

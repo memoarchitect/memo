@@ -30,7 +30,7 @@
     "src/"
   ],
   "dependencies": {
-    "@memoarchitect/ontology": "workspace:^",
-    "@memoarchitect/extension-anatomy": "workspace:^"
+    "@memoarchitect/extension-anatomy-base": "workspace:^",
+    "@memoarchitect/operational": "workspace:^"
   }
 }

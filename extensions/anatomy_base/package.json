@@ -1,0 +1,37 @@
+{
+  "name": "@memoarchitect/extension-anatomy-base",
+  "version": "1.2.2",
+  "description": "The root of all MEMO anatomy as a SysML v2 type: AnatomyEntity, with one feature for each kind of anatomical relation, from the Foundational Model of Anatomy (FMA)",
+  "homepage": "https://memoarchitect.com/memo/",
+  "keywords": [
+    "sysml-v2",
+    "mbse",
+    "memo",
+    "anatomy",
+    "fma",
+    "medical-device"
+  ],
+  "license": "MIT AND CC-BY-4.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/memoarchitect/memo.git",
+    "directory": "extensions/anatomy_base"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "README.md",
+    "NOTICE.md",
+    "LICENSES/",
+    "memo.package.yaml",
+    "src/"
+  ],
+  "dependencies": {
+    "@memoarchitect/core": "workspace:^"
+  }
+}

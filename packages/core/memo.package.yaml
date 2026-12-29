@@ -1,0 +1,13 @@
+# Application/distribution descriptor for this MEMO package.
+#
+# Identity and location only. A project selects what it uses with SysML imports.
+name: '@memoarchitect/core'
+version: 1.2.2
+description: "Basic elements every MEMO package builds on: identity, relationships, consistency rules, terms, units and quantities"
+license: MIT AND Apache-2.0
+tags:
+- mbse
+- memo
+- core
+- medical-device
+sysmlDir: ./src

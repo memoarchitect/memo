@@ -1,0 +1,13 @@
+# Application/distribution descriptor for this MEMO package.
+#
+# Identity and location only. A project selects what it uses with SysML imports.
+name: '@memoarchitect/implementation'
+version: 1.2.2
+description: "Implementation layer of the MEMO ontology: software, SOUP, hardware and user interface"
+license: MIT
+tags:
+- mbse
+- memo
+- implementation
+- medical-device
+sysmlDir: ./src

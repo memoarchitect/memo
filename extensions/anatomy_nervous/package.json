@@ -33,9 +33,9 @@
     "src/"
   ],
   "dependencies": {
+    "@memoarchitect/extension-anatomy-base": "workspace:^",
     "@memoarchitect/extension-anatomy-cardiovascular": "workspace:^",
-    "@memoarchitect/extension-anatomy-general": "workspace:^",
-    "@memoarchitect/ontology": "workspace:^"
+    "@memoarchitect/extension-anatomy-general": "workspace:^"
   },
   "scripts": {
     "prepare": "node ../anatomy/scripts/generate-fma.mjs nervous"

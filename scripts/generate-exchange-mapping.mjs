@@ -2,11 +2,12 @@
 // Run with --check to fail when the page is out of date.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { root } from './lib/sysml-source.mjs';
+import { records, root } from './lib/sysml-source.mjs';
 
 const PAGE = join(root, 'docs/ontology/spectra-mapping.md');
 const START = '<!-- exchange-mapping:start -->', END = '<!-- exchange-mapping:end -->';
-const source = readFileSync(join(root, 'src/viewpoints/rendering/memo_rendering.sysml'), 'utf8');
+// Each package says how its own kinds are exchanged, in a file of the same folder.
+const source = records.filter(({ relativeSource }) => relativeSource.startsWith('viewpoints/rendering/')).map((record) => record.source).join('\n');
 
 const parts = (kind) => [...source.matchAll(new RegExp(`part \\w+ : ${kind} \\{(.*)\\}`, 'g'))].map(([, body]) => {
   const values = (name) => {

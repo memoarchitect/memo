@@ -1,12 +1,12 @@
 # @memoarchitect/extension-anatomy-general
 
-Shared anatomy types as SysML v2 types for [MEMO](https://memoarchitect.com/memo/) models, from the Foundational Model of Anatomy (FMA): the types every anatomy package is built on: organ, tissue, cell and cell parts, points, lines and planes, embryonic structures, and the vocabulary of anatomical relations.
+Shared anatomy types as SysML v2 types for [MEMO](https://memoarchitect.com/memo/) models, from the Foundational Model of Anatomy (FMA): the types every anatomy package is built on: organ, tissue, cell and cell parts, points, lines and planes and embryonic structures.
 
 [Documentation](https://memoarchitect.com/memo/ontology/extensions/anatomy-general/) · [Source](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_general) · [Issues](https://github.com/memoarchitect/memo/issues)
 
 ## What it holds
 
-The types that belong to no single organ system: general kinds of structure (organ, organ part, nerve, tendon), tissues, cells and cell parts, anatomical points, lines and planes, and structures of the embryo. It also holds `AnatomyEntity`, the root every anatomical type specializes, with one feature for each kind of anatomical relation. It declares 3,594 structures.
+The types that belong to no single organ system: general kinds of structure (organ, organ part, nerve, tendon), tissues, cells and cell parts, anatomical points, lines and planes, and structures of the embryo. It declares 3,594 structures.
 
 You rarely import this package yourself, because every other anatomy package brings it in. Import it to define anatomical types of your own, or to name a cell or tissue.
 
@@ -59,7 +59,7 @@ These are the ones most often used. Each one also has its parts, down to the sma
 
 ## What it depends on
 
-It depends on the MEMO ontology only.
+It depends on `extension-anatomy-base` only, which holds `AnatomyEntity`.
 
 ## Attribution and license
 
