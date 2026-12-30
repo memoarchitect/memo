@@ -106,7 +106,7 @@ empty: "No ReasonablyForeseeableMisuse defined."
 ## 4. Critical Tasks
 
 ```memo-query
-kind: [ClinicalStep, OperativeAction]
+kind: [ClinicalStep, OperativeAction, CriticalTask]
 display: table
 columns: name, potentialHarm, severityIfFailed, criticality, doc
 sort: severityIfFailed

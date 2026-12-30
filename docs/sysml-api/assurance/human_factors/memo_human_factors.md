@@ -280,7 +280,7 @@ connection def TestedByUsability :> MemoRelationship
 
 ## ErrorAtElement
 
-Typed relationship from `MemoPart` to `MemoPart`.
+Typed relationship from `UseError` to `MemoPart`.
 
 
 
@@ -301,7 +301,7 @@ connection def ErrorAtElement :> MemoRelationship
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `isTrace` | attribute | `Boolean` | `1` | `true` | [`ErrorAtElement`](memo_human_factors.md#erroratelement) |
-| `useError` | end | [`MemoPart`](../../core/elements/memo_elements.md#memopart) | `1` | — | [`ErrorAtElement`](memo_human_factors.md#erroratelement) |
+| `useError` | end | [`UseError`](memo_human_factors.md#useerror) | `1` | — | [`ErrorAtElement`](memo_human_factors.md#erroratelement) |
 | `element` | end | [`MemoPart`](../../core/elements/memo_elements.md#memopart) | `1` | — | [`ErrorAtElement`](memo_human_factors.md#erroratelement) |
 
 ### Inherited MEMO features
@@ -417,11 +417,10 @@ Public namespace: `memo::assurance::human_factors`. Declared packages: `memo_ass
         // wrong — a mis-keyed connector, a moulded marking, a tube routed
         // backwards — not only on a control. Narrowing this to an interaction
         // base made those unmodellable.
-        // The source is a `UseError`. CR-ONT-153 checks it.
         connection def ErrorAtElement :> MemoRelationship {
             @MemoIdentity { :>> label = "Error at element"; }
             attribute :>> isTrace = true;
-            end useError : MemoPart :>> source;
+            end useError : UseError :>> source;
             end element : MemoPart :>> target;
         }
     }

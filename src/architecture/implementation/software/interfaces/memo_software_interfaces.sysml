@@ -43,8 +43,6 @@ package memo_architecture_implementation_software_interfaces {
 
     abstract interface def DataInterface specializes MemoInterface {
         @MemoIdentity { :>> label = "Data interface"; }
-        attribute interfaceKind : InterfaceKind;
-        attribute protocolSemantics : String;
     }
 
     // Software boundary port base. Delivery semantics (sampled data vs. queued

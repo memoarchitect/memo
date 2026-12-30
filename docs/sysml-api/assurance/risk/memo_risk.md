@@ -1099,7 +1099,7 @@ connection def WeighedAgainst :> MemoRelationship
 
 ## ControlImplementedBy
 
-Typed relationship from `VerifiableElement` to `any element`.
+A risk control implemented by a UI element or by task design (confirmation dialog, lockout, guarded control).
 
 
 
@@ -1120,7 +1120,7 @@ connection def ControlImplementedBy :> MemoRelationship
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `isTrace` | attribute | `Boolean` | `1` | `true` | [`ControlImplementedBy`](memo_risk.md#controlimplementedby) |
-| `riskControl` | end | [`VerifiableElement`](../../core/elements/memo_elements.md#verifiableelement) | `1` | — | [`ControlImplementedBy`](memo_risk.md#controlimplementedby) |
+| `riskControl` | end | [`RiskControlMeasure`](memo_risk.md#riskcontrolmeasure) | `1` | — | [`ControlImplementedBy`](memo_risk.md#controlimplementedby) |
 | `implementingElement` | end | `inferred by SysML` | `1` | — | [`ControlImplementedBy`](memo_risk.md#controlimplementedby) |
 
 ### Inherited MEMO features
@@ -1442,11 +1442,10 @@ Public namespace: `memo::assurance::risk`. Declared packages: `memo_assurance_ri
 
         // A risk control implemented by a UI element or by task design
         // (confirmation dialog, lockout, guarded control).
-        // The source is a `RiskControlMeasure`. CR-ONT-154 checks it.
         connection def ControlImplementedBy :> MemoRelationship {
             @MemoIdentity { :>> label = "Control implemented by"; }
             attribute :>> isTrace = true;
-            end riskControl : VerifiableElement :>> source;
+            end riskControl : RiskControlMeasure :>> source;
             end implementingElement :>> target;
         }
     }

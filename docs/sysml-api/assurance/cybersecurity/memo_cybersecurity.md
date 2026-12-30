@@ -577,7 +577,7 @@ requirement def SecurityRequirement :> Requirement
 
 ### Inherited MEMO features
 
-??? info "Show 15 inherited features"
+??? info "Show 18 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
@@ -586,7 +586,10 @@ requirement def SecurityRequirement :> Requirement
     | `sourceKind` | attribute | [`RequirementSourceKind`](../../core/enumerations/memo_enumerations_requirements.md#requirementsourcekind) | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
     | `concernKind` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
     | `acceptanceCriteria` | attribute | `String` | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
-    | `assumptionSummary` | attribute | `String` | `0..1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
+    | `subjectDescription` | attribute | `String` | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
+    | `actorDescription` | attribute | `String` | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
+    | `assumptionSummary` | attribute | `String` | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
+    | `guaranteeSummary` | attribute | `String` | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
     | `notation` | attribute | [`RequirementNotationKind`](../../core/enumerations/memo_enumerations_requirements.md#requirementnotationkind) | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
     | `earsPattern` | attribute | [`EarsPatternKind`](../../core/enumerations/memo_enumerations_requirements.md#earspatternkind) | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
     | `obligation` | attribute | [`ObligationKind`](../../core/enumerations/memo_enumerations_requirements.md#obligationkind) | `1` | — | [`Requirement`](../requirements/memo_requirements.md#requirement) |
@@ -1135,6 +1138,7 @@ action def AttackPath specializes OperativeScenario
 | --- | --- | --- | --- | --- | --- |
 | `entryPoint` | attribute | `String` | `1` | — | [`AttackPath`](memo_cybersecurity.md#attackpath) |
 | `attackGoal` | attribute | `String` | `1` | — | [`AttackPath`](memo_cybersecurity.md#attackpath) |
+| `actorDescription` | attribute | `String` | `0..1` | — | [`AttackPath`](memo_cybersecurity.md#attackpath) |
 | `defaultCategory` | attribute | [`ThreatCategoryKind`](../../core/enumerations/memo_enumerations_cybersecurity.md#threatcategorykind) | `0..1` | — | [`AttackPath`](memo_cybersecurity.md#attackpath) |
 | `securityObjective` | attribute | `String` | `1` | — | [`AttackPath`](memo_cybersecurity.md#attackpath) |
 | `abuseCase` | ref | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) | `0..1` | — | [`AttackPath`](memo_cybersecurity.md#attackpath) |
@@ -2754,6 +2758,7 @@ Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_ass
             @MemoIdentity { :>> label = "Attack path"; }
             attribute entryPoint : String;
             attribute attackGoal : String;
+            attribute actorDescription : String[0..1];
             attribute defaultCategory : ThreatCategoryKind[0..1];
             attribute securityObjective : String;
             ref abuseCase : OperativeScenario[0..1];

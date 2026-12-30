@@ -95,7 +95,7 @@ label: Ports not listed, because their type does not say whether they are physic
 ### 3.1 Harm if a Task Fails
 
 ```memo-query
-kind: [ClinicalStep, OperativeAction]
+kind: [ClinicalStep, OperativeAction, CriticalTask]
 display: table
 columns: name, potentialHarm, severityIfFailed, criticality, doc
 sort: severityIfFailed

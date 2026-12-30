@@ -134,7 +134,7 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 | [`AssessedAgainst`](assurance/risk/memo_risk.md#assessedagainst) | Typed relationship from `Risk` to `RiskMatrix`. | `connection def` |
 | [`Causes`](assurance/risk/analysis/memo_fmea.md#causes) | Typed relationship from `any element` to `any element`. | `connection def` |
 | [`ContainsEvent`](assurance/risk/analysis/memo_fmea.md#containsevent) | Typed relationship from `MinimalCutSet` to `FaultTreeNode`. | `connection def` |
-| [`ControlImplementedBy`](assurance/risk/memo_risk.md#controlimplementedby) | Typed relationship from `VerifiableElement` to `any element`. | `connection def` |
+| [`ControlImplementedBy`](assurance/risk/memo_risk.md#controlimplementedby) | A risk control implemented by a UI element or by task design (confirmation dialog, lockout, guarded control). | `connection def` |
 | [`DetectedBy`](assurance/risk/analysis/memo_fmea.md#detectedby) | Typed relationship from `FailureMode` to `DetectionMethod`. | `connection def` |
 | [`EstimatedFor`](assurance/risk/memo_risk.md#estimatedfor) | Typed relationship from `Risk` to `RiskItem`. | `connection def` |
 | [`EvaluatedIn`](assurance/risk/memo_risk.md#evaluatedin) | Typed relationship from `Risk` to `OverallResidualRiskEvaluation`. | `connection def` |
@@ -190,7 +190,7 @@ SysML `connection def`, `interface def`, `flow def` and `allocation def` declara
 | Definition | Description | SysML kind |
 | --- | --- | --- |
 | [`CommitsUseError`](assurance/human_factors/memo_human_factors.md#commitsuseerror) | Typed relationship from `ScenarioStep` to `UseError`. | `connection def` |
-| [`ErrorAtElement`](assurance/human_factors/memo_human_factors.md#erroratelement) | Typed relationship from `MemoPart` to `MemoPart`. | `connection def` |
+| [`ErrorAtElement`](assurance/human_factors/memo_human_factors.md#erroratelement) | Typed relationship from `UseError` to `MemoPart`. | `connection def` |
 | [`EvaluatesTask`](assurance/human_factors/memo_human_factors.md#evaluatestask) | Typed relationship from `MemoEvidence` to `ScenarioStep`. | `connection def` |
 | [`TestedByUsability`](assurance/human_factors/memo_human_factors.md#testedbyusability) | Typed relationship from `any element` to `MemoVerificationCase`. | `connection def` |
 

@@ -371,7 +371,6 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`ComposesChildKindRule`](rules/ontology/ontology_invariants_core.md#composeschildkindrule) |
 | Foundations: Rules | [`ComposesParentKindRule`](rules/ontology/ontology_invariants_core.md#composesparentkindrule) |
 | Foundations: Rules | [`ContainmentAcyclicRule`](rules/ontology/ontology_invariants_core.md#containmentacyclicrule) |
-| Foundations: Rules | [`ControlImplementedBySourceKindRule`](rules/ontology/ontology_invariants_risk.md#controlimplementedbysourcekindrule) |
 | Foundations: Rules | [`ControlInvokesFunctionRule`](rules/closure/closure_rules_implementation.md#controlinvokesfunctionrule) |
 | Foundations: Rules | [`CriticalTaskValidatedRule`](rules/ontology/ontology_invariants_human_factors.md#criticaltaskvalidatedrule) |
 | Foundations: Rules | [`CrossesTrustBoundaryEndKindRule`](rules/ontology/ontology_invariants_cybersecurity.md#crossestrustboundaryendkindrule) |
@@ -383,7 +382,6 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 | Foundations: Rules | [`DeploymentUnitDeployedRule`](rules/ontology/ontology_invariants_realization.md#deploymentunitdeployedrule) |
 | Foundations: Rules | [`DerivationGapRule`](rules/ontology/ontology_invariants_core.md#derivationgaprule) |
 | Foundations: Rules | [`EndToEndBudgetMetByHopsRule`](rules/ontology/ontology_invariants_realization.md#endtoendbudgetmetbyhopsrule) |
-| Foundations: Rules | [`ErrorAtElementSourceKindRule`](rules/ontology/ontology_invariants_human_factors.md#erroratelementsourcekindrule) |
 | Foundations: Rules | [`EvidenceProductionRule`](rules/closure/closure_rules_verification.md#evidenceproductionrule) |
 | Foundations: Rules | [`ExchangeEndsInBehaviourRule`](rules/ontology/ontology_invariants_functional.md#exchangeendsinbehaviourrule) |
 | Foundations: Rules | [`ExchangeHasFlowRule`](rules/ontology/ontology_invariants_implementation.md#exchangehasflowrule) |

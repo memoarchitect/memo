@@ -10,7 +10,6 @@ Rules · [Read the guide](../../../reference/areas/rules.md)
 - [`HazardReachesSystemRule`](#hazardreachessystemrule)
 - [`CausesCauseKindRule`](#causescausekindrule)
 - [`CausesEffectKindRule`](#causeseffectkindrule)
-- [`ControlImplementedBySourceKindRule`](#controlimplementedbysourcekindrule)
 
 
 ## HazardReachesSystemRule
@@ -133,46 +132,6 @@ constraint def CausesEffectKindRule :> MemoConsistencyRule
 
 
 
-## ControlImplementedBySourceKindRule
-
-Constraint that checks control implemented by source kind rule.
-
-
-
-```sysml
-constraint def ControlImplementedBySourceKindRule :> MemoConsistencyRule
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `constraint def` |
-| Abstract | No |
-| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::invariant` | [`ControlImplementedBySourceKindRule`](ontology_invariants_risk.md#controlimplementedbysourcekindrule) |
-| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`ControlImplementedBySourceKindRule`](ontology_invariants_risk.md#controlimplementedbysourcekindrule) |
-| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`ControlImplementedBySourceKindRule`](ontology_invariants_risk.md#controlimplementedbysourcekindrule) |
-| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`ControlImplementedBySourceKindRule`](ontology_invariants_risk.md#controlimplementedbysourcekindrule) |
-| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::error` | [`ControlImplementedBySourceKindRule`](ontology_invariants_risk.md#controlimplementedbysourcekindrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"Only a risk control is implemented by an element. The source end of ControlImplementedBy must conform to RiskControlMeasure."` | [`ControlImplementedBySourceKindRule`](ontology_invariants_risk.md#controlimplementedbysourcekindrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"sourcesOf(controlImplementedBy)->forAll(conformsTo(RiskControlMeasure))"` | [`ControlImplementedBySourceKindRule`](ontology_invariants_risk.md#controlimplementedbysourcekindrule) |
-
-### Inherited MEMO features
-
-??? info "Show 1 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
-
-
-
 ## Package and source details
 
 Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontology_risk`.
@@ -250,18 +209,6 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute severity = RuleSeverityKind::error;
             attribute rationaleText = "An effect is a link in a risk chain, or the fault-tree event a component originates. Not a component, not a requirement.";
             attribute predicateExpression = "targetsOf(causes)->forAll(conformsTo(RiskItem) or conformsTo(FaultTreeNode))";
-            constraint { true }
-        }
-
-        constraint def ControlImplementedBySourceKindRule :> MemoConsistencyRule {
-            @MemoIdentity { :>> providedId = "CR-ONT-154"; }
-            attribute tailoring = RuleTailoringKind::invariant;
-            attribute domain = RuleDomainKind::modelling;
-            attribute obligation = RuleObligationKind::recommended;
-            attribute appliesTo = "Model";
-            attribute severity = RuleSeverityKind::error;
-            attribute rationaleText = "Only a risk control is implemented by an element. The source end of ControlImplementedBy must conform to RiskControlMeasure.";
-            attribute predicateExpression = "sourcesOf(controlImplementedBy)->forAll(conformsTo(RiskControlMeasure))";
             constraint { true }
         }
     }

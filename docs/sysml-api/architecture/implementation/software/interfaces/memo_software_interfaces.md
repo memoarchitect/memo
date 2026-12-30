@@ -132,24 +132,20 @@ abstract interface def DataInterface specializes MemoInterface
 
 
 
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `interfaceKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`DataInterface`](memo_software_interfaces.md#datainterface) |
-| `protocolSemantics` | attribute | `String` | `1` | — | [`DataInterface`](memo_software_interfaces.md#datainterface) |
 
 ### Inherited MEMO features
 
-??? info "Show 16 inherited features"
+??? info "Show 18 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
     | `source` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
     | `target` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `interfaceKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
     | `direction` | attribute | [`DirectionKind`](../../../../core/enumerations/memo_enumerations_core.md#directionkind) | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
     | `protocol` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `protocolSemantics` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
     | `timeoutMs` | attribute | `DurationValue` | `0..1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
     | `retryPolicy` | attribute | `String` | `0..1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
     | `interactionPattern` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
@@ -416,8 +412,6 @@ Public namespace: `memo::architecture::implementation::software::interfaces`. De
 
         abstract interface def DataInterface specializes MemoInterface {
             @MemoIdentity { :>> label = "Data interface"; }
-            attribute interfaceKind : InterfaceKind;
-            attribute protocolSemantics : String;
         }
 
         // Software boundary port base. Delivery semantics (sampled data vs. queued

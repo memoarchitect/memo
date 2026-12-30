@@ -73,7 +73,10 @@ requirement def Requirement specializes MemoRequirementElement
 | `sourceKind` | attribute | [`RequirementSourceKind`](../../core/enumerations/memo_enumerations_requirements.md#requirementsourcekind) | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
 | `concernKind` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
 | `acceptanceCriteria` | attribute | `String` | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
-| `assumptionSummary` | attribute | `String` | `0..1` | — | [`Requirement`](memo_requirements.md#requirement) |
+| `subjectDescription` | attribute | `String` | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
+| `actorDescription` | attribute | `String` | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
+| `assumptionSummary` | attribute | `String` | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
+| `guaranteeSummary` | attribute | `String` | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
 | `notation` | attribute | [`RequirementNotationKind`](../../core/enumerations/memo_enumerations_requirements.md#requirementnotationkind) | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
 | `earsPattern` | attribute | [`EarsPatternKind`](../../core/enumerations/memo_enumerations_requirements.md#earspatternkind) | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
 | `obligation` | attribute | [`ObligationKind`](../../core/enumerations/memo_enumerations_requirements.md#obligationkind) | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
@@ -257,9 +260,13 @@ Public namespace: `memo::assurance::requirements`. Declared packages: `memo_assu
             // verified, or validated is read from its Realizes / VerifiedBy /
             // Validates links, not restated here.
             attribute acceptanceCriteria : String;
-            // What the requirement takes for granted, in words. A condition that can be checked is an
-            // `assume constraint`; what the requirement is about is its `subject`.
-            attribute assumptionSummary : String[0..1];
+            // The parts of the statement in words: what it is about, who is involved, what it takes for granted and
+            // what it promises. Where a tool should check them, write a `subject`, an `assume constraint` or a
+            // `require constraint`.
+            attribute subjectDescription : String;
+            attribute actorDescription : String;
+            attribute assumptionSummary : String;
+            attribute guaranteeSummary : String;
             // Authoring notation. `notation` selects the syntactic discipline the
             // `doc` follows; the slot attributes below carry the parsed clauses
             // so tools can lint pattern conformance and render either style.
