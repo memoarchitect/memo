@@ -351,6 +351,19 @@ describe('memo migrate-packages on a project of MEMO 1.2', () => {
         expect(planPackageMigration(root, versionOf).changes).toEqual([]);
     });
 
+    it('names in syside.toml the packages it adds, before they are installed', () => {
+        const editor = 'include = [\n    "model",\n    "node_modules/@memoarchitect/ontology/src"\n]\n';
+        const root = project({
+            [ENTRY]: 'package device { private import memo::*; private import memo_extension_anatomy::*; }\n', 'syside.toml': editor, ...npm({ '@memoarchitect/ontology': '2.0.0' }),
+        });
+        const plan = planPackageMigration(root, versionOf);
+        expect(plan.added).toContain('@memoarchitect/extension-anatomy');
+        applyPackageMigration(plan);
+        const text = readFileSync(join(root, 'syside.toml'), 'utf8');
+        for (const name of ['extension-anatomy', 'extension-anatomy-cardiovascular']) expect(text).toContain(`    "node_modules/@memoarchitect/${name}/src",\n`);
+        expect(planPackageMigration(root, versionOf).changes).toEqual([]);
+    });
+
     it('names AADL on a logical port that sets one of its attributes, once', () => {
         const file = 'model/ports.sysml';
         const model = [

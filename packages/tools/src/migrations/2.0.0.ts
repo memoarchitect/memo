@@ -6,16 +6,12 @@
 //   - a file that imports only the package a definition was in imports the one it is in now;
 //   - a relation written with a keyword (`#mitigates connection …`) is typed by it (`connection … : Mitigates`);
 //   - an attribute MEMO no longer gives a type becomes the element's own attribute, so its value stays in the model;
-//   - a logical port that sets an AADL attribute names `AADL::Feature`, which is in the implementation layer now;
-//   - a `syside.toml` gets the folders of the new packages.
+//   - a logical port that sets an AADL attribute names `AADL::Feature`, which is in the implementation layer now.
 //
 // Names are found in the project's text. A name the project declares itself is left alone.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import type { LibraryRoot } from '../model/native-project.js';
-import { npmPackageFolders, ontologyPackages } from '../model/installed-packages.js';
 import { findSysmlFiles } from '../model/sysml-files.js';
 import type { Migration, MigrationProject } from './migration.js';
 
@@ -252,18 +248,6 @@ function ownAttributes({ libraryRoots, texts, edit }: MigrationProject): void {
 
 // ── AADL and the editor ──────────────────────────────────────────────────────
 
-/** A `syside.toml` that names the ontology's folder, with the folders of the packages it and the project bring in. */
-function withPackageFolders(projectRoot: string, text: string): string {
-    return text.replace(/^([ \t]*)(["'])((?:\.\/)?node_modules\/)@memoarchitect\/ontology\/src\/?\2,?[^\n]*$/m, (line, indent: string, quote: string, modules: string) => {
-        const own = npmPackageFolders(projectRoot).flatMap(folder => /@memoarchitect[\\/][^\\/]+$/.exec(folder)?.[0].replace('\\', '/') ?? []);
-        const missing = [...new Set([...ontologyPackages(), ...own])].flatMap(name => ['src', 'externals'].map(folder => `${name}/${folder}`))
-            .filter(folder => existsSync(join(projectRoot, 'node_modules', folder)) && !text.includes(`node_modules/${folder}`));
-        if (missing.length === 0) return line;
-        const first = /["'],/.test(line) ? line : line.replace(/(["'])(\s*(?:#.*)?)$/, '$1,$2');
-        return [first, ...missing.map(folder => `${indent}${quote}${modules}${folder}${quote},`)].join('\n');
-    });
-}
-
 const AADL_ATTRIBUTE = /(?::>>|\bredefines\b)\s*(?:[\w']+::)*(?:Actual_Latency|Data_Rate|Device_Register_Address|Latency|Source_Name|Source_Text|Transmission_Type)\b/;
 
 interface Port { file: string; name: string; isDefinition: boolean; types: string[]; body: string; headEnd: number }
@@ -349,11 +333,6 @@ function change(project: MigrationProject): void {
         if (text !== before) edit(file, text, ['a value of realizationStage or crossCuttingConcerns is text']);
     }
     nameAadl(project);
-    const editor = join(projectRoot, 'syside.toml');
-    if (!existsSync(editor)) return;
-    const before = readFileSync(editor, 'utf8');
-    const text = withPackageFolders(projectRoot, before);
-    if (text !== before) edit(editor, text, ['names the folders of the packages the project uses']);
 }
 
 export const clearNames: Migration = { version: '2.0.0', change };

@@ -92,24 +92,27 @@ export function defaultDiagnoseScope(version: string | undefined): 'all' | 'proj
 }
 
 /**
- * Whether the project's `syside.toml` already names a library folder. Offered a second time, under another path or as
- * the stand-in of a reference library, each of its packages would be declared twice.
+ * The library folders to pass, given the ones offered. SysIDE reads `--include` in place of the `include` list of the
+ * project's `syside.toml`, so the list goes with them. A library the list names already is not passed again: under
+ * another path, or as the stand-in of a reference library, each of its packages would be declared twice.
  */
-function namedInConfig(context: ProviderContext): (dir: string) => boolean {
+function includesFor(context: ProviderContext, offered: readonly string[], standIn: (dir: string, at: number) => string = dir => dir): string[] {
     const { configFile } = settings(context);
     const path = configFile && resolveProjectPath(configFile, context.projectDir);
-    if (!path || !existsSync(path)) return () => false;
-    const real = (folder: string): string => { try { return realpathSync(folder); } catch { return resolve(folder); } };
-    const text = readFileSync(path, 'utf8').replace(/#.*$/gm, '');
+    const text = path && existsSync(path) ? readFileSync(path, 'utf8').replace(/#.*$/gm, '') : '';
     const list = /^\s*include\s*=\s*\[([^\]]*)\]/m.exec(text)?.[1] ?? '';
-    const folders = [...list.matchAll(/"([^"\n]*)"|'([^'\n]*)'/g)].map(([, double, single]) => real(resolve(dirname(path), double ?? single)));
-    return dir => folders.some(folder => real(dir) === folder || real(dir).startsWith(folder + sep));
+    const named = [...list.matchAll(/"([^"\n]*)"|'([^'\n]*)'/g)].map(([, double, single]) => resolve(dirname(path!), double ?? single)).filter(existsSync);
+    const folders = named.map(folder => realpathSync(folder));
+    const real = (dir: string): string => existsSync(dir) ? realpathSync(dir) : resolve(dir);
+    const others = offered.flatMap((dir, at) => folders.some(folder => real(dir) === folder || real(dir).startsWith(folder + sep)) ? [] : [standIn(dir, at)]);
+    return others.length > 0 ? [...new Set([...named, ...others])] : [];
 }
 
 /** `version` is the installed SysIDE's, read from the executable when not given. */
 export function buildSysideInvocation(
     context: ProviderContext,
     version: string | undefined = cachedVersion(command(context)),
+    includes: readonly string[] = includesFor(context, context.includeDirs ?? []),
 ): ToolInvocation {
     const tool = settings(context);
     const scope = tool.diagnose ?? defaultDiagnoseScope(version);
@@ -119,8 +122,7 @@ export function buildSysideInvocation(
     // Every resolvable library root is offered as an include path. Which of
     // them the model actually uses is decided by the project's imports, not by
     // this list — an include path a file never imports contributes nothing.
-    const named = namedInConfig(context);
-    for (const includeDir of [...new Set(context.includeDirs ?? [])].filter(dir => !named(dir))) args.push('--include', includeDir);
+    for (const includeDir of includes) args.push('--include', includeDir);
     // `syside check` takes paths, so an explicit source list is passed through
     // as the paths rather than approximated by the directory that contains
     // them. A caller that named its files gets exactly those checked — which is
@@ -250,8 +252,7 @@ export const sysideValidatorDescriptor: ValidatorDescriptor = {
                 const offered = context.includeDirs ?? [];
                 const { dirs, originals } = libraryDirectories(
                     offered, context.files ?? findSysmlFiles(context.projectDir), work);
-                const named = namedInConfig(context);
-                const invocation = buildSysideInvocation({ ...context, includeDirs: dirs.filter((_dir, at) => !named(offered[at])) });
+                const invocation = buildSysideInvocation(context, undefined, includesFor(context, offered, (_dir, at) => dirs[at]));
                 let result;
                 try { result = captureToolInvocation(invocation, context.projectDir); }
                 finally { rmSync(work, { recursive: true, force: true }); }

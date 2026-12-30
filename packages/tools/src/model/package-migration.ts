@@ -14,7 +14,7 @@
 
 import { existsSync, readFileSync, readdirSync, rmSync, rmdirSync, statSync, writeFileSync } from 'node:fs';
 import { basename, join, relative } from 'node:path';
-import { MEMO_PACKAGES, declaredPackages, memoPackageOf, ontologyPackages, sysandResourceOf } from './installed-packages.js';
+import { MEMO_PACKAGES, declaredPackages, memoPackageOf, npmPackageFolders, ontologyPackages, resolveNpmPackage, sysandResourceOf } from './installed-packages.js';
 import { MIGRATIONS } from '../migrations/index.js';
 import { codeOf } from './sysml-code.js';
 import { discoverProjectSources } from './native-project.js';
@@ -22,6 +22,7 @@ import { readPackageManifest } from './package-manifest.js';
 
 const ONTOLOGY = '@memoarchitect/ontology';
 const TOOLS = '@memoarchitect/tools';
+const ANATOMY = '@memoarchitect/extension-anatomy';
 /** Packages MEMO no longer publishes: what they held is in a package of the ontology. */
 const RETIRED = ['@memoarchitect/extension-risk-analysis'];
 
@@ -60,6 +61,24 @@ function raised(written: string | undefined, current: string, always: boolean): 
     if (!parts) return undefined;
     const next = parts[1] + current;
     return next !== written && (always || Number(parts[2]) < Number(current.split('.')[0])) ? next : undefined;
+}
+
+/**
+ * A `syside.toml` that names the ontology's folder, with the folders of the other packages the project uses. A package
+ * that is `added` now is installed after this, with the ones it brings in.
+ */
+function withPackageFolders(projectRoot: string, text: string, added: readonly string[]): string {
+    return text.replace(/^([ \t]*)(["'])((?:\.\/)?node_modules\/)@memoarchitect\/ontology\/src\/?\2,?[^\n]*$/m, (line, indent: string, quote: string, modules: string) => {
+        const installed = npmPackageFolders(projectRoot).flatMap(folder => /@memoarchitect[\\/][^\\/]+$/.exec(folder)?.[0].replace('\\', '/') ?? []);
+        const coming = added.filter(name => !resolveNpmPackage(name, projectRoot))
+            .flatMap(name => [name, ...(name === ANATOMY ? MEMO_PACKAGES.map(memo => memo.name).filter(part => part.startsWith(`${ANATOMY}-`)) : [])]);
+        const missing = [...new Set([...ontologyPackages(), ...installed, ...added, ...coming])].flatMap(name => ['src', 'externals'].map(folder => ({ name, folder })))
+            .filter(({ name, folder }) => (existsSync(join(projectRoot, 'node_modules', name, folder)) || (folder === 'src' && coming.includes(name)))
+                && !text.includes(`node_modules/${name}/${folder}`));
+        if (missing.length === 0) return line;
+        const first = /["'],/.test(line) ? line : line.replace(/(["'])(\s*(?:#.*)?)$/, '$1,$2');
+        return [first, ...missing.map(({ name, folder }) => `${indent}${quote}${modules}${name}/${folder}${quote},`)].join('\n');
+    });
 }
 
 /**
@@ -111,6 +130,12 @@ export function planPackageMigration(projectDir: string, versionOf: (name: strin
     const alone = !whole && !listed.has(ONTOLOGY) && [...listed].some(name => parts.has(name));
     plan.added = [ONTOLOGY, ...MEMO_PACKAGES.map(({ name }) => name)].filter(name => !listed.has(name)
         && (name === ONTOLOGY ? !alone : reached.has(name) && (alone || !parts.has(name))));
+    const editor = join(projectRoot, 'syside.toml');
+    if (existsSync(editor)) {
+        const before = readFileSync(editor, 'utf8');
+        const text = withPackageFolders(projectRoot, before, plan.added);
+        if (text !== before) { plan.files.set(editor, text); say(editor, 'names the folders of the packages the project uses'); }
+    }
     const ours = (name: string): boolean => [ONTOLOGY, TOOLS].includes(name) || parts.has(name) || MEMO_PACKAGES.some(memo => memo.name === name);
     /** The version a listed package moves to. The packages of one release go together, so all move with one that is added. */
     const next = (name: string, written: string | undefined): string | undefined =>
