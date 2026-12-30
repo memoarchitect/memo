@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "@memoarchitect/extension-anatomy": "1.2.1",
-    "@memoarchitect/extension-clinical": "1.2.1",
-    "@memoarchitect/methodology-default": "1.2.1",
-    "@memoarchitect/ontology": "1.2.1"
+    "@memoarchitect/extension-anatomy": "1.2.2",
+    "@memoarchitect/extension-clinical": "1.2.2",
+    "@memoarchitect/methodology-default": "1.2.2",
+    "@memoarchitect/ontology": "1.2.2"
   }
 }

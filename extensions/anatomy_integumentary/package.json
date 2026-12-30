@@ -1,6 +1,6 @@
 {
   "name": "@memoarchitect/extension-anatomy-integumentary",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Human anatomy as SysML v2 types, from the Foundational Model of Anatomy (FMA): the skin, hair, nails, and the fat layer under the skin",
   "homepage": "https://memoarchitect.com/memo/",
   "keywords": [

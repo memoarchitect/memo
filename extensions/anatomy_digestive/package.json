@@ -1,6 +1,6 @@
 {
   "name": "@memoarchitect/extension-anatomy-digestive",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Human anatomy as SysML v2 types, from the Foundational Model of Anatomy (FMA): the mouth, teeth, tongue, salivary glands, pharynx, esophagus, stomach, intestines, liver, gallbladder, pancreas and peritoneum",
   "homepage": "https://memoarchitect.com/memo/",
   "keywords": [

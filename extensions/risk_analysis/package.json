@@ -1,6 +1,6 @@
 {
   "name": "@memoarchitect/extension-risk-analysis",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Risk analysis extension of the MEMO ontology: essential performance, clinical adverse events, study hazards and risks from controls",
   "homepage": "https://memoarchitect.com/memo/",
   "keywords": [
