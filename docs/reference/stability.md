@@ -10,7 +10,7 @@ Version 1.2.0 breaks this promise once. The default methodology and the extensio
 
 ## The packages of 1.3.0
 
-Version 1.3.0 divides the ontology into [packages](../architecture/packages.md). A model from 1.2 needs no change: every SysML package gives the names it gave before, and every definition keeps its attributes. Two things around a model can need one, and `memo migrate-packages` makes it:
+Version 1.3.0 divides the ontology into [packages](../architecture/packages.md). A model from 1.2 needs no change: every SysML package gives the names it gave before, and every definition keeps its attributes. Two things around a model can need one, and `memo upgrade` makes it:
 
 - **An editor or program that reads folders.** The definitions are no longer all in `node_modules/@memoarchitect/ontology/src`. The command adds the folders to a `syside.toml`. For another program, [Install with npm](../how-to/install/npm.md#2-point-the-modeling-environment-at-it) says which ones to add.
 - **A project that uses the anatomy structures and lists only the clinical package.** The clinical package no longer installs them. The command adds `@memoarchitect/extension-anatomy` to the project.

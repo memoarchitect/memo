@@ -7,6 +7,8 @@ import { discoverLibraryRoots, discoverProjectSources, unlistedPackages, type Li
 import { applyPackageMigration, planPackageMigration } from '../model/package-migration.js';
 import { libraryDirectories, loadLibrary, originalPath } from '../model/reference-library.js';
 import type { MEMOConfig } from '../model/config.js';
+import { bundledPackagesFirst, useBundledPackages } from '../model/installed-packages.js';
+import { checkLockFile } from '../model/lock.js';
 import { compileResolvedProject } from '../toolchain/operations.js';
 
 // From 1.2 the methodology and each extension are packages of their own, installed from npm or Sysand.
@@ -81,7 +83,7 @@ describe('a project that keeps an ontology from before 1.3', () => {
         '.sysand/env.toml': environment(...[['ontology', ontology], ['core', '1.3.0'], ['risk', '1.3.0'], ['extension-clinical', clinical]]
             .map(([name, version]) => ({ publisher: 'memoarchitect', name: `memo-${name}`, version, folder: name }))),
         ...Object.fromEntries(['ontology', 'core', 'risk', 'extension-clinical'].map(name => [`.sysand/lib/${name}/src/p.sysml`, 'package p { }\n'])),
-        '.sysand/lib/ontology/.project.json': ontology === '1.2.1' ? uses() : uses('core', 'risk', 'extension-clinical'),
+        '.sysand/lib/ontology/.project.json': ontology.startsWith('1.2.') ? uses() : uses('core', 'risk', 'extension-clinical'),
         '.sysand/lib/core/.project.json': uses(),
         '.sysand/lib/risk/.project.json': uses('core'),
         '.sysand/lib/extension-clinical/.project.json': clinical === '1.2.1' ? uses('ontology') : uses('operational'),
@@ -94,6 +96,31 @@ describe('a project that keeps an ontology from before 1.3', () => {
         expect(names(root)).toEqual(expect.arrayContaining([`${SCOPE}ontology`, `${SCOPE}extension-clinical`, `${SCOPE}methodology-default`]));
         for (const part of ['core', 'risk', 'operational', 'assurance']) expect(names(root)).not.toContain(SCOPE + part);
         expect(problems(root)).toEqual([]);
+    });
+
+    it('is not read in MEMO Architect, which uses the packages it comes with and says so', () => {
+        const root = project(files('1.2.0', ['ontology', 'extension-clinical'], '1.2.0'));
+        try {
+            useBundledPackages();
+            const found = discoverProjectSources(root);
+            for (const { packageName, dir } of found.libraryRoots) expect([packageName, dir.startsWith(root)]).toEqual([packageName, false]);
+            expect(names(root)).toEqual(expect.arrayContaining([`${SCOPE}core`, `${SCOPE}risk`, `${SCOPE}extension-clinical`]));
+            const [notice, ...rest] = found.diagnostics.filter(({ code }) => code === 'project-lists-other-versions');
+            expect(rest).toEqual([]);
+            expect(notice.message).toContain('The project lists other versions: ontology 1.2.0, extension-clinical 1.2.0. Run');
+            expect(found.diagnostics.map(({ code }) => code)).not.toContain('library-root-shadowed');
+            // A lock file that names the older ontology is no change of the project.
+            writeFileSync(join(root, 'memo.lock.yaml'), `ontology: "${SCOPE}ontology"\nversion: "1.1.0"\npackages: []\n`);
+            const roots = [{ ...found.libraryRoots.find(({ packageName }) => packageName === `${SCOPE}ontology`)!, origin: 'ontology', importDepth: 1 }];
+            expect(checkLockFile(root, roots as never).ok).toBe(true);
+            delete process.env.MEMO_BUNDLED_PACKAGES;
+            expect(checkLockFile(root, roots as never).ok).toBe(false);
+            useBundledPackages();
+            const pinned = join(root, '.memo/pinned/abc');
+            expect(bundledPackagesFirst(root)).toBe(true);
+            expect(bundledPackagesFirst(pinned)).toBe(false);
+        } finally { delete process.env.MEMO_BUNDLED_PACKAGES; }
+        expect(names(root)).not.toContain(`${SCOPE}core`);
     });
 
     it('gets one error that names both versions when it lists a package from the other side of 1.3', async () => {

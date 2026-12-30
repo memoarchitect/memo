@@ -55,7 +55,7 @@ Take `2.3.1` as an example.
 
 | Number | Raised when | What your project notices |
 | --- | --- | --- |
-| First, `2` | A valid model can fail: a type was removed or renamed, a warning became an error, or an attribute became required | You run a migration command |
+| First, `2` | A valid model can fail: a type was removed or renamed, a warning became an error, or an attribute became required | You run `memo upgrade`, which changes your project to fit |
 | Second, `3` | Findings or documents can differ: a new type, a new rule at the severity of a warning, a corrected rule, a changed template or a new edition of a standard | You review the new findings and documents |
 | Third, `1` | A correction that changes neither, such as a description | Nothing |
 
@@ -77,10 +77,22 @@ npm and Sysand choose versions that fit together. [Install with npm](../how-to/i
 
 To update, install the newer versions, then run `memo validate` and compare the findings and the generated documents before you commit.
 
+### Every version brings its script
+
+A MEMO version that needs a change in existing projects brings a script that makes the change. One command moves a project and runs the scripts:
+
+```bash
+memo upgrade
+```
+
+It runs the scripts of all versions in between, oldest first, so a project can skip versions. It names every change it makes. Commit your work before you run it, then review the changes and run `memo validate`. `memo upgrade` is a command of MEMO Architect. Without Architect, install the newer packages and run `memo migrate`. `memo migrate --dry-run` lists the changes and makes none.
+
+MEMO Architect always uses the ontology it comes with, because its pages build on it. When a project lists another version, Architect says so and names `memo upgrade --sync-only`, which moves the project to the versions that this Architect uses. `memo` of MEMO Tools on its own uses the version that the project lists.
+
 ## How a release is made
 
 1. A pull request that changes a package adds a change note in [`changes`](https://github.com/memoarchitect/memo/tree/main/changes). The note names the package, says how large the change is, and says what a project notices.
-2. CI compares each package with its published version. It fails when a changed package has no note, or when the note says less than the change is.
+2. CI compares each package with its published version. It fails when a changed package has no note, or when the note says less than the change is. A breaking change also needs its script.
 3. After each merge, a workflow updates one draft pull request, the release. It raises the versions in `versions.yaml` and writes the release notes.
 4. The release owner marks it as ready, which starts the tests, and merges it. That is the approval of the release.
 5. CI publishes the changed packages to npm and Sysand, each after the ones it depends on. It tags each one, for example `extension-clinical@1.3.0`, and the MEMO version, for example `v1.3.0`.

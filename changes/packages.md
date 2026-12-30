@@ -22,7 +22,7 @@ tools: minor
 ---
 Each layer and each discipline is a package of its own, and so are the diagram types, the documents and the standards. `@memoarchitect/ontology` brings them together and declares nothing itself. `import memo::*` still gives the whole ontology. See [The packages of MEMO](https://memoarchitect.com/memo/architecture/packages/).
 
-**A model made with 1.2 needs no change.** Every SysML package gives the names it gave before, and every definition keeps its attributes. Two things around a model can need one, and `memo migrate-packages` makes it:
+**A model made with 1.2 needs no change.** Every SysML package gives the names it gave before, and every definition keeps its attributes. Two things around a model can need one, and `memo upgrade` makes it, or `memo migrate` without MEMO Architect:
 
 - An editor or program that reads folders needs the folders of the new packages. The command adds them to a `syside.toml`.
 - The clinical package no longer installs the anatomy structures. A project that uses them lists `@memoarchitect/extension-anatomy`. `memo validate` names a package that is missing from the list.

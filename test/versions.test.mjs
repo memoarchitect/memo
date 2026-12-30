@@ -3,7 +3,7 @@ import test from 'node:test';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ONTOLOGY, SCOPE, nextVersions, parseNote, parseVersions, releasedVersions, writeVersions } from '../scripts/lib/versions.mjs';
+import { ONTOLOGY, SCOPE, missingMigration, nextVersions, parseNote, parseVersions, releasedVersions, writeVersions } from '../scripts/lib/versions.mjs';
 import { compareSysml } from '../scripts/lib/sysml-diff.mjs';
 
 const text = 'memo: 1.4.0 # the set\n\npackages:\n  core: 1.3.0\n  core-more: 1.3.2\n  risk: 1.4.1\n  outside: 1.2.0\n';
@@ -62,6 +62,20 @@ test('the check tells a breaking change from an addition and from a comment', ()
   const lifted = old.replace('attribute rate : Real;', '').replace(':> Part', ':> Base');
   assert.deepEqual(compare(`${lifted}\npart def Base { attribute rate : Real; }`).major, ['Pump is no longer a Part']);
   assert.deepEqual(compare(`${lifted}\npart def Base :> Part { attribute rate : Real; }`).major, []);
+});
+
+test('a breaking change needs its migration script', () => {
+  const root = mkdtempSync(join(tmpdir(), 'memo-migration-'));
+  try {
+    const file = 'packages/tools/src/migrations/2.0.0.ts';
+    assert.equal(missingMigration(root, versions, false), undefined);
+    assert.equal(missingMigration(root, versions, true), file);
+    mkdirSync(join(root, 'packages/tools/src/migrations'), { recursive: true });
+    writeFileSync(join(root, file), '');
+    assert.equal(missingMigration(root, versions, true), undefined);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
 
 test('a package that is new waits for the release that records it', () => {

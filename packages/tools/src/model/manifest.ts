@@ -3,6 +3,7 @@ import { dirname, relative, resolve } from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { parse as parseYaml } from 'yaml';
+import { bundledPackageFolders, bundledPackagesFirst } from './installed-packages.js';
 import { VENDOR_ONTOLOGY_DIR } from './paths.js';
 
 export interface MemoManifest {
@@ -118,6 +119,7 @@ export function findMemoManifests(fromDir: string): LoadedMemoManifest[] {
     const roots: string[] = [];
     // An explicit override is the first root, so it is the one a package name keeps.
     if (process.env.MEMO_ONTOLOGY_PATH) roots.push(resolve(process.env.MEMO_ONTOLOGY_PATH));
+    else if (bundledPackagesFirst(fromDir)) roots.push(...bundledPackageFolders());
     let dir = resolve(fromDir);
     while (true) {
         roots.push(dir);

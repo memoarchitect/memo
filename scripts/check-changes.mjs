@@ -8,7 +8,7 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { REPO_ROOT, publishedPackages, run, walk } from './lib.mjs';
-import { LEVELS, SCOPE, highest, readNotes, readVersions } from './lib/versions.mjs';
+import { LEVELS, SCOPE, highest, missingMigration, readNotes, readVersions } from './lib/versions.mjs';
 import { compareSysml } from './lib/sysml-diff.mjs';
 
 const versions = readVersions(REPO_ROOT);
@@ -57,6 +57,7 @@ const broughtIn = (item, seen = new Set()) => {
 };
 
 let wrong = 0;
+let breaking = notes.some(note => [...note.levels.values()].includes('major'));
 try {
     for (const item of packages) {
         const version = versions.get(item.name);
@@ -88,6 +89,7 @@ try {
         const needed = highest(LEVELS.filter(level => reasons[level].length > 0));
         if (!needed) continue;
         const named = notes.filter(note => note.levels.has(item.name));
+        if (needed === 'major' && !named.some(note => note.lower)) breaking = true;
         const level = highest(named.map(note => note.levels.get(item.name)));
         const why = reasons[needed].slice(0, 8).join('; ') + (reasons[needed].length > 8 ? `; and ${reasons[needed].length - 8} more` : '');
         const accepted = named.find(note => note.lower);
@@ -99,5 +101,7 @@ try {
         }
     }
 } finally { rmSync(work, { recursive: true, force: true }); }
+const script = missingMigration(REPO_ROOT, versions, breaking);
+if (script) fail(`A breaking change comes with a script that changes a project to fit: add ${script} (changes/README.md says how).`);
 if (wrong) fail('Add or correct a note in changes/ (changes/README.md says how).');
 console.log('Every changed package has a change note.');

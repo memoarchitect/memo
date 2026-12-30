@@ -203,7 +203,9 @@ export async function runValidation(
         throw new ValidationExit(1);
     }
     if (lockCheck.locked) {
-        say(chalk.gray(`Ontology: locked to ${lockCheck.locked.ontology} v${lockCheck.locked.version}`));
+        const { ontology, version } = lockCheck.locked;
+        const used = lockCheck.current?.version;
+        say(chalk.gray(`Ontology: locked to ${ontology} v${version}${used && used !== version ? `, read with v${used}` : ''}`));
     }
 
     // 4. The project's own source is everything parsed that belongs to no

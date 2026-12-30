@@ -1,7 +1,7 @@
 // ─── memo migrate-packages ───────────────────────────────────────────────────
 //
-// Moves a project made with 1.1 or earlier to the separate packages, and completes the folders its editor reads (model/package-migration.ts). It edits the project's own files and names every
-// change; it installs nothing.
+// Runs the script of every MEMO version that needs a change in the project (migrations/, model/package-migration.ts).
+// It edits the project's own files and names every change; it installs nothing.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { existsSync, readFileSync } from 'node:fs';
@@ -30,7 +30,8 @@ export function migratePackagesCommand(dir: string | undefined, options: { dryRu
         return;
     }
     if (!options.dryRun) applyPackageMigration(plan);
-    console.log(options.dryRun ? 'Would change:' : chalk.green('✔ Changed:'));
+    const since = plan.versions.length > 0 ? ` for MEMO ${plan.versions.join(' and ')}` : '';
+    console.log(options.dryRun ? `Would change${since}:` : chalk.green(`✔ Changed${since}:`));
     for (const change of plan.changes) console.log(`  ${change}`);
     // A lock file records the versions the project had, and refuses others until it is written again.
     const lock = existsSync(join(plan.projectRoot, 'memo.lock.yaml')) ? '`memo lock` (MEMO Architect\'s command), then ' : '';

@@ -17,7 +17,7 @@
 
 import { existsSync, readFileSync, readdirSync, realpathSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, resolve, sep } from 'node:path';
 import { findSysmlFiles } from './sysml-files.js';
 
 export const SCOPE = '@memoarchitect/';
@@ -176,6 +176,23 @@ export function bundledPackageFolders(): string[] {
     return [...new Set([`${SCOPE}ontology`, ...MEMO_PACKAGES.map(({ name }) => name)].flatMap(name => {
         try { return withDependencies(dirname(realpathSync(require.resolve(`${name}/package.json`)))); } catch { return []; }
     }))];
+}
+
+/**
+ * Read MEMO's packages from this installation, also in a project that lists other versions. MEMO Architect calls this:
+ * its pages and documents build on the ontology it comes with. An environment variable, so the processes it starts do the same.
+ */
+export function useBundledPackages(): void {
+    process.env.MEMO_BUNDLED_PACKAGES = '1';
+}
+
+/**
+ * Whether a project's MEMO packages come from this installation. MEMO_ONTOLOGY_PATH is an explicit choice and wins. A
+ * pinned worktree holds a release as it was, with the packages its lock file names.
+ */
+export function bundledPackagesFirst(projectRoot: string): boolean {
+    return process.env.MEMO_BUNDLED_PACKAGES === '1' && !process.env.MEMO_ONTOLOGY_PATH
+        && !resolve(projectRoot).split(sep).join('/').includes('/.memo/pinned/');
 }
 
 /** The packages the ontology brings in, by npm name: a project that lists the ontology has them. */

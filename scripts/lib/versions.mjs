@@ -98,6 +98,16 @@ export function raise(version, level) {
 }
 
 /**
+ * The script a breaking change needs: `packages/tools/src/migrations/<the next major>.ts`, which changes a project to
+ * fit. The path when it is missing, or undefined.
+ */
+export function missingMigration(root, versions, breaking) {
+    if (!breaking) return undefined;
+    const file = `packages/tools/src/migrations/${raise(versions.get(ONTOLOGY), 'major')}.ts`;
+    return existsSync(join(root, file)) ? undefined : file;
+}
+
+/**
  * The versions after a release of these notes; a package that stays is left out.
  *
  *   - a major change moves every package to the next major together;

@@ -26,10 +26,10 @@ import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from 'n
 import { dirname, extname, join, relative, resolve, sep } from 'node:path';
 import { readPackageManifest } from './package-manifest.js';
 import { satisfiesRange } from './version-range.js';
-import { discoverMemoManifests, findMemoManifests, resolveManifestPath } from './manifest.js';
+import { discoverMemoManifests, findMemoManifests, resolveManifestPath, type LoadedMemoManifest } from './manifest.js';
 import { importKpar } from './kpar.js';
 import {
-    MEMO_PACKAGES, SCOPE, archiveFolders, bundledPackageFolders, declaredPackages, foldersUpFrom, npmNameOf, npmPackageFolders, ontologyPackages,
+    MEMO_PACKAGES, SCOPE, archiveFolders, bundledPackageFolders, bundledPackagesFirst, declaredPackages, foldersUpFrom, npmNameOf, npmPackageFolders, ontologyPackages,
     sysandPackages,
     type InstalledPackage,
 } from './installed-packages.js';
@@ -188,7 +188,8 @@ export interface NativeDiagnostic {
         | 'deprecated-binding-spelling'
         | 'package-not-listed'
         | 'library-root-shadowed'
-        | 'package-ontology-mismatch';
+        | 'package-ontology-mismatch'
+        | 'project-lists-other-versions';
     message: string;
     file?: string;
     /** `warning` for one that does not stop the model resolving (a deprecated spelling); absent means it may. */
@@ -311,15 +312,10 @@ export function discoverLibraryRoots(
         for (const folder of archiveFolders(abs, root.packageName).slice(1)) addArchive(folder);
     };
 
-    // What the project asked Sysand for comes first: it was added to this project by name, and a MEMO
-    // installation carries the same packages for every project. Only an explicit override is nearer.
-    const fromSysand = () => { for (const installed of sysandPackages(projectRoot)) addArchive(installed); };
-    if (!process.env.MEMO_ONTOLOGY_PATH) fromSysand();
-
     // Distribution manifests map a package name to a directory. They are an
     // application/distribution setting: they make a package available, they do
     // not select it.
-    for (const found of [...findMemoManifests(projectRoot), ...discoverMemoManifests([projectRoot])]) {
+    const addManifest = (found: LoadedMemoManifest): void => {
         for (const subpath of Object.values(found.manifest.packages ?? {})) {
             add(resolveManifestPath(found, subpath));
         }
@@ -340,7 +336,22 @@ export function discoverLibraryRoots(
             if (!existsSync(abs) || roots.has(abs)) continue;
             place(abs, { dir: abs, sysmlDir: abs, packageName: name });
         }
+    };
+
+    // In MEMO Architect, MEMO's own packages all come from the installation, so they are found first and are one set.
+    // The project's other packages, such as an extension of its own, follow as always.
+    if (bundledPackagesFirst(projectRoot)) {
+        const folders = bundledPackageFolders();
+        for (const found of discoverMemoManifests(folders)) addManifest(found);
+        for (const folder of folders) add(folder);
     }
+
+    // What the project asked Sysand for comes first: it was added to this project by name, and a MEMO
+    // installation carries the same packages for every project. Only an explicit override is nearer.
+    const fromSysand = () => { for (const installed of sysandPackages(projectRoot)) addArchive(installed); };
+    if (!process.env.MEMO_ONTOLOGY_PATH) fromSysand();
+
+    for (const found of [...findMemoManifests(projectRoot), ...discoverMemoManifests([projectRoot])]) addManifest(found);
 
     if (process.env.MEMO_ONTOLOGY_PATH) fromSysand();
 
@@ -579,6 +590,7 @@ export function discoverProjectSources(projectRoot: string): ProjectSources {
         }
     }
 
+    const ours = new Set([`${SCOPE}ontology`, `${SCOPE}medical-modeling-profile`, ...MEMO_PACKAGE_NAMES, ...ontologyPackages()]);
     const shadowed: { kept: LibraryRoot; ignored: LibraryRoot }[] = [];
     // Two copies at one version are the same package, so which is read makes no difference.
     const libraryRoots = discoverLibraryRoots(root, (kept, ignored) => {
@@ -596,6 +608,22 @@ export function discoverProjectSources(projectRoot: string): ProjectSources {
     });
     // A package left out is not used from any place, so it is not reported as found in two.
     for (let i = shadowed.length - 1; i >= 0; i--) if (!libraryRoots.includes(shadowed[i].kept)) shadowed.splice(i, 1);
+    if (bundledPackagesFirst(root)) {
+        const listed = declaredPackages(root);
+        const others = shadowed.filter(({ kept }) => listed?.has(kept.packageName) && ours.has(kept.packageName));
+        if (others.length > 0) {
+            const bare = (name: string): string => name.replace(SCOPE, '');
+            const versions = new Set(others.map(({ kept, ignored }) => `${bare(kept.packageName)} ${ignored.packageVersion ?? 'without a version'}`));
+            const own = libraryRoots.find(({ packageName }) => packageName === `${SCOPE}ontology`);
+            diagnostics.push({
+                code: 'project-lists-other-versions',
+                severity: 'warning',
+                message: `MEMO Architect reads this project with the MEMO packages it comes with${own ? `, ontology ${own.packageVersion}` : ''}. The project lists other versions: ${[...versions].join(', ')}. Run \`memo upgrade --sync-only\` to move the project to the versions in use.`,
+            });
+        }
+        // The others came with a package of the project, and none of them is read.
+        for (let i = shadowed.length - 1; i >= 0; i--) if (ours.has(shadowed[i].kept.packageName)) shadowed.splice(i, 1);
+    }
     if (shadowed.length > 0) {
         const version = (r: LibraryRoot) => r.packageVersion ?? 'no version';
         const names = shadowed.map(s => `${s.kept.packageName} (${version(s.kept)}, not ${version(s.ignored)})`);

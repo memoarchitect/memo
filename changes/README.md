@@ -18,7 +18,15 @@ A package is named without `@memoarchitect/`. The levels are:
 | `minor` | Findings or documents can differ: a new type, a new rule at the severity of a warning, a corrected rule, a changed template |
 | `major` | A valid model can fail: a removed or renamed type, a warning that is now an error, an attribute that is now required |
 
-A major change moves every package to the next major version together, with a migration command.
+A major change moves every package to the next major version together, and it brings a script that changes a project to fit. `memo upgrade` runs it.
+
+## The script of a breaking change
+
+Add `packages/tools/src/migrations/<the next major>.ts`, for example `2.0.0.ts`, and list it in `index.ts` there. `node scripts/check-changes.mjs` fails without it. A minor version adds a script too, named after that version, if something around a model has to change.
+
+- Find what to change by what is in the project, not by a version number. Then a project that skipped versions gets the changes of all of them, and running the script twice changes nothing.
+- Name every change in one line. Name what a person has to decide, and leave it as it is.
+- Test it in `packages/tools/src/__tests__/separate-packages.test.ts` or a file of its own, with a project from before the change.
 
 `node scripts/check-changes.mjs` compares each package with the version on npm. It fails when a changed package has no note, or a level that is too low. If it asks for too much, add `lower: <the reason>` between the `---` lines.
 
