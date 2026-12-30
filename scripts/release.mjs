@@ -1,11 +1,11 @@
-// Turn the change notes into a release: new versions, release notes, the record of the set. Publishes nothing.
+// Turn the change notes into a release: new versions, release notes. Publishes nothing.
 //
 //     node scripts/release.mjs           change the files (the Release pull request workflow does this)
 //     node scripts/release.mjs --plan    only say what the release would be
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { REPO_ROOT, publishedPackages, run } from './lib.mjs';
-import { LEVELS, ONTOLOGY, SCOPE, nextVersions, parseVersions, readNotes, releasedVersions, writeVersions } from './lib/versions.mjs';
+import { LEVELS, ONTOLOGY, SCOPE, nextVersions, parseVersions, readNotes, releaseNew, releasedVersions, writeVersions } from './lib/versions.mjs';
 
 const at = (...parts) => join(REPO_ROOT, ...parts);
 const text = readFileSync(at('versions.yaml'), 'utf8');
@@ -18,12 +18,11 @@ const next = nextVersions(versions, notes, dependencies);
 const memo = next.get(ONTOLOGY) ?? versions.get(ONTOLOGY);
 const released = releasedVersions(REPO_ROOT);
 /** The version before, or that the package is new, so that whoever approves the release sees it. */
-const before = (name) => released.size > 0 && !released.has(name) ? 'New package' : versions.get(name);
+const before = (name) => !released.has(name) ? 'New package' : versions.get(name);
 for (const [name, version] of next) console.log(`${name} ${before(name)} → ${version}`);
 if (process.argv.includes('--plan')) process.exit(0);
 
-const updated = writeVersions(text, next);
-writeFileSync(at('versions.yaml'), updated);
+writeFileSync(at('versions.yaml'), releaseNew(writeVersions(text, next), next));
 
 // The notes, the largest change first, each with the packages it is about.
 const strongest = (note) => Math.max(...[...note.levels.values()].map(level => LEVELS.indexOf(level)));
@@ -45,8 +44,6 @@ if (next.has(ONTOLOGY)) {
     // Only packages outside the MEMO set changed, so the MEMO version stays and its page gets the news.
     writeFileSync(page, `${readFileSync(page, 'utf8').trimEnd()}\n\n${[...sections, ...table].join('\n\n').replace('## Packages', '## Packages released later')}\n`);
 }
-mkdirSync(at('releases'), { recursive: true });
-writeFileSync(at('releases', `${memo}.yaml`), updated.replace(/^#.*\n/gm, '').replace(/\n{2,}/g, '\n\n').trimStart());
 for (const note of notes) rmSync(at(note.file));
 
 const synced = run(process.execPath, [at('scripts', 'sync-version.mjs')], { cwd: REPO_ROOT });

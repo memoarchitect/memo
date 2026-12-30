@@ -3,8 +3,7 @@
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { publishedPackages } from './lib.mjs';
-import { ONTOLOGY, readVersions } from './lib/versions.mjs';
-import { versionTable } from './lib/version-table.mjs';
+import { ONTOLOGY, SCOPE, readVersions, releasedVersions } from './lib/versions.mjs';
 
 const checkOnly = process.argv.includes('--check');
 const versions = readVersions();
@@ -46,6 +45,15 @@ for (const name of existsSync('examples') ? readdirSync('examples') : []) {
 }
 replace('pyproject.toml', /^(version = ")[^"]+("$)/m, `$1${memo}$2`);
 
+/** The table of docs/reference/versions.md: every package and its version. */
+const released = releasedVersions();
+const versionTable = [
+  `MEMO ${memo} is this set of packages. Each is \`@memoarchitect/<package>\` on npm and \`memoarchitect/memo-<package>\` on Sysand.`,
+  '', '| Package | Version |', '| --- | --- |',
+  ...[ONTOLOGY, ...[...versions.keys()].filter(name => name !== ONTOLOGY).sort()].map(name =>
+    `| \`${name.slice(SCOPE.length)}\` | ${released.get(name) ?? 'New, comes with the next release'} |`), '',
+].join('\n');
+
 const { publishedVersion } = JSON.parse(readFileSync('docs/release-status.json', 'utf8'));
 // npm shows the README of the package it ships in, so it names that version. The site names the published one.
 replace('README.md', /@memoarchitect\/ontology@\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?/g, `@memoarchitect/ontology@${memo}`);
@@ -59,7 +67,7 @@ replace('docs/how-to/install/npm.md', /^npm install --save-exact @memoarchitect\
   `npm install --save-exact @memoarchitect/ontology@${publishedVersion}`);
 replace('docs/release-notes/index.md', /^\*\*(?:Current release|Documentation version): [^\n]+$/m,
   `**Documentation version: [${memo}](${memo}.md) (${status})**`);
-replace('docs/reference/versions.md', /(<!-- versions:start -->\n)[\s\S]*?(<!-- versions:end -->)/, (_all, start, end) => `${start}\n${versionTable(packages, versions)}\n${end}`);
+replace('docs/reference/versions.md', /(<!-- versions:start -->\n)[\s\S]*?(<!-- versions:end -->)/, (_all, start, end) => `${start}\n${versionTable}\n${end}`);
 
 if (checkOnly && changes.size) {
   console.error(`versions.yaml is not synchronized to: ${[...changes.keys()].join(', ')}. Run \`pnpm version:sync\`.`);

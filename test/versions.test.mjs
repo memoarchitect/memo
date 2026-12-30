@@ -3,7 +3,7 @@ import test from 'node:test';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ONTOLOGY, SCOPE, dividedPackages, missingMigration, nextVersions, parseNote, parseVersions, releasedVersions, writeVersions } from '../scripts/lib/versions.mjs';
+import { ONTOLOGY, SCOPE, dividedPackages, missingMigration, nextVersions, parseNote, parseVersions, releaseNew, releasedVersions, writeVersions } from '../scripts/lib/versions.mjs';
 import { compareSysml } from '../scripts/lib/sysml-diff.mjs';
 
 const text = 'memo: 1.4.0 # the set\n\npackages:\n  core: 1.3.0\n  core-more: 1.3.2\n  risk: 1.4.1\n  outside: 1.2.0\n';
@@ -88,15 +88,19 @@ test('a package that brings in other MEMO packages needs more than a patch', () 
   assert.deepEqual(dividedPackages(manifest([general]), manifest([nervous])), [`it now brings in ${nervous}`, `it no longer brings in ${general}`]);
 });
 
-test('a package that is new waits for the release that records it', () => {
+test('a package that is new waits for a release', () => {
   const root = mkdtempSync(join(tmpdir(), 'memo-released-'));
+  const text = 'memo: 1.2.1\n\npackages:\n  tools: 1.2.1\n\n# Not released yet.\nnew:\n  core: 1.2.1\n  risk: 1.2.1\n';
   try {
-    writeFileSync(join(root, 'versions.yaml'), 'memo: 1.2.1\npackages:\n  risk: 1.2.1\n  tools: 1.2.1\n');
-    assert.equal(releasedVersions(root).size, 0);
-    mkdirSync(join(root, 'releases'));
-    writeFileSync(join(root, 'releases', '1.2.1.yaml'), 'memo: 1.2.1\npackages:\n  tools: 1.2.1\n');
+    writeFileSync(join(root, 'versions.yaml'), text);
     assert.deepEqual([...releasedVersions(root).keys()], [ONTOLOGY, `${SCOPE}tools`]);
+    assert.equal(parseVersions(text).get(`${SCOPE}risk`), '1.2.1');
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+  assert.equal(releaseNew(text, new Map([[`${SCOPE}core`, '2.0.0']])),
+    'memo: 1.2.1\n\npackages:\n  core: 1.2.1\n  tools: 1.2.1\n\n# Not released yet.\nnew:\n  risk: 1.2.1\n');
+  const released = releaseNew(text, new Map([[`${SCOPE}core`, '2.0.0'], [`${SCOPE}risk`, '2.0.0']]));
+  assert.equal(released, 'memo: 1.2.1\n\npackages:\n  core: 1.2.1\n  risk: 1.2.1\n  tools: 1.2.1\n');
+  assert.equal(releaseNew(released, new Map()), released);
 });

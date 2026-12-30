@@ -8,41 +8,41 @@ MEMO is a set of packages. Each package has its own version, and a release publi
 
 MEMO 1.2.2 is this set of packages. Each is `@memoarchitect/<package>` on npm and `memoarchitect/memo-<package>` on Sysand.
 
-| Package | Version | Changed since 1.2.1 |
-| --- | --- | --- |
-| `ontology` | 1.2.2 | Yes, was 1.2.1 |
-| `architecture` | 1.2.2 | New |
-| `assurance` | 1.2.2 | New |
-| `core` | 1.2.2 | New |
-| `cybersecurity` | 1.2.2 | New |
-| `diagrams` | 1.2.2 | New |
-| `documents` | 1.2.2 | New |
-| `extension-anatomy` | 1.2.2 | Yes, was 1.2.1 |
-| `extension-anatomy-base` | 1.2.2 | New |
-| `extension-anatomy-body-regions` | 1.2.2 | Yes, was 1.2.1 |
-| `extension-anatomy-cardiovascular` | 1.2.2 | Yes, was 1.2.1 |
-| `extension-anatomy-digestive` | 1.2.2 | Yes, was 1.2.1 |
-| `extension-anatomy-endocrine` | 1.2.2 | Yes, was 1.2.1 |
-| `extension-anatomy-general` | 1.2.2 | Yes, was 1.2.1 |
-| `extension-anatomy-integumentary` | 1.2.2 | Yes, was 1.2.1 |
-| `extension-anatomy-musculoskeletal` | 1.2.2 | Yes, was 1.2.1 |
-| `extension-anatomy-nervous` | 1.2.2 | Yes, was 1.2.1 |
-| `extension-anatomy-reproductive` | 1.2.2 | Yes, was 1.2.1 |
-| `extension-anatomy-respiratory` | 1.2.2 | Yes, was 1.2.1 |
-| `extension-anatomy-urinary` | 1.2.2 | Yes, was 1.2.1 |
-| `extension-clinical` | 1.2.2 | Yes, was 1.2.1 |
-| `functional` | 1.2.2 | New |
-| `human-factors` | 1.2.2 | New |
-| `implementation` | 1.2.2 | New |
-| `logical` | 1.2.2 | New |
-| `methodology-default` | 1.2.2 | Yes, was 1.2.1 |
-| `operational` | 1.2.2 | New |
-| `realization` | 1.2.2 | New |
-| `requirements` | 1.2.2 | New |
-| `risk` | 1.2.2 | New |
-| `standards` | 1.2.2 | New |
-| `tools` | 1.2.2 | Yes, was 1.2.1 |
-| `verification` | 1.2.2 | New |
+| Package | Version |
+| --- | --- |
+| `ontology` | 1.2.2 |
+| `architecture` | New, comes with the next release |
+| `assurance` | New, comes with the next release |
+| `core` | New, comes with the next release |
+| `cybersecurity` | New, comes with the next release |
+| `diagrams` | New, comes with the next release |
+| `documents` | New, comes with the next release |
+| `extension-anatomy` | 1.2.2 |
+| `extension-anatomy-base` | New, comes with the next release |
+| `extension-anatomy-body-regions` | 1.2.2 |
+| `extension-anatomy-cardiovascular` | 1.2.2 |
+| `extension-anatomy-digestive` | 1.2.2 |
+| `extension-anatomy-endocrine` | 1.2.2 |
+| `extension-anatomy-general` | 1.2.2 |
+| `extension-anatomy-integumentary` | 1.2.2 |
+| `extension-anatomy-musculoskeletal` | 1.2.2 |
+| `extension-anatomy-nervous` | 1.2.2 |
+| `extension-anatomy-reproductive` | 1.2.2 |
+| `extension-anatomy-respiratory` | 1.2.2 |
+| `extension-anatomy-urinary` | 1.2.2 |
+| `extension-clinical` | 1.2.2 |
+| `functional` | New, comes with the next release |
+| `human-factors` | New, comes with the next release |
+| `implementation` | New, comes with the next release |
+| `logical` | New, comes with the next release |
+| `methodology-default` | 1.2.2 |
+| `operational` | New, comes with the next release |
+| `realization` | New, comes with the next release |
+| `requirements` | New, comes with the next release |
+| `risk` | New, comes with the next release |
+| `standards` | New, comes with the next release |
+| `tools` | 1.2.2 |
+| `verification` | New, comes with the next release |
 
 <!-- versions:end -->
 
@@ -62,7 +62,7 @@ Take `2.3.1` as an example.
 
 **The first number is the same for every package.** A breaking change in one package moves all of them to the next first number together, so packages with the same first number work together. The second and third numbers count for each package on its own.
 
-A release is tested as one set. The table above is that set, and its record is in the [`releases`](https://github.com/memoarchitect/memo/tree/main/releases) folder. A project under design control uses the versions of one set.
+A release is tested as one set. The table above is that set. For an earlier release, `versions.yaml` at its tag, for example `v2.0.0`, has the set, and the [release notes](../release-notes/index.md) list what changed. A project under design control uses the versions of one set.
 
 MEMO Architect has versions of its own. Its release notes name the MEMO versions it works with.
 
@@ -94,7 +94,7 @@ MEMO Architect always uses the ontology it comes with, because its pages build o
 
 1. A pull request that changes a package adds a change note in [`changes`](https://github.com/memoarchitect/memo/tree/main/changes). The note names the package, says how large the change is, and says what a project notices.
 2. CI compares each package with its published version. It fails when a changed package has no note, or when the note says less than the change is. A breaking change also needs its script.
-3. After each merge, a workflow updates one draft pull request, the release. It raises the versions in `versions.yaml` and writes the release notes.
+3. After each merge, a workflow updates one draft pull request, the release. It raises the versions in `versions.yaml`, moves new packages there from `new` to `packages`, and writes the release notes.
 4. The release pull request lists every package that changes and marks the new ones. The release owner marks it as ready, which starts the tests, and merges it. That is the approval of the release.
 5. CI publishes the changed packages to npm and Sysand, each after the ones it depends on. It tags each one, for example `extension-clinical@1.3.0`, and the MEMO version, for example `v1.3.0`.
 

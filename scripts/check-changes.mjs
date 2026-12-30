@@ -63,7 +63,7 @@ try {
         const version = versions.get(item.name);
         const named = notes.filter(note => note.levels.has(item.name));
         const level = highest(named.map(note => note.levels.get(item.name)));
-        if (released.size > 0 && !released.has(item.name) && level !== 'minor' && level !== 'major') {
+        if (!released.has(item.name) && level !== 'minor' && level !== 'major') {
             wrong += 1;
             console.error(`✖ ${item.name}: a new package needs a note that says minor, because a patch release holds corrections only`);
             continue;

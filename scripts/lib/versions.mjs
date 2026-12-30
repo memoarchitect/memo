@@ -8,10 +8,10 @@ export const ONTOLOGY = `${SCOPE}ontology`;
 export const LEVELS = ['patch', 'minor', 'major'];
 const VERSION = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 
-/** versions.yaml as a map from npm name to version. `memo` is the ontology's. */
-export function parseVersions(text) {
-    const versions = new Map();
-    let inPackages = false;
+/** The entries of versions.yaml: npm name to version, and whether it is under `new`. `memo` is the ontology's. */
+function parseEntries(text) {
+    const entries = new Map();
+    let section;
     for (const [index, raw] of text.split('\n').entries()) {
         const line = raw.replace(/\s*#.*$/, '');
         if (!line.trim()) continue;
@@ -19,27 +19,26 @@ export function parseVersions(text) {
         const fail = (why) => { throw new Error(`versions.yaml:${index + 1}: ${why}`); };
         if (!entry) fail(`cannot read \`${line.trim()}\``);
         const [, indent, key, version] = entry;
-        if (!indent && key === 'packages' && !version) { inPackages = true; continue; }
-        if (!indent ? key !== 'memo' : !inPackages) fail(`\`${key}\` is not a known key`);
+        if (!indent && !version && (key === 'packages' || key === 'new')) { section = key; continue; }
+        if (!indent ? key !== 'memo' : !section) fail(`\`${key}\` is not a known key`);
         if (!VERSION.test(version)) fail(`\`${version}\` is not a semantic version`);
         const name = indent ? SCOPE + key : ONTOLOGY;
-        if (versions.has(name)) fail(`${name} is listed twice`);
-        versions.set(name, version);
+        if (entries.has(name)) fail(`${name} is listed twice`);
+        entries.set(name, { version, isNew: Boolean(indent) && section === 'new' });
     }
-    if (!versions.has(ONTOLOGY)) throw new Error('versions.yaml: `memo` is missing');
-    return versions;
+    if (!entries.has(ONTOLOGY)) throw new Error('versions.yaml: `memo` is missing');
+    return [...entries];
 }
 
-export const readVersions = (root = '.') => parseVersions(readFileSync(join(root, 'versions.yaml'), 'utf8'));
+/** versions.yaml as a map from npm name to version, new packages included. */
+export const parseVersions = (text) => new Map(parseEntries(text).map(([name, { version }]) => [name, version]));
 
-/**
- * The versions of the current release, from releases/<MEMO version>.yaml. A package that is in versions.yaml and not
- * here is new and waits for the next release: a merge that adds it publishes nothing.
- */
-export function releasedVersions(root = '.') {
-    const record = join(root, 'releases', `${readVersions(root).get(ONTOLOGY)}.yaml`);
-    return existsSync(record) ? parseVersions(readFileSync(record, 'utf8')) : new Map();
-}
+const read = (root) => readFileSync(join(root, 'versions.yaml'), 'utf8');
+export const readVersions = (root = '.') => parseVersions(read(root));
+
+/** The packages of the current release, so without the ones under `new`: a merge that adds a package publishes nothing. */
+export const releasedVersions = (root = '.') =>
+    new Map(parseEntries(read(root)).filter(([, { isNew }]) => !isNew).map(([name, { version }]) => [name, version]));
 
 /** versions.yaml with new numbers, its comments and order kept. */
 export function writeVersions(text, versions) {
@@ -51,6 +50,18 @@ export function writeVersions(text, versions) {
         result = result.replace(line, `$1${version}`);
     }
     return result;
+}
+
+/** versions.yaml after a release: the packages under `new` that it publishes move up to `packages`. */
+export function releaseNew(text, published) {
+    const parts = /^([\s\S]*?^packages:\n)((?:  .*\n)*)([\s\S]*?)^new:\n((?:  .*(?:\n|$))*)$/m.exec(text);
+    if (!parts) return text;
+    const [, start, listed, comment, added] = parts;
+    const lines = (part) => part.split('\n').filter(Boolean);
+    const isPublished = (line) => published.has(SCOPE + line.trim().split(':')[0]);
+    const waiting = lines(added).filter(line => !isPublished(line));
+    const packages = [...lines(listed), ...lines(added).filter(isPublished)].sort((a, b) => a.split(':')[0] < b.split(':')[0] ? -1 : 1);
+    return `${start}${packages.join('\n')}\n${waiting.length ? `${comment}new:\n${waiting.join('\n')}\n` : ''}`;
 }
 
 /**

@@ -1,4 +1,4 @@
-// Publish every released package (releases/) whose version npm does not have, each after the ones it depends on.
+// Publish every released package (the ones under `new` in versions.yaml wait) whose version npm does not have, each after the ones it depends on.
 //
 //     node scripts/publish-npm.mjs            publish (what the Publish workflow runs)
 //     node scripts/publish-npm.mjs --check    print `new=true` if npm is missing any of them, publish nothing
