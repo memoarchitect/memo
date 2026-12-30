@@ -57,6 +57,9 @@ test('the check tells a breaking change from an addition and from a comment', ()
   assert.deepEqual(compare(moved, q).major, ['p::Mode is gone']);
   assert.deepEqual(compare(`public import q::*;\n${moved}`, q).major, []);
   assert.deepEqual(compare(`public import q::Mode;\n${moved}`, q).major, []);
+  // It is new in the package that gets it, so neither package can release the move as a patch.
+  assert.deepEqual(compareSysml(['package q { }'], q), { ...none, minor: ['Mode is new'] });
+  assert.deepEqual(compare(`public import q::*;\n${moved}`, q).minor, ['the model text changed']);
   assert.deepEqual(compareSysml(['package r { part def A; }'], model(old)).major, ['the package r is gone']);
   // A member and a general type can come from a more general definition.
   const lifted = old.replace('attribute rate : Real;', '').replace(':> Part', ':> Base');

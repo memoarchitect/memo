@@ -534,6 +534,7 @@ Public namespace: `memo::architecture::implementation::hardware::electrical`. De
 
     | Visibility | Target |
     | --- | --- |
+    | private | `AADL` |
     | private | `memo_core_stdlib_quantities::*` |
     | private | `ScalarValues::*` |
     | private | `memo_core_common::MemoIdentity` |
@@ -546,6 +547,7 @@ Public namespace: `memo::architecture::implementation::hardware::electrical`. De
     // parts, plus cabling and connectivity media, specialize the physical roots in
     // memo_architecture_implementation_hardware_common.
     package memo_architecture_implementation_hardware_electrical {
+        private import AADL;
         private import memo_core_stdlib_quantities::*;
         private import ScalarValues::*;
         private import memo_core_common::MemoIdentity;

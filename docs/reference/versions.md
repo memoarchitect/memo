@@ -59,7 +59,7 @@ Take `2.3.1` as an example.
 | Second, `3` | Findings or documents can differ: a new type, a new rule at the severity of a warning, a corrected rule, a changed template or a new edition of a standard. Packages can also be added or divided | You review the new findings and documents |
 | Third, `1` | A correction that changes neither, such as a description | Nothing |
 
-**A third-number release holds corrections only.** A new package, a package that is divided and content that moves to another package wait for the next second number. CI refuses a smaller change note for them. MEMO 1.2.1 did not follow this rule: it divided the anatomy into packages.
+**A third-number release holds corrections only.** Three changes wait for the next second number: a new package, a package that is divided, and a definition that moves from one package to another. CI compares each package with its published version and refuses a smaller change note. MEMO 1.2.1 did not follow this rule: it divided the anatomy into packages.
 
 **The first number is the same for every package.** A breaking change in one package moves all of them to the next first number together, so packages with the same first number work together. The second and third numbers count for each package on its own.
 

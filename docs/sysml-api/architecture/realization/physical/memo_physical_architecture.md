@@ -112,6 +112,7 @@ Public namespace: `memo::architecture::realization::physical`. Declared packages
 
     | Visibility | Target |
     | --- | --- |
+    | private | `AADL` |
     | private | `memo_core_stdlib_quantities::*` |
     | private | `ScalarValues::*` |
     | private | `memo_core_common::*` |
@@ -127,6 +128,7 @@ Public namespace: `memo::architecture::realization::physical`. Declared packages
     // memo_architecture_implementation_hardware_structure, and hardware ports and
     // interfaces live in memo_architecture_implementation_hardware_interfaces.
     package memo_architecture_realization_physical {
+        private import AADL;
         private import memo_core_stdlib_quantities::*;
         private import ScalarValues::*;
 

@@ -10,12 +10,13 @@ Version 1.2.0 breaks this promise once. The default methodology and the extensio
 
 ## The packages of 1.3.0
 
-Version 1.3.0 divides the ontology into [packages](../architecture/packages.md). A model from 1.2 needs no change: every SysML package gives the names it gave before, and every definition keeps its attributes. Two things around a model can need one, and `memo upgrade` makes it:
+Version 1.3.0 divides the ontology into [packages](../architecture/packages.md). Almost every model from 1.2 works as it is: every SysML package gives the names it gave before. Three cases need a change, and `memo upgrade` makes it:
 
 - **An editor or program that reads folders.** The definitions are no longer all in `node_modules/@memoarchitect/ontology/src`. The command adds the folders to a `syside.toml`. For another program, [Install with npm](../how-to/install/npm.md#2-point-the-modeling-environment-at-it) says which ones to add.
-- **A project that uses the anatomy structures and lists only the clinical package.** The clinical package no longer installs them. The command adds `@memoarchitect/extension-anatomy` to the project.
+- **A project that uses the anatomy structures and lists only the clinical package.** The clinical package no longer installs them. The command adds the packages of the body systems it uses to the project.
+- **A logical port that sets an AADL attribute**, such as `Latency` or `Data_Rate`. AADL describes software at run time, so it moved to the implementation layer, and `LogicalPort` no longer has its seven attributes. The command names AADL on that port: `port reading : LogicalPort, AADL::Feature { ... }`. The software ports, the physical ports and all other logical ports stay as they are.
 
-**Use one side of 1.3 in a project.** An ontology from before 1.3 does not work with the clinical or the risk analysis package from 1.3 on, and the other way round. npm refuses such an installation, and MEMO reports one error that names both versions. `memo upgrade` moves the whole project to one release. The anatomy packages work with both, and a project that stays on 1.2 keeps working, also with a newer MEMO Tools or MEMO Architect.
+**Use one side of 1.3 in a project.** An ontology from before 1.3 does not work with the clinical or the risk analysis package from 1.3 on, and the other way round. npm refuses such an installation, and MEMO reports one error that names both versions. `memo upgrade` moves the whole project to one release. The anatomy packages work with both, and a project that stays on 1.2 keeps working, also with a newer MEMO Tools. MEMO Architect always uses the ontology it comes with.
 
 ## What the promise covers
 

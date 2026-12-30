@@ -141,4 +141,4 @@ Enumeration literals are not definitions and are not prefixed —
 AADL runtime categories (`SoftwareProcess`, `SoftwareThread`, `SoftwareSubprogram`,
 `ProcessingNode`, `MemoryDevice`, `RuntimeEnvironment`, `NetworkMedium`, and
 software ports) are built directly into MEMO via the external library
-`packages/logical/externals/sysmlv2-aadl` rather than shipped as a separate extension.
+`packages/implementation/externals/sysmlv2-aadl` rather than shipped as a separate extension.

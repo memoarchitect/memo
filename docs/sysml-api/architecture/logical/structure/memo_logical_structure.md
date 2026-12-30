@@ -543,14 +543,14 @@ A logical component's boundary feature for typed inputs, outputs or interactions
 [How to use LogicalPort](../../../../ontology/logical.md#logicalport)
 
 ```sysml
-port def LogicalPort specializes MemoPort, AADL::Feature
+port def LogicalPort specializes MemoPort
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `port def` |
 | Abstract | No |
-| Specializes | [`MemoPort`](../../../core/common/memo_common.md#memoport), `AADL::Feature` |
+| Specializes | [`MemoPort`](../../../core/common/memo_common.md#memoport) |
 
 
 
@@ -1124,7 +1124,6 @@ Public namespace: `memo::architecture::logical::structure`. Declared packages: `
 
     | Visibility | Target |
     | --- | --- |
-    | private | `AADL` |
     | private | `Metaobjects::SemanticMetadata` |
     | private | `ScalarValues::*` |
     | private | `memo_core_common::*` |
@@ -1140,7 +1139,6 @@ Public namespace: `memo::architecture::logical::structure`. Declared packages: `
     // plus independence constraints — never by duplicating identically named
     // components.
     package memo_architecture_logical_structure {
-        private import AADL;
         private import Metaobjects::SemanticMetadata;
         private import ScalarValues::*;
 
@@ -1330,7 +1328,7 @@ Public namespace: `memo::architecture::logical::structure`. Declared packages: `
         }
 
         // Boundary features and contracts.
-        port def LogicalPort specializes MemoPort, AADL::Feature {
+        port def LogicalPort specializes MemoPort {
             @MemoIdentity { :>> label = "Logical port"; }
         }
         interface def LogicalInterface specializes Interface {

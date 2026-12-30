@@ -60,7 +60,7 @@ for (const { proj, npmName, name, usage, version, license, description, website,
     const dir = join(REPO_ROOT, proj);
     console.log(`\n▶ ${proj}`);
 
-    // The logical package's archive also bundles the verbatim upstream sysmlv2-aadl library.
+    // The implementation package's archive also bundles the verbatim upstream sysmlv2-aadl library.
     const files = walk(join(dir, 'src'), { keep: (_rel, file) => file.endsWith('.sysml') }).map(rel => `src/${rel}`);
 
     const aadlFiles = bundleAadl

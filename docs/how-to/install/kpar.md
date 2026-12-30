@@ -8,7 +8,7 @@
 | `memoarchitect/memo-methodology-default` | `memo_methodology::*` | The default methodology |
 | `memoarchitect/memo-extension-anatomy` | `memo_extension_anatomy_fma::*` | Human anatomy, from the Foundational Model of Anatomy |
 
-The ontology brings in a package for each layer and discipline: see [The packages of MEMO](../../architecture/packages.md). One of them, `memo-logical`, includes the AADL library, unmodified. Anatomy brings in one package per organ system, and you can add a single one instead: see [Anatomy](../../ontology/extensions/anatomy.md#choose-a-package). Sysand installs what a package depends on.
+The ontology brings in a package for each layer and discipline: see [The packages of MEMO](../../architecture/packages.md). One of them, `memo-implementation`, includes the AADL library, unmodified. Anatomy brings in one package per organ system, and you can add a single one instead: see [Anatomy](../../ontology/extensions/anatomy.md#choose-a-package). Sysand installs what a package depends on.
 
 ## 1. Add the packages
 

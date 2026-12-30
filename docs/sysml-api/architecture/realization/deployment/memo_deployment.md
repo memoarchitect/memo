@@ -1152,6 +1152,7 @@ Public namespace: `memo::architecture::realization::deployment`. Declared packag
 
     | Visibility | Target |
     | --- | --- |
+    | private | `AADL` |
     | private | `memo_core_stdlib_quantities::*` |
     | private | `Metaobjects::SemanticMetadata` |
     | private | `ScalarValues::*` |
@@ -1179,6 +1180,7 @@ Public namespace: `memo::architecture::realization::deployment`. Declared packag
     // (`composes`) or `ContainsPart`. Software reaches a node or runtime through
     // `DeployedOn` / `RunsOn`.
     package memo_architecture_realization_deployment {
+        private import AADL;
         private import memo_core_stdlib_quantities::*;
         private import Metaobjects::SemanticMetadata;
         private import ScalarValues::*;

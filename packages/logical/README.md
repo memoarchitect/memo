@@ -21,4 +21,4 @@ It builds on [`functional`](https://www.npmjs.com/package/@memoarchitect/functio
 
 ## License
 
-MIT. The AADL library in `externals/` is unchanged and under CC BY-ND 4.0; see its NOTICE.
+MIT.

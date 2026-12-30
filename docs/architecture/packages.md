@@ -55,6 +55,10 @@ On npm each name starts with `@memoarchitect/`, and on Sysand with `memoarchitec
 
 MEMO 1.x keeps a few names where they were before the packages were divided, so that no model has to change. [What is deprecated](../reference/stability.md#what-is-deprecated) lists them, and where they go in 2.0.
 
+**Every definition is in one package only.** If two packages declared the same type, a model that uses both would have two different types with one name. A package that needs a type from another one builds on that package, and `memo::*` makes all of them available together.
+
+The [SysML v2 Library for AADL](https://github.com/Systems-Modeling/SysML-v2-AADL-Release) is in `implementation`, unmodified, because software processes, threads and ports build on it. The `realization` package uses it from there, for processors, memory and the binding of software to them. The logical layer does not know it.
+
 CI compiles each package with only the packages it builds on. A package that uses one it does not list fails there.
 
 ## What stays outside

@@ -5,6 +5,7 @@
 // (`DataPort`, `EventPort`, `EventDataPort`) and `ComponentExchange` specialize
 // the upstream AADL library (`externals/sysmlv2-aadl`) by qualified name.
 package memo_architecture_implementation_software_interfaces {
+    private import AADL;
     private import memo_core_stdlib_quantities::*;
     private import ScalarValues::*;
 

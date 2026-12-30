@@ -35,7 +35,7 @@ Anatomy brings in one package per organ system, and you can add a single one ins
 
 ## 2. Point the modeling environment at it
 
-MEMO Tools and MEMO Architect find the installed packages. Configure any other modeling environment to load the `src` directory of each package in `node_modules/@memoarchitect/`, and `node_modules/@memoarchitect/logical/externals/` for the AADL library. The `syside.toml` that `memo init` writes lists them.
+MEMO Tools and MEMO Architect find the installed packages. Configure any other modeling environment to load the `src` directory of each package in `node_modules/@memoarchitect/`, and `node_modules/@memoarchitect/implementation/externals/` for the AADL library. The `syside.toml` that `memo init` writes lists them.
 
 ## 3. Confirm the import resolves
 

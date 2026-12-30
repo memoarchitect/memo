@@ -14,6 +14,7 @@ include = [
     "node_modules/@memoarchitect/functional/src",
     "node_modules/@memoarchitect/human-factors/src",
     "node_modules/@memoarchitect/implementation/src",
+    "node_modules/@memoarchitect/implementation/externals",
     "node_modules/@memoarchitect/operational/src",
     "node_modules/@memoarchitect/realization/src",
     "node_modules/@memoarchitect/requirements/src",
@@ -21,7 +22,6 @@ include = [
     "node_modules/@memoarchitect/standards/src",
     "node_modules/@memoarchitect/verification/src",
     "node_modules/@memoarchitect/logical/src",
-    "node_modules/@memoarchitect/logical/externals",
     "node_modules/@memoarchitect/methodology-default/src",
 ]
 

@@ -271,6 +271,36 @@ describe('memo migrate-packages on a project of MEMO 1.2', () => {
         expect(planPackageMigration(root, versionOf).changes).toEqual([]);
     });
 
+    it('names AADL on a logical port that sets one of its attributes, once', () => {
+        const file = 'model/ports.sysml';
+        const model = [
+            'package ports {',
+            '    port def Video :> LogicalPort { attribute :>> Latency = 3; }',
+            '    port def Image :> Video;',
+            '    part camera : LogicalComponent {',
+            '        out port hl7 : LogicalPort { attribute :>> Source_Name = "hl7"; }',
+            '        in port feed : ~LogicalPort { attribute redefines Data_Rate; }',
+            '        out port image : Image { attribute :>> Data_Rate; }',
+            '        port plain : LogicalPort { out item reading; } // :>> Latency',
+            '        port software : SoftwarePort { attribute :>> Latency; }',
+            '    }',
+            '}',
+            '',
+        ].join('\n');
+        const root = project({
+            [ENTRY]: 'package device { private import memo::*; private import ports::*; }\n', [file]: model,
+            ...npm({ '@memoarchitect/ontology': '1.3.0' }),
+        });
+        const plan = planPackageMigration(root, versionOf);
+        expect(plan.changes).toHaveLength(3);
+        applyPackageMigration(plan);
+        expect(readFileSync(join(root, file), 'utf8')).toBe(model
+            .replace('Video :> LogicalPort {', 'Video :> LogicalPort, AADL::Feature {')
+            .replace('hl7 : LogicalPort {', 'hl7 : LogicalPort, AADL::Feature {')
+            .replace('feed : ~LogicalPort {', 'feed : ~LogicalPort, ~AADL::Feature {'));
+        expect(planPackageMigration(root, versionOf).changes).toEqual([]);
+    });
+
     it('leaves a project alone that lists the ontology and uses what it brings in', () => {
         const root = project({
             [ENTRY]: 'package device {\n    private import memo::*;\n    private import memo_extension_clinical::*;\n    private import memo_extension_anatomy::*;\n}\n',

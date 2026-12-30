@@ -22,10 +22,11 @@ tools: minor
 ---
 Each layer and each discipline is a package of its own, and so are the diagram types, the documents and the standards. `@memoarchitect/ontology` brings them together and declares nothing itself. `import memo::*` still gives the whole ontology. See [The packages of MEMO](https://memoarchitect.com/memo/architecture/packages/).
 
-**A model made with 1.2 needs no change.** Every SysML package gives the names it gave before, and every definition keeps its attributes. Two things around a model can need one, and `memo upgrade` makes it, or `memo migrate` without MEMO Architect:
+**Almost every model made with 1.2 works as it is.** Every SysML package gives the names it gave before. Three cases need a change, and `memo upgrade` makes it, or `memo migrate` without MEMO Architect:
 
 - An editor or program that reads folders needs the folders of the new packages. The command adds them to a `syside.toml`.
 - The clinical package no longer installs the anatomy structures. A project that uses them lists the packages of their body systems, such as `@memoarchitect/extension-anatomy-digestive`. `memo validate` names a package that is missing from the list.
+- A logical port that sets an attribute of AADL, such as `Latency`, names `AADL::Feature` itself. The command adds it.
 
 A project that stays on 1.2 keeps working with a newer MEMO Tools. MEMO Architect always uses the ontology it comes with. An ontology from before 1.3 beside the clinical package of 1.3, or the other way round, is an error that names both versions. `memo upgrade` moves the whole project to one release.
 

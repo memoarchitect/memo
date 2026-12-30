@@ -10,7 +10,7 @@
     "implementation",
     "medical-device"
   ],
-  "license": "MIT",
+  "license": "MIT AND CC-BY-ND-4.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/memoarchitect/memo.git",
@@ -27,7 +27,8 @@
     "README.md",
     "LICENSES/",
     "memo.package.yaml",
-    "src/"
+    "src/",
+    "externals/"
   ],
   "dependencies": {
     "@memoarchitect/logical": "workspace:^"

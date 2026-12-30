@@ -896,7 +896,7 @@ test('each architecture layer facade publicly imports exactly the packages in it
 });
 
 test('external sysmlv2-aadl library carries verbatim upstream files (SHA-256), attribution, and licence', () => {
-  const base = join('packages', 'logical', 'externals', 'sysmlv2-aadl');
+  const base = join('packages', 'implementation', 'externals', 'sysmlv2-aadl');
   for (const required of [
     join(base, '.project.json'),
     join(base, 'LICENSE.txt'),

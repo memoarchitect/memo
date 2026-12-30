@@ -21,4 +21,4 @@ It builds on [`logical`](https://www.npmjs.com/package/@memoarchitect/logical), 
 
 ## License
 
-MIT.
+MIT. The AADL library in `externals/` is unchanged and under CC BY-ND 4.0; see its NOTICE.

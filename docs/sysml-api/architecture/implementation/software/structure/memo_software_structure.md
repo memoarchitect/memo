@@ -884,6 +884,7 @@ Public namespace: `memo::architecture::implementation::software::structure`. Dec
 
     | Visibility | Target |
     | --- | --- |
+    | private | `AADL` |
     | private | `Metaobjects::SemanticMetadata` |
     | private | `ScalarValues::*` |
     | private | `memo_core_common::*` |
@@ -901,6 +902,7 @@ Public namespace: `memo::architecture::implementation::software::structure`. Dec
     // memo_architecture_implementation_software_runtime, and allocation lives in
     // memo_architecture_realization_deployment.
     package memo_architecture_implementation_software_structure {
+        private import AADL;
         private import Metaobjects::SemanticMetadata;
         private import ScalarValues::*;
 

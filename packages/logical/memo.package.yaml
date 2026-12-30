@@ -4,7 +4,7 @@
 name: '@memoarchitect/logical'
 version: 1.2.2
 description: "Logical layer of the MEMO ontology: systems, subsystems, components, interfaces, states and behavior trees"
-license: MIT AND CC-BY-ND-4.0
+license: MIT
 tags:
 - mbse
 - memo

@@ -1802,6 +1802,7 @@ Public namespace: `memo::architecture::implementation::hardware::interfaces`. De
 
     | Visibility | Target |
     | --- | --- |
+    | private | `AADL` |
     | private | `memo_core_stdlib_quantities::*` |
     | private | `ScalarValues::*` |
     | private | `memo_core_common::*` |
@@ -1817,6 +1818,7 @@ Public namespace: `memo::architecture::implementation::hardware::interfaces`. De
     // them; connector pinouts and physical harness bindings remain a Realization
     // concern.
     package memo_architecture_implementation_hardware_interfaces {
+        private import AADL;
         private import memo_core_stdlib_quantities::*;
         private import ScalarValues::*;
 

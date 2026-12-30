@@ -332,6 +332,7 @@ Public namespace: `memo::architecture::implementation::software::interfaces`. De
 
     | Visibility | Target |
     | --- | --- |
+    | private | `AADL` |
     | private | `memo_core_stdlib_quantities::*` |
     | private | `ScalarValues::*` |
     | private | `memo_core_common::*` |
@@ -349,6 +350,7 @@ Public namespace: `memo::architecture::implementation::software::interfaces`. De
     // (`DataPort`, `EventPort`, `EventDataPort`) and `ComponentExchange` specialize
     // the upstream AADL library (`externals/sysmlv2-aadl`) by qualified name.
     package memo_architecture_implementation_software_interfaces {
+        private import AADL;
         private import memo_core_stdlib_quantities::*;
         private import ScalarValues::*;
 

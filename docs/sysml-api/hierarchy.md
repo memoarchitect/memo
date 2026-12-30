@@ -46,7 +46,6 @@ Find a parent by name below. Its children are grouped by layer, discipline or ex
 
 | Layer or area | Direct specialization |
 | --- | --- |
-| Architecture: Logical | [`LogicalPort`](architecture/logical/structure/memo_logical_structure.md#logicalport) |
 | Architecture: Implementation | [`PhysicalPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#physicalport) |
 | Architecture: Implementation | [`SoftwarePort`](architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareport) |
 

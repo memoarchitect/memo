@@ -213,7 +213,7 @@ export const declarationRecords = records.flatMap((record) =>
 
 /** Supertypes declared by vendored external libraries (for `conformsTo` checks without registering them as MEMO kinds). */
 const externalSupertypes = new Map();
-const externalAadlDir = join(root, 'packages', 'logical', 'externals', 'sysmlv2-aadl', 'aadl.library');
+const externalAadlDir = join(root, 'packages', 'implementation', 'externals', 'sysmlv2-aadl', 'aadl.library');
 if (existsSync(externalAadlDir)) {
   for (const name of readdirSync(externalAadlDir).filter((f) => f.endsWith('.sysml'))) {
     const src = readFileSync(join(externalAadlDir, name), 'utf8');

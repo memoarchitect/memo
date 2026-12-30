@@ -4,6 +4,7 @@
 // memo_architecture_implementation_software_runtime, and allocation lives in
 // memo_architecture_realization_deployment.
 package memo_architecture_implementation_software_structure {
+    private import AADL;
     private import Metaobjects::SemanticMetadata;
     private import ScalarValues::*;
 

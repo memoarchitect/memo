@@ -33,7 +33,7 @@ describe.runIf(compilerConfigured && examplesPresent)('the ontology\'s own selec
         const compiled = await compileModelWithSelected({
             config: { modelName: 'ontology', toolchain: { compiler: process.env.MEMO_TOOLCHAIN_COMPILER } } as never,
             projectDir: MEMO_ROOT,
-            libraryDirs: [resolve(MEMO_ROOT, 'packages/logical/externals/sysmlv2-aadl/aadl.library')],
+            libraryDirs: [resolve(MEMO_ROOT, 'packages/implementation/externals/sysmlv2-aadl/aadl.library')],
             projectFiles: new Set(files.map(file => relative(MEMO_ROOT, file))),
             registries: example.registries,
             provenance: false,
