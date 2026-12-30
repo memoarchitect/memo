@@ -8,11 +8,12 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { REPO_ROOT, publishedPackages, run, walk } from './lib.mjs';
-import { LEVELS, SCOPE, highest, missingMigration, readNotes, readVersions } from './lib/versions.mjs';
+import { LEVELS, SCOPE, highest, dividedPackages, missingMigration, readNotes, readVersions, releasedVersions } from './lib/versions.mjs';
 import { compareSysml } from './lib/sysml-diff.mjs';
 
 const versions = readVersions(REPO_ROOT);
 const notes = readNotes(REPO_ROOT, versions);
+const released = releasedVersions(REPO_ROOT);
 const packages = publishedPackages();
 const work = mkdtempSync(join(tmpdir(), 'memo-changes-'));
 const fail = (message) => { console.error(`✖ ${message}`); process.exit(1); };
@@ -61,6 +62,13 @@ let breaking = notes.some(note => [...note.levels.values()].includes('major'));
 try {
     for (const item of packages) {
         const version = versions.get(item.name);
+        const named = notes.filter(note => note.levels.has(item.name));
+        const level = highest(named.map(note => note.levels.get(item.name)));
+        if (released.size > 0 && !released.has(item.name) && level !== 'minor' && level !== 'major') {
+            wrong += 1;
+            console.error(`✖ ${item.name}: a new package needs a note that says minor, because a patch release holds corrections only`);
+            continue;
+        }
         const directory = mkdtempSync(join(work, 'before-'));
         const got = run('npm', ['pack', `${item.name}@${version}`, '--pack-destination', directory, '--prefer-online']);
         if (got.status !== 0) {
@@ -86,11 +94,10 @@ try {
             }
             else reasons.patch.push(`${file} changed`);
         }
+        reasons.minor.push(...dividedPackages(before.get('package.json'), after.get('package.json')));
         const needed = highest(LEVELS.filter(level => reasons[level].length > 0));
         if (!needed) continue;
-        const named = notes.filter(note => note.levels.has(item.name));
         if (needed === 'major' && !named.some(note => note.lower)) breaking = true;
-        const level = highest(named.map(note => note.levels.get(item.name)));
         const why = reasons[needed].slice(0, 8).join('; ') + (reasons[needed].length > 8 ? `; and ${reasons[needed].length - 8} more` : '');
         const accepted = named.find(note => note.lower);
         if (level && LEVELS.indexOf(level) >= LEVELS.indexOf(needed)) console.log(`✔ ${item.name}: ${level}`);

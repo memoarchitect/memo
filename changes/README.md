@@ -14,8 +14,8 @@ A package is named without `@memoarchitect/`. The levels are:
 
 | Level | What a project notices |
 | --- | --- |
-| `patch` | The same findings and the same documents |
-| `minor` | Findings or documents can differ: a new type, a new rule at the severity of a warning, a corrected rule, a changed template |
+| `patch` | The same findings and the same documents, from the same packages: corrections only |
+| `minor` | Findings or documents can differ: a new type, a new rule at the severity of a warning, a corrected rule, a changed template. Also a new or divided package, and content that moves to another package |
 | `major` | A valid model can fail: a removed or renamed type, a warning that is now an error, an attribute that is now required |
 
 A major change moves every package to the next major version together, and it brings a script that changes a project to fit. `memo upgrade` runs it.

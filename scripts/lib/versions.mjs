@@ -108,6 +108,22 @@ export function missingMigration(root, versions, breaking) {
 }
 
 /**
+ * What a package.json says about how MEMO is divided: the MEMO packages it brings in now and did not before, and the
+ * other way round. A patch release holds corrections only, so such a change is at least minor.
+ */
+export function dividedPackages(before, after) {
+    const broughtIn = (text) => {
+        const { dependencies = {}, peerDependencies = {} } = JSON.parse(text);
+        return new Set(Object.keys({ ...dependencies, ...peerDependencies }).filter(name => name.startsWith(SCOPE)));
+    };
+    const [old, now] = [broughtIn(before), broughtIn(after)];
+    return [
+        ...[...now].filter(name => !old.has(name)).map(name => `it now brings in ${name}`),
+        ...[...old].filter(name => !now.has(name)).map(name => `it no longer brings in ${name}`),
+    ];
+}
+
+/**
  * The versions after a release of these notes; a package that stays is left out.
  *
  *   - a major change moves every package to the next major together;

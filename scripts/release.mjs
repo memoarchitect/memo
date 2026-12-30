@@ -5,7 +5,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { REPO_ROOT, publishedPackages, run } from './lib.mjs';
-import { LEVELS, ONTOLOGY, SCOPE, nextVersions, parseVersions, readNotes, writeVersions } from './lib/versions.mjs';
+import { LEVELS, ONTOLOGY, SCOPE, nextVersions, parseVersions, readNotes, releasedVersions, writeVersions } from './lib/versions.mjs';
 
 const at = (...parts) => join(REPO_ROOT, ...parts);
 const text = readFileSync(at('versions.yaml'), 'utf8');
@@ -16,7 +16,10 @@ if (notes.length === 0) { console.log('No change notes, so there is nothing to r
 const dependencies = new Map(publishedPackages().map(item => [item.name, item.dependencies]));
 const next = nextVersions(versions, notes, dependencies);
 const memo = next.get(ONTOLOGY) ?? versions.get(ONTOLOGY);
-for (const [name, version] of next) console.log(`${name} ${versions.get(name)} → ${version}`);
+const released = releasedVersions(REPO_ROOT);
+/** The version before, or that the package is new, so that whoever approves the release sees it. */
+const before = (name) => released.size > 0 && !released.has(name) ? 'New package' : versions.get(name);
+for (const [name, version] of next) console.log(`${name} ${before(name)} → ${version}`);
 if (process.argv.includes('--plan')) process.exit(0);
 
 const updated = writeVersions(text, next);
@@ -29,7 +32,7 @@ const sections = [2, 1, 0].flatMap(level => {
     const listed = notes.filter(note => strongest(note) === level);
     return listed.length ? [`## ${headings[level]}`, ...listed.map(note => `**${[...note.levels.keys()].map(name => name.slice(SCOPE.length)).join(', ')}.** ${note.text}`)] : [];
 });
-const table = ['## Packages', ['| Package | Before | Now |', '| --- | --- | --- |', ...[...next].map(([name, version]) => `| \`${name.slice(SCOPE.length)}\` | ${versions.get(name)} | ${version} |`)].join('\n'),
+const table = ['## Packages', ['| Package | Before | Now |', '| --- | --- | --- |', ...[...next].map(([name, version]) => `| \`${name.slice(SCOPE.length)}\` | ${before(name)} | ${version} |`)].join('\n'),
     'The other packages keep their version. [Versions and releases](../reference/versions.md) lists the whole set.'];
 const page = at('docs', 'release-notes', `${memo}.md`);
 if (next.has(ONTOLOGY)) {

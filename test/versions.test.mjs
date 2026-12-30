@@ -3,7 +3,7 @@ import test from 'node:test';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { ONTOLOGY, SCOPE, missingMigration, nextVersions, parseNote, parseVersions, releasedVersions, writeVersions } from '../scripts/lib/versions.mjs';
+import { ONTOLOGY, SCOPE, dividedPackages, missingMigration, nextVersions, parseNote, parseVersions, releasedVersions, writeVersions } from '../scripts/lib/versions.mjs';
 import { compareSysml } from '../scripts/lib/sysml-diff.mjs';
 
 const text = 'memo: 1.4.0 # the set\n\npackages:\n  core: 1.3.0\n  core-more: 1.3.2\n  risk: 1.4.1\n  outside: 1.2.0\n';
@@ -76,6 +76,13 @@ test('a breaking change needs its migration script', () => {
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+test('a package that brings in other MEMO packages needs more than a patch', () => {
+  const manifest = (names) => JSON.stringify({ dependencies: Object.fromEntries(names.map(name => [name, '1.2.0'])) });
+  const [general, nervous] = [`${SCOPE}extension-anatomy-general`, `${SCOPE}extension-anatomy-nervous`];
+  assert.deepEqual(dividedPackages(manifest([general, 'yaml']), manifest([general])), []);
+  assert.deepEqual(dividedPackages(manifest([general]), manifest([nervous])), [`it now brings in ${nervous}`, `it no longer brings in ${general}`]);
 });
 
 test('a package that is new waits for the release that records it', () => {
