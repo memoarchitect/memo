@@ -8,7 +8,6 @@ on:
       - "packages/**"
       - "examples/**"
       - "mkdocs.yml"
-      - "overrides/**"
       - "pyproject.toml"
       - "pdm.lock"
       - "sysml_highlight.py"

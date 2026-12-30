@@ -150,7 +150,7 @@ test('reference prefixes preserve the underlying feature kind and name', () => {
 });
 
 test('every picture in docs/assets is shown on a page', () => {
-  const pages = ['docs', 'overrides'].flatMap((folder) => walk(join(root, folder))).concat(join(root, 'mkdocs.yml'))
+  const pages = walk(join(root, 'docs')).concat(join(root, 'mkdocs.yml'))
     .filter((file) => /\.(md|css|js|html|yml)$/.test(file)).map((file) => readFileSync(file, 'utf8')).join('\n');
   const unused = walk(join(root, 'docs', 'assets')).filter((file) => /\.(svg|png)$/.test(file) && !pages.includes(basename(file)));
   assert.deepEqual(unused.map((file) => relative(root, file)), []);

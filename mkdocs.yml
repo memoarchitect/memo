@@ -9,7 +9,6 @@ theme:
   name: material
   favicon: assets/favicon.png
   logo: assets/memo-mark.png
-  custom_dir: overrides
   font:
     text: Nunito
     code: JetBrains Mono

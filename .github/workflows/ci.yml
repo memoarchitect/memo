@@ -30,7 +30,7 @@ jobs:
           fetch-depth: 0
       - id: diff
         run: |
-          docs_only='^(README\.md|packages/tools/README\.md|docs/|overrides/|mkdocs\.yml|sysml_highlight\.py|pyproject\.toml|pdm\.lock|\.github/workflows/docs\.yml)'
+          docs_only='^(README\.md|packages/tools/README\.md|docs/|scripts/add_visit_counter\.py|mkdocs\.yml|sysml_highlight\.py|pyproject\.toml|pdm\.lock|\.github/workflows/docs\.yml)'
           code=false
           git diff --name-only "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}" \
             | grep -Ev "$docs_only" | grep -q . && code=true

@@ -3,7 +3,7 @@ import { join, relative } from 'node:path';
 import { root, walk } from './sysml-source.mjs';
 
 // The documentation as one text, to see which pictures its pages show.
-const pages = ['docs', 'overrides'].flatMap((folder) => walk(join(root, folder)))
+const pages = walk(join(root, 'docs'))
   .filter((file) => /\.(md|css|js|html)$/.test(file))
   .map((file) => readFileSync(file, 'utf8')).join('\n');
 
