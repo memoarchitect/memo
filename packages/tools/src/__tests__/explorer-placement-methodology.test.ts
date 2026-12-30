@@ -12,6 +12,12 @@ describe.runIf(compilerConfigured && examplesPresent)('explorer placement of the
         const project = await compiledExample('temperature-alarm');
         const root = exampleDir('temperature-alarm');
         const packages = apiPackageMetadata(project.api, root);
+        // The packages of the ontology are listed as the ontology, and its extensions on their own.
+        const names = packages.map(pkg => pkg.name);
+        expect(names).toEqual(expect.arrayContaining(['@memoarchitect/ontology', '@memoarchitect/extension-clinical']));
+        expect(names).not.toContain('@memoarchitect/risk');
+        const layers = packages.find(pkg => pkg.name === '@memoarchitect/ontology')!.layers;
+        expect(new Set(layers.map(layer => layer.id)).size).toBe(layers.length);
         const placed = new Map<string, { domain: string; group?: string }>();
         for (const pkg of packages) for (const layer of pkg.layers) for (const kind of layer.kinds) placed.set(kind.name, { domain: layer.id, group: kind.group });
         expect(placed.get('ModelMethodBinding')).toEqual({ domain: 'methodology', group: 'methodology' });

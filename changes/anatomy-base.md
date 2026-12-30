@@ -2,15 +2,15 @@
 extension-anatomy: minor
 extension-anatomy-base: minor
 extension-anatomy-general: minor
-extension-anatomy-cardiovascular: patch
-extension-anatomy-nervous: patch
-extension-anatomy-musculoskeletal: patch
-extension-anatomy-endocrine: patch
-extension-anatomy-integumentary: patch
-extension-anatomy-digestive: patch
-extension-anatomy-urinary: patch
-extension-anatomy-reproductive: patch
-extension-anatomy-respiratory: patch
-extension-anatomy-body-regions: patch
+extension-anatomy-cardiovascular: minor
+extension-anatomy-nervous: minor
+extension-anatomy-musculoskeletal: minor
+extension-anatomy-endocrine: minor
+extension-anatomy-integumentary: minor
+extension-anatomy-digestive: minor
+extension-anatomy-urinary: minor
+extension-anatomy-reproductive: minor
+extension-anatomy-respiratory: minor
+extension-anatomy-body-regions: minor
 ---
-The anatomy packages depend on `extension-anatomy-base` and not on the whole ontology. `AnatomyEntity` and the anatomical relations moved there from `extension-anatomy-general`. The structures are the same.
+The anatomy packages depend on `extension-anatomy-base` and not on the whole ontology. `AnatomyEntity` and the anatomical relations moved there from `extension-anatomy-general`. The structures are the same. Every anatomy package has the version 1.3.0, because `memo upgrade` of MEMO Architect 1.2 and earlier expects them to have the version of the ontology.

@@ -9,6 +9,7 @@
 
 import { basename, join, resolve, sep } from 'node:path';
 import { readPackageManifest } from '../model/package-manifest.js';
+import { ontologyPackages } from '../model/installed-packages.js';
 import { discoverLibraryRoots } from '../model/native-project.js';
 import type {
     ExplorerPlacement, LayerPalette, OntologyKindInfo, OntologyLayerInfo, OntologyPackageInfo,
@@ -42,6 +43,8 @@ const CATALOG_CONSTRUCTS: Record<string, string> = {
     MetadataDefinition: 'metadata def',
 };
 
+const ONTOLOGY = '@memoarchitect/ontology';
+
 const within = (file: string, dir: string) => file === dir || file.startsWith(dir.endsWith(sep) ? dir : dir + sep);
 
 interface Declared {
@@ -74,23 +77,34 @@ export function apiPackageMetadata(
     filePackages?: ReadonlyMap<string, string>,
 ): OntologyPackageInfo[] {
     const fileOf = handoffFileOf(api, filePackages);
-    const roots = discoverLibraryRoots(resolve(projectRoot));
+    const roots = discoverLibraryRoots(resolve(projectRoot)).flatMap(root => {
+        const { path, manifest } = readPackageManifest(root.dir);
+        if (!path || isUnfilledTemplate(manifest.name)) return [];
+        return [{ root, manifest, sysmlDir: manifest.sysmlDir ? resolve(root.dir, manifest.sysmlDir) : join(root.dir, 'sysml') }];
+    });
+    // Each layer and discipline of the ontology is a package, and a person sees them as the one ontology they install.
+    // The extensions it brings in stay packages of their own.
+    const whole = roots.find(({ manifest }) => manifest.name === ONTOLOGY);
+    const brought = ontologyPackages();
+    const isPart = (name: string | undefined) => name !== undefined && brought.has(name) && !name.includes('/extension-');
+    const parts = whole ? roots.filter(({ manifest }) => isPart(manifest.name)) : [];
 
     const definitions = declaredDefinitions(api, fileOf, 'library');
     const usages = [...api.ofType('PartUsage')].filter(u => api.source(u['@id'])?.role === 'library');
 
     const result: OntologyPackageInfo[] = [];
-    for (const root of roots) {
-        const { path, manifest } = readPackageManifest(root.dir);
-        if (!path || isUnfilledTemplate(manifest.name)) continue;
-        const sysmlDir = manifest.sysmlDir ? resolve(root.dir, manifest.sysmlDir) : join(root.dir, 'sysml');
-        const mine = definitions.filter(d => within(d.file, sysmlDir));
-        const rootUsages = usages.filter(u => within(fileOf(u), sysmlDir));
+    for (const entry of roots) {
+        if (parts.includes(entry)) continue;
+        const { root, manifest, sysmlDir } = entry;
+        const members = entry === whole ? [entry, ...parts] : [entry];
+        const inside = (file: string) => members.some(member => within(file, member.sysmlDir));
+        const mine = definitions.filter(d => inside(d.file));
+        const rootUsages = usages.filter(u => inside(fileOf(u)));
         const rendering = readRendering(api, rootUsages);
-        // The ontology's own rendering places the methodology's definitions, which are a package beside it.
-        const layers = applyExplorerClassification(buildLayers(mine, sysmlDir),
-            isMethodologySource(`${sysmlDir}/`) ? readRendering(api, usages) : rendering);
-        const relationshipTypes = relationshipsOf(api, fileOf, sysmlDir);
+        // The ontology's own rendering places the definitions of MEMO's other packages, which stand beside it.
+        const layers = applyExplorerClassification(buildLayers(mine, members.map(member => member.sysmlDir)),
+            isMethodologySource(`${sysmlDir}/`) || isPart(manifest.name) ? readRendering(api, usages) : rendering);
+        const relationshipTypes = relationshipsOf(api, fileOf, inside);
         result.push({
             name: manifest.name ?? basename(root.dir),
             version: manifest.version ?? '0.0.0',
@@ -100,7 +114,7 @@ export function apiPackageMetadata(
             kindCount: layers.reduce((sum, layer) => sum + layer.kindCount, 0),
             relationshipCount: relationshipTypes.length,
             relationshipTypes,
-            selected: selectedRootDirs?.has(root.dir) ?? false,
+            selected: members.some(member => selectedRootDirs?.has(member.root.dir)),
             rootDir: root.dir,
             explorerPlacements: [...rendering.placements.values()],
             layerPalette: [...rendering.palette.values()],
@@ -146,7 +160,7 @@ export function apiLayers(
     filePackages?: ReadonlyMap<string, string>,
 ): OntologyLayerInfo[] {
     const fileOf = handoffFileOf(api, filePackages);
-    return buildLayers(declaredDefinitions(api, fileOf, role).filter(d => within(d.file, sysmlDir)), sysmlDir);
+    return buildLayers(declaredDefinitions(api, fileOf, role).filter(d => within(d.file, sysmlDir)), [sysmlDir]);
 }
 
 const typeNameOf = (api: ApiModel, usage: ApiElement): string | undefined => {
@@ -159,10 +173,11 @@ const typeNameOf = (api: ApiModel, usage: ApiElement): string | undefined => {
  * the layer id, and the next one the namespace sub-group (`architecture/<risk>/`,
  * `compliance/<iso14971>/`).
  */
-function buildLayers(definitions: readonly Declared[], sysmlDir: string): OntologyLayerInfo[] {
+function buildLayers(definitions: readonly Declared[], sysmlDirs: readonly string[]): OntologyLayerInfo[] {
     const byLayer = new Map<string, OntologyKindInfo[]>();
     const derivedBy = new Map<string, string[]>();
     for (const definition of definitions) {
+        const sysmlDir = sysmlDirs.find(dir => within(definition.file, dir))!;
         const segments = definition.file.slice(sysmlDir.length).split(sep).filter(Boolean);
         if (isMethodologySource(`${sysmlDir}/`)) segments.unshift('methodology');
         // A file directly under the source directory belongs to no layer directory.
@@ -209,9 +224,9 @@ function buildLayers(definitions: readonly Declared[], sysmlDir: string): Ontolo
 
 /** The `connection def`s of one package, with their first two typed ends. */
 function relationshipsOf(
-    api: ApiModel, fileOf: (element: ApiElement) => string, sysmlDir: string,
+    api: ApiModel, fileOf: (element: ApiElement) => string, inside: (file: string) => boolean,
 ): OntologyRelationshipInfo[] {
-    return apiRelationshipEntries(api, fileOf, namespace => within(fileOf(namespace), sysmlDir))
+    return apiRelationshipEntries(api, fileOf, namespace => inside(fileOf(namespace)))
         .filter(entry => entry.sysmlConstruct === 'connection def')
         .map(entry => {
             const typed = (entry.ends ?? []).map(end => end.type).filter((t): t is string => Boolean(t));
