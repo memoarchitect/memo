@@ -280,11 +280,10 @@ package memo_assurance_risk {
 
     // A risk control implemented by a UI element or by task design
     // (confirmation dialog, lockout, guarded control).
-    // The source is a `RiskControlMeasure`. CR-ONT-154 checks it.
     connection def ControlImplementedBy :> MemoRelationship {
         @MemoIdentity { :>> label = "Control implemented by"; }
         attribute :>> isTrace = true;
-        end riskControl : VerifiableElement :>> source;
+        end riskControl : RiskControlMeasure :>> source;
         end implementingElement :>> target;
     }
 }

@@ -344,14 +344,25 @@ package memo_viewpoints_rendering_diagrams {
         attribute :>> explorerGroup = "methodology";
     }
 
-    // A group name is only unique inside its layer: `core` is the controlled artifacts' evidence
-    // under artifacts/ and the method's own definitions (the model binding, a methodology, a rule
-    // policy) under methodology/. A source namespace written `layer/group` is that layer's group.
-    part explorerMethodologyCoreClassification : ExplorerClassification {
-        @MemoIdentity { :>> providedId = "EXPL-030"; :>> label = "methodologyCoreExplorerClassification"; }
-        attribute :>> sourceNamespace = "methodology/core";
+    part explorerMethodologyDefinitionsClassification : ExplorerClassification {
+        @MemoIdentity { :>> providedId = "EXPL-030"; :>> label = "methodologyDefinitionsExplorerClassification"; }
+        attribute :>> sourceNamespace = "methodology/definitions";
         attribute :>> explorerDomain = "methodology";
         attribute :>> explorerGroup = "methodology";
+    }
+
+    part explorerQualityGatesClassification : ExplorerClassification {
+        @MemoIdentity { :>> providedId = "EXPL-033"; :>> label = "qualityGatesExplorerClassification"; }
+        attribute :>> sourceNamespace = "quality_gates";
+        attribute :>> explorerDomain = "assurance";
+        attribute :>> explorerGroup = "evidence";
+    }
+
+    part explorerDescriptionClassification : ExplorerClassification {
+        @MemoIdentity { :>> providedId = "EXPL-034"; :>> label = "architectureDescriptionExplorerClassification"; }
+        attribute :>> sourceNamespace = "description";
+        attribute :>> explorerDomain = "architecture";
+        attribute :>> explorerGroup = "operational";
     }
 
     // ── Enumeration labels ───────────────────────────────────────

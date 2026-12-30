@@ -71,11 +71,10 @@ package memo_assurance_human_factors {
     // wrong — a mis-keyed connector, a moulded marking, a tube routed
     // backwards — not only on a control. Narrowing this to an interaction
     // base made those unmodellable.
-    // The source is a `UseError`. CR-ONT-153 checks it.
     connection def ErrorAtElement :> MemoRelationship {
         @MemoIdentity { :>> label = "Error at element"; }
         attribute :>> isTrace = true;
-        end useError : MemoPart :>> source;
+        end useError : UseError :>> source;
         end element : MemoPart :>> target;
     }
 }

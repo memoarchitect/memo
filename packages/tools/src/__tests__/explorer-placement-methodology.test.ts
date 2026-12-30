@@ -4,7 +4,7 @@ import { apiPackageMetadata } from '../stage2/package-metadata-from-api.js';
 import { compiledExample, compilerConfigured, exampleDir, examplesPresent } from '../testing/compile-source.js';
 
 // A new model's binding (`ModelMethodBinding`) is the method's, not evidence. The ontology declares it
-// in methodology/core, and `core` alone is also artifacts/core (evidence): a group name is only unique
+// in methodology/definitions, and `core` alone is also artifacts/core (evidence): a group name is only unique
 // inside its layer, so the classification is read `layer/group` first.
 
 describe.runIf(compilerConfigured && examplesPresent)('explorer placement of the method definitions', () => {
