@@ -81,7 +81,7 @@ export interface LibraryRoot {
 
 /** One SysML package the resolver found, and where it came from. */
 export interface ResolvedPackage {
-    /** Declared SysML package name, e.g. "memo_methodology_core". */
+    /** Declared SysML package name, e.g. "memo_methodology_definitions". */
     qualifiedName: string;
     /** Files declaring it. A package may be split across files. */
     files: string[];
@@ -407,7 +407,7 @@ export function discoverLibraryRoots(
     if (needs.has(`${SCOPE}core`)) {
         // The other way round, clinical 1.2 has none of the rules that the ontology passed on to it.
         for (const root of roots.values()) {
-            if (![`${SCOPE}extension-clinical`, `${SCOPE}extension-risk-analysis`].includes(root.packageName)) continue;
+            if (root.packageName !== `${SCOPE}extension-clinical`) continue;
             const built = declaredPackages(root.dir, { development: false });
             if (built && ![...built].some(name => parts.has(name))) onUnusable?.(ontology, root);
         }

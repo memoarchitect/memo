@@ -95,9 +95,7 @@ export async function loadMethodologyDescriptor(
     const errors = resolved.diagnostics.filter(d => d.severity !== 'warning').map(d => `${d.code}: ${d.message}`);
 
     const METHODOLOGY_TYPES = new Set([
-        'MethodologyLibrary', 'MethodologyDefinition', ...METHOD_BINDING_KINDS, 'RulePolicy',
-        'ElementUsageRule', 'RelationUsageRule', 'ModelingPattern', 'MethodologyWorkflowStep',
-        'QualityGate', 'DhfDocumentBinding', 'Archetype', 'ResolvedMethodology',
+        'MethodologyDefinition', ...METHOD_BINDING_KINDS, 'RulePolicy', 'ModelingStep', 'QualityGate',
     ]);
 
     const byRoot = new Map<string, MethodologyFolderInfo>();

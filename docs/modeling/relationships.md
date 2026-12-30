@@ -45,7 +45,7 @@ medical-device argument needs. The [layer and discipline pages](../ontology/inde
 
 The ontology includes more specialized links for cybersecurity, FMEA, fault
 trees, lifecycle change, interaction, and document views. These `connection def`s and deployment `allocation def`s specialize `MemoRelationship` and declare typed ends.
-Their definitions live in `src/core/relationships/` and the owning domain packages.
+Their definitions live in `src/foundation/core/relationships/` and the owning domain packages.
 
 Before you define a `connection def`, check whether SysML v2 already supplies the construct.
 `flow`, `bind`, `actor`, `succession` and nesting are native constructs.

@@ -21,4 +21,4 @@ It builds on no other package.
 
 ## License
 
-MIT. Parts of `src/core/elements` are under Apache 2.0.
+MIT. Parts of `src/foundation/core/elements` are under Apache 2.0.

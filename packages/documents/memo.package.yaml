@@ -10,4 +10,4 @@ tags:
 - memo
 - documents
 - medical-device
-sysmlDir: ../../src/documents
+sysmlDir: ../../src/foundation/documents

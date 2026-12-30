@@ -10,7 +10,7 @@ import { compilerConfigured, examplesPresent, withExample } from '../testing/com
 // frames. These pin the whole path: source → element → DTO.
 const SOURCE = `package t {
     private import memo_viewpoints_definitions::*;
-    private import memo_core_common::MemoIdentity;
+    private import memo_core_elements::MemoIdentity;
     viewpoint vpSoS : MemoViewpoint {
         @MemoIdentity { :>> label = "Therapy System of Systems"; }
         viewpoint vpPump : MemoViewpoint {

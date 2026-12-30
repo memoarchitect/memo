@@ -148,7 +148,7 @@ function extensionsOf(api: ApiModel, roots: readonly ApiElement[], fileOf: (elem
         const installed = /(?:^|\/)(?:extensions\/|@memoarchitect\/extension-|memoarchitect-memo-extension-)([^/]+?)(?:_\d[^/]*)?\//.exec(file)?.[1];
         if (installed) return installed.replaceAll('-', '_');
         if (!api.name(pkg['@id'])?.startsWith('memo_')) return undefined;
-        const [, anatomy, other] = /(?:^|\/)src\/(?:anatomy\/(\w+)|(?:deprecated\/)?(clinical|risk_analysis))\//.exec(file) ?? [];
+        const [, anatomy, other] = /(?:^|\/)src\/(?:anatomy\/(\w+)|(clinical))\//.exec(file) ?? [];
         return anatomy ? (anatomy === 'all' ? 'anatomy' : `anatomy_${anatomy}`) : other;
     };
     const labels = new Map<string, string>();

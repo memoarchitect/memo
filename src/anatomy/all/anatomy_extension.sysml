@@ -7,6 +7,4 @@ package memo_extension_anatomy {
     @memo_core_elements::MemoIdentity { :>> label = "Anatomy"; }
 
     public import memo_extension_anatomy_vocabulary::*;
-    public import memo_extension_anatomy_selector::*;
-    public import memo_extension_anatomy_presets::*;
 }

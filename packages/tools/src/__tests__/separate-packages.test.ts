@@ -327,7 +327,7 @@ describe('memo migrate-packages on a project of MEMO 1.2', () => {
 
 describe('the methodology\'s files, wherever it is installed', () => {
     it.each(['methodologies/default', 'node_modules/@memoarchitect/methodology-default', '.sysand/lib/memoarchitect-memo-methodology-default_1.2.0'])('are one layer in %s', folder => {
-        const file = `/work/${folder}/src/core/memo_core.sysml`;
+        const file = `/work/${folder}/src/foundation/core/memo_core.sysml`;
         expect(resolveLayerFromPath(file)).toBe('methodology');
         expect(resolveNamespaceFromPath(file)).toEqual(['methodology', 'core']);
     });
@@ -336,7 +336,7 @@ describe('the methodology\'s files, wherever it is installed', () => {
         expect(resolveLayerFromPath(file)).toBe('methodology');
         expect(resolveNamespaceFromPath(file)).toEqual(['methodology', 'core']);
     });
-    it('and the ontology\'s own core is not', () => expect(resolveLayerFromPath('/work/memo/src/core/common/memo_common.sysml')).toBe('core'));
+    it('and the ontology\'s own core is not', () => expect(resolveLayerFromPath('/work/memo/src/foundation/core/common/memo_common.sysml')).toBe('core'));
 });
 
 // `src/` groups the files by package from 1.3, and a kind keeps the layer and the namespace it had.
@@ -347,9 +347,9 @@ describe('a file of the ontology, in the folder of its package', () => {
         ['src/architecture/common/decisions/memo_decisions.sysml', 'decisions', ['architecture', 'decisions']],
         ['src/architecture/realization/middleware/ros/memo_ros.sysml', 'unknown', ['middleware', 'ros']],
         ['src/assurance/risk/memo_risk.sysml', 'safety_risk', ['assurance', 'safety_risk']],
-        ['src/assurance/common/compatibility/memo_arch_risk.sysml', 'safety_risk', ['assurance', 'safety_risk']],
-        ['src/core/elements/memo_elements.sysml', 'core', ['core', 'common']],
-        ['src/standards/clauses/iso_14971.sysml', 'artifacts', ['artifacts', 'standards']],
+        ['src/assurance/traceability/compatibility/memo_arch_risk.sysml', 'safety_risk', ['assurance', 'safety_risk']],
+        ['src/foundation/core/elements/memo_elements.sysml', 'core', ['core', 'common']],
+        ['src/foundation/standards/clauses/iso_14971.sysml', 'artifacts', ['artifacts', 'standards']],
         ['src/clinical/procedures/memo_clinical_procedures.sysml', 'unknown', ['procedures']],
         ['src/anatomy/digestive/fma/memo_extension_anatomy_digestive.sysml', 'unknown', ['fma']],
     ])('%s', (file, layer, namespace) => {

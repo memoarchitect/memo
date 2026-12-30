@@ -1017,8 +1017,8 @@ function renderEntrypoint(prefix: string, root: string, packages: string[]): str
         '    private import memo_core_enumerations::*;',
         // The binding's display label rides on @MemoIdentity, so the carrier
         // has to be in scope.
-        '    private import memo_core_common::MemoIdentity;',
-        '    private import memo_methodology_core::*;',
+        '    private import memo_core_elements::MemoIdentity;',
+        '    private import memo_methodology_definitions::*;',
         '    private import memo_methodology_profiles::*;',
         '',
         '    // The project\'s own content, imported so the catalog is one reachable',

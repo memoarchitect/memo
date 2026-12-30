@@ -93,7 +93,7 @@ describe.runIf(compilerConfigured && examplesPresent)('a methodology selected by
             private import memo_methodology::*;
             public import memo_architecture_operational::*;
             public import memo_architecture_logical::*;
-            public import memo_assurance_safety_risk::*;
+            public import memo_assurance_risk::*;
             public import memo_rules_closure::*;
 
             part seededExplicitDef : MethodologyDefinition {
@@ -125,7 +125,7 @@ describe.runIf(compilerConfigured && examplesPresent)('a methodology selected by
             for (const selected of [
                 'memo_architecture_operational_context_actors',
                 'memo_architecture_logical_structure',
-                'memo_assurance_safety_risk',
+                'memo_assurance_risk',
                 'memo_rules_closure',
             ]) expect(isPackageInScope(scope, selected), selected).toBe(true);
             for (const excluded of [

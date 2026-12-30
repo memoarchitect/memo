@@ -13,7 +13,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const FEATURES = `package robot_cell_family_features {
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_architecture_variability::*;
 
     part featEuMarket : ProductFeature { @MemoIdentity { :>> providedId = "RCF-FT-001"; :>> label = "EU Market"; } }
@@ -26,7 +26,7 @@ export const FEATURES = `package robot_cell_family_features {
 `;
 
 export const OUTPUT_OPTIONS = `package robot_cell_family_manipulation_options {
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_dimensions::*;
     private import memo_architecture_logical_structure::*;
     private import memo_architecture_variability::*;
@@ -51,7 +51,7 @@ export const OUTPUT_OPTIONS = `package robot_cell_family_manipulation_options {
 `;
 
 export const RELEASES = `package robot_cell_family_releases {
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_dimensions::*;
     private import memo_artifacts_configuration_management::*;
     private import memo_architecture_variability::*;
@@ -80,7 +80,7 @@ export const RELEASES = `package robot_cell_family_releases {
 `;
 
 export const DECISIONS = `package robot_cell_family_decisions {
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_architecture_decisions::*;
     private import robot_cell_family_manipulation_options::*;
 

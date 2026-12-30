@@ -5,10 +5,10 @@ The repository holds several packages. Each one is a SysML library of its own, a
 | Package on npm | Package on Sysand | Source | Depends on |
 | --- | --- | --- | --- |
 | `@memoarchitect/ontology` | `memoarchitect/memo-ontology` | `src/ontology/` | The 18 packages it brings in |
-| `@memoarchitect/core` | `memoarchitect/memo-core` | `src/core/` | Nothing |
-| `@memoarchitect/diagrams` | `memoarchitect/memo-diagrams` | `src/diagrams/` | core |
-| `@memoarchitect/documents` | `memoarchitect/memo-documents` | `src/documents/` | core |
-| `@memoarchitect/standards` | `memoarchitect/memo-standards` | `src/standards/` | documents |
+| `@memoarchitect/core` | `memoarchitect/memo-core` | `src/foundation/core/` | Nothing |
+| `@memoarchitect/diagrams` | `memoarchitect/memo-diagrams` | `src/foundation/diagrams/` | core |
+| `@memoarchitect/documents` | `memoarchitect/memo-documents` | `src/foundation/documents/` | core |
+| `@memoarchitect/standards` | `memoarchitect/memo-standards` | `src/foundation/standards/` | documents |
 | `@memoarchitect/operational` | `memoarchitect/memo-operational` | `src/architecture/operational/` | diagrams, documents, standards |
 | `@memoarchitect/functional` | `memoarchitect/memo-functional` | `src/architecture/functional/` | operational |
 | `@memoarchitect/logical` | `memoarchitect/memo-logical` | `src/architecture/logical/` | functional |
@@ -20,7 +20,7 @@ The repository holds several packages. Each one is a SysML library of its own, a
 | `@memoarchitect/cybersecurity` | `memoarchitect/memo-cybersecurity` | `src/assurance/cybersecurity/` | implementation, requirements, risk, verification |
 | `@memoarchitect/human-factors` | `memoarchitect/memo-human-factors` | `src/assurance/human_factors/` | operational |
 | `@memoarchitect/verification` | `memoarchitect/memo-verification` | `src/assurance/verification/` | functional, requirements |
-| `@memoarchitect/assurance` | `memoarchitect/memo-assurance` | `src/assurance/common/` | architecture, cybersecurity, human-factors |
+| `@memoarchitect/assurance` | `memoarchitect/memo-assurance` | `src/assurance/traceability/` | architecture, cybersecurity, human-factors |
 | `@memoarchitect/extension-anatomy-base` | `memoarchitect/memo-extension-anatomy-base` | `src/anatomy/base/` | core |
 | `@memoarchitect/methodology-default` | `memoarchitect/memo-methodology-default` | `src/methodology/` | Ontology |
 | `@memoarchitect/extension-anatomy-general` | `memoarchitect/memo-extension-anatomy-general` | `src/anatomy/general/` | Anatomy: base |

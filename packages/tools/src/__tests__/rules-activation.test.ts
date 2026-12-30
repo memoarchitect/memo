@@ -22,7 +22,7 @@ const cli = resolve(__dirname, '../../lib/bin/memo.js');
 const OWN_RULE = `package org_rules {
     private import memo_core_consistency_rules::*;
     private import memo_core_enumerations::*;
-    private import memo_core_common::MemoIdentity;
+    private import memo_core_elements::MemoIdentity;
     constraint def NeedsTwoControls :> MemoConsistencyRule {
         @MemoIdentity { :>> providedId = "ORG-002"; }
         attribute tailoring = RuleTailoringKind::methodology;

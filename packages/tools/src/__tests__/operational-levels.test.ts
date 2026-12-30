@@ -18,8 +18,8 @@ const RULES = ['CR-ONT-075', 'CR-ONT-093', 'CR-ONT-094', 'CR-ONT-095', 'CR-ONT-0
 const IMPORTS = `
     private import ScalarValues::*;
     private import ModelingMetadata::*;
-    private import memo_core_common::*;
-    private import memo_core_common::MemoIdentity;
+    private import memo_core_elements::*;
+    private import memo_core_elements::MemoIdentity;
     private import memo_core_enumerations::*;
     private import memo_core_stdlib_quantities::*;
     private import memo_core_stdlib_money::*;

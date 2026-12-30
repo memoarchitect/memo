@@ -8,7 +8,7 @@ import { compilerConfigured, examplesPresent, withExample } from '../testing/com
 // reaches the DTO with its label and order, never read from a viewpoint's own name.
 const SOURCE = `package t {
     private import memo_viewpoints_definitions::*;
-    private import memo_core_common::MemoIdentity;
+    private import memo_core_elements::MemoIdentity;
     part globalCategory : MemoViewpointCategory {
         @MemoIdentity { :>> label = "Global viewpoints"; }
         attribute :>> idPrefix = "VPG"; attribute :>> order = 1;

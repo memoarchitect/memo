@@ -113,7 +113,7 @@ test('compiled and generated output is ignored', () => {
       cwd: root,
     }), `${generatedPath} must be ignored`);
   }
-  assert.throws(() => execFileSync('git', ['check-ignore', '--no-index', '-q', 'src/core/rules/coverage/coverage_rules.sysml'], {
+  assert.throws(() => execFileSync('git', ['check-ignore', '--no-index', '-q', 'src/foundation/core/rules/coverage/coverage_rules.sysml'], {
     cwd: root,
   }), 'the ontology coverage namespace must not be ignored');
 });
@@ -315,8 +315,8 @@ test('logical hierarchy declares recursive system containment explicitly', () =>
 
 test('source paths and backing package names remain aligned', () => {
   const expectations = {
-    'src/core/dimensions/dimensions.sysml': 'memo_core_dimensions',
-    'src/core/terminology/terminology.sysml': 'memo_core_terminology',
+    'src/foundation/core/dimensions/dimensions.sysml': 'memo_core_dimensions',
+    'src/foundation/core/terminology/terminology.sysml': 'memo_core_terminology',
     'src/architecture/operational/context/actors/memo_actors.sysml': 'memo_architecture_operational_context_actors',
     'src/architecture/operational/context/stakeholders/memo_stakeholders.sysml': 'memo_architecture_operational_context_stakeholders',
     'src/architecture/operational/context/use_context/memo_use_context.sysml': 'memo_architecture_operational_context_use_context',
@@ -331,7 +331,7 @@ test('source paths and backing package names remain aligned', () => {
     'src/architecture/realization/deployment/memo_deployment.sysml': 'memo_architecture_realization_deployment',
     'src/viewpoints/catalog/memo_viewpoint_catalog_logical.sysml': 'memo_viewpoints_catalog_logical',
     'src/rules/ontology/ontology_invariants_risk.sysml': 'memo_rules_ontology_risk',
-    'src/core/enumerations/memo_enumerations_core.sysml': 'memo_core_enumerations_core',
+    'src/foundation/core/enumerations/memo_enumerations_core.sysml': 'memo_core_enumerations_core',
   };
   for (const [file, pkg] of Object.entries(expectations)) {
     const source = readOntology(...file.split('/').slice(1));

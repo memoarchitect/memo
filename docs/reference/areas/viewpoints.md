@@ -1,6 +1,6 @@
 # Viewpoints
 
-**Source:** `src/diagrams/`, and `viewpoints/` in each layer and discipline  
+**Source:** `src/foundation/diagrams/`, and `viewpoints/` in each layer and discipline  
 **Namespace:** `memo::viewpoints`
 
 [Source layout](../index.md#source-layout)

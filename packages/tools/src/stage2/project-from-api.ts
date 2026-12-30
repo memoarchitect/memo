@@ -92,7 +92,7 @@ export function apiPackageIndex(
  * The package an import reads from: the namespace of `import P::*` (or
  * `P::**`), the owner of `import P::X`.
  */
-function importedPackage(api: ApiModel, relationship: ApiElement): string | undefined {
+export function importedPackage(api: ApiModel, relationship: ApiElement): string | undefined {
     if (relationship['@type'] === 'NamespaceImport') {
         const namespace = refs(relationship.importedNamespace)[0];
         return namespace ? api.qualifiedName(namespace) : undefined;

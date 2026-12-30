@@ -422,7 +422,7 @@ nav:
                   - "memo_middleware_ros": sysml-api/middleware/ros/memo_middleware_ros.md
               - "Extensions — Clinical":
                   - "memo_extension_clinical": sysml-api/extensions/clinical/src/clinical_extension.md
-                  - "memo_core_relationships_workspace_membership_clinical": sysml-api/extensions/clinical/src/core/relationships/memo_workspace_membership_clinical.md
+                  - "memo_core_relationships_workspace_membership_clinical": sysml-api/extensions/clinical/src/foundation/core/relationships/memo_workspace_membership_clinical.md
                   - "memo_extension_clinical_instruments": sysml-api/extensions/clinical/src/instruments/memo_clinical_instruments.md
                   - "memo_extension_clinical_procedures": sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md
               - "Extensions — Anatomy":

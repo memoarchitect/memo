@@ -58,7 +58,7 @@ export function createFamilyRepo(extraFiles: Record<string, string> = {}): Famil
     // The manipulator's grasp function has a requirement it satisfies and a test that verifies it, so a
     // change to the function reaches both (impact, T11).
     writeFileSync(join(root, 'model/catalog/systems/manipulation/trace.sysml'), `package robot_cell_family_manipulation_trace {
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_enumerations::*;
     private import memo_assurance_requirements::*;
     private import memo_assurance_verification_validation::*;
@@ -133,7 +133,7 @@ export function createFamilyRepo(extraFiles: Record<string, string> = {}): Famil
     writeFileSync(join(root, 'model/catalog/sos/release_records.sysml'), withMerge.replace(/\}\s*$/, `${sideRecord}\n${mergeRecord}\n}\n`));
     // Two releases of one system that differ by the variant they build, and the two approvals that cover them.
     writeFileSync(join(root, 'model/catalog/sos/devices.sysml'), `package robot_cell_family_devices {
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_dimensions::*;
     private import memo_core_enumerations::*;
     private import memo_artifacts_configuration_management::*;

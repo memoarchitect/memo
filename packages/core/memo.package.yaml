@@ -10,4 +10,4 @@ tags:
 - memo
 - core
 - medical-device
-sysmlDir: ../../src/core
+sysmlDir: ../../src/foundation/core

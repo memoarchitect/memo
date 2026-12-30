@@ -29,11 +29,11 @@ A package keeps everything about its subject together: its elements, and in fold
 
 | Namespace | Source | Responsibility | Reference |
 | --- | --- | --- | --- |
-| `memo::core` | `src/core/`, and `enumerations/` and `relationships/` in a package | Shared base types, relationships, dimensions, enumerations, semantics, and terminology | [Core](areas/core.md) |
+| `memo::core` | `src/foundation/core/`, and `enumerations/` and `relationships/` in a package | Shared base types, relationships, dimensions, enumerations, semantics, and terminology | [Core](areas/core.md) |
 | `memo::architecture` | `src/architecture/` | Operational, functional, logical, implementation, and realization descriptions of the system | [Architecture](areas/architecture.md) |
 | `memo::assurance` | `src/assurance/` | Requirements, safety and risk, cybersecurity, human factors, and verification and validation | [Assurance](areas/assurance.md) |
-| `memo::artifacts` | `src/documents/`, `src/standards/`, and `configuration_management/` or `documents/` in a package | Controlled artifacts, ADRs, configuration-management records, and risk-management documents | [Artifacts](areas/artifacts.md) |
-| `memo::viewpoints` | `src/diagrams/`, and `viewpoints/` in a package | Viewpoint contracts and views over existing model content | [Viewpoints](areas/viewpoints.md) |
+| `memo::artifacts` | `src/foundation/documents/`, `src/foundation/standards/`, and `configuration_management/` or `documents/` in a package | Controlled artifacts, ADRs, configuration-management records, and risk-management documents | [Artifacts](areas/artifacts.md) |
+| `memo::viewpoints` | `src/foundation/diagrams/`, and `viewpoints/` in a package | Viewpoint contracts and views over existing model content | [Viewpoints](areas/viewpoints.md) |
 | `memo::rules` | `rules/` in a package | Constraint packages selected by a methodology | [Rules](areas/rules.md) |
 | `memo_methodology` | `src/methodology/` | Definitions that select and govern ontology use on a project. Not part of `memo::` | [Methodology](areas/methodology.md) |
 

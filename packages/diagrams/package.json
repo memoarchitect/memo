@@ -27,7 +27,7 @@
     "README.md",
     "LICENSES/MIT.txt",
     "memo.package.yaml",
-    "src/diagrams/"
+    "src/foundation/diagrams/"
   ],
   "dependencies": {
     "@memoarchitect/core": "workspace:^"

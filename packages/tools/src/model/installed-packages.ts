@@ -31,8 +31,6 @@ const SYSAND_PUBLISHER = 'memoarchitect';
 export const MEMO_PACKAGES: readonly { name: string; prefix: string }[] = [
     { name: `${SCOPE}methodology-default`, prefix: 'memo_methodology' },
     { name: `${SCOPE}extension-anatomy-base`, prefix: 'memo_extension_anatomy_vocabulary' },
-    { name: `${SCOPE}extension-anatomy-base`, prefix: 'memo_extension_anatomy_presets' },
-    { name: `${SCOPE}extension-anatomy-base`, prefix: 'memo_extension_anatomy_selector' },
     { name: `${SCOPE}extension-anatomy-body-regions`, prefix: 'memo_extension_anatomy_body_regions' },
     { name: `${SCOPE}extension-anatomy-cardiovascular`, prefix: 'memo_extension_anatomy_cardiovascular' },
     { name: `${SCOPE}extension-anatomy-digestive`, prefix: 'memo_extension_anatomy_digestive' },
@@ -46,7 +44,6 @@ export const MEMO_PACKAGES: readonly { name: string; prefix: string }[] = [
     { name: `${SCOPE}extension-anatomy-urinary`, prefix: 'memo_extension_anatomy_urinary' },
     { name: `${SCOPE}extension-anatomy`, prefix: 'memo_extension_anatomy' },
     { name: `${SCOPE}extension-clinical`, prefix: 'memo_extension_clinical' },
-    { name: `${SCOPE}extension-risk-analysis`, prefix: 'memo_extension_risk_analysis' },
 ];
 
 /** The MEMO npm name of a Sysand package, and any other publisher's as `publisher/name`. */

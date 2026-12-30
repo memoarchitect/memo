@@ -35,7 +35,7 @@ const innerPathOf = (relPath: string): string | undefined => {
     const path = /^src\/(?!(?:methodology|clinical|anatomy|deprecated)\/)(.+)$/.exec(relPath)?.[1];
     return path && subjectPath(path);
 };
-const STDLIB_WRAPPER_DIR = resolve(CONTENT_ROOT, 'src/core/stdlib');
+const STDLIB_WRAPPER_DIR = resolve(CONTENT_ROOT, 'src/foundation/core/stdlib');
 
 const STANDARD_LIBRARY_PACKAGES = [
     'ScalarValues', 'BaseFunctions', 'Collections',
@@ -312,7 +312,7 @@ describe('DD-4: Syside compatibility — structural invariants', () => {
 
 describe('DD-5: sysand publish dry-run — publishable packages', () => {
     const PACKAGE_MAP: { name: string; level: string; dirs: string[] }[] = [
-        { name: '@memoarchitect/core', level: 'L0', dirs: ['src/core'] },
+        { name: '@memoarchitect/core', level: 'L0', dirs: ['src/foundation/core'] },
         { name: '@memoarchitect/ontology', level: 'L1', dirs: ['src/ontology'] },
         { name: '@memoarchitect/risk', level: 'L1', dirs: ['src/assurance/risk'] },
         { name: '@memoarchitect/methodology-default', level: 'L2', dirs: ['src/methodology'] },

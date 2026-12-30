@@ -32,7 +32,7 @@
     "README.md",
     "LICENSES/MIT.txt",
     "memo.package.yaml",
-    "src/standards/",
+    "src/foundation/standards/",
     "templates/"
   ],
   "dependencies": {
