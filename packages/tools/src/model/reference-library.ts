@@ -28,8 +28,7 @@
 import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
-import { codeOf } from './sysml-code.js';
-import { findSysmlFiles } from './sysml-files.js';
+import { codeOf, findSysmlFiles } from './sysml-files.js';
 
 const MARK = '// memo:reference-library';
 

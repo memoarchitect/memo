@@ -191,6 +191,17 @@ describe('memo migrate-packages', () => {
         expect(existsSync(join(root, 'memo_packages'))).toBe(false);
         rmSync(base, { recursive: true, force: true });
 
+        // A model that names organs gets the body systems they are in. A word in a comment is no use of one.
+        const organs = project({ ...files, 'model/patient.sysml': 'package patient {\n    private import device_anatomy_fma::*;\n    // Head and hand.\n    part target : Heart;\n    part other : device_anatomy_fma::Stomach;\n}\n' });
+        applyPackageMigration(planPackageMigration(organs, at('1.2.0')));
+        const model = readFileSync(join(organs, 'model/patient.sysml'), 'utf8');
+        expect(model).toContain('    private import memo_extension_anatomy_cardiovascular::*;\n    private import memo_extension_anatomy_digestive::*;\n    // Head');
+        expect(model).toContain('part other : memo_extension_anatomy_digestive::Stomach;');
+        expect(readFileSync(join(organs, ENTRY), 'utf8')).toContain('public import memo_extension_anatomy_cardiovascular::*;\n    public import memo_extension_anatomy_digestive::*;');
+        const listed = Object.keys(JSON.parse(readFileSync(join(organs, 'package.json'), 'utf8')).dependencies).filter(name => name.includes('anatomy'));
+        expect(listed).toEqual(['@memoarchitect/extension-anatomy-cardiovascular', '@memoarchitect/extension-anatomy-digestive']);
+        rmSync(base, { recursive: true, force: true });
+
         // One file somebody wrote, and the whole folder stays, imported as before.
         const edited = project({ ...files, 'memo_packages/device-anatomy-fma/own.sysml': 'package own { }\n' });
         const plan = planPackageMigration(edited, at('1.2.0'));

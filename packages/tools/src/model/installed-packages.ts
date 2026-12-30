@@ -170,10 +170,13 @@ export function withDependencies(dir: string): string[] {
     return [...found];
 }
 
+/** Found once: an installation does not change while it runs. */
+let bundled: string[] | undefined;
+
 /** The MEMO packages this installation of MEMO Tools carries, used for a project that installed none itself. */
 export function bundledPackageFolders(): string[] {
     const require = createRequire(import.meta.url);
-    return [...new Set([`${SCOPE}ontology`, ...MEMO_PACKAGES.map(({ name }) => name)].flatMap(name => {
+    return bundled ??= [...new Set([`${SCOPE}ontology`, ...MEMO_PACKAGES.map(({ name }) => name)].flatMap(name => {
         try { return withDependencies(dirname(realpathSync(require.resolve(`${name}/package.json`)))); } catch { return []; }
     }))];
 }

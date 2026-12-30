@@ -6,15 +6,15 @@
 //
 //   - a file that imports `memo::*` and uses a name of the methodology's imports
 //     `memo_methodology::*` beside it; `memo::methodology::x` is `memo_methodology::x`;
-//   - an import of generated anatomy is an import of `memo_extension_anatomy_fma`,
-//     and the generated folder, which nothing imports then, is deleted.
+//   - an import of generated anatomy is an import of the body systems the project
+//     uses, or of `memo_extension_anatomy_fma` when they are not installed, and the generated folder, which nothing imports then, is deleted.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import type { LibraryRoot } from '../model/native-project.js';
-import { findSysmlFiles } from '../model/sysml-files.js';
-import { codeOf, type Migration, type MigrationProject } from './migration.js';
+import { codeOf, findSysmlFiles } from '../model/sysml-files.js';
+import { type Migration, type MigrationProject } from './migration.js';
 
 const METHODOLOGY = '@memoarchitect/methodology-default';
 const ANATOMY_FACADE = 'memo_extension_anatomy_fma';
@@ -64,6 +64,17 @@ function change({ projectRoot, libraryRoots, texts, edit, remove }: MigrationPro
     };
     const anyMissing = [...texts.values()].some(missing);
     const anatomy = generatedAnatomy(projectRoot);
+    /** The body system that declares a name, as the package to import: `Heart` → `memo_extension_anatomy_cardiovascular`. */
+    const systems = new Map<string, string>();
+    if (anatomy.size > 0) {
+        for (const root of libraryRoots.filter(({ packageName }) => packageName.startsWith('@memoarchitect/extension-anatomy-') && !packageName.endsWith('-base'))) {
+            const system = `memo_${root.packageName.slice('@memoarchitect/'.length).replaceAll('-', '_')}`;
+            for (const name of declaredNames(root).keys()) systems.set(name, system);
+        }
+    }
+    const systemsOf = (used: Iterable<string>): string[] =>
+        [...new Set([...used].flatMap(text => [...codeOf(text).matchAll(/[A-Za-z_]\w*/g)].flatMap(([word]) => systems.get(word) ?? [])))].sort();
+    const allSystems = anatomy.size > 0 ? systemsOf(texts.values()) : [];
 
     for (const [file, before] of texts) {
         let text = before;
@@ -80,8 +91,16 @@ function change({ projectRoot, libraryRoots, texts, edit, remove }: MigrationPro
         });
         for (const name of anatomy.keys()) {
             if (!new RegExp(`\\b${name}\\b`).test(text)) continue;
+            // What a file passes on can be used anywhere in the project; a private import is for the file alone.
+            const own = systemsOf([text]);
+            text = text.replace(new RegExp(`^([ \\t]*)((?:public |private )?)import ${name}::\\*(?:\\*)?;`, 'gm'), (line, indent: string, visibility: string) => {
+                const used = visibility === 'private ' && own.length > 0 ? own : allSystems;
+                return used.length > 0 ? used.map(system => `${indent}${visibility}import ${system}::*;`).join('\n') : line;
+            });
+            text = text.replace(new RegExp(`\\b${name}::(\\w+)`, 'g'), (whole, member: string) => systems.has(member) ? `${systems.get(member)}::${member}` : whole);
             text = text.replace(new RegExp(`\\b${name}\\b`, 'g'), ANATOMY_FACADE);
-            what.push(`uses the anatomy package (\`${ANATOMY_FACADE}\`) in place of the generated \`${name}\``);
+            const used = [...new Set(text.match(/\bmemo_extension_anatomy\w*/g))].map(system => `\`${system}\``).join(', ');
+            what.push(`uses the anatomy ${used} in place of the generated \`${name}\``);
         }
         if (text !== before) edit(file, text, what);
     }

@@ -20,7 +20,3 @@ export interface Migration {
     /** Finds what to change by what is in the project, so it does nothing in a project that has the change. */
     change(project: MigrationProject): void;
 }
-
-/** SysML text without its comments and strings, for finding the names it uses. */
-export const codeOf = (text: string): string => text.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*|"(?:[^"\\]|\\.)*"/g, ' ');
-

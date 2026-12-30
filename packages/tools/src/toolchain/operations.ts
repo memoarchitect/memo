@@ -120,7 +120,9 @@ export async function compileModelWithSelected(
             ...result,
             diagnostics: [{
                 domain: 'sysml', provider: effective.lowering, severity: 'error', code: 'packages-separated',
-                message: `This project was made with an older MEMO and needs the changes of MEMO ${plan.versions.join(' and ')}. `
+                message: (plan.versions.length > 0
+                    ? `This project was made with an older MEMO and needs the changes of MEMO ${plan.versions.join(' and ')}. `
+                    : 'This project does not list every MEMO package it uses. ')
                     + 'Run `memo upgrade`, or `memo migrate` without MEMO Architect. Either makes the changes and lists each one.',
             }, ...result.diagnostics],
         };

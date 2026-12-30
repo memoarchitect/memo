@@ -16,7 +16,7 @@ import { existsSync, readFileSync, readdirSync, rmSync, rmdirSync, statSync, wri
 import { basename, join, relative } from 'node:path';
 import { MEMO_PACKAGES, declaredPackages, memoPackageOf, ontologyPackages, sysandResourceOf } from './installed-packages.js';
 import { MIGRATIONS } from '../migrations/index.js';
-import { codeOf } from '../migrations/migration.js';
+import { codeOf } from './sysml-files.js';
 import { discoverProjectSources } from './native-project.js';
 import { readPackageManifest } from './package-manifest.js';
 
