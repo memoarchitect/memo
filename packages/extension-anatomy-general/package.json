@@ -1,6 +1,6 @@
 {
   "name": "@memoarchitect/extension-anatomy-general",
-  "version": "1.2.2",
+  "version": "2.0.0",
   "description": "Human anatomy as SysML v2 types, from the Foundational Model of Anatomy (FMA): the types every anatomy package is built on: organ, tissue, cell and cell parts, points, lines and planes and embryonic structures",
   "homepage": "https://memoarchitect.com/memo/",
   "keywords": [

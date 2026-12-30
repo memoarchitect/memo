@@ -1,6 +1,6 @@
 {
   "name": "@memoarchitect/diagrams",
-  "version": "1.2.2",
+  "version": "2.0.0",
   "description": "Diagram types of the MEMO ontology: viewpoints, view definitions, layout, matrices and the appearance of elements in a diagram",
   "homepage": "https://memoarchitect.com/memo/",
   "keywords": [

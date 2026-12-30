@@ -1,6 +1,6 @@
 {
   "name": "@memoarchitect/extension-anatomy-base",
-  "version": "1.2.2",
+  "version": "2.0.0",
   "description": "The root of all MEMO anatomy as a SysML v2 type: AnatomyEntity, with one feature for each kind of anatomical relation, from the Foundational Model of Anatomy (FMA)",
   "homepage": "https://memoarchitect.com/memo/",
   "keywords": [

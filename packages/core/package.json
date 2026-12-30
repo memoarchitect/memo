@@ -1,6 +1,6 @@
 {
   "name": "@memoarchitect/core",
-  "version": "1.2.2",
+  "version": "2.0.0",
   "description": "Basic elements every MEMO package builds on: identity, relationships, consistency rules, terms, units and quantities",
   "homepage": "https://memoarchitect.com/memo/",
   "keywords": [

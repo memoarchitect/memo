@@ -34,7 +34,7 @@ package memo_methodology_profiles {
 
     part mdDefaultDefinition : MethodologyDefinition {
         @MemoIdentity { :>> providedId = "METH-MD-DEFAULT"; :>> label = "MedicalDeviceDefault"; }
-        attribute :>> version = "1.2.2";
+        attribute :>> version = "2.0.0";
         attribute :>> domain = "medical device modeling";
         doc /* MEMO default medical-device methodology. Selects every layer, discipline, standard, artifact kind, and viewpoint the resolved ontology and extension packages provide. */
         attribute :>> scopeMode = ScopeModeKind::allAvailable;

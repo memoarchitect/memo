@@ -1,6 +1,6 @@
 {
   "name": "@memoarchitect/standards",
-  "version": "1.2.2",
+  "version": "2.0.0",
   "description": "The standards MEMO models are checked against, with their clauses: ISO 14971, IEC 62304, IEC 62366-1, ISO 13485, FDA cybersecurity and others",
   "homepage": "https://memoarchitect.com/memo/",
   "keywords": [

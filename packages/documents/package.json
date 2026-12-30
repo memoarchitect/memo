@@ -1,6 +1,6 @@
 {
   "name": "@memoarchitect/documents",
-  "version": "1.2.2",
+  "version": "2.0.0",
   "description": "Document basics of the MEMO ontology: controlled artifacts, document sections, glossary and tracing to the clauses of a standard",
   "homepage": "https://memoarchitect.com/memo/",
   "keywords": [

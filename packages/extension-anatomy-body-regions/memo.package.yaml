@@ -7,7 +7,7 @@
 # (`type`, `extends`, `usage`, `ontologies`, `methodology`, `modules`) were
 # removed at the native semantic flip and are now rejected if present.
 name: '@memoarchitect/extension-anatomy-body-regions'
-version: 1.2.2
+version: 2.0.0
 description: "Human anatomy as SysML v2 types, from the Foundational Model of Anatomy (FMA): the head, neck, trunk and limbs as regions, the ears, the body cavities and the compartments"
 license: MIT AND CC-BY-4.0
 tags:

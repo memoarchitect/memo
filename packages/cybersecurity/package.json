@@ -1,6 +1,6 @@
 {
   "name": "@memoarchitect/cybersecurity",
-  "version": "1.2.2",
+  "version": "2.0.0",
   "description": "Cybersecurity for MEMO models: assets, threats, attack paths, controls and vulnerabilities (FDA guidance, AAMI TIR57, STRIDE)",
   "homepage": "https://memoarchitect.com/memo/",
   "keywords": [

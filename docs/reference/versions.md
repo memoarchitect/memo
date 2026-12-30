@@ -6,43 +6,43 @@ MEMO is a set of packages. Each package has its own version, and a release publi
 
 <!-- versions:start -->
 
-MEMO 1.2.2 is this set of packages. Each is `@memoarchitect/<package>` on npm and `memoarchitect/memo-<package>` on Sysand.
+MEMO 2.0.0 is this set of packages. Each is `@memoarchitect/<package>` on npm and `memoarchitect/memo-<package>` on Sysand.
 
 | Package | Version |
 | --- | --- |
-| `ontology` | 1.2.2 |
-| `architecture` | New, comes with the next release |
-| `assurance` | New, comes with the next release |
-| `core` | New, comes with the next release |
-| `cybersecurity` | New, comes with the next release |
-| `diagrams` | New, comes with the next release |
-| `documents` | New, comes with the next release |
-| `extension-anatomy` | 1.2.2 |
-| `extension-anatomy-base` | New, comes with the next release |
-| `extension-anatomy-body-regions` | 1.2.2 |
-| `extension-anatomy-cardiovascular` | 1.2.2 |
-| `extension-anatomy-digestive` | 1.2.2 |
-| `extension-anatomy-endocrine` | 1.2.2 |
-| `extension-anatomy-general` | 1.2.2 |
-| `extension-anatomy-integumentary` | 1.2.2 |
-| `extension-anatomy-musculoskeletal` | 1.2.2 |
-| `extension-anatomy-nervous` | 1.2.2 |
-| `extension-anatomy-reproductive` | 1.2.2 |
-| `extension-anatomy-respiratory` | 1.2.2 |
-| `extension-anatomy-urinary` | 1.2.2 |
-| `extension-clinical` | 1.2.2 |
-| `functional` | New, comes with the next release |
-| `human-factors` | New, comes with the next release |
-| `implementation` | New, comes with the next release |
-| `logical` | New, comes with the next release |
-| `methodology-default` | 1.2.2 |
-| `operational` | New, comes with the next release |
-| `realization` | New, comes with the next release |
-| `requirements` | New, comes with the next release |
-| `risk` | New, comes with the next release |
-| `standards` | New, comes with the next release |
-| `tools` | 1.2.2 |
-| `verification` | New, comes with the next release |
+| `ontology` | 2.0.0 |
+| `architecture` | 2.0.0 |
+| `assurance` | 2.0.0 |
+| `core` | 2.0.0 |
+| `cybersecurity` | 2.0.0 |
+| `diagrams` | 2.0.0 |
+| `documents` | 2.0.0 |
+| `extension-anatomy` | 2.0.0 |
+| `extension-anatomy-base` | 2.0.0 |
+| `extension-anatomy-body-regions` | 2.0.0 |
+| `extension-anatomy-cardiovascular` | 2.0.0 |
+| `extension-anatomy-digestive` | 2.0.0 |
+| `extension-anatomy-endocrine` | 2.0.0 |
+| `extension-anatomy-general` | 2.0.0 |
+| `extension-anatomy-integumentary` | 2.0.0 |
+| `extension-anatomy-musculoskeletal` | 2.0.0 |
+| `extension-anatomy-nervous` | 2.0.0 |
+| `extension-anatomy-reproductive` | 2.0.0 |
+| `extension-anatomy-respiratory` | 2.0.0 |
+| `extension-anatomy-urinary` | 2.0.0 |
+| `extension-clinical` | 2.0.0 |
+| `functional` | 2.0.0 |
+| `human-factors` | 2.0.0 |
+| `implementation` | 2.0.0 |
+| `logical` | 2.0.0 |
+| `methodology-default` | 2.0.0 |
+| `operational` | 2.0.0 |
+| `realization` | 2.0.0 |
+| `requirements` | 2.0.0 |
+| `risk` | 2.0.0 |
+| `standards` | 2.0.0 |
+| `tools` | 2.0.0 |
+| `verification` | 2.0.0 |
 
 <!-- versions:end -->
 

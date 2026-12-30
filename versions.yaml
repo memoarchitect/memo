@@ -6,43 +6,39 @@
 # How it works: docs/reference/versions.md
 
 # The MEMO version: the version of @memoarchitect/ontology.
-memo: 1.2.2
+memo: 2.0.0
 
 # @memoarchitect/<name>
 packages:
-  extension-anatomy: 1.2.2
-  extension-anatomy-body-regions: 1.2.2
-  extension-anatomy-cardiovascular: 1.2.2
-  extension-anatomy-digestive: 1.2.2
-  extension-anatomy-endocrine: 1.2.2
-  extension-anatomy-general: 1.2.2
-  extension-anatomy-integumentary: 1.2.2
-  extension-anatomy-musculoskeletal: 1.2.2
-  extension-anatomy-nervous: 1.2.2
-  extension-anatomy-reproductive: 1.2.2
-  extension-anatomy-respiratory: 1.2.2
-  extension-anatomy-urinary: 1.2.2
-  extension-clinical: 1.2.2
-  methodology-default: 1.2.2
-  tools: 1.2.2
-
-# Packages that no release has yet. Merging one publishes nothing: the next release gives them their first version
-# and moves them up to `packages`.
-new:
-  architecture: 1.2.2
-  assurance: 1.2.2
-  core: 1.2.2
-  cybersecurity: 1.2.2
-  diagrams: 1.2.2
-  documents: 1.2.2
-  extension-anatomy-base: 1.2.2
-  functional: 1.2.2
-  human-factors: 1.2.2
-  implementation: 1.2.2
-  logical: 1.2.2
-  operational: 1.2.2
-  realization: 1.2.2
-  requirements: 1.2.2
-  risk: 1.2.2
-  standards: 1.2.2
-  verification: 1.2.2
+  architecture: 2.0.0
+  assurance: 2.0.0
+  core: 2.0.0
+  cybersecurity: 2.0.0
+  diagrams: 2.0.0
+  documents: 2.0.0
+  extension-anatomy: 2.0.0
+  extension-anatomy-base: 2.0.0
+  extension-anatomy-body-regions: 2.0.0
+  extension-anatomy-cardiovascular: 2.0.0
+  extension-anatomy-digestive: 2.0.0
+  extension-anatomy-endocrine: 2.0.0
+  extension-anatomy-general: 2.0.0
+  extension-anatomy-integumentary: 2.0.0
+  extension-anatomy-musculoskeletal: 2.0.0
+  extension-anatomy-nervous: 2.0.0
+  extension-anatomy-reproductive: 2.0.0
+  extension-anatomy-respiratory: 2.0.0
+  extension-anatomy-urinary: 2.0.0
+  extension-clinical: 2.0.0
+  functional: 2.0.0
+  human-factors: 2.0.0
+  implementation: 2.0.0
+  logical: 2.0.0
+  methodology-default: 2.0.0
+  operational: 2.0.0
+  realization: 2.0.0
+  requirements: 2.0.0
+  risk: 2.0.0
+  standards: 2.0.0
+  tools: 2.0.0
+  verification: 2.0.0

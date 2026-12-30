@@ -77,7 +77,7 @@ npx memo dev
 To use the ontology alone, in any SysML v2 environment, [install it](https://memoarchitect.com/memo/how-to/install/) from npm, from Sysand or from source:
 
 ```bash
-npm install --save-exact @memoarchitect/ontology@1.2.2
+npm install --save-exact @memoarchitect/ontology@2.0.0
 ```
 
 ## Documentation

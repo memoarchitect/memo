@@ -1,6 +1,6 @@
 {
   "name": "@memoarchitect/methodology-default",
-  "version": "1.2.2",
+  "version": "2.0.0",
   "description": "Default MEMO medical-device methodology: rules, gates, patterns, profiles and workflow over the MEMO ontology",
   "homepage": "https://memoarchitect.com/memo/",
   "keywords": [

@@ -6,10 +6,10 @@ import { ONTOLOGY, SCOPE, parseVersions, readVersions, releasedVersions } from '
 
 const git = (...args) => spawnSync('git', args, { encoding: 'utf8' });
 const before = process.argv[2] ?? '';
-const shown = before && !/^0+$/.test(before) ? git('show', `${before}:versions.yaml`) : { status: 1 };
-// Without a versions.yaml before, the versions were released under the one VERSION file and have their tag.
-if (shown.status !== 0) { console.log('No earlier versions.yaml to compare with; nothing to tag.'); process.exit(0); }
-const previous = parseVersions(shown.stdout);
+if (!before || /^0+$/.test(before) || git('cat-file', '-e', `${before}^{commit}`).status !== 0) { console.log('No earlier commit to compare with; nothing to tag.'); process.exit(0); }
+const shown = git('show', `${before}:versions.yaml`);
+// Before 2.0 the packages had one version, in the file VERSION.
+const previous = shown.status === 0 ? parseVersions(shown.stdout) : { get: () => git('show', `${before}:VERSION`).stdout.trim() };
 // A package that is new and not released yet gets its tag with the release.
 const released = releasedVersions();
 const changed = [...readVersions()].filter(([name, version]) => previous.get(name) !== version && released.get(name) === version);
