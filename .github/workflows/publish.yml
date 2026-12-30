@@ -1,6 +1,7 @@
 # Validate with sysml-toolkit on push to main and publish any new package version to npm.
 # npm trusts this workflow by its file name (trusted publishing, configured on npmjs.com for every
 # package), so no npm token is stored here. A new package has to exist on npm first: scripts/npm-new-packages.mjs.
+# Sysand trusts it in the same way, for each project. A new project has to exist there first: scripts/sysand-new-projects.mjs.
 name: Publish
 
 # The tests run on every merge that changes code or package content. The publish job starts only when npm does not have the version of some package yet,
