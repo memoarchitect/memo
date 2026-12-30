@@ -31,8 +31,8 @@ function project(files: Record<string, string>): string {
 /** An environment as `sysand sync` writes it. */
 const environment = (...packages: { publisher: string; name: string; version: string; folder: string }[]) =>
     ['version = "0.1"', ...packages.map(p => `\n[[project]]\npublisher = "${p.publisher}"\nname = "${p.name}"\nversion = "${p.version}"\npath = "lib/${p.folder}"\nidentifiers = [\n    "pkg:sysand/${p.publisher}/${p.name}",\n]`)].join('\n');
-const npmPackage = (name: string, version: string) => ({
-    [`node_modules/${name}/package.json`]: JSON.stringify({ name, version }),
+const npmPackage = (name: string, version: string, dependencies: Record<string, string> = {}) => ({
+    [`node_modules/${name}/package.json`]: JSON.stringify({ name, version, dependencies }),
     [`node_modules/${name}/memo.package.yaml`]: `name: '${name}'\nversion: ${version}\nsysmlDir: ./src\n`,
     [`node_modules/${name}/src/p.sysml`]: `package ${name.replace(/\W/g, '_')} { }\n`,
 });
@@ -348,6 +348,18 @@ describe('memo migrate-packages on a project of MEMO 1.2', () => {
         const text = readFileSync(join(root, 'syside.toml'), 'utf8');
         for (const name of ['ontology', 'core', 'risk', 'extension-anatomy-cardiovascular']) expect(text).toContain(`    "node_modules/@memoarchitect/${name}/src",\n`);
         expect(text).not.toContain('memoarchitect/logical');
+        expect(planPackageMigration(root, versionOf).changes).toEqual([]);
+    });
+
+    it('names in syside.toml the packages an added one brings in, when they are installed already', () => {
+        const editor = 'include = [\n    "node_modules/@memoarchitect/ontology/src"\n]\n';
+        const root = project({
+            [ENTRY]: 'package device { private import memo::*; private import memo_extension_anatomy::*; }\n', 'syside.toml': editor, ...npm({ '@memoarchitect/ontology': '2.0.0' }),
+            ...npmPackage('@memoarchitect/extension-anatomy', '2.0.0', { '@memoarchitect/extension-anatomy-urinary': '2.0.0' }),
+            ...npmPackage('@memoarchitect/extension-anatomy-urinary', '2.0.0'),
+        });
+        applyPackageMigration(planPackageMigration(root, versionOf));
+        expect(readFileSync(join(root, 'syside.toml'), 'utf8')).toContain('    "node_modules/@memoarchitect/extension-anatomy-urinary/src",\n');
         expect(planPackageMigration(root, versionOf).changes).toEqual([]);
     });
 

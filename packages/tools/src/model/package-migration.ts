@@ -14,7 +14,7 @@
 
 import { existsSync, readFileSync, readdirSync, rmSync, rmdirSync, statSync, writeFileSync } from 'node:fs';
 import { basename, join, relative } from 'node:path';
-import { MEMO_PACKAGES, declaredPackages, memoPackageOf, npmPackageFolders, ontologyPackages, resolveNpmPackage, sysandResourceOf } from './installed-packages.js';
+import { MEMO_PACKAGES, declaredPackages, memoPackageOf, npmPackageFolders, ontologyPackages, resolveNpmPackage, sysandResourceOf, withDependencies } from './installed-packages.js';
 import { MIGRATIONS } from '../migrations/index.js';
 import { codeOf } from './sysml-code.js';
 import { discoverProjectSources } from './native-project.js';
@@ -69,7 +69,8 @@ function raised(written: string | undefined, current: string, always: boolean): 
  */
 function withPackageFolders(projectRoot: string, text: string, added: readonly string[]): string {
     return text.replace(/^([ \t]*)(["'])((?:\.\/)?node_modules\/)@memoarchitect\/ontology\/src\/?\2,?[^\n]*$/m, (line, indent: string, quote: string, modules: string) => {
-        const installed = npmPackageFolders(projectRoot).flatMap(folder => /@memoarchitect[\\/][^\\/]+$/.exec(folder)?.[0].replace('\\', '/') ?? []);
+        const brought = added.flatMap(name => { const folder = resolveNpmPackage(name, projectRoot); return folder ? withDependencies(folder) : []; });
+        const installed = [...npmPackageFolders(projectRoot), ...brought].flatMap(folder => /@memoarchitect[\\/][^\\/]+$/.exec(folder)?.[0].replace('\\', '/') ?? []);
         const coming = added.filter(name => !resolveNpmPackage(name, projectRoot))
             .flatMap(name => [name, ...(name === ANATOMY ? MEMO_PACKAGES.map(memo => memo.name).filter(part => part.startsWith(`${ANATOMY}-`)) : [])]);
         const missing = [...new Set([...ontologyPackages(), ...installed, ...added, ...coming])].flatMap(name => ['src', 'externals'].map(folder => ({ name, folder })))
