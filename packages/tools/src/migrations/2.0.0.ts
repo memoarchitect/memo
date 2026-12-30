@@ -162,7 +162,7 @@ const ATTRIBUTES: Readonly<Record<string, readonly string[]>> = {
     potentialHarm: ['CriticalTask'], severityIfFailed: ['CriticalTask'], selectionRationale: ['HazardRelatedUseScenario'],
     defaultCategory: ['AttackPath'], abuseCase: ['AttackPath'], securityObjective: ['AttackPath', 'SecurityRequirement'],
     verificationEnvironment: ['TestScenario'], stimulusSummary: ['TestScenario'], assumptionSummary: ['Requirement'],
-    realizationStage: [], crossCuttingConcerns: [], subjectDescription: [], actorDescription: [], guaranteeSummary: [],
+    realizationStage: [], crossCuttingConcerns: [], subjectDescription: ['Requirement'], actorDescription: ['Requirement', 'AttackPath'], guaranteeSummary: ['Requirement'],
 };
 const givesAttribute = (attribute: string): readonly string[] =>
     attribute === 'revision' ? [...ATTRIBUTES.partNumber, 'ExternalReference'] : ATTRIBUTES[attribute];

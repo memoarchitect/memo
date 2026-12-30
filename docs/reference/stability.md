@@ -55,8 +55,9 @@ In 1.2 every element had attributes that only some use. They are now on the type
 | `selectionRationale` | `HazardRelatedUseScenario` |
 | `defaultCategory`, `abuseCase`, `securityObjective` | `AttackPath` |
 | `verificationEnvironment`, `stimulusSummary` | `TestScenario` |
-| `assumptionSummary` | `Requirement` |
-| `realizationStage`, `crossCuttingConcerns`, `subjectDescription`, `actorDescription`, `guaranteeSummary` | Removed. The package of an element says its layer, and SysML has `subject`, `actor` and `ensure` |
+| `subjectDescription`, `assumptionSummary`, `guaranteeSummary` | `Requirement` |
+| `actorDescription` | `Requirement`, `AttackPath` |
+| `realizationStage`, `crossCuttingConcerns` | Removed. The package of an element says its layer |
 
 If failing a step can cause serious harm, add the type yourself: `action a : ScenarioStep, CriticalTask`. The command does not decide that for you.
 

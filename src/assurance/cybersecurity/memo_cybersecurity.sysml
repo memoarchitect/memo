@@ -294,6 +294,7 @@ package memo_assurance_cybersecurity {
         @MemoIdentity { :>> label = "Attack path"; }
         attribute entryPoint : String;
         attribute attackGoal : String;
+        attribute actorDescription : String[0..1];
         attribute defaultCategory : ThreatCategoryKind[0..1];
         attribute securityObjective : String;
         ref abuseCase : OperativeScenario[0..1];

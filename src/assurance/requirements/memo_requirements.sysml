@@ -54,9 +54,13 @@ package memo_assurance_requirements {
         // verified, or validated is read from its Realizes / VerifiedBy /
         // Validates links, not restated here.
         attribute acceptanceCriteria : String;
-        // What the requirement takes for granted, in words. A condition that can be checked is an
-        // `assume constraint`; what the requirement is about is its `subject`.
+        // The parts of the statement in words: what it is about, who is involved, what it takes for granted and
+        // what it promises. Where a tool should check them, write a `subject`, an `assume constraint` or a
+        // `require constraint`.
+        attribute subjectDescription : String[0..1];
+        attribute actorDescription : String[0..1];
         attribute assumptionSummary : String[0..1];
+        attribute guaranteeSummary : String[0..1];
         // Authoring notation. `notation` selects the syntactic discipline the
         // `doc` follows; the slot attributes below carry the parsed clauses
         // so tools can lint pattern conformance and render either style.
