@@ -411,10 +411,22 @@ function bySpecificity(
 
 // ─── Registry lookup helpers ────────────────────────────────────────────────
 
-/** Index kind definitions by name for O(1) supertype walks. */
+const kindIndexes = new WeakMap<KindDefinitionDTO[], Map<string, KindDefinitionDTO>>();
+
+/**
+ * Index kind definitions by name for O(1) supertype walks. A page asks for the index of one list many times, and a
+ * project with anatomy has thousands of kinds, so a list is indexed once, and again when it has grown. Read it only.
+ */
 export function indexKinds(kinds: KindDefinitionDTO[]): Map<string, KindDefinitionDTO> {
-    return new Map(kinds.map(k => [k.name, k]));
+    const held = kindIndexes.get(kinds);
+    if (held && indexed.get(held) === kinds.length) return held;
+    const index = new Map(kinds.map(k => [k.name, k]));
+    kindIndexes.set(kinds, index);
+    indexed.set(index, kinds.length);
+    return index;
 }
+/** How long the list was that an index was made from. */
+const indexed = new WeakMap<object, number>();
 
 /**
  * Resolve a relationship definition by camelCase name or PascalCase sysmlName.

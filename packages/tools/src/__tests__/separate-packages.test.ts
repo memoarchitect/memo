@@ -162,7 +162,7 @@ describe('a reference library', () => {
     it('loads what a model reaches, on the same lines, and leaves out the rest', () => {
         const root = project(library);
         const files = Object.keys(library).map(file => join(root, file));
-        const { files: loaded, texts } = loadLibrary(files, ['package m { import fma::*; part s : Stomach; }']);
+        const { files: loaded, texts } = loadLibrary(files, [`package m { import fma::*; part s : Stomach; part 'a // b' : Stomach; // not the Lobe\n /* nor the fma_cells */ attribute t = "Lobe"; }`]);
         const organs = texts.get(files[1])!.split('\n');
         expect(organs[4]).toContain('Stomach');
         expect(organs[8]).toContain('Wall');

@@ -1,6 +1,6 @@
 {
   "name": "@memoarchitect/extension-clinical",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Clinical procedure vocabulary that extends the MEMO ontology",
   "homepage": "https://memoarchitect.com/memo/",
   "keywords": [

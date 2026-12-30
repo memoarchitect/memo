@@ -1,6 +1,6 @@
 {
   "name": "@memoarchitect/extension-anatomy-nervous",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Human anatomy as SysML v2 types, from the Foundational Model of Anatomy (FMA): the brain, spinal cord, nerves, ganglia and eyeballs",
   "homepage": "https://memoarchitect.com/memo/",
   "keywords": [

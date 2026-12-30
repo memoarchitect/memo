@@ -28,6 +28,7 @@
 import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
+import { codeOf } from './sysml-code.js';
 import { findSysmlFiles } from './sysml-files.js';
 
 const MARK = '// memo:reference-library';
@@ -96,15 +97,15 @@ export function loadLibrary(libraryFiles: readonly string[], modelTexts: Iterabl
     const texts = new Map<string, string>();
     if (references.size === 0) return { files: [...libraryFiles], texts };
 
-    // The words the model writes. A word that is no reference to the library (a
-    // comment's `Organ`) only loads a class more. Another library counts where it
+    // The words the model writes, outside comments and strings: a comment's `Head`
+    // would load everything the head is made of. Another library counts where it
     // can name the reference library: it names one of its packages, or a package
     // that imports one.
     const words = new Set<string>();
-    const read = (text: string) => { for (const [word] of text.matchAll(/[A-Za-z_]\w*/g)) words.add(word); };
+    const read = (text: string) => { for (const [word] of codeOf(text).matchAll(/[A-Za-z_]\w*/g)) words.add(word); };
     for (const text of modelTexts) read(text);
     const reaching = new Set([...references.values()].flatMap(file => file.packageName ?? []));
-    let others = libraryFiles.filter(path => !references.has(path) && existsSync(path)).map(path => readFileSync(path, 'utf8'));
+    let others = libraryFiles.filter(path => !references.has(path) && existsSync(path)).map(path => codeOf(readFileSync(path, 'utf8')));
     for (let grew = true; grew;) {
         grew = false;
         others = others.filter(text => {

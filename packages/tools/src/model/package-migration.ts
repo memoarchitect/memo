@@ -25,6 +25,7 @@ import { basename, join, relative } from 'node:path';
 import { MEMO_PACKAGES, declaredPackages, memoPackageOf, sysandResourceOf } from './installed-packages.js';
 import { discoverProjectSources, type LibraryRoot } from './native-project.js';
 import { readPackageManifest } from './package-manifest.js';
+import { codeOf } from './sysml-code.js';
 import { findSysmlFiles } from './sysml-files.js';
 
 const ONTOLOGY = '@memoarchitect/ontology';
@@ -49,9 +50,6 @@ export interface PackageMigration {
     /** One line per change, for the person. */
     changes: string[];
 }
-
-/** SysML text without its comments and strings, for finding the names it uses. */
-const codeOf = (text: string): string => text.replace(/\/\*[\s\S]*?\*\/|\/\/[^\n]*|"(?:[^"\\]|\\.)*"/g, ' ');
 
 /** The names a methodology declares at the top of the packages `memo` used to import. */
 function methodologyNames(root: LibraryRoot | undefined): Map<string, string> {

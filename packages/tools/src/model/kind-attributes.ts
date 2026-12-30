@@ -6,6 +6,7 @@
 // fields with no change to an application. Browser-safe: no filesystem.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { indexKinds } from './relationship-legality.js';
 import type { KindAttributeDTO, KindDefinitionDTO } from './relationship-legality.js';
 import { textualName } from '../stage2/sysml-names.js';
 
@@ -23,7 +24,7 @@ export interface OfferedAttribute {
  * once (a nearer declaration wins). Multiple specialization is followed in declaration order.
  */
 export function kindAttributes(kinds: readonly KindDefinitionDTO[], kindName: string): OfferedAttribute[] {
-    const byName = new Map(kinds.map(kind => [kind.name, kind]));
+    const byName = indexKinds(kinds as KindDefinitionDTO[]);
     const offered: OfferedAttribute[] = [];
     const named = new Set<string>();
     const seen = new Set<string>();

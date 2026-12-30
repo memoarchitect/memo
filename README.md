@@ -1,137 +1,125 @@
-# @memoarchitect/ontology
+# MEMO
 
-[Product website](https://memoarchitect.com/) ·
+**An open SysML v2 ontology for medical device engineering.**
+
 [Documentation](https://memoarchitect.com/memo/) ·
-[npm package](https://www.npmjs.com/package/@memoarchitect/ontology) ·
+[Getting started](https://memoarchitect.com/memo/getting-started/) ·
+[Examples](https://memoarchitect.com/memo/examples/) ·
+[npm](https://www.npmjs.com/package/@memoarchitect/ontology) ·
 [Releases](https://github.com/memoarchitect/memo/releases) ·
-[Blog](https://memoarchitect.com/blog/) ·
-[Community & Discussions](https://memoarchitect.com/community/) ·
-[Announcements](https://github.com/memoarchitect/community/discussions/categories/announcements)
+[Community](https://memoarchitect.com/community/)
 
-**The open System-as-Code engineering ontology for regulated medical devices.**
+MEMO (Medical Engineering Modeling Ontology) defines the elements and relationships needed to describe a medical device in one model: its use, functions, architecture, requirements, risks, cybersecurity and verification. The model is SysML v2 text, kept in Git beside the design it describes.
 
-MEMO (Medical Engineering Modeling Ontology) puts system architecture at the center of safety and Design History File (DHF) assurance — giving clinical, human factors, systems, software, hardware, cybersecurity, and RA/QA teams one typed, computable vocabulary across **ISO 14971**, **IEC 62304**, **IEC 62366**, **IEC 81001-5-1 / FDA cybersecurity**, and **ISO/IEC/IEEE 42010**.
+SysML v2 provides parts, actions and requirements. MEMO adds what they mean for a medical device: a `Hazard`, a `RiskControlMeasure`, a `SoftwareModule` with a safety class, and typed relationships such as `Mitigates` and `RealizedBy`. Its rules then report what a model does not cover yet, such as a hazard without a severity or a function that nothing performs.
 
-Built on open **SysML v2** under the hood, every rule is a native `constraint def` or `requirement def` body — portable across conformant SysML v2 tools, distributed on both npm and Sysand (`.kpar`), and ready to act as **a compiler for your assurance stack**.
+![The five architecture layers (operational, functional, logical, implementation, realization) and the disciplines that cut across them: requirements, safety and risk, cybersecurity, human factors, verification and validation](https://raw.githubusercontent.com/memoarchitect/memo/main/docs/assets/memo-architecture-assurance-v-model.png)
 
-## What this repository contains
+## Example
 
-| Part | Location | npm package |
-| --- | --- | --- |
-| Ontology, rules, viewpoints, templates and examples | `src/`, `templates/`, `examples/` | `@memoarchitect/ontology` |
-| Default methodology | `methodologies/default/` | `@memoarchitect/methodology-default` |
-| All of human anatomy (FMA) | `extensions/anatomy/` | `@memoarchitect/extension-anatomy` |
-| Shared anatomy types | `extensions/anatomy_general/` | `@memoarchitect/extension-anatomy-general` |
-| Cardiovascular anatomy | `extensions/anatomy_cardiovascular/` | `@memoarchitect/extension-anatomy-cardiovascular` |
-| Nervous system anatomy | `extensions/anatomy_nervous/` | `@memoarchitect/extension-anatomy-nervous` |
-| Musculoskeletal anatomy | `extensions/anatomy_musculoskeletal/` | `@memoarchitect/extension-anatomy-musculoskeletal` |
-| Skin and integument | `extensions/anatomy_integumentary/` | `@memoarchitect/extension-anatomy-integumentary` |
-| Endocrine anatomy | `extensions/anatomy_endocrine/` | `@memoarchitect/extension-anatomy-endocrine` |
-| Digestive anatomy | `extensions/anatomy_digestive/` | `@memoarchitect/extension-anatomy-digestive` |
-| Respiratory anatomy | `extensions/anatomy_respiratory/` | `@memoarchitect/extension-anatomy-respiratory` |
-| Urinary anatomy | `extensions/anatomy_urinary/` | `@memoarchitect/extension-anatomy-urinary` |
-| Reproductive anatomy | `extensions/anatomy_reproductive/` | `@memoarchitect/extension-anatomy-reproductive` |
-| Body regions | `extensions/anatomy_body_regions/` | `@memoarchitect/extension-anatomy-body-regions` |
-| Clinical procedures | `extensions/clinical/` | `@memoarchitect/extension-clinical` |
-| Risk analysis | `extensions/risk_analysis/` | `@memoarchitect/extension-risk-analysis` |
-| Compiler integration, rule validator, and `memo` CLI | [`packages/tools/`](packages/tools/) | `@memoarchitect/tools` |
+A temperature alarm: one function, the component responsible for it, its requirement, a hazard with its control, and the test.
 
-The ontology package contains only SysML content. It contains no JavaScript or TypeScript.
-The visual workbench is in a different repository: [memo-architect](https://github.com/memoarchitect/memo-architect).
+```sysml
+package temperature_alarm {
+    private import memo::*;
 
-## Install
+    // What the device does, and the component responsible for it
+    action evaluateTemperature : SystemFunction;
+    part alarmChannel : LogicalComponent;
+    allocate evaluateTemperature to alarmChannel;
 
-```bash
-npm install --save-exact @memoarchitect/ontology@1.2.1
+    // What it is required to do
+    requirement alarmAboveLimit : Requirement {
+        doc /* When the measured temperature exceeds 38.0 °C, the alarm shall
+               issue an audible alert within 2 seconds. */
+    }
+    satisfy alarmAboveLimit by evaluateTemperature;
+
+    // What can go wrong, and what controls it
+    item missedHighTemperature : Hazard;
+    part independentAlarmCheck : RiskControlMeasure;
+    connection : Mitigates connect independentAlarmCheck to missedHighTemperature;
+    connection : ControlImplementedBy connect independentAlarmCheck to alarmChannel;
+
+    // How it is verified
+    verification highTemperatureAlarmTest : VerificationCase {
+        subject verified : Base::Anything[*] = (evaluateTemperature, independentAlarmCheck);
+        objective { verify alarmAboveLimit; }
+    }
+}
 ```
 
-**MEMO 1.0.0** follows [Semantic Versioning](https://semver.org/): models written against `1.0.0` remain compatible across `1.x`. Read the [1.0.0 release notes](https://memoarchitect.com/memo/release-notes/1.0.0/) and [stability guarantee](https://memoarchitect.com/memo/reference/stability/).
+This is valid SysML v2, but it is not complete. `memo validate` names what is missing (excerpt):
+
+```text
+✖ [CR-MED-002] Hazard/missedHighTemperature: Hazard severity is required for risk estimation per ISO 14971.
+✖ [CR-MED-030] VerificationCase/highTemperatureAlarmTest: Verification method (test, analysis, inspection, demonstration) required per IEC 62304.
+⚠ [CR-MED-032] VerificationCase/highTemperatureAlarmTest: Verification results should be documented as evidence records.
+```
+
+The [temperature alarm tutorial](https://memoarchitect.com/memo/tutorials/first-model/) builds the complete model step by step.
+
+## Get started
+
+You need Node.js 26 or later. These commands create a project, add [MEMO Architect](https://github.com/memoarchitect/memo-architect) and an open-source SysML v2 compiler, check the model and open it in the browser:
+
+```bash
+npx @memoarchitect/architect init my-device
+cd my-device
+npm install --save-dev @memoarchitect/architect \
+  https://github.com/Open-MBEE/sysml-toolkit/releases/download/v0.14.0/sysml-wasm-0.14.0.tgz
+npx memo validate
+npx memo dev
+```
+
+`init` warns that it found no compiler; the next command installs one. [Choose a compiler](https://memoarchitect.com/memo/how-to/install/compilers/) names the alternatives.
+
+To use the ontology alone, in any SysML v2 environment, [install it](https://memoarchitect.com/memo/how-to/install/) from npm, from Sysand or from source:
+
+```bash
+npm install --save-exact @memoarchitect/ontology@1.2.2
+```
 
 ## Documentation
 
-The documentation site has the full information. This README does not repeat it.
-
-| To do this | Read this page |
+| To | Read |
 | --- | --- |
-| Learn why MEMO exists and what it is | [Why MEMO](https://memoarchitect.com/memo/why/) · [What is MEMO](https://memoarchitect.com/memo/what/) |
-| Make your first model | [Getting started](https://memoarchitect.com/memo/getting-started/) |
-| Choose elements and relationships | [The ontology](https://memoarchitect.com/memo/ontology/) |
-| Add domain or technology vocabulary | [Extensions](https://memoarchitect.com/memo/ontology/extensions/) |
-| Find a package in `src/` | [Source layout](https://memoarchitect.com/memo/reference/) |
-| Write the project files | [Native model format](https://memoarchitect.com/memo/reference/native-model-format/) |
-| See one concept in a small model, and read its book in Architect | [Examples](https://memoarchitect.com/memo/examples/) |
-| Change the ontology | [Contribute SysML content](https://memoarchitect.com/memo/contributing/) |
+| Understand what MEMO is and why it exists | [Why MEMO](https://memoarchitect.com/memo/why/) · [What is MEMO](https://memoarchitect.com/memo/what/) |
+| Build a first model | [Tutorials](https://memoarchitect.com/memo/tutorials/) |
+| Find an element or a relationship | [Architecture layers](https://memoarchitect.com/memo/ontology/architecture/) · [Assurance disciplines](https://memoarchitect.com/memo/ontology/assurance/) |
+| Study a finished model | [Examples](https://memoarchitect.com/memo/examples/) · [Case studies](https://memoarchitect.com/memo/case-studies/) |
+| Look up a definition | [SysML reference](https://memoarchitect.com/memo/sysml-api/) |
+| Move to a new version | [Release notes](https://memoarchitect.com/memo/release-notes/) · [What stays the same in 1.x](https://memoarchitect.com/memo/reference/stability/) |
+| Change MEMO | [Contribute](https://memoarchitect.com/memo/contributing/) |
 
-The site source is in [`docs/`](docs/). GitHub Pages publishes it from `main`.
+## Extensions
 
-Two repositories contain complete models:
+An extension adds vocabulary for one domain. A model uses it only if it imports it.
 
-- [memo-gpca-example](https://github.com/memoarchitect/memo-gpca-example): the GPCA infusion pump reference model.
-- [memo-surgical-robotics-example](https://github.com/memoarchitect/memo-surgical-robotics-example): a surgical robotic system and the robot cell product family.
+- [Clinical procedures](extensions/clinical/README.md): procedures, indications and instruments.
+- [Risk analysis](extensions/risk_analysis/README.md): essential performance, adverse events and clinical study hazards.
+- [Anatomy](extensions/anatomy/README.md): human anatomy, as one package or one per body system.
 
-Related documentation: [MEMO Architect](https://memoarchitect.com/memo-architect/) · [CLI Reference](https://memoarchitect.com/memo-architect/cli/commands/) · [Features & Capabilities](https://memoarchitect.com/memo-architect/features-capabilities/).
+See [Extensions](https://memoarchitect.com/memo/ontology/extensions/) in the documentation.
 
-## Build and test
+## What is in this repository
 
-You need Node.js 26 or later, pnpm, and [`sysand`](https://docs.sysand.org/) on `PATH`.
+| Folder | Contents |
+| --- | --- |
+| [`src/`](src/) | The ontology: elements, relationships, rules and viewpoints |
+| [`methodologies/default/`](methodologies/default/) | The default methodology, which selects what a project uses |
+| [`extensions/`](extensions/) | The extensions |
+| [`examples/`](examples/) | Small models, each showing one concept |
+| [`templates/`](templates/) | The starting point of a new project |
+| [`packages/tools/`](packages/tools/) | MEMO Tools: the `memo` command that compiles and validates a model |
+| [`docs/`](docs/) | The source of the documentation site ([how to build it](PUBLISHING.md)) |
 
-1. Install the dependencies:
+Related repositories:
 
-   ```bash
-   pnpm install
-   ```
-
-2. Build MEMO Tools. The build script uses its `memo` CLI:
-
-   ```bash
-   pnpm run tools:build
-   ```
-
-3. Build the `.kpar` archives and run the portability gate:
-
-   ```bash
-   pnpm run build
-   ```
-
-4. Run the package tests:
-
-   ```bash
-   pnpm test
-   ```
-
-Step 3 builds one archive for each package: the ontology, the default methodology, and each extension.
-Then it runs `memo toolchain check` on `src/`, `extensions/`, and `examples/`.
-The build fails on a compiler error. It also fails on a validator finding that `validator-exceptions.json` does not cover.
-To select the compiler for the tests and match CI, read [Contribute SysML content](https://memoarchitect.com/memo/contributing/).
-To select the compiler for `memo`, read [Choose a compiler](docs/how-to/install/compilers.md).
-
-To build the documentation site, install Zensical and then run the docs build:
-
-```bash
-python3 -m pip install "zensical==0.1.8"
-pnpm run docs:build
-```
-
-## Third-party content
-
-MEMO includes the [SysML v2 Library for AADL](https://github.com/Systems-Modeling/SysML-v2-AADL-Release) in `externals/sysmlv2-aadl/`, by Jerome Hugues (Galois Inc.), Joe Seibel and Lutz Wrage (CMU/SEI) and Pierre Dissaux (Ellidiss), of the OMG Real-Time, Embedded, and Safety-Critical Systems Working Group.
-Its SysML files are unmodified copies, licensed under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/). The [notice](https://github.com/memoarchitect/memo/blob/main/externals/sysmlv2-aadl/NOTICE.md) names the exact version.
-
-MEMO's `MemoConstrainedOccurrence` is adapted from `ConstrainedOccurrence` in the [SYSMOD library for SysML v2](https://github.com/MBSE4U/sysmod-sysmlv2) by Tim Weilkiens, MBSE4U, licensed under the [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0) (`LICENSES/Apache-2.0.txt`).
-MEMO changed it: it was renamed and made abstract, and its documentation was replaced.
-
-The authors do not endorse MEMO.
-
-## Versions and releases
-
-The `VERSION` file sets the version of all the packages.
-After you change `VERSION`, run `pnpm version:sync`.
-
-CI examines each pull request with `sysml-toolkit`.
-When a new version arrives on `main`, CI publishes the packages to npm and Sysand and creates the Git tag and the GitHub release.
+- [memo-architect](https://github.com/memoarchitect/memo-architect): the application to edit, view and document a model.
+- [memo-gpca-example](https://github.com/memoarchitect/memo-gpca-example): a complete model of an infusion pump.
+- [memo-surgical-robotics-example](https://github.com/memoarchitect/memo-surgical-robotics-example): a complete model of a surgical robot and a robot cell.
 
 ## License
 
-MIT. Refer to [LICENSE](LICENSE).
-
-See [documentation development and rollback](PUBLISHING.md).
+[MIT](LICENSE). Works by others that MEMO includes keep their own licenses: see [Attributions](https://memoarchitect.com/attributions.html).
