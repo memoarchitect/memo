@@ -339,10 +339,14 @@ describe('memo migrate-packages on a project of MEMO 1.2', () => {
         const before = project(files);
         expect(planPackageMigration(before, versionOf).changes).toEqual([]);
         rmSync(base, { recursive: true, force: true });
-        const root = project({ ...files, ...npmPackage('@memoarchitect/core', '2.0.0'), ...npmPackage('@memoarchitect/risk', '2.0.0') });
+        const anatomy = '@memoarchitect/extension-anatomy-cardiovascular';
+        const root = project({
+            ...files, ...npm({ '@memoarchitect/ontology': '2.0.0', [anatomy]: '2.0.0' }), ...npmPackage(anatomy, '2.0.0'),
+            ...npmPackage('@memoarchitect/core', '2.0.0'), ...npmPackage('@memoarchitect/risk', '2.0.0'),
+        });
         applyPackageMigration(planPackageMigration(root, versionOf));
         const text = readFileSync(join(root, 'syside.toml'), 'utf8');
-        for (const name of ['ontology', 'core', 'risk']) expect(text).toContain(`    "node_modules/@memoarchitect/${name}/src",\n`);
+        for (const name of ['ontology', 'core', 'risk', 'extension-anatomy-cardiovascular']) expect(text).toContain(`    "node_modules/@memoarchitect/${name}/src",\n`);
         expect(text).not.toContain('memoarchitect/logical');
         expect(planPackageMigration(root, versionOf).changes).toEqual([]);
     });

@@ -15,7 +15,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { LibraryRoot } from '../model/native-project.js';
-import { ontologyPackages } from '../model/installed-packages.js';
+import { npmPackageFolders, ontologyPackages } from '../model/installed-packages.js';
 import { findSysmlFiles } from '../model/sysml-files.js';
 import type { Migration, MigrationProject } from './migration.js';
 
@@ -252,10 +252,11 @@ function ownAttributes({ libraryRoots, texts, edit }: MigrationProject): void {
 
 // ── AADL and the editor ──────────────────────────────────────────────────────
 
-/** A `syside.toml` that names the ontology's folder, with the folders of the installed packages it brings in. */
+/** A `syside.toml` that names the ontology's folder, with the folders of the packages it and the project bring in. */
 function withPackageFolders(projectRoot: string, text: string): string {
     return text.replace(/^([ \t]*)(["'])((?:\.\/)?node_modules\/)@memoarchitect\/ontology\/src\/?\2,?[^\n]*$/m, (line, indent: string, quote: string, modules: string) => {
-        const missing = [...ontologyPackages()].flatMap(name => ['src', 'externals'].map(folder => `${name}/${folder}`))
+        const own = npmPackageFolders(projectRoot).flatMap(folder => /@memoarchitect[\\/][^\\/]+$/.exec(folder)?.[0].replace('\\', '/') ?? []);
+        const missing = [...new Set([...ontologyPackages(), ...own])].flatMap(name => ['src', 'externals'].map(folder => `${name}/${folder}`))
             .filter(folder => existsSync(join(projectRoot, 'node_modules', folder)) && !text.includes(`node_modules/${folder}`));
         if (missing.length === 0) return line;
         const first = /["'],/.test(line) ? line : line.replace(/(["'])(\s*(?:#.*)?)$/, '$1,$2');
@@ -352,7 +353,7 @@ function change(project: MigrationProject): void {
     if (!existsSync(editor)) return;
     const before = readFileSync(editor, 'utf8');
     const text = withPackageFolders(projectRoot, before);
-    if (text !== before) edit(editor, text, ['names the folders of the packages the ontology brings in']);
+    if (text !== before) edit(editor, text, ['names the folders of the packages the project uses']);
 }
 
 export const clearNames: Migration = { version: '2.0.0', change };
