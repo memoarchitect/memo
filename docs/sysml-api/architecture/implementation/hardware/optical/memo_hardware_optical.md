@@ -62,7 +62,7 @@ part def OpticalComponent specializes PhysicalComponent
 
 Public namespace: `memo::architecture::implementation::hardware::optical`. Declared packages: `memo_architecture_implementation_hardware_optical`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/implementation/src/architecture/implementation/hardware/optical/memo_hardware_optical.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/implementation/hardware/optical/memo_hardware_optical.sysml)
 
 ??? info "Imports"
 

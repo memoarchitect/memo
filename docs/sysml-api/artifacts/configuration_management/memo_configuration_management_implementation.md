@@ -197,7 +197,7 @@ metadata def IntroducedBy :> MemoTypedDependency
 
 Public namespace: `memo::artifacts::configuration_management`. Declared packages: `memo_artifacts_configuration_management_implementation`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/implementation/src/artifacts/configuration_management/memo_configuration_management_implementation.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/implementation/artifacts/configuration_management/memo_configuration_management_implementation.sysml)
 
 ??? info "Imports"
 

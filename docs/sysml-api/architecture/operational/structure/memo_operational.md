@@ -302,7 +302,7 @@ metadata def RealizesCapability :> MemoTypedDependency
 
 Public namespace: `memo::architecture::operational::structure`. Declared packages: `memo_architecture_operational_structure`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/operational/src/architecture/operational/structure/memo_operational.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/operational/structure/memo_operational.sysml)
 
 ??? info "Imports"
 

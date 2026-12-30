@@ -1085,7 +1085,7 @@ metadata def <hasFailureMode> HasFailureModeMetadata :> SemanticMetadata
 
 Public namespace: `memo::assurance::safety_risk::analysis`. Declared packages: `memo_assurance_safety_risk_analysis`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/risk/src/assurance/safety_risk/analysis/memo_fmea.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/safety_risk/analysis/memo_fmea.sysml)
 
 ??? info "Imports"
 

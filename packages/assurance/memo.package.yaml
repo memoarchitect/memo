@@ -10,4 +10,4 @@ tags:
 - memo
 - assurance
 - medical-device
-sysmlDir: ./src
+sysmlDir: ../../src/assurance/common

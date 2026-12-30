@@ -1413,7 +1413,7 @@ part def ViewInclusionRule specializes MemoPart
 
 Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_viewpoints_definitions_diagrams`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/diagrams/src/viewpoints/definitions/memo_viewpoint_definitions_diagrams.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/diagrams/viewpoints/definitions/memo_viewpoint_definitions_diagrams.sysml)
 
 ??? info "Imports"
 

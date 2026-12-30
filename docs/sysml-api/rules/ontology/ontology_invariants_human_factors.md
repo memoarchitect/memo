@@ -95,7 +95,7 @@ constraint def ErrorAtElementSourceKindRule :> MemoConsistencyRule
 
 Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontology_human_factors`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/human-factors/src/rules/ontology/ontology_invariants_human_factors.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/human_factors/rules/ontology/ontology_invariants_human_factors.sysml)
 
 ??? info "Imports"
 

@@ -154,7 +154,7 @@ part def MemoActor specializes OperationalParticipant
 
 Public namespace: `memo::architecture::operational::context::actors`. Declared packages: `memo_architecture_operational_context_actors`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/operational/src/architecture/operational/context/actors/memo_actors.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/operational/context/actors/memo_actors.sysml)
 
 ??? info "Imports"
 

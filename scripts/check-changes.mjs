@@ -6,8 +6,8 @@
 // does not have yet is a release waiting to be published, and is left out.
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { REPO_ROOT, publishedPackages, run, walk } from './lib.mjs';
+import { dirname, join } from 'node:path';
+import { REPO_ROOT, packPackage, publishedPackages, run, walk } from './lib.mjs';
 import { LEVELS, SCOPE, highest, dividedPackages, missingMigration, readNotes, readVersions, releasedVersions } from './lib/versions.mjs';
 import { compareSysml } from './lib/sysml-diff.mjs';
 
@@ -25,7 +25,8 @@ function unpack(directory) {
     if (!archive || run('tar', ['-xzf', join(directory, archive), '-C', target]).status !== 0) return undefined;
     return join(target, 'package');
 }
-const contents = (folder) => new Map(walk(folder, { skipDirs: [] }).map(file => [file, readFileSync(join(folder, file), 'utf8')]));
+// Before 1.3 the document templates were in `src/`, and the reader finds them in both places.
+const contents = (folder) => new Map(walk(folder, { skipDirs: [] }).map(file => [file.replace(/^src\/artifacts\/(?=templates\/)/, ''), readFileSync(join(folder, file), 'utf8')]));
 /** A package's text without what every release changes: the versions of MEMO's packages. */
 const settle = (file, text) => {
     if (file === 'package.json') {
@@ -44,10 +45,8 @@ const sysmlOf = (files) => [...files].filter(([file]) => file.endsWith('.sysml')
 const now = new Map();
 const packed = (item) => {
     if (!now.has(item.name)) {
-        const directory = mkdtempSync(join(work, 'now-'));
-        const result = run('pnpm', ['pack', '--pack-destination', directory], { cwd: join(REPO_ROOT, item.folder) });
-        const folder = result.status === 0 ? unpack(directory) : undefined;
-        if (!folder) fail(`${item.name} could not be packed:\n${result.output}`);
+        const folder = unpack(dirname(packPackage(item, work)));
+        if (!folder) fail(`${item.name} could not be unpacked`);
         now.set(item.name, contents(folder));
     }
     return now.get(item.name);
@@ -88,7 +87,7 @@ try {
             for (const level of LEVELS) reasons[level].push(...found[level]);
         }
         for (const file of files.filter(file => !file.endsWith('.sysml') || file.startsWith('examples/'))) {
-            if (/^src\/artifacts\/templates\//.test(file)) {
+            if (/^templates\/dhf\//.test(file)) {
                 const now = after.get(file) ?? broughtIn(item).map(each => packed(each).get(file)).find(text => text !== undefined);
                 if (now !== before.get(file)) reasons[now === undefined ? 'major' : 'minor'].push(`${file} ${now === undefined ? 'is gone' : 'changed'}`);
             }

@@ -31,15 +31,13 @@ const replace = (path, pattern, replacement) => {
 for (const { folder, name } of packages) {
   const version = versions.get(name);
   replace(join(folder, 'package.json'), /^(  "version": ")[^"]+(",)$/m, `$1${version}$2`);
-  // The ontology's descriptors are in folders of their own. A descriptor's version is always bare, so matching
-  // that one form makes a file that drifts to another shape fail here.
-  const descriptors = name === ONTOLOGY ? ['ontology', 'profile'] : [folder];
-  for (const descriptor of descriptors.map(place => join(place, 'memo.package.yaml')).filter(existsSync)) {
-    replace(descriptor, /^(version: )[^\s"']+$/m, `$1${version}`);
-  }
+  // The ontology is the repository's root, and its descriptor is with the others. A descriptor's version is always
+  // bare, so matching that one form makes a file that drifts to another shape fail here.
+  const descriptor = join(name === ONTOLOGY ? 'packages/ontology' : folder, 'memo.package.yaml');
+  if (existsSync(descriptor)) replace(descriptor, /^(version: )[^\s"']+$/m, `$1${version}`);
 }
 // A methodology states its version in the model too.
-replace('methodologies/default/src/profiles/memo_profiles.sysml', /^(\s+attribute :>> version = ")[^"]+(";)$/gm, `$1${versions.get('@memoarchitect/methodology-default')}$2`);
+replace('src/methodology/profiles/memo_profiles.sysml', /^(\s+attribute :>> version = ")[^"]+(";)$/gm, `$1${versions.get('@memoarchitect/methodology-default')}$2`);
 // An example is a project like any other: it depends on the packages it uses, at the versions it ships with.
 for (const name of existsSync('examples') ? readdirSync('examples') : []) {
   const manifest = join('examples', name, 'package.json');

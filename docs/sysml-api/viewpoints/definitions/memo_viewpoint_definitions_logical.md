@@ -146,7 +146,7 @@ view def MemoBehaviorTreeView :> MemoDiagramView
 
 Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_viewpoints_definitions_logical`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/logical/src/viewpoints/definitions/memo_viewpoint_definitions_logical.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/logical/viewpoints/definitions/memo_viewpoint_definitions_logical.sysml)
 
 ??? info "Imports"
 

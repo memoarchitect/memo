@@ -1118,7 +1118,7 @@ metadata def <allowedToUse> AllowedToUseMetadata :> SemanticMetadata
 
 Public namespace: `memo::architecture::logical::structure`. Declared packages: `memo_architecture_logical_structure`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/logical/src/architecture/logical/structure/memo_logical_structure.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/logical/structure/memo_logical_structure.sysml)
 
 ??? info "Imports"
 

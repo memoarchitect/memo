@@ -7,28 +7,30 @@
 // set, and no test noticed, because every test runs in the workspace where the
 // path happens to exist.
 //
-// They live under `src/artifacts/templates/dhf/` of the layer or discipline that
-// writes the document, which is both where the artifacts taxonomy puts document
-// templates and a directory each package actually publishes.
+// They live under `templates/dhf/` of the layer or discipline that
+// writes the document, a directory each package actually publishes. Before 1.3 they
+// were in `src/artifacts/templates/dhf/`, the name that finds them in both.
 
 import { describe, it, expect } from 'vitest';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 
 import { contentFolders, resolveContentPackageRoot } from '../model/paths.js';
 const memoRoot = resolveContentPackageRoot();
 const TEMPLATES = 'src/artifacts/templates/dhf';
 const STANDARDS = 'src/artifacts/standards';
 const available = existsSync(memoRoot);
-/** The `files` list of the package that a content folder is in. */
-const published = (folder: string, path: string): string[] =>
-    JSON.parse(readFileSync(join(folder.slice(0, -path.length), 'package.json'), 'utf-8')).files;
+/** The packages of this repository, with what each one publishes. An entry it does not have itself comes from the repository's root. */
+const packages = readdirSync(join(memoRoot, 'packages')).map(name => join(memoRoot, 'packages', name)).filter(dir => existsSync(join(dir, 'package.json')))
+    .map(dir => ({ name: basename(dir), files: (JSON.parse(readFileSync(join(dir, 'package.json'), 'utf-8')).files as string[])
+        .map(entry => [join(dir, entry), join(memoRoot, entry)].find(path => existsSync(path)) ?? '') }));
+const ownersOf = (folder: string) => packages.filter(({ files }) => files.some(entry => entry && `${folder}/`.startsWith(entry))).map(({ name }) => name);
 
 describe.runIf(available)('DHF template packaging', () => {
-    it('keeps each package\'s templates under the artifacts taxonomy', () => {
-        const owners = contentFolders(TEMPLATES).map(folder => folder.slice(0, -TEMPLATES.length - 1).split('/').at(-1));
+    it('keeps each package\'s templates with the package, outside the SysML source', () => {
+        const owners = contentFolders(TEMPLATES).flatMap(ownersOf);
         expect(owners).toEqual(expect.arrayContaining(['risk', 'cybersecurity', 'human-factors', 'requirements', 'verification', 'implementation', 'architecture', 'assurance']));
-        expect(readdirSync(join(memoRoot, 'src')).filter(name => !name.endsWith('.sysml'))).toEqual([]);
+        expect(contentFolders(TEMPLATES).filter(folder => folder.includes('/src/'))).toEqual([]);
     });
 
     it.each([TEMPLATES, STANDARDS])('publishes every directory that holds %s', path => {
@@ -37,7 +39,7 @@ describe.runIf(available)('DHF template packaging', () => {
         const folders = contentFolders(path);
         expect(folders.length).toBeGreaterThan(0);
         for (const folder of folders) {
-            expect(published(folder, path).some(entry => path.startsWith(entry.replace(/\/$/, ''))), folder).toBe(true);
+            expect(ownersOf(folder), folder).toHaveLength(1);
         }
     });
 

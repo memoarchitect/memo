@@ -390,7 +390,7 @@ part def Archetype :> MemoPart
 
 Public namespace: `memo_methodology::core`. Declared packages: `memo_methodology_core`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/methodologies/default/src/core/memo_core.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/methodology/core/memo_core.sysml)
 
 ??? info "Imports"
 

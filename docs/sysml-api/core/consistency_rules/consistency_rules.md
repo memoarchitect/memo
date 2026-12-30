@@ -300,7 +300,7 @@ part def CoverageConsistencyRule specializes ConsistencyRule
 
 Public namespace: `memo::core::consistency_rules`. Declared packages: `memo_core_consistency_rules`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/core/src/core/consistency_rules/consistency_rules.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/base/consistency_rules/consistency_rules.sysml)
 
 ??? info "Imports"
 

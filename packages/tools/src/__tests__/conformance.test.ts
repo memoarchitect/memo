@@ -1,13 +1,14 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { resolve, join, relative, dirname } from 'node:path';
-import { contentFolders, resolveContentPackageRoot } from '../model/paths.js';
+import { subjectPath } from '../model/subject-path.js';
+import { resolveContentPackageRoot } from '../model/paths.js';
 import { findSysmlFiles } from '../model/sysml-files.js';
 import { filesToCheck } from '../commands/toolchain.js';
 
 const CONTENT_ROOT = resolveContentPackageRoot();
-// The ontology's own sources: the combined packages in `src/`, and each layer and discipline in `packages/<name>/src/`.
-const ONTOLOGY_ROOTS = contentFolders('src').filter(dir => !relative(CONTENT_ROOT, dir).startsWith('extensions'));
+// All SysML source of every package: the ontology, the extensions and the methodology.
+const SOURCE_ROOT = resolve(CONTENT_ROOT, 'src');
 
 // The canonical ontology and its example projects are scanned separately so
 // package workspace dirs, installed dependencies, output, and git metadata are
@@ -27,17 +28,14 @@ function collectSysmlFiles(dir: string): string[] {
 }
 
 const EXAMPLES_ROOT = resolve(CONTENT_ROOT, 'examples');
-// Extensions are ontology, not examples: reusable packages that specialize the
-// base, living beside `src/` rather than under `examples/`. They are authored
-// source and are held to the same conformance rules — and a project that
-// imports one resolves its package from here.
-const EXTENSIONS_ROOT = resolve(CONTENT_ROOT, 'extensions');
-const METHODOLOGIES_ROOT = resolve(CONTENT_ROOT, 'methodologies');
 // The FMA classes are generated from the index: 18 MB in which there is nothing authored to check.
-const GENERATED_SOURCE = /[\\/]extensions[\\/]anatomy\w*[\\/]src[\\/]fma[\\/]/;
-/** A file's path in the `src/` of the ontology or of one of its packages; nothing for any other file. */
-const innerPathOf = (relPath: string): string | undefined => /^(?:packages\/[^/]+\/)?src\/(.+)$/.exec(relPath)?.[1];
-const STDLIB_WRAPPER_DIR = resolve(CONTENT_ROOT, 'packages/core/src/core/stdlib');
+const GENERATED_SOURCE = /[\\/]src[\\/]anatomy[\\/]\w+[\\/]fma[\\/]/;
+/** An ontology file's path in the `memo::` tree; nothing for any other file. */
+const innerPathOf = (relPath: string): string | undefined => {
+    const path = /^src\/(?!(?:methodology|clinical|anatomy|assurance\/risk_analysis)\/)(.+)$/.exec(relPath)?.[1];
+    return path && subjectPath(path);
+};
+const STDLIB_WRAPPER_DIR = resolve(CONTENT_ROOT, 'src/core/base/stdlib');
 
 const STANDARD_LIBRARY_PACKAGES = [
     'ScalarValues', 'BaseFunctions', 'Collections',
@@ -70,16 +68,13 @@ const KERNEL_IMPORT_RE = new RegExp(
 );
 
 const sysmlFiles = [
-    ...ONTOLOGY_ROOTS.flatMap(collectSysmlFiles),
-    ...collectSysmlFiles(METHODOLOGIES_ROOT),
-    ...collectSysmlFiles(EXTENSIONS_ROOT),
+    ...collectSysmlFiles(SOURCE_ROOT),
     ...collectSysmlFiles(EXAMPLES_ROOT),
 ];
 
 describe('DD-2: only required ScalarValues may be imported directly (ADR-1-13)', () => {
     const roots = [
-        ...ONTOLOGY_ROOTS.map(dir => ({ label: 'ontology', dir })),
-        { label: 'extensions', dir: EXTENSIONS_ROOT },
+        { label: 'src', dir: SOURCE_ROOT },
         { label: 'examples', dir: EXAMPLES_ROOT },
     ];
 
@@ -155,7 +150,7 @@ describe('DD-4: Syside compatibility — structural invariants', () => {
         // The examples are read as `memo toolchain check` reads them (`filesToCheck`): with any library a project
         // keeps in its own `memo_packages/`, which the walk skips.
         const files = [
-            ...[...ONTOLOGY_ROOTS, METHODOLOGIES_ROOT, EXTENSIONS_ROOT].filter(dir => existsSync(dir)).flatMap(collectSysmlFiles),
+            ...collectSysmlFiles(SOURCE_ROOT),
             ...(existsSync(EXAMPLES_ROOT) ? filesToCheck(EXAMPLES_ROOT) : []),
         ];
         const entries: { relPath: string; text: string; allPackages: string[]; leafPackages: string[]; imports: string[] }[] = [];
@@ -183,7 +178,7 @@ describe('DD-4: Syside compatibility — structural invariants', () => {
     const allEntries = collectAllSysml();
     // Every declared package FQN (wrappers + leaves) across all files is a valid import target.
     // So is the generated facade of each anatomy package, whose files are not read here.
-    const anatomyFacades = readdirSync(EXTENSIONS_ROOT).filter(dir => dir.startsWith('anatomy_')).map(dir => `memo_extension_${dir}`);
+    const anatomyFacades = readdirSync(resolve(CONTENT_ROOT, 'src/anatomy')).filter(dir => dir !== 'all' && dir !== 'base').map(dir => `memo_extension_anatomy_${dir}`);
     const declaredPackages = new Set([...allEntries.flatMap(e => e.allPackages), ...anatomyFacades]);
 
     it('C1: every SysML source has a unique package declaration', () => {
@@ -317,10 +312,10 @@ describe('DD-4: Syside compatibility — structural invariants', () => {
 
 describe('DD-5: sysand publish dry-run — publishable packages', () => {
     const PACKAGE_MAP: { name: string; level: string; dirs: string[] }[] = [
-        { name: '@memoarchitect/core', level: 'L0', dirs: ['packages/core/src'] },
-        { name: '@memoarchitect/ontology', level: 'L1', dirs: ['src'] },
-        { name: '@memoarchitect/risk', level: 'L1', dirs: ['packages/risk/src'] },
-        { name: '@memoarchitect/methodology-default', level: 'L2', dirs: ['methodologies/default/src'] },
+        { name: '@memoarchitect/core', level: 'L0', dirs: ['src/core/base'] },
+        { name: '@memoarchitect/ontology', level: 'L1', dirs: ['src/ontology'] },
+        { name: '@memoarchitect/risk', level: 'L1', dirs: ['src/assurance/safety_risk'] },
+        { name: '@memoarchitect/methodology-default', level: 'L2', dirs: ['src/methodology'] },
     ];
 
     function collectPackageFiles(pkg: typeof PACKAGE_MAP[0]): string[] {
@@ -376,7 +371,7 @@ describe('DD-6: naming + casing lint (ADR-1-12)', () => {
     const ATTR_RE = /(?:^|\n)\s*attribute\s+(\w+)\s*(?::|;|=)/g;
 
     function collectAllSysml(): { relPath: string; text: string }[] {
-        const dirs = [...ONTOLOGY_ROOTS, EXTENSIONS_ROOT, EXAMPLES_ROOT];
+        const dirs = [SOURCE_ROOT, EXAMPLES_ROOT];
         const entries: { relPath: string; text: string }[] = [];
         const root = CONTENT_ROOT;
         for (const dir of dirs) {
@@ -458,17 +453,5 @@ describe('DD-6: naming + casing lint (ADR-1-12)', () => {
             }
         }
         expect(violations, violations.join('\n')).toHaveLength(0);
-    });
-
-    it('lint.mjs exits cleanly with zero P6 violations', async () => {
-        const { execSync } = await import('node:child_process');
-        const repoRoot = resolve(__dirname, '../..');
-        const result = execSync('node tools/ontology-tools/lint.mjs', {
-            cwd: repoRoot,
-            encoding: 'utf-8',
-            timeout: 30_000,
-        });
-        expect(result).toContain('lint passed');
-        expect(result).not.toMatch(/P6/);
     });
 });

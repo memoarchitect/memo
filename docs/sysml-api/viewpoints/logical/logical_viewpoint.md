@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::logical`. Declared packages: `memo_viewpoints_logical_logical_viewpoint`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/logical/src/viewpoints/logical/logical_viewpoint.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/logical/viewpoints/logical/logical_viewpoint.sysml)
 
 ??? info "Imports"
 

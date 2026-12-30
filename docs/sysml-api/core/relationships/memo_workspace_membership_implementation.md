@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::core::relationships`. Declared packages: `memo_core_relationships_workspace_membership_implementation`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/implementation/src/core/relationships/memo_workspace_membership_implementation.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/implementation/core/relationships/memo_workspace_membership_implementation.sysml)
 
 ??? info "Imports"
 

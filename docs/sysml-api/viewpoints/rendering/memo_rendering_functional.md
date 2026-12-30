@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::rendering`. Declared packages: `memo_viewpoints_rendering_functional`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/functional/src/viewpoints/rendering/memo_rendering_functional.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/functional/viewpoints/rendering/memo_rendering_functional.sysml)
 
 ??? info "Imports"
 

@@ -54,7 +54,7 @@ constraint def ReqToArchTraceRule :> MemoConsistencyRule
 
 Public namespace: `memo::rules::crosslayer`. Declared packages: `memo_rules_crosslayer_requirements`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/requirements/src/rules/crosslayer/cross_layer_rules_requirements.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/requirements/rules/crosslayer/cross_layer_rules_requirements.sysml)
 
 ??? info "Imports"
 

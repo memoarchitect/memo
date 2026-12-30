@@ -878,7 +878,7 @@ metadata def <dependsOnSoup> DependsOnSoupMetadata :> SemanticMetadata
 
 Public namespace: `memo::architecture::implementation::software::structure`. Declared packages: `memo_architecture_implementation_software_structure`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/implementation/src/architecture/implementation/software/structure/memo_software_structure.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/implementation/software/structure/memo_software_structure.sysml)
 
 ??? info "Imports"
 

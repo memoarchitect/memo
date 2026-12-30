@@ -57,7 +57,7 @@ part def QualityGate :> MemoPart
 
 Public namespace: `memo_methodology::gates`. Declared packages: `memo_methodology_gates`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/methodologies/default/src/gates/memo_gates.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/methodology/gates/memo_gates.sysml)
 
 ??? info "Imports"
 

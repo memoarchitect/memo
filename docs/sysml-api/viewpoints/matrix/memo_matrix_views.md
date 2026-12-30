@@ -308,7 +308,7 @@ view def MemoDependencyMatrixView :> MemoDiagramView
 
 Public namespace: `memo::viewpoints::matrix`. Declared packages: `memo_viewpoints_matrix`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/diagrams/src/viewpoints/matrix/memo_matrix_views.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/diagrams/viewpoints/matrix/memo_matrix_views.sysml)
 
 ??? info "Imports"
 

@@ -1,33 +1,25 @@
 // ─── The ontology source, read once for every docs generator ─────────────
 //
-// A lightweight reading of every package's src/**/*.sysml: each file's packages, imports and
+// A lightweight reading of src/**/*.sysml: each file's packages, imports and
 // definitions, with each definition's kind, supertypes, relationship ends
 // (source first), enumeration values and description. generate-sysml-api.mjs
 // and generate-ontology-figures.mjs both read the ontology through this, so
 // what the API pages say exists and what the figures check against agree.
 
+import { subjectPath } from './layout.mjs';
 import { featuresOf, maskSource } from './sysml-features.mjs';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const root = fileURLToPath(new URL('../../', import.meta.url));
-// The methodology is a package of its own. Its pages and figures keep their place beside the ontology's.
-const methodologyRoot = join(root, 'methodologies', 'default', 'src');
+const sourceRoot = join(root, 'src');
 
 export const walk = (directory) => readdirSync(directory)
   .flatMap((name) => {
     const path = join(directory, name);
     return statSync(path).isDirectory() ? walk(path) : [path];
   });
-
-/**
- * The `src/` folders of the ontology: its own, which only brings the packages together, and one for each package
- * in `packages/`. A file has the same path in its folder as it has in the `memo::` namespace, so the folders read
- * as one tree.
- */
-export const ontologyRoots = [join(root, 'src'), ...readdirSync(join(root, 'packages'))
-  .filter((name) => existsSync(join(root, 'packages', name, 'memo.package.yaml'))).map((name) => join(root, 'packages', name, 'src'))];
 
 export const posix = (path) => path.split(sep).join('/');
 export const escapeCell = (value) => String(value ?? '').replaceAll('|', '\\|').replaceAll('\n', ' ');
@@ -124,24 +116,28 @@ const endsOf = (body) => {
 const packagePattern = /^\s*package\s+([A-Za-z_][A-Za-z0-9_]*)\s*\{/gm;
 const importPattern = /^\s*(public|private)?\s*import\s+([^;]+);/gm;
 
-// The FMA classes (extensions/anatomy*/src/fma) are generated and number more than 100,000: they are described, not listed.
-const extensionSources = readdirSync(join(root, 'extensions')).map((name) => join(root, 'extensions', name, 'src')).filter(existsSync).flatMap(walk)
-  .filter((path) => !/\/anatomy\w*\/src\/fma\//.test(posix(path)));
-const sourceFiles = [...ontologyRoots.flatMap(walk), ...walk(methodologyRoot), ...extensionSources]
-  .filter((path) => path.endsWith('.sysml'))
+// The FMA classes (src/anatomy/*/fma) are generated and number more than 100,000: they are described, not listed.
+const sourceFiles = walk(sourceRoot)
+  .filter((path) => path.endsWith('.sysml') && !/\/anatomy\/\w+\/fma\//.test(posix(path)))
   .sort();
 
-const clinicalRoot = join(root, 'extensions', 'clinical', 'src');
+/** Where the pages of an extension's own definitions are: links to them are in use, so they keep their place. */
+const extensionPages = [
+  [/^clinical\/(?!(?:rules|viewpoints)\/)/, 'extensions/clinical/src/'],
+  [/^anatomy\/all\//, 'extensions/anatomy/src/'],
+  [/^anatomy\/(\w+)\//, 'extensions/anatomy_$1/src/'],
+  [/^assurance\/risk_analysis\//, 'extensions/risk_analysis/src/'],
+];
 
 export const records = sourceFiles.map((path) => {
   const source = readFileSync(path, 'utf8');
   const sourcePath = posix(relative(root, path));
-  // The clinical package adds types to folders of the ontology's own tree, such as `architecture/operational/`.
-  const ontologyRoot = [...ontologyRoots, clinicalRoot].find((folder) => path.startsWith(folder + sep));
-  const inTree = ontologyRoot && (ontologyRoot !== clinicalRoot || /^(?:architecture|rules|viewpoints)$/.test(relative(ontologyRoot, path).split(sep)[0]));
-  const isExtension = !inTree && sourcePath.startsWith('extensions/');
-  const isMethodology = sourcePath.startsWith('methodologies/');
-  const relativeSource = isExtension ? sourcePath : isMethodology ? `methodology/${posix(relative(methodologyRoot, path))}` : posix(relative(ontologyRoot, path));
+  const inSource = posix(relative(sourceRoot, path));
+  // The clinical package adds rules and viewpoints to the ontology's own tree, so those are not an extension's.
+  const page = extensionPages.find(([pattern]) => pattern.test(inSource));
+  const isExtension = Boolean(page);
+  const isMethodology = inSource.startsWith('methodology/');
+  const relativeSource = page ? inSource.replace(...page) : subjectPath(inSource);
   const outputPath = relativeSource.replace(/\.sysml$/, '.md');
   const directoryParts = relativeSource.split('/').slice(0, -1);
   const publicNamespace = isExtension ? [...source.matchAll(packagePattern)][0]?.[1] : !directoryParts.length && !isMethodology
@@ -205,7 +201,7 @@ export const records = sourceFiles.map((path) => {
     imports,
     declarations,
   };
-});
+}).sort((left, right) => (left.relativeSource < right.relativeSource ? -1 : 1));
 
 export const declarationRecords = records.flatMap((record) =>
   record.declarations.map((declaration) => ({ ...declaration, record })),
@@ -213,7 +209,7 @@ export const declarationRecords = records.flatMap((record) =>
 
 /** Supertypes declared by vendored external libraries (for `conformsTo` checks without registering them as MEMO kinds). */
 const externalSupertypes = new Map();
-const externalAadlDir = join(root, 'packages', 'implementation', 'externals', 'sysmlv2-aadl', 'aadl.library');
+const externalAadlDir = join(root, 'externals', 'sysmlv2-aadl', 'aadl.library');
 if (existsSync(externalAadlDir)) {
   for (const name of readdirSync(externalAadlDir).filter((f) => f.endsWith('.sysml'))) {
     const src = readFileSync(join(externalAadlDir, name), 'utf8');

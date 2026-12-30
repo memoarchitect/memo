@@ -20,7 +20,7 @@
 // has in the library. A package with nothing left is dropped, with its import in
 // the facade. A model that names nothing of the library loads nothing of it.
 //
-// The layout this reads is the one extensions/anatomy/scripts/generate-fma.mjs
+// The layout this reads is the one scripts/anatomy/generate-fma.mjs
 // writes: one `part def <id> Name :> Parent` at four spaces, ending at `;` or at a
 // line that is `    }`, and one feature per line at eight.
 // ─────────────────────────────────────────────────────────────────────────────

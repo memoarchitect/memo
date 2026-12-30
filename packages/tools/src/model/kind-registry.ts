@@ -562,7 +562,7 @@ export class KindRegistry {
      *
      * Layer, namespace and standard are derived from the declaring file's path
      * under `src/<layer>/`. An EXTENSION declares its types in
-     * `extensions/<name>/src/`, which matches no layer — so `RosNode`,
+     * a folder of its own, which matches no layer — so `RosNode`,
      * `CloudService` and `AadlThread` all landed in `unknown` and a project
      * that included one showed most of its model as unplaced.
      *

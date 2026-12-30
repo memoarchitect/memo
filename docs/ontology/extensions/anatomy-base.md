@@ -8,7 +8,7 @@ One type, `AnatomyEntity`. Every anatomical type of the anatomy packages special
 
 It also holds `AnatomySelector` and its presets, which a MEMO 1.1 project generated its anatomy from. They have no effect from 1.2 and end with 2.0.
 
-It declares no organ or tissue. Those are in the packages for each body system, such as [`extension-anatomy-digestive`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_digestive).
+It declares no organ or tissue. Those are in the packages for each body system, such as [`extension-anatomy-digestive`](https://github.com/memoarchitect/memo/tree/main/packages/extension-anatomy-digestive).
 
 ## Install
 

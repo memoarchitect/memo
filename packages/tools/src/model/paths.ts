@@ -9,8 +9,9 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { createRequire } from 'node:module';
 import { existsSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { withDependencies } from './installed-packages.js';
+import { readPackageManifest } from './package-manifest.js';
 
 const require = createRequire(import.meta.url);
 
@@ -49,7 +50,17 @@ export function resolveContentPackageRoot(): string {
  * each layer and discipline brings its own documents and views. An ontology before 1.3 is one package and has them all.
  */
 export function contentFolders(path: string): string[] {
-    return withDependencies(resolveContentPackageRoot()).map(root => join(root, path)).filter(folder => existsSync(folder));
+    return withDependencies(resolveContentPackageRoot()).flatMap(root => {
+        const { sysmlDir } = readPackageManifest(root).manifest;
+        const below = /^src(?:\/|$)(.*)$/.exec(path)?.[1];
+        return [...new Set([
+            join(root, path),
+            // From 1.3 `src/` holds SysML only, below the folder the package's descriptor names, and the document
+            // templates are beside it.
+            ...below !== undefined && sysmlDir ? [resolve(root, sysmlDir, below)] : [],
+            ...path.startsWith('src/artifacts/templates/') ? [join(root, path.slice('src/artifacts/'.length))] : [],
+        ])].filter(folder => existsSync(folder));
+    });
 }
 
 /** Relative path (from a legacy tools checkout) to the ontology repository. */

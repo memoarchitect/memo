@@ -25,10 +25,12 @@
   },
   "files": [
     "README.md",
-    "LICENSES/",
+    "LICENSES/CC-BY-ND-4.0.txt",
+    "LICENSES/MIT.txt",
     "memo.package.yaml",
-    "src/",
-    "externals/"
+    "src/architecture/implementation/",
+    "templates/",
+    "externals/sysmlv2-aadl/"
   ],
   "dependencies": {
     "@memoarchitect/logical": "workspace:^"

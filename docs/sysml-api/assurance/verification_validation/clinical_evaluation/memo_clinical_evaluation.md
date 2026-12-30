@@ -58,7 +58,7 @@ part def ClinicalEvaluation :> MemoPart
 
 Public namespace: `memo::assurance::verification_validation::clinical_evaluation`. Declared packages: `memo_assurance_verification_validation_clinical_evaluation`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/assurance/src/assurance/verification_validation/clinical_evaluation/memo_clinical_evaluation.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/common/verification_validation/clinical_evaluation/memo_clinical_evaluation.sysml)
 
 ??? info "Imports"
 

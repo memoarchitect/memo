@@ -177,7 +177,7 @@ constraint def ChangeTraceRule :> MemoConsistencyRule
 
 Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure_assurance`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/assurance/src/rules/closure/closure_rules_assurance.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/common/rules/closure/closure_rules_assurance.sysml)
 
 ??? info "Imports"
 

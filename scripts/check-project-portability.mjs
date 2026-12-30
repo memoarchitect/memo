@@ -67,18 +67,17 @@ const imported = new Set();
 for (const file of sysmlFiles) {
     for (const match of readFileSync(join(projectDir, file), 'utf8').matchAll(/import\s+(memo_(?:extension|methodology)[A-Za-z0-9_]*)/g)) imported.add(match[1]);
 }
-const packages = publishedPackages().filter(({ folder }) => folder !== 'packages/tools' && existsSync(join(REPO_ROOT, folder, 'src')));
+const packages = publishedPackages().filter(({ source }) => source);
 const byName = new Map(packages.map(item => [item.name, item]));
 const closure = new Set();
 const add = (item) => { if (item && !closure.has(item)) { closure.add(item); item.dependencies.forEach(name => add(byName.get(name))); } };
 add(byName.get('@memoarchitect/ontology'));
 for (const item of packages) {
-    const { folder } = item;
-    const candidate = join(REPO_ROOT, folder, 'src');
+    const candidate = join(REPO_ROOT, item.source);
     const text = walk(candidate, { keep: (_r, f) => f.endsWith('.sysml') }).map(f => readFileSync(join(candidate, f), 'utf8')).join('\n');
     if ([...imported].some(pkg => new RegExp(`^package\\s+${pkg}\\s*\\{`, 'm').test(text))) add(item);
 }
-const reusableRoots = [...closure].map(({ folder }) => join(REPO_ROOT, folder, 'src'));
+const reusableRoots = [...closure].map(({ source }) => join(REPO_ROOT, source));
 
 // ── 2. The validator, through memo toolchain check ───────────────────────────
 const checked = toolchainCheck(cli, projectDir, [projectDir, ...reusableRoots]);

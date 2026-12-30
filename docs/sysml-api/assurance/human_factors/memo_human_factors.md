@@ -362,7 +362,7 @@ metadata def <testedByUsability> TestedByUsabilityMetadata :> SemanticMetadata
 
 Public namespace: `memo::assurance::human_factors`. Declared packages: `memo_assurance_human_factors`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/human-factors/src/assurance/human_factors/memo_human_factors.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/human_factors/memo_human_factors.sysml)
 
 ??? info "Imports"
 

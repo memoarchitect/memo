@@ -62,8 +62,6 @@
     "clean": "rm -rf lib src/language/generated",
     "memo": "node lib/bin/memo.js",
     "example:validate": "node scripts/validate-example.mjs",
-    "ontology:lint": "node tools/ontology-tools/lint.mjs",
-    "ontology:compat": "node tools/ontology-tools/syside-compat.mjs",
     "check:boundary": "node scripts/check-config-boundary.mjs",
     "check:scope": "node scripts/check-tools-scope.mjs",
     "check:baselines": "node scripts/verify-baseline.mjs",
@@ -71,8 +69,7 @@
     "check:corpus": "node scripts/convert-corpus.mjs",
     "check:metamodel": "node scripts/generate-sysml-ir.mjs --check",
     "corpus:vendor": "node scripts/vendor-corpus.mjs",
-    "corpus:verify": "node scripts/vendor-corpus.mjs --verify",
-    "check:transport": "node scripts/measure-transport-latency.mjs"
+    "corpus:verify": "node scripts/vendor-corpus.mjs --verify"
   },
   "dependencies": {
     "@memoarchitect/extension-anatomy": "workspace:^",
@@ -107,7 +104,6 @@
     "python/",
     "!lib/__tests__/",
     "!lib/**/*.test.*",
-    "src/grammar/",
     "corpus/sysml-v2-release/bnf/SysML-graphical-bnf.kgbnf",
     "corpus/sysml-v2-release/sysml.library/Domain Libraries/Quantities and Units/SI.sysml",
     "corpus/sysml-v2-release/sysml.library/Domain Libraries/Quantities and Units/SIPrefixes.sysml",

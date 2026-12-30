@@ -1,6 +1,6 @@
 manifest: 1
 packages:
-  "@memoarchitect/ontology": ./ontology
+  "@memoarchitect/ontology": ./packages/ontology
   "@memoarchitect/architecture": ./packages/architecture
   "@memoarchitect/assurance": ./packages/assurance
   "@memoarchitect/core": ./packages/core
@@ -17,8 +17,7 @@ packages:
   "@memoarchitect/risk": ./packages/risk
   "@memoarchitect/standards": ./packages/standards
   "@memoarchitect/verification": ./packages/verification
-  "@memoarchitect/medical-modeling-profile": ./profile
-  "@memoarchitect/methodology-default": ./methodologies/default
+  "@memoarchitect/methodology-default": ./packages/methodology-default
 init:
   defaultExtends: "@memoarchitect/methodology-default"
   rootImport: "memo"
@@ -34,19 +33,22 @@ examples:
 # project binding — so they sit beside the ontology, not under examples/.
 # `examples/ros-mobile-robot` demonstrates using one; it is not the extension.
 extensions:
-  template: ./extensions/template
-  clinical: ./extensions/clinical
-  anatomy: ./extensions/anatomy
-  anatomy_base: ./extensions/anatomy_base
-  anatomy_body_regions: ./extensions/anatomy_body_regions
-  anatomy_cardiovascular: ./extensions/anatomy_cardiovascular
-  anatomy_digestive: ./extensions/anatomy_digestive
-  anatomy_endocrine: ./extensions/anatomy_endocrine
-  anatomy_general: ./extensions/anatomy_general
-  anatomy_integumentary: ./extensions/anatomy_integumentary
-  anatomy_musculoskeletal: ./extensions/anatomy_musculoskeletal
-  anatomy_nervous: ./extensions/anatomy_nervous
-  anatomy_reproductive: ./extensions/anatomy_reproductive
-  anatomy_respiratory: ./extensions/anatomy_respiratory
-  anatomy_urinary: ./extensions/anatomy_urinary
-  risk_analysis: ./extensions/risk_analysis
+  template: ./templates/extension
+  clinical: ./packages/extension-clinical
+  anatomy: ./packages/extension-anatomy
+  anatomy_base: ./packages/extension-anatomy-base
+  anatomy_body_regions: ./packages/extension-anatomy-body-regions
+  anatomy_cardiovascular: ./packages/extension-anatomy-cardiovascular
+  anatomy_digestive: ./packages/extension-anatomy-digestive
+  anatomy_endocrine: ./packages/extension-anatomy-endocrine
+  anatomy_general: ./packages/extension-anatomy-general
+  anatomy_integumentary: ./packages/extension-anatomy-integumentary
+  anatomy_musculoskeletal: ./packages/extension-anatomy-musculoskeletal
+  anatomy_nervous: ./packages/extension-anatomy-nervous
+  anatomy_reproductive: ./packages/extension-anatomy-reproductive
+  anatomy_respiratory: ./packages/extension-anatomy-respiratory
+  anatomy_urinary: ./packages/extension-anatomy-urinary
+  risk_analysis: ./packages/extension-risk-analysis
+# Libraries of other publishers, unchanged and under their own licence.
+externals:
+  sysmlv2-aadl: ./externals/sysmlv2-aadl

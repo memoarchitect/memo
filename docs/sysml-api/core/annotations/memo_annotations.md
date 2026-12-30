@@ -404,7 +404,7 @@ metadata def <notesOn> NotesOnMetadata :> SemanticMetadata
 
 Public namespace: `memo::core::annotations`. Declared packages: `memo_core_annotations`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/core/src/core/annotations/memo_annotations.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/base/annotations/memo_annotations.sysml)
 
 ??? info "Imports"
 

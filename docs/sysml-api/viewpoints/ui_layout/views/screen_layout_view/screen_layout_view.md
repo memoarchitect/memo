@@ -79,7 +79,7 @@ view def MemoScreenLayoutView :> MemoDiagramView
 
 Public namespace: `memo::viewpoints::ui_layout::views::screen_layout_view`. Declared packages: `memo_viewpoints_ui_layout_views_screen_layout_view`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/implementation/src/viewpoints/ui_layout/views/screen_layout_view/screen_layout_view.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/implementation/viewpoints/ui_layout/views/screen_layout_view/screen_layout_view.sysml)
 
 ??? info "Imports"
 

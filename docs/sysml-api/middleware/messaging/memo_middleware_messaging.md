@@ -276,7 +276,7 @@ part def MessagingBroker specializes SoftwareComponent
 
 Public namespace: `memo::middleware::messaging`. Declared packages: `memo_middleware_messaging`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/realization/src/middleware/messaging/memo_middleware_messaging.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/realization/middleware/messaging/memo_middleware_messaging.sysml)
 
 ??? info "Imports"
 

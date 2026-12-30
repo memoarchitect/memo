@@ -10,4 +10,4 @@ tags:
 - memo
 - requirements
 - medical-device
-sysmlDir: ./src
+sysmlDir: ../../src/assurance/requirements

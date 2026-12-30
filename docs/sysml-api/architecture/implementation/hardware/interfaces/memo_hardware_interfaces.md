@@ -1796,7 +1796,7 @@ flow def PhysicalTransfer specializes PhysicalFlow
 
 Public namespace: `memo::architecture::implementation::hardware::interfaces`. Declared packages: `memo_architecture_implementation_hardware_interfaces`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/implementation/src/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.sysml)
 
 ??? info "Imports"
 

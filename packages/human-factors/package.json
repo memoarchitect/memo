@@ -26,9 +26,10 @@
   },
   "files": [
     "README.md",
-    "LICENSES/",
+    "LICENSES/MIT.txt",
     "memo.package.yaml",
-    "src/"
+    "src/assurance/human_factors/",
+    "templates/"
   ],
   "dependencies": {
     "@memoarchitect/operational": "workspace:^"

@@ -54,7 +54,7 @@ constraint def HazardMaxControlsRule :> MemoConsistencyRule
 
 Public namespace: `memo::rules::quantitative`. Declared packages: `memo_rules_quantitative_risk`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/risk/src/rules/quantitative/quantitative_rules_risk.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/safety_risk/rules/quantitative/quantitative_rules_risk.sysml)
 
 ??? info "Imports"
 

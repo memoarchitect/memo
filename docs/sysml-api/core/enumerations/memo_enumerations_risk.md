@@ -467,7 +467,7 @@ enum def HAZOPGuideWordKind
 
 Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enumerations_risk`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/risk/src/core/enumerations/memo_enumerations_risk.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/safety_risk/core/enumerations/memo_enumerations_risk.sysml)
 
 ??? info "Imports"
 

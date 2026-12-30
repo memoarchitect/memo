@@ -4,7 +4,7 @@ The root `memo` package is both the public import and the root of the navigable
 namespace map. Its aliases group declaration packages by responsibility while
 each definition retains its declaration package.
 
-The interface is defined in `src/memo_namespaces.sysml`.
+The interface is defined in `src/ontology/memo_namespaces.sysml`.
 
 ## The import used by a device model
 
@@ -38,7 +38,7 @@ Operational packages are nested below `memo::architecture::operational` rather
 than repeated as root aliases. Examples live outside the ontology and import
 the public library like other projects.
 
-Optional vocabulary belongs in extension packages under `extensions/`.
+Optional vocabulary belongs in extension packages.
 Examples include clinical procedures, AADL runtime families, cloud services, containers, messaging and ROS 2.
 These concepts do not apply to every project. Extensions provide reusable modeling vocabulary, so they belong beside the ontology rather than under `examples/`.
 They remain outside `memo::`.
@@ -68,7 +68,7 @@ Each layer contains its supporting packages. For example, functions, behavior,
 and constraints are below `functional`; structure and interfaces are below
 `logical`; deployment and physical packages are below `realization`.
 
-The namespace path is also the source-directory path after `src/`. Thus
+For the layers and disciplines the namespace path is also the path in `src/`. Thus
 `memo::architecture::logical::structure` is implemented under
 `src/architecture/logical/structure/`.
 

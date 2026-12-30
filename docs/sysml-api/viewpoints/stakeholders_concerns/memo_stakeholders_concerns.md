@@ -939,7 +939,7 @@ part def UsabilityEngineer :> MemoStakeholder
 
 Public namespace: `memo::viewpoints::stakeholders_concerns`. Declared packages: `memo_viewpoints_stakeholders_concerns`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/core/src/viewpoints/stakeholders_concerns/memo_stakeholders_concerns.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/base/viewpoints/stakeholders_concerns/memo_stakeholders_concerns.sysml)
 
 ??? info "Imports"
 

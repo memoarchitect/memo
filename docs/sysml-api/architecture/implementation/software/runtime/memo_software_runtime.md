@@ -450,7 +450,7 @@ part def OTSSoftwareComponent specializes SoftwareComponent
 
 Public namespace: `memo::architecture::implementation::software::runtime`. Declared packages: `memo_architecture_implementation_software_runtime`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/implementation/src/architecture/implementation/software/runtime/memo_software_runtime.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/implementation/software/runtime/memo_software_runtime.sysml)
 
 ??? info "Imports"
 

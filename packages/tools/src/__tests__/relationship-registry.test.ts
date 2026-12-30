@@ -255,7 +255,7 @@ describe.runIf(compilerConfigured && examplesPresent)('MEMO ontology relationshi
 
     it('declares the structural slots on MemoRelationship', async () => {
         const source = readFileSync(
-            join(resolveContentPackageRoot(), 'packages/core/src/core/relationships/memo_relationships.sysml'),
+            join(resolveContentPackageRoot(), 'src/core/base/relationships/memo_relationships.sysml'),
             'utf8');
         expect(source).toContain('attribute isReflexive : Boolean;');
         expect(source).toContain('attribute isUnique : Boolean;');
@@ -281,7 +281,7 @@ describe.runIf(compilerConfigured && examplesPresent)('MEMO ontology relationshi
     // why ports are part defs, why a function is a part with a separate action
     // stapled to it, and why allocating a function to an actor is rejected. The
     // constraints those types carried are now CR-ONT-060..073 in
-    // the packages' src/rules/ontology, and
+    // the packages' rules/ontology, and
     // relation-end-strictness.test.ts is what proves they fire. An end that
     // loses its type WITHOUT a rule is the regression this exemption list
     // exists to make visible.

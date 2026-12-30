@@ -54,7 +54,7 @@ constraint def ReleaseContainsSoupRule :> MemoConsistencyRule
 
 Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure_realization`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/realization/src/rules/closure/closure_rules_realization.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/realization/rules/closure/closure_rules_realization.sysml)
 
 ??? info "Imports"
 

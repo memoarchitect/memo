@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::software`. Declared packages: `memo_viewpoints_software_software_viewpoint`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/implementation/src/viewpoints/software/software_viewpoint.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/implementation/viewpoints/software/software_viewpoint.sysml)
 
 ??? info "Imports"
 

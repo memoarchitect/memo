@@ -344,7 +344,7 @@ constraint def FunctionalFlowOwnsItsStepsInScenariosRule :> MemoConsistencyRule
 
 Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontology_functional`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/functional/src/rules/ontology/ontology_invariants_functional.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/functional/rules/ontology/ontology_invariants_functional.sysml)
 
 ??? info "Imports"
 

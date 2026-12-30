@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::artifacts::standards`. Declared packages: `memo_artifacts_standards_iso_iec_ieee_42010`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/standards/src/artifacts/standards/iso_iec_ieee_42010.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/standards/artifacts/standards/iso_iec_ieee_42010.sysml)
 
 ??? info "Imports"
 

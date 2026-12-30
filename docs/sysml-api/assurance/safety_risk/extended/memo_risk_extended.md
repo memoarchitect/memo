@@ -473,7 +473,7 @@ metadata def <riskAnalysisIntroducesRisk> RiskAnalysisIntroducesRiskMetadata :> 
 
 Public namespace: `memo::assurance::safety_risk::extended`. Declared packages: `memo_assurance_safety_risk_extended`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/risk/src/assurance/safety_risk/extended/memo_risk_extended.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/safety_risk/extended/memo_risk_extended.sysml)
 
 ??? info "Imports"
 

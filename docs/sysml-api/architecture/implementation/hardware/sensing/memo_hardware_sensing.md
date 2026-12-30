@@ -112,7 +112,7 @@ part def Actuator specializes PhysicalComponent
 
 Public namespace: `memo::architecture::implementation::hardware::sensing`. Declared packages: `memo_architecture_implementation_hardware_sensing`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/implementation/src/architecture/implementation/hardware/sensing/memo_hardware_sensing.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/implementation/hardware/sensing/memo_hardware_sensing.sysml)
 
 ??? info "Imports"
 

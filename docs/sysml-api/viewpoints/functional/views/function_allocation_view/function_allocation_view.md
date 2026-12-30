@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::functional::views::function_allocation_view`. Declared packages: `memo_viewpoints_functional_views_function_allocation_view`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/functional/src/viewpoints/functional/views/function_allocation_view/function_allocation_view.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/functional/viewpoints/functional/views/function_allocation_view/function_allocation_view.sysml)
 
 ??? info "Imports"
 

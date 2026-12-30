@@ -127,7 +127,7 @@ attribute def CostRateUnit :> DerivedUnit
 
 Public namespace: `memo::core::stdlib::money`. Declared packages: `memo_core_stdlib_money`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/core/src/core/stdlib/money/money.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/base/stdlib/money/money.sysml)
 
 ??? info "Imports"
 

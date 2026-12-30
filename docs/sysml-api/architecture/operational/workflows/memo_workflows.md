@@ -369,7 +369,7 @@ part def ClinicalWorkflow specializes Workflow
 
 Public namespace: `memo::architecture::operational::workflows`. Declared packages: `memo_architecture_operational_workflows`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/operational/src/architecture/operational/workflows/memo_workflows.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/operational/workflows/memo_workflows.sysml)
 
 ??? info "Imports"
 

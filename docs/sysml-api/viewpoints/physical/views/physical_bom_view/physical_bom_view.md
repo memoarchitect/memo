@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::physical::views::physical_bom_view`. Declared packages: `memo_viewpoints_physical_views_physical_bom_view`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/realization/src/viewpoints/physical/views/physical_bom_view/physical_bom_view.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/realization/viewpoints/physical/views/physical_bom_view/physical_bom_view.sysml)
 
 ??? info "Imports"
 

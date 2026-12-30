@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::software::views::software_architecture_view`. Declared packages: `memo_viewpoints_software_views_software_architecture_view`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/implementation/src/viewpoints/software/views/software_architecture_view/software_architecture_view.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/implementation/viewpoints/software/views/software_architecture_view/software_architecture_view.sysml)
 
 ??? info "Imports"
 

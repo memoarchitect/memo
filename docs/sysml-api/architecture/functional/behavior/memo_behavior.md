@@ -124,7 +124,7 @@ requirement def TimingConstraint :> MemoRequirementElement
 
 Public namespace: `memo::architecture::functional::behavior`. Declared packages: `memo_architecture_functional_behavior`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/functional/src/architecture/functional/behavior/memo_behavior.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/functional/behavior/memo_behavior.sysml)
 
 ??? info "Imports"
 

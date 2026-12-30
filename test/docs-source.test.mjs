@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { byName } from '../scripts/lib/sysml-source.mjs';
+import { readFileSync } from 'node:fs';
+import { basename, join, relative } from 'node:path';
+import { byName, root, walk } from '../scripts/lib/sysml-source.mjs';
 
 test('API lists both inline state kinds', () => {
   assert.deepEqual(byName.get('StateKind').enumValues, ['mode', 'logical']);
@@ -70,14 +72,13 @@ test('version synchronization updates development and published Home labels toge
   const { execFileSync } = await import('node:child_process');
   const { root } = await import('../scripts/lib/sysml-source.mjs');
   const { publishedPackages } = await import('../scripts/lib.mjs');
-  const folders = publishedPackages().map(({ folder }) => folder).filter((folder) => folder.startsWith('extensions/') || (folder.startsWith('packages/') && folder !== 'packages/tools'));
+  const folders = publishedPackages().map(({ folder }) => folder).filter((folder) => folder.startsWith('packages/') && folder !== 'packages/tools');
   const directory = mkdtempSync(join(tmpdir(), 'memo-doc-version-'));
   try {
     const files = ['versions.yaml', 'docs/reference/versions.md', 'package.json', 'packages/tools/package.json', 'pyproject.toml', 'README.md', 'packages/tools/README.md',
-      'ontology/memo.package.yaml', 'profile/memo.package.yaml',
-      'methodologies/default/memo.package.yaml',
+      'packages/ontology/memo.package.yaml',
       ...folders.map((name) => `${name}/memo.package.yaml`),
-      'methodologies/default/src/profiles/memo_profiles.sysml', 'methodologies/default/package.json',
+      'src/methodology/profiles/memo_profiles.sysml',
       ...folders.map((name) => `${name}/package.json`), 'docs/index.md', 'docs/release-status.json',
       'docs/how-to/install/npm.md', 'docs/release-notes/index.md'];
     for (const file of files) { mkdirSync(dirname(join(directory, file)), { recursive: true }); writeFileSync(join(directory, file), readFileSync(join(root, file))); }
@@ -87,8 +88,8 @@ test('version synchronization updates development and published Home labels toge
     const home = readFileSync(join(directory, 'docs/index.md'), 'utf8');
     assert.match(home, /Documentation version: 0\.26\.0 \(development\)/);
     assert.match(home, /Published npm release: 0\.25\.0/);
-    assert.match(readFileSync(join(directory, 'extensions/clinical/package.json'), 'utf8'), /"version": "0\.25\.4"/);
-    assert.match(readFileSync(join(directory, 'extensions/clinical/memo.package.yaml'), 'utf8'), /^version: 0\.25\.4$/m);
+    assert.match(readFileSync(join(directory, 'packages/extension-clinical/package.json'), 'utf8'), /"version": "0\.25\.4"/);
+    assert.match(readFileSync(join(directory, 'packages/extension-clinical/memo.package.yaml'), 'utf8'), /^version: 0\.25\.4$/m);
     assert.match(readFileSync(join(directory, 'docs/reference/versions.md'), 'utf8'), /\| `extension-clinical` \| 0\.25\.4 \|/);
     execFileSync(process.execPath, [join(root, 'scripts/sync-version.mjs'), '--check'], { cwd: directory });
   } finally { rmSync(directory, { recursive: true, force: true }); }
@@ -118,8 +119,8 @@ test('reference sections cover every base and extension source once in reader or
 test('extension reference preserves package identity, parents, fields and abstract types', async () => {
   const clinical = byName.get('ClinicalProcedure');
   assert.equal(clinical.record.publicNamespace, 'memo_extension_clinical_procedures');
-  assert.equal(clinical.record.sourcePath, 'extensions/clinical/src/procedures/memo_clinical_procedures.sysml');
-  assert.equal(clinical.record.outputPath, clinical.record.sourcePath.replace('.sysml', '.md'));
+  assert.equal(clinical.record.sourcePath, 'src/clinical/procedures/memo_clinical_procedures.sysml');
+  assert.equal(clinical.record.outputPath, 'extensions/clinical/src/procedures/memo_clinical_procedures.md');
   assert.deepEqual(clinical.parentNames, ['ClinicalUseCase']);
   assert.ok(effectiveFeatures('RosPublisher', byName).some((f) => f.name === 'deliverySemantics' && f.declaredBy === 'MessagingPublisher'));
   assert.equal(byName.get('RosMessage').abstract, true);
@@ -128,7 +129,7 @@ test('extension reference preserves package identity, parents, fields and abstra
   const { root, declarationRecords } = await import('../scripts/lib/sysml-source.mjs');
   const descriptions = JSON.parse(readFileSync(root + 'scripts/lib/extension-descriptions.json', 'utf8'));
   for (const declaration of declarationRecords.filter((d) => d.record.relativeSource.startsWith('extensions/'))) {
-    const extension = declaration.record.sourcePath.split('/')[1].replace(/^anatomy_.*/, 'anatomy').replaceAll('_', '-');
+    const extension = declaration.record.relativeSource.split('/')[1].replace(/^anatomy_.*/, 'anatomy').replaceAll('_', '-');
     const guide = readFileSync(root + `docs/ontology/extensions/${extension}.md`, 'utf8');
     assert.ok(descriptions[declaration.name], declaration.name);
     assert.ok(guide.includes(`id="${declaration.name.toLowerCase()}"`), declaration.name);
@@ -148,4 +149,11 @@ test('reference prefixes preserve the underlying feature kind and name', () => {
   const anatomy = effectiveFeatures('AnatomyEntity', byName);
   assert.equal(anatomy.find((f) => f.name === 'adjacentToFeatures').type, 'AnatomyEntity');
   assert.equal(effectiveFeatures('MessagingPublisher', byName).find((f) => f.name === 'topic').type, 'MessagingMessage');
+});
+
+test('every picture in docs/assets is shown on a page', () => {
+  const pages = ['docs', 'overrides'].flatMap((folder) => walk(join(root, folder))).concat(join(root, 'mkdocs.yml'))
+    .filter((file) => /\.(md|css|js|html|yml)$/.test(file)).map((file) => readFileSync(file, 'utf8')).join('\n');
+  const unused = walk(join(root, 'docs', 'assets')).filter((file) => /\.(svg|png)$/.test(file) && !pages.includes(basename(file)));
+  assert.deepEqual(unused.map((file) => relative(root, file)), []);
 });

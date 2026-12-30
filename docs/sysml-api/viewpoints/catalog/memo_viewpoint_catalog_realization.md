@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::catalog`. Declared packages: `memo_viewpoints_catalog_realization`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/realization/src/viewpoints/catalog/memo_viewpoint_catalog_realization.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/realization/viewpoints/catalog/memo_viewpoint_catalog_realization.sysml)
 
 ??? info "Imports"
 

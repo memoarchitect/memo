@@ -495,7 +495,7 @@ verification def ValidationCase :> MemoVerificationCase
 
 Public namespace: `memo::assurance::verification_validation`. Declared packages: `memo_assurance_verification_validation`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/verification/src/assurance/verification_validation/memo_assurance.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/verification_validation/memo_assurance.sysml)
 
 ??? info "Imports"
 

@@ -531,7 +531,7 @@ action def BehaviorTreeSubTree :> BehaviorTreeNode
 
 Public namespace: `memo::architecture::logical::behavior`. Declared packages: `memo_architecture_logical_behavior`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/logical/src/architecture/logical/behavior/memo_logical_behavior.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/logical/behavior/memo_logical_behavior.sysml)
 
 ??? info "Imports"
 

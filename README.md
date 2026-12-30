@@ -94,10 +94,10 @@ npm install --save-exact @memoarchitect/ontology@1.2.2
 
 ## Extensions
 
-An extension adds vocabulary for one domain. A model uses it only if it imports it.
+An extension adds vocabulary for one domain.
 
-- [Clinical procedures](extensions/clinical/README.md): procedures, indications and instruments.
-- [Anatomy](extensions/anatomy/README.md): human anatomy, as one package or one per body system.
+- [Clinical procedures](packages/extension-clinical/README.md): procedures, indications and instruments. `import memo::*` brings it in.
+- [Anatomy](packages/extension-anatomy/README.md): human anatomy, as one package or one per body system. A model uses it only if it imports it.
 
 See [Extensions](https://memoarchitect.com/memo/ontology/extensions/) in the documentation. The ontology itself is a set of packages too: [use only some of them, or extend one](https://memoarchitect.com/memo/architecture/packages/).
 
@@ -105,13 +105,12 @@ See [Extensions](https://memoarchitect.com/memo/ontology/extensions/) in the doc
 
 | Folder | Contents |
 | --- | --- |
-| [`packages/`](packages/) | The ontology: one package for each layer and each discipline, and what they share |
-| [`src/`](src/) | The package `@memoarchitect/ontology`, which brings in all of them |
-| [`methodologies/default/`](methodologies/default/) | The default methodology, which selects what a project uses |
-| [`extensions/`](extensions/) | The extensions |
+| [`src/`](src/) | All SysML source: `core`, `architecture`, `assurance`, `clinical`, `anatomy` and `methodology` |
+| [`packages/`](packages/) | One folder for each published package. It names the folder in `src/` that the package contains, its version and its dependencies |
 | [`examples/`](examples/) | Small models, each showing one concept |
-| [`templates/`](templates/) | The starting point of a new project |
+| [`templates/`](templates/) | The starting point of a new project, and of an extension |
 | [`packages/tools/`](packages/tools/) | MEMO Tools: the `memo` command that compiles and validates a model |
+| [`externals/`](externals/) | The SysML v2 Library for AADL, by others, unchanged |
 | [`docs/`](docs/) | The source of the documentation site ([how to build it](PUBLISHING.md)) |
 
 Related repositories:

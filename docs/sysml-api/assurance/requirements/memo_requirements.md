@@ -195,7 +195,7 @@ part def NotificationSpec specializes MemoPart
 
 Public namespace: `memo::assurance::requirements`. Declared packages: `memo_assurance_requirements`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/requirements/src/assurance/requirements/memo_requirements.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/requirements/memo_requirements.sysml)
 
 ??? info "Imports"
 

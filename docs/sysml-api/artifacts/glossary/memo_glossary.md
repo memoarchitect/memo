@@ -106,7 +106,7 @@ part def Abbreviation :> MemoArtifact
 
 Public namespace: `memo::artifacts::glossary`. Declared packages: `memo_artifacts_glossary`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/documents/src/artifacts/glossary/memo_glossary.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/documents/artifacts/glossary/memo_glossary.sysml)
 
 ??? info "Imports"
 

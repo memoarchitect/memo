@@ -223,7 +223,7 @@ metadata def <heldBy> HeldByMetadata :> SemanticMetadata
 
 Public namespace: `memo::assurance::requirements::needs`. Declared packages: `memo_assurance_requirements_needs`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/requirements/src/assurance/requirements/needs/memo_needs.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/requirements/needs/memo_needs.sysml)
 
 ??? info "Imports"
 

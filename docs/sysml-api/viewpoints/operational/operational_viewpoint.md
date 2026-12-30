@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::operational`. Declared packages: `memo_viewpoints_operational_operational_viewpoint`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/operational/src/viewpoints/operational/operational_viewpoint.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/operational/viewpoints/operational/operational_viewpoint.sysml)
 
 ??? info "Imports"
 

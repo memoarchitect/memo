@@ -238,7 +238,7 @@ metadata def LinkedWhen :> MemoTypedDependency
 
 Public namespace: `memo_methodology::workflow`. Declared packages: `memo_methodology_workflow`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/methodologies/default/src/workflow/memo_workflow.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/methodology/workflow/memo_workflow.sysml)
 
 ??? info "Imports"
 

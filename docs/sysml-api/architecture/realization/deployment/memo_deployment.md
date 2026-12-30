@@ -1146,7 +1146,7 @@ metadata def <flowTraversesBinding> FlowTraversesBindingMetadata :> SemanticMeta
 
 Public namespace: `memo::architecture::realization::deployment`. Declared packages: `memo_architecture_realization_deployment`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/realization/src/architecture/realization/deployment/memo_deployment.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/realization/deployment/memo_deployment.sysml)
 
 ??? info "Imports"
 

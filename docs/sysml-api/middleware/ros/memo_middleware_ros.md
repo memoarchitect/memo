@@ -1246,7 +1246,7 @@ part def RosContainerRuntime specializes ContainerRuntime
 
 Public namespace: `memo::middleware::ros`. Declared packages: `memo_middleware_ros`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/realization/src/middleware/ros/memo_middleware_ros.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/realization/middleware/ros/memo_middleware_ros.sysml)
 
 ??? info "Imports"
 

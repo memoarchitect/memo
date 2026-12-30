@@ -238,7 +238,7 @@ metadata def <governs> GovernsMetadata :> SemanticMetadata
 
 Public namespace: `memo::architecture::operational::context::stakeholders`. Declared packages: `memo_architecture_operational_context_stakeholders`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/operational/src/architecture/operational/context/stakeholders/memo_stakeholders.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/operational/context/stakeholders/memo_stakeholders.sysml)
 
 ??? info "Imports"
 

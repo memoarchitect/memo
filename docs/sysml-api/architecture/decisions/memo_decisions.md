@@ -237,7 +237,7 @@ metadata def <decides> DecidesMetadata :> SemanticMetadata
 
 Public namespace: `memo::architecture::decisions`. Declared packages: `memo_architecture_decisions`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/architecture/src/architecture/decisions/memo_decisions.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/common/decisions/memo_decisions.sysml)
 
 ??? info "Imports"
 

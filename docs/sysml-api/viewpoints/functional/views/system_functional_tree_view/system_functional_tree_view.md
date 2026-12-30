@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::functional::views::system_functional_tree_view`. Declared packages: `memo_viewpoints_functional_views_system_functional_tree_view`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/functional/src/viewpoints/functional/views/system_functional_tree_view/system_functional_tree_view.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/functional/viewpoints/functional/views/system_functional_tree_view/system_functional_tree_view.sysml)
 
 ??? info "Imports"
 

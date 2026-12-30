@@ -9,12 +9,13 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { tmpdir } from 'node:os';
 import { findProjectRoot, type NativeProjectResolution } from '../model/native-project.js';
 import { compileResolvedProject } from '../toolchain/operations.js';
 import { compilerConfigured } from '../testing/compile-source.js';
 import { checkSemanticFields } from '../model/settings-boundary.js';
 
-const TMP = resolve(__dirname, '__tmp_native_project__');
+const TMP = resolve(tmpdir(), `memo-native-project-${process.pid}`);
 
 /** The project's resolution, from what the selected compiler compiled. */
 async function resolveNativeProject(projectDir: string): Promise<NativeProjectResolution> {

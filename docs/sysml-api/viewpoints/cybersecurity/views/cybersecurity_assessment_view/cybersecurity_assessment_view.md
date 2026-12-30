@@ -69,7 +69,7 @@ view def MemoCybersecurityAssessmentView :> MemoDocumentView
 
 Public namespace: `memo::viewpoints::cybersecurity::views::cybersecurity_assessment_view`. Declared packages: `memo_viewpoints_cybersecurity_views_cybersecurity_assessment_view`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/cybersecurity/src/viewpoints/cybersecurity/views/cybersecurity_assessment_view/cybersecurity_assessment_view.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/cybersecurity/viewpoints/cybersecurity/views/cybersecurity_assessment_view/cybersecurity_assessment_view.sysml)
 
 ??? info "Imports"
 

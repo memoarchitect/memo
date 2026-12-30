@@ -159,7 +159,7 @@ abstract part def AnatomyEntity specializes MemoPart
 
 Public namespace: `memo_extension_anatomy_vocabulary`. Declared packages: `memo_extension_anatomy_vocabulary`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/extensions/anatomy_base/src/vocabulary/memo_extension_anatomy_vocabulary.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/anatomy/base/vocabulary/memo_extension_anatomy_vocabulary.sysml)
 
 ??? info "Imports"
 

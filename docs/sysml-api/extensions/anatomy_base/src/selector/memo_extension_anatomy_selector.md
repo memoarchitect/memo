@@ -57,7 +57,7 @@ part def AnatomySelector specializes MemoPart
 
 Public namespace: `memo_extension_anatomy_selector`. Declared packages: `memo_extension_anatomy_selector`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/extensions/anatomy_base/src/selector/memo_extension_anatomy_selector.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/anatomy/base/selector/memo_extension_anatomy_selector.sysml)
 
 ??? info "Imports"
 

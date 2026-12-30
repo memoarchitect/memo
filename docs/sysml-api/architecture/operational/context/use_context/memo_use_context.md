@@ -310,7 +310,7 @@ metadata def <situatedIn> SituatedInMetadata :> SemanticMetadata
 
 Public namespace: `memo::architecture::operational::context::use_context`. Declared packages: `memo_architecture_operational_context_use_context`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/operational/src/architecture/operational/context/use_context/memo_use_context.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/operational/context/use_context/memo_use_context.sysml)
 
 ??? info "Imports"
 

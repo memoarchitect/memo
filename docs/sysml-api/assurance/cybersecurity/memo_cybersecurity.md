@@ -2860,7 +2860,7 @@ metadata def <monitorsSBOMEntry> MonitorsSBOMEntryMetadata :> SemanticMetadata
 
 Public namespace: `memo::assurance::cybersecurity`. Declared packages: `memo_assurance_cybersecurity`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/cybersecurity/src/assurance/cybersecurity/memo_cybersecurity.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/cybersecurity/memo_cybersecurity.sysml)
 
 ??? info "Imports"
 

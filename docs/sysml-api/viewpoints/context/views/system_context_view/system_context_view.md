@@ -79,7 +79,7 @@ view def SystemContextView :> MemoContextView
 
 Public namespace: `memo::viewpoints::context::views::system_context_view`. Declared packages: `memo_viewpoints_context_views_system_context_view`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/operational/src/viewpoints/context/views/system_context_view/system_context_view.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/operational/viewpoints/context/views/system_context_view/system_context_view.sysml)
 
 ??? info "Imports"
 

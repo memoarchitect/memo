@@ -83,7 +83,7 @@ export async function sysandProjectInfo(projectDir: string, config: MEMOConfig):
  * MEMO's modeling profile are inside the ontology's archive, so the ontology's usage covers them.
  */
 function usageOf({ packageName, packageVersion }: Pick<LibraryRoot, 'packageName' | 'packageVersion'>): SysandProjectInfo['usage'] {
-    if (packageName === '@memoarchitect/medical-modeling-profile' || packageName === 'sysmlv2-aadl') return [];
+    if (packageName === 'sysmlv2-aadl') return [];
     const resource = sysandResourceOf(packageName)
         ?? (/^[^@/]+\/[^/]+$/.test(packageName) ? `pkg:sysand/${packageName}` : `urn:kpar:${packageName}`);
     return [{ resource, ...(packageVersion ? { versionConstraint: `^${packageVersion}` } : {}) }];

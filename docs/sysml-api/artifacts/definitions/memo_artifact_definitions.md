@@ -58,7 +58,7 @@ part def ArtifactKindDef specializes MemoPart
 
 Public namespace: `memo::artifacts::definitions`. Declared packages: `memo_artifacts_definitions`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/documents/src/artifacts/definitions/memo_artifact_definitions.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/documents/artifacts/definitions/memo_artifact_definitions.sysml)
 
 ??? info "Imports"
 

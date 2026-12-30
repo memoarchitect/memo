@@ -136,7 +136,7 @@ constraint def UserNeedIdentifiesUserRule :> MemoConsistencyRule
 
 Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure_requirements`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/requirements/src/rules/closure/closure_rules_requirements.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/requirements/rules/closure/closure_rules_requirements.sysml)
 
 ??? info "Imports"
 

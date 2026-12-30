@@ -336,7 +336,7 @@ action def FunctionalStep specializes MemoAction
 
 Public namespace: `memo::architecture::functional::functions`. Declared packages: `memo_architecture_functional_functions`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/functional/src/architecture/functional/functions/memo_functions.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/functional/functions/memo_functions.sysml)
 
 ??? info "Imports"
 

@@ -210,7 +210,7 @@ Assigned values retain their source expressions and units. Qualified SysML and K
 
 ## Check the source
 
-The reference is generated from the base ontology in \`src/\` (including opt-in middleware packages in \`src/middleware/\`) and the domain extensions in \`extensions/*/src/\`. A linked page can contain several definitions because they share one source file. Each definition has its own heading and direct link.
+The reference is generated from the SysML source in \`src/\`: the ontology, with its opt-in middleware packages, and the extensions. A linked page can contain several definitions because they share one source file. Each definition has its own heading and direct link.
 
 Package names, imports and the full source are below the definition tables. Use [Source layout](../reference/index.md) when you need to locate a file or understand the public namespaces.
 `;

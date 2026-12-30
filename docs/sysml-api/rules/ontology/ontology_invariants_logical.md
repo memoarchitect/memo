@@ -719,7 +719,7 @@ constraint def BehaviorTreeChildrenRule :> MemoConsistencyRule
 
 Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontology_logical`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/logical/src/rules/ontology/ontology_invariants_logical.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/logical/rules/ontology/ontology_invariants_logical.sysml)
 
 ??? info "Imports"
 

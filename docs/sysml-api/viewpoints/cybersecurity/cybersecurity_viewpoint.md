@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::cybersecurity`. Declared packages: `memo_viewpoints_cybersecurity_cybersecurity_viewpoint`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/cybersecurity/src/viewpoints/cybersecurity/cybersecurity_viewpoint.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/cybersecurity/viewpoints/cybersecurity/cybersecurity_viewpoint.sysml)
 
 ??? info "Imports"
 

@@ -6,7 +6,7 @@ Use the opt-in Messaging package for communication through topics and message pa
 
 ## Import the package
 
-Import `memo_middleware_messaging` (or `memo::middleware::messaging`). Its source lives in `src/middleware/messaging/` as an opt-in package inside the MEMO ontology, so it is not pulled in by `memo::*` unless your project imports it explicitly.
+Import `memo_middleware_messaging` (or `memo::middleware::messaging`). Its source lives in `src/architecture/realization/middleware/messaging/` as an opt-in package inside the MEMO ontology, so it is not pulled in by `memo::*` unless your project imports it explicitly.
 
 ## Describe the payload before the endpoints
 

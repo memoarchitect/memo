@@ -146,7 +146,7 @@ part def ClinicalStapler specializes ClinicalInstrument
 
 Public namespace: `memo_extension_clinical_instruments`. Declared packages: `memo_extension_clinical_instruments`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/extensions/clinical/src/instruments/memo_clinical_instruments.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/clinical/instruments/memo_clinical_instruments.sysml)
 
 ??? info "Imports"
 

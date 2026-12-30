@@ -326,7 +326,7 @@ interface def ComponentExchange specializes MemoInterface, AADL::PortConnection
 
 Public namespace: `memo::architecture::implementation::software::interfaces`. Declared packages: `memo_architecture_implementation_software_interfaces`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/implementation/src/architecture/implementation/software/interfaces/memo_software_interfaces.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/implementation/software/interfaces/memo_software_interfaces.sysml)
 
 ??? info "Imports"
 

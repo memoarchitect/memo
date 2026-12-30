@@ -124,7 +124,7 @@ rejects, so a selection cannot silently name nothing.
   A test checks that coverage.
 - **An extension** is selected through its facade, `memo_extension_<name>`,
   which publicly imports the extension's packages and the extensions it builds
-  on (see `extensions/README.md`).
+  on (see [Create an extension](../ontology/extensions/authoring.md)).
 - **A model** adds to the selection the same way: a public import in the
   package that declares its `ModelMethodBinding`.
 

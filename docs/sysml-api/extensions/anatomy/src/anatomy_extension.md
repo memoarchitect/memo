@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo_extension_anatomy`. Declared packages: `memo_extension_anatomy`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/extensions/anatomy/src/anatomy_extension.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/anatomy/all/anatomy_extension.sysml)
 
 ??? info "Imports"
 

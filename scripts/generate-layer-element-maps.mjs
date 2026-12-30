@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { root, byName, declarationRecords } from './lib/sysml-source.mjs';
 import { sectionFor } from './lib/reference-sections.mjs';
+import { writePicture } from './lib/doc-pictures.mjs';
 
 const slugs = ['operational', 'functional', 'logical', 'implementation', 'realization',
   'requirements', 'safety-risk', 'cybersecurity', 'human-factors', 'verification-validation'];
@@ -211,7 +212,7 @@ for (const page of pages) {
     }
   }
   svg.push('</svg>');
-  writeFileSync(join(output, `elements-${slug}.svg`), `${svg.join('\n')}\n`);
+  writePicture(join(output, `elements-${slug}.svg`), `${svg.join('\n')}\n`);
   (extension ? extensionDrawioPages : drawioPages).push(`<diagram id="${slug}" name="${xml(title)}"><mxGraphModel dx="1140" dy="${height}" grid="1" gridSize="10" page="1" pageWidth="1140" pageHeight="${height}"><root>${cells.join('')}</root></mxGraphModel></diagram>`);
   console.log(`${slug}: ${count} source-checked elements; ${layout.reduce((sum, group) => sum + group.edges.length, 0)} arrows`);
 }

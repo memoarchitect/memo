@@ -79,7 +79,7 @@ view def MemoThreatModelView :> MemoGeneralView
 
 Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_viewpoints_definitions_cybersecurity`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/cybersecurity/src/viewpoints/definitions/memo_viewpoint_definitions_cybersecurity.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/cybersecurity/viewpoints/definitions/memo_viewpoint_definitions_cybersecurity.sysml)
 
 ??? info "Imports"
 

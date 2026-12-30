@@ -1339,7 +1339,7 @@ metadata def <weighedAgainst> WeighedAgainstMetadata :> SemanticMetadata
 
 Public namespace: `memo::assurance::safety_risk`. Declared packages: `memo_assurance_safety_risk`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/risk/src/assurance/safety_risk/memo_risk.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/safety_risk/memo_risk.sysml)
 
 ??? info "Imports"
 

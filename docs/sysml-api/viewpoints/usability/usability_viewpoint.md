@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::usability`. Declared packages: `memo_viewpoints_usability_usability_viewpoint`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/human-factors/src/viewpoints/usability/usability_viewpoint.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/human_factors/viewpoints/usability/usability_viewpoint.sysml)
 
 ??? info "Imports"
 

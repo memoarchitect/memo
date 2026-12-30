@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo_methodology::profiles`. Declared packages: `memo_methodology_profiles`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/methodologies/default/src/profiles/memo_profiles.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/methodology/profiles/memo_profiles.sysml)
 
 ??? info "Imports"
 

@@ -138,7 +138,7 @@ enum def ValidationMethodKind
 
 Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enumerations_verification`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/verification/src/core/enumerations/memo_enumerations_verification.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/verification_validation/core/enumerations/memo_enumerations_verification.sysml)
 
 ??? info "Imports"
 

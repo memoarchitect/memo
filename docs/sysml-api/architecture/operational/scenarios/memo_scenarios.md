@@ -177,7 +177,7 @@ action def ClinicalScenario specializes Scenario
 
 Public namespace: `memo::architecture::operational::scenarios`. Declared packages: `memo_architecture_operational_scenarios`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/operational/src/architecture/operational/scenarios/memo_scenarios.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/operational/scenarios/memo_scenarios.sysml)
 
 ??? info "Imports"
 

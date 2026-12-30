@@ -263,7 +263,7 @@ metadata def EnforcesClause
 
 Public namespace: `memo::artifacts::standards`. Declared packages: `memo_artifacts_standards_traceability`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/documents/src/artifacts/standards/memo_artifacts_standards_traceability.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/documents/artifacts/standards/memo_artifacts_standards_traceability.sysml)
 
 ??? info "Imports"
 

@@ -25,9 +25,10 @@
   },
   "files": [
     "README.md",
-    "LICENSES/",
+    "LICENSES/MIT.txt",
     "memo.package.yaml",
-    "src/"
+    "src/assurance/common/",
+    "templates/"
   ],
   "dependencies": {
     "@memoarchitect/architecture": "workspace:^",

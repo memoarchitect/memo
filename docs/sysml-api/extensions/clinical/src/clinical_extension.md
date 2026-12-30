@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo_extension_clinical`. Declared packages: `memo_extension_clinical`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/extensions/clinical/src/clinical_extension.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/clinical/clinical_extension.sysml)
 
 ??? info "Imports"
 

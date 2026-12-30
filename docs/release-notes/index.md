@@ -19,6 +19,7 @@ Each release has its own page. Select a version for its changes and migration in
 | [0.30.0](0.30.0.md) | Data flow and data mapping; infusion system IBD example |
 | [0.27.1](0.27.1.md) | System books and view membership |
 | [0.27.0](0.27.0.md) | SOUP and design history changes |
+| [0.26.3](0.26.3.md) | MEMO Tools in the same repository as the ontology |
 | <a id="0262"></a>[0.26.2](0.26.2.md) | Ontology additions |
 | <a id="0260"></a>[0.26.0](0.26.0.md) | Breaking changes and migration |
 | <a id="0240"></a>[0.24.0](0.24.0.md) | Breaking changes and migration |

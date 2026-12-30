@@ -262,7 +262,7 @@ metadata def ShowsView :> MemoTypedDependency
 
 Public namespace: `memo::architecture::variability`. Declared packages: `memo_architecture_variability`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/architecture/src/architecture/variability/memo_variability.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/common/variability/memo_variability.sysml)
 
 ??? info "Imports"
 

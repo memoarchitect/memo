@@ -331,7 +331,37 @@ describe('the methodology\'s files, wherever it is installed', () => {
         expect(resolveLayerFromPath(file)).toBe('methodology');
         expect(resolveNamespaceFromPath(file)).toEqual(['methodology', 'core']);
     });
+    it('and so are they in the repository', () => {
+        const file = '/work/memo/src/methodology/core/memo_core.sysml';
+        expect(resolveLayerFromPath(file)).toBe('methodology');
+        expect(resolveNamespaceFromPath(file)).toEqual(['methodology', 'core']);
+    });
     it('and the ontology\'s own core is not', () => expect(resolveLayerFromPath('/work/memo/src/core/common/memo_common.sysml')).toBe('core'));
+});
+
+// `src/` groups the files by package from 1.3, and a kind keeps the layer and the namespace it had.
+describe('a file of the ontology, in the folder of its package', () => {
+    it.each([
+        ['src/architecture/logical/structure/memo_logical_structure.sysml', 'logical', ['architecture', 'logical', 'structure']],
+        ['src/architecture/logical/viewpoints/catalog/memo_viewpoint_catalog_logical.sysml', 'viewpoints', ['viewpoints', 'catalog']],
+        ['src/architecture/common/decisions/memo_decisions.sysml', 'decisions', ['architecture', 'decisions']],
+        ['src/architecture/realization/middleware/ros/memo_ros.sysml', 'unknown', ['middleware', 'ros']],
+        ['src/assurance/safety_risk/memo_risk.sysml', 'safety_risk', ['assurance', 'safety_risk']],
+        ['src/assurance/common/safety_risk/memo_arch_risk.sysml', 'safety_risk', ['assurance', 'safety_risk']],
+        ['src/core/base/common/memo_common.sysml', 'core', ['core', 'common']],
+        ['src/core/standards/artifacts/standards/iso_14971.sysml', 'artifacts', ['artifacts', 'standards']],
+        ['src/clinical/procedures/memo_clinical_procedures.sysml', 'unknown', ['procedures']],
+        ['src/anatomy/digestive/fma/memo_extension_anatomy_digestive.sysml', 'unknown', ['fma']],
+    ])('%s', (file, layer, namespace) => {
+        for (const root of ['/work/memo', '/work/node_modules/@memoarchitect/x', '.sysand/lib/memoarchitect-memo-x_1.3.0']) {
+            expect(resolveLayerFromPath(`${root}/${file}`)).toBe(layer);
+            expect(resolveNamespaceFromPath(`${root}/${file}`)).toEqual(namespace);
+        }
+    });
+    it('and a project\'s own folders are what they say', () => {
+        expect(resolveNamespaceFromPath('/work/pump/src/clinical/pump.sysml')).toEqual(['clinical']);
+        expect(resolveNamespaceFromPath('/work/pump/src/anatomy/heart/model.sysml')).toEqual(['anatomy', 'heart']);
+    });
 });
 
 describe('a reference library', () => {

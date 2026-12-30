@@ -57,7 +57,7 @@ part def DiagramIntentMapping specializes MemoPart
 
 Public namespace: `memo::viewpoints::catalog`. Declared packages: `memo_viewpoints_catalog_diagrams`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/diagrams/src/viewpoints/catalog/memo_viewpoint_catalog_diagrams.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/diagrams/viewpoints/catalog/memo_viewpoint_catalog_diagrams.sysml)
 
 ??? info "Imports"
 

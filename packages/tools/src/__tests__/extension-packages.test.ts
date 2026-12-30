@@ -34,7 +34,7 @@ describe.runIf(compilerConfigured && existsSync(ROS_PROJECT))('a project that im
         expect(registries.relationshipRegistry).toBeDefined();
         const kinds = registries.kindRegistry!;
 
-        // Declared in src/middleware/ros, which is under no `src/architecture/<layer>/`
+        // Declared in the realization package's middleware/ros, which is under no `src/architecture/<layer>/`
         // path — so placement comes from the specialization, and because it is an
         // opt-in ontology package rather than an extension, `extension` is undefined.
         expect(kinds.getKind('RosNode')).toMatchObject({
@@ -49,7 +49,7 @@ describe.runIf(compilerConfigured && existsSync(ROS_PROJECT))('a project that im
         });
         expect(kinds.getKind('ContainerImage')?.layer).toBe('realization');
 
-        // A real domain extension (extensions/clinical) still carries its extension metadata.
+        // A real domain extension (src/clinical) still carries its extension metadata.
         const clinical = await compiledExample('surgical-closure-workflow');
         expect(clinical.registries?.kindRegistry?.getKind('ClinicalProcedure')?.extension?.name).toBe('clinical');
 
@@ -105,11 +105,11 @@ describe.runIf(compilerConfigured && existsSync(PLAIN_PROJECT))('a project that 
         // import, so each is an unused root — and `validate` computes project
         // source by subtracting selected AND unused roots alike.
         const unusedDirs = resolution.unusedRoots.map(root => root.sysmlDir);
-        expect(unusedDirs.some(dir => dir.includes(`extensions`))).toBe(true);
+        expect(unusedDirs.some(dir => /\/src\/anatomy\/digestive$/.test(dir))).toBe(true);
 
         const projectSource = ((project.api.output.documents ?? []) as { file: string; role: string; root?: string }[])
             .filter(doc => doc.role === 'project');
-        expect(projectSource.every(doc => !`${doc.root}/${doc.file}`.includes('/extensions/'))).toBe(true);
+        expect(projectSource.every(doc => !`${doc.root}/${doc.file}`.includes('/src/clinical/'))).toBe(true);
         expect(projectSource.length).toBeGreaterThan(0);
     });
 });

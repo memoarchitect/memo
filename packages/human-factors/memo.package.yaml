@@ -11,4 +11,4 @@ tags:
 - human-factors
 - iec-62366
 - medical-device
-sysmlDir: ./src
+sysmlDir: ../../src/assurance/human_factors

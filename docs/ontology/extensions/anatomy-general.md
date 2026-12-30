@@ -59,4 +59,4 @@ These are the ones most often used. Each one also has its parts, down to the sma
 
 It depends on `extension-anatomy-base` only, which holds `AnatomyEntity`.
 
-The anatomy is derived from the Foundational Model of Anatomy (FMA) 5.1.0, University of Washington Structural Informatics Group, under CC BY 4.0. See the [attribution notice](https://github.com/memoarchitect/memo/blob/main/extensions/anatomy_general/NOTICE.md).
+The anatomy is derived from the Foundational Model of Anatomy (FMA) 5.1.0, University of Washington Structural Informatics Group, under CC BY 4.0. See the [attribution notice](https://github.com/memoarchitect/memo/blob/main/packages/extension-anatomy-general/NOTICE.md).

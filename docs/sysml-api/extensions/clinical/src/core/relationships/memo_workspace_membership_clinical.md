@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo_core_relationships_workspace_membership_clinical`. Declared packages: `memo_core_relationships_workspace_membership_clinical`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/extensions/clinical/src/core/relationships/memo_workspace_membership_clinical.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/clinical/core/relationships/memo_workspace_membership_clinical.sysml)
 
 ??? info "Imports"
 

@@ -30,9 +30,10 @@
   },
   "files": [
     "README.md",
-    "LICENSES/",
+    "LICENSES/MIT.txt",
     "memo.package.yaml",
-    "src/"
+    "src/core/standards/",
+    "templates/"
   ],
   "dependencies": {
     "@memoarchitect/documents": "workspace:^"

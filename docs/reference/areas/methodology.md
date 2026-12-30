@@ -1,7 +1,7 @@
 # Methodology
 
 **Package:** `@memoarchitect/methodology-default` on npm, `memoarchitect/memo-methodology-default` on Sysand  
-**Source:** `methodologies/default/src/`  
+**Source:** `src/methodology/`  
 **Import:** `import memo_methodology::*;`
 
 [Source layout](../index.md#source-layout)

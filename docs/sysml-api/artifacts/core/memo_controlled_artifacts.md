@@ -449,7 +449,7 @@ part def GeneratedReport :> ModelOwnedArtifact
 
 Public namespace: `memo::artifacts::core`. Declared packages: `memo_artifacts_core`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/documents/src/artifacts/core/memo_controlled_artifacts.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/documents/artifacts/core/memo_controlled_artifacts.sysml)
 
 ??? info "Imports"
 

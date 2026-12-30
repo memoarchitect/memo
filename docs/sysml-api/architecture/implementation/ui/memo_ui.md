@@ -932,7 +932,7 @@ metadata def <controlImplementedBy> ControlImplementedByMetadata :> SemanticMeta
 
 Public namespace: `memo::architecture::implementation::ui`. Declared packages: `memo_architecture_implementation_ui`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/implementation/src/architecture/implementation/ui/memo_ui.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/implementation/ui/memo_ui.sysml)
 
 ??? info "Imports"
 

@@ -57,7 +57,7 @@ part def WorkspaceMembershipEntry specializes MemoPart
 
 Public namespace: `memo::core::relationships`. Declared packages: `memo_core_relationships_workspace_membership`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/core/src/core/relationships/memo_workspace_membership.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/base/relationships/memo_workspace_membership.sysml)
 
 ??? info "Imports"
 

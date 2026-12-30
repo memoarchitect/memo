@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::architecture::logical`. Declared packages: `memo_architecture_logical`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/logical/src/architecture/logical/memo_architecture_logical.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/logical/memo_architecture_logical.sysml)
 
 ??? info "Imports"
 

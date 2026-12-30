@@ -54,7 +54,7 @@ constraint def SoftwareThreadExecutionWithinDeadlineRule :> MemoConsistencyRule
 
 Public namespace: `memo::rules::quantitative`. Declared packages: `memo_rules_quantitative_implementation`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/implementation/src/rules/quantitative/quantitative_rules_implementation.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/implementation/rules/quantitative/quantitative_rules_implementation.sysml)
 
 ??? info "Imports"
 

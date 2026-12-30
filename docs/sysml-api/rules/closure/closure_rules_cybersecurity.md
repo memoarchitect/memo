@@ -177,7 +177,7 @@ constraint def VulnerabilityDecisionReasonRule :> MemoConsistencyRule
 
 Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure_cybersecurity`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/cybersecurity/src/rules/closure/closure_rules_cybersecurity.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/cybersecurity/rules/closure/closure_rules_cybersecurity.sysml)
 
 ??? info "Imports"
 

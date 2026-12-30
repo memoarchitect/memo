@@ -384,7 +384,7 @@ constraint def OperationalWorkflowRefinesAClinicalStepRule :> MemoConsistencyRul
 
 Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontology_clinical`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/extensions/clinical/src/rules/ontology/ontology_invariants_clinical.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/clinical/rules/ontology/ontology_invariants_clinical.sysml)
 
 ??? info "Imports"
 

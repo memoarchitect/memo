@@ -207,7 +207,7 @@ view def MemoUseCaseView :> MemoGeneralView
 
 Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_viewpoints_definitions_operational`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/operational/src/viewpoints/definitions/memo_viewpoint_definitions_operational.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/operational/viewpoints/definitions/memo_viewpoint_definitions_operational.sysml)
 
 ??? info "Imports"
 

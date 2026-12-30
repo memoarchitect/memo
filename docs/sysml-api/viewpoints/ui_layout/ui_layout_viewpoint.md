@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::ui_layout`. Declared packages: `memo_viewpoints_ui_layout_ui_layout_viewpoint`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/implementation/src/viewpoints/ui_layout/ui_layout_viewpoint.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/implementation/viewpoints/ui_layout/ui_layout_viewpoint.sysml)
 
 ??? info "Imports"
 

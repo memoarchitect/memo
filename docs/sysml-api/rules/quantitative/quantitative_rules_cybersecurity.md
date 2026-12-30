@@ -54,7 +54,7 @@ constraint def SwComponentMaxInterfacesRule :> MemoConsistencyRule
 
 Public namespace: `memo::rules::quantitative`. Declared packages: `memo_rules_quantitative_cybersecurity`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/cybersecurity/src/rules/quantitative/quantitative_rules_cybersecurity.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/cybersecurity/rules/quantitative/quantitative_rules_cybersecurity.sysml)
 
 ??? info "Imports"
 

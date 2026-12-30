@@ -69,7 +69,7 @@ view def MemoUsabilityEngineeringView :> MemoDocumentView
 
 Public namespace: `memo::viewpoints::usability::views::usability_engineering_view`. Declared packages: `memo_viewpoints_usability_views_usability_engineering_view`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/human-factors/src/viewpoints/usability/views/usability_engineering_view/usability_engineering_view.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/human_factors/viewpoints/usability/views/usability_engineering_view/usability_engineering_view.sysml)
 
 ??? info "Imports"
 

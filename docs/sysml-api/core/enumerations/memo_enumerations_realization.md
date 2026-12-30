@@ -75,7 +75,7 @@ enum def ProcessingNodeKind
 
 Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enumerations_realization`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/realization/src/core/enumerations/memo_enumerations_realization.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/realization/core/enumerations/memo_enumerations_realization.sysml)
 
 ??? info "Imports"
 

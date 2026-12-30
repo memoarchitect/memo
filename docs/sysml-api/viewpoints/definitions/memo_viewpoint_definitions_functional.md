@@ -207,7 +207,7 @@ view def MemoAllocationView :> MemoGridView
 
 Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_viewpoints_definitions_functional`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/functional/src/viewpoints/definitions/memo_viewpoint_definitions_functional.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/functional/viewpoints/definitions/memo_viewpoint_definitions_functional.sysml)
 
 ??? info "Imports"
 

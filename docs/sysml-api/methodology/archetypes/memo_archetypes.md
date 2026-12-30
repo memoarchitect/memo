@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo_methodology::archetypes`. Declared packages: `memo_methodology_archetypes`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/methodologies/default/src/archetypes/memo_archetypes.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/methodology/archetypes/memo_archetypes.sysml)
 
 ??? info "Imports"
 

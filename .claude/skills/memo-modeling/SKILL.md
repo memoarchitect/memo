@@ -1,6 +1,6 @@
 ---
 name: memo-modeling
-description: Add or change a relationship, connection, port, flow, or any construct in the MEMO SysML v2 ontology under src/, extensions/, or examples/. Use whenever a task would add a `connection def`, wire two elements together, model containment or delegation, or edit the memo-tools builder — it enforces native-first modelling and the gates that catch silent failures.
+description: Add or change a relationship, connection, port, flow, or any construct in the MEMO SysML v2 ontology under src/ or examples/. Use whenever a task would add a `connection def`, wire two elements together, or model containment or delegation — it enforces native-first modelling and the checks to run.
 ---
 
 # MEMO modeling
@@ -17,12 +17,12 @@ the native one performs* — it stays invisible until the day the MEMO edge is
 removed.
 
 ```bash
-grep -rn "<the thing you mean>" memo-tools/corpus/sysml-v2-release/
+grep -rn "<the thing you mean>" packages/tools/corpus/sysml-v2-release/
 ```
 
 Grep for the native form before proposing a new relationship. The known
 duplicates and their native forms are tabulated in
-`memo/docs/reference/naming-and-native-constructs.md` — read it. In short:
+`docs/reference/naming-and-native-constructs.md` — read it. In short:
 
 | You want to say… | Native construct |
 |---|---|
@@ -48,30 +48,15 @@ relationship but MEMO needs regulated attributes, **type the native one**:
 They are not interchangeable. `flow of <ItemDef>` says *what moves*. `bind`
 makes an outer port and a nested inner port the same thing. **A delegation
 cannot be a `flow`** — from outside a part an `in` port is a sink. Chapters 12
-and 13 of `memo-tools/corpus/sysml-v2-release/sysml/src/training/` are the
+and 13 of `packages/tools/corpus/sysml-v2-release/sysml/src/training/` are the
 normative statement.
 
-## A construct that parses may not build
+## Gates: run these
 
-A grammar production without a builder handler **parses and silently vanishes
-from the model.** It has happened three times here: `BindingUsage`,
-`ExposeMember`, the untyped flow. Before trusting any construct works:
-
-```bash
-grep -n "<ConstructName>" memo-tools/packages/tools/src/model/builder.ts
-```
-
-No handler means no model contribution, with no diagnostic.
-
-## Gates — run these, do not trust the test suite
-
-- **`syside check src extensions examples`** (in `memo/`) is *the* gate. SysIDE
-  is the compiler of record; the Langium grammar is more permissive, so green
-  `pnpm test` does **not** mean a green model. Run it.
-- **`pnpm build`** in `memo-tools` after any builder change, *before* running
-  the tests. The `process` transport spawns compiled `lib/`, not `src/`, and
-  `sysmlc-transport.test.ts` fails with the two transports disagreeing if you
-  skip it.
+- **`node --test test/package.test.mjs`** checks the layout of the packages and the examples.
+- **`node scripts/check-boundaries.mjs`** compiles each package with only the packages it builds on.
+- **`node packages/tools/scripts/check-syside-gate.mjs`** runs SysIDE, the stricter compiler, over `src/` and `examples/`. It needs a SysIDE licence.
+- **`pnpm tools:build`** after any change in `packages/tools/src/`, before the tests: they run the compiled `lib/`.
 
 ## Never put rationale directly above a definition
 

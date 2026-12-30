@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::architecture::functional::constraints`. Declared packages: `memo_architecture_functional_constraints`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/functional/src/architecture/functional/constraints/memo_constraints.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/functional/constraints/memo_constraints.sysml)
 
 ??? info "Imports"
 

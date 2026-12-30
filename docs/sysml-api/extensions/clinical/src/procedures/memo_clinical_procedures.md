@@ -593,7 +593,7 @@ metadata def <clinicalLeadsToNeed> ClinicalLeadsToNeedMetadata :> SemanticMetada
 
 Public namespace: `memo_extension_clinical_procedures`. Declared packages: `memo_extension_clinical_procedures`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/extensions/clinical/src/procedures/memo_clinical_procedures.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/clinical/procedures/memo_clinical_procedures.sysml)
 
 ??? info "Imports"
 

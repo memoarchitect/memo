@@ -233,7 +233,7 @@ enum def TimingConstraintKind
 
 Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enumerations_functional`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/functional/src/core/enumerations/memo_enumerations_functional.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/functional/core/enumerations/memo_enumerations_functional.sysml)
 
 ??? info "Imports"
 

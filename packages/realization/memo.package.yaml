@@ -10,4 +10,4 @@ tags:
 - memo
 - realization
 - medical-device
-sysmlDir: ./src
+sysmlDir: ../../src/architecture/realization

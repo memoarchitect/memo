@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::context`. Declared packages: `memo_viewpoints_context_context_viewpoint`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/operational/src/viewpoints/context/context_viewpoint.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/operational/viewpoints/context/context_viewpoint.sysml)
 
 ??? info "Imports"
 

@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::architecture::implementation::hardware::structure`. Declared packages: `memo_architecture_implementation_hardware_structure`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/implementation/src/architecture/implementation/hardware/structure/memo_hardware_structure.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/implementation/hardware/structure/memo_hardware_structure.sysml)
 
 ??? info "Imports"
 

@@ -25,15 +25,14 @@ describe.runIf(compilerConfigured && examplesPresent)('the ontology\'s own selec
         // own source: the library side of a resolution is what `memo validate`
         // subtracts before it builds the project's model, so this builds it.
         const example = await compiledExample('temperature-alarm');
-        const files = [...['src', 'packages', 'methodologies', 'extensions'].flatMap(folder => findSysmlFiles(resolve(MEMO_ROOT, folder)))]
+        const files = findSysmlFiles(resolve(MEMO_ROOT, 'src'))
             // The FMA classes are generated and hold no selector.
-            .filter(file => !/^packages\/tools\/|\/externals\/|\/node_modules\//.test(relative(MEMO_ROOT, file)))
-            .filter(file => !/\/anatomy\w*\/src\/(fma\/|memo_extension_anatomy_fma)/.test(file));
+            .filter(file => !/\/anatomy\/\w+\/(fma\/|memo_extension_anatomy_fma)/.test(file));
         expect(files.length).toBeGreaterThan(0);
         const compiled = await compileModelWithSelected({
             config: { modelName: 'ontology', toolchain: { compiler: process.env.MEMO_TOOLCHAIN_COMPILER } } as never,
             projectDir: MEMO_ROOT,
-            libraryDirs: [resolve(MEMO_ROOT, 'packages/implementation/externals/sysmlv2-aadl/aadl.library')],
+            libraryDirs: [resolve(MEMO_ROOT, 'externals/sysmlv2-aadl/aadl.library')],
             projectFiles: new Set(files.map(file => relative(MEMO_ROOT, file))),
             registries: example.registries,
             provenance: false,

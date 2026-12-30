@@ -401,7 +401,7 @@ action def ClinicalStep specializes ScenarioStep
 
 Public namespace: `memo::architecture::operational::activities`. Declared packages: `memo_architecture_operational_activities`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/operational/src/architecture/operational/activities/memo_activities.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/operational/activities/memo_activities.sysml)
 
 ??? info "Imports"
 

@@ -609,7 +609,7 @@ metadata def <crossesTrustBoundary> CrossesTrustBoundaryMetadata :> SemanticMeta
 
 Public namespace: `memo::core::relationships`. Declared packages: `memo_core_relationships`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/core/src/core/relationships/memo_relationships.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/base/relationships/memo_relationships.sysml)
 
 ??? info "Imports"
 
@@ -739,7 +739,7 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
         // name one metaclass and mean it.
         //
         // The constraints on untyped ends are rules: see CR-ONT-060..CR-ONT-071 in
-        // src/rules/ontology/ontology_invariants.sysml.
+        // memo::rules::ontology.
         //
         // There is no general MEMO relation joining any two elements whatever
         // their metaclass: SysML's native `dependency` already is one. Use

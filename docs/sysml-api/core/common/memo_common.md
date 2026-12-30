@@ -1080,7 +1080,7 @@ part def Citation specializes MemoPart
 
 Public namespace: `memo::core::common`. Declared packages: `memo_core_common`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/core/src/core/common/memo_common.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/base/common/memo_common.sysml)
 
 ??? info "Imports"
 

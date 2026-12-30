@@ -1,6 +1,6 @@
 # Source layout
 
-Use this section to find source packages and check the SysML declarations behind the ontology guides. The ontology is in `packages/`, one folder for each layer and discipline. Domain packages are in `extensions/`. [The packages of MEMO](../architecture/packages.md) lists what each one contains.
+Use this section to find source files and check the SysML declarations behind the ontology guides. All SysML source is in `src/`. The folders in `packages/` only say which part of it is published as which package. [The packages of MEMO](../architecture/packages.md) lists what each one contains.
 
 Product models import the public ontology package:
 
@@ -8,35 +8,34 @@ Product models import the public ontology package:
 private import memo::*;
 ```
 
-Every package has a `src/` folder, and a file has the same path in it as in the `memo::` namespace. Read together, the `src/` folders are one tree:
-
 ```text
-src/                       the ontology package, which only brings the others together
-├── memo_namespaces.sysml  public memo package and namespace assembly
-└── memo_combined.sysml    names that several packages have a part in
-
-packages/<name>/src/
-├── core/                  shared ontology foundations
-├── architecture/          system description from operation to deployment
-├── assurance/             requirements and assurance disciplines
-├── artifacts/             artifact classifications and controlled records
-├── viewpoints/            selection and presentation of model content
-└── rules/                 selectable model constraints
+src/
+├── ontology/      the public memo package, which brings the others together
+├── core/          base · diagrams · documents · standards
+├── architecture/  common · operational · functional · logical · implementation · realization
+├── assurance/     common · requirements · safety_risk · cybersecurity · human_factors · verification_validation
+├── clinical/      clinical procedures
+├── anatomy/       base · general · one folder for each body system
+└── methodology/   the default methodology
 ```
 
-| Source area | Namespace | Responsibility | Reference |
+Each folder below `core/`, `architecture/`, `assurance/` and `anatomy/` is one package. In `architecture/` and `assurance/`, `common/` holds what spans the layers or the disciplines.
+
+A package keeps everything about its subject together: its elements, and in folders of their own its `core/` types, `viewpoints/`, `rules/` and `artifacts/`. The `memo::` namespace groups these across the packages:
+
+| Namespace | Source | Responsibility | Reference |
 | --- | --- | --- | --- |
-| `core/` | `memo::core` | Shared base types, relationships, dimensions, enumerations, semantics, and terminology | [Core](areas/core.md) |
-| `architecture/` | `memo::architecture` | Operational, functional, logical, implementation, and realization descriptions of the system | [Architecture](areas/architecture.md) |
-| `assurance/` | `memo::assurance` | Requirements, safety and risk, cybersecurity, human factors, and verification and validation | [Assurance](areas/assurance.md) |
-| `artifacts/` | `memo::artifacts` | Controlled artifacts, ADRs, configuration-management records, and risk-management documents | [Artifacts](areas/artifacts.md) |
-| `viewpoints/` | `memo::viewpoints` | Viewpoint contracts and views over existing model content | [Viewpoints](areas/viewpoints.md) |
-| `methodologies/default/src/` | `memo_methodology` | A package of its own: definitions that select and govern ontology use on a project | [Methodology](areas/methodology.md) |
-| `rules/` | `memo::rules` | Constraint packages selected by a methodology | [Rules](areas/rules.md) |
+| `memo::core` | `src/core/`, and `core/` in a package | Shared base types, relationships, dimensions, enumerations, semantics, and terminology | [Core](areas/core.md) |
+| `memo::architecture` | `src/architecture/` | Operational, functional, logical, implementation, and realization descriptions of the system | [Architecture](areas/architecture.md) |
+| `memo::assurance` | `src/assurance/` | Requirements, safety and risk, cybersecurity, human factors, and verification and validation | [Assurance](areas/assurance.md) |
+| `memo::artifacts` | `src/core/documents/`, and `artifacts/` in a package | Controlled artifacts, ADRs, configuration-management records, and risk-management documents | [Artifacts](areas/artifacts.md) |
+| `memo::viewpoints` | `src/core/diagrams/`, and `viewpoints/` in a package | Viewpoint contracts and views over existing model content | [Viewpoints](areas/viewpoints.md) |
+| `memo::rules` | `rules/` in a package | Constraint packages selected by a methodology | [Rules](areas/rules.md) |
+| `memo_methodology` | `src/methodology/` | Definitions that select and govern ontology use on a project. Not part of `memo::` | [Methodology](areas/methodology.md) |
 
 For example, `memo::architecture::logical::structure` is in
-`packages/logical/src/architecture/logical/structure/`, and the rules for risk are in
-`packages/risk/src/rules/`.
+`src/architecture/logical/structure/`, and the rules for risk are in
+`src/assurance/safety_risk/rules/`.
 
 ## Building blocks
 

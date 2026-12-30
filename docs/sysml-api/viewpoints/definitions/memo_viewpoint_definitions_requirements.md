@@ -141,7 +141,7 @@ view def MemoRequirementsTraceView :> MemoGridView
 
 Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_viewpoints_definitions_requirements`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/requirements/src/viewpoints/definitions/memo_viewpoint_definitions_requirements.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/requirements/viewpoints/definitions/memo_viewpoint_definitions_requirements.sysml)
 
 ??? info "Imports"
 

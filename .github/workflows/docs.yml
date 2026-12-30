@@ -5,7 +5,7 @@ on:
     paths:
       - "docs/**"
       - "src/**"
-      - "extensions/**"
+      - "packages/**"
       - "examples/**"
       - "mkdocs.yml"
       - "overrides/**"

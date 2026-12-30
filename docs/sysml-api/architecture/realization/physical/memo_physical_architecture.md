@@ -106,7 +106,7 @@ part def MemoryDevice specializes PhysicalElement, AADL::Memory
 
 Public namespace: `memo::architecture::realization::physical`. Declared packages: `memo_architecture_realization_physical`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/realization/src/architecture/realization/physical/memo_physical_architecture.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/realization/physical/memo_physical_architecture.sysml)
 
 ??? info "Imports"
 

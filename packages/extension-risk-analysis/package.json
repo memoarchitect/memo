@@ -1,0 +1,44 @@
+{
+  "name": "@memoarchitect/extension-risk-analysis",
+  "version": "1.2.2",
+  "description": "Deprecated: the risk analysis extension is part of @memoarchitect/risk. This package keeps the import memo_extension_risk_analysis working",
+  "homepage": "https://memoarchitect.com/memo/",
+  "keywords": [
+    "sysml-v2",
+    "mbse",
+    "memo",
+    "risk-analysis",
+    "iso-14971",
+    "medical-device"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/memoarchitect/memo.git",
+    "directory": "packages/extension-risk-analysis"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "README.md",
+    "LICENSES/MIT.txt",
+    "memo.package.yaml",
+    "src/assurance/risk_analysis/"
+  ],
+  "dependencies": {
+    "@memoarchitect/risk": "workspace:^"
+  },
+  "peerDependencies": {
+    "@memoarchitect/ontology": "workspace:^"
+  },
+  "peerDependenciesMeta": {
+    "@memoarchitect/ontology": {
+      "optional": true
+    }
+  }
+}

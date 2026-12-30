@@ -110,7 +110,7 @@ part def PneumaticComponent specializes PhysicalComponent
 
 Public namespace: `memo::architecture::implementation::hardware::fluidic`. Declared packages: `memo_architecture_implementation_hardware_fluidic`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/implementation/src/architecture/implementation/hardware/fluidic/memo_hardware_fluidic.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/implementation/hardware/fluidic/memo_hardware_fluidic.sysml)
 
 ??? info "Imports"
 

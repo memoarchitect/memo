@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo_methodology`. Declared packages: `memo_methodology`, `memo_namespace_methodology_archetypes`, `memo_namespace_methodology_core`, `memo_namespace_methodology_gates`, `memo_namespace_methodology_patterns`, `memo_namespace_methodology_profiles`, `memo_namespace_methodology_rules`, `memo_namespace_methodology_viewpoints`, `memo_namespace_methodology_workflow`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/methodologies/default/src/memo_methodology.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/methodology/memo_methodology.sysml)
 
 ??? info "Imports"
 

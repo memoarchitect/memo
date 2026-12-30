@@ -232,7 +232,7 @@ metadata def <motivates> MotivatesMetadata :> SemanticMetadata
 
 Public namespace: `memo::architecture::operational::use_cases`. Declared packages: `memo_architecture_operational_use_cases`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/operational/src/architecture/operational/use_cases/memo_use_cases.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/operational/use_cases/memo_use_cases.sysml)
 
 ??? info "Imports"
 

@@ -58,7 +58,7 @@ part def ElementKindAlias specializes MemoPart
 
 Public namespace: `memo::core::methodology_scope`. Declared packages: `memo_core_methodology_scope`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/core/src/core/methodology_scope/methodology_scope.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/base/methodology_scope/methodology_scope.sysml)
 
 ??? info "Imports"
 

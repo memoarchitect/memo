@@ -400,8 +400,8 @@ export function discoverLibraryRoots(
     // it, so the ones that came with MEMO Tools would declare them again: they are one set, and the project's is
     // used. What is built on them, as clinical 1.3 is, does not go with that ontology either.
     const ontology = [...roots.values()].find(root => root.packageName === `${SCOPE}ontology`);
-    // Its descriptor is beside its sources from Sysand, and one folder up from npm.
-    const needs = ontology && [ontology.dir, dirname(ontology.dir)].map(dir => declaredPackages(dir, { development: false })).find(Boolean);
+    // Sysand has its package file beside its sources. npm has it above its descriptor: `packages/ontology/`, or `ontology/` before 1.3.
+    const needs = ontology && [ontology.dir, dirname(ontology.dir), dirname(dirname(ontology.dir))].map(dir => declaredPackages(dir, { development: false })).find(Boolean);
     if (!ontology || !needs) return [...roots.values()];
     const parts = new Set([...ontologyPackages()].filter(name => !name.startsWith(`${SCOPE}extension-`)));
     if (needs.has(`${SCOPE}core`)) {
@@ -590,7 +590,7 @@ export function discoverProjectSources(projectRoot: string): ProjectSources {
         }
     }
 
-    const ours = new Set([`${SCOPE}ontology`, `${SCOPE}medical-modeling-profile`, ...MEMO_PACKAGE_NAMES, ...ontologyPackages()]);
+    const ours = new Set([`${SCOPE}ontology`, ...MEMO_PACKAGE_NAMES, ...ontologyPackages()]);
     const shadowed: { kept: LibraryRoot; ignored: LibraryRoot }[] = [];
     // Two copies at one version are the same package, so which is read makes no difference.
     const libraryRoots = discoverLibraryRoots(root, (kept, ignored) => {

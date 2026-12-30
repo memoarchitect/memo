@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::clinical_workflow`. Declared packages: `memo_viewpoints_clinical_workflow_clinical_workflow_viewpoint`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/extensions/clinical/src/viewpoints/clinical_workflow/clinical_workflow_viewpoint.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/clinical/viewpoints/clinical_workflow/clinical_workflow_viewpoint.sysml)
 
 ??? info "Imports"
 

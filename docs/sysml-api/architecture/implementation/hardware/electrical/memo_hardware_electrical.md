@@ -528,7 +528,7 @@ part def NetworkInterface specializes PhysicalComponent, AADL::Device
 
 Public namespace: `memo::architecture::implementation::hardware::electrical`. Declared packages: `memo_architecture_implementation_hardware_electrical`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/implementation/src/architecture/implementation/hardware/electrical/memo_hardware_electrical.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/implementation/hardware/electrical/memo_hardware_electrical.sysml)
 
 ??? info "Imports"
 

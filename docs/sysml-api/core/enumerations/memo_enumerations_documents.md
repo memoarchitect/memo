@@ -42,7 +42,7 @@ enum def RegulatoryRegimeKind
 
 Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enumerations_documents`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/documents/src/core/enumerations/memo_enumerations_documents.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/documents/enumerations/memo_enumerations_documents.sysml)
 
 ??? info "Imports"
 

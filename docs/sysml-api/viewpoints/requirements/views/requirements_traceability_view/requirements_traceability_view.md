@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::requirements::views::requirements_traceability_view`. Declared packages: `memo_viewpoints_requirements_views_requirements_traceability_view`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/requirements/src/viewpoints/requirements/views/requirements_traceability_view/requirements_traceability_view.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/requirements/viewpoints/requirements/views/requirements_traceability_view/requirements_traceability_view.sysml)
 
 ??? info "Imports"
 

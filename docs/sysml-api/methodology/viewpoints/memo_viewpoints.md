@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo_methodology::viewpoints`. Declared packages: `memo_methodology_viewpoints`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/methodologies/default/src/viewpoints/memo_viewpoints.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/methodology/viewpoints/memo_viewpoints.sysml)
 
 ??? info "Imports"
 

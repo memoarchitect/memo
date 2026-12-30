@@ -210,7 +210,7 @@ part def ManufacturingTooling specializes MechanicalPart
 
 Public namespace: `memo::architecture::implementation::hardware::mechanical`. Declared packages: `memo_architecture_implementation_hardware_mechanical`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/implementation/src/architecture/implementation/hardware/mechanical/memo_hardware_mechanical.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/implementation/hardware/mechanical/memo_hardware_mechanical.sysml)
 
 ??? info "Imports"
 

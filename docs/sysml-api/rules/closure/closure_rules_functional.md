@@ -98,7 +98,7 @@ constraint def FunctionInChainRule :> MemoConsistencyRule
 
 Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure_functional`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/functional/src/rules/closure/closure_rules_functional.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/functional/rules/closure/closure_rules_functional.sysml)
 
 ??? info "Imports"
 

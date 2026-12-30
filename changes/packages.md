@@ -35,6 +35,8 @@ What is new:
 - **Clinical procedures are part of the ontology.** `import memo::*` brings them in.
 - **The content of the risk analysis extension is part of the risk package.** `@memoarchitect/extension-risk-analysis` is deprecated and only passes that content on.
 - **`CriticalTask` and `HazardRelatedUseScenario`** hold the attributes that only a critical task or a hazard-related scenario needs. Those attributes are deprecated on every other step and scenario, and removed in 2.0. [What is deprecated](https://memoarchitect.com/memo/reference/stability/#what-is-deprecated) lists the names and their replacements.
+- **The package holds one folder less.** `profile/medical-modeling-profile` was an empty placeholder and is no longer part of `@memoarchitect/ontology`.
+- **The source of each package is in `src/`**, in the same folder as in the repository, such as `src/architecture/logical/` in `@memoarchitect/logical`. Imports do not change.
 - **The migration of a project from before 1.2** adds the packages of the body systems it uses, not the whole anatomy.
 - **The rules CR-ONT-153 and CR-ONT-154** check that `errorAtElement` starts at a use error and `controlImplementedBy` at a risk control. The compiler reported this before.
 

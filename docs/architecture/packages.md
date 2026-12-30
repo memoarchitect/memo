@@ -41,8 +41,8 @@ An arrow goes from a package to the one it builds on.
 | [`human-factors`](https://github.com/memoarchitect/memo/tree/main/packages/human-factors) | Discipline | Critical tasks, use errors and hazard-related use scenarios | `operational` |
 | [`verification`](https://github.com/memoarchitect/memo/tree/main/packages/verification) | Discipline | Test workflows, cases, evidence and coverage | `functional`, `requirements` |
 | [`assurance`](https://github.com/memoarchitect/memo/tree/main/packages/assurance) | Spans the disciplines | Traceability rules, change control, releases of regulated devices and clinical evaluation | `architecture`, `cybersecurity`, `human-factors` |
-| [`extension-clinical`](https://github.com/memoarchitect/memo/tree/main/extensions/clinical) | Domain | Clinical procedures, indications and instruments | `extension-anatomy-base`, `operational` |
-| [`extension-anatomy-base`](https://github.com/memoarchitect/memo/tree/main/extensions/anatomy_base) | Domain | `AnatomyEntity`, the root of all anatomy | `core` |
+| [`extension-clinical`](https://github.com/memoarchitect/memo/tree/main/packages/extension-clinical) | Domain | Clinical procedures, indications and instruments | `extension-anatomy-base`, `operational` |
+| [`extension-anatomy-base`](https://github.com/memoarchitect/memo/tree/main/packages/extension-anatomy-base) | Domain | `AnatomyEntity`, the root of all anatomy | `core` |
 
 On npm each name starts with `@memoarchitect/`, and on Sysand with `memoarchitect/memo-`.
 

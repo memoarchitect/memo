@@ -161,7 +161,7 @@ metadata def Provenance
 
 Public namespace: `memo::core::semantics`. Declared packages: `memo_core_semantics`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/core/src/core/semantics/semantics.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/base/semantics/semantics.sysml)
 
 ??? info "Imports"
 

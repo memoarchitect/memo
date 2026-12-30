@@ -17,6 +17,7 @@ import type {
 } from '../model/ontology-loader.js';
 import type { ApiElement, ApiModel } from './api-model.js';
 import { isMethodologySource } from '../model/layer-resolver.js';
+import { subjectPath } from '../model/subject-path.js';
 import { apiDefinitionFacts } from './build-from-api.js';
 import { apiRelationshipEntries } from './registries-from-api.js';
 import { handoffFileOf } from './handoff-files.js';
@@ -64,7 +65,7 @@ interface Declared {
  */
 /**
  * A descriptor whose name is still a `{{token}}` is a skeleton that `new package` fills in (the
- * ontology ships one as `extensions/template`), not a package a project can select.
+ * ontology ships one as `templates/extension`), not a package a project can select.
  */
 export function isUnfilledTemplate(name: string | undefined): boolean {
     return name !== undefined && /\{\{[^}]*\}\}/.test(name);
@@ -178,8 +179,11 @@ function buildLayers(definitions: readonly Declared[], sysmlDirs: readonly strin
     const derivedBy = new Map<string, string[]>();
     for (const definition of definitions) {
         const sysmlDir = sysmlDirs.find(dir => within(definition.file, dir))!;
-        const segments = definition.file.slice(sysmlDir.length).split(sep).filter(Boolean);
-        if (isMethodologySource(`${sysmlDir}/`)) segments.unshift('methodology');
+        const below = definition.file.slice(sysmlDir.length + 1).split(sep).join('/');
+        // One of MEMO's packages has its place in `src/` (`src/architecture/logical`) in its source directory.
+        const place = /(?:^|\/)src\/(.+)$/.exec(sysmlDir.split(sep).join('/'))?.[1];
+        const segments = subjectPath(place ? `${place}/${below}` : below).split('/');
+        if (isMethodologySource(`${sysmlDir}/`) && segments[0] !== 'methodology') segments.unshift('methodology');
         // A file directly under the source directory belongs to no layer directory.
         if (segments.length < 2) continue;
         const layerId = segments[0];

@@ -177,7 +177,7 @@ constraint def ControlImplementedBySourceKindRule :> MemoConsistencyRule
 
 Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontology_risk`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/risk/src/rules/ontology/ontology_invariants_risk.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/safety_risk/rules/ontology/ontology_invariants_risk.sysml)
 
 ??? info "Imports"
 

@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::artifacts::standards`. Declared packages: `memo_artifacts_standards_fda_cybersecurity`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/standards/src/artifacts/standards/fda_cybersecurity.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/standards/artifacts/standards/fda_cybersecurity.sysml)
 
 ??? info "Imports"
 

@@ -10,18 +10,18 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync } from 'node:fs';
 import { availableParallelism, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { MEMO_VALIDATOR, REPO_ROOT, publishedPackages, resolveMemoCli } from './lib.mjs';
 
 const wanted = new Set(process.argv.slice(2));
-const packages = new Map(publishedPackages().filter(({ folder }) => existsSync(join(REPO_ROOT, folder, 'src')) && folder !== 'packages/tools')
+const packages = new Map(publishedPackages().filter(({ source }) => source)
     .map(item => [item.name, item]));
 const cli = resolveMemoCli(REPO_ROOT);
 if (!cli) process.exit(127);
 
-const sources = ({ folder }) => ['src', 'externals'].map(name => join(REPO_ROOT, folder, name)).filter(existsSync);
+const sources = ({ source, external }) => [source, external].filter(Boolean).map(folder => join(REPO_ROOT, folder));
 const needs = (name, found = new Set()) => {
     for (const dependency of packages.get(name).dependencies) if (!found.has(dependency)) { found.add(dependency); needs(dependency, found); }
     return found;
@@ -30,9 +30,8 @@ const needs = (name, found = new Set()) => {
 const none = mkdtempSync(join(tmpdir(), 'memo-no-library-'));
 
 const check = (item) => new Promise(done => {
-    const own = join(REPO_ROOT, item.folder, 'externals');
-    const libraries = [...existsSync(own) ? [own] : [], ...[...needs(item.name)].flatMap(name => sources(packages.get(name)))];
-    const child = spawn(cli.command, [...cli.args, 'toolchain', 'check', '--project', join(REPO_ROOT, item.folder, 'src'),
+    const libraries = [...item.external ? [join(REPO_ROOT, item.external)] : [], ...[...needs(item.name)].flatMap(name => sources(packages.get(name)))];
+    const child = spawn(cli.command, [...cli.args, 'toolchain', 'check', '--project', join(REPO_ROOT, item.source),
         `--toolchain.validator=${MEMO_VALIDATOR}`, '.', '--library', ...libraries.length ? libraries : [none]]);
     let output = '';
     child.stdout.on('data', data => { output += data; });

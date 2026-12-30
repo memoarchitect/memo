@@ -505,7 +505,7 @@ constraint def UnitDecompositionRule :> MemoConsistencyRule
 
 Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure_implementation`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/packages/implementation/src/rules/closure/closure_rules_implementation.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/implementation/rules/closure/closure_rules_implementation.sysml)
 
 ??? info "Imports"
 

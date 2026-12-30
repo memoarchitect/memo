@@ -26,9 +26,10 @@
   },
   "files": [
     "README.md",
-    "LICENSES/",
+    "LICENSES/MIT.txt",
     "memo.package.yaml",
-    "src/"
+    "src/assurance/safety_risk/",
+    "templates/"
   ],
   "dependencies": {
     "@memoarchitect/diagrams": "workspace:^",

@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo`. Declared packages: `memo_artifacts_configuration_management`, `memo_core_enumerations`, `memo_rules_closure`, `memo_rules_crosslayer`, `memo_rules_ontology`, `memo_rules_quantitative`, `memo_viewpoints_catalog`, `memo_viewpoints_definitions`, `memo_viewpoints_rendering`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/memo_combined.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/ontology/memo_combined.sysml)
 
 ??? info "Imports"
 
