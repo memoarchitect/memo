@@ -25,13 +25,12 @@ const RULES = [
     [/^documents\/glossary\//, 'artifacts/glossary/'],
     [/^(?:documents\/standards_tracing|standards\/clauses)\//, 'artifacts/standards/'],
     [/^assurance\/risk\/documents\//, 'artifacts/documents/risk_management/'],
-    [/^assurance\/risk\//, 'assurance/safety_risk/'],
     [/^assurance\/traceability\/clinical_evaluation\//, 'assurance/verification_validation/clinical_evaluation/'],
     [/^assurance\/verification\//, 'assurance/verification_validation/'],
     [/^(architecture\/)common\/|^(assurance\/)traceability\//, '$1$2'],
     [/^architecture\/implementation\/hardware\/elements\/memo_hardware_elements\b/, 'architecture/implementation/hardware/common/memo_hardware_common'],
     // The packages that are not below `memo::` have their own folders only.
-    [/^ontology\/(?=memo_\w+\.sysml$)|^clinical\/(?=(?:procedures|instruments)\/|clinical_extension\.sysml$)|^anatomy\/(?:all\/|base\/|[^/]+\/(?=fma\/))/, ''],
+    [/^clinical\/(?=(?:procedures|instruments)\/|clinical_extension\.sysml$)|^anatomy\/(?:all\/|base\/|[^/]+\/(?=fma\/))/, ''],
 ];
 
 /** The path of a source in the `memo::` tree, from its path in `src/`. */

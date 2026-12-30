@@ -10,7 +10,6 @@
 | [Connected patient monitor](../examples/connected-patient-monitor.md) | Interfaces, trust boundaries and cybersecurity |
 | [IVD laboratory system](../examples/ivd-laboratory-system.md) | Material, fluid and coded-measurement flows |
 | [Surgical robot](../examples/surgical-robot.md) | Independent channels and interlocks |
-| [Multidimensional layers](../examples/multidimensional-layers.md) | Presenting the same component in different views |
 | [Motion unit](../modeling/hardware.md) | A controller, nested ports, a service tool and a motor drive |
 | [Monitoring software](../modeling/software.md) | Processes, threads, shared memory and deployment |
 | [ROS 2 delivery robot](../modeling/ros.md) | A complete state on one topic and selected data on two others |

@@ -1,6 +1,6 @@
 # Clinical extension
 
-Use the Clinical extension to describe a procedure: one way to treat an indication. Use cases, workflows, steps, participants and resources already belong to the base Operational layer. The extension adds `ClinicalProcedure`, a kind of clinical use case. It has a clinical workflow, and says what a use case alone does not: the indication, the target anatomy, the endpoint, and what is hard or could be better today. It imports Anatomy, so that a procedure and its steps can refer to anatomical structures.
+Use the Clinical extension to describe a procedure: one way to treat an indication. Work done with a system belongs to the Operational layer. The extension adds the clinical level above it, the use case, workflow, scenario and step that name no product, and `ClinicalProcedure`, a kind of clinical use case. It has a clinical workflow, and says what a use case alone does not: the indication, the target anatomy, the endpoint, and what is hard or could be better today. A procedure and its steps can refer to anatomical structures.
 
 [Element reference and diagram](#element-reference)
 
@@ -132,6 +132,15 @@ Clinical evidence is a separate concern. The base `ClinicalEvaluation` type belo
 [Open the diagram](../../assets/ontology/elements-extension-clinical.svg) · [Download the editable diagrams](../../assets/ontology/extension-element-overviews.drawio)
 <!-- layer-element-overview:end -->
 
+### Clinical level
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| <span id="clinicalusecase"></span>[`ClinicalUseCase`](#clinicalusecase) | What the care team wants to achieve. Its subject is an operational entity, and it names no product. | [API](../../sysml-api/extensions/clinical/src/levels/memo_clinical_levels.md#clinicalusecase) |
+| <span id="clinicalworkflow"></span>[`ClinicalWorkflow`](#clinicalworkflow) | The work that carries out a clinical use case, whatever system is used. | [API](../../sysml-api/extensions/clinical/src/levels/memo_clinical_levels.md#clinicalworkflow) |
+| <span id="clinicalscenario"></span>[`ClinicalScenario`](#clinicalscenario) | One ordered path of clinical steps through a clinical workflow. | [API](../../sysml-api/extensions/clinical/src/levels/memo_clinical_levels.md#clinicalscenario) |
+| <span id="clinicalstep"></span>[`ClinicalStep`](#clinicalstep) | A step of the procedure. It opens into an operational workflow where a system takes part in it. | [API](../../sysml-api/extensions/clinical/src/levels/memo_clinical_levels.md#clinicalstep) |
+
 ### Procedures
 
 | Element | Description | Declaration |
@@ -165,16 +174,3 @@ Clinical evidence is a separate concern. The base `ClinicalEvaluation` type belo
 | <span id="clinicalhasworkflow"></span>[`ClinicalHasWorkflow`](#clinicalhasworkflow) | Links a procedure to its clinical workflow. It is written as the procedure's `workflow`. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalhasworkflow) |
 | <span id="clinicalchecksendpoint"></span>[`ClinicalChecksEndpoint`](#clinicalchecksendpoint) | Connects the step that judges an endpoint to that endpoint. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalchecksendpoint) |
 | <span id="clinicalleadstoneed"></span>[`ClinicalLeadsToNeed`](#clinicalleadstoneed) | Connects a challenge or an opportunity to a need that answers it. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalleadstoneed) |
-
-### Relationship keywords
-
-| Element | Description | Declaration |
-| --- | --- | --- |
-| <span id="clinicaltreatsindicationmetadata"></span>[`ClinicalTreatsIndicationMetadata`](#clinicaltreatsindicationmetadata) | The keyword `#clinicalTreatsIndication` for a `ClinicalTreatsIndication` connection. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltreatsindicationmetadata) |
-| <span id="clinicaltargetsanatomymetadata"></span>[`ClinicalTargetsAnatomyMetadata`](#clinicaltargetsanatomymetadata) | The keyword `#clinicalTargetsAnatomy` for a `ClinicalTargetsAnatomy` connection. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicaltargetsanatomymetadata) |
-| <span id="clinicalhasworkflowmetadata"></span>[`ClinicalHasWorkflowMetadata`](#clinicalhasworkflowmetadata) | The keyword `#clinicalHasWorkflow` for a `ClinicalHasWorkflow` connection. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalhasworkflowmetadata) |
-| <span id="clinicalchecksendpointmetadata"></span>[`ClinicalChecksEndpointMetadata`](#clinicalchecksendpointmetadata) | The keyword `#clinicalChecksEndpoint` for a `ClinicalChecksEndpoint` connection. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalchecksendpointmetadata) |
-| <span id="clinicalleadstoneedmetadata"></span>[`ClinicalLeadsToNeedMetadata`](#clinicalleadstoneedmetadata) | The keyword `#clinicalLeadsToNeed` for a `ClinicalLeadsToNeed` connection. | [API](../../sysml-api/extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalleadstoneedmetadata) |
-
-The [SysML reference](../../sysml-api/index.md) lists each definition’s direct and inherited features, including its parent types.
-<!-- element-reference:end -->

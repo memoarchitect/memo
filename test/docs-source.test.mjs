@@ -20,11 +20,10 @@ test('API includes quoted module kinds alongside ordinary identifiers', () => {
   ]);
 });
 
-test('API includes semantic metadata with its authored short name', () => {
-  const metadata = byName.get('DerivesFromMetadata');
+test('API includes metadata definitions', () => {
+  const metadata = byName.get('MemoIdentity');
   assert.equal(metadata.kind, 'metadata def');
-  assert.equal(metadata.shortName, 'derivesFrom');
-  assert.match(metadata.signature, /^metadata def <derivesFrom> DerivesFromMetadata/);
+  assert.match(metadata.signature, /^metadata def MemoIdentity/);
 });
 
 const { featuresOf, effectiveFeatures } = await import('../scripts/lib/sysml-features.mjs');
@@ -46,7 +45,7 @@ test('direct feature extraction ignores metadata, nested bodies and braces in st
 test('API preserves qualified multiple parents and inherited field contracts', () => {
   assert.deepEqual(byName.get('UseCase').parentNames, ['MemoUseCase', 'UseCases::UseCase']);
   const features = effectiveFeatures('LogicalComponent', byName);
-  assert.equal(features.find((field) => field.name === 'realizationStage').multiplicity, '0..1');
+  assert.equal(features.find((field) => field.name === 'partNumber').multiplicity, '0..1');
   assert.equal(features.find((field) => field.name === 'status').declaredBy, 'MemoElement');
   assert.ok(features.some((field) => field.name === 'responsibility'));
 });
@@ -124,7 +123,6 @@ test('extension reference preserves package identity, parents, fields and abstra
   assert.deepEqual(clinical.parentNames, ['ClinicalUseCase']);
   assert.ok(effectiveFeatures('RosPublisher', byName).some((f) => f.name === 'deliverySemantics' && f.declaredBy === 'MessagingPublisher'));
   assert.equal(byName.get('RosMessage').abstract, true);
-  assert.equal(byName.get('RosActionSucceeded').kind, 'state def');
   const { readFileSync } = await import('node:fs');
   const { root, declarationRecords } = await import('../scripts/lib/sysml-source.mjs');
   const descriptions = JSON.parse(readFileSync(root + 'scripts/lib/extension-descriptions.json', 'utf8'));

@@ -5,7 +5,7 @@
 // clinician outside it and the patient line it delivers to. Its control, power,
 // sensing and clamp wiring is laid so that routing has crossings to resolve.
 package memo_examples_infusion_system_ibd {
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_architecture_logical_structure::*;
     private import memo_architecture_implementation_software_interfaces::*;
     part def InfusionSystem specializes System {

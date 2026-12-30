@@ -110,7 +110,6 @@ nav:
           - Connected Patient Monitor: examples/connected-patient-monitor.md
           - IVD Laboratory System: examples/ivd-laboratory-system.md
           - Surgical Robot: examples/surgical-robot.md
-          - Multidimensional Layers: examples/multidimensional-layers.md
           - Standard SysML Diagram Samples: examples/sysml-diagram-samples.md
       - Architecture:
           - ontology/architecture/index.md

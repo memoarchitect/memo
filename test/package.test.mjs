@@ -20,8 +20,8 @@ const walkSysml = (dir) => readdirSync(join(root, dir), { withFileTypes: true })
   entry.isDirectory() ? ['node_modules', 'fma'].includes(entry.name) ? [] : walkSysml(join(dir, entry.name)) : entry.name.endsWith('.sysml') ? [join(dir, entry.name)] : []);
 
 // `src/` holds the source of every package, in a folder for each. `subjectPath` gives a file's path in the `memo::` tree.
-const SEPARATE = /^src\/(?:methodology|clinical|anatomy|deprecated)\//;
-const isClinicalPart = (file) => /^src\/clinical\/(?:enumerations|relationships|rules|viewpoints)\//.test(file);
+const SEPARATE = /^src\/(?:methodology|clinical|anatomy)\//;
+const isClinicalPart = (file) => /^src\/clinical\/(?:enumerations|relationships|rules|viewpoints|modeling_steps)\//.test(file);
 const walkOntology = () => walkSysml('src').filter((file) => !SEPARATE.test(file));
 const subjects = new Map([...walkOntology(), ...walkSysml('src/clinical')].map((file) => [subjectPath(file.slice('src/'.length)), file]));
 /** Whether the ontology has this file or folder in its `memo::` tree. The clinical package adds to that tree too. */
@@ -41,7 +41,7 @@ const matchingBrace = (source, openingBrace) => {
     if (source[index] === '}') depth -= 1;
     if (depth === 0) return index;
   }
-  throw new Error('unbalanced package body in memo_namespaces.sysml');
+  throw new Error('unbalanced package body in memo.sysml');
 };
 
 const namespaceMembers = (source) => {
@@ -137,7 +137,7 @@ test('the ontology, the methodology and each extension are npm packages of their
     '@memoarchitect/extension-anatomy-reproductive',
     '@memoarchitect/extension-anatomy-respiratory',
     '@memoarchitect/extension-anatomy-urinary',
-    '@memoarchitect/extension-clinical', '@memoarchitect/extension-risk-analysis',
+    '@memoarchitect/extension-clinical',
     '@memoarchitect/functional', '@memoarchitect/human-factors', '@memoarchitect/implementation', '@memoarchitect/logical',
     '@memoarchitect/methodology-default', '@memoarchitect/ontology', '@memoarchitect/operational', '@memoarchitect/realization',
     '@memoarchitect/requirements', '@memoarchitect/risk', '@memoarchitect/standards', '@memoarchitect/tools', '@memoarchitect/verification',
@@ -167,18 +167,32 @@ test('the ontology, the methodology and each extension are npm packages of their
   assert.deepEqual([...all('architecture')].sort(), [...basics, ...layers].sort(), 'the architecture package spans the layers');
   for (const name of ['architecture', 'requirements', 'risk', 'cybersecurity', 'human-factors', 'verification']) assert.ok(all('assurance').has(name), `assurance spans ${name}`);
   for (const name of short('ontology')) assert.ok(!all(name).has('ontology'), `${name} builds on the ontology`);
-  assert.equal(inOntology('methodology'), false, 'the methodology is not part of the ontology');
+  assert.ok(!all('ontology').has('methodology-default'), 'the methodology is not part of the ontology');
+});
+
+test('one import of `memo` brings in no body system of the anatomy', () => {
+  // Every class of a body system would be loaded by every model, which is what made MEMO 1.2.0 freeze.
+  const imports = new Map();
+  for (const file of execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard', 'src'], { cwd: root, encoding: 'utf8' }).split('\0').filter((each) => each.endsWith('.sysml') && existsSync(join(root, each)) && !each.includes('/fma/'))) {
+    for (const [, name, body] of stripComments(read(file)).matchAll(/^package (\w+) \{([\s\S]*?)^\}/gm)) {
+      imports.set(name, [...body.matchAll(/\b(memo_\w+)\b/g)].map(([, used]) => used));
+    }
+  }
+  const reached = new Set(['memo']);
+  for (const name of reached) for (const used of imports.get(name) ?? []) reached.add(used);
+  assert.ok(reached.size > 100, 'the imports of `memo` are followed');
+  assert.deepEqual([...reached].filter((name) => name.startsWith('memo_extension_anatomy') && name !== 'memo_extension_anatomy_vocabulary'), []);
 });
 
 test('the ontology declares nothing itself, its packages name no extension, and one import brings the methodology in', () => {
-  for (const file of walkSysml('src/ontology')) assert.doesNotMatch(stripComments(read(file)), /\bdef\b|\bprivate import memo/, `${file} only brings packages together`);
-  for (const file of walkOntology().filter((each) => !each.startsWith('src/ontology/'))) {
+  for (const file of ['src/memo.sysml']) assert.doesNotMatch(stripComments(read(file)), /\bdef\b|\bprivate import memo/, `${file} only brings packages together`);
+  for (const file of walkOntology().filter((each) => each !== 'src/memo.sysml')) {
     assert.doesNotMatch(stripComments(read(file)), /\bmemo_(?:namespace_)?(?:methodology|extension)/, `${file} names a package it does not depend on`);
   }
   const facade = read('src', 'methodology', 'memo_methodology.sysml');
   const own = walkSysml('src/methodology').flatMap((file) =>
     [...read(file).matchAll(/^package\s+(memo_methodology_\w+)/gm)].map(([, name]) => name));
-  for (const name of ['core', 'rules', 'patterns', 'workflow', 'gates', 'profiles']) {
+  for (const name of ['definitions', 'profiles']) {
     assert.ok(own.includes(`memo_methodology_${name}`));
     assert.match(facade, new RegExp(`public import memo_methodology_${name}::\\*;`));
   }
@@ -191,12 +205,12 @@ test('src holds SysML only, and packages says which folder of it each package ta
   const packages = publishedPackages().filter(({ source }) => source);
   for (const { name, folder, source, manifest } of packages) {
     assert.match(read(folder === '.' ? 'packages/ontology' : folder, 'memo.package.yaml'), /^name: ["']@memoarchitect\//m);
-    assert.ok(manifest.files.includes(`${source}/`), `${name} publishes its source`);
+    assert.ok(manifest.files.includes(source.endsWith('.sysml') ? source : `${source}/`), `${name} publishes its source`);
     assert.equal(folder, folder === '.' ? '.' : `packages/${name.split('/')[1]}`, 'a folder has the name of its package');
     if (folder !== '.') assert.equal(manifest.repository.directory, folder);
   }
   // Every source is in one package.
-  for (const file of walkSysml('src')) assert.equal(packages.filter(({ source }) => file.startsWith(`${source}/`)).length, 1, `${file} is in one package`);
+  for (const file of walkSysml('src')) assert.equal(packages.filter(({ source }) => file === source || file.startsWith(`${source}/`)).length, 1, `${file} is in one package`);
 });
 
 test('a package is packed with its folder of src, its licences and a descriptor that finds them', () => {
@@ -259,7 +273,7 @@ test('examples are focused, full models live in their own repositories, and src 
   const expected = [
     'connected-patient-monitor', 'embedded-infusion-pump',
     'functional-logical-physical', 'gastric-bypass-variants', 'infusion-system-ibd', 'ivd-laboratory-system',
-    'manual-surgical-instrument', 'multidimensional-layers', 'nested-architecture-dsm', 'patient-warmer', 'pulse-oximeter', 'reusable-instrument',
+    'manual-surgical-instrument', 'nested-architecture-dsm', 'patient-warmer', 'pulse-oximeter', 'reusable-instrument',
     'ros-mobile-robot', 'software-only-medical-device',
     'surgical-closure-workflow', 'surgical-robot', 'sysml-diagram-samples', 'temperature-alarm',
     'ui-screen-regions',
@@ -289,14 +303,14 @@ test('every example is a project set up as the template sets one up', () => {
 });
 
 test('ontology namespace facade references no example packages', () => {
-  const facade = read('src', 'ontology', 'memo_namespaces.sysml');
+  const facade = read('src', 'memo.sysml');
   assert.doesNotMatch(facade, /memo_examples/);
 });
 
 test('use cases use one standard type with a context kind, and two level types', () => {
   const useCases = readOntology('architecture', 'operational', 'use_cases', 'memo_use_cases.sysml');
   assert.match(useCases, /use case def UseCase/);
-  assert.match(useCases, /use case def ClinicalUseCase :> UseCase/);
+  assert.match(readOntology('architecture', 'operational', 'clinical', 'memo_clinical_levels.sysml'), /use case def ClinicalUseCase :> UseCase/);
   assert.match(useCases, /use case def OperationalUseCase :> UseCase/);
   assert.match(useCases, /attribute useCaseKind : UseCaseKind/);
   assert.doesNotMatch(useCases, /(?:Service|Manufacturing|Development|Medical)UseCase/);
@@ -315,10 +329,10 @@ test('logical hierarchy declares recursive system containment explicitly', () =>
 
 test('source paths and backing package names remain aligned', () => {
   const expectations = {
-    'src/foundation/core/dimensions/dimensions.sysml': 'memo_core_dimensions',
-    'src/foundation/core/terminology/terminology.sysml': 'memo_core_terminology',
+    'src/core/dimensions/dimensions.sysml': 'memo_core_dimensions',
+    'src/core/terminology/terminology.sysml': 'memo_core_terminology',
     'src/architecture/operational/context/actors/memo_actors.sysml': 'memo_architecture_operational_context_actors',
-    'src/architecture/operational/context/stakeholders/memo_stakeholders.sysml': 'memo_architecture_operational_context_stakeholders',
+    'src/architecture/description/memo_architecture_description.sysml': 'memo_architecture_description',
     'src/architecture/operational/context/use_context/memo_use_context.sysml': 'memo_architecture_operational_context_use_context',
     'src/assurance/requirements/needs/memo_needs.sysml': 'memo_assurance_requirements_needs',
     'src/architecture/operational/use_cases/memo_use_cases.sysml': 'memo_architecture_operational_use_cases',
@@ -331,7 +345,7 @@ test('source paths and backing package names remain aligned', () => {
     'src/architecture/realization/deployment/memo_deployment.sysml': 'memo_architecture_realization_deployment',
     'src/viewpoints/catalog/memo_viewpoint_catalog_logical.sysml': 'memo_viewpoints_catalog_logical',
     'src/rules/ontology/ontology_invariants_risk.sysml': 'memo_rules_ontology_risk',
-    'src/foundation/core/enumerations/memo_enumerations_core.sysml': 'memo_core_enumerations_core',
+    'src/core/enumerations/memo_enumerations_core.sysml': 'memo_core_enumerations_core',
   };
   for (const [file, pkg] of Object.entries(expectations)) {
     const source = readOntology(...file.split('/').slice(1));
@@ -340,7 +354,7 @@ test('source paths and backing package names remain aligned', () => {
 });
 
 test('source modules follow the nested memo namespace layout', () => {
-  const namespace = read('src', 'ontology', 'memo_namespaces.sysml');
+  const namespace = read('src', 'memo.sysml');
   const globalPackages = new Map(namespaceMembers(namespace)
     .filter(({ kind }) => kind === 'package')
     .map((pkg) => [pkg.name, pkg]));
@@ -367,7 +381,7 @@ test('source modules follow the nested memo namespace layout', () => {
   assert.equal(inOntology('assurance', 'verification_validation'), true);
   assert.equal(inOntology('assurance', 'verification'), false);
   for (const discipline of [
-    'requirements', 'safety_risk', 'cybersecurity', 'human_factors',
+    'requirements', 'risk', 'cybersecurity', 'human_factors',
     'verification_validation',
   ]) {
     assert.equal(inOntology('assurance', discipline), true);
@@ -387,7 +401,7 @@ test('source modules follow the nested memo namespace layout', () => {
   assert.match(namespace, /package logical \{[\s\S]*alias structure/s);
   assert.match(namespace, /package hardware \{[\s\S]*alias structure/s);
   assert.match(namespace, /package requirements \{[\s\S]*alias needs/s);
-  assert.match(namespace, /package safety_risk \{[\s\S]*alias 'analysis'/s);
+  assert.match(namespace, /package risk \{[\s\S]*alias 'analysis'/s);
   assert.doesNotMatch(namespace, /package memo_namespace_artifacts_[a-z_]+ \{\s*\}/);
 });
 
@@ -410,7 +424,7 @@ test('migrated names do not reappear in ontology or canonical example', () => {
 
 test('ISO 14971 concepts are dedicated ontology elements', () => {
   const operational = readOntology('architecture', 'operational', 'structure', 'memo_operational.sysml');
-  const risk = readOntology('assurance', 'safety_risk', 'memo_risk.sysml');
+  const risk = readOntology('assurance', 'risk', 'memo_risk.sysml');
   assert.match(operational, /\brequirement def IntendedUse\b/);
   assert.match(risk, /\bpart def ReasonablyForeseeableMisuse\b/);
   for (const type of [
@@ -423,12 +437,12 @@ test('ISO 14971 concepts are dedicated ontology elements', () => {
 });
 
 test('the memo root exports the public domain packages', () => {
-  const library = read('src', 'ontology', 'memo_namespaces.sysml');
+  const library = read('src', 'memo.sysml');
   assert.equal(inOntology('medical_device_library.sysml'), false);
   assert.doesNotMatch(library, /memo_medical_device_library/);
   for (const pkg of [
     'memo_core_dimensions', 'memo_core_terminology', 'memo_architecture_operational_context_actors',
-    'memo_architecture_operational_context_stakeholders', 'memo_architecture_operational_context_use_context',
+    'memo_architecture_description', 'memo_architecture_operational_context_use_context',
     'memo_assurance_requirements_needs', 'memo_architecture_operational_use_cases',
     'memo_architecture_operational_activities', 'memo_architecture_operational_workflows',
     'memo_architecture_operational_scenarios', 'memo_assurance_human_factors',
@@ -501,7 +515,7 @@ test('extensions are ontology, not examples', () => {
 
   // The ontology's npm package carries the skeleton to copy, and no extension: each is a package of its own.
   const { files } = JSON.parse(read('package.json'));
-  assert.deepEqual(files.filter((entry) => /^(?:src|templates)/.test(entry)), ['src/ontology/', 'templates/']);
+  assert.deepEqual(files.filter((entry) => /^(?:src|templates)/.test(entry)), ['src/memo.sysml', 'templates/']);
   assert.match(read('scripts', 'build-kpar.mjs'), /toolchainCheck\(cli, REPO_ROOT, \['src', 'externals', 'examples'\]\)/);
 });
 
@@ -636,14 +650,14 @@ test('an extension facade publicly imports every package it ships, and the exten
     const { content, public: publicImports } = facadeImports(dir);
     const own = Array.from(content.matchAll(/\bpackage\s+(\w+)/g), (m) => m[1])
       // All of anatomy is imported by its own name, so that a model that needs the vocabulary only does not take it in.
-      .filter((name) => name !== `memo_extension_${dir}` && name !== 'memo_extension_anatomy_fma');
+      .filter((name) => name !== `memo_extension_${dir}` && name !== 'memo_extension_anatomy_fma'
+        // The modeling steps are brought in by a methodology, not by the content they are about.
+        && !name.startsWith('memo_modeling_steps_'));
     const others = extensions().filter((other) => other !== dir
       // The packages of anatomy-base, which every project has, are imported by name. They do not bring anatomy in.
-      && new RegExp(`import memo_extension_${other}(?!_vocabulary|_selector|_presets)(_[a-z_]+)?(::|;)`).test(content))
+      && new RegExp(`import memo_extension_${other}(?!_vocabulary)(_[a-z_]+)?(::|;)`).test(content))
       .map((other) => `memo_extension_${other}`);
-    if (dir === 'clinical') others.push(...['presets', 'selector', 'vocabulary'].map((name) => `memo_extension_anatomy_${name}`));
-    // Deprecated: what it declared is in the risk package, and its facade keeps the old import working.
-    if (dir === 'risk_analysis') { assert.deepEqual(publicImports, ['memo_assurance_safety_risk_extended']); continue; }
+    if (dir === 'clinical') others.push('memo_extension_anatomy_vocabulary');
     assert.deepEqual(publicImports, [...own, ...others].sort(),
       `the extension ${dir}: its facade must publicly import exactly its own packages and the extensions it imports`);
   }
@@ -858,14 +872,13 @@ test('npm pack includes all content and no JavaScript', () => {
     'templates/default/model/systems/product/dhf/catalog.sysml',
     'examples/surgical-robot/model/methodology/project.sysml',
     'examples/sysml-diagram-samples/README.md',
-    'src/ontology/memo_namespaces.sysml',
-    'src/ontology/memo_combined.sysml',
+    'src/memo.sysml',
   ]) assert.ok(files.includes(expected), `missing ${expected}`);
   assert.equal(files.some((path) => /\.(?:c|m)?js$/.test(path)), false);
   assert.equal(files.some((path) => path.endsWith('.project.json')), false);
   assert.equal(files.some((path) => path.endsWith('.meta.json') || path.endsWith('.kpar')), false);
   assert.equal(files.some((path) => path.startsWith('src/examples/')), false);
-  assert.equal(files.some((path) => /^(?:src|packages)\/(?!ontology\/)/.test(path)), false, 'each is its own package');
+  assert.equal(files.some((path) => /^(?:src|packages)\/(?!ontology\/|memo\.sysml$)/.test(path)), false, 'each is its own package');
 });
 
 // A package name is its folder. `src/architecture/logical/structure/` holds
@@ -880,13 +893,13 @@ test('every package is named for the folder it lives in', () => {
     const folders = (path) => path.split('/').slice(0, -1);
     const path = file.slice('src/'.length);
     if (path.startsWith('methodology/')) return ['memo', ...folders(subjectPath(path))].join('_');
-    if (path.startsWith('deprecated/')) return `memo_extension_${path.split('/')[1]}`;
+    if (path.includes('/modeling_steps/')) return 'memo_modeling_steps';
     if (SEPARATE.test(file) && !isClinicalPart(file)) return `memo_extension_${path.split('/')[0]}`;
     return ['memo', ...folders(subjectPath(path))].join('_');
   };
   // The facade declares the `memo::` namespace and the namespace aliases; it
   // lives at the root and names packages from every folder.
-  const exempt = new Set(['src/ontology/memo_namespaces.sysml', 'src/ontology/memo_combined.sysml', 'src/methodology/memo_methodology.sysml']);
+  const exempt = new Set(['src/memo.sysml', 'src/methodology/memo_methodology.sysml']);
   const wrong = [];
   for (const file of walkSysml('src')) {
     if (exempt.has(file)) continue;

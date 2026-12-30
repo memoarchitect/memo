@@ -171,7 +171,7 @@ export function packPackage({ folder, name }, target, root = REPO_ROOT) {
         const content = join(work, 'package');
         for (const file of shared) cpSync(join(root, file), join(content, file), { recursive: true });
         const descriptor = join(content, 'memo.package.yaml');
-        writeFileSync(descriptor, readFileSync(descriptor, 'utf8').replace(/^sysmlDir: \.\.\/\.\.\//m, 'sysmlDir: ./'));
+        writeFileSync(descriptor, readFileSync(descriptor, 'utf8').replace(/^sysmlDir: \.\.\/\.\.\//m, 'sysmlDir: ./').replace(/^(sysmlDir: .*)\/[^/]+\.sysml$/m, '$1'));
         // The sources are generated and copied by now, so no script of the package has to run.
         const manifest = JSON.parse(readFileSync(join(content, 'package.json'), 'utf8'));
         delete manifest.scripts;

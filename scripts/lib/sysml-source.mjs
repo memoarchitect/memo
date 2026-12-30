@@ -123,11 +123,10 @@ const sourceFiles = walk(sourceRoot)
 
 /** Where the pages of an extension's own definitions are: links to them are in use, so they keep their place. */
 const extensionPages = [
-  [/^clinical\/relationships\//, 'extensions/clinical/src/foundation/core/relationships/'],
-  [/^clinical\/(?!(?:rules|viewpoints)\/)/, 'extensions/clinical/src/'],
+  [/^clinical\/relationships\//, 'extensions/clinical/src/core/relationships/'],
+  [/^clinical\/(?!(?:rules|viewpoints|modeling_steps)\/)/, 'extensions/clinical/src/'],
   [/^anatomy\/all\//, 'extensions/anatomy/src/'],
   [/^anatomy\/(\w+)\//, 'extensions/anatomy_$1/src/'],
-  [/^deprecated\/risk_analysis\//, 'extensions/risk_analysis/src/'],
 ];
 
 export const records = sourceFiles.map((path) => {

@@ -61,7 +61,7 @@
     "LICENSE",
     "memo.manifest.yaml",
     "packages/ontology/memo.package.yaml",
-    "src/ontology/",
+    "src/memo.sysml",
     "templates/",
     "examples/",
     "!examples/**/.memo/",

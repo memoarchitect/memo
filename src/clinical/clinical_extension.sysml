@@ -7,8 +7,6 @@ package memo_extension_clinical {
     public import memo_extension_clinical_procedures::*;
     public import memo_extension_clinical_instruments::*;
     public import memo_extension_anatomy_vocabulary::*;
-    public import memo_extension_anatomy_selector::*;
-    public import memo_extension_anatomy_presets::*;
     public import memo_core_relationships_workspace_membership_clinical::*;
     public import memo_rules_ontology_clinical::*;
     public import memo_viewpoints_catalog_clinical::*;

@@ -464,6 +464,7 @@ export interface PackageIndexEntry {
 }
 
 function collectSysmlFiles(dir: string, out: string[] = []): string[] {
+    if (dir.endsWith('.sysml') && statSync(dir, { throwIfNoEntry: false })?.isFile()) return [dir];
     let entries: string[] = [];
     try { entries = readdirSync(dir); } catch { return out; }
     for (const name of entries) {
@@ -643,7 +644,7 @@ export function discoverProjectSources(projectRoot: string): ProjectSources {
     const projectFiles = [...new Set(includes.filter(include => extname(include).toLowerCase() !== '.kpar').flatMap(include => {
         const sourceRoot = resolve(root, include);
         return collectSysmlFiles(sourceRoot);
-    }))].filter(f => !libraryRoots.some(r => f.startsWith(r.sysmlDir + sep)));
+    }))].filter(f => !libraryRoots.some(r => f === r.sysmlDir || f.startsWith(r.sysmlDir + sep)));
     for (const f of projectFiles) fileToRoot.set(f, undefined);
 
     const libraryFiles: string[] = [];

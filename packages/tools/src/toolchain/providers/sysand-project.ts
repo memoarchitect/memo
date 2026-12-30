@@ -143,8 +143,9 @@ export function declaredSources(projectDir: string): { base: string; files: stri
     const root = resolve(projectDir);
     const manifest = readPackageManifest(root).manifest;
     if (manifest.sysmlDir) {
-        const base = resolve(root, manifest.sysmlDir);
-        return { base, files: findSysmlFiles(base).map(file => relative(base, file)).sort() };
+        const source = resolve(root, manifest.sysmlDir);
+        const base = source.endsWith('.sysml') ? dirname(source) : source;
+        return { base, files: findSysmlFiles(source).map(file => relative(base, file)).sort() };
     }
     const roots = (manifest.include ?? []).filter(path => !path.toLowerCase().endsWith('.kpar'));
     const entrypoint = projectEntrypoint(root);

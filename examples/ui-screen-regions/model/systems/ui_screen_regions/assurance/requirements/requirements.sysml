@@ -27,8 +27,6 @@ package memo_examples_ui_screen_regions_assurance_requirements {
         attribute :>> notation = RequirementNotationKind::sophist;
         attribute :>> obligation = ObligationKind::shall;
         attribute :>> conditionClause = "Under 100–1000 lux ambient illumination at a 1 m viewing distance";
-        attribute :>> subjectDescription = "running-infusion display";
-        attribute :>> actorDescription = "clinician";
         attribute :>> systemResponse = "present the active infusion rate with unambiguous decimal and units";
         attribute :>> concernKind = ConcernKind::usability;
         attribute :>> acceptanceCriteria = "At 1 m, representative clinicians correctly distinguish 12.5 from 125 and identify mL/h in at least 95% of trials.";
@@ -66,8 +64,6 @@ package memo_examples_ui_screen_regions_assurance_requirements {
         attribute :>> notation = RequirementNotationKind::sophist;
         attribute :>> obligation = ObligationKind::shall;
         attribute :>> conditionClause = "While an infusion is running";
-        attribute :>> subjectDescription = "infusion status display";
-        attribute :>> actorDescription = "clinician";
         attribute :>> systemResponse = "refresh active rate and cumulative delivered volume with end-to-end age not exceeding 1 s";
         attribute :>> concernKind = ConcernKind::performance;
         attribute :>> acceptanceCriteria = "For 10,000 sampled controller updates, 99.9% appear on screen within 1 s and none exceed 2 s.";
@@ -118,8 +114,6 @@ package memo_examples_ui_screen_regions_assurance_requirements {
         attribute :>> notation = RequirementNotationKind::sophist;
         attribute :>> obligation = ObligationKind::shall;
         attribute :>> conditionClause = "During normal operation after clock synchronization";
-        attribute :>> subjectDescription = "running-infusion display";
-        attribute :>> actorDescription = "clinician";
         attribute :>> systemResponse = "present local time within 2 s and update minute rollover within 1 s";
         attribute :>> concernKind = ConcernKind::performance;
         attribute :>> acceptanceCriteria = "Across a 24 h soak test, absolute display error is ≤2 s and every minute rollover appears within 1 s.";
@@ -145,8 +139,6 @@ package memo_examples_ui_screen_regions_assurance_requirements {
         attribute :>> notation = RequirementNotationKind::sophist;
         attribute :>> obligation = ObligationKind::shall;
         attribute :>> conditionClause = "When estimated battery operating time falls below 30 minutes";
-        attribute :>> subjectDescription = "battery status indicator";
-        attribute :>> actorDescription = "clinician";
         attribute :>> systemResponse = "present a visually prominent low-battery state within 1 s";
         attribute :>> concernKind = ConcernKind::reliability;
         attribute :>> acceptanceCriteria = "Threshold injection changes the indicator to low-battery styling within 1 s in 100% of trials.";

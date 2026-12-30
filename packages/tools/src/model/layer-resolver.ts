@@ -73,6 +73,8 @@ export function resolveLayerFromPath(filePath: string): string {
     const assuranceMatch = anchored.match(/\/src\/assurance\/([^/]+)\//);
     if (assuranceMatch && !assuranceMatch[1].endsWith('.sysml')) {
         const assuranceLayers: Record<string, string> = {
+            // The folder and the package are named `risk`; the layer keeps the id that templates and preferences use.
+            risk: 'safety_risk',
             safety: 'risk',
             safety_analysis: 'risk',
             verification: 'verification',
@@ -96,7 +98,7 @@ export function resolveLayerFromPath(filePath: string): string {
  *
  * MEMO keeps namespace and folder paths aligned, so
  * `src/assurance/risk/analysis/fmea.sysml` becomes
- * `["assurance", "safety_risk", "analysis"]`. Older ontology packages that
+ * `["assurance", "risk", "analysis"]`. Older ontology packages that
  * use `sysml/` receive the same treatment. The registry ships this path to
  * clients so they never need a second hardcoded kind taxonomy.
  */

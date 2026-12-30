@@ -289,7 +289,7 @@ export function resolutionLoads(resolution: NativeProjectResolution): (file: str
     const closureFiles = new Set<string>();
     for (const pkg of resolution.closure.values()) for (const file of pkg.files) closureFiles.add(file);
     const selected = resolution.selectedRoots.map(root => root.sysmlDir);
-    return file => closureFiles.has(file) || selected.some(dir => file.startsWith(dir + sep));
+    return file => closureFiles.has(file) || selected.some(dir => file === dir || file.startsWith(dir + sep));
 }
 
 /** Whether a file is the project's own: under no library root, selected or unused. */
