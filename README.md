@@ -97,16 +97,16 @@ npm install --save-exact @memoarchitect/ontology@1.2.2
 An extension adds vocabulary for one domain. A model uses it only if it imports it.
 
 - [Clinical procedures](extensions/clinical/README.md): procedures, indications and instruments.
-- [Risk analysis](extensions/risk_analysis/README.md): essential performance, adverse events and clinical study hazards.
 - [Anatomy](extensions/anatomy/README.md): human anatomy, as one package or one per body system.
 
-See [Extensions](https://memoarchitect.com/memo/ontology/extensions/) in the documentation.
+See [Extensions](https://memoarchitect.com/memo/ontology/extensions/) in the documentation. The ontology itself is a set of packages too: [use only some of them, or extend one](https://memoarchitect.com/memo/architecture/packages/).
 
 ## What is in this repository
 
 | Folder | Contents |
 | --- | --- |
-| [`src/`](src/) | The ontology: elements, relationships, rules and viewpoints |
+| [`packages/`](packages/) | The ontology: one package for each layer and each discipline, and what they share |
+| [`src/`](src/) | The package `@memoarchitect/ontology`, which brings in all of them |
 | [`methodologies/default/`](methodologies/default/) | The default methodology, which selects what a project uses |
 | [`extensions/`](extensions/) | The extensions |
 | [`examples/`](examples/) | Small models, each showing one concept |
