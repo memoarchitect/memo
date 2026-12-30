@@ -12,7 +12,7 @@ package memo_middleware_ros {
     private import memo_core_stdlib_quantities::*;
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_enumerations_core::*;
     private import memo_architecture_implementation_software_interfaces::*;
     private import memo_architecture_implementation_software_structure::*;
@@ -20,7 +20,7 @@ package memo_middleware_ros {
     private import memo_architecture_realization_deployment::*;
     public import memo_middleware_messaging::*;
 
-    @memo_core_common::MemoIdentity { :>> label = "ROS 2"; }
+    @memo_core_elements::MemoIdentity { :>> label = "ROS 2"; }
 
     // ── Quality of service ──────────────────────────────────────────────
 
@@ -154,28 +154,6 @@ package memo_middleware_ros {
         flow rosActionCancelFlow of RosActionCancel from client.cancel to server.cancel;
         flow rosActionResultFlow of RosActionResult from server.result to client.result;
         flow rosActionStatusFlow of RosActionStatus from server.actionStatus to client.actionStatus;
-    }
-
-    abstract state def RosActionExecution specializes MemoState {
-        @MemoIdentity { :>> label = "ROS action execution"; }
-    }
-    state def RosActionAccepted specializes RosActionExecution {
-        @MemoIdentity { :>> label = "ROS action accepted"; }
-    }
-    state def RosActionExecuting specializes RosActionExecution {
-        @MemoIdentity { :>> label = "ROS action executing"; }
-    }
-    state def RosActionCanceling specializes RosActionExecution {
-        @MemoIdentity { :>> label = "ROS action canceling"; }
-    }
-    state def RosActionSucceeded specializes RosActionExecution {
-        @MemoIdentity { :>> label = "ROS action succeeded"; }
-    }
-    state def RosActionCanceled specializes RosActionExecution {
-        @MemoIdentity { :>> label = "ROS action canceled"; }
-    }
-    state def RosActionAborted specializes RosActionExecution {
-        @MemoIdentity { :>> label = "ROS action aborted"; }
     }
 
     // ── Deployment ──────────────────────────────────────────────────────

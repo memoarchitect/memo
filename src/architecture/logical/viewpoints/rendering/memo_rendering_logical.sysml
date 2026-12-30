@@ -1,6 +1,6 @@
 package memo_viewpoints_rendering_logical {
     private import ScalarValues::*;
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_viewpoints_definitions_layout::MemoLayoutLineStyle;
     private import memo_viewpoints_rendering_diagrams::*;
 
@@ -28,6 +28,6 @@ package memo_viewpoints_rendering_logical {
     part kindIsolationBoundaryRendering : KindRendering { :>> kindName = "IsolationBoundary"; :>> kindColor = "#048578"; }
     part kindFaultContainmentRegionRendering : KindRendering { :>> kindName = "FaultContainmentRegion"; :>> kindColor = "#048578"; }
     part kindLayerRendering : KindRendering { :>> kindName = "Layer"; :>> kindColor = "#048578"; }
-    part kindLogicalExchangeRendering : KindRendering { :>> kindName = "LogicalExchange"; :>> kindColor = "#00695C"; }
+    part kindLogicalTransferRendering : KindRendering { :>> kindName = "LogicalTransfer"; :>> kindColor = "#00695C"; }
     part kindLogicalExchangeItemRendering : KindRendering { :>> kindName = "LogicalExchangeItem"; :>> kindColor = "#048578"; }
 }

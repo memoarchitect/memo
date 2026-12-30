@@ -26,7 +26,7 @@ package memo_rules_ontology_core {
     private import memo_core_consistency_rules::*;
     private import memo_core_enumerations_core::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
 
     // ─── Structure ───────────────────────────────────────────────────────
 
@@ -128,112 +128,6 @@ package memo_rules_ontology_core {
         attribute severity = RuleSeverityKind::error;
         attribute rationaleText = "A port binds to an interface. The bound end is an interface definition, which the former InterfaceElement-typed end could not hold at all — Interface specializes MemoInterface, an interface def, not a part.";
         attribute predicateExpression = "sourcesOf(bindsToInterface)->forAll(conformsTo(InterfaceElement) or construct == 'port') and targetsOf(bindsToInterface)->forAll(conformsTo(InterfaceElement) or construct == 'interface' or construct == 'port')";
-        constraint { true }
-    }
-    constraint def CrossesTrustBoundaryEndKindRule :> MemoConsistencyRule {
-        @MemoIdentity { :>> providedId = "CR-ONT-071"; }
-        attribute tailoring = RuleTailoringKind::invariant;
-        attribute domain = RuleDomainKind::modelling;
-        attribute obligation = RuleObligationKind::recommended;
-        attribute appliesTo = "Model";
-        attribute severity = RuleSeverityKind::error;
-        attribute rationaleText = "A boundary is a boundary element or a port; what crosses it is an asset, an item, or an exchange: an interface or a flow.";
-        attribute predicateExpression = "sourcesOf(crossesTrustBoundary)->forAll(conformsTo(InterfaceElement) or construct == 'port') and targetsOf(crossesTrustBoundary)->forAll(conformsTo(MemoPart) or construct == 'item' or construct == 'interface' or construct == 'flow')";
-        constraint { true }
-    }
-
-    // The data flow (packages/tools/src/model/data-flow.ts): a function says what it
-    // operates on through its `in` and `out` item parameters, and an output feeds an
-    // input when its type, or a part of it at any depth, is the input's type or a form
-    // of it. Links are worked out from the types; a written flow says which output
-    // where several could. The six rules below read that data flow.
-    //
-    // An input that no output feeds.
-    constraint def DataInputFedRule :> MemoConsistencyRule {
-        @MemoIdentity { :>> providedId = "CR-ONT-132"; }
-        attribute tailoring = RuleTailoringKind::assurance;
-        attribute domain = RuleDomainKind::modelling;
-        attribute obligation = RuleObligationKind::recommended;
-        attribute appliesTo = "Model";
-        attribute evaluator = "dataflow";
-        attribute severity = RuleSeverityKind::warning;
-        attribute rationaleText = "A function takes data in only if something gives it: an output of the same type, or of a type that contains it, or a flow into it. An input nothing feeds is a gap in the data flow, or data from outside the functions modelled.";
-        attribute predicateExpression = "dataFlowHolds";
-        constraint { true }
-    }
-
-    // An input that two or more outputs could feed by type, with no written flow
-    // saying which.
-    constraint def DataProducerUnambiguousRule :> MemoConsistencyRule {
-        @MemoIdentity { :>> providedId = "CR-ONT-133"; }
-        attribute tailoring = RuleTailoringKind::assurance;
-        attribute domain = RuleDomainKind::modelling;
-        attribute obligation = RuleObligationKind::recommended;
-        attribute appliesTo = "Model";
-        attribute evaluator = "dataflow";
-        attribute severity = RuleSeverityKind::warning;
-        attribute rationaleText = "Where two outputs could each feed an input by type, the model does not say which one does. A flow into the input names it.";
-        attribute predicateExpression = "dataFlowHolds";
-        constraint { true }
-    }
-
-    // A link worked out from types between functions on different parts, where no
-    // interface or connection joins those parts. CR-ONT-130 asks the same of a
-    // written flow, which can be allocated to what carries it.
-    constraint def DataCrossPartCarriedRule :> MemoConsistencyRule {
-        @MemoIdentity { :>> providedId = "CR-ONT-134"; }
-        attribute tailoring = RuleTailoringKind::assurance;
-        attribute domain = RuleDomainKind::modelling;
-        attribute obligation = RuleObligationKind::recommended;
-        attribute appliesTo = "Model";
-        attribute evaluator = "dataflow";
-        attribute severity = RuleSeverityKind::warning;
-        attribute rationaleText = "A data link worked out between functions on different parts crosses something between those parts. With no interface or connection between them, nothing carries it.";
-        attribute predicateExpression = "dataFlowHolds";
-        constraint { true }
-    }
-
-    // A functional flow orders functions; the data flow says what each needs. A step
-    // ordered before the step that gives it its data contradicts it.
-    constraint def StepOrderRespectsDataRule :> MemoConsistencyRule {
-        @MemoIdentity { :>> providedId = "CR-ONT-135"; }
-        attribute tailoring = RuleTailoringKind::assurance;
-        attribute domain = RuleDomainKind::modelling;
-        attribute obligation = RuleObligationKind::recommended;
-        attribute appliesTo = "Model";
-        attribute evaluator = "dataflow";
-        attribute severity = RuleSeverityKind::warning;
-        attribute rationaleText = "A step cannot run before the data it takes exists. A functional flow that orders a step before the step giving it its data contradicts the data flow.";
-        attribute predicateExpression = "dataFlowHolds";
-        constraint { true }
-    }
-
-    // A field of the carrying DataItem that a DataMapping says nothing of.
-    constraint def DataMappingFieldMappedRule :> MemoConsistencyRule {
-        @MemoIdentity { :>> providedId = "CR-ONT-136"; }
-        attribute tailoring = RuleTailoringKind::assurance;
-        attribute domain = RuleDomainKind::modelling;
-        attribute obligation = RuleObligationKind::recommended;
-        attribute appliesTo = "Model";
-        attribute evaluator = "dataflow";
-        attribute severity = RuleSeverityKind::info;
-        attribute rationaleText = "A DataMapping says which field of the carrying data holds which part of the data it carries. A field it says nothing of is on the wire with a meaning the model does not state.";
-        attribute predicateExpression = "dataFlowHolds";
-        constraint { true }
-    }
-
-    // An end-to-end budget (EndToEndFlow) that is smaller than the sum of the
-    // budgets of the written hops on its data path, where every hop has one.
-    constraint def EndToEndBudgetMetByHopsRule :> MemoConsistencyRule {
-        @MemoIdentity { :>> providedId = "CR-ONT-137"; }
-        attribute tailoring = RuleTailoringKind::assurance;
-        attribute domain = RuleDomainKind::modelling;
-        attribute obligation = RuleObligationKind::recommended;
-        attribute appliesTo = "Model";
-        attribute evaluator = "dataflow";
-        attribute severity = RuleSeverityKind::warning;
-        attribute rationaleText = "The hops on a data path take their budgets one after another. An end-to-end budget smaller than their sum cannot be met by meeting each.";
-        attribute predicateExpression = "dataFlowHolds";
         constraint { true }
     }
 

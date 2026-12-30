@@ -5,7 +5,7 @@ package memo_viewpoints_software_views_software_architecture_view {
     private import memo_core_enumerations_core::*;
     private import memo_viewpoints_software_software_viewpoint::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
 
     view softwareArchitectureView : MemoBlockDefinitionView {
         expose memo_viewpoints_software_views_software_architecture_view::*;

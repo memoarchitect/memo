@@ -6,7 +6,7 @@ package memo_artifacts_standards_iec_61025 {
     private import ScalarValues::*;
     private import memo_core_relationships::*;
     private import memo_artifacts_standards_traceability::*;
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
 
     part iec61025 : RegulatoryStandard {
         @MemoIdentity { :>> providedId = "STD-IEC-61025"; }

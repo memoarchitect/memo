@@ -9,7 +9,7 @@ package memo_architecture_logical_behavior {
     private import memo_core_stdlib_quantities::*;
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_relationships::*;
     private import memo_architecture_functional_functions::*;
 
@@ -71,12 +71,6 @@ package memo_architecture_logical_behavior {
         @MemoIdentity { :>> label = "Invokes function"; }
         end invokingBehavior :>> source;
         end invokedFunction : MemoFunction :>> target;
-    }
-    abstract connection invokesFunctionLinks : InvokesFunction[*];
-    metadata def <invokesFunction> InvokesFunctionMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = invokesFunctionLinks meta SysML::Usage;
     }
 
     // ─── Behavior trees ──────────────────────────────────────────────────

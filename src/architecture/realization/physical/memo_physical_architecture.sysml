@@ -7,7 +7,7 @@ package memo_architecture_realization_physical {
     private import memo_core_stdlib_quantities::*;
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_enumerations_realization::*;
     // For PhysicalElement: a processing node and a memory device ARE physical
     // things — a board and a chip — and specialized MemoPart directly only

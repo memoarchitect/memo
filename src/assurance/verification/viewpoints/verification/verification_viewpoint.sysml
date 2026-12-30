@@ -5,7 +5,7 @@ package memo_viewpoints_verification_verification_viewpoint {
     private import memo_core_enumerations_core::*;
     private import memo_viewpoints_stakeholders_concerns::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
 
     viewpoint verificationViewpoint : MemoViewpoint {
         @MemoIdentity { :>> providedId = "VP-VER"; :>> label = "Verification views"; }

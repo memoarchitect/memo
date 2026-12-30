@@ -6,7 +6,7 @@
 // Abbreviations tables containing only the entries used in each document.
 package memo_artifacts_glossary {
     private import ScalarValues::*;
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_artifacts_core::*;
 
     part def GlossaryTerm :> MemoArtifact {

@@ -5,7 +5,7 @@ package memo_viewpoints_operational_views_use_case_view {
     private import memo_core_enumerations_core::*;
     private import memo_viewpoints_operational_operational_viewpoint::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
 
     view useCaseView : MemoUseCaseView {
         expose memo_viewpoints_operational_views_use_case_view::*;

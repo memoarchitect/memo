@@ -11,13 +11,13 @@ package memo_assurance_cybersecurity {
     private import ScalarValues::*;
     private import memo_core_relationships::*;   // MemoRelationship
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_enumerations_core::*;
     private import memo_core_enumerations_risk::*;
     private import memo_core_enumerations_cybersecurity::*;
     private import memo_architecture_operational_context_actors::*;
     private import memo_assurance_requirements::*;
-    private import memo_assurance_safety_risk::*;
+    private import memo_assurance_risk::*;
     private import memo_assurance_verification_validation::*;
     private import memo_architecture_operational_scenarios::*;
     private import memo_architecture_implementation_software_structure::SBOMEntry;
@@ -294,9 +294,9 @@ package memo_assurance_cybersecurity {
         @MemoIdentity { :>> label = "Attack path"; }
         attribute entryPoint : String;
         attribute attackGoal : String;
-        attribute :>> defaultCategory : ThreatCategoryKind[0..1];
-        attribute :>> securityObjective : String;
-        ref :>> abuseCase : OperativeScenario[0..1];
+        attribute defaultCategory : ThreatCategoryKind[0..1];
+        attribute securityObjective : String;
+        ref abuseCase : OperativeScenario[0..1];
     }
 
     // Security assessment: a case is the planned activity (penetration test,
@@ -389,46 +389,25 @@ package memo_assurance_cybersecurity {
         end protectedAsset : CybersecurityAsset :>> source;
         end threat : Threat :>> target;
     }
-    abstract connection threatenedByLinks : ThreatenedBy[*];
-    metadata def <threatenedBy> ThreatenedByMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = threatenedByLinks meta SysML::Usage;
-    }
+
     connection def Exploits :> MemoRelationship {
         @MemoIdentity { :>> label = "Exploits"; }
         end threat : Threat :>> source;
         end enablingVulnerability : Vulnerability :>> target;
     }
-    abstract connection exploitsLinks : Exploits[*];
-    metadata def <exploits> ExploitsMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = exploitsLinks meta SysML::Usage;
-    }
+
     connection def RealizedByScenario :> MemoRelationship {
         @MemoIdentity { :>> label = "Realized by scenario"; }
         end realizedThreat : RequirementDriver :>> source;
         end scenario : OperativeScenario :>> target;
     }
-    abstract connection realizedByScenarioLinks : RealizedByScenario[*];
-    metadata def <realizedByScenario> RealizedByScenarioMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = realizedByScenarioLinks meta SysML::Usage;
-    }
+
     connection def ImpactsSafety :> MemoRelationship {
         @MemoIdentity { :>> label = "Impacts safety"; }
         attribute :>> isTrace = true;
         attribute tracePurpose : String;
         end cyberElement : MemoPart :>> source;
         end safetyElement : RiskItem :>> target;
-    }
-    abstract connection impactsSafetyLinks : ImpactsSafety[*];
-    metadata def <impactsSafety> ImpactsSafetyMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = impactsSafetyLinks meta SysML::Usage;
     }
 
     // ── Product-security and threat-intelligence relations ──────────
@@ -438,23 +417,11 @@ package memo_assurance_cybersecurity {
         end characterizedAsset : CybersecurityAsset :>> source;
         end securityProperty : SecurityProperty :>> target;
     }
-    abstract connection hasSecurityPropertyLinks : HasSecurityProperty[*];
-    metadata def <hasSecurityProperty> HasSecurityPropertyMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = hasSecurityPropertyLinks meta SysML::Usage;
-    }
 
     connection def ExposesAsset :> MemoRelationship {
         @MemoIdentity { :>> label = "Exposes asset"; }
         end attackSurface : AttackSurface :>> source;
         end exposedAsset : CybersecurityAsset :>> target;
-    }
-    abstract connection exposesAssetLinks : ExposesAsset[*];
-    metadata def <exposesAsset> ExposesAssetMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = exposesAssetLinks meta SysML::Usage;
     }
 
     connection def AttributedToThreatActor :> MemoRelationship {
@@ -462,23 +429,11 @@ package memo_assurance_cybersecurity {
         end attributedThreat : Threat :>> source;
         end threatActor : ThreatActor :>> target;
     }
-    abstract connection attributedToThreatActorLinks : AttributedToThreatActor[*];
-    metadata def <attributedToThreatActor> AttributedToThreatActorMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = attributedToThreatActorLinks meta SysML::Usage;
-    }
 
     connection def UsesAttackTechnique :> MemoRelationship {
         @MemoIdentity { :>> label = "Uses attack technique"; }
         end realizedThreat : Threat :>> source;
         end attackTechnique : AttackTechnique :>> target;
-    }
-    abstract connection usesAttackTechniqueLinks : UsesAttackTechnique[*];
-    metadata def <usesAttackTechnique> UsesAttackTechniqueMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = usesAttackTechniqueLinks meta SysML::Usage;
     }
 
     connection def IncludesAttackTechnique :> MemoRelationship {
@@ -486,35 +441,17 @@ package memo_assurance_cybersecurity {
         end attackPath : AttackPath :>> source;
         end attackTechnique : AttackTechnique :>> target;
     }
-    abstract connection includesAttackTechniqueLinks : IncludesAttackTechnique[*];
-    metadata def <includesAttackTechnique> IncludesAttackTechniqueMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = includesAttackTechniqueLinks meta SysML::Usage;
-    }
 
     connection def RealizesCyberHazard :> MemoRelationship {
         @MemoIdentity { :>> label = "Realizes cyber hazard"; }
         end realizedThreat : Threat :>> source;
         end resultingCyberHazard : CyberHazard :>> target;
     }
-    abstract connection realizesCyberHazardLinks : RealizesCyberHazard[*];
-    metadata def <realizesCyberHazard> RealizesCyberHazardMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = realizesCyberHazardLinks meta SysML::Usage;
-    }
 
     connection def AssessesCyberRisk :> MemoRelationship {
         @MemoIdentity { :>> label = "Assesses cyber risk"; }
         end assessment : CyberRiskAssessment :>> source;
         end assessedRisk : CyberRisk :>> target;
-    }
-    abstract connection assessesCyberRiskLinks : AssessesCyberRisk[*];
-    metadata def <assessesCyberRisk> AssessesCyberRiskMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = assessesCyberRiskLinks meta SysML::Usage;
     }
 
     connection def AssessesVulnerability :> MemoRelationship {
@@ -523,12 +460,7 @@ package memo_assurance_cybersecurity {
         end vulnerabilityAssessment : VulnerabilityAssessment :>> source;
         end assessedVulnerability : Vulnerability :>> target;
     }
-    abstract connection assessesVulnerabilityLinks : AssessesVulnerability[*];
-    metadata def <assessesVulnerability> AssessesVulnerabilityMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = assessesVulnerabilityLinks meta SysML::Usage;
-    }
+
     // The software, software version or bill of materials entry it is judged in.
     connection def AssessesSoftware :> MemoRelationship {
         @MemoIdentity { :>> label = "Assesses software"; }
@@ -536,23 +468,11 @@ package memo_assurance_cybersecurity {
         end vulnerabilityAssessment : VulnerabilityAssessment :>> source;
         end assessedSoftware : MemoPart :>> target;
     }
-    abstract connection assessesSoftwareLinks : AssessesSoftware[*];
-    metadata def <assessesSoftware> AssessesSoftwareMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = assessesSoftwareLinks meta SysML::Usage;
-    }
 
     connection def IdentifiesVulnerability :> MemoRelationship {
         @MemoIdentity { :>> label = "Identifies vulnerability"; }
         end finding : SecurityFinding :>> source;
         end identifiedVulnerability : Vulnerability :>> target;
-    }
-    abstract connection identifiesVulnerabilityLinks : IdentifiesVulnerability[*];
-    metadata def <identifiesVulnerability> IdentifiesVulnerabilityMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = identifiesVulnerabilityLinks meta SysML::Usage;
     }
 
     connection def AffectsSBOMEntry :> MemoRelationship {
@@ -560,23 +480,11 @@ package memo_assurance_cybersecurity {
         end vulnerability : Vulnerability :>> source;
         end affectedComponent : SBOMEntry :>> target;
     }
-    abstract connection affectsSBOMEntryLinks : AffectsSBOMEntry[*];
-    metadata def <affectsSBOMEntry> AffectsSBOMEntryMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = affectsSBOMEntryLinks meta SysML::Usage;
-    }
 
     connection def DemonstratesAttackPath :> MemoRelationship {
         @MemoIdentity { :>> label = "Demonstrates attack path"; }
         end finding : SecurityFinding :>> source;
         end demonstratedPath : AttackPath :>> target;
-    }
-    abstract connection demonstratesAttackPathLinks : DemonstratesAttackPath[*];
-    metadata def <demonstratesAttackPath> DemonstratesAttackPathMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = demonstratesAttackPathLinks meta SysML::Usage;
     }
 
     connection def SupportsMitigationEffectiveness :> MemoRelationship {
@@ -584,23 +492,11 @@ package memo_assurance_cybersecurity {
         end supportingEvidence : MemoEvidence :>> source;
         end supportedMitigation : CyberMitigation :>> target;
     }
-    abstract connection supportsMitigationEffectivenessLinks : SupportsMitigationEffectiveness[*];
-    metadata def <supportsMitigationEffectiveness> SupportsMitigationEffectivenessMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = supportsMitigationEffectivenessLinks meta SysML::Usage;
-    }
 
     connection def ConditionsCyberElement :> MemoRelationship {
         @MemoIdentity { :>> label = "Conditions cyber element"; }
         end governingAssumption : CybersecurityAssumption :>> source;
         end conditionedElement :>> target;
-    }
-    abstract connection conditionsCyberElementLinks : ConditionsCyberElement[*];
-    metadata def <conditionsCyberElement> ConditionsCyberElementMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = conditionsCyberElementLinks meta SysML::Usage;
     }
 
     // ── Facts an assessment reads, based on SPECTRA 1.0 beta 1 ──────
@@ -632,10 +528,18 @@ package memo_assurance_cybersecurity {
         end postmarketProcess : PostmarketProcess :>> source;
         end monitoredComponent : SBOMEntry :>> target;
     }
-    abstract connection monitorsSBOMEntryLinks : MonitorsSBOMEntry[*];
-    metadata def <monitorsSBOMEntry> MonitorsSBOMEntryMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = monitorsSBOMEntryLinks meta SysML::Usage;
+
+    connection def DerivesCyberRequirement :> MemoRelationship {
+        @MemoIdentity { :>> label = "Derives cyber requirement"; }
+        attribute :>> isTrace = true;
+        end sourceThreatOrRisk : RequirementDriver :>> source;
+        end targetRequirement : MemoRequirementElement :>> target;
+    }
+
+    connection def CrossesTrustBoundary :> MemoRelationship {
+        @MemoIdentity { :>> label = "Crosses trust boundary"; }
+        attribute crossingKind : InterfaceKind;
+        end boundary :>> source;
+        end crossingItem :>> target;
     }
 }

@@ -34,7 +34,7 @@
 // derive it (memo-tools assigns a v5 UUID over file+kind+id); set it
 // explicitly on an element whose file or id must be free to change without
 // breaking external references to it, and the authored value wins.
-package memo_core_common {
+package memo_core_elements {
     private import ScalarValues::*;
 
     private import memo_core_dimensions::*;
@@ -110,9 +110,7 @@ package memo_core_common {
     //
     // Axis ownership (horizontal architecture layer vs. vertical assurance
     // discipline) is NOT an attribute — it is the element's owning package
-    // (memo_architecture_* xor memo_assurance_*), enforced by CR-ONT-045. The
-    // remaining dimensions are orthogonal to the axis: realization stage,
-    // cross-cutting concern, and editorial status. Deliberately NOT declared
+    // (memo_architecture_* xor memo_assurance_*), enforced by CR-ONT-045. Deliberately NOT declared
     // here: `name` and `description`. A name slot on a MEMO base is a second
     // spelling of the native name every SysML element already has, and a
     // description slot is a second spelling of `doc`. The display label — free
@@ -133,16 +131,17 @@ package memo_core_common {
 
     abstract part def MemoPart specializes MemoElement {
         @MemoIdentity { :>> label = "Part"; }
-        // lifecycle
         attribute lifecycleState : LifecycleStateKind;
-        // orthogonal dimensions
-        attribute realizationStage : RealizationStageKind[0..1];
-        attribute crossCuttingConcerns : CrossCuttingConcernKind[0..*];
         attribute concerns : ConcernKind[0..*];
         attribute applicableStandards : ExternalReference[0..*];
         attribute codes : TerminologyCode[0..*];
-        // The part's identity in the product structure, assigned by the user, not by MEMO. A revision is
-        // alphabetic: A, B, … Z, AA.
+    }
+
+    // A part that is built, bought or released, so it has a place in the product structure: a system, a component,
+    // an assembly, a piece of software, an instrument. A risk, a comment or a use context is none of these.
+    abstract part def MemoProductItem specializes MemoPart {
+        @MemoIdentity { :>> label = "Product item"; }
+        // Assigned by the user, not by MEMO. A revision is alphabetic: A, B, … Z, AA.
         attribute partNumber : String[0..1];
         attribute revision : String[0..1];
     }
@@ -241,19 +240,14 @@ package memo_core_common {
         @MemoDirectionWords { :>> inWord = "receives"; :>> outWord = "sends"; :>> inoutWord = "exchanges"; }
     }
 
-    // Interaction-contract foundation for interface definitions between ports.
-    abstract interface def MemoInterface specializes MemoElement {
-        @MemoIdentity { :>> label = "MEMO interface"; }
-        end source;
-        end target;
-    }
-
-    // The common contract of an interface, whatever layer it is on: what
+    // The contract of an interface between ports, whatever layer it is on: what
     // crosses, which way, under what timing, and how much it matters to
     // safety and security. Concrete layers specialize it as LogicalInterface,
     // SoftwareInterface, or PhysicalInterface.
-    abstract interface def Interface specializes MemoInterface, Interfaces::Interface {
+    abstract interface def MemoInterface specializes MemoElement, Interfaces::Interface {
         @MemoIdentity { :>> label = "Interface"; }
+        end source;
+        end target;
         attribute interfaceKind : InterfaceKind;
         attribute direction : DirectionKind;
         attribute protocol : String;
@@ -297,8 +291,8 @@ package memo_core_common {
     }
 
     // Requirement-family foundations. MemoNeed captures a problem-space
-    // expectation in stakeholder language; MemoRequirement a testable
-    // solution-space obligation. Shared base of the requirement family. It
+    // expectation in stakeholder language; Requirement, in the requirements
+    // package, a testable solution-space obligation. Shared base of the requirement family. It
     // exists so a relation end can say "a need or a requirement" with one type
     // name. The text of a need or a requirement is its native `doc`, which SysML
     // defines as the requirement's text.
@@ -310,11 +304,6 @@ package memo_core_common {
         @MemoIdentity { :>> label = "MEMO need"; }
         attribute needSource : String;
         attribute priority : String;
-    }
-
-    requirement def MemoRequirement :> MemoRequirementElement {
-        @MemoIdentity { :>> label = "MEMO requirement"; }
-        attribute acceptanceCriteria : String;
     }
 
     // Top-level purpose a system or operation exists to fulfil, with its success

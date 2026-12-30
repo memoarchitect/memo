@@ -10,7 +10,7 @@ package memo_viewpoints_ui_layout_views_screen_layout_view {
     private import memo_viewpoints_definitions_diagrams::*;
     private import memo_core_enumerations_core::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
 
     view def MemoScreenLayoutView :> MemoDiagramView {
         attribute :>> viewKind = DiagramViewKind::geometry;

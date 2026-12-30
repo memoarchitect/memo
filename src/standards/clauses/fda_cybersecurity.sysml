@@ -19,7 +19,7 @@ package memo_artifacts_standards_fda_cybersecurity {
     private import memo_core_relationships::*;
     private import memo_artifacts_standards_traceability::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
 
     part fdaCybersecurity : RegulatoryStandard {
         @MemoIdentity { :>> providedId = "STD-FDA-CYBER"; }

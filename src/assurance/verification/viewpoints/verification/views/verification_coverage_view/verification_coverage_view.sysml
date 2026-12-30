@@ -5,7 +5,7 @@ package memo_viewpoints_verification_views_verification_coverage_view {
     private import memo_core_enumerations_core::*;
     private import memo_viewpoints_verification_verification_viewpoint::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
 
     view verificationCoverageView : MemoRequirementsTraceView {
         expose memo_viewpoints_verification_views_verification_coverage_view::*;

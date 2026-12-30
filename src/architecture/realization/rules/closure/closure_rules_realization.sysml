@@ -2,7 +2,7 @@ package memo_rules_closure_realization {
     private import ScalarValues::*;
     private import memo_core_consistency_rules::*;
     private import memo_core_enumerations_core::*;
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_artifacts_standards_traceability::EnforcesClause;
     private import memo_artifacts_standards_fda_cybersecurity::*;
     private import memo_artifacts_standards_iec_62304::*;

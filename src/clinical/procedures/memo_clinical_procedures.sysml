@@ -35,11 +35,12 @@ package memo_extension_clinical_procedures {
     private import Metaobjects::SemanticMetadata;
     private import ScalarValues::*;
 
+    private import memo_extension_clinical_levels::*;
     private import memo_architecture_operational_activities::*;
     private import memo_architecture_operational_workflows::*;
     private import memo_architecture_operational_use_cases::*;
     private import memo_viewpoints_rendering_diagrams::*;
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_relationships::*;
     private import memo_extension_anatomy_vocabulary::*;
 
@@ -84,24 +85,12 @@ package memo_extension_clinical_procedures {
         end treatingProcedure : ClinicalProcedure :>> source;
         end treatedIndication : ClinicalIndication :>> target;
     }
-    abstract connection clinicalTreatsIndicationLinks : ClinicalTreatsIndication[*];
-    metadata def <clinicalTreatsIndication> ClinicalTreatsIndicationMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = clinicalTreatsIndicationLinks meta SysML::Usage;
-    }
 
     connection def ClinicalTargetsAnatomy :> MemoRelationship {
         @MemoIdentity { :>> label = "Targets anatomy"; }
         attribute :>> statedBy = "targetAnatomy";
         end targetingProcedure : ClinicalProcedure :>> source;
         end targetedAnatomy : AnatomyEntity :>> target;
-    }
-    abstract connection clinicalTargetsAnatomyLinks : ClinicalTargetsAnatomy[*];
-    metadata def <clinicalTargetsAnatomy> ClinicalTargetsAnatomyMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = clinicalTargetsAnatomyLinks meta SysML::Usage;
     }
 
     connection def ClinicalHasWorkflow :> MemoRelationship {
@@ -110,23 +99,11 @@ package memo_extension_clinical_procedures {
         end procedure : ClinicalProcedure :>> source;
         end procedureWorkflow : ClinicalWorkflow :>> target;
     }
-    abstract connection clinicalHasWorkflowLinks : ClinicalHasWorkflow[*];
-    metadata def <clinicalHasWorkflow> ClinicalHasWorkflowMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = clinicalHasWorkflowLinks meta SysML::Usage;
-    }
 
     connection def ClinicalChecksEndpoint :> MemoRelationship {
         @MemoIdentity { :>> label = "Checks endpoint"; }
         end checkingStep : ScenarioStep :>> source;
         end checkedEndpoint : ClinicalEndpoint :>> target;
-    }
-    abstract connection clinicalChecksEndpointLinks : ClinicalChecksEndpoint[*];
-    metadata def <clinicalChecksEndpoint> ClinicalChecksEndpointMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = clinicalChecksEndpointLinks meta SysML::Usage;
     }
 
     connection def ClinicalLeadsToNeed :> MemoRelationship {
@@ -134,12 +111,6 @@ package memo_extension_clinical_procedures {
         attribute :>> isTrace = true;
         end insight : ClinicalInsight :>> source;
         end resultingNeed : MemoNeed :>> target;
-    }
-    abstract connection clinicalLeadsToNeedLinks : ClinicalLeadsToNeed[*];
-    metadata def <clinicalLeadsToNeed> ClinicalLeadsToNeedMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = clinicalLeadsToNeedLinks meta SysML::Usage;
     }
 
     // A package places its own kinds in the Model Explorer (the core ontology's classifications apply to the

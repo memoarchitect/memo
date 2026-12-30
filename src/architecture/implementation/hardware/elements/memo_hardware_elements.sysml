@@ -10,7 +10,7 @@ package memo_architecture_implementation_hardware_common {
     private import memo_core_stdlib_quantities::*;
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_relationships::*;
 
     // The shared root of the physical family.
@@ -21,7 +21,7 @@ package memo_architecture_implementation_hardware_common {
     // `conformsTo(MemoPart)` is far too wide — it admits a requirement or a
     // hazard. This is that type, and it carries nothing of its own: the split
     // between an assembly and a component is what the two subtypes are for.
-    abstract part def PhysicalElement specializes MemoPart {
+    abstract part def PhysicalElement specializes MemoProductItem {
         @MemoIdentity { :>> label = "Physical element"; } }
 
     part def PhysicalAssembly specializes PhysicalElement {

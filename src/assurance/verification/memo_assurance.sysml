@@ -2,7 +2,7 @@ package memo_assurance_verification_validation {
     private import Metaobjects::SemanticMetadata;
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_enumerations_functional::*;
     private import memo_core_enumerations_verification::*;
     private import memo_core_relationships::*;
@@ -104,12 +104,7 @@ package memo_assurance_verification_validation {
         end testElement :>> source;
         end exercisedFunction : MemoFunction :>> target;
     }
-    abstract connection exercisesFunctionLinks : ExercisesFunction[*];
-    metadata def <exercisesFunction> ExercisesFunctionMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = exercisesFunctionLinks meta SysML::Usage;
-    }
+
     // Orders a reusable TestStep within a verification or validation case.
     connection def PerformsStep :> MemoRelationship {
         @MemoIdentity { :>> label = "Performs step"; }
@@ -117,12 +112,7 @@ package memo_assurance_verification_validation {
         end verificationCase : MemoVerificationCase :>> source;
         end testStep : TestStep :>> target;
     }
-    abstract connection performsStepLinks : PerformsStep[*];
-    metadata def <performsStep> PerformsStepMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = performsStepLinks meta SysML::Usage;
-    }
+
     verification def ValidationCase :> MemoVerificationCase {
         @MemoIdentity { :>> label = "Validation case"; }
         attribute testCategory : TestCategoryKind[0..1];

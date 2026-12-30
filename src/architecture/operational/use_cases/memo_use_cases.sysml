@@ -18,7 +18,7 @@ package memo_architecture_operational_use_cases {
     private import Metaobjects::SemanticMetadata;
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_relationships::*;
     private import memo_architecture_operational_context_actors::*;
     private import memo_architecture_operational_context_use_context::*;
@@ -71,26 +71,4 @@ package memo_architecture_operational_use_cases {
     // textual BNF defines IncludeUseCaseUsage and nothing for extend), and MEMO
     // does not add one: an optional path through a use case is an alternate
     // scenario, not a second use case.
-
-    // The two levels are types, declared and not derived. A clinical use case has an
-    // `OperationalEntity` (the care team, the setting) as its subject, names no product; an operational use case has a `System` or `SystemOfSystems`, one variant of a platform.
-    // CR-ONT-093 keeps the declared type and the subject in agreement. `UseCase` is abstract: a
-    // project states which level each use case is at.
-    use case def ClinicalUseCase :> UseCase {
-        @MemoIdentity { :>> label = "Clinical use case"; }
-    }
-
-    // The relation moves to memo_assurance_requirements_needs in 2.0.
-    connection def Motivates :> MemoRelationship {
-        @MemoIdentity { :>> label = "Motivates"; }
-        attribute :>> isTrace = true;
-        end motivatingNeed : MemoNeed :>> source;
-        end motivatedUseCase : UseCase :>> target;
-    }
-    abstract connection motivatesLinks : Motivates[*];
-    metadata def <motivates> MotivatesMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = motivatesLinks meta SysML::Usage;
-    }
 }

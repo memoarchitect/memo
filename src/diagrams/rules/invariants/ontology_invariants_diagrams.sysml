@@ -2,7 +2,7 @@ package memo_rules_ontology_diagrams {
     private import ScalarValues::*;
     private import memo_core_consistency_rules::*;
     private import memo_core_enumerations_core::*;
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
 
     // ─── Views and viewpoints ───────────────────────────────────────────
 

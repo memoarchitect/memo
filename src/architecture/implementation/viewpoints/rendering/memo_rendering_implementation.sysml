@@ -1,6 +1,6 @@
 package memo_viewpoints_rendering_implementation {
     private import ScalarValues::*;
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_viewpoints_definitions_layout::MemoLayoutLineStyle;
     private import memo_viewpoints_rendering_diagrams::*;
 
@@ -53,7 +53,7 @@ package memo_viewpoints_rendering_implementation {
     part kindPhysicalElementRendering : KindRendering { :>> kindName = "PhysicalElement"; :>> kindColor = "#1E4068"; }
     part kindPhysicalComponentRendering : KindRendering { :>> kindName = "PhysicalComponent"; :>> kindColor = "#264F7D"; }
     part kindNetworkInterfaceRendering : KindRendering { :>> kindName = "NetworkInterface"; :>> kindColor = "#234A75"; }
-    part kindPhysicalFlowRendering : KindRendering { :>> kindName = "PhysicalFlow"; :>> kindColor = "#234A75"; }
+    part kindPhysicalTransferRendering : KindRendering { :>> kindName = "PhysicalTransfer"; :>> kindColor = "#234A75"; }
     // User interface
     part kindUserInterfaceRendering : KindRendering { :>> kindName = "UserInterface"; :>> kindColor = "#6A42C2"; }
     part kindUIElementRendering : KindRendering { :>> kindName = "UIElement"; :>> kindColor = "#6A42C2"; }

@@ -6,7 +6,7 @@ package memo_artifacts_standards_iec_tr_80002_1 {
     private import ScalarValues::*;
     private import memo_core_relationships::*;
     private import memo_artifacts_standards_traceability::*;
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
 
     part iecTr80002_1 : RegulatoryStandard {
         @MemoIdentity { :>> providedId = "STD-IEC-TR-80002-1"; }

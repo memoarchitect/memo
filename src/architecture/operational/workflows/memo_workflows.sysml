@@ -27,7 +27,7 @@ package memo_architecture_operational_workflows {
     private import memo_core_stdlib_quantities::*;
     private import memo_core_stdlib_money::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_relationships::*;
     private import memo_architecture_operational_context_actors::*;
     private import memo_architecture_operational_context_use_context::*;
@@ -74,12 +74,6 @@ package memo_architecture_operational_workflows {
         end realizingWorkflow : Workflow :>> source;
         end realizedUseCase : UseCase :>> target;
     }
-    abstract connection realizesUseCaseLinks : RealizesUseCase[*];
-    metadata def <realizesUseCase> RealizesUseCaseMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = realizesUseCaseLinks meta SysML::Usage;
-    }
 
     enum def ResourceKind {
         enum instrument;
@@ -93,7 +87,7 @@ package memo_architecture_operational_workflows {
     // Resources a workflow requires: instruments, equipment, consumables, materials, information
     // or space, by reference. Owned by the workflow as its parts. A staff member is not one: that
     // is a `User`, which is a `MemoResource` of its own.
-    part def WorkflowResource specializes MemoResource {
+    part def WorkflowResource specializes MemoResource, MemoProductItem {
         @MemoIdentity { :>> label = "Workflow resource"; }
         attribute resourceKind : ResourceKind;
         attribute quantity : Natural;
@@ -109,23 +103,10 @@ package memo_architecture_operational_workflows {
         end usingStep : ScenarioStep :>> source;
         end usedResource : WorkflowResource :>> target;
     }
-    abstract connection usesLinks : Uses[*];
-    metadata def <uses> UsesMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = usesLinks meta SysML::Usage;
-    }
 
     // ── Workflow-level relationships ─────────────────────────────
     // An element supports (affords, enables) an action — e.g. a UI element that
     // affords a user task. Use-case and capability tracing are direct refs
     // (Workflow.useCase, ScenarioStep.contributesToCapabilities),
     // so this is one plain relation.
-
-    // A workflow is at the level of the use case it realizes, and says so by its type: a
-    // `ClinicalWorkflow` realizes a `ClinicalUseCase` (no product, no cost); an `OperationalWorkflow`
-    // realizes an `OperationalUseCase` (one variant, its planned numbers). CR-ONT-103 keeps the two in step.
-    part def ClinicalWorkflow specializes Workflow {
-        @MemoIdentity { :>> label = "Clinical workflow"; }
-    }
 }

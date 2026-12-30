@@ -1,6 +1,6 @@
 package memo_viewpoints_rendering_verification {
     private import ScalarValues::*;
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_viewpoints_definitions_layout::MemoLayoutLineStyle;
     private import memo_viewpoints_rendering_diagrams::*;
 

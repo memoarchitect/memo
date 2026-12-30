@@ -8,7 +8,7 @@
 // The features subset each other as FMA's relations do (`regional_part` is a `part`), so a
 // query over `partFeatures` reaches every kind of part.
 package memo_extension_anatomy_vocabulary {
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
 
     abstract part def AnatomyEntity specializes MemoPart {
         @MemoIdentity { :>> label = "Anatomy entity"; }

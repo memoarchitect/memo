@@ -27,7 +27,7 @@ package memo_architecture_variability {
     private import Metaobjects::SemanticMetadata;
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_relationships::*;
 
     // Named ProductFeature, not Feature: `Feature` is the KerML metaclass, and the
@@ -55,24 +55,12 @@ package memo_architecture_variability {
         end dependentFeature : ProductFeature :>> source;
         end requiredFeature : ProductFeature :>> target;
     }
-    abstract connection requiresFeatureLinks : RequiresFeature[*];
-    metadata def <requiresFeature> RequiresFeatureMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = requiresFeatureLinks meta SysML::Usage;
-    }
 
     connection def ExcludesFeature :> MemoRelationship {
         doc /* The two features cannot be selected together. Symmetric: either end may be written first. */
         @MemoIdentity { :>> label = "Excludes feature"; }
         end firstFeature : ProductFeature :>> source;
         end secondFeature : ProductFeature :>> target;
-    }
-    abstract connection excludesFeatureLinks : ExcludesFeature[*];
-    metadata def <excludesFeature> ExcludesFeatureMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = excludesFeatureLinks meta SysML::Usage;
     }
 
     // Typed dependencies (memo_core_relationships::MemoTypedDependency): a system,

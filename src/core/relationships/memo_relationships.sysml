@@ -4,7 +4,7 @@ package memo_core_relationships {
 
     private import Connections::BinaryConnection;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_enumerations_core::*;
 
     private import Allocations::Allocation;
@@ -22,7 +22,7 @@ package memo_core_relationships {
     //
     // A relation is a MEMO element like any other, so it carries the same
     // identification core as the part/action/item/requirement bases in
-    // memo_core_common — with four exceptions: `name`, `description`,
+    // memo_core_elements — with four exceptions: `name`, `description`,
     // `rationale` and `status` are native.
     //
     // Their native forms: - `name`        → the connection usage's own declared
@@ -134,29 +134,18 @@ package memo_core_relationships {
         end scopedItem :>> source;
         end scopeSystem : MemoPart :>> target;
     }
-    abstract connection scopedToLinks : ScopedTo[*];
-    metadata def <scopedTo> ScopedToMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = scopedToLinks meta SysML::Usage;
-    }
 
     connection def DerivesFrom :> MemoRelationship {
         @MemoIdentity { :>> label = "Derives"; }
         attribute :>> isTrace = true;
         // Drivers span metaclasses — a need is a requirement def, a hazard an
         // item, a threat an item — so the source end stays untyped. The target
-        // is now typed: since Requirement re-rooted onto MemoRequirement, one
+        // is now typed: since Requirement is a MemoRequirementElement, one
         // type name covers the whole requirement family.
         end sourceDriver :>> source;
         end targetRequirement : MemoRequirementElement :>> target;
     }
-    abstract connection derivesFromLinks : DerivesFrom[*];
-    metadata def <derivesFrom> DerivesFromMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = derivesFromLinks meta SysML::Usage;
-    }
+
     // A realization (realizing/concrete element → realized/abstract element) is
     // native `#refinement dependency`: write `#refinement dependency
     // <realizing> to <realized>;`. `#refinement` places no metaclass
@@ -167,12 +156,7 @@ package memo_core_relationships {
         end producer : MemoVerificationCase :>> source;
         end producedEvidence : MemoEvidence :>> target;
     }
-    abstract connection producesEvidenceLinks : ProducesEvidence[*];
-    metadata def <producesEvidence> ProducesEvidenceMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = producesEvidenceLinks meta SysML::Usage;
-    }
+
     // Precedence is native `succession` (`first a then b;`).
 
     connection def Validates :> MemoRelationship {
@@ -182,12 +166,6 @@ package memo_core_relationships {
         // so the target remains untyped across SysML metaclass families.
         end validationTarget :>> source;
         end validationCase : MemoVerificationCase :>> target;
-    }
-    abstract connection validatesLinks : Validates[*];
-    metadata def <validates> ValidatesMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = validatesLinks meta SysML::Usage;
     }
 
     // An enabling system or function enabling a workflow or activity is a
@@ -205,12 +183,6 @@ package memo_core_relationships {
         end container : MemoPart :>> source;
         end contained : MemoPart :>> target;
     }
-    abstract connection containsPartLinks : ContainsPart[*];
-    metadata def <containsPart> ContainsPartMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = containsPartLinks meta SysML::Usage;
-    }
 
     // Containment is NESTING — the child is declared inside the parent — which
     // is how SysML v2 models composition: composite feature ownership, not a
@@ -224,38 +196,5 @@ package memo_core_relationships {
         @MemoIdentity { :>> label = "Binds to interface"; }
         end portElement :>> source;
         end boundInterface :>> target;
-    }
-    abstract connection bindsToInterfaceLinks : BindsToInterface[*];
-    metadata def <bindsToInterface> BindsToInterfaceMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = bindsToInterfaceLinks meta SysML::Usage;
-    }
-
-    // Deprecated here in 1.3: it moves to memo_assurance_cybersecurity in 2.0.
-    connection def DerivesCyberRequirement :> MemoRelationship {
-        @MemoIdentity { :>> label = "Derives cyber requirement"; }
-        attribute :>> isTrace = true;
-        end sourceThreatOrRisk : RequirementDriver :>> source;
-        end targetRequirement : MemoRequirementElement :>> target;
-    }
-    abstract connection derivesCyberRequirementLinks : DerivesCyberRequirement[*];
-    metadata def <derivesCyberRequirement> DerivesCyberRequirementMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = derivesCyberRequirementLinks meta SysML::Usage;
-    }
-    // Deprecated here in 1.3: it moves to memo_assurance_cybersecurity in 2.0.
-    connection def CrossesTrustBoundary :> MemoRelationship {
-        @MemoIdentity { :>> label = "Crosses trust boundary"; }
-        attribute crossingKind : InterfaceKind;
-        end boundary :>> source;
-        end crossingItem :>> target;
-    }
-    abstract connection crossesTrustBoundaryLinks : CrossesTrustBoundary[*];
-    metadata def <crossesTrustBoundary> CrossesTrustBoundaryMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = crossesTrustBoundaryLinks meta SysML::Usage;
     }
 }

@@ -4,7 +4,7 @@ package memo {
     public import memo_core_enumerations::*;
     public import memo_core_dimensions::*;
     public import memo_core_terminology::*;
-    public import memo_core_common::*;
+    public import memo_core_elements::*;
     public import memo_core_relationships::*;
     public import memo_core_annotations::*;
     public import memo_core_stdlib_quantities::*;
@@ -12,7 +12,7 @@ package memo {
     public import memo_core_stdlib_analysis::*;
 
     public import memo_architecture_operational_context_actors::*;
-    public import memo_architecture_operational_context_stakeholders::*;
+    public import memo_architecture_description::*;
     public import memo_architecture_operational_context_use_context::*;
     public import memo_assurance_requirements_needs::*;
     public import memo_architecture_operational_use_cases::*;
@@ -35,13 +35,14 @@ package memo {
     public import memo_architecture_implementation_hardware_structure::*;
     public import memo_architecture_implementation_hardware_interfaces::*;
     public import memo_architecture_functional_constraints::*;
-    public import memo_assurance_safety_risk::*;
+    public import memo_assurance_risk::*;
     public import memo_assurance_cybersecurity::*;
     public import memo_assurance_verification_validation::*;
     public import memo_assurance_verification_validation_clinical_evaluation::*;
     public import memo_architecture_realization_physical::*;
-    public import memo_assurance_safety_risk_analysis::*;
-    public import memo_assurance_safety_risk_postmarket_surveillance::*;
+    public import memo_assurance_risk_analysis::*;
+    public import memo_assurance_risk_postmarket_surveillance::*;
+    public import memo_assurance_quality_gates::*;
     public import memo_architecture_decisions::*;
     public import memo_architecture_variability::*;
 
@@ -80,7 +81,6 @@ package memo {
     public import memo_viewpoints_ui_layout_ui_layout_viewpoint::*;
     public import memo_viewpoints_ui_layout_views_screen_layout_view::*;
 
-    public import memo_assurance_safety_risk_extended::*;
     public import memo_extension_clinical::*;
 
     public import memo_artifacts_definitions::*;
@@ -129,11 +129,10 @@ package memo_namespace_assurance {
         public import memo_assurance_requirements::*;
         alias needs for memo_namespace_assurance_requirements_needs;
     }
-    package safety_risk {
-        public import memo_assurance_safety_risk::*;
-        public import memo_assurance_safety_risk_arch_risk::*;
-        alias 'analysis' for memo_namespace_assurance_safety_risk_analysis;
-        alias postmarket_surveillance for memo_namespace_assurance_safety_risk_postmarket_surveillance;
+    package risk {
+        public import memo_assurance_risk::*;
+        alias 'analysis' for memo_namespace_assurance_risk_analysis;
+        alias postmarket_surveillance for memo_namespace_assurance_risk_postmarket_surveillance;
     }
     alias cybersecurity for memo_namespace_assurance_cybersecurity;
     alias human_factors for memo_namespace_assurance_human_factors;
@@ -146,16 +145,11 @@ package memo_namespace_assurance_human_factors {
 
 package memo_namespace_context {
     alias actors for memo_namespace_context_actors;
-    alias stakeholders for memo_namespace_context_stakeholders;
     alias use_context for memo_namespace_context_use_context;
 }
 
 package memo_namespace_context_actors {
     public import memo_architecture_operational_context_actors::*;
-}
-
-package memo_namespace_context_stakeholders {
-    public import memo_architecture_operational_context_stakeholders::*;
 }
 
 package memo_namespace_context_use_context {
@@ -222,15 +216,12 @@ package memo_namespace_architecture_hardware_sensing {
     public import memo_architecture_implementation_hardware_sensing::*;
 }
 
-package memo_assurance_safety_compatibility {
-    public import memo_assurance_safety_risk_arch_risk::*;
-}
-
 // Horizontal axis — the five V-model architecture layers. Interfaces remain
 // typed ports/connections inside Logical architecture; they are not a layer.
 // Views and viewpoints are presentation packages and are exposed only through
 // the Diagram workspace, never as architecture layers.
 package memo_namespace_architecture {
+    alias description for memo_namespace_architecture_description;
     alias decisions for memo_namespace_architecture_decisions;
     alias variability for memo_namespace_architecture_variability;
 
@@ -286,7 +277,7 @@ package memo_namespace_artifacts {
 
 package memo_namespace_core {
     alias annotations for memo_namespace_core_annotations;
-    alias common for memo_namespace_core_common;
+    alias elements for memo_namespace_core_elements;
     alias consistency_rules for memo_namespace_core_consistency_rules;
     alias dimensions for memo_namespace_core_dimensions;
     alias enumerations for memo_namespace_core_enumerations;
@@ -325,8 +316,8 @@ package memo_namespace_viewpoints {
     alias 'verification' for memo_namespace_viewpoints_verification;
 }
 
-package memo_namespace_assurance_safety_risk_analysis {
-    public import memo_assurance_safety_risk_analysis::*;
+package memo_namespace_assurance_risk_analysis {
+    public import memo_assurance_risk_analysis::*;
 }
 
 package memo_namespace_assurance_verification_validation {
@@ -345,6 +336,10 @@ package memo_namespace_architecture_constraints {
 
 package memo_namespace_assurance_cybersecurity {
     public import memo_assurance_cybersecurity::*;
+}
+
+package memo_namespace_architecture_description {
+    public import memo_architecture_description::*;
 }
 
 package memo_namespace_architecture_decisions {
@@ -435,16 +430,16 @@ package memo_namespace_assurance_verification_validation_clinical_evaluation {
     public import memo_assurance_verification_validation_clinical_evaluation::*;
 }
 
-package memo_namespace_assurance_safety_risk_postmarket_surveillance {
-    public import memo_assurance_safety_risk_postmarket_surveillance::*;
+package memo_namespace_assurance_risk_postmarket_surveillance {
+    public import memo_assurance_risk_postmarket_surveillance::*;
 }
 
 package memo_namespace_core_annotations {
     public import memo_core_annotations::*;
 }
 
-package memo_namespace_core_common {
-    public import memo_core_common::*;
+package memo_namespace_core_elements {
+    public import memo_core_elements::*;
 }
 
 package memo_namespace_core_consistency_rules {

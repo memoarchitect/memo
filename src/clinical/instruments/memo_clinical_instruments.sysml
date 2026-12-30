@@ -21,7 +21,7 @@ package memo_extension_clinical_instruments {
     private import ScalarValues::*;
 
     private import memo_architecture_operational_workflows::*;
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_viewpoints_rendering_diagrams::*;
 
     part def ClinicalInstrument specializes WorkflowResource {

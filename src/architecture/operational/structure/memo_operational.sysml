@@ -2,7 +2,7 @@ package memo_architecture_operational_structure {
     private import Metaobjects::SemanticMetadata;
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_enumerations_operational::*;
     private import memo_core_relationships::*;
     private import memo_architecture_operational_use_cases::*;
@@ -41,12 +41,6 @@ package memo_architecture_operational_structure {
         end requiringIntendedUse : IntendedUse :>> source;
         end requiredCapability : OperationalCapability :>> target;
     }
-    abstract connection requiresCapabilityLinks : RequiresCapability[*];
-    metadata def <requiresCapability> RequiresCapabilityMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = requiresCapabilityLinks meta SysML::Usage;
-    }
 
     // An operational capability enables a use case (the ability the actor draws
     // on to carry it out). Capability is tied to the use case, not to
@@ -55,12 +49,6 @@ package memo_architecture_operational_structure {
         @MemoIdentity { :>> label = "Enables use case"; }
         end enablingCapability : OperationalCapability :>> source;
         end enabledUseCase : UseCase :>> target;
-    }
-    abstract connection enablesUseCaseLinks : EnablesUseCase[*];
-    metadata def <enablesUseCase> EnablesUseCaseMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = enablesUseCaseLinks meta SysML::Usage;
     }
 
     // A system or component realizes/implements an operational capability.

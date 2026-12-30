@@ -2,7 +2,7 @@ package memo_rules_closure_risk {
     private import ScalarValues::*;
     private import memo_core_consistency_rules::*;
     private import memo_core_enumerations_core::*;
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_artifacts_standards_traceability::EnforcesClause;
     private import memo_artifacts_standards_fda_cybersecurity::*;
     private import memo_artifacts_standards_iec_62304::*;
@@ -166,15 +166,18 @@ package memo_rules_closure_risk {
     }
     #EnforcesClause dependency from RiskAcceptabilityRule to iso14971::iso14971Clause6;
 
+    // The risk that remains is stated either as a ResidualRisk part or as the `residual…` estimates of the Risk itself.
+    // These rules check both; a Risk without a residual estimate is not their subject.
     constraint def ResidualRiskAcceptabilityRule :> MemoConsistencyRule {
         @MemoIdentity { :>> providedId = "CR-MED-009"; }
         attribute tailoring = RuleTailoringKind::assurance;
         attribute domain = RuleDomainKind::medicalDevice;
         attribute obligation = RuleObligationKind::required;
-        attribute appliesTo = "ResidualRisk";
+        attribute appliesTo = "Risk";
+        attribute subjectCondition = "conformsTo(ResidualRisk) or attributes.residualProbabilityEstimate != '' or attributes.residualSeverityEstimate != '' or attributes.residualRiskZone != ''";
         attribute severity = RuleSeverityKind::warning;
         attribute rationaleText = "After risk control the residual risk is evaluated: it follows a control and states whether it is acceptable.";
-        attribute predicateExpression = "reducedBy->size() >= 1 and attributes.acceptability != ''";
+        attribute predicateExpression = "(conformsTo(ResidualRisk) and reducedBy->size() >= 1 and attributes.acceptability != '') or (not(conformsTo(ResidualRisk)) and (reducedBy->size() >= 1 or upstream(mitigates)->exists(conformsTo(RiskControlMeasure))) and attributes.residualRiskZone != '')";
         constraint { true }
     }
     #EnforcesClause dependency from ResidualRiskAcceptabilityRule to iso14971::iso14971Clause7::iso14971Clause7_3;
@@ -184,7 +187,8 @@ package memo_rules_closure_risk {
         attribute tailoring = RuleTailoringKind::assurance;
         attribute domain = RuleDomainKind::medicalDevice;
         attribute obligation = RuleObligationKind::required;
-        attribute appliesTo = "ResidualRisk";
+        attribute appliesTo = "Risk";
+        attribute subjectCondition = "conformsTo(ResidualRisk) or attributes.residualProbabilityEstimate != '' or attributes.residualSeverityEstimate != '' or attributes.residualRiskZone != ''";
         attribute severity = RuleSeverityKind::warning;
         attribute rationaleText = "The overall residual risk is evaluated from the individual residual risks, so each residual risk is an input to that evaluation.";
         attribute predicateExpression = "evaluatedIn->size() >= 1";
@@ -227,10 +231,11 @@ package memo_rules_closure_risk {
         attribute tailoring = RuleTailoringKind::assurance;
         attribute domain = RuleDomainKind::medicalDevice;
         attribute obligation = RuleObligationKind::required;
-        attribute appliesTo = "ResidualRisk";
+        attribute appliesTo = "Risk";
+        attribute subjectCondition = "conformsTo(ResidualRisk) or attributes.residualProbabilityEstimate != '' or attributes.residualSeverityEstimate != '' or attributes.residualRiskZone != ''";
         attribute severity = RuleSeverityKind::warning;
         attribute rationaleText = "Where a residual risk calls for a benefit-risk analysis, the benefit it is weighed against is stated.";
-        attribute predicateExpression = "attributes.benefitRiskRequired != 'true' or upstream(weighedAgainst)->exists(conformsTo(Benefit))";
+        attribute predicateExpression = "(attributes.benefitRiskRequired != 'true' and attributes.residualBenefitRiskRequired != 'true') or upstream(weighedAgainst)->exists(conformsTo(Benefit))";
         constraint { true }
     }
     #EnforcesClause dependency from BenefitRiskWeighedRule to iso14971::iso14971Clause7::iso14971Clause7_4;

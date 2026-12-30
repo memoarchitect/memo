@@ -1,7 +1,7 @@
 package memo_assurance_requirements {
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_enumerations_core::*;
     private import memo_core_enumerations_standards::*;
     private import memo_core_enumerations_requirements::*;
@@ -9,7 +9,7 @@ package memo_assurance_requirements {
     private import memo_assurance_requirements_needs::*;
 
     // Declared in core. The name here is kept for the models that use it.
-    public import memo_core_common::RiskDriver;
+    public import memo_core_elements::RiskDriver;
 
     // What a requirement is about: the system, the software, the hardware, or
     // the instructions for use. One axis, and the members are its values.
@@ -44,7 +44,7 @@ package memo_assurance_requirements {
     //   not applicable rather than failed).
     // - Use `require constraint { ... }` to state the checkable quantitative predicate that
     //   MEMO evaluates against bound model values alongside `satisfy` traceability.
-    requirement def Requirement specializes MemoRequirement {
+    requirement def Requirement specializes MemoRequirementElement {
         @MemoIdentity { :>> label = "Requirement"; }
         attribute requirementType : RequirementTypeKind;
         attribute sourceKind : RequirementSourceKind;
@@ -53,11 +53,10 @@ package memo_assurance_requirements {
         // one status vocabulary in MEMO. Whether a requirement is implemented,
         // verified, or validated is read from its Realizes / VerifiedBy /
         // Validates links, not restated here.
-        attribute :>> acceptanceCriteria : String;
-        attribute subjectDescription : String;
-        attribute actorDescription : String;
-        attribute assumptionSummary : String;
-        attribute guaranteeSummary : String;
+        attribute acceptanceCriteria : String;
+        // What the requirement takes for granted, in words. A condition that can be checked is an
+        // `assume constraint`; what the requirement is about is its `subject`.
+        attribute assumptionSummary : String[0..1];
         // Authoring notation. `notation` selects the syntactic discipline the
         // `doc` follows; the slot attributes below carry the parsed clauses
         // so tools can lint pattern conformance and render either style.

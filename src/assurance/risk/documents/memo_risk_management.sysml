@@ -1,6 +1,6 @@
 package memo_artifacts_documents_risk_management {
     private import ScalarValues::*;
-    private import memo_core_common::MemoIdentity;
+    private import memo_core_elements::MemoIdentity;
 
     private import memo_artifacts_core::*;
 

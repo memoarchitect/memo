@@ -10,7 +10,7 @@ package memo_artifacts_standards_eu_2017_745 {
     private import memo_core_relationships::*;
     private import memo_artifacts_standards_traceability::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
 
     part euMdr : RegulatoryStandard {
         @MemoIdentity { :>> providedId = "STD-EU-MDR"; }

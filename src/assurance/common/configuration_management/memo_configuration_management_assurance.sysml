@@ -2,7 +2,7 @@ package memo_artifacts_configuration_management_assurance {
     private import Metaobjects::SemanticMetadata;
     private import ScalarValues::*;
     private import memo_core_relationships::*;   // MemoRelationship
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_enumerations_documents::*;
     private import memo_core_enumerations_assurance::*;
     private import memo_artifacts_core::*;
@@ -16,7 +16,7 @@ package memo_artifacts_configuration_management_assurance {
         // (below), not a string naming a baseline.
     }
 
-    part def ConfigurationItem :> MemoPart {
+    part def ConfigurationItem :> MemoProductItem {
         @MemoIdentity { :>> label = "Configuration item"; }
         // No version and no baseline: both belong to a release of the item, not
         // to the item. A `ReleaseRecord` whose `#ReleaseOf` is this item
@@ -91,10 +91,34 @@ package memo_artifacts_configuration_management_assurance {
         end changeRequest : ChangeRequest :>> source;
         end changedElement : MemoPart :>> target;
     }
-    abstract connection changesLinks : Changes[*];
-    metadata def <changes> ChangesMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = changesLinks meta SysML::Usage;
+
+    metadata def Implements :> MemoTypedDependency {
+        doc /* `#Implements dependency from <record> to <interface record>;` The release implements this revision of an interface. */
+        @MemoIdentity { :>> label = "Implements"; }
+    }
+
+    // A project is a change set in an iteration: the work that produces
+    // releases. It holds a link to where the work is tracked and nothing else;
+    // the merge request is the approval. It FEEDS the release records it
+    // contributes to, and a variant records the project that introduced it, so
+    // "which work gave us this option, and which releases did it reach" is two
+    // links.
+    //
+    //   part prjIrrigatedTip : Project { attribute :>> trackerLink = "https://tracker.example/PRJ-12"; }
+    //   #Feeds dependency from prjIrrigatedTip to relGeneratorEu, relGeneratorUs;
+    //   #IntroducedBy dependency from outputStage::usOutput to prjIrrigatedTip;
+    part def Project :> MemoPart {
+        @MemoIdentity { :>> label = "Project"; }
+        attribute trackerLink : String[0..1];
+    }
+
+    metadata def Feeds :> MemoTypedDependency {
+        doc /* `#Feeds dependency from <project> to <record>, <record>;` The project's work is in these releases. */
+        @MemoIdentity { :>> label = "Feeds"; }
+    }
+
+    metadata def IntroducedBy :> MemoTypedDependency {
+        doc /* `#IntroducedBy dependency from <variant> to <project>;` The project that introduced this variant. */
+        @MemoIdentity { :>> label = "Introduced by"; }
     }
 }

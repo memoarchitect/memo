@@ -5,7 +5,7 @@ package memo_viewpoints_context_views_system_context_view {
     private import memo_core_enumerations_core::*;
     private import memo_viewpoints_context_context_viewpoint::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
 
     // Projects supply the subject and expose the participants of their own boundary.
     view def SystemContextView :> MemoContextView {

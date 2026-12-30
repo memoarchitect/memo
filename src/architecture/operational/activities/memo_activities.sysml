@@ -47,7 +47,7 @@ package memo_architecture_operational_activities {
     private import Metaobjects::SemanticMetadata;
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_enumerations_core::*;
     private import memo_core_relationships::*;
     private import memo_architecture_operational_context_actors::*;
@@ -96,10 +96,6 @@ package memo_architecture_operational_activities {
         ref instruments : MemoResource[0..*];
         ref targets : MemoPart[0..*];
         attribute frequencyOfUse : String;
-        // Deprecated in 1.3, removed in 2.0: a step whose failure can cause harm is a `CriticalTask` (human factors),
-        // which states these two.
-        attribute potentialHarm : String[0..1];
-        attribute severityIfFailed : SeverityKind[0..1];
         attribute automated : Boolean;
         attribute perceptualCue : String;
         attribute feedbackExpected : String;
@@ -141,28 +137,10 @@ package memo_architecture_operational_activities {
         end actingStep : ScenarioStep :>> source;
         end actedOnPart : MemoPart :>> target;
     }
-    abstract connection actsOnLinks : ActsOn[*];
-    metadata def <actsOn> ActsOnMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = actsOnLinks meta SysML::Usage;
-    }
 
     connection def AssessesDifficulty :> MemoRelationship {
         @MemoIdentity { :>> label = "Assesses difficulty"; }
         end assessment : TaskDifficultyAssessment :>> source;
         end task : ScenarioStep :>> target;
-    }
-    abstract connection assessesDifficultyLinks : AssessesDifficulty[*];
-    metadata def <assessesDifficulty> AssessesDifficultyMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = assessesDifficultyLinks meta SysML::Usage;
-    }
-
-    // A step of the procedure: high level, and the same whatever system is used. It opens into an
-    // `OperationalWorkflow` only where a system takes part in it. A step without one is complete.
-    action def ClinicalStep specializes ScenarioStep {
-        @MemoIdentity { :>> label = "Clinical step"; }
     }
 }

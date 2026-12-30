@@ -1,6 +1,6 @@
 package memo_viewpoints_definitions_logical {
     private import ScalarValues::*;
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_enumerations_core::*;
     private import memo_core_enumerations_diagrams::*;
     private import memo_core_enumerations_logical::*;
@@ -26,7 +26,7 @@ package memo_viewpoints_definitions_logical {
         attribute :>> diagramKind = MemoDiagramKind::internalBlock;
         attribute :>> viewKind = DiagramViewKind::interconnection;
         attribute :>> presentationKind = PresentationKind::internalDiagram;
-        attribute :>> permittedRelationshipKinds default = ("Composes", "Interface", "LogicalConnector", "flow", "connect", "connection", "bind", "binding", "IndependentOf");
+        attribute :>> permittedRelationshipKinds default = ("Composes", "MemoInterface", "LogicalConnector", "flow", "connect", "connection", "bind", "binding", "IndependentOf");
         /**
          * The system or part at the top. Every nested system view has exactly
          * one: `ref :>> subjectElement = pump;`. To start at a part

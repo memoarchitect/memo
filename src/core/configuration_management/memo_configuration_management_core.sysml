@@ -3,7 +3,7 @@ package memo_artifacts_configuration_management_core {
     private import ScalarValues::*;
     private import memo_core_relationships::*;   // MemoRelationship
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
 
     // A release record is one release of one item: rev D and rev E of a part,
     // or its EU and its US release, are separate records, each with its own
@@ -25,7 +25,7 @@ package memo_artifacts_configuration_management_core {
     // A release of a system of systems is the same record with a system of systems for its item. It
     // `#Contains` the records of the system releases it pins, and is the validated configuration:
     // `#VerifiedByCase` names the verification cases that validated it.
-    part def ReleaseRecord :> MemoPart {
+    part def ReleaseRecord :> MemoProductItem {
         @MemoIdentity { :>> label = "Release record"; }
         // Not given for a release the manufacturer did not make (`SOUPVersion`), or not numbered yet.
         attribute :>> partNumber : String[0..1];

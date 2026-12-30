@@ -100,7 +100,6 @@
     "@memoarchitect/extension-anatomy-reproductive": "workspace:*",
     "@memoarchitect/extension-anatomy-respiratory": "workspace:*",
     "@memoarchitect/extension-anatomy-urinary": "workspace:*",
-    "@memoarchitect/extension-risk-analysis": "workspace:*",
     "@memoarchitect/methodology-default": "workspace:*"
   }
 }

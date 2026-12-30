@@ -8,7 +8,7 @@ package memo_artifacts_standards_iec_81001_5_1 {
     private import memo_core_relationships::*;
     private import memo_artifacts_standards_traceability::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
 
     part iec81001_5_1 : RegulatoryStandard {
         @MemoIdentity { :>> providedId = "STD-IEC-81001-5-1"; }

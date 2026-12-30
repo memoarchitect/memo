@@ -1,9 +1,9 @@
-package memo_assurance_safety_risk {
+package memo_assurance_risk {
     private import Metaobjects::SemanticMetadata;
     private import ScalarValues::*;
     private import memo_core_relationships::*;   // MemoRelationship
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_enumerations_core::*;
     private import memo_core_enumerations_risk::*;
 
@@ -189,12 +189,7 @@ package memo_assurance_safety_risk {
         end sourceRiskElement : RiskItem :>> source;
         end targetRiskElement : RiskItem :>> target;
     }
-    abstract connection tracesRiskLinks : TracesRisk[*];
-    metadata def <tracesRisk> TracesRiskMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = tracesRiskLinks meta SysML::Usage;
-    }
+
     // The final ISO 14971 chain edge. P2 is the conditional probability that
     // the hazardous situation results in the harm.
     connection def LeadsToHarm :> MemoRelationship {
@@ -203,12 +198,7 @@ package memo_assurance_safety_risk {
         end hazardousSituation : HazardousSituation :>> source;
         end resultingHarm : Harm :>> target;
     }
-    abstract connection leadsToHarmLinks : LeadsToHarm[*];
-    metadata def <leadsToHarm> LeadsToHarmMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = leadsToHarmLinks meta SysML::Usage;
-    }
+
     // Where in the work a hazard can arise: the step, or the scenario when it is
     // the order of the steps that causes it (IEC 62366-1 3.9's hazard-related use
     // scenario). The hazards of a scenario are its own and its steps'. The target
@@ -220,23 +210,13 @@ package memo_assurance_safety_risk {
         end hazard : RiskItem :>> source;
         end hazardousAction : MemoAction :>> target;
     }
-    abstract connection hazardArisesInLinks : HazardArisesIn[*];
-    metadata def <hazardArisesIn> HazardArisesInMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = hazardArisesInLinks meta SysML::Usage;
-    }
+
     connection def AssessedAgainst :> MemoRelationship {
         @MemoIdentity { :>> label = "Assessed against"; }
         end risk : Risk :>> source;
         end riskMatrix : RiskMatrix :>> target;
     }
-    abstract connection assessedAgainstLinks : AssessedAgainst[*];
-    metadata def <assessedAgainst> AssessedAgainstMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = assessedAgainstLinks meta SysML::Usage;
-    }
+
     // A risk is not a link in the chain (see RiskItem), so TracesRisk cannot
     // reach it. These three say which hazardous situation or harm a risk was
     // estimated for (ISO 14971 §5.5), which control reduced it to a residual
@@ -247,12 +227,7 @@ package memo_assurance_safety_risk {
         end risk : Risk :>> source;
         end riskElement : RiskItem :>> target;
     }
-    abstract connection estimatedForLinks : EstimatedFor[*];
-    metadata def <estimatedFor> EstimatedForMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = estimatedForLinks meta SysML::Usage;
-    }
+
     connection def ReducedBy :> MemoRelationship {
         @MemoIdentity { :>> label = "Reduced by"; }
         // Effect of this specific control on this specific risk (ISO 14971 §7.1):
@@ -263,23 +238,13 @@ package memo_assurance_safety_risk {
         end residualRisk : Risk :>> source;
         end control : RiskControlMeasure :>> target;
     }
-    abstract connection reducedByLinks : ReducedBy[*];
-    metadata def <reducedBy> ReducedByMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = reducedByLinks meta SysML::Usage;
-    }
+
     connection def EvaluatedIn :> MemoRelationship {
         @MemoIdentity { :>> label = "Evaluated in"; }
-        end residualRisk : ResidualRisk :>> source;
+        end residualRisk : Risk :>> source;
         end evaluation : OverallResidualRiskEvaluation :>> target;
     }
-    abstract connection evaluatedInLinks : EvaluatedIn[*];
-    metadata def <evaluatedIn> EvaluatedInMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = evaluatedInLinks meta SysML::Usage;
-    }
+
     // Mitigates unifies the control/action → risk-element edges of the
     // ISO 14971 / FMEA / FTA / cyber chains — MitigatesHazard,
     // MitigatesVulnerability, MitigatedByControl, BrokenByControl,
@@ -302,12 +267,6 @@ package memo_assurance_safety_risk {
         end control :>> source;
         end mitigatedElement :>> target;
     }
-    abstract connection mitigatesLinks : Mitigates[*];
-    metadata def <mitigates> MitigatesMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = mitigatesLinks meta SysML::Usage;
-    }
 
     // ISO 14971 clause 7.4: where the residual risk is judged unacceptable, the benefit of the intended use is
     // weighed against it. Nothing in the chain reached a Benefit, which is a part and not a RiskItem, and the
@@ -318,10 +277,14 @@ package memo_assurance_safety_risk {
         end benefit : Benefit :>> source;
         end risk : Risk :>> target;
     }
-    abstract connection weighedAgainstLinks : WeighedAgainst[*];
-    metadata def <weighedAgainst> WeighedAgainstMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = weighedAgainstLinks meta SysML::Usage;
+
+    // A risk control implemented by a UI element or by task design
+    // (confirmation dialog, lockout, guarded control).
+    // The source is a `RiskControlMeasure`. CR-ONT-154 checks it.
+    connection def ControlImplementedBy :> MemoRelationship {
+        @MemoIdentity { :>> label = "Control implemented by"; }
+        attribute :>> isTrace = true;
+        end riskControl : VerifiableElement :>> source;
+        end implementingElement :>> target;
     }
 }

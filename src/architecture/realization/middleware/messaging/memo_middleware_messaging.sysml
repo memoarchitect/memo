@@ -8,12 +8,12 @@ package memo_middleware_messaging {
     private import memo_core_stdlib_quantities::*;
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_architecture_implementation_software_interfaces::*;
     private import memo_architecture_implementation_software_structure::*;
     private import memo_architecture_implementation_software_runtime::*;
 
-    @memo_core_common::MemoIdentity { :>> label = "Messaging"; }
+    @memo_core_elements::MemoIdentity { :>> label = "Messaging"; }
 
     // What a broker guarantees about each message. Safety-relevant: an alarm
     // published at-most-once can be silently dropped, and an at-least-once

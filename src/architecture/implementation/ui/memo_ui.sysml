@@ -7,7 +7,7 @@ package memo_architecture_implementation_ui {
     private import Metaobjects::SemanticMetadata;
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_enumerations_standards::*;
     private import memo_core_relationships::*;
     private import memo_architecture_operational_activities::*;
@@ -107,7 +107,7 @@ package memo_architecture_implementation_ui {
         enum recovery;
     }
 
-    part def UserInterface specializes MemoPart {
+    part def UserInterface specializes MemoProductItem {
         @MemoIdentity { :>> label = "User interface"; }
         attribute modality : String;
         attribute uiTechnology : String;
@@ -292,12 +292,6 @@ package memo_architecture_implementation_ui {
         end capture : ScreenCapture :>> source;
         end screen : UIElement :>> target;
     }
-    abstract connection capturesScreenLinks : CapturesScreen[*];
-    metadata def <capturesScreen> CapturesScreenMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = capturesScreenLinks meta SysML::Usage;
-    }
 
     // Activating this element opens another screen. This is NAVIGATION, not
     // containment — the opened screen is not laid out inside the element, so it
@@ -315,12 +309,6 @@ package memo_architecture_implementation_ui {
         end element : UIElement :>> source;
         end screen : UIElement :>> target;
     }
-    abstract connection navigatesToLinks : NavigatesTo[*];
-    metadata def <navigatesTo> NavigatesToMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = navigatesToLinks meta SysML::Usage;
-    }
 
     // ── Traceability ─────────────────────────────────────────
     // Source is `MemoPart`, not a UI-specific base: a foot pedal and a
@@ -333,61 +321,12 @@ package memo_architecture_implementation_ui {
         end element : MemoPart :>> source;
         end triggeredAction : UIAction :>> target;
     }
-    abstract connection elementTriggersActionLinks : ElementTriggersAction[*];
-    metadata def <elementTriggersAction> ElementTriggersActionMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = elementTriggersActionLinks meta SysML::Usage;
-    }
+
     // A UI action invokes a function by native `perform`: write `perform
     // <systemFunction>;` inside the `UIAction` usage.
     connection def FlowServesUseCase :> MemoRelationship {
         @MemoIdentity { :>> label = "Flow serves use case"; }
         end interactionFlow : InteractionFlow :>> source;
         end useCase : UseCase :>> target;
-    }
-    abstract connection flowServesUseCaseLinks : FlowServesUseCase[*];
-    metadata def <flowServesUseCase> FlowServesUseCaseMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = flowServesUseCaseLinks meta SysML::Usage;
-    }
-
-    // A UI scenario realizes a functional scenario one layer up: each is a
-    // OperativeScenario selected by scenarioKind rather than a separate definition.
-    // Target is `MemoPart`. IEC 62366-1 scopes the user interface to every
-    // means of interaction, so a use error lands wherever the user got it
-    // wrong — a mis-keyed connector, a moulded marking, a tube routed
-    // backwards — not only on a control. Narrowing this to an interaction
-    // base made those unmodellable.
-    // The source is a `UseError`. That type is a discipline's, so CR-ONT-153 checks it.
-    // The relation moves to memo_assurance_human_factors in 2.0.
-    connection def ErrorAtElement :> MemoRelationship {
-        @MemoIdentity { :>> label = "Error at element"; }
-        attribute :>> isTrace = true;
-        end useError : MemoPart :>> source;
-        end element : MemoPart :>> target;
-    }
-    abstract connection errorAtElementLinks : ErrorAtElement[*];
-    metadata def <errorAtElement> ErrorAtElementMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = errorAtElementLinks meta SysML::Usage;
-    }
-    // A risk control implemented by a UI element or by task design
-    // (confirmation dialog, lockout, guarded control).
-    // The source is a `RiskControlMeasure`. That type is a discipline's, so CR-ONT-154 checks it.
-    // The relation moves to memo_assurance_safety_risk in 2.0.
-    connection def ControlImplementedBy :> MemoRelationship {
-        @MemoIdentity { :>> label = "Control implemented by"; }
-        attribute :>> isTrace = true;
-        end riskControl : VerifiableElement :>> source;
-        end implementingElement :>> target;
-    }
-    abstract connection controlImplementedByLinks : ControlImplementedBy[*];
-    metadata def <controlImplementedBy> ControlImplementedByMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = controlImplementedByLinks meta SysML::Usage;
     }
 }

@@ -5,7 +5,7 @@ package memo_viewpoints_functional_views_function_allocation_view {
     private import memo_core_enumerations_core::*;
     private import memo_viewpoints_functional_functional_viewpoint::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
 
     view functionAllocationView : MemoAllocationView {
         expose memo_viewpoints_functional_views_function_allocation_view::*;

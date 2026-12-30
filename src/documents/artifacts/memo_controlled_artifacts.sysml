@@ -1,7 +1,7 @@
 package memo_artifacts_core {
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_enumerations_core::*;
 
     // An artifact is a part: a document, a standard, a clause of one. A

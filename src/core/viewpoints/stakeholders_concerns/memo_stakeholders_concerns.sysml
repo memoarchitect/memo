@@ -10,7 +10,7 @@
 // other MEMO element is.
 package memo_viewpoints_stakeholders_concerns {
     private import ScalarValues::*;
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
 
     // ─── Concerns ────────────────────────────────────────────────────────
     //
@@ -131,42 +131,8 @@ package memo_viewpoints_stakeholders_concerns {
     // (declared with a `stakeholder` member). So the catalog is standard parts,
     // not `MemoPart`s — MemoPart's lifecycle and dimension attributes describe
     // model elements, not the people a viewpoint is written for.
-    abstract part def MemoStakeholder :> Parts::Part {
+    part def MemoStakeholder :> Parts::Part {
         @MemoIdentity { :>> label = "Stakeholder"; }
-    }
-
-    part def SystemArchitect :> MemoStakeholder {
-        @MemoIdentity { :>> providedId = "STK-1"; :>> label = "System Architect"; }
-    }
-    part def SoftwareArchitect :> MemoStakeholder {
-        @MemoIdentity { :>> providedId = "STK-2"; :>> label = "Software Architect"; }
-    }
-    part def HardwareEngineer :> MemoStakeholder {
-        @MemoIdentity { :>> providedId = "STK-3"; :>> label = "Hardware Engineer"; }
-    }
-    part def SafetyEngineer :> MemoStakeholder {
-        @MemoIdentity { :>> providedId = "STK-4"; :>> label = "Safety Engineer"; }
-    }
-    part def VerificationEngineer :> MemoStakeholder {
-        @MemoIdentity { :>> providedId = "STK-5"; :>> label = "Verification Engineer"; }
-    }
-    part def RegulatoryEngineer :> MemoStakeholder {
-        @MemoIdentity { :>> providedId = "STK-6"; :>> label = "Regulatory Engineer"; }
-    }
-    part def ProjectLead :> MemoStakeholder {
-        @MemoIdentity { :>> providedId = "STK-7"; :>> label = "Project Lead"; }
-    }
-    part def SecurityEngineer :> MemoStakeholder {
-        @MemoIdentity { :>> providedId = "STK-8"; :>> label = "Security Engineer"; }
-    }
-    part def PrivacyEngineer :> MemoStakeholder {
-        @MemoIdentity { :>> providedId = "STK-9"; :>> label = "Privacy Engineer"; }
-    }
-    part def ClinicalEngineer :> MemoStakeholder {
-        @MemoIdentity { :>> providedId = "STK-10"; :>> label = "Clinical Engineer"; }
-    }
-    part def UsabilityEngineer :> MemoStakeholder {
-        @MemoIdentity { :>> providedId = "STK-11"; :>> label = "Usability Engineer"; }
     }
 
     // ─── The catalog, as usages ─────────────────────────────────────────
@@ -184,15 +150,15 @@ package memo_viewpoints_stakeholders_concerns {
     concern privacyConcern : PrivacyConcern;
     concern regulatoryConcern : RegulatoryConcern;
     concern clinicalConcern : ClinicalConcern;
-    part systemArchitect : SystemArchitect;
-    part softwareArchitect : SoftwareArchitect;
-    part hardwareEngineer : HardwareEngineer;
-    part safetyEngineer : SafetyEngineer;
-    part verificationEngineer : VerificationEngineer;
-    part regulatoryEngineer : RegulatoryEngineer;
-    part projectLead : ProjectLead;
-    part securityEngineer : SecurityEngineer;
-    part privacyEngineer : PrivacyEngineer;
-    part clinicalEngineer : ClinicalEngineer;
-    part usabilityEngineer : UsabilityEngineer;
+    part systemArchitect : MemoStakeholder { @MemoIdentity { :>> providedId = "STK-1"; :>> label = "System Architect"; } }
+    part softwareArchitect : MemoStakeholder { @MemoIdentity { :>> providedId = "STK-2"; :>> label = "Software Architect"; } }
+    part hardwareEngineer : MemoStakeholder { @MemoIdentity { :>> providedId = "STK-3"; :>> label = "Hardware Engineer"; } }
+    part safetyEngineer : MemoStakeholder { @MemoIdentity { :>> providedId = "STK-4"; :>> label = "Safety Engineer"; } }
+    part verificationEngineer : MemoStakeholder { @MemoIdentity { :>> providedId = "STK-5"; :>> label = "Verification Engineer"; } }
+    part regulatoryEngineer : MemoStakeholder { @MemoIdentity { :>> providedId = "STK-6"; :>> label = "Regulatory Engineer"; } }
+    part projectLead : MemoStakeholder { @MemoIdentity { :>> providedId = "STK-7"; :>> label = "Project Lead"; } }
+    part securityEngineer : MemoStakeholder { @MemoIdentity { :>> providedId = "STK-8"; :>> label = "Security Engineer"; } }
+    part privacyEngineer : MemoStakeholder { @MemoIdentity { :>> providedId = "STK-9"; :>> label = "Privacy Engineer"; } }
+    part clinicalEngineer : MemoStakeholder { @MemoIdentity { :>> providedId = "STK-10"; :>> label = "Clinical Engineer"; } }
+    part usabilityEngineer : MemoStakeholder { @MemoIdentity { :>> providedId = "STK-11"; :>> label = "Usability Engineer"; } }
 }

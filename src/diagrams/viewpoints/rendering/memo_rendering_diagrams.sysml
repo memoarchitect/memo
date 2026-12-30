@@ -12,7 +12,7 @@
 package memo_viewpoints_rendering_diagrams {
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_viewpoints_definitions_layout::MemoLayoutLineStyle;
 
     // The presentation identity of one architecture layer.
@@ -87,27 +87,6 @@ package memo_viewpoints_rendering_diagrams {
         attribute importedKind : String[0..1];
         attribute blankReason : String[0..1];
         attribute addedColumn : Boolean[0..1];
-    }
-
-    // The display identity of one enumeration value.
-    //
-    // `enumValue` is the FULLY QUALIFIED value as the model stores it
-    // ("StatusKind::tbd"), which is the only spelling that identifies a member
-    // unambiguously. A consumer matches on that and reads the label; it must
-    // never parse the string, because a suffix test like `endsWith("resolved")`
-    // silently mismatches the moment a member is renamed or a new member ends
-    // in the same word.
-    //
-    // Labels live here rather than in an application for the same reason layer
-    // colours do: a consumer that received the ontology without them would
-    // render different text for the same model. The static HTML export, the DHF
-    // workbench and a report generator all resolve the same label from here.
-    part def EnumRendering :> MemoPart {
-        @MemoIdentity { :>> label = "Enum rendering"; }
-        attribute enumValue : String;
-        attribute label : String;
-        attribute shortLabel : String[0..1];
-        attribute enumColor : String[0..1];
     }
 
     /** Where an optional part image renders inside its diagram box. */
@@ -384,137 +363,6 @@ package memo_viewpoints_rendering_diagrams {
     // controlled lifecycle. An element can be released and still carry a
     // tbr on one unresolved value.
 
-    part enumStatusOpen : EnumRendering {
-        @MemoIdentity { :>> providedId = "ENUM-STATUS-001"; }
-        attribute :>> enumValue = "StatusKind::open";
-        attribute :>> label = "Open";
-        attribute :>> shortLabel = "Open";
-        attribute :>> enumColor = "#6B7280";
-    }
-
-    part enumStatusTbd : EnumRendering {
-        @MemoIdentity { :>> providedId = "ENUM-STATUS-002"; }
-        attribute :>> enumValue = "StatusKind::tbd";
-        attribute :>> label = "To Be Determined";
-        attribute :>> shortLabel = "TBD";
-        attribute :>> enumColor = "#D97706";
-    }
-
-    part enumStatusTbr : EnumRendering {
-        @MemoIdentity { :>> providedId = "ENUM-STATUS-003"; }
-        attribute :>> enumValue = "StatusKind::tbr";
-        attribute :>> label = "To Be Resolved";
-        attribute :>> shortLabel = "TBR";
-        attribute :>> enumColor = "#D97706";
-    }
-
-    part enumStatusTbc : EnumRendering {
-        @MemoIdentity { :>> providedId = "ENUM-STATUS-004"; }
-        attribute :>> enumValue = "StatusKind::tbc";
-        attribute :>> label = "To Be Confirmed";
-        attribute :>> shortLabel = "TBC";
-        attribute :>> enumColor = "#D97706";
-    }
-
-    part enumStatusDone : EnumRendering {
-        @MemoIdentity { :>> providedId = "ENUM-STATUS-005"; }
-        attribute :>> enumValue = "StatusKind::done";
-        attribute :>> label = "Done";
-        attribute :>> shortLabel = "Done";
-        attribute :>> enumColor = "#0F766E";
-    }
-
-    part enumStatusClosed : EnumRendering {
-        @MemoIdentity { :>> providedId = "ENUM-STATUS-006"; }
-        attribute :>> enumValue = "StatusKind::closed";
-        attribute :>> label = "Closed";
-        attribute :>> shortLabel = "Closed";
-        attribute :>> enumColor = "#0F766E";
-    }
-
-    part enumElementProposed : EnumRendering {
-        @MemoIdentity { :>> providedId = "ENUM-ELEM-001"; }
-        attribute :>> enumValue = "ElementStatusKind::proposed";
-        attribute :>> label = "Proposed";
-        attribute :>> enumColor = "#6B7280";
-    }
-
-    part enumElementDraft : EnumRendering {
-        @MemoIdentity { :>> providedId = "ENUM-ELEM-002"; }
-        attribute :>> enumValue = "ElementStatusKind::draft";
-        attribute :>> label = "Draft";
-        attribute :>> enumColor = "#6B7280";
-    }
-
-    part enumElementInReview : EnumRendering {
-        @MemoIdentity { :>> providedId = "ENUM-ELEM-003"; }
-        attribute :>> enumValue = "ElementStatusKind::inReview";
-        attribute :>> label = "In Review";
-        attribute :>> enumColor = "#D97706";
-    }
-
-    part enumElementApproved : EnumRendering {
-        @MemoIdentity { :>> providedId = "ENUM-ELEM-004"; }
-        attribute :>> enumValue = "ElementStatusKind::approved";
-        attribute :>> label = "Approved";
-        attribute :>> enumColor = "#0F766E";
-    }
-
-    part enumElementReleased : EnumRendering {
-        @MemoIdentity { :>> providedId = "ENUM-ELEM-005"; }
-        attribute :>> enumValue = "ElementStatusKind::released";
-        attribute :>> label = "Released";
-        attribute :>> enumColor = "#0F766E";
-    }
-
-    part enumElementDeprecated : EnumRendering {
-        @MemoIdentity { :>> providedId = "ENUM-ELEM-006"; }
-        attribute :>> enumValue = "ElementStatusKind::deprecated";
-        attribute :>> label = "Deprecated";
-        attribute :>> enumColor = "#B45309";
-    }
-
-    part enumElementRetired : EnumRendering {
-        @MemoIdentity { :>> providedId = "ENUM-ELEM-007"; }
-        attribute :>> enumValue = "ElementStatusKind::retired";
-        attribute :>> label = "Retired";
-        attribute :>> enumColor = "#991B1B";
-    }
-
-    part enumCommentOpen : EnumRendering {
-        @MemoIdentity { :>> providedId = "ENUM-CMT-001"; }
-        attribute :>> enumValue = "CommentStatusKind::open";
-        attribute :>> label = "Open";
-        attribute :>> enumColor = "#2563EB";
-    }
-
-    part enumCommentAcknowledged : EnumRendering {
-        @MemoIdentity { :>> providedId = "ENUM-CMT-002"; }
-        attribute :>> enumValue = "CommentStatusKind::acknowledged";
-        attribute :>> label = "Acknowledged";
-        attribute :>> enumColor = "#2563EB";
-    }
-
-    part enumCommentAddressed : EnumRendering {
-        @MemoIdentity { :>> providedId = "ENUM-CMT-003"; }
-        attribute :>> enumValue = "CommentStatusKind::addressed";
-        attribute :>> label = "Addressed";
-        attribute :>> enumColor = "#0F766E";
-    }
-
-    part enumCommentResolved : EnumRendering {
-        @MemoIdentity { :>> providedId = "ENUM-CMT-004"; }
-        attribute :>> enumValue = "CommentStatusKind::resolved";
-        attribute :>> label = "Resolved";
-        attribute :>> enumColor = "#0F766E";
-    }
-
-    part enumCommentRejected : EnumRendering {
-        @MemoIdentity { :>> providedId = "ENUM-CMT-005"; }
-        attribute :>> enumValue = "CommentStatusKind::rejected";
-        attribute :>> label = "Rejected";
-        attribute :>> enumColor = "#991B1B";
-    }
     part kindMemoUseCaseRendering : KindRendering { :>> kindName = "MemoUseCase"; :>> kindColor = "#0D54A8"; }
     // Requirements
     part kindMemoRequirementElementRendering : KindRendering { :>> kindName = "MemoRequirementElement"; :>> kindColor = "#E54D1F"; }

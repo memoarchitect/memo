@@ -5,7 +5,7 @@ package memo_viewpoints_requirements_views_requirements_traceability_view {
     private import memo_core_enumerations_core::*;
     private import memo_viewpoints_requirements_requirements_viewpoint::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
 
     view requirementsTraceabilityView : MemoRequirementsTraceView {
         expose memo_viewpoints_requirements_views_requirements_traceability_view::*;

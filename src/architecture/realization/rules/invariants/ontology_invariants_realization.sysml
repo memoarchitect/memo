@@ -2,7 +2,7 @@ package memo_rules_ontology_realization {
     private import ScalarValues::*;
     private import memo_core_consistency_rules::*;
     private import memo_core_enumerations_core::*;
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_artifacts_standards_traceability::EnforcesClause;
     private import memo_artifacts_standards_iec_62366_1::*;
     private import memo_artifacts_standards_iso_13485::*;
@@ -198,6 +198,21 @@ package memo_rules_ontology_realization {
         attribute severity = RuleSeverityKind::error;
         attribute rationaleText = "RunsOn specializes AADL Actual_Processor_Binding (SAE AS5506 §11.3): its target must be a RuntimeEnvironment or ProcessingNode.";
         attribute predicateExpression = "targetsOf(runsOn)->forAll(conformsTo(RuntimeEnvironment) or conformsTo(ProcessingNode))";
+        constraint { true }
+    }
+
+    // An end-to-end budget (EndToEndFlow) that is smaller than the sum of the
+    // budgets of the written hops on its data path, where every hop has one.
+    constraint def EndToEndBudgetMetByHopsRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-137"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "Model";
+        attribute evaluator = "dataflow";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "The hops on a data path take their budgets one after another. An end-to-end budget smaller than their sum cannot be met by meeting each.";
+        attribute predicateExpression = "dataFlowHolds";
         constraint { true }
     }
 }

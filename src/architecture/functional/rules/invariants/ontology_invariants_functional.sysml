@@ -2,7 +2,7 @@ package memo_rules_ontology_functional {
     private import ScalarValues::*;
     private import memo_core_consistency_rules::*;
     private import memo_core_enumerations_core::*;
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_artifacts_standards_traceability::EnforcesClause;
     private import memo_artifacts_standards_iec_62366_1::*;
     private import memo_artifacts_standards_iso_13485::*;
@@ -130,6 +130,73 @@ package memo_rules_ontology_functional {
         attribute severity = RuleSeverityKind::warning;
         attribute rationaleText = "A functional flow has functional scenarios, and the steps are theirs, as they are at the clinical and operational levels. A functional step owned by the flow itself is on no named path, so an alternate has nothing to differ from.";
         attribute predicateExpression = "not(upstream(composes)->exists(conformsTo(FunctionalFlow))) or upstream(composes)->exists(conformsTo(FunctionalScenario))";
+        constraint { true }
+    }
+
+    // The data flow (packages/tools/src/model/data-flow.ts): a function says what it
+    // operates on through its `in` and `out` item parameters, and an output feeds an
+    // input when its type, or a part of it at any depth, is the input's type or a form
+    // of it. Links are worked out from the types; a written flow says which output
+    // where several could. The rules below read that data flow, and so do CR-ONT-136 (implementation) and
+    // CR-ONT-137 (realization).
+    //
+    // An input that no output feeds.
+    constraint def DataInputFedRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-132"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "Model";
+        attribute evaluator = "dataflow";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "A function takes data in only if something gives it: an output of the same type, or of a type that contains it, or a flow into it. An input nothing feeds is a gap in the data flow, or data from outside the functions modelled.";
+        attribute predicateExpression = "dataFlowHolds";
+        constraint { true }
+    }
+
+    // An input that two or more outputs could feed by type, with no written flow
+    // saying which.
+    constraint def DataProducerUnambiguousRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-133"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "Model";
+        attribute evaluator = "dataflow";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "Where two outputs could each feed an input by type, the model does not say which one does. A flow into the input names it.";
+        attribute predicateExpression = "dataFlowHolds";
+        constraint { true }
+    }
+
+    // A link worked out from types between functions on different parts, where no
+    // interface or connection joins those parts. CR-ONT-130 asks the same of a
+    // written flow, which can be allocated to what carries it.
+    constraint def DataCrossPartCarriedRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-134"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "Model";
+        attribute evaluator = "dataflow";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "A data link worked out between functions on different parts crosses something between those parts. With no interface or connection between them, nothing carries it.";
+        attribute predicateExpression = "dataFlowHolds";
+        constraint { true }
+    }
+
+    // A functional flow orders functions; the data flow says what each needs. A step
+    // ordered before the step that gives it its data contradicts it.
+    constraint def StepOrderRespectsDataRule :> MemoConsistencyRule {
+        @MemoIdentity { :>> providedId = "CR-ONT-135"; }
+        attribute tailoring = RuleTailoringKind::assurance;
+        attribute domain = RuleDomainKind::modelling;
+        attribute obligation = RuleObligationKind::recommended;
+        attribute appliesTo = "Model";
+        attribute evaluator = "dataflow";
+        attribute severity = RuleSeverityKind::warning;
+        attribute rationaleText = "A step cannot run before the data it takes exists. A functional flow that orders a step before the step giving it its data contradicts the data flow.";
+        attribute predicateExpression = "dataFlowHolds";
         constraint { true }
     }
 }

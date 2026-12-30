@@ -1,7 +1,7 @@
 // Which workspace the far end of each relation of this package belongs to.
 // The table and its three directions are explained in memo_core_relationships_workspace_membership (core).
 package memo_core_relationships_workspace_membership_assurance {
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_enumerations_core::*;
     private import memo_core_relationships_workspace_membership::*;
 
@@ -20,4 +20,14 @@ package memo_core_relationships_workspace_membership_assurance {
     // Two devices used together are peers; neither places the other (a pump and its infusion set may be approved
     // for different systems).
     part membershipUsedWith : WorkspaceMembershipEntry { attribute :>> relation = "usedWith"; attribute :>> direction = WorkspaceMembershipKind::neither; }
+
+    // Neither: an interface revision belongs to the system of systems, and the systems that implement it are peers.
+    part membershipImplements : WorkspaceMembershipEntry { attribute :>> relation = "implements"; attribute :>> direction = WorkspaceMembershipKind::neither; }
+
+    // A project follows the releases it feeds, as a device follows what it covers: a project that feeds releases
+    // of two systems is shared, and one that feeds none is Unassigned (work that reached nothing).
+    part membershipFeeds : WorkspaceMembershipEntry { attribute :>> relation = "feeds"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
+
+    // Neither: a variant is placed by its variation point; the project that introduced it is not drawn into it.
+    part membershipIntroducedBy : WorkspaceMembershipEntry { attribute :>> relation = "introducedBy"; attribute :>> direction = WorkspaceMembershipKind::neither; }
 }

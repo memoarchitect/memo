@@ -1,22 +1,17 @@
-package memo_methodology_workflow {
+package memo_modeling_steps {
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
-    private import memo_core_enumerations::*;
+    private import memo_core_elements::*;
+    private import memo_core_enumerations_core::*;
     private import memo_core_relationships::*;   // MemoTypedDependency
     private import memo_viewpoints_stakeholders_concerns::MemoStakeholder;
-    private import memo_viewpoints_definitions::MemoViewpoint;
+    private import memo_viewpoints_definitions_diagrams::MemoViewpoint;
 
-    // Named for its axis: this is a step in a METHODOLOGY workflow (a lifecycle
-    // stage with entry/exit criteria), distinct from an OPERATIONAL workflow's
-    // steps, which are OperativeActions performed by users or the system. The
-    // two carry different attributes and must not share a short name — an
-    // overloaded name resolves by load order and silently validates a usage
-    // against the wrong type.
+    // A step of building the model ("Connect the components"), done by a modeling role. The steps of the work the
+    // system is used for are ScenarioSteps, in the operational layer.
     //
-    // A methodology's steps are the usages of this type in the package that
-    // declares it; a methodology that names a `baseMethodology` adds its steps to
-    // that one's, base first (a step is added, never replaced or dropped).
+    // Each layer and discipline declares its own steps, and a methodology uses them by importing their package
+    // publicly. A methodology that names a `baseMethodology` adds its steps to that one's.
     // Order is `first <step> then <step>;`, within a level. It is the RECOMMENDED
     // order and says which step feeds which; it never holds a step back. Teams work
     // each layer independently and link their work as the other side appears.
@@ -33,8 +28,8 @@ package memo_methodology_workflow {
     // A step is read by people as its `@MemoIdentity` label, a verb phrase ("Connect the components");
     // `objectiveDescription` says how it is done and `exitCriteria` when. Its row on the method map is
     // the `MethodLayer` that names its `stage`.
-    action def MethodologyWorkflowStep :> MemoAction {
-        @MemoIdentity { :>> label = "Methodology workflow step"; }
+    action def ModelingStep :> MemoAction {
+        @MemoIdentity { :>> label = "Modeling step"; }
         attribute stage : WorkflowStageKind;
         attribute objectiveDescription : String;
         attribute entryCriteria : String;
@@ -54,8 +49,8 @@ package memo_methodology_workflow {
 
     // A row of the method map: a layer of the architecture, or an assurance discipline. Its label is
     // what the map calls it ("Logical"), its doc the question it answers ("How the system will work").
-    // Rows are listed in the order the methodology declares them, each side apart. A row holds the steps
-    // whose `stage` it names, at whichever level is being worked, numbered in the methodology's order: a
+    // Rows are listed in the order the methodology imports them, each side apart. A row holds the steps
+    // whose `stage` it names, at whichever level is being worked, numbered in their order: a
     // step names its stage, never its row, so the grouping has one authority. The row's viewpoints are
     // the ones its views are made in, in the order they are offered.
     enum def MethodTaskKind {
@@ -102,6 +97,15 @@ package memo_methodology_workflow {
         // True when its work often exists already in another tool and is imported (CSV, ReqIF), per system;
         // a re-import flags the links to review.
         attribute importable : Boolean[0..1];
+    }
+
+    // What a later package adds to a row it does not own: work, kinds and viewpoints. Clinical adds the clinical
+    // procedures to the operational row. Its work is listed before the row's own.
+    part def MethodLayerExtension :> MemoPart {
+        ref extendedLayer : MethodLayer;
+        ref workTasks : MethodWorkTask[0..*];
+        attribute elementKinds : String[0..*];
+        ref layerViewpoints : MemoViewpoint[0..*];
     }
 
     metadata def DoneWhen :> MemoTypedDependency {

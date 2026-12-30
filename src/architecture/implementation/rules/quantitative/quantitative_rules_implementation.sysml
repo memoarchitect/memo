@@ -2,7 +2,7 @@ package memo_rules_quantitative_implementation {
     private import ScalarValues::*;
     private import memo_core_consistency_rules::*;
     private import memo_core_enumerations_core::*;
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
 
     constraint def SoftwareThreadExecutionWithinDeadlineRule :> MemoConsistencyRule {
         @MemoIdentity { :>> providedId = "QT-004"; }

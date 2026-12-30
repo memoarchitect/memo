@@ -7,15 +7,15 @@
 //
 // All definitions carry the `RiskAnalysis` prefix (extension namespace rule) and
 // all relations specialize `MemoRelationship`.
-package memo_assurance_safety_risk_extended {
+package memo_assurance_risk_extended {
     private import Metaobjects::SemanticMetadata;
     private import ScalarValues::*;
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_enumerations_core::*;
     private import memo_core_enumerations_risk::*;
     private import memo_core_relationships::*;
-    private import memo_assurance_safety_risk::*;
-    private import memo_assurance_safety_risk_postmarket_surveillance::*;
+    private import memo_assurance_risk::*;
+    private import memo_assurance_risk_postmarket_surveillance::*;
 
     enum def RiskAnalysisRelatednessKind {
         enum device;
@@ -86,12 +86,6 @@ package memo_assurance_safety_risk_extended {
         end adverseEvent : RiskAnalysisAdverseEvent :>> source;
         end productRisk : Risk :>> target;
     }
-    abstract connection riskAnalysisMapsAdverseEventLinks : RiskAnalysisMapsAdverseEvent[*];
-    metadata def <riskAnalysisMapsAdverseEvent> RiskAnalysisMapsAdverseEventMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = riskAnalysisMapsAdverseEventLinks meta SysML::Usage;
-    }
 
     // Links a clinical adverse event to the Harm entry in the shared risk library.
     connection def RiskAnalysisCorrespondsToHarm :> MemoRelationship {
@@ -99,12 +93,6 @@ package memo_assurance_safety_risk_extended {
         attribute :>> isTrace = true;
         end adverseEvent : RiskAnalysisAdverseEvent :>> source;
         end harm : Harm :>> target;
-    }
-    abstract connection riskAnalysisCorrespondsToHarmLinks : RiskAnalysisCorrespondsToHarm[*];
-    metadata def <riskAnalysisCorrespondsToHarm> RiskAnalysisCorrespondsToHarmMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = riskAnalysisCorrespondsToHarmLinks meta SysML::Usage;
     }
 
     // Records a new risk introduced by a risk control measure (ISO 14971 §7.5).
@@ -114,11 +102,5 @@ package memo_assurance_safety_risk_extended {
         attribute assessmentRationale : String[0..1];
         end control : RiskControlMeasure :>> source;
         end introducedRisk : Risk :>> target;
-    }
-    abstract connection riskAnalysisIntroducesRiskLinks : RiskAnalysisIntroducesRisk[*];
-    metadata def <riskAnalysisIntroducesRisk> RiskAnalysisIntroducesRiskMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = riskAnalysisIntroducesRiskLinks meta SysML::Usage;
     }
 }

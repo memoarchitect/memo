@@ -6,7 +6,7 @@ package memo_rules_crosslayer_requirements {
     private import memo_core_consistency_rules::*;
     private import memo_core_enumerations_core::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_artifacts_standards_traceability::EnforcesClause;
     private import memo_artifacts_standards_iec_62304::*;
     private import memo_artifacts_standards_iso_14971::*;

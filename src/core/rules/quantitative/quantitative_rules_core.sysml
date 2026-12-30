@@ -6,7 +6,7 @@ package memo_rules_quantitative_core {
     private import memo_core_consistency_rules::*;
     private import memo_core_enumerations_core::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
 
     // The `require`, `assume` and `assert constraint`s a model declares are claims about its own values. A
     // function evaluates them (`validator/model-constraints.ts`): names resolve from the owning element, its

@@ -12,7 +12,7 @@ package memo_artifacts_standards_iso_iec_ieee_42010 {
     private import memo_core_relationships::*;
     private import memo_artifacts_standards_traceability::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
 
     part isoIecIeee42010 : RegulatoryStandard {
         @MemoIdentity { :>> providedId = "STD-ISO-IEC-IEEE-42010"; }

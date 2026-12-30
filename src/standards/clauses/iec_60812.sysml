@@ -14,7 +14,7 @@ package memo_artifacts_standards_iec_60812 {
     private import memo_core_relationships::*;
     private import memo_artifacts_standards_traceability::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
 
     part iec60812 : RegulatoryStandard {
         @MemoIdentity { :>> providedId = "STD-IEC-60812"; }

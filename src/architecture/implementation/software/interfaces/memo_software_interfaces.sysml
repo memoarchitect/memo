@@ -9,7 +9,7 @@ package memo_architecture_implementation_software_interfaces {
     private import memo_core_stdlib_quantities::*;
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_enumerations_core::*;
     private import memo_core_enumerations_functional::*;
     private import memo_core_enumerations_implementation::*;
@@ -17,7 +17,7 @@ package memo_architecture_implementation_software_interfaces {
     // Software interaction contracts. Concrete technologies add their
     // protocol roles and message flows; ports remain the endpoints that
     // components actually own.
-    abstract interface def SoftwareInterface specializes Interface {
+    abstract interface def SoftwareInterface specializes MemoInterface {
         @MemoIdentity { :>> label = "Software interface"; }
         attribute :>> direction default DirectionKind::inputOutput;
         attribute apiStyle : String;

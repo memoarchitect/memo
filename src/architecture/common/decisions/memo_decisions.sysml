@@ -2,7 +2,7 @@ package memo_architecture_decisions {
     private import Metaobjects::SemanticMetadata;
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_enumerations_architecture::*;
     private import memo_core_relationships::*;
     private import memo_artifacts_core::*;
@@ -31,12 +31,6 @@ package memo_architecture_decisions {
         end decision : DesignDecision :>> source;
         end adr : ADRArtifact :>> target;
     }
-    abstract connection decisionRecordedInADRLinks : DecisionRecordedInADR[*];
-    metadata def <decisionRecordedInADR> DecisionRecordedInADRMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = decisionRecordedInADRLinks meta SysML::Usage;
-    }
 
     // ── Relations owned by this package ─────────────────────────────
     // Moved out of memo_core_relationships: their ends are typed against
@@ -45,11 +39,5 @@ package memo_architecture_decisions {
         @MemoIdentity { :>> label = "Decides"; }
         end decision : DesignDecision :>> source;
         end affectedElement : MemoPart :>> target;
-    }
-    abstract connection decidesLinks : Decides[*];
-    metadata def <decides> DecidesMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = decidesLinks meta SysML::Usage;
     }
 }

@@ -15,7 +15,7 @@ package memo_artifacts_standards_cfr_21_820 {
     private import memo_core_relationships::*;
     private import memo_artifacts_standards_traceability::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
 
     part cfr21Part820 : RegulatoryStandard {
         @MemoIdentity { :>> providedId = "STD-21-CFR-820"; }

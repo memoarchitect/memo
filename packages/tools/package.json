@@ -85,7 +85,6 @@
     "@memoarchitect/extension-anatomy-respiratory": "workspace:^",
     "@memoarchitect/extension-anatomy-urinary": "workspace:^",
     "@memoarchitect/extension-clinical": "workspace:^",
-    "@memoarchitect/extension-risk-analysis": "workspace:^",
     "@memoarchitect/methodology-default": "workspace:^",
     "@memoarchitect/ontology": "workspace:^",
     "chalk": "^5.3.0",

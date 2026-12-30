@@ -12,7 +12,7 @@ package memo_architecture_operational_context_use_context {
     private import Metaobjects::SemanticMetadata;
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_enumerations_operational::*;
     private import memo_core_relationships::*;
     private import memo_architecture_operational_context_actors::*;
@@ -61,12 +61,6 @@ package memo_architecture_operational_context_use_context {
         // Untyped: the system of interest may be a part or an operational activity.
         end systemOfInterest :>> target;
     }
-    abstract connection interactsInContextLinks : InteractsInContext[*];
-    metadata def <interactsInContext> InteractsInContextMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = interactsInContextLinks meta SysML::Usage;
-    }
 
     // An interaction between participants, or a physical connection, is native
     // `connect`: write `connection connect <a> to <b>;`, the ordinary untyped
@@ -76,21 +70,10 @@ package memo_architecture_operational_context_use_context {
         end useContext : UseContext :>> source;
         end subjectElement : MemoPart :>> target;
     }
-    abstract connection appliesInContextLinks : AppliesInContext[*];
-    metadata def <appliesInContext> AppliesInContextMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = appliesInContextLinks meta SysML::Usage;
-    }
+
     connection def SituatedIn :> MemoRelationship {
         @MemoIdentity { :>> label = "Situated in"; }
         end useContext : UseContext :>> source;
         end environment : UseEnvironment :>> target;
-    }
-    abstract connection situatedInLinks : SituatedIn[*];
-    metadata def <situatedIn> SituatedInMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = situatedInLinks meta SysML::Usage;
     }
 }

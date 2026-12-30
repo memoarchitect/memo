@@ -7,7 +7,7 @@
 package memo_viewpoints_definitions_diagrams {
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_enumerations_core::*;
     private import memo_core_enumerations_diagrams::*;
     private import memo_core_dimensions::*;
@@ -34,8 +34,6 @@ package memo_viewpoints_definitions_diagrams {
         @MemoIdentity { :>> label = "Viewpoint"; }
         attribute status : ElementStatusKind;
         attribute lifecycleState : LifecycleStateKind;
-        attribute realizationStage : RealizationStageKind[0..1];
-        attribute crossCuttingConcerns : CrossCuttingConcernKind[0..*];
         attribute applicableStandards : ExternalReference[0..*];
         attribute codes : TerminologyCode[0..*];
         attribute purpose : String;
@@ -77,14 +75,6 @@ package memo_viewpoints_definitions_diagrams {
         attribute defaultViewKind : DiagramViewKind[0..1];
     }
 
-    part def ViewRule specializes MemoPart {
-        @MemoIdentity { :>> label = "View rule"; }
-        attribute elementTypeName : String;
-        attribute relationTypeName : String;
-        attribute strength : RuleStrengthKind;
-        attribute rationaleText : String;
-    }
-
     part def ViewSelectionQuery specializes MemoPart {
         @MemoIdentity { :>> label = "View selection query"; }
         attribute includeElementKinds : String[*];
@@ -119,7 +109,7 @@ package memo_viewpoints_definitions_diagrams {
 
     part def MemoLegend specializes MemoPart {
         @MemoIdentity { :>> label = "Legend"; }
-        /** The attribute whose value each entry names — e.g. "realizationStage". */
+        /** The attribute whose value each entry names — e.g. "lifecycleState". */
         attribute attributeName : String;
         /**
          * An `enum def` whose values each entry names, as an alternative to
@@ -148,8 +138,6 @@ package memo_viewpoints_definitions_diagrams {
         // re-declaring an identification core.
         attribute status : ElementStatusKind;
         attribute lifecycleState : LifecycleStateKind;
-        attribute realizationStage : RealizationStageKind[0..1];
-        attribute crossCuttingConcerns : CrossCuttingConcernKind[0..*];
         attribute concerns : ConcernKind[0..*];
         attribute applicableStandards : ExternalReference[0..*];
         attribute codes : TerminologyCode[0..*];
@@ -246,7 +234,7 @@ package memo_viewpoints_definitions_diagrams {
         attribute :>> diagramKind = MemoDiagramKind::internalBlock;
         attribute :>> viewKind = DiagramViewKind::interconnection;
         attribute :>> presentationKind = PresentationKind::internalDiagram;
-        attribute :>> permittedRelationshipKinds default = ("Composes", "Interface", "LogicalConnector", "flow", "connect", "connection", "bind", "binding", "IndependentOf");
+        attribute :>> permittedRelationshipKinds default = ("Composes", "MemoInterface", "LogicalConnector", "flow", "connect", "connection", "bind", "binding", "IndependentOf");
         /**
          * The part whose inside the diagram details. Every internal block
          * diagram has exactly one: `ref :>> subjectElement = pump;`. The inner
@@ -281,7 +269,7 @@ package memo_viewpoints_definitions_diagrams {
         attribute :>> diagramKind = MemoDiagramKind::internalBlock;
         attribute :>> viewKind = DiagramViewKind::interconnection;
         attribute :>> presentationKind = PresentationKind::internalDiagram;
-        attribute :>> permittedRelationshipKinds default = ("Composes", "Interface", "LogicalConnector", "flow", "connect", "connection", "bind", "binding", "IndependentOf", "GroupedIn");
+        attribute :>> permittedRelationshipKinds default = ("Composes", "MemoInterface", "LogicalConnector", "flow", "connect", "connection", "bind", "binding", "IndependentOf", "GroupedIn");
     }
 
     view def MemoActionFlowView :> MemoActivityView {
@@ -328,16 +316,5 @@ package memo_viewpoints_definitions_diagrams {
     view def MemoDocumentView :> MemoDocumentBackedView {
         @MemoIdentity { :>> label = "Document view"; }
         attribute viewKind : DocumentViewKind;
-    }
-
-    part def ViewInclusionRule specializes MemoPart {
-        @MemoIdentity { :>> label = "View inclusion rule"; }
-        attribute includeElementKinds : String[*];
-        attribute includeElementIds : String[*];
-        attribute includeRelationshipKinds : String[*];
-        attribute includeLayers : String[*];
-        attribute includeConcerns : ConcernKind[*];
-        attribute selectionExpression : String;
-        attribute rationaleText : String;
     }
 }

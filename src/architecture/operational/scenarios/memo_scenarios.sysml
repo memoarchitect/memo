@@ -15,7 +15,7 @@ package memo_architecture_operational_scenarios {
     private import Metaobjects::SemanticMetadata;
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_relationships::*;
     private import memo_architecture_operational_context_actors::*;
     private import memo_architecture_operational_context_use_context::*;
@@ -65,28 +65,9 @@ package memo_architecture_operational_scenarios {
         // How likely this path is, among the workflow's scenarios, for the variant it belongs to
         // (a robot and a laparoscopic tower do not convert to open at the same rate); level 2 only.
         attribute likelihood : ProbabilityValue[0..1];
-        // Deprecated in 1.3, removed in 2.0: a scenario says what every scenario has, and a discipline's own type
-        // says the rest. A `Requirement` states the first three, an `AttackPath` the next three, a `TestScenario`
-        // the two after them, and a `HazardRelatedUseScenario` the last.
-        attribute actorDescription : String;
-        attribute assumptionSummary : String;
-        attribute guaranteeSummary : String;
-        attribute securityObjective : String;
-        ref abuseCase : OperativeScenario[0..1];
-        // A `ThreatCategoryKind`. The type is in cybersecurity, so it is not named here.
-        attribute defaultCategory [0..1];
-        attribute verificationEnvironment : String;
-        attribute stimulusSummary : String;
-        attribute selectionRationale : String;
     }
 
     // A workflow is composed of one or more scenarios (nominal + alternate
     // paths). An actual execution is a native SysML *usage* of the scenario,
     // not a separate def + relation.
-
-    // The clinical procedure as one ordered path of clinical steps, whatever system is used. It names no
-    // product, so it carries no likelihood.
-    action def ClinicalScenario specializes Scenario {
-        @MemoIdentity { :>> label = "Clinical scenario"; }
-    }
 }

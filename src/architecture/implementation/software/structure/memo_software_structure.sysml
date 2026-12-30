@@ -8,7 +8,7 @@ package memo_architecture_implementation_software_structure {
     private import Metaobjects::SemanticMetadata;
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_enumerations_standards::*;
     private import memo_core_enumerations_implementation::*;
     private import memo_core_relationships::*;
@@ -29,7 +29,7 @@ package memo_architecture_implementation_software_structure {
     // Structural software decomposition is part-native. The standard's
     // "software item" is this part, not an `item def`: exchanged or stored
     // values are DataItem, below.
-    abstract part def SoftwareElement specializes MemoPart {
+    abstract part def SoftwareElement specializes MemoProductItem {
         @MemoIdentity { :>> label = "Software element"; }
         attribute safetyClass : SafetyClassKind;
         attribute complexity : ComplexityKind;
@@ -94,7 +94,7 @@ package memo_architecture_implementation_software_structure {
         attribute schemaReference : String;
         attribute persistenceScope : String;
     }
-    part def ConfigurationArtifact specializes MemoPart {
+    part def ConfigurationArtifact specializes MemoProductItem {
         @MemoIdentity { :>> label = "Configuration artifact"; }
         attribute configurationScope : String;
         attribute version : String;
@@ -242,7 +242,7 @@ package memo_architecture_implementation_software_structure {
     // names one software element and says what is known about it as shipped.
     // Vulnerabilities, anomalies and risks are separate objects that point at
     // the entry; they are not attributes of the document.
-    part def SBOMEntry specializes MemoPart {
+    part def SBOMEntry specializes MemoProductItem {
         @MemoIdentity { :>> label = "SBOM entry"; }
         attribute componentName : String;
         attribute version : String;
@@ -275,11 +275,5 @@ package memo_architecture_implementation_software_structure {
         @MemoIdentity { :>> label = "Depends on SOUP"; }
         end component : MemoPart :>> source;
         end soupItem : SoftwareElement :>> target;
-    }
-    abstract connection dependsOnSoupLinks : DependsOnSoup[*];
-    metadata def <dependsOnSoup> DependsOnSoupMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = dependsOnSoupLinks meta SysML::Usage;
     }
 }

@@ -8,7 +8,7 @@ package memo_architecture_implementation_hardware_interfaces {
     private import memo_core_stdlib_quantities::*;
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_enumerations_core::*;
     private import memo_core_enumerations_implementation::*;
 
@@ -25,7 +25,7 @@ package memo_architecture_implementation_hardware_interfaces {
     //
     // `portKind` is declared here AND on SoftwarePort rather than on a shared
     // base. `MemoPort` is the identification core and nothing else — the block
-    // comment in memo_core_common makes that a stated invariant across all
+    // comment in memo_core_elements makes that a stated invariant across all
     // bases — and pushing `portKind` down onto LogicalPort would give it a
     // second classifier beside `contentKind`. An intermediate `abstract port def`
     // holding one attribute is a class standing in for an attribute. One
@@ -315,9 +315,9 @@ package memo_architecture_implementation_hardware_interfaces {
     // ─── Connecting hardware ─────────────────────────────────────────────
     //
     // Hardware is parts with ports. A port on one part is joined to a port on
-    // another by a PhysicalInterface, and what crosses it is a PhysicalFlow.
+    // another by a PhysicalInterface, and what crosses it is a PhysicalTransfer.
     // They are the hardware-layer counterparts of LogicalInterface and
-    // LogicalExchange, and of SoftwareInterface: the same shape, but each
+    // LogicalTransfer, and of SoftwareInterface: the same shape, but each
     // states only what its layer can, so a hardware interface is never
     // described in terms of a software API or a logical content kind.
     //
@@ -340,13 +340,13 @@ package memo_architecture_implementation_hardware_interfaces {
     //         attribute :>> signalingKind = SignalingKind::pulse;
     //         attribute :>> nominalVoltageV = 3.3 [V];
     //     }
-    //     flow flMotorDrive : PhysicalFlow
+    //     flow flMotorDrive : PhysicalTransfer
     //         from pump.pMotorDrive.drive to driver.pMotorIn.drive {
     //         attribute :>> quantity = "step pulses";
     //     }
     //     allocation cbMotorDrive : ConnectionBinding
     //         allocate cnMotorDrive to motorHarness;
-    interface def PhysicalInterface specializes Interface {
+    interface def PhysicalInterface specializes MemoInterface {
         @MemoIdentity { :>> label = "Physical interface"; }
         // analog, digital, discrete, pulse or power transfer. Fill in the
         // descriptors that kind needs: a bit rate and protocol for digital,
@@ -365,14 +365,9 @@ package memo_architecture_implementation_hardware_interfaces {
 
     // What crosses a physical interface, as a quantity: a voltage, a
     // current, a pressure, a force, a flow of fluid.
-    abstract flow def PhysicalFlow {
-        @MemoIdentity { :>> label = "Physical flow"; }
-        attribute nominalValue : Quantities::ScalarQuantityValue[0..1];
-    }
-
-    // The concrete flow a model types its physical flows by; a concrete `flow def` declares its two ends.
-    flow def PhysicalTransfer specializes PhysicalFlow {
+    flow def PhysicalTransfer {
         @MemoIdentity { :>> label = "Physical transfer"; }
+        attribute nominalValue : Quantities::ScalarQuantityValue[0..1];
         end source;
         end target;
     }

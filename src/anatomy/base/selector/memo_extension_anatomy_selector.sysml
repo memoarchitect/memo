@@ -3,7 +3,7 @@
 // stays declared for the projects that still hold one: they keep resolving.
 package memo_extension_anatomy_selector {
     private import ScalarValues::*;
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
 
     // Seed classes by FMA id (`fma7148` is the stomach), and how many levels of
     // their parts to include. Every class a selected class names, and every

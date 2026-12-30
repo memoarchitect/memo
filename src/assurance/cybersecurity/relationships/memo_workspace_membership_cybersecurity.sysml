@@ -1,7 +1,7 @@
 // Which workspace the far end of each relation of this package belongs to.
 // The table and its three directions are explained in memo_core_relationships_workspace_membership (core).
 package memo_core_relationships_workspace_membership_cybersecurity {
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_enumerations_core::*;
     private import memo_core_relationships_workspace_membership::*;
 
@@ -43,4 +43,10 @@ package memo_core_relationships_workspace_membership_cybersecurity {
     part membershipConditionsCyberElement : WorkspaceMembershipEntry { attribute :>> relation = "conditionsCyberElement"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
     // A postmarket process follows the SBOM entry it monitors.
     part membershipMonitorsSBOMEntry : WorkspaceMembershipEntry { attribute :>> relation = "monitorsSBOMEntry"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
+
+    // A threat or risk follows the requirement derived from it.
+    part membershipDerivesCyberRequirement : WorkspaceMembershipEntry { attribute :>> relation = "derivesCyberRequirement"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
+
+    // Neither: a crossing joins a boundary and an item that are each placed on their own.
+    part membershipCrossesTrustBoundary : WorkspaceMembershipEntry { attribute :>> relation = "crossesTrustBoundary"; attribute :>> direction = WorkspaceMembershipKind::neither; }
 }

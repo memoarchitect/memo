@@ -5,7 +5,7 @@ package memo_viewpoints_physical_views_physical_bom_view {
     private import memo_core_enumerations_core::*;
     private import memo_viewpoints_physical_physical_viewpoint::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
 
     view physicalBOMView : MemoGridView {
         expose memo_viewpoints_physical_views_physical_bom_view::*;

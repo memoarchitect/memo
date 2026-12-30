@@ -2,7 +2,7 @@
 // physical roots in memo_architecture_implementation_hardware_common.
 package memo_architecture_implementation_hardware_mechanical {
     private import ScalarValues::*;
-    private import memo_core_common::MemoIdentity;
+    private import memo_core_elements::MemoIdentity;
     private import memo_architecture_implementation_hardware_common::*;
 
     part def MechanicalPart specializes PhysicalComponent {

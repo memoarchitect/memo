@@ -55,6 +55,7 @@ package memo_rules_ontology {
     public import memo_rules_ontology_requirements::*;
     public import memo_rules_ontology_risk::*;
     public import memo_rules_ontology_human_factors::*;
+    public import memo_rules_ontology_cybersecurity::*;
     public import memo_rules_ontology_assurance::*;
     public import memo_rules_ontology_clinical::*;
 }

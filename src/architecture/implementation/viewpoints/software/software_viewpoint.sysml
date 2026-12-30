@@ -5,7 +5,7 @@ package memo_viewpoints_software_software_viewpoint {
     private import memo_core_enumerations_core::*;
     private import memo_viewpoints_stakeholders_concerns::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
 
     viewpoint softwareViewpoint : MemoViewpoint {
         @MemoIdentity { :>> providedId = "VP-SW"; :>> label = "Software views"; }

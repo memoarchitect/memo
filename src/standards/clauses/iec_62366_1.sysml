@@ -10,7 +10,7 @@ package memo_artifacts_standards_iec_62366_1 {
     private import memo_core_relationships::*;
     private import memo_artifacts_standards_traceability::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
 
     part iec62366_1 : RegulatoryStandard {
         @MemoIdentity { :>> providedId = "STD-IEC-62366-1"; }

@@ -87,32 +87,13 @@ package memo_core_enumerations_core {
         enum browser;
         enum geometry;
     }
-    enum def RuleStrengthKind {
-        enum optional;
-        enum recommended;
-        enum required;
-        enum forbidden;
-    }
-    enum def RulePredicateKind {
-        enum requireRelationship;
-        enum conditionalRequireRelationship;
-        enum requireAttribute;
-        enum uniqueAttribute;
-        enum cardinalityCheck;
-        enum coverageCheck;
-    }
+
     enum def RuleSeverityKind {
         enum error;
         enum warning;
         enum info;
     }
-    enum def RuleCategoryKind {
-        enum closure;
-        enum coverage;
-        enum lifecycle;
-        enum crossLayer;
-        enum quantitative;
-    }
+
     // How far a methodology may tailor a rule. `invariant` rules hold the
     // ontology's own consistency and may only change in an ontology release;
     // `assurance` and `methodology` rules may be disabled or replaced through

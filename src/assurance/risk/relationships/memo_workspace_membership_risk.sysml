@@ -1,7 +1,7 @@
 // Which workspace the far end of each relation of this package belongs to.
 // The table and its three directions are explained in memo_core_relationships_workspace_membership (core).
 package memo_core_relationships_workspace_membership_risk {
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_enumerations_core::*;
     private import memo_core_relationships_workspace_membership::*;
 
@@ -47,4 +47,7 @@ package memo_core_relationships_workspace_membership_risk {
     part membershipRiskAnalysisCorrespondsToHarm : WorkspaceMembershipEntry { attribute :>> relation = "riskAnalysisCorrespondsToHarm"; attribute :>> direction = WorkspaceMembershipKind::neither; }
     part membershipRiskAnalysisIntroducesRisk : WorkspaceMembershipEntry { attribute :>> relation = "riskAnalysisIntroducesRisk"; attribute :>> direction = WorkspaceMembershipKind::neither; }
     part membershipRiskAnalysisMapsAdverseEvent : WorkspaceMembershipEntry { attribute :>> relation = "riskAnalysisMapsAdverseEvent"; attribute :>> direction = WorkspaceMembershipKind::neither; }
+
+    // A risk control follows the element that implements it.
+    part membershipControlImplementedBy : WorkspaceMembershipEntry { attribute :>> relation = "controlImplementedBy"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
 }

@@ -1,20 +1,14 @@
-package memo_methodology_core {
+package memo_methodology_definitions {
     private import Metaobjects::SemanticMetadata;
     private import ScalarValues::*;
     private import memo_core_relationships::*;   // MemoRelationship
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_enumerations::*;
     private import memo_core_consistency_rules::*;
     private import memo_artifacts_standards_traceability::RegulatoryStandard;
     private import memo_viewpoints_definitions::MemoViewpoint;
     private import memo_viewpoints_stakeholders_concerns::MemoStakeholder;
-
-    part def MethodologyLibrary :> MemoPart {
-        @MemoIdentity { :>> label = "Methodology library"; }
-        attribute version : String;
-        attribute domain : String;
-    }
 
     // A rule's disposition under one methodology or model binding.
     //
@@ -30,7 +24,7 @@ package memo_methodology_core {
     // as above; every rule that enforces a clause of a standard
     // (`targetStandard`, written `ref :>> targetStandard = <standard>;`); or every
     // rule whose subject kind sits in a layer (`targetCategory`, a layer
-    // namespace by name, `"memo_assurance_safety_risk"`: a value cannot
+    // namespace by name, `"memo_assurance_risk"`: a value cannot
     // reference a package, so this one stays a string). A selection of several rules is
     // still one decision with one rationale and one approval, so the tailoring
     // record reports it once, with the rules it reached; a rule added later that
@@ -71,7 +65,7 @@ package memo_methodology_core {
         // what the package declaring the methodology PUBLICLY imports:
         //
         //     public import memo_architecture_logical::*;   // a layer
-        //     public import memo_assurance_safety_risk::*;  // one package
+        //     public import memo_assurance_risk::*;  // one package
         //     public import memo_extension_clinical::*;     // an extension
         //
         // A public import is how SysML says a package passes another's members
@@ -109,16 +103,6 @@ package memo_methodology_core {
         ref shownViewpoint : MemoViewpoint[0..*];
     }
 
-    // Derived, never authored. The resolver projects this from a binding and
-    // its methodology chain. If it is serialized for review it is generated
-    // output that records its input hashes; it does not compete with the
-    // authored methodology and binding, and ontology source declares no
-    // instances of it.
-    part def ResolvedMethodology :> MemoPart {
-        @MemoIdentity { :>> label = "Resolved methodology"; }
-        attribute version : String;
-    }
-
     // What a model is bound to: its name, the methodology it is governed by,
     // and the rule policies it adds. "Model" is what Architect opens, one
     // repository and one compile; "project" means a change set in an iteration.
@@ -136,26 +120,6 @@ package memo_methodology_core {
         // The approvals this model targets are `RegulatedDevice` parts (one jurisdiction each), not a setting here:
         // `memo standards check`, the standards checklist and the Architect gap badges read their jurisdictions.
         part rulePolicy : RulePolicy[0..*];
-    }
-
-    part def DhfDocumentBinding :> MemoPart {
-        @MemoIdentity { :>> label = "Dhf document binding"; }
-        attribute documentTitle : String;
-        attribute groupLabel : String;
-        attribute templateId : String;
-        attribute viewKind : String;
-        attribute regulatoryReference : String;
-        attribute lifecycleStage : WorkflowStageKind;
-        attribute required : Boolean;
-    }
-
-    part def Archetype :> MemoPart {
-        @MemoIdentity { :>> label = "Archetype"; }
-        attribute label : String;
-        attribute category : String;
-        attribute includedLayer : String;
-        attribute includedStandard : String;
-        attribute templateDir : String;
     }
 
     // ── Relations owned by this package ─────────────────────────────

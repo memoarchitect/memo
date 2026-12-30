@@ -5,7 +5,7 @@ package memo_viewpoints_risk_risk_viewpoint {
     private import memo_core_enumerations_core::*;
     private import memo_viewpoints_stakeholders_concerns::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
 
     viewpoint riskViewpoint : MemoViewpoint {
         @MemoIdentity { :>> providedId = "VP-RISK"; :>> label = "Risk views"; }

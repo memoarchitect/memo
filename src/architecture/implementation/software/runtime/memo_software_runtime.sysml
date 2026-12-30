@@ -11,7 +11,7 @@ package memo_architecture_implementation_software_runtime {
     private import Metaobjects::SemanticMetadata;
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_enumerations_core::*;
     private import memo_core_relationships::*;
     private import memo_architecture_logical_structure::FaultContainmentRegion;

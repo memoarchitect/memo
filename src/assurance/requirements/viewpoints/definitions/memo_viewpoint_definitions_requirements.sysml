@@ -1,6 +1,6 @@
 package memo_viewpoints_definitions_requirements {
     private import ScalarValues::*;
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_dimensions::*;
     private import memo_core_terminology::*;
     private import memo_core_relationships::*;

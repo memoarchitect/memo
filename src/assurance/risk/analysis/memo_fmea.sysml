@@ -1,12 +1,12 @@
-package memo_assurance_safety_risk_analysis {
+package memo_assurance_risk_analysis {
     private import Metaobjects::SemanticMetadata;
     private import ScalarValues::*;
     private import memo_core_relationships::*;   // MemoRelationship
 
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_enumerations_core::*;
     private import memo_core_enumerations_risk::*;
-    private import memo_assurance_safety_risk::*;   // RiskItem
+    private import memo_assurance_risk::*;   // RiskItem
 
     part def FMEAWorksheet specializes AnalysisArtifact {
         @MemoIdentity { :>> label = "FMEA worksheet"; }
@@ -170,77 +170,41 @@ package memo_assurance_safety_risk_analysis {
         end cause :>> source;
         end effect :>> target;
     }
-    abstract connection causesLinks : Causes[*];
-    metadata def <causes> CausesMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = causesLinks meta SysML::Usage;
-    }
+
     connection def DetectedBy :> MemoRelationship {
         @MemoIdentity { :>> label = "Detected by"; }
         end failureMode : FailureMode :>> source;
         end detectionMethod : DetectionMethod :>> target;
     }
-    abstract connection detectedByLinks : DetectedBy[*];
-    metadata def <detectedBy> DetectedByMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = detectedByLinks meta SysML::Usage;
-    }
+
     connection def InputToGate :> MemoRelationship {
         @MemoIdentity { :>> label = "Input to gate"; }
         end input : FaultTreeNode :>> source;
         end gate : FaultTreeNode :>> target;
     }
-    abstract connection inputToGateLinks : InputToGate[*];
-    metadata def <inputToGate> InputToGateMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = inputToGateLinks meta SysML::Usage;
-    }
+
     connection def ProducesEvent :> MemoRelationship {
         @MemoIdentity { :>> label = "Produces event"; }
         end gate : FaultTreeNode :>> source;
         end eventElement : FaultTreeNode :>> target;
     }
-    abstract connection producesEventLinks : ProducesEvent[*];
-    metadata def <producesEvent> ProducesEventMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = producesEventLinks meta SysML::Usage;
-    }
+
     connection def ContainsEvent :> MemoRelationship {
         @MemoIdentity { :>> label = "Contains event"; }
         end cutSet : MinimalCutSet :>> source;
         end eventElement : FaultTreeNode :>> target;
     }
-    abstract connection containsEventLinks : ContainsEvent[*];
-    metadata def <containsEvent> ContainsEventMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = containsEventLinks meta SysML::Usage;
-    }
+
     connection def IdentifiesHazard :> MemoRelationship {
         @MemoIdentity { :>> label = "Identifies hazard"; }
         end deviation : HAZOPDeviation :>> source;
         end hazard : Hazard :>> target;
     }
-    abstract connection identifiesHazardLinks : IdentifiesHazard[*];
-    metadata def <identifiesHazard> IdentifiesHazardMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = identifiesHazardLinks meta SysML::Usage;
-    }
+
     connection def HasFailureMode :> MemoRelationship {
         @MemoIdentity { :>> label = "Has failure mode"; }
         attribute :>> isTrace = true;
         end element : MemoPart :>> source;
         end failureMode : FailureMode :>> target;
-    }
-    abstract connection hasFailureModeLinks : HasFailureMode[*];
-    metadata def <hasFailureMode> HasFailureModeMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = hasFailureModeLinks meta SysML::Usage;
     }
 }
