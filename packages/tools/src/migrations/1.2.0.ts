@@ -13,7 +13,8 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import type { LibraryRoot } from '../model/native-project.js';
-import { codeOf, findSysmlFiles } from '../model/sysml-files.js';
+import { codeOf } from '../model/sysml-code.js';
+import { findSysmlFiles } from '../model/sysml-files.js';
 import { type Migration, type MigrationProject } from './migration.js';
 
 const METHODOLOGY = '@memoarchitect/methodology-default';

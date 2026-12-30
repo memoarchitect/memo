@@ -712,6 +712,7 @@
       "usableKinds",
       "usageKeyword",
       "usageNameFor",
+      "useBundledPackages",
       "userLeaf",
       "userSetting",
       "userSettingReports",
