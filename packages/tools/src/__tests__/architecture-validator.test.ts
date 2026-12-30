@@ -181,12 +181,11 @@ describe('an exchange agrees with the ports it joins', () => {
         expect(check('flow', port('a', 'out'), port('b', 'out')).map(v => v.ruleId)).toEqual(['AR-EXCH-002']);
     });
 
-    it('reads a conjugated port from the other side', () => {
-        // `~` turns an `in` port into one that sends: out -> ~in is legal, and ~in -> ~in is not.
-        expect(check('interface', port('a', 'out'), port('b', 'out', true))).toEqual([]);
-        expect(check('interface', port('a', 'in', true), port('b', 'in'))).toEqual([]);
-        expect(check('bind', port('a', 'in', true), port('b', 'out'))).toEqual([]);
-        expect(check('bind', port('a', 'in', true), port('b', 'in')).map(v => v.ruleId)).toEqual(['AR-EXCH-001']);
+    it('takes the direction written on a conjugated port as it is', () => {
+        // `~` reverses the items inside the port's type: `in port x : ~LogicalPort` still receives.
+        expect(check('interface', port('a', 'out'), port('b', 'in', true))).toEqual([]);
+        expect(check('bind', port('a', 'in', true), port('b', 'in'))).toEqual([]);
+        expect(check('interface', port('a', 'out'), port('b', 'out', true)).map(v => v.ruleId)).toEqual(['AR-EXCH-002']);
     });
 
     it('does not judge a port that states no direction, or an end that is not a port', () => {
@@ -202,13 +201,13 @@ describe('an exchange agrees with the ports it joins', () => {
 });
 
 describe.runIf(compilerConfigured && examplesPresent)('AR-EXCH-001 and AR-EXCH-002 on a compiled model', () => {
-    // Port direction as the compiler states it, conjugation included: a contradiction written in source is found.
+    // Port direction as the compiler states it, also on a conjugated port: a contradiction written in source is found.
     const SEEDED = `package seeded_directions {
     private import memo_architecture_implementation_software_interfaces::*;
     private import memo_architecture_logical_structure::*;
     part station : LogicalComponent {
         part sender : LogicalComponent { out port tx : SoftwarePort; }
-        part receiver : LogicalComponent { in port rx : SoftwarePort; out port ry : SoftwarePort; }
+        part receiver : LogicalComponent { in port rx : ~SoftwarePort; out port ry : SoftwarePort; }
         // tx sends and rx receives: legal. rx sends: not.
         interface okExchange connect sender.tx to receiver.rx;
         interface wrongWay connect receiver.rx to sender.tx;

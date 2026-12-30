@@ -137,19 +137,16 @@ export function validateArchitecture(
 
 // ─── AR-EXCH-001 and AR-EXCH-002: an exchange agrees with the ports it joins ──
 //
-// Direction is written on the ports (`in`, `out`, `inout`; `~` conjugates), and nowhere on the exchange. These
+// Direction is written on the ports (`in`, `out`, `inout`), and nowhere on the exchange. These
 // two checks hold the exchange to that: a binding's ends have the same direction, and an interface or flow
 // between ports leaves one that sends and enters one that receives. Only ends that are ports with a stated
-// direction are judged. A conjugated port is read from the other side: `~` turns `in` into `out`.
-
-const FLIPPED: Record<ParameterDirection, ParameterDirection> = { in: 'out', out: 'in', inout: 'inout' };
+// direction are judged. `~` reverses the items inside the port's type, not the direction written on the port:
+// `in port x : ~LogicalPort` receives.
 
 /** What the port does as seen from outside it, or undefined when it states no direction (or is no port). */
 function portDirection(model: MemoModel, id: string): ParameterDirection | undefined {
     const element = model.elements.get(id);
-    const spec = element?.construct === 'port' ? element.portSpec : undefined;
-    if (!spec?.direction) return undefined;
-    return spec.isConjugated ? FLIPPED[spec.direction] : spec.direction;
+    return element?.construct === 'port' ? element.portSpec?.direction : undefined;
 }
 
 function exchangeViolation(
