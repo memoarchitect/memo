@@ -9,6 +9,7 @@
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { setTimeout as sleep } from 'node:timers/promises';
 import { REPO_ROOT, findBinary, publishedPackages, run } from './lib.mjs';
 
 const INDEX = process.env.SYSAND_INDEX || 'https://sysand.com';
@@ -90,7 +91,14 @@ if (missing.length > 0) {
     delete env.SYSAND_TOKEN;
     for (const item of missing) {
         const { folder, archive } = placeholder(sysand, item);
-        const { status, output } = run(sysand, ['publish', '--index', INDEX, '--trusted-publishing', 'never', archive], { env });
+        let status, output;
+        // Sysand limits how many uploads it takes in a while.
+        for (const minutes of [1, 2, 4, 8, 15, 15, 15, 15, 0]) {
+            ({ status, output } = run(sysand, ['publish', '--index', INDEX, '--trusted-publishing', 'never', archive], { env }));
+            if (status === 0 || minutes === 0 || !/\(429\)|rate limit/i.test(output)) break;
+            console.log(`Sysand takes no more uploads for now. Trying ${item.project} again in ${minutes} min.`);
+            await sleep(minutes * 60_000);
+        }
         rmSync(folder, { recursive: true, force: true });
         // The index can be a moment behind the uploads, so a project of the last run may still look missing.
         if (status !== 0 && !/already exists/i.test(output)) fail(`Sysand refused ${item.project}:\n${output.trim()}\n\nCorrect what it says and run this again: it goes on from here.`);

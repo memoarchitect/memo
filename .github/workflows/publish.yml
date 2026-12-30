@@ -176,6 +176,16 @@ jobs:
           fi
       - name: Publish .kpar archives to sysand.com in dependency order
         run: |
+          # Sysand limits how many uploads it takes in a while (429), and a release has more, so wait and try again.
+          upload() {
+            local minutes
+            for minutes in 1 2 4 8 15 15 15 15 0; do
+              if out="$(sysand publish --index https://sysand.com --trusted-publishing always "$1" 2>&1)"; then return 0; fi
+              if [ "$minutes" -eq 0 ] || ! grep -qiE "\(429\)|status 429|rate limit" <<< "$out"; then return 1; fi
+              echo "  Sysand takes no more uploads for now. Trying again in $minutes min."
+              sleep "${minutes}m"
+            done
+          }
           # One refused archive does not hold back the ones that do not depend on it.
           refused=()
           while IFS= read -r kpar; do
@@ -190,9 +200,9 @@ jobs:
               fi
             done
             echo "Publishing $(basename "$kpar") to https://sysand.com..."
-            if out="$(sysand publish --index https://sysand.com --trusted-publishing always "$kpar" 2>&1)"; then
+            if upload "$kpar"; then
               echo "$out"
-            elif grep -qiE "409|already exists|already published" <<< "$out"; then
+            elif grep -qiE "\(409\)|already exists|already published" <<< "$out"; then
               echo "  $(basename "$kpar") already published; skipping."
             else
               echo "$out"
