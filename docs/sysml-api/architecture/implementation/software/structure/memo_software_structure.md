@@ -521,7 +521,7 @@ enum def DocumentationLevelKind
 
 ## SOUPSoftwareModule
 
-A software module of unknown provenance, with supplier and risk information. Its versions are release records.
+A software module of unknown provenance that the device's software depends on directly, with supplier and risk information. Its versions are release records.
 
 [How to use SOUPSoftwareModule](../../../../../ontology/implementation.md#soupsoftwaremodule)
 
@@ -690,7 +690,7 @@ enum def SbomFormatKind
 
 ## SBOMEntry
 
-An inventory entry identifying one software element and its supplied version or package information.
+An entry in the list of all software in the device, identifying one software element and its supplied version or package information.
 
 [How to use SBOMEntry](../../../../../ontology/implementation.md#sbomentry)
 
@@ -997,6 +997,10 @@ Public namespace: `memo::architecture::implementation::software::structure`. Dec
         // module-kind value; the CR-MED-015..017 closure rules apply to it and so
         // to OTS.
         //
+        // A SOUP item is a direct dependency: software the device's own software
+        // uses itself. What that software brings along is in the SBOM, which lists
+        // all software. The two are never one record.
+        //
         // A SOUP item carries what does not change from version to version: its
         // supplier here, and the license and package location of a bought or
         // downloaded package on OTSSoftwareModule. Version, checksum and the
@@ -1083,7 +1087,8 @@ Public namespace: `memo::architecture::implementation::software::structure`. Dec
             enum other;
         }
 
-        // An SBOM is a document; its entries are inventory records. An entry
+        // An SBOM lists all software in the device: its own, SOUP, and everything
+        // those bring along. It is a document; its entries are inventory records. An entry
         // names one software element and says what is known about it as shipped.
         // Vulnerabilities, anomalies and risks are separate objects that point at
         // the entry; they are not attributes of the document.

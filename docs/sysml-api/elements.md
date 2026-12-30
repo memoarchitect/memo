@@ -165,7 +165,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`RegionBounds`](architecture/implementation/ui/memo_ui.md#regionbounds) | A structured value describing the bounds of a UI region. | `attribute def` |
 | [`Rs232Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#rs232port) | Rs232 port definition specializing `SerialPort`. | `port def` |
 | [`Rs485Port`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#rs485port) | Rs485 port definition specializing `SerialPort`. | `port def` |
-| [`SBOMEntry`](architecture/implementation/software/structure/memo_software_structure.md#sbomentry) | An inventory entry identifying one software element and its supplied version or package information. | `part def` |
+| [`SBOMEntry`](architecture/implementation/software/structure/memo_software_structure.md#sbomentry) | An entry in the list of all software in the device, identifying one software element and its supplied version or package information. | `part def` |
 | [`ScreenCapture`](architecture/implementation/ui/memo_ui.md#screencapture) | Evidence of the appearance of a particular user-interface version. | `part def` |
 | [`Sensor`](architecture/implementation/hardware/sensing/memo_hardware_sensing.md#sensor) | Hardware acquiring a measured quantity or condition, with range and accuracy descriptors. | `part def` |
 | [`SerialPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#serialport) | Serial port definition specializing `DigitalPort`. | `port def` |
@@ -182,7 +182,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`SoftwareSubsystem`](architecture/implementation/software/structure/memo_software_structure.md#softwaresubsystem) | A part of a software system that groups its software and may hold further subsystems. | `part def` |
 | [`SoftwareSystem`](architecture/implementation/software/structure/memo_software_structure.md#softwaresystem) | The top-level software item containing its software decomposition. | `part def` |
 | [`SoftwareThread`](architecture/implementation/software/runtime/memo_software_runtime.md#softwarethread) | A schedulable concurrent thread (`AADL::Thread`) with AADL timing and dispatch properties. | `part def` |
-| [`SOUPSoftwareModule`](architecture/implementation/software/structure/memo_software_structure.md#soupsoftwaremodule) | A software module of unknown provenance, with supplier and risk information. Its versions are release records. | `part def` |
+| [`SOUPSoftwareModule`](architecture/implementation/software/structure/memo_software_structure.md#soupsoftwaremodule) | A software module of unknown provenance that the device's software depends on directly, with supplier and risk information. Its versions are release records. | `part def` |
 | [`SpiControllerPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#spicontrollerport) | Spi controller port definition specializing `SpiPort`. | `port def` |
 | [`SpiPeripheralPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#spiperipheralport) | Spi peripheral port definition specializing `SpiPort`. | `port def` |
 | [`SpiPort`](architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#spiport) | Spi port definition specializing `SerialPort`. | `port def` |

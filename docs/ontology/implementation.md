@@ -252,6 +252,8 @@ part def ReviewedSoupModule specializes OTSSoftwareModule { attribute legalRevie
 
 <a id="softwarebillofmaterials"></a>
 
+An SBOM and SOUP are different things. The SBOM lists all software in the device: its own, SOUP, and everything those bring along. SOUP is what the device's software depends on directly, with its requirements, tests and evaluated anomalies.
+
 `SoftwareBillOfMaterials` scopes and versions an inventory. Each `SBOMEntry` identifies a component in that inventory. Connect findings to the actual entry and implementation version. An inventory records composition; it does not replace vulnerability assessment or verification.
 
 ## Build the physical product structure
@@ -424,11 +426,11 @@ The [implementation walkthrough](../tutorials/architecture/implementation/index.
 
 | Element | Description | Declaration |
 | --- | --- | --- |
-| [`SOUPSoftwareModule`](#soupsoftwaremodule) | A software module of unknown provenance, with supplier and risk information. Its versions are release records. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#soupsoftwaremodule) |
+| [`SOUPSoftwareModule`](#soupsoftwaremodule) | A software module of unknown provenance that the device's software depends on directly, with supplier and risk information. Its versions are release records. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#soupsoftwaremodule) |
 | [`OTSSoftwareModule`](#otssoftwaremodule) | An off-the-shelf module with package, license and integrity descriptors. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#otssoftwaremodule) |
 | [`APICall`](#apicall) | A call our software makes to the API of a SOUP module, tied to the versions it was checked against and performed by a SOUP function. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#apicall) |
 | [`SoftwareBillOfMaterials`](#softwarebillofmaterials) | A versioned inventory identifying the software composition in scope. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#softwarebillofmaterials) |
-| [`SBOMEntry`](#sbomentry) | An inventory entry identifying one software element and its supplied version or package information. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#sbomentry) |
+| [`SBOMEntry`](#sbomentry) | An entry in the list of all software in the device, identifying one software element and its supplied version or package information. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#sbomentry) |
 
 ### Physical structure
 
