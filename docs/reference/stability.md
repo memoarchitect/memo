@@ -15,6 +15,8 @@ Version 1.3.0 divides the ontology into [packages](../architecture/packages.md).
 - **An editor or program that reads folders.** The definitions are no longer all in `node_modules/@memoarchitect/ontology/src`. The command adds the folders to a `syside.toml`. For another program, [Install with npm](../how-to/install/npm.md#2-point-the-modeling-environment-at-it) says which ones to add.
 - **A project that uses the anatomy structures and lists only the clinical package.** The clinical package no longer installs them. The command adds `@memoarchitect/extension-anatomy` to the project.
 
+**Use one side of 1.3 in a project.** An ontology from before 1.3 does not work with the clinical or the risk analysis package from 1.3 on, and the other way round. npm refuses such an installation, and MEMO reports one error that names both versions. `memo upgrade` moves the whole project to one release. The anatomy packages work with both, and a project that stays on 1.2 keeps working, also with a newer MEMO Tools or MEMO Architect.
+
 ## What the promise covers
 
 | Part | What does not change in 1.x |

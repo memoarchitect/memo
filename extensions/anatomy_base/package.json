@@ -31,7 +31,12 @@
     "memo.package.yaml",
     "src/"
   ],
-  "dependencies": {
+  "peerDependencies": {
     "@memoarchitect/core": "workspace:^"
+  },
+  "peerDependenciesMeta": {
+    "@memoarchitect/core": {
+      "optional": true
+    }
   }
 }

@@ -20,7 +20,7 @@ import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { findSysmlFiles } from './sysml-files.js';
 
-const SCOPE = '@memoarchitect/';
+export const SCOPE = '@memoarchitect/';
 const SYSAND_PUBLISHER = 'memoarchitect';
 
 /**

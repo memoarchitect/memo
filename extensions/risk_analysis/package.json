@@ -32,5 +32,13 @@
   ],
   "dependencies": {
     "@memoarchitect/risk": "workspace:^"
+  },
+  "peerDependencies": {
+    "@memoarchitect/ontology": "workspace:^"
+  },
+  "peerDependenciesMeta": {
+    "@memoarchitect/ontology": {
+      "optional": true
+    }
   }
 }

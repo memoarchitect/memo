@@ -35,7 +35,7 @@ package base_example {
 
 ## What it depends on
 
-It depends on `core` only.
+It uses `core` only. The ontology brings `core` with it. Without the ontology, install `@memoarchitect/core` too.
 
 ## Attribution and license
 

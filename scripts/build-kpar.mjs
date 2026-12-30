@@ -39,7 +39,7 @@ const projects = publishedPackages().filter(({ folder }) => existsSync(join(REPO
         usage: dependencies.map(dependency => ({
             resource: `pkg:sysand/${PUBLISHER}/${sysandName(dependency)}`,
             // As on npm: the ontology takes exactly the versions it was tested with, any other package a range.
-            versionConstraint: `${manifest.dependencies[dependency] === 'workspace:*' ? '=' : '^'}${versions.get(dependency)}`,
+            versionConstraint: `${manifest.dependencies?.[dependency] === 'workspace:*' ? '=' : '^'}${versions.get(dependency)}`,
         })),
     }));
 

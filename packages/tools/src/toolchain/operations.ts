@@ -160,6 +160,16 @@ export async function compileResolvedProject(options: {
     const registry = options.registry ?? defaultRegistry;
     const projectDir = canonicalPath(options.projectDir);
     const sources = discoverProjectSources(projectDir);
+    // Versions that do not go together are the one thing to correct: a compile would only list the names it misses.
+    const mixed = sources.diagnostics.filter(d => d.code === 'package-ontology-mismatch');
+    if (mixed.length > 0) {
+        return {
+            accepted: false,
+            diagnostics: mixed.map(({ code, message }) => ({
+                domain: 'sysml' as const, provider: resolveToolchain(options.config, registry).lowering, severity: 'error' as const, code, message,
+            })),
+        };
+    }
     return compileModelWithSelected({
         config: options.config,
         projectDir,

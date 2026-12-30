@@ -27,6 +27,8 @@ Each layer and each discipline is a package of its own, and so are the diagram t
 - An editor or program that reads folders needs the folders of the new packages. The command adds them to a `syside.toml`.
 - The clinical package no longer installs the anatomy structures. A project that uses them lists `@memoarchitect/extension-anatomy`. `memo validate` names a package that is missing from the list.
 
+A project that stays on 1.2 keeps working, also with a newer MEMO Tools or MEMO Architect. An ontology from before 1.3 beside the clinical package of 1.3, or the other way round, is an error that names both versions. `memo upgrade` moves the whole project to one release.
+
 What is new:
 
 - **Clinical procedures are part of the ontology.** `import memo::*` brings them in.

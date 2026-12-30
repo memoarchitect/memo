@@ -32,5 +32,13 @@
   "dependencies": {
     "@memoarchitect/extension-anatomy-base": "workspace:^",
     "@memoarchitect/operational": "workspace:^"
+  },
+  "peerDependencies": {
+    "@memoarchitect/ontology": "workspace:^"
+  },
+  "peerDependenciesMeta": {
+    "@memoarchitect/ontology": {
+      "optional": true
+    }
   }
 }

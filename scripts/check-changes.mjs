@@ -29,7 +29,7 @@ const contents = (folder) => new Map(walk(folder, { skipDirs: [] }).map(file => 
 const settle = (file, text) => {
     if (file === 'package.json') {
         const { version, devDependencies, scripts, packageManager, ...manifest } = JSON.parse(text);
-        manifest.dependencies = Object.entries(manifest.dependencies ?? {}).map(([name, range]) => name.startsWith(SCOPE) ? `${name}${/^[\^~]?/.exec(range)[0]}` : `${name}${range}`).sort();
+        for (const kind of ['dependencies', 'peerDependencies']) if (manifest[kind]) manifest[kind] = Object.entries(manifest[kind]).map(([name, range]) => name.startsWith(SCOPE) ? `${name}${/^[\^~]?/.exec(range)[0]}` : `${name}${range}`).sort();
         return JSON.stringify(manifest);
     }
     if (/^examples\/[^/]+\/package\.json$/.test(file)) return text.replace(/("@memoarchitect\/[\w-]+": ")[^"]+/g, '$1');

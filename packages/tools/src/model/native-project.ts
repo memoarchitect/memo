@@ -29,7 +29,7 @@ import { satisfiesRange } from './version-range.js';
 import { discoverMemoManifests, findMemoManifests, resolveManifestPath } from './manifest.js';
 import { importKpar } from './kpar.js';
 import {
-    MEMO_PACKAGES, archiveFolders, bundledPackageFolders, declaredPackages, foldersUpFrom, npmNameOf, npmPackageFolders, ontologyPackages,
+    MEMO_PACKAGES, SCOPE, archiveFolders, bundledPackageFolders, declaredPackages, foldersUpFrom, npmNameOf, npmPackageFolders, ontologyPackages,
     sysandPackages,
     type InstalledPackage,
 } from './installed-packages.js';
@@ -187,7 +187,8 @@ export interface NativeDiagnostic {
         | 'dependency-version'
         | 'deprecated-binding-spelling'
         | 'package-not-listed'
-        | 'library-root-shadowed';
+        | 'library-root-shadowed'
+        | 'package-ontology-mismatch';
     message: string;
     file?: string;
     /** `warning` for one that does not stop the model resolving (a deprecated spelling); absent means it may. */
@@ -270,6 +271,7 @@ export function canonicalPath(path: string): string {
 export function discoverLibraryRoots(
     projectRoot: string,
     onShadowed?: (kept: LibraryRoot, ignored: LibraryRoot) => void,
+    onUnusable?: (ontology: LibraryRoot, ignored: LibraryRoot) => void,
 ): LibraryRoot[] {
     const roots = new Map<string, LibraryRoot>();
     const sameFolder = (a: LibraryRoot, b: LibraryRoot) => canonicalPath(a.dir) === canonicalPath(b.dir);
@@ -383,7 +385,31 @@ export function discoverLibraryRoots(
     // `finishResolution` says which packages it uses and does not list.
     for (const folder of bundledPackageFolders()) add(folder);
 
-    return [...roots.values()];
+    // Before 1.3 the ontology was one package. A project that keeps such a version has its layers and disciplines in
+    // it, so the ones that came with MEMO Tools would declare them again: they are one set, and the project's is
+    // used. What is built on them, as clinical 1.3 is, does not go with that ontology either.
+    const ontology = [...roots.values()].find(root => root.packageName === `${SCOPE}ontology`);
+    // Its descriptor is beside its sources from Sysand, and one folder up from npm.
+    const needs = ontology && [ontology.dir, dirname(ontology.dir)].map(dir => declaredPackages(dir, { development: false })).find(Boolean);
+    if (!ontology || !needs) return [...roots.values()];
+    const parts = new Set([...ontologyPackages()].filter(name => !name.startsWith(`${SCOPE}extension-`)));
+    if (needs.has(`${SCOPE}core`)) {
+        // The other way round, clinical 1.2 has none of the rules that the ontology passed on to it.
+        for (const root of roots.values()) {
+            if (![`${SCOPE}extension-clinical`, `${SCOPE}extension-risk-analysis`].includes(root.packageName)) continue;
+            const built = declaredPackages(root.dir, { development: false });
+            if (built && ![...built].some(name => parts.has(name))) onUnusable?.(ontology, root);
+        }
+        return [...roots.values()];
+    }
+    return [...roots.values()].filter(root => {
+        if (parts.has(root.packageName)) return false;
+        // The anatomy reads only names of `core` that the ontology always had, so it goes with both.
+        const builtOnParts = root.packageName.startsWith(`${SCOPE}extension-`)
+            && [...declaredPackages(root.dir, { development: false }) ?? []].some(name => parts.has(name) && name !== `${SCOPE}core`);
+        if (builtOnParts) onUnusable?.(ontology, root);
+        return !builtOnParts;
+    });
 }
 
 const MEMO_PACKAGE_NAMES: ReadonlySet<string> = new Set(MEMO_PACKAGES.map(({ name }) => name));
@@ -559,7 +585,17 @@ export function discoverProjectSources(projectRoot: string): ProjectSources {
         // The template of a new project has no name yet, and the AADL library goes with its ontology, which is compared.
         if (kept.packageName.includes('{{') || kept.packageName === 'sysmlv2-aadl') return;
         if (!kept.packageVersion || kept.packageVersion !== ignored.packageVersion) shadowed.push({ kept, ignored });
+    }, (ontology, ignored) => {
+        // One the project does not list came with MEMO Tools, and the project does without it.
+        if (!declaredPackages(root)?.has(ignored.packageName)) return;
+        diagnostics.push({
+            code: 'package-ontology-mismatch',
+            message: `${ignored.packageName} ${ignored.packageVersion ?? ''} cannot be used with ${ontology.packageName} ${ontology.packageVersion ?? ''}: `
+                + 'from 1.3 the ontology is made of several packages, so both must be from before that or both from after it. Run `memo upgrade`, or give both the same version in the project\'s dependencies.',
+        });
     });
+    // A package left out is not used from any place, so it is not reported as found in two.
+    for (let i = shadowed.length - 1; i >= 0; i--) if (!libraryRoots.includes(shadowed[i].kept)) shadowed.splice(i, 1);
     if (shadowed.length > 0) {
         const version = (r: LibraryRoot) => r.packageVersion ?? 'no version';
         const names = shadowed.map(s => `${s.kept.packageName} (${version(s.kept)}, not ${version(s.ignored)})`);

@@ -6,6 +6,8 @@ import { resolveLayerFromPath, resolveNamespaceFromPath } from '../model/layer-r
 import { discoverLibraryRoots, discoverProjectSources, unlistedPackages, type LibraryRoot } from '../model/native-project.js';
 import { applyPackageMigration, planPackageMigration } from '../model/package-migration.js';
 import { libraryDirectories, loadLibrary, originalPath } from '../model/reference-library.js';
+import type { MEMOConfig } from '../model/config.js';
+import { compileResolvedProject } from '../toolchain/operations.js';
 
 // From 1.2 the methodology and each extension are packages of their own, installed from npm or Sysand.
 
@@ -67,6 +69,46 @@ describe('packages installed by Sysand', () => {
         expect(warnings(root)[0]).toContain('99.0.0');
         rmSync(base, { recursive: true, force: true });
         expect(warnings(project(files(version)))).toEqual([]);
+    });
+});
+
+describe('a project that keeps an ontology from before 1.3', () => {
+    const SCOPE = '@memoarchitect/';
+    const uses = (...names: string[]) => JSON.stringify({ usage: names.map(name => ({ resource: `pkg:sysand/memoarchitect/memo-${name}` })) });
+    const files = (clinical: string, listed: string[], ontology = '1.2.1') => ({
+        [ENTRY]: 'package device { }\n',
+        'package.json': JSON.stringify({ name: 'device', dependencies: Object.fromEntries(listed.map(name => [SCOPE + name, '^1.2.0'])) }),
+        '.sysand/env.toml': environment(...[['ontology', ontology], ['core', '1.3.0'], ['risk', '1.3.0'], ['extension-clinical', clinical]]
+            .map(([name, version]) => ({ publisher: 'memoarchitect', name: `memo-${name}`, version, folder: name }))),
+        ...Object.fromEntries(['ontology', 'core', 'risk', 'extension-clinical'].map(name => [`.sysand/lib/${name}/src/p.sysml`, 'package p { }\n'])),
+        '.sysand/lib/ontology/.project.json': ontology === '1.2.1' ? uses() : uses('core', 'risk', 'extension-clinical'),
+        '.sysand/lib/core/.project.json': uses(),
+        '.sysand/lib/risk/.project.json': uses('core'),
+        '.sysand/lib/extension-clinical/.project.json': clinical === '1.2.1' ? uses('ontology') : uses('operational'),
+    });
+    const names = (root: string) => discoverLibraryRoots(root).map(r => r.packageName);
+    const problems = (root: string) => discoverProjectSources(root).diagnostics.filter(d => d.code === 'package-ontology-mismatch').map(d => d.message);
+
+    it('has the layers and disciplines in it, so the separate ones are left out', () => {
+        const root = project(files('1.2.1', ['ontology', 'extension-clinical']));
+        expect(names(root)).toEqual(expect.arrayContaining([`${SCOPE}ontology`, `${SCOPE}extension-clinical`, `${SCOPE}methodology-default`]));
+        for (const part of ['core', 'risk', 'operational', 'assurance']) expect(names(root)).not.toContain(SCOPE + part);
+        expect(problems(root)).toEqual([]);
+    });
+
+    it('gets one error that names both versions when it lists a package from the other side of 1.3', async () => {
+        const root = project(files('1.3.0', ['ontology', 'extension-clinical']));
+        const message = expect.stringMatching(/extension-clinical 1\.3\.0 cannot be used with @memoarchitect\/ontology 1\.2\.1.*memo upgrade/);
+        expect(problems(root)).toEqual([message]);
+        expect(await compileResolvedProject({ config: { modelName: 'device', toolchain: { compiler: 'sysml-toolkit' } } as MEMOConfig, projectDir: root })).toMatchObject({ accepted: false, diagnostics: [{ severity: 'error', message }] });
+        // One it does not list came with MEMO Tools.
+        rmSync(base, { recursive: true, force: true });
+        expect(problems(project(files('1.3.0', ['ontology'])))).toEqual([]);
+        // The other way round, and the two at one version.
+        rmSync(base, { recursive: true, force: true });
+        expect(problems(project(files('1.2.1', ['ontology', 'extension-clinical'], '1.3.0')))).toEqual([expect.stringMatching(/extension-clinical 1\.2\.1 cannot be used with @memoarchitect\/ontology 1\.3\.0/)]);
+        rmSync(base, { recursive: true, force: true });
+        expect(problems(project(files('1.3.0', ['ontology', 'extension-clinical'], '1.3.0')))).toEqual([]);
     });
 });
 
