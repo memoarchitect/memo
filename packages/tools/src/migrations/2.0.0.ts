@@ -11,6 +11,7 @@
 // Names are found in the project's text. A name the project declares itself is left alone.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { readFileSync } from 'node:fs';
 import type { LibraryRoot } from '../model/native-project.js';
 import { findSysmlFiles } from '../model/sysml-files.js';
 import type { Migration, MigrationProject } from './migration.js';
