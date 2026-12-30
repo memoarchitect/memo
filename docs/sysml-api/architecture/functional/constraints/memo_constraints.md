@@ -23,7 +23,7 @@ Public namespace: `memo::architecture::functional::constraints`. Declared packag
     | --- | --- |
     | private | `memo_core_stdlib_quantities::*` |
     | private | `ScalarValues::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "architecture/functional/constraints/memo_constraints.sysml"
 
@@ -31,7 +31,7 @@ Public namespace: `memo::architecture::functional::constraints`. Declared packag
     package memo_architecture_functional_constraints {
         private import memo_core_stdlib_quantities::*;
         private import ScalarValues::*;
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
 
         doc /* Reusable quantitative constraint definitions. */
     }

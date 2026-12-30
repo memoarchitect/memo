@@ -25,7 +25,7 @@ Public namespace: `memo::viewpoints::risk`. Declared packages: `memo_viewpoints_
     | private | `memo_viewpoints_definitions_diagrams::*` |
     | private | `memo_core_enumerations_core::*` |
     | private | `memo_viewpoints_stakeholders_concerns::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "viewpoints/risk/risk_viewpoint.sysml"
 
@@ -37,7 +37,7 @@ Public namespace: `memo::viewpoints::risk`. Declared packages: `memo_viewpoints_
         private import memo_core_enumerations_core::*;
         private import memo_viewpoints_stakeholders_concerns::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
 
         viewpoint riskViewpoint : MemoViewpoint {
             @MemoIdentity { :>> providedId = "VP-RISK"; :>> label = "Risk views"; }

@@ -26,7 +26,7 @@ package memo_viewpoints_definitions_logical {
         attribute :>> diagramKind = MemoDiagramKind::internalBlock;
         attribute :>> viewKind = DiagramViewKind::interconnection;
         attribute :>> presentationKind = PresentationKind::internalDiagram;
-        attribute :>> permittedRelationshipKinds default = ("Composes", "MemoInterface", "LogicalConnector", "flow", "connect", "connection", "bind", "binding", "IndependentOf");
+        attribute :>> permittedRelationshipKinds default = ("Composes", "interface", "MemoInterface", "LogicalConnector", "flow", "connect", "connection", "bind", "binding", "IndependentOf");
         /**
          * The system or part at the top. Every nested system view has exactly
          * one: `ref :>> subjectElement = pump;`. To start at a part

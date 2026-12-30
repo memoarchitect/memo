@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::core::stdlib::scalars`. Declared packages: `memo_core_stdlib_scalars`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/stdlib/scalars/scalars.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/foundation/core/stdlib/scalars/scalars.sysml)
 
 ??? info "Imports"
 

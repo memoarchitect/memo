@@ -10,9 +10,8 @@ Requirements · [Read the guide](../../../../ontology/requirements.md)
 - [`NeedKind`](#needkind)
 - [`Need`](#need)
 - [`ArisesIn`](#arisesin)
-- [`ArisesInMetadata`](#arisesinmetadata)
 - [`HeldBy`](#heldby)
-- [`HeldByMetadata`](#heldbymetadata)
+- [`Motivates`](#motivates)
 
 
 ## NeedKind
@@ -61,7 +60,7 @@ requirement def Need specializes MemoNeed
 | --- | --- |
 | Kind | `requirement def` |
 | Abstract | No |
-| Specializes | [`MemoNeed`](../../../core/common/memo_common.md#memoneed) |
+| Specializes | [`MemoNeed`](../../../core/elements/memo_elements.md#memoneed) |
 
 
 
@@ -73,7 +72,7 @@ requirement def Need specializes MemoNeed
 | `jurisdiction` | attribute | `String` | `1` | — | [`Need`](memo_needs.md#need) |
 | `regulationReference` | attribute | `String` | `1` | — | [`Need`](memo_needs.md#need) |
 | `useContext` | ref | [`UseContext`](../../../architecture/operational/context/use_context/memo_use_context.md#usecontext) | `0..1` | — | [`Need`](memo_needs.md#need) |
-| `arisesIn` | ref | [`MemoElement`](../../../core/common/memo_common.md#memoelement) | `0..*` | — | [`Need`](memo_needs.md#need) |
+| `arisesIn` | ref | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) | `0..*` | — | [`Need`](memo_needs.md#need) |
 | `metByCurrentPractice` | attribute | `Boolean` | `0..1` | — | [`Need`](memo_needs.md#need) |
 | `sourceFolder` | attribute | `String` | `1` | — | [`Need`](memo_needs.md#need) |
 
@@ -83,9 +82,9 @@ requirement def Need specializes MemoNeed
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `needSource` | attribute | `String` | `1` | — | [`MemoNeed`](../../../core/common/memo_common.md#memoneed) |
-    | `priority` | attribute | `String` | `1` | — | [`MemoNeed`](../../../core/common/memo_common.md#memoneed) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
+    | `needSource` | attribute | `String` | `1` | — | [`MemoNeed`](../../../core/elements/memo_elements.md#memoneed) |
+    | `priority` | attribute | `String` | `1` | — | [`MemoNeed`](../../../core/elements/memo_elements.md#memoneed) |
 
 
 
@@ -114,7 +113,7 @@ connection def ArisesIn :> MemoRelationship
 | `isTrace` | attribute | `Boolean` | `1` | `true` | [`ArisesIn`](memo_needs.md#arisesin) |
 | `statedBy` | attribute | `String` | `1` | `"arisesIn"` | [`ArisesIn`](memo_needs.md#arisesin) |
 | `arisingNeed` | end | [`Need`](memo_needs.md#need) | `1` | — | [`ArisesIn`](memo_needs.md#arisesin) |
-| `work` | end | [`MemoElement`](../../../core/common/memo_common.md#memoelement) | `1` | — | [`ArisesIn`](memo_needs.md#arisesin) |
+| `work` | end | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) | `1` | — | [`ArisesIn`](memo_needs.md#arisesin) |
 
 ### Inherited MEMO features
 
@@ -129,28 +128,6 @@ connection def ArisesIn :> MemoRelationship
     | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-
-
-
-## ArisesInMetadata
-
-Arises in metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <arisesIn> ArisesInMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
 
 
 
@@ -176,7 +153,7 @@ connection def HeldBy :> MemoRelationship
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `need` | end | [`MemoNeed`](../../../core/common/memo_common.md#memoneed) | `1` | — | [`HeldBy`](memo_needs.md#heldby) |
+| `need` | end | [`MemoNeed`](../../../core/elements/memo_elements.md#memoneed) | `1` | — | [`HeldBy`](memo_needs.md#heldby) |
 | `holder` | end | [`OperationalParticipant`](../../../architecture/operational/context/actors/memo_actors.md#operationalparticipant) | `1` | — | [`HeldBy`](memo_needs.md#heldby) |
 
 ### Inherited MEMO features
@@ -197,25 +174,46 @@ connection def HeldBy :> MemoRelationship
 
 
 
-## HeldByMetadata
+## Motivates
 
-Held by metadata definition specializing `SemanticMetadata`.
+Typed relationship from `MemoNeed` to `UseCase`.
 
 
 
 ```sysml
-metadata def <heldBy> HeldByMetadata :> SemanticMetadata
+connection def Motivates :> MemoRelationship
 ```
 
 | Property | Value |
 | --- | --- |
-| Kind | `metadata def` |
+| Kind | `connection def` |
 | Abstract | No |
-| Specializes | `SemanticMetadata` |
+| Specializes | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
+### Direct features
 
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `isTrace` | attribute | `Boolean` | `1` | `true` | [`Motivates`](memo_needs.md#motivates) |
+| `motivatingNeed` | end | [`MemoNeed`](../../../core/elements/memo_elements.md#memoneed) | `1` | — | [`Motivates`](memo_needs.md#motivates) |
+| `motivatedUseCase` | end | [`UseCase`](../../../architecture/operational/use_cases/memo_use_cases.md#usecase) | `1` | — | [`Motivates`](memo_needs.md#motivates) |
+
+### Inherited MEMO features
+
+??? info "Show 8 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -231,11 +229,12 @@ Public namespace: `memo::assurance::requirements::needs`. Declared packages: `me
     | --- | --- |
     | private | `ScalarValues::*` |
     | private | `Metaobjects::SemanticMetadata` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
     | private | `memo_core_relationships::*` |
     | private | `memo_architecture_operational_context_actors::*` |
     | private | `memo_architecture_operational_context_use_context::*` |
     | private | `memo_architecture_operational_use_cases::*` |
+    | private | `memo_architecture_operational_use_cases::UseCase` |
 
 ??? code "assurance/requirements/needs/memo_needs.sysml"
 
@@ -249,13 +248,14 @@ Public namespace: `memo::assurance::requirements::needs`. Declared packages: `me
 
         private import Metaobjects::SemanticMetadata;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
         private import memo_core_relationships::*;
         // A need is held by someone and arises in a context, and both are modelled
         // elements. Assurance may depend on architecture; the reverse may not.
         private import memo_architecture_operational_context_actors::*;
         private import memo_architecture_operational_context_use_context::*;
         private import memo_architecture_operational_use_cases::*;
+        private import memo_architecture_operational_use_cases::UseCase;
 
         // The kind of need. Was a subclass branch (StakeholderNeed / UserNeed /
         // ClinicalUserNeed / PatientUserNeed / BusinessNeed / ServiceNeed /
@@ -311,12 +311,6 @@ Public namespace: `memo::assurance::requirements::needs`. Declared packages: `me
             end arisingNeed : Need :>> source;
             end work : MemoElement :>> target;
         }
-        abstract connection arisesInLinks : ArisesIn[*];
-        metadata def <arisesIn> ArisesInMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = arisesInLinks meta SysML::Usage;
-        }
 
         // Whose need this is. The holder is a modelled participant — a User, with
         // the profile IEC 62366-1 asks for, or another operational participant —
@@ -327,11 +321,12 @@ Public namespace: `memo::assurance::requirements::needs`. Declared packages: `me
             end need : MemoNeed :>> source;
             end holder : OperationalParticipant :>> target;
         }
-        abstract connection heldByLinks : HeldBy[*];
-        metadata def <heldBy> HeldByMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = heldByLinks meta SysML::Usage;
+
+        connection def Motivates :> MemoRelationship {
+            @MemoIdentity { :>> label = "Motivates"; }
+            attribute :>> isTrace = true;
+            end motivatingNeed : MemoNeed :>> source;
+            end motivatedUseCase : UseCase :>> target;
         }
     }
 

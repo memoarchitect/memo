@@ -26,7 +26,7 @@ requirement def BehaviorProperty :> MemoRequirementElement
 | --- | --- |
 | Kind | `requirement def` |
 | Abstract | No |
-| Specializes | [`MemoRequirementElement`](../../../core/common/memo_common.md#memorequirementelement) |
+| Specializes | [`MemoRequirementElement`](../../../core/elements/memo_elements.md#memorequirementelement) |
 
 
 
@@ -44,7 +44,7 @@ requirement def BehaviorProperty :> MemoRequirementElement
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -62,7 +62,7 @@ requirement def Contract :> MemoRequirementElement
 | --- | --- |
 | Kind | `requirement def` |
 | Abstract | No |
-| Specializes | [`MemoRequirementElement`](../../../core/common/memo_common.md#memorequirementelement) |
+| Specializes | [`MemoRequirementElement`](../../../core/elements/memo_elements.md#memorequirementelement) |
 
 
 
@@ -70,7 +70,7 @@ requirement def Contract :> MemoRequirementElement
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `component` | subject | [`MemoPart`](../../../core/common/memo_common.md#memopart) | `1` | — | [`Contract`](memo_behavior.md#contract) |
+| `component` | subject | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) | `1` | — | [`Contract`](memo_behavior.md#contract) |
 
 ### Inherited MEMO features
 
@@ -78,7 +78,7 @@ requirement def Contract :> MemoRequirementElement
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -96,7 +96,7 @@ requirement def TimingConstraint :> MemoRequirementElement
 | --- | --- |
 | Kind | `requirement def` |
 | Abstract | No |
-| Specializes | [`MemoRequirementElement`](../../../core/common/memo_common.md#memorequirementelement) |
+| Specializes | [`MemoRequirementElement`](../../../core/elements/memo_elements.md#memorequirementelement) |
 
 
 
@@ -116,7 +116,7 @@ requirement def TimingConstraint :> MemoRequirementElement
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -132,7 +132,7 @@ Public namespace: `memo::architecture::functional::behavior`. Declared packages:
     | --- | --- |
     | private | `memo_core_stdlib_quantities::*` |
     | private | `ScalarValues::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
     | private | `memo_core_enumerations_functional::*` |
 
 ??? code "architecture/functional/behavior/memo_behavior.sysml"
@@ -159,7 +159,7 @@ Public namespace: `memo::architecture::functional::behavior`. Declared packages:
         private import memo_core_stdlib_quantities::*;
         private import ScalarValues::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
         private import memo_core_enumerations_functional::*;
 
         // A behavioural obligation, such as an invariant, transition rule, temporal

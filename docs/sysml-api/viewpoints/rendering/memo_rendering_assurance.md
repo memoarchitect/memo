@@ -15,14 +15,14 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::rendering`. Declared packages: `memo_viewpoints_rendering_assurance`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/common/viewpoints/rendering/memo_rendering_assurance.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/traceability/viewpoints/rendering/memo_rendering_assurance.sysml)
 
 ??? info "Imports"
 
     | Visibility | Target |
     | --- | --- |
     | private | `ScalarValues::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
     | private | `memo_viewpoints_definitions_layout::MemoLayoutLineStyle` |
     | private | `memo_viewpoints_rendering_diagrams::*` |
 
@@ -31,7 +31,7 @@ Public namespace: `memo::viewpoints::rendering`. Declared packages: `memo_viewpo
     ```sysml
     package memo_viewpoints_rendering_assurance {
         private import ScalarValues::*;
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
         private import memo_viewpoints_definitions_layout::MemoLayoutLineStyle;
         private import memo_viewpoints_rendering_diagrams::*;
 

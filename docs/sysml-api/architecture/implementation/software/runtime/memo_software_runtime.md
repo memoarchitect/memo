@@ -42,7 +42,7 @@ part def SoftwareComponent specializes SoftwareElement, AADL::Component
 | `responsibility` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
 | `activation` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
 | `synchronizationMechanism` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-| `sharedResources` | ref | [`MemoPart`](../../../../core/common/memo_common.md#memopart) | `0..*` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+| `sharedResources` | ref | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) | `0..*` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
 | `memoryBudget` | attribute | `StorageCapacityValue` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
 | `healthMonitoring` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
 | `restartPolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
@@ -55,19 +55,17 @@ part def SoftwareComponent specializes SoftwareElement, AADL::Component
 
 ### Inherited MEMO features
 
-??? info "Show 11 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../../../core/elements/memo_elements.md#memoproductitem) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../../../core/elements/memo_elements.md#memoproductitem) |
     | `safetyClass` | attribute | [`SafetyClassKind`](../../../../core/enumerations/memo_enumerations_standards.md#safetyclasskind) | `1` | — | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement) |
     | `complexity` | attribute | [`ComplexityKind`](../../../../core/enumerations/memo_enumerations_implementation.md#complexitykind) | `1` | — | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement) |
 
@@ -99,25 +97,23 @@ part def SoftwareProcess specializes SoftwareComponent, AADL::Process
 
 ### Inherited MEMO features
 
-??? info "Show 24 inherited features"
+??? info "Show 22 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../../../core/elements/memo_elements.md#memoproductitem) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../../../core/elements/memo_elements.md#memoproductitem) |
     | `safetyClass` | attribute | [`SafetyClassKind`](../../../../core/enumerations/memo_enumerations_standards.md#safetyclasskind) | `1` | — | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement) |
     | `complexity` | attribute | [`ComplexityKind`](../../../../core/enumerations/memo_enumerations_implementation.md#complexitykind) | `1` | — | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement) |
     | `responsibility` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `activation` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `synchronizationMechanism` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-    | `sharedResources` | ref | [`MemoPart`](../../../../core/common/memo_common.md#memopart) | `0..*` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `sharedResources` | ref | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) | `0..*` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `memoryBudget` | attribute | `StorageCapacityValue` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `healthMonitoring` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `restartPolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
@@ -156,25 +152,23 @@ part def SoftwareThread specializes SoftwareComponent, AADL::Thread
 
 ### Inherited MEMO features
 
-??? info "Show 24 inherited features"
+??? info "Show 22 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../../../core/elements/memo_elements.md#memoproductitem) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../../../core/elements/memo_elements.md#memoproductitem) |
     | `safetyClass` | attribute | [`SafetyClassKind`](../../../../core/enumerations/memo_enumerations_standards.md#safetyclasskind) | `1` | — | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement) |
     | `complexity` | attribute | [`ComplexityKind`](../../../../core/enumerations/memo_enumerations_implementation.md#complexitykind) | `1` | — | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement) |
     | `responsibility` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `activation` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `synchronizationMechanism` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-    | `sharedResources` | ref | [`MemoPart`](../../../../core/common/memo_common.md#memopart) | `0..*` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `sharedResources` | ref | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) | `0..*` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `memoryBudget` | attribute | `StorageCapacityValue` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `healthMonitoring` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `restartPolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
@@ -213,25 +207,23 @@ part def FirmwareComponent specializes SoftwareComponent
 
 ### Inherited MEMO features
 
-??? info "Show 24 inherited features"
+??? info "Show 22 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../../../core/elements/memo_elements.md#memoproductitem) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../../../core/elements/memo_elements.md#memoproductitem) |
     | `safetyClass` | attribute | [`SafetyClassKind`](../../../../core/enumerations/memo_enumerations_standards.md#safetyclasskind) | `1` | — | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement) |
     | `complexity` | attribute | [`ComplexityKind`](../../../../core/enumerations/memo_enumerations_implementation.md#complexitykind) | `1` | — | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement) |
     | `responsibility` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `activation` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `synchronizationMechanism` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-    | `sharedResources` | ref | [`MemoPart`](../../../../core/common/memo_common.md#memopart) | `0..*` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `sharedResources` | ref | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) | `0..*` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `memoryBudget` | attribute | `StorageCapacityValue` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `healthMonitoring` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `restartPolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
@@ -300,25 +292,23 @@ part def CloudService specializes SoftwareComponent
 
 ### Inherited MEMO features
 
-??? info "Show 24 inherited features"
+??? info "Show 22 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../../../core/elements/memo_elements.md#memoproductitem) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../../../core/elements/memo_elements.md#memoproductitem) |
     | `safetyClass` | attribute | [`SafetyClassKind`](../../../../core/enumerations/memo_enumerations_standards.md#safetyclasskind) | `1` | — | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement) |
     | `complexity` | attribute | [`ComplexityKind`](../../../../core/enumerations/memo_enumerations_implementation.md#complexitykind) | `1` | — | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement) |
     | `responsibility` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `activation` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `synchronizationMechanism` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-    | `sharedResources` | ref | [`MemoPart`](../../../../core/common/memo_common.md#memopart) | `0..*` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `sharedResources` | ref | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) | `0..*` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `memoryBudget` | attribute | `StorageCapacityValue` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `healthMonitoring` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `restartPolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
@@ -358,25 +348,23 @@ part def CloudDataStore specializes SoftwareComponent
 
 ### Inherited MEMO features
 
-??? info "Show 24 inherited features"
+??? info "Show 22 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../../../core/elements/memo_elements.md#memoproductitem) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../../../core/elements/memo_elements.md#memoproductitem) |
     | `safetyClass` | attribute | [`SafetyClassKind`](../../../../core/enumerations/memo_enumerations_standards.md#safetyclasskind) | `1` | — | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement) |
     | `complexity` | attribute | [`ComplexityKind`](../../../../core/enumerations/memo_enumerations_implementation.md#complexitykind) | `1` | — | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement) |
     | `responsibility` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `activation` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `synchronizationMechanism` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-    | `sharedResources` | ref | [`MemoPart`](../../../../core/common/memo_common.md#memopart) | `0..*` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `sharedResources` | ref | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) | `0..*` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `memoryBudget` | attribute | `StorageCapacityValue` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `healthMonitoring` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `restartPolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
@@ -415,25 +403,23 @@ part def OTSSoftwareComponent specializes SoftwareComponent
 
 ### Inherited MEMO features
 
-??? info "Show 24 inherited features"
+??? info "Show 22 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../../../core/elements/memo_elements.md#memoproductitem) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../../../core/elements/memo_elements.md#memoproductitem) |
     | `safetyClass` | attribute | [`SafetyClassKind`](../../../../core/enumerations/memo_enumerations_standards.md#safetyclasskind) | `1` | — | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement) |
     | `complexity` | attribute | [`ComplexityKind`](../../../../core/enumerations/memo_enumerations_implementation.md#complexitykind) | `1` | — | [`SoftwareElement`](../structure/memo_software_structure.md#softwareelement) |
     | `responsibility` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `activation` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `synchronizationMechanism` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
-    | `sharedResources` | ref | [`MemoPart`](../../../../core/common/memo_common.md#memopart) | `0..*` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
+    | `sharedResources` | ref | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) | `0..*` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `memoryBudget` | attribute | `StorageCapacityValue` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `healthMonitoring` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
     | `restartPolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](memo_software_runtime.md#softwarecomponent) |
@@ -460,7 +446,7 @@ Public namespace: `memo::architecture::implementation::software::runtime`. Decla
     | private | `memo_core_stdlib_quantities::*` |
     | private | `Metaobjects::SemanticMetadata` |
     | private | `ScalarValues::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
     | private | `memo_core_enumerations_core::*` |
     | private | `memo_core_relationships::*` |
     | private | `memo_architecture_logical_structure::FaultContainmentRegion` |
@@ -482,7 +468,7 @@ Public namespace: `memo::architecture::implementation::software::runtime`. Decla
         private import Metaobjects::SemanticMetadata;
         private import ScalarValues::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
         private import memo_core_enumerations_core::*;
         private import memo_core_relationships::*;
         private import memo_architecture_logical_structure::FaultContainmentRegion;

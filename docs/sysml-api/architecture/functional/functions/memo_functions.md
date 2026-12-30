@@ -54,7 +54,7 @@ abstract action def MemoFunction specializes MemoAction, MemoConstrainedOccurren
 | --- | --- |
 | Kind | `action def` |
 | Abstract | Yes |
-| Specializes | [`MemoAction`](../../../core/common/memo_common.md#memoaction), [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
+| Specializes | [`MemoAction`](../../../core/elements/memo_elements.md#memoaction), [`MemoConstrainedOccurrence`](../../../core/elements/memo_elements.md#memoconstrainedoccurrence) |
 
 
 
@@ -77,9 +77,9 @@ abstract action def MemoFunction specializes MemoAction, MemoConstrainedOccurren
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
-    | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
+    | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/elements/memo_elements.md#memoconstrainedoccurrence) |
+    | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/elements/memo_elements.md#memoconstrainedoccurrence) |
 
 
 
@@ -108,9 +108,9 @@ action def SystemFunction specializes MemoFunction
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
-    | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
+    | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/elements/memo_elements.md#memoconstrainedoccurrence) |
+    | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/elements/memo_elements.md#memoconstrainedoccurrence) |
     | `functionCategory` | attribute | `String` | `1` | — | [`MemoFunction`](memo_functions.md#memofunction) |
     | `actionKind` | attribute | [`ActionKind`](../../../core/enumerations/memo_enumerations_functional.md#actionkind) | `1` | — | [`MemoFunction`](memo_functions.md#memofunction) |
     | `trigger` | attribute | `String` | `1` | — | [`MemoFunction`](memo_functions.md#memofunction) |
@@ -147,9 +147,9 @@ action def ComponentFunction specializes MemoFunction
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
-    | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
+    | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/elements/memo_elements.md#memoconstrainedoccurrence) |
+    | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/elements/memo_elements.md#memoconstrainedoccurrence) |
     | `functionCategory` | attribute | `String` | `1` | — | [`MemoFunction`](memo_functions.md#memofunction) |
     | `actionKind` | attribute | [`ActionKind`](../../../core/enumerations/memo_enumerations_functional.md#actionkind) | `1` | — | [`MemoFunction`](memo_functions.md#memofunction) |
     | `trigger` | attribute | `String` | `1` | — | [`MemoFunction`](memo_functions.md#memofunction) |
@@ -243,7 +243,7 @@ action def FunctionalFlow specializes MemoAction
 | --- | --- |
 | Kind | `action def` |
 | Abstract | No |
-| Specializes | [`MemoAction`](../../../core/common/memo_common.md#memoaction) |
+| Specializes | [`MemoAction`](../../../core/elements/memo_elements.md#memoaction) |
 
 
 
@@ -261,7 +261,7 @@ action def FunctionalFlow specializes MemoAction
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -279,7 +279,7 @@ action def FunctionalScenario specializes MemoAction, MemoConstrainedOccurrence
 | --- | --- |
 | Kind | `action def` |
 | Abstract | No |
-| Specializes | [`MemoAction`](../../../core/common/memo_common.md#memoaction), [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
+| Specializes | [`MemoAction`](../../../core/elements/memo_elements.md#memoaction), [`MemoConstrainedOccurrence`](../../../core/elements/memo_elements.md#memoconstrainedoccurrence) |
 
 
 
@@ -297,9 +297,9 @@ action def FunctionalScenario specializes MemoAction, MemoConstrainedOccurrence
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
-    | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
+    | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/elements/memo_elements.md#memoconstrainedoccurrence) |
+    | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/elements/memo_elements.md#memoconstrainedoccurrence) |
 
 
 
@@ -317,7 +317,7 @@ action def FunctionalStep specializes MemoAction
 | --- | --- |
 | Kind | `action def` |
 | Abstract | No |
-| Specializes | [`MemoAction`](../../../core/common/memo_common.md#memoaction) |
+| Specializes | [`MemoAction`](../../../core/elements/memo_elements.md#memoaction) |
 
 
 
@@ -328,7 +328,7 @@ action def FunctionalStep specializes MemoAction
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -345,7 +345,7 @@ Public namespace: `memo::architecture::functional::functions`. Declared packages
     | private | `memo_core_stdlib_quantities::*` |
     | private | `Metaobjects::SemanticMetadata` |
     | private | `ScalarValues::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
     | private | `memo_core_enumerations_core::*` |
     | private | `memo_core_enumerations_functional::*` |
     | private | `memo_core_relationships::*` |
@@ -428,7 +428,7 @@ Public namespace: `memo::architecture::functional::functions`. Declared packages
         private import Metaobjects::SemanticMetadata;
         private import ScalarValues::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
         private import memo_core_enumerations_core::*;
         private import memo_core_enumerations_functional::*;
         private import memo_core_relationships::*;

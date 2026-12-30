@@ -25,7 +25,7 @@ Public namespace: `memo::viewpoints::verification::views::verification_coverage_
     | private | `memo_viewpoints_definitions_requirements::*` |
     | private | `memo_core_enumerations_core::*` |
     | private | `memo_viewpoints_verification_verification_viewpoint::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "viewpoints/verification/views/verification_coverage_view/verification_coverage_view.sysml"
 
@@ -37,7 +37,7 @@ Public namespace: `memo::viewpoints::verification::views::verification_coverage_
         private import memo_core_enumerations_core::*;
         private import memo_viewpoints_verification_verification_viewpoint::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
 
         view verificationCoverageView : MemoRequirementsTraceView {
             expose memo_viewpoints_verification_views_verification_coverage_view::*;

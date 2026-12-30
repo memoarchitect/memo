@@ -23,7 +23,7 @@ When deciding where a new element or relationship belongs, ask:
 | Cloud API service or managed data store | Implementation (C&C view) | `CloudService`, `CloudDataStore` | `RunsOn` → `Container` / `ProcessingNode` |
 | Software ports & port connections | Implementation (Software interfaces) | `SoftwarePort`, `SoftwareDataPort` (`DataPort`), `SoftwareEventPort` (`EventPort`), `SoftwareEventDataPort` (`EventDataPort`), `ComponentExchange` | `ConnectionBinding` → `NetworkMedium` / `Cable` |
 | Boards, sensors, actuators, cables, buses, NICs | Implementation (Hardware) | `HardwareAssembly`, `Sensor`, `Actuator`, `Cable`, `NetworkMedium` (`:> AADL::Bus`), `NetworkInterface` (`:> AADL::Device`) | Contains a `ProcessingNode` (nested, or `ContainsPart`); `ConnectionBinding` target |
-| Hardware ports, physical interfaces & flows | Implementation (Hardware interfaces) | `PhysicalPort`, `PhysicalInterface`, `PhysicalFlow`, `PhysicalTransfer` | `ConnectionBinding` → `Cable` / `PhysicalConnectorPart` |
+| Hardware ports, physical interfaces & flows | Implementation (Hardware interfaces) | `PhysicalPort`, `PhysicalInterface`, `PhysicalTransfer` | `ConnectionBinding` → `Cable` / `PhysicalConnectorPart` |
 | Compiled binary, OCI image, FPGA bitstream | Realization | `SoftwareDeploymentUnit`, `ContainerImage` | `PackagedIn` ← software; `DeployedOn` → `ProcessingNode` |
 | CPU, GPU, MCU, FPGA, SoC, cloud host | Realization | `ProcessingNode` (`:> AADL::Processor`) | Contained by a board (nested, or `ContainsPart`); target of `DeployedOn` and `RunsOn` |
 | Physical RAM, NOR flash, EEPROM | Realization | `MemoryDevice` (`:> AADL::Memory`) | Target of `MemoryBinding` |

@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::artifacts::standards`. Declared packages: `memo_artifacts_standards_iso_iec_ieee_42010`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/standards/clauses/iso_iec_ieee_42010.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/foundation/standards/clauses/iso_iec_ieee_42010.sysml)
 
 ??? info "Imports"
 
@@ -24,7 +24,7 @@ Public namespace: `memo::artifacts::standards`. Declared packages: `memo_artifac
     | private | `ScalarValues::*` |
     | private | `memo_core_relationships::*` |
     | private | `memo_artifacts_standards_traceability::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "artifacts/standards/iso_iec_ieee_42010.sysml"
 
@@ -43,7 +43,7 @@ Public namespace: `memo::artifacts::standards`. Declared packages: `memo_artifac
         private import memo_core_relationships::*;
         private import memo_artifacts_standards_traceability::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
 
         part isoIecIeee42010 : RegulatoryStandard {
             @MemoIdentity { :>> providedId = "STD-ISO-IEC-IEEE-42010"; }

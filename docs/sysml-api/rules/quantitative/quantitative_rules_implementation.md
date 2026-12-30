@@ -46,7 +46,7 @@ constraint def SoftwareThreadExecutionWithinDeadlineRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -63,7 +63,7 @@ Public namespace: `memo::rules::quantitative`. Declared packages: `memo_rules_qu
     | private | `ScalarValues::*` |
     | private | `memo_core_consistency_rules::*` |
     | private | `memo_core_enumerations_core::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "rules/quantitative/quantitative_rules_implementation.sysml"
 
@@ -72,7 +72,7 @@ Public namespace: `memo::rules::quantitative`. Declared packages: `memo_rules_qu
         private import ScalarValues::*;
         private import memo_core_consistency_rules::*;
         private import memo_core_enumerations_core::*;
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
 
         constraint def SoftwareThreadExecutionWithinDeadlineRule :> MemoConsistencyRule {
             @MemoIdentity { :>> providedId = "QT-004"; }

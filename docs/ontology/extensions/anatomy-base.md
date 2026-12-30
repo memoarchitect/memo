@@ -6,8 +6,6 @@ The root of all MEMO anatomy as a SysML v2 type: AnatomyEntity, with one feature
 
 One type, `AnatomyEntity`. Every anatomical type of the anatomy packages specializes it, and it has one feature for each kind of anatomical relation, such as `arterialSupplyFeatures`. A model or package that refers to anatomy in general needs only this package. The clinical package uses it for the target of a procedure.
 
-It also holds `AnatomySelector` and its presets, which a MEMO 1.1 project generated its anatomy from. They have no effect from 1.2 and end with 2.0.
-
 It declares no organ or tissue. Those are in the packages for each body system, such as [`extension-anatomy-digestive`](https://github.com/memoarchitect/memo/tree/main/packages/extension-anatomy-digestive).
 
 ## Install

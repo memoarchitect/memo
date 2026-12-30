@@ -63,7 +63,7 @@ attribute :>> nominalValue = 50 [milli*A];
 
 - **Notation.** A number with its unit in brackets. `milli*A` is the milliampere.
 - **What it says.** Nominally 50 mA.
-- **Why.** `PhysicalFlow` declares `nominalValue` as a quantity, so the value and its unit stay together.
+- **Why.** `PhysicalTransfer` declares `nominalValue` as a quantity, so the value and its unit stay together.
 
 ```sysml
 }

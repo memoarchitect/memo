@@ -208,7 +208,7 @@ Use `LogicalExchangeItem` to define the content crossing a boundary. For the mon
 
 <a id="logicaltransfer"></a>
 
-`LogicalExchange` is the abstract transfer family. The concrete `LogicalTransfer` carries content between producing and consuming features. The interface states the contract; the flow states the transfer. A `LogicalConnector` records a structural connection between logical components when that form matches the claim.
+`LogicalTransfer` carries content between producing and consuming features. The interface states the contract; the flow states the transfer. A `LogicalConnector` records a structural connection between logical components when that form matches the claim.
 
 ### Add an interface type for a project
 
@@ -228,7 +228,7 @@ Use the interface between two components:
 --8<-- "docs/assets/modeling/logical-link.sysml:use"
 ```
 
-Software and data ports, software interfaces, and `ComponentExchange` live in [Implementation](implementation.md#connect-software-and-hardware-boundaries), and the abstract `Interface` root lives in Core.
+Software and data ports, software interfaces, and `ComponentExchange` live in [Implementation](implementation.md#connect-software-and-hardware-boundaries), and the abstract `MemoInterface` root lives in Core.
 
 ## Group components into architectural layers
 
@@ -351,7 +351,6 @@ The [logical walkthrough](../tutorials/architecture/logical/index.md) develops t
 | Element | Description | Declaration |
 | --- | --- | --- |
 | [`LogicalExchangeItem`](#logicalexchangeitem) | The typed content of a logical interaction, including information, energy or material. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalexchangeitem) |
-| [`LogicalExchange`](#logicalexchange) | The abstract logical transfer family. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicalexchange) |
 | [`LogicalTransfer`](#logicaltransfer) | A concrete named flow between producing and consuming logical features. | [API](../sysml-api/architecture/logical/structure/memo_logical_structure.md#logicaltransfer) |
 
 ### Fault separation

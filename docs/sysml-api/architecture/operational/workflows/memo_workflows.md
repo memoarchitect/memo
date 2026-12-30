@@ -10,12 +10,9 @@ Operational · [Read the guide](../../../../ontology/operational.md)
 - [`Workflow`](#workflow)
 - [`OperationalWorkflow`](#operationalworkflow)
 - [`RealizesUseCase`](#realizesusecase)
-- [`RealizesUseCaseMetadata`](#realizesusecasemetadata)
 - [`ResourceKind`](#resourcekind)
 - [`WorkflowResource`](#workflowresource)
 - [`Uses`](#uses)
-- [`UsesMetadata`](#usesmetadata)
-- [`ClinicalWorkflow`](#clinicalworkflow)
 
 
 ## Workflow
@@ -32,7 +29,7 @@ abstract part def Workflow specializes MemoPart, MemoConstrainedOccurrence
 | --- | --- |
 | Kind | `part def` |
 | Abstract | Yes |
-| Specializes | [`MemoPart`](../../../core/common/memo_common.md#memopart), [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
+| Specializes | [`MemoPart`](../../../core/elements/memo_elements.md#memopart), [`MemoConstrainedOccurrence`](../../../core/elements/memo_elements.md#memoconstrainedoccurrence) |
 
 
 
@@ -50,21 +47,17 @@ abstract part def Workflow specializes MemoPart, MemoConstrainedOccurrence
 
 ### Inherited MEMO features
 
-??? info "Show 11 inherited features"
+??? info "Show 7 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
-    | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/elements/memo_elements.md#memoconstrainedoccurrence) |
+    | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/elements/memo_elements.md#memoconstrainedoccurrence) |
 
 
 
@@ -89,21 +82,17 @@ part def OperationalWorkflow specializes Workflow
 
 ### Inherited MEMO features
 
-??? info "Show 18 inherited features"
+??? info "Show 14 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
-    | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/elements/memo_elements.md#memoconstrainedoccurrence) |
+    | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/elements/memo_elements.md#memoconstrainedoccurrence) |
     | `trigger` | attribute | `String` | `1` | — | [`Workflow`](memo_workflows.md#workflow) |
     | `preCondition` | attribute | `String` | `1` | — | [`Workflow`](memo_workflows.md#workflow) |
     | `expectedResult` | attribute | `String` | `1` | — | [`Workflow`](memo_workflows.md#workflow) |
@@ -157,28 +146,6 @@ connection def RealizesUseCase :> MemoRelationship
 
 
 
-## RealizesUseCaseMetadata
-
-Realizes use case metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <realizesUseCase> RealizesUseCaseMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
 ## ResourceKind
 
 Controlled values for resource: `instrument`, `equipment`, `consumable`, `material`, `information`, `space`.
@@ -215,14 +182,14 @@ Equipment, materials, information or space used by a workflow's actions.
 [How to use WorkflowResource](../../../../ontology/operational.md#workflowresource)
 
 ```sysml
-part def WorkflowResource specializes MemoResource
+part def WorkflowResource specializes MemoResource, MemoProductItem
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`MemoResource`](../../../core/common/memo_common.md#memoresource) |
+| Specializes | [`MemoResource`](../../../core/elements/memo_elements.md#memoresource), [`MemoProductItem`](../../../core/elements/memo_elements.md#memoproductitem) |
 
 
 
@@ -236,21 +203,19 @@ part def WorkflowResource specializes MemoResource
 
 ### Inherited MEMO features
 
-??? info "Show 11 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `capacityCostRate` | attribute | [`CostRateValue`](../../../core/stdlib/money/money.md#costratevalue) | `0..1` | — | [`MemoResource`](../../../core/common/memo_common.md#memoresource) |
-    | `unitCost` | attribute | [`MoneyValue`](../../../core/stdlib/money/money.md#moneyvalue) | `0..1` | — | [`MemoResource`](../../../core/common/memo_common.md#memoresource) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `capacityCostRate` | attribute | [`CostRateValue`](../../../core/stdlib/money/money.md#costratevalue) | `0..1` | — | [`MemoResource`](../../../core/elements/memo_elements.md#memoresource) |
+    | `unitCost` | attribute | [`MoneyValue`](../../../core/stdlib/money/money.md#moneyvalue) | `0..1` | — | [`MemoResource`](../../../core/elements/memo_elements.md#memoresource) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../../core/elements/memo_elements.md#memoproductitem) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../../core/elements/memo_elements.md#memoproductitem) |
 
 
 
@@ -297,74 +262,6 @@ connection def Uses :> MemoRelationship
 
 
 
-## UsesMetadata
-
-Uses metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <uses> UsesMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
-## ClinicalWorkflow
-
-Clinical work described without selecting a device or assigning product-specific estimates.
-
-[How to use ClinicalWorkflow](../../../../ontology/operational.md#clinicalworkflow)
-
-```sysml
-part def ClinicalWorkflow specializes Workflow
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `part def` |
-| Abstract | No |
-| Specializes | [`Workflow`](memo_workflows.md#workflow) |
-
-
-
-
-### Inherited MEMO features
-
-??? info "Show 18 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
-    | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../../core/common/memo_common.md#memoconstrainedoccurrence) |
-    | `trigger` | attribute | `String` | `1` | — | [`Workflow`](memo_workflows.md#workflow) |
-    | `preCondition` | attribute | `String` | `1` | — | [`Workflow`](memo_workflows.md#workflow) |
-    | `expectedResult` | attribute | `String` | `1` | — | [`Workflow`](memo_workflows.md#workflow) |
-    | `postCondition` | attribute | `String` | `1` | — | [`Workflow`](memo_workflows.md#workflow) |
-    | `perProcedureCost` | attribute | [`MoneyValue`](../../../core/stdlib/money/money.md#moneyvalue) | `0..1` | — | [`Workflow`](memo_workflows.md#workflow) |
-    | `useContext` | ref | [`UseContext`](../context/use_context/memo_use_context.md#usecontext) | `0..1` | — | [`Workflow`](memo_workflows.md#workflow) |
-    | `useEnvironment` | ref | [`UseEnvironment`](../context/use_context/memo_use_context.md#useenvironment) | `0..1` | — | [`Workflow`](memo_workflows.md#workflow) |
-
-
-
 ## Package and source details
 
 Public namespace: `memo::architecture::operational::workflows`. Declared packages: `memo_architecture_operational_workflows`.
@@ -379,7 +276,7 @@ Public namespace: `memo::architecture::operational::workflows`. Declared package
     | private | `ScalarValues::*` |
     | private | `memo_core_stdlib_quantities::*` |
     | private | `memo_core_stdlib_money::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
     | private | `memo_core_relationships::*` |
     | private | `memo_architecture_operational_context_actors::*` |
     | private | `memo_architecture_operational_context_use_context::*` |
@@ -418,7 +315,7 @@ Public namespace: `memo::architecture::operational::workflows`. Declared package
         private import memo_core_stdlib_quantities::*;
         private import memo_core_stdlib_money::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
         private import memo_core_relationships::*;
         private import memo_architecture_operational_context_actors::*;
         private import memo_architecture_operational_context_use_context::*;
@@ -465,12 +362,6 @@ Public namespace: `memo::architecture::operational::workflows`. Declared package
             end realizingWorkflow : Workflow :>> source;
             end realizedUseCase : UseCase :>> target;
         }
-        abstract connection realizesUseCaseLinks : RealizesUseCase[*];
-        metadata def <realizesUseCase> RealizesUseCaseMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = realizesUseCaseLinks meta SysML::Usage;
-        }
 
         enum def ResourceKind {
             enum instrument;
@@ -484,7 +375,7 @@ Public namespace: `memo::architecture::operational::workflows`. Declared package
         // Resources a workflow requires: instruments, equipment, consumables, materials, information
         // or space, by reference. Owned by the workflow as its parts. A staff member is not one: that
         // is a `User`, which is a `MemoResource` of its own.
-        part def WorkflowResource specializes MemoResource {
+        part def WorkflowResource specializes MemoResource, MemoProductItem {
             @MemoIdentity { :>> label = "Workflow resource"; }
             attribute resourceKind : ResourceKind;
             attribute quantity : Natural;
@@ -500,25 +391,12 @@ Public namespace: `memo::architecture::operational::workflows`. Declared package
             end usingStep : ScenarioStep :>> source;
             end usedResource : WorkflowResource :>> target;
         }
-        abstract connection usesLinks : Uses[*];
-        metadata def <uses> UsesMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = usesLinks meta SysML::Usage;
-        }
 
         // ── Workflow-level relationships ─────────────────────────────
         // An element supports (affords, enables) an action — e.g. a UI element that
         // affords a user task. Use-case and capability tracing are direct refs
         // (Workflow.useCase, ScenarioStep.contributesToCapabilities),
         // so this is one plain relation.
-
-        // A workflow is at the level of the use case it realizes, and says so by its type: a
-        // `ClinicalWorkflow` realizes a `ClinicalUseCase` (no product, no cost); an `OperationalWorkflow`
-        // realizes an `OperationalUseCase` (one variant, its planned numbers). CR-ONT-103 keeps the two in step.
-        part def ClinicalWorkflow specializes Workflow {
-            @MemoIdentity { :>> label = "Clinical workflow"; }
-        }
     }
 
     ```

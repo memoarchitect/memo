@@ -78,7 +78,7 @@ The [human-factors API](../sysml-api/assurance/human_factors/memo_human_factors.
 | Element | Description | Declaration |
 | --- | --- | --- |
 | [`UseError`](#useerror) | An action or omission producing an unintended interaction outcome, linked to the affected task and interface. | [API](../sysml-api/assurance/human_factors/memo_human_factors.md#useerror) |
-| [`ReasonablyForeseeableMisuse`](#reasonablyforeseeablemisuse) | Foreseeable use outside the intended purpose; declared in safety and risk and used in human-factors analysis. | [API](../sysml-api/assurance/safety_risk/memo_risk.md#reasonablyforeseeablemisuse) |
+| [`ReasonablyForeseeableMisuse`](#reasonablyforeseeablemisuse) | Foreseeable use outside the intended purpose; declared in safety and risk and used in human-factors analysis. | [API](../sysml-api/assurance/risk/memo_risk.md#reasonablyforeseeablemisuse) |
 
 The [SysML reference](../sysml-api/index.md) also lists relationship definitions and enumeration values.
 <!-- element-reference:end -->

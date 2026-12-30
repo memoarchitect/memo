@@ -254,10 +254,8 @@ test('the manifest template is a complete source project using the public memo i
       ['assurance', 'requirements', 'requirements.sysml'],
       ['dhf', 'catalog.sysml'],
     ]) assert.match(read('templates', dir, 'model', 'systems', 'product', ...file), /import memo::\*/);
-    // The starter declares a System, so it names the packages it needs: the root import is what `--ontology`
-    // swaps for another ontology's, and a System is not part of every ontology's root.
     const starter = read('templates', dir, 'model', 'systems', 'product', 'arch', 'logical', 'system.sysml');
-    assert.match(starter, /import memo_architecture_logical_structure::\*/);
+    assert.match(starter, /import memo::\*/);
     assert.match(starter, /part def ProductSystem specializes System/);
   }
 });

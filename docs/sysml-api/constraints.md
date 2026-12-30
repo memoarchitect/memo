@@ -17,6 +17,8 @@ SysML `constraint def` declarations in the base ontology and optional extensions
 
 
 
+
+
 ## Foundations
 
 ### Core
@@ -26,7 +28,7 @@ SysML `constraint def` declarations in the base ontology and optional extensions
 | Definition | Description | SysML kind |
 | --- | --- | --- |
 | [`MemoConsistencyRule`](core/consistency_rules/consistency_rules.md#memoconsistencyrule) (abstract) | Constraint that checks memo consistency rule. | `constraint def` |
-| [`MemoConstraint`](core/common/memo_common.md#memoconstraint) (abstract) | General constraint foundation. Executable consistency rules and reusable quantitative constraints are both native constraint defs. | `constraint def` |
+| [`MemoConstraint`](core/elements/memo_elements.md#memoconstraint) (abstract) | General constraint foundation. Executable consistency rules and reusable quantitative constraints are both native constraint defs. | `constraint def` |
 
 
 
@@ -66,15 +68,15 @@ SysML `constraint def` declarations in the base ontology and optional extensions
 | [`ControlImplementedBySourceKindRule`](rules/ontology/ontology_invariants_risk.md#controlimplementedbysourcekindrule) | Constraint that checks control implemented by source kind rule. | `constraint def` |
 | [`ControlInvokesFunctionRule`](rules/closure/closure_rules_implementation.md#controlinvokesfunctionrule) | Interactive UI is where use error happens (IEC 62366-1), so a control that reaches no system function is either dead UI or unmodelled UI. The interactive-form restriction lives in the predicate because it spans several enum values. | `constraint def` |
 | [`CriticalTaskValidatedRule`](rules/ontology/ontology_invariants_human_factors.md#criticaltaskvalidatedrule) | Constraint that checks critical task validated rule. | `constraint def` |
-| [`CrossesTrustBoundaryEndKindRule`](rules/ontology/ontology_invariants_core.md#crossestrustboundaryendkindrule) | Constraint that checks crosses trust boundary end kind rule. | `constraint def` |
+| [`CrossesTrustBoundaryEndKindRule`](rules/ontology/ontology_invariants_cybersecurity.md#crossestrustboundaryendkindrule) | Constraint that checks crosses trust boundary end kind rule. | `constraint def` |
 | [`CrossPartExchangeCarriedRule`](rules/ontology/ontology_invariants_functional.md#crosspartexchangecarriedrule) | An item that leaves one part and arrives at another crosses something: an interface, a topic, a bus, a cable. Allocating the exchange to that link is what lets a reader follow an item from source to sink across parts, and account its latency against what carries it.… | `constraint def` |
-| [`DataCrossPartCarriedRule`](rules/ontology/ontology_invariants_core.md#datacrosspartcarriedrule) | A link worked out from types between functions on different parts, where no interface or connection joins those parts. CR-ONT-130 asks the same of a written flow, which can be allocated to what carries it. | `constraint def` |
-| [`DataInputFedRule`](rules/ontology/ontology_invariants_core.md#datainputfedrule) | Constraint that checks data input fed rule. | `constraint def` |
-| [`DataMappingFieldMappedRule`](rules/ontology/ontology_invariants_core.md#datamappingfieldmappedrule) | A field of the carrying DataItem that a DataMapping says nothing of. | `constraint def` |
-| [`DataProducerUnambiguousRule`](rules/ontology/ontology_invariants_core.md#dataproducerunambiguousrule) | An input that two or more outputs could feed by type, with no written flow saying which. | `constraint def` |
+| [`DataCrossPartCarriedRule`](rules/ontology/ontology_invariants_functional.md#datacrosspartcarriedrule) | A link worked out from types between functions on different parts, where no interface or connection joins those parts. CR-ONT-130 asks the same of a written flow, which can be allocated to what carries it. | `constraint def` |
+| [`DataInputFedRule`](rules/ontology/ontology_invariants_functional.md#datainputfedrule) | Constraint that checks data input fed rule. | `constraint def` |
+| [`DataMappingFieldMappedRule`](rules/ontology/ontology_invariants_implementation.md#datamappingfieldmappedrule) | A field of the carrying DataItem that a DataMapping says nothing of. | `constraint def` |
+| [`DataProducerUnambiguousRule`](rules/ontology/ontology_invariants_functional.md#dataproducerunambiguousrule) | An input that two or more outputs could feed by type, with no written flow saying which. | `constraint def` |
 | [`DeploymentUnitDeployedRule`](rules/ontology/ontology_invariants_realization.md#deploymentunitdeployedrule) | Constraint that checks deployment unit deployed rule. | `constraint def` |
 | [`DerivationGapRule`](rules/ontology/ontology_invariants_core.md#derivationgaprule) | A WARNING, not an error: it describes a trace graph that is suspicious rather than invalid, and a regulated model has legitimate exceptions. It reads `upstream` / `downstream` because the bare relation name is bidirectional.… | `constraint def` |
-| [`EndToEndBudgetMetByHopsRule`](rules/ontology/ontology_invariants_core.md#endtoendbudgetmetbyhopsrule) | An end-to-end budget (EndToEndFlow) that is smaller than the sum of the budgets of the written hops on its data path, where every hop has one. | `constraint def` |
+| [`EndToEndBudgetMetByHopsRule`](rules/ontology/ontology_invariants_realization.md#endtoendbudgetmetbyhopsrule) | An end-to-end budget (EndToEndFlow) that is smaller than the sum of the budgets of the written hops on its data path, where every hop has one. | `constraint def` |
 | [`ErrorAtElementSourceKindRule`](rules/ontology/ontology_invariants_human_factors.md#erroratelementsourcekindrule) | Constraint that checks error at element source kind rule. | `constraint def` |
 | [`EvidenceProductionRule`](rules/closure/closure_rules_verification.md#evidenceproductionrule) | Constraint that checks evidence production rule. | `constraint def` |
 | [`ExchangeEndsInBehaviourRule`](rules/ontology/ontology_invariants_functional.md#exchangeendsinbehaviourrule) | A functional exchange moves something between two functions. This asks that both ends sit in some behaviour: performed by an action or contained in one. It is weaker than "a scenario walks it", which the model cannot tell apart from a function nested in another function.… | `constraint def` |
@@ -87,7 +89,6 @@ SysML `constraint def` declarations in the base ontology and optional extensions
 | [`FunctionInChainRule`](rules/closure/closure_rules_functional.md#functioninchainrule) | A function that no edge reaches is not in the chain. It is declared here: scoped by the ontology to the family it is about, tailorable by a methodology, and readable next to the rule that requires the allocation. | `constraint def` |
 | [`FunctionIsNotPerformedFromLevelOneRule`](rules/ontology/ontology_invariants_clinical.md#functionisnotperformedfromlevelonerule) | Constraint that checks function is not performed from level one rule. | `constraint def` |
 | [`HazardHasSituationRule`](rules/closure/closure_rules_risk.md#hazardhassituationrule) | Written from the classification in plans/memo-rules-domain-trace-and-editor.md (Step 5): each checks a property the model carries, and each traces to the clause it enforces. | `constraint def` |
-| [`HazardMaxControlsRule`](rules/quantitative/quantitative_rules_risk.md#hazardmaxcontrolsrule) | Constraint that checks hazard max controls rule. | `constraint def` |
 | [`HazardMitigationRule`](rules/closure/closure_rules_risk.md#hazardmitigationrule) | Constraint that checks hazard mitigation rule. | `constraint def` |
 | [`HazardReachesSystemRule`](rules/ontology/ontology_invariants_risk.md#hazardreachessystemrule) | A hazard is analysed for a design: through the trace links (`isTrace`), in either direction, it reaches a function or a part of one of the system's trees, by a risk control implemented there, a requirement satisfied there, a failure mode of a part.… | `constraint def` |
 | [`HazardSeverityRule`](rules/closure/closure_rules_risk.md#hazardseverityrule) | Constraint that checks hazard severity rule. | `constraint def` |
@@ -133,7 +134,7 @@ SysML `constraint def` declarations in the base ontology and optional extensions
 | [`ReleaseSelectsOneVariantRule`](rules/ontology/ontology_invariants_architecture.md#releaseselectsonevariantrule) | Constraint that checks release selects one variant rule. | `constraint def` |
 | [`ReleaseSelectsProposedVariantRule`](rules/ontology/ontology_invariants_architecture.md#releaseselectsproposedvariantrule) | Constraint that checks release selects proposed variant rule. | `constraint def` |
 | [`ReqToArchTraceRule`](rules/crosslayer/cross_layer_rules_requirements.md#reqtoarchtracerule) | Constraint that checks req to arch trace rule. | `constraint def` |
-| [`ResidualRiskAcceptabilityRule`](rules/closure/closure_rules_risk.md#residualriskacceptabilityrule) | Constraint that checks residual risk acceptability rule. | `constraint def` |
+| [`ResidualRiskAcceptabilityRule`](rules/closure/closure_rules_risk.md#residualriskacceptabilityrule) | The risk that remains is stated either as a ResidualRisk part or as the `residual…` estimates of the Risk itself. These rules check both; a Risk without a residual estimate is not their subject. | `constraint def` |
 | [`ResidualRiskEvaluatedRule`](rules/closure/closure_rules_risk.md#residualriskevaluatedrule) | Constraint that checks residual risk evaluated rule. | `constraint def` |
 | [`RiskAcceptabilityRule`](rules/closure/closure_rules_risk.md#riskacceptabilityrule) | Constraint that checks risk acceptability rule. | `constraint def` |
 | [`RiskControlVerificationRule`](rules/closure/closure_rules_risk.md#riskcontrolverificationrule) | Constraint that checks risk control verification rule. | `constraint def` |
@@ -163,8 +164,7 @@ SysML `constraint def` declarations in the base ontology and optional extensions
 | [`SoupAnomaliesRule`](rules/closure/closure_rules_implementation.md#soupanomaliesrule) | A project extends a SOUP item or a SOUP version with its own attributes by specializing the kind. The rules judge the items typed by that kind, not the kind itself. | `constraint def` |
 | [`SoupIdentifiedRule`](rules/closure/closure_rules_implementation.md#soupidentifiedrule) | Constraint that checks soup identified rule. | `constraint def` |
 | [`SoupRequirementRule`](rules/closure/closure_rules_implementation.md#souprequirementrule) | Constraint that checks soup requirement rule. | `constraint def` |
-| [`StepOrderRespectsDataRule`](rules/ontology/ontology_invariants_core.md#steporderrespectsdatarule) | A functional flow orders functions; the data flow says what each needs. A step ordered before the step that gives it its data contradicts it. | `constraint def` |
-| [`SwComponentMaxInterfacesRule`](rules/quantitative/quantitative_rules_cybersecurity.md#swcomponentmaxinterfacesrule) | Constraint that checks sw component max interfaces rule. | `constraint def` |
+| [`StepOrderRespectsDataRule`](rules/ontology/ontology_invariants_functional.md#steporderrespectsdatarule) | A functional flow orders functions; the data flow says what each needs. A step ordered before the step that gives it its data contradicts it. | `constraint def` |
 | [`SwComponentReqRule`](rules/closure/closure_rules_implementation.md#swcomponentreqrule) | Constraint that checks sw component req rule. | `constraint def` |
 | [`SwComponentSafetyClassRule`](rules/closure/closure_rules_implementation.md#swcomponentsafetyclassrule) | Constraint that checks sw component safety class rule. | `constraint def` |
 | [`SwReqTraceRule`](rules/closure/closure_rules_requirements.md#swreqtracerule) | Constraint that checks sw req trace rule. | `constraint def` |

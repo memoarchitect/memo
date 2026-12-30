@@ -15,18 +15,9 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | --- | --- | --- |
 | [`ActivitiesOf`](architecture/operational/rollups/memo_rollups.md#activitiesof) | Lists operational actions within a behavior. Stops at system functions. | `calc def` |
 | [`ActivityCost`](architecture/operational/rollups/memo_rollups.md#activitycost) | Calculates an action's cost from duration, resource cost rates and per-use costs. | `calc def` |
-| [`ArchitectureDescription`](architecture/operational/context/stakeholders/memo_stakeholders.md#architecturedescription) | Records what an architecture description covers and who it is for. | `part def` |
-| [`ClinicalScenario`](architecture/operational/scenarios/memo_scenarios.md#clinicalscenario) | One path through a clinical workflow, made of clinical steps. | `action def` |
-| [`ClinicalStep`](architecture/operational/activities/memo_activities.md#clinicalstep) | A step of a clinical scenario, the same whatever system is used. | `action def` |
-| [`ClinicalUseCase`](architecture/operational/use_cases/memo_use_cases.md#clinicalusecase) | A use case of the care team, described without choosing a device. | `use case def` |
-| [`ClinicalWorkflow`](architecture/operational/workflows/memo_workflows.md#clinicalworkflow) | Clinical work described without selecting a device or assigning product-specific estimates. | `part def` |
-| [`CorrespondenceRule`](architecture/operational/context/stakeholders/memo_stakeholders.md#correspondencerule) | States what must agree between models or views. | `part def` |
 | [`FinishTime`](architecture/operational/rollups/memo_rollups.md#finishtime) | Calculates when an action finishes, using its duration and the finish times of preceding actions. | `calc def` |
-| [`HighDemandCount`](architecture/operational/rollups/memo_rollups.md#highdemandcount) | Counts task assessments rated high or extreme. | `calc def` |
-| [`HighestDemand`](architecture/operational/rollups/memo_rollups.md#highestdemand) | Returns the highest difficulty rating in a set of task assessments. | `calc def` |
 | [`IntendedUse`](architecture/operational/structure/memo_operational.md#intendeduse) | What the device is intended to do, for which patients, and under what conditions. | `requirement def` |
 | [`MemoActor`](architecture/operational/context/actors/memo_actors.md#memoactor) | A non-human participant in a use case, such as another device or an external system. | `part def` |
-| [`ModelKind`](architecture/operational/context/stakeholders/memo_stakeholders.md#modelkind) | Records the conventions used to build and interpret a type of model. | `part def` |
 | [`OperationalCapability`](architecture/operational/structure/memo_operational.md#operationalcapability) | An ability the device or care team needs to provide, such as detecting a change in patient condition. | `part def` |
 | [`OperationalEntity`](architecture/operational/structure/memo_operational.md#operationalentity) | An organization, team, external system or device represented in the operational model. | `part def` |
 | [`OperationalParticipant`](architecture/operational/context/actors/memo_actors.md#operationalparticipant) (abstract) | The abstract base for people and non-human participants in a use case. | `part def` |
@@ -236,6 +227,17 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`SoftwareDeploymentUnit`](architecture/realization/deployment/memo_deployment.md#softwaredeploymentunit) | A built, installable software unit with its own version and integrity information. | `part def` |
 
 
+### Architecture description
+
+[Architecture description guide](../reference/areas/architecture.md)
+
+| Definition | Description | SysML kind |
+| --- | --- | --- |
+| [`ArchitectureDescription`](architecture/description/memo_architecture_description.md#architecturedescription) | Architecture description definition specializing `MemoPart`. | `part def` |
+| [`ArchitectureModelKind`](architecture/description/memo_architecture_description.md#architecturemodelkind) | Architecture model definition specializing `MemoPart`. | `part def` |
+| [`CorrespondenceRule`](architecture/description/memo_architecture_description.md#correspondencerule) | Correspondence rule definition specializing `MemoPart`. | `part def` |
+
+
 ### Design decisions
 
 [Design decisions guide](../ontology/logical.md)
@@ -274,37 +276,37 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
-| [`Benefit`](assurance/safety_risk/memo_risk.md#benefit) | A positive effect considered in a benefit-risk evaluation. | `part def` |
-| [`DetectionMethod`](assurance/safety_risk/analysis/memo_fmea.md#detectionmethod) | A method for detecting a failure, with stated detection confidence. | `part def` |
-| [`FailureCause`](assurance/safety_risk/analysis/memo_fmea.md#failurecause) | A reason or mechanism by which a failure can occur. | `item def` |
-| [`FailureEffect`](assurance/safety_risk/analysis/memo_fmea.md#failureeffect) | A separately identified consequence of a failure. | `item def` |
-| [`FailureMode`](assurance/safety_risk/analysis/memo_fmea.md#failuremode) | A way in which an analyzed element can fail. | `item def` |
-| [`FaultTree`](assurance/safety_risk/analysis/memo_fmea.md#faulttree) | An analysis starting from a top event and recording combinations that can produce it. | `part def` |
-| [`FaultTreeNode`](assurance/safety_risk/analysis/memo_fmea.md#faulttreenode) | An event or gate in a fault tree, classified by its event and gate kinds. | `part def` |
-| [`FMEAAction`](assurance/safety_risk/analysis/memo_fmea.md#fmeaaction) | An action responding to an FMEA finding, with responsibility and target completion. | `part def` |
-| [`FMEAWorksheet`](assurance/safety_risk/analysis/memo_fmea.md#fmeaworksheet) | The scope, basis, revision and review information for an FMEA. | `part def` |
-| [`Harm`](assurance/safety_risk/memo_risk.md#harm) | A possible injury or damage, including its severity and reversibility. | `item def` |
-| [`Hazard`](assurance/safety_risk/memo_risk.md#hazard) | A potential source of harm. | `item def` |
-| [`HazardCause`](assurance/safety_risk/memo_risk.md#hazardcause) | An initiating or contributing factor in a hazardous sequence. | `item def` |
-| [`HazardousSituation`](assurance/safety_risk/memo_risk.md#hazardoussituation) | Circumstances in which people are exposed to a hazard. | `item def` |
-| [`HAZOPDeviation`](assurance/safety_risk/analysis/memo_fmea.md#hazopdeviation) | A guide-word and parameter deviation with causes, consequences, safeguards and recommendations. | `item def` |
-| [`HAZOPNode`](assurance/safety_risk/analysis/memo_fmea.md#hazopnode) | A selected study location with its design intent. | `part def` |
-| [`HAZOPStudy`](assurance/safety_risk/analysis/memo_fmea.md#hazopstudy) | The process, scope and review-team record for a HAZOP study. | `part def` |
-| [`MinimalCutSet`](assurance/safety_risk/analysis/memo_fmea.md#minimalcutset) | A minimal combination of events sufficient to produce the top event. | `item def` |
-| [`OverallResidualRiskEvaluation`](assurance/safety_risk/memo_risk.md#overallresidualriskevaluation) | The conclusion and basis for evaluating the combined residual risk. | `part def` |
-| [`PostMarketSurveillance`](assurance/safety_risk/postmarket_surveillance/memo_postmarket_surveillance.md#postmarketsurveillance) | A record of a post-release monitoring source, kind and reporting obligation. | `part def` |
-| [`ReasonablyForeseeableMisuse`](assurance/safety_risk/memo_risk.md#reasonablyforeseeablemisuse) | Foreseeable use outside the intended purpose; declared in safety and risk and used in human-factors analysis. | `part def` |
-| [`ResidualRisk`](assurance/safety_risk/memo_risk.md#residualrisk) | A separately identified evaluation of risk remaining after controls. | `part def` |
-| [`Risk`](assurance/safety_risk/memo_risk.md#risk) | An estimate of probability, severity, risk level and acceptability for an analysis context. | `part def` |
-| [`RiskAnalysisAdverseEvent`](assurance/safety_risk/extended/memo_risk_extended.md#riskanalysisadverseevent) | Clinical adverse event register entry (ISO 14971 §5.5 & §10, ISO 14155). | `part def` |
-| [`RiskAnalysisClinicalStudyHazard`](assurance/safety_risk/extended/memo_risk_extended.md#riskanalysisclinicalstudyhazard) | Clinical investigation hazard record (ISO 14155:2026). | `part def` |
-| [`RiskAnalysisEssentialPerformance`](assurance/safety_risk/extended/memo_risk_extended.md#riskanalysisessentialperformance) | Essential performance determination (IEC 60601-1 §4.3): evaluates whether loss or degradation of a clinical function results in unacceptable risk. | `part def` |
-| [`RiskAnalysisPostMarketSignal`](assurance/safety_risk/extended/memo_risk_extended.md#riskanalysispostmarketsignal) | Post-market feedback signal compared against pre-market estimates (ISO 14971 §10, ISO/TR 20416). | `part def` |
-| [`RiskControlMeasure`](assurance/safety_risk/memo_risk.md#riskcontrolmeasure) | A measure intended to reduce the probability or severity of harm, linked to implementation and assessment. | `part def` |
-| [`RiskItem`](assurance/safety_risk/memo_risk.md#riskitem) (abstract) | The abstract item family for hazards and related safety-analysis content. | `item def` |
-| [`RiskMatrix`](assurance/safety_risk/memo_risk.md#riskmatrix) | The classification scheme and acceptance basis used to evaluate risk estimates. | `part def` |
-| [`SafetyRelatedCharacteristic`](assurance/safety_risk/memo_risk.md#safetyrelatedcharacteristic) | A device characteristic that can influence safety and needs consideration in risk analysis. | `part def` |
-| [`SequenceOfEvents`](assurance/safety_risk/memo_risk.md#sequenceofevents) | Events or contributing factors leading toward exposure to a hazard. | `item def` |
+| [`Benefit`](assurance/risk/memo_risk.md#benefit) | A positive effect considered in a benefit-risk evaluation. | `part def` |
+| [`DetectionMethod`](assurance/risk/analysis/memo_fmea.md#detectionmethod) | A method for detecting a failure, with stated detection confidence. | `part def` |
+| [`FailureCause`](assurance/risk/analysis/memo_fmea.md#failurecause) | A reason or mechanism by which a failure can occur. | `item def` |
+| [`FailureEffect`](assurance/risk/analysis/memo_fmea.md#failureeffect) | A separately identified consequence of a failure. | `item def` |
+| [`FailureMode`](assurance/risk/analysis/memo_fmea.md#failuremode) | A way in which an analyzed element can fail. | `item def` |
+| [`FaultTree`](assurance/risk/analysis/memo_fmea.md#faulttree) | An analysis starting from a top event and recording combinations that can produce it. | `part def` |
+| [`FaultTreeNode`](assurance/risk/analysis/memo_fmea.md#faulttreenode) | An event or gate in a fault tree, classified by its event and gate kinds. | `part def` |
+| [`FMEAAction`](assurance/risk/analysis/memo_fmea.md#fmeaaction) | An action responding to an FMEA finding, with responsibility and target completion. | `part def` |
+| [`FMEAWorksheet`](assurance/risk/analysis/memo_fmea.md#fmeaworksheet) | The scope, basis, revision and review information for an FMEA. | `part def` |
+| [`Harm`](assurance/risk/memo_risk.md#harm) | A possible injury or damage, including its severity and reversibility. | `item def` |
+| [`Hazard`](assurance/risk/memo_risk.md#hazard) | A potential source of harm. | `item def` |
+| [`HazardCause`](assurance/risk/memo_risk.md#hazardcause) | An initiating or contributing factor in a hazardous sequence. | `item def` |
+| [`HazardousSituation`](assurance/risk/memo_risk.md#hazardoussituation) | Circumstances in which people are exposed to a hazard. | `item def` |
+| [`HAZOPDeviation`](assurance/risk/analysis/memo_fmea.md#hazopdeviation) | A guide-word and parameter deviation with causes, consequences, safeguards and recommendations. | `item def` |
+| [`HAZOPNode`](assurance/risk/analysis/memo_fmea.md#hazopnode) | A selected study location with its design intent. | `part def` |
+| [`HAZOPStudy`](assurance/risk/analysis/memo_fmea.md#hazopstudy) | The process, scope and review-team record for a HAZOP study. | `part def` |
+| [`MinimalCutSet`](assurance/risk/analysis/memo_fmea.md#minimalcutset) | A minimal combination of events sufficient to produce the top event. | `item def` |
+| [`OverallResidualRiskEvaluation`](assurance/risk/memo_risk.md#overallresidualriskevaluation) | The conclusion and basis for evaluating the combined residual risk. | `part def` |
+| [`PostMarketSurveillance`](assurance/risk/postmarket_surveillance/memo_postmarket_surveillance.md#postmarketsurveillance) | A record of a post-release monitoring source, kind and reporting obligation. | `part def` |
+| [`ReasonablyForeseeableMisuse`](assurance/risk/memo_risk.md#reasonablyforeseeablemisuse) | Foreseeable use outside the intended purpose; declared in safety and risk and used in human-factors analysis. | `part def` |
+| [`ResidualRisk`](assurance/risk/memo_risk.md#residualrisk) | A separately identified evaluation of risk remaining after controls. | `part def` |
+| [`Risk`](assurance/risk/memo_risk.md#risk) | An estimate of probability, severity, risk level and acceptability for an analysis context. | `part def` |
+| [`RiskAnalysisAdverseEvent`](assurance/risk/extended/memo_risk_extended.md#riskanalysisadverseevent) | Clinical adverse event register entry (ISO 14971 §5.5 & §10, ISO 14155). | `part def` |
+| [`RiskAnalysisClinicalStudyHazard`](assurance/risk/extended/memo_risk_extended.md#riskanalysisclinicalstudyhazard) | Clinical investigation hazard record (ISO 14155:2026). | `part def` |
+| [`RiskAnalysisEssentialPerformance`](assurance/risk/extended/memo_risk_extended.md#riskanalysisessentialperformance) | Essential performance determination (IEC 60601-1 §4.3): evaluates whether loss or degradation of a clinical function results in unacceptable risk. | `part def` |
+| [`RiskAnalysisPostMarketSignal`](assurance/risk/extended/memo_risk_extended.md#riskanalysispostmarketsignal) | Post-market feedback signal compared against pre-market estimates (ISO 14971 §10, ISO/TR 20416). | `part def` |
+| [`RiskControlMeasure`](assurance/risk/memo_risk.md#riskcontrolmeasure) | A measure intended to reduce the probability or severity of harm, linked to implementation and assessment. | `part def` |
+| [`RiskItem`](assurance/risk/memo_risk.md#riskitem) (abstract) | The abstract item family for hazards and related safety-analysis content. | `item def` |
+| [`RiskMatrix`](assurance/risk/memo_risk.md#riskmatrix) | The classification scheme and acceptance basis used to evaluate risk estimates. | `part def` |
+| [`SafetyRelatedCharacteristic`](assurance/risk/memo_risk.md#safetyrelatedcharacteristic) | A device characteristic that can influence safety and needs consideration in risk analysis. | `part def` |
+| [`SequenceOfEvents`](assurance/risk/memo_risk.md#sequenceofevents) | Events or contributing factors leading toward exposure to a hazard. | `item def` |
 
 
 ### Cybersecurity
@@ -365,6 +367,15 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`VerificationCase`](assurance/verification_validation/memo_assurance.md#verificationcase) | A planned check of specified requirements or design properties, with method and acceptance criteria. | `verification def` |
 
 
+### Quality gates
+
+[Quality gates guide](../reference/areas/assurance.md)
+
+| Definition | Description | SysML kind |
+| --- | --- | --- |
+| [`QualityGate`](assurance/quality_gates/memo_quality_gates.md#qualitygate) | Quality gate definition specializing `MemoPart`. | `part def` |
+
+
 ## Foundations
 
 ### Core
@@ -373,45 +384,39 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
-| [`AnalysisArtifact`](core/common/memo_common.md#analysisartifact) (abstract) | Analysis artifact definition specializing `MemoPart`. | `part def` |
-| [`AttributeConsistencyRule`](core/consistency_rules/consistency_rules.md#attributeconsistencyrule) | Attribute consistency rule definition specializing `ConsistencyRule`. | `part def` |
-| [`Citation`](core/common/memo_common.md#citation) | Citation definition specializing `MemoPart`. | `part def` |
-| [`ConditionalConsistencyRule`](core/consistency_rules/consistency_rules.md#conditionalconsistencyrule) | Conditional consistency rule definition specializing `RelationshipConsistencyRule`. | `part def` |
-| [`ConsistencyRule`](core/consistency_rules/consistency_rules.md#consistencyrule) | Consistency rule definition specializing `MemoPart`. | `part def` |
+| [`AnalysisArtifact`](core/elements/memo_elements.md#analysisartifact) (abstract) | Analysis artifact definition specializing `MemoPart`. | `part def` |
+| [`Citation`](core/elements/memo_elements.md#citation) | Citation definition specializing `MemoPart`. | `part def` |
 | [`CostRateUnit`](core/stdlib/money/money.md#costrateunit) | Cost rate unit definition specializing `DerivedUnit`. | `attribute def` |
 | [`CostRateValue`](core/stdlib/money/money.md#costratevalue) | Cost rate value definition specializing `ScalarQuantityValue`. | `attribute def` |
-| [`CoverageConsistencyRule`](core/consistency_rules/consistency_rules.md#coverageconsistencyrule) | Coverage consistency rule definition specializing `ConsistencyRule`. | `part def` |
 | [`CurrencyUnit`](core/stdlib/money/money.md#currencyunit) | Currency unit definition specializing `SimpleUnit`. | `attribute def` |
-| [`ElementKindAlias`](core/methodology_scope/methodology_scope.md#elementkindalias) | Element kind alias definition specializing `MemoPart`. | `part def` |
 | [`ExternalReference`](core/terminology/terminology.md#externalreference) | A reference into an external registry or document (regulatory listing, standard clause, catalog page) with enough context to resolve it.… | `attribute def` |
-| [`InterfaceElement`](core/common/memo_common.md#interfaceelement) | Interface element definition specializing `MemoPart`. | `part def` |
-| [`MemoAction`](core/common/memo_common.md#memoaction) (abstract) | Behavioral foundation: operational activities, tasks, system actions, and interaction steps specialize MemoAction. | `action def` |
-| [`MemoAnalysisCase`](core/common/memo_common.md#memoanalysiscase) (abstract) | Memo analysis case definition specializing `MemoElement`. | `analysis def` |
-| [`MemoConstrainedOccurrence`](core/common/memo_common.md#memoconstrainedoccurrence) (abstract) | Memo constrained occurrence definition. | `occurrence def` |
-| [`MemoElement`](core/common/memo_common.md#memoelement) (abstract) | Memo element definition. | `occurrence def` |
-| [`MemoEvidence`](core/common/memo_common.md#memoevidence) | Memo evidence definition specializing `MemoPart`. | `part def` |
-| [`MemoItem`](core/common/memo_common.md#memoitem) (abstract) | Single item foundation. Standards, hazards, stored software data, and message payloads are all item-native concepts. Whether an item is exchanged is expressed by its use in a port or flow, not by a second ontology root.… | `item def` |
-| [`MemoMission`](core/common/memo_common.md#memomission) (abstract) | Memo mission definition specializing `MemoRequirementElement`. | `requirement def` |
-| [`MemoNeed`](core/common/memo_common.md#memoneed) | Memo need definition specializing `MemoRequirementElement`. | `requirement def` |
-| [`MemoPart`](core/common/memo_common.md#memopart) (abstract) | Memo part definition specializing `MemoElement`. | `part def` |
-| [`MemoPort`](core/common/memo_common.md#memoport) (abstract) | Boundary feature foundation for typed ports. | `port def` |
-| [`MemoRequirement`](core/common/memo_common.md#memorequirement) | Memo requirement definition specializing `MemoRequirementElement`. | `requirement def` |
-| [`MemoRequirementElement`](core/common/memo_common.md#memorequirementelement) (abstract) | Memo requirement element definition specializing `MemoElement`. | `requirement def` |
-| [`MemoResource`](core/common/memo_common.md#memoresource) (abstract) | A resource a body of work spends: an instrument, a person, a consumable or the platform. It carries what an hour of its capacity costs and what one use of it costs. | `part def` |
-| [`MemoState`](core/common/memo_common.md#memostate) | Memo state definition specializing `MemoElement`. | `state def` |
-| [`MemoUseCase`](core/common/memo_common.md#memousecase) (abstract) | Memo use case definition specializing `MemoElement`. | `use case def` |
-| [`MemoVerificationCase`](core/common/memo_common.md#memoverificationcase) (abstract) | Memo verification case definition specializing `MemoElement`. | `verification def` |
+| [`InterfaceElement`](core/elements/memo_elements.md#interfaceelement) | Interface element definition specializing `MemoPart`. | `part def` |
+| [`MemoAction`](core/elements/memo_elements.md#memoaction) (abstract) | Behavioral foundation: operational activities, tasks, system actions, and interaction steps specialize MemoAction. | `action def` |
+| [`MemoAnalysisCase`](core/elements/memo_elements.md#memoanalysiscase) (abstract) | Memo analysis case definition specializing `MemoElement`. | `analysis def` |
+| [`MemoConstrainedOccurrence`](core/elements/memo_elements.md#memoconstrainedoccurrence) (abstract) | Memo constrained occurrence definition. | `occurrence def` |
+| [`MemoElement`](core/elements/memo_elements.md#memoelement) (abstract) | Memo element definition. | `occurrence def` |
+| [`MemoEvidence`](core/elements/memo_elements.md#memoevidence) | Memo evidence definition specializing `MemoPart`. | `part def` |
+| [`MemoItem`](core/elements/memo_elements.md#memoitem) (abstract) | Single item foundation. Standards, hazards, stored software data, and message payloads are all item-native concepts. Whether an item is exchanged is expressed by its use in a port or flow, not by a second ontology root.… | `item def` |
+| [`MemoMission`](core/elements/memo_elements.md#memomission) (abstract) | Memo mission definition specializing `MemoRequirementElement`. | `requirement def` |
+| [`MemoNeed`](core/elements/memo_elements.md#memoneed) | Memo need definition specializing `MemoRequirementElement`. | `requirement def` |
+| [`MemoPart`](core/elements/memo_elements.md#memopart) (abstract) | Memo part definition specializing `MemoElement`. | `part def` |
+| [`MemoPort`](core/elements/memo_elements.md#memoport) (abstract) | Boundary feature foundation for typed ports. | `port def` |
+| [`MemoProductItem`](core/elements/memo_elements.md#memoproductitem) (abstract) | A part that is built, bought or released, so it has a place in the product structure: a system, a component, an assembly, a piece of software, an instrument. A risk, a comment or a use context is none of these. | `part def` |
+| [`MemoRequirementElement`](core/elements/memo_elements.md#memorequirementelement) (abstract) | Memo requirement element definition specializing `MemoElement`. | `requirement def` |
+| [`MemoResource`](core/elements/memo_elements.md#memoresource) (abstract) | A resource a body of work spends: an instrument, a person, a consumable or the platform. It carries what an hour of its capacity costs and what one use of it costs. | `part def` |
+| [`MemoState`](core/elements/memo_elements.md#memostate) | Memo state definition specializing `MemoElement`. | `state def` |
+| [`MemoUseCase`](core/elements/memo_elements.md#memousecase) (abstract) | Memo use case definition specializing `MemoElement`. | `use case def` |
+| [`MemoVerificationCase`](core/elements/memo_elements.md#memoverificationcase) (abstract) | Memo verification case definition specializing `MemoElement`. | `verification def` |
 | [`ModelAnnotation`](core/annotations/memo_annotations.md#modelannotation) (abstract) | Model annotation definition specializing `MemoPart`. | `part def` |
 | [`ModelComment`](core/annotations/memo_annotations.md#modelcomment) | Model comment definition specializing `ModelAnnotation`. | `part def` |
 | [`ModelNote`](core/annotations/memo_annotations.md#modelnote) | Model note definition specializing `ModelAnnotation`. | `part def` |
 | [`ModelRationale`](core/annotations/memo_annotations.md#modelrationale) | Model rationale definition specializing `ModelAnnotation`. | `part def` |
 | [`MoneyValue`](core/stdlib/money/money.md#moneyvalue) | Money value definition specializing `ScalarQuantityValue`. | `attribute def` |
-| [`RelationshipConsistencyRule`](core/consistency_rules/consistency_rules.md#relationshipconsistencyrule) | Relationship consistency rule definition specializing `ConsistencyRule`. | `part def` |
-| [`RequirementDriver`](core/common/memo_common.md#requirementdriver) | Requirement driver definition specializing `MemoPart`. | `part def` |
-| [`RiskDriver`](core/common/memo_common.md#riskdriver) | What a risk or a threat is to a requirement derived from it. Requirements and risk both name it. | `part def` |
+| [`RequirementDriver`](core/elements/memo_elements.md#requirementdriver) | Requirement driver definition specializing `MemoPart`. | `part def` |
+| [`RiskDriver`](core/elements/memo_elements.md#riskdriver) | What a risk or a threat is to a requirement derived from it. Requirements and risk both name it. | `part def` |
 | [`TerminologyCode`](core/terminology/terminology.md#terminologycode) | One coding of a concept in one code system. Mirrors the FHIR Coding datatype (system/version/code/display) so FHIR mappings stay lossless. | `attribute def` |
 | [`UdiCarrier`](core/terminology/terminology.md#udicarrier) | A device-identity carrier per IMDRF UDI guidance: the DI portion belongs to the device definition, PI portions to the instance. | `attribute def` |
-| [`VerifiableElement`](core/common/memo_common.md#verifiableelement) (abstract) | Verifiable element definition specializing `MemoPart`. | `part def` |
+| [`VerifiableElement`](core/elements/memo_elements.md#verifiableelement) (abstract) | Verifiable element definition specializing `MemoPart`. | `part def` |
 | [`WorkspaceMembershipEntry`](core/relationships/memo_workspace_membership.md#workspacemembershipentry) | One relation and the direction it places elements in a workspace. | `part def` |
 
 
@@ -424,9 +429,8 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`Abbreviation`](artifacts/glossary/memo_glossary.md#abbreviation) | Abbreviation definition specializing `MemoArtifact`. | `part def` |
 | [`ADRArtifact`](artifacts/core/memo_controlled_artifacts.md#adrartifact) | Adrartifact definition specializing `ModelOwnedArtifact`. | `part def` |
 | [`AnalysisNotebook`](artifacts/core/memo_controlled_artifacts.md#analysisnotebook) | Analysis notebook definition specializing `ModelOwnedArtifact`. | `part def` |
-| [`ArtifactKindDef`](artifacts/definitions/memo_artifact_definitions.md#artifactkinddef) | Artifact kind def definition specializing `MemoPart`. | `part def` |
 | [`ChangeRequest`](artifacts/configuration_management/memo_configuration_management_assurance.md#changerequest) | Change request definition specializing `MemoPart`. | `part def` |
-| [`ConfigurationItem`](artifacts/configuration_management/memo_configuration_management_assurance.md#configurationitem) | Configuration item definition specializing `MemoPart`. | `part def` |
+| [`ConfigurationItem`](artifacts/configuration_management/memo_configuration_management_assurance.md#configurationitem) | Configuration item definition specializing `MemoProductItem`. | `part def` |
 | [`ControlledArtifact`](artifacts/core/memo_controlled_artifacts.md#controlledartifact) | Controlled artifact definition specializing `MemoArtifact`. | `part def` |
 | [`DocumentDefinition`](artifacts/configuration_management/memo_configuration_management_documents.md#documentdefinition) | Document definition definition specializing `MemoArtifact`. | `part def` |
 | [`DocumentRevision`](artifacts/configuration_management/memo_configuration_management_documents.md#documentrevision) | Document revision definition specializing `ReleaseRecord`. | `part def` |
@@ -437,10 +441,10 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`ModelDataset`](artifacts/core/memo_controlled_artifacts.md#modeldataset) | Model dataset definition specializing `ModelOwnedArtifact`. | `part def` |
 | [`ModelOwnedArtifact`](artifacts/core/memo_controlled_artifacts.md#modelownedartifact) | Model owned artifact definition specializing `ControlledArtifact`. | `part def` |
 | [`ModelQueryScript`](artifacts/core/memo_controlled_artifacts.md#modelqueryscript) | Model query script definition specializing `ModelOwnedArtifact`. | `part def` |
-| [`Project`](artifacts/configuration_management/memo_configuration_management_implementation.md#project) | Project definition specializing `MemoPart`. | `part def` |
+| [`Project`](artifacts/configuration_management/memo_configuration_management_assurance.md#project) | Project definition specializing `MemoPart`. | `part def` |
 | [`RegulatedDevice`](artifacts/configuration_management/memo_configuration_management_assurance.md#regulateddevice) | Regulated device definition specializing `MemoPart`. | `part def` |
 | [`RegulatoryStandard`](artifacts/standards/memo_artifacts_standards_traceability.md#regulatorystandard) | A regulatory or consensus standard a project claims conformance to, identified by its full designation including edition and amendments (e.g. "IEC 62366-1:2015+AMD1:2020").… | `part def` |
-| [`ReleaseRecord`](artifacts/configuration_management/memo_configuration_management_core.md#releaserecord) | Release record definition specializing `MemoPart`. | `part def` |
+| [`ReleaseRecord`](artifacts/configuration_management/memo_configuration_management_core.md#releaserecord) | Release record definition specializing `MemoProductItem`. | `part def` |
 | [`RiskManagementFile`](artifacts/documents/risk_management/memo_risk_management.md#riskmanagementfile) | Risk management file definition specializing `ModelOwnedArtifact`. | `part def` |
 | [`SOUPVersion`](artifacts/configuration_management/memo_configuration_management_implementation.md#soupversion) | One version of a SOUP item, as its supplier released it. `revision` is the supplier's version. It is a release record, so it is `#ReleaseOf` its item and a product release `#Contains` it like any other.… | `part def` |
 | [`StandardClause`](artifacts/standards/memo_artifacts_standards_traceability.md#standardclause) | One normative clause of a RegulatoryStandard, at the depth at which the standard makes a distinct requirement a MEMO document actually claims.… | `part def` |
@@ -454,15 +458,11 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | --- | --- | --- |
 | [`Availability`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#availability) | Availability definition specializing `MemoQualityAttribute`. | `part def` |
 | [`ClinicalConcern`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#clinicalconcern) | Whether the device serves the clinical procedure and its intended use. | `concern def` |
-| [`ClinicalEngineer`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#clinicalengineer) | Clinical engineer definition specializing `MemoStakeholder`. | `part def` |
 | [`ColorStyle`](viewpoints/rendering/memo_rendering_diagrams.md#colorstyle) | Color style definition specializing `MemoPart`. | `part def` |
 | [`CybersecurityConcern`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#cybersecurityconcern) | Resistance to compromise of the device, its data, or the network it participates in. | `concern def` |
-| [`DiagramIntentMapping`](viewpoints/catalog/memo_viewpoint_catalog_diagrams.md#diagramintentmapping) | Diagram intent mapping definition specializing `MemoPart`. | `part def` |
-| [`EnumRendering`](viewpoints/rendering/memo_rendering_diagrams.md#enumrendering) | The display identity of one enumeration value. `enumValue` is the FULLY QUALIFIED value as the model stores it ("StatusKind::tbd"), which is the only spelling that identifies a member unambiguously.… | `part def` |
 | [`ExchangeField`](viewpoints/rendering/memo_rendering_diagrams.md#exchangefield) | Exchange field definition specializing `MemoPart`. | `part def` |
 | [`ExchangeTerm`](viewpoints/rendering/memo_rendering_diagrams.md#exchangeterm) | What another format calls one kind of element, so an export reads its vocabulary here and holds no list of its own. A term for `kindName` also covers the kinds that specialize it, until one has a term of its own in the same column.… | `part def` |
 | [`ExplorerClassification`](viewpoints/rendering/memo_rendering_diagrams.md#explorerclassification) | Where a source namespace's kinds appear in the Model Explorer tree. `sourceNamespace` names the ontology namespace or kind group the classification applies to; `explorerDomain` and `explorerGroup` name its place in MEMO's V-model taxonomy. | `part def` |
-| [`HardwareEngineer`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#hardwareengineer) | Hardware engineer definition specializing `MemoStakeholder`. | `part def` |
 | [`Interoperability`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#interoperability) | Interoperability definition specializing `MemoQualityAttribute`. | `part def` |
 | [`InteroperabilityConcern`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#interoperabilityconcern) | Correct exchange with the equipment and systems the device is used alongside. | `concern def` |
 | [`KindRendering`](viewpoints/rendering/memo_rendering_diagrams.md#kindrendering) | The colour every view and every application draws one kind of element in. A kind with no `KindRendering` of its own takes its supertype's, so colouring a family's root colours the family.… | `part def` |
@@ -503,7 +503,7 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`MemoRiskView`](viewpoints/definitions/memo_viewpoint_definitions_risk.md#memoriskview) | Memo risk view definition specializing `MemoGeneralView`. | `view def` |
 | [`MemoScreenLayoutView`](viewpoints/ui_layout/views/screen_layout_view/screen_layout_view.md#memoscreenlayoutview) | Memo screen layout view definition specializing `MemoDiagramView`. | `view def` |
 | [`MemoSequenceView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memosequenceview) | Memo sequence view definition specializing `MemoDiagramView`. | `view def` |
-| [`MemoStakeholder`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#memostakeholder) (abstract) | A stakeholder holds concerns. These are the engineering and regulatory roles a viewpoint is written FOR; the clinical actors who operate the device are OperationalParticipants and are a different population.… | `part def` |
+| [`MemoStakeholder`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#memostakeholder) | A stakeholder holds concerns. These are the engineering and regulatory roles a viewpoint is written FOR; the clinical actors who operate the device are OperationalParticipants and are a different population.… | `part def` |
 | [`MemoStateTransitionView`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#memostatetransitionview) | Memo state transition view definition specializing `MemoDiagramView`. | `view def` |
 | [`MemoThreatModelView`](viewpoints/definitions/memo_viewpoint_definitions_cybersecurity.md#memothreatmodelview) | Memo threat model view definition specializing `MemoGeneralView`. | `view def` |
 | [`MemoTraceabilityMatrixView`](viewpoints/matrix/memo_matrix_views.md#memotraceabilitymatrixview) | Memo traceability matrix view definition specializing `MemoDiagramView`. | `view def` |
@@ -517,25 +517,14 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`Performance`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#performance) | Performance definition specializing `MemoQualityAttribute`. | `part def` |
 | [`PerformanceConcern`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#performanceconcern) | Timing, throughput and capacity against what the clinical procedure demands. | `concern def` |
 | [`PrivacyConcern`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#privacyconcern) | Protection of patient and operator data through its lifecycle. | `concern def` |
-| [`PrivacyEngineer`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#privacyengineer) | Privacy engineer definition specializing `MemoStakeholder`. | `part def` |
-| [`ProjectLead`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#projectlead) | Project lead definition specializing `MemoStakeholder`. | `part def` |
 | [`RegulatoryConcern`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#regulatoryconcern) | Evidence a submission requires, and conformance to the standards claimed. | `concern def` |
-| [`RegulatoryEngineer`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#regulatoryengineer) | Regulatory engineer definition specializing `MemoStakeholder`. | `part def` |
 | [`ReliabilityConcern`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#reliabilityconcern) | Continuity of correct service, and behaviour on failure. | `concern def` |
 | [`SafetyConcern`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#safetyconcern) | Freedom from unacceptable risk of harm to the patient, the operator or a bystander. | `concern def` |
-| [`SafetyEngineer`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#safetyengineer) | Safety engineer definition specializing `MemoStakeholder`. | `part def` |
 | [`Security`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#security) | Security definition specializing `MemoQualityAttribute`. | `part def` |
-| [`SecurityEngineer`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#securityengineer) | Security engineer definition specializing `MemoStakeholder`. | `part def` |
-| [`SoftwareArchitect`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#softwarearchitect) | Software architect definition specializing `MemoStakeholder`. | `part def` |
-| [`SystemArchitect`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#systemarchitect) | System architect definition specializing `MemoStakeholder`. | `part def` |
 | [`SystemContextView`](viewpoints/context/views/system_context_view/system_context_view.md#systemcontextview) | Projects supply the subject and expose the participants of their own boundary. | `view def` |
 | [`Testability`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#testability) | Testability definition specializing `MemoQualityAttribute`. | `part def` |
 | [`Usability`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#usability) | Usability definition specializing `MemoQualityAttribute`. | `part def` |
 | [`UsabilityConcern`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#usabilityconcern) | Whether the intended user can operate the device correctly under use conditions. | `concern def` |
-| [`UsabilityEngineer`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#usabilityengineer) | Usability engineer definition specializing `MemoStakeholder`. | `part def` |
-| [`VerificationEngineer`](viewpoints/stakeholders_concerns/memo_stakeholders_concerns.md#verificationengineer) | Verification engineer definition specializing `MemoStakeholder`. | `part def` |
-| [`ViewInclusionRule`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#viewinclusionrule) | View inclusion rule definition specializing `MemoPart`. | `part def` |
-| [`ViewRule`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#viewrule) | View rule definition specializing `MemoPart`. | `part def` |
 | [`ViewSelectionQuery`](viewpoints/definitions/memo_viewpoint_definitions_diagrams.md#viewselectionquery) | View selection query definition specializing `MemoPart`. | `part def` |
 
 
@@ -545,21 +534,14 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
-| [`Archetype`](methodology/core/memo_core.md#archetype) | Archetype definition specializing `MemoPart`. | `part def` |
-| [`DhfDocumentBinding`](methodology/core/memo_core.md#dhfdocumentbinding) | Dhf document binding definition specializing `MemoPart`. | `part def` |
-| [`ElementUsageRule`](methodology/rules/memo_rules.md#elementusagerule) | Element usage rule definition specializing `ConsistencyRule`. | `part def` |
-| [`MethodLayer`](methodology/workflow/memo_workflow.md#methodlayer) | Method layer definition specializing `MemoPart`. | `part def` |
-| [`MethodologyDefinition`](methodology/core/memo_core.md#methodologydefinition) | Methodology definition definition specializing `MemoPart`. | `part def` |
-| [`MethodologyLibrary`](methodology/core/memo_core.md#methodologylibrary) | Methodology library definition specializing `MemoPart`. | `part def` |
-| [`MethodologyWorkflowStep`](methodology/workflow/memo_workflow.md#methodologyworkflowstep) | Methodology workflow step definition specializing `MemoAction`. | `action def` |
-| [`MethodWorkTask`](methodology/workflow/memo_workflow.md#methodworktask) | Method work task definition specializing `MemoPart`. | `part def` |
-| [`ModelingPattern`](methodology/patterns/memo_patterns.md#modelingpattern) | Modeling pattern definition specializing `MemoPart`. | `part def` |
-| [`ModelMethodBinding`](methodology/core/memo_core.md#modelmethodbinding) | What a model is bound to: its name, the methodology it is governed by, and the rule policies it adds. "Model" is what Architect opens, one repository and one compile; "project" means a change set in an iteration. | `part def` |
-| [`QualityGate`](methodology/gates/memo_gates.md#qualitygate) | Quality gate definition specializing `MemoPart`. | `part def` |
-| [`RelationUsageRule`](methodology/rules/memo_rules.md#relationusagerule) | Relation usage rule definition specializing `ConsistencyRule`. | `part def` |
-| [`ResolvedMethodology`](methodology/core/memo_core.md#resolvedmethodology) | Derived, never authored. The resolver projects this from a binding and its methodology chain. If it is serialized for review it is generated output that records its input hashes; it does not compete with the authored methodology and binding, and ontology source declares no ins… | `part def` |
-| [`RoleView`](methodology/core/memo_core.md#roleview) | Which viewpoints a role works with. A viewpoint names the stakeholders it is written for, and that is what a role sees by default; a methodology may say otherwise for a role, and then THIS is what the role sees, an override and not an addition.… | `part def` |
-| [`RulePolicy`](methodology/core/memo_core.md#rulepolicy) | A rule's disposition under one methodology or model binding. `targetRule` and `replacementRule` are typed references to the rule's own `constraint def`, narrowed at the usage with `ref :>> targetRule : <Rule>`.… | `part def` |
+| [`MethodLayer`](methodology/modeling_steps/memo_modeling_steps.md#methodlayer) | Method layer definition specializing `MemoPart`. | `part def` |
+| [`MethodLayerExtension`](methodology/modeling_steps/memo_modeling_steps.md#methodlayerextension) | What a later package adds to a row it does not own: work, kinds and viewpoints. Clinical adds the clinical procedures to the operational row. Its work is listed before the row's own. | `part def` |
+| [`MethodologyDefinition`](methodology/definitions/memo_methodology_definitions.md#methodologydefinition) | Methodology definition definition specializing `MemoPart`. | `part def` |
+| [`MethodWorkTask`](methodology/modeling_steps/memo_modeling_steps.md#methodworktask) | Method work task definition specializing `MemoPart`. | `part def` |
+| [`ModelingStep`](methodology/modeling_steps/memo_modeling_steps.md#modelingstep) | Modeling step definition specializing `MemoAction`. | `action def` |
+| [`ModelMethodBinding`](methodology/definitions/memo_methodology_definitions.md#modelmethodbinding) | What a model is bound to: its name, the methodology it is governed by, and the rule policies it adds. "Model" is what Architect opens, one repository and one compile; "project" means a change set in an iteration. | `part def` |
+| [`RoleView`](methodology/definitions/memo_methodology_definitions.md#roleview) | Which viewpoints a role works with. A viewpoint names the stakeholders it is written for, and that is what a role sees by default; a methodology may say otherwise for a role, and then THIS is what the role sees, an override and not an addition.… | `part def` |
+| [`RulePolicy`](methodology/definitions/memo_methodology_definitions.md#rulepolicy) | A rule's disposition under one methodology or model binding. `targetRule` and `replacementRule` are typed references to the rule's own `constraint def`, narrowed at the usage with `ref :>> targetRule : <Rule>`.… | `part def` |
 
 
 
@@ -584,21 +566,14 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 
 | Definition | Description | SysML kind |
 | --- | --- | --- |
-| [`RosActionAborted`](middleware/ros/memo_middleware_ros.md#rosactionaborted) | The terminal state for an action that the server aborted. | `state def` |
 | [`RosActionAcceptance`](middleware/ros/memo_middleware_ros.md#rosactionacceptance) (abstract) | Abstract payload type for the server response that accepts or rejects a goal. | `item def` |
-| [`RosActionAccepted`](middleware/ros/memo_middleware_ros.md#rosactionaccepted) | The state in which the server has accepted the goal. | `state def` |
 | [`RosActionCancel`](middleware/ros/memo_middleware_ros.md#rosactioncancel) (abstract) | Abstract payload type for a request to cancel an action. | `item def` |
-| [`RosActionCanceled`](middleware/ros/memo_middleware_ros.md#rosactioncanceled) | The terminal state for a canceled action. | `state def` |
-| [`RosActionCanceling`](middleware/ros/memo_middleware_ros.md#rosactioncanceling) | The state in which cancellation is in progress. | `state def` |
 | [`RosActionClient`](middleware/ros/memo_middleware_ros.md#rosactionclient) | An endpoint that sends goals and cancellation requests, and receives acceptance, feedback, results and status. | `port def` |
-| [`RosActionExecuting`](middleware/ros/memo_middleware_ros.md#rosactionexecuting) | The state in which the server is performing the action. | `state def` |
-| [`RosActionExecution`](middleware/ros/memo_middleware_ros.md#rosactionexecution) (abstract) | Abstract parent for the execution states of a ROS action. | `state def` |
 | [`RosActionFeedback`](middleware/ros/memo_middleware_ros.md#rosactionfeedback) (abstract) | Abstract payload type for progress feedback from an action server. | `item def` |
 | [`RosActionGoal`](middleware/ros/memo_middleware_ros.md#rosactiongoal) (abstract) | Abstract payload type for an action goal sent by a client. | `item def` |
 | [`RosActionResult`](middleware/ros/memo_middleware_ros.md#rosactionresult) (abstract) | Abstract payload type for the outcome of an action. | `item def` |
 | [`RosActionServer`](middleware/ros/memo_middleware_ros.md#rosactionserver) | An endpoint that receives goals and cancellation requests, and sends acceptance, feedback, results and status. | `port def` |
 | [`RosActionStatus`](middleware/ros/memo_middleware_ros.md#rosactionstatus) (abstract) | Abstract payload type for an action status report. | `item def` |
-| [`RosActionSucceeded`](middleware/ros/memo_middleware_ros.md#rosactionsucceeded) | The terminal state for successful completion. | `state def` |
 | [`RosContainerImage`](middleware/ros/memo_middleware_ros.md#roscontainerimage) | A container image that also records the ROS distribution and workspace overlay. | `part def` |
 | [`RosContainerRuntime`](middleware/ros/memo_middleware_ros.md#roscontainerruntime) | A container runtime that also records the ROS distribution, middleware implementation and domain identifier. | `part def` |
 | [`RosMessage`](middleware/ros/memo_middleware_ros.md#rosmessage) (abstract) | Abstract parent for ROS message definitions, with the ROS type name. | `item def` |
@@ -628,7 +603,11 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | [`ClinicalInstrument`](extensions/clinical/src/instruments/memo_clinical_instruments.md#clinicalinstrument) | A passive thing a step uses. Specialize it for each type of instrument. | `part def` |
 | [`ClinicalOpportunity`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalopportunity) | Something about the procedure that could be better than it is today. | `part def` |
 | [`ClinicalProcedure`](extensions/clinical/src/procedures/memo_clinical_procedures.md#clinicalprocedure) | One way to treat an indication: a clinical use case that has a clinical workflow and states its indications, target anatomy, endpoints, challenges and opportunities. It names no product. | `use case def` |
+| [`ClinicalScenario`](extensions/clinical/src/levels/memo_clinical_levels.md#clinicalscenario) | One path through a clinical workflow, made of clinical steps. | `action def` |
 | [`ClinicalStapler`](extensions/clinical/src/instruments/memo_clinical_instruments.md#clinicalstapler) | An instrument that joins or closes tissue with staples. | `part def` |
+| [`ClinicalStep`](extensions/clinical/src/levels/memo_clinical_levels.md#clinicalstep) | A step of a clinical scenario, the same whatever system is used. | `action def` |
+| [`ClinicalUseCase`](extensions/clinical/src/levels/memo_clinical_levels.md#clinicalusecase) | A use case of the care team, described without choosing a device. | `use case def` |
+| [`ClinicalWorkflow`](extensions/clinical/src/levels/memo_clinical_levels.md#clinicalworkflow) | Clinical work described without selecting a device or assigning product-specific estimates. | `part def` |
 
 
 ### Anatomy
@@ -638,4 +617,3 @@ Choose a layer or discipline below. Each name opens the exact definition and its
 | Definition | Description | SysML kind |
 | --- | --- | --- |
 | [`AnatomyEntity`](extensions/anatomy_base/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) (abstract) | Abstract parent for anatomical structures in a generated anatomy library. It supplies the common anatomical part and reference features. | `part def` |
-| [`AnatomySelector`](extensions/anatomy_base/src/selector/memo_extension_anatomy_selector.md#anatomyselector) | A selection of FMA identifiers and a depth for including their anatomical parts in a project library. | `part def` |

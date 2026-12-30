@@ -15,13 +15,13 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::core::relationships`. Declared packages: `memo_core_relationships_workspace_membership_documents`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/documents/relationships/memo_workspace_membership_documents.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/foundation/documents/relationships/memo_workspace_membership_documents.sysml)
 
 ??? info "Imports"
 
     | Visibility | Target |
     | --- | --- |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
     | private | `memo_core_enumerations_core::*` |
     | private | `memo_core_relationships_workspace_membership::*` |
 
@@ -31,7 +31,7 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
     // Which workspace the far end of each relation of this package belongs to.
     // The table and its three directions are explained in memo_core_relationships_workspace_membership (core).
     package memo_core_relationships_workspace_membership_documents {
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
         private import memo_core_enumerations_core::*;
         private import memo_core_relationships_workspace_membership::*;
 

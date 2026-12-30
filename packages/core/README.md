@@ -12,7 +12,7 @@ sysand add memoarchitect/memo-core
 Then import what you use in the model:
 
 ```sysml
-public import memo_core_common::*;
+public import memo_core_elements::*;
 ```
 
 It builds on no other package.

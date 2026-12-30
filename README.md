@@ -89,7 +89,7 @@ npm install --save-exact @memoarchitect/ontology@1.2.2
 | Find an element or a relationship | [Architecture layers](https://memoarchitect.com/memo/ontology/architecture/) · [Assurance disciplines](https://memoarchitect.com/memo/ontology/assurance/) |
 | Study a finished model | [Examples](https://memoarchitect.com/memo/examples/) · [Case studies](https://memoarchitect.com/memo/case-studies/) |
 | Look up a definition | [SysML reference](https://memoarchitect.com/memo/sysml-api/) |
-| Move to a new version | [Release notes](https://memoarchitect.com/memo/release-notes/) · [What stays the same in 1.x](https://memoarchitect.com/memo/reference/stability/) |
+| Move to a new version | [Release notes](https://memoarchitect.com/memo/release-notes/) · [What stays the same in 2.x](https://memoarchitect.com/memo/reference/stability/) |
 | Change MEMO | [Contribute](https://memoarchitect.com/memo/contributing/) |
 
 ## Extensions

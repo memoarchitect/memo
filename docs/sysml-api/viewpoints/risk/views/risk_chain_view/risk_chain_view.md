@@ -25,7 +25,7 @@ Public namespace: `memo::viewpoints::risk::views::risk_chain_view`. Declared pac
     | private | `memo_viewpoints_definitions_risk::*` |
     | private | `memo_core_enumerations_core::*` |
     | private | `memo_viewpoints_risk_risk_viewpoint::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "viewpoints/risk/views/risk_chain_view/risk_chain_view.sysml"
 
@@ -37,7 +37,7 @@ Public namespace: `memo::viewpoints::risk::views::risk_chain_view`. Declared pac
         private import memo_core_enumerations_core::*;
         private import memo_viewpoints_risk_risk_viewpoint::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
 
         view riskChainView : MemoRiskView {
             expose memo_viewpoints_risk_views_risk_chain_view::*;

@@ -25,7 +25,7 @@ Public namespace: `memo::viewpoints::physical::views::network_topology_view`. De
     | private | `memo_viewpoints_definitions_diagrams::*` |
     | private | `memo_core_enumerations_core::*` |
     | private | `memo_viewpoints_physical_physical_viewpoint::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "viewpoints/physical/views/network_topology_view/network_topology_view.sysml"
 
@@ -37,7 +37,7 @@ Public namespace: `memo::viewpoints::physical::views::network_topology_view`. De
         private import memo_core_enumerations_core::*;
         private import memo_viewpoints_physical_physical_viewpoint::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
 
         view networkTopologyView : MemoInternalBlockView {
             expose memo_viewpoints_physical_views_network_topology_view::*;

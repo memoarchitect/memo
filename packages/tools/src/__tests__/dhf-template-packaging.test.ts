@@ -8,7 +8,7 @@
 // path happens to exist.
 //
 // They live under `templates/dhf/` of the layer or discipline that
-// writes the document, a directory each package actually publishes. Before 1.3 they
+// writes the document, a directory each package actually publishes. Before 2.0 they
 // were in `src/artifacts/templates/dhf/`, the name that finds them in both.
 
 import { describe, it, expect } from 'vitest';

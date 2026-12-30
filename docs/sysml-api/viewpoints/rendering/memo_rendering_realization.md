@@ -22,7 +22,7 @@ Public namespace: `memo::viewpoints::rendering`. Declared packages: `memo_viewpo
     | Visibility | Target |
     | --- | --- |
     | private | `ScalarValues::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
     | private | `memo_viewpoints_definitions_layout::MemoLayoutLineStyle` |
     | private | `memo_viewpoints_rendering_diagrams::*` |
 
@@ -31,7 +31,7 @@ Public namespace: `memo::viewpoints::rendering`. Declared packages: `memo_viewpo
     ```sysml
     package memo_viewpoints_rendering_realization {
         private import ScalarValues::*;
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
         private import memo_viewpoints_definitions_layout::MemoLayoutLineStyle;
         private import memo_viewpoints_rendering_diagrams::*;
 

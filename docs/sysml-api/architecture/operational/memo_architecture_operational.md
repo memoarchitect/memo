@@ -23,7 +23,6 @@ Public namespace: `memo::architecture::operational`. Declared packages: `memo_ar
     | --- | --- |
     | public | `memo_architecture_operational_activities::*` |
     | public | `memo_architecture_operational_context_actors::*` |
-    | public | `memo_architecture_operational_context_stakeholders::*` |
     | public | `memo_architecture_operational_context_use_context::*` |
     | public | `memo_architecture_operational_rollups::*` |
     | public | `memo_architecture_operational_scenarios::*` |
@@ -46,7 +45,6 @@ Public namespace: `memo::architecture::operational`. Declared packages: `memo_ar
     package memo_architecture_operational {
         public import memo_architecture_operational_activities::*;
         public import memo_architecture_operational_context_actors::*;
-        public import memo_architecture_operational_context_stakeholders::*;
         public import memo_architecture_operational_context_use_context::*;
         public import memo_architecture_operational_rollups::*;
         public import memo_architecture_operational_scenarios::*;

@@ -39,14 +39,12 @@ view def SystemContextView :> MemoContextView
 
 ### Inherited MEMO features
 
-??? info "Show 29 inherited features"
+??? info "Show 27 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
     | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
     | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
@@ -54,7 +52,7 @@ view def SystemContextView :> MemoContextView
     | `queryDescription` | attribute | `String` | `1` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
     | `dataSourceDescription` | attribute | `String` | `1` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
     | `group` | attribute | `String` | `1` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
-    | `exposesElement` | ref | [`MemoPart`](../../../../core/common/memo_common.md#memopart) | `*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
+    | `exposesElement` | ref | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) | `*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
     | `exposesRelationship` | ref | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) | `*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
     | `layoutHint` | attribute | `String` | `1` | — | [`MemoDiagramView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memodiagramview) |
     | `styleHint` | attribute | `String` | `1` | — | [`MemoDiagramView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memodiagramview) |
@@ -71,7 +69,7 @@ view def SystemContextView :> MemoContextView
     | `diagramKind` | attribute | [`MemoDiagramKind`](../../../../core/enumerations/memo_enumerations_diagrams.md#memodiagramkind) | `0..1` | `MemoDiagramKind::'context'` | [`MemoContextView`](../../../definitions/memo_viewpoint_definitions_operational.md#memocontextview) |
     | `viewKind` | attribute | [`DiagramViewKind`](../../../../core/enumerations/memo_enumerations_core.md#diagramviewkind) | `1` | `DiagramViewKind::general` | [`MemoContextView`](../../../definitions/memo_viewpoint_definitions_operational.md#memocontextview) |
     | `presentationKind` | attribute | [`PresentationKind`](../../../../core/enumerations/memo_enumerations_core.md#presentationkind) | `*` | `PresentationKind::contextDiagram` | [`MemoContextView`](../../../definitions/memo_viewpoint_definitions_operational.md#memocontextview) |
-    | `subjectElement` | ref | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) | `1` | — | [`MemoContextView`](../../../definitions/memo_viewpoint_definitions_operational.md#memocontextview) |
+    | `subjectElement` | ref | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) | `1` | — | [`MemoContextView`](../../../definitions/memo_viewpoint_definitions_operational.md#memocontextview) |
 
 
 
@@ -89,7 +87,7 @@ Public namespace: `memo::viewpoints::context::views::system_context_view`. Decla
     | private | `memo_viewpoints_definitions_operational::*` |
     | private | `memo_core_enumerations_core::*` |
     | private | `memo_viewpoints_context_context_viewpoint::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "viewpoints/context/views/system_context_view/system_context_view.sysml"
 
@@ -101,7 +99,7 @@ Public namespace: `memo::viewpoints::context::views::system_context_view`. Decla
         private import memo_core_enumerations_core::*;
         private import memo_viewpoints_context_context_viewpoint::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
 
         // Projects supply the subject and expose the participants of their own boundary.
         view def SystemContextView :> MemoContextView {

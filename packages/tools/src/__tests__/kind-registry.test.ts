@@ -53,7 +53,7 @@ describe('resolveNamespaceFromPath', () => {
     it('derives the complete MEMO namespace from a nested src path', () => {
         expect(resolveNamespaceFromPath(
             '/repo/memo/src/assurance/risk/analysis/memo_fmea.sysml',
-        )).toEqual(['assurance', 'safety_risk', 'analysis']);
+        )).toEqual(['assurance', 'risk', 'analysis']);
     });
 
     it('supports the legacy sysml source-root convention', () => {

@@ -7,46 +7,7 @@ Rules · [Read the guide](../../../reference/areas/rules.md)
 
 [Table notation](../../index.md#how-to-read-a-definition)
 
-- [`HazardMaxControlsRule`](#hazardmaxcontrolsrule)
-
-
-## HazardMaxControlsRule
-
-Constraint that checks hazard max controls rule.
-
-
-
-```sysml
-constraint def HazardMaxControlsRule :> MemoConsistencyRule
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `constraint def` |
-| Abstract | No |
-| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`HazardMaxControlsRule`](quantitative_rules_risk.md#hazardmaxcontrolsrule) |
-| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`HazardMaxControlsRule`](quantitative_rules_risk.md#hazardmaxcontrolsrule) |
-| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`HazardMaxControlsRule`](quantitative_rules_risk.md#hazardmaxcontrolsrule) |
-| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Hazard"` | [`HazardMaxControlsRule`](quantitative_rules_risk.md#hazardmaxcontrolsrule) |
-| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::info` | [`HazardMaxControlsRule`](quantitative_rules_risk.md#hazardmaxcontrolsrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"Excessive controls per hazard suggests the hazard is too broad and should be decomposed."` | [`HazardMaxControlsRule`](quantitative_rules_risk.md#hazardmaxcontrolsrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"mitigates->size() <= 10"` | [`HazardMaxControlsRule`](quantitative_rules_risk.md#hazardmaxcontrolsrule) |
-
-### Inherited MEMO features
-
-??? info "Show 1 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+This file imports packages or declares model content. It introduces no new types.
 
 
 
@@ -63,7 +24,7 @@ Public namespace: `memo::rules::quantitative`. Declared packages: `memo_rules_qu
     | private | `ScalarValues::*` |
     | private | `memo_core_consistency_rules::*` |
     | private | `memo_core_enumerations_core::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "rules/quantitative/quantitative_rules_risk.sysml"
 
@@ -72,19 +33,7 @@ Public namespace: `memo::rules::quantitative`. Declared packages: `memo_rules_qu
         private import ScalarValues::*;
         private import memo_core_consistency_rules::*;
         private import memo_core_enumerations_core::*;
-        private import memo_core_common::*;
-
-        constraint def HazardMaxControlsRule :> MemoConsistencyRule {
-            @MemoIdentity { :>> providedId = "QT-001"; }
-            attribute tailoring = RuleTailoringKind::assurance;
-            attribute domain = RuleDomainKind::modelling;
-            attribute obligation = RuleObligationKind::recommended;
-            attribute appliesTo = "Hazard";
-            attribute severity = RuleSeverityKind::info;
-            attribute rationaleText = "Excessive controls per hazard suggests the hazard is too broad and should be decomposed.";
-            attribute predicateExpression = "mitigates->size() <= 10";
-            constraint { true }
-        }
+        private import memo_core_elements::*;
     }
 
     ```

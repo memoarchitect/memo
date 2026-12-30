@@ -17,7 +17,7 @@ model/
       operational/  functional/  logical/  implementation/  realization/
       decisions/
     assurance/
-      requirements/  safety_risk/  cybersecurity/  human_factors/
+      requirements/  risk/  cybersecurity/  human_factors/
       verification_validation/
     viewpoints/
       <viewpointName>/
@@ -52,7 +52,7 @@ package infusion_pump_catalog {
     private import ScalarValues::*;
 
     private import memo_core_enumerations::*;
-    private import memo_methodology_core::*;
+    private import memo_methodology_definitions::*;
     private import memo_methodology_profiles::*;
 
     private import infusion_pump_architecture::*;
@@ -95,11 +95,11 @@ that declares it. Nothing else lists them:
 
 ```sysml
 package gpca_methodology {
-    private import memo_methodology_core::*;
+    private import memo_methodology_definitions::*;
     private import memo_methodology_profiles::*;
 
     public import memo_architecture_operational::*;   // a layer
-    public import memo_assurance_safety_risk::*;      // one package
+    public import memo_assurance_risk::*;      // one package
     public import memo_rules_closure::*;              // the rules it runs
 
     part gpcaMethodDefinition : MethodologyDefinition {

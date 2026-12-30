@@ -14,19 +14,19 @@ Artifacts · [Read the guide](../../../reference/areas/artifacts.md)
 
 ## ReleaseRecord
 
-Release record definition specializing `MemoPart`.
+Release record definition specializing `MemoProductItem`.
 
 
 
 ```sysml
-part def ReleaseRecord :> MemoPart
+part def ReleaseRecord :> MemoProductItem
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+| Specializes | [`MemoProductItem`](../../core/elements/memo_elements.md#memoproductitem) |
 
 
 
@@ -44,17 +44,15 @@ part def ReleaseRecord :> MemoPart
 
 ### Inherited MEMO features
 
-??? info "Show 7 inherited features"
+??? info "Show 5 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -106,7 +104,7 @@ metadata def Contains :> MemoTypedDependency
 
 Public namespace: `memo::artifacts::configuration_management`. Declared packages: `memo_artifacts_configuration_management_core`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/configuration_management/memo_configuration_management_core.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/foundation/core/configuration_management/memo_configuration_management_core.sysml)
 
 ??? info "Imports"
 
@@ -115,7 +113,7 @@ Public namespace: `memo::artifacts::configuration_management`. Declared packages
     | private | `Metaobjects::SemanticMetadata` |
     | private | `ScalarValues::*` |
     | private | `memo_core_relationships::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "artifacts/configuration_management/memo_configuration_management_core.sysml"
 
@@ -125,7 +123,7 @@ Public namespace: `memo::artifacts::configuration_management`. Declared packages
         private import ScalarValues::*;
         private import memo_core_relationships::*;   // MemoRelationship
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
 
         // A release record is one release of one item: rev D and rev E of a part,
         // or its EU and its US release, are separate records, each with its own
@@ -147,7 +145,7 @@ Public namespace: `memo::artifacts::configuration_management`. Declared packages
         // A release of a system of systems is the same record with a system of systems for its item. It
         // `#Contains` the records of the system releases it pins, and is the validated configuration:
         // `#VerifiedByCase` names the verification cases that validated it.
-        part def ReleaseRecord :> MemoPart {
+        part def ReleaseRecord :> MemoProductItem {
             @MemoIdentity { :>> label = "Release record"; }
             // Not given for a release the manufacturer did not make (`SOUPVersion`), or not numbered yet.
             attribute :>> partNumber : String[0..1];

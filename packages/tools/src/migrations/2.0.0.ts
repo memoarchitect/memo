@@ -111,7 +111,9 @@ function renameTypes(text: string, declared: ReadonlySet<string>, renamed: Set<s
         match => match[1] + swap(match[2]));
     // `attribute :>> outputKinds = ("Interface", "System");`
     result = result.replace(/\b(\w*(?:Kinds?|TypeName)|appliesTo)\b(\s*=\s*)([^;]*"[^;]*);/g, (whole, attribute: string, equals: string, value: string) =>
-        `${attribute}${equals}${value.replace(/"[^"]*"/g, list => list.replace(new RegExp(`\\b(?:${any})\\b`, 'g'), name => swap(name)))};`);
+        `${attribute}${equals}${value.replace(/"[^"]*"/g, list => list.replace(new RegExp(`\\b(?:${any})\\b`, 'g'), name =>
+            // The relation of two interfaces' ends is `interface` in a view, whatever types it.
+            name === 'Interface' && /Relationship/.test(attribute) ? 'interface' : swap(name)))};`);
     return result;
 }
 
@@ -136,6 +138,7 @@ function importMoved(text: string, declared: ReadonlySet<string>, what: string[]
 function typeKeywords(text: string, what: Set<string>): string {
     const pattern = /#(\w+)\s+(?:((?:abstract\s+)?(?:connection|allocation|interface))(\s+def)?\b\s*)?((?!(?:connect|allocate|from|connection|allocation|interface)\b)[A-Za-z_]\w*|'[^'\n]*')?\s*((?::>>?|:|specializes\b)\s*[\w:, ~]*?)?(?=\s*(?:\bconnect\b|\ballocate\b|\{|;|\())/g;
     return replaceCode(text, pattern, match => {
+        const space = /\s*$/.exec(match[0])![0];
         const [whole, keyword, element, def, name, typing] = match;
         const type = typeOfKeyword(keyword);
         if (!type) return undefined;
@@ -143,10 +146,10 @@ function typeKeywords(text: string, what: Set<string>): string {
         const kind = element ?? (after.startsWith('allocate') ? 'allocation' : 'connection');
         what.add(`#${keyword} is written as the type ${type}`);
         const head = `${kind}${def ?? ''}${name ? ` ${name}` : ''}`;
-        if (def) return `${head} :> ${[...typing ? typing.replace(/^(?::>|specializes)\s*/, '').split(/\s*,\s*/) : [], type].filter(Boolean).join(', ')}`;
+        if (def) return `${head} :> ${[...typing ? typing.replace(/^(?::>|specializes)\s*/, '').split(/\s*,\s*/) : [], type].filter(Boolean).join(', ')}${space}`;
         const given = typing?.startsWith(':') && !typing.startsWith(':>') ? typing.slice(1).trim() : '';
-        if (given.split(/\s*,\s*/).some(one => simpleName(one) === type)) return `${head} ${typing!.trim()}`;
-        return given ? `${head} : ${given}, ${type}` : `${head} : ${type}${typing ? ` ${typing.trim()}` : ''}`;
+        if (given.split(/\s*,\s*/).some(one => simpleName(one) === type)) return `${head} ${typing!.trim()}${space}`;
+        return `${given ? `${head} : ${given}, ${type}` : `${head} : ${type}${typing ? ` ${typing.trim()}` : ''}`}${space}`;
     });
 }
 

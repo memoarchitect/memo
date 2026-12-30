@@ -11,11 +11,9 @@ Human factors · [Read the guide](../../../ontology/human-factors.md)
 - [`HazardRelatedUseScenario`](#hazardrelatedusescenario)
 - [`UseError`](#useerror)
 - [`CommitsUseError`](#commitsuseerror)
-- [`CommitsUseErrorMetadata`](#commitsuseerrormetadata)
 - [`EvaluatesTask`](#evaluatestask)
-- [`EvaluatesTaskMetadata`](#evaluatestaskmetadata)
 - [`TestedByUsability`](#testedbyusability)
-- [`TestedByUsabilityMetadata`](#testedbyusabilitymetadata)
+- [`ErrorAtElement`](#erroratelement)
 
 
 ## CriticalTask
@@ -49,7 +47,7 @@ action def CriticalTask specializes ScenarioStep
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
     | `trigger` | attribute | `String` | `1` | — | [`ScenarioStep`](../../architecture/operational/activities/memo_activities.md#scenariostep) |
     | `preCondition` | attribute | `String` | `1` | — | [`ScenarioStep`](../../architecture/operational/activities/memo_activities.md#scenariostep) |
     | `postCondition` | attribute | `String` | `1` | — | [`ScenarioStep`](../../architecture/operational/activities/memo_activities.md#scenariostep) |
@@ -57,8 +55,8 @@ action def CriticalTask specializes ScenarioStep
     | `taskGoal` | attribute | `String` | `1` | — | [`ScenarioStep`](../../architecture/operational/activities/memo_activities.md#scenariostep) |
     | `expectedDuration` | attribute | `DurationValue` | `1` | — | [`ScenarioStep`](../../architecture/operational/activities/memo_activities.md#scenariostep) |
     | `expectedDifficulty` | attribute | [`DemandLevelKind`](../../architecture/operational/activities/memo_activities.md#demandlevelkind) | `0..1` | — | [`ScenarioStep`](../../architecture/operational/activities/memo_activities.md#scenariostep) |
-    | `instruments` | ref | [`MemoResource`](../../core/common/memo_common.md#memoresource) | `0..*` | — | [`ScenarioStep`](../../architecture/operational/activities/memo_activities.md#scenariostep) |
-    | `targets` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `0..*` | — | [`ScenarioStep`](../../architecture/operational/activities/memo_activities.md#scenariostep) |
+    | `instruments` | ref | [`MemoResource`](../../core/elements/memo_elements.md#memoresource) | `0..*` | — | [`ScenarioStep`](../../architecture/operational/activities/memo_activities.md#scenariostep) |
+    | `targets` | ref | [`MemoPart`](../../core/elements/memo_elements.md#memopart) | `0..*` | — | [`ScenarioStep`](../../architecture/operational/activities/memo_activities.md#scenariostep) |
     | `frequencyOfUse` | attribute | `String` | `1` | — | [`ScenarioStep`](../../architecture/operational/activities/memo_activities.md#scenariostep) |
     | `automated` | attribute | `Boolean` | `1` | — | [`ScenarioStep`](../../architecture/operational/activities/memo_activities.md#scenariostep) |
     | `perceptualCue` | attribute | `String` | `1` | — | [`ScenarioStep`](../../architecture/operational/activities/memo_activities.md#scenariostep) |
@@ -92,13 +90,13 @@ action def HazardRelatedUseScenario specializes OperativeScenario
 
 ### Inherited MEMO features
 
-??? info "Show 20 inherited features"
+??? info "Show 12 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../core/common/memo_common.md#memoconstrainedoccurrence) |
-    | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../core/common/memo_common.md#memoconstrainedoccurrence) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+    | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../core/elements/memo_elements.md#memoconstrainedoccurrence) |
+    | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../core/elements/memo_elements.md#memoconstrainedoccurrence) |
     | `scenarioKind` | attribute | [`ScenarioKind`](../../architecture/operational/scenarios/memo_scenarios.md#scenariokind) | `1` | `ScenarioKind::nominal` | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
     | `initialState` | attribute | `String` | `1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
     | `trigger` | attribute | `String` | `1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
@@ -108,14 +106,6 @@ action def HazardRelatedUseScenario specializes OperativeScenario
     | `pathSummary` | attribute | `String` | `1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
     | `useContext` | ref | [`UseContext`](../../architecture/operational/context/use_context/memo_use_context.md#usecontext) | `0..1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
     | `likelihood` | attribute | [`ProbabilityValue`](../../architecture/operational/activities/memo_activities.md#probabilityvalue) | `0..1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `actorDescription` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `assumptionSummary` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `guaranteeSummary` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `securityObjective` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `abuseCase` | ref | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) | `0..1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `defaultCategory` | attribute | `inferred by SysML` | `0..1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `verificationEnvironment` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
-    | `stimulusSummary` | attribute | `String` | `1` | — | [`OperativeScenario`](../../architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
 
 
 
@@ -133,7 +123,7 @@ part def UseError specializes MemoPart
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+| Specializes | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -147,19 +137,15 @@ part def UseError specializes MemoPart
 
 ### Inherited MEMO features
 
-??? info "Show 9 inherited features"
+??? info "Show 5 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -206,28 +192,6 @@ connection def CommitsUseError :> MemoRelationship
 
 
 
-## CommitsUseErrorMetadata
-
-Commits use error metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <commitsUseError> CommitsUseErrorMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
 ## EvaluatesTask
 
 Typed relationship from `MemoEvidence` to `ScenarioStep`.
@@ -251,7 +215,7 @@ connection def EvaluatesTask :> MemoRelationship
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `isTrace` | attribute | `Boolean` | `1` | `true` | [`EvaluatesTask`](memo_human_factors.md#evaluatestask) |
-| `evaluation` | end | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) | `1` | — | [`EvaluatesTask`](memo_human_factors.md#evaluatestask) |
+| `evaluation` | end | [`MemoEvidence`](../../core/elements/memo_elements.md#memoevidence) | `1` | — | [`EvaluatesTask`](memo_human_factors.md#evaluatestask) |
 | `task` | end | [`ScenarioStep`](../../architecture/operational/activities/memo_activities.md#scenariostep) | `1` | — | [`EvaluatesTask`](memo_human_factors.md#evaluatestask) |
 
 ### Inherited MEMO features
@@ -268,28 +232,6 @@ connection def EvaluatesTask :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-
-
-
-## EvaluatesTaskMetadata
-
-Evaluates task metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <evaluatesTask> EvaluatesTaskMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
 
 
 
@@ -317,7 +259,7 @@ connection def TestedByUsability :> MemoRelationship
 | --- | --- | --- | --- | --- | --- |
 | `isTrace` | attribute | `Boolean` | `1` | `true` | [`TestedByUsability`](memo_human_factors.md#testedbyusability) |
 | `uiElementOrTask` | end | `inferred by SysML` | `1` | — | [`TestedByUsability`](memo_human_factors.md#testedbyusability) |
-| `usabilityTest` | end | [`MemoVerificationCase`](../../core/common/memo_common.md#memoverificationcase) | `1` | — | [`TestedByUsability`](memo_human_factors.md#testedbyusability) |
+| `usabilityTest` | end | [`MemoVerificationCase`](../../core/elements/memo_elements.md#memoverificationcase) | `1` | — | [`TestedByUsability`](memo_human_factors.md#testedbyusability) |
 
 ### Inherited MEMO features
 
@@ -336,25 +278,46 @@ connection def TestedByUsability :> MemoRelationship
 
 
 
-## TestedByUsabilityMetadata
+## ErrorAtElement
 
-Tested by usability metadata definition specializing `SemanticMetadata`.
+Typed relationship from `MemoPart` to `MemoPart`.
 
 
 
 ```sysml
-metadata def <testedByUsability> TestedByUsabilityMetadata :> SemanticMetadata
+connection def ErrorAtElement :> MemoRelationship
 ```
 
 | Property | Value |
 | --- | --- |
-| Kind | `metadata def` |
+| Kind | `connection def` |
 | Abstract | No |
-| Specializes | `SemanticMetadata` |
+| Specializes | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
+### Direct features
 
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `isTrace` | attribute | `Boolean` | `1` | `true` | [`ErrorAtElement`](memo_human_factors.md#erroratelement) |
+| `useError` | end | [`MemoPart`](../../core/elements/memo_elements.md#memopart) | `1` | — | [`ErrorAtElement`](memo_human_factors.md#erroratelement) |
+| `element` | end | [`MemoPart`](../../core/elements/memo_elements.md#memopart) | `1` | — | [`ErrorAtElement`](memo_human_factors.md#erroratelement) |
+
+### Inherited MEMO features
+
+??? info "Show 8 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
+    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
 
 
 
@@ -370,7 +333,7 @@ Public namespace: `memo::assurance::human_factors`. Declared packages: `memo_ass
     | --- | --- |
     | private | `Metaobjects::SemanticMetadata` |
     | private | `ScalarValues::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
     | private | `memo_core_enumerations_core::*` |
     | private | `memo_core_enumerations_human_factors::*` |
     | private | `memo_core_relationships::*` |
@@ -390,7 +353,7 @@ Public namespace: `memo::assurance::human_factors`. Declared packages: `memo_ass
         private import Metaobjects::SemanticMetadata;
         private import ScalarValues::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
         private import memo_core_enumerations_core::*;
         private import memo_core_enumerations_human_factors::*;
         private import memo_core_relationships::*;
@@ -402,14 +365,14 @@ Public namespace: `memo::assurance::human_factors`. Declared packages: `memo_ass
         // guidance). A step of any level becomes one by a second type: `action a : ClinicalStep, CriticalTask`.
         action def CriticalTask specializes ScenarioStep {
             @MemoIdentity { :>> label = "Critical task"; }
-            attribute :>> potentialHarm : String[0..1];
-            attribute :>> severityIfFailed : SeverityKind[0..1];
+            attribute potentialHarm : String[0..1];
+            attribute severityIfFailed : SeverityKind[0..1];
         }
 
         // IEC 62366-1 3.9.
         action def HazardRelatedUseScenario specializes OperativeScenario {
             @MemoIdentity { :>> label = "Hazard-related use scenario"; }
-            attribute :>> selectionRationale : String;
+            attribute selectionRationale : String;
         }
 
         part def UseError specializes MemoPart {
@@ -425,23 +388,12 @@ Public namespace: `memo::assurance::human_factors`. Declared packages: `memo_ass
             end task : ScenarioStep :>> source;
             end useError : UseError :>> target;
         }
-        abstract connection commitsUseErrorLinks : CommitsUseError[*];
-        metadata def <commitsUseError> CommitsUseErrorMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = commitsUseErrorLinks meta SysML::Usage;
-        }
+
         connection def EvaluatesTask :> MemoRelationship {
             @MemoIdentity { :>> label = "Evaluates task"; }
             attribute :>> isTrace = true;
             end evaluation : MemoEvidence :>> source;
             end task : ScenarioStep :>> target;
-        }
-        abstract connection evaluatesTaskLinks : EvaluatesTask[*];
-        metadata def <evaluatesTask> EvaluatesTaskMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = evaluatesTaskLinks meta SysML::Usage;
         }
 
         // ── Relations owned by this package ─────────────────────────────
@@ -457,11 +409,20 @@ Public namespace: `memo::assurance::human_factors`. Declared packages: `memo_ass
             end uiElementOrTask :>> source;
             end usabilityTest : MemoVerificationCase :>> target;
         }
-        abstract connection testedByUsabilityLinks : TestedByUsability[*];
-        metadata def <testedByUsability> TestedByUsabilityMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = testedByUsabilityLinks meta SysML::Usage;
+
+        // A UI scenario realizes a functional scenario one layer up: each is a
+        // OperativeScenario selected by scenarioKind rather than a separate definition.
+        // Target is `MemoPart`. IEC 62366-1 scopes the user interface to every
+        // means of interaction, so a use error lands wherever the user got it
+        // wrong — a mis-keyed connector, a moulded marking, a tube routed
+        // backwards — not only on a control. Narrowing this to an interaction
+        // base made those unmodellable.
+        // The source is a `UseError`. CR-ONT-153 checks it.
+        connection def ErrorAtElement :> MemoRelationship {
+            @MemoIdentity { :>> label = "Error at element"; }
+            attribute :>> isTrace = true;
+            end useError : MemoPart :>> source;
+            end element : MemoPart :>> target;
         }
     }
 

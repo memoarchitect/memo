@@ -7,46 +7,7 @@ Rules · [Read the guide](../../../reference/areas/rules.md)
 
 [Table notation](../../index.md#how-to-read-a-definition)
 
-- [`SwComponentMaxInterfacesRule`](#swcomponentmaxinterfacesrule)
-
-
-## SwComponentMaxInterfacesRule
-
-Constraint that checks sw component max interfaces rule.
-
-
-
-```sysml
-constraint def SwComponentMaxInterfacesRule :> MemoConsistencyRule
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `constraint def` |
-| Abstract | No |
-| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`SwComponentMaxInterfacesRule`](quantitative_rules_cybersecurity.md#swcomponentmaxinterfacesrule) |
-| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`SwComponentMaxInterfacesRule`](quantitative_rules_cybersecurity.md#swcomponentmaxinterfacesrule) |
-| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`SwComponentMaxInterfacesRule`](quantitative_rules_cybersecurity.md#swcomponentmaxinterfacesrule) |
-| `appliesTo` | attribute | `inferred by SysML` | `1` | `"SoftwareModule"` | [`SwComponentMaxInterfacesRule`](quantitative_rules_cybersecurity.md#swcomponentmaxinterfacesrule) |
-| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::info` | [`SwComponentMaxInterfacesRule`](quantitative_rules_cybersecurity.md#swcomponentmaxinterfacesrule) |
-| `rationaleText` | attribute | `inferred by SysML` | `1` | `"High interface count indicates excessive coupling; consider decomposition."` | [`SwComponentMaxInterfacesRule`](quantitative_rules_cybersecurity.md#swcomponentmaxinterfacesrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"threatenedBy->size() <= 8"` | [`SwComponentMaxInterfacesRule`](quantitative_rules_cybersecurity.md#swcomponentmaxinterfacesrule) |
-
-### Inherited MEMO features
-
-??? info "Show 1 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+This file imports packages or declares model content. It introduces no new types.
 
 
 
@@ -63,7 +24,7 @@ Public namespace: `memo::rules::quantitative`. Declared packages: `memo_rules_qu
     | private | `ScalarValues::*` |
     | private | `memo_core_consistency_rules::*` |
     | private | `memo_core_enumerations_core::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "rules/quantitative/quantitative_rules_cybersecurity.sysml"
 
@@ -72,19 +33,7 @@ Public namespace: `memo::rules::quantitative`. Declared packages: `memo_rules_qu
         private import ScalarValues::*;
         private import memo_core_consistency_rules::*;
         private import memo_core_enumerations_core::*;
-        private import memo_core_common::*;
-
-        constraint def SwComponentMaxInterfacesRule :> MemoConsistencyRule {
-            @MemoIdentity { :>> providedId = "QT-002"; }
-            attribute tailoring = RuleTailoringKind::assurance;
-            attribute domain = RuleDomainKind::modelling;
-            attribute obligation = RuleObligationKind::recommended;
-            attribute appliesTo = "SoftwareModule";
-            attribute severity = RuleSeverityKind::info;
-            attribute rationaleText = "High interface count indicates excessive coupling; consider decomposition.";
-            attribute predicateExpression = "threatenedBy->size() <= 8";
-            constraint { true }
-        }
+        private import memo_core_elements::*;
     }
 
     ```

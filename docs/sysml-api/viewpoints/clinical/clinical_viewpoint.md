@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::clinical`. Declared packages: `memo_viewpoints_clinical_clinical_viewpoint`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/common/viewpoints/clinical_evidence/clinical_viewpoint.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/traceability/viewpoints/clinical_evidence/clinical_viewpoint.sysml)
 
 ??? info "Imports"
 
@@ -25,7 +25,7 @@ Public namespace: `memo::viewpoints::clinical`. Declared packages: `memo_viewpoi
     | private | `memo_viewpoints_definitions_diagrams::*` |
     | private | `memo_core_enumerations_core::*` |
     | private | `memo_viewpoints_stakeholders_concerns::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "viewpoints/clinical/clinical_viewpoint.sysml"
 
@@ -37,7 +37,7 @@ Public namespace: `memo::viewpoints::clinical`. Declared packages: `memo_viewpoi
         private import memo_core_enumerations_core::*;
         private import memo_viewpoints_stakeholders_concerns::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
 
         viewpoint clinicalViewpoint : MemoViewpoint {
             @MemoIdentity { :>> providedId = "VP-CLIN"; :>> label = "ClinicalViewpoint"; }

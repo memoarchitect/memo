@@ -115,7 +115,7 @@ describe('DD-2: only required ScalarValues may be imported directly (ADR-1-13)',
 describe('DD-4: Syside compatibility — structural invariants', () => {
     // SysIDE indexes packages document-by-document and does not merge reopened
     // namespace wrappers reliably. Each source therefore owns one readable,
-    // path-derived package; memo_namespaces.sysml supplies the canonical aliases.
+    // path-derived package; memo.sysml supplies the canonical aliases.
     function extractPackages(text: string): { all: string[]; leaves: string[] } {
         const clean = text
             .replace(/\/\*[\s\S]*?\*\//g, '')   // block comments
@@ -288,10 +288,10 @@ describe('DD-4: Syside compatibility — structural invariants', () => {
         const mismatches: string[] = [];
         for (const e of allEntries) {
             const innerPath = innerPathOf(e.relPath);
-            if (!innerPath || innerPath === 'memo_namespaces.sysml') continue;
+            if (!innerPath || innerPath === 'memo.sysml') continue;
             const innerDir = dirname(innerPath);
             const dirSegments = innerDir === '.' ? [] : innerDir.split('/');
-            const normalizedDir = dirSegments.join('_').replace(/[^A-Za-z0-9]+/g, '_');
+            const normalizedDir = dirSegments.join('_').replace(/^methodology_(?=modeling_steps)/, '').replace(/[^A-Za-z0-9]+/g, '_');
             const expectedBase = normalizedDir ? `memo_${normalizedDir}` : 'memo';
             for (const packageName of e.allPackages) {
                 if (packageName !== expectedBase && !packageName.startsWith(`${expectedBase}_`)) {
@@ -313,7 +313,7 @@ describe('DD-4: Syside compatibility — structural invariants', () => {
 describe('DD-5: sysand publish dry-run — publishable packages', () => {
     const PACKAGE_MAP: { name: string; level: string; dirs: string[] }[] = [
         { name: '@memoarchitect/core', level: 'L0', dirs: ['src/foundation/core'] },
-        { name: '@memoarchitect/ontology', level: 'L1', dirs: ['src/ontology'] },
+        { name: '@memoarchitect/ontology', level: 'L1', dirs: ['src/memo.sysml'] },
         { name: '@memoarchitect/risk', level: 'L1', dirs: ['src/assurance/risk'] },
         { name: '@memoarchitect/methodology-default', level: 'L2', dirs: ['src/methodology'] },
     ];

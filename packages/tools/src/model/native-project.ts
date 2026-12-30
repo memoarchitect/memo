@@ -396,11 +396,11 @@ export function discoverLibraryRoots(
     // `finishResolution` says which packages it uses and does not list.
     for (const folder of bundledPackageFolders()) add(folder);
 
-    // Before 1.3 the ontology was one package. A project that keeps such a version has its layers and disciplines in
+    // Before 2.0 the ontology was one package. A project that keeps such a version has its layers and disciplines in
     // it, so the ones that came with MEMO Tools would declare them again: they are one set, and the project's is
-    // used. What is built on them, as clinical 1.3 is, does not go with that ontology either.
+    // used. What is built on them, as clinical 2.0 is, does not go with that ontology either.
     const ontology = [...roots.values()].find(root => root.packageName === `${SCOPE}ontology`);
-    // Sysand has its package file beside its sources. npm has it above its descriptor: `packages/ontology/`, or `ontology/` before 1.3.
+    // Sysand has its package file beside its sources. npm has it above its descriptor: `packages/ontology/`, or `ontology/` before 2.0.
     const needs = ontology && [ontology.dir, dirname(ontology.dir), dirname(dirname(ontology.dir))].map(dir => declaredPackages(dir, { development: false })).find(Boolean);
     if (!ontology || !needs) return [...roots.values()];
     const parts = new Set([...ontologyPackages()].filter(name => !name.startsWith(`${SCOPE}extension-`)));
@@ -604,7 +604,7 @@ export function discoverProjectSources(projectRoot: string): ProjectSources {
         diagnostics.push({
             code: 'package-ontology-mismatch',
             message: `${ignored.packageName} ${ignored.packageVersion ?? ''} cannot be used with ${ontology.packageName} ${ontology.packageVersion ?? ''}: `
-                + 'from 1.3 the ontology is made of several packages, so both must be from before that or both from after it. Run `memo upgrade`, or give both the same version in the project\'s dependencies.',
+                + 'from 2.0 the ontology is made of several packages, so both must be from before that or both from after it. Run `memo upgrade`, or give both the same version in the project\'s dependencies.',
         });
     });
     // A package left out is not used from any place, so it is not reported as found in two.

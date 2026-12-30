@@ -15,9 +15,7 @@ Verification and validation · [Read the guide](../../../ontology/verification-v
 - [`TestWorkflow`](#testworkflow)
 - [`TestScenario`](#testscenario)
 - [`ExercisesFunction`](#exercisesfunction)
-- [`ExercisesFunctionMetadata`](#exercisesfunctionmetadata)
 - [`PerformsStep`](#performsstep)
-- [`PerformsStepMetadata`](#performsstepmetadata)
 - [`ValidationCase`](#validationcase)
 
 
@@ -35,7 +33,7 @@ action def TestStep specializes MemoAction
 | --- | --- |
 | Kind | `action def` |
 | Abstract | No |
-| Specializes | [`MemoAction`](../../core/common/memo_common.md#memoaction) |
+| Specializes | [`MemoAction`](../../core/elements/memo_elements.md#memoaction) |
 
 
 
@@ -53,7 +51,7 @@ action def TestStep specializes MemoAction
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -71,7 +69,7 @@ verification def VerificationCase :> MemoVerificationCase, VerificationCases::Ve
 | --- | --- |
 | Kind | `verification def` |
 | Abstract | No |
-| Specializes | [`MemoVerificationCase`](../../core/common/memo_common.md#memoverificationcase), `VerificationCases::VerificationCase` |
+| Specializes | [`MemoVerificationCase`](../../core/elements/memo_elements.md#memoverificationcase), `VerificationCases::VerificationCase` |
 
 
 
@@ -94,7 +92,7 @@ verification def VerificationCase :> MemoVerificationCase, VerificationCases::Ve
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -169,7 +167,7 @@ part def TestRun specializes MemoEvidence
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) |
+| Specializes | [`MemoEvidence`](../../core/elements/memo_elements.md#memoevidence) |
 
 
 
@@ -190,31 +188,27 @@ part def TestRun specializes MemoEvidence
 
 ### Inherited MEMO features
 
-??? info "Show 21 inherited features"
+??? info "Show 17 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `evidenceKind` | attribute | [`EvidenceKind`](../../core/common/memo_common.md#evidencekind) | `1` | — | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) |
-    | `version` | attribute | `String` | `1` | — | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) |
-    | `artifactKind` | attribute | [`ArtifactKind`](../../core/enumerations/memo_enumerations_core.md#artifactkind) | `0..1` | — | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) |
-    | `resultSummary` | attribute | `String` | `1` | — | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) |
-    | `evidenceType` | attribute | `String` | `1` | — | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) |
-    | `integrityStatus` | attribute | `String` | `1` | — | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) |
-    | `participantProfile` | attribute | `String` | `1` | — | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) |
-    | `participantCount` | attribute | `Integer` | `1` | — | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) |
-    | `acceptanceCriteria` | attribute | `String` | `1` | — | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) |
-    | `evaluationMethod` | attribute | `String` | `1` | — | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) |
-    | `findingsSummary` | attribute | `String` | `1` | — | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) |
-    | `designChangesTriggered` | attribute | `String` | `1` | — | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `evidenceKind` | attribute | [`EvidenceKind`](../../core/elements/memo_elements.md#evidencekind) | `1` | — | [`MemoEvidence`](../../core/elements/memo_elements.md#memoevidence) |
+    | `version` | attribute | `String` | `1` | — | [`MemoEvidence`](../../core/elements/memo_elements.md#memoevidence) |
+    | `artifactKind` | attribute | [`ArtifactKind`](../../core/enumerations/memo_enumerations_core.md#artifactkind) | `0..1` | — | [`MemoEvidence`](../../core/elements/memo_elements.md#memoevidence) |
+    | `resultSummary` | attribute | `String` | `1` | — | [`MemoEvidence`](../../core/elements/memo_elements.md#memoevidence) |
+    | `evidenceType` | attribute | `String` | `1` | — | [`MemoEvidence`](../../core/elements/memo_elements.md#memoevidence) |
+    | `integrityStatus` | attribute | `String` | `1` | — | [`MemoEvidence`](../../core/elements/memo_elements.md#memoevidence) |
+    | `participantProfile` | attribute | `String` | `1` | — | [`MemoEvidence`](../../core/elements/memo_elements.md#memoevidence) |
+    | `participantCount` | attribute | `Integer` | `1` | — | [`MemoEvidence`](../../core/elements/memo_elements.md#memoevidence) |
+    | `acceptanceCriteria` | attribute | `String` | `1` | — | [`MemoEvidence`](../../core/elements/memo_elements.md#memoevidence) |
+    | `evaluationMethod` | attribute | `String` | `1` | — | [`MemoEvidence`](../../core/elements/memo_elements.md#memoevidence) |
+    | `findingsSummary` | attribute | `String` | `1` | — | [`MemoEvidence`](../../core/elements/memo_elements.md#memoevidence) |
+    | `designChangesTriggered` | attribute | `String` | `1` | — | [`MemoEvidence`](../../core/elements/memo_elements.md#memoevidence) |
 
 
 
@@ -248,21 +242,17 @@ part def TestWorkflow specializes Workflow
 
 ### Inherited MEMO features
 
-??? info "Show 18 inherited features"
+??? info "Show 14 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../core/common/memo_common.md#memoconstrainedoccurrence) |
-    | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../core/common/memo_common.md#memoconstrainedoccurrence) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../core/elements/memo_elements.md#memoconstrainedoccurrence) |
+    | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../core/elements/memo_elements.md#memoconstrainedoccurrence) |
     | `trigger` | attribute | `String` | `1` | — | [`Workflow`](../../architecture/operational/workflows/memo_workflows.md#workflow) |
     | `preCondition` | attribute | `String` | `1` | — | [`Workflow`](../../architecture/operational/workflows/memo_workflows.md#workflow) |
     | `expectedResult` | attribute | `String` | `1` | — | [`Workflow`](../../architecture/operational/workflows/memo_workflows.md#workflow) |
@@ -307,9 +297,9 @@ action def TestScenario specializes Scenario
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../core/common/memo_common.md#memoconstrainedoccurrence) |
-    | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../core/common/memo_common.md#memoconstrainedoccurrence) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+    | `startShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../core/elements/memo_elements.md#memoconstrainedoccurrence) |
+    | `endShot` | ref occurrence | `inferred by SysML` | `1` | — | [`MemoConstrainedOccurrence`](../../core/elements/memo_elements.md#memoconstrainedoccurrence) |
     | `scenarioKind` | attribute | [`ScenarioKind`](../../architecture/operational/scenarios/memo_scenarios.md#scenariokind) | `1` | `ScenarioKind::nominal` | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
     | `initialState` | attribute | `String` | `1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
     | `trigger` | attribute | `String` | `1` | — | [`Scenario`](../../architecture/operational/scenarios/memo_scenarios.md#scenario) |
@@ -364,28 +354,6 @@ connection def ExercisesFunction :> MemoRelationship
 
 
 
-## ExercisesFunctionMetadata
-
-Exercises function metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <exercisesFunction> ExercisesFunctionMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
 ## PerformsStep
 
 Typed relationship from `MemoVerificationCase` to `TestStep`.
@@ -409,7 +377,7 @@ connection def PerformsStep :> MemoRelationship
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `sequence` | attribute | `Integer` | `1` | — | [`PerformsStep`](memo_assurance.md#performsstep) |
-| `verificationCase` | end | [`MemoVerificationCase`](../../core/common/memo_common.md#memoverificationcase) | `1` | — | [`PerformsStep`](memo_assurance.md#performsstep) |
+| `verificationCase` | end | [`MemoVerificationCase`](../../core/elements/memo_elements.md#memoverificationcase) | `1` | — | [`PerformsStep`](memo_assurance.md#performsstep) |
 | `testStep` | end | [`TestStep`](memo_assurance.md#teststep) | `1` | — | [`PerformsStep`](memo_assurance.md#performsstep) |
 
 ### Inherited MEMO features
@@ -430,28 +398,6 @@ connection def PerformsStep :> MemoRelationship
 
 
 
-## PerformsStepMetadata
-
-Performs step metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <performsStep> PerformsStepMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
 ## ValidationCase
 
 A planned assessment of user needs or intended use in a stated clinical context.
@@ -466,7 +412,7 @@ verification def ValidationCase :> MemoVerificationCase
 | --- | --- |
 | Kind | `verification def` |
 | Abstract | No |
-| Specializes | [`MemoVerificationCase`](../../core/common/memo_common.md#memoverificationcase) |
+| Specializes | [`MemoVerificationCase`](../../core/elements/memo_elements.md#memoverificationcase) |
 
 
 
@@ -487,7 +433,7 @@ verification def ValidationCase :> MemoVerificationCase
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -503,7 +449,7 @@ Public namespace: `memo::assurance::verification_validation`. Declared packages:
     | --- | --- |
     | private | `Metaobjects::SemanticMetadata` |
     | private | `ScalarValues::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
     | private | `memo_core_enumerations_functional::*` |
     | private | `memo_core_enumerations_verification::*` |
     | private | `memo_core_relationships::*` |
@@ -521,7 +467,7 @@ Public namespace: `memo::assurance::verification_validation`. Declared packages:
         private import Metaobjects::SemanticMetadata;
         private import ScalarValues::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
         private import memo_core_enumerations_functional::*;
         private import memo_core_enumerations_verification::*;
         private import memo_core_relationships::*;
@@ -623,12 +569,7 @@ Public namespace: `memo::assurance::verification_validation`. Declared packages:
             end testElement :>> source;
             end exercisedFunction : MemoFunction :>> target;
         }
-        abstract connection exercisesFunctionLinks : ExercisesFunction[*];
-        metadata def <exercisesFunction> ExercisesFunctionMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = exercisesFunctionLinks meta SysML::Usage;
-        }
+
         // Orders a reusable TestStep within a verification or validation case.
         connection def PerformsStep :> MemoRelationship {
             @MemoIdentity { :>> label = "Performs step"; }
@@ -636,12 +577,7 @@ Public namespace: `memo::assurance::verification_validation`. Declared packages:
             end verificationCase : MemoVerificationCase :>> source;
             end testStep : TestStep :>> target;
         }
-        abstract connection performsStepLinks : PerformsStep[*];
-        metadata def <performsStep> PerformsStepMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = performsStepLinks meta SysML::Usage;
-        }
+
         verification def ValidationCase :> MemoVerificationCase {
             @MemoIdentity { :>> label = "Validation case"; }
             attribute testCategory : TestCategoryKind[0..1];

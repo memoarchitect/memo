@@ -234,7 +234,7 @@ package memo_viewpoints_definitions_diagrams {
         attribute :>> diagramKind = MemoDiagramKind::internalBlock;
         attribute :>> viewKind = DiagramViewKind::interconnection;
         attribute :>> presentationKind = PresentationKind::internalDiagram;
-        attribute :>> permittedRelationshipKinds default = ("Composes", "MemoInterface", "LogicalConnector", "flow", "connect", "connection", "bind", "binding", "IndependentOf");
+        attribute :>> permittedRelationshipKinds default = ("Composes", "interface", "MemoInterface", "LogicalConnector", "flow", "connect", "connection", "bind", "binding", "IndependentOf");
         /**
          * The part whose inside the diagram details. Every internal block
          * diagram has exactly one: `ref :>> subjectElement = pump;`. The inner
@@ -269,7 +269,7 @@ package memo_viewpoints_definitions_diagrams {
         attribute :>> diagramKind = MemoDiagramKind::internalBlock;
         attribute :>> viewKind = DiagramViewKind::interconnection;
         attribute :>> presentationKind = PresentationKind::internalDiagram;
-        attribute :>> permittedRelationshipKinds default = ("Composes", "MemoInterface", "LogicalConnector", "flow", "connect", "connection", "bind", "binding", "IndependentOf", "GroupedIn");
+        attribute :>> permittedRelationshipKinds default = ("Composes", "interface", "MemoInterface", "LogicalConnector", "flow", "connect", "connection", "bind", "binding", "IndependentOf", "GroupedIn");
     }
 
     view def MemoActionFlowView :> MemoActivityView {

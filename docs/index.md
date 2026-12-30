@@ -78,7 +78,7 @@ Install MEMO and build your first model.
 </div>
 
 !!! note "Stable from 1.0"
-    A model that works with 1.0 works with every later 1.x release. [What stays the same in 1.x](reference/stability.md) says what is covered and which parts are still a draft.
+    A model that works with 2.0 works with every later 2.x release. [What stays the same in 2.x](reference/stability.md) says what is covered and which parts are still a draft.
     Use an exact npm version or a [tagged release](https://github.com/memoarchitect/memo/tags) for reproducible project work.
 
 ## Project links

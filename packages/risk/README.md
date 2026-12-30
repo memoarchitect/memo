@@ -12,7 +12,7 @@ sysand add memoarchitect/memo-risk
 Then import what you use in the model:
 
 ```sysml
-public import memo_assurance_safety_risk::*;
+public import memo_assurance_risk::*;
 ```
 
 It builds on [`diagrams`](https://www.npmjs.com/package/@memoarchitect/diagrams), [`documents`](https://www.npmjs.com/package/@memoarchitect/documents), [`standards`](https://www.npmjs.com/package/@memoarchitect/standards), which come with it.

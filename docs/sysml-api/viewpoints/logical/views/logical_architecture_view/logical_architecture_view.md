@@ -25,7 +25,7 @@ Public namespace: `memo::viewpoints::logical::views::logical_architecture_view`.
     | private | `memo_viewpoints_definitions_diagrams::*` |
     | private | `memo_core_enumerations_core::*` |
     | private | `memo_viewpoints_logical_logical_viewpoint::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "viewpoints/logical/views/logical_architecture_view/logical_architecture_view.sysml"
 
@@ -37,7 +37,7 @@ Public namespace: `memo::viewpoints::logical::views::logical_architecture_view`.
         private import memo_core_enumerations_core::*;
         private import memo_viewpoints_logical_logical_viewpoint::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
 
         view logicalArchitectureView : MemoBlockDefinitionView {
             expose memo_viewpoints_logical_views_logical_architecture_view::*;
@@ -50,7 +50,7 @@ Public namespace: `memo::viewpoints::logical::views::logical_architecture_view`.
             attribute :>> queryDescription = "Include logical components and the interfaces that connect them.";
             part :>> selectionQuery {
                 @MemoIdentity { :>> providedId = "QRY-LOG-001"; :>> label = "LogicalArchitectureQuery"; }
-                attribute :>> includeElementKinds = ("LogicalComponent", "Interface");
+                attribute :>> includeElementKinds = ("LogicalComponent", "MemoInterface");
                 attribute :>> includeLayers = ("logical_structure", "interfaces");
                 attribute :>> rationaleText = "Auto-populate the logical architecture view from the logical structure and interfaces layers.";
             }

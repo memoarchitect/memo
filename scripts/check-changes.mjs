@@ -25,7 +25,7 @@ function unpack(directory) {
     if (!archive || run('tar', ['-xzf', join(directory, archive), '-C', target]).status !== 0) return undefined;
     return join(target, 'package');
 }
-// Before 1.3 the document templates were in `src/`, and the reader finds them in both places.
+// Before 2.0 the document templates were in `src/`, and the reader finds them in both places.
 const contents = (folder) => new Map(walk(folder, { skipDirs: [] }).map(file => [file.replace(/^src\/artifacts\/(?=templates\/)/, ''), readFileSync(join(folder, file), 'utf8')]));
 /** A package's text without what every release changes: the versions of MEMO's packages. */
 const settle = (file, text) => {

@@ -341,7 +341,7 @@ describe.skipIf(!compilerConfigured || !examplesPresent)('view selection rules',
     });
     it('names only relationships the ontology or the language has', () => {
         const known = new Set(relations.toDefinitionDTOs().flatMap(d => [d.name, d.sysmlName]));
-        const native = ['flow', 'connect', 'connection', 'bind', 'binding', 'message', 'transition'];
+        const native = ['flow', 'connect', 'connection', 'interface', 'bind', 'binding', 'message', 'transition'];
         const named = diagramNotations(kinds).flatMap(n => n.permittedRelationshipKinds ?? []);
         expect(named.length).toBeGreaterThan(0);
         expect(named.filter(name => !known.has(name) && !native.includes(name))).toEqual([]);

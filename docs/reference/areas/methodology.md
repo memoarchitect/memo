@@ -16,32 +16,27 @@ Rule policies record permitted tailoring, including the affected rule, dispositi
 
 ![Methodology: every element definition it declares, by subfolder.](../../assets/ontology/area-methodology.svg){ .memo-presentation-graphic }
 
-## Namespace structure
+## What it holds
 
 ```text
 memo_methodology/
-├── core/
-├── archetypes/
-├── profiles/
-├── patterns/
-├── viewpoints/
-├── rules/
-├── workflow/
-└── gates/
+├── definitions/   how a methodology is described
+└── profiles/      the default methodology
 ```
 
-## Elements
-
-| Namespace | Element families | Purpose |
+| Folder | Elements | Purpose |
 | --- | --- | --- |
-| `core` | `MethodologyLibrary`, `MethodologyDefinition`, `ResolvedMethodology`, `ModelMethodBinding`, `DhfDocumentBinding` | Define and resolve a model's method |
-| `archetypes` | `Archetype` definitions | Describe reusable project shapes |
-| `profiles` | named methodology profiles | Select predefined ontology scope |
-| `patterns` | `ModelingPattern` | Describe repeatable modeling expectations |
-| `viewpoints` | methodology viewpoint selection | Select views by scope or lifecycle stage |
-| `rules` | `ElementUsageRule`, `RelationUsageRule` | State permitted and required vocabulary use |
-| `workflow` | `MethodologyWorkflowStep` | Define ordered methodology work |
-| `gates` | `QualityGate` | Define review boundaries and required checks |
+| `definitions` | `MethodologyDefinition`, `ModelMethodBinding`, `RulePolicy`, `RoleView` | Describe a methodology and bind a model to it |
+| `profiles` | `mdDefaultDefinition` | The default methodology: the packages it imports |
+
+A methodology says which packages a project uses. The content is in the package it is about:
+
+| Content | Where it is |
+| --- | --- |
+| Modeling steps | `modeling_steps/` in the package of each layer and discipline, so a project that leaves a package out also leaves out its steps |
+| Quality gates | `memo::assurance::quality_gates` |
+| Rules | `rules/` in the package they check |
+| Viewpoints | `viewpoints/` in the package they show |
 
 ## Relationships
 

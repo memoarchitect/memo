@@ -53,7 +53,7 @@ export interface KindRegistryEntry {
     /**
      * The rest of a multiple specialization.
      *
-     * `interface def Interface specializes MemoInterface, Interfaces::Interface`
+     * `interface def MemoInterface specializes MemoElement, Interfaces::Interface`
      * declares two, and only the first fits in `superType`. Dropping the rest
      * broke every check that walks the chain: when UIElement still declared
      * `specializes SoftwareElement, InteractionElement`, 314 well-formed

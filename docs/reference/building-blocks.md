@@ -15,7 +15,7 @@ A definition specifies a reusable type. A usage applies that type to a model ele
 | Assurance | Requirements, risk, cybersecurity, human factors, verification, validation, and evidence | [Assurance](../ontology/assurance/index.md) |
 | Artifacts | Artifact classifications and controlled records | [Artifacts](areas/artifacts.md#elements) |
 | Viewpoints | Viewpoint contracts, selection definitions, and views | [Viewpoints](areas/viewpoints.md#elements) |
-| Methodology | Scope, profiles, patterns, workflow, gates, usage rules, and project bindings | [Methodology](areas/methodology.md#elements) |
+| Methodology | Scope, profiles, patterns, workflow, gates, usage rules, and project bindings | [Methodology](areas/methodology.md#what-it-holds) |
 
 [Browse element declarations by layer and discipline.](../sysml-api/elements.md)
 
@@ -44,7 +44,7 @@ Enumerations are SysML `enum def` declarations that define controlled values.
 
 | Used by | Examples |
 | --- | --- |
-| Core identity and classification | `ElementStatusKind`, `LifecycleStateKind`, `RealizationStageKind`, `CrossCuttingConcernKind` |
+| Core identity and classification | `ElementStatusKind`, `LifecycleStateKind` |
 | Operational | `UseCaseKind`, `ResourceKind`, `ScenarioKind`, `DemandLevelKind` |
 | Functional and logical | `ActionKind`, `FunctionalFlowKind`, `TimingConstraintKind`, `InterfaceKind`, `DirectionKind`, `ComponentRoleKind` |
 | Implementation and realization | `ModuleKind`, `SafetyClassKind`, `UIElementFormKind`, `DeploymentKind`, `ProcessingNodeKind` |

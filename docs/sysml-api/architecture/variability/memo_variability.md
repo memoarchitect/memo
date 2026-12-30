@@ -9,9 +9,7 @@ Variability · [Read the guide](../../../reference/areas/architecture.md)
 
 - [`ProductFeature`](#productfeature)
 - [`RequiresFeature`](#requiresfeature)
-- [`RequiresFeatureMetadata`](#requiresfeaturemetadata)
 - [`ExcludesFeature`](#excludesfeature)
-- [`ExcludesFeatureMetadata`](#excludesfeaturemetadata)
 - [`RealizesFeature`](#realizesfeature)
 - [`SelectsFeature`](#selectsfeature)
 - [`ShowsView`](#showsview)
@@ -31,7 +29,7 @@ part def ProductFeature specializes MemoPart
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+| Specializes | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -46,19 +44,15 @@ part def ProductFeature specializes MemoPart
 
 ### Inherited MEMO features
 
-??? info "Show 9 inherited features"
+??? info "Show 5 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -105,28 +99,6 @@ connection def RequiresFeature :> MemoRelationship
 
 
 
-## RequiresFeatureMetadata
-
-Requires feature metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <requiresFeature> RequiresFeatureMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
 ## ExcludesFeature
 
 The two features cannot be selected together. Symmetric: either end may be written first.
@@ -167,28 +139,6 @@ connection def ExcludesFeature :> MemoRelationship
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
     | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) |
-
-
-
-## ExcludesFeatureMetadata
-
-Excludes feature metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <excludesFeature> ExcludesFeatureMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
 
 
 
@@ -270,7 +220,7 @@ Public namespace: `memo::architecture::variability`. Declared packages: `memo_ar
     | --- | --- |
     | private | `Metaobjects::SemanticMetadata` |
     | private | `ScalarValues::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
     | private | `memo_core_relationships::*` |
 
 ??? code "architecture/variability/memo_variability.sysml"
@@ -305,7 +255,7 @@ Public namespace: `memo::architecture::variability`. Declared packages: `memo_ar
         private import Metaobjects::SemanticMetadata;
         private import ScalarValues::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
         private import memo_core_relationships::*;
 
         // Named ProductFeature, not Feature: `Feature` is the KerML metaclass, and the
@@ -333,24 +283,12 @@ Public namespace: `memo::architecture::variability`. Declared packages: `memo_ar
             end dependentFeature : ProductFeature :>> source;
             end requiredFeature : ProductFeature :>> target;
         }
-        abstract connection requiresFeatureLinks : RequiresFeature[*];
-        metadata def <requiresFeature> RequiresFeatureMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = requiresFeatureLinks meta SysML::Usage;
-        }
 
         connection def ExcludesFeature :> MemoRelationship {
             doc /* The two features cannot be selected together. Symmetric: either end may be written first. */
             @MemoIdentity { :>> label = "Excludes feature"; }
             end firstFeature : ProductFeature :>> source;
             end secondFeature : ProductFeature :>> target;
-        }
-        abstract connection excludesFeatureLinks : ExcludesFeature[*];
-        metadata def <excludesFeature> ExcludesFeatureMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = excludesFeatureLinks meta SysML::Usage;
         }
 
         // Typed dependencies (memo_core_relationships::MemoTypedDependency): a system,

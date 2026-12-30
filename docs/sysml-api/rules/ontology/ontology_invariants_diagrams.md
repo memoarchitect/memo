@@ -48,7 +48,7 @@ constraint def ViewTracesToViewpointRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -89,7 +89,7 @@ constraint def InternalBlockViewHasOnePartRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -130,7 +130,7 @@ constraint def BlockDefinitionViewHasOnePartRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -138,7 +138,7 @@ constraint def BlockDefinitionViewHasOnePartRule :> MemoConsistencyRule
 
 Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontology_diagrams`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/diagrams/rules/invariants/ontology_invariants_diagrams.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/foundation/diagrams/rules/invariants/ontology_invariants_diagrams.sysml)
 
 ??? info "Imports"
 
@@ -147,7 +147,7 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
     | private | `ScalarValues::*` |
     | private | `memo_core_consistency_rules::*` |
     | private | `memo_core_enumerations_core::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "rules/ontology/ontology_invariants_diagrams.sysml"
 
@@ -156,7 +156,7 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
         private import ScalarValues::*;
         private import memo_core_consistency_rules::*;
         private import memo_core_enumerations_core::*;
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
 
         // ─── Views and viewpoints ───────────────────────────────────────────
 

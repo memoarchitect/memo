@@ -45,6 +45,7 @@ package memo {
     public import memo_assurance_verification_validation_clinical_evaluation::*;
     public import memo_architecture_realization_physical::*;
     public import memo_assurance_risk_analysis::*;
+    public import memo_assurance_risk_extended::*;
     public import memo_assurance_risk_postmarket_surveillance::*;
     public import memo_assurance_quality_gates::*;
     public import memo_architecture_decisions::*;
@@ -139,6 +140,7 @@ package memo_namespace_assurance {
     }
     package risk {
         public import memo_assurance_risk::*;
+        public import memo_assurance_risk_extended::*;
         alias 'analysis' for memo_namespace_assurance_risk_analysis;
         alias postmarket_surveillance for memo_namespace_assurance_risk_postmarket_surveillance;
     }

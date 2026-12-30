@@ -119,7 +119,7 @@ Software boundary ports and interfaces belong to Implementation (`memo_architect
 
 - `SoftwarePort` (`:> MemoPort, AADL::Feature`) is the software port base. Its subtypes replace `portCategory`: `SoftwareDataPort` (`:> AADL::DataPort`, alias `DataPort`, sampled latest value), `SoftwareEventPort` (`:> AADL::EventPort`, alias `EventPort`, queued signal), and `SoftwareEventDataPort` (`:> AADL::EventDataPort`, alias `EventDataPort`, queued payload).
 - `ComponentExchange` (`:> MemoInterface, AADL::PortConnection`) joins component ports with AADL connection timing semantics.
-- `SoftwareInterface` and `DataInterface` are abstract contract families specializing core `Interface`; `InterfaceItem` describes reusable exchanged payloads.
+- `SoftwareInterface` and `DataInterface` are abstract contract families specializing core `MemoInterface`; `InterfaceItem` describes reusable exchanged payloads.
 
 <a id="physicalport"></a>
 
@@ -133,7 +133,7 @@ Hardware boundary ports, interfaces, and transfers also belong to Implementation
 
 - `PhysicalPort` (`:> MemoPort, AADL::Feature`) is a physical boundary feature with native direction and typed content. Its subtypes name the technology: analog, digital (serial, USB, Ethernet, video, wireless), discrete, pulse and power. See [Choose a port type](../modeling/hardware.md#choose-a-port-type).
 - `PhysicalInterface` joins physical ports and states signaling, medium, voltage/current, and bit-rate contracts.
-- `PhysicalFlow` and `PhysicalTransfer` state the physical quantities crossing a `PhysicalInterface`. Use `ConnectionBinding` in Realization to bind an interface to the `Cable`, `PhysicalConnectorPart`, or `NetworkMedium` (`:> AADL::Bus`) that carries it.
+- `PhysicalTransfer` states the physical quantities crossing a `PhysicalInterface`. Use `ConnectionBinding` in Realization to bind an interface to the `Cable`, `PhysicalConnectorPart`, or `NetworkMedium` (`:> AADL::Bus`) that carries it.
 
 ## Record supplied software and composition
 
@@ -590,7 +590,6 @@ The [implementation walkthrough](../tutorials/architecture/implementation/index.
 | --- | --- | --- |
 | [`PhysicalPort`](#physicalport) | A physical boundary feature (`AADL::Feature`) with native direction and typed content. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#physicalport) |
 | [`PhysicalInterface`](#physicalinterface) | A contract joining physical ports and specifying their signaling and medium. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#physicalinterface) |
-| [`PhysicalFlow`](#physicalflow) | The abstract physical transfer family. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#physicalflow) |
 | [`PhysicalTransfer`](#physicaltransfer) | A concrete named flow between physical producing and consuming features. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#physicaltransfer) |
 
 ### User-interface structure and interaction

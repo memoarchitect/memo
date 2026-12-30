@@ -25,7 +25,7 @@ Public namespace: `memo::viewpoints::functional::views::system_functional_tree_v
     | private | `memo_viewpoints_definitions_functional::*` |
     | private | `memo_core_enumerations_core::*` |
     | private | `memo_viewpoints_functional_functional_viewpoint::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "viewpoints/functional/views/system_functional_tree_view/system_functional_tree_view.sysml"
 
@@ -37,7 +37,7 @@ Public namespace: `memo::viewpoints::functional::views::system_functional_tree_v
         private import memo_core_enumerations_core::*;
         private import memo_viewpoints_functional_functional_viewpoint::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
 
         view systemFunctionalTreeView : MemoFunctionalTreeView {
             expose memo_viewpoints_functional_views_system_functional_tree_view::*;

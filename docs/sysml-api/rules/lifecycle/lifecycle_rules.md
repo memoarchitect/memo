@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::rules::lifecycle`. Declared packages: `memo_rules_lifecycle`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/rules/lifecycle/lifecycle_rules.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/foundation/core/rules/lifecycle/lifecycle_rules.sysml)
 
 ??? info "Imports"
 

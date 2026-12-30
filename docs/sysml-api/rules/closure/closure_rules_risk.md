@@ -61,7 +61,7 @@ constraint def HazardMitigationRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -101,7 +101,7 @@ constraint def HazardSeverityRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -142,7 +142,7 @@ constraint def RiskControlVerificationRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -183,7 +183,7 @@ constraint def InitialRiskMatrixRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -223,7 +223,7 @@ constraint def SoftwareSegregationIsolationRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -263,7 +263,7 @@ constraint def SoftwareRiskControlTraceRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -303,7 +303,7 @@ constraint def BoundsDetectionConfirmedRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -343,7 +343,7 @@ constraint def HazardHasSituationRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -383,7 +383,7 @@ constraint def SituationLeadsToHarmRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -423,7 +423,7 @@ constraint def RiskEstimateRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -463,13 +463,13 @@ constraint def RiskAcceptabilityRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
 ## ResidualRiskAcceptabilityRule
 
-Constraint that checks residual risk acceptability rule.
+The risk that remains is stated either as a ResidualRisk part or as the `residual…` estimates of the Risk itself. These rules check both; a Risk without a residual estimate is not their subject.
 
 
 
@@ -492,10 +492,11 @@ constraint def ResidualRiskAcceptabilityRule :> MemoConsistencyRule
 | `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`ResidualRiskAcceptabilityRule`](closure_rules_risk.md#residualriskacceptabilityrule) |
 | `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::medicalDevice` | [`ResidualRiskAcceptabilityRule`](closure_rules_risk.md#residualriskacceptabilityrule) |
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::required` | [`ResidualRiskAcceptabilityRule`](closure_rules_risk.md#residualriskacceptabilityrule) |
-| `appliesTo` | attribute | `inferred by SysML` | `1` | `"ResidualRisk"` | [`ResidualRiskAcceptabilityRule`](closure_rules_risk.md#residualriskacceptabilityrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Risk"` | [`ResidualRiskAcceptabilityRule`](closure_rules_risk.md#residualriskacceptabilityrule) |
+| `subjectCondition` | attribute | `inferred by SysML` | `1` | `"conformsTo(ResidualRisk) or attributes.residualProbabilityEstimate != '' or attributes.residualSeverityEstimate != '' or attributes.residualRiskZone != ''"` | [`ResidualRiskAcceptabilityRule`](closure_rules_risk.md#residualriskacceptabilityrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`ResidualRiskAcceptabilityRule`](closure_rules_risk.md#residualriskacceptabilityrule) |
 | `rationaleText` | attribute | `inferred by SysML` | `1` | `"After risk control the residual risk is evaluated: it follows a control and states whether it is acceptable."` | [`ResidualRiskAcceptabilityRule`](closure_rules_risk.md#residualriskacceptabilityrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"reducedBy->size() >= 1 and attributes.acceptability != ''"` | [`ResidualRiskAcceptabilityRule`](closure_rules_risk.md#residualriskacceptabilityrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"(conformsTo(ResidualRisk) and reducedBy->size() >= 1 and attributes.acceptability != '') or (not(conformsTo(ResidualRisk)) and (reducedBy->size() >= 1 or upstream(mitigates)->exists(conformsTo(RiskControlMeasure))) and attributes.residualRiskZone != '')"` | [`ResidualRiskAcceptabilityRule`](closure_rules_risk.md#residualriskacceptabilityrule) |
 
 ### Inherited MEMO features
 
@@ -503,7 +504,7 @@ constraint def ResidualRiskAcceptabilityRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -532,7 +533,8 @@ constraint def ResidualRiskEvaluatedRule :> MemoConsistencyRule
 | `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`ResidualRiskEvaluatedRule`](closure_rules_risk.md#residualriskevaluatedrule) |
 | `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::medicalDevice` | [`ResidualRiskEvaluatedRule`](closure_rules_risk.md#residualriskevaluatedrule) |
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::required` | [`ResidualRiskEvaluatedRule`](closure_rules_risk.md#residualriskevaluatedrule) |
-| `appliesTo` | attribute | `inferred by SysML` | `1` | `"ResidualRisk"` | [`ResidualRiskEvaluatedRule`](closure_rules_risk.md#residualriskevaluatedrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Risk"` | [`ResidualRiskEvaluatedRule`](closure_rules_risk.md#residualriskevaluatedrule) |
+| `subjectCondition` | attribute | `inferred by SysML` | `1` | `"conformsTo(ResidualRisk) or attributes.residualProbabilityEstimate != '' or attributes.residualSeverityEstimate != '' or attributes.residualRiskZone != ''"` | [`ResidualRiskEvaluatedRule`](closure_rules_risk.md#residualriskevaluatedrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`ResidualRiskEvaluatedRule`](closure_rules_risk.md#residualriskevaluatedrule) |
 | `rationaleText` | attribute | `inferred by SysML` | `1` | `"The overall residual risk is evaluated from the individual residual risks, so each residual risk is an input to that evaluation."` | [`ResidualRiskEvaluatedRule`](closure_rules_risk.md#residualriskevaluatedrule) |
 | `predicateExpression` | attribute | `inferred by SysML` | `1` | `"evaluatedIn->size() >= 1"` | [`ResidualRiskEvaluatedRule`](closure_rules_risk.md#residualriskevaluatedrule) |
@@ -543,7 +545,7 @@ constraint def ResidualRiskEvaluatedRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -583,7 +585,7 @@ constraint def MisuseReachesSituationRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -623,7 +625,7 @@ constraint def CharacteristicReachesHazardRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -652,10 +654,11 @@ constraint def BenefitRiskWeighedRule :> MemoConsistencyRule
 | `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`BenefitRiskWeighedRule`](closure_rules_risk.md#benefitriskweighedrule) |
 | `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::medicalDevice` | [`BenefitRiskWeighedRule`](closure_rules_risk.md#benefitriskweighedrule) |
 | `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::required` | [`BenefitRiskWeighedRule`](closure_rules_risk.md#benefitriskweighedrule) |
-| `appliesTo` | attribute | `inferred by SysML` | `1` | `"ResidualRisk"` | [`BenefitRiskWeighedRule`](closure_rules_risk.md#benefitriskweighedrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Risk"` | [`BenefitRiskWeighedRule`](closure_rules_risk.md#benefitriskweighedrule) |
+| `subjectCondition` | attribute | `inferred by SysML` | `1` | `"conformsTo(ResidualRisk) or attributes.residualProbabilityEstimate != '' or attributes.residualSeverityEstimate != '' or attributes.residualRiskZone != ''"` | [`BenefitRiskWeighedRule`](closure_rules_risk.md#benefitriskweighedrule) |
 | `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`BenefitRiskWeighedRule`](closure_rules_risk.md#benefitriskweighedrule) |
 | `rationaleText` | attribute | `inferred by SysML` | `1` | `"Where a residual risk calls for a benefit-risk analysis, the benefit it is weighed against is stated."` | [`BenefitRiskWeighedRule`](closure_rules_risk.md#benefitriskweighedrule) |
-| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"attributes.benefitRiskRequired != 'true' or upstream(weighedAgainst)->exists(conformsTo(Benefit))"` | [`BenefitRiskWeighedRule`](closure_rules_risk.md#benefitriskweighedrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"(attributes.benefitRiskRequired != 'true' and attributes.residualBenefitRiskRequired != 'true') or upstream(weighedAgainst)->exists(conformsTo(Benefit))"` | [`BenefitRiskWeighedRule`](closure_rules_risk.md#benefitriskweighedrule) |
 
 ### Inherited MEMO features
 
@@ -663,7 +666,7 @@ constraint def BenefitRiskWeighedRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -680,7 +683,7 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
     | private | `ScalarValues::*` |
     | private | `memo_core_consistency_rules::*` |
     | private | `memo_core_enumerations_core::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
     | private | `memo_artifacts_standards_traceability::EnforcesClause` |
     | private | `memo_artifacts_standards_fda_cybersecurity::*` |
     | private | `memo_artifacts_standards_iec_62304::*` |
@@ -695,7 +698,7 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
         private import ScalarValues::*;
         private import memo_core_consistency_rules::*;
         private import memo_core_enumerations_core::*;
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
         private import memo_artifacts_standards_traceability::EnforcesClause;
         private import memo_artifacts_standards_fda_cybersecurity::*;
         private import memo_artifacts_standards_iec_62304::*;
@@ -859,15 +862,18 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
         }
         #EnforcesClause dependency from RiskAcceptabilityRule to iso14971::iso14971Clause6;
 
+        // The risk that remains is stated either as a ResidualRisk part or as the `residual…` estimates of the Risk itself.
+        // These rules check both; a Risk without a residual estimate is not their subject.
         constraint def ResidualRiskAcceptabilityRule :> MemoConsistencyRule {
             @MemoIdentity { :>> providedId = "CR-MED-009"; }
             attribute tailoring = RuleTailoringKind::assurance;
             attribute domain = RuleDomainKind::medicalDevice;
             attribute obligation = RuleObligationKind::required;
-            attribute appliesTo = "ResidualRisk";
+            attribute appliesTo = "Risk";
+            attribute subjectCondition = "conformsTo(ResidualRisk) or attributes.residualProbabilityEstimate != '' or attributes.residualSeverityEstimate != '' or attributes.residualRiskZone != ''";
             attribute severity = RuleSeverityKind::warning;
             attribute rationaleText = "After risk control the residual risk is evaluated: it follows a control and states whether it is acceptable.";
-            attribute predicateExpression = "reducedBy->size() >= 1 and attributes.acceptability != ''";
+            attribute predicateExpression = "(conformsTo(ResidualRisk) and reducedBy->size() >= 1 and attributes.acceptability != '') or (not(conformsTo(ResidualRisk)) and (reducedBy->size() >= 1 or upstream(mitigates)->exists(conformsTo(RiskControlMeasure))) and attributes.residualRiskZone != '')";
             constraint { true }
         }
         #EnforcesClause dependency from ResidualRiskAcceptabilityRule to iso14971::iso14971Clause7::iso14971Clause7_3;
@@ -877,7 +883,8 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
             attribute tailoring = RuleTailoringKind::assurance;
             attribute domain = RuleDomainKind::medicalDevice;
             attribute obligation = RuleObligationKind::required;
-            attribute appliesTo = "ResidualRisk";
+            attribute appliesTo = "Risk";
+            attribute subjectCondition = "conformsTo(ResidualRisk) or attributes.residualProbabilityEstimate != '' or attributes.residualSeverityEstimate != '' or attributes.residualRiskZone != ''";
             attribute severity = RuleSeverityKind::warning;
             attribute rationaleText = "The overall residual risk is evaluated from the individual residual risks, so each residual risk is an input to that evaluation.";
             attribute predicateExpression = "evaluatedIn->size() >= 1";
@@ -920,10 +927,11 @@ Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure
             attribute tailoring = RuleTailoringKind::assurance;
             attribute domain = RuleDomainKind::medicalDevice;
             attribute obligation = RuleObligationKind::required;
-            attribute appliesTo = "ResidualRisk";
+            attribute appliesTo = "Risk";
+            attribute subjectCondition = "conformsTo(ResidualRisk) or attributes.residualProbabilityEstimate != '' or attributes.residualSeverityEstimate != '' or attributes.residualRiskZone != ''";
             attribute severity = RuleSeverityKind::warning;
             attribute rationaleText = "Where a residual risk calls for a benefit-risk analysis, the benefit it is weighed against is stated.";
-            attribute predicateExpression = "attributes.benefitRiskRequired != 'true' or upstream(weighedAgainst)->exists(conformsTo(Benefit))";
+            attribute predicateExpression = "(attributes.benefitRiskRequired != 'true' and attributes.residualBenefitRiskRequired != 'true') or upstream(weighedAgainst)->exists(conformsTo(Benefit))";
             constraint { true }
         }
         #EnforcesClause dependency from BenefitRiskWeighedRule to iso14971::iso14971Clause7::iso14971Clause7_4;

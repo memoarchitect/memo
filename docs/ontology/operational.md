@@ -158,7 +158,7 @@ Use this for an ability needed to support the intended use. `EnablesUseCase` ide
 
 ??? info "Calculations"
 
-    The cost, duration and success calculations use the estimates on operational steps and their resources. `HighDemandCount` and `HighestDemand` summarize the task-difficulty assessments.
+    The cost, duration and success calculations use the estimates on operational steps and their resources.
 
     <a id="activitiesof"></a>
     <a id="activitycost"></a>
@@ -171,16 +171,6 @@ Use this for an ability needed to support the intended use. `EnablesUseCase` ide
     <a id="procedureduration"></a>
     <a id="highdemandcount"></a>
     <a id="highestdemand"></a>
-
-
-??? info "Architecture-description records"
-
-    These records describe the architecture documentation. They do not belong to the use-case, workflow or step hierarchy.
-
-    <a id="describe-how-the-architecture-will-be-reviewed"></a>
-    <a id="architecturedescription"></a>
-    <a id="modelkind"></a>
-    <a id="correspondencerule"></a>
 
 
 <a id="relate-this-page-to-the-modules-diagram"></a>
@@ -208,7 +198,7 @@ The [operational walkthrough](../tutorials/architecture/operational/index.md) sh
 | Element | What it is | Declaration |
 | --- | --- | --- |
 | [`UseCase`](#usecase) | The abstract base for what a user or other participant wants to achieve. | [API](../sysml-api/architecture/operational/use_cases/memo_use_cases.md#usecase) |
-| [`ClinicalUseCase`](#clinicalusecase) | A use case of the care team, described without choosing a device. | [API](../sysml-api/architecture/operational/use_cases/memo_use_cases.md#clinicalusecase) |
+| [`ClinicalUseCase`](#clinicalusecase) | A use case of the care team, described without choosing a device. | [API](../sysml-api/extensions/clinical/src/levels/memo_clinical_levels.md#clinicalusecase) |
 | [`OperationalUseCase`](#operationalusecase) | A use case carried out with a particular system, such as taking a reading with a monitor. | [API](../sysml-api/architecture/operational/use_cases/memo_use_cases.md#operationalusecase) |
 
 ### Workflows and scenarios
@@ -216,10 +206,10 @@ The [operational walkthrough](../tutorials/architecture/operational/index.md) sh
 | Element | What it is | Declaration |
 | --- | --- | --- |
 | [`Workflow`](#workflow) | The abstract base for clinical and operational workflows, grouping their setting, resources and scenarios. | [API](../sysml-api/architecture/operational/workflows/memo_workflows.md#workflow) |
-| [`ClinicalWorkflow`](#clinicalworkflow) | Clinical work described without selecting a device or assigning product-specific estimates. | [API](../sysml-api/architecture/operational/workflows/memo_workflows.md#clinicalworkflow) |
+| [`ClinicalWorkflow`](#clinicalworkflow) | Clinical work described without selecting a device or assigning product-specific estimates. | [API](../sysml-api/extensions/clinical/src/levels/memo_clinical_levels.md#clinicalworkflow) |
 | [`OperationalWorkflow`](#operationalworkflow) | How work is done using a selected system, including its resources, duration and success estimates. | [API](../sysml-api/architecture/operational/workflows/memo_workflows.md#operationalworkflow) |
 | [`Scenario`](#scenario-base) | The abstract base for one path through a workflow, with its ordered steps. | [API](../sysml-api/architecture/operational/scenarios/memo_scenarios.md#scenario) |
-| [`ClinicalScenario`](#clinicalscenario) | One path through a clinical workflow, made of clinical steps. | [API](../sysml-api/architecture/operational/scenarios/memo_scenarios.md#clinicalscenario) |
+| [`ClinicalScenario`](#clinicalscenario) | One path through a clinical workflow, made of clinical steps. | [API](../sysml-api/extensions/clinical/src/levels/memo_clinical_levels.md#clinicalscenario) |
 | [`OperativeScenario`](#operativescenario) | One path through an operational workflow, made of operative actions. | [API](../sysml-api/architecture/operational/scenarios/memo_scenarios.md#operativescenario) |
 
 ### Steps, resources and assessments
@@ -227,7 +217,7 @@ The [operational walkthrough](../tutorials/architecture/operational/index.md) sh
 | Element | What it is | Declaration |
 | --- | --- | --- |
 | [`ScenarioStep`](#scenariostep) | The abstract base for a step of a scenario. | [API](../sysml-api/architecture/operational/activities/memo_activities.md#scenariostep) |
-| [`ClinicalStep`](#clinicalstep) | A step of a clinical scenario, the same whatever system is used. | [API](../sysml-api/architecture/operational/activities/memo_activities.md#clinicalstep) |
+| [`ClinicalStep`](#clinicalstep) | A step of a clinical scenario, the same whatever system is used. | [API](../sysml-api/extensions/clinical/src/levels/memo_clinical_levels.md#clinicalstep) |
 | [`OperativeAction`](#operativeaction) | A step of an operative scenario, done with a system, such as attaching a probe. | [API](../sysml-api/architecture/operational/activities/memo_activities.md#operativeaction) |
 | [`WorkflowResource`](#workflowresource) | Equipment, materials, information or space used by a workflow's actions. | [API](../sysml-api/architecture/operational/workflows/memo_workflows.md#workflowresource) |
 | [`TaskDifficultyAssessment`](#taskdifficultyassessment) | An assessment of how hard a task is for particular users in a stated environment. | [API](../sysml-api/architecture/operational/activities/memo_activities.md#taskdifficultyassessment) |
@@ -269,16 +259,5 @@ The [operational walkthrough](../tutorials/architecture/operational/index.md) sh
 | [`ScenarioWeight`](#scenarioweight) | Returns one for a nominal scenario or the recorded likelihood for an alternate scenario. | [API](../sysml-api/architecture/operational/rollups/memo_rollups.md#scenarioweight) |
 | [`ProcedureCost`](#procedurecost) | Adds weighted scenario costs and any per-procedure cost. | [API](../sysml-api/architecture/operational/rollups/memo_rollups.md#procedurecost) |
 | [`ProcedureDuration`](#procedureduration) | Adds scenario durations multiplied by their scenario weights. | [API](../sysml-api/architecture/operational/rollups/memo_rollups.md#procedureduration) |
-| [`HighDemandCount`](#highdemandcount) | Counts task assessments rated high or extreme. | [API](../sysml-api/architecture/operational/rollups/memo_rollups.md#highdemandcount) |
-| [`HighestDemand`](#highestdemand) | Returns the highest difficulty rating in a set of task assessments. | [API](../sysml-api/architecture/operational/rollups/memo_rollups.md#highestdemand) |
 
-### Architecture-description records
-
-| Element | What it is | Declaration |
-| --- | --- | --- |
-| [`ArchitectureDescription`](#architecturedescription) | Records what an architecture description covers and who it is for. | [API](../sysml-api/architecture/operational/context/stakeholders/memo_stakeholders.md#architecturedescription) |
-| [`ModelKind`](#modelkind) | Records the conventions used to build and interpret a type of model. | [API](../sysml-api/architecture/operational/context/stakeholders/memo_stakeholders.md#modelkind) |
-| [`CorrespondenceRule`](#correspondencerule) | States what must agree between models or views. | [API](../sysml-api/architecture/operational/context/stakeholders/memo_stakeholders.md#correspondencerule) |
-
-The [SysML reference](../sysml-api/index.md) also lists relationship definitions and enumeration values.
 <!-- element-reference:end -->

@@ -69,7 +69,7 @@ node scripts/build-kpar.mjs          # external portability gate
 pdm run docs-build                # if you touched docs
 ```
 
-A new concept additionally needs registration in `src/ontology/memo_namespaces.sysml`, an update to the
+A new concept additionally needs registration in `src/memo.sysml`, an update to the
 [SysML source reference](reference/index.md), and an example that exercises
 it.
 

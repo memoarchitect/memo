@@ -20,17 +20,9 @@ Implementation · [Read the guide](../../../../ontology/implementation.md)
 - [`UIAction`](#uiaction)
 - [`InteractionFlow`](#interactionflow)
 - [`CapturesScreen`](#capturesscreen)
-- [`CapturesScreenMetadata`](#capturesscreenmetadata)
 - [`NavigatesTo`](#navigatesto)
-- [`NavigatesToMetadata`](#navigatestometadata)
 - [`ElementTriggersAction`](#elementtriggersaction)
-- [`ElementTriggersActionMetadata`](#elementtriggersactionmetadata)
 - [`FlowServesUseCase`](#flowservesusecase)
-- [`FlowServesUseCaseMetadata`](#flowservesusecasemetadata)
-- [`ErrorAtElement`](#erroratelement)
-- [`ErrorAtElementMetadata`](#erroratelementmetadata)
-- [`ControlImplementedBy`](#controlimplementedby)
-- [`ControlImplementedByMetadata`](#controlimplementedbymetadata)
 
 
 ## UIElementFormKind
@@ -200,14 +192,14 @@ The implemented interaction surface, including its modality and technology.
 [How to use UserInterface](../../../../ontology/implementation.md#userinterface)
 
 ```sysml
-part def UserInterface specializes MemoPart
+part def UserInterface specializes MemoProductItem
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+| Specializes | [`MemoProductItem`](../../../core/elements/memo_elements.md#memoproductitem) |
 
 
 
@@ -220,19 +212,17 @@ part def UserInterface specializes MemoPart
 
 ### Inherited MEMO features
 
-??? info "Show 9 inherited features"
+??? info "Show 7 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../../core/elements/memo_elements.md#memoproductitem) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../../core/elements/memo_elements.md#memoproductitem) |
 
 
 
@@ -282,19 +272,17 @@ part def UIElement specializes SoftwareElement
 
 ### Inherited MEMO features
 
-??? info "Show 11 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../../core/elements/memo_elements.md#memoproductitem) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../../core/elements/memo_elements.md#memoproductitem) |
     | `safetyClass` | attribute | [`SafetyClassKind`](../../../core/enumerations/memo_enumerations_standards.md#safetyclasskind) | `1` | — | [`SoftwareElement`](../software/structure/memo_software_structure.md#softwareelement) |
     | `complexity` | attribute | [`ComplexityKind`](../../../core/enumerations/memo_enumerations_implementation.md#complexitykind) | `1` | — | [`SoftwareElement`](../software/structure/memo_software_structure.md#softwareelement) |
 
@@ -370,19 +358,17 @@ part def OperatorInterfaceElement specializes PhysicalComponent
 
 ### Inherited MEMO features
 
-??? info "Show 14 inherited features"
+??? info "Show 12 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../../core/elements/memo_elements.md#memoproductitem) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../../core/elements/memo_elements.md#memoproductitem) |
     | `materialSummary` | attribute | `String` | `1` | — | [`PhysicalComponent`](../hardware/common/memo_hardware_common.md#physicalcomponent) |
     | `manufacturingProcess` | attribute | [`ManufacturingProcessKind`](../hardware/common/memo_hardware_common.md#manufacturingprocesskind) | `0..1` | — | [`PhysicalComponent`](../hardware/common/memo_hardware_common.md#physicalcomponent) |
     | `patientContact` | attribute | `Boolean` | `1` | — | [`PhysicalComponent`](../hardware/common/memo_hardware_common.md#physicalcomponent) |
@@ -405,7 +391,7 @@ part def ScreenCapture specializes MemoEvidence
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) |
+| Specializes | [`MemoEvidence`](../../../core/elements/memo_elements.md#memoevidence) |
 
 
 
@@ -423,31 +409,27 @@ part def ScreenCapture specializes MemoEvidence
 
 ### Inherited MEMO features
 
-??? info "Show 21 inherited features"
+??? info "Show 17 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `evidenceKind` | attribute | [`EvidenceKind`](../../../core/common/memo_common.md#evidencekind) | `1` | — | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) |
-    | `version` | attribute | `String` | `1` | — | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) |
-    | `artifactKind` | attribute | [`ArtifactKind`](../../../core/enumerations/memo_enumerations_core.md#artifactkind) | `0..1` | — | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) |
-    | `resultSummary` | attribute | `String` | `1` | — | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) |
-    | `evidenceType` | attribute | `String` | `1` | — | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) |
-    | `integrityStatus` | attribute | `String` | `1` | — | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) |
-    | `participantProfile` | attribute | `String` | `1` | — | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) |
-    | `participantCount` | attribute | `Integer` | `1` | — | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) |
-    | `acceptanceCriteria` | attribute | `String` | `1` | — | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) |
-    | `evaluationMethod` | attribute | `String` | `1` | — | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) |
-    | `findingsSummary` | attribute | `String` | `1` | — | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) |
-    | `designChangesTriggered` | attribute | `String` | `1` | — | [`MemoEvidence`](../../../core/common/memo_common.md#memoevidence) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `evidenceKind` | attribute | [`EvidenceKind`](../../../core/elements/memo_elements.md#evidencekind) | `1` | — | [`MemoEvidence`](../../../core/elements/memo_elements.md#memoevidence) |
+    | `version` | attribute | `String` | `1` | — | [`MemoEvidence`](../../../core/elements/memo_elements.md#memoevidence) |
+    | `artifactKind` | attribute | [`ArtifactKind`](../../../core/enumerations/memo_enumerations_core.md#artifactkind) | `0..1` | — | [`MemoEvidence`](../../../core/elements/memo_elements.md#memoevidence) |
+    | `resultSummary` | attribute | `String` | `1` | — | [`MemoEvidence`](../../../core/elements/memo_elements.md#memoevidence) |
+    | `evidenceType` | attribute | `String` | `1` | — | [`MemoEvidence`](../../../core/elements/memo_elements.md#memoevidence) |
+    | `integrityStatus` | attribute | `String` | `1` | — | [`MemoEvidence`](../../../core/elements/memo_elements.md#memoevidence) |
+    | `participantProfile` | attribute | `String` | `1` | — | [`MemoEvidence`](../../../core/elements/memo_elements.md#memoevidence) |
+    | `participantCount` | attribute | `Integer` | `1` | — | [`MemoEvidence`](../../../core/elements/memo_elements.md#memoevidence) |
+    | `acceptanceCriteria` | attribute | `String` | `1` | — | [`MemoEvidence`](../../../core/elements/memo_elements.md#memoevidence) |
+    | `evaluationMethod` | attribute | `String` | `1` | — | [`MemoEvidence`](../../../core/elements/memo_elements.md#memoevidence) |
+    | `findingsSummary` | attribute | `String` | `1` | — | [`MemoEvidence`](../../../core/elements/memo_elements.md#memoevidence) |
+    | `designChangesTriggered` | attribute | `String` | `1` | — | [`MemoEvidence`](../../../core/elements/memo_elements.md#memoevidence) |
 
 
 
@@ -479,11 +461,11 @@ action def UIAction specializes OperativeAction
 
 ### Inherited MEMO features
 
-??? info "Show 17 inherited features"
+??? info "Show 15 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
     | `trigger` | attribute | `String` | `1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
     | `preCondition` | attribute | `String` | `1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
     | `postCondition` | attribute | `String` | `1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
@@ -491,11 +473,9 @@ action def UIAction specializes OperativeAction
     | `taskGoal` | attribute | `String` | `1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
     | `expectedDuration` | attribute | `DurationValue` | `1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
     | `expectedDifficulty` | attribute | [`DemandLevelKind`](../../operational/activities/memo_activities.md#demandlevelkind) | `0..1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
-    | `instruments` | ref | [`MemoResource`](../../../core/common/memo_common.md#memoresource) | `0..*` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
-    | `targets` | ref | [`MemoPart`](../../../core/common/memo_common.md#memopart) | `0..*` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
+    | `instruments` | ref | [`MemoResource`](../../../core/elements/memo_elements.md#memoresource) | `0..*` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
+    | `targets` | ref | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) | `0..*` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
     | `frequencyOfUse` | attribute | `String` | `1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
-    | `potentialHarm` | attribute | `String` | `0..1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
-    | `severityIfFailed` | attribute | [`SeverityKind`](../../../core/enumerations/memo_enumerations_core.md#severitykind) | `0..1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
     | `automated` | attribute | `Boolean` | `1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
     | `perceptualCue` | attribute | `String` | `1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
     | `feedbackExpected` | attribute | `String` | `1` | — | [`ScenarioStep`](../../operational/activities/memo_activities.md#scenariostep) |
@@ -517,7 +497,7 @@ action def InteractionFlow specializes MemoAction
 | --- | --- |
 | Kind | `action def` |
 | Abstract | No |
-| Specializes | [`MemoAction`](../../../core/common/memo_common.md#memoaction) |
+| Specializes | [`MemoAction`](../../../core/elements/memo_elements.md#memoaction) |
 
 
 
@@ -534,7 +514,7 @@ action def InteractionFlow specializes MemoAction
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -581,28 +561,6 @@ connection def CapturesScreen :> MemoRelationship
 
 
 
-## CapturesScreenMetadata
-
-Captures screen metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <capturesScreen> CapturesScreenMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
 ## NavigatesTo
 
 Typed relationship from `UIElement` to `UIElement`.
@@ -646,28 +604,6 @@ connection def NavigatesTo :> MemoRelationship
 
 
 
-## NavigatesToMetadata
-
-Navigates to metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <navigatesTo> NavigatesToMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
 ## ElementTriggersAction
 
 Typed relationship from `MemoPart` to `UIAction`.
@@ -690,7 +626,7 @@ connection def ElementTriggersAction :> MemoRelationship
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `element` | end | [`MemoPart`](../../../core/common/memo_common.md#memopart) | `1` | — | [`ElementTriggersAction`](memo_ui.md#elementtriggersaction) |
+| `element` | end | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) | `1` | — | [`ElementTriggersAction`](memo_ui.md#elementtriggersaction) |
 | `triggeredAction` | end | [`UIAction`](memo_ui.md#uiaction) | `1` | — | [`ElementTriggersAction`](memo_ui.md#elementtriggersaction) |
 
 ### Inherited MEMO features
@@ -708,28 +644,6 @@ connection def ElementTriggersAction :> MemoRelationship
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-
-
-
-## ElementTriggersActionMetadata
-
-Element triggers action metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <elementTriggersAction> ElementTriggersActionMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
 
 
 
@@ -776,158 +690,6 @@ connection def FlowServesUseCase :> MemoRelationship
 
 
 
-## FlowServesUseCaseMetadata
-
-Flow serves use case metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <flowServesUseCase> FlowServesUseCaseMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
-## ErrorAtElement
-
-Typed relationship from `MemoPart` to `MemoPart`.
-
-
-
-```sysml
-connection def ErrorAtElement :> MemoRelationship
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `connection def` |
-| Abstract | No |
-| Specializes | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `isTrace` | attribute | `Boolean` | `1` | `true` | [`ErrorAtElement`](memo_ui.md#erroratelement) |
-| `useError` | end | [`MemoPart`](../../../core/common/memo_common.md#memopart) | `1` | — | [`ErrorAtElement`](memo_ui.md#erroratelement) |
-| `element` | end | [`MemoPart`](../../../core/common/memo_common.md#memopart) | `1` | — | [`ErrorAtElement`](memo_ui.md#erroratelement) |
-
-### Inherited MEMO features
-
-??? info "Show 8 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-
-
-
-## ErrorAtElementMetadata
-
-Error at element metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <errorAtElement> ErrorAtElementMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
-## ControlImplementedBy
-
-A risk control implemented by a UI element or by task design (confirmation dialog, lockout, guarded control). The source is a `RiskControlMeasure`. That type is a discipline's, so CR-ONT-154 checks it. The relation moves to memo_assurance_safety_risk in 2.0.
-
-
-
-```sysml
-connection def ControlImplementedBy :> MemoRelationship
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `connection def` |
-| Abstract | No |
-| Specializes | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `isTrace` | attribute | `Boolean` | `1` | `true` | [`ControlImplementedBy`](memo_ui.md#controlimplementedby) |
-| `riskControl` | end | [`VerifiableElement`](../../../core/common/memo_common.md#verifiableelement) | `1` | — | [`ControlImplementedBy`](memo_ui.md#controlimplementedby) |
-| `implementingElement` | end | `inferred by SysML` | `1` | — | [`ControlImplementedBy`](memo_ui.md#controlimplementedby) |
-
-### Inherited MEMO features
-
-??? info "Show 8 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-
-
-
-## ControlImplementedByMetadata
-
-Control implemented by metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <controlImplementedBy> ControlImplementedByMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
 ## Package and source details
 
 Public namespace: `memo::architecture::implementation::ui`. Declared packages: `memo_architecture_implementation_ui`.
@@ -940,7 +702,7 @@ Public namespace: `memo::architecture::implementation::ui`. Declared packages: `
     | --- | --- |
     | private | `Metaobjects::SemanticMetadata` |
     | private | `ScalarValues::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
     | private | `memo_core_enumerations_standards::*` |
     | private | `memo_core_relationships::*` |
     | private | `memo_architecture_operational_activities::*` |
@@ -962,7 +724,7 @@ Public namespace: `memo::architecture::implementation::ui`. Declared packages: `
         private import Metaobjects::SemanticMetadata;
         private import ScalarValues::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
         private import memo_core_enumerations_standards::*;
         private import memo_core_relationships::*;
         private import memo_architecture_operational_activities::*;
@@ -1062,7 +824,7 @@ Public namespace: `memo::architecture::implementation::ui`. Declared packages: `
             enum recovery;
         }
 
-        part def UserInterface specializes MemoPart {
+        part def UserInterface specializes MemoProductItem {
             @MemoIdentity { :>> label = "User interface"; }
             attribute modality : String;
             attribute uiTechnology : String;
@@ -1247,12 +1009,6 @@ Public namespace: `memo::architecture::implementation::ui`. Declared packages: `
             end capture : ScreenCapture :>> source;
             end screen : UIElement :>> target;
         }
-        abstract connection capturesScreenLinks : CapturesScreen[*];
-        metadata def <capturesScreen> CapturesScreenMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = capturesScreenLinks meta SysML::Usage;
-        }
 
         // Activating this element opens another screen. This is NAVIGATION, not
         // containment — the opened screen is not laid out inside the element, so it
@@ -1270,12 +1026,6 @@ Public namespace: `memo::architecture::implementation::ui`. Declared packages: `
             end element : UIElement :>> source;
             end screen : UIElement :>> target;
         }
-        abstract connection navigatesToLinks : NavigatesTo[*];
-        metadata def <navigatesTo> NavigatesToMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = navigatesToLinks meta SysML::Usage;
-        }
 
         // ── Traceability ─────────────────────────────────────────
         // Source is `MemoPart`, not a UI-specific base: a foot pedal and a
@@ -1288,62 +1038,13 @@ Public namespace: `memo::architecture::implementation::ui`. Declared packages: `
             end element : MemoPart :>> source;
             end triggeredAction : UIAction :>> target;
         }
-        abstract connection elementTriggersActionLinks : ElementTriggersAction[*];
-        metadata def <elementTriggersAction> ElementTriggersActionMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = elementTriggersActionLinks meta SysML::Usage;
-        }
+
         // A UI action invokes a function by native `perform`: write `perform
         // <systemFunction>;` inside the `UIAction` usage.
         connection def FlowServesUseCase :> MemoRelationship {
             @MemoIdentity { :>> label = "Flow serves use case"; }
             end interactionFlow : InteractionFlow :>> source;
             end useCase : UseCase :>> target;
-        }
-        abstract connection flowServesUseCaseLinks : FlowServesUseCase[*];
-        metadata def <flowServesUseCase> FlowServesUseCaseMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = flowServesUseCaseLinks meta SysML::Usage;
-        }
-
-        // A UI scenario realizes a functional scenario one layer up: each is a
-        // OperativeScenario selected by scenarioKind rather than a separate definition.
-        // Target is `MemoPart`. IEC 62366-1 scopes the user interface to every
-        // means of interaction, so a use error lands wherever the user got it
-        // wrong — a mis-keyed connector, a moulded marking, a tube routed
-        // backwards — not only on a control. Narrowing this to an interaction
-        // base made those unmodellable.
-        // The source is a `UseError`. That type is a discipline's, so CR-ONT-153 checks it.
-        // The relation moves to memo_assurance_human_factors in 2.0.
-        connection def ErrorAtElement :> MemoRelationship {
-            @MemoIdentity { :>> label = "Error at element"; }
-            attribute :>> isTrace = true;
-            end useError : MemoPart :>> source;
-            end element : MemoPart :>> target;
-        }
-        abstract connection errorAtElementLinks : ErrorAtElement[*];
-        metadata def <errorAtElement> ErrorAtElementMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = errorAtElementLinks meta SysML::Usage;
-        }
-        // A risk control implemented by a UI element or by task design
-        // (confirmation dialog, lockout, guarded control).
-        // The source is a `RiskControlMeasure`. That type is a discipline's, so CR-ONT-154 checks it.
-        // The relation moves to memo_assurance_safety_risk in 2.0.
-        connection def ControlImplementedBy :> MemoRelationship {
-            @MemoIdentity { :>> label = "Control implemented by"; }
-            attribute :>> isTrace = true;
-            end riskControl : VerifiableElement :>> source;
-            end implementingElement :>> target;
-        }
-        abstract connection controlImplementedByLinks : ControlImplementedBy[*];
-        metadata def <controlImplementedBy> ControlImplementedByMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = controlImplementedByLinks meta SysML::Usage;
         }
     }
 

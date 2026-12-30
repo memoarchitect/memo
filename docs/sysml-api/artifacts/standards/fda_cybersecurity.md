@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::artifacts::standards`. Declared packages: `memo_artifacts_standards_fda_cybersecurity`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/standards/clauses/fda_cybersecurity.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/foundation/standards/clauses/fda_cybersecurity.sysml)
 
 ??? info "Imports"
 
@@ -25,7 +25,7 @@ Public namespace: `memo::artifacts::standards`. Declared packages: `memo_artifac
     | private | `memo_core_enumerations_documents::*` |
     | private | `memo_core_relationships::*` |
     | private | `memo_artifacts_standards_traceability::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "artifacts/standards/fda_cybersecurity.sysml"
 
@@ -51,7 +51,7 @@ Public namespace: `memo::artifacts::standards`. Declared packages: `memo_artifac
         private import memo_core_relationships::*;
         private import memo_artifacts_standards_traceability::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
 
         part fdaCybersecurity : RegulatoryStandard {
             @MemoIdentity { :>> providedId = "STD-FDA-CYBER"; }

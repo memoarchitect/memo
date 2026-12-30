@@ -47,7 +47,7 @@ export function resolveContentPackageRoot(): string {
 
 /**
  * A folder of MEMO's content, such as `src/artifacts/templates/dhf`, in every package of the ontology that has it:
- * each layer and discipline brings its own documents and views. An ontology before 1.3 is one package and has them all.
+ * each layer and discipline brings its own documents and views. An ontology before 2.0 is one package and has them all.
  */
 export function contentFolders(path: string): string[] {
     return withDependencies(resolveContentPackageRoot()).flatMap(root => {
@@ -55,7 +55,7 @@ export function contentFolders(path: string): string[] {
         const below = /^src(?:\/|$)(.*)$/.exec(path)?.[1];
         return [...new Set([
             join(root, path),
-            // From 1.3 `src/` holds SysML only, below the folder the package's descriptor names, and the document
+            // From 2.0 `src/` holds SysML only, below the folder the package's descriptor names, and the document
             // templates are beside it.
             ...below !== undefined && sysmlDir ? [resolve(root, sysmlDir, below)] : [],
             ...path.startsWith('src/artifacts/templates/') ? [join(root, path.slice('src/artifacts/'.length))] : [],

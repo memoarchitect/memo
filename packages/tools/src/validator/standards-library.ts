@@ -104,7 +104,7 @@ export function findVendorStandardsDir(startDir: string = process.cwd()): string
     if (cached !== undefined) return cached;
 
     try {
-        // From 1.3 the standards package has the packs in `clauses/`. An ontology before 1.3 is one package.
+        // From 2.0 the standards package has the packs in `clauses/`. An ontology before 2.0 is one package.
         const installed = [...contentFolders('src/clauses'), ...contentFolders('src/artifacts/standards')][0];
         if (installed) { cachedDirs.set(key, installed); return installed; }
     } catch {

@@ -128,4 +128,4 @@ Queries with `where: kind is`, and graph queries, already read specializations.
 1. Open the diagrams you use in reviews, and check them against the model.
 2. Commit the model with its lock files.
 
-[What stays the same in 1.x](stability.md) says what later releases can change.
+[What stays the same in 2.x](stability.md) says what later releases can change.

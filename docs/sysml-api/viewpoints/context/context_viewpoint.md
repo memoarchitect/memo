@@ -25,7 +25,7 @@ Public namespace: `memo::viewpoints::context`. Declared packages: `memo_viewpoin
     | private | `memo_viewpoints_definitions_diagrams::*` |
     | private | `memo_core_enumerations_core::*` |
     | private | `memo_viewpoints_stakeholders_concerns::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "viewpoints/context/context_viewpoint.sysml"
 
@@ -37,7 +37,7 @@ Public namespace: `memo::viewpoints::context`. Declared packages: `memo_viewpoin
         private import memo_core_enumerations_core::*;
         private import memo_viewpoints_stakeholders_concerns::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
 
         viewpoint contextViewpoint : MemoViewpoint {
             @MemoIdentity { :>> providedId = "VP-CTX"; :>> label = "Context views"; }

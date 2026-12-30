@@ -47,7 +47,7 @@ constraint def ModelConstraintHoldsRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -55,7 +55,7 @@ constraint def ModelConstraintHoldsRule :> MemoConsistencyRule
 
 Public namespace: `memo::rules::quantitative`. Declared packages: `memo_rules_quantitative_core`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/rules/quantitative/quantitative_rules_core.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/foundation/core/rules/quantitative/quantitative_rules_core.sysml)
 
 ??? info "Imports"
 
@@ -64,7 +64,7 @@ Public namespace: `memo::rules::quantitative`. Declared packages: `memo_rules_qu
     | private | `ScalarValues::*` |
     | private | `memo_core_consistency_rules::*` |
     | private | `memo_core_enumerations_core::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "rules/quantitative/quantitative_rules_core.sysml"
 
@@ -77,7 +77,7 @@ Public namespace: `memo::rules::quantitative`. Declared packages: `memo_rules_qu
         private import memo_core_consistency_rules::*;
         private import memo_core_enumerations_core::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
 
         // The `require`, `assume` and `assert constraint`s a model declares are claims about its own values. A
         // function evaluates them (`validator/model-constraints.ts`): names resolve from the owning element, its

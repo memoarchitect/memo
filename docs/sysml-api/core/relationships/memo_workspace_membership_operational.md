@@ -21,7 +21,7 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
 
     | Visibility | Target |
     | --- | --- |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
     | private | `memo_core_enumerations_core::*` |
     | private | `memo_core_relationships_workspace_membership::*` |
 
@@ -31,7 +31,7 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
     // Which workspace the far end of each relation of this package belongs to.
     // The table and its three directions are explained in memo_core_relationships_workspace_membership (core).
     package memo_core_relationships_workspace_membership_operational {
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
         private import memo_core_enumerations_core::*;
         private import memo_core_relationships_workspace_membership::*;
 
@@ -57,8 +57,6 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
         part membershipRealizesUseCase : WorkspaceMembershipEntry { attribute :>> relation = "realizesUseCase"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
         // Neither: a capability may be realized by several systems without changing workspace ownership.
         part membershipRealizesCapability : WorkspaceMembershipEntry { attribute :>> relation = "realizesCapability"; attribute :>> direction = WorkspaceMembershipKind::neither; }
-        // A need follows the use case it motivates.
-        part membershipMotivates : WorkspaceMembershipEntry { attribute :>> relation = "motivates"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
     }
 
     ```

@@ -4,7 +4,7 @@ The repository holds several packages. Each one is a SysML library of its own, a
 
 | Package on npm | Package on Sysand | Source | Depends on |
 | --- | --- | --- | --- |
-| `@memoarchitect/ontology` | `memoarchitect/memo-ontology` | `src/ontology/` | The 18 packages it brings in |
+| `@memoarchitect/ontology` | `memoarchitect/memo-ontology` | `src/memo.sysml` | The 18 packages it brings in |
 | `@memoarchitect/core` | `memoarchitect/memo-core` | `src/foundation/core/` | Nothing |
 | `@memoarchitect/diagrams` | `memoarchitect/memo-diagrams` | `src/foundation/diagrams/` | core |
 | `@memoarchitect/documents` | `memoarchitect/memo-documents` | `src/foundation/documents/` | core |
@@ -36,7 +36,6 @@ The repository holds several packages. Each one is a SysML library of its own, a
 | `@memoarchitect/extension-anatomy-body-regions` | `memoarchitect/memo-extension-anatomy-body-regions` | `src/anatomy/body_regions/` | Anatomy: base, general, cardiovascular, nervous, musculoskeletal, integumentary, endocrine, digestive, respiratory, urinary, reproductive |
 | `@memoarchitect/extension-anatomy` | `memoarchitect/memo-extension-anatomy` | `src/anatomy/all/` | All other anatomy packages |
 | `@memoarchitect/extension-clinical` | `memoarchitect/memo-extension-clinical` | `src/clinical/` | operational, Anatomy: base |
-| `@memoarchitect/extension-risk-analysis` | `memoarchitect/memo-extension-risk-analysis` | `src/deprecated/risk_analysis/` | risk |
 | `@memoarchitect/tools` | | `packages/tools/` | All of them |
 
 A project lists the packages it uses as dependencies, in `package.json` or in Sysand's `.project.json`. The package manager installs them. MEMO Tools and MEMO Architect read them where they are installed, and copy nothing into the project. If a project has a package from both, the Sysand copy is used, and a warning names both versions if they differ.
@@ -45,11 +44,11 @@ A package's `package.json` states its dependencies once. The Sysand archive is b
 
 ## Source and packaging
 
-All SysML source is in `src/`. The folder `packages/<name>/` holds no SysML. It says what is published as the package `@memoarchitect/<name>`:
+All SysML source is in `src/`, in folders that follow the [V-model](packages.md). `src/memo.sysml` is the one import that brings them together. The folder `packages/<name>/` holds no SysML. It says what is published as the package `@memoarchitect/<name>`:
 
 | File | Says |
 | --- | --- |
-| `memo.package.yaml` | The name of the package, and in `sysmlDir` the folder of `src/` it contains |
+| `memo.package.yaml` | The name of the package, and in `sysmlDir` the folder of `src/` it contains, or for the ontology the one file |
 | `package.json` | Its version, its dependencies and the files that are published |
 | `README.md` | What it is for and how to use it. npm and Sysand show it |
 | `templates/dhf/` | The document templates of the layer or discipline, where it has any |
@@ -81,3 +80,4 @@ Install the ontology through one of the [supported package formats](../how-to/in
 - The packed tarball contains content and the manifest only — no executable
   code (see `files:` in `package.json`).
 - `src/` holds SysML files only, and each of its folders belongs to one package.
+- The one import brings in no body system of the anatomy.

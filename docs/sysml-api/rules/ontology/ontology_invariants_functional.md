@@ -15,6 +15,10 @@ Rules · [Read the guide](../../../reference/areas/rules.md)
 - [`ExchangeEndsInBehaviourRule`](#exchangeendsinbehaviourrule)
 - [`CrossPartExchangeCarriedRule`](#crosspartexchangecarriedrule)
 - [`FunctionalFlowOwnsItsStepsInScenariosRule`](#functionalflowownsitsstepsinscenariosrule)
+- [`DataInputFedRule`](#datainputfedrule)
+- [`DataProducerUnambiguousRule`](#dataproducerunambiguousrule)
+- [`DataCrossPartCarriedRule`](#datacrosspartcarriedrule)
+- [`StepOrderRespectsDataRule`](#steporderrespectsdatarule)
 
 
 ## SafetyCriticalFunctionVerifiedRule
@@ -53,7 +57,7 @@ constraint def SafetyCriticalFunctionVerifiedRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -95,7 +99,7 @@ constraint def SafetyCriticalStepVerifiedRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -135,7 +139,7 @@ constraint def AllocatedToSourceKindRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -175,7 +179,7 @@ constraint def ComponentFunctionAllocatedRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -215,7 +219,7 @@ constraint def FunctionDecomposesIntoFunctionsRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -255,7 +259,7 @@ constraint def ExchangeEndsInBehaviourRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -296,7 +300,7 @@ constraint def CrossPartExchangeCarriedRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -336,7 +340,171 @@ constraint def FunctionalFlowOwnsItsStepsInScenariosRule :> MemoConsistencyRule
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+
+
+
+## DataInputFedRule
+
+Constraint that checks data input fed rule.
+
+
+
+```sysml
+constraint def DataInputFedRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`DataInputFedRule`](ontology_invariants_functional.md#datainputfedrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`DataInputFedRule`](ontology_invariants_functional.md#datainputfedrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`DataInputFedRule`](ontology_invariants_functional.md#datainputfedrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`DataInputFedRule`](ontology_invariants_functional.md#datainputfedrule) |
+| `evaluator` | attribute | `inferred by SysML` | `1` | `"dataflow"` | [`DataInputFedRule`](ontology_invariants_functional.md#datainputfedrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`DataInputFedRule`](ontology_invariants_functional.md#datainputfedrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A function takes data in only if something gives it: an output of the same type, or of a type that contains it, or a flow into it. An input nothing feeds is a gap in the data flow, or data from outside the functions modelled."` | [`DataInputFedRule`](ontology_invariants_functional.md#datainputfedrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"dataFlowHolds"` | [`DataInputFedRule`](ontology_invariants_functional.md#datainputfedrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+
+
+
+## DataProducerUnambiguousRule
+
+An input that two or more outputs could feed by type, with no written flow saying which.
+
+
+
+```sysml
+constraint def DataProducerUnambiguousRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`DataProducerUnambiguousRule`](ontology_invariants_functional.md#dataproducerunambiguousrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`DataProducerUnambiguousRule`](ontology_invariants_functional.md#dataproducerunambiguousrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`DataProducerUnambiguousRule`](ontology_invariants_functional.md#dataproducerunambiguousrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`DataProducerUnambiguousRule`](ontology_invariants_functional.md#dataproducerunambiguousrule) |
+| `evaluator` | attribute | `inferred by SysML` | `1` | `"dataflow"` | [`DataProducerUnambiguousRule`](ontology_invariants_functional.md#dataproducerunambiguousrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`DataProducerUnambiguousRule`](ontology_invariants_functional.md#dataproducerunambiguousrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"Where two outputs could each feed an input by type, the model does not say which one does. A flow into the input names it."` | [`DataProducerUnambiguousRule`](ontology_invariants_functional.md#dataproducerunambiguousrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"dataFlowHolds"` | [`DataProducerUnambiguousRule`](ontology_invariants_functional.md#dataproducerunambiguousrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+
+
+
+## DataCrossPartCarriedRule
+
+A link worked out from types between functions on different parts, where no interface or connection joins those parts. CR-ONT-130 asks the same of a written flow, which can be allocated to what carries it.
+
+
+
+```sysml
+constraint def DataCrossPartCarriedRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`DataCrossPartCarriedRule`](ontology_invariants_functional.md#datacrosspartcarriedrule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`DataCrossPartCarriedRule`](ontology_invariants_functional.md#datacrosspartcarriedrule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`DataCrossPartCarriedRule`](ontology_invariants_functional.md#datacrosspartcarriedrule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`DataCrossPartCarriedRule`](ontology_invariants_functional.md#datacrosspartcarriedrule) |
+| `evaluator` | attribute | `inferred by SysML` | `1` | `"dataflow"` | [`DataCrossPartCarriedRule`](ontology_invariants_functional.md#datacrosspartcarriedrule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`DataCrossPartCarriedRule`](ontology_invariants_functional.md#datacrosspartcarriedrule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A data link worked out between functions on different parts crosses something between those parts. With no interface or connection between them, nothing carries it."` | [`DataCrossPartCarriedRule`](ontology_invariants_functional.md#datacrosspartcarriedrule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"dataFlowHolds"` | [`DataCrossPartCarriedRule`](ontology_invariants_functional.md#datacrosspartcarriedrule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+
+
+
+## StepOrderRespectsDataRule
+
+A functional flow orders functions; the data flow says what each needs. A step ordered before the step that gives it its data contradicts it.
+
+
+
+```sysml
+constraint def StepOrderRespectsDataRule :> MemoConsistencyRule
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `constraint def` |
+| Abstract | No |
+| Specializes | [`MemoConsistencyRule`](../../core/consistency_rules/consistency_rules.md#memoconsistencyrule) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `tailoring` | attribute | `inferred by SysML` | `1` | `RuleTailoringKind::assurance` | [`StepOrderRespectsDataRule`](ontology_invariants_functional.md#steporderrespectsdatarule) |
+| `domain` | attribute | `inferred by SysML` | `1` | `RuleDomainKind::modelling` | [`StepOrderRespectsDataRule`](ontology_invariants_functional.md#steporderrespectsdatarule) |
+| `obligation` | attribute | `inferred by SysML` | `1` | `RuleObligationKind::recommended` | [`StepOrderRespectsDataRule`](ontology_invariants_functional.md#steporderrespectsdatarule) |
+| `appliesTo` | attribute | `inferred by SysML` | `1` | `"Model"` | [`StepOrderRespectsDataRule`](ontology_invariants_functional.md#steporderrespectsdatarule) |
+| `evaluator` | attribute | `inferred by SysML` | `1` | `"dataflow"` | [`StepOrderRespectsDataRule`](ontology_invariants_functional.md#steporderrespectsdatarule) |
+| `severity` | attribute | `inferred by SysML` | `1` | `RuleSeverityKind::warning` | [`StepOrderRespectsDataRule`](ontology_invariants_functional.md#steporderrespectsdatarule) |
+| `rationaleText` | attribute | `inferred by SysML` | `1` | `"A step cannot run before the data it takes exists. A functional flow that orders a step before the step giving it its data contradicts the data flow."` | [`StepOrderRespectsDataRule`](ontology_invariants_functional.md#steporderrespectsdatarule) |
+| `predicateExpression` | attribute | `inferred by SysML` | `1` | `"dataFlowHolds"` | [`StepOrderRespectsDataRule`](ontology_invariants_functional.md#steporderrespectsdatarule) |
+
+### Inherited MEMO features
+
+??? info "Show 1 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -353,7 +521,7 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
     | private | `ScalarValues::*` |
     | private | `memo_core_consistency_rules::*` |
     | private | `memo_core_enumerations_core::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
     | private | `memo_artifacts_standards_traceability::EnforcesClause` |
     | private | `memo_artifacts_standards_iec_62366_1::*` |
     | private | `memo_artifacts_standards_iso_13485::*` |
@@ -366,7 +534,7 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
         private import ScalarValues::*;
         private import memo_core_consistency_rules::*;
         private import memo_core_enumerations_core::*;
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
         private import memo_artifacts_standards_traceability::EnforcesClause;
         private import memo_artifacts_standards_iec_62366_1::*;
         private import memo_artifacts_standards_iso_13485::*;
@@ -494,6 +662,73 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
             attribute severity = RuleSeverityKind::warning;
             attribute rationaleText = "A functional flow has functional scenarios, and the steps are theirs, as they are at the clinical and operational levels. A functional step owned by the flow itself is on no named path, so an alternate has nothing to differ from.";
             attribute predicateExpression = "not(upstream(composes)->exists(conformsTo(FunctionalFlow))) or upstream(composes)->exists(conformsTo(FunctionalScenario))";
+            constraint { true }
+        }
+
+        // The data flow (packages/tools/src/model/data-flow.ts): a function says what it
+        // operates on through its `in` and `out` item parameters, and an output feeds an
+        // input when its type, or a part of it at any depth, is the input's type or a form
+        // of it. Links are worked out from the types; a written flow says which output
+        // where several could. The rules below read that data flow, and so do CR-ONT-136 (implementation) and
+        // CR-ONT-137 (realization).
+        //
+        // An input that no output feeds.
+        constraint def DataInputFedRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-132"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "Model";
+            attribute evaluator = "dataflow";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A function takes data in only if something gives it: an output of the same type, or of a type that contains it, or a flow into it. An input nothing feeds is a gap in the data flow, or data from outside the functions modelled.";
+            attribute predicateExpression = "dataFlowHolds";
+            constraint { true }
+        }
+
+        // An input that two or more outputs could feed by type, with no written flow
+        // saying which.
+        constraint def DataProducerUnambiguousRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-133"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "Model";
+            attribute evaluator = "dataflow";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "Where two outputs could each feed an input by type, the model does not say which one does. A flow into the input names it.";
+            attribute predicateExpression = "dataFlowHolds";
+            constraint { true }
+        }
+
+        // A link worked out from types between functions on different parts, where no
+        // interface or connection joins those parts. CR-ONT-130 asks the same of a
+        // written flow, which can be allocated to what carries it.
+        constraint def DataCrossPartCarriedRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-134"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "Model";
+            attribute evaluator = "dataflow";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A data link worked out between functions on different parts crosses something between those parts. With no interface or connection between them, nothing carries it.";
+            attribute predicateExpression = "dataFlowHolds";
+            constraint { true }
+        }
+
+        // A functional flow orders functions; the data flow says what each needs. A step
+        // ordered before the step that gives it its data contradicts it.
+        constraint def StepOrderRespectsDataRule :> MemoConsistencyRule {
+            @MemoIdentity { :>> providedId = "CR-ONT-135"; }
+            attribute tailoring = RuleTailoringKind::assurance;
+            attribute domain = RuleDomainKind::modelling;
+            attribute obligation = RuleObligationKind::recommended;
+            attribute appliesTo = "Model";
+            attribute evaluator = "dataflow";
+            attribute severity = RuleSeverityKind::warning;
+            attribute rationaleText = "A step cannot run before the data it takes exists. A functional flow that orders a step before the step giving it its data contradicts the data flow.";
+            attribute predicateExpression = "dataFlowHolds";
             constraint { true }
         }
     }

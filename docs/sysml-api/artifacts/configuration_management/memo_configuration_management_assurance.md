@@ -17,7 +17,10 @@ Artifacts · [Read the guide](../../../reference/areas/artifacts.md)
 - [`IntendedUseOf`](#intendeduseof)
 - [`UsedWith`](#usedwith)
 - [`Changes`](#changes)
-- [`ChangesMetadata`](#changesmetadata)
+- [`Implements`](#implements)
+- [`Project`](#project)
+- [`Feeds`](#feeds)
+- [`IntroducedBy`](#introducedby)
 
 
 ## ChangeRequest
@@ -34,7 +37,7 @@ part def ChangeRequest :> MemoPart
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+| Specializes | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -48,37 +51,33 @@ part def ChangeRequest :> MemoPart
 
 ### Inherited MEMO features
 
-??? info "Show 9 inherited features"
+??? info "Show 5 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
 
 
 
 ## ConfigurationItem
 
-Configuration item definition specializing `MemoPart`.
+Configuration item definition specializing `MemoProductItem`.
 
 
 
 ```sysml
-part def ConfigurationItem :> MemoPart
+part def ConfigurationItem :> MemoProductItem
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+| Specializes | [`MemoProductItem`](../../core/elements/memo_elements.md#memoproductitem) |
 
 
 
@@ -90,19 +89,17 @@ part def ConfigurationItem :> MemoPart
 
 ### Inherited MEMO features
 
-??? info "Show 9 inherited features"
+??? info "Show 7 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../core/elements/memo_elements.md#memoproductitem) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../core/elements/memo_elements.md#memoproductitem) |
 
 
 
@@ -164,7 +161,7 @@ part def RegulatedDevice :> MemoPart
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+| Specializes | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -177,19 +174,15 @@ part def RegulatedDevice :> MemoPart
 
 ### Inherited MEMO features
 
-??? info "Show 9 inherited features"
+??? info "Show 5 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -304,7 +297,7 @@ connection def Changes :> MemoRelationship
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `changeRequest` | end | [`ChangeRequest`](memo_configuration_management_assurance.md#changerequest) | `1` | — | [`Changes`](memo_configuration_management_assurance.md#changes) |
-| `changedElement` | end | [`MemoPart`](../../core/common/memo_common.md#memopart) | `1` | — | [`Changes`](memo_configuration_management_assurance.md#changes) |
+| `changedElement` | end | [`MemoPart`](../../core/elements/memo_elements.md#memopart) | `1` | — | [`Changes`](memo_configuration_management_assurance.md#changes) |
 
 ### Inherited MEMO features
 
@@ -324,21 +317,103 @@ connection def Changes :> MemoRelationship
 
 
 
-## ChangesMetadata
+## Implements
 
-Changes metadata definition specializing `SemanticMetadata`.
+`#Implements dependency from <record> to <interface record>;` The release implements this revision of an interface.
 
 
 
 ```sysml
-metadata def <changes> ChangesMetadata :> SemanticMetadata
+metadata def Implements :> MemoTypedDependency
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `metadata def` |
 | Abstract | No |
-| Specializes | `SemanticMetadata` |
+| Specializes | [`MemoTypedDependency`](../../core/relationships/memo_relationships.md#memotypeddependency) |
+
+
+
+
+
+
+
+## Project
+
+Project definition specializing `MemoPart`.
+
+
+
+```sysml
+part def Project :> MemoPart
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `part def` |
+| Abstract | No |
+| Specializes | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+
+
+
+### Direct features
+
+| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+| --- | --- | --- | --- | --- | --- |
+| `trackerLink` | attribute | `String` | `0..1` | — | [`Project`](memo_configuration_management_assurance.md#project) |
+
+### Inherited MEMO features
+
+??? info "Show 5 inherited features"
+
+    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
+    | --- | --- | --- | --- | --- | --- |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+
+
+
+## Feeds
+
+`#Feeds dependency from <project> to <record>, <record>;` The project's work is in these releases.
+
+
+
+```sysml
+metadata def Feeds :> MemoTypedDependency
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | [`MemoTypedDependency`](../../core/relationships/memo_relationships.md#memotypeddependency) |
+
+
+
+
+
+
+
+## IntroducedBy
+
+`#IntroducedBy dependency from <variant> to <project>;` The project that introduced this variant.
+
+
+
+```sysml
+metadata def IntroducedBy :> MemoTypedDependency
+```
+
+| Property | Value |
+| --- | --- |
+| Kind | `metadata def` |
+| Abstract | No |
+| Specializes | [`MemoTypedDependency`](../../core/relationships/memo_relationships.md#memotypeddependency) |
 
 
 
@@ -350,7 +425,7 @@ metadata def <changes> ChangesMetadata :> SemanticMetadata
 
 Public namespace: `memo::artifacts::configuration_management`. Declared packages: `memo_artifacts_configuration_management_assurance`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/common/configuration_management/memo_configuration_management_assurance.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/traceability/configuration_management/memo_configuration_management_assurance.sysml)
 
 ??? info "Imports"
 
@@ -359,7 +434,7 @@ Public namespace: `memo::artifacts::configuration_management`. Declared packages
     | private | `Metaobjects::SemanticMetadata` |
     | private | `ScalarValues::*` |
     | private | `memo_core_relationships::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
     | private | `memo_core_enumerations_documents::*` |
     | private | `memo_core_enumerations_assurance::*` |
     | private | `memo_artifacts_core::*` |
@@ -371,7 +446,7 @@ Public namespace: `memo::artifacts::configuration_management`. Declared packages
         private import Metaobjects::SemanticMetadata;
         private import ScalarValues::*;
         private import memo_core_relationships::*;   // MemoRelationship
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
         private import memo_core_enumerations_documents::*;
         private import memo_core_enumerations_assurance::*;
         private import memo_artifacts_core::*;
@@ -385,7 +460,7 @@ Public namespace: `memo::artifacts::configuration_management`. Declared packages
             // (below), not a string naming a baseline.
         }
 
-        part def ConfigurationItem :> MemoPart {
+        part def ConfigurationItem :> MemoProductItem {
             @MemoIdentity { :>> label = "Configuration item"; }
             // No version and no baseline: both belong to a release of the item, not
             // to the item. A `ReleaseRecord` whose `#ReleaseOf` is this item
@@ -460,11 +535,35 @@ Public namespace: `memo::artifacts::configuration_management`. Declared packages
             end changeRequest : ChangeRequest :>> source;
             end changedElement : MemoPart :>> target;
         }
-        abstract connection changesLinks : Changes[*];
-        metadata def <changes> ChangesMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = changesLinks meta SysML::Usage;
+
+        metadata def Implements :> MemoTypedDependency {
+            doc /* `#Implements dependency from <record> to <interface record>;` The release implements this revision of an interface. */
+            @MemoIdentity { :>> label = "Implements"; }
+        }
+
+        // A project is a change set in an iteration: the work that produces
+        // releases. It holds a link to where the work is tracked and nothing else;
+        // the merge request is the approval. It FEEDS the release records it
+        // contributes to, and a variant records the project that introduced it, so
+        // "which work gave us this option, and which releases did it reach" is two
+        // links.
+        //
+        //   part prjIrrigatedTip : Project { attribute :>> trackerLink = "https://tracker.example/PRJ-12"; }
+        //   #Feeds dependency from prjIrrigatedTip to relGeneratorEu, relGeneratorUs;
+        //   #IntroducedBy dependency from outputStage::usOutput to prjIrrigatedTip;
+        part def Project :> MemoPart {
+            @MemoIdentity { :>> label = "Project"; }
+            attribute trackerLink : String[0..1];
+        }
+
+        metadata def Feeds :> MemoTypedDependency {
+            doc /* `#Feeds dependency from <project> to <record>, <record>;` The project's work is in these releases. */
+            @MemoIdentity { :>> label = "Feeds"; }
+        }
+
+        metadata def IntroducedBy :> MemoTypedDependency {
+            doc /* `#IntroducedBy dependency from <variant> to <project>;` The project that introduced this variant. */
+            @MemoIdentity { :>> label = "Introduced by"; }
         }
     }
 

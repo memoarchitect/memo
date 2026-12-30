@@ -25,7 +25,7 @@ Public namespace: `memo::viewpoints::functional`. Declared packages: `memo_viewp
     | private | `memo_viewpoints_definitions_diagrams::*` |
     | private | `memo_core_enumerations_core::*` |
     | private | `memo_viewpoints_stakeholders_concerns::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "viewpoints/functional/functional_viewpoint.sysml"
 
@@ -37,7 +37,7 @@ Public namespace: `memo::viewpoints::functional`. Declared packages: `memo_viewp
         private import memo_core_enumerations_core::*;
         private import memo_viewpoints_stakeholders_concerns::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
 
         viewpoint functionalViewpoint : MemoViewpoint {
             @MemoIdentity { :>> providedId = "VP-FUNC"; :>> label = "Functional views"; }

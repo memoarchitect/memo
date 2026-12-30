@@ -22,6 +22,8 @@ import { readPackageManifest } from './package-manifest.js';
 
 const ONTOLOGY = '@memoarchitect/ontology';
 const TOOLS = '@memoarchitect/tools';
+/** Packages MEMO no longer publishes: what they held is in a package of the ontology. */
+const RETIRED = ['@memoarchitect/extension-risk-analysis'];
 
 export interface PackageMigration {
     projectRoot: string;
@@ -103,8 +105,8 @@ export function planPackageMigration(projectDir: string, versionOf: (name: strin
             if (owner) reached.add(owner);
         }
     }
-    if (!any && reached.size === 0) return plan;
     const listed = declaredPackages(projectRoot) ?? new Set<string>();
+    if (!any && reached.size === 0 && !RETIRED.some(name => listed.has(name))) return plan;
     const parts = ontologyPackages();
     const alone = !whole && !listed.has(ONTOLOGY) && [...listed].some(name => parts.has(name));
     plan.added = [ONTOLOGY, ...MEMO_PACKAGES.map(({ name }) => name)].filter(name => !listed.has(name)
@@ -114,21 +116,24 @@ export function planPackageMigration(projectDir: string, versionOf: (name: strin
     const next = (name: string, written: string | undefined): string | undefined =>
         ours(name) ? raised(written, versionOf(name), plan.added.length > 0) : undefined;
     const moved: string[] = [];
+    const dropped = RETIRED.filter(name => listed.has(name));
 
     const sysand = join(projectRoot, '.project.json');
     const npm = join(projectRoot, 'package.json');
     const report = (file: string, text: unknown): void => {
-        if (plan.added.length === 0 && moved.length === 0) return;
+        if (plan.added.length === 0 && moved.length === 0 && dropped.length === 0) return;
         plan.files.set(file, `${JSON.stringify(text, null, 2)}\n`);
         plan.install = file === sysand ? 'sysand sync' : 'npm install';
         if (plan.added.length > 0) say(file, `lists ${plan.added.join(', ')}`);
         if (moved.length > 0) say(file, `moves ${moved.join(', ')}`);
+        for (const name of dropped) say(file, `no longer lists ${name}, which the ontology holds now`);
     };
 
     if (existsSync(sysand)) {
         const project = JSON.parse(readFileSync(sysand, 'utf8')) as { usage?: { resource: string; versionConstraint?: string }[] };
         const names = new Map([...listed].map(name => [sysandResourceOf(name), name]));
-        const usage = project.usage ?? [];
+        const usage = (project.usage ?? []).filter(entry => !dropped.includes(names.get(entry.resource) ?? ''));
+        const before = project.usage?.length ?? 0;
         for (const entry of usage) {
             const name = names.get(entry.resource);
             const version = name && next(name, entry.versionConstraint);
@@ -142,7 +147,7 @@ export function planPackageMigration(projectDir: string, versionOf: (name: strin
             report(sysand, project);
             return plan;
         }
-        if (moved.length > 0) {
+        if (moved.length > 0 || usage.length < before) {
             plan.files.set(sysand, `${JSON.stringify(project, null, 2)}\n`);
             say(sysand, 'lists the current versions of the MEMO packages');
         }
@@ -157,6 +162,7 @@ export function planPackageMigration(projectDir: string, versionOf: (name: strin
     // A package that is added is written as a range or exactly, as the project wrote the ontology.
     const range = /^[\^~]/.exec(dependencies[ONTOLOGY] ?? '')?.[0] ?? '';
     for (const list of [dependencies, project.devDependencies ?? {}]) {
+        for (const name of dropped) delete list[name];
         for (const [dependency, written] of Object.entries(list)) {
             const version = next(dependency, written);
             if (!version) continue;

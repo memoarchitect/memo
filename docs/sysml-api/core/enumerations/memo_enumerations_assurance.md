@@ -41,7 +41,7 @@ enum def ChangeTypeKind
 
 Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enumerations_assurance`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/common/enumerations/memo_enumerations_assurance.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/traceability/enumerations/memo_enumerations_assurance.sysml)
 
 ??? info "Imports"
 

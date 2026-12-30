@@ -20,14 +20,14 @@ describe.runIf(compilerConfigured && examplesPresent)('the steps of a method, fr
                 label: 'Identify the hazards of the systems together',
                 stage: 'risk', level: 'systemOfSystems', role: 'safetyEngineer', guideViewpoint: 'vpRiskChain',
                 outputKinds: ['Hazard'], doneWhen: [], linkedWhen: ['HazardMitigationRule'],
-                predecessors: ['memo_methodology_profiles::stepSosArchitecture'], methodology: 'memo_methodology_profiles',
+                predecessors: ['memo_modeling_steps_logical::stepSosArchitecture'], methodology: 'memo_methodology_profiles',
             });
             // A step is read by its label, a verb phrase; one that has none falls back to its name in words.
             expect(byName.get('stepSysLogicalInterfaces')).toMatchObject({ label: 'Connect the components', stage: 'logical', outputKinds: ['LogicalPort'] });
             expect(byName.get('stepSysLogicalAllocation')).toMatchObject({ linkedWhen: ['LogicalFunctionAllocationRule'], outputKinds: [] });
             // Two steps follow the logical step.
             expect(['stepSysHardware', 'stepSysSoftware'].map(n => byName.get(n)!.predecessors)).toEqual([
-                ['memo_methodology_profiles::stepSysLogical'], ['memo_methodology_profiles::stepSysLogical']]);
+                ['memo_modeling_steps_logical::stepSysLogical'], ['memo_modeling_steps_logical::stepSysLogical']]);
             // The rows of the method map, each side in declaration order; a row names stages, never steps.
             expect(layers.map(l => `${l.axis}:${l.label}`)).toEqual([
                 'architecture:Context', 'architecture:Operational', 'architecture:Functional', 'architecture:Logical',
@@ -38,7 +38,8 @@ describe.runIf(compilerConfigured && examplesPresent)('the steps of a method, fr
             const registry = project.registries!.kindRegistry!.entries().map(kind => ({ ...kind, construct: kind.sysmlConstruct }));
             const hierarchy = indexKinds(registry);
             const mapped = layers.flatMap(layer => layer.elementKinds ?? []);
-            const architecturalKinds = registry.filter(kind => ['architecture', 'assurance'].includes(kind.namespace?.[0] ?? '') && !['enum def', 'attribute def', 'metadata def'].includes(kind.construct));
+            // A quality gate reviews the work of every layer and discipline, so it is in no row.
+            const architecturalKinds = registry.filter(kind => kind.name !== 'QualityGate' && ['architecture', 'assurance'].includes(kind.namespace?.[0] ?? '') && !['enum def', 'attribute def', 'metadata def'].includes(kind.construct));
             expect(architecturalKinds.length).toBeGreaterThan(100);
             // Every kind inherits what the root occurrence declares.
             expect(registry.find(kind => kind.name === 'MemoElement')?.attributeNames).toContain('status');
@@ -48,8 +49,9 @@ describe.runIf(compilerConfigured && examplesPresent)('the steps of a method, fr
             const VALUE_OR_META_CONSTRUCTS = new Set(['enum def', 'attribute def', 'metadata def', 'calc def', 'constraint def', 'view def', 'viewpoint def', 'rendering def']);
             const INFRASTRUCTURE_NAMESPACES = new Set(['core', 'methodology', 'compliance', 'rules', 'viewpoints', 'artifacts', 'artifact', 'extensions', 'middleware', 'dimensions', 'stdlib',
                 // The clinical package and the root of anatomy, which the ontology brings in.
-                'procedures', 'instruments', 'vocabulary', 'selector', 'presets']);
+                'procedures', 'instruments', 'vocabulary']);
             const unaccounted = registry.filter(kind => {
+                if (kind.name === 'QualityGate') return false;
                 if (mapped.some(base => kindConformsTo(kind.name, base, hierarchy))) return false;
                 if (VALUE_OR_META_CONSTRUCTS.has(kind.construct)) return false;
                 if (INFRASTRUCTURE_NAMESPACES.has(kind.namespace?.[0] ?? '')) return false;
@@ -88,7 +90,7 @@ describe.runIf(compilerConfigured && examplesPresent)('the steps of a method, fr
             // A family step added by `first <base step> then <family step>`.
             expect(byName.get('stepFamilyReview')).toMatchObject({
                 level: 'system', role: 'regulatoryEngineer', guideViewpoint: 'vpModelContent', outputKinds: ['ReleaseRecord'],
-                doneWhen: ['NestedPartConnectedRule'], linkedWhen: [], predecessors: ['memo_methodology_profiles::stepSysRelease'], methodology: 'robot_cell_family_method',
+                doneWhen: ['NestedPartConnectedRule'], linkedWhen: [], predecessors: ['memo_modeling_steps_assurance::stepSysRelease'], methodology: 'robot_cell_family_method',
             });
             expect(roleViews).toEqual([{ stakeholder: 'safetyEngineer', viewpoints: ['vpRiskChain', 'vpEvidenceTraceability'], methodology: 'robot_cell_family_method' }]);
         });

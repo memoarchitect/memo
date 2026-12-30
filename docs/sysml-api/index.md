@@ -11,7 +11,7 @@ Use this reference when you know which MEMO definition you need and want to chec
 | A named connection, allocation, interface or flow | [Relationships by layer and discipline](relationships.md) |
 | The allowed values of a typed attribute | [Enumerations](enumerations.md) |
 | A declared constraint type | [Constraints](constraints.md) |
-| SysML annotations and relationship keywords | [Semantic metadata](metadata.md) |
+| Annotations | [Semantic metadata](metadata.md) |
 | The types that specialize a parent | [Type hierarchy](hierarchy.md) |
 | Definitions added by an optional extension | [Extension guides](../ontology/extensions/index.md) or the Extensions section of each index |
 

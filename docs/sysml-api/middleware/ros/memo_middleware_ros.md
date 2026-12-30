@@ -28,13 +28,6 @@ ROS 2 · [Read the guide](../../../ontology/middleware/ros.md)
 - [`RosActionClient`](#rosactionclient)
 - [`RosActionServer`](#rosactionserver)
 - [`RosActionInterface`](#rosactioninterface)
-- [`RosActionExecution`](#rosactionexecution)
-- [`RosActionAccepted`](#rosactionaccepted)
-- [`RosActionExecuting`](#rosactionexecuting)
-- [`RosActionCanceling`](#rosactioncanceling)
-- [`RosActionSucceeded`](#rosactionsucceeded)
-- [`RosActionCanceled`](#rosactioncanceled)
-- [`RosActionAborted`](#rosactionaborted)
 - [`RosContainerImage`](#roscontainerimage)
 - [`RosContainerRuntime`](#roscontainerruntime)
 
@@ -122,25 +115,23 @@ part def RosNode specializes SoftwareComponent
 
 ### Inherited MEMO features
 
-??? info "Show 24 inherited features"
+??? info "Show 22 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../core/elements/memo_elements.md#memoproductitem) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../core/elements/memo_elements.md#memoproductitem) |
     | `safetyClass` | attribute | [`SafetyClassKind`](../../core/enumerations/memo_enumerations_standards.md#safetyclasskind) | `1` | — | [`SoftwareElement`](../../architecture/implementation/software/structure/memo_software_structure.md#softwareelement) |
     | `complexity` | attribute | [`ComplexityKind`](../../core/enumerations/memo_enumerations_implementation.md#complexitykind) | `1` | — | [`SoftwareElement`](../../architecture/implementation/software/structure/memo_software_structure.md#softwareelement) |
     | `responsibility` | attribute | `String` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
     | `activation` | attribute | `String` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
     | `synchronizationMechanism` | attribute | `String` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
-    | `sharedResources` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `0..*` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
+    | `sharedResources` | ref | [`MemoPart`](../../core/elements/memo_elements.md#memopart) | `0..*` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
     | `memoryBudget` | attribute | `StorageCapacityValue` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
     | `healthMonitoring` | attribute | `String` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
     | `restartPolicy` | attribute | `String` | `1` | — | [`SoftwareComponent`](../../architecture/implementation/software/runtime/memo_software_runtime.md#softwarecomponent) |
@@ -183,8 +174,8 @@ abstract item def RosMessage specializes MessagingMessage
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/elements/memo_elements.md#memoitem) |
     | `schemaIdentifier` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `schemaVersion` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `semantics` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
@@ -225,7 +216,7 @@ port def RosPublisher specializes MessagingPublisher
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
     | `portKind` | attribute | [`InterfaceKind`](../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`SoftwarePort`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareport) |
     | `dataTypeName` | attribute | `String` | `1` | — | [`SoftwarePort`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareport) |
     | `payload` | out item | [`MessagingMessage`](../messaging/memo_middleware_messaging.md#messagingmessage) | `1` | — | [`MessagingPublisher`](../messaging/memo_middleware_messaging.md#messagingpublisher) |
@@ -265,7 +256,7 @@ port def RosSubscriber specializes MessagingSubscriber
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
     | `portKind` | attribute | [`InterfaceKind`](../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`SoftwarePort`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareport) |
     | `dataTypeName` | attribute | `String` | `1` | — | [`SoftwarePort`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareport) |
     | `payload` | in item | [`MessagingMessage`](../messaging/memo_middleware_messaging.md#messagingmessage) | `1` | — | [`MessagingSubscriber`](../messaging/memo_middleware_messaging.md#messagingsubscriber) |
@@ -307,23 +298,23 @@ interface def RosTopicInterface specializes MessagingTopicInterface
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `source` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../core/common/memo_common.md#memointerface) |
-    | `target` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../core/common/memo_common.md#memointerface) |
-    | `interfaceKind` | attribute | [`InterfaceKind`](../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `protocol` | attribute | `String` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `protocolSemantics` | attribute | `String` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `timeoutMs` | attribute | `DurationValue` | `0..1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `retryPolicy` | attribute | `String` | `0..1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `interactionPattern` | attribute | `String` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `timingSummary` | attribute | `String` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `timingConstraint` | attribute | `String` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `bandwidth` | attribute | `String` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `compatibilitySummary` | attribute | `String` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `isolationRequirement` | attribute | `String` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `safetyRelevant` | attribute | `Boolean` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `securityCriticality` | attribute | [`CriticalityKind`](../../core/enumerations/memo_enumerations_core.md#criticalitykind) | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `patientContactInterface` | attribute | `Boolean` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+    | `source` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `target` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `interfaceKind` | attribute | [`InterfaceKind`](../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `protocol` | attribute | `String` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `protocolSemantics` | attribute | `String` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `timeoutMs` | attribute | `DurationValue` | `0..1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `retryPolicy` | attribute | `String` | `0..1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `interactionPattern` | attribute | `String` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `timingSummary` | attribute | `String` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `timingConstraint` | attribute | `String` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `bandwidth` | attribute | `String` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `compatibilitySummary` | attribute | `String` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `isolationRequirement` | attribute | `String` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `safetyRelevant` | attribute | `Boolean` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `securityCriticality` | attribute | [`CriticalityKind`](../../core/enumerations/memo_enumerations_core.md#criticalitykind) | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `patientContactInterface` | attribute | `Boolean` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
     | `apiStyle` | attribute | `String` | `1` | — | [`SoftwareInterface`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareinterface) |
     | `schemaReference` | attribute | `String` | `1` | — | [`SoftwareInterface`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareinterface) |
     | `publisher` | end | [`MessagingPublisher`](../messaging/memo_middleware_messaging.md#messagingpublisher) | `1` | — | [`MessagingTopicInterface`](../messaging/memo_middleware_messaging.md#messagingtopicinterface) |
@@ -356,8 +347,8 @@ abstract item def RosServiceRequest specializes RosMessage
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/elements/memo_elements.md#memoitem) |
     | `schemaIdentifier` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `schemaVersion` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `semantics` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
@@ -394,8 +385,8 @@ abstract item def RosServiceResponse specializes RosMessage
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/elements/memo_elements.md#memoitem) |
     | `schemaIdentifier` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `schemaVersion` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `semantics` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
@@ -439,7 +430,7 @@ port def RosServiceClient specializes SoftwarePort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
     | `portKind` | attribute | [`InterfaceKind`](../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`SoftwarePort`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareport) |
     | `dataTypeName` | attribute | `String` | `1` | — | [`SoftwarePort`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareport) |
 
@@ -477,7 +468,7 @@ port def RosServiceServer specializes SoftwarePort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
     | `portKind` | attribute | [`InterfaceKind`](../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`SoftwarePort`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareport) |
     | `dataTypeName` | attribute | `String` | `1` | — | [`SoftwarePort`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareport) |
 
@@ -514,23 +505,23 @@ interface def RosServiceInterface specializes SoftwareInterface
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `source` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../core/common/memo_common.md#memointerface) |
-    | `target` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../core/common/memo_common.md#memointerface) |
-    | `interfaceKind` | attribute | [`InterfaceKind`](../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `protocol` | attribute | `String` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `protocolSemantics` | attribute | `String` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `timeoutMs` | attribute | `DurationValue` | `0..1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `retryPolicy` | attribute | `String` | `0..1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `interactionPattern` | attribute | `String` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `timingSummary` | attribute | `String` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `timingConstraint` | attribute | `String` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `bandwidth` | attribute | `String` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `compatibilitySummary` | attribute | `String` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `isolationRequirement` | attribute | `String` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `safetyRelevant` | attribute | `Boolean` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `securityCriticality` | attribute | [`CriticalityKind`](../../core/enumerations/memo_enumerations_core.md#criticalitykind) | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `patientContactInterface` | attribute | `Boolean` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+    | `source` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `target` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `interfaceKind` | attribute | [`InterfaceKind`](../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `protocol` | attribute | `String` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `protocolSemantics` | attribute | `String` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `timeoutMs` | attribute | `DurationValue` | `0..1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `retryPolicy` | attribute | `String` | `0..1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `interactionPattern` | attribute | `String` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `timingSummary` | attribute | `String` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `timingConstraint` | attribute | `String` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `bandwidth` | attribute | `String` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `compatibilitySummary` | attribute | `String` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `isolationRequirement` | attribute | `String` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `safetyRelevant` | attribute | `Boolean` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `securityCriticality` | attribute | [`CriticalityKind`](../../core/enumerations/memo_enumerations_core.md#criticalitykind) | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `patientContactInterface` | attribute | `Boolean` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
     | `direction` | attribute | [`DirectionKind`](../../core/enumerations/memo_enumerations_core.md#directionkind) | `1` | `DirectionKind::inputOutput` | [`SoftwareInterface`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareinterface) |
     | `apiStyle` | attribute | `String` | `1` | — | [`SoftwareInterface`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareinterface) |
     | `schemaReference` | attribute | `String` | `1` | — | [`SoftwareInterface`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareinterface) |
@@ -562,8 +553,8 @@ abstract item def RosActionGoal specializes RosMessage
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/elements/memo_elements.md#memoitem) |
     | `schemaIdentifier` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `schemaVersion` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `semantics` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
@@ -600,8 +591,8 @@ abstract item def RosActionAcceptance specializes RosMessage
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/elements/memo_elements.md#memoitem) |
     | `schemaIdentifier` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `schemaVersion` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `semantics` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
@@ -638,8 +629,8 @@ abstract item def RosActionFeedback specializes RosMessage
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/elements/memo_elements.md#memoitem) |
     | `schemaIdentifier` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `schemaVersion` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `semantics` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
@@ -676,8 +667,8 @@ abstract item def RosActionResult specializes RosMessage
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/elements/memo_elements.md#memoitem) |
     | `schemaIdentifier` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `schemaVersion` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `semantics` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
@@ -714,8 +705,8 @@ abstract item def RosActionCancel specializes RosMessage
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/elements/memo_elements.md#memoitem) |
     | `schemaIdentifier` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `schemaVersion` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `semantics` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
@@ -752,8 +743,8 @@ abstract item def RosActionStatus specializes RosMessage
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/common/memo_common.md#memoitem) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../core/elements/memo_elements.md#memoitem) |
     | `schemaIdentifier` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `schemaVersion` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
     | `semantics` | attribute | `String` | `1` | — | [`DataItem`](../../architecture/implementation/software/structure/memo_software_structure.md#dataitem) |
@@ -801,7 +792,7 @@ port def RosActionClient specializes SoftwarePort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
     | `portKind` | attribute | [`InterfaceKind`](../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`SoftwarePort`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareport) |
     | `dataTypeName` | attribute | `String` | `1` | — | [`SoftwarePort`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareport) |
 
@@ -843,7 +834,7 @@ port def RosActionServer specializes SoftwarePort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
     | `portKind` | attribute | [`InterfaceKind`](../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`SoftwarePort`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareport) |
     | `dataTypeName` | attribute | `String` | `1` | — | [`SoftwarePort`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareport) |
 
@@ -880,264 +871,26 @@ interface def RosActionInterface specializes SoftwareInterface
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `source` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../core/common/memo_common.md#memointerface) |
-    | `target` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../core/common/memo_common.md#memointerface) |
-    | `interfaceKind` | attribute | [`InterfaceKind`](../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `protocol` | attribute | `String` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `protocolSemantics` | attribute | `String` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `timeoutMs` | attribute | `DurationValue` | `0..1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `retryPolicy` | attribute | `String` | `0..1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `interactionPattern` | attribute | `String` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `timingSummary` | attribute | `String` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `timingConstraint` | attribute | `String` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `bandwidth` | attribute | `String` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `compatibilitySummary` | attribute | `String` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `isolationRequirement` | attribute | `String` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `safetyRelevant` | attribute | `Boolean` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `securityCriticality` | attribute | [`CriticalityKind`](../../core/enumerations/memo_enumerations_core.md#criticalitykind) | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
-    | `patientContactInterface` | attribute | `Boolean` | `1` | — | [`Interface`](../../core/common/memo_common.md#interface) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+    | `source` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `target` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `interfaceKind` | attribute | [`InterfaceKind`](../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `protocol` | attribute | `String` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `protocolSemantics` | attribute | `String` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `timeoutMs` | attribute | `DurationValue` | `0..1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `retryPolicy` | attribute | `String` | `0..1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `interactionPattern` | attribute | `String` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `timingSummary` | attribute | `String` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `timingConstraint` | attribute | `String` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `bandwidth` | attribute | `String` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `compatibilitySummary` | attribute | `String` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `isolationRequirement` | attribute | `String` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `safetyRelevant` | attribute | `Boolean` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `securityCriticality` | attribute | [`CriticalityKind`](../../core/enumerations/memo_enumerations_core.md#criticalitykind) | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
+    | `patientContactInterface` | attribute | `Boolean` | `1` | — | [`MemoInterface`](../../core/elements/memo_elements.md#memointerface) |
     | `direction` | attribute | [`DirectionKind`](../../core/enumerations/memo_enumerations_core.md#directionkind) | `1` | `DirectionKind::inputOutput` | [`SoftwareInterface`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareinterface) |
     | `apiStyle` | attribute | `String` | `1` | — | [`SoftwareInterface`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareinterface) |
     | `schemaReference` | attribute | `String` | `1` | — | [`SoftwareInterface`](../../architecture/implementation/software/interfaces/memo_software_interfaces.md#softwareinterface) |
-
-
-
-## RosActionExecution
-
-Abstract parent for the execution states of a ROS action.
-
-[How to use RosActionExecution](../../../ontology/middleware/ros.md#rosactionexecution)
-
-```sysml
-abstract state def RosActionExecution specializes MemoState
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `state def` |
-| Abstract | Yes |
-| Specializes | [`MemoState`](../../core/common/memo_common.md#memostate) |
-
-
-
-
-### Inherited MEMO features
-
-??? info "Show 6 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `stateKind` | attribute | [`StateKind`](../../core/common/memo_common.md#statekind) | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-    | `modeKind` | attribute | `String` | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-    | `entryCondition` | attribute | `String` | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-    | `exitCondition` | attribute | `String` | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-    | `modePurpose` | attribute | `String` | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-
-
-
-## RosActionAccepted
-
-The state in which the server has accepted the goal.
-
-[How to use RosActionAccepted](../../../ontology/middleware/ros.md#rosactionaccepted)
-
-```sysml
-state def RosActionAccepted specializes RosActionExecution
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `state def` |
-| Abstract | No |
-| Specializes | [`RosActionExecution`](memo_middleware_ros.md#rosactionexecution) |
-
-
-
-
-### Inherited MEMO features
-
-??? info "Show 6 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `stateKind` | attribute | [`StateKind`](../../core/common/memo_common.md#statekind) | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-    | `modeKind` | attribute | `String` | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-    | `entryCondition` | attribute | `String` | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-    | `exitCondition` | attribute | `String` | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-    | `modePurpose` | attribute | `String` | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-
-
-
-## RosActionExecuting
-
-The state in which the server is performing the action.
-
-[How to use RosActionExecuting](../../../ontology/middleware/ros.md#rosactionexecuting)
-
-```sysml
-state def RosActionExecuting specializes RosActionExecution
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `state def` |
-| Abstract | No |
-| Specializes | [`RosActionExecution`](memo_middleware_ros.md#rosactionexecution) |
-
-
-
-
-### Inherited MEMO features
-
-??? info "Show 6 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `stateKind` | attribute | [`StateKind`](../../core/common/memo_common.md#statekind) | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-    | `modeKind` | attribute | `String` | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-    | `entryCondition` | attribute | `String` | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-    | `exitCondition` | attribute | `String` | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-    | `modePurpose` | attribute | `String` | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-
-
-
-## RosActionCanceling
-
-The state in which cancellation is in progress.
-
-[How to use RosActionCanceling](../../../ontology/middleware/ros.md#rosactioncanceling)
-
-```sysml
-state def RosActionCanceling specializes RosActionExecution
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `state def` |
-| Abstract | No |
-| Specializes | [`RosActionExecution`](memo_middleware_ros.md#rosactionexecution) |
-
-
-
-
-### Inherited MEMO features
-
-??? info "Show 6 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `stateKind` | attribute | [`StateKind`](../../core/common/memo_common.md#statekind) | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-    | `modeKind` | attribute | `String` | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-    | `entryCondition` | attribute | `String` | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-    | `exitCondition` | attribute | `String` | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-    | `modePurpose` | attribute | `String` | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-
-
-
-## RosActionSucceeded
-
-The terminal state for successful completion.
-
-[How to use RosActionSucceeded](../../../ontology/middleware/ros.md#rosactionsucceeded)
-
-```sysml
-state def RosActionSucceeded specializes RosActionExecution
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `state def` |
-| Abstract | No |
-| Specializes | [`RosActionExecution`](memo_middleware_ros.md#rosactionexecution) |
-
-
-
-
-### Inherited MEMO features
-
-??? info "Show 6 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `stateKind` | attribute | [`StateKind`](../../core/common/memo_common.md#statekind) | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-    | `modeKind` | attribute | `String` | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-    | `entryCondition` | attribute | `String` | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-    | `exitCondition` | attribute | `String` | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-    | `modePurpose` | attribute | `String` | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-
-
-
-## RosActionCanceled
-
-The terminal state for a canceled action.
-
-[How to use RosActionCanceled](../../../ontology/middleware/ros.md#rosactioncanceled)
-
-```sysml
-state def RosActionCanceled specializes RosActionExecution
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `state def` |
-| Abstract | No |
-| Specializes | [`RosActionExecution`](memo_middleware_ros.md#rosactionexecution) |
-
-
-
-
-### Inherited MEMO features
-
-??? info "Show 6 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `stateKind` | attribute | [`StateKind`](../../core/common/memo_common.md#statekind) | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-    | `modeKind` | attribute | `String` | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-    | `entryCondition` | attribute | `String` | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-    | `exitCondition` | attribute | `String` | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-    | `modePurpose` | attribute | `String` | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-
-
-
-## RosActionAborted
-
-The terminal state for an action that the server aborted.
-
-[How to use RosActionAborted](../../../ontology/middleware/ros.md#rosactionaborted)
-
-```sysml
-state def RosActionAborted specializes RosActionExecution
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `state def` |
-| Abstract | No |
-| Specializes | [`RosActionExecution`](memo_middleware_ros.md#rosactionexecution) |
-
-
-
-
-### Inherited MEMO features
-
-??? info "Show 6 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `stateKind` | attribute | [`StateKind`](../../core/common/memo_common.md#statekind) | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-    | `modeKind` | attribute | `String` | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-    | `entryCondition` | attribute | `String` | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-    | `exitCondition` | attribute | `String` | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
-    | `modePurpose` | attribute | `String` | `1` | — | [`MemoState`](../../core/common/memo_common.md#memostate) |
 
 
 
@@ -1168,19 +921,17 @@ part def RosContainerImage specializes ContainerImage
 
 ### Inherited MEMO features
 
-??? info "Show 17 inherited features"
+??? info "Show 15 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../core/elements/memo_elements.md#memoproductitem) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../core/elements/memo_elements.md#memoproductitem) |
     | `unitKind` | attribute | `String` | `1` | — | [`SoftwareDeploymentUnit`](../../architecture/realization/deployment/memo_deployment.md#softwaredeploymentunit) |
     | `version` | attribute | `String` | `1` | — | [`SoftwareDeploymentUnit`](../../architecture/realization/deployment/memo_deployment.md#softwaredeploymentunit) |
     | `integrityProtection` | attribute | `String` | `1` | — | [`SoftwareDeploymentUnit`](../../architecture/realization/deployment/memo_deployment.md#softwaredeploymentunit) |
@@ -1220,23 +971,21 @@ part def RosContainerRuntime specializes ContainerRuntime
 
 ### Inherited MEMO features
 
-??? info "Show 15 inherited features"
+??? info "Show 13 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../core/elements/memo_elements.md#memoproductitem) |
+    | `revision` | attribute | `String` | `0..1` | — | [`MemoProductItem`](../../core/elements/memo_elements.md#memoproductitem) |
     | `environmentKind` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](../../architecture/realization/deployment/memo_deployment.md#runtimeenvironment) |
     | `osOrRtos` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](../../architecture/realization/deployment/memo_deployment.md#runtimeenvironment) |
     | `providedServices` | attribute | `String` | `1` | — | [`RuntimeEnvironment`](../../architecture/realization/deployment/memo_deployment.md#runtimeenvironment) |
-    | `certificationEvidence` | ref | [`MemoEvidence`](../../core/common/memo_common.md#memoevidence) | `0..*` | — | [`RuntimeEnvironment`](../../architecture/realization/deployment/memo_deployment.md#runtimeenvironment) |
+    | `certificationEvidence` | ref | [`MemoEvidence`](../../core/elements/memo_elements.md#memoevidence) | `0..*` | — | [`RuntimeEnvironment`](../../architecture/realization/deployment/memo_deployment.md#runtimeenvironment) |
     | `orchestrationPlatform` | attribute | `String` | `1` | — | [`ContainerRuntime`](../../architecture/realization/deployment/memo_deployment.md#containerruntime) |
     | `runtimeEngine` | attribute | `String` | `1` | — | [`ContainerRuntime`](../../architecture/realization/deployment/memo_deployment.md#containerruntime) |
 
@@ -1254,7 +1003,7 @@ Public namespace: `memo::middleware::ros`. Declared packages: `memo_middleware_r
     | --- | --- |
     | private | `memo_core_stdlib_quantities::*` |
     | private | `ScalarValues::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
     | private | `memo_core_enumerations_core::*` |
     | private | `memo_architecture_implementation_software_interfaces::*` |
     | private | `memo_architecture_implementation_software_structure::*` |
@@ -1279,7 +1028,7 @@ Public namespace: `memo::middleware::ros`. Declared packages: `memo_middleware_r
         private import memo_core_stdlib_quantities::*;
         private import ScalarValues::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
         private import memo_core_enumerations_core::*;
         private import memo_architecture_implementation_software_interfaces::*;
         private import memo_architecture_implementation_software_structure::*;
@@ -1287,7 +1036,7 @@ Public namespace: `memo::middleware::ros`. Declared packages: `memo_middleware_r
         private import memo_architecture_realization_deployment::*;
         public import memo_middleware_messaging::*;
 
-        @memo_core_common::MemoIdentity { :>> label = "ROS 2"; }
+        @memo_core_elements::MemoIdentity { :>> label = "ROS 2"; }
 
         // ── Quality of service ──────────────────────────────────────────────
 
@@ -1421,28 +1170,6 @@ Public namespace: `memo::middleware::ros`. Declared packages: `memo_middleware_r
             flow rosActionCancelFlow of RosActionCancel from client.cancel to server.cancel;
             flow rosActionResultFlow of RosActionResult from server.result to client.result;
             flow rosActionStatusFlow of RosActionStatus from server.actionStatus to client.actionStatus;
-        }
-
-        abstract state def RosActionExecution specializes MemoState {
-            @MemoIdentity { :>> label = "ROS action execution"; }
-        }
-        state def RosActionAccepted specializes RosActionExecution {
-            @MemoIdentity { :>> label = "ROS action accepted"; }
-        }
-        state def RosActionExecuting specializes RosActionExecution {
-            @MemoIdentity { :>> label = "ROS action executing"; }
-        }
-        state def RosActionCanceling specializes RosActionExecution {
-            @MemoIdentity { :>> label = "ROS action canceling"; }
-        }
-        state def RosActionSucceeded specializes RosActionExecution {
-            @MemoIdentity { :>> label = "ROS action succeeded"; }
-        }
-        state def RosActionCanceled specializes RosActionExecution {
-            @MemoIdentity { :>> label = "ROS action canceled"; }
-        }
-        state def RosActionAborted specializes RosActionExecution {
-            @MemoIdentity { :>> label = "ROS action aborted"; }
         }
 
         // ── Deployment ──────────────────────────────────────────────────────

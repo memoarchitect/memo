@@ -4,7 +4,7 @@ The root `memo` package is both the public import and the root of the navigable
 namespace map. Its aliases group declaration packages by responsibility while
 each definition retains its declaration package.
 
-The interface is defined in `src/ontology/memo_namespaces.sysml`.
+Both are in one file, `src/memo.sysml`. [The packages of MEMO](../architecture/packages.md) shows how folders, packages and namespaces follow the V-model.
 
 ## The import used by a device model
 
@@ -14,8 +14,7 @@ private import memo::*;
 
 This public library includes core types and relationships; operational,
 functional, logical, implementation, and realization definitions; assurance
-definitions; viewpoints; artifacts; compliance; and
-methodology definitions.
+definitions; clinical procedures; viewpoints; artifacts; and compliance.
 
 Use this import for normal project modeling. The `memo_namespace_*` adapter
 packages implement the `memo::...` map for ontology navigation.
@@ -28,20 +27,18 @@ The root namespace currently exposes these aliases:
 |---|---|
 | `memo::core` | common base definitions, dimensions, enumerations, relationships, semantics, terminology, and consistency rules |
 | `memo::architecture` | operational, functional, logical, implementation, and realization layers |
-| `memo::assurance` | requirements, safety/risk, cybersecurity, human factors, and verification/validation |
+| `memo::assurance` | requirements, risk, cybersecurity, human factors, and verification/validation |
 | `memo::viewpoints` | viewpoint and view definitions by review concern |
 | `memo::rules` | closure, coverage, cross-layer, lifecycle, quantitative, and ontology-invariant rules |
 | `memo::artifacts` | regulated artifacts, ADRs, configuration-management records, and ISO 14971 concepts |
-| `memo_methodology` (package `@memoarchitect/methodology-default`) | archetypes, profiles, patterns, workflow, gates, and methodology rules |
+| `memo_methodology` (package `@memoarchitect/methodology-default`) | the definitions of a methodology and the default profile |
 
 Operational packages are nested below `memo::architecture::operational` rather
 than repeated as root aliases. Examples live outside the ontology and import
 the public library like other projects.
 
 Optional vocabulary belongs in extension packages.
-Examples include clinical procedures, AADL runtime families, cloud services, containers, messaging and ROS 2.
-These concepts do not apply to every project. Extensions provide reusable modeling vocabulary, so they belong beside the ontology rather than under `examples/`.
-They remain outside `memo::`.
+The structures of the body are the main example: they are too many to load into every model.
 A project selects an extension by publicly importing its facade, `memo_extension_<name>`.
 
 ## Architecture namespaces expose the five layers
@@ -77,8 +74,8 @@ For the layers and disciplines the namespace path is also the path in `src/`. Th
 ```text
 memo::assurance::requirements
 memo::assurance::requirements::needs
-memo::assurance::safety_risk
-memo::assurance::safety_risk::analysis
+memo::assurance::risk
+memo::assurance::risk::analysis
 memo::assurance::cybersecurity
 memo::assurance::human_factors
 memo::assurance::verification_validation
@@ -87,7 +84,7 @@ memo::assurance::verification_validation
 These packages define assurance elements that connect to architecture through
 typed relationships. Architecture elements retain their declaration packages
 and identity across those assurance connections. Needs are nested under
-requirements, and analysis is nested under safety/risk. Traceability, evidence,
+requirements, and analysis is nested under risk. Traceability, evidence,
 and assurance confidence are cross-cutting concepts rather than additional
 discipline namespaces.
 

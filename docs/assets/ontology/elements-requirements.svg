@@ -25,7 +25,7 @@
 <rect x="588" y="218" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
 <text x="602" y="241" class="kind">«requirement def»</text>
 <text x="602" y="267" class="name">Requirement</text>
-<text x="602" y="290" class="parent">Extends: MemoRequirement</text>
+<text x="602" y="290" class="parent">Extends: MemoRequirementElement</text>
 </g>
 <rect x="28" y="354" width="1084" height="168" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
 <path d="M29 360Q29 355 35 355H1105Q1111 355 1111 360V388H29Z" fill="#fceeed"/>

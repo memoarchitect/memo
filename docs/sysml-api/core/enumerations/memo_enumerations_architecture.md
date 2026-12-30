@@ -7,38 +7,7 @@ Core · [Read the guide](../../../reference/areas/core.md)
 
 [Table notation](../../index.md#how-to-read-a-definition)
 
-- [`SchedulingPolicyKind`](#schedulingpolicykind)
 - [`DesignDecisionStatusKind`](#designdecisionstatuskind)
-- [`MessageKind`](#messagekind)
-
-
-## SchedulingPolicyKind
-
-Controlled values for scheduling policy: `nonRealTime`, `roundRobin`, `fixedPriorityPreemptive`, `rateMonotonic`, `deadlineMonotonic`, `EDF`.
-
-
-
-```sysml
-enum def SchedulingPolicyKind
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `enum def` |
-| Abstract | No |
-| Specializes | — |
-
-### Allowed values
-
-- `nonRealTime`
-- `roundRobin`
-- `fixedPriorityPreemptive`
-- `rateMonotonic`
-- `deadlineMonotonic`
-- `EDF`
-
-
-
 
 
 ## DesignDecisionStatusKind
@@ -68,35 +37,6 @@ enum def DesignDecisionStatusKind
 
 
 
-## MessageKind
-
-Controlled values for message: `synchronous`, `asynchronous`, `reply`, `create`, `destroy`, `timeout`.
-
-
-
-```sysml
-enum def MessageKind
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `enum def` |
-| Abstract | No |
-| Specializes | — |
-
-### Allowed values
-
-- `synchronous`
-- `asynchronous`
-- `reply`
-- `create`
-- `destroy`
-- `timeout`
-
-
-
-
-
 ## Package and source details
 
 Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enumerations_architecture`.
@@ -115,27 +55,11 @@ Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enum
     package memo_core_enumerations_architecture {
         private import ScalarValues::*;
 
-        enum def SchedulingPolicyKind {
-            enum nonRealTime;
-            enum roundRobin;
-            enum fixedPriorityPreemptive;
-            enum rateMonotonic;
-            enum deadlineMonotonic;
-            enum EDF;
-        }
         enum def DesignDecisionStatusKind {
             enum proposed;
             enum accepted;
             enum superseded;
             enum rejected;
-        }
-        enum def MessageKind {
-            enum synchronous;
-            enum asynchronous;
-            enum reply;
-            enum create;
-            enum destroy;
-            enum timeout;
         }
     }
 

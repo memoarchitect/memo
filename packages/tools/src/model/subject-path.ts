@@ -35,7 +35,7 @@ const RULES: readonly (readonly [RegExp, string])[] = [
 
 /**
  * The path of a source in the `memo::` tree, from its path in `src/`. Layers and namespaces go by it.
- * A path from before MEMO 1.3 has the subject first already and stays as it is.
+ * A path from before MEMO 2.0 has the subject first already and stays as it is.
  */
 export function subjectPath(path: string): string {
     return RULES.reduce((place: string, [pattern, subject]) => place.replace(pattern, subject), path);

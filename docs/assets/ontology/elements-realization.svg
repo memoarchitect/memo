@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="1168" viewBox="0 0 1140 1168" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="1179" viewBox="0 0 1140 1179" role="img" aria-labelledby="title desc">
 <title id="title">Realization layer: 14 definitions and their inheritance</title>
 <desc id="desc">Amber cards are abstract types. White cards are concrete types. Hollow-triangle arrows point from a child to its direct parent. Dashed cards repeat a parent defined in another group. Other direct parents are named on each card.</desc>
 <defs><marker id="relationship-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#176b68"/></marker><marker id="parent-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11 Z" fill="#fff" stroke="#516477" stroke-width="1.5"/></marker></defs>
 <style>text{font-family:Arial,Helvetica,sans-serif;fill:#182b40}.kind{font-size:14px;fill:#42566c}.name{font-size:19px;font-weight:700}.parent{font-size:13px;fill:#42566c}.edge{fill:none;stroke:#516477;stroke-width:1.7;stroke-linejoin:round;marker-end:url(#parent-arrow)}</style>
-<rect width="1140" height="1168" fill="#fff"/>
-<rect x="12" y="12" width="1116" height="1144" rx="9" fill="#fff" stroke="#315f9b" stroke-width="2"/>
+<rect width="1140" height="1179" fill="#fff"/>
+<rect x="12" y="12" width="1116" height="1155" rx="9" fill="#fff" stroke="#315f9b" stroke-width="2"/>
 <path d="M22 13H1118Q1127 13 1127 22V146H13V22Q13 13 22 13Z" fill="#e8f0fc"/>
 <text x="34" y="48" font-size="26" font-weight="700">Realization layer</text>
 <text x="34" y="78" font-size="16">Architecture module · 14 definitions · direct inheritance</text>
@@ -12,101 +12,102 @@
 <rect x="190" y="101" width="18" height="18" rx="3" fill="#ffffff" stroke="#668099"/><text x="217" y="115" font-size="14">Concrete type</text>
 <path d="M354 111H400" class="edge"/><text x="414" y="115" font-size="14">Child → parent</text>
 <rect x="576" y="101" width="18" height="18" rx="3" fill="#fff" stroke="#668099" stroke-dasharray="4 3"/><text x="603" y="115" font-size="14">Dashed card: parent shown elsewhere on this page</text>
-<rect x="28" y="164" width="1084" height="784" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<rect x="28" y="164" width="1084" height="795" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
 <path d="M29 170Q29 165 35 165H1105Q1111 165 1111 170V198H29Z" fill="#e8f0fc"/>
 <text x="46" y="188" font-size="17" font-weight="700">Build, deployment and execution resources (12)</text>
-<path data-child="ContainerImage" data-parent="SoftwareDeploymentUnit" d="M214 372 L214 340 L392 340 L392 308" class="edge"/>
-<path data-child="OperatingSystem" data-parent="RuntimeEnvironment" d="M570 372 L570 340 L748 340 L748 308" class="edge"/>
-<path data-child="OperatingSystemKernel" data-parent="RuntimeEnvironment" d="M926 372 L926 340 L748 340 L748 308" class="edge"/>
-<path data-child="RTOSPartition" data-parent="RuntimeEnvironment" d="M214 526 L214 502 L40 502 L40 332 L748 332 L748 308" class="edge"/>
-<path data-child="Hypervisor" data-parent="RuntimeEnvironment" d="M570 526 L570 502 L40 502 L40 332 L748 332 L748 308" class="edge"/>
-<path data-child="ContainerRuntime" data-parent="RuntimeEnvironment" d="M926 526 L926 502 L1100 502 L1100 332 L748 332 L748 308" class="edge"/>
-<path data-child="Container" data-parent="RuntimeEnvironment" d="M570 680 L570 656 L40 656 L40 332 L748 332 L748 308" class="edge"/>
+<path data-child="ContainerImage" data-parent="SoftwareDeploymentUnit" d="M214 383 L214 351 L392 351 L392 319" class="edge"/>
+<path data-child="OperatingSystem" data-parent="RuntimeEnvironment" d="M570 383 L570 351 L748 351 L748 319" class="edge"/>
+<path data-child="OperatingSystemKernel" data-parent="RuntimeEnvironment" d="M926 383 L926 351 L748 351 L748 319" class="edge"/>
+<path data-child="RTOSPartition" data-parent="RuntimeEnvironment" d="M214 537 L214 513 L40 513 L40 343 L748 343 L748 319" class="edge"/>
+<path data-child="Hypervisor" data-parent="RuntimeEnvironment" d="M570 537 L570 513 L40 513 L40 343 L748 343 L748 319" class="edge"/>
+<path data-child="ContainerRuntime" data-parent="RuntimeEnvironment" d="M926 537 L926 513 L1100 513 L1100 343 L748 343 L748 319" class="edge"/>
+<path data-child="Container" data-parent="RuntimeEnvironment" d="M570 691 L570 667 L40 667 L40 343 L748 343 L748 319" class="edge"/>
 <g data-element="SoftwareDeploymentUnit" data-reference="false" data-abstract="false"><title>SoftwareDeploymentUnit</title>
-<rect x="232" y="218" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<rect x="232" y="218" width="320" height="101" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
 <text x="246" y="241" class="kind">«part def»</text>
 <text x="246" y="267" class="name">SoftwareDeploymentUnit</text>
-<text x="246" y="290" class="parent">Extends: MemoPart</text>
+<text x="246" y="290" class="parent">Extends: MemoProductItem</text>
 </g>
 <g data-element="RuntimeEnvironment" data-reference="false" data-abstract="false"><title>RuntimeEnvironment</title>
-<rect x="588" y="218" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<rect x="588" y="218" width="320" height="101" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
 <text x="602" y="241" class="kind">«part def»</text>
 <text x="602" y="267" class="name">RuntimeEnvironment</text>
-<text x="602" y="290" class="parent">Extends: MemoPart, AADL::VirtualProcessor</text>
+<text x="602" y="290" class="parent">Extends: MemoProductItem,</text>
+<text x="602" y="307" class="parent">AADL::VirtualProcessor</text>
 </g>
 <g data-element="ContainerImage" data-reference="false" data-abstract="false"><title>ContainerImage</title>
-<rect x="54" y="372" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="68" y="395" class="kind">«part def»</text>
-<text x="68" y="421" class="name">ContainerImage</text>
-<text x="68" y="444" class="parent">Extends: SoftwareDeploymentUnit</text>
+<rect x="54" y="383" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="406" class="kind">«part def»</text>
+<text x="68" y="432" class="name">ContainerImage</text>
+<text x="68" y="455" class="parent">Extends: SoftwareDeploymentUnit</text>
 </g>
 <g data-element="OperatingSystem" data-reference="false" data-abstract="false"><title>OperatingSystem</title>
-<rect x="410" y="372" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="424" y="395" class="kind">«part def»</text>
-<text x="424" y="421" class="name">OperatingSystem</text>
-<text x="424" y="444" class="parent">Extends: RuntimeEnvironment</text>
+<rect x="410" y="383" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="406" class="kind">«part def»</text>
+<text x="424" y="432" class="name">OperatingSystem</text>
+<text x="424" y="455" class="parent">Extends: RuntimeEnvironment</text>
 </g>
 <g data-element="OperatingSystemKernel" data-reference="false" data-abstract="false"><title>OperatingSystemKernel</title>
-<rect x="766" y="372" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="780" y="395" class="kind">«part def»</text>
-<text x="780" y="421" class="name">OperatingSystemKernel</text>
-<text x="780" y="444" class="parent">Extends: RuntimeEnvironment</text>
+<rect x="766" y="383" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="406" class="kind">«part def»</text>
+<text x="780" y="432" class="name">OperatingSystemKernel</text>
+<text x="780" y="455" class="parent">Extends: RuntimeEnvironment</text>
 </g>
 <g data-element="RTOSPartition" data-reference="false" data-abstract="false"><title>RTOSPartition</title>
-<rect x="54" y="526" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="68" y="549" class="kind">«part def»</text>
-<text x="68" y="575" class="name">RTOSPartition</text>
-<text x="68" y="598" class="parent">Extends: RuntimeEnvironment</text>
+<rect x="54" y="537" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="560" class="kind">«part def»</text>
+<text x="68" y="586" class="name">RTOSPartition</text>
+<text x="68" y="609" class="parent">Extends: RuntimeEnvironment</text>
 </g>
 <g data-element="Hypervisor" data-reference="false" data-abstract="false"><title>Hypervisor</title>
-<rect x="410" y="526" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="424" y="549" class="kind">«part def»</text>
-<text x="424" y="575" class="name">Hypervisor</text>
-<text x="424" y="598" class="parent">Extends: RuntimeEnvironment</text>
+<rect x="410" y="537" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="560" class="kind">«part def»</text>
+<text x="424" y="586" class="name">Hypervisor</text>
+<text x="424" y="609" class="parent">Extends: RuntimeEnvironment</text>
 </g>
 <g data-element="ContainerRuntime" data-reference="false" data-abstract="false"><title>ContainerRuntime</title>
-<rect x="766" y="526" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="780" y="549" class="kind">«part def»</text>
-<text x="780" y="575" class="name">ContainerRuntime</text>
-<text x="780" y="598" class="parent">Extends: RuntimeEnvironment</text>
+<rect x="766" y="537" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="560" class="kind">«part def»</text>
+<text x="780" y="586" class="name">ContainerRuntime</text>
+<text x="780" y="609" class="parent">Extends: RuntimeEnvironment</text>
 </g>
 <g data-element="Container" data-reference="false" data-abstract="false"><title>Container</title>
-<rect x="410" y="680" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="424" y="703" class="kind">«part def»</text>
-<text x="424" y="729" class="name">Container</text>
-<text x="424" y="752" class="parent">Extends: RuntimeEnvironment</text>
+<rect x="410" y="691" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="714" class="kind">«part def»</text>
+<text x="424" y="740" class="name">Container</text>
+<text x="424" y="763" class="parent">Extends: RuntimeEnvironment</text>
 </g>
 <g data-element="BuildStep" data-reference="false" data-abstract="false"><title>BuildStep</title>
-<rect x="54" y="834" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="68" y="857" class="kind">«action def»</text>
-<text x="68" y="883" class="name">BuildStep</text>
-<text x="68" y="906" class="parent">Extends: MemoAction</text>
+<rect x="54" y="845" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="68" y="868" class="kind">«action def»</text>
+<text x="68" y="894" class="name">BuildStep</text>
+<text x="68" y="917" class="parent">Extends: MemoAction</text>
 </g>
 <g data-element="ProcessingNode" data-reference="false" data-abstract="false"><title>ProcessingNode</title>
-<rect x="410" y="834" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="424" y="857" class="kind">«part def»</text>
-<text x="424" y="883" class="name">ProcessingNode</text>
-<text x="424" y="906" class="parent">Extends: PhysicalElement, AADL::Processor</text>
+<rect x="410" y="845" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="424" y="868" class="kind">«part def»</text>
+<text x="424" y="894" class="name">ProcessingNode</text>
+<text x="424" y="917" class="parent">Extends: PhysicalElement, AADL::Processor</text>
 </g>
 <g data-element="MemoryDevice" data-reference="false" data-abstract="false"><title>MemoryDevice</title>
-<rect x="766" y="834" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="780" y="857" class="kind">«part def»</text>
-<text x="780" y="883" class="name">MemoryDevice</text>
-<text x="780" y="906" class="parent">Extends: PhysicalElement, AADL::Memory</text>
+<rect x="766" y="845" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="780" y="868" class="kind">«part def»</text>
+<text x="780" y="894" class="name">MemoryDevice</text>
+<text x="780" y="917" class="parent">Extends: PhysicalElement, AADL::Memory</text>
 </g>
-<rect x="28" y="970" width="1084" height="168" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
-<path d="M29 976Q29 971 35 971H1105Q1111 971 1111 976V1004H29Z" fill="#e8f0fc"/>
-<text x="46" y="994" font-size="17" font-weight="700">End-to-end paths (2)</text>
+<rect x="28" y="981" width="1084" height="168" rx="6" fill="#f8fafc" stroke="#c0ccda"/>
+<path d="M29 987Q29 982 35 982H1105Q1111 982 1111 987V1015H29Z" fill="#e8f0fc"/>
+<text x="46" y="1005" font-size="17" font-weight="700">End-to-end paths (2)</text>
 <g data-element="FlowSpecification" data-reference="false" data-abstract="false"><title>FlowSpecification</title>
-<rect x="232" y="1024" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="246" y="1047" class="kind">«part def»</text>
-<text x="246" y="1073" class="name">FlowSpecification</text>
-<text x="246" y="1096" class="parent">Extends: MemoPart</text>
+<rect x="232" y="1035" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="246" y="1058" class="kind">«part def»</text>
+<text x="246" y="1084" class="name">FlowSpecification</text>
+<text x="246" y="1107" class="parent">Extends: MemoPart</text>
 </g>
 <g data-element="EndToEndFlow" data-reference="false" data-abstract="false"><title>EndToEndFlow</title>
-<rect x="588" y="1024" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
-<text x="602" y="1047" class="kind">«part def»</text>
-<text x="602" y="1073" class="name">EndToEndFlow</text>
-<text x="602" y="1096" class="parent">Extends: MemoPart</text>
+<rect x="588" y="1035" width="320" height="90" rx="6" fill="#ffffff" stroke="#668099" stroke-width="1.5"/>
+<text x="602" y="1058" class="kind">«part def»</text>
+<text x="602" y="1084" class="name">EndToEndFlow</text>
+<text x="602" y="1107" class="parent">Extends: MemoPart</text>
 </g>
 </svg>

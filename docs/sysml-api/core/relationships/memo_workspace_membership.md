@@ -24,7 +24,7 @@ part def WorkspaceMembershipEntry specializes MemoPart
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`MemoPart`](../common/memo_common.md#memopart) |
+| Specializes | [`MemoPart`](../elements/memo_elements.md#memopart) |
 
 
 
@@ -37,19 +37,15 @@ part def WorkspaceMembershipEntry specializes MemoPart
 
 ### Inherited MEMO features
 
-??? info "Show 9 inherited features"
+??? info "Show 5 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../elements/memo_elements.md#memopart) |
 
 
 
@@ -57,14 +53,14 @@ part def WorkspaceMembershipEntry specializes MemoPart
 
 Public namespace: `memo::core::relationships`. Declared packages: `memo_core_relationships_workspace_membership`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/relationships/memo_workspace_membership.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/foundation/core/relationships/memo_workspace_membership.sysml)
 
 ??? info "Imports"
 
     | Visibility | Target |
     | --- | --- |
     | private | `ScalarValues::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
     | private | `memo_core_enumerations_core::*` |
 
 ??? code "core/relationships/memo_workspace_membership.sysml"
@@ -105,7 +101,7 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
     // `interface`, `flow`).
     package memo_core_relationships_workspace_membership {
         private import ScalarValues::*;
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
         private import memo_core_enumerations_core::*;
 
         part def WorkspaceMembershipEntry specializes MemoPart {
@@ -189,10 +185,6 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
         // Neither: a step is not placed by the rule that says when it is done.
         part membershipDoneWhen : WorkspaceMembershipEntry { attribute :>> relation = "doneWhen"; attribute :>> direction = WorkspaceMembershipKind::neither; }
         part membershipLinkedWhen : WorkspaceMembershipEntry { attribute :>> relation = "linkedWhen"; attribute :>> direction = WorkspaceMembershipKind::neither; }
-        // A threat or risk follows the requirement derived from it.
-        part membershipDerivesCyberRequirement : WorkspaceMembershipEntry { attribute :>> relation = "derivesCyberRequirement"; attribute :>> direction = WorkspaceMembershipKind::sourceFollowsTarget; }
-        // Neither: a crossing joins a boundary and an item that are each placed on their own.
-        part membershipCrossesTrustBoundary : WorkspaceMembershipEntry { attribute :>> relation = "crossesTrustBoundary"; attribute :>> direction = WorkspaceMembershipKind::neither; }
     }
 
     ```

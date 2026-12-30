@@ -25,7 +25,7 @@ Public namespace: `memo::viewpoints::software::views::software_architecture_view
     | private | `memo_viewpoints_definitions_diagrams::*` |
     | private | `memo_core_enumerations_core::*` |
     | private | `memo_viewpoints_software_software_viewpoint::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "viewpoints/software/views/software_architecture_view/software_architecture_view.sysml"
 
@@ -37,7 +37,7 @@ Public namespace: `memo::viewpoints::software::views::software_architecture_view
         private import memo_core_enumerations_core::*;
         private import memo_viewpoints_software_software_viewpoint::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
 
         view softwareArchitectureView : MemoBlockDefinitionView {
             expose memo_viewpoints_software_views_software_architecture_view::*;

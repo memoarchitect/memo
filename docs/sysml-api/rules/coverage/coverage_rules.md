@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::rules::coverage`. Declared packages: `memo_rules_coverage`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/rules/coverage/coverage_rules.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/foundation/core/rules/coverage/coverage_rules.sysml)
 
 ??? info "Imports"
 

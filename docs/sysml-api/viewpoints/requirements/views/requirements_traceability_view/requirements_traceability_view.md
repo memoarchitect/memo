@@ -25,7 +25,7 @@ Public namespace: `memo::viewpoints::requirements::views::requirements_traceabil
     | private | `memo_viewpoints_definitions_requirements::*` |
     | private | `memo_core_enumerations_core::*` |
     | private | `memo_viewpoints_requirements_requirements_viewpoint::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "viewpoints/requirements/views/requirements_traceability_view/requirements_traceability_view.sysml"
 
@@ -37,7 +37,7 @@ Public namespace: `memo::viewpoints::requirements::views::requirements_traceabil
         private import memo_core_enumerations_core::*;
         private import memo_viewpoints_requirements_requirements_viewpoint::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
 
         view requirementsTraceabilityView : MemoRequirementsTraceView {
             expose memo_viewpoints_requirements_views_requirements_traceability_view::*;

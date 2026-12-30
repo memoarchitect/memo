@@ -10,7 +10,6 @@ Use an extension when you need its additional fields or relationships. You can m
 | --- | --- | --- | --- |
 | [Clinical](clinical.md) | Operational | A clinical use case with an indication, target anatomy, workflow and endpoints. | Part of the ontology |
 | [Anatomy](anatomy.md) | Operational targets | Every class of the Foundational Model of Anatomy as a SysML type. | None |
-| [Risk analysis](risk-analysis.md) | Safety and risk | Deprecated: it is part of [Safety and risk](../safety-risk.md) now. | None |
 
 ## Middleware
 

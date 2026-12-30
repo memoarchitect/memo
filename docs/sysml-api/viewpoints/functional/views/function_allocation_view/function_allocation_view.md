@@ -25,7 +25,7 @@ Public namespace: `memo::viewpoints::functional::views::function_allocation_view
     | private | `memo_viewpoints_definitions_functional::*` |
     | private | `memo_core_enumerations_core::*` |
     | private | `memo_viewpoints_functional_functional_viewpoint::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "viewpoints/functional/views/function_allocation_view/function_allocation_view.sysml"
 
@@ -37,7 +37,7 @@ Public namespace: `memo::viewpoints::functional::views::function_allocation_view
         private import memo_core_enumerations_core::*;
         private import memo_viewpoints_functional_functional_viewpoint::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
 
         view functionAllocationView : MemoAllocationView {
             expose memo_viewpoints_functional_views_function_allocation_view::*;

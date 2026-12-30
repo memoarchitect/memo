@@ -50,11 +50,13 @@ const pages = pageSpecs.map(({slug, index, path, extension, middleware: isMiddle
   const kinds = new Set(['part def', 'item def', 'action def', 'use case def',
     'requirement def', 'verification def', 'state def', 'port def', 'interface def',
     'flow def', 'constraint def', 'calc def', 'attribute def']);
-  const sourcePrefix = isMiddleware ? `middleware/${name}/` : extension ? `extensions/${name}` : `${index < 5 ? 'architecture' : 'assurance'}/${slug.replaceAll('-', '_')}/`;
+  const sourcePrefix = isMiddleware ? `middleware/${name}/` : extension ? `extensions/${name}` : `${index < 5 ? 'architecture' : 'assurance'}/${slug === 'safety-risk' ? 'risk' : slug.replaceAll('-', '_')}/`;
   const expected = declarationRecords.filter((element) => (extension || kinds.has(element.kind))
     && (element.record.relativeSource.startsWith(sourcePrefix)
       || (slug === 'logical' && element.record.relativeSource.startsWith('architecture/decisions/'))))
     .map((element) => element.name);
+  // The operational page explains both levels of work. The clinical one is declared in the clinical package.
+  if (slug === 'operational') expected.push('ClinicalUseCase', 'ClinicalWorkflow', 'ClinicalScenario', 'ClinicalStep');
   if (slug === 'functional') expected.push('FunctionalRoot');
   if (slug === 'logical') expected.push('ProductFeature', 'TransitionRecord');
   if (slug === 'human-factors') expected.push('ReasonablyForeseeableMisuse');

@@ -155,11 +155,11 @@ An import makes each row a `StoredInformation`, unless the row says something mo
 
 ### Channels
 
-An import makes each row a `Interface`, unless the row says something more exact.
+An import makes each row a `MemoInterface`, unless the row says something more exact.
 
 | Column | Stated in MEMO by | How it is filled |
 | --- | --- | --- |
-| `Name` | `Interface`, `LogicalExchange`, `NetworkMedium` | An interface or connection between two units, a flow that nothing else joins, or a network and the units on it. |
+| `Name` | `MemoInterface`, `LogicalTransfer`, `NetworkMedium` | An interface or connection between two units, a flow that nothing else joins, or a network and the units on it. |
 | `Purpose` | `MemoIdentity.shortDescription` | The element's documentation, else its short description. |
 | `Category` | `NetworkMedium` | The word for a network. Every other channel is a link. |
 | `Domain` | Nothing | Left empty. MEMO states a domain for information, not for this. |
@@ -171,7 +171,7 @@ An import makes each row a `Interface`, unless the row says something more exact
 | `Network` | Nothing | Left empty. MEMO states one protocol for a link, not one for each layer. It is in the Protocol column. |
 | `Network Interface` | Nothing | Left empty. MEMO states one protocol for a link, not one for each layer. It is in the Protocol column. |
 | `Notes` | Worked out | Says which value of the row the model does not state. |
-| `Protocol` (added by MEMO) | `Interface.protocol` | As stated. |
+| `Protocol` (added by MEMO) | `MemoInterface.protocol` | As stated. |
 
 ### Exchanges
 
@@ -182,7 +182,7 @@ An import makes each row a `LogicalTransfer`, unless the row says something more
 | `From` | Worked out | The unit whose port sends the item, or that the flow starts from. |
 | `To` | Worked out | The unit that receives it. |
 | `Datatype` | `MemoItem` | The item of the flow. Where no flow is drawn, the topic or payload of the port. |
-| `Channel` | `Interface`, `LogicalExchange` | The link the flow runs over. |
+| `Channel` | `MemoInterface`, `LogicalTransfer` | The link the flow runs over. |
 | `Purpose` | Nothing | Left empty. The documentation of a flow is not read yet. |
 | `Domain` | Nothing | Left empty. MEMO states a domain for information, not for this. |
 | `Characteristics` | Nothing | Left empty. MEMO has no element that states physical characteristics in these words. |

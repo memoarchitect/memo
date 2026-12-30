@@ -14,10 +14,7 @@ Core · [Read the guide](../../../reference/areas/core.md)
 - [`LifecycleStateKind`](#lifecyclestatekind)
 - [`ArtifactKind`](#artifactkind)
 - [`DiagramViewKind`](#diagramviewkind)
-- [`RuleStrengthKind`](#rulestrengthkind)
-- [`RulePredicateKind`](#rulepredicatekind)
 - [`RuleSeverityKind`](#ruleseveritykind)
-- [`RuleCategoryKind`](#rulecategorykind)
 - [`RuleTailoringKind`](#ruletailoringkind)
 - [`RuleDomainKind`](#ruledomainkind)
 - [`RuleObligationKind`](#ruleobligationkind)
@@ -257,62 +254,6 @@ enum def DiagramViewKind
 
 
 
-## RuleStrengthKind
-
-Controlled values for rule strength: `optional`, `recommended`, `required`, `forbidden`.
-
-
-
-```sysml
-enum def RuleStrengthKind
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `enum def` |
-| Abstract | No |
-| Specializes | — |
-
-### Allowed values
-
-- `optional`
-- `recommended`
-- `required`
-- `forbidden`
-
-
-
-
-
-## RulePredicateKind
-
-Controlled values for rule predicate: `requireRelationship`, `conditionalRequireRelationship`, `requireAttribute`, `uniqueAttribute`, `cardinalityCheck`, `coverageCheck`.
-
-
-
-```sysml
-enum def RulePredicateKind
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `enum def` |
-| Abstract | No |
-| Specializes | — |
-
-### Allowed values
-
-- `requireRelationship`
-- `conditionalRequireRelationship`
-- `requireAttribute`
-- `uniqueAttribute`
-- `cardinalityCheck`
-- `coverageCheck`
-
-
-
-
-
 ## RuleSeverityKind
 
 Controlled values for rule severity: `error`, `warning`, `info`.
@@ -334,34 +275,6 @@ enum def RuleSeverityKind
 - `error`
 - `warning`
 - `info`
-
-
-
-
-
-## RuleCategoryKind
-
-Controlled values for rule category: `closure`, `coverage`, `lifecycle`, `crossLayer`, `quantitative`.
-
-
-
-```sysml
-enum def RuleCategoryKind
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `enum def` |
-| Abstract | No |
-| Specializes | — |
-
-### Allowed values
-
-- `closure`
-- `coverage`
-- `lifecycle`
-- `crossLayer`
-- `quantitative`
 
 
 
@@ -765,7 +678,7 @@ enum def CommentStatusKind
 
 Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enumerations_core`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/enumerations/memo_enumerations_core.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/foundation/core/enumerations/memo_enumerations_core.sysml)
 
 ??? info "Imports"
 
@@ -865,32 +778,13 @@ Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enum
             enum browser;
             enum geometry;
         }
-        enum def RuleStrengthKind {
-            enum optional;
-            enum recommended;
-            enum required;
-            enum forbidden;
-        }
-        enum def RulePredicateKind {
-            enum requireRelationship;
-            enum conditionalRequireRelationship;
-            enum requireAttribute;
-            enum uniqueAttribute;
-            enum cardinalityCheck;
-            enum coverageCheck;
-        }
+
         enum def RuleSeverityKind {
             enum error;
             enum warning;
             enum info;
         }
-        enum def RuleCategoryKind {
-            enum closure;
-            enum coverage;
-            enum lifecycle;
-            enum crossLayer;
-            enum quantitative;
-        }
+
         // How far a methodology may tailor a rule. `invariant` rules hold the
         // ontology's own consistency and may only change in an ontology release;
         // `assurance` and `methodology` rules may be disabled or replaced through

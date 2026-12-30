@@ -11,7 +11,6 @@ Logical · [Read the guide](../../../../ontology/logical.md)
 - [`ModeConfiguration`](#modeconfiguration)
 - [`TransitionRecord`](#transitionrecord)
 - [`InvokesFunction`](#invokesfunction)
-- [`InvokesFunctionMetadata`](#invokesfunctionmetadata)
 - [`BehaviorTreeControlKind`](#behaviortreecontrolkind)
 - [`BehaviorTreeDecoratorKind`](#behaviortreedecoratorkind)
 - [`BehaviorTree`](#behaviortree)
@@ -37,7 +36,7 @@ state def StateMachine :> MemoState
 | --- | --- |
 | Kind | `state def` |
 | Abstract | No |
-| Specializes | [`MemoState`](../../../core/common/memo_common.md#memostate) |
+| Specializes | [`MemoState`](../../../core/elements/memo_elements.md#memostate) |
 
 
 
@@ -54,12 +53,12 @@ state def StateMachine :> MemoState
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `stateKind` | attribute | [`StateKind`](../../../core/common/memo_common.md#statekind) | `1` | — | [`MemoState`](../../../core/common/memo_common.md#memostate) |
-    | `modeKind` | attribute | `String` | `1` | — | [`MemoState`](../../../core/common/memo_common.md#memostate) |
-    | `entryCondition` | attribute | `String` | `1` | — | [`MemoState`](../../../core/common/memo_common.md#memostate) |
-    | `exitCondition` | attribute | `String` | `1` | — | [`MemoState`](../../../core/common/memo_common.md#memostate) |
-    | `modePurpose` | attribute | `String` | `1` | — | [`MemoState`](../../../core/common/memo_common.md#memostate) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
+    | `stateKind` | attribute | [`StateKind`](../../../core/elements/memo_elements.md#statekind) | `1` | — | [`MemoState`](../../../core/elements/memo_elements.md#memostate) |
+    | `modeKind` | attribute | `String` | `1` | — | [`MemoState`](../../../core/elements/memo_elements.md#memostate) |
+    | `entryCondition` | attribute | `String` | `1` | — | [`MemoState`](../../../core/elements/memo_elements.md#memostate) |
+    | `exitCondition` | attribute | `String` | `1` | — | [`MemoState`](../../../core/elements/memo_elements.md#memostate) |
+    | `modePurpose` | attribute | `String` | `1` | — | [`MemoState`](../../../core/elements/memo_elements.md#memostate) |
 
 
 
@@ -77,7 +76,7 @@ part def ModeConfiguration specializes MemoPart
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+| Specializes | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -85,23 +84,19 @@ part def ModeConfiguration specializes MemoPart
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `activeMode` | ref | [`MemoState`](../../../core/common/memo_common.md#memostate) | `1` | — | [`ModeConfiguration`](memo_logical_behavior.md#modeconfiguration) |
+| `activeMode` | ref | [`MemoState`](../../../core/elements/memo_elements.md#memostate) | `1` | — | [`ModeConfiguration`](memo_logical_behavior.md#modeconfiguration) |
 
 ### Inherited MEMO features
 
-??? info "Show 9 inherited features"
+??? info "Show 5 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -176,28 +171,6 @@ connection def InvokesFunction :> MemoRelationship
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-
-
-
-## InvokesFunctionMetadata
-
-Invokes function metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <invokesFunction> InvokesFunctionMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
 
 
 
@@ -288,7 +261,7 @@ action def BehaviorTree :> MemoAction
 | --- | --- |
 | Kind | `action def` |
 | Abstract | No |
-| Specializes | [`MemoAction`](../../../core/common/memo_common.md#memoaction) |
+| Specializes | [`MemoAction`](../../../core/elements/memo_elements.md#memoaction) |
 
 
 
@@ -305,7 +278,7 @@ action def BehaviorTree :> MemoAction
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -323,7 +296,7 @@ abstract action def BehaviorTreeNode :> MemoAction
 | --- | --- |
 | Kind | `action def` |
 | Abstract | Yes |
-| Specializes | [`MemoAction`](../../../core/common/memo_common.md#memoaction) |
+| Specializes | [`MemoAction`](../../../core/elements/memo_elements.md#memoaction) |
 
 
 
@@ -339,7 +312,7 @@ abstract action def BehaviorTreeNode :> MemoAction
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -375,7 +348,7 @@ action def BehaviorTreeControlNode :> BehaviorTreeNode
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
     | `registrationName` | attribute | `String` | `1` | — | [`BehaviorTreeNode`](memo_logical_behavior.md#behaviortreenode) |
 
 
@@ -415,7 +388,7 @@ action def BehaviorTreeDecoratorNode :> BehaviorTreeNode
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
     | `registrationName` | attribute | `String` | `1` | — | [`BehaviorTreeNode`](memo_logical_behavior.md#behaviortreenode) |
 
 
@@ -450,7 +423,7 @@ action def BehaviorTreeActionNode :> BehaviorTreeNode
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
     | `registrationName` | attribute | `String` | `1` | — | [`BehaviorTreeNode`](memo_logical_behavior.md#behaviortreenode) |
 
 
@@ -485,7 +458,7 @@ action def BehaviorTreeConditionNode :> BehaviorTreeNode
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
     | `registrationName` | attribute | `String` | `1` | — | [`BehaviorTreeNode`](memo_logical_behavior.md#behaviortreenode) |
 
 
@@ -522,7 +495,7 @@ action def BehaviorTreeSubTree :> BehaviorTreeNode
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
     | `registrationName` | attribute | `String` | `1` | — | [`BehaviorTreeNode`](memo_logical_behavior.md#behaviortreenode) |
 
 
@@ -540,7 +513,7 @@ Public namespace: `memo::architecture::logical::behavior`. Declared packages: `m
     | private | `Metaobjects::SemanticMetadata` |
     | private | `memo_core_stdlib_quantities::*` |
     | private | `ScalarValues::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
     | private | `memo_core_relationships::*` |
     | private | `memo_architecture_functional_functions::*` |
 
@@ -558,7 +531,7 @@ Public namespace: `memo::architecture::logical::behavior`. Declared packages: `m
         private import memo_core_stdlib_quantities::*;
         private import ScalarValues::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
         private import memo_core_relationships::*;
         private import memo_architecture_functional_functions::*;
 
@@ -620,12 +593,6 @@ Public namespace: `memo::architecture::logical::behavior`. Declared packages: `m
             @MemoIdentity { :>> label = "Invokes function"; }
             end invokingBehavior :>> source;
             end invokedFunction : MemoFunction :>> target;
-        }
-        abstract connection invokesFunctionLinks : InvokesFunction[*];
-        metadata def <invokesFunction> InvokesFunctionMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = invokesFunctionLinks meta SysML::Usage;
         }
 
         // ─── Behavior trees ──────────────────────────────────────────────────

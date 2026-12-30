@@ -12,7 +12,7 @@ export const referenceSections = [
   section('Architecture', 'Design decisions', 'architecture/decisions/', 'ontology/logical.md', 'Decisions and alternatives considered during design.'),
   section('Architecture', 'Variability', 'architecture/variability/', 'reference/areas/architecture.md', 'Features and choices shared across product variants.'),
   ...[
-    ['Requirements', 'requirements'], ['Risk', 'risk'],
+    ['Requirements', 'requirements'], ['Safety and risk', 'risk'],
     ['Cybersecurity', 'cybersecurity'], ['Human factors', 'human_factors'],
     ['Verification and validation', 'verification_validation'],
     ['Quality gates', 'quality_gates'],

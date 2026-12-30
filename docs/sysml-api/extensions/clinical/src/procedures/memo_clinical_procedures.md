@@ -14,15 +14,10 @@ Clinical · [Read the guide](../../../../../ontology/extensions/clinical.md)
 - [`ClinicalChallenge`](#clinicalchallenge)
 - [`ClinicalOpportunity`](#clinicalopportunity)
 - [`ClinicalTreatsIndication`](#clinicaltreatsindication)
-- [`ClinicalTreatsIndicationMetadata`](#clinicaltreatsindicationmetadata)
 - [`ClinicalTargetsAnatomy`](#clinicaltargetsanatomy)
-- [`ClinicalTargetsAnatomyMetadata`](#clinicaltargetsanatomymetadata)
 - [`ClinicalHasWorkflow`](#clinicalhasworkflow)
-- [`ClinicalHasWorkflowMetadata`](#clinicalhasworkflowmetadata)
 - [`ClinicalChecksEndpoint`](#clinicalchecksendpoint)
-- [`ClinicalChecksEndpointMetadata`](#clinicalchecksendpointmetadata)
 - [`ClinicalLeadsToNeed`](#clinicalleadstoneed)
-- [`ClinicalLeadsToNeedMetadata`](#clinicalleadstoneedmetadata)
 
 
 ## ClinicalProcedure
@@ -39,7 +34,7 @@ use case def ClinicalProcedure :> ClinicalUseCase
 | --- | --- |
 | Kind | `use case def` |
 | Abstract | No |
-| Specializes | [`ClinicalUseCase`](../../../../architecture/operational/use_cases/memo_use_cases.md#clinicalusecase) |
+| Specializes | [`ClinicalUseCase`](../levels/memo_clinical_levels.md#clinicalusecase) |
 
 
 
@@ -49,7 +44,7 @@ use case def ClinicalProcedure :> ClinicalUseCase
 | --- | --- | --- | --- | --- | --- |
 | `indications` | ref | [`ClinicalIndication`](memo_clinical_procedures.md#clinicalindication) | `0..*` | — | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) |
 | `targetAnatomy` | ref | [`AnatomyEntity`](../../../anatomy_base/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) | `0..*` | — | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) |
-| `workflow` | ref | [`ClinicalWorkflow`](../../../../architecture/operational/workflows/memo_workflows.md#clinicalworkflow) | `0..1` | — | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) |
+| `workflow` | ref | [`ClinicalWorkflow`](../levels/memo_clinical_levels.md#clinicalworkflow) | `0..1` | — | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) |
 | `endpoints` | part | [`ClinicalEndpoint`](memo_clinical_procedures.md#clinicalendpoint) | `0..*` | — | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) |
 | `challenges` | part | [`ClinicalChallenge`](memo_clinical_procedures.md#clinicalchallenge) | `0..*` | — | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) |
 | `opportunities` | part | [`ClinicalOpportunity`](memo_clinical_procedures.md#clinicalopportunity) | `0..*` | — | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) |
@@ -60,8 +55,8 @@ use case def ClinicalProcedure :> ClinicalUseCase
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoUseCase`](../../../../core/common/memo_common.md#memousecase) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoUseCase`](../../../../core/elements/memo_elements.md#memousecase) |
     | `useCaseStatement` | attribute | `String` | `1` | — | [`UseCase`](../../../../architecture/operational/use_cases/memo_use_cases.md#usecase) |
     | `trigger` | attribute | `String` | `1` | — | [`UseCase`](../../../../architecture/operational/use_cases/memo_use_cases.md#usecase) |
     | `preCondition` | attribute | `String` | `1` | — | [`UseCase`](../../../../architecture/operational/use_cases/memo_use_cases.md#usecase) |
@@ -69,7 +64,7 @@ use case def ClinicalProcedure :> ClinicalUseCase
     | `failureOutcome` | attribute | `String` | `1` | — | [`UseCase`](../../../../architecture/operational/use_cases/memo_use_cases.md#usecase) |
     | `postCondition` | attribute | `String` | `1` | — | [`UseCase`](../../../../architecture/operational/use_cases/memo_use_cases.md#usecase) |
     | `useCaseKind` | attribute | [`UseCaseKind`](../../../../architecture/operational/use_cases/memo_use_cases.md#usecasekind) | `1` | — | [`UseCase`](../../../../architecture/operational/use_cases/memo_use_cases.md#usecase) |
-    | `supportingSystem` | subject | [`MemoPart`](../../../../core/common/memo_common.md#memopart) | `0..1` | — | [`UseCase`](../../../../architecture/operational/use_cases/memo_use_cases.md#usecase) |
+    | `supportingSystem` | subject | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) | `0..1` | — | [`UseCase`](../../../../architecture/operational/use_cases/memo_use_cases.md#usecase) |
     | `useContext` | ref | [`UseContext`](../../../../architecture/operational/context/use_context/memo_use_context.md#usecontext) | `0..1` | — | [`UseCase`](../../../../architecture/operational/use_cases/memo_use_cases.md#usecase) |
 
 
@@ -88,26 +83,22 @@ part def ClinicalIndication specializes MemoPart
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+| Specializes | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
 
 
 
 
 ### Inherited MEMO features
 
-??? info "Show 9 inherited features"
+??? info "Show 5 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -125,7 +116,7 @@ part def ClinicalEndpoint specializes MemoPart
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+| Specializes | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -137,19 +128,15 @@ part def ClinicalEndpoint specializes MemoPart
 
 ### Inherited MEMO features
 
-??? info "Show 9 inherited features"
+??? info "Show 5 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -167,26 +154,22 @@ abstract part def ClinicalInsight specializes MemoPart
 | --- | --- |
 | Kind | `part def` |
 | Abstract | Yes |
-| Specializes | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+| Specializes | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
 
 
 
 
 ### Inherited MEMO features
 
-??? info "Show 9 inherited features"
+??? info "Show 5 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -211,19 +194,15 @@ part def ClinicalChallenge specializes ClinicalInsight
 
 ### Inherited MEMO features
 
-??? info "Show 9 inherited features"
+??? info "Show 5 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -248,19 +227,15 @@ part def ClinicalOpportunity specializes ClinicalInsight
 
 ### Inherited MEMO features
 
-??? info "Show 9 inherited features"
+??? info "Show 5 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -307,28 +282,6 @@ connection def ClinicalTreatsIndication :> MemoRelationship
 
 
 
-## ClinicalTreatsIndicationMetadata
-
-The keyword `#clinicalTreatsIndication` for a `ClinicalTreatsIndication` connection.
-
-[How to use ClinicalTreatsIndicationMetadata](../../../../../ontology/extensions/clinical.md#clinicaltreatsindicationmetadata)
-
-```sysml
-metadata def <clinicalTreatsIndication> ClinicalTreatsIndicationMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
 ## ClinicalTargetsAnatomy
 
 Links a procedure to the anatomy it treats. It is written as the procedure's `targetAnatomy`.
@@ -372,28 +325,6 @@ connection def ClinicalTargetsAnatomy :> MemoRelationship
 
 
 
-## ClinicalTargetsAnatomyMetadata
-
-The keyword `#clinicalTargetsAnatomy` for a `ClinicalTargetsAnatomy` connection.
-
-[How to use ClinicalTargetsAnatomyMetadata](../../../../../ontology/extensions/clinical.md#clinicaltargetsanatomymetadata)
-
-```sysml
-metadata def <clinicalTargetsAnatomy> ClinicalTargetsAnatomyMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
 ## ClinicalHasWorkflow
 
 Links a procedure to its clinical workflow. It is written as the procedure's `workflow`.
@@ -418,7 +349,7 @@ connection def ClinicalHasWorkflow :> MemoRelationship
 | --- | --- | --- | --- | --- | --- |
 | `statedBy` | attribute | `String` | `1` | `"workflow"` | [`ClinicalHasWorkflow`](memo_clinical_procedures.md#clinicalhasworkflow) |
 | `procedure` | end | [`ClinicalProcedure`](memo_clinical_procedures.md#clinicalprocedure) | `1` | — | [`ClinicalHasWorkflow`](memo_clinical_procedures.md#clinicalhasworkflow) |
-| `procedureWorkflow` | end | [`ClinicalWorkflow`](../../../../architecture/operational/workflows/memo_workflows.md#clinicalworkflow) | `1` | — | [`ClinicalHasWorkflow`](memo_clinical_procedures.md#clinicalhasworkflow) |
+| `procedureWorkflow` | end | [`ClinicalWorkflow`](../levels/memo_clinical_levels.md#clinicalworkflow) | `1` | — | [`ClinicalHasWorkflow`](memo_clinical_procedures.md#clinicalhasworkflow) |
 
 ### Inherited MEMO features
 
@@ -434,28 +365,6 @@ connection def ClinicalHasWorkflow :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
-
-
-
-## ClinicalHasWorkflowMetadata
-
-The keyword `#clinicalHasWorkflow` for a `ClinicalHasWorkflow` connection.
-
-[How to use ClinicalHasWorkflowMetadata](../../../../../ontology/extensions/clinical.md#clinicalhasworkflowmetadata)
-
-```sysml
-metadata def <clinicalHasWorkflow> ClinicalHasWorkflowMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
 
 
 
@@ -502,28 +411,6 @@ connection def ClinicalChecksEndpoint :> MemoRelationship
 
 
 
-## ClinicalChecksEndpointMetadata
-
-The keyword `#clinicalChecksEndpoint` for a `ClinicalChecksEndpoint` connection.
-
-[How to use ClinicalChecksEndpointMetadata](../../../../../ontology/extensions/clinical.md#clinicalchecksendpointmetadata)
-
-```sysml
-metadata def <clinicalChecksEndpoint> ClinicalChecksEndpointMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
 ## ClinicalLeadsToNeed
 
 Connects a challenge or an opportunity to a need that answers it.
@@ -548,7 +435,7 @@ connection def ClinicalLeadsToNeed :> MemoRelationship
 | --- | --- | --- | --- | --- | --- |
 | `isTrace` | attribute | `Boolean` | `1` | `true` | [`ClinicalLeadsToNeed`](memo_clinical_procedures.md#clinicalleadstoneed) |
 | `insight` | end | [`ClinicalInsight`](memo_clinical_procedures.md#clinicalinsight) | `1` | — | [`ClinicalLeadsToNeed`](memo_clinical_procedures.md#clinicalleadstoneed) |
-| `resultingNeed` | end | [`MemoNeed`](../../../../core/common/memo_common.md#memoneed) | `1` | — | [`ClinicalLeadsToNeed`](memo_clinical_procedures.md#clinicalleadstoneed) |
+| `resultingNeed` | end | [`MemoNeed`](../../../../core/elements/memo_elements.md#memoneed) | `1` | — | [`ClinicalLeadsToNeed`](memo_clinical_procedures.md#clinicalleadstoneed) |
 
 ### Inherited MEMO features
 
@@ -567,28 +454,6 @@ connection def ClinicalLeadsToNeed :> MemoRelationship
 
 
 
-## ClinicalLeadsToNeedMetadata
-
-The keyword `#clinicalLeadsToNeed` for a `ClinicalLeadsToNeed` connection.
-
-[How to use ClinicalLeadsToNeedMetadata](../../../../../ontology/extensions/clinical.md#clinicalleadstoneedmetadata)
-
-```sysml
-metadata def <clinicalLeadsToNeed> ClinicalLeadsToNeedMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
 ## Package and source details
 
 Public namespace: `memo_extension_clinical_procedures`. Declared packages: `memo_extension_clinical_procedures`.
@@ -601,11 +466,12 @@ Public namespace: `memo_extension_clinical_procedures`. Declared packages: `memo
     | --- | --- |
     | private | `Metaobjects::SemanticMetadata` |
     | private | `ScalarValues::*` |
+    | private | `memo_extension_clinical_levels::*` |
     | private | `memo_architecture_operational_activities::*` |
     | private | `memo_architecture_operational_workflows::*` |
     | private | `memo_architecture_operational_use_cases::*` |
     | private | `memo_viewpoints_rendering_diagrams::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
     | private | `memo_core_relationships::*` |
     | private | `memo_extension_anatomy_vocabulary::*` |
 
@@ -649,11 +515,12 @@ Public namespace: `memo_extension_clinical_procedures`. Declared packages: `memo
         private import Metaobjects::SemanticMetadata;
         private import ScalarValues::*;
 
+        private import memo_extension_clinical_levels::*;
         private import memo_architecture_operational_activities::*;
         private import memo_architecture_operational_workflows::*;
         private import memo_architecture_operational_use_cases::*;
         private import memo_viewpoints_rendering_diagrams::*;
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
         private import memo_core_relationships::*;
         private import memo_extension_anatomy_vocabulary::*;
 
@@ -698,24 +565,12 @@ Public namespace: `memo_extension_clinical_procedures`. Declared packages: `memo
             end treatingProcedure : ClinicalProcedure :>> source;
             end treatedIndication : ClinicalIndication :>> target;
         }
-        abstract connection clinicalTreatsIndicationLinks : ClinicalTreatsIndication[*];
-        metadata def <clinicalTreatsIndication> ClinicalTreatsIndicationMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = clinicalTreatsIndicationLinks meta SysML::Usage;
-        }
 
         connection def ClinicalTargetsAnatomy :> MemoRelationship {
             @MemoIdentity { :>> label = "Targets anatomy"; }
             attribute :>> statedBy = "targetAnatomy";
             end targetingProcedure : ClinicalProcedure :>> source;
             end targetedAnatomy : AnatomyEntity :>> target;
-        }
-        abstract connection clinicalTargetsAnatomyLinks : ClinicalTargetsAnatomy[*];
-        metadata def <clinicalTargetsAnatomy> ClinicalTargetsAnatomyMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = clinicalTargetsAnatomyLinks meta SysML::Usage;
         }
 
         connection def ClinicalHasWorkflow :> MemoRelationship {
@@ -724,23 +579,11 @@ Public namespace: `memo_extension_clinical_procedures`. Declared packages: `memo
             end procedure : ClinicalProcedure :>> source;
             end procedureWorkflow : ClinicalWorkflow :>> target;
         }
-        abstract connection clinicalHasWorkflowLinks : ClinicalHasWorkflow[*];
-        metadata def <clinicalHasWorkflow> ClinicalHasWorkflowMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = clinicalHasWorkflowLinks meta SysML::Usage;
-        }
 
         connection def ClinicalChecksEndpoint :> MemoRelationship {
             @MemoIdentity { :>> label = "Checks endpoint"; }
             end checkingStep : ScenarioStep :>> source;
             end checkedEndpoint : ClinicalEndpoint :>> target;
-        }
-        abstract connection clinicalChecksEndpointLinks : ClinicalChecksEndpoint[*];
-        metadata def <clinicalChecksEndpoint> ClinicalChecksEndpointMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = clinicalChecksEndpointLinks meta SysML::Usage;
         }
 
         connection def ClinicalLeadsToNeed :> MemoRelationship {
@@ -748,12 +591,6 @@ Public namespace: `memo_extension_clinical_procedures`. Declared packages: `memo
             attribute :>> isTrace = true;
             end insight : ClinicalInsight :>> source;
             end resultingNeed : MemoNeed :>> target;
-        }
-        abstract connection clinicalLeadsToNeedLinks : ClinicalLeadsToNeed[*];
-        metadata def <clinicalLeadsToNeed> ClinicalLeadsToNeedMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = clinicalLeadsToNeedLinks meta SysML::Usage;
         }
 
         // A package places its own kinds in the Model Explorer (the core ontology's classifications apply to the

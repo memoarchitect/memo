@@ -114,7 +114,7 @@ export function toolchainCheck(cli, project, paths, { libraries } = {}) {
  * The packages this repository publishes, each after the ones it depends on. A package is a folder with a
  * package.json, and its `dependencies` there are the one place that says what it needs: npm reads them, and
  * the Sysand archives are built from them. A peer dependency is a need that the package leaves to the project:
- * the anatomy base reads `core`, which an ontology from before 1.3 has inside it, so npm must not add another.
+ * the anatomy base reads `core`, which an ontology from before 2.0 has inside it, so npm must not add another.
  * The ontology as a peer is no need: it only makes npm refuse a package beside an ontology that is too old for it.
  */
 export function publishedPackages(root = REPO_ROOT) {

@@ -25,7 +25,7 @@ Public namespace: `memo::viewpoints::operational::views::use_case_view`. Declare
     | private | `memo_viewpoints_definitions_operational::*` |
     | private | `memo_core_enumerations_core::*` |
     | private | `memo_viewpoints_operational_operational_viewpoint::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "viewpoints/operational/views/use_case_view/use_case_view.sysml"
 
@@ -37,7 +37,7 @@ Public namespace: `memo::viewpoints::operational::views::use_case_view`. Declare
         private import memo_core_enumerations_core::*;
         private import memo_viewpoints_operational_operational_viewpoint::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
 
         view useCaseView : MemoUseCaseView {
             expose memo_viewpoints_operational_views_use_case_view::*;

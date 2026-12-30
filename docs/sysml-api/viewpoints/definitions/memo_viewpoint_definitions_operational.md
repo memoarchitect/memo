@@ -37,18 +37,16 @@ view def MemoContextView :> MemoDiagramView
 | `diagramKind` | attribute | [`MemoDiagramKind`](../../core/enumerations/memo_enumerations_diagrams.md#memodiagramkind) | `0..1` | `MemoDiagramKind::'context'` | [`MemoContextView`](memo_viewpoint_definitions_operational.md#memocontextview) |
 | `viewKind` | attribute | [`DiagramViewKind`](../../core/enumerations/memo_enumerations_core.md#diagramviewkind) | `1` | `DiagramViewKind::general` | [`MemoContextView`](memo_viewpoint_definitions_operational.md#memocontextview) |
 | `presentationKind` | attribute | [`PresentationKind`](../../core/enumerations/memo_enumerations_core.md#presentationkind) | `*` | `PresentationKind::contextDiagram` | [`MemoContextView`](memo_viewpoint_definitions_operational.md#memocontextview) |
-| `subjectElement` | ref | [`MemoElement`](../../core/common/memo_common.md#memoelement) | `1` | — | [`MemoContextView`](memo_viewpoint_definitions_operational.md#memocontextview) |
+| `subjectElement` | ref | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) | `1` | — | [`MemoContextView`](memo_viewpoint_definitions_operational.md#memocontextview) |
 
 ### Inherited MEMO features
 
-??? info "Show 29 inherited features"
+??? info "Show 27 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
     | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
@@ -59,7 +57,7 @@ view def MemoContextView :> MemoDiagramView
     | `autoPopulate` | attribute | `Boolean` | `1` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
     | `viewpointDefinition` | ref | [`MemoViewpoint`](memo_viewpoint_definitions_diagrams.md#memoviewpoint) | `1..*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
     | `group` | attribute | `String` | `1` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
-    | `exposesElement` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
+    | `exposesElement` | ref | [`MemoPart`](../../core/elements/memo_elements.md#memopart) | `*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
     | `exposesRelationship` | ref | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) | `*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
     | `selectionQuery` | part | [`ViewSelectionQuery`](memo_viewpoint_definitions_diagrams.md#viewselectionquery) | `*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
     | `layoutHint` | attribute | `String` | `1` | — | [`MemoDiagramView`](memo_viewpoint_definitions_diagrams.md#memodiagramview) |
@@ -98,14 +96,12 @@ view def MemoOperationalFlowView :> MemoActivityView
 
 ### Inherited MEMO features
 
-??? info "Show 33 inherited features"
+??? info "Show 31 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
     | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
@@ -116,8 +112,8 @@ view def MemoOperationalFlowView :> MemoActivityView
     | `autoPopulate` | attribute | `Boolean` | `1` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
     | `viewpointDefinition` | ref | [`MemoViewpoint`](memo_viewpoint_definitions_diagrams.md#memoviewpoint) | `1..*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
     | `group` | attribute | `String` | `1` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
-    | `subjectElement` | ref | [`MemoElement`](../../core/common/memo_common.md#memoelement) | `*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
-    | `exposesElement` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
+    | `subjectElement` | ref | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) | `*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
+    | `exposesElement` | ref | [`MemoPart`](../../core/elements/memo_elements.md#memopart) | `*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
     | `exposesRelationship` | ref | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) | `*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
     | `selectionQuery` | part | [`ViewSelectionQuery`](memo_viewpoint_definitions_diagrams.md#viewselectionquery) | `*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
     | `layoutHint` | attribute | `String` | `1` | — | [`MemoDiagramView`](memo_viewpoint_definitions_diagrams.md#memodiagramview) |
@@ -164,14 +160,12 @@ view def MemoUseCaseView :> MemoGeneralView
 
 ### Inherited MEMO features
 
-??? info "Show 32 inherited features"
+??? info "Show 30 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
     | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
     | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
@@ -183,8 +177,8 @@ view def MemoUseCaseView :> MemoGeneralView
     | `autoPopulate` | attribute | `Boolean` | `1` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
     | `viewpointDefinition` | ref | [`MemoViewpoint`](memo_viewpoint_definitions_diagrams.md#memoviewpoint) | `1..*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
     | `group` | attribute | `String` | `1` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
-    | `subjectElement` | ref | [`MemoElement`](../../core/common/memo_common.md#memoelement) | `*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
-    | `exposesElement` | ref | [`MemoPart`](../../core/common/memo_common.md#memopart) | `*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
+    | `subjectElement` | ref | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) | `*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
+    | `exposesElement` | ref | [`MemoPart`](../../core/elements/memo_elements.md#memopart) | `*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
     | `exposesRelationship` | ref | [`MemoRelationship`](../../core/relationships/memo_relationships.md#memorelationship) | `*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
     | `selectionQuery` | part | [`ViewSelectionQuery`](memo_viewpoint_definitions_diagrams.md#viewselectionquery) | `*` | — | [`MemoView`](memo_viewpoint_definitions_diagrams.md#memoview) |
     | `layoutHint` | attribute | `String` | `1` | — | [`MemoDiagramView`](memo_viewpoint_definitions_diagrams.md#memodiagramview) |
@@ -214,7 +208,7 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
     | Visibility | Target |
     | --- | --- |
     | private | `ScalarValues::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
     | private | `memo_core_enumerations_core::*` |
     | private | `memo_core_enumerations_diagrams::*` |
     | private | `memo_core_dimensions::*` |
@@ -228,7 +222,7 @@ Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_view
     ```sysml
     package memo_viewpoints_definitions_operational {
         private import ScalarValues::*;
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
         private import memo_core_enumerations_core::*;
         private import memo_core_enumerations_diagrams::*;
         private import memo_core_dimensions::*;

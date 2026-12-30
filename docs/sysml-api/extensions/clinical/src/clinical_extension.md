@@ -21,11 +21,10 @@ Public namespace: `memo_extension_clinical`. Declared packages: `memo_extension_
 
     | Visibility | Target |
     | --- | --- |
+    | public | `memo_extension_clinical_levels::*` |
     | public | `memo_extension_clinical_procedures::*` |
     | public | `memo_extension_clinical_instruments::*` |
     | public | `memo_extension_anatomy_vocabulary::*` |
-    | public | `memo_extension_anatomy_selector::*` |
-    | public | `memo_extension_anatomy_presets::*` |
     | public | `memo_core_relationships_workspace_membership_clinical::*` |
     | public | `memo_rules_ontology_clinical::*` |
     | public | `memo_viewpoints_catalog_clinical::*` |
@@ -40,18 +39,17 @@ Public namespace: `memo_extension_clinical`. Declared packages: `memo_extension_
     // which clinical work refers to (a step's `targets`), and none of the body systems.
     package memo_extension_clinical {
 
+        public import memo_extension_clinical_levels::*;
         public import memo_extension_clinical_procedures::*;
         public import memo_extension_clinical_instruments::*;
         public import memo_extension_anatomy_vocabulary::*;
-        public import memo_extension_anatomy_selector::*;
-        public import memo_extension_anatomy_presets::*;
         public import memo_core_relationships_workspace_membership_clinical::*;
         public import memo_rules_ontology_clinical::*;
         public import memo_viewpoints_catalog_clinical::*;
         public import memo_viewpoints_clinical_workflow_clinical_workflow_viewpoint::*;
         public import memo_viewpoints_rendering_clinical::*;
         // The name the extension is shown by, in the sidebar and wherever Architect lists extensions.
-        @memo_core_common::MemoIdentity { :>> label = "Clinical"; }
+        @memo_core_elements::MemoIdentity { :>> label = "Clinical"; }
     }
 
     ```

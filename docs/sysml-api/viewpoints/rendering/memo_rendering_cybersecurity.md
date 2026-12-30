@@ -22,7 +22,7 @@ Public namespace: `memo::viewpoints::rendering`. Declared packages: `memo_viewpo
     | Visibility | Target |
     | --- | --- |
     | private | `ScalarValues::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
     | private | `memo_viewpoints_definitions_layout::MemoLayoutLineStyle` |
     | private | `memo_viewpoints_rendering_diagrams::*` |
 
@@ -31,7 +31,7 @@ Public namespace: `memo::viewpoints::rendering`. Declared packages: `memo_viewpo
     ```sysml
     package memo_viewpoints_rendering_cybersecurity {
         private import ScalarValues::*;
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
         private import memo_viewpoints_definitions_layout::MemoLayoutLineStyle;
         private import memo_viewpoints_rendering_diagrams::*;
 
@@ -214,7 +214,7 @@ Public namespace: `memo::viewpoints::rendering`. Declared packages: `memo_viewpo
         part spectraFieldDatastoresIsEncrypted : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Datastores.isEncrypted"; :>> sourceFeature = "StoredInformation.encryptedAtRest"; }
         part spectraFieldDatastoresNotes : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Datastores.Notes"; :>> derivation = "Says which value of the row the model does not state."; }
         // Channels
-        part spectraFieldChannelsName : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Channels.Name"; :>> sourceFeature = ("Interface", "LogicalExchange", "NetworkMedium"); :>> derivation = "An interface or connection between two units, a flow that nothing else joins, or a network and the units on it."; :>> importedKind = "Interface"; }
+        part spectraFieldChannelsName : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Channels.Name"; :>> sourceFeature = ("MemoInterface", "LogicalTransfer", "NetworkMedium"); :>> derivation = "An interface or connection between two units, a flow that nothing else joins, or a network and the units on it."; :>> importedKind = "MemoInterface"; }
         part spectraFieldChannelsPurpose : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Channels.Purpose"; :>> sourceFeature = "MemoIdentity.shortDescription"; :>> derivation = "The element's documentation, else its short description."; }
         part spectraFieldChannelsCategory : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Channels.Category"; :>> sourceFeature = "NetworkMedium"; :>> derivation = "The word for a network. Every other channel is a link."; }
         part spectraFieldChannelsDomain : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Channels.Domain"; :>> blankReason = "MEMO states a domain for information, not for this."; }
@@ -226,12 +226,12 @@ Public namespace: `memo::viewpoints::rendering`. Declared packages: `memo_viewpo
         part spectraFieldChannelsNetwork : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Channels.Network"; :>> blankReason = "MEMO states one protocol for a link, not one for each layer. It is in the Protocol column."; }
         part spectraFieldChannelsNetworkInterface : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Channels.Network Interface"; :>> blankReason = "MEMO states one protocol for a link, not one for each layer. It is in the Protocol column."; }
         part spectraFieldChannelsNotes : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Channels.Notes"; :>> derivation = "Says which value of the row the model does not state."; }
-        part spectraFieldChannelsProtocol : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Channels.Protocol"; :>> sourceFeature = "Interface.protocol"; :>> addedColumn = true; }
+        part spectraFieldChannelsProtocol : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Channels.Protocol"; :>> sourceFeature = "MemoInterface.protocol"; :>> addedColumn = true; }
         // Exchanges
         part spectraFieldExchangesFrom : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Exchanges.From"; :>> derivation = "The unit whose port sends the item, or that the flow starts from."; }
         part spectraFieldExchangesTo : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Exchanges.To"; :>> derivation = "The unit that receives it."; }
         part spectraFieldExchangesDatatype : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Exchanges.Datatype"; :>> sourceFeature = "MemoItem"; :>> derivation = "The item of the flow. Where no flow is drawn, the topic or payload of the port."; :>> importedKind = "LogicalTransfer"; }
-        part spectraFieldExchangesChannel : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Exchanges.Channel"; :>> sourceFeature = ("Interface", "LogicalExchange"); :>> derivation = "The link the flow runs over."; }
+        part spectraFieldExchangesChannel : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Exchanges.Channel"; :>> sourceFeature = ("MemoInterface", "LogicalTransfer"); :>> derivation = "The link the flow runs over."; }
         part spectraFieldExchangesPurpose : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Exchanges.Purpose"; :>> blankReason = "The documentation of a flow is not read yet."; }
         part spectraFieldExchangesDomain : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Exchanges.Domain"; :>> blankReason = "MEMO states a domain for information, not for this."; }
         part spectraFieldExchangesCharacteristics : ExchangeField { :>> exchangeFormat = "SPECTRA CSV 1.0 beta 1"; :>> exchangeColumn = "Exchanges.Characteristics"; :>> blankReason = "MEMO has no element that states physical characteristics in these words."; }

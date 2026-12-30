@@ -41,14 +41,12 @@ view def MemoScreenLayoutView :> MemoDiagramView
 
 ### Inherited MEMO features
 
-??? info "Show 27 inherited features"
+??? info "Show 25 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
     | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
     | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
     | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
     | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
     | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
@@ -56,8 +54,8 @@ view def MemoScreenLayoutView :> MemoDiagramView
     | `dataSourceDescription` | attribute | `String` | `1` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
     | `viewpointDefinition` | ref | [`MemoViewpoint`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoviewpoint) | `1..*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
     | `group` | attribute | `String` | `1` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
-    | `subjectElement` | ref | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) | `*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
-    | `exposesElement` | ref | [`MemoPart`](../../../../core/common/memo_common.md#memopart) | `*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
+    | `subjectElement` | ref | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) | `*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
+    | `exposesElement` | ref | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) | `*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
     | `exposesRelationship` | ref | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) | `*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
     | `selectionQuery` | part | [`ViewSelectionQuery`](../../../definitions/memo_viewpoint_definitions_diagrams.md#viewselectionquery) | `*` | — | [`MemoView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memoview) |
     | `diagramKind` | attribute | [`MemoDiagramKind`](../../../../core/enumerations/memo_enumerations_diagrams.md#memodiagramkind) | `0..1` | — | [`MemoDiagramView`](../../../definitions/memo_viewpoint_definitions_diagrams.md#memodiagramview) |
@@ -88,7 +86,7 @@ Public namespace: `memo::viewpoints::ui_layout::views::screen_layout_view`. Decl
     | private | `ScalarValues::*` |
     | private | `memo_viewpoints_definitions_diagrams::*` |
     | private | `memo_core_enumerations_core::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "viewpoints/ui_layout/views/screen_layout_view/screen_layout_view.sysml"
 
@@ -105,7 +103,7 @@ Public namespace: `memo::viewpoints::ui_layout::views::screen_layout_view`. Decl
         private import memo_viewpoints_definitions_diagrams::*;
         private import memo_core_enumerations_core::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
 
         view def MemoScreenLayoutView :> MemoDiagramView {
             attribute :>> viewKind = DiagramViewKind::geometry;

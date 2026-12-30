@@ -68,7 +68,7 @@ enum def SafetyClassKind
 
 Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enumerations_standards`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/standards/enumerations/memo_enumerations_standards.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/foundation/standards/enumerations/memo_enumerations_standards.sysml)
 
 ??? info "Imports"
 

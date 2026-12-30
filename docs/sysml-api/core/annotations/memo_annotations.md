@@ -12,11 +12,8 @@ Core · [Read the guide](../../../reference/areas/core.md)
 - [`ModelRationale`](#modelrationale)
 - [`ModelNote`](#modelnote)
 - [`CommentsOn`](#commentson)
-- [`CommentsOnMetadata`](#commentsonmetadata)
 - [`RationaleFor`](#rationalefor)
-- [`RationaleForMetadata`](#rationaleformetadata)
 - [`NotesOn`](#noteson)
-- [`NotesOnMetadata`](#notesonmetadata)
 
 
 ## ModelAnnotation
@@ -33,7 +30,7 @@ abstract part def ModelAnnotation specializes MemoPart
 | --- | --- |
 | Kind | `part def` |
 | Abstract | Yes |
-| Specializes | [`MemoPart`](../common/memo_common.md#memopart) |
+| Specializes | [`MemoPart`](../elements/memo_elements.md#memopart) |
 
 
 
@@ -48,19 +45,15 @@ abstract part def ModelAnnotation specializes MemoPart
 
 ### Inherited MEMO features
 
-??? info "Show 9 inherited features"
+??? info "Show 5 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../elements/memo_elements.md#memopart) |
 
 
 
@@ -93,19 +86,15 @@ part def ModelComment specializes ModelAnnotation
 
 ### Inherited MEMO features
 
-??? info "Show 13 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../elements/memo_elements.md#memopart) |
     | `body` | attribute | `String` | `1` | — | [`ModelAnnotation`](memo_annotations.md#modelannotation) |
     | `author` | attribute | `String` | `1` | — | [`ModelAnnotation`](memo_annotations.md#modelannotation) |
     | `createdAt` | attribute | `String` | `1` | — | [`ModelAnnotation`](memo_annotations.md#modelannotation) |
@@ -139,19 +128,15 @@ part def ModelRationale specializes ModelAnnotation
 
 ### Inherited MEMO features
 
-??? info "Show 13 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../elements/memo_elements.md#memopart) |
     | `body` | attribute | `String` | `1` | — | [`ModelAnnotation`](memo_annotations.md#modelannotation) |
     | `author` | attribute | `String` | `1` | — | [`ModelAnnotation`](memo_annotations.md#modelannotation) |
     | `createdAt` | attribute | `String` | `1` | — | [`ModelAnnotation`](memo_annotations.md#modelannotation) |
@@ -185,19 +170,15 @@ part def ModelNote specializes ModelAnnotation
 
 ### Inherited MEMO features
 
-??? info "Show 13 inherited features"
+??? info "Show 9 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../elements/memo_elements.md#memopart) |
     | `body` | attribute | `String` | `1` | — | [`ModelAnnotation`](memo_annotations.md#modelannotation) |
     | `author` | attribute | `String` | `1` | — | [`ModelAnnotation`](memo_annotations.md#modelannotation) |
     | `createdAt` | attribute | `String` | `1` | — | [`ModelAnnotation`](memo_annotations.md#modelannotation) |
@@ -248,28 +229,6 @@ connection def CommentsOn :> MemoRelationship
 
 
 
-## CommentsOnMetadata
-
-Comments on metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <commentsOn> CommentsOnMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
 ## RationaleFor
 
 Typed relationship from `ModelRationale` to `any element`.
@@ -310,28 +269,6 @@ connection def RationaleFor :> MemoRelationship
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../relationships/memo_relationships.md#memorelationship) |
     | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../relationships/memo_relationships.md#memorelationship) |
-
-
-
-## RationaleForMetadata
-
-Rationale for metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <rationaleFor> RationaleForMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
 
 
 
@@ -378,33 +315,11 @@ connection def NotesOn :> MemoRelationship
 
 
 
-## NotesOnMetadata
-
-Notes on metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <notesOn> NotesOnMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
 ## Package and source details
 
 Public namespace: `memo::core::annotations`. Declared packages: `memo_core_annotations`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/annotations/memo_annotations.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/foundation/core/annotations/memo_annotations.sysml)
 
 ??? info "Imports"
 
@@ -412,7 +327,7 @@ Public namespace: `memo::core::annotations`. Declared packages: `memo_core_annot
     | --- | --- |
     | private | `Metaobjects::SemanticMetadata` |
     | private | `ScalarValues::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
     | private | `memo_core_enumerations_core::*` |
     | private | `memo_core_relationships::*` |
 
@@ -438,7 +353,7 @@ Public namespace: `memo::core::annotations`. Declared packages: `memo_core_annot
         private import Metaobjects::SemanticMetadata;
         private import ScalarValues::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
         private import memo_core_enumerations_core::*;
         private import memo_core_relationships::*;
 
@@ -491,35 +406,17 @@ Public namespace: `memo::core::annotations`. Declared packages: `memo_core_annot
             end remark : ModelComment :>> source;
             end annotatedElement :>> target;
         }
-        abstract connection commentsOnLinks : CommentsOn[*];
-        metadata def <commentsOn> CommentsOnMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = commentsOnLinks meta SysML::Usage;
-        }
 
         connection def RationaleFor :> MemoRelationship {
             @MemoIdentity { :>> label = "Rationale for"; }
             end rationaleRecord : ModelRationale :>> source;
             end justifiedElement :>> target;
         }
-        abstract connection rationaleForLinks : RationaleFor[*];
-        metadata def <rationaleFor> RationaleForMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = rationaleForLinks meta SysML::Usage;
-        }
 
         connection def NotesOn :> MemoRelationship {
             @MemoIdentity { :>> label = "Notes on"; }
             end noteRecord : ModelNote :>> source;
             end notedElement :>> target;
-        }
-        abstract connection notesOnLinks : NotesOn[*];
-        metadata def <notesOn> NotesOnMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = notesOnLinks meta SysML::Usage;
         }
     }
 
