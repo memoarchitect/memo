@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::core::stdlib::analysis`. Declared packages: `memo_core_stdlib_analysis`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/base/stdlib/analysis/analysis.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/stdlib/analysis/analysis.sysml)
 
 ??? info "Imports"
 

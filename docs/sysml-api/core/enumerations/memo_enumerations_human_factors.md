@@ -41,7 +41,7 @@ enum def UseErrorCategoryKind
 
 Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enumerations_human_factors`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/human_factors/core/enumerations/memo_enumerations_human_factors.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/human_factors/enumerations/memo_enumerations_human_factors.sysml)
 
 ??? info "Imports"
 

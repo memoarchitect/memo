@@ -5,10 +5,10 @@ The repository holds several packages. Each one is a SysML library of its own, a
 | Package on npm | Package on Sysand | Source | Depends on |
 | --- | --- | --- | --- |
 | `@memoarchitect/ontology` | `memoarchitect/memo-ontology` | `src/ontology/` | The 18 packages it brings in |
-| `@memoarchitect/core` | `memoarchitect/memo-core` | `src/core/base/` | Nothing |
-| `@memoarchitect/diagrams` | `memoarchitect/memo-diagrams` | `src/core/diagrams/` | core |
-| `@memoarchitect/documents` | `memoarchitect/memo-documents` | `src/core/documents/` | core |
-| `@memoarchitect/standards` | `memoarchitect/memo-standards` | `src/core/standards/` | documents |
+| `@memoarchitect/core` | `memoarchitect/memo-core` | `src/core/` | Nothing |
+| `@memoarchitect/diagrams` | `memoarchitect/memo-diagrams` | `src/diagrams/` | core |
+| `@memoarchitect/documents` | `memoarchitect/memo-documents` | `src/documents/` | core |
+| `@memoarchitect/standards` | `memoarchitect/memo-standards` | `src/standards/` | documents |
 | `@memoarchitect/operational` | `memoarchitect/memo-operational` | `src/architecture/operational/` | diagrams, documents, standards |
 | `@memoarchitect/functional` | `memoarchitect/memo-functional` | `src/architecture/functional/` | operational |
 | `@memoarchitect/logical` | `memoarchitect/memo-logical` | `src/architecture/logical/` | functional |
@@ -16,10 +16,10 @@ The repository holds several packages. Each one is a SysML library of its own, a
 | `@memoarchitect/realization` | `memoarchitect/memo-realization` | `src/architecture/realization/` | implementation |
 | `@memoarchitect/architecture` | `memoarchitect/memo-architecture` | `src/architecture/common/` | realization |
 | `@memoarchitect/requirements` | `memoarchitect/memo-requirements` | `src/assurance/requirements/` | operational |
-| `@memoarchitect/risk` | `memoarchitect/memo-risk` | `src/assurance/safety_risk/` | diagrams, documents, standards |
+| `@memoarchitect/risk` | `memoarchitect/memo-risk` | `src/assurance/risk/` | diagrams, documents, standards |
 | `@memoarchitect/cybersecurity` | `memoarchitect/memo-cybersecurity` | `src/assurance/cybersecurity/` | implementation, requirements, risk, verification |
 | `@memoarchitect/human-factors` | `memoarchitect/memo-human-factors` | `src/assurance/human_factors/` | operational |
-| `@memoarchitect/verification` | `memoarchitect/memo-verification` | `src/assurance/verification_validation/` | functional, requirements |
+| `@memoarchitect/verification` | `memoarchitect/memo-verification` | `src/assurance/verification/` | functional, requirements |
 | `@memoarchitect/assurance` | `memoarchitect/memo-assurance` | `src/assurance/common/` | architecture, cybersecurity, human-factors |
 | `@memoarchitect/extension-anatomy-base` | `memoarchitect/memo-extension-anatomy-base` | `src/anatomy/base/` | core |
 | `@memoarchitect/methodology-default` | `memoarchitect/memo-methodology-default` | `src/methodology/` | Ontology |
@@ -36,7 +36,7 @@ The repository holds several packages. Each one is a SysML library of its own, a
 | `@memoarchitect/extension-anatomy-body-regions` | `memoarchitect/memo-extension-anatomy-body-regions` | `src/anatomy/body_regions/` | Anatomy: base, general, cardiovascular, nervous, musculoskeletal, integumentary, endocrine, digestive, respiratory, urinary, reproductive |
 | `@memoarchitect/extension-anatomy` | `memoarchitect/memo-extension-anatomy` | `src/anatomy/all/` | All other anatomy packages |
 | `@memoarchitect/extension-clinical` | `memoarchitect/memo-extension-clinical` | `src/clinical/` | operational, Anatomy: base |
-| `@memoarchitect/extension-risk-analysis` | `memoarchitect/memo-extension-risk-analysis` | `src/assurance/risk_analysis/` | risk |
+| `@memoarchitect/extension-risk-analysis` | `memoarchitect/memo-extension-risk-analysis` | `src/deprecated/risk_analysis/` | risk |
 | `@memoarchitect/tools` | | `packages/tools/` | All of them |
 
 A project lists the packages it uses as dependencies, in `package.json` or in Sysand's `.project.json`. The package manager installs them. MEMO Tools and MEMO Architect read them where they are installed, and copy nothing into the project. If a project has a package from both, the Sysand copy is used, and a warning names both versions if they differ.

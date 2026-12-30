@@ -10,4 +10,4 @@ tags:
 - memo
 - diagrams
 - medical-device
-sysmlDir: ../../src/core/diagrams
+sysmlDir: ../../src/diagrams

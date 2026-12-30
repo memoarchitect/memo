@@ -136,7 +136,7 @@ constraint def ReleaseSelectsOneVariantRule :> MemoConsistencyRule
 
 Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontology_architecture`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/common/rules/ontology/ontology_invariants_architecture.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/common/rules/invariants/ontology_invariants_architecture.sysml)
 
 ??? info "Imports"
 

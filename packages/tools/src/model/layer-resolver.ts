@@ -95,7 +95,7 @@ export function resolveLayerFromPath(filePath: string): string {
  * Resolve the namespace path represented by an ontology source file.
  *
  * MEMO keeps namespace and folder paths aligned, so
- * `src/assurance/safety_risk/analysis/fmea.sysml` becomes
+ * `src/assurance/risk/analysis/fmea.sysml` becomes
  * `["assurance", "safety_risk", "analysis"]`. Older ontology packages that
  * use `sysml/` receive the same treatment. The registry ships this path to
  * clients so they never need a second hardcoded kind taxonomy.

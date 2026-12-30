@@ -671,7 +671,7 @@ constraint def BenefitRiskWeighedRule :> MemoConsistencyRule
 
 Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure_risk`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/safety_risk/rules/closure/closure_rules_risk.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/risk/rules/closure/closure_rules_risk.sysml)
 
 ??? info "Imports"
 

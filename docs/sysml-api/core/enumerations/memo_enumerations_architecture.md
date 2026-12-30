@@ -101,7 +101,7 @@ enum def MessageKind
 
 Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enumerations_architecture`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/common/core/enumerations/memo_enumerations_architecture.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/common/enumerations/memo_enumerations_architecture.sysml)
 
 ??? info "Imports"
 

@@ -105,7 +105,7 @@ See [Extensions](https://memoarchitect.com/memo/ontology/extensions/) in the doc
 
 | Folder | Contents |
 | --- | --- |
-| [`src/`](src/) | All SysML source: `core`, `architecture`, `assurance`, `clinical`, `anatomy` and `methodology` |
+| [`src/`](src/) | All SysML source: `core`, `diagrams`, `documents`, `standards`, `architecture`, `assurance`, `clinical`, `anatomy` and `methodology` |
 | [`packages/`](packages/) | One folder for each published package. It names the folder in `src/` that the package contains, its version and its dependencies |
 | [`examples/`](examples/) | Small models, each showing one concept |
 | [`templates/`](templates/) | The starting point of a new project, and of an extension |

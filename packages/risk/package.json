@@ -28,7 +28,7 @@
     "README.md",
     "LICENSES/MIT.txt",
     "memo.package.yaml",
-    "src/assurance/safety_risk/",
+    "src/assurance/risk/",
     "templates/"
   ],
   "dependencies": {

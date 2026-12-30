@@ -16,7 +16,7 @@ import { findSysmlFiles } from '../model/sysml-files.js';
 // Each package colours its own kinds.
 const RENDERING = findSysmlFiles(resolve(resolveContentPackageRoot(), 'src')).filter(file => /memo_rendering\w*\.sysml$/.test(file))
     .map(file => readFileSync(file, 'utf8')).join('\n');
-const METADATA = ['src/core/base/common/memo_common.sysml', 'src/assurance/cybersecurity/memo_cybersecurity.sysml'];
+const METADATA = ['src/core/elements/memo_elements.sysml', 'src/assurance/cybersecurity/memo_cybersecurity.sysml'];
 const declared = [...RENDERING.matchAll(/kindName = "([^"]+)"; :>> kindColor = "([^"]+)"/g)].map(([, name, color]) => ({ name, color }));
 
 describe.runIf(compilerConfigured)('kind colours', () => {

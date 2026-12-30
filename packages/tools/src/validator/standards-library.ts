@@ -1,7 +1,7 @@
 // ─── Standards Library Reader ─────────────────────────────────────────────────
 //
 // Reads the concrete RegulatoryStandard / StandardClause instances the ontology
-// ships under `src/artifacts/standards/`, one file per standard.
+// ships as `clauses/` in the standards package, one file per standard.
 //
 // This is a reader, not a registry. Nothing about any particular standard is
 // written down here: adding ISO 13485 is one SysML file in the ontology and no
@@ -104,10 +104,8 @@ export function findVendorStandardsDir(startDir: string = process.cwd()): string
     if (cached !== undefined) return cached;
 
     try {
-        // The standards package has the packs. The documents package has the definitions they are written with, in a
-        // folder of the same name.
-        const packs = (folder: string) => readdirSync(folder).filter(file => file.endsWith('.sysml')).length;
-        const installed = contentFolders('src/artifacts/standards').sort((a, b) => packs(b) - packs(a))[0];
+        // From 1.3 the standards package has the packs in `clauses/`. An ontology before 1.3 is one package.
+        const installed = [...contentFolders('src/clauses'), ...contentFolders('src/artifacts/standards')][0];
         if (installed) { cachedDirs.set(key, installed); return installed; }
     } catch {
         // Fall through for dependency-free legacy source checkouts.

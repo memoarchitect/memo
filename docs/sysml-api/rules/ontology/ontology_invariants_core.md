@@ -760,7 +760,7 @@ constraint def ProjectDeclaresOneCurrencyRule :> MemoConsistencyRule
 
 Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontology_core`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/base/rules/ontology/ontology_invariants_core.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/rules/invariants/ontology_invariants_core.sysml)
 
 ??? info "Imports"
 

@@ -609,7 +609,7 @@ metadata def <crossesTrustBoundary> CrossesTrustBoundaryMetadata :> SemanticMeta
 
 Public namespace: `memo::core::relationships`. Declared packages: `memo_core_relationships`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/base/relationships/memo_relationships.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/relationships/memo_relationships.sysml)
 
 ??? info "Imports"
 

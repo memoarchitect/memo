@@ -106,7 +106,7 @@ metadata def Contains :> MemoTypedDependency
 
 Public namespace: `memo::artifacts::configuration_management`. Declared packages: `memo_artifacts_configuration_management_core`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/base/artifacts/configuration_management/memo_configuration_management_core.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/configuration_management/memo_configuration_management_core.sysml)
 
 ??? info "Imports"
 

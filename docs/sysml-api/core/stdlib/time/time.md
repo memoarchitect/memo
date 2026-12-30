@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::core::stdlib::time`. Declared packages: `memo_core_stdlib_time`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/base/stdlib/time/time.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/stdlib/time/time.sysml)
 
 ??? info "Imports"
 

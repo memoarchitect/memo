@@ -255,7 +255,7 @@ describe.runIf(compilerConfigured && examplesPresent)('MEMO ontology relationshi
 
     it('declares the structural slots on MemoRelationship', async () => {
         const source = readFileSync(
-            join(resolveContentPackageRoot(), 'src/core/base/relationships/memo_relationships.sysml'),
+            join(resolveContentPackageRoot(), 'src/core/relationships/memo_relationships.sysml'),
             'utf8');
         expect(source).toContain('attribute isReflexive : Boolean;');
         expect(source).toContain('attribute isUnique : Boolean;');

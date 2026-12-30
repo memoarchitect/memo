@@ -18,7 +18,7 @@ import { basename, join } from 'node:path';
 import { contentFolders, resolveContentPackageRoot } from '../model/paths.js';
 const memoRoot = resolveContentPackageRoot();
 const TEMPLATES = 'src/artifacts/templates/dhf';
-const STANDARDS = 'src/artifacts/standards';
+const STANDARDS = 'src/clauses';
 const available = existsSync(memoRoot);
 /** The packages of this repository, with what each one publishes. An entry it does not have itself comes from the repository's root. */
 const packages = readdirSync(join(memoRoot, 'packages')).map(name => join(memoRoot, 'packages', name)).filter(dir => existsSync(join(dir, 'package.json')))

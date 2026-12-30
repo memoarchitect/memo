@@ -11,31 +11,35 @@ private import memo::*;
 ```text
 src/
 ├── ontology/      the public memo package, which brings the others together
-├── core/          base · diagrams · documents · standards
+├── core/          base elements, relationships and shared types
+├── diagrams/      diagram types and viewpoints
+├── documents/     document types
+├── standards/     clauses of the standards
 ├── architecture/  common · operational · functional · logical · implementation · realization
-├── assurance/     common · requirements · safety_risk · cybersecurity · human_factors · verification_validation
+├── assurance/     common · requirements · risk · cybersecurity · human_factors · verification
 ├── clinical/      clinical procedures
 ├── anatomy/       base · general · one folder for each body system
-└── methodology/   the default methodology
+├── methodology/   the default methodology
+└── deprecated/    kept for 1.2 models, removed in 2.0
 ```
 
-Each folder below `core/`, `architecture/`, `assurance/` and `anatomy/` is one package. In `architecture/` and `assurance/`, `common/` holds what spans the layers or the disciplines.
+Each folder is one package. In `architecture/`, `assurance/` and `anatomy/`, each folder below is one. In `architecture/` and `assurance/`, `common/` holds what spans the layers or the disciplines.
 
-A package keeps everything about its subject together: its elements, and in folders of their own its `core/` types, `viewpoints/`, `rules/` and `artifacts/`. The `memo::` namespace groups these across the packages:
+A package keeps everything about its subject together: its elements, and in folders of their own its `enumerations/`, `relationships/`, `viewpoints/` and `rules/`. The `memo::` namespace groups these across the packages:
 
 | Namespace | Source | Responsibility | Reference |
 | --- | --- | --- | --- |
-| `memo::core` | `src/core/`, and `core/` in a package | Shared base types, relationships, dimensions, enumerations, semantics, and terminology | [Core](areas/core.md) |
+| `memo::core` | `src/core/`, and `enumerations/` and `relationships/` in a package | Shared base types, relationships, dimensions, enumerations, semantics, and terminology | [Core](areas/core.md) |
 | `memo::architecture` | `src/architecture/` | Operational, functional, logical, implementation, and realization descriptions of the system | [Architecture](areas/architecture.md) |
 | `memo::assurance` | `src/assurance/` | Requirements, safety and risk, cybersecurity, human factors, and verification and validation | [Assurance](areas/assurance.md) |
-| `memo::artifacts` | `src/core/documents/`, and `artifacts/` in a package | Controlled artifacts, ADRs, configuration-management records, and risk-management documents | [Artifacts](areas/artifacts.md) |
-| `memo::viewpoints` | `src/core/diagrams/`, and `viewpoints/` in a package | Viewpoint contracts and views over existing model content | [Viewpoints](areas/viewpoints.md) |
+| `memo::artifacts` | `src/documents/`, `src/standards/`, and `configuration_management/` or `documents/` in a package | Controlled artifacts, ADRs, configuration-management records, and risk-management documents | [Artifacts](areas/artifacts.md) |
+| `memo::viewpoints` | `src/diagrams/`, and `viewpoints/` in a package | Viewpoint contracts and views over existing model content | [Viewpoints](areas/viewpoints.md) |
 | `memo::rules` | `rules/` in a package | Constraint packages selected by a methodology | [Rules](areas/rules.md) |
 | `memo_methodology` | `src/methodology/` | Definitions that select and govern ontology use on a project. Not part of `memo::` | [Methodology](areas/methodology.md) |
 
 For example, `memo::architecture::logical::structure` is in
 `src/architecture/logical/structure/`, and the rules for risk are in
-`src/assurance/safety_risk/rules/`.
+`src/assurance/risk/rules/`.
 
 ## Building blocks
 

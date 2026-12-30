@@ -15,4 +15,4 @@ tags:
 - iso-13485
 - fda-cybersecurity
 - medical-device
-sysmlDir: ../../src/core/standards
+sysmlDir: ../../src/standards

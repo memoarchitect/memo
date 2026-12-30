@@ -54,7 +54,7 @@ constraint def RiskToReqTraceRule :> MemoConsistencyRule
 
 Public namespace: `memo::rules::crosslayer`. Declared packages: `memo_rules_crosslayer_risk`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/safety_risk/rules/crosslayer/cross_layer_rules_risk.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/risk/rules/crosslayer/cross_layer_rules_risk.sysml)
 
 ??? info "Imports"
 

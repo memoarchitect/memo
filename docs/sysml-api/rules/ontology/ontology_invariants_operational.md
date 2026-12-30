@@ -177,7 +177,7 @@ constraint def WorkflowStatesTheConditionsRule :> MemoConsistencyRule
 
 Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontology_operational`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/operational/rules/ontology/ontology_invariants_operational.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/operational/rules/invariants/ontology_invariants_operational.sysml)
 
 ??? info "Imports"
 

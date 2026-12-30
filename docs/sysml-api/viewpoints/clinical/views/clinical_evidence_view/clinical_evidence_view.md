@@ -69,7 +69,7 @@ view def MemoClinicalEvidenceView :> MemoDocumentView
 
 Public namespace: `memo::viewpoints::clinical::views::clinical_evidence_view`. Declared packages: `memo_viewpoints_clinical_views_clinical_evidence_view`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/common/viewpoints/clinical/views/clinical_evidence_view/clinical_evidence_view.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/common/viewpoints/clinical_evidence/views/clinical_evidence_view/clinical_evidence_view.sysml)
 
 ??? info "Imports"
 

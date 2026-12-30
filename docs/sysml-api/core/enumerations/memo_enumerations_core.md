@@ -765,7 +765,7 @@ enum def CommentStatusKind
 
 Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enumerations_core`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/base/enumerations/memo_enumerations_core.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/enumerations/memo_enumerations_core.sysml)
 
 ??? info "Imports"
 

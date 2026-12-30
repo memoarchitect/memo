@@ -54,7 +54,7 @@ constraint def VerifiedByTargetKindRule :> MemoConsistencyRule
 
 Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontology_requirements`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/requirements/rules/ontology/ontology_invariants_requirements.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/requirements/rules/invariants/ontology_invariants_requirements.sysml)
 
 ??? info "Imports"
 

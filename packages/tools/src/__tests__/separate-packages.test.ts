@@ -332,7 +332,7 @@ describe('the methodology\'s files, wherever it is installed', () => {
         expect(resolveNamespaceFromPath(file)).toEqual(['methodology', 'core']);
     });
     it('and so are they in the repository', () => {
-        const file = '/work/memo/src/methodology/core/memo_core.sysml';
+        const file = '/work/memo/src/methodology/definitions/memo_methodology_definitions.sysml';
         expect(resolveLayerFromPath(file)).toBe('methodology');
         expect(resolveNamespaceFromPath(file)).toEqual(['methodology', 'core']);
     });
@@ -346,10 +346,10 @@ describe('a file of the ontology, in the folder of its package', () => {
         ['src/architecture/logical/viewpoints/catalog/memo_viewpoint_catalog_logical.sysml', 'viewpoints', ['viewpoints', 'catalog']],
         ['src/architecture/common/decisions/memo_decisions.sysml', 'decisions', ['architecture', 'decisions']],
         ['src/architecture/realization/middleware/ros/memo_ros.sysml', 'unknown', ['middleware', 'ros']],
-        ['src/assurance/safety_risk/memo_risk.sysml', 'safety_risk', ['assurance', 'safety_risk']],
-        ['src/assurance/common/safety_risk/memo_arch_risk.sysml', 'safety_risk', ['assurance', 'safety_risk']],
-        ['src/core/base/common/memo_common.sysml', 'core', ['core', 'common']],
-        ['src/core/standards/artifacts/standards/iso_14971.sysml', 'artifacts', ['artifacts', 'standards']],
+        ['src/assurance/risk/memo_risk.sysml', 'safety_risk', ['assurance', 'safety_risk']],
+        ['src/assurance/common/compatibility/memo_arch_risk.sysml', 'safety_risk', ['assurance', 'safety_risk']],
+        ['src/core/elements/memo_elements.sysml', 'core', ['core', 'common']],
+        ['src/standards/clauses/iso_14971.sysml', 'artifacts', ['artifacts', 'standards']],
         ['src/clinical/procedures/memo_clinical_procedures.sysml', 'unknown', ['procedures']],
         ['src/anatomy/digestive/fma/memo_extension_anatomy_digestive.sysml', 'unknown', ['fma']],
     ])('%s', (file, layer, namespace) => {

@@ -259,7 +259,7 @@ constraint def VerificationCasePassingRunRule :> MemoConsistencyRule
 
 Public namespace: `memo::rules::closure`. Declared packages: `memo_rules_closure_verification`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/verification_validation/rules/closure/closure_rules_verification.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/verification/rules/closure/closure_rules_verification.sysml)
 
 ??? info "Imports"
 

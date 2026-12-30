@@ -163,7 +163,7 @@ metadata def CrossCuttingClassification
 
 Public namespace: `memo::core::dimensions`. Declared packages: `memo_core_dimensions`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/base/dimensions/dimensions.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/dimensions/dimensions.sysml)
 
 ??? info "Imports"
 

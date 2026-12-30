@@ -132,7 +132,7 @@ metadata def InDesignHistoryOf :> MemoTypedDependency
 
 Public namespace: `memo::artifacts::configuration_management`. Declared packages: `memo_artifacts_configuration_management_documents`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/documents/artifacts/configuration_management/memo_configuration_management_documents.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/documents/configuration_management/memo_configuration_management_documents.sysml)
 
 ??? info "Imports"
 

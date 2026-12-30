@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::rendering`. Declared packages: `memo_viewpoints_rendering_risk`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/safety_risk/viewpoints/rendering/memo_rendering_risk.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/risk/viewpoints/rendering/memo_rendering_risk.sysml)
 
 ??? info "Imports"
 

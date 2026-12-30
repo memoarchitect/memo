@@ -602,7 +602,7 @@ constraint def RunsOnTargetRule :> MemoConsistencyRule
 
 Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontology_realization`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/realization/rules/ontology/ontology_invariants_realization.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/realization/rules/invariants/ontology_invariants_realization.sysml)
 
 ??? info "Imports"
 

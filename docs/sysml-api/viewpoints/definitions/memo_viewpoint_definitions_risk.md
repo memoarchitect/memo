@@ -141,7 +141,7 @@ view def MemoFmeaView :> MemoGridView
 
 Public namespace: `memo::viewpoints::definitions`. Declared packages: `memo_viewpoints_definitions_risk`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/safety_risk/viewpoints/definitions/memo_viewpoint_definitions_risk.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/risk/viewpoints/definitions/memo_viewpoint_definitions_risk.sysml)
 
 ??? info "Imports"
 

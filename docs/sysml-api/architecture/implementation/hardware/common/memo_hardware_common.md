@@ -503,7 +503,7 @@ part def ThermalComponent specializes PhysicalComponent
 
 Public namespace: `memo::architecture::implementation::hardware::common`. Declared packages: `memo_architecture_implementation_hardware_common`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/implementation/hardware/common/memo_hardware_common.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/implementation/hardware/elements/memo_hardware_elements.sysml)
 
 ??? info "Imports"
 

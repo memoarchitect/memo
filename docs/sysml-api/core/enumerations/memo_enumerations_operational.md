@@ -101,7 +101,7 @@ enum def OperationalEntityKind
 
 Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enumerations_operational`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/operational/core/enumerations/memo_enumerations_operational.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/operational/enumerations/memo_enumerations_operational.sysml)
 
 ??? info "Imports"
 

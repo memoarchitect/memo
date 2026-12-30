@@ -11,4 +11,4 @@ tags:
 - extension
 - risk-analysis
 - iso-14971
-sysmlDir: ../../src/assurance/risk_analysis
+sysmlDir: ../../src/deprecated/risk_analysis

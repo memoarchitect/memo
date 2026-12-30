@@ -70,7 +70,7 @@ part def RiskManagementFile :> ModelOwnedArtifact
 
 Public namespace: `memo::artifacts::documents::risk_management`. Declared packages: `memo_artifacts_documents_risk_management`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/safety_risk/artifacts/documents/risk_management/memo_risk_management.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/risk/documents/memo_risk_management.sysml)
 
 ??? info "Imports"
 

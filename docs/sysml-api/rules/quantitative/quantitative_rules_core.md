@@ -55,7 +55,7 @@ constraint def ModelConstraintHoldsRule :> MemoConsistencyRule
 
 Public namespace: `memo::rules::quantitative`. Declared packages: `memo_rules_quantitative_core`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/base/rules/quantitative/quantitative_rules_core.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/rules/quantitative/quantitative_rules_core.sysml)
 
 ??? info "Imports"
 

@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo_extension_risk_analysis_extended`. Declared packages: `memo_extension_risk_analysis_extended`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/risk_analysis/extended/memo_extension_risk_analysis_extended.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/deprecated/risk_analysis/extended/memo_extension_risk_analysis_extended.sysml)
 
 ??? info "Imports"
 

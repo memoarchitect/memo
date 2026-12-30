@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::verification::views::verification_coverage_view`. Declared packages: `memo_viewpoints_verification_views_verification_coverage_view`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/verification_validation/viewpoints/verification/views/verification_coverage_view/verification_coverage_view.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/verification/viewpoints/verification/views/verification_coverage_view/verification_coverage_view.sysml)
 
 ??? info "Imports"
 

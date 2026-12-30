@@ -27,7 +27,7 @@
     "README.md",
     "LICENSES/MIT.txt",
     "memo.package.yaml",
-    "src/core/documents/",
+    "src/documents/",
     "templates/"
   ],
   "dependencies": {

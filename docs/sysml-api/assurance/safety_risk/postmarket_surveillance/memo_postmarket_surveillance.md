@@ -129,7 +129,7 @@ metadata def <feedsBackTo> FeedsBackToMetadata :> SemanticMetadata
 
 Public namespace: `memo::assurance::safety_risk::postmarket_surveillance`. Declared packages: `memo_assurance_safety_risk_postmarket_surveillance`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/safety_risk/postmarket_surveillance/memo_postmarket_surveillance.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/risk/postmarket_surveillance/memo_postmarket_surveillance.sysml)
 
 ??? info "Imports"
 

@@ -136,7 +136,7 @@ constraint def SatisfiedByTargetKindRule :> MemoConsistencyRule
 
 Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontology_assurance`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/common/rules/ontology/ontology_invariants_assurance.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/common/rules/invariants/ontology_invariants_assurance.sysml)
 
 ??? info "Imports"
 

@@ -128,7 +128,7 @@ enum def ObligationKind
 
 Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enumerations_requirements`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/requirements/core/enumerations/memo_enumerations_requirements.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/requirements/enumerations/memo_enumerations_requirements.sysml)
 
 ??? info "Imports"
 

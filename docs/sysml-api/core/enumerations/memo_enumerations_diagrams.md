@@ -186,7 +186,7 @@ enum def MemoDiagramKind
 
 Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enumerations_diagrams`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/diagrams/enumerations/memo_enumerations_diagrams.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/diagrams/enumerations/memo_enumerations_diagrams.sysml)
 
 ??? info "Imports"
 

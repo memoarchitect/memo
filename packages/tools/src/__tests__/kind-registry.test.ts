@@ -52,7 +52,7 @@ describe('resolveLayerFromPath', () => {
 describe('resolveNamespaceFromPath', () => {
     it('derives the complete MEMO namespace from a nested src path', () => {
         expect(resolveNamespaceFromPath(
-            '/repo/memo/src/assurance/safety_risk/analysis/memo_fmea.sysml',
+            '/repo/memo/src/assurance/risk/analysis/memo_fmea.sysml',
         )).toEqual(['assurance', 'safety_risk', 'analysis']);
     });
 

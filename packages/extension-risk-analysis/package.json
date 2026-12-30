@@ -28,7 +28,7 @@
     "README.md",
     "LICENSES/MIT.txt",
     "memo.package.yaml",
-    "src/assurance/risk_analysis/"
+    "src/deprecated/risk_analysis/"
   ],
   "dependencies": {
     "@memoarchitect/risk": "workspace:^"

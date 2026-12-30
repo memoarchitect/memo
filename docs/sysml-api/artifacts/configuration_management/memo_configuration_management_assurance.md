@@ -350,7 +350,7 @@ metadata def <changes> ChangesMetadata :> SemanticMetadata
 
 Public namespace: `memo::artifacts::configuration_management`. Declared packages: `memo_artifacts_configuration_management_assurance`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/common/artifacts/configuration_management/memo_configuration_management_assurance.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/common/configuration_management/memo_configuration_management_assurance.sysml)
 
 ??? info "Imports"
 

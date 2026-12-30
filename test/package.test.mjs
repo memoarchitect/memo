@@ -20,8 +20,8 @@ const walkSysml = (dir) => readdirSync(join(root, dir), { withFileTypes: true })
   entry.isDirectory() ? ['node_modules', 'fma'].includes(entry.name) ? [] : walkSysml(join(dir, entry.name)) : entry.name.endsWith('.sysml') ? [join(dir, entry.name)] : []);
 
 // `src/` holds the source of every package, in a folder for each. `subjectPath` gives a file's path in the `memo::` tree.
-const SEPARATE = /^src\/(?:methodology|clinical|anatomy|assurance\/risk_analysis)\//;
-const isClinicalPart = (file) => /^src\/clinical\/(?:core|rules|viewpoints)\//.test(file);
+const SEPARATE = /^src\/(?:methodology|clinical|anatomy|deprecated)\//;
+const isClinicalPart = (file) => /^src\/clinical\/(?:enumerations|relationships|rules|viewpoints)\//.test(file);
 const walkOntology = () => walkSysml('src').filter((file) => !SEPARATE.test(file));
 const subjects = new Map([...walkOntology(), ...walkSysml('src/clinical')].map((file) => [subjectPath(file.slice('src/'.length)), file]));
 /** Whether the ontology has this file or folder in its `memo::` tree. The clinical package adds to that tree too. */
@@ -113,7 +113,7 @@ test('compiled and generated output is ignored', () => {
       cwd: root,
     }), `${generatedPath} must be ignored`);
   }
-  assert.throws(() => execFileSync('git', ['check-ignore', '--no-index', '-q', 'src/core/base/rules/coverage/coverage_rules.sysml'], {
+  assert.throws(() => execFileSync('git', ['check-ignore', '--no-index', '-q', 'src/core/rules/coverage/coverage_rules.sysml'], {
     cwd: root,
   }), 'the ontology coverage namespace must not be ignored');
 });
@@ -216,10 +216,8 @@ test('a package is packed with its folder of src, its licences and a descriptor 
 test('the two readings of the source layout agree', () => {
   const tools = read('packages', 'tools', 'src', 'model', 'subject-path.ts');
   const scripts = read('scripts', 'lib', 'layout.mjs');
-  const shared = (text) => /new RegExp\(`([^`]+)`\)/.exec(text)[1];
-  assert.equal(shared(tools), shared(scripts));
-  const rules = (text) => [...text.matchAll(/^ {4}\[\/(\^(?:\(architecture|core).*)$/gm)].map(([, rule]) => rule);
-  assert.ok(rules(tools).length === 3);
+  const rules = (text) => [...text.matchAll(/^ {4}\[\/\^.*$/gm)].map(([rule]) => rule);
+  assert.ok(rules(tools).length > 10);
   assert.deepEqual(rules(tools), rules(scripts));
 });
 
@@ -881,8 +879,9 @@ test('every package is named for the folder it lives in', () => {
   const expectedPrefix = (file) => {
     const folders = (path) => path.split('/').slice(0, -1);
     const path = file.slice('src/'.length);
-    if (path.startsWith('methodology/')) return ['memo', ...folders(path)].join('_');
-    if (SEPARATE.test(file) && !isClinicalPart(file)) return `memo_extension_${path.replace(/^assurance\//, '').split('/')[0]}`;
+    if (path.startsWith('methodology/')) return ['memo', ...folders(subjectPath(path))].join('_');
+    if (path.startsWith('deprecated/')) return `memo_extension_${path.split('/')[1]}`;
+    if (SEPARATE.test(file) && !isClinicalPart(file)) return `memo_extension_${path.split('/')[0]}`;
     return ['memo', ...folders(subjectPath(path))].join('_');
   };
   // The facade declares the `memo::` namespace and the namespace aliases; it

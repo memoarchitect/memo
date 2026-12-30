@@ -141,7 +141,7 @@ enum def ThreatCategoryKind
 
 Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enumerations_cybersecurity`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/cybersecurity/core/enumerations/memo_enumerations_cybersecurity.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/cybersecurity/enumerations/memo_enumerations_cybersecurity.sysml)
 
 ??? info "Imports"
 

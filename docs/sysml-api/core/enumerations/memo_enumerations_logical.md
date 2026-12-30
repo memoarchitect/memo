@@ -40,7 +40,7 @@ enum def NestedStructureKind
 
 Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enumerations_logical`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/logical/core/enumerations/memo_enumerations_logical.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/logical/enumerations/memo_enumerations_logical.sysml)
 
 ??? info "Imports"
 

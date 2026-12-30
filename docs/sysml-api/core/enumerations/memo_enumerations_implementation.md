@@ -161,7 +161,7 @@ enum def InterfaceItemKind
 
 Public namespace: `memo::core::enumerations`. Declared packages: `memo_core_enumerations_implementation`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/implementation/core/enumerations/memo_enumerations_implementation.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/implementation/enumerations/memo_enumerations_implementation.sysml)
 
 ??? info "Imports"
 

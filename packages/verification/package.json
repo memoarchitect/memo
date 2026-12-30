@@ -27,7 +27,7 @@
     "README.md",
     "LICENSES/MIT.txt",
     "memo.package.yaml",
-    "src/assurance/verification_validation/",
+    "src/assurance/verification/",
     "templates/"
   ],
   "dependencies": {

@@ -1,6 +1,6 @@
 # Artifacts
 
-**Source:** `src/core/documents/`, and `artifacts/` in a package that has its own  
+**Source:** `src/documents/`, and `configuration_management/` or `documents/` in a package that has its own  
 **Namespace:** `memo::artifacts`
 
 [Source layout](../index.md#source-layout)

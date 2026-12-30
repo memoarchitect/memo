@@ -138,7 +138,7 @@ constraint def BlockDefinitionViewHasOnePartRule :> MemoConsistencyRule
 
 Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontology_diagrams`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/diagrams/rules/ontology/ontology_invariants_diagrams.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/diagrams/rules/invariants/ontology_invariants_diagrams.sysml)
 
 ??? info "Imports"
 

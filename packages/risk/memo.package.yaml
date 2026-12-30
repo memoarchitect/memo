@@ -11,4 +11,4 @@ tags:
 - risk
 - iso-14971
 - medical-device
-sysmlDir: ../../src/assurance/safety_risk
+sysmlDir: ../../src/assurance/risk

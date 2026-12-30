@@ -394,7 +394,7 @@ metadata def MemoStyle
 
 Public namespace: `memo::viewpoints::rendering`. Declared packages: `memo_viewpoints_rendering_diagrams`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/diagrams/viewpoints/rendering/memo_rendering_diagrams.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/diagrams/viewpoints/rendering/memo_rendering_diagrams.sysml)
 
 ??? info "Imports"
 
