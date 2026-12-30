@@ -3,6 +3,9 @@ name: CI
 on:
   pull_request:
     branches: [main]
+    # A workflow opens the release pull request, and GitHub starts no checks for what a workflow does.
+    # Marking it ready for review starts them.
+    types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
   contents: read
@@ -22,12 +25,12 @@ jobs:
     outputs:
       code: ${{ steps.diff.outputs.code }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - id: diff
         run: |
-          docs_only='^(README\.md|packages/tools/README\.md|docs/|overrides/|mkdocs\.yml|sysml_highlight\.py|pyproject\.toml|pdm\.lock|\.github/workflows/docs\.yml)'
+          docs_only='^(README\.md|packages/tools/README\.md|docs/|scripts/add_visit_counter\.py|mkdocs\.yml|sysml_highlight\.py|pyproject\.toml|pdm\.lock|\.github/workflows/docs\.yml)'
           code=false
           git diff --name-only "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}" \
             | grep -Ev "$docs_only" | grep -q . && code=true
@@ -39,9 +42,9 @@ jobs:
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 26
       - name: Download sysml-toolkit wasm runtime
@@ -52,12 +55,16 @@ jobs:
       - run: pnpm install --no-frozen-lockfile
       - name: Check synchronized version
         run: node scripts/sync-version.mjs --check
+      - name: Check that every changed package has a change note
+        run: pnpm run changes:check
       - name: Test @memoarchitect/ontology package
         run: pnpm test
       - name: Build and type-check @memoarchitect/tools
         run: |
           pnpm run tools:build
           pnpm run tools:type-check
+      - name: Compile each package with only what it depends on
+        run: pnpm run check:boundaries
       - name: Test @memoarchitect/tools with sysml-toolkit
         run: pnpm run tools:test
       - name: Verify baselines with sysml-toolkit

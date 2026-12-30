@@ -24,14 +24,14 @@ An abstract interface contract with software API and schema descriptors.
 [How to use SoftwareInterface](../../../../../ontology/implementation.md#softwareinterface)
 
 ```sysml
-abstract interface def SoftwareInterface specializes Interface
+abstract interface def SoftwareInterface specializes MemoInterface
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `interface def` |
 | Abstract | Yes |
-| Specializes | [`Interface`](../../../../core/common/memo_common.md#interface) |
+| Specializes | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
 
 
 
@@ -39,7 +39,7 @@ abstract interface def SoftwareInterface specializes Interface
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `direction` | attribute | [`DirectionKind`](../../../../core/enumerations/memo_enumerations.md#directionkind) | `1` | `DirectionKind::inputOutput` | [`SoftwareInterface`](memo_software_interfaces.md#softwareinterface) |
+| `direction` | attribute | [`DirectionKind`](../../../../core/enumerations/memo_enumerations_core.md#directionkind) | `1` | `DirectionKind::inputOutput` | [`SoftwareInterface`](memo_software_interfaces.md#softwareinterface) |
 | `apiStyle` | attribute | `String` | `1` | — | [`SoftwareInterface`](memo_software_interfaces.md#softwareinterface) |
 | `schemaReference` | attribute | `String` | `1` | — | [`SoftwareInterface`](memo_software_interfaces.md#softwareinterface) |
 
@@ -49,23 +49,23 @@ abstract interface def SoftwareInterface specializes Interface
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `source` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../../../core/common/memo_common.md#memointerface) |
-    | `target` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../../../core/common/memo_common.md#memointerface) |
-    | `interfaceKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | — | [`Interface`](../../../../core/common/memo_common.md#interface) |
-    | `protocol` | attribute | `String` | `1` | — | [`Interface`](../../../../core/common/memo_common.md#interface) |
-    | `protocolSemantics` | attribute | `String` | `1` | — | [`Interface`](../../../../core/common/memo_common.md#interface) |
-    | `timeoutMs` | attribute | `DurationValue` | `0..1` | — | [`Interface`](../../../../core/common/memo_common.md#interface) |
-    | `retryPolicy` | attribute | `String` | `0..1` | — | [`Interface`](../../../../core/common/memo_common.md#interface) |
-    | `interactionPattern` | attribute | `String` | `1` | — | [`Interface`](../../../../core/common/memo_common.md#interface) |
-    | `timingSummary` | attribute | `String` | `1` | — | [`Interface`](../../../../core/common/memo_common.md#interface) |
-    | `timingConstraint` | attribute | `String` | `1` | — | [`Interface`](../../../../core/common/memo_common.md#interface) |
-    | `bandwidth` | attribute | `String` | `1` | — | [`Interface`](../../../../core/common/memo_common.md#interface) |
-    | `compatibilitySummary` | attribute | `String` | `1` | — | [`Interface`](../../../../core/common/memo_common.md#interface) |
-    | `isolationRequirement` | attribute | `String` | `1` | — | [`Interface`](../../../../core/common/memo_common.md#interface) |
-    | `safetyRelevant` | attribute | `Boolean` | `1` | — | [`Interface`](../../../../core/common/memo_common.md#interface) |
-    | `securityCriticality` | attribute | [`CriticalityKind`](../../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`Interface`](../../../../core/common/memo_common.md#interface) |
-    | `patientContactInterface` | attribute | `Boolean` | `1` | — | [`Interface`](../../../../core/common/memo_common.md#interface) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `source` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `target` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `interfaceKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `protocol` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `protocolSemantics` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `timeoutMs` | attribute | `DurationValue` | `0..1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `retryPolicy` | attribute | `String` | `0..1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `interactionPattern` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `timingSummary` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `timingConstraint` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `bandwidth` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `compatibilitySummary` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `isolationRequirement` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `safetyRelevant` | attribute | `Boolean` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `securityCriticality` | attribute | [`CriticalityKind`](../../../../core/enumerations/memo_enumerations_core.md#criticalitykind) | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `patientContactInterface` | attribute | `Boolean` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
 
 
 
@@ -83,7 +83,7 @@ item def InterfaceItem specializes MemoItem
 | --- | --- |
 | Kind | `item def` |
 | Abstract | No |
-| Specializes | [`MemoItem`](../../../../core/common/memo_common.md#memoitem) |
+| Specializes | [`MemoItem`](../../../../core/elements/memo_elements.md#memoitem) |
 
 
 
@@ -91,7 +91,7 @@ item def InterfaceItem specializes MemoItem
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `itemKind` | attribute | [`InterfaceItemKind`](../../../../core/enumerations/memo_enumerations.md#interfaceitemkind) | `1` | — | [`InterfaceItem`](memo_software_interfaces.md#interfaceitem) |
+| `itemKind` | attribute | [`InterfaceItemKind`](../../../../core/enumerations/memo_enumerations_implementation.md#interfaceitemkind) | `1` | — | [`InterfaceItem`](memo_software_interfaces.md#interfaceitem) |
 | `semantics` | attribute | `String` | `1` | — | [`InterfaceItem`](memo_software_interfaces.md#interfaceitem) |
 | `unit` | attribute | `String` | `1` | — | [`InterfaceItem`](memo_software_interfaces.md#interfaceitem) |
 | `encoding` | attribute | `String` | `1` | — | [`InterfaceItem`](memo_software_interfaces.md#interfaceitem) |
@@ -109,8 +109,8 @@ item def InterfaceItem specializes MemoItem
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../../../core/common/memo_common.md#memoitem) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoItem`](../../../../core/elements/memo_elements.md#memoitem) |
 
 
 
@@ -128,26 +128,35 @@ abstract interface def DataInterface specializes MemoInterface
 | --- | --- |
 | Kind | `interface def` |
 | Abstract | Yes |
-| Specializes | [`MemoInterface`](../../../../core/common/memo_common.md#memointerface) |
+| Specializes | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
 
 
 
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `interfaceKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | — | [`DataInterface`](memo_software_interfaces.md#datainterface) |
-| `protocolSemantics` | attribute | `String` | `1` | — | [`DataInterface`](memo_software_interfaces.md#datainterface) |
 
 ### Inherited MEMO features
 
-??? info "Show 3 inherited features"
+??? info "Show 18 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `source` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../../../core/common/memo_common.md#memointerface) |
-    | `target` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../../../core/common/memo_common.md#memointerface) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `source` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `target` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `interfaceKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `direction` | attribute | [`DirectionKind`](../../../../core/enumerations/memo_enumerations_core.md#directionkind) | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `protocol` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `protocolSemantics` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `timeoutMs` | attribute | `DurationValue` | `0..1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `retryPolicy` | attribute | `String` | `0..1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `interactionPattern` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `timingSummary` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `timingConstraint` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `bandwidth` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `compatibilitySummary` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `isolationRequirement` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `safetyRelevant` | attribute | `Boolean` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `securityCriticality` | attribute | [`CriticalityKind`](../../../../core/enumerations/memo_enumerations_core.md#criticalitykind) | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `patientContactInterface` | attribute | `Boolean` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
 
 
 
@@ -165,7 +174,7 @@ port def SoftwarePort specializes MemoPort, AADL::Feature
 | --- | --- |
 | Kind | `port def` |
 | Abstract | No |
-| Specializes | [`MemoPort`](../../../../core/common/memo_common.md#memoport), `AADL::Feature` |
+| Specializes | [`MemoPort`](../../../../core/elements/memo_elements.md#memoport), `AADL::Feature` |
 
 
 
@@ -173,7 +182,7 @@ port def SoftwarePort specializes MemoPort, AADL::Feature
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | — | [`SoftwarePort`](memo_software_interfaces.md#softwareport) |
+| `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`SoftwarePort`](memo_software_interfaces.md#softwareport) |
 | `dataTypeName` | attribute | `String` | `1` | — | [`SoftwarePort`](memo_software_interfaces.md#softwareport) |
 
 ### Inherited MEMO features
@@ -182,7 +191,7 @@ port def SoftwarePort specializes MemoPort, AADL::Feature
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -216,8 +225,8 @@ port def SoftwareDataPort specializes SoftwarePort, AADL::DataPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | — | [`SoftwarePort`](memo_software_interfaces.md#softwareport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`SoftwarePort`](memo_software_interfaces.md#softwareport) |
     | `dataTypeName` | attribute | `String` | `1` | — | [`SoftwarePort`](memo_software_interfaces.md#softwareport) |
 
 
@@ -247,8 +256,8 @@ port def SoftwareEventPort specializes SoftwarePort, AADL::EventPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | — | [`SoftwarePort`](memo_software_interfaces.md#softwareport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`SoftwarePort`](memo_software_interfaces.md#softwareport) |
     | `dataTypeName` | attribute | `String` | `1` | — | [`SoftwarePort`](memo_software_interfaces.md#softwareport) |
 
 
@@ -278,8 +287,8 @@ port def SoftwareEventDataPort specializes SoftwarePort, AADL::EventDataPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | — | [`SoftwarePort`](memo_software_interfaces.md#softwareport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`SoftwarePort`](memo_software_interfaces.md#softwareport) |
     | `dataTypeName` | attribute | `String` | `1` | — | [`SoftwarePort`](memo_software_interfaces.md#softwareport) |
 
 
@@ -298,7 +307,7 @@ interface def ComponentExchange specializes MemoInterface, AADL::PortConnection
 | --- | --- |
 | Kind | `interface def` |
 | Abstract | No |
-| Specializes | [`MemoInterface`](../../../../core/common/memo_common.md#memointerface), `AADL::PortConnection` |
+| Specializes | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface), `AADL::PortConnection` |
 
 
 
@@ -306,19 +315,34 @@ interface def ComponentExchange specializes MemoInterface, AADL::PortConnection
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `exchangeKind` | attribute | [`FlowKind`](../../../../core/enumerations/memo_enumerations.md#flowkind) | `1` | — | [`ComponentExchange`](memo_software_interfaces.md#componentexchange) |
+| `exchangeKind` | attribute | [`FlowKind`](../../../../core/enumerations/memo_enumerations_functional.md#flowkind) | `1` | — | [`ComponentExchange`](memo_software_interfaces.md#componentexchange) |
 | `timingSemantics` | attribute | `String` | `1` | — | [`ComponentExchange`](memo_software_interfaces.md#componentexchange) |
 | `MemoInterface` | end | `inferred by SysML` | `1` | — | [`ComponentExchange`](memo_software_interfaces.md#componentexchange) |
 
 ### Inherited MEMO features
 
-??? info "Show 3 inherited features"
+??? info "Show 18 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `source` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../../../core/common/memo_common.md#memointerface) |
-    | `target` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../../../core/common/memo_common.md#memointerface) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `source` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `target` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `interfaceKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `direction` | attribute | [`DirectionKind`](../../../../core/enumerations/memo_enumerations_core.md#directionkind) | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `protocol` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `protocolSemantics` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `timeoutMs` | attribute | `DurationValue` | `0..1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `retryPolicy` | attribute | `String` | `0..1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `interactionPattern` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `timingSummary` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `timingConstraint` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `bandwidth` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `compatibilitySummary` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `isolationRequirement` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `safetyRelevant` | attribute | `Boolean` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `securityCriticality` | attribute | [`CriticalityKind`](../../../../core/enumerations/memo_enumerations_core.md#criticalitykind) | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `patientContactInterface` | attribute | `Boolean` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
 
 
 
@@ -332,10 +356,13 @@ Public namespace: `memo::architecture::implementation::software::interfaces`. De
 
     | Visibility | Target |
     | --- | --- |
+    | private | `AADL` |
     | private | `memo_core_stdlib_quantities::*` |
     | private | `ScalarValues::*` |
-    | private | `memo_core_common::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_core_elements::*` |
+    | private | `memo_core_enumerations_core::*` |
+    | private | `memo_core_enumerations_functional::*` |
+    | private | `memo_core_enumerations_implementation::*` |
 
 ??? code "architecture/implementation/software/interfaces/memo_software_interfaces.sysml"
 
@@ -347,16 +374,19 @@ Public namespace: `memo::architecture::implementation::software::interfaces`. De
     // (`DataPort`, `EventPort`, `EventDataPort`) and `ComponentExchange` specialize
     // the upstream AADL library (`externals/sysmlv2-aadl`) by qualified name.
     package memo_architecture_implementation_software_interfaces {
+        private import AADL;
         private import memo_core_stdlib_quantities::*;
         private import ScalarValues::*;
 
-        private import memo_core_common::*;
-        private import memo_core_enumerations::*;
+        private import memo_core_elements::*;
+        private import memo_core_enumerations_core::*;
+        private import memo_core_enumerations_functional::*;
+        private import memo_core_enumerations_implementation::*;
 
         // Software interaction contracts. Concrete technologies add their
         // protocol roles and message flows; ports remain the endpoints that
         // components actually own.
-        abstract interface def SoftwareInterface specializes Interface {
+        abstract interface def SoftwareInterface specializes MemoInterface {
             @MemoIdentity { :>> label = "Software interface"; }
             attribute :>> direction default DirectionKind::inputOutput;
             attribute apiStyle : String;
@@ -382,8 +412,6 @@ Public namespace: `memo::architecture::implementation::software::interfaces`. De
 
         abstract interface def DataInterface specializes MemoInterface {
             @MemoIdentity { :>> label = "Data interface"; }
-            attribute interfaceKind : InterfaceKind;
-            attribute protocolSemantics : String;
         }
 
         // Software boundary port base. Delivery semantics (sampled data vs. queued

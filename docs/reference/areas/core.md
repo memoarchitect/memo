@@ -128,4 +128,4 @@ Use the native SysML relationship when it already expresses the claim. `allocate
 
 Use `UseContext` and `UseEnvironment` for [operational context](../../ontology/operational.md#establish-the-purpose-and-setting). Use native constraints for conditions that can be evaluated.
 
-[How MEMO builds on SysML](../../ontology/foundations/index.md#how-memo-builds-on-sysml) explains the notation policy. The [core API](../../sysml-api/core/common/memo_common.md) gives the exact shared declarations.
+[How MEMO builds on SysML](../../ontology/foundations/index.md#how-memo-builds-on-sysml) explains the notation policy. The [core API](../../sysml-api/core/elements/memo_elements.md) gives the exact shared declarations.

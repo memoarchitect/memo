@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::core::stdlib::functions`. Declared packages: `memo_core_stdlib_functions`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/stdlib/functions/functions.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/foundation/core/stdlib/functions/functions.sysml)
 
 ??? info "Imports"
 

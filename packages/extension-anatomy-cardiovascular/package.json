@@ -1,0 +1,42 @@
+{
+  "name": "@memoarchitect/extension-anatomy-cardiovascular",
+  "version": "2.0.0",
+  "description": "Human anatomy as SysML v2 types, from the Foundational Model of Anatomy (FMA): the heart, arteries, veins, lymphatic vessels, lymph nodes, spleen and thymus",
+  "homepage": "https://memoarchitect.com/memo/",
+  "keywords": [
+    "sysml-v2",
+    "mbse",
+    "memo",
+    "anatomy",
+    "fma",
+    "cardiovascular",
+    "medical-device"
+  ],
+  "license": "MIT AND CC-BY-4.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/memoarchitect/memo.git",
+    "directory": "packages/extension-anatomy-cardiovascular"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "README.md",
+    "NOTICE.md",
+    "LICENSES/CC-BY-4.0.txt",
+    "memo.package.yaml",
+    "src/anatomy/cardiovascular/"
+  ],
+  "dependencies": {
+    "@memoarchitect/extension-anatomy-base": "workspace:^",
+    "@memoarchitect/extension-anatomy-general": "workspace:^"
+  },
+  "scripts": {
+    "prepare": "node ../../scripts/anatomy/generate-fma.mjs cardiovascular"
+  }
+}

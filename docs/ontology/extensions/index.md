@@ -8,9 +8,8 @@ Use an extension when you need its additional fields or relationships. You can m
 
 | Extension | Where it applies | What it adds | Other extensions imported |
 | --- | --- | --- | --- |
-| [Clinical](clinical.md) | Operational | A clinical use case with an indication, target anatomy, workflow and endpoints. | Anatomy |
+| [Clinical](clinical.md) | Operational | A clinical use case with an indication, target anatomy, workflow and endpoints. | Part of the ontology |
 | [Anatomy](anatomy.md) | Operational targets | Every class of the Foundational Model of Anatomy as a SysML type. | None |
-| [Risk analysis](risk-analysis.md) | Safety and risk | Essential performance assessments, clinical adverse events, clinical study hazards and post-market signals. | None |
 
 ## Middleware
 

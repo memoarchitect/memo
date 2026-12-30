@@ -4,7 +4,7 @@ import { apiPackageMetadata } from '../stage2/package-metadata-from-api.js';
 import { compiledExample, compilerConfigured, exampleDir, examplesPresent } from '../testing/compile-source.js';
 
 // A new model's binding (`ModelMethodBinding`) is the method's, not evidence. The ontology declares it
-// in methodology/core, and `core` alone is also artifacts/core (evidence): a group name is only unique
+// in methodology/definitions, and `core` alone is also artifacts/core (evidence): a group name is only unique
 // inside its layer, so the classification is read `layer/group` first.
 
 describe.runIf(compilerConfigured && examplesPresent)('explorer placement of the method definitions', () => {
@@ -12,6 +12,12 @@ describe.runIf(compilerConfigured && examplesPresent)('explorer placement of the
         const project = await compiledExample('temperature-alarm');
         const root = exampleDir('temperature-alarm');
         const packages = apiPackageMetadata(project.api, root);
+        // The packages of the ontology are listed as the ontology, and its extensions on their own.
+        const names = packages.map(pkg => pkg.name);
+        expect(names).toEqual(expect.arrayContaining(['@memoarchitect/ontology', '@memoarchitect/extension-clinical']));
+        expect(names).not.toContain('@memoarchitect/risk');
+        const layers = packages.find(pkg => pkg.name === '@memoarchitect/ontology')!.layers;
+        expect(new Set(layers.map(layer => layer.id)).size).toBe(layers.length);
         const placed = new Map<string, { domain: string; group?: string }>();
         for (const pkg of packages) for (const layer of pkg.layers) for (const kind of layer.kinds) placed.set(kind.name, { domain: layer.id, group: kind.group });
         expect(placed.get('ModelMethodBinding')).toEqual({ domain: 'methodology', group: 'methodology' });

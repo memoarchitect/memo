@@ -1,10 +1,11 @@
 # Validate with sysml-toolkit on push to main and publish any new package version to npm.
 # npm trusts this workflow by its file name (trusted publishing, configured on npmjs.com for every
 # package), so no npm token is stored here. A new package has to exist on npm first: scripts/npm-new-packages.mjs.
+# Sysand trusts it in the same way, for each project. A new project has to exist there first: scripts/sysand-new-projects.mjs.
 name: Publish
 
-# The tests run on every merge that changes code or package content. The publish job starts only when VERSION has changed since the last release, which is
-# when npm does not have it yet, so a release whose tests failed is published by the merge that fixes them.
+# The tests run on every merge that changes code or package content. The publish job starts only when npm does not have the version of some package yet,
+# which is when versions.yaml has changed, so a release whose tests failed is published by the merge that fixes them.
 # A merge that changes only the README or the documentation site neither tests nor publishes: docs.yml deploys it.
 on:
   push:
@@ -13,7 +14,7 @@ on:
       - "README.md"
       - "packages/tools/README.md"
       - "docs/**"
-      - "overrides/**"
+      - "scripts/add_visit_counter.py"
       - "mkdocs.yml"
       - "sysml_highlight.py"
       - "pyproject.toml"
@@ -41,9 +42,9 @@ jobs:
     outputs:
       new_version: ${{ steps.version.outputs.new }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 26
       - name: Download sysml-toolkit wasm runtime
@@ -76,9 +77,9 @@ jobs:
       contents: write
       id-token: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 26
           registry-url: https://registry.npmjs.org
@@ -99,7 +100,7 @@ jobs:
           pnpm run tools:build
           export MEMO_CLI="node $PWD/packages/tools/lib/bin/memo.js"
           node scripts/build-kpar.mjs
-      - name: Create git tag and GitHub Release if missing
+      - name: Create the MEMO tag and GitHub Release if missing
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -126,7 +127,7 @@ jobs:
             gh release create "$tag" --title "$tag" "${notes_args[@]}" "${prerelease_args[@]}" output/kpar/*/*.kpar
           fi
       - name: Upload built .kpar archives for Sysand job
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: kpar-archives
           path: output/kpar/
@@ -146,9 +147,9 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 26
       - name: Set up sysand
@@ -158,7 +159,7 @@ jobs:
           echo "$RUNNER_TEMP/sysand-venv/bin" >> "$GITHUB_PATH"
       - name: Download .kpar archives from publish job (if available)
         if: needs.publish.result == 'success'
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: kpar-archives
           path: output/kpar
@@ -175,6 +176,16 @@ jobs:
           fi
       - name: Publish .kpar archives to sysand.com in dependency order
         run: |
+          # Sysand limits how many uploads it takes in a while (429), and a release has more, so wait and try again.
+          upload() {
+            local minutes
+            for minutes in 1 2 4 8 15 15 15 15 0; do
+              if out="$(sysand publish --index https://sysand.com --trusted-publishing always "$1" 2>&1)"; then return 0; fi
+              if [ "$minutes" -eq 0 ] || ! grep -qiE "\(429\)|status 429|rate limit" <<< "$out"; then return 1; fi
+              echo "  Sysand takes no more uploads for now. Trying again in $minutes min."
+              sleep "${minutes}m"
+            done
+          }
           # One refused archive does not hold back the ones that do not depend on it.
           refused=()
           while IFS= read -r kpar; do
@@ -189,9 +200,9 @@ jobs:
               fi
             done
             echo "Publishing $(basename "$kpar") to https://sysand.com..."
-            if out="$(sysand publish --index https://sysand.com --trusted-publishing always "$kpar" 2>&1)"; then
+            if upload "$kpar"; then
               echo "$out"
-            elif grep -qiE "409|already exists|already published" <<< "$out"; then
+            elif grep -qiE "\(409\)|already exists|already published" <<< "$out"; then
               echo "  $(basename "$kpar") already published; skipping."
             else
               echo "$out"

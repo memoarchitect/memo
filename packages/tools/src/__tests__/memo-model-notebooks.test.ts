@@ -113,7 +113,7 @@ const PROBE = `package query_probe {
         interface link : PhysicalInterface connect left.bus to right.bus { attribute :>> signalingKind = SignalingKind::digital; }
     }
     part powerSupply : HardwareAssembly { port out24 : ~DcSupplyPort; }
-    #containsPart connection rigSupply connect rig to powerSupply;
+    connection rigSupply : ContainsPart connect rig to powerSupply;
 }
 `;
 

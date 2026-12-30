@@ -1,9 +1,0 @@
-manifest: 1
-packages:
-  "@memoarchitect/lib-a": ./libs/lib-a
-  "@memoarchitect/lib-b": ./libs/lib-b
-init:
-  defaultExtends: "@memoarchitect/lib-a"
-  rootImport: memo
-  template: ./libs/lib-a
-examples: {}

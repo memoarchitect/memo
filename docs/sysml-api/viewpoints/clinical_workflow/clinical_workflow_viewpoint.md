@@ -15,17 +15,17 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::clinical_workflow`. Declared packages: `memo_viewpoints_clinical_workflow_clinical_workflow_viewpoint`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/viewpoints/clinical_workflow/clinical_workflow_viewpoint.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/clinical/viewpoints/clinical_workflow/clinical_workflow_viewpoint.sysml)
 
 ??? info "Imports"
 
     | Visibility | Target |
     | --- | --- |
     | private | `ScalarValues::*` |
-    | private | `memo_viewpoints_definitions::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_viewpoints_definitions_diagrams::*` |
+    | private | `memo_core_enumerations_core::*` |
     | private | `memo_viewpoints_stakeholders_concerns::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "viewpoints/clinical_workflow/clinical_workflow_viewpoint.sysml"
 
@@ -33,11 +33,12 @@ Public namespace: `memo::viewpoints::clinical_workflow`. Declared packages: `mem
     package memo_viewpoints_clinical_workflow_clinical_workflow_viewpoint {
         private import ScalarValues::*;
 
-        private import memo_viewpoints_definitions::*;
-        private import memo_core_enumerations::*;
+        private import memo_viewpoints_definitions_diagrams::*;
+        private import memo_core_enumerations_core::*;
         private import memo_viewpoints_stakeholders_concerns::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
+
         viewpoint clinicalWorkflowViewpoint : MemoViewpoint {
             @MemoIdentity { :>> providedId = "VP-CLINWF"; :>> label = "ClinicalWorkflowViewpoint"; }
             doc /* Clinical Procedures, level 1 of the operational levels: the clinical use cases, their workflows and scenarios, and the steps the care team performs. It names no product; the operational workflows that realize it are the Operational viewpoint's. Not the Clinical viewpoint, which presents clinical evidence. */

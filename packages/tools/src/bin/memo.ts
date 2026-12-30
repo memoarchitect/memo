@@ -30,7 +30,7 @@ program
 
 registerToolsCommands(program);
 // The commands that need nothing of Architect's. `validate` does: it also counts the clauses the documents claim.
-const own = new Set([...program.commands.map(command => command.name()), '--version', '-V']);
+const own = new Set([...program.commands.flatMap(command => [command.name(), ...command.aliases()]), '--version', '-V']);
 registerValidateCommand(program);
 
 // Every command takes the `--toolchain.*` flags, and the running command's
@@ -53,7 +53,7 @@ if (architect?.entry) {
     const nodeWarning = nodeSecurityWarning();
     if (nodeWarning) console.warn(`⚠️  ${nodeWarning}`);
 
-    const known = asked === 'help' || asked.startsWith('-') || program.commands.some(command => command.name() === asked);
+    const known = asked === 'help' || asked.startsWith('-') || program.commands.some(command => command.name() === asked || command.aliases().includes(asked));
     if (!known) {
         console.error(chalk.red(`\n❌ ${needsArchitect(asked, architect?.version)}\n`));
         process.exit(1);

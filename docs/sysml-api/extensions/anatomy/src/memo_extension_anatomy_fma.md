@@ -15,7 +15,7 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo_extension_anatomy_fma`. Declared packages: `memo_extension_anatomy_fma`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/extensions/anatomy/src/memo_extension_anatomy_fma.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/anatomy/all/memo_extension_anatomy_fma.sysml)
 
 ??? info "Imports"
 

@@ -4,13 +4,15 @@ Create an extension when several models need the same additional definitions. Fo
 
 ## Start from the template
 
-Copy `extensions/template/` into your own package directory. Replace the descriptor's name and description, rename `memo_extension_template`, and replace the `Template` definition prefix with the PascalCase form of your extension name.
+Copy `templates/extension/` into your own package directory. Replace the descriptor's name and description, rename `memo_extension_template`, and replace the `Template` definition prefix with the PascalCase form of your extension name.
 
-The descriptor records package identity and the location of the SysML source. The template uses `sysmlDir: ./model`; the shipped extensions use `sysmlDir: ./src`. Select model content through SysML imports. Do not add semantic selection fields such as `extends`, `ontologies` or `modules` to the descriptor.
+The descriptor records package identity and the location of the SysML source. The template uses `sysmlDir: ./model`; the extensions of MEMO name their folder in `src/`. Select model content through SysML imports. Do not add semantic selection fields such as `extends`, `ontologies` or `modules` to the descriptor.
 
 State the packages your extension uses as dependencies: the ontology, and each extension it imports. Use `dependencies` in `package.json` to publish on npm, and `usage` in `.project.json` to publish on Sysand.
 
 ## Specialize the base definitions
+
+Do not repeat what the base already expresses, and do not declare a name that the base or another extension declares.
 
 Choose the base type that already represents the element. Add fields that apply to every instance of your specialized type. Preserve its inherited meaning and relationships.
 

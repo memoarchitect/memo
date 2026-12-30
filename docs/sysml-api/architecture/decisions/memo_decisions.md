@@ -11,9 +11,7 @@ Design decisions · [Read the guide](../../../ontology/logical.md)
 - [`Alternative`](#alternative)
 - [`Selected`](#selected)
 - [`DecisionRecordedInADR`](#decisionrecordedinadr)
-- [`DecisionRecordedInADRMetadata`](#decisionrecordedinadrmetadata)
 - [`Decides`](#decides)
-- [`DecidesMetadata`](#decidesmetadata)
 
 
 ## DesignDecision
@@ -30,7 +28,7 @@ part def DesignDecision specializes MemoPart
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+| Specializes | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -39,23 +37,19 @@ part def DesignDecision specializes MemoPart
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `decisionKind` | attribute | `String` | `1` | — | [`DesignDecision`](memo_decisions.md#designdecision) |
-| `decisionStatus` | attribute | [`DesignDecisionStatusKind`](../../core/enumerations/memo_enumerations.md#designdecisionstatuskind) | `1` | — | [`DesignDecision`](memo_decisions.md#designdecision) |
+| `decisionStatus` | attribute | [`DesignDecisionStatusKind`](../../core/enumerations/memo_enumerations_architecture.md#designdecisionstatuskind) | `1` | — | [`DesignDecision`](memo_decisions.md#designdecision) |
 
 ### Inherited MEMO features
 
-??? info "Show 9 inherited features"
+??? info "Show 5 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -146,28 +140,6 @@ connection def DecisionRecordedInADR :> MemoRelationship
 
 
 
-## DecisionRecordedInADRMetadata
-
-Decision recorded in adrmetadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <decisionRecordedInADR> DecisionRecordedInADRMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
 ## Decides
 
 Typed relationship from `DesignDecision` to `MemoPart`.
@@ -191,7 +163,7 @@ connection def Decides :> MemoRelationship
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `decision` | end | [`DesignDecision`](memo_decisions.md#designdecision) | `1` | — | [`Decides`](memo_decisions.md#decides) |
-| `affectedElement` | end | [`MemoPart`](../../core/common/memo_common.md#memopart) | `1` | — | [`Decides`](memo_decisions.md#decides) |
+| `affectedElement` | end | [`MemoPart`](../../core/elements/memo_elements.md#memopart) | `1` | — | [`Decides`](memo_decisions.md#decides) |
 
 ### Inherited MEMO features
 
@@ -211,33 +183,11 @@ connection def Decides :> MemoRelationship
 
 
 
-## DecidesMetadata
-
-Decides metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <decides> DecidesMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
 ## Package and source details
 
 Public namespace: `memo::architecture::decisions`. Declared packages: `memo_architecture_decisions`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/decisions/memo_decisions.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/common/decisions/memo_decisions.sysml)
 
 ??? info "Imports"
 
@@ -245,8 +195,8 @@ Public namespace: `memo::architecture::decisions`. Declared packages: `memo_arch
     | --- | --- |
     | private | `Metaobjects::SemanticMetadata` |
     | private | `ScalarValues::*` |
-    | private | `memo_core_common::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_core_elements::*` |
+    | private | `memo_core_enumerations_architecture::*` |
     | private | `memo_core_relationships::*` |
     | private | `memo_artifacts_core::*` |
 
@@ -257,10 +207,11 @@ Public namespace: `memo::architecture::decisions`. Declared packages: `memo_arch
         private import Metaobjects::SemanticMetadata;
         private import ScalarValues::*;
 
-        private import memo_core_common::*;
-        private import memo_core_enumerations::*;
+        private import memo_core_elements::*;
+        private import memo_core_enumerations_architecture::*;
         private import memo_core_relationships::*;
         private import memo_artifacts_core::*;
+
         part def DesignDecision specializes MemoPart {
             @MemoIdentity { :>> label = "Design decision"; }
             attribute decisionKind : String;
@@ -285,12 +236,6 @@ Public namespace: `memo::architecture::decisions`. Declared packages: `memo_arch
             end decision : DesignDecision :>> source;
             end adr : ADRArtifact :>> target;
         }
-        abstract connection decisionRecordedInADRLinks : DecisionRecordedInADR[*];
-        metadata def <decisionRecordedInADR> DecisionRecordedInADRMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = decisionRecordedInADRLinks meta SysML::Usage;
-        }
 
         // ── Relations owned by this package ─────────────────────────────
         // Moved out of memo_core_relationships: their ends are typed against
@@ -299,12 +244,6 @@ Public namespace: `memo::architecture::decisions`. Declared packages: `memo_arch
             @MemoIdentity { :>> label = "Decides"; }
             end decision : DesignDecision :>> source;
             end affectedElement : MemoPart :>> target;
-        }
-        abstract connection decidesLinks : Decides[*];
-        metadata def <decides> DecidesMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = decidesLinks meta SysML::Usage;
         }
     }
 

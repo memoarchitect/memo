@@ -1,13 +1,13 @@
 [project]
 name = "memo-ontology-docs"
-version = "1.2.2"
+version = "2.0.0"
 description = "Documentation for the MEMO ontology"
 requires-python = ">=3.11"
 dependencies = ["zensical==0.1.8"]
 
 [tool.pdm.scripts]
 docs-serve = "python -m zensical serve"
-docs-build = "python -m zensical build --clean --strict"
+docs-build = { composite = ["python -m zensical build --clean --strict", "python scripts/add_visit_counter.py site"] }
 
 [build-system]
 requires = ["pdm-backend"]

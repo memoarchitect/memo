@@ -112,14 +112,18 @@ export async function compileModelWithSelected(
     // be missing or the wrong ones, and a reference into it would not resolve.
     const dependency = result.resolution?.diagnostics.find(d => d.code === 'dependency-missing' || d.code === 'dependency-version');
     const message = unresolved?.message ?? empty ?? dependency?.message;
-    // A model of MEMO 1.1 or earlier fails on names `memo::*` no longer brings in, so the rejection says what to run.
-    if (!result.accepted && options.resolveProject && planPackageMigration(options.projectDir, '').files.size > 0) {
+    // A model of an older MEMO fails on names that moved since, so the rejection says what to run. No
+    // version is given: one that is only behind is not why a model is rejected, and neither are an editor's folders.
+    const plan = !result.accepted && options.resolveProject ? planPackageMigration(options.projectDir, () => '0.0.0') : undefined;
+    if (plan && [...plan.files.keys()].some(file => !file.endsWith('.toml'))) {
         return {
             ...result,
             diagnostics: [{
                 domain: 'sysml', provider: effective.lowering, severity: 'error', code: 'packages-separated',
-                message: 'From MEMO 1.2 the methodology and the extensions are packages of their own, and `import memo::*` brings in the '
-                    + 'ontology only. Run `memo migrate-packages` in the project to add the imports and dependencies it needs.',
+                message: (plan.versions.length > 0
+                    ? `This project was made with an older MEMO and needs the changes of MEMO ${plan.versions.join(' and ')}. `
+                    : 'This project does not list every MEMO package it uses. ')
+                    + 'Run `memo upgrade`, or `memo migrate` without MEMO Architect. Either makes the changes and lists each one.',
             }, ...result.diagnostics],
         };
     }
@@ -158,6 +162,16 @@ export async function compileResolvedProject(options: {
     const registry = options.registry ?? defaultRegistry;
     const projectDir = canonicalPath(options.projectDir);
     const sources = discoverProjectSources(projectDir);
+    // Versions that do not go together are the one thing to correct: a compile would only list the names it misses.
+    const mixed = sources.diagnostics.filter(d => d.code === 'package-ontology-mismatch');
+    if (mixed.length > 0) {
+        return {
+            accepted: false,
+            diagnostics: mixed.map(({ code, message }) => ({
+                domain: 'sysml' as const, provider: resolveToolchain(options.config, registry).lowering, severity: 'error' as const, code, message,
+            })),
+        };
+    }
     return compileModelWithSelected({
         config: options.config,
         projectDir,

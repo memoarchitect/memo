@@ -4,7 +4,7 @@
 // Archives (.kpar) using the EXTERNAL, conformant SysML v2 tool Sensmetry `sysand`. A clean build with zero
 // `error:` lines proves the ontology is portable content, not engine config.
 //
-// One archive per package: the ontology, the default methodology, and EACH extension. Each is shipped, versioned
+// One archive per package: the ontology, each package it brings in, the default methodology, and EACH extension. Each is shipped, versioned
 // and depended on by itself, and what it depends on is what its package.json lists. An archive that does not
 // resolve against only that is not a package of its own, and the build is where that has to show.
 //
@@ -18,23 +18,30 @@ import { basename, dirname, join } from 'node:path';
 import {
     ERROR_LINE, MEMO_VALIDATOR, REPO_ROOT, findBinary, publishedPackages, resolveMemoCli, run, toolchainCheck, walk, zipEntryNames,
 } from './lib.mjs';
+import { readVersions, releasedVersions } from './lib/versions.mjs';
 
 const PUBLISHER = 'memoarchitect';
 /** `@memoarchitect/extension-anatomy` on npm is `memoarchitect/memo-extension-anatomy` on Sysand. */
 const sysandName = (npmName) => `memo-${npmName.split('/')[1]}`;
 
-const projects = publishedPackages().filter(({ folder }) => existsSync(join(REPO_ROOT, folder, 'memo.package.yaml')) || folder === '.')
-    .map(({ folder, name, manifest, dependencies }) => ({
+const versions = readVersions(REPO_ROOT);
+const released = releasedVersions(REPO_ROOT);
+const projects = publishedPackages().filter(({ source }) => source)
+    .map(({ folder, name, manifest, dependencies, source, external }) => ({
         proj: folder,
+        source,
+        npmName: name,
         name: sysandName(name),
         version: manifest.version,
         license: manifest.license,
         description: manifest.description,
         website: manifest.homepage ?? 'https://memoarchitect.com/memo/',
-        bundleAadl: folder === '.',
+        bundleAadl: external === 'externals/sysmlv2-aadl',
+        licenses: (manifest.files ?? []).filter(file => file.startsWith('LICENSES/')),
         usage: dependencies.map(dependency => ({
             resource: `pkg:sysand/${PUBLISHER}/${sysandName(dependency)}`,
-            versionConstraint: `^${manifest.version}`,
+            // As on npm: the ontology takes exactly the versions it was tested with, any other package a range.
+            versionConstraint: `${manifest.dependencies?.[dependency] === 'workspace:*' ? '=' : '^'}${versions.get(dependency)}`,
         })),
     }));
 
@@ -51,12 +58,14 @@ const publishedKpars = [];
 // What each archive holds, kept until every one is checked against the archives it depends on.
 const contentsRoot = mkdtempSync(join(tmpdir(), 'memo-kpar-contents-'));
 
-for (const { proj, name, usage, version, license, description, website, bundleAadl } of projects) {
+for (const { proj, source: folder, npmName, name, usage, version, license, licenses, description, website, bundleAadl } of projects) {
     const dir = join(REPO_ROOT, proj);
     console.log(`\n▶ ${proj}`);
 
-    // The ontology's archive also bundles the verbatim upstream sysmlv2-aadl library.
-    const files = walk(join(dir, 'src'), { keep: (_rel, file) => file.endsWith('.sysml') }).map(rel => `src/${rel}`);
+    // The implementation package's archive also bundles the verbatim upstream sysmlv2-aadl library.
+    // The ontology's source is one file.
+    const files = folder.endsWith('.sysml') ? [folder]
+        : walk(join(REPO_ROOT, folder), { keep: (_rel, file) => file.endsWith('.sysml') }).map(rel => `${folder}/${rel}`);
 
     const aadlFiles = bundleAadl
         ? walk(join(REPO_ROOT, 'externals', 'sysmlv2-aadl', 'aadl.library'), {
@@ -70,7 +79,7 @@ for (const { proj, name, usage, version, license, description, website, bundleAa
     try {
         for (const source of files) {
             mkdirSync(dirname(join(staging, source)), { recursive: true });
-            cpSync(join(dir, source), join(staging, source));
+            cpSync(join(REPO_ROOT, source), join(staging, source));
         }
         for (const source of aadlFiles) {
             mkdirSync(dirname(join(staging, source)), { recursive: true });
@@ -83,18 +92,11 @@ for (const { proj, name, usage, version, license, description, website, bundleAa
         // SysAnd resolves the project license from LICENSES/<SPDX-ID>.txt relative to .project.json.
         // MIT packages carry MEMO's MIT.txt plus any bundled/extension-owned licences.
         mkdirSync(join(staging, 'LICENSES'), { recursive: true });
-        for (const name of ['MIT', 'Apache-2.0'].filter(name => license.includes(name))) {
-            cpSync(join(REPO_ROOT, 'LICENSES', `${name}.txt`), join(staging, 'LICENSES', `${name}.txt`));
-        }
+        const spdx = ['MIT', 'Apache-2.0'].filter(name => license.includes(name)).map(name => `LICENSES/${name}.txt`);
+        for (const file of new Set([...spdx, ...licenses])) cpSync(join(REPO_ROOT, file), join(staging, file));
         if (bundleAadl) {
-            cpSync(join(REPO_ROOT, 'externals', 'sysmlv2-aadl', 'LICENSES', 'CC-BY-ND-4.0.txt'),
-                join(staging, 'LICENSES', 'CC-BY-ND-4.0.txt'));
             cpSync(join(REPO_ROOT, 'externals', 'sysmlv2-aadl', 'NOTICE.md'),
                 join(staging, 'NOTICE.md'));
-        }
-        const ownLicenses = join(dir, 'LICENSES');
-        if (proj !== '.' && existsSync(ownLicenses)) {
-            for (const file of readdirSync(ownLicenses)) cpSync(join(ownLicenses, file), join(staging, 'LICENSES', file));
         }
         if (proj !== '.' && existsSync(join(dir, 'NOTICE.md'))) {
             cpSync(join(dir, 'NOTICE.md'), join(staging, 'NOTICE.md'));
@@ -135,7 +137,8 @@ for (const { proj, name, usage, version, license, description, website, bundleAa
         const artifactDir = join(REPO_ROOT, 'output', 'kpar', name);
         mkdirSync(artifactDir, { recursive: true });
         cpSync(join(outDir, kpar), join(artifactDir, kpar));
-        publishedKpars.push(`output/kpar/${name}/${kpar}`);
+        // A package that no release has yet is built and checked, and not published.
+        if (released.get(npmName) === version) publishedKpars.push(`output/kpar/${name}/${kpar}`);
     } finally {
         rmSync(staging, { recursive: true, force: true });
     }
@@ -157,7 +160,7 @@ if (fail) {
 console.log('── name resolution: memo toolchain check ──');
 const cli = resolveMemoCli(REPO_ROOT);
 if (!cli) process.exit(127);
-const checked = toolchainCheck(cli, REPO_ROOT, ['src', 'methodologies', 'extensions', 'examples']);
+const checked = toolchainCheck(cli, REPO_ROOT, ['src', 'externals', 'examples']);
 if (!checked.ok) {
     process.stdout.write(checked.output);
     console.log(`✖ build FAILED — the ${MEMO_VALIDATOR} validator reports a diagnostic validator-exceptions.json does not cover.`);

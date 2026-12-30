@@ -4,11 +4,13 @@
 // memo_architecture_implementation_software_runtime, and allocation lives in
 // memo_architecture_realization_deployment.
 package memo_architecture_implementation_software_structure {
+    private import AADL;
     private import Metaobjects::SemanticMetadata;
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
-    private import memo_core_enumerations::*;
+    private import memo_core_elements::*;
+    private import memo_core_enumerations_standards::*;
+    private import memo_core_enumerations_implementation::*;
     private import memo_core_relationships::*;
     private import memo_architecture_logical_structure::*;
 
@@ -27,7 +29,7 @@ package memo_architecture_implementation_software_structure {
     // Structural software decomposition is part-native. The standard's
     // "software item" is this part, not an `item def`: exchanged or stored
     // values are DataItem, below.
-    abstract part def SoftwareElement specializes MemoPart {
+    abstract part def SoftwareElement specializes MemoProductItem {
         @MemoIdentity { :>> label = "Software element"; }
         attribute safetyClass : SafetyClassKind;
         attribute complexity : ComplexityKind;
@@ -92,7 +94,7 @@ package memo_architecture_implementation_software_structure {
         attribute schemaReference : String;
         attribute persistenceScope : String;
     }
-    part def ConfigurationArtifact specializes MemoPart {
+    part def ConfigurationArtifact specializes MemoProductItem {
         @MemoIdentity { :>> label = "Configuration artifact"; }
         attribute configurationScope : String;
         attribute version : String;
@@ -149,6 +151,10 @@ package memo_architecture_implementation_software_structure {
     // supplier, license or package to record. SOUP is a type, not a
     // module-kind value; the CR-MED-015..017 closure rules apply to it and so
     // to OTS.
+    //
+    // A SOUP item is a direct dependency: software the device's own software
+    // uses itself. What that software brings along is in the SBOM, which lists
+    // all software. The two are never one record.
     //
     // A SOUP item carries what does not change from version to version: its
     // supplier here, and the license and package location of a bought or
@@ -236,11 +242,12 @@ package memo_architecture_implementation_software_structure {
         enum other;
     }
 
-    // An SBOM is a document; its entries are inventory records. An entry
+    // An SBOM lists all software in the device: its own, SOUP, and everything
+    // those bring along. It is a document; its entries are inventory records. An entry
     // names one software element and says what is known about it as shipped.
     // Vulnerabilities, anomalies and risks are separate objects that point at
     // the entry; they are not attributes of the document.
-    part def SBOMEntry specializes MemoPart {
+    part def SBOMEntry specializes MemoProductItem {
         @MemoIdentity { :>> label = "SBOM entry"; }
         attribute componentName : String;
         attribute version : String;
@@ -273,11 +280,5 @@ package memo_architecture_implementation_software_structure {
         @MemoIdentity { :>> label = "Depends on SOUP"; }
         end component : MemoPart :>> source;
         end soupItem : SoftwareElement :>> target;
-    }
-    abstract connection dependsOnSoupLinks : DependsOnSoup[*];
-    metadata def <dependsOnSoup> DependsOnSoupMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = dependsOnSoupLinks meta SysML::Usage;
     }
 }

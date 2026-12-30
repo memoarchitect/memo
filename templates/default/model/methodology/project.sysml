@@ -5,18 +5,13 @@
 // SysML selects model content: delete every YAML file beside this one and the
 // model still means exactly what it means now.
 package project_catalog {
-    private import ScalarValues::*;
-
-    private import memo_core_enumerations::*;
-    private import memo_methodology_core::*;
-    private import memo_methodology_profiles::*;
+    private import memo::*;
+    private import memo_methodology::*;
 
     private import project_architecture::*;
     private import project_assurance::*;
     private import project_artifacts::*;
 
-    private import memo_core_common::*;
-    private import memo_core_common::MemoIdentity;
     part projectMethodBinding : ModelMethodBinding {
         @MemoIdentity { :>> providedId = "PMB-001"; :>> label = "{{name}}ModelMethodBinding"; }
         attribute :>> modelName = "{{name}}";

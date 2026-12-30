@@ -1,0 +1,46 @@
+{
+  "name": "@memoarchitect/extension-anatomy-respiratory",
+  "version": "2.0.0",
+  "description": "Human anatomy as SysML v2 types, from the Foundational Model of Anatomy (FMA): the nasal cavity, larynx, trachea, bronchi, lungs and pleura",
+  "homepage": "https://memoarchitect.com/memo/",
+  "keywords": [
+    "sysml-v2",
+    "mbse",
+    "memo",
+    "anatomy",
+    "fma",
+    "respiratory",
+    "medical-device"
+  ],
+  "license": "MIT AND CC-BY-4.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/memoarchitect/memo.git",
+    "directory": "packages/extension-anatomy-respiratory"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "README.md",
+    "NOTICE.md",
+    "LICENSES/CC-BY-4.0.txt",
+    "memo.package.yaml",
+    "src/anatomy/respiratory/"
+  ],
+  "dependencies": {
+    "@memoarchitect/extension-anatomy-base": "workspace:^",
+    "@memoarchitect/extension-anatomy-cardiovascular": "workspace:^",
+    "@memoarchitect/extension-anatomy-digestive": "workspace:^",
+    "@memoarchitect/extension-anatomy-general": "workspace:^",
+    "@memoarchitect/extension-anatomy-musculoskeletal": "workspace:^",
+    "@memoarchitect/extension-anatomy-nervous": "workspace:^"
+  },
+  "scripts": {
+    "prepare": "node ../../scripts/anatomy/generate-fma.mjs respiratory"
+  }
+}

@@ -15,17 +15,17 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::ui_layout`. Declared packages: `memo_viewpoints_ui_layout_ui_layout_viewpoint`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/viewpoints/ui_layout/ui_layout_viewpoint.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/implementation/viewpoints/ui_layout/ui_layout_viewpoint.sysml)
 
 ??? info "Imports"
 
     | Visibility | Target |
     | --- | --- |
     | private | `ScalarValues::*` |
-    | private | `memo_viewpoints_definitions::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_viewpoints_definitions_diagrams::*` |
+    | private | `memo_core_enumerations_core::*` |
     | private | `memo_viewpoints_stakeholders_concerns::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "viewpoints/ui_layout/ui_layout_viewpoint.sysml"
 
@@ -33,11 +33,12 @@ Public namespace: `memo::viewpoints::ui_layout`. Declared packages: `memo_viewpo
     package memo_viewpoints_ui_layout_ui_layout_viewpoint {
         private import ScalarValues::*;
 
-        private import memo_viewpoints_definitions::*;
-        private import memo_core_enumerations::*;
+        private import memo_viewpoints_definitions_diagrams::*;
+        private import memo_core_enumerations_core::*;
         private import memo_viewpoints_stakeholders_concerns::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
+
         viewpoint uiLayoutViewpoint : MemoViewpoint {
             @MemoIdentity { :>> providedId = "VP-UIL"; :>> label = "UILayoutViewpoint"; }
             doc /* Frames the user interface spatially: a captured rendering of a screen, and the UIElement tree laid out over it by each element's bounds. Supports IEC 62366-1 use-related design review and the UI description in the software design specification, by making 'which control is this, and what does it do' answerable from the picture. There is one tree, not two — the elements carrying the geometry are the same elements carrying the requirements, functions, use errors, and risk controls. */

@@ -15,17 +15,17 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::context`. Declared packages: `memo_viewpoints_context_context_viewpoint`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/viewpoints/context/context_viewpoint.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/operational/viewpoints/context/context_viewpoint.sysml)
 
 ??? info "Imports"
 
     | Visibility | Target |
     | --- | --- |
     | private | `ScalarValues::*` |
-    | private | `memo_viewpoints_definitions::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_viewpoints_definitions_diagrams::*` |
+    | private | `memo_core_enumerations_core::*` |
     | private | `memo_viewpoints_stakeholders_concerns::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "viewpoints/context/context_viewpoint.sysml"
 
@@ -33,11 +33,12 @@ Public namespace: `memo::viewpoints::context`. Declared packages: `memo_viewpoin
     package memo_viewpoints_context_context_viewpoint {
         private import ScalarValues::*;
 
-        private import memo_viewpoints_definitions::*;
-        private import memo_core_enumerations::*;
+        private import memo_viewpoints_definitions_diagrams::*;
+        private import memo_core_enumerations_core::*;
         private import memo_viewpoints_stakeholders_concerns::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
+
         viewpoint contextViewpoint : MemoViewpoint {
             @MemoIdentity { :>> providedId = "VP-CTX"; :>> label = "Context views"; }
             doc /* Default viewpoint derived from the context layer to communicate who interacts with the device, under which use conditions, and where trust or safety boundaries exist. */

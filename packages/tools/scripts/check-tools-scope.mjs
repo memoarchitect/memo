@@ -29,8 +29,8 @@ const srcRoot = join(toolsRoot, 'src');
 const listFile = join(toolsRoot, 'scripts/tools-scope.json');
 const ENTRY = 'bin/memo.ts';
 const SURFACES = { '.': 'index.ts', './browser': 'browser/index.ts' };
-/** Barrels hold no code of their own, and test support is not shipped as an API. */
-const NOT_MODULES = /(^|\/)index\.ts$|^testing\/|(^|\/)__tests__\/|\.test\.ts$/;
+/** Barrels hold no code of their own, test support is not shipped as an API, and an ontology version brings its migration. */
+const NOT_MODULES = /(^|\/)index\.ts$|^testing\/|^migrations\/|(^|\/)__tests__\/|\.test\.ts$/;
 
 const config = ts.parseJsonConfigFileContent(
     ts.readConfigFile(join(toolsRoot, 'tsconfig.json'), ts.sys.readFile).config, ts.sys, toolsRoot);

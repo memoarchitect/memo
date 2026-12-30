@@ -11,9 +11,7 @@ Operational · [Read the guide](../../../../ontology/operational.md)
 - [`OperationalEntity`](#operationalentity)
 - [`OperationalCapability`](#operationalcapability)
 - [`RequiresCapability`](#requirescapability)
-- [`RequiresCapabilityMetadata`](#requirescapabilitymetadata)
 - [`EnablesUseCase`](#enablesusecase)
-- [`EnablesUseCaseMetadata`](#enablesusecasemetadata)
 - [`RealizesCapability`](#realizescapability)
 
 
@@ -31,7 +29,7 @@ requirement def IntendedUse :> MemoMission
 | --- | --- |
 | Kind | `requirement def` |
 | Abstract | No |
-| Specializes | [`MemoMission`](../../../core/common/memo_common.md#memomission) |
+| Specializes | [`MemoMission`](../../../core/elements/memo_elements.md#memomission) |
 
 
 
@@ -51,10 +49,10 @@ requirement def IntendedUse :> MemoMission
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `missionKind` | attribute | `String` | `1` | — | [`MemoMission`](../../../core/common/memo_common.md#memomission) |
-    | `successCriteria` | attribute | `String` | `1` | — | [`MemoMission`](../../../core/common/memo_common.md#memomission) |
-    | `operationalContext` | attribute | `String` | `1` | — | [`MemoMission`](../../../core/common/memo_common.md#memomission) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
+    | `missionKind` | attribute | `String` | `1` | — | [`MemoMission`](../../../core/elements/memo_elements.md#memomission) |
+    | `successCriteria` | attribute | `String` | `1` | — | [`MemoMission`](../../../core/elements/memo_elements.md#memomission) |
+    | `operationalContext` | attribute | `String` | `1` | — | [`MemoMission`](../../../core/elements/memo_elements.md#memomission) |
 
 
 
@@ -72,7 +70,7 @@ part def OperationalEntity specializes MemoPart
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+| Specializes | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -80,25 +78,21 @@ part def OperationalEntity specializes MemoPart
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `entityKind` | attribute | [`OperationalEntityKind`](../../../core/enumerations/memo_enumerations.md#operationalentitykind) | `1` | — | [`OperationalEntity`](memo_operational.md#operationalentity) |
+| `entityKind` | attribute | [`OperationalEntityKind`](../../../core/enumerations/memo_enumerations_operational.md#operationalentitykind) | `1` | — | [`OperationalEntity`](memo_operational.md#operationalentity) |
 | `operationalDomain` | attribute | `String` | `1` | — | [`OperationalEntity`](memo_operational.md#operationalentity) |
 | `responsibility` | attribute | `String` | `1` | — | [`OperationalEntity`](memo_operational.md#operationalentity) |
 
 ### Inherited MEMO features
 
-??? info "Show 9 inherited features"
+??? info "Show 5 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -116,7 +110,7 @@ part def OperationalCapability specializes MemoPart
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+| Specializes | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -130,19 +124,15 @@ part def OperationalCapability specializes MemoPart
 
 ### Inherited MEMO features
 
-??? info "Show 9 inherited features"
+??? info "Show 5 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -189,28 +179,6 @@ connection def RequiresCapability :> MemoRelationship
 
 
 
-## RequiresCapabilityMetadata
-
-Requires capability metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <requiresCapability> RequiresCapabilityMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
 ## EnablesUseCase
 
 An operational capability enables a use case (the ability the actor draws on to carry it out). Capability is tied to the use case, not to individual activities.
@@ -254,28 +222,6 @@ connection def EnablesUseCase :> MemoRelationship
 
 
 
-## EnablesUseCaseMetadata
-
-Enables use case metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <enablesUseCase> EnablesUseCaseMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
 ## RealizesCapability
 
 `#RealizesCapability dependency from <system\|component> to <capability>;` The system or component provides/implements this operational capability.
@@ -310,8 +256,8 @@ Public namespace: `memo::architecture::operational::structure`. Declared package
     | --- | --- |
     | private | `Metaobjects::SemanticMetadata` |
     | private | `ScalarValues::*` |
-    | private | `memo_core_common::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_core_elements::*` |
+    | private | `memo_core_enumerations_operational::*` |
     | private | `memo_core_relationships::*` |
     | private | `memo_architecture_operational_use_cases::*` |
 
@@ -322,8 +268,8 @@ Public namespace: `memo::architecture::operational::structure`. Declared package
         private import Metaobjects::SemanticMetadata;
         private import ScalarValues::*;
 
-        private import memo_core_common::*;
-        private import memo_core_enumerations::*;
+        private import memo_core_elements::*;
+        private import memo_core_enumerations_operational::*;
         private import memo_core_relationships::*;
         private import memo_architecture_operational_use_cases::*;
 
@@ -361,12 +307,6 @@ Public namespace: `memo::architecture::operational::structure`. Declared package
             end requiringIntendedUse : IntendedUse :>> source;
             end requiredCapability : OperationalCapability :>> target;
         }
-        abstract connection requiresCapabilityLinks : RequiresCapability[*];
-        metadata def <requiresCapability> RequiresCapabilityMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = requiresCapabilityLinks meta SysML::Usage;
-        }
 
         // An operational capability enables a use case (the ability the actor draws
         // on to carry it out). Capability is tied to the use case, not to
@@ -375,12 +315,6 @@ Public namespace: `memo::architecture::operational::structure`. Declared package
             @MemoIdentity { :>> label = "Enables use case"; }
             end enablingCapability : OperationalCapability :>> source;
             end enabledUseCase : UseCase :>> target;
-        }
-        abstract connection enablesUseCaseLinks : EnablesUseCase[*];
-        metadata def <enablesUseCase> EnablesUseCaseMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = enablesUseCaseLinks meta SysML::Usage;
         }
 
         // A system or component realizes/implements an operational capability.

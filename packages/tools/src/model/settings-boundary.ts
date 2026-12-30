@@ -72,7 +72,7 @@ const SEMANTIC_FIELDS: Record<string, string> = {
     rules:
         'native `constraint def` declarations, tailored through `RulePolicy`',
     workflows:
-        '`MethodologyWorkflowStep` actions in the methodology',
+        '`ModelingStep` actions in the methodology',
     firstRun:
         'the template `init` scaffolds',
 };

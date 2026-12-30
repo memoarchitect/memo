@@ -1,0 +1,44 @@
+{
+  "name": "@memoarchitect/extension-clinical",
+  "version": "2.0.0",
+  "description": "Clinical procedure vocabulary that extends the MEMO ontology",
+  "homepage": "https://memoarchitect.com/memo/",
+  "keywords": [
+    "sysml-v2",
+    "mbse",
+    "memo",
+    "clinical",
+    "medical-device"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/memoarchitect/memo.git",
+    "directory": "packages/extension-clinical"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "README.md",
+    "LICENSES/MIT.txt",
+    "memo.package.yaml",
+    "src/clinical/"
+  ],
+  "dependencies": {
+    "@memoarchitect/extension-anatomy-base": "workspace:^",
+    "@memoarchitect/operational": "workspace:^"
+  },
+  "peerDependencies": {
+    "@memoarchitect/ontology": "workspace:^"
+  },
+  "peerDependenciesMeta": {
+    "@memoarchitect/ontology": {
+      "optional": true
+    }
+  }
+}

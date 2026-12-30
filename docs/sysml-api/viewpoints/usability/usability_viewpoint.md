@@ -15,17 +15,17 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::usability`. Declared packages: `memo_viewpoints_usability_usability_viewpoint`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/viewpoints/usability/usability_viewpoint.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/human_factors/viewpoints/usability/usability_viewpoint.sysml)
 
 ??? info "Imports"
 
     | Visibility | Target |
     | --- | --- |
     | private | `ScalarValues::*` |
-    | private | `memo_viewpoints_definitions::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_viewpoints_definitions_diagrams::*` |
+    | private | `memo_core_enumerations_core::*` |
     | private | `memo_viewpoints_stakeholders_concerns::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "viewpoints/usability/usability_viewpoint.sysml"
 
@@ -33,11 +33,12 @@ Public namespace: `memo::viewpoints::usability`. Declared packages: `memo_viewpo
     package memo_viewpoints_usability_usability_viewpoint {
         private import ScalarValues::*;
 
-        private import memo_viewpoints_definitions::*;
-        private import memo_core_enumerations::*;
+        private import memo_viewpoints_definitions_diagrams::*;
+        private import memo_core_enumerations_core::*;
         private import memo_viewpoints_stakeholders_concerns::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
+
         viewpoint usabilityViewpoint : MemoViewpoint {
             @MemoIdentity { :>> providedId = "VP-USE"; :>> label = "Human factors views"; }
             doc /* Default viewpoint derived from the context and requirements layers for IEC 62366-1 usability engineering — actors, use contexts, identified use errors, and requirements tagged with the usability concern. Reuses existing context-layer elements (Actor, UseContext, UseError) rather than a separate usability layer. */

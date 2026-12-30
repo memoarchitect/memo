@@ -1,0 +1,47 @@
+// ISO/IEC/IEEE 42010 architecture-description core: ArchitectureDescription,
+// ArchitectureModelKind, and CorrespondenceRule below. Stakeholders and concerns — 42010's
+// other cornerstones — are native SysML v2 constructs (stakeholder memberships
+// and `concern def`), used directly rather than reinvented as MEMO types. A
+// View (memo_viewpoints_definitions_diagrams::MemoView) conforms to a Viewpoint within
+// an ArchitectureDescription.
+package memo_architecture_description {
+    private import Metaobjects::SemanticMetadata;
+    private import ScalarValues::*;
+
+    private import memo_core_elements::*;
+    private import memo_core_relationships::*;
+
+    part def ArchitectureDescription specializes MemoPart {
+        @MemoIdentity { :>> label = "Architecture description"; }
+        attribute systemOfInterest : String;
+        attribute version : String;
+    }
+
+    part def ArchitectureModelKind specializes MemoPart {
+        @MemoIdentity { :>> label = "Architecture model kind"; }
+        attribute conventions : String;
+        attribute notationReference : String;
+    }
+
+    // 42010 correspondence: a rule that must hold between architecture
+    // description elements (e.g. consistency between two views).
+    part def CorrespondenceRule specializes MemoPart {
+        @MemoIdentity { :>> label = "Correspondence rule"; }
+        attribute ruleExpression : String;
+    }
+
+    // Governs unifies GovernsCorrespondence / GovernsUse, keyed by governKind.
+    enum def GovernKind {
+        enum correspondence;
+        enum 'use';
+    }
+    // The governor spans metaclasses — a CorrespondenceRule is a part, an
+    // IntendedUse a requirement — so that end stays untyped, as DerivesFrom's
+    // driver does. What is governed is always a structural element.
+    connection def Governs :> MemoRelationship {
+        @MemoIdentity { :>> label = "Governs"; }
+        attribute governKind : GovernKind;
+        end governor :>> source;
+        end governedElement : MemoPart :>> target;
+    }
+}

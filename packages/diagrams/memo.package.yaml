@@ -1,0 +1,13 @@
+# Application/distribution descriptor for this MEMO package.
+#
+# Identity and location only. A project selects what it uses with SysML imports.
+name: '@memoarchitect/diagrams'
+version: 2.0.0
+description: "Diagram types of the MEMO ontology: viewpoints, view definitions, layout, matrices and the appearance of elements in a diagram"
+license: MIT
+tags:
+- mbse
+- memo
+- diagrams
+- medical-device
+sysmlDir: ../../src/foundation/diagrams

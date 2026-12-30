@@ -4,7 +4,7 @@
 package memo_architecture_implementation_hardware_fluidic {
     private import memo_core_stdlib_quantities::*;
     private import ScalarValues::*;
-    private import memo_core_common::MemoIdentity;
+    private import memo_core_elements::MemoIdentity;
     private import memo_architecture_implementation_hardware_common::*;
 
     part def FluidicComponent specializes PhysicalComponent {

@@ -1,0 +1,38 @@
+{
+  "name": "@memoarchitect/implementation",
+  "version": "2.0.0",
+  "description": "Implementation layer of the MEMO ontology: software, SOUP, hardware and user interface",
+  "homepage": "https://memoarchitect.com/memo/",
+  "keywords": [
+    "sysml-v2",
+    "mbse",
+    "memo",
+    "implementation",
+    "medical-device"
+  ],
+  "license": "MIT AND CC-BY-ND-4.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/memoarchitect/memo.git",
+    "directory": "packages/implementation"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "README.md",
+    "LICENSES/CC-BY-ND-4.0.txt",
+    "LICENSES/MIT.txt",
+    "memo.package.yaml",
+    "src/architecture/implementation/",
+    "templates/",
+    "externals/sysmlv2-aadl/"
+  ],
+  "dependencies": {
+    "@memoarchitect/logical": "workspace:^"
+  }
+}

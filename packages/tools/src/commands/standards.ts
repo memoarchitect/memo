@@ -196,8 +196,8 @@ function printReport(report: StandardsReport, ctx: PrintContext): void {
 
     if (report.libraryMissing) {
         console.error(chalk.red(
-            'No standards library found. The clause packs ship with @memoarchitect/ontology '
-            + 'under src/artifacts/standards/ — install the ontology package, or run this from '
+            'No standards library found. The clause packs ship with @memoarchitect/standards, '
+            + 'which the ontology brings in — install the ontology package, or run this from '
             + 'an ontology checkout.\n'));
         process.exitCode = 1;
         return;

@@ -47,8 +47,8 @@ package memo_architecture_operational_activities {
     private import Metaobjects::SemanticMetadata;
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
-    private import memo_core_enumerations::*;
+    private import memo_core_elements::*;
+    private import memo_core_enumerations_core::*;
     private import memo_core_relationships::*;
     private import memo_architecture_operational_context_actors::*;
     private import memo_architecture_operational_context_use_context::*;
@@ -73,8 +73,8 @@ package memo_architecture_operational_activities {
     // to-be) without changing type. This one type merges the former
     // OperationalActivity, UserTask, SystemAction and TaskStep: a "user task"
     // is simply an OperativeAction a User performs; finer steps are nested
-    // OperativeActions. Human-factors fields (potentialHarm, severityIfFailed,
-    // perceptualCue …) are optional, meaningful when a User is the performer.
+    // OperativeActions. A step whose failure could cause serious harm is also a
+    // `CriticalTask` (memo_assurance_human_factors), which holds that harm.
     //
     // A step is at the level of the scenario it is in, and says so by its type: a `ClinicalStep` is a step
     // of a `ClinicalScenario`, an `OperativeAction` a step of an `OperativeScenario` (CR-ONT-139).
@@ -96,16 +96,9 @@ package memo_architecture_operational_activities {
         ref instruments : MemoResource[0..*];
         ref targets : MemoPart[0..*];
         attribute frequencyOfUse : String;
-        attribute potentialHarm : String[0..1];
-        attribute severityIfFailed : SeverityKind[0..1];
         attribute automated : Boolean;
         attribute perceptualCue : String;
         attribute feedbackExpected : String;
-    }
-    // A step of the procedure: high level, and the same whatever system is used. It opens into an
-    // `OperationalWorkflow` only where a system takes part in it. A step without one is complete.
-    action def ClinicalStep specializes ScenarioStep {
-        @MemoIdentity { :>> label = "Clinical step"; }
     }
     // A step of the work done with a system. A user, the system, or both perform it.
     action def OperativeAction specializes ScenarioStep {
@@ -144,22 +137,10 @@ package memo_architecture_operational_activities {
         end actingStep : ScenarioStep :>> source;
         end actedOnPart : MemoPart :>> target;
     }
-    abstract connection actsOnLinks : ActsOn[*];
-    metadata def <actsOn> ActsOnMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = actsOnLinks meta SysML::Usage;
-    }
 
     connection def AssessesDifficulty :> MemoRelationship {
         @MemoIdentity { :>> label = "Assesses difficulty"; }
         end assessment : TaskDifficultyAssessment :>> source;
         end task : ScenarioStep :>> target;
-    }
-    abstract connection assessesDifficultyLinks : AssessesDifficulty[*];
-    metadata def <assessesDifficulty> AssessesDifficultyMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = assessesDifficultyLinks meta SysML::Usage;
     }
 }

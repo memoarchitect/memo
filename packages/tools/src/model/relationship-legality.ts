@@ -438,7 +438,9 @@ export function findRelationshipDefinition(
     registries: OntologyRegistriesDTO,
 ): RelationshipDefinitionDTO | undefined {
     if (!type) return undefined;
-    return registries.relationships.find(r => r.name === type || r.sysmlName === type);
+    // An `interface` that names no definition is any interface.
+    const name = type === 'interface' ? 'MemoInterface' : type;
+    return registries.relationships.find(r => r.name === name || r.sysmlName === name);
 }
 
 // ─── kindConformsTo ─────────────────────────────────────────────────────────

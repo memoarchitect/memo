@@ -15,15 +15,13 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo_extension_anatomy`. Declared packages: `memo_extension_anatomy`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/extensions/anatomy/src/anatomy_extension.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/anatomy/all/anatomy_extension.sysml)
 
 ??? info "Imports"
 
     | Visibility | Target |
     | --- | --- |
     | public | `memo_extension_anatomy_vocabulary::*` |
-    | public | `memo_extension_anatomy_selector::*` |
-    | public | `memo_extension_anatomy_presets::*` |
 
 ??? code "extensions/anatomy/src/anatomy_extension.sysml"
 
@@ -34,11 +32,9 @@ Public namespace: `memo_extension_anatomy`. Declared packages: `memo_extension_a
     // model that needs the vocabulary only does not take in all of anatomy.
     package memo_extension_anatomy {
         // The name the extension is shown by, in the sidebar and wherever Architect lists extensions.
-        @memo_core_common::MemoIdentity { :>> label = "Anatomy"; }
+        @memo_core_elements::MemoIdentity { :>> label = "Anatomy"; }
 
         public import memo_extension_anatomy_vocabulary::*;
-        public import memo_extension_anatomy_selector::*;
-        public import memo_extension_anatomy_presets::*;
     }
 
     ```

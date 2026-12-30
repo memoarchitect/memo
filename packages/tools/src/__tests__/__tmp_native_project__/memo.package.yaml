@@ -1,3 +1,0 @@
-name: demo
-entrypoint: src/project.sysml
-include: [src]

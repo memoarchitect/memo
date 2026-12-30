@@ -28,7 +28,7 @@ it is done, and which workflow says how.
 ## A critical task inside the operation
 
 The sleeve-creation activity contains the safety-relevant task, `taskCreateStapleLine`.
-That task is a `ClinicalStep` with high `criticality`, which makes it a critical task. It states its purpose, possible harm and the harm's severity.
+That task is a `ClinicalStep` and a `CriticalTask`, with high `criticality`. It states its purpose, possible harm and the harm's severity.
 Native `first … then` successions order its four steps: confirm anatomy, create the staple line, inspect for bleeding and assess integrity.
 
 ```sysml

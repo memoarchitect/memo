@@ -54,6 +54,8 @@ SKIPPED_DIRECTORIES = {".venv", "site-packages", "node_modules", ".git", "output
 def sysml_files(root: Path) -> list[Path]:
     # Pruned while walking: an analysis environment under the project can hold
     # thousands of files, none of them the project's.
+    if root.is_file():
+        return [root] if root.suffix == ".sysml" else []
     found = []
     for directory, subdirectories, files in os.walk(root):
         subdirectories[:] = [d for d in subdirectories if d not in SKIPPED_DIRECTORIES]

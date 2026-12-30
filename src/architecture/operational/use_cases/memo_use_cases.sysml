@@ -18,12 +18,10 @@ package memo_architecture_operational_use_cases {
     private import Metaobjects::SemanticMetadata;
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
-    private import memo_core_enumerations::*;
+    private import memo_core_elements::*;
     private import memo_core_relationships::*;
     private import memo_architecture_operational_context_actors::*;
     private import memo_architecture_operational_context_use_context::*;
-    private import memo_assurance_requirements_needs::*;
 
     enum def UseCaseKind {
         enum care;
@@ -62,29 +60,8 @@ package memo_architecture_operational_use_cases {
         // inherited from `UseCases::UseCase`. Which actor initiates is carried
         // by the actor's name, as the note below says.
     }
-
-    // The two levels are types, declared and not derived. A clinical use case has an
-    // `OperationalEntity` (the care team, the setting) as its subject, names no product; an operational use case has a `System` or `SystemOfSystems`, one variant of a platform.
-    // CR-ONT-093 keeps the declared type and the subject in agreement. `UseCase` is abstract: a
-    // project states which level each use case is at.
-    use case def ClinicalUseCase :> UseCase {
-        @MemoIdentity { :>> label = "Clinical use case"; }
-    }
     use case def OperationalUseCase :> UseCase {
         @MemoIdentity { :>> label = "Operational use case"; }
-    }
-
-    connection def Motivates :> MemoRelationship {
-        @MemoIdentity { :>> label = "Motivates"; }
-        attribute :>> isTrace = true;
-        end motivatingNeed : Need :>> source;
-        end motivatedUseCase : UseCase :>> target;
-    }
-    abstract connection motivatesLinks : Motivates[*];
-    metadata def <motivates> MotivatesMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = motivatesLinks meta SysML::Usage;
     }
     // Who initiates or takes part in a use case is native `actor`: write `actor
     // <role> = <existingElement>;` inside the use case. Native `actor` does not

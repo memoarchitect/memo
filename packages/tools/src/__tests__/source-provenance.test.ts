@@ -156,7 +156,7 @@ describe('KindRegistry qualified identity', () => {
         const registry = new KindRegistry();
         registry.register({
             name: 'WorkflowStep', label: 'WorkflowStep', layer: 'methodology', sysmlConstruct: 'action def',
-            qualifiedName: 'memo_methodology_workflow::WorkflowStep',
+            qualifiedName: 'memo_modeling_steps::WorkflowStep',
             sourceFile: 'methodologies/default/src/workflow/memo_workflow.sysml',
         });
         registry.register({
@@ -168,7 +168,7 @@ describe('KindRegistry qualified identity', () => {
         expect(collisions).toHaveLength(1);
         expect(collisions[0].shortName).toBe('WorkflowStep');
         expect(collisions[0].qualifiedNames).toEqual([
-            'memo_methodology_workflow::WorkflowStep',
+            'memo_modeling_steps::WorkflowStep',
             'memo_architecture_operational_workflows::WorkflowStep',
         ]);
         expect(collisions[0].sourceFiles).toHaveLength(2);

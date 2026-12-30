@@ -1,0 +1,48 @@
+{
+  "name": "@memoarchitect/extension-anatomy",
+  "version": "2.0.0",
+  "description": "Human anatomy as SysML v2 types: every class of the Foundational Model of Anatomy (FMA), from one package per organ system",
+  "homepage": "https://memoarchitect.com/memo/",
+  "keywords": [
+    "sysml-v2",
+    "mbse",
+    "memo",
+    "anatomy",
+    "fma",
+    "medical-device"
+  ],
+  "license": "MIT AND CC-BY-4.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/memoarchitect/memo.git",
+    "directory": "packages/extension-anatomy"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "README.md",
+    "NOTICE.md",
+    "LICENSES/CC-BY-4.0.txt",
+    "memo.package.yaml",
+    "src/anatomy/all/"
+  ],
+  "dependencies": {
+    "@memoarchitect/extension-anatomy-base": "workspace:^",
+    "@memoarchitect/extension-anatomy-body-regions": "workspace:^",
+    "@memoarchitect/extension-anatomy-cardiovascular": "workspace:^",
+    "@memoarchitect/extension-anatomy-digestive": "workspace:^",
+    "@memoarchitect/extension-anatomy-endocrine": "workspace:^",
+    "@memoarchitect/extension-anatomy-general": "workspace:^",
+    "@memoarchitect/extension-anatomy-integumentary": "workspace:^",
+    "@memoarchitect/extension-anatomy-musculoskeletal": "workspace:^",
+    "@memoarchitect/extension-anatomy-nervous": "workspace:^",
+    "@memoarchitect/extension-anatomy-reproductive": "workspace:^",
+    "@memoarchitect/extension-anatomy-respiratory": "workspace:^",
+    "@memoarchitect/extension-anatomy-urinary": "workspace:^"
+  }
+}

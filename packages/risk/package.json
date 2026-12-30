@@ -1,0 +1,39 @@
+{
+  "name": "@memoarchitect/risk",
+  "version": "2.0.0",
+  "description": "Risk management for MEMO models (ISO 14971): hazards, harms, risk controls, FMEA, essential performance and post-market surveillance",
+  "homepage": "https://memoarchitect.com/memo/",
+  "keywords": [
+    "sysml-v2",
+    "mbse",
+    "memo",
+    "risk",
+    "iso-14971",
+    "medical-device"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/memoarchitect/memo.git",
+    "directory": "packages/risk"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "README.md",
+    "LICENSES/MIT.txt",
+    "memo.package.yaml",
+    "src/assurance/risk/",
+    "templates/"
+  ],
+  "dependencies": {
+    "@memoarchitect/diagrams": "workspace:^",
+    "@memoarchitect/documents": "workspace:^",
+    "@memoarchitect/standards": "workspace:^"
+  }
+}

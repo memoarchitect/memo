@@ -77,7 +77,7 @@ npx memo dev
 To use the ontology alone, in any SysML v2 environment, [install it](https://memoarchitect.com/memo/how-to/install/) from npm, from Sysand or from source:
 
 ```bash
-npm install --save-exact @memoarchitect/ontology@1.2.2
+npm install --save-exact @memoarchitect/ontology@2.0.0
 ```
 
 ## Documentation
@@ -89,29 +89,28 @@ npm install --save-exact @memoarchitect/ontology@1.2.2
 | Find an element or a relationship | [Architecture layers](https://memoarchitect.com/memo/ontology/architecture/) · [Assurance disciplines](https://memoarchitect.com/memo/ontology/assurance/) |
 | Study a finished model | [Examples](https://memoarchitect.com/memo/examples/) · [Case studies](https://memoarchitect.com/memo/case-studies/) |
 | Look up a definition | [SysML reference](https://memoarchitect.com/memo/sysml-api/) |
-| Move to a new version | [Release notes](https://memoarchitect.com/memo/release-notes/) · [What stays the same in 1.x](https://memoarchitect.com/memo/reference/stability/) |
+| Move to a new version | [Release notes](https://memoarchitect.com/memo/release-notes/) · [What stays the same in 2.x](https://memoarchitect.com/memo/reference/stability/) |
 | Change MEMO | [Contribute](https://memoarchitect.com/memo/contributing/) |
 
 ## Extensions
 
-An extension adds vocabulary for one domain. A model uses it only if it imports it.
+An extension adds vocabulary for one domain.
 
-- [Clinical procedures](extensions/clinical/README.md): procedures, indications and instruments.
-- [Risk analysis](extensions/risk_analysis/README.md): essential performance, adverse events and clinical study hazards.
-- [Anatomy](extensions/anatomy/README.md): human anatomy, as one package or one per body system.
+- [Clinical procedures](packages/extension-clinical/README.md): procedures, indications and instruments. `import memo::*` brings it in.
+- [Anatomy](packages/extension-anatomy/README.md): human anatomy, as one package or one per body system. A model uses it only if it imports it.
 
-See [Extensions](https://memoarchitect.com/memo/ontology/extensions/) in the documentation.
+See [Extensions](https://memoarchitect.com/memo/ontology/extensions/) in the documentation. The ontology itself is a set of packages too: [use only some of them, or extend one](https://memoarchitect.com/memo/architecture/packages/).
 
 ## What is in this repository
 
 | Folder | Contents |
 | --- | --- |
-| [`src/`](src/) | The ontology: elements, relationships, rules and viewpoints |
-| [`methodologies/default/`](methodologies/default/) | The default methodology, which selects what a project uses |
-| [`extensions/`](extensions/) | The extensions |
+| [`src/`](src/) | All SysML source: `core`, `diagrams`, `documents`, `standards`, `architecture`, `assurance`, `clinical`, `anatomy` and `methodology` |
+| [`packages/`](packages/) | One folder for each published package. It names the folder in `src/` that the package contains, its version and its dependencies |
 | [`examples/`](examples/) | Small models, each showing one concept |
-| [`templates/`](templates/) | The starting point of a new project |
+| [`templates/`](templates/) | The starting point of a new project, and of an extension |
 | [`packages/tools/`](packages/tools/) | MEMO Tools: the `memo` command that compiles and validates a model |
+| [`externals/`](externals/) | The SysML v2 Library for AADL, by others, unchanged |
 | [`docs/`](docs/) | The source of the documentation site ([how to build it](PUBLISHING.md)) |
 
 Related repositories:

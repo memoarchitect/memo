@@ -55,7 +55,6 @@ Implementation · [Read the guide](../../../../../ontology/implementation.md)
 - [`MainsPowerPort`](#mainspowerport)
 - [`DcSupplyPort`](#dcsupplyport)
 - [`PhysicalInterface`](#physicalinterface)
-- [`PhysicalFlow`](#physicalflow)
 - [`PhysicalTransfer`](#physicaltransfer)
 
 
@@ -73,7 +72,7 @@ port def PhysicalPort specializes MemoPort, AADL::Feature
 | --- | --- |
 | Kind | `port def` |
 | Abstract | No |
-| Specializes | [`MemoPort`](../../../../core/common/memo_common.md#memoport), `AADL::Feature` |
+| Specializes | [`MemoPort`](../../../../core/elements/memo_elements.md#memoport), `AADL::Feature` |
 
 
 
@@ -81,8 +80,8 @@ port def PhysicalPort specializes MemoPort, AADL::Feature
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-| `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+| `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+| `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
 | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
 
 ### Inherited MEMO features
@@ -91,7 +90,7 @@ port def PhysicalPort specializes MemoPort, AADL::Feature
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -117,7 +116,7 @@ port def AnalogPort specializes PhysicalPort
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::analogSignal` | [`AnalogPort`](memo_hardware_interfaces.md#analogport) |
+| `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::analogSignal` | [`AnalogPort`](memo_hardware_interfaces.md#analogport) |
 
 ### Inherited MEMO features
 
@@ -125,8 +124,8 @@ port def AnalogPort specializes PhysicalPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
 
 
@@ -156,10 +155,10 @@ port def VoltageSignalPort specializes AnalogPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::analogSignal` | [`AnalogPort`](memo_hardware_interfaces.md#analogport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::analogSignal` | [`AnalogPort`](memo_hardware_interfaces.md#analogport) |
 
 
 
@@ -188,10 +187,10 @@ port def CurrentLoopPort specializes AnalogPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::analogSignal` | [`AnalogPort`](memo_hardware_interfaces.md#analogport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::analogSignal` | [`AnalogPort`](memo_hardware_interfaces.md#analogport) |
 
 
 
@@ -220,10 +219,10 @@ port def AnalogAudioPort specializes AnalogPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::analogSignal` | [`AnalogPort`](memo_hardware_interfaces.md#analogport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::analogSignal` | [`AnalogPort`](memo_hardware_interfaces.md#analogport) |
 
 
 
@@ -252,10 +251,10 @@ port def VgaPort specializes AnalogPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::analogSignal` | [`AnalogPort`](memo_hardware_interfaces.md#analogport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::analogSignal` | [`AnalogPort`](memo_hardware_interfaces.md#analogport) |
 
 
 
@@ -281,7 +280,7 @@ port def DigitalPort specializes PhysicalPort
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
+| `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
 | `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | — | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
 
 ### Inherited MEMO features
@@ -290,8 +289,8 @@ port def DigitalPort specializes PhysicalPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
 
 
@@ -321,10 +320,10 @@ port def SerialPort specializes DigitalPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
     | `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | — | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
 
 
@@ -354,10 +353,10 @@ port def UartPort specializes SerialPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
     | `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | — | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
 
 
@@ -387,10 +386,10 @@ port def Rs232Port specializes SerialPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
     | `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | — | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
 
 
@@ -420,10 +419,10 @@ port def Rs485Port specializes SerialPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
     | `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | — | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
 
 
@@ -453,10 +452,10 @@ port def SpiPort specializes SerialPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
     | `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | — | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
 
 
@@ -486,10 +485,10 @@ port def SpiControllerPort specializes SpiPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
     | `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | — | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
 
 
@@ -519,10 +518,10 @@ port def SpiPeripheralPort specializes SpiPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
     | `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | — | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
 
 
@@ -552,10 +551,10 @@ port def I2cPort specializes SerialPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
     | `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | — | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
 
 
@@ -585,10 +584,10 @@ port def I2cControllerPort specializes I2cPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
     | `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | — | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
 
 
@@ -618,10 +617,10 @@ port def I2cTargetPort specializes I2cPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
     | `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | — | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
 
 
@@ -656,10 +655,10 @@ port def CanPort specializes SerialPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
 
 
 
@@ -693,10 +692,10 @@ port def CanFdPort specializes CanPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
 
 
 
@@ -725,10 +724,10 @@ port def UsbPort specializes DigitalPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
     | `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | — | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
 
 
@@ -763,10 +762,10 @@ port def Usb2Port specializes UsbPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
 
 
 
@@ -795,10 +794,10 @@ port def Usb3Port specializes UsbPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
     | `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | — | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
 
 
@@ -833,10 +832,10 @@ port def Usb3Gen1Port specializes Usb3Port
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
 
 
 
@@ -870,10 +869,10 @@ port def Usb3Gen2Port specializes Usb3Port
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
 
 
 
@@ -907,10 +906,10 @@ port def Usb3Gen2x2Port specializes Usb3Port
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
 
 
 
@@ -939,10 +938,10 @@ port def Usb4Port specializes UsbPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
     | `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | — | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
 
 
@@ -969,7 +968,7 @@ port def EthernetPort specializes DigitalPort
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::network` | [`EthernetPort`](memo_hardware_interfaces.md#ethernetport) |
+| `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::network` | [`EthernetPort`](memo_hardware_interfaces.md#ethernetport) |
 
 ### Inherited MEMO features
 
@@ -977,8 +976,8 @@ port def EthernetPort specializes DigitalPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | — | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
 
@@ -1014,10 +1013,10 @@ port def Ethernet100BaseTxPort specializes EthernetPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::network` | [`EthernetPort`](memo_hardware_interfaces.md#ethernetport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::network` | [`EthernetPort`](memo_hardware_interfaces.md#ethernetport) |
 
 
 
@@ -1051,10 +1050,10 @@ port def Ethernet1000BaseTPort specializes EthernetPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::network` | [`EthernetPort`](memo_hardware_interfaces.md#ethernetport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::network` | [`EthernetPort`](memo_hardware_interfaces.md#ethernetport) |
 
 
 
@@ -1088,10 +1087,10 @@ port def Ethernet10GBaseTPort specializes EthernetPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::network` | [`EthernetPort`](memo_hardware_interfaces.md#ethernetport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::network` | [`EthernetPort`](memo_hardware_interfaces.md#ethernetport) |
 
 
 
@@ -1125,10 +1124,10 @@ port def EtherCatPort specializes EthernetPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::network` | [`EthernetPort`](memo_hardware_interfaces.md#ethernetport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::network` | [`EthernetPort`](memo_hardware_interfaces.md#ethernetport) |
 
 
 
@@ -1157,11 +1156,11 @@ port def ProfinetPort specializes EthernetPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | — | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::network` | [`EthernetPort`](memo_hardware_interfaces.md#ethernetport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::network` | [`EthernetPort`](memo_hardware_interfaces.md#ethernetport) |
 
 
 
@@ -1190,11 +1189,11 @@ port def EtherNetIpPort specializes EthernetPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | — | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::network` | [`EthernetPort`](memo_hardware_interfaces.md#ethernetport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::network` | [`EthernetPort`](memo_hardware_interfaces.md#ethernetport) |
 
 
 
@@ -1223,10 +1222,10 @@ port def VideoPort specializes DigitalPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
     | `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | — | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
 
 
@@ -1256,10 +1255,10 @@ port def HdmiPort specializes VideoPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
     | `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | — | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
 
 
@@ -1289,10 +1288,10 @@ port def DisplayPortPort specializes VideoPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
     | `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | — | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
 
 
@@ -1322,10 +1321,10 @@ port def DviPort specializes VideoPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
     | `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | — | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
 
 
@@ -1355,10 +1354,10 @@ port def MipiDsiPort specializes VideoPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
     | `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | — | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
 
 
@@ -1385,7 +1384,7 @@ port def WirelessPort specializes DigitalPort
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::network` | [`WirelessPort`](memo_hardware_interfaces.md#wirelessport) |
+| `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::network` | [`WirelessPort`](memo_hardware_interfaces.md#wirelessport) |
 
 ### Inherited MEMO features
 
@@ -1393,8 +1392,8 @@ port def WirelessPort specializes DigitalPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | — | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
 
@@ -1425,11 +1424,11 @@ port def WifiPort specializes WirelessPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | — | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::network` | [`WirelessPort`](memo_hardware_interfaces.md#wirelessport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::network` | [`WirelessPort`](memo_hardware_interfaces.md#wirelessport) |
 
 
 
@@ -1458,11 +1457,11 @@ port def BluetoothPort specializes WirelessPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | — | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::network` | [`WirelessPort`](memo_hardware_interfaces.md#wirelessport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::network` | [`WirelessPort`](memo_hardware_interfaces.md#wirelessport) |
 
 
 
@@ -1491,11 +1490,11 @@ port def NfcPort specializes WirelessPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `maximumBitRateBps` | attribute | `BinaryDigitRateValue` | `0..1` | — | [`DigitalPort`](memo_hardware_interfaces.md#digitalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::network` | [`WirelessPort`](memo_hardware_interfaces.md#wirelessport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::network` | [`WirelessPort`](memo_hardware_interfaces.md#wirelessport) |
 
 
 
@@ -1521,7 +1520,7 @@ port def DiscretePort specializes PhysicalPort
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DiscretePort`](memo_hardware_interfaces.md#discreteport) |
+| `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`DiscretePort`](memo_hardware_interfaces.md#discreteport) |
 
 ### Inherited MEMO features
 
@@ -1529,8 +1528,8 @@ port def DiscretePort specializes PhysicalPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
 
 
@@ -1557,7 +1556,7 @@ port def PulsePort specializes PhysicalPort
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`PulsePort`](memo_hardware_interfaces.md#pulseport) |
+| `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::digitalSignal` | [`PulsePort`](memo_hardware_interfaces.md#pulseport) |
 
 ### Inherited MEMO features
 
@@ -1565,8 +1564,8 @@ port def PulsePort specializes PhysicalPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
 
 
@@ -1593,7 +1592,7 @@ port def PowerPort specializes PhysicalPort
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::power` | [`PowerPort`](memo_hardware_interfaces.md#powerport) |
+| `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::power` | [`PowerPort`](memo_hardware_interfaces.md#powerport) |
 
 ### Inherited MEMO features
 
@@ -1601,8 +1600,8 @@ port def PowerPort specializes PhysicalPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
 
 
@@ -1632,10 +1631,10 @@ port def MainsPowerPort specializes PowerPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::power` | [`PowerPort`](memo_hardware_interfaces.md#powerport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::power` | [`PowerPort`](memo_hardware_interfaces.md#powerport) |
 
 
 
@@ -1664,10 +1663,10 @@ port def DcSupplyPort specializes PowerPort
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `portCategory` | attribute | [`PortCategoryKind`](../../../../core/enumerations/memo_enumerations_implementation.md#portcategorykind) | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
     | `connectorType` | attribute | `String` | `1` | — | [`PhysicalPort`](memo_hardware_interfaces.md#physicalport) |
-    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | `InterfaceKind::power` | [`PowerPort`](memo_hardware_interfaces.md#powerport) |
+    | `portKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | `InterfaceKind::power` | [`PowerPort`](memo_hardware_interfaces.md#powerport) |
 
 
 
@@ -1678,14 +1677,14 @@ A contract joining physical ports and specifying their signaling and medium.
 [How to use PhysicalInterface](../../../../../ontology/implementation.md#physicalinterface)
 
 ```sysml
-interface def PhysicalInterface specializes Interface
+interface def PhysicalInterface specializes MemoInterface
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `interface def` |
 | Abstract | No |
-| Specializes | [`Interface`](../../../../core/common/memo_common.md#interface) |
+| Specializes | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
 
 
 
@@ -1693,8 +1692,8 @@ interface def PhysicalInterface specializes Interface
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `signalingKind` | attribute | [`SignalingKind`](../../../../core/enumerations/memo_enumerations.md#signalingkind) | `1` | — | [`PhysicalInterface`](memo_hardware_interfaces.md#physicalinterface) |
-| `mediumKind` | attribute | [`PhysicalMediumKind`](../../../../core/enumerations/memo_enumerations.md#physicalmediumkind) | `1` | — | [`PhysicalInterface`](memo_hardware_interfaces.md#physicalinterface) |
+| `signalingKind` | attribute | [`SignalingKind`](../../../../core/enumerations/memo_enumerations_implementation.md#signalingkind) | `1` | — | [`PhysicalInterface`](memo_hardware_interfaces.md#physicalinterface) |
+| `mediumKind` | attribute | [`PhysicalMediumKind`](../../../../core/enumerations/memo_enumerations_implementation.md#physicalmediumkind) | `1` | — | [`PhysicalInterface`](memo_hardware_interfaces.md#physicalinterface) |
 | `electricalStandard` | attribute | `String` | `1` | — | [`PhysicalInterface`](memo_hardware_interfaces.md#physicalinterface) |
 | `nominalVoltageV` | attribute | `ElectricPotentialDifferenceValue` | `0..1` | — | [`PhysicalInterface`](memo_hardware_interfaces.md#physicalinterface) |
 | `nominalCurrentA` | attribute | `ElectricCurrentValue` | `0..1` | — | [`PhysicalInterface`](memo_hardware_interfaces.md#physicalinterface) |
@@ -1709,51 +1708,24 @@ interface def PhysicalInterface specializes Interface
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `source` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../../../core/common/memo_common.md#memointerface) |
-    | `target` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../../../core/common/memo_common.md#memointerface) |
-    | `interfaceKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations.md#interfacekind) | `1` | — | [`Interface`](../../../../core/common/memo_common.md#interface) |
-    | `direction` | attribute | [`DirectionKind`](../../../../core/enumerations/memo_enumerations.md#directionkind) | `1` | — | [`Interface`](../../../../core/common/memo_common.md#interface) |
-    | `protocol` | attribute | `String` | `1` | — | [`Interface`](../../../../core/common/memo_common.md#interface) |
-    | `protocolSemantics` | attribute | `String` | `1` | — | [`Interface`](../../../../core/common/memo_common.md#interface) |
-    | `timeoutMs` | attribute | `DurationValue` | `0..1` | — | [`Interface`](../../../../core/common/memo_common.md#interface) |
-    | `retryPolicy` | attribute | `String` | `0..1` | — | [`Interface`](../../../../core/common/memo_common.md#interface) |
-    | `interactionPattern` | attribute | `String` | `1` | — | [`Interface`](../../../../core/common/memo_common.md#interface) |
-    | `timingSummary` | attribute | `String` | `1` | — | [`Interface`](../../../../core/common/memo_common.md#interface) |
-    | `timingConstraint` | attribute | `String` | `1` | — | [`Interface`](../../../../core/common/memo_common.md#interface) |
-    | `bandwidth` | attribute | `String` | `1` | — | [`Interface`](../../../../core/common/memo_common.md#interface) |
-    | `compatibilitySummary` | attribute | `String` | `1` | — | [`Interface`](../../../../core/common/memo_common.md#interface) |
-    | `isolationRequirement` | attribute | `String` | `1` | — | [`Interface`](../../../../core/common/memo_common.md#interface) |
-    | `safetyRelevant` | attribute | `Boolean` | `1` | — | [`Interface`](../../../../core/common/memo_common.md#interface) |
-    | `securityCriticality` | attribute | [`CriticalityKind`](../../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`Interface`](../../../../core/common/memo_common.md#interface) |
-    | `patientContactInterface` | attribute | `Boolean` | `1` | — | [`Interface`](../../../../core/common/memo_common.md#interface) |
-
-
-
-## PhysicalFlow
-
-The abstract physical transfer family.
-
-[How to use PhysicalFlow](../../../../../ontology/implementation.md#physicalflow)
-
-```sysml
-abstract flow def PhysicalFlow
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `flow def` |
-| Abstract | Yes |
-| Specializes | — |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `nominalValue` | attribute | `Quantities::ScalarQuantityValue` | `0..1` | — | [`PhysicalFlow`](memo_hardware_interfaces.md#physicalflow) |
-
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `source` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `target` | end | `inferred by SysML` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `interfaceKind` | attribute | [`InterfaceKind`](../../../../core/enumerations/memo_enumerations_core.md#interfacekind) | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `direction` | attribute | [`DirectionKind`](../../../../core/enumerations/memo_enumerations_core.md#directionkind) | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `protocol` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `protocolSemantics` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `timeoutMs` | attribute | `DurationValue` | `0..1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `retryPolicy` | attribute | `String` | `0..1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `interactionPattern` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `timingSummary` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `timingConstraint` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `bandwidth` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `compatibilitySummary` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `isolationRequirement` | attribute | `String` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `safetyRelevant` | attribute | `Boolean` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `securityCriticality` | attribute | [`CriticalityKind`](../../../../core/enumerations/memo_enumerations_core.md#criticalitykind) | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
+    | `patientContactInterface` | attribute | `Boolean` | `1` | — | [`MemoInterface`](../../../../core/elements/memo_elements.md#memointerface) |
 
 
 
@@ -1764,14 +1736,14 @@ A concrete named flow between physical producing and consuming features.
 [How to use PhysicalTransfer](../../../../../ontology/implementation.md#physicaltransfer)
 
 ```sysml
-flow def PhysicalTransfer specializes PhysicalFlow
+flow def PhysicalTransfer
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `flow def` |
 | Abstract | No |
-| Specializes | [`PhysicalFlow`](memo_hardware_interfaces.md#physicalflow) |
+| Specializes | — |
 
 
 
@@ -1779,16 +1751,10 @@ flow def PhysicalTransfer specializes PhysicalFlow
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
+| `nominalValue` | attribute | `Quantities::ScalarQuantityValue` | `0..1` | — | [`PhysicalTransfer`](memo_hardware_interfaces.md#physicaltransfer) |
 | `source` | end | `inferred by SysML` | `1` | — | [`PhysicalTransfer`](memo_hardware_interfaces.md#physicaltransfer) |
 | `target` | end | `inferred by SysML` | `1` | — | [`PhysicalTransfer`](memo_hardware_interfaces.md#physicaltransfer) |
 
-### Inherited MEMO features
-
-??? info "Show 1 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `nominalValue` | attribute | `Quantities::ScalarQuantityValue` | `0..1` | — | [`PhysicalFlow`](memo_hardware_interfaces.md#physicalflow) |
 
 
 
@@ -1802,10 +1768,12 @@ Public namespace: `memo::architecture::implementation::hardware::interfaces`. De
 
     | Visibility | Target |
     | --- | --- |
+    | private | `AADL` |
     | private | `memo_core_stdlib_quantities::*` |
     | private | `ScalarValues::*` |
-    | private | `memo_core_common::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_core_elements::*` |
+    | private | `memo_core_enumerations_core::*` |
+    | private | `memo_core_enumerations_implementation::*` |
 
 ??? code "architecture/implementation/hardware/interfaces/memo_hardware_interfaces.sysml"
 
@@ -1816,11 +1784,13 @@ Public namespace: `memo::architecture::implementation::hardware::interfaces`. De
     // them; connector pinouts and physical harness bindings remain a Realization
     // concern.
     package memo_architecture_implementation_hardware_interfaces {
+        private import AADL;
         private import memo_core_stdlib_quantities::*;
         private import ScalarValues::*;
 
-        private import memo_core_common::*;
-        private import memo_core_enumerations::*;
+        private import memo_core_elements::*;
+        private import memo_core_enumerations_core::*;
+        private import memo_core_enumerations_implementation::*;
 
         // A physical boundary feature: the connector the outside world plugs into.
         //
@@ -1835,7 +1805,7 @@ Public namespace: `memo::architecture::implementation::hardware::interfaces`. De
         //
         // `portKind` is declared here AND on SoftwarePort rather than on a shared
         // base. `MemoPort` is the identification core and nothing else — the block
-        // comment in memo_core_common makes that a stated invariant across all
+        // comment in memo_core_elements makes that a stated invariant across all
         // bases — and pushing `portKind` down onto LogicalPort would give it a
         // second classifier beside `contentKind`. An intermediate `abstract port def`
         // holding one attribute is a class standing in for an attribute. One
@@ -2125,9 +2095,9 @@ Public namespace: `memo::architecture::implementation::hardware::interfaces`. De
         // ─── Connecting hardware ─────────────────────────────────────────────
         //
         // Hardware is parts with ports. A port on one part is joined to a port on
-        // another by a PhysicalInterface, and what crosses it is a PhysicalFlow.
+        // another by a PhysicalInterface, and what crosses it is a PhysicalTransfer.
         // They are the hardware-layer counterparts of LogicalInterface and
-        // LogicalExchange, and of SoftwareInterface: the same shape, but each
+        // LogicalTransfer, and of SoftwareInterface: the same shape, but each
         // states only what its layer can, so a hardware interface is never
         // described in terms of a software API or a logical content kind.
         //
@@ -2150,13 +2120,13 @@ Public namespace: `memo::architecture::implementation::hardware::interfaces`. De
         //         attribute :>> signalingKind = SignalingKind::pulse;
         //         attribute :>> nominalVoltageV = 3.3 [V];
         //     }
-        //     flow flMotorDrive : PhysicalFlow
+        //     flow flMotorDrive : PhysicalTransfer
         //         from pump.pMotorDrive.drive to driver.pMotorIn.drive {
         //         attribute :>> quantity = "step pulses";
         //     }
         //     allocation cbMotorDrive : ConnectionBinding
         //         allocate cnMotorDrive to motorHarness;
-        interface def PhysicalInterface specializes Interface {
+        interface def PhysicalInterface specializes MemoInterface {
             @MemoIdentity { :>> label = "Physical interface"; }
             // analog, digital, discrete, pulse or power transfer. Fill in the
             // descriptors that kind needs: a bit rate and protocol for digital,
@@ -2175,14 +2145,9 @@ Public namespace: `memo::architecture::implementation::hardware::interfaces`. De
 
         // What crosses a physical interface, as a quantity: a voltage, a
         // current, a pressure, a force, a flow of fluid.
-        abstract flow def PhysicalFlow {
-            @MemoIdentity { :>> label = "Physical flow"; }
-            attribute nominalValue : Quantities::ScalarQuantityValue[0..1];
-        }
-
-        // The concrete flow a model types its physical flows by; a concrete `flow def` declares its two ends.
-        flow def PhysicalTransfer specializes PhysicalFlow {
+        flow def PhysicalTransfer {
             @MemoIdentity { :>> label = "Physical transfer"; }
+            attribute nominalValue : Quantities::ScalarQuantityValue[0..1];
             end source;
             end target;
         }

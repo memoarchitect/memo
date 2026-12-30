@@ -7,13 +7,14 @@ package memo_assurance_requirements_needs {
 
     private import Metaobjects::SemanticMetadata;
 
-    private import memo_core_common::*;
-    private import memo_core_enumerations::*;
+    private import memo_core_elements::*;
     private import memo_core_relationships::*;
     // A need is held by someone and arises in a context, and both are modelled
     // elements. Assurance may depend on architecture; the reverse may not.
     private import memo_architecture_operational_context_actors::*;
     private import memo_architecture_operational_context_use_context::*;
+    private import memo_architecture_operational_use_cases::*;
+    private import memo_architecture_operational_use_cases::UseCase;
 
     // The kind of need. Was a subclass branch (StakeholderNeed / UserNeed /
     // ClinicalUserNeed / PatientUserNeed / BusinessNeed / ServiceNeed /
@@ -69,12 +70,6 @@ package memo_assurance_requirements_needs {
         end arisingNeed : Need :>> source;
         end work : MemoElement :>> target;
     }
-    abstract connection arisesInLinks : ArisesIn[*];
-    metadata def <arisesIn> ArisesInMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = arisesInLinks meta SysML::Usage;
-    }
 
     // Whose need this is. The holder is a modelled participant — a User, with
     // the profile IEC 62366-1 asks for, or another operational participant —
@@ -85,10 +80,11 @@ package memo_assurance_requirements_needs {
         end need : MemoNeed :>> source;
         end holder : OperationalParticipant :>> target;
     }
-    abstract connection heldByLinks : HeldBy[*];
-    metadata def <heldBy> HeldByMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = heldByLinks meta SysML::Usage;
+
+    connection def Motivates :> MemoRelationship {
+        @MemoIdentity { :>> label = "Motivates"; }
+        attribute :>> isTrace = true;
+        end motivatingNeed : MemoNeed :>> source;
+        end motivatedUseCase : UseCase :>> target;
     }
 }

@@ -15,29 +15,41 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo_extension_clinical`. Declared packages: `memo_extension_clinical`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/extensions/clinical/src/clinical_extension.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/clinical/clinical_extension.sysml)
 
 ??? info "Imports"
 
     | Visibility | Target |
     | --- | --- |
+    | public | `memo_extension_clinical_levels::*` |
     | public | `memo_extension_clinical_procedures::*` |
     | public | `memo_extension_clinical_instruments::*` |
-    | public | `memo_extension_anatomy::*` |
+    | public | `memo_extension_anatomy_vocabulary::*` |
+    | public | `memo_core_relationships_workspace_membership_clinical::*` |
+    | public | `memo_rules_ontology_clinical::*` |
+    | public | `memo_viewpoints_catalog_clinical::*` |
+    | public | `memo_viewpoints_clinical_workflow_clinical_workflow_viewpoint::*` |
+    | public | `memo_viewpoints_rendering_clinical::*` |
 
 ??? code "extensions/clinical/src/clinical_extension.sysml"
 
     ```sysml
     // The clinical extension's public facade: it publicly imports every package
-    // the extension ships, so importing it brings in the whole extension. It also brings in the anatomy
-    // extension, which clinical work refers to (a step's `targets`) and does not contain.
+    // the extension ships, so importing it brings in the whole extension. It also brings in the root of anatomy,
+    // which clinical work refers to (a step's `targets`), and none of the body systems.
     package memo_extension_clinical {
-        // The name the extension is shown by, in the sidebar and wherever Architect lists extensions.
-        @memo_core_common::MemoIdentity { :>> label = "Clinical"; }
 
+        public import memo_extension_clinical_levels::*;
         public import memo_extension_clinical_procedures::*;
         public import memo_extension_clinical_instruments::*;
-        public import memo_extension_anatomy::*;
+        public import memo_extension_anatomy_vocabulary::*;
+        public import memo_core_relationships_workspace_membership_clinical::*;
+        public import memo_rules_ontology_clinical::*;
+        public import memo_viewpoints_catalog_clinical::*;
+        public import memo_viewpoints_clinical_workflow_clinical_workflow_viewpoint::*;
+        public import memo_viewpoints_rendering_clinical::*;
+        // The name the extension is shown by, in the sidebar and wherever Architect lists extensions.
+        @memo_core_elements::MemoIdentity { :>> label = "Clinical"; }
     }
 
     ```

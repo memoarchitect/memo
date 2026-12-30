@@ -155,7 +155,7 @@ and ontology modules that a project will use.
 | Inclusion | What the methodology's package imports | Example |
 |---|---|---|
 | **Architecture layer** | the layer's package, which publicly imports every package in the layer | `public import memo_architecture_operational::*;` |
-| **MEMO module** | a specific public ontology package | `public import memo_assurance_safety_risk::*;` |
+| **MEMO module** | a specific public ontology package | `public import memo_assurance_risk::*;` |
 | **Extension** | the extension's facade, which publicly imports all of its packages | `public import memo_extension_clinical::*;` |
 | **External module** | any package made available to the project alongside MEMO | `public import facility_extension::*;` |
 

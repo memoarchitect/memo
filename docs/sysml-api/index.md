@@ -11,7 +11,7 @@ Use this reference when you know which MEMO definition you need and want to chec
 | A named connection, allocation, interface or flow | [Relationships by layer and discipline](relationships.md) |
 | The allowed values of a typed attribute | [Enumerations](enumerations.md) |
 | A declared constraint type | [Constraints](constraints.md) |
-| SysML annotations and relationship keywords | [Semantic metadata](metadata.md) |
+| Annotations | [Semantic metadata](metadata.md) |
 | The types that specialize a parent | [Type hierarchy](hierarchy.md) |
 | Definitions added by an optional extension | [Extension guides](../ontology/extensions/index.md) or the Extensions section of each index |
 
@@ -45,6 +45,6 @@ Assigned values retain their source expressions and units. Qualified SysML and K
 
 ## Check the source
 
-The reference is generated from the base ontology in `src/` (including opt-in middleware packages in `src/middleware/`) and the domain extensions in `extensions/*/src/`. A linked page can contain several definitions because they share one source file. Each definition has its own heading and direct link.
+The reference is generated from the SysML source in `src/`: the ontology, with its opt-in middleware packages, and the extensions. A linked page can contain several definitions because they share one source file. Each definition has its own heading and direct link.
 
 Package names, imports and the full source are below the definition tables. Use [Source layout](../reference/index.md) when you need to locate a file or understand the public namespaces.

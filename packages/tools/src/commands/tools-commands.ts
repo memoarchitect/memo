@@ -3,7 +3,7 @@
 //   memo compile          — is this valid SysML (stage 1)
 //   memo toolchain check  — the validator over files that are not a model
 //   memo ship-library     — a package's compiled library, for the package to carry
-//   memo migrate-packages — move a project made with MEMO 1.1 to the separate packages
+//   memo migrate-packages — change a project made with an older MEMO to fit the installed version (also `memo migrate`)
 //   memo prune            — the cached pinned worktrees and assemblies
 //
 // `memo validate` is registered on its own (validate-command.ts), because a
@@ -71,7 +71,8 @@ export function registerToolsCommands(program: Command): void {
 
     program
         .command('migrate-packages')
-        .description('Move a project made with MEMO 1.1 or earlier to separate packages: add the imports and dependencies it needs')
+        .alias('migrate')
+        .description('Change a project made with an older MEMO to fit the installed version: runs the script of every version that needs one')
         .argument('[dir]', 'Model directory', '.')
         .option('--dry-run', 'Print the changes and make none')
         .action((dir: string, opts: { dryRun?: boolean }) => migratePackagesCommand(dir, opts));

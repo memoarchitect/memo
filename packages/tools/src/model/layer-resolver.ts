@@ -5,13 +5,18 @@
 // The "relationships" directory maps to "crosscutting".
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { subjectPath } from './subject-path.js';
+
+/** A whole path with what is below its last `src/` by subject. */
+const bySubject = (path: string): string => path.replace(/^((?:.*\/)?src\/)(.+)$/, (_all, head: string, rest: string) => head + subjectPath(rest));
+
 /**
- * Whether a file is a methodology package's own source: `methodologies/<name>/src/` in the MEMO repository,
+ * Whether a file is a methodology package's own source: `src/methodology/` in the MEMO repository,
  * `@memoarchitect/methodology-default/src/` from npm, `memoarchitect-memo-methodology-default_1.2.0/src/` from
  * Sysand. Its folders are groups of the one methodology layer, not layers beside the ontology's.
  */
 export function isMethodologySource(filePath: string): boolean {
-    return /(?:^|\/)(?:methodologies\/[^/]+|[^/]*methodology[^/]*)\/src\//.test(filePath.replace(/\\/g, '/'));
+    return /(?:^|\/)(?:methodologies\/[^/]+|[^/]*methodology[^/]*)\/src\/|(?:^|\/)src\/methodology\//.test(filePath.replace(/\\/g, '/'));
 }
 
 /**
@@ -29,7 +34,7 @@ export function isMethodologySource(filePath: string): boolean {
  */
 export function resolveLayerFromPath(filePath: string): string {
     // Normalize to forward slashes
-    const normalized = filePath.replace(/\\/g, '/');
+    const normalized = bySubject(filePath.replace(/\\/g, '/'));
 
     if (isMethodologySource(normalized)) return 'methodology';
 
@@ -68,6 +73,8 @@ export function resolveLayerFromPath(filePath: string): string {
     const assuranceMatch = anchored.match(/\/src\/assurance\/([^/]+)\//);
     if (assuranceMatch && !assuranceMatch[1].endsWith('.sysml')) {
         const assuranceLayers: Record<string, string> = {
+            // The folder and the package are named `risk`; the layer keeps the id that templates and preferences use.
+            risk: 'safety_risk',
             safety: 'risk',
             safety_analysis: 'risk',
             verification: 'verification',
@@ -90,13 +97,13 @@ export function resolveLayerFromPath(filePath: string): string {
  * Resolve the namespace path represented by an ontology source file.
  *
  * MEMO keeps namespace and folder paths aligned, so
- * `src/assurance/safety_risk/analysis/fmea.sysml` becomes
- * `["assurance", "safety_risk", "analysis"]`. Older ontology packages that
+ * `src/assurance/risk/analysis/fmea.sysml` becomes
+ * `["assurance", "risk", "analysis"]`. Older ontology packages that
  * use `sysml/` receive the same treatment. The registry ships this path to
  * clients so they never need a second hardcoded kind taxonomy.
  */
 export function resolveNamespaceFromPath(filePath: string): string[] {
-    const normalized = filePath.replace(/\\/g, '/');
+    const normalized = bySubject(filePath.replace(/\\/g, '/'));
     const roots = ['/src/', '/sysml/'];
     let remainder: string | undefined;
 
@@ -117,7 +124,7 @@ export function resolveNamespaceFromPath(filePath: string): string[] {
     const segments = remainder.split('/').filter(Boolean);
     if (segments.length === 0) return [];
     if (segments[segments.length - 1].endsWith('.sysml')) segments.pop();
-    return isMethodologySource(normalized) ? ['methodology', ...segments] : segments;
+    return isMethodologySource(normalized) && segments[0] !== 'methodology' ? ['methodology', ...segments] : segments;
 }
 
 /**

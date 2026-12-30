@@ -1,6 +1,6 @@
 # Rules
 
-**Source:** `src/rules/`  
+**Source:** `rules/` in each package that has rules  
 **Namespace:** `memo::rules`
 
 [Source layout](../index.md#source-layout)

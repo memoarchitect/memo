@@ -2,7 +2,7 @@
 
     python3 -I scripts/build_fma_index.py <fma.owl>
 
-It adds the classes of extensions/anatomy/data/additions.json: structures FMA has no class
+It adds the classes of scripts/anatomy/data/additions.json: structures FMA has no class
 for, each with an id of MEMO's own.
 
 fma.owl comes from the University of Washington's mirror of the release, not GitHub's
@@ -11,14 +11,14 @@ http://sig.biostr.washington.edu/share/downloads/fma/release/5.1.0/.
 
 FMA 5.1.0 (University of Washington Structural Informatics Group, CC BY 4.0) is a
 frozen release, so this runs once per FMA version or change of the additions, not per build. Then run
-`node extensions/anatomy/scripts/assign-systems.mjs`, which adds to the index the body system, and so
+`node scripts/anatomy/assign-systems.mjs`, which adds to the index the body system, and so
 the package, each class is in. This writes:
 
-    extensions/anatomy/data/fma-index.json.gz
+    scripts/anatomy/data/fma-index.json.gz
         every class under Anatomical entity: its SysML name, parent, home file,
         definition and its own relations, and each relation's feature and naming.
         generate-fma.mjs reads only this; it knows nothing of OWL.
-    extensions/anatomy_general/src/vocabulary/memo_extension_anatomy_vocabulary.sysml
+    src/anatomy/base/vocabulary/memo_extension_anatomy_vocabulary.sysml
         `AnatomyEntity`, with one abstract feature per FMA relation, subsetting
         as FMA's relation hierarchy does.
 
@@ -75,9 +75,9 @@ transition true until use variant variation verification verify via view viewpoi
 """.split())
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-ADDITIONS = ROOT_DIR / "extensions/anatomy/data/additions.json"
-OUT_INDEX = ROOT_DIR / "extensions/anatomy/data/fma-index.json.gz"
-OUT_VOCAB = ROOT_DIR / "extensions/anatomy_general/src/vocabulary/memo_extension_anatomy_vocabulary.sysml"
+ADDITIONS = ROOT_DIR / "scripts/anatomy/data/additions.json"
+OUT_INDEX = ROOT_DIR / "scripts/anatomy/data/fma-index.json.gz"
+OUT_VOCAB = ROOT_DIR / "src/anatomy/base/vocabulary/memo_extension_anatomy_vocabulary.sysml"
 
 
 def local(iri):
@@ -283,7 +283,7 @@ def main(owl_path):
     keep = set(kept)
 
     # FMA states a relation at one end, and the conversion keeps that end. Where the two classes are in different anatomy
-    # packages the other end states it, so these four have their opposite as well (OPPOSITE in extensions/anatomy/scripts/fma.mjs).
+    # packages the other end states it, so these four have their opposite as well (OPPOSITE in scripts/anatomy/fma.mjs).
     relations = {p: {
         "feature": feature_of[p],
         "composite": p in composite,
@@ -330,7 +330,7 @@ def main(owl_path):
         "// The features subset each other as FMA's relations do (`regional_part` is a `part`), so a",
         "// query over `partFeatures` reaches every kind of part.",
         "package memo_extension_anatomy_vocabulary {",
-        "    private import memo_core_common::*;",
+        "    private import memo_core_elements::*;",
         "",
         "    abstract part def AnatomyEntity specializes MemoPart {",
         '        @MemoIdentity { :>> label = "Anatomy entity"; }',

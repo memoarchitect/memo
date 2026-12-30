@@ -22,7 +22,7 @@ const memoRoot = dirname(require.resolve('@memoarchitect/ontology/package.json')
 // defects introduced by R0 and R1 themselves survived a green build and 1858
 // green tests. Anything checked by neither gate is a place a red build can hide
 // behind a green suite, which is the gap R0 existed to close.
-const sourceRoots = ['src', 'methodologies', 'extensions', 'examples'];
+const sourceRoots = ['src', 'examples'];
 
 for (const sourceRoot of sourceRoots) {
     if (!existsSync(resolve(memoRoot, sourceRoot))) {

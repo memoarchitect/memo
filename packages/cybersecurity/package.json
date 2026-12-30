@@ -1,0 +1,39 @@
+{
+  "name": "@memoarchitect/cybersecurity",
+  "version": "2.0.0",
+  "description": "Cybersecurity for MEMO models: assets, threats, attack paths, controls and vulnerabilities (FDA guidance, AAMI TIR57, STRIDE)",
+  "homepage": "https://memoarchitect.com/memo/",
+  "keywords": [
+    "sysml-v2",
+    "mbse",
+    "memo",
+    "cybersecurity",
+    "medical-device"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/memoarchitect/memo.git",
+    "directory": "packages/cybersecurity"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "README.md",
+    "LICENSES/MIT.txt",
+    "memo.package.yaml",
+    "src/assurance/cybersecurity/",
+    "templates/"
+  ],
+  "dependencies": {
+    "@memoarchitect/implementation": "workspace:^",
+    "@memoarchitect/requirements": "workspace:^",
+    "@memoarchitect/risk": "workspace:^",
+    "@memoarchitect/verification": "workspace:^"
+  }
+}

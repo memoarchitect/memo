@@ -18,8 +18,8 @@ const RULES = ['CR-ONT-075', 'CR-ONT-093', 'CR-ONT-094', 'CR-ONT-095', 'CR-ONT-0
 const IMPORTS = `
     private import ScalarValues::*;
     private import ModelingMetadata::*;
-    private import memo_core_common::*;
-    private import memo_core_common::MemoIdentity;
+    private import memo_core_elements::*;
+    private import memo_core_elements::MemoIdentity;
     private import memo_core_enumerations::*;
     private import memo_core_stdlib_quantities::*;
     private import memo_core_stdlib_money::*;
@@ -29,6 +29,7 @@ const IMPORTS = `
     private import memo_architecture_operational_activities::*;
     private import memo_architecture_operational_workflows::*;
     private import memo_architecture_operational_scenarios::*;
+    private import memo_extension_clinical::*;
     private import memo_architecture_logical_structure::*;
     private import memo_architecture_functional_functions::*;
     private import memo_core_stdlib_analysis::*;`;

@@ -16,8 +16,6 @@ Operational · [Read the guide](../../../../ontology/operational.md)
 - [`ProcedureCost`](#procedurecost)
 - [`ProcedureDuration`](#procedureduration)
 - [`ScenarioWeight`](#scenarioweight)
-- [`HighDemandCount`](#highdemandcount)
-- [`HighestDemand`](#highestdemand)
 
 
 ## ActivitiesOf
@@ -42,7 +40,7 @@ calc def ActivitiesOf
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `owner` | in parameter | [`MemoAction`](../../../core/common/memo_common.md#memoaction) | `1` | — | [`ActivitiesOf`](memo_rollups.md#activitiesof) |
+| `owner` | in parameter | [`MemoAction`](../../../core/elements/memo_elements.md#memoaction) | `1` | — | [`ActivitiesOf`](memo_rollups.md#activitiesof) |
 | `activities` | return parameter | [`OperativeAction`](../activities/memo_activities.md#operativeaction) | `0..*` | `( owner.enclosedPerformances->select { in inner : MemoAction[1]; inner istype OperativeAction }, owner.enclosedPerformances ->select { in inner : MemoAction[1]; inner istype OperativeAction or inner istype OperativeScenario or inner istype UseCase } ->collect { in inner : MemoAction[1]; ActivitiesOf(inner) })` | [`ActivitiesOf`](memo_rollups.md#activitiesof) |
 
 
@@ -98,7 +96,7 @@ calc def ScenarioCost
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `scenario` | in parameter | [`MemoAction`](../../../core/common/memo_common.md#memoaction) | `1` | — | [`ScenarioCost`](memo_rollups.md#scenariocost) |
+| `scenario` | in parameter | [`MemoAction`](../../../core/elements/memo_elements.md#memoaction) | `1` | — | [`ScenarioCost`](memo_rollups.md#scenariocost) |
 | `cost` | return parameter | [`MoneyValue`](../../../core/stdlib/money/money.md#moneyvalue) | `1` | `QuantityCalculations::sum( ActivitiesOf(scenario)->collect { in activity : OperativeAction[1]; ActivityCost(activity) })` | [`ScenarioCost`](memo_rollups.md#scenariocost) |
 
 
@@ -154,7 +152,7 @@ calc def ScenarioDuration
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `scenario` | in parameter | [`MemoAction`](../../../core/common/memo_common.md#memoaction) | `1` | — | [`ScenarioDuration`](memo_rollups.md#scenarioduration) |
+| `scenario` | in parameter | [`MemoAction`](../../../core/elements/memo_elements.md#memoaction) | `1` | — | [`ScenarioDuration`](memo_rollups.md#scenarioduration) |
 | `duration` | return parameter | `DurationValue` | `1` | `ActivitiesOf(scenario) ->collect { in activity : OperativeAction[1]; FinishTime(activity) } ->reduce { in x : DurationValue[1]; in y : DurationValue[1]; NumericalFunctions::max(x, y) }` | [`ScenarioDuration`](memo_rollups.md#scenarioduration) |
 
 
@@ -182,7 +180,7 @@ calc def ScenarioSuccess
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `scenario` | in parameter | [`MemoAction`](../../../core/common/memo_common.md#memoaction) | `1` | — | [`ScenarioSuccess`](memo_rollups.md#scenariosuccess) |
+| `scenario` | in parameter | [`MemoAction`](../../../core/elements/memo_elements.md#memoaction) | `1` | — | [`ScenarioSuccess`](memo_rollups.md#scenariosuccess) |
 | `success` | return parameter | [`ProbabilityValue`](../activities/memo_activities.md#probabilityvalue) | `1` | `QuantityCalculations::product( ActivitiesOf(scenario)->collect { in activity : OperativeAction[1]; activity.plannedSuccessProbability })` | [`ScenarioSuccess`](memo_rollups.md#scenariosuccess) |
 
 
@@ -272,62 +270,6 @@ calc def ScenarioWeight
 
 
 
-## HighDemandCount
-
-Counts task assessments rated high or extreme.
-
-[How to use HighDemandCount](../../../../ontology/operational.md#highdemandcount)
-
-```sysml
-calc def HighDemandCount
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `calc def` |
-| Abstract | No |
-| Specializes | — |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `assessments` | in parameter | [`TaskDifficultyAssessment`](../activities/memo_activities.md#taskdifficultyassessment) | `0..*` | — | [`HighDemandCount`](memo_rollups.md#highdemandcount) |
-| `count` | return parameter | `Natural` | `1` | `assessments->select { in a : TaskDifficultyAssessment[1]; a.overallDifficulty == DemandLevelKind::high or a.overallDifficulty == DemandLevelKind::extreme }->size()` | [`HighDemandCount`](memo_rollups.md#highdemandcount) |
-
-
-
-
-## HighestDemand
-
-Returns the highest difficulty rating in a set of task assessments.
-
-[How to use HighestDemand](../../../../ontology/operational.md#highestdemand)
-
-```sysml
-calc def HighestDemand
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `calc def` |
-| Abstract | No |
-| Specializes | — |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `assessments` | in parameter | [`TaskDifficultyAssessment`](../activities/memo_activities.md#taskdifficultyassessment) | `0..*` | — | [`HighestDemand`](memo_rollups.md#highestdemand) |
-| `demand` | return parameter | [`DemandLevelKind`](../activities/memo_activities.md#demandlevelkind) | `1` | `if assessments->exists { in a : TaskDifficultyAssessment[1]; a.overallDifficulty == DemandLevelKind::extreme } ? DemandLevelKind::extreme else if assessments->exists { in a : TaskDifficultyAssessment[1]; a.overallDifficulty == DemandLevelKind::high } ? DemandLevelKind::high else if assessments->exists { in a : TaskDifficultyAssessment[1]; a.overallDifficulty == DemandLevelKind::moderate } ? DemandLevelKind::moderate else if assessments->exists { in a : TaskDifficultyAssessment[1]; a.overallDifficulty == DemandLevelKind::low } ? DemandLevelKind::low else DemandLevelKind::minimal` | [`HighestDemand`](memo_rollups.md#highestdemand) |
-
-
-
-
 ## Package and source details
 
 Public namespace: `memo::architecture::operational::rollups`. Declared packages: `memo_architecture_operational_rollups`.
@@ -342,7 +284,7 @@ Public namespace: `memo::architecture::operational::rollups`. Declared packages:
     | private | `memo_core_stdlib_functions::*` |
     | private | `memo_core_stdlib_quantities::*` |
     | private | `memo_core_stdlib_money::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
     | private | `memo_architecture_operational_activities::*` |
     | private | `memo_architecture_operational_scenarios::*` |
     | private | `memo_architecture_operational_workflows::*` |
@@ -384,7 +326,7 @@ Public namespace: `memo::architecture::operational::rollups`. Declared packages:
         private import memo_core_stdlib_functions::*;
         private import memo_core_stdlib_quantities::*;
         private import memo_core_stdlib_money::*;
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
         private import memo_architecture_operational_activities::*;
         private import memo_architecture_operational_scenarios::*;
         private import memo_architecture_operational_workflows::*;
@@ -458,22 +400,6 @@ Public namespace: `memo::architecture::operational::rollups`. Declared packages:
         calc def ScenarioWeight {
             in scenario : OperativeScenario[1];
             return weight : Real[1] = if scenario.scenarioKind == ScenarioKind::nominal ? 1.0 else scenario.likelihood;
-        }
-
-        calc def HighDemandCount {
-            in assessments : TaskDifficultyAssessment[0..*];
-            return count : Natural[1] = assessments->select { in a : TaskDifficultyAssessment[1];
-                a.overallDifficulty == DemandLevelKind::high or a.overallDifficulty == DemandLevelKind::extreme }->size();
-        }
-
-        calc def HighestDemand {
-            in assessments : TaskDifficultyAssessment[0..*];
-            return demand : DemandLevelKind[1] =
-                if assessments->exists { in a : TaskDifficultyAssessment[1]; a.overallDifficulty == DemandLevelKind::extreme } ? DemandLevelKind::extreme
-                else if assessments->exists { in a : TaskDifficultyAssessment[1]; a.overallDifficulty == DemandLevelKind::high } ? DemandLevelKind::high
-                else if assessments->exists { in a : TaskDifficultyAssessment[1]; a.overallDifficulty == DemandLevelKind::moderate } ? DemandLevelKind::moderate
-                else if assessments->exists { in a : TaskDifficultyAssessment[1]; a.overallDifficulty == DemandLevelKind::low } ? DemandLevelKind::low
-                else DemandLevelKind::minimal;
         }
     }
 

@@ -28,9 +28,8 @@ flowchart LR
 
 The clinical use case is stated once, and the nurse is its `actor`, the
 native SysML way to say who pursues a use case. The acknowledgement activity contains the safety-relevant task.
-`taskAckAlarm` is an `OperativeAction` with high `criticality`.
-It states its purpose, possible harm on failure and the harm's severity. A critical task is an operative action marked that way,
-not a separate kind of element.
+`taskAckAlarm` is an `OperativeAction` with high `criticality`, and also a `CriticalTask`.
+It states its purpose, and as a critical task the possible harm on failure and the harm's severity.
 
 ```sysml
 --8<-- "examples/temperature-alarm/model/systems/temperature_alarm/arch/logical/temperature_alarm.sysml:operational"

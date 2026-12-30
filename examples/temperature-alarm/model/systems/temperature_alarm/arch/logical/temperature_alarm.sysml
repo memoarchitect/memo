@@ -30,7 +30,7 @@ package memo_examples_temperature_alarm {
         @MemoIdentity { :>> providedId = "TA-ACT-001"; :>> label = "Review and acknowledge alarm"; }
         attribute :>> criticality = CriticalityKind::high;
 
-        action taskAckAlarm : OperativeAction {
+        action taskAckAlarm : OperativeAction, CriticalTask {
             attribute :>> criticality = CriticalityKind::high;
             @MemoIdentity { :>> providedId = "TA-TASK-001"; :>> label = "Acknowledge temperature alarm"; }
             attribute :>> taskGoal = "recognize, assess, and acknowledge the alarm";

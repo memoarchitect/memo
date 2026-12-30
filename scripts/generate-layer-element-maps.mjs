@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { root, byName, declarationRecords } from './lib/sysml-source.mjs';
 import { sectionFor } from './lib/reference-sections.mjs';
+import { writePicture } from './lib/doc-pictures.mjs';
 
 const slugs = ['operational', 'functional', 'logical', 'implementation', 'realization',
   'requirements', 'safety-risk', 'cybersecurity', 'human-factors', 'verification-validation'];
@@ -19,7 +20,7 @@ const wrap = (value, limit = 45) => {
   return lines;
 };
 const middleware = ['messaging', 'ros'];
-const extensions = ['clinical', 'anatomy', 'risk_analysis'];
+const extensions = ['clinical', 'anatomy'];
 const pageSpecs = [
   ...slugs.map((slug, index) => ({slug, index, path: `docs/ontology/${slug}.md`, extension: false, middleware: false})),
   ...middleware.map((name) => ({slug: `middleware-${name}`, name, path: `docs/ontology/middleware/${name}.md`, extension: true, middleware: true})),
@@ -49,11 +50,13 @@ const pages = pageSpecs.map(({slug, index, path, extension, middleware: isMiddle
   const kinds = new Set(['part def', 'item def', 'action def', 'use case def',
     'requirement def', 'verification def', 'state def', 'port def', 'interface def',
     'flow def', 'constraint def', 'calc def', 'attribute def']);
-  const sourcePrefix = isMiddleware ? `middleware/${name}/` : extension ? `extensions/${name}` : `${index < 5 ? 'architecture' : 'assurance'}/${slug.replaceAll('-', '_')}/`;
+  const sourcePrefix = isMiddleware ? `middleware/${name}/` : extension ? `extensions/${name}` : `${index < 5 ? 'architecture' : 'assurance'}/${slug === 'safety-risk' ? 'risk' : slug.replaceAll('-', '_')}/`;
   const expected = declarationRecords.filter((element) => (extension || kinds.has(element.kind))
     && (element.record.relativeSource.startsWith(sourcePrefix)
       || (slug === 'logical' && element.record.relativeSource.startsWith('architecture/decisions/'))))
     .map((element) => element.name);
+  // The operational page explains both levels of work. The clinical one is declared in the clinical package.
+  if (slug === 'operational') expected.push('ClinicalUseCase', 'ClinicalWorkflow', 'ClinicalScenario', 'ClinicalStep');
   if (slug === 'functional') expected.push('FunctionalRoot');
   if (slug === 'logical') expected.push('ProductFeature', 'TransitionRecord');
   if (slug === 'human-factors') expected.push('ReasonablyForeseeableMisuse');
@@ -211,7 +214,7 @@ for (const page of pages) {
     }
   }
   svg.push('</svg>');
-  writeFileSync(join(output, `elements-${slug}.svg`), `${svg.join('\n')}\n`);
+  writePicture(join(output, `elements-${slug}.svg`), `${svg.join('\n')}\n`);
   (extension ? extensionDrawioPages : drawioPages).push(`<diagram id="${slug}" name="${xml(title)}"><mxGraphModel dx="1140" dy="${height}" grid="1" gridSize="10" page="1" pageWidth="1140" pageHeight="${height}"><root>${cells.join('')}</root></mxGraphModel></diagram>`);
   console.log(`${slug}: ${count} source-checked elements; ${layout.reduce((sum, group) => sum + group.edges.length, 0)} arrows`);
 }

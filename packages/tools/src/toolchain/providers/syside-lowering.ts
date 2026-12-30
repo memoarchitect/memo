@@ -489,7 +489,8 @@ export function sysideInputKey(interpreter: string, projectDir: string, libraryK
 }
 
 function sysmlFilesUnder(dir: string): string[] {
-    if (!existsSync(dir) || !statSync(dir).isDirectory()) return [];
+    if (!existsSync(dir)) return [];
+    if (!statSync(dir).isDirectory()) return dir.endsWith('.sysml') ? [dir] : [];
     return readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
         const path = join(dir, entry.name);
         if (entry.isDirectory()) return ['node_modules', '.venv', 'site-packages', '.git'].includes(entry.name) ? [] : sysmlFilesUnder(path);

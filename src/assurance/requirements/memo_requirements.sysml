@@ -1,12 +1,15 @@
 package memo_assurance_requirements {
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
-    private import memo_core_enumerations::*;
+    private import memo_core_elements::*;
+    private import memo_core_enumerations_core::*;
+    private import memo_core_enumerations_standards::*;
+    private import memo_core_enumerations_requirements::*;
     // StakeholderNeed and the needs hierarchy now live in memo_assurance_requirements_needs.
     private import memo_assurance_requirements_needs::*;
-    part def RiskDriver specializes RequirementDriver {
-        @MemoIdentity { :>> label = "Risk driver"; } attribute driverKind : String; }
+
+    // Declared in core. The name here is kept for the models that use it.
+    public import memo_core_elements::RiskDriver;
 
     // What a requirement is about: the system, the software, the hardware, or
     // the instructions for use. One axis, and the members are its values.
@@ -41,7 +44,7 @@ package memo_assurance_requirements {
     //   not applicable rather than failed).
     // - Use `require constraint { ... }` to state the checkable quantitative predicate that
     //   MEMO evaluates against bound model values alongside `satisfy` traceability.
-    requirement def Requirement specializes MemoRequirement {
+    requirement def Requirement specializes MemoRequirementElement {
         @MemoIdentity { :>> label = "Requirement"; }
         attribute requirementType : RequirementTypeKind;
         attribute sourceKind : RequirementSourceKind;
@@ -50,7 +53,10 @@ package memo_assurance_requirements {
         // one status vocabulary in MEMO. Whether a requirement is implemented,
         // verified, or validated is read from its Realizes / VerifiedBy /
         // Validates links, not restated here.
-        attribute :>> acceptanceCriteria : String;
+        attribute acceptanceCriteria : String;
+        // The parts of the statement in words: what it is about, who is involved, what it takes for granted and
+        // what it promises. Where a tool should check them, write a `subject`, an `assume constraint` or a
+        // `require constraint`.
         attribute subjectDescription : String;
         attribute actorDescription : String;
         attribute assumptionSummary : String;

@@ -1,0 +1,13 @@
+# Application/distribution descriptor for this MEMO package.
+#
+# Identity and location only. A project selects what it uses with SysML imports.
+name: '@memoarchitect/documents'
+version: 2.0.0
+description: "Document basics of the MEMO ontology: controlled artifacts, document sections, glossary and tracing to the clauses of a standard"
+license: MIT
+tags:
+- mbse
+- memo
+- documents
+- medical-device
+sysmlDir: ../../src/foundation/documents

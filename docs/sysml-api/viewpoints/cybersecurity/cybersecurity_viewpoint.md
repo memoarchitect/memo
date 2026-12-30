@@ -15,17 +15,17 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::cybersecurity`. Declared packages: `memo_viewpoints_cybersecurity_cybersecurity_viewpoint`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/viewpoints/cybersecurity/cybersecurity_viewpoint.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/cybersecurity/viewpoints/cybersecurity/cybersecurity_viewpoint.sysml)
 
 ??? info "Imports"
 
     | Visibility | Target |
     | --- | --- |
     | private | `ScalarValues::*` |
-    | private | `memo_viewpoints_definitions::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_viewpoints_definitions_diagrams::*` |
+    | private | `memo_core_enumerations_core::*` |
     | private | `memo_viewpoints_stakeholders_concerns::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "viewpoints/cybersecurity/cybersecurity_viewpoint.sysml"
 
@@ -33,11 +33,12 @@ Public namespace: `memo::viewpoints::cybersecurity`. Declared packages: `memo_vi
     package memo_viewpoints_cybersecurity_cybersecurity_viewpoint {
         private import ScalarValues::*;
 
-        private import memo_viewpoints_definitions::*;
-        private import memo_core_enumerations::*;
+        private import memo_viewpoints_definitions_diagrams::*;
+        private import memo_core_enumerations_core::*;
         private import memo_viewpoints_stakeholders_concerns::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
+
         viewpoint cybersecurityViewpoint : MemoViewpoint {
             @MemoIdentity { :>> providedId = "VP-CYB"; :>> label = "Cybersecurity views"; }
             doc /* Default viewpoint derived from the cybersecurity layer, using STRIDE-style threat categories by default while allowing safety and privacy impacts to be traced into the broader model. */

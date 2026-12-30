@@ -281,7 +281,7 @@ elements. The views select and present those elements for a review question.
 - `ContainsPart` (board to processor, when declared separately)
 - `ImpactsSafety`
 - `InputToGate`
-- `Interface`
+- `MemoInterface`
 - `LogicalConnector`
 - `LogicalInterface`
 - `Mitigates`

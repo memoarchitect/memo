@@ -7,6 +7,7 @@
 // (`composes`) or `ContainsPart`. Software reaches a node or runtime through
 // `DeployedOn` / `RunsOn`.
 package memo_architecture_realization_deployment {
+    private import AADL;
     private import memo_core_stdlib_quantities::*;
     private import Metaobjects::SemanticMetadata;
     private import ScalarValues::*;
@@ -14,8 +15,8 @@ package memo_architecture_realization_deployment {
     // on alongside MemoRelationship.
     private import Allocations::Allocation;
 
-    private import memo_core_common::*;
-    private import memo_core_enumerations::*;
+    private import memo_core_elements::*;
+    private import memo_core_enumerations_realization::*;
     private import memo_core_relationships::*;
     private import memo_architecture_implementation_software_structure::*;
     private import memo_architecture_implementation_software_runtime::*;
@@ -25,7 +26,7 @@ package memo_architecture_realization_deployment {
     private import memo_architecture_logical_structure::*;
     private import memo_architecture_implementation_software_interfaces::*;    // ComponentExchange
 
-    part def SoftwareDeploymentUnit specializes MemoPart {
+    part def SoftwareDeploymentUnit specializes MemoProductItem {
         @MemoIdentity { :>> label = "Software deployment unit"; }
         attribute unitKind : String;
         attribute version : String;
@@ -57,7 +58,7 @@ package memo_architecture_realization_deployment {
     // container runtime, or container), specializing AADL::VirtualProcessor
     // (SAE AS5506 §6.2). Stacked recursively via RunsOn onto another
     // RuntimeEnvironment or a ProcessingNode.
-    part def RuntimeEnvironment specializes MemoPart, AADL::VirtualProcessor {
+    part def RuntimeEnvironment specializes MemoProductItem, AADL::VirtualProcessor {
         @MemoIdentity { :>> label = "Runtime environment"; }
         attribute environmentKind : String;
         attribute osOrRtos : String;
@@ -129,12 +130,7 @@ package memo_architecture_realization_deployment {
         end softwareItem : SoftwareElement :>> source;
         end deploymentUnit : SoftwareDeploymentUnit :>> target;
     }
-    abstract connection packagedInLinks : PackagedIn[*];
-    metadata def <packagedIn> PackagedInMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::AllocationDefinition;
-        :> annotatedElement : SysML::AllocationUsage;
-        :>> baseType = packagedInLinks meta SysML::Usage;
-    }
+
     // A logical component is REALIZED BY the hardware or software that implements it. The
     // logical and the implementation architectures are separate structures and stay
     // separate: nothing is nested (a logical component never contains software or a
@@ -148,12 +144,7 @@ package memo_architecture_realization_deployment {
         end logicalComponent : LogicalComponent :>> source;
         end realization : MemoPart :>> target;
     }
-    abstract connection realizedByLinks : RealizedBy[*];
-    metadata def <realizedBy> RealizedByMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::AllocationDefinition;
-        :> annotatedElement : SysML::AllocationUsage;
-        :>> baseType = realizedByLinks meta SysML::Usage;
-    }
+
     // Written `allocation x : DeployedOn allocate a to b;`.
     allocation def DeployedOn :> MemoRelationship, Allocations::Allocation {
         @MemoIdentity { :>> label = "Deployed on"; }
@@ -161,12 +152,7 @@ package memo_architecture_realization_deployment {
         end deploymentUnit : SoftwareDeploymentUnit :>> source;
         end node : ProcessingNode :>> target;
     }
-    abstract connection deployedOnLinks : DeployedOn[*];
-    metadata def <deployedOn> DeployedOnMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::AllocationDefinition;
-        :> annotatedElement : SysML::AllocationUsage;
-        :>> baseType = deployedOnLinks meta SysML::Usage;
-    }
+
     // ─── AADL bindings (SAE AS5506) ────────────────────────────
     //
     // AADL's analytic power is that EVERYTHING is bound to something, and the
@@ -190,12 +176,6 @@ package memo_architecture_realization_deployment {
         end part boundElement : AADL::Component :>> MemoRelationship::source, Deployment_Properties::Actual_Processor_Binding::sw;
         end part executionHost : AADL::Component :>> MemoRelationship::target, Deployment_Properties::Actual_Processor_Binding::hw;
     }
-    abstract connection runsOnLinks : RunsOn[*];
-    metadata def <runsOn> RunsOnMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::AllocationDefinition;
-        :> annotatedElement : SysML::AllocationUsage;
-        :>> baseType = runsOnLinks meta SysML::Usage;
-    }
 
     // AADL `Actual_Memory_Binding` (SAE AS5506 §11.3). Which memory a software
     // component's code and data occupy — what makes a memory budget a claim
@@ -205,12 +185,6 @@ package memo_architecture_realization_deployment {
         attribute bindingKind : String;
         end part boundComponent : SoftwareComponent :>> MemoRelationship::source, Deployment_Properties::Actual_Memory_Binding::sw;
         end part memory : MemoryDevice :>> MemoRelationship::target, Deployment_Properties::Actual_Memory_Binding::hw;
-    }
-    abstract connection memoryBindingLinks : MemoryBinding[*];
-    metadata def <memoryBinding> MemoryBindingMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::AllocationDefinition;
-        :> annotatedElement : SysML::AllocationUsage;
-        :>> baseType = memoryBindingLinks meta SysML::Usage;
     }
 
     // Corresponds to AADL `Deployment_Properties::Actual_Connection_Binding`
@@ -225,12 +199,6 @@ package memo_architecture_realization_deployment {
         attribute mediumLatencyMs : DurationValue;
         end boundExchange : MemoInterface :>> source;
         end medium : PhysicalComponent :>> target;
-    }
-    abstract connection connectionBindingLinks : ConnectionBinding[*];
-    metadata def <connectionBinding> ConnectionBindingMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::AllocationDefinition;
-        :> annotatedElement : SysML::AllocationUsage;
-        :>> baseType = connectionBindingLinks meta SysML::Usage;
     }
 
     // ─── AADL-style flow modeling (SAE AS5506) ───────────────────────────
@@ -286,23 +254,12 @@ package memo_architecture_realization_deployment {
         end endToEndFlow : EndToEndFlow :>> source;
         end spec : FlowSpecification :>> target;
     }
-    abstract connection flowComprisesSpecLinks : FlowComprisesSpec[*];
-    metadata def <flowComprisesSpec> FlowComprisesSpecMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = flowComprisesSpecLinks meta SysML::Usage;
-    }
+
     // The flow traverses a software→hardware binding (either a RunsOn
     // allocation or a SoftwareDeploymentUnit); latency accrues here.
     allocation def FlowTraversesBinding :> MemoRelationship, Allocations::Allocation {
         @MemoIdentity { :>> label = "Flow traverses binding"; }
         end endToEndFlow : EndToEndFlow :>> source;
         end bindingTarget :>> target;
-    }
-    abstract connection flowTraversesBindingLinks : FlowTraversesBinding[*];
-    metadata def <flowTraversesBinding> FlowTraversesBindingMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::AllocationDefinition;
-        :> annotatedElement : SysML::AllocationUsage;
-        :>> baseType = flowTraversesBindingLinks meta SysML::Usage;
     }
 }

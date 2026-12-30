@@ -253,7 +253,8 @@ export function resolveEffectiveMethodology(
 
     for (const m of chain) {
         if (m.scopeMode === 'allAvailable') {
-            const imported = m.packageQualifiedName ? [...(publicImports.get(m.packageQualifiedName) ?? [])] : [];
+            // Modeling steps are the methodology's own content and select nothing.
+            const imported = [...(m.packageQualifiedName && publicImports.get(m.packageQualifiedName)) || []].filter(name => !isModelingStepsPackage(name));
             const listed = [...m.includedStandards, ...m.includedArtifactKinds, ...m.includedViewpoints];
             if (imported.length > 0 || listed.length > 0) {
                 diagnostics.push({
@@ -300,6 +301,9 @@ export function resolveEffectiveMethodology(
         diagnostics,
     };
 }
+
+/** A layer's or a discipline's modeling steps, which a methodology uses by importing them publicly. */
+export const isModelingStepsPackage = (name: string): boolean => /(?:^|_)modeling_steps(?:_|$)/.test(name);
 
 /** A rule as the constraint loader found it, plus the metadata policies need. */
 export interface RuleCandidate {
@@ -373,7 +377,7 @@ export function rulesSelectedBy<T extends Pick<EffectiveRule, 'enforces' | 'subj
 /** The layer namespaces that have rules: the values `targetCategory` can take. */
 export function layersWithRules(rules: readonly Pick<EffectiveRule, 'subjectPackage'>[]): string[] {
     const packages = [...new Set(rules.map(rule => rule.subjectPackage).filter((p): p is string => Boolean(p)))].sort();
-    // The layer is the namespace the packages share: `memo_assurance_safety_risk`, not a sub-package of it.
+    // The layer is the namespace the packages share: `memo_assurance_risk`, not a sub-package of it.
     return packages.filter(name => !packages.some(other => other !== name && name.startsWith(`${other}_`)));
 }
 
@@ -437,7 +441,7 @@ function applyBulkPolicy(
                 + (policy.targetStandard
                     ? `A rule is selected by the clauses it enforces, which only a compiler that builds the model can read; `
                       + `check the standard's name and that its package is in the project.`
-                    : `A category is a layer namespace by name (\`memo_assurance_safety_risk\`), and selects the rules `
+                    : `A category is a layer namespace by name (\`memo_assurance_risk\`), and selects the rules `
                       + `whose subject kind is declared in it.`),
             policy: policy.usageName,
             file: policy.sourceFile,

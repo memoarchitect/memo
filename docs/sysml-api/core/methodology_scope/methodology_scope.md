@@ -7,50 +7,7 @@ Core · [Read the guide](../../../reference/areas/core.md)
 
 [Table notation](../../index.md#how-to-read-a-definition)
 
-- [`ElementKindAlias`](#elementkindalias)
-
-
-## ElementKindAlias
-
-Element kind alias definition specializing `MemoPart`.
-
-
-
-```sysml
-part def ElementKindAlias specializes MemoPart
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `part def` |
-| Abstract | No |
-| Specializes | [`MemoPart`](../common/memo_common.md#memopart) |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `methodTerm` | attribute | `String` | `1` | — | [`ElementKindAlias`](methodology_scope.md#elementkindalias) |
-| `concreteKind` | attribute | `String` | `1` | — | [`ElementKindAlias`](methodology_scope.md#elementkindalias) |
-| `concreteOntology` | attribute | `String` | `1` | — | [`ElementKindAlias`](methodology_scope.md#elementkindalias) |
-
-### Inherited MEMO features
-
-??? info "Show 9 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../common/memo_common.md#memopart) |
+This file imports packages or declares model content. It introduces no new types.
 
 
 
@@ -58,14 +15,14 @@ part def ElementKindAlias specializes MemoPart
 
 Public namespace: `memo::core::methodology_scope`. Declared packages: `memo_core_methodology_scope`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/methodology_scope/methodology_scope.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/foundation/core/methodology_scope/methodology_scope.sysml)
 
 ??? info "Imports"
 
     | Visibility | Target |
     | --- | --- |
     | private | `ScalarValues::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
     | private | `memo_core_dimensions::*` |
 
 ??? code "core/methodology_scope/methodology_scope.sysml"
@@ -79,15 +36,8 @@ Public namespace: `memo::core::methodology_scope`. Declared packages: `memo_core
     package memo_core_methodology_scope {
         private import ScalarValues::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
         private import memo_core_dimensions::*;
-
-        part def ElementKindAlias specializes MemoPart {
-            @MemoIdentity { :>> label = "Element kind alias"; }
-            attribute methodTerm : String;
-            attribute concreteKind : String;
-            attribute concreteOntology : String;
-        }
     }
 
     ```

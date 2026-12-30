@@ -114,7 +114,7 @@ allocation : ConnectionBinding allocate probeLink to probeCable;
 `PhysicalInterface` has more attributes for when they matter: `nominalVoltageV`,
 `nominalCurrentA` and `bitRateBps` are quantities with units; `protocol`,
 `timingSummary` and `isolationRequirement` are descriptive. They come from the
-shared `Interface` definition, so software and logical interfaces have them too.
+shared `MemoInterface` definition, so software and logical interfaces have them too.
 
 !!! tip "When to write your own `interface def`"
     Here the contract is written once, on one usage. If several products use the same probe interface, define one `interface def` that specializes `PhysicalInterface`.

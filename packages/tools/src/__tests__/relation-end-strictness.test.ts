@@ -88,7 +88,7 @@ const ELEMENTS: Array<[id: string, kind: string, construct: string]> = [
     // `construct == 'port'` — A0 wrote them for the metaclass A1 delivers.
     ['port', 'PhysicalPort', 'port'],
     ['port2', 'SoftwarePort', 'port'],
-    ['iface', 'Interface', 'interface'],
+    ['iface', 'MemoInterface', 'interface'],
     ['vcase', 'VerificationCase', 'verification'],
     ['boundary', 'TrustBoundary', 'part'],
     ['asset', 'CybersecurityAsset', 'part'],

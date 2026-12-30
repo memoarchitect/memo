@@ -1,0 +1,38 @@
+{
+  "name": "@memoarchitect/assurance",
+  "version": "2.0.0",
+  "description": "What spans the disciplines of the MEMO ontology: traceability rules, change control, releases of regulated devices and clinical evaluation",
+  "homepage": "https://memoarchitect.com/memo/",
+  "keywords": [
+    "sysml-v2",
+    "mbse",
+    "memo",
+    "assurance",
+    "medical-device"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/memoarchitect/memo.git",
+    "directory": "packages/assurance"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "README.md",
+    "LICENSES/MIT.txt",
+    "memo.package.yaml",
+    "src/assurance/traceability/",
+    "templates/"
+  ],
+  "dependencies": {
+    "@memoarchitect/architecture": "workspace:^",
+    "@memoarchitect/cybersecurity": "workspace:^",
+    "@memoarchitect/human-factors": "workspace:^"
+  }
+}

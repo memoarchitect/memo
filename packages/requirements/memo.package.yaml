@@ -1,0 +1,13 @@
+# Application/distribution descriptor for this MEMO package.
+#
+# Identity and location only. A project selects what it uses with SysML imports.
+name: '@memoarchitect/requirements'
+version: 2.0.0
+description: "Requirements for MEMO models: needs, requirements and what they are derived from and satisfied by"
+license: MIT
+tags:
+- mbse
+- memo
+- requirements
+- medical-device
+sysmlDir: ../../src/assurance/requirements

@@ -119,7 +119,7 @@ Software boundary ports and interfaces belong to Implementation (`memo_architect
 
 - `SoftwarePort` (`:> MemoPort, AADL::Feature`) is the software port base. Its subtypes replace `portCategory`: `SoftwareDataPort` (`:> AADL::DataPort`, alias `DataPort`, sampled latest value), `SoftwareEventPort` (`:> AADL::EventPort`, alias `EventPort`, queued signal), and `SoftwareEventDataPort` (`:> AADL::EventDataPort`, alias `EventDataPort`, queued payload).
 - `ComponentExchange` (`:> MemoInterface, AADL::PortConnection`) joins component ports with AADL connection timing semantics.
-- `SoftwareInterface` and `DataInterface` are abstract contract families specializing core `Interface`; `InterfaceItem` describes reusable exchanged payloads.
+- `SoftwareInterface` and `DataInterface` are abstract contract families specializing core `MemoInterface`; `InterfaceItem` describes reusable exchanged payloads.
 
 <a id="physicalport"></a>
 
@@ -133,7 +133,7 @@ Hardware boundary ports, interfaces, and transfers also belong to Implementation
 
 - `PhysicalPort` (`:> MemoPort, AADL::Feature`) is a physical boundary feature with native direction and typed content. Its subtypes name the technology: analog, digital (serial, USB, Ethernet, video, wireless), discrete, pulse and power. See [Choose a port type](../modeling/hardware.md#choose-a-port-type).
 - `PhysicalInterface` joins physical ports and states signaling, medium, voltage/current, and bit-rate contracts.
-- `PhysicalFlow` and `PhysicalTransfer` state the physical quantities crossing a `PhysicalInterface`. Use `ConnectionBinding` in Realization to bind an interface to the `Cable`, `PhysicalConnectorPart`, or `NetworkMedium` (`:> AADL::Bus`) that carries it.
+- `PhysicalTransfer` states the physical quantities crossing a `PhysicalInterface`. Use `ConnectionBinding` in Realization to bind an interface to the `Cable`, `PhysicalConnectorPart`, or `NetworkMedium` (`:> AADL::Bus`) that carries it.
 
 ## Record supplied software and composition
 
@@ -251,6 +251,8 @@ part def ReviewedSoupModule specializes OTSSoftwareModule { attribute legalRevie
 <a id="sbomentry"></a>
 
 <a id="softwarebillofmaterials"></a>
+
+An SBOM and SOUP are different things. The SBOM lists all software in the device: its own, SOUP, and everything those bring along. SOUP is what the device's software depends on directly, with its requirements, tests and evaluated anomalies.
 
 `SoftwareBillOfMaterials` scopes and versions an inventory. Each `SBOMEntry` identifies a component in that inventory. Connect findings to the actual entry and implementation version. An inventory records composition; it does not replace vulnerability assessment or verification.
 
@@ -424,11 +426,11 @@ The [implementation walkthrough](../tutorials/architecture/implementation/index.
 
 | Element | Description | Declaration |
 | --- | --- | --- |
-| [`SOUPSoftwareModule`](#soupsoftwaremodule) | A software module of unknown provenance, with supplier and risk information. Its versions are release records. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#soupsoftwaremodule) |
+| [`SOUPSoftwareModule`](#soupsoftwaremodule) | A software module of unknown provenance that the device's software depends on directly, with supplier and risk information. Its versions are release records. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#soupsoftwaremodule) |
 | [`OTSSoftwareModule`](#otssoftwaremodule) | An off-the-shelf module with package, license and integrity descriptors. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#otssoftwaremodule) |
 | [`APICall`](#apicall) | A call our software makes to the API of a SOUP module, tied to the versions it was checked against and performed by a SOUP function. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#apicall) |
 | [`SoftwareBillOfMaterials`](#softwarebillofmaterials) | A versioned inventory identifying the software composition in scope. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#softwarebillofmaterials) |
-| [`SBOMEntry`](#sbomentry) | An inventory entry identifying one software element and its supplied version or package information. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#sbomentry) |
+| [`SBOMEntry`](#sbomentry) | An entry in the list of all software in the device, identifying one software element and its supplied version or package information. | [API](../sysml-api/architecture/implementation/software/structure/memo_software_structure.md#sbomentry) |
 
 ### Physical structure
 
@@ -590,7 +592,6 @@ The [implementation walkthrough](../tutorials/architecture/implementation/index.
 | --- | --- | --- |
 | [`PhysicalPort`](#physicalport) | A physical boundary feature (`AADL::Feature`) with native direction and typed content. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#physicalport) |
 | [`PhysicalInterface`](#physicalinterface) | A contract joining physical ports and specifying their signaling and medium. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#physicalinterface) |
-| [`PhysicalFlow`](#physicalflow) | The abstract physical transfer family. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#physicalflow) |
 | [`PhysicalTransfer`](#physicaltransfer) | A concrete named flow between physical producing and consuming features. | [API](../sysml-api/architecture/implementation/hardware/interfaces/memo_hardware_interfaces.md#physicaltransfer) |
 
 ### User-interface structure and interaction

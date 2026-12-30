@@ -11,8 +11,8 @@ import { compilerConfigured, examplesPresent, withExample } from '../testing/com
 const RULES = ['CR-ONT-085'];
 
 const IMPORTS = `
-    private import memo_core_common::*;
-    private import memo_core_common::MemoIdentity;
+    private import memo_core_elements::*;
+    private import memo_core_elements::MemoIdentity;
     private import memo_core_enumerations::*;
     private import memo_architecture_operational_use_cases::*;
     private import robot_cell_family_shared::*;

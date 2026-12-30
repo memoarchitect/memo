@@ -1,11 +1,12 @@
 // ─── The ontology source, read once for every docs generator ─────────────
 //
-// A lightweight reading of every package's src/**/*.sysml: each file's packages, imports and
+// A lightweight reading of src/**/*.sysml: each file's packages, imports and
 // definitions, with each definition's kind, supertypes, relationship ends
 // (source first), enumeration values and description. generate-sysml-api.mjs
 // and generate-ontology-figures.mjs both read the ontology through this, so
 // what the API pages say exists and what the figures check against agree.
 
+import { subjectPath } from './layout.mjs';
 import { featuresOf, maskSource } from './sysml-features.mjs';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
@@ -13,8 +14,6 @@ import { fileURLToPath } from 'node:url';
 
 export const root = fileURLToPath(new URL('../../', import.meta.url));
 const sourceRoot = join(root, 'src');
-// The methodology is a package of its own. Its pages and figures keep their place beside the ontology's.
-const methodologyRoot = join(root, 'methodologies', 'default', 'src');
 
 export const walk = (directory) => readdirSync(directory)
   .flatMap((name) => {
@@ -117,22 +116,31 @@ const endsOf = (body) => {
 const packagePattern = /^\s*package\s+([A-Za-z_][A-Za-z0-9_]*)\s*\{/gm;
 const importPattern = /^\s*(public|private)?\s*import\s+([^;]+);/gm;
 
-// The FMA classes (extensions/anatomy*/src/fma) are generated and number more than 100,000: they are described, not listed.
-const extensionSources = readdirSync(join(root, 'extensions')).map((name) => join(root, 'extensions', name, 'src')).filter(existsSync).flatMap(walk)
-  .filter((path) => !/\/anatomy\w*\/src\/fma\//.test(posix(path)));
-const sourceFiles = [...walk(sourceRoot), ...walk(methodologyRoot), ...extensionSources]
-  .filter((path) => path.endsWith('.sysml'))
+// The FMA classes (src/anatomy/*/fma) are generated and number more than 100,000: they are described, not listed.
+const sourceFiles = walk(sourceRoot)
+  .filter((path) => path.endsWith('.sysml') && !/\/anatomy\/\w+\/fma\//.test(posix(path)))
   .sort();
+
+/** Where the pages of an extension's own definitions are: links to them are in use, so they keep their place. */
+const extensionPages = [
+  [/^clinical\/relationships\//, 'extensions/clinical/src/core/relationships/'],
+  [/^clinical\/(?!(?:rules|viewpoints|modeling_steps)\/)/, 'extensions/clinical/src/'],
+  [/^anatomy\/all\//, 'extensions/anatomy/src/'],
+  [/^anatomy\/(\w+)\//, 'extensions/anatomy_$1/src/'],
+];
 
 export const records = sourceFiles.map((path) => {
   const source = readFileSync(path, 'utf8');
   const sourcePath = posix(relative(root, path));
-  const isExtension = sourcePath.startsWith('extensions/');
-  const isMethodology = sourcePath.startsWith('methodologies/');
-  const relativeSource = isExtension ? sourcePath : isMethodology ? `methodology/${posix(relative(methodologyRoot, path))}` : posix(relative(sourceRoot, path));
+  const inSource = posix(relative(sourceRoot, path));
+  // The clinical package adds rules and viewpoints to the ontology's own tree, so those are not an extension's.
+  const page = extensionPages.find(([pattern]) => pattern.test(inSource));
+  const isExtension = Boolean(page);
+  const isMethodology = inSource.startsWith('methodology/');
+  const relativeSource = page ? inSource.replace(...page) : subjectPath(inSource);
   const outputPath = relativeSource.replace(/\.sysml$/, '.md');
   const directoryParts = relativeSource.split('/').slice(0, -1);
-  const publicNamespace = isExtension ? [...source.matchAll(packagePattern)][0]?.[1] : relativeSource === 'memo_namespaces.sysml'
+  const publicNamespace = isExtension ? [...source.matchAll(packagePattern)][0]?.[1] : !directoryParts.length && !isMethodology
     ? 'memo'
     : isMethodology ? ['memo_methodology', ...directoryParts.slice(1)].join('::')
     : ['memo', ...directoryParts].join('::');
@@ -193,7 +201,7 @@ export const records = sourceFiles.map((path) => {
     imports,
     declarations,
   };
-});
+}).sort((left, right) => (left.relativeSource < right.relativeSource ? -1 : 1));
 
 export const declarationRecords = records.flatMap((record) =>
   record.declarations.map((declaration) => ({ ...declaration, record })),

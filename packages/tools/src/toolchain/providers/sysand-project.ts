@@ -83,7 +83,7 @@ export async function sysandProjectInfo(projectDir: string, config: MEMOConfig):
  * MEMO's modeling profile are inside the ontology's archive, so the ontology's usage covers them.
  */
 function usageOf({ packageName, packageVersion }: Pick<LibraryRoot, 'packageName' | 'packageVersion'>): SysandProjectInfo['usage'] {
-    if (packageName === '@memoarchitect/medical-modeling-profile' || packageName === 'sysmlv2-aadl') return [];
+    if (packageName === 'sysmlv2-aadl') return [];
     const resource = sysandResourceOf(packageName)
         ?? (/^[^@/]+\/[^/]+$/.test(packageName) ? `pkg:sysand/${packageName}` : `urn:kpar:${packageName}`);
     return [{ resource, ...(packageVersion ? { versionConstraint: `^${packageVersion}` } : {}) }];
@@ -143,8 +143,9 @@ export function declaredSources(projectDir: string): { base: string; files: stri
     const root = resolve(projectDir);
     const manifest = readPackageManifest(root).manifest;
     if (manifest.sysmlDir) {
-        const base = resolve(root, manifest.sysmlDir);
-        return { base, files: findSysmlFiles(base).map(file => relative(base, file)).sort() };
+        const source = resolve(root, manifest.sysmlDir);
+        const base = source.endsWith('.sysml') ? dirname(source) : source;
+        return { base, files: findSysmlFiles(source).map(file => relative(base, file)).sort() };
     }
     const roots = (manifest.include ?? []).filter(path => !path.toLowerCase().endsWith('.kpar'));
     const entrypoint = projectEntrypoint(root);

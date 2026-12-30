@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { byName } from '../scripts/lib/sysml-source.mjs';
+import { readFileSync } from 'node:fs';
+import { basename, join, relative } from 'node:path';
+import { byName, root, walk } from '../scripts/lib/sysml-source.mjs';
 
 test('API lists both inline state kinds', () => {
   assert.deepEqual(byName.get('StateKind').enumValues, ['mode', 'logical']);
@@ -18,11 +20,10 @@ test('API includes quoted module kinds alongside ordinary identifiers', () => {
   ]);
 });
 
-test('API includes semantic metadata with its authored short name', () => {
-  const metadata = byName.get('DerivesFromMetadata');
+test('API includes metadata definitions', () => {
+  const metadata = byName.get('MemoIdentity');
   assert.equal(metadata.kind, 'metadata def');
-  assert.equal(metadata.shortName, 'derivesFrom');
-  assert.match(metadata.signature, /^metadata def <derivesFrom> DerivesFromMetadata/);
+  assert.match(metadata.signature, /^metadata def MemoIdentity/);
 });
 
 const { featuresOf, effectiveFeatures } = await import('../scripts/lib/sysml-features.mjs');
@@ -44,7 +45,7 @@ test('direct feature extraction ignores metadata, nested bodies and braces in st
 test('API preserves qualified multiple parents and inherited field contracts', () => {
   assert.deepEqual(byName.get('UseCase').parentNames, ['MemoUseCase', 'UseCases::UseCase']);
   const features = effectiveFeatures('LogicalComponent', byName);
-  assert.equal(features.find((field) => field.name === 'realizationStage').multiplicity, '0..1');
+  assert.equal(features.find((field) => field.name === 'partNumber').multiplicity, '0..1');
   assert.equal(features.find((field) => field.name === 'status').declaredBy, 'MemoElement');
   assert.ok(features.some((field) => field.name === 'responsibility'));
 });
@@ -69,22 +70,26 @@ test('version synchronization updates development and published Home labels toge
   const { tmpdir } = await import('node:os');
   const { execFileSync } = await import('node:child_process');
   const { root } = await import('../scripts/lib/sysml-source.mjs');
+  const { publishedPackages } = await import('../scripts/lib.mjs');
+  const folders = publishedPackages().map(({ folder }) => folder).filter((folder) => folder.startsWith('packages/') && folder !== 'packages/tools');
   const directory = mkdtempSync(join(tmpdir(), 'memo-doc-version-'));
   try {
-    const files = ['VERSION', 'package.json', 'packages/tools/package.json', 'pyproject.toml', 'README.md', 'packages/tools/README.md',
-      'ontology/memo.package.yaml', 'profile/memo.package.yaml',
-      'methodologies/default/memo.package.yaml',
-      ...['anatomy','anatomy_body_regions','anatomy_cardiovascular','anatomy_digestive','anatomy_endocrine','anatomy_general','anatomy_integumentary','anatomy_musculoskeletal','anatomy_nervous','anatomy_reproductive','anatomy_respiratory','anatomy_urinary','clinical','risk_analysis'].map((name) => `extensions/${name}/memo.package.yaml`),
-      'methodologies/default/src/profiles/memo_profiles.sysml', 'methodologies/default/package.json',
-      ...['anatomy','anatomy_body_regions','anatomy_cardiovascular','anatomy_digestive','anatomy_endocrine','anatomy_general','anatomy_integumentary','anatomy_musculoskeletal','anatomy_nervous','anatomy_reproductive','anatomy_respiratory','anatomy_urinary','clinical','risk_analysis'].map((name) => `extensions/${name}/package.json`), 'docs/index.md', 'docs/release-status.json',
+    const files = ['versions.yaml', 'docs/reference/versions.md', 'package.json', 'packages/tools/package.json', 'pyproject.toml', 'README.md', 'packages/tools/README.md',
+      'packages/ontology/memo.package.yaml',
+      ...folders.map((name) => `${name}/memo.package.yaml`),
+      'src/methodology/profiles/memo_profiles.sysml',
+      ...folders.map((name) => `${name}/package.json`), 'docs/index.md', 'docs/release-status.json',
       'docs/how-to/install/npm.md', 'docs/release-notes/index.md'];
     for (const file of files) { mkdirSync(dirname(join(directory, file)), { recursive: true }); writeFileSync(join(directory, file), readFileSync(join(root, file))); }
-    writeFileSync(join(directory, 'VERSION'), '0.26.0\n');
+    writeFileSync(join(directory, 'versions.yaml'), readFileSync(join(root, 'versions.yaml'), 'utf8').replace(/^memo: .*$/m, 'memo: 0.26.0').replace(/^(  extension-clinical: ).*$/m, '$10.25.4'));
     writeFileSync(join(directory, 'docs/release-status.json'), JSON.stringify({publishedVersion:'0.25.0'}));
     execFileSync(process.execPath, [join(root, 'scripts/sync-version.mjs')], { cwd: directory });
     const home = readFileSync(join(directory, 'docs/index.md'), 'utf8');
     assert.match(home, /Documentation version: 0\.26\.0 \(development\)/);
     assert.match(home, /Published npm release: 0\.25\.0/);
+    assert.match(readFileSync(join(directory, 'packages/extension-clinical/package.json'), 'utf8'), /"version": "0\.25\.4"/);
+    assert.match(readFileSync(join(directory, 'packages/extension-clinical/memo.package.yaml'), 'utf8'), /^version: 0\.25\.4$/m);
+    assert.match(readFileSync(join(directory, 'docs/reference/versions.md'), 'utf8'), /\| `extension-clinical` \| 0\.25\.4 \|/);
     execFileSync(process.execPath, [join(root, 'scripts/sync-version.mjs'), '--check'], { cwd: directory });
   } finally { rmSync(directory, { recursive: true, force: true }); }
 });
@@ -113,17 +118,16 @@ test('reference sections cover every base and extension source once in reader or
 test('extension reference preserves package identity, parents, fields and abstract types', async () => {
   const clinical = byName.get('ClinicalProcedure');
   assert.equal(clinical.record.publicNamespace, 'memo_extension_clinical_procedures');
-  assert.equal(clinical.record.sourcePath, 'extensions/clinical/src/procedures/memo_clinical_procedures.sysml');
-  assert.equal(clinical.record.outputPath, clinical.record.sourcePath.replace('.sysml', '.md'));
+  assert.equal(clinical.record.sourcePath, 'src/clinical/procedures/memo_clinical_procedures.sysml');
+  assert.equal(clinical.record.outputPath, 'extensions/clinical/src/procedures/memo_clinical_procedures.md');
   assert.deepEqual(clinical.parentNames, ['ClinicalUseCase']);
   assert.ok(effectiveFeatures('RosPublisher', byName).some((f) => f.name === 'deliverySemantics' && f.declaredBy === 'MessagingPublisher'));
   assert.equal(byName.get('RosMessage').abstract, true);
-  assert.equal(byName.get('RosActionSucceeded').kind, 'state def');
   const { readFileSync } = await import('node:fs');
   const { root, declarationRecords } = await import('../scripts/lib/sysml-source.mjs');
   const descriptions = JSON.parse(readFileSync(root + 'scripts/lib/extension-descriptions.json', 'utf8'));
-  for (const declaration of declarationRecords.filter((d) => d.record.sourcePath.startsWith('extensions/'))) {
-    const extension = declaration.record.sourcePath.split('/')[1].replace(/^anatomy_.*/, 'anatomy').replaceAll('_', '-');
+  for (const declaration of declarationRecords.filter((d) => d.record.relativeSource.startsWith('extensions/'))) {
+    const extension = declaration.record.relativeSource.split('/')[1].replace(/^anatomy_.*/, 'anatomy').replaceAll('_', '-');
     const guide = readFileSync(root + `docs/ontology/extensions/${extension}.md`, 'utf8');
     assert.ok(descriptions[declaration.name], declaration.name);
     assert.ok(guide.includes(`id="${declaration.name.toLowerCase()}"`), declaration.name);
@@ -143,4 +147,11 @@ test('reference prefixes preserve the underlying feature kind and name', () => {
   const anatomy = effectiveFeatures('AnatomyEntity', byName);
   assert.equal(anatomy.find((f) => f.name === 'adjacentToFeatures').type, 'AnatomyEntity');
   assert.equal(effectiveFeatures('MessagingPublisher', byName).find((f) => f.name === 'topic').type, 'MessagingMessage');
+});
+
+test('every picture in docs/assets is shown on a page', () => {
+  const pages = walk(join(root, 'docs')).concat(join(root, 'mkdocs.yml'))
+    .filter((file) => /\.(md|css|js|html|yml)$/.test(file)).map((file) => readFileSync(file, 'utf8')).join('\n');
+  const unused = walk(join(root, 'docs', 'assets')).filter((file) => /\.(svg|png)$/.test(file) && !pages.includes(basename(file)));
+  assert.deepEqual(unused.map((file) => relative(root, file)), []);
 });

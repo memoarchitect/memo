@@ -14,7 +14,7 @@ MEMO is implemented as a SysML v2 library. A project imports the library and use
 
 [Foundations](foundations/index.md) explains the shared SysML constructs, identity properties and notation used in both areas. Read it first if the distinction between a definition, a usage and a relationship is unfamiliar. It also covers the viewpoints, artifacts and methodology used to organize engineering work.
 
-The [Extensions](extensions/index.md) section covers the [Clinical](extensions/clinical.md), [Anatomy](extensions/anatomy.md) and [Risk analysis](extensions/risk-analysis.md) extensions. It also covers the optional middleware packages [Messaging](middleware/messaging.md) and [ROS 2](middleware/ros.md).
+The [Extensions](extensions/index.md) section covers the [Clinical](extensions/clinical.md) and [Anatomy](extensions/anatomy.md) extensions. It also covers the optional middleware packages [Messaging](middleware/messaging.md) and [ROS 2](middleware/ros.md).
 
 ## Example: an abnormal-reading indication
 

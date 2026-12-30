@@ -138,14 +138,19 @@ function rootPackages(
 
 /**
  * The extensions the root packages belong to: an extension is a package of its own, in a folder named
- * for it (`extensions/<name>/` in the repository, `@memoarchitect/extension-<name>/` from npm,
+ * for it (`src/clinical/` or `src/anatomy/<name>/` in the repository, `@memoarchitect/extension-<name>/` from npm,
  * `memoarchitect-memo-extension-<name>_<version>/` from Sysand), and may hold several root packages (a vocabulary beside the main package).
  * It is named by its folder and labelled by the `@MemoIdentity` label one of its packages states.
  */
 function extensionsOf(api: ApiModel, roots: readonly ApiElement[], fileOf: (element: ApiElement) => string): Map<ApiElement, NonNullable<KindRegistryEntry['extension']>> {
-    const folderOf = (pkg: ApiElement) => 
-        /(?:^|\/)(?:extensions\/|@memoarchitect\/extension-|memoarchitect-memo-extension-)([^/]+?)(?:_\d[^/]*)?\//
-            .exec(fileOf(pkg).replace(/\\/g, '/'))?.[1].replaceAll('-', '_');
+    const folderOf = (pkg: ApiElement): string | undefined => {
+        const file = fileOf(pkg).replace(/\\/g, '/');
+        const installed = /(?:^|\/)(?:extensions\/|@memoarchitect\/extension-|memoarchitect-memo-extension-)([^/]+?)(?:_\d[^/]*)?\//.exec(file)?.[1];
+        if (installed) return installed.replaceAll('-', '_');
+        if (!api.name(pkg['@id'])?.startsWith('memo_')) return undefined;
+        const [, anatomy, other] = /(?:^|\/)src\/(?:anatomy\/(\w+)|(clinical))\//.exec(file) ?? [];
+        return anatomy ? (anatomy === 'all' ? 'anatomy' : `anatomy_${anatomy}`) : other;
+    };
     const labels = new Map<string, string>();
     for (const pkg of roots) {
         const folder = folderOf(pkg);

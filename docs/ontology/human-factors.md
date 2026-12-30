@@ -8,7 +8,7 @@ The [Operational layer](operational.md) supplies the task, participant and scena
 
 ## Locate the task and its possible use error
 
-A step (`ScenarioStep`) performed by a `User` is a user task. Its purpose, expected feedback, criticality and possible harm help explain the interaction. `TaskDifficultyAssessment` records the physical, cognitive and other demands for a stated population and environment.
+A step (`ScenarioStep`) performed by a `User` is a user task. Its purpose, expected feedback and criticality help explain the interaction. A step whose failure could cause serious harm is also a `CriticalTask`, which records the possible harm and its severity: `action a : ClinicalStep, CriticalTask`. Every step still has these two attributes in 1.x, for models made before 1.3. A scenario selected because of a hazard is a `HazardRelatedUseScenario`, which records why it was selected. `TaskDifficultyAssessment` records the physical, cognitive and other demands for a stated population and environment.
 
 <a id="useerror"></a>
 
@@ -66,12 +66,19 @@ The [human-factors API](../sysml-api/assurance/human_factors/memo_human_factors.
 [Open the diagram](../assets/ontology/elements-human-factors.svg) · [Download the editable diagrams](../assets/ontology/layer-element-overviews.drawio)
 <!-- layer-element-overview:end -->
 
+### Critical tasks and use scenarios
+
+| Element | Description | Declaration |
+| --- | --- | --- |
+| <span id="criticaltask"></span>[`CriticalTask`](#criticaltask) | A step whose failure could cause serious harm, with that harm and its severity. | [API](../sysml-api/assurance/human_factors/memo_human_factors.md#criticaltask) |
+| <span id="hazardrelatedusescenario"></span>[`HazardRelatedUseScenario`](#hazardrelatedusescenario) | A use scenario that can lead to a hazardous situation, with the reason it was selected. | [API](../sysml-api/assurance/human_factors/memo_human_factors.md#hazardrelatedusescenario) |
+
 ### Use errors and foreseeable misuse
 
 | Element | Description | Declaration |
 | --- | --- | --- |
 | [`UseError`](#useerror) | An action or omission producing an unintended interaction outcome, linked to the affected task and interface. | [API](../sysml-api/assurance/human_factors/memo_human_factors.md#useerror) |
-| [`ReasonablyForeseeableMisuse`](#reasonablyforeseeablemisuse) | Foreseeable use outside the intended purpose; declared in safety and risk and used in human-factors analysis. | [API](../sysml-api/assurance/safety_risk/memo_risk.md#reasonablyforeseeablemisuse) |
+| [`ReasonablyForeseeableMisuse`](#reasonablyforeseeablemisuse) | Foreseeable use outside the intended purpose; declared in safety and risk and used in human-factors analysis. | [API](../sysml-api/assurance/risk/memo_risk.md#reasonablyforeseeablemisuse) |
 
 The [SysML reference](../sysml-api/index.md) also lists relationship definitions and enumeration values.
 <!-- element-reference:end -->

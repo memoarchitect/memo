@@ -1,4 +1,4 @@
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -177,6 +177,21 @@ describe('provider invocations', () => {
                 '--warnings-as-errors', '--include', '/content/src', '/project',
             ],
         });
+    });
+
+    it('gives syside each library once, and the project\'s own list with the ones it does not name', () => {
+        const root = realpathSync(mkdtempSync(join(tmpdir(), 'memo-syside-config-')));
+        try {
+            for (const name of ['model', 'store/anatomy/src', 'store/other/src', 'node_modules']) mkdirSync(join(root, name), { recursive: true });
+            symlinkSync(join(root, 'store', 'anatomy'), join(root, 'node_modules', 'anatomy'), 'dir');
+            writeFileSync(join(root, 'syside.toml'), 'include = [\n    "model", # "store/other/src"\n    "node_modules/anatomy/src",\n    "gone/src",\n]\n');
+            const included = (...includeDirs: string[]) => buildSysideInvocation({
+                ...context({ validator: 'syside', syside: { configFile: 'syside.toml' } }), projectDir: root, includeDirs: includeDirs.map(dir => join(root, dir)),
+            }, '1.0.0').args.flatMap((arg, at, args) => args[at - 1] === '--include' ? [arg.slice(root.length + 1)] : []);
+            expect(included('store/anatomy/src')).toEqual([]);
+            // SysIDE leaves its own list out once it gets one folder.
+            expect(included('store/anatomy/src', 'store/other/src')).toEqual(['model', 'node_modules/anatomy/src', 'store/other/src']);
+        } finally { rmSync(root, { recursive: true, force: true }); }
     });
 
     it('allows strict warning handling to be disabled explicitly', () => {

@@ -7,8 +7,8 @@ import { compilerConfigured, examplesPresent, withExample } from '../testing/com
 // in the case: the person who fills it is the element, and the role is not a second one.
 const SEED = `package seeded_use_case {
     private import memo::*;
-    private import memo_core_common::*;
-    private import memo_core_common::MemoIdentity;
+    private import memo_core_elements::*;
+    private import memo_core_elements::MemoIdentity;
     private import memo_core_enumerations::*;
     private import memo_architecture_operational_structure::*;
     private import memo_architecture_operational_use_cases::*;

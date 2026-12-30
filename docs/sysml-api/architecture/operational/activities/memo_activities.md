@@ -10,13 +10,10 @@ Operational · [Read the guide](../../../../ontology/operational.md)
 - [`DemandLevelKind`](#demandlevelkind)
 - [`ProbabilityValue`](#probabilityvalue)
 - [`ScenarioStep`](#scenariostep)
-- [`ClinicalStep`](#clinicalstep)
 - [`OperativeAction`](#operativeaction)
 - [`TaskDifficultyAssessment`](#taskdifficultyassessment)
 - [`ActsOn`](#actson)
-- [`ActsOnMetadata`](#actsonmetadata)
 - [`AssessesDifficulty`](#assessesdifficulty)
-- [`AssessesDifficultyMetadata`](#assessesdifficultymetadata)
 
 
 ## DemandLevelKind
@@ -83,7 +80,7 @@ abstract action def ScenarioStep specializes MemoAction
 | --- | --- |
 | Kind | `action def` |
 | Abstract | Yes |
-| Specializes | [`MemoAction`](../../../core/common/memo_common.md#memoaction) |
+| Specializes | [`MemoAction`](../../../core/elements/memo_elements.md#memoaction) |
 
 
 
@@ -94,15 +91,13 @@ abstract action def ScenarioStep specializes MemoAction
 | `trigger` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
 | `preCondition` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
 | `postCondition` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
-| `criticality` | attribute | [`CriticalityKind`](../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
+| `criticality` | attribute | [`CriticalityKind`](../../../core/enumerations/memo_enumerations_core.md#criticalitykind) | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
 | `taskGoal` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
 | `expectedDuration` | attribute | `DurationValue` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
 | `expectedDifficulty` | attribute | [`DemandLevelKind`](memo_activities.md#demandlevelkind) | `0..1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
-| `instruments` | ref | [`MemoResource`](../../../core/common/memo_common.md#memoresource) | `0..*` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
-| `targets` | ref | [`MemoPart`](../../../core/common/memo_common.md#memopart) | `0..*` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
+| `instruments` | ref | [`MemoResource`](../../../core/elements/memo_elements.md#memoresource) | `0..*` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
+| `targets` | ref | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) | `0..*` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
 | `frequencyOfUse` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
-| `potentialHarm` | attribute | `String` | `0..1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
-| `severityIfFailed` | attribute | [`SeverityKind`](../../../core/enumerations/memo_enumerations.md#severitykind) | `0..1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
 | `automated` | attribute | `Boolean` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
 | `perceptualCue` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
 | `feedbackExpected` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
@@ -113,51 +108,7 @@ abstract action def ScenarioStep specializes MemoAction
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-
-
-
-## ClinicalStep
-
-A step of a clinical scenario, the same whatever system is used.
-
-[How to use ClinicalStep](../../../../ontology/operational.md#clinicalstep)
-
-```sysml
-action def ClinicalStep specializes ScenarioStep
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `action def` |
-| Abstract | No |
-| Specializes | [`ScenarioStep`](memo_activities.md#scenariostep) |
-
-
-
-
-### Inherited MEMO features
-
-??? info "Show 16 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `trigger` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
-    | `preCondition` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
-    | `postCondition` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
-    | `criticality` | attribute | [`CriticalityKind`](../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
-    | `taskGoal` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
-    | `expectedDuration` | attribute | `DurationValue` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
-    | `expectedDifficulty` | attribute | [`DemandLevelKind`](memo_activities.md#demandlevelkind) | `0..1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
-    | `instruments` | ref | [`MemoResource`](../../../core/common/memo_common.md#memoresource) | `0..*` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
-    | `targets` | ref | [`MemoPart`](../../../core/common/memo_common.md#memopart) | `0..*` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
-    | `frequencyOfUse` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
-    | `potentialHarm` | attribute | `String` | `0..1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
-    | `severityIfFailed` | attribute | [`SeverityKind`](../../../core/enumerations/memo_enumerations.md#severitykind) | `0..1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
-    | `automated` | attribute | `Boolean` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
-    | `perceptualCue` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
-    | `feedbackExpected` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -187,23 +138,21 @@ action def OperativeAction specializes ScenarioStep
 
 ### Inherited MEMO features
 
-??? info "Show 16 inherited features"
+??? info "Show 14 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
     | `trigger` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
     | `preCondition` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
     | `postCondition` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
-    | `criticality` | attribute | [`CriticalityKind`](../../../core/enumerations/memo_enumerations.md#criticalitykind) | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
+    | `criticality` | attribute | [`CriticalityKind`](../../../core/enumerations/memo_enumerations_core.md#criticalitykind) | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
     | `taskGoal` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
     | `expectedDuration` | attribute | `DurationValue` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
     | `expectedDifficulty` | attribute | [`DemandLevelKind`](memo_activities.md#demandlevelkind) | `0..1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
-    | `instruments` | ref | [`MemoResource`](../../../core/common/memo_common.md#memoresource) | `0..*` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
-    | `targets` | ref | [`MemoPart`](../../../core/common/memo_common.md#memopart) | `0..*` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
+    | `instruments` | ref | [`MemoResource`](../../../core/elements/memo_elements.md#memoresource) | `0..*` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
+    | `targets` | ref | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) | `0..*` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
     | `frequencyOfUse` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
-    | `potentialHarm` | attribute | `String` | `0..1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
-    | `severityIfFailed` | attribute | [`SeverityKind`](../../../core/enumerations/memo_enumerations.md#severitykind) | `0..1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
     | `automated` | attribute | `Boolean` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
     | `perceptualCue` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
     | `feedbackExpected` | attribute | `String` | `1` | — | [`ScenarioStep`](memo_activities.md#scenariostep) |
@@ -224,7 +173,7 @@ part def TaskDifficultyAssessment specializes MemoPart
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+| Specializes | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -246,24 +195,20 @@ part def TaskDifficultyAssessment specializes MemoPart
 | `assessmentMethod` | attribute | `String` | `1` | — | [`TaskDifficultyAssessment`](memo_activities.md#taskdifficultyassessment) |
 | `userPopulation` | ref | [`User`](../context/actors/memo_actors.md#user) | `0..1` | — | [`TaskDifficultyAssessment`](memo_activities.md#taskdifficultyassessment) |
 | `useEnvironment` | ref | [`UseEnvironment`](../context/use_context/memo_use_context.md#useenvironment) | `0..1` | — | [`TaskDifficultyAssessment`](memo_activities.md#taskdifficultyassessment) |
-| `instrument` | ref | [`MemoPart`](../../../core/common/memo_common.md#memopart) | `0..1` | — | [`TaskDifficultyAssessment`](memo_activities.md#taskdifficultyassessment) |
+| `instrument` | ref | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) | `0..1` | — | [`TaskDifficultyAssessment`](memo_activities.md#taskdifficultyassessment) |
 | `scenario` | ref | [`Scenario`](../scenarios/memo_scenarios.md#scenario) | `0..1` | — | [`TaskDifficultyAssessment`](memo_activities.md#taskdifficultyassessment) |
 
 ### Inherited MEMO features
 
-??? info "Show 9 inherited features"
+??? info "Show 5 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -291,7 +236,7 @@ connection def ActsOn :> MemoRelationship
 | --- | --- | --- | --- | --- | --- |
 | `statedBy` | attribute | `String` | `1` | `"targets"` | [`ActsOn`](memo_activities.md#actson) |
 | `actingStep` | end | [`ScenarioStep`](memo_activities.md#scenariostep) | `1` | — | [`ActsOn`](memo_activities.md#actson) |
-| `actedOnPart` | end | [`MemoPart`](../../../core/common/memo_common.md#memopart) | `1` | — | [`ActsOn`](memo_activities.md#actson) |
+| `actedOnPart` | end | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) | `1` | — | [`ActsOn`](memo_activities.md#actson) |
 
 ### Inherited MEMO features
 
@@ -307,28 +252,6 @@ connection def ActsOn :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../core/relationships/memo_relationships.md#memorelationship) |
-
-
-
-## ActsOnMetadata
-
-Acts on metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <actsOn> ActsOnMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
 
 
 
@@ -375,28 +298,6 @@ connection def AssessesDifficulty :> MemoRelationship
 
 
 
-## AssessesDifficultyMetadata
-
-Assesses difficulty metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <assessesDifficulty> AssessesDifficultyMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
 ## Package and source details
 
 Public namespace: `memo::architecture::operational::activities`. Declared packages: `memo_architecture_operational_activities`.
@@ -410,8 +311,8 @@ Public namespace: `memo::architecture::operational::activities`. Declared packag
     | private | `memo_core_stdlib_quantities::*` |
     | private | `Metaobjects::SemanticMetadata` |
     | private | `ScalarValues::*` |
-    | private | `memo_core_common::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_core_elements::*` |
+    | private | `memo_core_enumerations_core::*` |
     | private | `memo_core_relationships::*` |
     | private | `memo_architecture_operational_context_actors::*` |
     | private | `memo_architecture_operational_context_use_context::*` |
@@ -469,8 +370,8 @@ Public namespace: `memo::architecture::operational::activities`. Declared packag
         private import Metaobjects::SemanticMetadata;
         private import ScalarValues::*;
 
-        private import memo_core_common::*;
-        private import memo_core_enumerations::*;
+        private import memo_core_elements::*;
+        private import memo_core_enumerations_core::*;
         private import memo_core_relationships::*;
         private import memo_architecture_operational_context_actors::*;
         private import memo_architecture_operational_context_use_context::*;
@@ -495,8 +396,8 @@ Public namespace: `memo::architecture::operational::activities`. Declared packag
         // to-be) without changing type. This one type merges the former
         // OperationalActivity, UserTask, SystemAction and TaskStep: a "user task"
         // is simply an OperativeAction a User performs; finer steps are nested
-        // OperativeActions. Human-factors fields (potentialHarm, severityIfFailed,
-        // perceptualCue …) are optional, meaningful when a User is the performer.
+        // OperativeActions. A step whose failure could cause serious harm is also a
+        // `CriticalTask` (memo_assurance_human_factors), which holds that harm.
         //
         // A step is at the level of the scenario it is in, and says so by its type: a `ClinicalStep` is a step
         // of a `ClinicalScenario`, an `OperativeAction` a step of an `OperativeScenario` (CR-ONT-139).
@@ -518,16 +419,9 @@ Public namespace: `memo::architecture::operational::activities`. Declared packag
             ref instruments : MemoResource[0..*];
             ref targets : MemoPart[0..*];
             attribute frequencyOfUse : String;
-            attribute potentialHarm : String[0..1];
-            attribute severityIfFailed : SeverityKind[0..1];
             attribute automated : Boolean;
             attribute perceptualCue : String;
             attribute feedbackExpected : String;
-        }
-        // A step of the procedure: high level, and the same whatever system is used. It opens into an
-        // `OperationalWorkflow` only where a system takes part in it. A step without one is complete.
-        action def ClinicalStep specializes ScenarioStep {
-            @MemoIdentity { :>> label = "Clinical step"; }
         }
         // A step of the work done with a system. A user, the system, or both perform it.
         action def OperativeAction specializes ScenarioStep {
@@ -566,23 +460,11 @@ Public namespace: `memo::architecture::operational::activities`. Declared packag
             end actingStep : ScenarioStep :>> source;
             end actedOnPart : MemoPart :>> target;
         }
-        abstract connection actsOnLinks : ActsOn[*];
-        metadata def <actsOn> ActsOnMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = actsOnLinks meta SysML::Usage;
-        }
 
         connection def AssessesDifficulty :> MemoRelationship {
             @MemoIdentity { :>> label = "Assesses difficulty"; }
             end assessment : TaskDifficultyAssessment :>> source;
             end task : ScenarioStep :>> target;
-        }
-        abstract connection assessesDifficultyLinks : AssessesDifficulty[*];
-        metadata def <assessesDifficulty> AssessesDifficultyMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = assessesDifficultyLinks meta SysML::Usage;
         }
     }
 

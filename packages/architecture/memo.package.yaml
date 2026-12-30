@@ -1,0 +1,13 @@
+# Application/distribution descriptor for this MEMO package.
+#
+# Identity and location only. A project selects what it uses with SysML imports.
+name: '@memoarchitect/architecture'
+version: 2.0.0
+description: "What spans the five layers of the MEMO ontology: architecture decisions, variants and allocation"
+license: MIT
+tags:
+- mbse
+- memo
+- architecture
+- medical-device
+sysmlDir: ../../src/architecture/common

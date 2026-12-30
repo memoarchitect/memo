@@ -25,15 +25,15 @@ Shared tests run with the selected compiler.
 
 | You want to… | Put it in… |
 |---|---|
-| Fix or clarify an existing element, relationship, or rule | `src/` in the owning package |
+| Fix or clarify an existing element, relationship, or rule | `src/`, in the folder of the package that owns it |
 | Extend the operational world (actors, use cases, workflows, scenarios, tasks) | `src/architecture/operational/` |
 | Extend needs, requirements, risk, cybersecurity, human factors, or V&V | `src/assurance/<discipline>/` |
-| Extend architecture semantics (functional, logical, software, deployment, physical) | `src/architecture/<layer>` |
-| Add technology or domain vocabulary that is not true of every project | `extensions/<extension>/src`, publicly imported by its facade package `memo_extension_<extension>` |
+| Extend architecture semantics (functional, logical, software, deployment, physical) | `src/architecture/<layer>/` |
+| Add technology or domain vocabulary that is not true of every project | `src/<extension>/`, with a package folder `packages/extension-<extension>/` and a facade `memo_extension_<extension>` that publicly imports it ([create an extension](ontology/extensions/authoring.md)) |
 | Demonstrate using an extension | a focused example under `examples/` whose binding package publicly imports the extension facade |
-| Extend UI or interaction definitions | `src/architecture/implementation/ui` |
-| Add a device-specific mode, interface, control, or kind | `profile/` or a project package — **not** the core |
-| Add or adjust a workflow, gate, or viewpoint binding | `methodologies/default/src/` or `src/viewpoints/` |
+| Extend UI or interaction definitions | `src/architecture/implementation/ui/` |
+| Add a device-specific mode, interface, control, or kind | a project package, **not** the core |
+| Add or adjust a workflow, gate, or viewpoint binding | `src/methodology/`, or the `viewpoints/` folder of the package |
 | Change or add a starter project | `templates/<template-id>/` and the `templates` map in `memo.manifest.yaml` |
 | Demonstrate a modeling pattern | a focused example under `examples/` (see [the examples guide](examples/index.md)) |
 
@@ -56,7 +56,8 @@ a documented modeling rule, not a quiet exception:
    a reference is a typed `ref`; strings are labels at most.
 5. **Namespace-aligned directories, stable public package names, one
    content-bearing leaf package per file, no qualified package declarations,
-   and no examples under `src/`.**
+   one folder of `src/` per published package, and only SysML files
+   under `src/`.**
 
 ## Validate before you open a pull request
 
@@ -68,7 +69,7 @@ node scripts/build-kpar.mjs          # external portability gate
 pdm run docs-build                # if you touched docs
 ```
 
-A new concept additionally needs registration in `src/memo_namespaces.sysml`, an update to the
+A new concept additionally needs registration in `src/memo.sysml`, an update to the
 [SysML source reference](reference/index.md), and an example that exercises
 it.
 
@@ -97,4 +98,4 @@ docs. Every public element or relationship must be documented with:
 
 ## Keep release labels accurate
 
-`VERSION` identifies the source and documentation version. `docs/release-status.json` records the npm release last verified as published, with the verification date and registry URL. Update that record only after checking publication. Run `node scripts/sync-version.mjs` to update Home, the release index and the pinned npm install command together. `README.md` ships in the npm package, so its install command names `VERSION`. Development documentation must not present an unavailable version as the published npm release.
+`versions.yaml` holds the version of every package, and `memo` in it is also the documentation version. See [Versions and releases](reference/versions.md). `docs/release-status.json` records the npm release last verified as published, with the verification date and registry URL. Update that record only after checking publication. Run `node scripts/sync-version.mjs` to update Home, the release index and the pinned npm install command together. `README.md` ships in the npm package, so its install command names `VERSION`. Development documentation must not present an unavailable version as the published npm release.

@@ -3,11 +3,12 @@
 // memo_architecture_implementation_hardware_structure, and hardware ports and
 // interfaces live in memo_architecture_implementation_hardware_interfaces.
 package memo_architecture_realization_physical {
+    private import AADL;
     private import memo_core_stdlib_quantities::*;
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
-    private import memo_core_enumerations::*;
+    private import memo_core_elements::*;
+    private import memo_core_enumerations_realization::*;
     // For PhysicalElement: a processing node and a memory device ARE physical
     // things — a board and a chip — and specialized MemoPart directly only
     // because the physical family had no shared root until CR-ONT-079 needed

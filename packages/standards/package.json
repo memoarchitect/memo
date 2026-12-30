@@ -1,0 +1,41 @@
+{
+  "name": "@memoarchitect/standards",
+  "version": "2.0.0",
+  "description": "The standards MEMO models are checked against, with their clauses: ISO 14971, IEC 62304, IEC 62366-1, ISO 13485, FDA cybersecurity and others",
+  "homepage": "https://memoarchitect.com/memo/",
+  "keywords": [
+    "sysml-v2",
+    "mbse",
+    "memo",
+    "standards",
+    "iso-14971",
+    "iec-62304",
+    "iec-62366",
+    "iso-13485",
+    "fda-cybersecurity",
+    "medical-device"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/memoarchitect/memo.git",
+    "directory": "packages/standards"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "README.md",
+    "LICENSES/MIT.txt",
+    "memo.package.yaml",
+    "src/foundation/standards/",
+    "templates/"
+  ],
+  "dependencies": {
+    "@memoarchitect/documents": "workspace:^"
+  }
+}

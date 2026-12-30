@@ -221,13 +221,6 @@ Use `RosContainerImage` for a built ROS image and `RosContainerRuntime` for its 
 
 | Element | Description | Declaration |
 | --- | --- | --- |
-| <span id="rosactionexecution"></span>[`RosActionExecution`](#rosactionexecution) | Abstract parent for the execution states of a ROS action. | [API](../../sysml-api/middleware/ros/memo_middleware_ros.md#rosactionexecution) |
-| <span id="rosactionaccepted"></span>[`RosActionAccepted`](#rosactionaccepted) | The state in which the server has accepted the goal. | [API](../../sysml-api/middleware/ros/memo_middleware_ros.md#rosactionaccepted) |
-| <span id="rosactionexecuting"></span>[`RosActionExecuting`](#rosactionexecuting) | The state in which the server is performing the action. | [API](../../sysml-api/middleware/ros/memo_middleware_ros.md#rosactionexecuting) |
-| <span id="rosactioncanceling"></span>[`RosActionCanceling`](#rosactioncanceling) | The state in which cancellation is in progress. | [API](../../sysml-api/middleware/ros/memo_middleware_ros.md#rosactioncanceling) |
-| <span id="rosactionsucceeded"></span>[`RosActionSucceeded`](#rosactionsucceeded) | The terminal state for successful completion. | [API](../../sysml-api/middleware/ros/memo_middleware_ros.md#rosactionsucceeded) |
-| <span id="rosactioncanceled"></span>[`RosActionCanceled`](#rosactioncanceled) | The terminal state for a canceled action. | [API](../../sysml-api/middleware/ros/memo_middleware_ros.md#rosactioncanceled) |
-| <span id="rosactionaborted"></span>[`RosActionAborted`](#rosactionaborted) | The terminal state for an action that the server aborted. | [API](../../sysml-api/middleware/ros/memo_middleware_ros.md#rosactionaborted) |
 
 ### Quality of service
 

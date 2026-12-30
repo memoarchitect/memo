@@ -7,12 +7,13 @@ Register the repository's `src/` directory as a library source in your SysML v2 
 
 1. Obtain a local checkout of the [`memo`](https://github.com/memoarchitect/memo) repository.
 2. Keep its `src/` directory intact. That directory is the MEMO
-source library; `src/memo_namespaces.sysml` declares its public entry point.
+source library; `src/memo.sysml` declares its public entry point.
 
 ```text
 memo/
 ├── src/
-│   └── memo_namespaces.sysml
+│   ├── memo.sysml
+│   └── …
 └── syside.toml
 ```
 

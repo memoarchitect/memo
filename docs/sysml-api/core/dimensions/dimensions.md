@@ -7,72 +7,7 @@ Core · [Read the guide](../../../reference/areas/core.md)
 
 [Table notation](../../index.md#how-to-read-a-definition)
 
-- [`RealizationStageKind`](#realizationstagekind)
-- [`CrossCuttingConcernKind`](#crosscuttingconcernkind)
 - [`ElementStatusKind`](#elementstatuskind)
-- [`RealizationClassification`](#realizationclassification)
-- [`CrossCuttingClassification`](#crosscuttingclassification)
-
-
-## RealizationStageKind
-
-Realization stages of one element identity across the product lifecycle (proposal through retirement). Orthogonal to the axis: a single identity progresses through stages without changing its owner.
-
-
-
-```sysml
-enum def RealizationStageKind
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `enum def` |
-| Abstract | No |
-| Specializes | — |
-
-### Allowed values
-
-- `proposed`
-- `specified`
-- `designed`
-- `built`
-- `configured`
-- `assembled`
-- `deployed`
-- `operated`
-- `retired`
-
-
-
-
-
-## CrossCuttingConcernKind
-
-Cross-cutting concerns orthogonal to the axis.
-
-
-
-```sysml
-enum def CrossCuttingConcernKind
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `enum def` |
-| Abstract | No |
-| Specializes | — |
-
-### Allowed values
-
-- `evidence`
-- `traceability`
-- `configurationManagement`
-- `changeControl`
-- `regulatoryCompliance`
-- `clinicalPerformance`
-
-
-
 
 
 ## ElementStatusKind
@@ -105,65 +40,11 @@ enum def ElementStatusKind
 
 
 
-## RealizationClassification
-
-Metadata carriers for tagging non-part constructs (actions, ports, interfaces, items, views) with the orthogonal dimensions. Part-based elements carry these directly as attributes of MemoPart. Axis ownership is never tagged here — it is the construct's owning package.
-
-
-
-```sysml
-metadata def RealizationClassification
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | — |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `stage` | attribute | [`RealizationStageKind`](dimensions.md#realizationstagekind) | `0..1` | — | [`RealizationClassification`](dimensions.md#realizationclassification) |
-
-
-
-
-## CrossCuttingClassification
-
-Cross cutting classification definition.
-
-
-
-```sysml
-metadata def CrossCuttingClassification
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | — |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `crossCutting` | attribute | [`CrossCuttingConcernKind`](dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`CrossCuttingClassification`](dimensions.md#crosscuttingclassification) |
-
-
-
-
 ## Package and source details
 
 Public namespace: `memo::core::dimensions`. Declared packages: `memo_core_dimensions`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/dimensions/dimensions.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/foundation/core/dimensions/dimensions.sysml)
 
 ??? info "Imports"
 
@@ -185,34 +66,6 @@ Public namespace: `memo::core::dimensions`. Declared packages: `memo_core_dimens
     package memo_core_dimensions {
         private import ScalarValues::*;
 
-        // Realization stages of one element identity across the product
-        // lifecycle (proposal through retirement). Orthogonal to the axis:
-        // a single identity progresses through stages without changing its owner.
-        enum def RealizationStageKind {
-            // Put forward but not yet specified — a candidate under consideration,
-            // so a design alternative can be modelled and traced without implying
-            // it has been accepted into the specification.
-            enum proposed;
-            enum specified;
-            enum designed;
-            enum built;
-            enum configured;
-            enum assembled;
-            enum deployed;
-            enum operated;
-            enum retired;
-        }
-
-        // Cross-cutting concerns orthogonal to the axis.
-        enum def CrossCuttingConcernKind {
-            enum evidence;
-            enum traceability;
-            enum configurationManagement;
-            enum changeControl;
-            enum regulatoryCompliance;
-            enum clinicalPerformance;
-        }
-
         // Editorial status of the model element itself (distinct from the lifecycle
         // of the thing the element describes). This is the ONE status vocabulary in
         // MEMO: every element carries `status : ElementStatusKind`, whatever its
@@ -231,18 +84,6 @@ Public namespace: `memo::core::dimensions`. Declared packages: `memo_core_dimens
             enum released;
             enum deprecated;
             enum retired;
-        }
-
-        // Metadata carriers for tagging non-part constructs (actions, ports,
-        // interfaces, items, views) with the orthogonal dimensions. Part-based
-        // elements carry these directly as attributes of MemoPart. Axis ownership
-        // is never tagged here — it is the construct's owning package.
-        metadata def RealizationClassification {
-            attribute stage : RealizationStageKind[0..1];
-        }
-
-        metadata def CrossCuttingClassification {
-            attribute crossCutting : CrossCuttingConcernKind[0..*];
         }
     }
 

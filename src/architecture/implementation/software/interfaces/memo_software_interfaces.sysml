@@ -5,16 +5,19 @@
 // (`DataPort`, `EventPort`, `EventDataPort`) and `ComponentExchange` specialize
 // the upstream AADL library (`externals/sysmlv2-aadl`) by qualified name.
 package memo_architecture_implementation_software_interfaces {
+    private import AADL;
     private import memo_core_stdlib_quantities::*;
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
-    private import memo_core_enumerations::*;
+    private import memo_core_elements::*;
+    private import memo_core_enumerations_core::*;
+    private import memo_core_enumerations_functional::*;
+    private import memo_core_enumerations_implementation::*;
 
     // Software interaction contracts. Concrete technologies add their
     // protocol roles and message flows; ports remain the endpoints that
     // components actually own.
-    abstract interface def SoftwareInterface specializes Interface {
+    abstract interface def SoftwareInterface specializes MemoInterface {
         @MemoIdentity { :>> label = "Software interface"; }
         attribute :>> direction default DirectionKind::inputOutput;
         attribute apiStyle : String;
@@ -40,8 +43,6 @@ package memo_architecture_implementation_software_interfaces {
 
     abstract interface def DataInterface specializes MemoInterface {
         @MemoIdentity { :>> label = "Data interface"; }
-        attribute interfaceKind : InterfaceKind;
-        attribute protocolSemantics : String;
     }
 
     // Software boundary port base. Delivery semantics (sampled data vs. queued

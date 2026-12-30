@@ -71,8 +71,9 @@ package memo_architecture_functional_functions {
     private import Metaobjects::SemanticMetadata;
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
-    private import memo_core_enumerations::*;
+    private import memo_core_elements::*;
+    private import memo_core_enumerations_core::*;
+    private import memo_core_enumerations_functional::*;
     private import memo_core_relationships::*;
     private import memo_architecture_operational_activities::*;
     private import memo_architecture_operational_scenarios::*;

@@ -1,0 +1,14 @@
+# Application/distribution descriptor for this MEMO package.
+#
+# Identity and location only. A project selects what it uses with SysML imports.
+name: '@memoarchitect/risk'
+version: 2.0.0
+description: "Risk management for MEMO models (ISO 14971): hazards, harms, risk controls, FMEA, essential performance and post-market surveillance"
+license: MIT
+tags:
+- mbse
+- memo
+- risk
+- iso-14971
+- medical-device
+sysmlDir: ../../src/assurance/risk

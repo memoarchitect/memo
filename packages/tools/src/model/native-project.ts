@@ -26,10 +26,11 @@ import { existsSync, readFileSync, readdirSync, realpathSync, statSync } from 'n
 import { dirname, extname, join, relative, resolve, sep } from 'node:path';
 import { readPackageManifest } from './package-manifest.js';
 import { satisfiesRange } from './version-range.js';
-import { discoverMemoManifests, findMemoManifests, resolveManifestPath } from './manifest.js';
+import { discoverMemoManifests, findMemoManifests, resolveManifestPath, type LoadedMemoManifest } from './manifest.js';
 import { importKpar } from './kpar.js';
 import {
-    MEMO_PACKAGES, archiveFolders, bundledPackageFolders, declaredPackages, foldersUpFrom, npmNameOf, npmPackageFolders, sysandPackages,
+    MEMO_PACKAGES, SCOPE, archiveFolders, bundledPackageFolders, bundledPackagesFirst, declaredPackages, foldersUpFrom, npmNameOf, npmPackageFolders, ontologyPackages,
+    sysandPackages,
     type InstalledPackage,
 } from './installed-packages.js';
 import type { SemanticOrigin } from './source-provenance.js';
@@ -80,7 +81,7 @@ export interface LibraryRoot {
 
 /** One SysML package the resolver found, and where it came from. */
 export interface ResolvedPackage {
-    /** Declared SysML package name, e.g. "memo_methodology_core". */
+    /** Declared SysML package name, e.g. "memo_methodology_definitions". */
     qualifiedName: string;
     /** Files declaring it. A package may be split across files. */
     files: string[];
@@ -186,7 +187,9 @@ export interface NativeDiagnostic {
         | 'dependency-version'
         | 'deprecated-binding-spelling'
         | 'package-not-listed'
-        | 'library-root-shadowed';
+        | 'library-root-shadowed'
+        | 'package-ontology-mismatch'
+        | 'project-lists-other-versions';
     message: string;
     file?: string;
     /** `warning` for one that does not stop the model resolving (a deprecated spelling); absent means it may. */
@@ -269,6 +272,7 @@ export function canonicalPath(path: string): string {
 export function discoverLibraryRoots(
     projectRoot: string,
     onShadowed?: (kept: LibraryRoot, ignored: LibraryRoot) => void,
+    onUnusable?: (ontology: LibraryRoot, ignored: LibraryRoot) => void,
 ): LibraryRoot[] {
     const roots = new Map<string, LibraryRoot>();
     const sameFolder = (a: LibraryRoot, b: LibraryRoot) => canonicalPath(a.dir) === canonicalPath(b.dir);
@@ -304,17 +308,14 @@ export function discoverLibraryRoots(
             packageVersion: manifest.version,
         };
         place(abs, root);
+        // An upstream library the package carries, such as AADL, is a library of its own.
+        for (const folder of archiveFolders(abs, root.packageName).slice(1)) addArchive(folder);
     };
-
-    // What the project asked Sysand for comes first: it was added to this project by name, and a MEMO
-    // installation carries the same packages for every project. Only an explicit override is nearer.
-    const fromSysand = () => { for (const installed of sysandPackages(projectRoot)) addArchive(installed); };
-    if (!process.env.MEMO_ONTOLOGY_PATH) fromSysand();
 
     // Distribution manifests map a package name to a directory. They are an
     // application/distribution setting: they make a package available, they do
     // not select it.
-    for (const found of [...findMemoManifests(projectRoot), ...discoverMemoManifests([projectRoot])]) {
+    const addManifest = (found: LoadedMemoManifest): void => {
         for (const subpath of Object.values(found.manifest.packages ?? {})) {
             add(resolveManifestPath(found, subpath));
         }
@@ -335,7 +336,22 @@ export function discoverLibraryRoots(
             if (!existsSync(abs) || roots.has(abs)) continue;
             place(abs, { dir: abs, sysmlDir: abs, packageName: name });
         }
+    };
+
+    // In MEMO Architect, MEMO's own packages all come from the installation, so they are found first and are one set.
+    // The project's other packages, such as an extension of its own, follow as always.
+    if (bundledPackagesFirst(projectRoot)) {
+        const folders = bundledPackageFolders();
+        for (const found of discoverMemoManifests(folders)) addManifest(found);
+        for (const folder of folders) add(folder);
     }
+
+    // What the project asked Sysand for comes first: it was added to this project by name, and a MEMO
+    // installation carries the same packages for every project. Only an explicit override is nearer.
+    const fromSysand = () => { for (const installed of sysandPackages(projectRoot)) addArchive(installed); };
+    if (!process.env.MEMO_ONTOLOGY_PATH) fromSysand();
+
+    for (const found of [...findMemoManifests(projectRoot), ...discoverMemoManifests([projectRoot])]) addManifest(found);
 
     if (process.env.MEMO_ONTOLOGY_PATH) fromSysand();
 
@@ -380,7 +396,31 @@ export function discoverLibraryRoots(
     // `finishResolution` says which packages it uses and does not list.
     for (const folder of bundledPackageFolders()) add(folder);
 
-    return [...roots.values()];
+    // Before 2.0 the ontology was one package. A project that keeps such a version has its layers and disciplines in
+    // it, so the ones that came with MEMO Tools would declare them again: they are one set, and the project's is
+    // used. What is built on them, as clinical 2.0 is, does not go with that ontology either.
+    const ontology = [...roots.values()].find(root => root.packageName === `${SCOPE}ontology`);
+    // Sysand has its package file beside its sources. npm has it above its descriptor: `packages/ontology/`, or `ontology/` before 2.0.
+    const needs = ontology && [ontology.dir, dirname(ontology.dir), dirname(dirname(ontology.dir))].map(dir => declaredPackages(dir, { development: false })).find(Boolean);
+    if (!ontology || !needs) return [...roots.values()];
+    const parts = new Set([...ontologyPackages()].filter(name => !name.startsWith(`${SCOPE}extension-`)));
+    if (needs.has(`${SCOPE}core`)) {
+        // The other way round, clinical 1.2 has none of the rules that the ontology passed on to it.
+        for (const root of roots.values()) {
+            if (root.packageName !== `${SCOPE}extension-clinical`) continue;
+            const built = declaredPackages(root.dir, { development: false });
+            if (built && ![...built].some(name => parts.has(name))) onUnusable?.(ontology, root);
+        }
+        return [...roots.values()];
+    }
+    return [...roots.values()].filter(root => {
+        if (parts.has(root.packageName)) return false;
+        // The anatomy reads only names of `core` that the ontology always had, so it goes with both.
+        const builtOnParts = root.packageName.startsWith(`${SCOPE}extension-`)
+            && [...declaredPackages(root.dir, { development: false }) ?? []].some(name => parts.has(name) && name !== `${SCOPE}core`);
+        if (builtOnParts) onUnusable?.(ontology, root);
+        return !builtOnParts;
+    });
 }
 
 const MEMO_PACKAGE_NAMES: ReadonlySet<string> = new Set(MEMO_PACKAGES.map(({ name }) => name));
@@ -389,9 +429,19 @@ const MEMO_PACKAGE_NAMES: ReadonlySet<string> = new Set(MEMO_PACKAGES.map(({ nam
 function dependsOn(root: LibraryRoot, name: string, roots: readonly LibraryRoot[], seen = new Set<string>()): boolean {
     if (seen.has(root.packageName)) return false;
     seen.add(root.packageName);
-    const direct = declaredPackages(root.dir);
+    // What a package needs only for its own development is not installed with it.
+    const direct = declaredPackages(root.dir, { development: false });
     if (!direct) return false;
     return direct.has(name) || roots.some(r => direct.has(r.packageName) && dependsOn(r, name, roots, seen));
+}
+
+/** The MEMO packages among `used` that the project neither lists nor gets with one it lists. */
+export function unlistedPackages(projectRoot: string, used: readonly string[], roots: readonly LibraryRoot[]): string[] {
+    const declared = declaredPackages(projectRoot);
+    if (!declared) return [];
+    const broughtIn = declared.has('@memoarchitect/ontology') ? ontologyPackages() : new Set<string>();
+    return used.filter(name => MEMO_PACKAGE_NAMES.has(name) && !declared.has(name) && !broughtIn.has(name)
+        && !roots.some(r => declared.has(r.packageName) && dependsOn(r, name, roots)));
 }
 
 // ─── Import closure ───────────────────────────────────────────────────────────
@@ -414,6 +464,7 @@ export interface PackageIndexEntry {
 }
 
 function collectSysmlFiles(dir: string, out: string[] = []): string[] {
+    if (dir.endsWith('.sysml') && statSync(dir, { throwIfNoEntry: false })?.isFile()) return [dir];
     let entries: string[] = [];
     try { entries = readdirSync(dir); } catch { return out; }
     for (const name of entries) {
@@ -540,13 +591,40 @@ export function discoverProjectSources(projectRoot: string): ProjectSources {
         }
     }
 
+    const ours = new Set([`${SCOPE}ontology`, ...MEMO_PACKAGE_NAMES, ...ontologyPackages()]);
     const shadowed: { kept: LibraryRoot; ignored: LibraryRoot }[] = [];
     // Two copies at one version are the same package, so which is read makes no difference.
     const libraryRoots = discoverLibraryRoots(root, (kept, ignored) => {
         // The template of a new project has no name yet, and the AADL library goes with its ontology, which is compared.
         if (kept.packageName.includes('{{') || kept.packageName === 'sysmlv2-aadl') return;
         if (!kept.packageVersion || kept.packageVersion !== ignored.packageVersion) shadowed.push({ kept, ignored });
+    }, (ontology, ignored) => {
+        // One the project does not list came with MEMO Tools, and the project does without it.
+        if (!declaredPackages(root)?.has(ignored.packageName)) return;
+        diagnostics.push({
+            code: 'package-ontology-mismatch',
+            message: `${ignored.packageName} ${ignored.packageVersion ?? ''} cannot be used with ${ontology.packageName} ${ontology.packageVersion ?? ''}: `
+                + 'from 2.0 the ontology is made of several packages, so both must be from before that or both from after it. Run `memo upgrade`, or give both the same version in the project\'s dependencies.',
+        });
     });
+    // A package left out is not used from any place, so it is not reported as found in two.
+    for (let i = shadowed.length - 1; i >= 0; i--) if (!libraryRoots.includes(shadowed[i].kept)) shadowed.splice(i, 1);
+    if (bundledPackagesFirst(root)) {
+        const listed = declaredPackages(root);
+        const others = shadowed.filter(({ kept }) => listed?.has(kept.packageName) && ours.has(kept.packageName));
+        if (others.length > 0) {
+            const bare = (name: string): string => name.replace(SCOPE, '');
+            const versions = new Set(others.map(({ kept, ignored }) => `${bare(kept.packageName)} ${ignored.packageVersion ?? 'without a version'}`));
+            const own = libraryRoots.find(({ packageName }) => packageName === `${SCOPE}ontology`);
+            diagnostics.push({
+                code: 'project-lists-other-versions',
+                severity: 'warning',
+                message: `MEMO Architect reads this project with the MEMO packages it comes with${own ? `, ontology ${own.packageVersion}` : ''}. The project lists other versions: ${[...versions].join(', ')}. Run \`memo upgrade --sync-only\` to move the project to the versions in use.`,
+            });
+        }
+        // The others came with a package of the project, and none of them is read.
+        for (let i = shadowed.length - 1; i >= 0; i--) if (ours.has(shadowed[i].kept.packageName)) shadowed.splice(i, 1);
+    }
     if (shadowed.length > 0) {
         const version = (r: LibraryRoot) => r.packageVersion ?? 'no version';
         const names = shadowed.map(s => `${s.kept.packageName} (${version(s.kept)}, not ${version(s.ignored)})`);
@@ -566,7 +644,7 @@ export function discoverProjectSources(projectRoot: string): ProjectSources {
     const projectFiles = [...new Set(includes.filter(include => extname(include).toLowerCase() !== '.kpar').flatMap(include => {
         const sourceRoot = resolve(root, include);
         return collectSysmlFiles(sourceRoot);
-    }))].filter(f => !libraryRoots.some(r => f.startsWith(r.sysmlDir + sep)));
+    }))].filter(f => !libraryRoots.some(r => f === r.sysmlDir || f.startsWith(r.sysmlDir + sep)));
     for (const f of projectFiles) fileToRoot.set(f, undefined);
 
     const libraryFiles: string[] = [];
@@ -694,19 +772,14 @@ export function finishResolution(
 
     // A MEMO package the model imports and the project does not list is found only because this installation
     // carries a copy, so its version is whatever is installed, and another tool does not find it at all.
-    const declared = declaredPackages(root);
-    if (declared) {
-        const listed = (name: string): boolean => declared.has(name)
-            || libraryRoots.some(r => declared.has(r.packageName) && dependsOn(r, name, libraryRoots));
-        const missing = selectedRoots.map(r => r.packageName).filter(name => MEMO_PACKAGE_NAMES.has(name) && !listed(name));
-        if (missing.length > 0) {
-            diagnostics.push({
-                code: 'package-not-listed',
-                severity: 'warning',
-                message: `The model imports from ${missing.join(' and ')}, which the project does not list as a dependency. `
-                    + 'Run `memo migrate-packages` to add it.',
-            });
-        }
+    const missing = unlistedPackages(root, selectedRoots.map(r => r.packageName), libraryRoots);
+    if (missing.length > 0) {
+        diagnostics.push({
+            code: 'package-not-listed',
+            severity: 'warning',
+            message: `The model imports from ${missing.join(' and ')}, which the project does not list as a dependency. `
+                + 'Run `memo migrate-packages` to add it.',
+        });
     }
 
     // ── The binding ──────────────────────────────────────────────────────────

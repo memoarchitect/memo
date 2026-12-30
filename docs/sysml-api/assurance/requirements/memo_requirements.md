@@ -7,53 +7,10 @@ Requirements · [Read the guide](../../../ontology/requirements.md)
 
 [Table notation](../../index.md#how-to-read-a-definition)
 
-- [`RiskDriver`](#riskdriver)
 - [`RequirementTypeKind`](#requirementtypekind)
 - [`Requirement`](#requirement)
 - [`SystemConstant`](#systemconstant)
 - [`NotificationSpec`](#notificationspec)
-
-
-## RiskDriver
-
-A requirement-source family specialized by risk-related elements such as risks and threats.
-
-[How to use RiskDriver](../../../ontology/requirements.md#riskdriver)
-
-```sysml
-part def RiskDriver specializes RequirementDriver
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `part def` |
-| Abstract | No |
-| Specializes | [`RequirementDriver`](../../core/common/memo_common.md#requirementdriver) |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `driverKind` | attribute | `String` | `1` | — | [`RiskDriver`](memo_requirements.md#riskdriver) |
-
-### Inherited MEMO features
-
-??? info "Show 9 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-
 
 
 ## RequirementTypeKind
@@ -97,14 +54,14 @@ A specified design obligation with source information and acceptance criteria.
 [How to use Requirement](../../../ontology/requirements.md#requirement)
 
 ```sysml
-requirement def Requirement specializes MemoRequirement
+requirement def Requirement specializes MemoRequirementElement
 ```
 
 | Property | Value |
 | --- | --- |
 | Kind | `requirement def` |
 | Abstract | No |
-| Specializes | [`MemoRequirement`](../../core/common/memo_common.md#memorequirement) |
+| Specializes | [`MemoRequirementElement`](../../core/elements/memo_elements.md#memorequirementelement) |
 
 
 
@@ -113,19 +70,19 @@ requirement def Requirement specializes MemoRequirement
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `requirementType` | attribute | [`RequirementTypeKind`](memo_requirements.md#requirementtypekind) | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
-| `sourceKind` | attribute | [`RequirementSourceKind`](../../core/enumerations/memo_enumerations.md#requirementsourcekind) | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
-| `concernKind` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
+| `sourceKind` | attribute | [`RequirementSourceKind`](../../core/enumerations/memo_enumerations_requirements.md#requirementsourcekind) | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
+| `concernKind` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
 | `acceptanceCriteria` | attribute | `String` | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
 | `subjectDescription` | attribute | `String` | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
 | `actorDescription` | attribute | `String` | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
 | `assumptionSummary` | attribute | `String` | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
 | `guaranteeSummary` | attribute | `String` | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
-| `notation` | attribute | [`RequirementNotationKind`](../../core/enumerations/memo_enumerations.md#requirementnotationkind) | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
-| `earsPattern` | attribute | [`EarsPatternKind`](../../core/enumerations/memo_enumerations.md#earspatternkind) | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
-| `obligation` | attribute | [`ObligationKind`](../../core/enumerations/memo_enumerations.md#obligationkind) | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
+| `notation` | attribute | [`RequirementNotationKind`](../../core/enumerations/memo_enumerations_requirements.md#requirementnotationkind) | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
+| `earsPattern` | attribute | [`EarsPatternKind`](../../core/enumerations/memo_enumerations_requirements.md#earspatternkind) | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
+| `obligation` | attribute | [`ObligationKind`](../../core/enumerations/memo_enumerations_requirements.md#obligationkind) | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
 | `conditionClause` | attribute | `String` | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
 | `systemResponse` | attribute | `String` | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
-| `safetyClass` | attribute | [`SafetyClassKind`](../../core/enumerations/memo_enumerations.md#safetyclasskind) | `0..1` | — | [`Requirement`](memo_requirements.md#requirement) |
+| `safetyClass` | attribute | [`SafetyClassKind`](../../core/enumerations/memo_enumerations_standards.md#safetyclasskind) | `0..1` | — | [`Requirement`](memo_requirements.md#requirement) |
 | `electricalSafetyRelevant` | attribute | `Boolean` | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
 | `specificationDomain` | attribute | `String` | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
 | `sourceFolder` | attribute | `String` | `1` | — | [`Requirement`](memo_requirements.md#requirement) |
@@ -136,7 +93,7 @@ requirement def Requirement specializes MemoRequirement
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
 
 
 
@@ -154,7 +111,7 @@ part def SystemConstant specializes MemoPart
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+| Specializes | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -170,19 +127,15 @@ part def SystemConstant specializes MemoPart
 
 ### Inherited MEMO features
 
-??? info "Show 9 inherited features"
+??? info "Show 5 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -200,7 +153,7 @@ part def NotificationSpec specializes MemoPart
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+| Specializes | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -208,7 +161,7 @@ part def NotificationSpec specializes MemoPart
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `priority` | attribute | [`NotificationPriorityKind`](../../core/enumerations/memo_enumerations.md#notificationprioritykind) | `1` | — | [`NotificationSpec`](memo_requirements.md#notificationspec) |
+| `priority` | attribute | [`NotificationPriorityKind`](../../core/enumerations/memo_enumerations_standards.md#notificationprioritykind) | `1` | — | [`NotificationSpec`](memo_requirements.md#notificationspec) |
 | `visualNotification` | attribute | `Boolean` | `1` | — | [`NotificationSpec`](memo_requirements.md#notificationspec) |
 | `audioNotification` | attribute | `Boolean` | `1` | — | [`NotificationSpec`](memo_requirements.md#notificationspec) |
 | `inhibitInfusion` | attribute | `Boolean` | `1` | — | [`NotificationSpec`](memo_requirements.md#notificationspec) |
@@ -218,19 +171,15 @@ part def NotificationSpec specializes MemoPart
 
 ### Inherited MEMO features
 
-??? info "Show 9 inherited features"
+??? info "Show 5 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -245,9 +194,12 @@ Public namespace: `memo::assurance::requirements`. Declared packages: `memo_assu
     | Visibility | Target |
     | --- | --- |
     | private | `ScalarValues::*` |
-    | private | `memo_core_common::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_core_elements::*` |
+    | private | `memo_core_enumerations_core::*` |
+    | private | `memo_core_enumerations_standards::*` |
+    | private | `memo_core_enumerations_requirements::*` |
     | private | `memo_assurance_requirements_needs::*` |
+    | public | `memo_core_elements::RiskDriver` |
 
 ??? code "assurance/requirements/memo_requirements.sysml"
 
@@ -255,12 +207,15 @@ Public namespace: `memo::assurance::requirements`. Declared packages: `memo_assu
     package memo_assurance_requirements {
         private import ScalarValues::*;
 
-        private import memo_core_common::*;
-        private import memo_core_enumerations::*;
+        private import memo_core_elements::*;
+        private import memo_core_enumerations_core::*;
+        private import memo_core_enumerations_standards::*;
+        private import memo_core_enumerations_requirements::*;
         // StakeholderNeed and the needs hierarchy now live in memo_assurance_requirements_needs.
         private import memo_assurance_requirements_needs::*;
-        part def RiskDriver specializes RequirementDriver {
-            @MemoIdentity { :>> label = "Risk driver"; } attribute driverKind : String; }
+
+        // Declared in core. The name here is kept for the models that use it.
+        public import memo_core_elements::RiskDriver;
 
         // What a requirement is about: the system, the software, the hardware, or
         // the instructions for use. One axis, and the members are its values.
@@ -295,7 +250,7 @@ Public namespace: `memo::assurance::requirements`. Declared packages: `memo_assu
         //   not applicable rather than failed).
         // - Use `require constraint { ... }` to state the checkable quantitative predicate that
         //   MEMO evaluates against bound model values alongside `satisfy` traceability.
-        requirement def Requirement specializes MemoRequirement {
+        requirement def Requirement specializes MemoRequirementElement {
             @MemoIdentity { :>> label = "Requirement"; }
             attribute requirementType : RequirementTypeKind;
             attribute sourceKind : RequirementSourceKind;
@@ -304,7 +259,10 @@ Public namespace: `memo::assurance::requirements`. Declared packages: `memo_assu
             // one status vocabulary in MEMO. Whether a requirement is implemented,
             // verified, or validated is read from its Realizes / VerifiedBy /
             // Validates links, not restated here.
-            attribute :>> acceptanceCriteria : String;
+            attribute acceptanceCriteria : String;
+            // The parts of the statement in words: what it is about, who is involved, what it takes for granted and
+            // what it promises. Where a tool should check them, write a `subject`, an `assume constraint` or a
+            // `require constraint`.
             attribute subjectDescription : String;
             attribute actorDescription : String;
             attribute assumptionSummary : String;

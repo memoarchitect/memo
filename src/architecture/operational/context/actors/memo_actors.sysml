@@ -9,8 +9,9 @@
 package memo_architecture_operational_context_actors {
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
-    private import memo_core_enumerations::*;
+    private import memo_core_elements::*;
+    private import memo_core_enumerations_operational::*;
+
     abstract part def OperationalParticipant specializes MemoPart {
         @MemoIdentity { :>> label = "Operational participant"; }
         attribute actorKind : ActorKind;

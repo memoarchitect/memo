@@ -8,6 +8,7 @@ export {
     type ToolchainConfig,
 } from './model/config.js';
 export * from './model/native-project.js';
+export { useBundledPackages } from './model/installed-packages.js';
 export * from './model/project-conversion.js';
 export * from './validator/builtin-rules.js';
 export * from './model/methodology-resolver.js';

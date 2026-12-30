@@ -1,0 +1,36 @@
+{
+  "name": "@memoarchitect/requirements",
+  "version": "2.0.0",
+  "description": "Requirements for MEMO models: needs, requirements and what they are derived from and satisfied by",
+  "homepage": "https://memoarchitect.com/memo/",
+  "keywords": [
+    "sysml-v2",
+    "mbse",
+    "memo",
+    "requirements",
+    "medical-device"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/memoarchitect/memo.git",
+    "directory": "packages/requirements"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "README.md",
+    "LICENSES/MIT.txt",
+    "memo.package.yaml",
+    "src/assurance/requirements/",
+    "templates/"
+  ],
+  "dependencies": {
+    "@memoarchitect/operational": "workspace:^"
+  }
+}

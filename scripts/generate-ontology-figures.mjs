@@ -10,10 +10,11 @@
 // Colour is the area an element belongs to: blue architecture, red assurance,
 // green methodology, grey core and shared foundations.
 
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { RELATIONSHIP_KINDS, byName, conformsTo, declarationRecords, root } from './lib/sysml-source.mjs';
 import { FIGURES, LAYER_FIGURES, OVERVIEW, REFERENCE_CARDS } from './ontology-figures.mjs';
+import { writePicture } from './lib/doc-pictures.mjs';
 
 const output = join(root, 'docs', 'assets', 'ontology');
 
@@ -407,16 +408,16 @@ if (problems.length) {
 }
 
 mkdirSync(output, { recursive: true });
-writeFileSync(join(output, 'overview-layers.svg'), renderMap());
-for (const layer of OVERVIEW.layers) writeFileSync(join(output, `overview-${layer.id}.svg`), renderCard(layer, AREAS.architecture));
-for (const discipline of OVERVIEW.disciplines) writeFileSync(join(output, `overview-${discipline.id}.svg`), renderCard(discipline, AREAS.assurance));
-for (const foundation of OVERVIEW.foundations) writeFileSync(join(output, `overview-${foundation.id}.svg`), renderCard(foundation, AREAS.core));
+writePicture(join(output, 'overview-layers.svg'), renderMap());
+for (const layer of OVERVIEW.layers) writePicture(join(output, `overview-${layer.id}.svg`), renderCard(layer, AREAS.architecture));
+for (const discipline of OVERVIEW.disciplines) writePicture(join(output, `overview-${discipline.id}.svg`), renderCard(discipline, AREAS.assurance));
+for (const foundation of OVERVIEW.foundations) writePicture(join(output, `overview-${foundation.id}.svg`), renderCard(foundation, AREAS.core));
 for (const figure of LAYER_FIGURES) {
-  figure.steps.forEach((_, index) => writeFileSync(join(output, `${figure.id}-step${index + 1}.svg`), renderStep(figure, index)));
-  writeFileSync(join(output, `${figure.id}.svg`), renderStep(figure, figure.steps.length - 1, true));
+  figure.steps.forEach((_, index) => writePicture(join(output, `${figure.id}-step${index + 1}.svg`), renderStep(figure, index)));
+  writePicture(join(output, `${figure.id}.svg`), renderStep(figure, figure.steps.length - 1, true));
 }
-for (const card of REFERENCE_CARDS) writeFileSync(join(output, `area-${card.id}.svg`), renderCard(card, AREAS[card.area]));
-for (const figure of SINGLE) writeFileSync(join(output, `${figure.id}.svg`), renderStep(figure, 0, true));
+for (const card of REFERENCE_CARDS) writePicture(join(output, `area-${card.id}.svg`), renderCard(card, AREAS[card.area]));
+for (const figure of SINGLE) writePicture(join(output, `${figure.id}.svg`), renderStep(figure, 0, true));
 console.log(`Generated ontology figures: overview, ${LAYER_FIGURES.length} layer(s) and ${SINGLE.length} single figure(s).`);
 
 // Keep the complete layer inventories beside the explanatory figures.

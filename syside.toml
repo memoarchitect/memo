@@ -1,20 +1,15 @@
 #:schema https://docs.sensmetry.com/schemas/latest/syside.schema.json
 
 # When this nested repository is opened directly in VS Code, its `.git` file is
-# a SysIDE root marker. Include the canonical source tree explicitly so its
-# namespace-aligned source modules and the memo:: facade resolve as one model.
+# a SysIDE root marker. `src` holds every MEMO package, and `externals` the AADL
+# library they use, so the editor sees them as one model.
 include = [
-    "externals/sysmlv2-aadl/aadl.library",
     "src",
-    # The methodology and the extensions are packages of their own that resolve
-    # against `src`, so the editor has to see them as one model.
-    "methodologies",
-    "extensions",
+    "externals",
 ]
 
 exclude = [
     "node_modules",
-    "packages",
     "output",
     ".sysand",
 ]

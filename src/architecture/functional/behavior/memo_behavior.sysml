@@ -19,8 +19,8 @@ package memo_architecture_functional_behavior {
     private import memo_core_stdlib_quantities::*;
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
-    private import memo_core_enumerations::*;
+    private import memo_core_elements::*;
+    private import memo_core_enumerations_functional::*;
 
     // A behavioural obligation, such as an invariant, transition rule, temporal
     // claim, assumption, or guarantee. It is a `requirement def` because that

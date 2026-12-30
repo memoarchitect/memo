@@ -124,7 +124,7 @@ describe.runIf(compilerConfigured)('RelationshipRegistry structural properties',
     /** Populate a registry from SysML source text, compiled as a project's own. */
     async function registryFrom(source: string): Promise<RelationshipRegistry> {
         const { api } = await compileSources(
-            [{ source: `private import ScalarValues::*;\n${source}`, filePath: 'src/core/relationships/test.sysml' }],
+            [{ source: `private import ScalarValues::*;\n${source}`, filePath: 'src/foundation/core/relationships/test.sysml' }],
             { stubs: stubKinds(['MemoPart']) });
         const registry = new RelationshipRegistry();
         registry.populateFromApi(api, handoffFileOf(api), undefined, 'project');
@@ -255,7 +255,7 @@ describe.runIf(compilerConfigured && examplesPresent)('MEMO ontology relationshi
 
     it('declares the structural slots on MemoRelationship', async () => {
         const source = readFileSync(
-            join(resolveContentPackageRoot(), 'src/core/relationships/memo_relationships.sysml'),
+            join(resolveContentPackageRoot(), 'src/foundation/core/relationships/memo_relationships.sysml'),
             'utf8');
         expect(source).toContain('attribute isReflexive : Boolean;');
         expect(source).toContain('attribute isUnique : Boolean;');
@@ -281,7 +281,7 @@ describe.runIf(compilerConfigured && examplesPresent)('MEMO ontology relationshi
     // why ports are part defs, why a function is a part with a separate action
     // stapled to it, and why allocating a function to an actor is rejected. The
     // constraints those types carried are now CR-ONT-060..073 in
-    // memo/src/rules/ontology/ontology_invariants.sysml, and
+    // the packages' rules/ontology, and
     // relation-end-strictness.test.ts is what proves they fire. An end that
     // loses its type WITHOUT a rule is the regression this exemption list
     // exists to make visible.
@@ -334,7 +334,7 @@ describe.runIf(compilerConfigured && examplesPresent)('MEMO ontology relationshi
     // metaclass boundary. Six of the seven joined this set in A0.
     const FULLY_UNTYPED = [
         'Realizes', 'AllocatedTo', 'Composes',
-        'BindsToInterface', 'CrossesTrustBoundary', 'Dependency',
+        'BindsToInterface', 'Dependency',
         // `IncludesStep` states inclusion across three unrelated metaclasses.
         // Native `include` is owner-rooted and `resolveOwnerRootedUsage` is
         // owner-type-agnostic, so it projects UseCase -> UseCase exactly as it

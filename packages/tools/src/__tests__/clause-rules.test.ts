@@ -19,8 +19,8 @@ const cli = resolve(__dirname, '../../lib/bin/memo.js');
 const MODEL = `package org_lifecycle {
     private import ScalarValues::*;
     private import memo_core_enumerations::*;
-    private import memo_core_common::*;
-    private import memo_core_common::MemoIdentity;
+    private import memo_core_elements::*;
+    private import memo_core_elements::MemoIdentity;
     private import memo_architecture_implementation_software_structure::*;
     private import memo_artifacts_configuration_management::*;
     private import memo::*;

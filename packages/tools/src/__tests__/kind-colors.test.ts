@@ -7,18 +7,19 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { describe, it, expect } from 'vitest';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { compiledExample, compilerConfigured } from '../testing/compile-source.js';
 import { resolveContentPackageRoot } from '../model/paths.js';
+import { findSysmlFiles } from '../model/sysml-files.js';
 
-const RENDERING = resolve(resolveContentPackageRoot(), 'src/viewpoints/rendering/memo_rendering.sysml');
-const METADATA = ['src/core/common/memo_common.sysml', 'src/assurance/cybersecurity/memo_cybersecurity.sysml'];
-const declared = existsSync(RENDERING)
-    ? [...readFileSync(RENDERING, 'utf8').matchAll(/kindName = "([^"]+)"; :>> kindColor = "([^"]+)"/g)].map(([, name, color]) => ({ name, color }))
-    : [];
+// Each package colours its own kinds.
+const RENDERING = findSysmlFiles(resolve(resolveContentPackageRoot(), 'src')).filter(file => /memo_rendering\w*\.sysml$/.test(file))
+    .map(file => readFileSync(file, 'utf8')).join('\n');
+const METADATA = ['src/foundation/core/elements/memo_elements.sysml', 'src/assurance/cybersecurity/memo_cybersecurity.sysml'];
+const declared = [...RENDERING.matchAll(/kindName = "([^"]+)"; :>> kindColor = "([^"]+)"/g)].map(([, name, color]) => ({ name, color }));
 
-describe.runIf(compilerConfigured && declared.length > 0)('kind colours', () => {
+describe.runIf(compilerConfigured)('kind colours', () => {
     it('name declared kinds, and each kind takes its nearest coloured supertype', async () => {
         const { registries = {} } = await compiledExample('ros-mobile-robot');
         const kinds = registries.kindRegistry!;
@@ -38,16 +39,15 @@ describe.runIf(compilerConfigured && declared.length > 0)('kind colours', () => 
         expect(dto?.color).toBe(kinds.colorOf('LogicalComponent'));
 
         // What another format calls a kind names a declared kind too, and reaches the client on that kind.
-        const terms = [...readFileSync(RENDERING, 'utf8').matchAll(/: ExchangeTerm \{.*kindName = "([^"]+)"/g)].map(([, name]) => name);
+        const terms = [...RENDERING.matchAll(/: ExchangeTerm \{.*kindName = "([^"]+)"/g)].map(([, name]) => name);
         expect(terms.filter(name => !kinds.getKind(name))).toEqual([]);
         expect(kinds.toDefinitionDTOs().flatMap(kind => kind.exchangeTerms ?? [])).toHaveLength(terms.length);
         expect(kinds.toDefinitionDTOs().find(kind => kind.name === 'ProcessingNode')?.exchangeTerms)
             .toContainEqual({ format: 'SPECTRA CSV 1.0 beta 1', column: 'Artifacts.Category', value: 'DSP', when: 'ProcessingNodeKind::DSP' });
 
         // A field of another format names MEMO features that exist, and is either filled or says why it is not.
-        const source = readFileSync(RENDERING, 'utf8');
         const fields = kinds.toDefinitionDTOs().find(kind => kind.name === 'ExchangeField')!.exchangeFields!;
-        expect(fields.map(field => `${field.table}.${field.column}`)).toEqual([...source.matchAll(/: ExchangeField \{.*exchangeColumn = "([^"]+)"/g)].map(([, column]) => column));
+        expect(fields.map(field => `${field.table}.${field.column}`)).toEqual([...RENDERING.matchAll(/: ExchangeField \{.*exchangeColumn = "([^"]+)"/g)].map(([, column]) => column));
         const relations = registries.relationshipRegistry!.toDefinitionDTOs();
         // A feature typed by any element (`ref exposedElement : MemoElement`) is not in the registry entry, so the declaration itself is read too.
         const texts = METADATA.map(path => readFileSync(resolve(resolveContentPackageRoot(), path), 'utf8')).join('\n');

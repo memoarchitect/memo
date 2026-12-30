@@ -31,7 +31,7 @@ package memo_architecture_operational_rollups {
     private import memo_core_stdlib_functions::*;
     private import memo_core_stdlib_quantities::*;
     private import memo_core_stdlib_money::*;
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_architecture_operational_activities::*;
     private import memo_architecture_operational_scenarios::*;
     private import memo_architecture_operational_workflows::*;
@@ -105,21 +105,5 @@ package memo_architecture_operational_rollups {
     calc def ScenarioWeight {
         in scenario : OperativeScenario[1];
         return weight : Real[1] = if scenario.scenarioKind == ScenarioKind::nominal ? 1.0 else scenario.likelihood;
-    }
-
-    calc def HighDemandCount {
-        in assessments : TaskDifficultyAssessment[0..*];
-        return count : Natural[1] = assessments->select { in a : TaskDifficultyAssessment[1];
-            a.overallDifficulty == DemandLevelKind::high or a.overallDifficulty == DemandLevelKind::extreme }->size();
-    }
-
-    calc def HighestDemand {
-        in assessments : TaskDifficultyAssessment[0..*];
-        return demand : DemandLevelKind[1] =
-            if assessments->exists { in a : TaskDifficultyAssessment[1]; a.overallDifficulty == DemandLevelKind::extreme } ? DemandLevelKind::extreme
-            else if assessments->exists { in a : TaskDifficultyAssessment[1]; a.overallDifficulty == DemandLevelKind::high } ? DemandLevelKind::high
-            else if assessments->exists { in a : TaskDifficultyAssessment[1]; a.overallDifficulty == DemandLevelKind::moderate } ? DemandLevelKind::moderate
-            else if assessments->exists { in a : TaskDifficultyAssessment[1]; a.overallDifficulty == DemandLevelKind::low } ? DemandLevelKind::low
-            else DemandLevelKind::minimal;
     }
 }

@@ -49,7 +49,7 @@ Those forms answer different logical-architecture questions.
 ## Reading a viewpoint declaration
 
 ```sysml
---8<-- "src/viewpoints/logical/logical_viewpoint.sysml"
+--8<-- "src/architecture/logical/viewpoints/logical/logical_viewpoint.sysml"
 ```
 
 Use declarations like this one as the source for the table above.

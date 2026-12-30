@@ -1,6 +1,6 @@
 {
   "name": "@memoarchitect/ontology",
-  "version": "1.2.2",
+  "version": "2.0.0",
   "packageManager": "pnpm@9.15.0",
   "description": "Architecture-centric, System-as-Code MBSE ontology for regulated medical devices (ISO 14971, IEC 62304, IEC 62366, FDA cybersecurity) — built on open SysML v2",
   "homepage": "https://memoarchitect.com/memo/",
@@ -17,10 +17,13 @@
     "docs:figures": "node scripts/generate-ontology-figures.mjs",
     "docs:diagrams": "node scripts/generate-reference-diagrams.mjs",
     "docs:serve": "node scripts/generate-reference-diagrams.mjs && node scripts/generate-sysml-api.mjs && node scripts/generate-exchange-mapping.mjs && node scripts/generate-ontology-figures.mjs && node scripts/generate-tutorial-models.mjs && node scripts/check-reference-coverage.mjs && python3 -m zensical serve",
-    "docs:build": "node scripts/generate-reference-diagrams.mjs && node scripts/generate-sysml-api.mjs && node scripts/generate-exchange-mapping.mjs && node scripts/generate-ontology-figures.mjs && node scripts/generate-tutorial-models.mjs && node scripts/check-reference-coverage.mjs && python3 -m zensical build --strict",
+    "docs:build": "node scripts/generate-reference-diagrams.mjs && node scripts/generate-sysml-api.mjs && node scripts/generate-exchange-mapping.mjs && node scripts/generate-ontology-figures.mjs && node scripts/generate-tutorial-models.mjs && node scripts/check-reference-coverage.mjs && python3 -m zensical build --strict && python3 scripts/add_visit_counter.py site",
     "docs:check-reference": "node scripts/check-reference-coverage.mjs",
     "version:sync": "node scripts/sync-version.mjs",
-    "version:check": "node scripts/sync-version.mjs --check"
+    "version:check": "node scripts/sync-version.mjs --check",
+    "changes:check": "node scripts/check-changes.mjs",
+    "check:boundaries": "node scripts/check-boundaries.mjs",
+    "release:plan": "node scripts/release.mjs --plan"
   },
   "engines": {
     "node": ">=26.0.0"
@@ -38,7 +41,7 @@
     "kerml",
     "ontology"
   ],
-  "license": "MIT AND CC-BY-ND-4.0 AND Apache-2.0",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/memoarchitect/memo.git"
@@ -50,36 +53,40 @@
     "./package.json": "./package.json",
     "./manifest": "./memo.manifest.yaml",
     "./src/*": "./src/*",
-    "./profile/*": "./profile/*",
     "./templates/*": "./templates/*",
     "./examples/*": "./examples/*"
   },
   "files": [
     "README.md",
     "LICENSE",
-    "LICENSES/Apache-2.0.txt",
     "memo.manifest.yaml",
-    "ontology/memo.package.yaml",
-    "profile/memo.package.yaml",
-    "src/assurance/",
-    "src/architecture/",
-    "src/artifacts/",
-    "src/core/",
-    "src/middleware/",
-    "src/rules/",
-    "src/viewpoints/",
-    "src/memo_namespaces.sysml",
+    "packages/ontology/memo.package.yaml",
+    "src/memo.sysml",
     "templates/",
     "examples/",
     "!examples/**/.memo/",
-    "externals/sysmlv2-aadl/aadl.library/",
-    "externals/sysmlv2-aadl/LICENSE.txt",
-    "externals/sysmlv2-aadl/LICENSES/",
-    "externals/sysmlv2-aadl/NOTICE.md",
-    "externals/sysmlv2-aadl/README.md",
-    "extensions/template/",
     "stage1/"
   ],
+  "dependencies": {
+    "@memoarchitect/architecture": "workspace:*",
+    "@memoarchitect/assurance": "workspace:*",
+    "@memoarchitect/core": "workspace:*",
+    "@memoarchitect/cybersecurity": "workspace:*",
+    "@memoarchitect/diagrams": "workspace:*",
+    "@memoarchitect/documents": "workspace:*",
+    "@memoarchitect/extension-anatomy-base": "workspace:*",
+    "@memoarchitect/extension-clinical": "workspace:*",
+    "@memoarchitect/functional": "workspace:*",
+    "@memoarchitect/human-factors": "workspace:*",
+    "@memoarchitect/implementation": "workspace:*",
+    "@memoarchitect/logical": "workspace:*",
+    "@memoarchitect/operational": "workspace:*",
+    "@memoarchitect/realization": "workspace:*",
+    "@memoarchitect/requirements": "workspace:*",
+    "@memoarchitect/risk": "workspace:*",
+    "@memoarchitect/standards": "workspace:*",
+    "@memoarchitect/verification": "workspace:*"
+  },
   "devDependencies": {
     "@memoarchitect/extension-anatomy": "workspace:*",
     "@memoarchitect/extension-anatomy-body-regions": "workspace:*",
@@ -93,8 +100,6 @@
     "@memoarchitect/extension-anatomy-reproductive": "workspace:*",
     "@memoarchitect/extension-anatomy-respiratory": "workspace:*",
     "@memoarchitect/extension-anatomy-urinary": "workspace:*",
-    "@memoarchitect/extension-clinical": "workspace:*",
-    "@memoarchitect/extension-risk-analysis": "workspace:*",
     "@memoarchitect/methodology-default": "workspace:*"
   }
 }

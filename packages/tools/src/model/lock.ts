@@ -11,6 +11,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
+import { bundledPackagesFirst, SCOPE } from './installed-packages.js';
 
 
 /** A single package entry in the lock file */
@@ -226,7 +227,11 @@ export function checkLockFile(
     const currentVersion = primary.packageVersion ?? '0.0.0';
     const current = { ontology: lock.ontology, version: currentVersion };
 
-    if (lock.version !== currentVersion) {
+    // MEMO Architect uses the packages it comes with, so MEMO's own can be of another version than the lock says. That is
+    // no change of the project, and `project-lists-other-versions` tells the user. The rest of the lock still counts.
+    const comesWithArchitect = (name: string): boolean => name.startsWith(SCOPE) && bundledPackagesFirst(projectRoot);
+
+    if (lock.version !== currentVersion && !comesWithArchitect(lock.ontology)) {
         return {
             ok: false,
             lockPath,
@@ -243,7 +248,7 @@ export function checkLockFile(
 
     for (const locked of lock.packages) {
         const root = byName.get(locked.name);
-        if (!root) continue;
+        if (!root || comesWithArchitect(locked.name)) continue;
         if (checksumRoot(root) !== locked.checksum) {
             return {
                 ok: false,
@@ -258,7 +263,7 @@ export function checkLockFile(
         }
     }
 
-    const dependencyProblem = checkDependencies(lock, dependencies);
+    const dependencyProblem = checkDependencies(lock, dependencies.filter(({ name }) => !comesWithArchitect(name)));
     if (dependencyProblem) return { ok: false, lockPath, locked: lock, current, message: dependencyProblem };
 
     return { ok: true, lockPath, locked: lock, current };

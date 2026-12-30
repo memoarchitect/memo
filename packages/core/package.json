@@ -1,0 +1,33 @@
+{
+  "name": "@memoarchitect/core",
+  "version": "2.0.0",
+  "description": "Basic elements every MEMO package builds on: identity, relationships, consistency rules, terms, units and quantities",
+  "homepage": "https://memoarchitect.com/memo/",
+  "keywords": [
+    "sysml-v2",
+    "mbse",
+    "memo",
+    "core",
+    "medical-device"
+  ],
+  "license": "MIT AND Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/memoarchitect/memo.git",
+    "directory": "packages/core"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "README.md",
+    "LICENSES/Apache-2.0.txt",
+    "LICENSES/MIT.txt",
+    "memo.package.yaml",
+    "src/foundation/core/"
+  ]
+}

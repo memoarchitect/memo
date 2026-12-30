@@ -1,0 +1,13 @@
+# Application/distribution descriptor for this MEMO package.
+#
+# Identity and location only. A project selects what it uses with SysML imports.
+name: '@memoarchitect/operational'
+version: 2.0.0
+description: "Operational layer of the MEMO ontology: use contexts, users, use cases, workflows, scenarios and steps, with the system as a black box"
+license: MIT
+tags:
+- mbse
+- memo
+- operational
+- medical-device
+sysmlDir: ../../src/architecture/operational

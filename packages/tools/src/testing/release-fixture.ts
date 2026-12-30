@@ -18,7 +18,7 @@
 import { variabilityFiles } from './variability-fixture.js';
 
 export const FIRMWARE = `package robot_cell_family_manipulation_firmware {
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_architecture_implementation_software_structure::*;
     private import memo_architecture_realization_deployment::*;
     private import robot_cell_family_systems_manipulation_manipulation_system::*;
@@ -33,7 +33,7 @@ export const FIRMWARE = `package robot_cell_family_manipulation_firmware {
 `;
 
 export const SYSTEM_TEST = `package robot_cell_family_lab_tests {
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_assurance_verification_validation::*;
     private import memo_core_enumerations::*;
     private import robot_cell_family_sos::*;
@@ -48,7 +48,7 @@ export const SYSTEM_TEST = `package robot_cell_family_lab_tests {
 `;
 
 export const RELEASE_RECORDS = `package robot_cell_family_release_records {
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_core_dimensions::*;
     private import memo_artifacts_configuration_management::*;
     private import robot_cell_family_sos::*;
@@ -135,7 +135,7 @@ export const RELEASE_RECORDS = `package robot_cell_family_release_records {
 
 /** A project that feeds the two manipulator releases and introduced the US output stage (plan O7). */
 export const PROJECTS = `package robot_cell_family_projects {
-    private import memo_core_common::*;
+    private import memo_core_elements::*;
     private import memo_artifacts_configuration_management::*;
     private import robot_cell_family_releases::*;
     private import robot_cell_family_manipulation_options::*;

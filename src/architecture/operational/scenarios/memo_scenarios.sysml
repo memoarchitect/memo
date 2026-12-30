@@ -15,8 +15,7 @@ package memo_architecture_operational_scenarios {
     private import Metaobjects::SemanticMetadata;
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
-    private import memo_core_enumerations::*;
+    private import memo_core_elements::*;
     private import memo_core_relationships::*;
     private import memo_architecture_operational_context_actors::*;
     private import memo_architecture_operational_context_use_context::*;
@@ -59,11 +58,6 @@ package memo_architecture_operational_scenarios {
         // derived from `perform` on the nested steps, not listed.
         ref useContext : UseContext[0..1];
     }
-    // The clinical procedure as one ordered path of clinical steps, whatever system is used. It names no
-    // product, so it carries no likelihood.
-    action def ClinicalScenario specializes Scenario {
-        @MemoIdentity { :>> label = "Clinical scenario"; }
-    }
     // One path of the work done with a system. A threat, verification or hazard-related use scenario is about
     // a product, so it is one of these.
     action def OperativeScenario specializes Scenario {
@@ -71,18 +65,6 @@ package memo_architecture_operational_scenarios {
         // How likely this path is, among the workflow's scenarios, for the variant it belongs to
         // (a robot and a laparoscopic tower do not convert to open at the same rate); level 2 only.
         attribute likelihood : ProbabilityValue[0..1];
-        // threat scenario
-        attribute actorDescription : String;
-        attribute assumptionSummary : String;
-        attribute guaranteeSummary : String;
-        attribute securityObjective : String;
-        ref abuseCase : OperativeScenario[0..1];
-        attribute defaultCategory : ThreatCategoryKind[0..1];
-        // verification scenario
-        attribute verificationEnvironment : String;
-        attribute stimulusSummary : String;
-        // hazard-related use scenario (IEC 62366-1 3.9)
-        attribute selectionRationale : String;
     }
 
     // A workflow is composed of one or more scenarios (nominal + alternate

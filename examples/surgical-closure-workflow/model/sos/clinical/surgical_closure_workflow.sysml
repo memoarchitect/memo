@@ -72,7 +72,7 @@ package memo_examples_surgical_closure_workflow {
     action actSizeAndCreateSleeve : ClinicalStep {
         @MemoIdentity { :>> providedId = "LSG-ACT-004"; :>> label = "Size and create sleeve"; } attribute :>> criticality = CriticalityKind::high;
 
-        action taskCreateStapleLine : ClinicalStep {
+        action taskCreateStapleLine : ClinicalStep, CriticalTask {
             attribute :>> criticality = CriticalityKind::high;
             @MemoIdentity { :>> providedId = "LSG-TASK-001"; :>> label = "Create and inspect staple line"; }
             attribute :>> taskGoal = "create the planned sleeve and identify bleeding or integrity concerns before completion";

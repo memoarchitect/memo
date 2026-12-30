@@ -10,7 +10,6 @@
 package memo_architecture_operational {
     public import memo_architecture_operational_activities::*;
     public import memo_architecture_operational_context_actors::*;
-    public import memo_architecture_operational_context_stakeholders::*;
     public import memo_architecture_operational_context_use_context::*;
     public import memo_architecture_operational_rollups::*;
     public import memo_architecture_operational_scenarios::*;

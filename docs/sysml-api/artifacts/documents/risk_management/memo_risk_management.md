@@ -39,21 +39,17 @@ part def RiskManagementFile :> ModelOwnedArtifact
 
 ### Inherited MEMO features
 
-??? info "Show 20 inherited features"
+??? info "Show 16 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../core/elements/memo_elements.md#memopart) |
     | `version` | attribute | `String` | `1` | — | [`ControlledArtifact`](../../core/memo_controlled_artifacts.md#controlledartifact) |
-    | `artifactKind` | attribute | [`ArtifactKind`](../../../core/enumerations/memo_enumerations.md#artifactkind) | `1` | — | [`ControlledArtifact`](../../core/memo_controlled_artifacts.md#controlledartifact) |
+    | `artifactKind` | attribute | [`ArtifactKind`](../../../core/enumerations/memo_enumerations_core.md#artifactkind) | `1` | — | [`ControlledArtifact`](../../core/memo_controlled_artifacts.md#controlledartifact) |
     | `owner` | attribute | `String` | `1` | — | [`ControlledArtifact`](../../core/memo_controlled_artifacts.md#controlledartifact) |
     | `approvalStatus` | attribute | `String` | `1` | — | [`ControlledArtifact`](../../core/memo_controlled_artifacts.md#controlledartifact) |
     | `uri` | attribute | `String` | `1` | — | [`ModelOwnedArtifact`](../../core/memo_controlled_artifacts.md#modelownedartifact) |
@@ -70,14 +66,14 @@ part def RiskManagementFile :> ModelOwnedArtifact
 
 Public namespace: `memo::artifacts::documents::risk_management`. Declared packages: `memo_artifacts_documents_risk_management`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/artifacts/documents/risk_management/memo_risk_management.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/assurance/risk/documents/memo_risk_management.sysml)
 
 ??? info "Imports"
 
     | Visibility | Target |
     | --- | --- |
     | private | `ScalarValues::*` |
-    | private | `memo_core_common::MemoIdentity` |
+    | private | `memo_core_elements::MemoIdentity` |
     | private | `memo_artifacts_core::*` |
 
 ??? code "artifacts/documents/risk_management/memo_risk_management.sysml"
@@ -85,7 +81,7 @@ Public namespace: `memo::artifacts::documents::risk_management`. Declared packag
     ```sysml
     package memo_artifacts_documents_risk_management {
         private import ScalarValues::*;
-        private import memo_core_common::MemoIdentity;
+        private import memo_core_elements::MemoIdentity;
 
         private import memo_artifacts_core::*;
 

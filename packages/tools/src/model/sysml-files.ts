@@ -5,7 +5,7 @@
 // to be skipped in one place and not the other thirteen.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 /**
@@ -52,8 +52,9 @@ function shouldSkipDirectory(parentDir: string, name: string): boolean {
     return name === 'samples' && existsSync(resolve(parentDir, 'memo.package.yaml'));
 }
 
-/** Every `.sysml` file under `dir`, skipping output and scratch directories. */
+/** Every `.sysml` file under `dir`, skipping output and scratch directories. A package can also name one file as its source. */
 export function findSysmlFiles(dir: string): string[] {
+    if (dir.endsWith('.sysml') && statSync(dir, { throwIfNoEntry: false })?.isFile()) return [resolve(dir)];
     const files: string[] = [];
     try {
         for (const entry of readdirSync(dir, { withFileTypes: true })) {

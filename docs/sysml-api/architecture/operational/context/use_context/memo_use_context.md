@@ -10,11 +10,8 @@ Operational · [Read the guide](../../../../../ontology/operational.md)
 - [`UseContext`](#usecontext)
 - [`UseEnvironment`](#useenvironment)
 - [`InteractsInContext`](#interactsincontext)
-- [`InteractsInContextMetadata`](#interactsincontextmetadata)
 - [`AppliesInContext`](#appliesincontext)
-- [`AppliesInContextMetadata`](#appliesincontextmetadata)
 - [`SituatedIn`](#situatedin)
-- [`SituatedInMetadata`](#situatedinmetadata)
 
 
 ## UseContext
@@ -31,7 +28,7 @@ part def UseContext specializes MemoPart
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+| Specializes | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -46,19 +43,15 @@ part def UseContext specializes MemoPart
 
 ### Inherited MEMO features
 
-??? info "Show 9 inherited features"
+??? info "Show 5 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -76,7 +69,7 @@ part def UseEnvironment specializes MemoPart
 | --- | --- |
 | Kind | `part def` |
 | Abstract | No |
-| Specializes | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+| Specializes | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -93,19 +86,15 @@ part def UseEnvironment specializes MemoPart
 
 ### Inherited MEMO features
 
-??? info "Show 9 inherited features"
+??? info "Show 5 inherited features"
 
     | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
     | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../../../core/common/memo_common.md#memopart) |
+    | `status` | attribute | [`ElementStatusKind`](../../../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../../../core/elements/memo_elements.md#memoelement) |
+    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../../../core/enumerations/memo_enumerations_core.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `concerns` | attribute | [`ConcernKind`](../../../../core/enumerations/memo_enumerations_core.md#concernkind) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `applicableStandards` | attribute | [`ExternalReference`](../../../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
+    | `codes` | attribute | [`TerminologyCode`](../../../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) |
 
 
 
@@ -131,9 +120,9 @@ connection def InteractsInContext :> MemoRelationship
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `contextSide` | attribute | [`ContextSideKind`](../../../../core/enumerations/memo_enumerations.md#contextsidekind) | `1` | — | [`InteractsInContext`](memo_use_context.md#interactsincontext) |
+| `contextSide` | attribute | [`ContextSideKind`](../../../../core/enumerations/memo_enumerations_operational.md#contextsidekind) | `1` | — | [`InteractsInContext`](memo_use_context.md#interactsincontext) |
 | `interactionLabel` | attribute | `String` | `0..1` | — | [`InteractsInContext`](memo_use_context.md#interactsincontext) |
-| `contextParticipant` | end | [`MemoPart`](../../../../core/common/memo_common.md#memopart) | `1` | — | [`InteractsInContext`](memo_use_context.md#interactsincontext) |
+| `contextParticipant` | end | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) | `1` | — | [`InteractsInContext`](memo_use_context.md#interactsincontext) |
 | `systemOfInterest` | end | `inferred by SysML` | `1` | — | [`InteractsInContext`](memo_use_context.md#interactsincontext) |
 
 ### Inherited MEMO features
@@ -151,28 +140,6 @@ connection def InteractsInContext :> MemoRelationship
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
     | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
-
-
-
-## InteractsInContextMetadata
-
-Interacts in context metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <interactsInContext> InteractsInContextMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
 
 
 
@@ -199,7 +166,7 @@ connection def AppliesInContext :> MemoRelationship
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `useContext` | end | [`UseContext`](memo_use_context.md#usecontext) | `1` | — | [`AppliesInContext`](memo_use_context.md#appliesincontext) |
-| `subjectElement` | end | [`MemoPart`](../../../../core/common/memo_common.md#memopart) | `1` | — | [`AppliesInContext`](memo_use_context.md#appliesincontext) |
+| `subjectElement` | end | [`MemoPart`](../../../../core/elements/memo_elements.md#memopart) | `1` | — | [`AppliesInContext`](memo_use_context.md#appliesincontext) |
 
 ### Inherited MEMO features
 
@@ -216,28 +183,6 @@ connection def AppliesInContext :> MemoRelationship
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
     | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](../../../../core/relationships/memo_relationships.md#memorelationship) |
-
-
-
-## AppliesInContextMetadata
-
-Applies in context metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <appliesInContext> AppliesInContextMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
 
 
 
@@ -284,28 +229,6 @@ connection def SituatedIn :> MemoRelationship
 
 
 
-## SituatedInMetadata
-
-Situated in metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <situatedIn> SituatedInMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
 ## Package and source details
 
 Public namespace: `memo::architecture::operational::context::use_context`. Declared packages: `memo_architecture_operational_context_use_context`.
@@ -318,8 +241,8 @@ Public namespace: `memo::architecture::operational::context::use_context`. Decla
     | --- | --- |
     | private | `Metaobjects::SemanticMetadata` |
     | private | `ScalarValues::*` |
-    | private | `memo_core_common::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_core_elements::*` |
+    | private | `memo_core_enumerations_operational::*` |
     | private | `memo_core_relationships::*` |
     | private | `memo_architecture_operational_context_actors::*` |
 
@@ -340,8 +263,8 @@ Public namespace: `memo::architecture::operational::context::use_context`. Decla
         private import Metaobjects::SemanticMetadata;
         private import ScalarValues::*;
 
-        private import memo_core_common::*;
-        private import memo_core_enumerations::*;
+        private import memo_core_elements::*;
+        private import memo_core_enumerations_operational::*;
         private import memo_core_relationships::*;
         private import memo_architecture_operational_context_actors::*;
 
@@ -389,12 +312,6 @@ Public namespace: `memo::architecture::operational::context::use_context`. Decla
             // Untyped: the system of interest may be a part or an operational activity.
             end systemOfInterest :>> target;
         }
-        abstract connection interactsInContextLinks : InteractsInContext[*];
-        metadata def <interactsInContext> InteractsInContextMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = interactsInContextLinks meta SysML::Usage;
-        }
 
         // An interaction between participants, or a physical connection, is native
         // `connect`: write `connection connect <a> to <b>;`, the ordinary untyped
@@ -404,22 +321,11 @@ Public namespace: `memo::architecture::operational::context::use_context`. Decla
             end useContext : UseContext :>> source;
             end subjectElement : MemoPart :>> target;
         }
-        abstract connection appliesInContextLinks : AppliesInContext[*];
-        metadata def <appliesInContext> AppliesInContextMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = appliesInContextLinks meta SysML::Usage;
-        }
+
         connection def SituatedIn :> MemoRelationship {
             @MemoIdentity { :>> label = "Situated in"; }
             end useContext : UseContext :>> source;
             end environment : UseEnvironment :>> target;
-        }
-        abstract connection situatedInLinks : SituatedIn[*];
-        metadata def <situatedIn> SituatedInMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = situatedInLinks meta SysML::Usage;
         }
     }
 

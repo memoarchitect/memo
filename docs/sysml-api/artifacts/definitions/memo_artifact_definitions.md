@@ -7,50 +7,7 @@ Artifacts · [Read the guide](../../../reference/areas/artifacts.md)
 
 [Table notation](../../index.md#how-to-read-a-definition)
 
-- [`ArtifactKindDef`](#artifactkinddef)
-
-
-## ArtifactKindDef
-
-Artifact kind def definition specializing `MemoPart`.
-
-
-
-```sysml
-part def ArtifactKindDef specializes MemoPart
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `part def` |
-| Abstract | No |
-| Specializes | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `documentTitle` | attribute | `String` | `1` | — | [`ArtifactKindDef`](memo_artifact_definitions.md#artifactkinddef) |
-| `regulatoryRef` | attribute | `String` | `1` | — | [`ArtifactKindDef`](memo_artifact_definitions.md#artifactkinddef) |
-| `artifactKind` | attribute | [`ArtifactKind`](../../core/enumerations/memo_enumerations.md#artifactkind) | `1` | — | [`ArtifactKindDef`](memo_artifact_definitions.md#artifactkinddef) |
-
-### Inherited MEMO features
-
-??? info "Show 9 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `status` | attribute | [`ElementStatusKind`](../../core/dimensions/dimensions.md#elementstatuskind) | `1` | — | [`MemoElement`](../../core/common/memo_common.md#memoelement) |
-    | `lifecycleState` | attribute | [`LifecycleStateKind`](../../core/enumerations/memo_enumerations.md#lifecyclestatekind) | `1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `realizationStage` | attribute | [`RealizationStageKind`](../../core/dimensions/dimensions.md#realizationstagekind) | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `crossCuttingConcerns` | attribute | [`CrossCuttingConcernKind`](../../core/dimensions/dimensions.md#crosscuttingconcernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `concerns` | attribute | [`ConcernKind`](../../core/enumerations/memo_enumerations.md#concernkind) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `applicableStandards` | attribute | [`ExternalReference`](../../core/terminology/terminology.md#externalreference) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `codes` | attribute | [`TerminologyCode`](../../core/terminology/terminology.md#terminologycode) | `0..*` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `partNumber` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
-    | `revision` | attribute | `String` | `0..1` | — | [`MemoPart`](../../core/common/memo_common.md#memopart) |
+This file imports packages or declares model content. It introduces no new types.
 
 
 
@@ -58,15 +15,15 @@ part def ArtifactKindDef specializes MemoPart
 
 Public namespace: `memo::artifacts::definitions`. Declared packages: `memo_artifacts_definitions`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/artifacts/definitions/memo_artifact_definitions.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/foundation/documents/artifact_kinds/memo_artifact_definitions.sysml)
 
 ??? info "Imports"
 
     | Visibility | Target |
     | --- | --- |
     | private | `ScalarValues::*` |
-    | private | `memo_core_common::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_core_elements::*` |
+    | private | `memo_core_enumerations_core::*` |
 
 ??? code "artifacts/definitions/memo_artifact_definitions.sysml"
 
@@ -74,15 +31,8 @@ Public namespace: `memo::artifacts::definitions`. Declared packages: `memo_artif
     package memo_artifacts_definitions {
         private import ScalarValues::*;
 
-        private import memo_core_common::*;
-        private import memo_core_enumerations::*;
-
-        part def ArtifactKindDef specializes MemoPart {
-            @MemoIdentity { :>> label = "Artifact kind def"; }
-            attribute documentTitle : String;
-            attribute regulatoryRef : String;
-            attribute artifactKind : ArtifactKind;
-        }
+        private import memo_core_elements::*;
+        private import memo_core_enumerations_core::*;
     }
 
     ```

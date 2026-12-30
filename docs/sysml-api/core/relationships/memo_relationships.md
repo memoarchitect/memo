@@ -10,21 +10,11 @@ Core · [Read the guide](../../../reference/areas/core.md)
 - [`MemoRelationship`](#memorelationship)
 - [`MemoTypedDependency`](#memotypeddependency)
 - [`ScopedTo`](#scopedto)
-- [`ScopedToMetadata`](#scopedtometadata)
 - [`DerivesFrom`](#derivesfrom)
-- [`DerivesFromMetadata`](#derivesfrommetadata)
 - [`ProducesEvidence`](#producesevidence)
-- [`ProducesEvidenceMetadata`](#producesevidencemetadata)
-- [`DerivesCyberRequirement`](#derivescyberrequirement)
-- [`DerivesCyberRequirementMetadata`](#derivescyberrequirementmetadata)
-- [`CrossesTrustBoundary`](#crossestrustboundary)
-- [`CrossesTrustBoundaryMetadata`](#crossestrustboundarymetadata)
 - [`Validates`](#validates)
-- [`ValidatesMetadata`](#validatesmetadata)
 - [`ContainsPart`](#containspart)
-- [`ContainsPartMetadata`](#containspartmetadata)
 - [`BindsToInterface`](#bindstointerface)
-- [`BindsToInterfaceMetadata`](#bindstointerfacemetadata)
 
 
 ## MemoRelationship
@@ -107,7 +97,7 @@ connection def ScopedTo :> MemoRelationship
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `scopedItem` | end | `inferred by SysML` | `1` | — | [`ScopedTo`](memo_relationships.md#scopedto) |
-| `scopeSystem` | end | [`MemoPart`](../common/memo_common.md#memopart) | `1` | — | [`ScopedTo`](memo_relationships.md#scopedto) |
+| `scopeSystem` | end | [`MemoPart`](../elements/memo_elements.md#memopart) | `1` | — | [`ScopedTo`](memo_relationships.md#scopedto) |
 
 ### Inherited MEMO features
 
@@ -124,28 +114,6 @@ connection def ScopedTo :> MemoRelationship
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
-
-
-
-## ScopedToMetadata
-
-Scoped to metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <scopedTo> ScopedToMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
 
 
 
@@ -173,7 +141,7 @@ connection def DerivesFrom :> MemoRelationship
 | --- | --- | --- | --- | --- | --- |
 | `isTrace` | attribute | `Boolean` | `1` | `true` | [`DerivesFrom`](memo_relationships.md#derivesfrom) |
 | `sourceDriver` | end | `inferred by SysML` | `1` | — | [`DerivesFrom`](memo_relationships.md#derivesfrom) |
-| `targetRequirement` | end | [`MemoRequirementElement`](../common/memo_common.md#memorequirementelement) | `1` | — | [`DerivesFrom`](memo_relationships.md#derivesfrom) |
+| `targetRequirement` | end | [`MemoRequirementElement`](../elements/memo_elements.md#memorequirementelement) | `1` | — | [`DerivesFrom`](memo_relationships.md#derivesfrom) |
 
 ### Inherited MEMO features
 
@@ -189,28 +157,6 @@ connection def DerivesFrom :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
-
-
-
-## DerivesFromMetadata
-
-Derives from metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <derivesFrom> DerivesFromMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
 
 
 
@@ -237,8 +183,8 @@ connection def ProducesEvidence :> MemoRelationship
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
 | `isTrace` | attribute | `Boolean` | `1` | `true` | [`ProducesEvidence`](memo_relationships.md#producesevidence) |
-| `producer` | end | [`MemoVerificationCase`](../common/memo_common.md#memoverificationcase) | `1` | — | [`ProducesEvidence`](memo_relationships.md#producesevidence) |
-| `producedEvidence` | end | [`MemoEvidence`](../common/memo_common.md#memoevidence) | `1` | — | [`ProducesEvidence`](memo_relationships.md#producesevidence) |
+| `producer` | end | [`MemoVerificationCase`](../elements/memo_elements.md#memoverificationcase) | `1` | — | [`ProducesEvidence`](memo_relationships.md#producesevidence) |
+| `producedEvidence` | end | [`MemoEvidence`](../elements/memo_elements.md#memoevidence) | `1` | — | [`ProducesEvidence`](memo_relationships.md#producesevidence) |
 
 ### Inherited MEMO features
 
@@ -254,165 +200,12 @@ connection def ProducesEvidence :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
-
-
-
-## ProducesEvidenceMetadata
-
-Produces evidence metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <producesEvidence> ProducesEvidenceMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
-## DerivesCyberRequirement
-
-Precedence is native `succession` (`first a then b;`).
-
-
-
-```sysml
-connection def DerivesCyberRequirement :> MemoRelationship
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `connection def` |
-| Abstract | No |
-| Specializes | [`MemoRelationship`](memo_relationships.md#memorelationship) |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `isTrace` | attribute | `Boolean` | `1` | `true` | [`DerivesCyberRequirement`](memo_relationships.md#derivescyberrequirement) |
-| `sourceThreatOrRisk` | end | [`RequirementDriver`](../common/memo_common.md#requirementdriver) | `1` | — | [`DerivesCyberRequirement`](memo_relationships.md#derivescyberrequirement) |
-| `targetRequirement` | end | [`MemoRequirementElement`](../common/memo_common.md#memorequirementelement) | `1` | — | [`DerivesCyberRequirement`](memo_relationships.md#derivescyberrequirement) |
-
-### Inherited MEMO features
-
-??? info "Show 8 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
-    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
-    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
-    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
-    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
-    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
-    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
-    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
-
-
-
-## DerivesCyberRequirementMetadata
-
-Derives cyber requirement metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <derivesCyberRequirement> DerivesCyberRequirementMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
-## CrossesTrustBoundary
-
-Typed relationship from `any element` to `any element`.
-
-
-
-```sysml
-connection def CrossesTrustBoundary :> MemoRelationship
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `connection def` |
-| Abstract | No |
-| Specializes | [`MemoRelationship`](memo_relationships.md#memorelationship) |
-
-
-
-### Direct features
-
-| Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-| --- | --- | --- | --- | --- | --- |
-| `crossingKind` | attribute | [`InterfaceKind`](../enumerations/memo_enumerations.md#interfacekind) | `1` | — | [`CrossesTrustBoundary`](memo_relationships.md#crossestrustboundary) |
-| `boundary` | end | `inferred by SysML` | `1` | — | [`CrossesTrustBoundary`](memo_relationships.md#crossestrustboundary) |
-| `crossingItem` | end | `inferred by SysML` | `1` | — | [`CrossesTrustBoundary`](memo_relationships.md#crossestrustboundary) |
-
-### Inherited MEMO features
-
-??? info "Show 9 inherited features"
-
-    | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
-    | --- | --- | --- | --- | --- | --- |
-    | `id` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
-    | `uuid` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
-    | `shortDescription` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
-    | `sourceReference` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
-    | `isReflexive` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
-    | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
-    | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
-    | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
-    | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
-
-
-
-## CrossesTrustBoundaryMetadata
-
-Crosses trust boundary metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <crossesTrustBoundary> CrossesTrustBoundaryMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
 
 
 
 ## Validates
 
-Typed relationship from `any element` to `MemoVerificationCase`.
+Precedence is native `succession` (`first a then b;`).
 
 
 
@@ -434,7 +227,7 @@ connection def Validates :> MemoRelationship
 | --- | --- | --- | --- | --- | --- |
 | `isTrace` | attribute | `Boolean` | `1` | `true` | [`Validates`](memo_relationships.md#validates) |
 | `validationTarget` | end | `inferred by SysML` | `1` | — | [`Validates`](memo_relationships.md#validates) |
-| `validationCase` | end | [`MemoVerificationCase`](../common/memo_common.md#memoverificationcase) | `1` | — | [`Validates`](memo_relationships.md#validates) |
+| `validationCase` | end | [`MemoVerificationCase`](../elements/memo_elements.md#memoverificationcase) | `1` | — | [`Validates`](memo_relationships.md#validates) |
 
 ### Inherited MEMO features
 
@@ -450,28 +243,6 @@ connection def Validates :> MemoRelationship
     | `isUnique` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
-
-
-
-## ValidatesMetadata
-
-Validates metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <validates> ValidatesMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
 
 
 
@@ -497,8 +268,8 @@ connection def ContainsPart :> MemoRelationship
 
 | Feature | Kind | Type | Multiplicity | Default / assigned value | Declared by |
 | --- | --- | --- | --- | --- | --- |
-| `container` | end | [`MemoPart`](../common/memo_common.md#memopart) | `1` | — | [`ContainsPart`](memo_relationships.md#containspart) |
-| `contained` | end | [`MemoPart`](../common/memo_common.md#memopart) | `1` | — | [`ContainsPart`](memo_relationships.md#containspart) |
+| `container` | end | [`MemoPart`](../elements/memo_elements.md#memopart) | `1` | — | [`ContainsPart`](memo_relationships.md#containspart) |
+| `contained` | end | [`MemoPart`](../elements/memo_elements.md#memopart) | `1` | — | [`ContainsPart`](memo_relationships.md#containspart) |
 
 ### Inherited MEMO features
 
@@ -515,28 +286,6 @@ connection def ContainsPart :> MemoRelationship
     | `isConnector` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `isTrace` | attribute | `Boolean` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
     | `statedBy` | attribute | `String` | `1` | — | [`MemoRelationship`](memo_relationships.md#memorelationship) |
-
-
-
-## ContainsPartMetadata
-
-Contains part metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <containsPart> ContainsPartMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
 
 
 
@@ -583,33 +332,11 @@ connection def BindsToInterface :> MemoRelationship
 
 
 
-## BindsToInterfaceMetadata
-
-Binds to interface metadata definition specializing `SemanticMetadata`.
-
-
-
-```sysml
-metadata def <bindsToInterface> BindsToInterfaceMetadata :> SemanticMetadata
-```
-
-| Property | Value |
-| --- | --- |
-| Kind | `metadata def` |
-| Abstract | No |
-| Specializes | `SemanticMetadata` |
-
-
-
-
-
-
-
 ## Package and source details
 
 Public namespace: `memo::core::relationships`. Declared packages: `memo_core_relationships`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/core/relationships/memo_relationships.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/foundation/core/relationships/memo_relationships.sysml)
 
 ??? info "Imports"
 
@@ -618,8 +345,8 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
     | private | `Metaobjects::SemanticMetadata` |
     | private | `ScalarValues::*` |
     | private | `Connections::BinaryConnection` |
-    | private | `memo_core_common::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_core_elements::*` |
+    | private | `memo_core_enumerations_core::*` |
     | private | `Allocations::Allocation` |
 
 ??? code "core/relationships/memo_relationships.sysml"
@@ -631,10 +358,11 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
 
         private import Connections::BinaryConnection;
 
-        private import memo_core_common::*;
-        private import memo_core_enumerations::*;
+        private import memo_core_elements::*;
+        private import memo_core_enumerations_core::*;
 
         private import Allocations::Allocation;
+
         // All MEMO relations are native SysML v2 `connection def`s (each is a
         // Connection/Association), specializing the MemoRelationship base. The
         // relationship name is the verb; the RelationshipRegistry derives the
@@ -648,7 +376,7 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
         //
         // A relation is a MEMO element like any other, so it carries the same
         // identification core as the part/action/item/requirement bases in
-        // memo_core_common — with four exceptions: `name`, `description`,
+        // memo_core_elements — with four exceptions: `name`, `description`,
         // `rationale` and `status` are native.
         //
         // Their native forms: - `name`        → the connection usage's own declared
@@ -738,7 +466,7 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
         // name one metaclass and mean it.
         //
         // The constraints on untyped ends are rules: see CR-ONT-060..CR-ONT-071 in
-        // src/rules/ontology/ontology_invariants.sysml.
+        // memo::rules::ontology.
         //
         // There is no general MEMO relation joining any two elements whatever
         // their metaclass: SysML's native `dependency` already is one. Use
@@ -760,29 +488,18 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
             end scopedItem :>> source;
             end scopeSystem : MemoPart :>> target;
         }
-        abstract connection scopedToLinks : ScopedTo[*];
-        metadata def <scopedTo> ScopedToMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = scopedToLinks meta SysML::Usage;
-        }
 
         connection def DerivesFrom :> MemoRelationship {
             @MemoIdentity { :>> label = "Derives"; }
             attribute :>> isTrace = true;
             // Drivers span metaclasses — a need is a requirement def, a hazard an
             // item, a threat an item — so the source end stays untyped. The target
-            // is now typed: since Requirement re-rooted onto MemoRequirement, one
+            // is now typed: since Requirement is a MemoRequirementElement, one
             // type name covers the whole requirement family.
             end sourceDriver :>> source;
             end targetRequirement : MemoRequirementElement :>> target;
         }
-        abstract connection derivesFromLinks : DerivesFrom[*];
-        metadata def <derivesFrom> DerivesFromMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = derivesFromLinks meta SysML::Usage;
-        }
+
         // A realization (realizing/concrete element → realized/abstract element) is
         // native `#refinement dependency`: write `#refinement dependency
         // <realizing> to <realized>;`. `#refinement` places no metaclass
@@ -793,38 +510,8 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
             end producer : MemoVerificationCase :>> source;
             end producedEvidence : MemoEvidence :>> target;
         }
-        abstract connection producesEvidenceLinks : ProducesEvidence[*];
-        metadata def <producesEvidence> ProducesEvidenceMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = producesEvidenceLinks meta SysML::Usage;
-        }
-        // Precedence is native `succession` (`first a then b;`).
 
-        connection def DerivesCyberRequirement :> MemoRelationship {
-            @MemoIdentity { :>> label = "Derives cyber requirement"; }
-            attribute :>> isTrace = true;
-            end sourceThreatOrRisk : RequirementDriver :>> source;
-            end targetRequirement : MemoRequirementElement :>> target;
-        }
-        abstract connection derivesCyberRequirementLinks : DerivesCyberRequirement[*];
-        metadata def <derivesCyberRequirement> DerivesCyberRequirementMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = derivesCyberRequirementLinks meta SysML::Usage;
-        }
-        connection def CrossesTrustBoundary :> MemoRelationship {
-            @MemoIdentity { :>> label = "Crosses trust boundary"; }
-            attribute crossingKind : InterfaceKind;
-            end boundary :>> source;
-            end crossingItem :>> target;
-        }
-        abstract connection crossesTrustBoundaryLinks : CrossesTrustBoundary[*];
-        metadata def <crossesTrustBoundary> CrossesTrustBoundaryMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = crossesTrustBoundaryLinks meta SysML::Usage;
-        }
+        // Precedence is native `succession` (`first a then b;`).
 
         connection def Validates :> MemoRelationship {
             @MemoIdentity { :>> label = "Validates"; }
@@ -833,12 +520,6 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
             // so the target remains untyped across SysML metaclass families.
             end validationTarget :>> source;
             end validationCase : MemoVerificationCase :>> target;
-        }
-        abstract connection validatesLinks : Validates[*];
-        metadata def <validates> ValidatesMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = validatesLinks meta SysML::Usage;
         }
 
         // An enabling system or function enabling a workflow or activity is a
@@ -856,15 +537,6 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
             end container : MemoPart :>> source;
             end contained : MemoPart :>> target;
         }
-        abstract connection containsPartLinks : ContainsPart[*];
-        metadata def <containsPart> ContainsPartMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = containsPartLinks meta SysML::Usage;
-        }
-
-
-
 
         // Containment is NESTING — the child is declared inside the parent — which
         // is how SysML v2 models composition: composite feature ownership, not a
@@ -874,17 +546,10 @@ Public namespace: `memo::core::relationships`. Declared packages: `memo_core_rel
         // item, so rules, the DSM and traceability read containment as a graph. The
         // edge type is registered natively in memo-tools' relationship registry.
 
-
         connection def BindsToInterface :> MemoRelationship {
             @MemoIdentity { :>> label = "Binds to interface"; }
             end portElement :>> source;
             end boundInterface :>> target;
-        }
-        abstract connection bindsToInterfaceLinks : BindsToInterface[*];
-        metadata def <bindsToInterface> BindsToInterfaceMetadata :> SemanticMetadata {
-            :> annotatedElement : SysML::ConnectionDefinition;
-            :> annotatedElement : SysML::ConnectionUsage;
-            :>> baseType = bindsToInterfaceLinks meta SysML::Usage;
         }
     }
 

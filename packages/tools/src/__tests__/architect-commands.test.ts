@@ -1,7 +1,8 @@
+import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
 import { architectCli, needsArchitect } from '../commands/architect-commands.js';
 
@@ -35,5 +36,14 @@ describe('the Architect that `memo` hands its commands to', () => {
         expect(architectCli([installed({ version: '1.0.0' })])).toEqual({ version: '1.0.0', entry: undefined });
         expect(needsArchitect('dev', undefined)).toMatch(/`memo dev` cannot run.*\n.*npm install -g/);
         expect(needsArchitect('dev', '1.0.0')).toContain('MEMO Architect 1.0.0 is installed, but it is too old');
+    });
+
+    it('is not needed for a command of MEMO Tools, also by its short name', () => {
+        const memo = fileURLToPath(new URL('../../lib/bin/memo.js', import.meta.url));
+        for (const command of ['migrate-packages', 'migrate']) {
+            const result = spawnSync('node', [memo, command, '--help'], { encoding: 'utf8' });
+            expect(result.stderr).not.toContain('cannot run');
+            expect(result.stdout).toContain('--dry-run');
+        }
     });
 });

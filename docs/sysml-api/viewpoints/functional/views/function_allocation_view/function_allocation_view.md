@@ -15,17 +15,17 @@ This file imports packages or declares model content. It introduces no new types
 
 Public namespace: `memo::viewpoints::functional::views::function_allocation_view`. Declared packages: `memo_viewpoints_functional_views_function_allocation_view`.
 
-[Open source file](https://github.com/memoarchitect/memo/blob/main/src/viewpoints/functional/views/function_allocation_view/function_allocation_view.sysml)
+[Open source file](https://github.com/memoarchitect/memo/blob/main/src/architecture/functional/viewpoints/functional/views/function_allocation_view/function_allocation_view.sysml)
 
 ??? info "Imports"
 
     | Visibility | Target |
     | --- | --- |
     | private | `ScalarValues::*` |
-    | private | `memo_viewpoints_definitions::*` |
-    | private | `memo_core_enumerations::*` |
+    | private | `memo_viewpoints_definitions_functional::*` |
+    | private | `memo_core_enumerations_core::*` |
     | private | `memo_viewpoints_functional_functional_viewpoint::*` |
-    | private | `memo_core_common::*` |
+    | private | `memo_core_elements::*` |
 
 ??? code "viewpoints/functional/views/function_allocation_view/function_allocation_view.sysml"
 
@@ -33,11 +33,12 @@ Public namespace: `memo::viewpoints::functional::views::function_allocation_view
     package memo_viewpoints_functional_views_function_allocation_view {
         private import ScalarValues::*;
 
-        private import memo_viewpoints_definitions::*;
-        private import memo_core_enumerations::*;
+        private import memo_viewpoints_definitions_functional::*;
+        private import memo_core_enumerations_core::*;
         private import memo_viewpoints_functional_functional_viewpoint::*;
 
-        private import memo_core_common::*;
+        private import memo_core_elements::*;
+
         view functionAllocationView : MemoAllocationView {
             expose memo_viewpoints_functional_views_function_allocation_view::*;
             attribute depth = 2;

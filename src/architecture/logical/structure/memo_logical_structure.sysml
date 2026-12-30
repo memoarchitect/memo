@@ -4,12 +4,11 @@
 // plus independence constraints — never by duplicating identically named
 // components.
 package memo_architecture_logical_structure {
-    private import AADL;
     private import Metaobjects::SemanticMetadata;
     private import ScalarValues::*;
 
-    private import memo_core_common::*;
-    private import memo_core_enumerations::*;
+    private import memo_core_elements::*;
+    private import memo_core_enumerations_core::*;
     private import memo_core_relationships::*;
 
     // What a logical connection carries: information and control, but also
@@ -154,7 +153,7 @@ package memo_architecture_logical_structure {
     // optional so a component carries only the ones its role needs. A channel
     // claiming independence must still be linked by IndependentOf with its
     // basis stated.
-    part def LogicalComponent specializes MemoPart {
+    part def LogicalComponent specializes MemoProductItem {
         @MemoIdentity { :>> label = "Logical component"; }
         attribute componentRole : ComponentRoleKind;
         attribute systemType : SystemTypeKind[0..1];
@@ -182,7 +181,7 @@ package memo_architecture_logical_structure {
     // A grouping container for components that exposes its own boundary and
     // interfaces without changing parent-child ownership (`Composes`).
     // Components are associated with a container via `#GroupedIn`.
-    part def ComponentContainer specializes MemoPart {
+    part def ComponentContainer specializes MemoProductItem {
         @MemoIdentity { :>> label = "Component container"; }
         /** Why these components are grouped into this container. */
         attribute groupingBasis : String;
@@ -194,10 +193,10 @@ package memo_architecture_logical_structure {
     }
 
     // Boundary features and contracts.
-    port def LogicalPort specializes MemoPort, AADL::Feature {
+    port def LogicalPort specializes MemoPort {
         @MemoIdentity { :>> label = "Logical port"; }
     }
-    interface def LogicalInterface specializes Interface {
+    interface def LogicalInterface specializes MemoInterface {
         @MemoIdentity { :>> label = "Logical interface"; }
         attribute contentKind : FlowContentKind;
         end providerPort : LogicalPort;
@@ -221,19 +220,14 @@ package memo_architecture_logical_structure {
         end sourceComponent : LogicalComponent :>> source;
         end targetComponent : LogicalComponent :>> target;
     }
-    abstract connection logicalConnectorLinks : LogicalConnector[*];
-    metadata def <logicalConnector> LogicalConnectorMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = logicalConnectorLinks meta SysML::Usage;
-    }
+
     // A transfer between two ports, carrying what a reader needs to know about
     // the transfer itself. Authored as a typed named flow between the item
     // features the two ports declare, the way `FunctionalExchange` is between
     // function parameters:
     //
     //     part lcMonitor { out port pSpo2Out : LogicalPort { out item spo2 :> spo2Item; } }
-    //     flow exSpo2ToGateway : LogicalExchange
+    //     flow exSpo2ToGateway : LogicalTransfer
     //         from lcMonitor.pSpo2Out.spo2 to lcGateway.pSpo2In.spo2 {
     //         attribute :>> contentKind = FlowContentKind::measurement;
     //     }
@@ -248,15 +242,10 @@ package memo_architecture_logical_structure {
     // <type>` on a usage of a flow def that declares a feature is not
     // distinguishable (namespace distinguishability) from the library's own
     // `payload`, so the payload lives on the ports.
-    abstract flow def LogicalExchange {
-        @MemoIdentity { :>> label = "Logical exchange"; }
+    flow def LogicalTransfer {
+        @MemoIdentity { :>> label = "Logical transfer"; }
         attribute contentKind : FlowContentKind;
         attribute latencyRequirement : String;
-    }
-
-    // The concrete exchange a model types its logical flows by; the ends stay untyped for the reason above.
-    flow def LogicalTransfer specializes LogicalExchange {
-        @MemoIdentity { :>> label = "Logical transfer"; }
         end source;
         end target;
     }
@@ -279,12 +268,7 @@ package memo_architecture_logical_structure {
         end channel : LogicalComponent :>> source;
         end otherChannel : LogicalComponent :>> target;
     }
-    abstract connection independentOfLinks : IndependentOf[*];
-    metadata def <independentOf> IndependentOfMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = independentOfLinks meta SysML::Usage;
-    }
+
     // A channel monitoring a component is a native `dependency`: write
     // `dependency <monitorChannel> to <monitoredComponent>;`.
 
@@ -312,12 +296,6 @@ package memo_architecture_logical_structure {
         end member : MemoPart :>> source;
         end layer : Layer :>> target;
     }
-    abstract connection inLayerLinks : InLayer[*];
-    metadata def <inLayer> InLayerMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = inLayerLinks meta SysML::Usage;
-    }
 
     // SEI Layered Style dependency contract: elements in `upperLayer` are
     // allowed to use services provided by `lowerLayer`.
@@ -326,11 +304,4 @@ package memo_architecture_logical_structure {
         end upperLayer : Layer :>> source;
         end lowerLayer : Layer :>> target;
     }
-    abstract connection allowedToUseLinks : AllowedToUse[*];
-    metadata def <allowedToUse> AllowedToUseMetadata :> SemanticMetadata {
-        :> annotatedElement : SysML::ConnectionDefinition;
-        :> annotatedElement : SysML::ConnectionUsage;
-        :>> baseType = allowedToUseLinks meta SysML::Usage;
-    }
-
 }

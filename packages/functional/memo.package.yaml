@@ -1,0 +1,13 @@
+# Application/distribution descriptor for this MEMO package.
+#
+# Identity and location only. A project selects what it uses with SysML imports.
+name: '@memoarchitect/functional'
+version: 2.0.0
+description: "Functional layer of the MEMO ontology: functions, functional flows, scenarios and exchanges"
+license: MIT
+tags:
+- mbse
+- memo
+- functional
+- medical-device
+sysmlDir: ../../src/architecture/functional

@@ -27,7 +27,7 @@ export const OVERVIEW = {
       folder: 'architecture/operational',
       down: [{ from: 'OperativeAction', native: 'perform', to: ['SystemFunction'] }],
       assurance: [
-        { from: 'Need', rel: 'Motivates', to: ['ClinicalUseCase'] },
+        { from: 'Need', rel: 'Motivates', to: ['OperationalUseCase'] },
         { from: 'OperativeAction', rel: 'CommitsUseError', to: ['UseError'] },
         { from: 'OperativeAction', rel: 'Validates', to: ['ValidationCase'] },
       ],
@@ -82,7 +82,7 @@ export const OVERVIEW = {
   ],
   disciplines: [
     { id: 'requirements', name: 'Requirements', question: 'What must be true, and why?', folder: 'assurance/requirements', rootLabel: 'Requirements' },
-    { id: 'safety-risk', name: 'Safety and risk', question: 'What can harm the patient or user, and what controls it?', folder: 'assurance/safety_risk', rootLabel: 'Risk' },
+    { id: 'safety-risk', name: 'Safety and risk', question: 'What can harm the patient or user, and what controls it?', folder: 'assurance/risk', rootLabel: 'Risk' },
     { id: 'cybersecurity', name: 'Cybersecurity', question: 'What can an attacker reach, and what stops them?', folder: 'assurance/cybersecurity' },
     { id: 'human-factors', name: 'Human factors', question: 'Where can a user get it wrong?', folder: 'assurance/human_factors' },
     { id: 'verification-validation', name: 'Verification and validation', question: 'What shows it was built right, and is the right thing?', folder: 'assurance/verification_validation', rootLabel: 'Verification and validation' },

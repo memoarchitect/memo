@@ -1,0 +1,35 @@
+{
+  "name": "@memoarchitect/realization",
+  "version": "2.0.0",
+  "description": "Realization layer of the MEMO ontology: deployment, physical parts and middleware",
+  "homepage": "https://memoarchitect.com/memo/",
+  "keywords": [
+    "sysml-v2",
+    "mbse",
+    "memo",
+    "realization",
+    "medical-device"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/memoarchitect/memo.git",
+    "directory": "packages/realization"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "README.md",
+    "LICENSES/MIT.txt",
+    "memo.package.yaml",
+    "src/architecture/realization/"
+  ],
+  "dependencies": {
+    "@memoarchitect/implementation": "workspace:^"
+  }
+}

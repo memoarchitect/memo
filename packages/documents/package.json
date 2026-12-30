@@ -1,0 +1,36 @@
+{
+  "name": "@memoarchitect/documents",
+  "version": "2.0.0",
+  "description": "Document basics of the MEMO ontology: controlled artifacts, document sections, glossary and tracing to the clauses of a standard",
+  "homepage": "https://memoarchitect.com/memo/",
+  "keywords": [
+    "sysml-v2",
+    "mbse",
+    "memo",
+    "documents",
+    "medical-device"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/memoarchitect/memo.git",
+    "directory": "packages/documents"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./src/*": "./src/*"
+  },
+  "files": [
+    "README.md",
+    "LICENSES/MIT.txt",
+    "memo.package.yaml",
+    "src/foundation/documents/",
+    "templates/"
+  ],
+  "dependencies": {
+    "@memoarchitect/core": "workspace:^"
+  }
+}

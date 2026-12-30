@@ -32,7 +32,8 @@ MEMO Tools and MEMO Architect load only the classes that a model reaches, so the
 
 | Package | Import | Holds |
 | --- | --- | --- |
-| [`extension-anatomy-general`](anatomy-general.md) | `memo_extension_anatomy_general::*` | The types every anatomy package is built on: organ, tissue, cell and cell parts, points, lines and planes, embryonic structures, and the vocabulary of anatomical relations |
+| [`extension-anatomy-base`](anatomy-base.md) | `memo_extension_anatomy_vocabulary::*` | `AnatomyEntity`, the root of every type, with the anatomical relations. It comes with the ontology |
+| [`extension-anatomy-general`](anatomy-general.md) | `memo_extension_anatomy_general::*` | The types every anatomy package is built on: organ, tissue, cell and cell parts, points, lines and planes, and embryonic structures |
 | [`extension-anatomy-cardiovascular`](anatomy-cardiovascular.md) | `memo_extension_anatomy_cardiovascular::*` | The heart, arteries, veins, lymphatic vessels, lymph nodes, spleen and thymus |
 | [`extension-anatomy-nervous`](anatomy-nervous.md) | `memo_extension_anatomy_nervous::*` | The brain, spinal cord, nerves, ganglia and eyeballs |
 | [`extension-anatomy-musculoskeletal`](anatomy-musculoskeletal.md) | `memo_extension_anatomy_musculoskeletal::*` | The bones, cartilages, joints, muscles, tendons and ligaments |
@@ -58,9 +59,9 @@ Use all of anatomy when you are not sure: MEMO Tools and MEMO Architect load onl
 
 ## Understand the anatomy vocabulary
 
-`AnatomyEntity` is abstract. Its part features represent anatomical composition; its reference features represent relationships such as adjacency, location and connection. The FMA classes keep their FMA specializations. Organ systems, body parts, organs, arteries, veins and nerves, and all their parts, also have the relationships FMA states for them. See its [feature table](../../sysml-api/extensions/anatomy_general/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) for the exact names.
+`AnatomyEntity` is abstract. Its part features represent anatomical composition; its reference features represent relationships such as adjacency, location and connection. The FMA classes keep their FMA specializations. Organ systems, body parts, organs, arteries, veins and nerves, and all their parts, also have the relationships FMA states for them. See its [feature table](../../sysml-api/extensions/anatomy_base/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) for the exact names.
 
-The vocabulary derives from the Foundational Model of Anatomy 5.1.0, University of Washington Structural Informatics Group. It is licensed under CC BY 4.0. The conversion includes classes, their hierarchy and supported restrictions; it excludes inverse relations, anonymous class expressions, attribute and temporal entities, deprecated terms, synonyms and non-English names. MEMO adds a few classes FMA lacks, such as the cavotricuspid isthmus. They have `memo` identifiers in place of `fma` ones, are listed in `extensions/anatomy/data/additions.json`, and are used in the same way. See the repository's [attribution notice](https://github.com/memoarchitect/memo/blob/main/extensions/anatomy/NOTICE.md).
+The vocabulary derives from the Foundational Model of Anatomy 5.1.0, University of Washington Structural Informatics Group. It is licensed under CC BY 4.0. The conversion includes classes, their hierarchy and supported restrictions; it excludes inverse relations, anonymous class expressions, attribute and temporal entities, deprecated terms, synonyms and non-English names. MEMO adds a few classes FMA lacks, such as the cavotricuspid isthmus. They have `memo` identifiers in place of `fma` ones, are listed in `scripts/anatomy/data/additions.json`, and are used in the same way. See the repository's [attribution notice](https://github.com/memoarchitect/memo/blob/main/packages/extension-anatomy/NOTICE.md).
 
 <!-- element-reference:start -->
 ## Element reference
@@ -77,8 +78,7 @@ The vocabulary derives from the Foundational Model of Anatomy 5.1.0, University 
 
 | Element | Description | Declaration |
 | --- | --- | --- |
-| <span id="anatomyentity"></span>[`AnatomyEntity`](#anatomyentity) | Abstract parent for anatomical structures. It supplies the common anatomical part and reference features. | [API](../../sysml-api/extensions/anatomy_general/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) |
-| <span id="anatomyselector"></span>[`AnatomySelector`](#anatomyselector) | The selection a MEMO 1.1 project generated its anatomy from. It has no effect from 1.2.0. | [API](../../sysml-api/extensions/anatomy/src/selector/memo_extension_anatomy_selector.md#anatomyselector) |
+| <span id="anatomyentity"></span>[`AnatomyEntity`](#anatomyentity) | Abstract parent for anatomical structures. It supplies the common anatomical part and reference features. | [API](../../sysml-api/extensions/anatomy_base/src/vocabulary/memo_extension_anatomy_vocabulary.md#anatomyentity) |
 
 The [SysML reference](../../sysml-api/index.md) lists each definition’s direct and inherited features, including its parent types.
 <!-- element-reference:end -->

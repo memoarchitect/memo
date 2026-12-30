@@ -1,7 +1,7 @@
 // ─── Standards Library Reader ─────────────────────────────────────────────────
 //
 // Reads the concrete RegulatoryStandard / StandardClause instances the ontology
-// ships under `src/artifacts/standards/`, one file per standard.
+// ships as `clauses/` in the standards package, one file per standard.
 //
 // This is a reader, not a registry. Nothing about any particular standard is
 // written down here: adding ISO 13485 is one SysML file in the ontology and no
@@ -20,7 +20,7 @@
 
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { resolve, join, dirname } from 'node:path';
-import { contentRootKey, resolveContentPackageRoot, VENDOR_ONTOLOGY_DIR } from '../model/paths.js';
+import { contentFolders, contentRootKey, VENDOR_ONTOLOGY_DIR } from '../model/paths.js';
 
 /** Relative path (from a legacy tools checkout) to the shipped standards packs. */
 export const VENDOR_STANDARDS_DIR = `${VENDOR_ONTOLOGY_DIR}/src/artifacts/standards`;
@@ -104,8 +104,9 @@ export function findVendorStandardsDir(startDir: string = process.cwd()): string
     if (cached !== undefined) return cached;
 
     try {
-        const installed = join(resolveContentPackageRoot(), 'src/artifacts/standards');
-        if (existsSync(installed)) { cachedDirs.set(key, installed); return installed; }
+        // From 2.0 the standards package has the packs in `clauses/`. An ontology before 2.0 is one package.
+        const installed = [...contentFolders('src/clauses'), ...contentFolders('src/artifacts/standards')][0];
+        if (installed) { cachedDirs.set(key, installed); return installed; }
     } catch {
         // Fall through for dependency-free legacy source checkouts.
     }
@@ -139,8 +140,8 @@ const cachedRegimeVocabularies = new Map<string, string[]>();
 /**
  * Read the members of an ontology `enum def` out of the ontology source.
  *
- * The packs are at `<ontology>/src/artifacts/standards`, so the ontology's
- * `src/` root is two levels up; the enum is found by walking it rather than by
+ * The packs are at `<package>/src/artifacts/standards`, so that package's
+ * `src/` root is two levels up, and the enum can be in another package of the ontology; it is found by walking it rather than by
  * naming the file that happens to hold it today. What is hardcoded here is a
  * locator, never a value: the members themselves come from the ontology, which
  * is the whole reason a regime is an enum and not a string convention.
@@ -148,6 +149,7 @@ const cachedRegimeVocabularies = new Map<string, string[]>();
 export function readEnumMembers(standardsDir: string, enumName: string): string[] {
     const srcRoot = resolve(standardsDir, '..', '..');
     const stack = [srcRoot];
+    try { stack.unshift(...contentFolders('src')); } catch { /* a source checkout with no ontology installed */ }
     while (stack.length > 0) {
         const dir = stack.pop()!;
         let entries;

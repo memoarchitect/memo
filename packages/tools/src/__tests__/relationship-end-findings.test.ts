@@ -19,7 +19,7 @@ import { compilerConfigured, examplesPresent, withExample } from '../testing/com
 const available = compilerConfigured && examplesPresent;
 
 const DECLARATIONS = `package p {
-    private import memo_assurance_safety_risk::*;
+    private import memo_assurance_risk::*;
     item harm : Harm;
     part risk : Risk;
     part residual : ResidualRisk;

@@ -10,9 +10,9 @@ import { compiledExample, compilerConfigured, examplesPresent } from '../testing
 // style preference, and this test is the guard that keeps them out.
 //
 // Found and fixed one real instance: `WorkflowStep` was declared both in
-// memo_methodology_workflow (stage/entryCriteria/exitCriteria) and in
+// memo_modeling_steps (stage/entryCriteria/exitCriteria) and in
 // memo_architecture_operational_workflows (entryCondition/performedActivity/…).
-// The methodology one is now MethodologyWorkflowStep.
+// The methodology one is now ModelingStep.
 
 describe.runIf(compilerConfigured && examplesPresent)('ontology definition names are unique', () => {
     it('no short name is claimed by two definitions', async () => {
