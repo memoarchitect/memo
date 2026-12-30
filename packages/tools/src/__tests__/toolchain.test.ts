@@ -1,4 +1,4 @@
-import { chmodSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -177,6 +177,20 @@ describe('provider invocations', () => {
                 '--warnings-as-errors', '--include', '/content/src', '/project',
             ],
         });
+    });
+
+    it('does not offer syside a library that the project names in its own syside.toml', () => {
+        const root = mkdtempSync(join(tmpdir(), 'memo-syside-config-'));
+        try {
+            for (const name of ['store/anatomy/src', 'store/other/src', 'node_modules']) mkdirSync(join(root, name), { recursive: true });
+            symlinkSync(join(root, 'store', 'anatomy'), join(root, 'node_modules', 'anatomy'), 'dir');
+            writeFileSync(join(root, 'syside.toml'), 'include = [\n    "model", # "store/other/src"\n    "node_modules/anatomy/src",\n]\n');
+            const { args } = buildSysideInvocation({
+                ...context({ validator: 'syside', syside: { configFile: 'syside.toml' } }),
+                projectDir: root, includeDirs: [join(root, 'store/anatomy/src'), join(root, 'store/other/src')],
+            }, '1.0.0');
+            expect(args.filter((_arg, at) => args[at - 1] === '--include')).toEqual([join(root, 'store/other/src')]);
+        } finally { rmSync(root, { recursive: true, force: true }); }
     });
 
     it('allows strict warning handling to be disabled explicitly', () => {
