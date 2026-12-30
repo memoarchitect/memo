@@ -63,7 +63,9 @@ for (const { proj, source: folder, npmName, name, usage, version, license, licen
     console.log(`\n▶ ${proj}`);
 
     // The implementation package's archive also bundles the verbatim upstream sysmlv2-aadl library.
-    const files = walk(join(REPO_ROOT, folder), { keep: (_rel, file) => file.endsWith('.sysml') }).map(rel => `${folder}/${rel}`);
+    // The ontology's source is one file.
+    const files = folder.endsWith('.sysml') ? [folder]
+        : walk(join(REPO_ROOT, folder), { keep: (_rel, file) => file.endsWith('.sysml') }).map(rel => `${folder}/${rel}`);
 
     const aadlFiles = bundleAadl
         ? walk(join(REPO_ROOT, 'externals', 'sysmlv2-aadl', 'aadl.library'), {
