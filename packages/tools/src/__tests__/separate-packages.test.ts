@@ -253,7 +253,10 @@ describe('memo migrate-packages on a project of MEMO 1.2', () => {
     private import memo_methodology_patterns::*;
     part link : Interface;
     part step : MethodologyWorkflowStep { attribute :>> outputKinds = ("Interface", "System"); }
-    part organs : AnatomySelector;
+    part organs : AnatomySelector {
+        @MemoIdentity { :>> label = "Organs"; }
+        attribute :>> depth = 2;
+    }
     part lead : ProjectLead;
 }
 `);

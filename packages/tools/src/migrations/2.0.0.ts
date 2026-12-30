@@ -329,7 +329,7 @@ function change(project: MigrationProject): void {
         text = renameTypes(text, declared, renamed);
         text = typeKeywords(text, renamed);
         // The selector only told `memo anatomy generate` of MEMO 1.1 what to write.
-        const selectors = replaceCode(text, /^[ \t]*part\s+\w+\s*:\s*(?:\w+::)?AnatomySelector\s*(?:;|\{[^{}]*\})[ \t]*\n?/gm, () => '');
+        const selectors = replaceCode(text, /^[ \t]*part\s+(?:<[^>]*>\s*)?(?:\w+|'[^'\n]*')\s*:\s*(?:\w+::)?AnatomySelector\s*(?:;|\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\})[ \t]*\n?/gm, () => '');
         if (selectors !== text) renamed.add('no longer has an AnatomySelector, which selects nothing: the anatomy packages hold every structure');
         text = selectors;
         what.push(...renamed);
