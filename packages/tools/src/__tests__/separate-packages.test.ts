@@ -54,8 +54,8 @@ describe('packages installed by Sysand', () => {
     });
 
     it('win over the same package from npm, and a warning names both versions only when they differ', () => {
-        // MEMO Tools carries the packages at its own version, so the project's is that one.
-        const version: string = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8')).version;
+        // MEMO Tools carries this package too, at the version it has in the repository, so the project's is that one.
+        const version: string = JSON.parse(readFileSync(new URL('../../../extension-clinical/package.json', import.meta.url), 'utf8')).version;
         const files = (npm: string) => ({
             [ENTRY]: 'package device { }\n',
             'package.json': JSON.stringify({ name: 'device', dependencies: { '@memoarchitect/extension-clinical': npm } }),

@@ -5,8 +5,8 @@
 // `error:` lines proves the ontology is portable content, not engine config.
 //
 // One archive per package: the ontology, each package it brings in, the default methodology, and EACH extension. Each is shipped, versioned
-// and depended on by itself, and what it depends on is what its package.json lists. An archive that does not
-// resolve against only that is not a package of its own, and the build is where that has to show.
+// and depended on by itself, and what it depends on is what its package.json lists, with what those depend on in turn. An archive that
+// does not resolve against only that is not a package of its own, and the build is where that has to show.
 //
 // Reproduce:  node scripts/build-kpar.mjs   (or: pnpm run build)
 // Requires:   sysand on PATH or MEMO_SYSAND_BIN (https://docs.sysand.org/)
@@ -26,8 +26,17 @@ const sysandName = (npmName) => `memo-${npmName.split('/')[1]}`;
 
 const versions = readVersions(REPO_ROOT);
 const released = releasedVersions(REPO_ROOT);
-const projects = publishedPackages().filter(({ source }) => source)
-    .map(({ folder, name, manifest, dependencies, source, external }) => ({
+const packages = publishedPackages();
+const directOf = new Map(packages.map(({ name, dependencies }) => [name, dependencies]));
+/** Sysand looks names up only in the usages an archive lists itself, so each lists its indirect ones too. */
+const allDependencies = (name, found = new Set()) => {
+    for (const dependency of directOf.get(name) ?? []) {
+        if (!found.has(dependency)) { found.add(dependency); allDependencies(dependency, found); }
+    }
+    return [...found];
+};
+const projects = packages.filter(({ source }) => source)
+    .map(({ folder, name, manifest, source, external }) => ({
         proj: folder,
         source,
         npmName: name,
@@ -38,7 +47,7 @@ const projects = publishedPackages().filter(({ source }) => source)
         website: manifest.homepage ?? 'https://memoarchitect.com/memo/',
         bundleAadl: external === 'externals/sysmlv2-aadl',
         licenses: (manifest.files ?? []).filter(file => file.startsWith('LICENSES/')),
-        usage: dependencies.map(dependency => ({
+        usage: allDependencies(name).map(dependency => ({
             resource: `pkg:sysand/${PUBLISHER}/${sysandName(dependency)}`,
             // As on npm: the ontology takes exactly the versions it was tested with, any other package a range.
             versionConstraint: `${manifest.dependencies?.[dependency] === 'workspace:*' ? '=' : '^'}${versions.get(dependency)}`,
@@ -170,14 +179,8 @@ console.log('  ✔ every reference resolves');
 
 // The check above sees the whole repository. Sysand checks one archive with its declared usages, so a name
 // from an archive that is not among them has to show here, before the release.
-console.log('── each archive with only what it depends on ──');
+console.log('── each archive with only the usages it lists ──');
 const usagesOf = new Map(projects.map(({ name, usage }) => [name, usage.map(({ resource }) => resource.split('/').pop())]));
-const dependenciesOf = (name, found = new Set()) => {
-    for (const dep of usagesOf.get(name) ?? []) {
-        if (!found.has(dep)) { found.add(dep); dependenciesOf(dep, found); }
-    }
-    return [...found];
-};
 let incomplete = false;
 for (const { name, bundleAadl } of projects) {
     // The AADL library is not ours and its licence allows no changed copy, so it is read as a library and its
@@ -187,7 +190,7 @@ for (const { name, bundleAadl } of projects) {
     // No library is still an explicit choice: without one, MEMO Tools would add the ontology beside it.
     const none = join(contentsRoot, 'no-library');
     mkdirSync(none, { recursive: true });
-    const libraries = [...aadl, ...dependenciesOf(name).map(dep => join(contentsRoot, dep))];
+    const libraries = [...aadl, ...usagesOf.get(name).map(dep => join(contentsRoot, dep))];
     const result = toolchainCheck(cli, join(contentsRoot, name), ['.'], { libraries: libraries.length ? libraries : [none] });
     if (result.ok) { console.log(`  ✔ ${name}`); continue; }
     process.stdout.write(result.output);

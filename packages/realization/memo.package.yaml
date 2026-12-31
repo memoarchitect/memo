@@ -2,7 +2,7 @@
 #
 # Identity and location only. A project selects what it uses with SysML imports.
 name: '@memoarchitect/realization'
-version: 2.0.0
+version: 2.0.1
 description: "Realization layer of the MEMO ontology: deployment, physical parts and middleware"
 license: MIT
 tags:

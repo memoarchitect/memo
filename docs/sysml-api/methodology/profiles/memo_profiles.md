@@ -77,7 +77,7 @@ Public namespace: `memo_methodology::profiles`. Declared packages: `memo_methodo
 
         part mdDefaultDefinition : MethodologyDefinition {
             @MemoIdentity { :>> providedId = "METH-MD-DEFAULT"; :>> label = "MedicalDeviceDefault"; }
-            attribute :>> version = "2.0.0";
+            attribute :>> version = "2.0.1";
             attribute :>> domain = "medical device modeling";
             doc /* MEMO default medical-device methodology. Selects every layer, discipline, standard, artifact kind, and viewpoint the resolved ontology and extension packages provide. */
             attribute :>> scopeMode = ScopeModeKind::allAvailable;
