@@ -2,7 +2,7 @@
 #
 # Identity and location only. A project selects what it uses with SysML imports.
 name: '@memoarchitect/verification'
-version: 2.0.0
+version: 2.0.1
 description: "Verification and validation for MEMO models: test workflows, cases, evidence and coverage"
 license: MIT
 tags:

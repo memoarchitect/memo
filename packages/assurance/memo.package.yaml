@@ -2,7 +2,7 @@
 #
 # Identity and location only. A project selects what it uses with SysML imports.
 name: '@memoarchitect/assurance'
-version: 2.0.0
+version: 2.0.1
 description: "What spans the disciplines of the MEMO ontology: traceability rules, change control, releases of regulated devices and clinical evaluation"
 license: MIT
 tags:

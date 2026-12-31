@@ -2,7 +2,7 @@
 #
 # Identity and location only. A project selects what it uses with SysML imports.
 name: '@memoarchitect/implementation'
-version: 2.0.0
+version: 2.0.1
 description: "Implementation layer of the MEMO ontology: software, SOUP, hardware and user interface"
 license: MIT AND CC-BY-ND-4.0
 tags:

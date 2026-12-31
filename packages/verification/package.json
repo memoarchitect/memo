@@ -1,6 +1,6 @@
 {
   "name": "@memoarchitect/verification",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Verification and validation for MEMO models: test workflows, cases, evidence and coverage",
   "homepage": "https://memoarchitect.com/memo/",
   "keywords": [

@@ -6,15 +6,15 @@ MEMO is a set of packages. Each package has its own version, and a release publi
 
 <!-- versions:start -->
 
-MEMO 2.0.0 is this set of packages. Each is `@memoarchitect/<package>` on npm and `memoarchitect/memo-<package>` on Sysand.
+MEMO 2.0.1 is this set of packages. Each is `@memoarchitect/<package>` on npm and `memoarchitect/memo-<package>` on Sysand.
 
 | Package | Version |
 | --- | --- |
-| `ontology` | 2.0.0 |
-| `architecture` | 2.0.0 |
-| `assurance` | 2.0.0 |
-| `core` | 2.0.0 |
-| `cybersecurity` | 2.0.0 |
+| `ontology` | 2.0.1 |
+| `architecture` | 2.0.1 |
+| `assurance` | 2.0.1 |
+| `core` | 2.0.1 |
+| `cybersecurity` | 2.0.1 |
 | `diagrams` | 2.0.0 |
 | `documents` | 2.0.0 |
 | `extension-anatomy` | 2.0.0 |
@@ -30,19 +30,19 @@ MEMO 2.0.0 is this set of packages. Each is `@memoarchitect/<package>` on npm an
 | `extension-anatomy-reproductive` | 2.0.0 |
 | `extension-anatomy-respiratory` | 2.0.0 |
 | `extension-anatomy-urinary` | 2.0.0 |
-| `extension-clinical` | 2.0.0 |
-| `functional` | 2.0.0 |
-| `human-factors` | 2.0.0 |
-| `implementation` | 2.0.0 |
-| `logical` | 2.0.0 |
-| `methodology-default` | 2.0.0 |
-| `operational` | 2.0.0 |
-| `realization` | 2.0.0 |
-| `requirements` | 2.0.0 |
-| `risk` | 2.0.0 |
-| `standards` | 2.0.0 |
-| `tools` | 2.0.0 |
-| `verification` | 2.0.0 |
+| `extension-clinical` | 2.0.1 |
+| `functional` | 2.0.1 |
+| `human-factors` | 2.0.1 |
+| `implementation` | 2.0.1 |
+| `logical` | 2.0.1 |
+| `methodology-default` | 2.0.1 |
+| `operational` | 2.0.1 |
+| `realization` | 2.0.1 |
+| `requirements` | 2.0.1 |
+| `risk` | 2.0.1 |
+| `standards` | 2.0.1 |
+| `tools` | 2.1.0 |
+| `verification` | 2.0.1 |
 
 <!-- versions:end -->
 

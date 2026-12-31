@@ -1,6 +1,6 @@
 {
   "name": "@memoarchitect/risk",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Risk management for MEMO models (ISO 14971): hazards, harms, risk controls, FMEA, essential performance and post-market surveillance",
   "homepage": "https://memoarchitect.com/memo/",
   "keywords": [

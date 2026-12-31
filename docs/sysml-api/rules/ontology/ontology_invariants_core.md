@@ -62,7 +62,7 @@ constraint def ContainmentAcyclicRule :> MemoConsistencyRule
 
 ## BindingEndsAgreeInDirectionRule
 
-A port says `in` or `out` (or `inout`), and a `~` conjugates it. That is the only place direction is written. These two rules check the exchange against its ports, so a contradiction cannot be written.…
+A port says `in` or `out` (or `inout`), and that is the only place direction is written. A `~` reverses the items inside the port's type. These two rules check the exchange against its ports, so a contradiction cannot be written.…
 
 
 
@@ -527,8 +527,8 @@ Public namespace: `memo::rules::ontology`. Declared packages: `memo_rules_ontolo
 
         // ─── Direction is written on the ports, and an exchange has to agree with them ──
         //
-        // A port says `in` or `out` (or `inout`), and a `~` conjugates it. That is
-        // the only place direction is written. These two rules check the exchange
+        // A port says `in` or `out` (or `inout`), and that is the only place
+        // direction is written. A `~` reverses the items inside the port's type. These two rules check the exchange
         // against its ports, so a contradiction cannot be written. Both judge only
         // ends that are ports with a stated direction; a port that says none is not
         // judged.

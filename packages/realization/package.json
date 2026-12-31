@@ -1,6 +1,6 @@
 {
   "name": "@memoarchitect/realization",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Realization layer of the MEMO ontology: deployment, physical parts and middleware",
   "homepage": "https://memoarchitect.com/memo/",
   "keywords": [

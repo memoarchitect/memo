@@ -2,7 +2,7 @@
 #
 # Identity and location only. A project selects what it uses with SysML imports.
 name: '@memoarchitect/core'
-version: 2.0.0
+version: 2.0.1
 description: "Basic elements every MEMO package builds on: identity, relationships, consistency rules, terms, units and quantities"
 license: MIT AND Apache-2.0
 tags:

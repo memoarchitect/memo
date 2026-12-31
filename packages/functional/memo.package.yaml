@@ -2,7 +2,7 @@
 #
 # Identity and location only. A project selects what it uses with SysML imports.
 name: '@memoarchitect/functional'
-version: 2.0.0
+version: 2.0.1
 description: "Functional layer of the MEMO ontology: functions, functional flows, scenarios and exchanges"
 license: MIT
 tags:

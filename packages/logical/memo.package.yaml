@@ -2,7 +2,7 @@
 #
 # Identity and location only. A project selects what it uses with SysML imports.
 name: '@memoarchitect/logical'
-version: 2.0.0
+version: 2.0.1
 description: "Logical layer of the MEMO ontology: systems, subsystems, components, interfaces, states and behavior trees"
 license: MIT
 tags:

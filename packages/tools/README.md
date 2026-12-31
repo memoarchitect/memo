@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <code>@memoarchitect/tools 2.0.0</code> &middot; MIT &middot; System-as-Code MBSE &middot; ISO 14971 &middot; IEC 62304 &middot; IEC 62366 &middot; ISO/IEC/IEEE 42010
+  <code>@memoarchitect/tools 2.1.0</code> &middot; MIT &middot; System-as-Code MBSE &middot; ISO 14971 &middot; IEC 62304 &middot; IEC 62366 &middot; ISO/IEC/IEEE 42010
 </p>
 
 <p align="center">
@@ -57,7 +57,7 @@ exact version.
 Requires Node.js 26 or later.
 
 ```bash
-npm install --save-dev --save-exact @memoarchitect/tools@2.0.0
+npm install --save-dev --save-exact @memoarchitect/tools@2.1.0
 ```
 
 `memo` needs a SysML v2 compiler. Which ones are supported, and how to install

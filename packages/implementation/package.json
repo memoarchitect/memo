@@ -1,6 +1,6 @@
 {
   "name": "@memoarchitect/implementation",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Implementation layer of the MEMO ontology: software, SOUP, hardware and user interface",
   "homepage": "https://memoarchitect.com/memo/",
   "keywords": [
